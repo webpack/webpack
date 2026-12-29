@@ -41,6 +41,9 @@ const CLASS_ARRAY = 1;
 const CLASS_FUNCTION = 2;
 const CLASS_ERROR = 3;
 const CLASS_PROMISE = 70;
+const CLASS_ARRAY_BUFFER = 90;
+const CLASS_SHARED_ARRAY_BUFFER = 91;
+const CLASS_DATA_VIEW = 92;
 // How a promise settled, which its second slot says.
 const FULFILLED = 1;
 const REJECTED = 2;
@@ -55,6 +58,54 @@ const ERRORS = {
 	SyntaxError,
 	TypeError,
 	URIError
+};
+
+/**
+ * A class of views of a buffer.
+ * @typedef {{ new (buffer: ArrayBufferLike, offset: number, length: number): ArrayBufferView, BYTES_PER_ELEMENT: number }} ViewClass
+ */
+
+// By their class in the program, from `CLASS_DATA_VIEW` on; Node.js may lack a `Float16Array`.
+const VIEWS = /** @type {(ViewClass | undefined)[]} */ (
+	/** @type {unknown} */ ([
+		DataView,
+		Int8Array,
+		Uint8Array,
+		Uint8ClampedArray,
+		Int16Array,
+		Uint16Array,
+		/** @type {Record<string, unknown>} */ (/** @type {unknown} */ (globalThis))
+			.Float16Array,
+		Int32Array,
+		Uint32Array,
+		Float32Array,
+		Float64Array,
+		BigInt64Array,
+		BigUint64Array
+	])
+);
+
+/**
+ * @param {number} time milliseconds since 1970 started, in UTC
+ * @returns {number} how many minutes local time is ahead of UTC then
+ */
+const zoneOffset = (time) => {
+	const date = new Date(time);
+	if (Number.isNaN(date.getTime())) return 0;
+	const behind = date.getTimezoneOffset();
+	// Which leaves out the seconds that old offsets have.
+	const seconds = date.getSeconds() - date.getUTCSeconds();
+	const past = behind > 0 ? (60 - seconds) % 60 : (60 + seconds) % 60;
+	return behind > 0 ? -behind - past / 60 : -behind + past / 60;
+};
+
+/**
+ * @param {number} time milliseconds since 1970 started, in UTC
+ * @returns {string} what the local zone is called then
+ */
+const zoneName = (time) => {
+	const name = /\((.*)\)/.exec(new Date(time).toString());
+	return name === null ? "" : name[1];
 };
 
 /** @type {WeakMap<Uint8Array, WebAssembly.Module>} */
@@ -182,6 +233,31 @@ const instantiate = (
 			seen.set(bits, promise);
 			return promise;
 		}
+		if (type === CLASS_ARRAY_BUFFER || type === CLASS_SHARED_ARRAY_BUFFER) {
+			const length = Math.max(run.bufferLength(bits), 0);
+			const buffer =
+				type === CLASS_ARRAY_BUFFER
+					? new ArrayBuffer(length)
+					: new SharedArrayBuffer(length);
+			new Uint8Array(buffer).set(
+				new Uint8Array(memory.buffer, run.bytesOf(bits), length)
+			);
+			seen.set(bits, buffer);
+			return buffer;
+		}
+		const View = VIEWS[type - CLASS_DATA_VIEW];
+		if (View !== undefined) {
+			const buffer = /** @type {ArrayBufferLike} */ (
+				read(run.dataOf(bits), seen)
+			);
+			const view = new View(
+				buffer,
+				run.viewOffset(bits),
+				Math.max(run.viewLength(bits), 0)
+			);
+			seen.set(bits, view);
+			return view;
+		}
 		/** @type {Record<string, unknown> | unknown[]} */
 		const copy = type === CLASS_ARRAY ? [] : {};
 		seen.set(bits, copy);
@@ -200,7 +276,58 @@ const instantiate = (
 	};
 
 	/**
-	 * @param {unknown} value a value of Node.js: a primitive but a symbol, an array or a plain object
+	 * @param {ArrayBufferLike} buffer a buffer
+	 * @returns {bigint} a copy of it, the program's
+	 */
+	const writeBuffer = (buffer) => {
+		const isShared = !(buffer instanceof ArrayBuffer);
+		const made = run.newObject(
+			run.intrinsic(
+				isShared
+					? INTRINSICS.SHARED_ARRAY_BUFFER_PROTOTYPE
+					: INTRINSICS.ARRAY_BUFFER_PROTOTYPE
+			),
+			isShared ? CLASS_SHARED_ARRAY_BUFFER : CLASS_ARRAY_BUFFER
+		);
+		const bytes = run.newBytes(buffer.byteLength, -1);
+		if (bytes === UNDEFINED) throw new RangeError("the program has no room");
+		run.setData(made, bytes);
+		new Uint8Array(memory.buffer, run.bytesOf(made)).set(
+			new Uint8Array(buffer)
+		);
+		return made;
+	};
+
+	/**
+	 * @param {ArrayBufferView} view a typed array or a `DataView`
+	 * @returns {bigint} a copy of it, the program's, with its whole buffer
+	 */
+	const writeView = (view) => {
+		const place = VIEWS.findIndex(
+			(View) => View !== undefined && view instanceof View
+		);
+		const { BYTES_PER_ELEMENT: size = 1 } = /** @type {ViewClass} */ (
+			VIEWS[place]
+		);
+		const made = run.newObject(
+			run.intrinsic(
+				place === 0
+					? INTRINSICS.DATA_VIEW_PROTOTYPE
+					: INTRINSICS.INT8_ARRAY_PROTOTYPE + place - 1
+			),
+			CLASS_DATA_VIEW + place
+		);
+		run.setView(
+			made,
+			writeBuffer(view.buffer),
+			view.byteOffset,
+			view.byteLength / size
+		);
+		return made;
+	};
+
+	/**
+	 * @param {unknown} value a value of Node.js: a primitive but a symbol, an array, a buffer, a view of one or a plain object
 	 * @returns {bigint} it as the program's
 	 */
 	const write = (value) => {
@@ -221,6 +348,10 @@ const instantiate = (
 			const array = run.newArray(0, 0);
 			for (const item of value) run.push(array, write(item));
 			return array;
+		}
+		if (ArrayBuffer.isView(value)) return writeView(value);
+		if (value instanceof ArrayBuffer || value instanceof SharedArrayBuffer) {
+			return writeBuffer(value);
 		}
 		if (typeof value === "object") {
 			const object = run.newPlain();
@@ -309,7 +440,10 @@ const instantiate = (
 		host: {
 			print: (/** @type {bigint} */ value) => print(String(read(value))),
 			now: () => Date.now(),
-			random: () => Math.random()
+			random: () => Math.random(),
+			zoneOffset,
+			zoneUnit: (/** @type {number} */ time, /** @type {number} */ index) =>
+				index < zoneName(time).length ? zoneName(time).charCodeAt(index) : 0
 		}
 	});
 	const { exports } = instance;

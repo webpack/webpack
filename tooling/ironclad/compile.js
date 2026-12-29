@@ -987,27 +987,32 @@ const addToInt32 = (module, binaryen) => {
 		binaryen.f64,
 		binaryen.i32,
 		[binaryen.f64],
+		// Most fit 64 bits, whose lower half is it.
 		module.if(
-			module.f64.eq(module.f64.sub(value(), value()), module.f64.const(0)),
-			module.block(
-				null,
-				[
-					module.local.set(1, module.f64.trunc(value())),
-					module.i32.wrap(
-						module.i64.trunc_s_sat.f64(
-							module.f64.sub(
-								truncated(),
-								module.f64.mul(
-									module.f64.floor(module.f64.div(truncated(), twoTo32())),
-									twoTo32()
+			module.f64.lt(module.f64.abs(value()), module.f64.const(2 ** 63)),
+			module.i32.wrap(module.i64.trunc_s_sat.f64(value())),
+			module.if(
+				module.f64.eq(module.f64.sub(value(), value()), module.f64.const(0)),
+				module.block(
+					null,
+					[
+						module.local.set(1, module.f64.trunc(value())),
+						module.i32.wrap(
+							module.i64.trunc_s_sat.f64(
+								module.f64.sub(
+									truncated(),
+									module.f64.mul(
+										module.f64.floor(module.f64.div(truncated(), twoTo32())),
+										twoTo32()
+									)
 								)
 							)
 						)
-					)
-				],
-				binaryen.i32
-			),
-			module.i32.const(0)
+					],
+					binaryen.i32
+				),
+				module.i32.const(0)
+			)
 		)
 	);
 };
@@ -6104,6 +6109,8 @@ const compile = async (
 							) {
 								return lowerOptionalEquals(operator, left, right, node);
 							}
+							const quotient = lowerQuotient(left, right, node);
+							if (quotient !== null) return quotient;
 							return lowerBinary(
 								/** @type {string} */ (site.textOf(Part.operator, node)),
 								operandOf(left),
@@ -6978,6 +6985,53 @@ const compile = async (
 					value: isLiteral(node) ? literalValue(node) : undefined,
 					emit: (as) => valueAs(node, as)
 				});
+
+				/**
+				 * `(a / 10) | 0` of an `i32` and a literal above zero, which one integer
+				 * division gives.
+				 * @param {number} left the left operand of a binary expression
+				 * @param {number} right the right one
+				 * @param {number} node the expression
+				 * @returns {Lowered | null} its code, `null` for any other expression
+				 */
+				const lowerQuotient = (left, right, node) => {
+					if (
+						site.textOf(Part.operator, node) !== "|" ||
+						!isLiteral(right) ||
+						literalValue(right) !== 0
+					) {
+						return null;
+					}
+					let division = left;
+					while (site.type(division) === NodeType.ParenthesizedExpression) {
+						division = site.field(0, Field.expression, division);
+					}
+					if (
+						site.type(division) !== NodeType.BinaryExpression ||
+						site.textOf(Part.operator, division) !== "/"
+					) {
+						return null;
+					}
+					const divisor = site.field(0, Field.right, division);
+					const value = isLiteral(divisor) ? literalValue(divisor) : 0;
+					const dividend = site.field(0, Field.left, division);
+					if (
+						typeof value !== "number" ||
+						value !== (value | 0) ||
+						value < 1 ||
+						typeAt(dividend) !== "i32" ||
+						isLiteral(dividend)
+					) {
+						return null;
+					}
+					return {
+						expression: module.i32.div_s(
+							valueAs(dividend, "i32"),
+							module.i32.const(value)
+						),
+						type: "i32"
+					};
+				};
 
 				/**
 				 * @param {string} type an operand's type
@@ -8849,6 +8903,21 @@ const compile = async (
 								),
 								type: "void"
 							};
+						case "loadF32":
+							return {
+								expression: module.f64.promote(module.f32.load(0, 4, arg(0))),
+								type: "f64"
+							};
+						case "storeF32":
+							return {
+								expression: module.f32.store(
+									0,
+									4,
+									arg(0),
+									module.f32.demote(valueAs(args[1], "f64"))
+								),
+								type: "void"
+							};
 						case "low32":
 							return {
 								expression: module.i32.wrap(valueAs(args[0], "i64")),
@@ -8912,6 +8981,11 @@ const compile = async (
 						case "copyBytes":
 							return {
 								expression: module.memory.copy(arg(0), arg(1), arg(2)),
+								type: "void"
+							};
+						case "fillBytes":
+							return {
+								expression: module.memory.fill(arg(0), arg(1), arg(2)),
 								type: "void"
 							};
 						case "f64FromBits":

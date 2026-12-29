@@ -49,6 +49,8 @@ const KEYS = ["length", "name", "prototype", "constructor"];
 // The runtime's functions the host calls: see `host.js`.
 const HOST_FUNCTIONS = [
 	"bigIntOfText",
+	"bufferLength",
+	"bytesOf",
 	"callArray",
 	"classOf",
 	"dataOf",
@@ -60,15 +62,21 @@ const HOST_FUNCTIONS = [
 	"liveCells",
 	"collect",
 	"newArray",
+	"newBytes",
+	"newObject",
 	"newPlain",
 	"ownKeys",
 	"protect",
 	"push",
+	"setData",
+	"setView",
 	"stress",
 	"textOf",
 	"toKey",
 	"toText",
-	"unprotect"
+	"unprotect",
+	"viewLength",
+	"viewOffset"
 ];
 
 /** @type {Record<string, Kind>} */
@@ -102,12 +110,14 @@ const findCollecting = () => {
 	for (const file of [
 		"arrays.js",
 		"bigints.js",
+		"buffers.js",
 		"cells.js",
 		"collections.js",
 		"math.js",
 		"regexps.js",
 		"regexp-matcher.js",
 		"regexp-results.js",
+		"json.js",
 		"objects.js",
 		"operators.js",
 		"runtime.js",
@@ -185,7 +195,13 @@ const linkRuntime = (module, binaryen) => {
 	for (const [name, parameters, results] of /** @type {const} */ ([
 		["print", i64, none],
 		["now", none, binaryen.f64],
-		["random", none, binaryen.f64]
+		["random", none, binaryen.f64],
+		["zoneOffset", binaryen.f64, binaryen.f64],
+		[
+			"zoneUnit",
+			binaryen.createType([binaryen.f64, binaryen.f64]),
+			binaryen.f64
+		]
 	])) {
 		module.addFunctionImport(`host.${name}`, "host", name, parameters, results);
 		module.addFunctionExport(`host.${name}`, name);
@@ -516,6 +532,16 @@ const buildLibrary = async () => {
 			collects: false
 		});
 	}
+	signatures.set("zoneOffset", {
+		parameters: ["number"],
+		returns: "number",
+		collects: false
+	});
+	signatures.set("zoneUnit", {
+		parameters: ["number", "number"],
+		returns: "number",
+		collects: false
+	});
 	const units = libraryUnits();
 	const program = lowerProgram(units, KEYS);
 	const module = binaryen.readBinary(binary);

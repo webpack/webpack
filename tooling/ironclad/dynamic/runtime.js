@@ -54,6 +54,36 @@ const {
 	wrapBigInt
 } = require("./bigints");
 const {
+	bufferLength,
+	bufferMaximum,
+	bytesOf,
+	copyBuffer,
+	copyView,
+	countView,
+	detach,
+	fillView,
+	findInView,
+	isImmutable,
+	isTracking,
+	isView,
+	makeImmutable,
+	moveBytes,
+	newBytes,
+	readBytes,
+	resizeBytes,
+	roundElement,
+	setView,
+	setViewAt,
+	sortView,
+	toElement,
+	viewAt,
+	viewGet,
+	viewLength,
+	viewOffset,
+	viewSet,
+	writeBytes
+} = require("./buffers");
+const {
 	TAG_INTERNAL,
 	addCaches,
 	addRoots,
@@ -95,6 +125,13 @@ const {
 	newCursor,
 	setHeld
 } = require("./collections");
+const {
+	jsonFailure,
+	jsonPlace,
+	parseJson,
+	quoteText,
+	writeJson
+} = require("./json");
 const {
 	acos,
 	acosh,
@@ -222,6 +259,7 @@ const {
 	join,
 	looseEquals,
 	ordinaryHasInstance,
+	ordinaryToPrimitive,
 	remainder,
 	setValue,
 	strictEquals,
@@ -302,6 +340,7 @@ const MAP_ITERATOR_NEXT = 183;
 const SET_ITERATOR_PROTOTYPE = 184;
 const SET_ITERATOR_NEXT = 185;
 const ITERATOR_SELF = 186;
+const VIEW_VALUES = 268;
 
 // The classes of `library/maps.js` whose first internal slot is a collection or a cursor.
 const CLASS_MAP = 52;
@@ -319,6 +358,7 @@ const FAIL_UNINITIALIZED = 8;
 const FAIL_REDEFINE = 18;
 const FAIL_IN = 20;
 const FAIL_NO_SUPER = 36;
+const FAIL_DETACHED = 92;
 
 // An iterator's record, a scope: the iterator, its `next`, whether it ended,
 // then for an array read without either of them its next index and itself.
@@ -417,12 +457,29 @@ function stepCursor(cursor, kind) {
 }
 
 /**
+ * @param {i64} value a value
+ * @returns {boolean} whether it is a typed array that iterates as those do, with a buffer that still has it
+ */
+function isPlainView(value) {
+	return (
+		isView(value) &&
+		viewLength(value) !== -1 &&
+		iteratesWith(
+			value,
+			VIEW_VALUES,
+			ARRAY_ITERATOR_PROTOTYPE,
+			ARRAY_ITERATOR_NEXT
+		)
+	);
+}
+
+/**
  * `GetIterator`.
  * @param {i64} value what is iterated
  * @returns {i64} the iterator's record
  */
 function startIterator(value) {
-	if (isPlainlyIterable(value)) {
+	if (isPlainlyIterable(value) || isPlainView(value)) {
 		const record = newScope(0, 5, undefinedValue());
 		store64(record + INDEX, fromInt(0));
 		store64(record + ITEMS, value);
@@ -488,6 +545,18 @@ function stepIterator(iterator) {
 	}
 	if (isObject(items)) {
 		const index = numberOf(load64(record + INDEX));
+		if (isView(items)) {
+			const count = countView(low32(items));
+			if (index < count) {
+				store64(record + INDEX, fromNumber(index + 1));
+				return viewAt(items, index);
+			}
+			store64(record + ENDED, fromInt(1));
+			if (count === -1) {
+				fail(FAIL_DETACHED, undefinedValue(), undefinedValue());
+			}
+			return holeValue();
+		}
 		if (index < numberOf(dataOf(items))) {
 			store64(record + INDEX, fromNumber(index + 1));
 			const place = elementPlace(items, fromNumber(index));
@@ -1110,6 +1179,9 @@ module.exports = {
 	bigIntOfText,
 	bigIntText,
 	bigIntUnary,
+	bufferLength,
+	bufferMaximum,
+	bytesOf,
 	call,
 	callArray,
 	callHook,
@@ -1131,8 +1203,10 @@ module.exports = {
 	compilePattern,
 	construct,
 	constructArray,
+	copyBuffer,
 	copyCode,
 	copyProperties,
+	copyView,
 	cos,
 	cosh,
 	countHeld,
@@ -1149,6 +1223,7 @@ module.exports = {
 	deleteHeld,
 	deleteProperty,
 	deleteValue,
+	detach,
 	elementAt,
 	escapePattern,
 	exp,
@@ -1158,7 +1233,9 @@ module.exports = {
 	fail,
 	failCall,
 	failStack,
+	fillView,
 	findForward,
+	findInView,
 	findLastText,
 	findLoneSurrogate,
 	findMatch,
@@ -1199,6 +1276,7 @@ module.exports = {
 	isExtensible,
 	isFast,
 	isHole,
+	isImmutable,
 	isIn,
 	isInternal,
 	isNullish,
@@ -1210,11 +1288,15 @@ module.exports = {
 	isSymbol,
 	isTextAt,
 	isTextBefore,
+	isTracking,
+	isView,
 	iteratorMethod,
 	iteratorOf,
 	iteratorTarget,
 	join,
 	joinElements,
+	jsonFailure,
+	jsonPlace,
 	keyFor,
 	keyValue,
 	lastPlaceOf,
@@ -1228,6 +1310,7 @@ module.exports = {
 	log,
 	looseEquals,
 	lowerText,
+	makeImmutable,
 	makeLiterals,
 	mapArgument,
 	matchAllTexts,
@@ -1235,12 +1318,14 @@ module.exports = {
 	matchGroups,
 	matchInput,
 	matchText,
+	moveBytes,
 	moveCursor,
 	moveElements,
 	newAccessor,
 	newArray,
 	newArrayOf,
 	newBlock,
+	newBytes,
 	newCollection,
 	newCoroutine,
 	newCursor,
@@ -1261,9 +1346,11 @@ module.exports = {
 	objectFlags,
 	orUndefined,
 	ordinaryHasInstance,
+	ordinaryToPrimitive,
 	ownKeys,
 	parseDecimalText,
 	parseIntegerText,
+	parseJson,
 	patternPart,
 	pointAt,
 	popElement,
@@ -1276,7 +1363,9 @@ module.exports = {
 	push,
 	pushAll,
 	pushHole,
+	quoteText,
 	radixText,
+	readBytes,
 	readHexadecimal,
 	remainder,
 	remove,
@@ -1285,6 +1374,7 @@ module.exports = {
 	repeatText,
 	replaceByText,
 	replaceElements,
+	resizeBytes,
 	restArray,
 	restOf,
 	resume,
@@ -1292,6 +1382,7 @@ module.exports = {
 	reverseElements,
 	revokeProxy,
 	round,
+	roundElement,
 	sameValue,
 	sameValueZero,
 	scaleBy,
@@ -1310,6 +1401,8 @@ module.exports = {
 	setPrototype,
 	setSuper,
 	setValue,
+	setView,
+	setViewAt,
 	setterOf,
 	shapeCoroutines,
 	sharedAt,
@@ -1321,6 +1414,7 @@ module.exports = {
 	sliceText,
 	sloppyThis,
 	sortValues,
+	sortView,
 	splitByPattern,
 	splitText,
 	spread,
@@ -1341,6 +1435,7 @@ module.exports = {
 	textOfPoint,
 	textOfUnits,
 	toBoolean,
+	toElement,
 	toInt32,
 	toInteger,
 	toKey,
@@ -1358,5 +1453,12 @@ module.exports = {
 	unitTextAt,
 	unprotect,
 	upperText,
-	wrapBigInt
+	viewAt,
+	viewGet,
+	viewLength,
+	viewOffset,
+	viewSet,
+	wrapBigInt,
+	writeBytes,
+	writeJson
 };

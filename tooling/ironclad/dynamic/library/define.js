@@ -54,15 +54,15 @@ const defineMethods = (target, methods) => {
 };
 
 /**
- * Makes a function a built-in constructor: it makes `this` itself, its
- * `prototype` cannot change, and the global object names it.
+ * Makes a function a built-in constructor: it makes `this` itself, and its
+ * `prototype` cannot change.
  * @param {string} name its name
  * @param {number} length how many parameters it counts
  * @param {Function} constructor the function
  * @param {object} prototype its instances' prototype
  * @returns {Function} it
  */
-const defineConstructor = (name, length, constructor, prototype) => {
+const makeConstructor = (name, length, constructor, prototype) => {
 	runtime.setObjectFlags(
 		constructor,
 		runtime.objectFlags(constructor) | MAKES_THIS
@@ -71,7 +71,6 @@ const defineConstructor = (name, length, constructor, prototype) => {
 	defineValue(constructor, "name", name, CONFIGURABLE);
 	defineValue(constructor, "prototype", prototype, 0);
 	defineValue(prototype, "constructor", constructor, HIDDEN);
-	defineValue(runtime.GLOBAL_OBJECT(), name, constructor, HIDDEN);
 	return constructor;
 };
 
@@ -84,11 +83,26 @@ const defineGlobal = (name, value) => {
 	defineValue(runtime.GLOBAL_OBJECT(), name, value, HIDDEN);
 };
 
+/**
+ * `makeConstructor` of a class the global object names.
+ * @param {string} name its name
+ * @param {number} length how many parameters it counts
+ * @param {Function} constructor the function
+ * @param {object} prototype its instances' prototype
+ * @returns {Function} it
+ */
+const defineConstructor = (name, length, constructor, prototype) => {
+	makeConstructor(name, length, constructor, prototype);
+	defineGlobal(name, constructor);
+	return constructor;
+};
+
 module.exports = {
 	CONFIGURABLE,
 	HIDDEN,
 	defineConstructor,
 	defineGlobal,
 	defineMethods,
-	defineValue
+	defineValue,
+	makeConstructor
 };

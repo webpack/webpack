@@ -64,6 +64,7 @@ const KIND_ACCESSOR = 8;
 const KIND_COLLECTION = 12;
 // A regular expression's words, which hold no value: see `regexps.js`.
 const KIND_PROGRAM = 20;
+const KIND_BUFFER = 14;
 
 // A cell's header: its kind, its mark, 16 flags, then the next cell.
 const MARK = 1;
@@ -81,6 +82,8 @@ const STRING_INDEX = 28;
 const STRING_SIZE = 32;
 const STRING_IS_ATOM = 1;
 const STRING_IS_WIDE = 2;
+// Known to go into JSON as it is: see `json.js`.
+const STRING_IS_BARE = 4;
 // Shorter than this, two strings are joined at once.
 const ROPE_LIMIT = 24;
 const MAXIMUM_LENGTH = 536870888;
@@ -144,6 +147,21 @@ const HELD_NEXT = 16;
 const HELD_ORDER = 20;
 const HELD_SIZE = 24;
 
+// What a buffer holds: its bytes, a block the cell owns, how many there are,
+// `-1` once detached, and how many they may grow to, `-1` for a fixed length.
+const BUFFER_BYTES = 8;
+const BUFFER_LENGTH = 12;
+const BUFFER_MAXIMUM = 16;
+const BUFFER_SIZE = 24;
+// What a view keeps past its first slots: its buffer's cell, its first byte
+// there, how many elements it has, `-1` as many as there are, and their size's
+// logarithm.
+const VIEW_CELL = 88;
+const VIEW_OFFSET = 92;
+const VIEW_LENGTH = 96;
+const VIEW_SHIFT = 100;
+const VIEW_SIZE = 16;
+
 const SYMBOL_DESCRIPTION = 8;
 const SYMBOL_SIZE = 16;
 
@@ -178,6 +196,9 @@ const IS_STRESSED = DYNAMIC_STATE + 84;
 // The weak collections a collection has reached, and how many have run.
 const WEAK_COLLECTIONS = DYNAMIC_STATE + 128;
 const COLLECTIONS_RUN = DYNAMIC_STATE + 132;
+
+// What `json.js` keeps between its functions, eight words.
+const JSON_STATE = DYNAMIC_STATE + 240;
 
 const INTRINSIC_COUNT = 512;
 // Compiled frames take up to three times as much of the engine's own stack.
@@ -745,6 +766,25 @@ function intern(value) {
 }
 
 /**
+ * `intern` of units not yet a value.
+ * @param {i32} text a string of `strings.js`, whose reference this takes
+ * @returns {i64} the atom with its units
+ */
+function internText(text) {
+	let atom = load32(
+		load32(ATOMS) + (stringHash(text) & (load32(ATOM_CAPACITY) - 1)) * 4
+	);
+	while (atom !== 0) {
+		if (sameText(load32(atom + STRING_FLAT), text)) {
+			stringRelease(text);
+			return pack(TAG_STRING, atom);
+		}
+		atom = load32(atom + STRING_ATOM_NEXT);
+	}
+	return intern(fromText(text));
+}
+
+/**
  * @returns {void}
  */
 function growAtoms() {
@@ -1001,6 +1041,8 @@ function freeCell(cell) {
 		if (buckets !== 0) release(buckets);
 	} else if (kind === KIND_COLLECTION) {
 		release(load32(cell + COLLECTION_ENTRIES));
+	} else if (kind === KIND_BUFFER) {
+		release(load32(cell + BUFFER_BYTES));
 	}
 	// Under stress, what still points here must not find what was.
 	if (load32(IS_STRESSED) !== 0) store64(cell, BigInt(-1));
@@ -1157,6 +1199,10 @@ module.exports = {
 	ACCESSOR_GETTER,
 	ACCESSOR_SETTER,
 	ACCESSOR_SIZE,
+	BUFFER_BYTES,
+	BUFFER_LENGTH,
+	BUFFER_MAXIMUM,
+	BUFFER_SIZE,
 	COLLECTION_CAPACITY,
 	COLLECTION_ENTRIES,
 	COLLECTION_FIRST,
@@ -1176,8 +1222,10 @@ module.exports = {
 	INLINE_SLOTS,
 	INTRINSICS,
 	IS_CALLABLE,
+	JSON_STATE,
 	KIND_ACCESSOR,
 	KIND_BIGINT,
+	KIND_BUFFER,
 	KIND_COLLECTION,
 	KIND_OBJECT,
 	KIND_PROGRAM,
@@ -1205,6 +1253,8 @@ module.exports = {
 	STACK_LIMIT,
 	STACK_TOP,
 	STRING_INDEX,
+	STRING_IS_BARE,
+	STRING_IS_WIDE,
 	TABLE_BUCKETS,
 	TABLE_CAPACITY,
 	TABLE_ENTRIES,
@@ -1217,6 +1267,11 @@ module.exports = {
 	TAG_OBJECT,
 	TAG_STRING,
 	TAG_SYMBOL,
+	VIEW_CELL,
+	VIEW_LENGTH,
+	VIEW_OFFSET,
+	VIEW_SHIFT,
+	VIEW_SIZE,
 	addCaches,
 	addFlags,
 	addRoots,
@@ -1235,6 +1290,7 @@ module.exports = {
 	holeValue,
 	indexOfText,
 	intern,
+	internText,
 	isNullish,
 	isNumber,
 	isObject,

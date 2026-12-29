@@ -23,6 +23,7 @@ const {
 	compareBigInt,
 	isBigIntTrue
 } = require("./bigints");
+const { isView, setViewAt, viewAt } = require("./buffers");
 const {
 	TAG_BIGINT,
 	TAG_BOOLEAN,
@@ -47,7 +48,6 @@ const {
 } = require("./cells");
 const { pow } = require("./math");
 const {
-	IS_BOUND,
 	callWith,
 	dataOf,
 	elementPlace,
@@ -85,6 +85,9 @@ const WORD_VALUE_OF = 76;
 const WORD_TO_STRING = 77;
 const WORD_VALUE = 80;
 const KEY_PROTOTYPE = 14;
+// A function's flag, beside those of `objects.js`: it is what `bind` returned,
+// whose second internal slot is what it calls.
+const IS_BOUND = 512;
 // The well-known symbols the operators read.
 const SYMBOL_TO_PRIMITIVE = 96;
 const SYMBOL_HAS_INSTANCE = 97;
@@ -94,6 +97,7 @@ const HINT_NUMBER = 1;
 const HINT_STRING = 2;
 
 const FAIL_NOT_FUNCTION = 1;
+const FAIL_READONLY = 4;
 const FAIL_SYMBOL_TO_STRING = 11;
 const FAIL_SYMBOL_TO_NUMBER = 12;
 const FAIL_NO_PRIMITIVE = 13;
@@ -188,6 +192,17 @@ function toPrimitive(value, hint) {
 		unprotect(top);
 		return result;
 	}
+	unprotect(top);
+	return ordinaryToPrimitive(value, hint);
+}
+
+/**
+ * @param {i64} value an object
+ * @param {i32} hint what is asked for, one of `HINT_*`
+ * @returns {i64} what its `valueOf` or its `toString` gives
+ */
+function ordinaryToPrimitive(value, hint) {
+	const top = protect(value);
 	for (let i = 0; i < 2; i++) {
 		const isText = (hint === HINT_STRING) === (i === 0);
 		const convert = get(
@@ -635,6 +650,7 @@ function isIn(name, value) {
  * @returns {i64} its value
  */
 function getValue(value, name) {
+	if (isNumber(name) && isView(value)) return viewAt(value, numberOf(name));
 	const place = elementPlace(value, name);
 	if (place !== 0) return load64(place);
 	if (isNumber(name) || isNullish(value) || isString(name)) {
@@ -659,6 +675,12 @@ function setValue(value, name, held, strict) {
 	const place = elementPlace(value, name);
 	if (place !== 0) {
 		store64(place, held);
+		return;
+	}
+	if (isNumber(name) && isView(value)) {
+		if (!setViewAt(value, numberOf(name), held) && strict !== 0) {
+			fail(FAIL_READONLY, name, value);
+		}
 		return;
 	}
 	if (
@@ -726,6 +748,7 @@ module.exports = {
 	join,
 	looseEquals,
 	ordinaryHasInstance,
+	ordinaryToPrimitive,
 	primitiveNumber,
 	primitiveText,
 	remainder,

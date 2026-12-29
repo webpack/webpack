@@ -60,6 +60,9 @@ const STATE_VALUE = 56;
 const STATE_STOP = 64;
 const STATE_FRAME = 72;
 const ELEMENTS = 20;
+const ELEMENT_COUNT = 24;
+const FLAGS = 2;
+const IS_VIEW = 16384;
 
 const CACHE_BYTES = 16;
 const SMALLEST_FRAME = 64;
@@ -1468,18 +1471,9 @@ class FunctionEmitter {
 				);
 			}
 			case "getIndex":
-				return this.writeRun("getValue", items);
-			case "setIndex": {
-				const { before, values } = this.operands(items, [
-					"value",
-					"value",
-					"value"
-				]);
-				return this.after(
-					before,
-					this.call("setValue", [...values, this.int(code.isValue ? 1 : 0)])
-				);
-			}
+				return this.writeGetIndex(items);
+			case "setIndex":
+				return this.writeSetIndex(code);
 		}
 		throw new Error(`no code for \`${op}\``);
 	}
@@ -2398,6 +2392,197 @@ class FunctionEmitter {
 			),
 			kind: "value"
 		};
+	}
+
+	/**
+	 * Sets out what an index into an object starts with: whether the object is
+	 * one and its name an integer, which then are in locals of their own.
+	 * @param {number} held the local with the object
+	 * @param {number} name the local with its name
+	 * @param {Kind} kind what the name's local holds
+	 * @returns {{ cell: number, at: number, isIndex: ExpressionRef }} the locals of both, and whether they are set
+	 */
+	startIndex(held, name, kind) {
+		const { module, binaryen } = this;
+		const { i32 } = binaryen;
+		const cell = this.addLocal(i32);
+		const at = this.addLocal(i32);
+		// A value that is no number is a NaN, which is no integer.
+		const number = () => this.convert(this.held(name, kind), "number");
+		return {
+			cell,
+			at,
+			isIndex: module.if(
+				this.hasTag(this.get(held), OBJECT),
+				module.block(
+					null,
+					[
+						module.local.set(cell, module.i32.wrap(this.get(held))),
+						module.f64.eq(
+							module.f64.convert_s.i32(
+								module.local.tee(at, module.i32.trunc_s_sat.f64(number()), i32)
+							),
+							number()
+						)
+					],
+					i32
+				),
+				this.int(0)
+			)
+		};
+	}
+
+	/**
+	 * @param {number} index a local
+	 * @param {Kind} kind what it holds
+	 * @returns {Emitted} what is there
+	 */
+	held(index, kind) {
+		return { expression: this.get(index, kind), kind };
+	}
+
+	/**
+	 * @param {number} cell the local with an object
+	 * @param {number} at the local with an index
+	 * @returns {{ isThere: ExpressionRef, place: () => ExpressionRef, isView: ExpressionRef }} whether the object's elements are that many, where the element is, and whether the object is a typed array
+	 */
+	elementOf(cell, at) {
+		const { module, binaryen } = this;
+		const object = () => module.local.get(cell, binaryen.i32);
+		const index = () => module.local.get(at, binaryen.i32);
+		return {
+			isThere: module.i32.lt_u(
+				index(),
+				module.i32.load(ELEMENT_COUNT, 4, object())
+			),
+			place: () =>
+				module.i32.add(
+					module.i32.load(ELEMENTS, 4, object()),
+					module.i32.shl(index(), this.int(3))
+				),
+			isView: module.i32.and(
+				module.i32.load16_u(FLAGS, 2, object()),
+				this.int(IS_VIEW)
+			)
+		};
+	}
+
+	/**
+	 * `value[name]`: an element of an array's vector is read in place, one of a
+	 * typed array by its own function.
+	 * @param {Code[]} items an object and a name
+	 * @returns {Emitted} the property's value
+	 */
+	writeGetIndex(items) {
+		const { module, binaryen } = this;
+		const { i32, i64 } = binaryen;
+		const kind = this.kindOf(items[1]) === "number" ? "number" : "value";
+		const { before, values } = this.operands(items, ["value", kind]);
+		const held = this.addLocal(i64);
+		// No other block of the function has this name.
+		const found = `found${held}`;
+		const name = this.addLocal(this.typeOf(kind));
+		const item = this.addLocal(i64);
+		const { cell, at, isIndex } = this.startIndex(held, name, kind);
+		const { isThere, place, isView } = this.elementOf(cell, at);
+		return this.after(before, {
+			expression: module.block(
+				found,
+				[
+					module.local.set(held, values[0]),
+					module.local.set(name, values[1]),
+					module.if(
+						isIndex,
+						module.if(
+							isThere,
+							// A hole, and an argument one with its parameter, are looked up.
+							module.drop(
+								module.br_if(
+									found,
+									module.i32.eqz(this.hasTag(this.get(item), EMPTY)),
+									module.local.tee(item, module.i64.load(0, 8, place()), i64)
+								)
+							),
+							module.if(
+								isView,
+								module.br(
+									found,
+									undefined,
+									this.call("viewGet", [
+										module.local.get(cell, i32),
+										module.local.get(at, i32)
+									]).expression
+								)
+							)
+						)
+					),
+					this.call("getValue", [
+						this.get(held),
+						this.convert(this.held(name, kind), "value")
+					]).expression
+				],
+				i64
+			),
+			kind: "value"
+		});
+	}
+
+	/**
+	 * `value[name] = …`, written as `writeGetIndex` reads.
+	 * @param {Code} code a `setIndex`
+	 * @returns {Emitted} it
+	 */
+	writeSetIndex({ items = [], isValue = false }) {
+		const { module, binaryen } = this;
+		const { i32, i64 } = binaryen;
+		const kind = this.kindOf(items[1]) === "number" ? "number" : "value";
+		const { before, values } = this.operands(items, ["value", kind, "value"]);
+		const held = this.addLocal(i64);
+		const written = `written${held}`;
+		const name = this.addLocal(this.typeOf(kind));
+		const value = this.addLocal(i64);
+		const { cell, at, isIndex } = this.startIndex(held, name, kind);
+		const { isThere, place, isView } = this.elementOf(cell, at);
+		return this.after(before, {
+			expression: module.block(written, [
+				module.local.set(held, values[0]),
+				module.local.set(name, values[1]),
+				module.local.set(value, values[2]),
+				module.if(
+					isIndex,
+					module.if(
+						isThere,
+						module.if(
+							module.i32.eqz(
+								this.hasTag(module.i64.load(0, 8, place()), EMPTY)
+							),
+							module.block(null, [
+								module.i64.store(0, 8, place(), this.get(value)),
+								module.br(written)
+							])
+						),
+						module.if(
+							isView,
+							module.br_if(
+								written,
+								this.call("viewSet", [
+									module.local.get(cell, i32),
+									module.local.get(at, i32),
+									this.get(value)
+								]).expression
+							)
+						)
+					)
+				),
+				this.call("setValue", [
+					this.get(held),
+					this.convert(this.held(name, kind), "value"),
+					this.get(value),
+					this.int(isValue ? 1 : 0)
+				]).expression
+			]),
+			kind: "none"
+		});
 	}
 
 	/**

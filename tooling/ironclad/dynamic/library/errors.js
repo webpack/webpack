@@ -19,6 +19,8 @@ const {
 const CLASS_ARRAY = 1;
 const CLASS_ERROR = 3;
 const PLAIN = 7;
+// From a typed array's class to its prototype's place among the intrinsics.
+const VIEW_PROTOTYPES = 159;
 const ACCESSOR = 8;
 const HAS_HOOKS = 16;
 
@@ -72,6 +74,10 @@ const show = (value) => {
 		if (typeof name === "string" && typeof message === "string") {
 			return message === "" ? name : `${name}: ${message}`;
 		}
+	}
+	if (runtime.isView(value)) {
+		// `%TypedArray%`'s tag names what it is, whatever its class is called.
+		return `[object ${peek(peek(runtime.intrinsic(kind + VIEW_PROTOTYPES), "constructor"), "name")}]`;
 	}
 	const constructor = peek(value, "constructor");
 	const name =
@@ -366,6 +372,12 @@ const FAILURES = {
 	41: (key) => [
 		TypeErrorClass,
 		`Cannot define private member ${runtime.symbolDescription(key)}, object is not extensible`
+	],
+	90: (value) => [TypeErrorClass, `Cannot convert ${show(value)} to a BigInt`],
+	91: (text) => [SyntaxErrorClass, `Cannot convert ${text} to a BigInt`],
+	92: () => [
+		TypeErrorClass,
+		"Cannot perform %ArrayIteratorPrototype%.next on a detached ArrayBuffer"
 	]
 };
 

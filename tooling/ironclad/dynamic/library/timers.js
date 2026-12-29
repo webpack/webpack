@@ -133,3 +133,12 @@ runtime.RUN_TIMERS((isDue) => {
 	const wait = first.due - runtime.now();
 	return wait < 0 ? 0 : wait;
 });
+
+/**
+ * @param {() => void} callback what runs once
+ * @param {number} delay how long to wait
+ * @returns {number} the timer's number
+ */
+const startTimer = (callback, delay) => start(callback, 1, delay, false, []);
+
+module.exports = { clearTimer: clear, startTimer };

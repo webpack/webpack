@@ -31,4 +31,6 @@ runtime.DESCRIBE((error) =>
 
 defineGlobal("print", print);
 defineGlobal("console", { log: print });
-defineGlobal("Date", { now: () => runtime.now() });
+
+// What Node.js calls `globalThis`, beside the name the language gives it.
+defineGlobal("global", runtime.GLOBAL_OBJECT());

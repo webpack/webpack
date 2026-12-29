@@ -154,6 +154,33 @@ function bigIntOfInt(value) {
 }
 
 /**
+ * @param {i64} word the bits of a 64-bit integer
+ * @param {boolean} isSigned whether the highest one is a sign
+ * @returns {i64} it as a big integer
+ */
+function bigIntOfWord(word, isSigned) {
+	const negative = isSigned && word < BigInt(0);
+	const magnitude = negative ? -word : word;
+	const cell = newLimbs(2);
+	setLimb(cell, 0, magnitude);
+	setLimb(cell, 1, upperHalf(magnitude));
+	return finish(cell, negative);
+}
+
+/**
+ * @param {i64} value a big integer
+ * @returns {i64} its lowest 64 bits
+ */
+function wordOfBigInt(value) {
+	const cell = low32(value);
+	const count = countOf(cell);
+	const high = count > 1 ? limbAt(cell, 1) : BigInt(0);
+	const magnitude =
+		(high << BigInt(32)) | (count > 0 ? limbAt(cell, 0) : BigInt(0));
+	return isNegative(cell) ? -magnitude : magnitude;
+}
+
+/**
  * @param {f64} value a number without a fraction, finite
  * @returns {i64} it as a big integer
  */
@@ -891,12 +918,15 @@ function digitOf(unit) {
 
 module.exports = {
 	bigIntArithmetic,
+	bigIntOfInt,
 	bigIntOfNumber,
 	bigIntOfText,
+	bigIntOfWord,
 	bigIntText,
 	bigIntUnary,
 	compareBigInt,
 	isBigIntTrue,
 	numberOfBigInt,
+	wordOfBigInt,
 	wrapBigInt
 };

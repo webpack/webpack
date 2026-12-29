@@ -746,6 +746,48 @@ function tenTo(power) {
 }
 
 /**
+ * `String` of a number with few digits, most of those a program writes: the
+ * first power of ten that makes it an integer which, divided again, reads back
+ * as it. No other decimal of up to 15 digits does, so these are the fewest.
+ * @param {f64} value a number, not an integer
+ * @returns {i32} a new string, `0` for a number with more digits or an exponent
+ */
+function stringOfShort(value) {
+	const magnitude = value < 0 ? -value : value;
+	if (magnitude < 0.000001 || magnitude > 1000000000000) return 0;
+	/** @type {f64} */
+	let power = 1;
+	for (let places = 1; places < 16; places++) {
+		power *= 10;
+		const scaled = Math.floor(magnitude * power + 0.5);
+		if (scaled >= 1000000000000000) return 0;
+		if (scaled / power !== magnitude) continue;
+		let rest = scaled;
+		let count = 0;
+		while (rest >= 1) {
+			rest = Math.floor(rest / 10);
+			count++;
+		}
+		if (count <= places) count = places + 1;
+		const first = value < 0 ? 1 : 0;
+		const text = stringNew(first + count + 1, 1);
+		if (value < 0) stringSetUnit(text, 0, 45);
+		rest = scaled;
+		for (let at = first + count; at >= first; at--) {
+			if (at === first + count - places) {
+				stringSetUnit(text, at, 46);
+				continue;
+			}
+			const next = Math.floor(rest / 10);
+			stringSetUnit(text, at, 48 + ((rest - next * 10) | 0));
+			rest = next;
+		}
+		return text;
+	}
+	return 0;
+}
+
+/**
  * `String(value)` of a double: the fewest digits that read back as it, as
  * `Number.prototype.toString` writes them.
  * @param {f64} value a number
@@ -767,6 +809,8 @@ function stringFromNumber(value) {
 			return stringFromInteger(value < 0 ? -integer : integer);
 		}
 	}
+	const short = stringOfShort(value);
+	if (short !== 0) return short;
 	/**
 	 * @type {Mutable<Int32Array>}
 	 */

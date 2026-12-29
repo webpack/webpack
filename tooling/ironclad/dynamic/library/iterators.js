@@ -210,7 +210,15 @@ defineMethods(arrayIteratorPrototype, {
 		const { kind, target } = record;
 		if (target === undefined) return { value: undefined, done: true };
 		const { index } = record;
-		if (index >= runtime.lengthOfObject(target)) {
+		const length = runtime.isView(target)
+			? runtime.viewLength(target)
+			: runtime.lengthOfObject(target);
+		if (length === -1) {
+			throw new TypeError(
+				"Cannot perform %ArrayIteratorPrototype%.next on a detached ArrayBuffer"
+			);
+		}
+		if (index >= length) {
 			record.target = undefined;
 			return { value: undefined, done: true };
 		}

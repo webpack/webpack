@@ -30,6 +30,14 @@ const {
 const { stringFromNumber } = require("../numerals");
 const { stringCharCodeAt } = require("../strings");
 const {
+	countView,
+	hasFixedLength,
+	indexOfKey,
+	isImmutable,
+	setViewAt,
+	viewAt
+} = require("./buffers");
+const {
 	ACCESSOR_GETTER,
 	ACCESSOR_SETTER,
 	ACCESSOR_SIZE,
@@ -77,6 +85,7 @@ const {
 	TAG_OBJECT,
 	TAG_STRING,
 	TAG_SYMBOL,
+	VIEW_SIZE,
 	addFlags,
 	flagsOf,
 	fromInt,
@@ -116,9 +125,13 @@ const LENGTH_READONLY = 64;
 const IS_CLASS = 128;
 // Its constructor makes `this` itself: a derived class's or a built-in's.
 const MAKES_THIS = 256;
-// It is what `bind` returned, whose second internal slot is what it calls.
-const IS_BOUND = 512;
+// `512` is what `bind` returned, `IS_BOUND` of `operators.js`.
 // `IS_SLOPPY`, 1024, is a function's written outside strict mode, for `library/`.
+
+// It is a typed array, whose elements `buffers.js` reads and writes.
+const IS_VIEW = 16384;
+// It answers for its properties in a way of its own.
+const IS_EXOTIC = HAS_HOOKS | IS_VIEW;
 
 // A shape one object has to itself, changed in place.
 const IS_DICTIONARY = 1;
@@ -140,6 +153,9 @@ const CLASS_SYMBOL = 7;
 const CLASS_BIGINT = 8;
 const CLASS_ARGUMENTS = 9;
 const CLASS_PROXY = 40;
+// A `DataView`, then the typed arrays.
+const CLASS_DATA_VIEW = 92;
+const CLASS_BIGUINT64_ARRAY = 104;
 // The payload, with a slot added, of what an element of `arguments` holds
 // when that slot of a scope, a parameter's, has its value.
 const MAPPED = 8;
@@ -183,6 +199,8 @@ const ASYNC_SHAPE = 211;
 const ASYNC_GENERATOR_SHAPE = 212;
 const GENERATOR_PROTOTYPE = 213;
 const ASYNC_GENERATOR_PROTOTYPE = 214;
+// What `%TypedArray%.prototype.length` holds, its getter.
+const VIEW_LENGTH_ACCESSOR = 251;
 // The functions of `library/` the runtime calls.
 const HOOK_FAIL = 32;
 const HOOK_GET_OWN = 33;
@@ -537,7 +555,12 @@ function rootShape(prototype) {
  * @returns {i32} a new object without properties
  */
 function newObjectOf(shape, kind) {
-	const object = newCell(KIND_OBJECT, OBJECT_SIZE + INLINE_SLOTS * 8);
+	const isView = kind >= CLASS_DATA_VIEW && kind <= CLASS_BIGUINT64_ARRAY;
+	const object = newCell(
+		KIND_OBJECT,
+		OBJECT_SIZE + INLINE_SLOTS * 8 + (isView ? VIEW_SIZE : 0)
+	);
+	if (isView && kind !== CLASS_DATA_VIEW) addFlags(object, IS_VIEW);
 	store32(object + OBJECT_SHAPE, shape);
 	store32(object + OBJECT_SLOTS, object + OBJECT_SIZE);
 	store32(object + OBJECT_SLOT_CAPACITY, INLINE_SLOTS);
@@ -1008,7 +1031,11 @@ function found(value, flags, place) {
 function getOwn(value, key) {
 	const object = low32(value);
 	const flags = flagsOf(object);
-	if ((flags & HAS_HOOKS) !== 0) return getOwnHooked(value, key);
+	if ((flags & IS_EXOTIC) !== 0) {
+		if ((flags & HAS_HOOKS) !== 0) return getOwnHooked(value, key);
+		const index = indexOfKey(key);
+		if (index === index) return getOwnElement(value, index);
+	}
 	const kind = load32(object + OBJECT_CLASS);
 	if (isNumber(key)) {
 		if ((flags & SLOW_ELEMENTS) === 0) {
@@ -1049,6 +1076,17 @@ function getOwn(value, key) {
 	let held = load64(place);
 	if (held === pack(TAG_EMPTY, 4)) held = materialize(value);
 	return found(held, load32(entryAt(shape, index) + 8), place);
+}
+
+/**
+ * @param {i64} view a typed array
+ * @param {f64} index a number
+ * @returns {boolean} whether it has that element, found as `getOwn` does
+ */
+function getOwnElement(view, index) {
+	const held = viewAt(view, index);
+	if (held === undefinedValue()) return false;
+	return found(held, isImmutable(dataOf(view)) ? ENUMERABLE : PLAIN, 0);
 }
 
 /**
@@ -1292,6 +1330,8 @@ function preventExtensions(value) {
 			)
 		);
 	}
+	// Elements that come and go with a buffer's length would break the promise.
+	if ((flagsOf(object) & IS_VIEW) !== 0 && !hasFixedLength(value)) return false;
 	addFlags(object, NOT_EXTENSIBLE);
 	// So that no cached write adds to it, and no element is written past its end.
 	ownShape(object);
@@ -1325,7 +1365,12 @@ function holderOf(value, key) {
 function getFrom(value, key, receiver) {
 	let holder = value;
 	while (isObject(holder)) {
-		if ((flagsOf(low32(holder)) & HAS_HOOKS) !== 0) {
+		const flags = flagsOf(low32(holder));
+		if ((flags & IS_VIEW) !== 0) {
+			const index = indexOfKey(key);
+			if (index === index) return viewAt(holder, index);
+		}
+		if ((flags & HAS_HOOKS) !== 0) {
 			return callHook(
 				HOOK_GET,
 				3,
@@ -1395,7 +1440,11 @@ function getCached(value, key, cache) {
 	let holder = start;
 	while (isObject(holder)) {
 		const object = low32(holder);
-		if ((flagsOf(object) & HAS_HOOKS) !== 0) break;
+		if ((flagsOf(object) & IS_EXOTIC) !== 0) {
+			if ((flagsOf(object) & HAS_HOOKS) !== 0) break;
+			const index = indexOfKey(key);
+			if (index === index) break;
+		}
 		if (getOwn(holder, key)) {
 			const place = foundPlace();
 			if ((foundFlags() & ACCESSOR) !== 0) break;
@@ -1468,7 +1517,12 @@ function getGlobal(key, cache) {
 function has(value, key) {
 	let holder = value;
 	while (isObject(holder)) {
-		if ((flagsOf(low32(holder)) & HAS_HOOKS) !== 0) {
+		const flags = flagsOf(low32(holder));
+		if ((flags & IS_VIEW) !== 0) {
+			const index = indexOfKey(key);
+			if (index === index) return getOwnElement(holder, index);
+		}
+		if ((flags & HAS_HOOKS) !== 0) {
 			return isTrue(
 				callHook(
 					HOOK_HAS,
@@ -1572,6 +1626,15 @@ function define(value, key, given, first, second) {
 		);
 		unprotect(top);
 		return done;
+	}
+	if ((flagsOf(object) & IS_VIEW) !== 0) {
+		const index = indexOfKey(key);
+		if (index === index) {
+			if (!getOwnElement(value, index)) return false;
+			if (!isImmutable(dataOf(value))) {
+				return defineViewElement(value, index, given, first);
+			}
+		}
 	}
 	const isArray = load32(object + OBJECT_CLASS) === CLASS_ARRAY;
 	if (isArray && key === intrinsic(KEY_LENGTH)) {
@@ -1690,6 +1753,24 @@ function define(value, key, given, first, second) {
 }
 
 /**
+ * @param {i64} view a typed array whose buffer may be written
+ * @param {f64} index the index of an element it has
+ * @param {i32} given a descriptor's attributes, and which fields it has
+ * @param {i64} held its value
+ * @returns {boolean} whether the element could be defined so
+ */
+function defineViewElement(view, index, given, held) {
+	const has = given >> 4;
+	if (
+		(given & (HAS_GETTER | HAS_SETTER)) !== 0 ||
+		(has & (given ^ PLAIN) & PLAIN) !== 0
+	) {
+		return false;
+	}
+	return (given & HAS_VALUE) === 0 || setViewAt(view, index, held);
+}
+
+/**
  * `ArraySetLength`.
  * @param {i64} value an array
  * @param {i32} given a descriptor's attributes, and which fields it has
@@ -1767,7 +1848,17 @@ function defineData(value, key, held, flags) {
 function setFrom(value, key, held, receiver) {
 	let holder = value;
 	while (isObject(holder)) {
-		if ((flagsOf(low32(holder)) & HAS_HOOKS) !== 0) {
+		const kept = flagsOf(low32(holder));
+		if ((kept & IS_VIEW) !== 0) {
+			const index = indexOfKey(key);
+			if (index === index) {
+				if (isImmutable(dataOf(holder))) return false;
+				if (holder === receiver) return setViewAt(holder, index, held);
+				if (!getOwnElement(holder, index)) return true;
+				break;
+			}
+		}
+		if ((kept & HAS_HOOKS) !== 0) {
 			return isTrue(
 				callHook(HOOK_SET, 4, holder, keyValue(key), held, receiver)
 			);
@@ -1961,10 +2052,56 @@ function defineCached(value, key, held, cache) {
  * @returns {i64} its value
  */
 function getLength(value, key, cache) {
-	if (isObject(value) && load32(low32(value) + OBJECT_CLASS) === CLASS_ARRAY) {
-		return load64(low32(value) + OBJECT_DATA);
+	if (isObject(value)) {
+		const object = low32(value);
+		if (load32(object + OBJECT_CLASS) === CLASS_ARRAY) {
+			return load64(object + OBJECT_DATA);
+		}
+		if (
+			(flagsOf(object) & IS_VIEW) !== 0 &&
+			hasPlainLength(value, key, cache)
+		) {
+			const count = countView(object);
+			return fromInt(count < 0 ? 0 : count);
+		}
 	}
 	return getCached(value, key, cache);
+}
+
+/**
+ * Whether a typed array's `length` is the getter it was made with. The cache
+ * keeps its shape, with a bit no shape has, then where that getter was.
+ * @param {i64} value a typed array
+ * @param {i64} key the atom `length`
+ * @param {i32} cache the place's cache
+ * @returns {boolean} whether it is
+ */
+function hasPlainLength(value, key, cache) {
+	const accessor = intrinsic(VIEW_LENGTH_ACCESSOR);
+	const shape = load32(low32(value) + OBJECT_SHAPE);
+	if (
+		load32(cache) === (shape | 1) &&
+		load32(cache + 12) === load32(EPOCH) &&
+		load64(load32(load32(cache + 8) + OBJECT_SLOTS) + load32(cache + 4)) ===
+			accessor
+	) {
+		return true;
+	}
+	if ((flagsOf(shape) & IS_DICTIONARY) !== 0) return false;
+	let holder = value;
+	while (isObject(holder) && (flagsOf(low32(holder)) & HAS_HOOKS) === 0) {
+		if (getOwn(holder, key)) {
+			if (foundValue() !== accessor) return false;
+			const object = low32(holder);
+			store32(cache, shape | 1);
+			store32(cache + 4, foundPlace() - load32(object + OBJECT_SLOTS));
+			store32(cache + 8, object);
+			store32(cache + 12, load32(EPOCH));
+			return true;
+		}
+		holder = getPrototype(holder);
+	}
+	return false;
 }
 
 /**
@@ -2014,7 +2151,7 @@ function hasNoElementsAbove(object) {
 		if (
 			load32(above + OBJECT_ELEMENT_COUNT) !== 0 ||
 			load32(above + OBJECT_CLASS) === CLASS_STRING ||
-			(flagsOf(above) & (HAS_HOOKS | SLOW_ELEMENTS)) !== 0
+			(flagsOf(above) & (IS_EXOTIC | SLOW_ELEMENTS)) !== 0
 		) {
 			return false;
 		}
@@ -2045,6 +2182,10 @@ function remove(value, key) {
 	}
 	if (!getOwn(value, key)) return true;
 	if ((foundFlags() & CONFIGURABLE) === 0) return false;
+	if ((flagsOf(object) & IS_VIEW) !== 0) {
+		const index = indexOfKey(key);
+		if (index === index) return false;
+	}
 	if (isNumber(key) && (flagsOf(object) & SLOW_ELEMENTS) === 0) {
 		// Not where it was found: that may be a parameter.
 		const index = numberOf(key) | 0;
@@ -2146,6 +2287,10 @@ function ownKeys(value) {
 	const kind = load32(object + OBJECT_CLASS);
 	if (kind === CLASS_STRING) {
 		const length = lengthOf(load64(object + OBJECT_DATA));
+		for (let i = 0; i < length; i++) push(keys, keyValue(fromInt(i)));
+	}
+	if ((flagsOf(object) & IS_VIEW) !== 0) {
+		const length = countView(object);
 		for (let i = 0; i < length; i++) push(keys, keyValue(fromInt(i)));
 	}
 	const elements = load32(object + OBJECT_ELEMENTS);
@@ -2615,7 +2760,6 @@ module.exports = {
 	CLASS_ARRAY,
 	CLASS_FUNCTION,
 	HAS_HOOKS,
-	IS_BOUND,
 	addPrivate,
 	addProperty,
 	arrayLength,
@@ -2633,10 +2777,12 @@ module.exports = {
 	defineData,
 	deleteProperty,
 	elementPlace,
+	entryAt,
 	extraOf,
 	fail,
 	failStack,
 	fillAccessor,
+	findEntry,
 	foundFlags,
 	foundPlace,
 	foundValue,
@@ -2682,6 +2828,7 @@ module.exports = {
 	remove,
 	removeOwn,
 	reserveElements,
+	reserveSlot,
 	revokeProxy,
 	sameValue,
 	set,

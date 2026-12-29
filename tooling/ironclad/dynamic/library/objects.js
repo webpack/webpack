@@ -21,6 +21,7 @@ const CLASS_NUMBER = 5;
 const CLASS_STRING = 6;
 const CLASS_ARGUMENTS = 9;
 const CLASS_REGEXP = 60;
+const CLASS_DATE = 105;
 
 // A property's attributes, then which fields a descriptor has.
 const WRITABLE = 1;
@@ -165,7 +166,9 @@ const defineOrThrow = (object, key, descriptor) => {
 	throw new TypeError(
 		runtime.getOwn(object, key)
 			? `Cannot redefine property: ${name}`
-			: `Cannot define property ${name}, object is not extensible`
+			: runtime.isView(object) && runtime.isExtensible(object)
+				? "Invalid typed array index"
+				: `Cannot define property ${name}, object is not extensible`
 	);
 };
 
@@ -410,6 +413,7 @@ const builtinTag = (object) => {
 	if (kind === CLASS_BOOLEAN) return "Boolean";
 	if (kind === CLASS_NUMBER) return "Number";
 	if (kind === CLASS_REGEXP) return "RegExp";
+	if (kind === CLASS_DATE) return "Date";
 	return kind === CLASS_STRING ? "String" : "Object";
 };
 
@@ -559,6 +563,9 @@ defineMethods(ObjectClass, {
 		return object;
 	},
 	freeze(value) {
+		if (runtime.isView(value) && runtime.viewLength(value) > 0) {
+			throw new TypeError("Cannot freeze array buffer views with elements");
+		}
 		if (runtime.isObject(value) && !setIntegrity(value, true)) {
 			throw new TypeError(
 				"'preventExtensions' on proxy: trap returned falsish"

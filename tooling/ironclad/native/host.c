@@ -70,6 +70,45 @@ double host_host_now(void) {
 	return (double)now.tv_sec * 1000.0 + (double)(now.tv_nsec / 1000000);
 }
 
+/* What the clocks here show at a time in milliseconds; `0` when unknown. */
+static int local_at(double time, struct tm *local, time_t *seconds) {
+	*seconds = (time_t)floor(time / 1000.0);
+#ifdef _WIN32
+	return localtime_s(local, seconds) == 0;
+#else
+	return localtime_r(seconds, local) != 0;
+#endif
+}
+
+/* How many minutes local time is ahead of UTC then. */
+double host_host_zoneOffset(double time) {
+	struct tm local;
+	time_t seconds;
+	if (!(time - time == 0) || !local_at(time, &local, &seconds)) return 0;
+	/* Days since 1970 of a year starting in March, whose last day is a leap one. */
+	long long year = (long long)local.tm_year + 1900 - (local.tm_mon < 2);
+	long long era = (year >= 0 ? year : year - 399) / 400;
+	long long of_era = year - era * 400;
+	long long of_year =
+		(153 * ((local.tm_mon + 10) % 12) + 2) / 5 + local.tm_mday - 1;
+	long long days = era * 146097 + of_era * 365 + of_era / 4 - of_era / 100 +
+	                 of_year - 719468;
+	long long shown = days * 86400 + local.tm_hour * 3600LL +
+	                  local.tm_min * 60LL + local.tm_sec;
+	return (double)(shown - (long long)seconds) / 60.0;
+}
+
+/* A unit of what the local zone is called then, `0` past the last one. */
+double host_host_zoneUnit(double time, double index) {
+	struct tm local;
+	time_t seconds;
+	char name[64];
+	if (!(time - time == 0) || !local_at(time, &local, &seconds)) return 0;
+	size_t length = strftime(name, sizeof name, "%Z", &local);
+	return index < (double)length ? (double)(unsigned char)name[(size_t)index]
+	                              : 0;
+}
+
 double host_host_random(void) {
 	/* xorshift128+, seeded by the clock, as engines do. */
 	static u64 state[2];

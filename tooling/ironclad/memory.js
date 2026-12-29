@@ -156,6 +156,17 @@ const copyBytes = (to, from, count) => {
 };
 
 /**
+ * Sets bytes: `memory.fill`.
+ * @param {i32} address where they start
+ * @param {i32} value what each becomes, its low 8 bits
+ * @param {i32} count how many
+ * @returns {void}
+ */
+const fillBytes = (address, value, count) => {
+	new Uint8Array(memory.buffer).fill(value, address, address + count);
+};
+
+/**
  * @returns {i32} how many 64 KiB pages the memory has
  */
 const memoryPages = () => memory.buffer.byteLength >> 16;
@@ -211,6 +222,21 @@ const store64 = (address, value) => {
 };
 
 /**
+ * @param {i32} address where to read, a multiple of 4 for speed
+ * @returns {f64} the 32-bit float there
+ */
+const loadF32 = (address) => view.getFloat32(address, true);
+
+/**
+ * @param {i32} address where to write, a multiple of 4 for speed
+ * @param {f64} value the number, rounded to a 32-bit float
+ * @returns {void}
+ */
+const storeF32 = (address, value) => {
+	view.setFloat32(address, value, true);
+};
+
+/**
  * @param {i64} value a word
  * @returns {i32} its low half, as WebAssembly's `i32.wrap_i64` gives it
  */
@@ -255,6 +281,7 @@ module.exports = {
 	differing16,
 	f64Bits,
 	f64FromBits,
+	fillBytes,
 	find16,
 	find8,
 	findPair16,
@@ -264,12 +291,14 @@ module.exports = {
 	load32,
 	load64,
 	load8,
+	loadF32,
 	low32,
 	memoryPages,
 	store16,
 	store32,
 	store64,
 	store8,
+	storeF32,
 	throwValue,
 	trap
 };

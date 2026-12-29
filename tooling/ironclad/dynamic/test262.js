@@ -80,6 +80,19 @@ const readTest = (file) => {
 /** @type {Map<string, Unit>} */
 const harness = new Map();
 
+// What the suite asks of a host, as far as a program can do it itself.
+const HOST = {
+	code: `var $262 = {
+	global: this,
+	detachArrayBuffer(buffer) {
+		if (!buffer.detached) buffer.transfer();
+	},
+	gc() {}
+};`,
+	file: "$262.js",
+	goal: /** @type {const} */ ("script")
+};
+
 /**
  * @param {string} name a harness file's name
  * @returns {Unit} it as a script of the program
@@ -191,11 +204,17 @@ const runOnce = async (test, file, isStrict) => {
 	const units = test.flags.has("raw")
 		? []
 		: [
-				"assert.js",
-				"sta.js",
-				...(isAsync ? ["doneprintHandle.js"] : []),
-				...test.includes
-			].map(harnessUnit);
+				...(test.code.includes("$262") ||
+				test.includes.includes("detachArrayBuffer.js")
+					? [HOST]
+					: []),
+				...[
+					"assert.js",
+					"sta.js",
+					...(isAsync ? ["doneprintHandle.js"] : []),
+					...test.includes
+				].map(harnessUnit)
+			];
 	/** @type {string[]} */
 	const printed = [];
 	const { negative } = test;
