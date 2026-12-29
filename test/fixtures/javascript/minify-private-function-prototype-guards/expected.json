@@ -7,7 +7,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "prototype:{}}",
+		"contains": "o.e.disposable=8",
 		"presets": ["default"],
 		"why": "The constructor reassignment and its object alias are simplified in separate stages; a second pass collapses the remaining prototype wrapper."
 	}

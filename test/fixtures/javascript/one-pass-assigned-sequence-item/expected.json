@@ -14,7 +14,7 @@
   },
   {
     "relation": "second pass",
-    "contains": "o=function(){},r={value:a-1,list:[...[a>9?1:2]]};return console.log(a,",
+    "contains": "o=function(){},r={a:a-1,e:[...[a>9?1:2]]};return console.log(a,",
     "presets": [
       "default"
     ],

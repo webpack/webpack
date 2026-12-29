@@ -13,7 +13,6 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
 			"swc minifier: fixture/next/octokit/static/chunks/357-72bd409f1472b1b8/input.js",
-			"swc minifier: fixture/projects/wmr/archive-1/chunks/.compat.2f7d9500/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/issues/quagga2/1.4.2/1/input.js",
 			"swc minifier: fixture/issues/moment/1/input.js"

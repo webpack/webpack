@@ -586,7 +586,7 @@ Program[0,2403] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var e=function(){return"some string"};console.log(e(),e()),console.log("PASS"),console.log(-1,-10),console.log(6),console.log(1);function n(){return o.value}console.log("PASS");try{n()}catch(e){console.log(e instanceof TypeError)}var o={value:"late"};console.log(n());var t={inner:{value:1}};t.inner.value=2,console.log(t.inner.value);var r={inner:{value:1}};r.inner.value++,console.log(r.inner.value);var a={inner:{value:1}};delete a.inner.value,console.log(a.inner.value);var s={a:{b:1}};Object.prototype.c="from prototype",console.log(s.a.c,s.a.b),delete Object.prototype.c;var i=[-1,2];console.log(3-i[0],i[0]**2==1?"PASS":"FAIL",i[1]),console.log(-1,[-2]);var l=[1,2];l[0]&&console.log("PASS"),console.log(l[1]);
+var e=function(){return"some string"};console.log(e(),e()),console.log("PASS"),console.log(-1,-10),console.log(6),console.log(1);function n(){return o.e}console.log("PASS");try{n()}catch(e){console.log(e instanceof TypeError)}var o={e:"late"};console.log(n());var t={e:{value:1}};t.e.value=2,console.log(t.e.value);var r={e:{value:1}};r.e.value++,console.log(r.e.value);var a={e:{value:1}};delete a.e.value,console.log(a.e.value);var s={a:{b:1}};Object.prototype.c="from prototype",console.log(s.a.c,s.a.b),delete Object.prototype.c;var i=[-1,2];console.log(3-i[0],i[0]**2==1?"PASS":"FAIL",i[1]),console.log(-1,[-2]);var l=[1,2];l[0]&&console.log("PASS"),console.log(l[1]);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

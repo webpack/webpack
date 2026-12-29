@@ -306,7 +306,7 @@ var log=[];function make(){var helper,ERRORS={TIMEOUT:-101,ABORTED:-102,describe
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-var log=[];function make(){var e,r={TIMEOUT:-101,ABORTED:-102,describe:function(e){return"code "+e},later:e=function(){return"later"}};return[function(e){return e.code===-101},function(e){return-102<e.code?r.describe(e.code):""},e]}function keep(){var e={LIMIT:1e3,get:function(){return this.LIMIT}};return[function(r){return r>e.LIMIT},function(){return e.get()}]}function early(){var e,r={value:1,other:e=o()};function o(){return r.value}return[e,o()]}var made=make(),kept=keep();log.push(made[0]({code:-101}),made[1]({code:7}),made[2](),kept[0](2e3),kept[1]());try{log.push(early())}catch(e){log.push(e.name)}console.log(log.join());
+var log=[];function make(){var e,r={TIMEOUT:-101,ABORTED:-102,describe:function(e){return"code "+e},later:e=function(){return"later"}};return[function(e){return e.code===-101},function(e){return-102<e.code?r.describe(e.code):""},e]}function keep(){var e={LIMIT:1e3,get:function(){return this.LIMIT}};return[function(r){return r>e.LIMIT},function(){return e.get()}]}function early(){var e,r={e:1,r:e=o()};function o(){return r.e}return[e,o()]}var made=make(),kept=keep();log.push(made[0]({code:-101}),made[1]({code:7}),made[2](),kept[0](2e3),kept[1]());try{log.push(early())}catch(e){log.push(e.name)}console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code
