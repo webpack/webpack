@@ -138,7 +138,7 @@ const leftOpen = (before) => {
 
 // How many cases share their collections: each walks the whole heap, which cost
 // more than the builds when every case ran its own two.
-const BATCH_SIZE = 8;
+const BATCH_SIZE = 16;
 
 /**
  * Splits cases into the batches `leaksOf` checks.
@@ -163,7 +163,7 @@ const alive = (refs) => refs.filter((ref) => ref.deref() !== undefined).length;
 
 /**
  * Builds a batch of cases, collects once while their compilers are open and once after they closed.
- * What a later case takes the place of in a shared slot goes unseen, but the slot then holds that later case's build, so the batch still fails.
+ * A slot all compilers share holds only the last case that filled it, so an earlier case's leak goes unseen where closing a compiler also empties the slot.
  * @param {string} suite the suite, for its heap snapshots
  * @param {LeakCase[]} cases the batch
  * @returns {Promise<{ leaks: Record<string, Leak>, open: string[] }>} each case that leaked, and what the batch left running
