@@ -1,0 +1,7 @@
+[
+	{
+		"mode": "minify",
+		"renderEmbeddedSource": "offers",
+		"environment": { "browsers": ["chrome 60", "firefox 60", "safari 11"] }
+	}
+]
