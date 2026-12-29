@@ -21,6 +21,7 @@ const CLASS_FUNCTION = 2;
 const IS_CONSTRUCTOR = 4;
 const MAKES_THIS = 256;
 const IS_BOUND = 512;
+const IS_SLOPPY = 1024;
 // The fields of an accessor property neither listed nor fixed.
 const HIDDEN_ACCESSOR = 0x360 | CONFIGURABLE;
 
@@ -30,10 +31,19 @@ runtime.copyCode(prototype, () => {});
 defineValue(prototype, "length", 0, CONFIGURABLE);
 defineValue(prototype, "name", "", CONFIGURABLE);
 
-const thrower = () => {
-	throw new TypeError(
-		"'caller', 'callee', and 'arguments' properties may not be accessed on strict mode functions or the arguments objects for calls to them"
-	);
+const { thrower } = {
+	thrower() {
+		// A function outside strict mode may tell nothing instead, as engines let it.
+		if (
+			typeof this === "function" &&
+			(runtime.objectFlags(this) & IS_SLOPPY) !== 0
+		) {
+			return undefined;
+		}
+		throw new TypeError(
+			"'caller', 'callee', and 'arguments' properties may not be accessed on strict mode functions or the arguments objects for calls to them"
+		);
+	}
 };
 defineValue(thrower, "length", 0, 0);
 defineValue(thrower, "name", "", 0);
@@ -218,15 +228,11 @@ defineValue(
 );
 
 // A program compiled ahead has nothing that could compile a source.
-defineConstructor(
-	"Function",
-	1,
-	() => {
-		throw new EvalError(
-			"Code generation from strings disallowed for this context"
-		);
-	},
-	prototype
-);
+const FunctionClass = function () {
+	throw new EvalError(
+		"Code generation from strings disallowed for this context"
+	);
+};
+defineConstructor("Function", 1, FunctionClass, prototype);
 
 module.exports = { listOf };

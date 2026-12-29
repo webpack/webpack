@@ -22,6 +22,11 @@ const SQUARED = SCALE * SCALE;
 const RATE = 0.5;
 const DOUBLE_RATE = RATE + RATE;
 
+// Past an `i32`, and the least one there is.
+const PAST = 4294967295;
+const FAR = 18014398509481984;
+const LEAST = -2147483648;
+
 const BIG = 5n;
 const BIG_OR = BIG | 2n;
 const BIG_AND = BIG & 4n;
@@ -136,6 +141,15 @@ function extremes(a, b, c, d) {
 	);
 }
 
+/**
+ * @param {number} value a number
+ * @returns {number} it with constants past an `i32`, and the least `i32`
+ */
+function large(value) {
+	return value + PAST + FAR / PAST + LEAST;
+}
+
 module.exports = {
+	large,
 	doubleRate,
 	extremes, folded, mode, narrow, squared, unsigned, wide };

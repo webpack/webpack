@@ -942,7 +942,13 @@ const literalOf = (site, node) => {
 		const value = literalOf(site, site.field(0, Field.argument, node));
 		return value === null || value.literal === null
 			? null
-			: { ...value, literal: -value.literal };
+			: {
+					...value,
+					// Only negated does 2147483648 fit an `i32`.
+					type:
+						value.literal === 2147483648 && !value.float ? "i32" : value.type,
+					literal: -value.literal
+				};
 	}
 	if (site.type(node) !== NodeType.Literal) return null;
 	const value = site.value(node);
@@ -958,7 +964,12 @@ const literalOf = (site, node) => {
 	if (typeof value !== "number") return null;
 	const raw = /** @type {string} */ (site.textOf(Part.raw, node));
 	const float = !/^0[xXbBoO]/.test(raw) && /[.eE]/.test(raw);
-	return { type: float ? "f64" : "i32", literal: value, float };
+	// A whole number past an `i32` is a double, as it is in JavaScript.
+	return {
+		type: float || value > 2147483647 ? "f64" : "i32",
+		literal: value,
+		float
+	};
 };
 
 /**

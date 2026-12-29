@@ -42,16 +42,22 @@ const peek = (object, name) => {
 };
 
 /**
+ * @param {Function} value a function
+ * @returns {string} its name, without running any code
+ */
+const nameOf = (value) => {
+	const name = peek(value, "name");
+	return typeof name === "string" ? name : "";
+};
+
+/**
  * @param {unknown} value any value
  * @returns {string} it as an error's message shows it, without running any code
  */
 const show = (value) => {
 	if (typeof value === "string") return `"${value}"`;
 	if (typeof value === "function") {
-		const name = peek(value, "name");
-		return typeof name === "string" && name !== ""
-			? `function ${name}`
-			: "function";
+		return nameOf(value) === "" ? "function" : `function ${nameOf(value)}`;
 	}
 	if (typeof value === "symbol") {
 		const description = runtime.symbolDescription(value);
@@ -93,7 +99,8 @@ const showType = (value) => {
  * @param {string | symbol} key a property's name
  * @returns {string} it as an error's message shows it
  */
-const showKey = (key) => (typeof key === "symbol" ? show(key) : key);
+const showKey = (key) =>
+	typeof key === "symbol" || runtime.isObject(key) ? show(key) : key;
 
 /**
  * What an error's `stack` starts with; the frames below it are unknown.
@@ -276,11 +283,13 @@ const FAILURES = {
 	15: () => [RangeErrorClass, "Invalid string length"],
 	16: (value) => [
 		TypeErrorClass,
-		`${typeof value === "function" ? value.name : show(value)} is not a constructor`
+		`${typeof value === "function" ? nameOf(value) || "(intermediate value)" : show(value)} is not a constructor`
 	],
 	17: (value) => [
 		TypeErrorClass,
-		`Class constructor ${value.name} cannot be invoked without 'new'`
+		nameOf(value) === ""
+			? "Class constructors cannot be invoked without 'new'"
+			: `Class constructor ${nameOf(value)} cannot be invoked without 'new'`
 	],
 	18: (key) => [TypeErrorClass, `Cannot redefine property: ${showKey(key)}`],
 	19: () => [RangeErrorClass, "Invalid array length"],
@@ -341,9 +350,22 @@ const FAILURES = {
 		`Cannot destructure '${show(value)}' as it is ${value}.`
 	],
 	39: () => [ReferenceErrorClass, "Invalid left-hand side in assignment"],
-	40: () => [
+	60: () => [RangeErrorClass, "Division by zero"],
+	61: () => [RangeErrorClass, "Maximum BigInt size exceeded"],
+	62: () => [RangeErrorClass, "Exponent must be non-negative"],
+	63: () => [
 		TypeErrorClass,
-		"Cannot perform 'IsArray' on a proxy that has been revoked"
+		"BigInts have no unsigned right shift, use >> instead"
+	],
+	40: (what) => [
+		TypeErrorClass,
+		what === 0
+			? "Cannot perform 'IsArray' on a proxy that has been revoked"
+			: "Cannot perform 'get' on a proxy that has been revoked"
+	],
+	41: (key) => [
+		TypeErrorClass,
+		`Cannot define private member ${runtime.symbolDescription(key)}, object is not extensible`
 	]
 };
 

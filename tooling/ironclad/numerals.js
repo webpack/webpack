@@ -636,6 +636,116 @@ function writeExponent(units, at, exponent) {
 }
 
 /**
+ * The fewest digits that read back as a double, by big integers.
+ * @param {f64} magnitude a finite number above zero
+ * @param {MutablyBorrowed<Int32Array>} digits where to write them
+ * @param {MutablyBorrowed<Int32Array>} state the point's place, set
+ * @returns {i32} how many
+ */
+function exactDigits(magnitude, digits, state) {
+	/**
+	 * @type {Mutable<Int32Array>}
+	 */
+	const numerator = new Int32Array(LIMBS);
+	/**
+	 * @type {Mutable<Int32Array>}
+	 */
+	const denominator = new Int32Array(LIMBS);
+	/**
+	 * @type {Mutable<Int32Array>}
+	 */
+	const minus = new Int32Array(LIMBS);
+	/**
+	 * @type {Mutable<Int32Array>}
+	 */
+	const plus = new Int32Array(LIMBS);
+	scale(magnitude, true, numerator, denominator, minus, plus, state);
+	return shortestDigits(digits, numerator, denominator, minus, plus, state);
+}
+
+/**
+ * The same where a product with a power of ten is exact as the sum of two
+ * doubles, which needs no big integer.
+ * @param {f64} magnitude a number of `[1e-6, 1e17)`
+ * @param {MutablyBorrowed<Int32Array>} digits where to write them
+ * @param {MutablyBorrowed<Int32Array>} state the point's place, set
+ * @returns {i32} how many, `0` when only `exactDigits` tells
+ */
+function nearDigits(magnitude, digits, state) {
+	const bits = f64Bits(magnitude);
+	// The lower neighbor is half as far where the significand starts a binade.
+	if ((bits & BigInt(4503599627370495)) === BigInt(0)) return 0;
+	const exponent = (Number(bits >> BigInt(52)) | 0) - 1023;
+	// The power of ten that gives 17 digits before the point, or one too low.
+	let power = 17 - (Math.ceil((exponent + 1) * 0.30102999566398114) | 0);
+	if (power < 0) power = 0;
+	let factor = exactPow10(power);
+	let high = magnitude * factor;
+	if (high < 1e16 && power < 22) {
+		power++;
+		factor *= 10;
+		high = magnitude * factor;
+	}
+	if (high < 1e16 || high >= 1e17) return 0;
+	const low = productError(magnitude, factor, high);
+	const whole = Math.floor(low);
+	const highBits = f64Bits(high);
+	const integer =
+		(((highBits & BigInt(4503599627370495)) | BigInt(4503599627370496)) <<
+			((highBits >> BigInt(52)) - BigInt(1075))) +
+		BigInt(whole | 0);
+	const fraction = low - whole;
+	const distance =
+		f64FromBits(BigInt(exponent - 53 + 1023) << BigInt(52)) * factor;
+	// The closest multiple of the greatest power of ten that has one near enough.
+	let step = BigInt(1);
+	let zeros = 0;
+	let found = BigInt(0);
+	let dropped = 0;
+	while (zeros < 17) {
+		const rest = integer % step;
+		const above = Number(step - rest) - fraction;
+		const below = Number(rest) + fraction;
+		const offset = below < above ? below : above;
+		// Too close to tell where a sum is rounded: these are for `exactDigits`.
+		if (Math.abs(offset - distance) < 1e-9 || Math.abs(below - above) < 1e-9) {
+			return 0;
+		}
+		if (offset >= distance) break;
+		found = below < above ? integer - rest : integer - rest + step;
+		dropped = zeros;
+		step *= BigInt(10);
+		zeros++;
+	}
+	if (zeros === 0) return 0;
+	for (let i = 0; i < dropped; i++) found /= BigInt(10);
+	let count = 17 - dropped;
+	// Rounding up may give one digit more, a power of ten.
+	if (found === tenTo(count)) {
+		digits[0] = 1;
+		state[POINT] = 18 - power;
+		return 1;
+	}
+	for (let i = count - 1; i >= 0; i--) {
+		digits[i] = Number(found % BigInt(10)) | 0;
+		found /= BigInt(10);
+	}
+	while (count > 1 && digits[count - 1] === 0) count--;
+	state[POINT] = 17 - power;
+	return count;
+}
+
+/**
+ * @param {i32} power a power of ten, 0 to 17
+ * @returns {i64} it
+ */
+function tenTo(power) {
+	let value = BigInt(1);
+	for (let i = 0; i < power; i++) value *= BigInt(10);
+	return value;
+}
+
+/**
  * `String(value)` of a double: the fewest digits that read back as it, as
  * `Number.prototype.toString` writes them.
  * @param {f64} value a number
@@ -664,32 +774,12 @@ function stringFromNumber(value) {
 	/**
 	 * @type {Mutable<Int32Array>}
 	 */
-	const numerator = new Int32Array(LIMBS);
-	/**
-	 * @type {Mutable<Int32Array>}
-	 */
-	const denominator = new Int32Array(LIMBS);
-	/**
-	 * @type {Mutable<Int32Array>}
-	 */
-	const minus = new Int32Array(LIMBS);
-	/**
-	 * @type {Mutable<Int32Array>}
-	 */
-	const plus = new Int32Array(LIMBS);
-	/**
-	 * @type {Mutable<Int32Array>}
-	 */
 	const state = new Int32Array(2);
-	scale(magnitude, true, numerator, denominator, minus, plus, state);
-	const count = shortestDigits(
-		digits,
-		numerator,
-		denominator,
-		minus,
-		plus,
-		state
-	);
+	let count = 0;
+	if (magnitude >= 1e-6 && magnitude < 1e17) {
+		count = nearDigits(magnitude, digits, state);
+	}
+	if (count === 0) count = exactDigits(magnitude, digits, state);
 	const point = state[POINT];
 	/**
 	 * @type {Mutable<Int32Array>}

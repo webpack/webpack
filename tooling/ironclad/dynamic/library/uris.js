@@ -92,32 +92,13 @@ const encode = (text, kept) => {
 
 /**
  * @param {string} text a string
- * @param {number} from where some digits may be
- * @param {number} count how many
- * @returns {number} the number they write in hexadecimal, `-1` when they are not all there
- */
-const readDigits = (text, from, count) => {
-	if (from + count > text.length) return -1;
-	let value = 0;
-	for (let i = from; i < from + count; i++) {
-		const unit = runtime.unitAt(text, i);
-		const letter = unit | 32;
-		if (unit >= 48 && unit <= 57) value = value * 16 + unit - 48;
-		else if (letter >= 97 && letter <= 102) value = value * 16 + letter - 87;
-		else return -1;
-	}
-	return value;
-};
-
-/**
- * @param {string} text a string
  * @param {number} at where a `%` should be
  * @returns {number} the byte written there
  */
 const byteAt = (text, at) => {
 	const byte =
 		at < text.length && runtime.unitAt(text, at) === PERCENT
-			? readDigits(text, at + 1, 2)
+			? runtime.readHexadecimal(text, at + 1, 2)
 			: -1;
 	if (byte === -1) throw new URIError("URI malformed");
 	return byte;
@@ -205,10 +186,10 @@ defineMethods(runtime.GLOBAL_OBJECT(), {
 		while (at !== -1) {
 			const isLong =
 				at + 1 < text.length && runtime.unitAt(text, at + 1) === 117;
-			const unit = isLong
-				? readDigits(text, at + 2, 4)
-				: readDigits(text, at + 1, 2);
-			const end = unit === -1 ? at + 1 : at + (isLong ? 6 : 3);
+			const count = isLong ? 4 : 2;
+			const start = at + count / 2;
+			const unit = runtime.readHexadecimal(text, start, count);
+			const end = unit === -1 ? at + 1 : start + count;
 			if (unit !== -1) {
 				result += runtime.sliceText(text, from, at) + runtime.textOfPoint(unit);
 				from = end;

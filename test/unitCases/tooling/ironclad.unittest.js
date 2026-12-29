@@ -5061,6 +5061,7 @@ describe("ironclad/compiled programs", () => {
 	it("matches Node.js on folded constants, 64-bit ones, an enum in `case` tests and signed narrow typed arrays", async () => {
 		expect(
 			await differences("constants", [
+				["large", [1]],
 				["folded", []],
 				["unsigned", []],
 				["squared", []],

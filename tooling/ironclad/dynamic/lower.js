@@ -102,11 +102,13 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 const IS_CONSTRUCTOR = 4;
 const IS_CLASS = 128;
 const MAKES_THIS = 256;
+const IS_SLOPPY = 1024;
 const IS_GENERATOR = 4096;
 const IS_ASYNC = 8192;
 // A property's attributes, and a descriptor's fields.
 const METHOD = 5;
 const PLAIN = 7;
+const HAS_ALL = 0xf0;
 const HAS_GETTER = 0x160;
 const HAS_SETTER = 0x260;
 const ENUMERABLE = 2;
@@ -358,6 +360,9 @@ class FunctionLowering {
 		this.chain = null;
 		/** @type {string} */
 		this.name = "";
+		// Where a derived class's constructor checks what it returns.
+		/** @type {{ label: string, result: number } | null} */
+		this.exit = null;
 		// The local with what the scope must dispose of.
 		/** @type {number} */
 		this.resources = -1;
@@ -579,12 +584,13 @@ class FunctionLowering {
 	/**
 	 * @param {Reference} reference a name with a `with` around it
 	 * @param {number} target the local with the object that has it
+	 * @param {Code=} otherwise its value when none has it
 	 * @returns {Code} its value
 	 */
-	readResolved(reference, target) {
+	readResolved(reference, target, otherwise = this.readBound(reference)) {
 		return choose(
 			same(local(target), undefinedCode()),
-			this.readBound(reference),
+			otherwise,
 			library(
 				"GET_IN_WITH",
 				local(target),
@@ -888,13 +894,17 @@ class FunctionLowering {
 			);
 		}
 		const body = fieldOf(site, Field.body, node);
-		if (site.type(body) === NodeType.BlockStatement) {
+		if (info.kind === "derived") {
+			const exit = { label: this.program.label("exit"), result: inner.local() };
+			inner.exit = exit;
+			/** @type {Code[]} */
+			const own = [setLocal(exit.result, undefinedCode())];
+			inner.lowerStatements(listOf(site, Field.body, body), own);
+			steps.push(block(exit.label, seq(own)), inner.checkResult(exit.result));
+		} else if (site.type(body) === NodeType.BlockStatement) {
 			inner.lowerStatements(listOf(site, Field.body, body), steps);
 		} else {
 			inner.returnValue(inner.lower(body), steps);
-		}
-		if (info.kind === "derived") {
-			steps.push(code("return", { items: [inner.hidden("this")] }));
 		}
 		const makes =
 			(info.kind === "function" || isClass) &&
@@ -906,6 +916,7 @@ class FunctionLowering {
 			(makes ? IS_CONSTRUCTOR : 0) |
 				(isClass ? IS_CLASS : 0) |
 				(info.kind === "derived" ? MAKES_THIS : 0) |
+				(makes && !info.strict ? IS_SLOPPY : 0) |
 				(info.isGenerator ? IS_GENERATOR : 0) |
 				(info.isAsync ? IS_ASYNC : 0),
 			seq(steps)
@@ -1297,7 +1308,7 @@ class FunctionLowering {
 			drop(
 				kind === "get" || kind === "set"
 					? run(
-							"define",
+							"defineMember",
 							target,
 							where,
 							int(
@@ -1307,7 +1318,14 @@ class FunctionLowering {
 							kind === "get" ? method : undefinedCode(),
 							kind === "get" ? undefinedCode() : method
 						)
-					: run("defineData", target, where, method, int(flags))
+					: run(
+							"defineMember",
+							target,
+							where,
+							int(flags | HAS_ALL),
+							method,
+							undefinedCode()
+						)
 			)
 		);
 	}
@@ -1321,25 +1339,28 @@ class FunctionLowering {
 	 * @returns {Code} what gives it to the object
 	 */
 	addPrivate(object, name, method, kind, elements) {
+		const { site } = this;
 		const key = this.hidden(name);
 		if (kind !== "get" && kind !== "set") {
 			return run("addPrivate", object, key, method, int(0));
 		}
-		const isPair =
-			elements.filter(
-				(element) =>
-					fieldOf(this.site, Field.key, element) !== 0 &&
-					this.site.type(fieldOf(this.site, Field.key, element)) ===
-						NodeType.PrivateIdentifier &&
-					`#${this.site.name(fieldOf(this.site, Field.key, element))}` === name
-			).length > 1;
+		// The accessor's other half, when it was given first.
+		const half = elements.find(
+			(element) =>
+				fieldOf(this.site, Field.key, element) !== 0 &&
+				this.site.type(fieldOf(this.site, Field.key, element)) ===
+					NodeType.PrivateIdentifier &&
+				`#${this.site.name(fieldOf(this.site, Field.key, element))}` === name
+		);
+		const isSecond =
+			half !== undefined && site.textOf(Part.kind, half) !== kind;
 		return run(
 			"addPrivateAccessor",
 			object,
 			key,
 			method,
 			int(kind === "get" ? 1 : 0),
-			int(isPair ? 1 : 0)
+			int(isSecond ? 1 : 0)
 		);
 	}
 
@@ -1553,27 +1574,27 @@ class FunctionLowering {
 		if (site.type(object) === NodeType.Super) {
 			const receiver = this.local();
 			const key = this.local();
+			const home = this.local();
+			const before = [
+				setLocal(receiver, this.hidden("this")),
+				setLocal(
+					key,
+					isComputed ? this.lower(property) : this.key(site.name(property))
+				),
+				setLocal(home, run("superOf", this.hidden("%callee")))
+			];
 			return {
-				before: [
-					setLocal(receiver, this.hidden("this")),
-					setLocal(
-						key,
-						isComputed
-							? run("toPropertyKey", this.lower(property))
-							: this.key(site.name(property))
-					)
-				],
-				read: () =>
-					run(
-						"getFrom",
-						run("superOf", this.hidden("%callee")),
-						local(key),
-						local(receiver)
-					),
+				before,
+				read: () => {
+					if (isComputed) {
+						before.push(setLocal(key, run("toPropertyKey", local(key))));
+					}
+					return run("getSuper", local(home), local(key), local(receiver));
+				},
 				write: (value) =>
 					run(
 						"setSuper",
-						run("superOf", this.hidden("%callee")),
+						local(home),
 						local(key),
 						value,
 						local(receiver),
@@ -2024,23 +2045,30 @@ class FunctionLowering {
 			);
 			return;
 		}
-		if (this.info.kind === "derived") {
-			const held = this.local();
-			steps.push(
-				setLocal(held, value),
-				when(
-					run("isObject", local(held)),
-					code("return", { items: [local(held)] })
-				),
-				when(
-					not(same(local(held), undefinedCode())),
-					this.fail(FAIL_DERIVED_RETURN)
-				),
-				code("return", { items: [this.hidden("this")] })
-			);
+		if (this.exit !== null) {
+			steps.push(setLocal(this.exit.result, value), jump(this.exit.label));
 			return;
 		}
 		steps.push(code("return", { items: [value] }));
+	}
+
+	/**
+	 * What a derived class's constructor does once it returned, past every `try`.
+	 * @param {number} result the local with what it returned
+	 * @returns {Code} what gives the new object
+	 */
+	checkResult(result) {
+		return seq([
+			when(
+				run("isObject", local(result)),
+				code("return", { items: [local(result)] })
+			),
+			when(
+				not(same(local(result), undefinedCode())),
+				this.fail(FAIL_DERIVED_RETURN)
+			),
+			code("return", { items: [this.hidden("this")] })
+		]);
 	}
 
 	// Coroutines
@@ -3117,7 +3145,8 @@ class FunctionLowering {
 				const object = fieldOf(site, Field.object, node);
 				if (site.type(object) === NodeType.Super) {
 					const place = this.place(node);
-					return valueOf(...place.before, place.read());
+					const read = place.read();
+					return valueOf(...place.before, read);
 				}
 				return this.readMember(node, this.optional(node, this.lower(object)));
 			}
@@ -3303,17 +3332,17 @@ class FunctionLowering {
 		if (operator === "typeof") {
 			if (site.type(argument) === NodeType.Identifier) {
 				const reference = this.referenceOf(argument);
-				if (
-					reference.variable === null &&
-					reference.objects.length === 0 &&
-					reference.name !== "undefined"
-				) {
-					return run(
-						"typeOf",
-						code("global", {
-							items: [this.program.string(reference.name)],
-							isValue: false
-						})
+				if (reference.variable === null && reference.name !== "undefined") {
+					// A name nothing has is no error here.
+					const global = code("global", {
+						items: [this.program.string(reference.name)],
+						isValue: false
+					});
+					if (reference.objects.length === 0) return run("typeOf", global);
+					const { before, target } = this.resolveWith(reference);
+					return valueOf(
+						before,
+						run("typeOf", this.readResolved(reference, target, global))
 					);
 				}
 			}
@@ -3452,7 +3481,11 @@ class FunctionLowering {
 		const right = fieldOf(site, Field.right, node);
 		const type = site.type(left);
 		const held = this.local();
-		const name = type === NodeType.Identifier ? site.name(left) : "";
+		// `(name) = …` names no function: the parentheses start before the name.
+		const name =
+			type === NodeType.Identifier && site.start(node) === site.start(left)
+				? site.name(left)
+				: "";
 		const named = () =>
 			this.lowerNamed(
 				right,
@@ -3778,9 +3811,10 @@ class FunctionLowering {
 			const object = fieldOf(site, Field.object, inner);
 			if (site.type(object) === NodeType.Super) {
 				const place = this.place(inner);
+				const read = place.read();
 				return valueOf(
 					...place.before,
-					finish(this.optional(node, place.read()), this.hidden("this"))
+					finish(this.optional(node, read), this.hidden("this"))
 				);
 			}
 			const receiver = this.local();

@@ -99,15 +99,15 @@ const findCollecting = () => {
 	const calls = new Map();
 	for (const file of [
 		"arrays.js",
-		"cells.js",
-		"unicode.js",
-		"math.js",
 		"bigints.js",
-		"texts.js",
+		"cells.js",
 		"collections.js",
+		"math.js",
 		"objects.js",
 		"operators.js",
-		"runtime.js"
+		"runtime.js",
+		"texts.js",
+		"unicode.js"
 	]) {
 		const code = fs.readFileSync(path.join(__dirname, file), "utf8");
 		const parts = code.split(/^function (\w+)\(/m);

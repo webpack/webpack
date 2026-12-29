@@ -1,0 +1,11 @@
+const tryIt = (f) => { try { return f(); } catch (e) { return `${e.name}: ${e.message}`; } };
+exports.forIn = () => { const o = Object.create({ a: 1, b: 2 }); o.b = 3; o.c = 4; const seen = []; for (const k in o) seen.push(k); for (const k in { x: 1, 2: 1, 1: 0 }) seen.push(k); for (const k in "ab") seen.push(k); for (const k in null) seen.push(k); return seen; };
+exports.hidden = () => { const o = Object.create({ a: 1 }); Object.defineProperty(o, "a", { value: 2, enumerable: false }); const seen = []; for (const k in o) seen.push(k); return seen; };
+exports.deleted = () => { const o = { a: 1, b: 2, c: 3 }; const seen = []; for (const k in o) { seen.push(k); delete o.b; } return seen; };
+exports.scopes = () => { const o = { a: 1, f() { return this === o; } }; let r; with (o) { a = 2; var a2 = a; a++; r = [f(), (() => a)(), typeof missing]; } return [o.a, a2, r]; };
+exports.unscopables = () => { const o = { x: 1, y: 2, [Symbol.unscopables]: { x: true } }; const x = "outer"; const y = "outer"; with (o) { return [x, y]; } };
+exports.parameters = () => [tryIt(() => ((a = b, b) => a)(undefined, 1)), tryIt(() => ((a = a) => a)()), ((a, b = a) => [a, b])(1), ((a = () => b, b = 2) => a())()];
+exports.derived = () => { class C extends class {} { constructor(x) { super(); try { return x; } catch { return; } finally { this.f = 1; } } } return [tryIt(() => new C(0)), new C().f, new C({ a: 1 })]; };
+exports.closed = () => { const log = []; const it = { next() { log.push("next"); return { done: false }; }, return() { log.push("return"); return {}; } }; function* g() { let a; [a = yield] = { [Symbol.iterator]: () => it }; } const i = g(); i.next(); return [i.return(7), log]; };
+exports.accessors = () => { class A { get #b() { return 1; } set #b(v) { this.q = v; } u() { this.#b = 8; return [this.#b, this.q]; } } return new A().u(); };
+exports.template = () => { const t = (s) => s; const a = t`x\n${1}y`; return [[...a], [...a.raw], Object.isFrozen(a), Object.isFrozen(a.raw)]; };

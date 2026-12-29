@@ -436,6 +436,7 @@ export default defineConfig([
 		files: ["tooling/ironclad/dynamic/math.js"],
 		rules: {
 			"no-loss-of-precision": "off",
+			"unicorn/no-zero-fractions": "off",
 			"unicorn/no-constant-zero-expression": "off"
 		}
 	},

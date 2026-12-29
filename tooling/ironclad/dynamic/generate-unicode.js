@@ -17,6 +17,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const prettier = require("prettier");
 
 const TARGET = path.join(__dirname, "unicode-data.js");
 const LAST_POINT = 0x10ffff;
@@ -67,7 +68,7 @@ class ByteWriter {
 					? `\\${String.fromCharCode(byte)}`
 					: byte > 31 && byte < 127
 						? String.fromCharCode(byte)
-						: `\\x${byte.toString(16).padStart(2, "0")}`
+						: `\\x${byte.toString(16).toUpperCase().padStart(2, "0")}`
 			)
 			.join("");
 		return `"${text}"`;
@@ -365,12 +366,25 @@ ${tables
 };
 `;
 
-if (process.argv.includes("--write")) {
-	fs.writeFileSync(TARGET, source);
-	console.log(
-		`${tables.map(([name, , { bytes }]) => `${name} ${bytes.length}`).join(", ")}: ${size} bytes`
-	);
-} else if (fs.readFileSync(TARGET, "utf8") !== source) {
-	console.error("dynamic/unicode-data.js needs to be updated");
-	process.exitCode = 1;
-}
+/**
+ * Writes the file, or compares it with the one there.
+ * @returns {Promise<void>} once done
+ */
+const run = async () => {
+	const config = await prettier.resolveConfig(TARGET);
+	const formatted = await prettier.format(source, {
+		...config,
+		filepath: TARGET
+	});
+	if (process.argv.includes("--write")) {
+		fs.writeFileSync(TARGET, formatted);
+		console.log(
+			`${tables.map(([name, , { bytes }]) => `${name} ${bytes.length}`).join(", ")}: ${size} bytes`
+		);
+	} else if (fs.readFileSync(TARGET, "utf8") !== formatted) {
+		console.error("dynamic/unicode-data.js needs to be updated");
+		process.exitCode = 1;
+	}
+};
+
+run();

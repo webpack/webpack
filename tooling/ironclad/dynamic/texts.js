@@ -273,6 +273,26 @@ function findLoneSurrogate(value, from) {
 }
 
 /**
+ * @param {i64} value a string
+ * @param {i32} from where some digits may be
+ * @param {i32} count how many, at most four
+ * @returns {f64} the number they write in hexadecimal, `-1` when they are not all there
+ */
+function readHexadecimal(value, from, count) {
+	if (from + count > lengthOf(value)) return -1;
+	const text = textOf(value);
+	let number = 0;
+	for (let i = from; i < from + count; i++) {
+		const unit = unitIn(text, i);
+		const letter = unit | 32;
+		if (unit >= 48 && unit <= 57) number = number * 16 + unit - 48;
+		else if (letter >= 97 && letter <= 102) number = number * 16 + letter - 87;
+		else return -1;
+	}
+	return number;
+}
+
+/**
  * `parseInt` of a string.
  * @param {i64} value a string
  * @param {i32} radix the radix, `0` for none
@@ -329,7 +349,7 @@ function unitOfDigit(digit) {
  * @returns {i64} it in that radix
  */
 function radixText(value, radix) {
-	if (value - value !== 0 || value === 0) {
+	if (value !== value || Math.abs(value) === Infinity || value === 0) {
 		return fromText(stringFromNumber(value));
 	}
 	const magnitude = Math.abs(value);
@@ -398,6 +418,7 @@ module.exports = {
 	pointAt,
 	precisionText,
 	radixText,
+	readHexadecimal,
 	repeatText,
 	sliceText,
 	splitText,

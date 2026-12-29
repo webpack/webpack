@@ -104,10 +104,11 @@ runtime.ENUMERATE((value) => {
 	const names = [];
 	if (value === undefined || value === null) return names;
 	let object = runtime.toObject(value);
+	const isAlone = runtime.listsAlone(object);
 	let seen;
 	while (object !== null) {
 		const own = runtime.ownKeys(object);
-		const above = runtime.getPrototype(object);
+		const above = isAlone ? null : runtime.getPrototype(object);
 		for (let i = 0; i < own.length; i++) {
 			const name = own[i];
 			if (typeof name === "symbol") continue;

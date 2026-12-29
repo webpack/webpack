@@ -36,7 +36,10 @@ const LN2_HIGH = 6.9314718036912381649e-1;
 const LN2_LOW = 1.90821492927058770002e-10;
 const LN2 = 6.93147180559945286227e-1;
 const INVERSE_LN2 = 1.442695040888963387;
+// Its type written: without one, an integer this long becomes an `i32`.
+/** @type {f64} */
 const TWO_54 = 18014398509481984;
+/** @type {f64} */
 const TWO_24 = 16777216;
 const INVERSE_TWO_24 = 5.9604644775390625e-8;
 const MOST_EXPONENT = 7.09782712893383973096e2;
@@ -122,7 +125,7 @@ function scaleBy(value, exponent) {
 			if (left > 1023) left = 1023;
 		}
 	} else if (left < -1022) {
-		// 2^-969 leaves the bits below the subnormals' to the last product.
+		// 2^-969 leaves the bits a subnormal lacks to the last product.
 		scaled *= 2.004168360008973e-292;
 		left += 969;
 		if (left < -1022) {
@@ -944,7 +947,7 @@ function log1p(x) {
 	/** @type {f64} */
 	let c = 0;
 	// The second bound is the upper word 0xbfd2bec4, of a negative number.
-	if (high < 0x3fda827a && (high > 0 || !(size >= 0x3fd2bec4))) {
+	if (high < 0x3fda827a && (high > 0 || size <= 0x3fd2bec4)) {
 		k = 0;
 	} else {
 		let u = x;

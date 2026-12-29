@@ -471,8 +471,9 @@ defineMethods(prototype, {
 });
 
 defineMethods(ObjectClass, {
-	assign(target, ...sources) {
+	assign(target, _source) {
 		const to = runtime.toObject(target);
+		const sources = runtime.argumentList(1);
 		for (let i = 0; i < sources.length; i++) {
 			const source = sources[i];
 			if (source === undefined || source === null) continue;

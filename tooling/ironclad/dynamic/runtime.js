@@ -171,6 +171,7 @@ const {
 	isFast,
 	keyValue,
 	linkClass,
+	listsAlone,
 	mapArgument,
 	moveElements,
 	newAccessor,
@@ -249,6 +250,7 @@ const {
 	pointAt,
 	precisionText,
 	radixText,
+	readHexadecimal,
 	repeatText,
 	sliceText,
 	splitText,
@@ -289,6 +291,8 @@ const CLASS_SET_ITERATOR = 55;
 const FAIL_NOT_ITERABLE = 26;
 const FAIL_NOT_AN_OBJECT = 27;
 const FAIL_NOT_FUNCTION = 1;
+const FAIL_GET_OF_NULLISH = 2;
+const FAIL_SET_OF_NULLISH = 3;
 const FAIL_READONLY = 4;
 const FAIL_UNINITIALIZED = 8;
 const FAIL_REDEFINE = 18;
@@ -844,19 +848,37 @@ function returnOf(iterator) {
 }
 
 /**
- * `super.name = value`.
+ * `super.name`.
  * @param {i64} home the prototype of the method's home object
  * @param {i64} key the property's key
+ * @param {i64} receiver `this`
+ * @returns {i64} its value
+ */
+function getSuper(home, key, receiver) {
+	if (!isObject(home)) fail(FAIL_GET_OF_NULLISH, home, keyValue(key));
+	return getFrom(home, key, receiver);
+}
+
+/**
+ * `super.name = value`, whose name is converted last.
+ * @param {i64} home the prototype of the method's home object
+ * @param {i64} name the property's name, or its key
  * @param {i64} value its new value
  * @param {i64} receiver `this`
  * @param {i32} strict `1` when failing throws
  * @returns {void}
  */
-function setSuper(home, key, value, receiver, strict) {
-	const from = isObject(home) ? home : receiver;
-	if (!setFrom(from, key, value, receiver) && strict !== 0) {
+function setSuper(home, name, value, receiver, strict) {
+	if (!isObject(home)) fail(FAIL_SET_OF_NULLISH, home, name);
+	const top = protect(home);
+	protect(value);
+	protect(receiver);
+	const key = toPropertyKey(name);
+	protect(key);
+	if (!setFrom(home, key, value, receiver) && strict !== 0) {
 		fail(FAIL_READONLY, keyValue(key), receiver);
 	}
+	unprotect(top);
 }
 
 /**
@@ -870,16 +892,31 @@ function keyFor(value, name) {
 }
 
 /**
+ * Defines a method or an accessor of a class or an object literal.
+ * @param {i64} value the object
+ * @param {i64} key the property's key
+ * @param {i32} given its attributes, and which fields it has
+ * @param {i64} first the method or getter
+ * @param {i64} second the setter
+ * @returns {void}
+ */
+function defineMember(value, key, given, first, second) {
+	if (!define(value, key, given, first, second)) {
+		fail(FAIL_REDEFINE, keyValue(key), value);
+	}
+}
+
+/**
  * Gives an object one half of a private accessor, with the other when it has it.
  * @param {i64} value the object
  * @param {i64} key the private name's key
  * @param {i64} method the getter or setter
  * @param {i32} isGetter `1` for a getter
- * @param {i32} isPair `1` when the class has both
+ * @param {i32} isSecond `1` when the class has the other half too, given first
  * @returns {void}
  */
-function addPrivateAccessor(value, key, method, isGetter, isPair) {
-	if (isPair !== 0 && hasPrivate(value, key)) {
+function addPrivateAccessor(value, key, method, isGetter, isSecond) {
+	if (isSecond !== 0 && hasPrivate(value, key)) {
 		fillAccessor(value, key, method, isGetter);
 		return;
 	}
@@ -1086,6 +1123,7 @@ module.exports = {
 	defineData,
 	defineElement,
 	defineField,
+	defineMember,
 	deleteHeld,
 	deleteProperty,
 	deleteValue,
@@ -1117,6 +1155,7 @@ module.exports = {
 	getOwn,
 	getPrivate,
 	getPrototype,
+	getSuper,
 	getValue,
 	getterOf,
 	has,
@@ -1154,6 +1193,7 @@ module.exports = {
 	lastPlaceOf,
 	lengthOfObject,
 	linkClass,
+	listsAlone,
 	liveCells,
 	log10,
 	log1p,
@@ -1201,6 +1241,7 @@ module.exports = {
 	pushAll,
 	pushHole,
 	radixText,
+	readHexadecimal,
 	remainder,
 	remove,
 	removeOwn,

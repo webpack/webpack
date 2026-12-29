@@ -151,7 +151,7 @@ defineMethods(math, {
 			else if (magnitude > most) most = magnitude;
 		}
 		if (most === INFINITY) return INFINITY;
-		if (isNaN) return 0 / 0;
+		if (isNaN) return runtime.toNumber(undefined);
 		if (most === 0) return 0;
 		// Kahan's sum, as V8 adds the squares.
 		let sum = 0;
@@ -248,7 +248,7 @@ defineMethods(math, {
 			if (typeof item !== "number") {
 				throw new TypeError(`${show(item)} is not a number`);
 			}
-			if (item - item !== 0) {
+			if (!(item < INFINITY && item > -INFINITY)) {
 				special += item;
 				isZero = false;
 			} else if (item !== 0 || 1 / item > 0) {

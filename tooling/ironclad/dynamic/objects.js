@@ -118,6 +118,7 @@ const IS_CLASS = 128;
 const MAKES_THIS = 256;
 // It is what `bind` returned, whose second internal slot is what it calls.
 const IS_BOUND = 512;
+// `IS_SLOPPY`, 1024, is a function's written outside strict mode, for `library/`.
 
 // A shape one object has to itself, changed in place.
 const IS_DICTIONARY = 1;
@@ -216,6 +217,7 @@ const FAIL_NO_PRIVATE = 32;
 const FAIL_PRIVATE_TWICE = 33;
 const FAIL_PRIVATE_READONLY = 34;
 const FAIL_REVOKED = 40;
+const FAIL_PRIVATE_FROZEN = 41;
 
 /**
  * @param {i32} index a place in the table of intrinsics
@@ -320,13 +322,13 @@ function failStack() {
  */
 function call(callee, receiver, count, args) {
 	if (!isCallable(callee)) {
-		fail(FAIL_NOT_FUNCTION, callee, undefinedValue());
+		fail(FAIL_NOT_FUNCTION, undefinedValue(), callee);
 	}
 	return invoke(callee, receiver, undefinedValue(), count, args);
 }
 
 /**
- * @param {i64} callee a callable object
+ * @param {i64} callee what is called
  * @param {i64} receiver what `this` is
  * @param {i32} count how many of the arguments below it takes
  * @param {i64} first an argument
@@ -336,6 +338,9 @@ function call(callee, receiver, count, args) {
  * @returns {i64} what it returned
  */
 function callWith(callee, receiver, count, first, second, third, fourth) {
+	if (!isCallable(callee)) {
+		fail(FAIL_NOT_FUNCTION, undefinedValue(), callee);
+	}
 	const top = load32(STACK_TOP);
 	store64(top, first);
 	store64(top + 8, second);
@@ -418,7 +423,12 @@ function createFrom(newTarget, fallback, kind) {
 			intrinsic(KEY_PROTOTYPE);
 	const prototype =
 		isThird && isObject(own) ? own : get(newTarget, intrinsic(KEY_PROTOTYPE));
-	return newObject(isObject(prototype) ? prototype : intrinsic(fallback), kind);
+	if (isObject(prototype)) return newObject(prototype, kind);
+	// `GetFunctionRealm`: there is one realm, but a revoked proxy has none.
+	let realm = newTarget;
+	while (classOf(realm) === CLASS_PROXY) realm = proxyTarget(realm);
+	if (!isObject(realm)) fail(FAIL_REVOKED, fromInt(1), undefinedValue());
+	return newObject(intrinsic(fallback), kind);
 }
 
 /**
@@ -2164,6 +2174,38 @@ function ownKeys(value) {
 }
 
 /**
+ * @param {i64} value an object
+ * @returns {boolean} whether `for…in` finds nothing in its prototypes, nor could tell that they were looked at
+ */
+function listsAlone(value) {
+	let object = low32(value);
+	if ((flagsOf(object) & HAS_HOOKS) !== 0) return false;
+	object = load32(load32(object + OBJECT_SHAPE) + SHAPE_PROTOTYPE);
+	while (object !== 0) {
+		if (
+			(flagsOf(object) & HAS_HOOKS) !== 0 ||
+			load32(object + OBJECT_ELEMENT_COUNT) !== 0 ||
+			load32(object + OBJECT_CLASS) === CLASS_STRING
+		) {
+			return false;
+		}
+		const shape = load32(object + OBJECT_SHAPE);
+		const count = load32(shape + SHAPE_COUNT);
+		for (let i = 0; i < count; i++) {
+			const entry = entryAt(shape, i);
+			if (
+				(load32(entry + 8) & ENUMERABLE) !== 0 &&
+				load64(entry) !== holeValue()
+			) {
+				return false;
+			}
+		}
+		object = load32(shape + SHAPE_PROTOTYPE);
+	}
+	return true;
+}
+
+/**
  * @param {i32} shape a shape with array indexes among its keys
  * @param {i64} keys the array they go to, in order
  * @returns {void}
@@ -2334,6 +2376,9 @@ function hasPrivate(value, key) {
  */
 function addPrivate(value, key, held, flags) {
 	if (hasPrivate(value, key)) fail(FAIL_PRIVATE_TWICE, key, value);
+	if ((flagsOf(low32(value)) & NOT_EXTENSIBLE) !== 0) {
+		fail(FAIL_PRIVATE_FROZEN, key, value);
+	}
 	addProperty(low32(value), key, flags, held);
 }
 
@@ -2561,7 +2606,7 @@ function isArray(value) {
 	let at = value;
 	while (classOf(at) === CLASS_PROXY) {
 		at = proxyTarget(at);
-		if (!isObject(at)) fail(FAIL_REVOKED, undefinedValue(), undefinedValue());
+		if (!isObject(at)) fail(FAIL_REVOKED, fromInt(0), undefinedValue());
 	}
 	return classOf(at) === CLASS_ARRAY;
 }
@@ -2615,6 +2660,7 @@ module.exports = {
 	isTrue,
 	keyValue,
 	linkClass,
+	listsAlone,
 	mapArgument,
 	moveElements,
 	newAccessor,

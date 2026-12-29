@@ -21,7 +21,7 @@ const { RangeError, TypeError } = require("./errors");
 const NUMBER_PROTOTYPE = 4;
 const CLASS_NUMBER = 5;
 const INFINITY = 1 / 0;
-const NOT_A_NUMBER = 0 / 0;
+const NOT_A_NUMBER = runtime.toNumber(undefined);
 const MAXIMUM_SAFE = 9007199254740991;
 // From here on, `toFixed` and `toString` write an exponent.
 const MOST_PLAIN = 1e21;
@@ -81,7 +81,7 @@ defineValue(NumberClass, "NaN", NOT_A_NUMBER, 0);
  * @returns {boolean} whether it is a finite number
  */
 const isFiniteNumber = (value) =>
-	typeof value === "number" && value - value === 0;
+	typeof value === "number" && value < INFINITY && value > -INFINITY;
 
 /**
  * @param {unknown} value any value

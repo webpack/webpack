@@ -167,7 +167,7 @@ function toPrimitive(value, hint) {
 	const method = get(value, intrinsic(SYMBOL_TO_PRIMITIVE));
 	if (!isNullish(method)) {
 		if (!isCallable(method)) {
-			fail(FAIL_NOT_FUNCTION, method, undefinedValue());
+			fail(FAIL_NOT_FUNCTION, undefinedValue(), method);
 		}
 		const result = callWith(
 			method,
@@ -567,7 +567,7 @@ function instanceOf(value, target) {
 		is = ordinaryHasInstance(target, value);
 	} else {
 		if (!isCallable(method)) {
-			fail(FAIL_NOT_FUNCTION, method, undefinedValue());
+			fail(FAIL_NOT_FUNCTION, undefinedValue(), method);
 		}
 		is = toBoolean(
 			callWith(

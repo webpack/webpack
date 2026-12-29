@@ -23,6 +23,7 @@ const STRING_PROTOTYPE = 3;
 const CLASS_STRING = 6;
 const CLASS_REGEXP = 60;
 const CLASS_STRING_ITERATOR = 61;
+const NOT_A_NUMBER = runtime.toNumber(undefined);
 const MAXIMUM_LENGTH = 536870888;
 const MOST_PARTS = 4294967295;
 const HIGHEST_POINT = 1114111;
@@ -406,7 +407,7 @@ defineMethods(stringIteratorPrototype, {
 			return { value: undefined, done: true };
 		}
 		const point = runtime.pointAt(text, at);
-		runtime.setExtra(this, point > 65535 ? at + 2 : at + 1);
+		runtime.setExtra(this, at + (point > 65535 ? 2 : 1));
 		return { value: runtime.textOfPoint(point), done: false };
 	}
 });
@@ -463,7 +464,7 @@ defineMethods(prototype, {
 		const text = textOfThis(this, "charCodeAt");
 		const place = runtime.toInteger(position);
 		return place < 0 || place >= text.length
-			? 0 / 0
+			? NOT_A_NUMBER
 			: runtime.unitAt(text, place);
 	},
 	codePointAt(position) {
