@@ -46,7 +46,8 @@ const {
 const { agreement } = require("../../../tooling/compare-tools-harness");
 const {
 	meaningReports,
-	noticeReports
+	noticeReports,
+	sweepRespellings
 } = require("../../helpers/syntaxInvariants/css");
 
 // Read before anything clears the mock: an unguarded script installs while
@@ -153,6 +154,26 @@ describe("compare-css-tools — the notices relation", () => {
 	it("should read a `/*!` in a string as no notice, and one after a `url()` as one", () => {
 		expect(noticeReports('a{b:"/*! x */"}', "a{}")).toEqual([]);
 		expect(noticeReports("a{b:url(it's)}/*! x */", "a{}")).toHaveLength(1);
+	});
+});
+
+describe("compare-css-tools — the respelling relations", () => {
+	it("asks each respelling alone, as another may hide what it moves", () => {
+		/**
+		 * @param {string} css a stylesheet
+		 * @returns {string} its print, wrong only for an escape beside a value with no leading zero
+		 */
+		const minify = (css) =>
+			css.includes("\\61 ") && css.includes(":.5")
+				? 'a{content:"x";opacity:1}'
+				: 'a{content:"x";opacity:.5}';
+		const source = "a{content:'x';opacity:.5}";
+
+		expect(
+			sweepRespellings(minify, source, minify(source)).map(
+				({ relation }) => relation
+			)
+		).toEqual(["respelling escape"]);
 	});
 });
 

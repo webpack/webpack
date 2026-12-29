@@ -44,7 +44,6 @@ const { lifecycleRelation } = require("./lifecycle");
 const {
 	hasher,
 	meaningRelation,
-	movingRespellings,
 	noticeRelation,
 	oneLine,
 	pathSpanWalk,
@@ -1000,16 +999,8 @@ const sweepRespellings = (minify, css, minified) => {
 	/** @type {import("./relations").Report[]} */
 	const reports = [];
 	const sites = cssSites(css);
-	const moving = movingRespellings({
-		respellings: CSS_RESPELLINGS.filter((one) => wantedRespelling(one.name)),
-		sites,
-		respell: (respelling) => respell(css, sites, respelling),
-		says: tokenMeaning,
-		minify,
-		source: css,
-		printed: minified
-	});
-	for (const respelling of moving) {
+	for (const respelling of CSS_RESPELLINGS) {
+		if (!wantedRespelling(respelling.name)) continue;
 		/**
 		 * @param {Site[]} subset the sites to respell
 		 * @returns {Finding | null} what moved

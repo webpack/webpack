@@ -1138,8 +1138,10 @@ describe("compare-tools-harness", () => {
 		});
 
 		it("prints a source it leaves be once, unless its output is printed otherwise", () => {
-			const minify = jest.fn((/** @type {string} */ source) => source);
-			const reprint = jest.fn((/** @type {string} */ source) => source);
+			/** @type {jest.Mock<string, [string], void>} */
+			const minify = jest.fn((source) => source);
+			/** @type {jest.Mock<string, [string], void>} */
+			const reprint = jest.fn((source) => source);
 
 			idempotence({ minify, source: "a", says });
 			expect(minify).toHaveBeenCalledTimes(1);
@@ -1226,6 +1228,7 @@ describe("compare-tools-harness", () => {
 			}).map(({ name }) => name);
 
 		it("asks those writing no site in common by one print", () => {
+			/** @type {jest.Mock<string, [], void>} */
 			const minify = jest.fn(() => "");
 
 			expect(moving(minify, [letter, digit, unread])).toEqual([]);
@@ -1234,6 +1237,7 @@ describe("compare-tools-harness", () => {
 		});
 
 		it("asks those writing the same site by a print each", () => {
+			/** @type {jest.Mock<string, [], void>} */
 			const minify = jest.fn(() => "");
 
 			expect(moving(minify, [letter, writing("other", "a", "@")])).toEqual([]);
@@ -1264,6 +1268,7 @@ describe("compare-tools-harness", () => {
 		});
 
 		it("asks nothing of one writing what is there", () => {
+			/** @type {jest.Mock<string, [], void>} */
 			const minify = jest.fn(() => "");
 
 			expect(moving(minify, [writing("same", "a", "a")])).toEqual([]);
@@ -1273,7 +1278,8 @@ describe("compare-tools-harness", () => {
 
 	describe("remembering", () => {
 		it("reads each of the last few texts once", () => {
-			const read = jest.fn((/** @type {string} */ text) => text.length);
+			/** @type {jest.Mock<number, [string], void>} */
+			const read = jest.fn((text) => text.length);
 			const length = remembering(read);
 
 			for (const text of ["a", "bb", "a", "ccc", "dddd", "a"]) {
