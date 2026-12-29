@@ -524,6 +524,10 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
 - **Integers in the JavaScript parser's state:** positions, depths and the
   edition were doubles too; typed `i32`, each needs no conversion. A code point
   read past the end is `NaN` on Node.js, so its functions keep `number`.
+- **Regular expressions found in WebAssembly:** JavaScript walked every literal
+  to build the few `RegExp` and `bigint` values, and kept a flag per value.
+  `three.module.js` took 7.3 ms against 7.6, `lodash.js` 3.95 against 4.1.
+  Inlining a boxed string's release on top gained under 0.5%: dropped.
 - **Inputs cut off anywhere:** `NaN` and a read past the end stop compiled code
   where Node.js goes on. The tests compare fixtures cut at any place: `let q`,
   `a?.` and `<!DOCTYPE d PUBLIC "` differed, and none of 681,678 do now.

@@ -177,15 +177,11 @@ const loadJsParser = async (compiled) => {
 	 * all cost more than the parse. Node.js clears a tree's values when the
 	 * next tree is read, so one read after the next parse throws.
 	 * @param {number} count how many the tree holds
+	 * @param {Map<number, TreeValue>} built those built here, by index
 	 * @returns {TreeValue[]} them, read on demand
 	 */
-	const lazyValues = (count) => {
+	const lazyValues = (count, built) => {
 		const parse = parses;
-		/** @type {TreeValue[]} */
-		const values = [];
-		// Holes until read: filling them took a tenth of a large parse.
-		values.length = count;
-		const read = new Uint8Array(count);
 		/**
 		 * @param {string | symbol} key a property
 		 * @returns {number} the value it indexes, else -1
@@ -197,23 +193,27 @@ const loadJsParser = async (compiled) => {
 				? index
 				: -1;
 		};
+		/** @type {TreeValue[]} */
+		const values = [];
 		return new Proxy(values, {
 			get(target, key) {
+				// Its room is made on the first access: a parse alone needs none.
+				if (target.length === 0) target.length = count;
 				const index = indexOf(key);
-				if (index !== -1 && read[index] === 0) {
+				// No value is `undefined`: a hole is one not read yet.
+				if (index !== -1 && target[index] === undefined) {
 					if (parse !== parses) {
 						throw new Error(
 							"javascript syntax: a tree's values are gone once the next parse starts"
 						);
 					}
-					target[index] = valueAt(index);
-					read[index] = 1;
+					const known = built.get(index);
+					target[index] = known === undefined ? valueAt(index) : known;
 				}
 				return Reflect.get(target, key);
 			},
 			set(target, key, value) {
-				const index = indexOf(key);
-				if (index !== -1) read[index] = 1;
+				if (target.length === 0) target.length = count;
 				return Reflect.set(target, key, value);
 			},
 			has(target, key) {
@@ -224,48 +224,39 @@ const loadJsParser = async (compiled) => {
 	/**
 	 * Compiled code builds no `RegExp` or `bigint`: such a literal's value is
 	 * `null` or its digits there, so it is built here, as on Node.js.
-	 * @param {SyntaxTree} tree the tree, its values read on demand
+	 * @param {SyntaxTree} tree the tree
 	 * @param {string} input the source parsed
+	 * @returns {Map<number, TreeValue>} the values built, by index
 	 */
 	const builtLiterals = (tree, input) => {
+		/** @type {Map<number, TreeValue>} */
+		const built = new Map();
 		const literal = javascript.NodeType.Literal;
 		const slot = tree._valueSlots[literal];
-		const types = tree._types.subarray(0, tree._nodeCount + 1);
-		const bases = tree._bases;
-		const slots = tree._slots;
-		const starts = tree._starts;
-		// Ids run from `1`, `0` standing for no node.
 		for (
-			let node = types.indexOf(literal, 1);
-			node !== -1;
-			node = types.indexOf(literal, node + 1)
+			let node = /** @type {number} */ (wasm.nextUnbuilt(0, literal));
+			node !== 0;
+			node = /** @type {number} */ (wasm.nextUnbuilt(node, literal))
 		) {
-			const value = slots[bases[node] + slot];
-			if (value === 0) continue;
-			const start = starts[node];
-			const end = tree._ends[node];
-			const first = input.charCodeAt(start);
+			const index = tree._slots[tree._bases[node] + slot] - 1;
+			const start = tree._starts[node];
 			// A BigInt literal holds its digits there, a `bigint` on Node.js.
-			if (first >= 48 && first <= 57) {
-				if (input.charCodeAt(end - 1) === 110) {
-					tree._values[value - 1] = BigInt(
-						/** @type {string} */ (tree._values[value - 1])
-					);
-				}
+			if (input.charCodeAt(start) !== 47) {
+				built.set(index, BigInt(/** @type {string} */ (valueAt(index))));
 				continue;
 			}
-			if (first !== 47 || tree._values[value - 1] !== null) continue;
-			const text = input.slice(start, end);
+			const text = input.slice(start, tree._ends[node]);
 			const close = text.lastIndexOf("/");
 			try {
-				tree._values[value - 1] = new RegExp(
-					text.slice(1, close),
-					text.slice(close + 1)
+				built.set(
+					index,
+					new RegExp(text.slice(1, close), text.slice(close + 1))
 				);
 			} catch (_err) {
 				// V8 builds none: the literal holds `null`, as acorn's does.
 			}
 		}
+		return built;
 	};
 	return {
 		...javascript,
@@ -361,8 +352,10 @@ const loadJsParser = async (compiled) => {
 							/** @type {unknown} */ (tree)
 						)[name] = lent[name];
 					}
-					tree._values = lazyValues(tree._valueCount);
-					builtLiterals(tree, input);
+					tree._values = lazyValues(
+						tree._valueCount,
+						builtLiterals(tree, input)
+					);
 					if (wasm.hasLegacyAsserts()) {
 						/** @type {Set<number>} */
 						const marked = new Set();

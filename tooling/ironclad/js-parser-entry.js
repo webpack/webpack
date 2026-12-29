@@ -78,6 +78,29 @@ function cooked(index) {
 }
 
 /**
+ * The next literal compiled code builds no value for, told by its raw text.
+ * @param {i32} node the node to look past, `0` for none
+ * @param {i32} literal the `NodeType` of a literal
+ * @returns {i32} the next regular expression or `bigint`, `0` for none
+ */
+function nextUnbuilt(node, literal) {
+	const { _bases: bases, _slots: slots, _types: types } = A._tree;
+	const count = A._tree._nodeCount;
+	for (let next = node + 1; next <= count; next++) {
+		if (types[next] !== literal) continue;
+		const raw = valueText(slots[bases[next] + 1] - 1);
+		const first = raw.charCodeAt(0);
+		if (
+			first === 47 ||
+			(first >= 48 && first <= 57 && raw.charCodeAt(raw.length - 1) === 110)
+		) {
+			return next;
+		}
+	}
+	return 0;
+}
+
+/**
  * @returns {boolean} whether the tree marks any node as a legacy `assert` clause's
  */
 function hasLegacyAsserts() {
@@ -97,6 +120,7 @@ module.exports = {
 	cooked,
 	hasLegacyAsserts,
 	isLegacyAssert,
+	nextUnbuilt,
 	parse,
 	tree,
 	valueKind,
