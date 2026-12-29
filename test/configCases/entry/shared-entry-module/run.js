@@ -47,8 +47,9 @@ const run = async (build) => {
 					? await import(pathToFileURL(file).toString())
 					: require(file);
 			if (build.format !== "async-node") continue;
+			// Emitted once no chunk is being read; the immediate keeps the loop alive.
 			await new Promise((resolve) => {
-				setTimeout(resolve, 20);
+				process.once("beforeExit", () => setImmediate(resolve));
 			});
 		}
 	}

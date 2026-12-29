@@ -4,6 +4,9 @@ const path = require("path");
 const webpack = require("../../../../");
 const builds = require("./builds");
 
+// The runtime a build reads a chunk with has to load in the Node.js running it.
+const [major] = process.versions.node.split(".", 1);
+
 /** @import { Configuration } from "../../../../" */
 
 /**
@@ -19,7 +22,10 @@ module.exports = (env, { testPath }) => [
 		 */
 		({ name, format, entry, library, runtimeChunk, split }) => ({
 			name,
-			target: format === "web" || format === "async-node" ? format : "node",
+			target:
+				format === "web"
+					? format
+					: `${format === "async-node" ? format : "node"}${major}`,
 			entry,
 			output: {
 				path: path.join(testPath, name),
