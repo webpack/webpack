@@ -402,4 +402,44 @@ describe("ChunkGraph", () => {
 			expect(chunkGraph.getNumberOfModuleChunks(newModule)).toBe(0);
 		});
 	});
+
+	describe("copying module hashes from the build before", () => {
+		/**
+		 * @returns {{ previous: ChunkGraph, current: ChunkGraph, module: RawModule }} two chunk graphs holding one module in a chunk of runtime "main"
+		 */
+		const createGraphs = () => {
+			const moduleGraph = new ModuleGraph();
+			const module = new RawModule("", "hashed");
+			const chunk = new Chunk("main", false);
+			chunk.runtime = "main";
+			const previous = new ChunkGraph(moduleGraph, "xxhash64");
+			const current = new ChunkGraph(moduleGraph, "xxhash64");
+			previous.connectChunkAndModule(chunk, module);
+			current.connectChunkAndModule(chunk, module);
+			return { previous, current, module };
+		};
+
+		it("copies the hash of each runtime of the module", () => {
+			const { previous, current, module } = createGraphs();
+			previous.setModuleHashes(module, "main", "abcdef", "abc");
+			expect(current._copyModuleHashes(previous, module, "XXXXXX")).toBe(true);
+			expect(current.getModuleHash(module, "main")).toBe("abcdef");
+			expect(current.getRenderedModuleHash(module, "main")).toBe("abc");
+		});
+
+		it("copies nothing where the build before hashed no runtime of the module", () => {
+			const { previous, current, module } = createGraphs();
+			expect(current._copyModuleHashes(previous, module, "XXXXXX")).toBe(false);
+			previous.setModuleHashes(module, "other", "abcdef", "abc");
+			expect(current._copyModuleHashes(previous, module, "XXXXXX")).toBe(false);
+			expect(current.hasModuleHashes(module, "main")).toBeFalsy();
+		});
+
+		it("copies no hash whose hashing failed, so hashing again reports the error", () => {
+			const { previous, current, module } = createGraphs();
+			previous.setModuleHashes(module, "main", "XXXXXX", "XXXX");
+			expect(current._copyModuleHashes(previous, module, "XXXXXX")).toBe(false);
+			expect(current.hasModuleHashes(module, "main")).toBeFalsy();
+		});
+	});
 });
