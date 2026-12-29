@@ -442,9 +442,8 @@ describe("TypeScript fixtures", () => {
 	it("keeps a full tree whose ESTree objects nothing read", () => {
 		const source = fixture("typescript", "class-members-in-full").repeat(20);
 		const program = parser.parseProgram(source, 0, { typescript: true });
-		const estree = /** @type {import("estree").Program} */ (
-			parser.toEstreeObject(program)
-		);
+		const estree = parser.toEstreeObject(program);
+		if (estree === null) throw new Error("Missing TypeScript program");
 		expect(parser.fromEstreeObject(estree, source, { typescript: true })).toBe(
 			program
 		);

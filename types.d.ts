@@ -11246,6 +11246,7 @@ type EstreeInput =
 	| ThisExpression
 	| ThrowStatement
 	| TryStatement
+	| TypeScriptEstreeProgramInput
 	| UnaryExpression
 	| UpdateExpression
 	| VariableDeclaration
@@ -45202,11 +45203,7 @@ declare namespace exports {
 					export let sourceFile: null;
 					export let preserveParens: boolean;
 				}
-				export let fromEstreeObject: (
-					program: Program,
-					input: string,
-					options?: { typescript?: boolean }
-				) => number;
+				export let fromEstreeObject: fromEstreeObject;
 				export let getLineInfo: (input: string, offset: number) => Position;
 				export let getOptions: (
 					opts?: null | Partial<OptionsSyntaxParser>
@@ -45358,85 +45355,7 @@ declare namespace exports {
 				) => { tree: JavascriptSyntaxTree; program: number };
 				export let takeParsedTree: () => null | JavascriptSyntaxTree;
 				export let throwIfWalking: () => void;
-				export let toEstreeObject: (
-					node: number,
-					options?: EstreeObjectOptions
-				) =>
-					| null
-					| ArrayExpression
-					| ArrayPattern
-					| ArrowFunctionExpression
-					| AssignmentExpression
-					| AssignmentPattern
-					| AssignmentProperty
-					| AwaitExpression
-					| BigIntLiteral
-					| BinaryExpression
-					| BlockStatement
-					| BreakStatement
-					| CatchClause
-					| ChainExpression
-					| ClassBody
-					| ClassDeclaration
-					| ClassExpression
-					| ConditionalExpression
-					| ContinueStatement
-					| DebuggerStatement
-					| DoWhileStatement
-					| EmptyStatement
-					| ExportAllDeclaration
-					| ExportDefaultDeclaration
-					| ExportNamedDeclaration
-					| ExportSpecifier
-					| ExpressionStatement
-					| ForInStatement
-					| ForOfStatement
-					| ForStatement
-					| FunctionDeclaration
-					| FunctionExpression
-					| Identifier
-					| IfStatement
-					| ImportDeclaration
-					| ImportDefaultSpecifier
-					| ImportExpressionImport
-					| ImportNamespaceSpecifier
-					| ImportSpecifier
-					| LabeledStatement
-					| LogicalExpression
-					| MemberExpression
-					| MetaProperty
-					| MethodDefinition
-					| NewExpression
-					| ObjectExpression
-					| ObjectPattern
-					| PrivateIdentifier
-					| Program
-					| Property
-					| PropertyDefinition
-					| RegExpLiteral
-					| RestElement
-					| ReturnStatement
-					| SequenceExpression
-					| SimpleCallExpression
-					| SimpleLiteral
-					| SpreadElement
-					| StaticBlock
-					| Super
-					| SwitchCase
-					| SwitchStatement
-					| TaggedTemplateExpression
-					| TemplateElement
-					| TemplateLiteral
-					| ThisExpression
-					| ThrowStatement
-					| TryStatement
-					| UnaryExpression
-					| UpdateExpression
-					| VariableDeclaration
-					| VariableDeclarator
-					| WhileStatement
-					| WithStatement
-					| YieldExpression;
+				export let toEstreeObject: toEstreeObject;
 				export namespace tokContexts {
 					export let bStat: TokContext;
 					export let bExpr: TokContext;
@@ -45592,85 +45511,7 @@ declare namespace exports {
 			}
 			/** exposed as `webpack.javascript.syntax.compressionPlugin`; unstable API @experimental */ export const compressionPlugin: JavascriptPlugin;
 			/** exposed as `webpack.javascript.syntax.manglePlugin`; unstable API @experimental */ export const manglePlugin: JavascriptPlugin;
-			/** exposed as `webpack.javascript.syntax.toEstreeObject`; unstable API @experimental */ export const toEstreeObject: (
-				node: number,
-				options?: EstreeObjectOptions
-			) =>
-				| null
-				| ArrayExpression
-				| ArrayPattern
-				| ArrowFunctionExpression
-				| AssignmentExpression
-				| AssignmentPattern
-				| AssignmentProperty
-				| AwaitExpression
-				| BigIntLiteral
-				| BinaryExpression
-				| BlockStatement
-				| BreakStatement
-				| CatchClause
-				| ChainExpression
-				| ClassBody
-				| ClassDeclaration
-				| ClassExpression
-				| ConditionalExpression
-				| ContinueStatement
-				| DebuggerStatement
-				| DoWhileStatement
-				| EmptyStatement
-				| ExportAllDeclaration
-				| ExportDefaultDeclaration
-				| ExportNamedDeclaration
-				| ExportSpecifier
-				| ExpressionStatement
-				| ForInStatement
-				| ForOfStatement
-				| ForStatement
-				| FunctionDeclaration
-				| FunctionExpression
-				| Identifier
-				| IfStatement
-				| ImportDeclaration
-				| ImportDefaultSpecifier
-				| ImportExpressionImport
-				| ImportNamespaceSpecifier
-				| ImportSpecifier
-				| LabeledStatement
-				| LogicalExpression
-				| MemberExpression
-				| MetaProperty
-				| MethodDefinition
-				| NewExpression
-				| ObjectExpression
-				| ObjectPattern
-				| PrivateIdentifier
-				| Program
-				| Property
-				| PropertyDefinition
-				| RegExpLiteral
-				| RestElement
-				| ReturnStatement
-				| SequenceExpression
-				| SimpleCallExpression
-				| SimpleLiteral
-				| SpreadElement
-				| StaticBlock
-				| Super
-				| SwitchCase
-				| SwitchStatement
-				| TaggedTemplateExpression
-				| TemplateElement
-				| TemplateLiteral
-				| ThisExpression
-				| ThrowStatement
-				| TryStatement
-				| UnaryExpression
-				| UpdateExpression
-				| VariableDeclaration
-				| VariableDeclarator
-				| WhileStatement
-				| WithStatement
-				| YieldExpression;
+			/** exposed as `webpack.javascript.syntax.toEstreeObject`; unstable API @experimental */ export const toEstreeObject: toEstreeObject;
 			/** Usage: `const { analyzeScope } = webpack.javascript.syntax.scopes; analyzeScope(parser.parseProgram(code, 0, { scopes: true }))`. @experimental exposed as `webpack.javascript.syntax.scopes`; unstable API */ export namespace scopes {
 				export let analyzeScope: (
 					program: number,
@@ -47258,7 +47099,35 @@ declare namespace exports {
 		LoaderContextLibIndex as LoaderContext
 	};
 }
+
+/**
+ * Writes an ESTree program another parser built, or a plugin, into a new tree
+ * that `A` then reads in place of the last parse's, `toEstreeObject`'s way back.
+ * Its object of the tree `A` reads, unread, leaves `A` on that tree.
+ */
+declare interface fromEstreeObject {
+	(
+		program: TypeScriptEstreeProgramInput,
+		input: string,
+		options: { typescript: true }
+	): TypeScriptProgramHandle;
+	(program: Program, input: string, options?: { typescript?: boolean }): number;
+}
 declare interface parseProgram {
+	(
+		input: string,
+		pos: undefined | number,
+		options: JavascriptParseOptions & {
+			typescript: true;
+			parseError?: undefined;
+		}
+	): TypeScriptProgramHandle;
+	(
+		input: string,
+		pos: undefined | number,
+		options: JavascriptParseOptions & { typescript: true }
+	): undefined | TypeScriptProgramHandle;
+
 	/**
 	 * Parse a program, ECMA-262 §16.1 or §16.2, into a `SyntaxTree` read through
 	 * `A`, its node ids valid until the next JavaScript parse.
@@ -47273,6 +47142,97 @@ declare interface parseProgram {
 		pos?: number,
 		options?: JavascriptParseOptions
 	): undefined | number;
+}
+
+/**
+ * The ESTree object of a node of the last parse, the same object each time it
+ * is asked for with the same options. A long node's child is made when its
+ * field is first read, from the tree: the next parse copies what they read.
+ */
+declare interface toEstreeObject {
+	(
+		node: TypeScriptProgramHandle,
+		options?: EstreeObjectOptions
+	): null | TypeScriptEstreeProgram;
+	(
+		node: number,
+		options?: EstreeObjectOptions
+	):
+		| null
+		| ArrayExpression
+		| ArrayPattern
+		| ArrowFunctionExpression
+		| AssignmentExpression
+		| AssignmentPattern
+		| AssignmentProperty
+		| AwaitExpression
+		| BigIntLiteral
+		| BinaryExpression
+		| BlockStatement
+		| BreakStatement
+		| CatchClause
+		| ChainExpression
+		| ClassBody
+		| ClassDeclaration
+		| ClassExpression
+		| ConditionalExpression
+		| ContinueStatement
+		| DebuggerStatement
+		| DoWhileStatement
+		| EmptyStatement
+		| ExportAllDeclaration
+		| ExportDefaultDeclaration
+		| ExportNamedDeclaration
+		| ExportSpecifier
+		| ExpressionStatement
+		| ForInStatement
+		| ForOfStatement
+		| ForStatement
+		| FunctionDeclaration
+		| FunctionExpression
+		| Identifier
+		| IfStatement
+		| ImportDeclaration
+		| ImportDefaultSpecifier
+		| ImportExpressionImport
+		| ImportNamespaceSpecifier
+		| ImportSpecifier
+		| LabeledStatement
+		| LogicalExpression
+		| MemberExpression
+		| MetaProperty
+		| MethodDefinition
+		| NewExpression
+		| ObjectExpression
+		| ObjectPattern
+		| PrivateIdentifier
+		| Program
+		| Property
+		| PropertyDefinition
+		| RegExpLiteral
+		| RestElement
+		| ReturnStatement
+		| SequenceExpression
+		| SimpleCallExpression
+		| SimpleLiteral
+		| SpreadElement
+		| StaticBlock
+		| Super
+		| SwitchCase
+		| SwitchStatement
+		| TaggedTemplateExpression
+		| TemplateElement
+		| TemplateLiteral
+		| ThisExpression
+		| ThrowStatement
+		| TryStatement
+		| UnaryExpression
+		| UpdateExpression
+		| VariableDeclaration
+		| VariableDeclarator
+		| WhileStatement
+		| WithStatement
+		| YieldExpression;
 }
 
 /**
@@ -47305,5 +47265,972 @@ declare interface webpack {
 	 */
 	(options: MultiConfiguration): MultiCompiler;
 }
+
+/* GENERATED by tooling/generate-js-data.js - do not edit. */
+
+/** Offsets of a full tree's materialized node. */
+interface TypeScriptEstreeBase {
+	start: number;
+	end: number;
+	range?: [number, number];
+	loc?: import("estree").SourceLocation;
+}
+
+/** Input is structural: external parsers need not depend on webpack's node types. */
+interface TypeScriptEstreeProgramInput {
+	type: "Program";
+	body: readonly { type: string }[];
+	sourceType: "script" | "module";
+}
+
+/** A full TypeScript program's numeric handle, not a different runtime value. */
+type TypeScriptProgramHandle = number & {
+	readonly __typescriptProgram: true;
+};
+
+/** The full tree's node kinds and fields. */
+interface TypeScriptEstreeIdentifier extends TypeScriptEstreeBase {
+	type: "Identifier";
+	name: string;
+	optional: boolean;
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreePrivateIdentifier extends TypeScriptEstreeBase {
+	type: "PrivateIdentifier";
+	name: string;
+}
+interface TypeScriptEstreeLiteral extends TypeScriptEstreeBase {
+	type: "Literal";
+	value: string | number | bigint | boolean | RegExp | null;
+	raw: string | null;
+	regex?: { pattern: string; flags: string };
+	bigint?: string;
+}
+interface TypeScriptEstreeMemberExpression extends TypeScriptEstreeBase {
+	type: "MemberExpression";
+	object: TypeScriptEstreeChild;
+	property: TypeScriptEstreeChild;
+	computed: boolean;
+	optional?: boolean;
+}
+interface TypeScriptEstreeCallExpression extends TypeScriptEstreeBase {
+	type: "CallExpression";
+	callee: TypeScriptEstreeChild;
+	arguments: TypeScriptEstreeChild[];
+	optional?: boolean;
+	typeArguments: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeNewExpression extends TypeScriptEstreeBase {
+	type: "NewExpression";
+	callee: TypeScriptEstreeChild;
+	arguments: TypeScriptEstreeChild[];
+	typeArguments: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeExpressionStatement extends TypeScriptEstreeBase {
+	type: "ExpressionStatement";
+	expression: TypeScriptEstreeChild;
+	directive?: string | boolean;
+}
+interface TypeScriptEstreeVariableDeclarator extends TypeScriptEstreeBase {
+	type: "VariableDeclarator";
+	id: TypeScriptEstreeChild;
+	init: TypeScriptEstreeChild;
+	definite: boolean;
+}
+interface TypeScriptEstreeVariableDeclaration extends TypeScriptEstreeBase {
+	type: "VariableDeclaration";
+	declarations: TypeScriptEstreeChild[];
+	kind: string | null;
+	declare: boolean;
+}
+interface TypeScriptEstreeProperty extends TypeScriptEstreeBase {
+	type: "Property";
+	method?: boolean;
+	shorthand?: boolean;
+	computed?: boolean;
+	key: TypeScriptEstreeChild;
+	value: TypeScriptEstreeChild;
+	kind: string | null;
+}
+interface TypeScriptEstreeBinaryExpression extends TypeScriptEstreeBase {
+	type: "BinaryExpression";
+	left: TypeScriptEstreeChild;
+	operator: string | null;
+	right: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeLogicalExpression extends TypeScriptEstreeBase {
+	type: "LogicalExpression";
+	left: TypeScriptEstreeChild;
+	operator: string | null;
+	right: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeAssignmentExpression extends TypeScriptEstreeBase {
+	type: "AssignmentExpression";
+	operator: string | null;
+	left: TypeScriptEstreeChild;
+	right: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeAssignmentPattern extends TypeScriptEstreeBase {
+	type: "AssignmentPattern";
+	left: TypeScriptEstreeChild;
+	right: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeBlockStatement extends TypeScriptEstreeBase {
+	type: "BlockStatement";
+	body: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeStaticBlock extends TypeScriptEstreeBase {
+	type: "StaticBlock";
+	body: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeClassBody extends TypeScriptEstreeBase {
+	type: "ClassBody";
+	body: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeProgram extends TypeScriptEstreeBase {
+	type: "Program";
+	body: TypeScriptEstreeNode[];
+	sourceType: "script" | "module";
+}
+interface TypeScriptEstreeReturnStatement extends TypeScriptEstreeBase {
+	type: "ReturnStatement";
+	argument: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeThrowStatement extends TypeScriptEstreeBase {
+	type: "ThrowStatement";
+	argument: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeAwaitExpression extends TypeScriptEstreeBase {
+	type: "AwaitExpression";
+	argument: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeSpreadElement extends TypeScriptEstreeBase {
+	type: "SpreadElement";
+	argument: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeRestElement extends TypeScriptEstreeBase {
+	type: "RestElement";
+	argument: TypeScriptEstreeChild;
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeYieldExpression extends TypeScriptEstreeBase {
+	type: "YieldExpression";
+	delegate: boolean;
+	argument: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeUnaryExpression extends TypeScriptEstreeBase {
+	type: "UnaryExpression";
+	operator: string | null;
+	prefix: boolean;
+	argument: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeUpdateExpression extends TypeScriptEstreeBase {
+	type: "UpdateExpression";
+	operator: string | null;
+	prefix: boolean;
+	argument: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeArrayExpression extends TypeScriptEstreeBase {
+	type: "ArrayExpression";
+	elements: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeArrayPattern extends TypeScriptEstreeBase {
+	type: "ArrayPattern";
+	elements: TypeScriptEstreeChild[];
+	optional: boolean;
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeObjectExpression extends TypeScriptEstreeBase {
+	type: "ObjectExpression";
+	properties: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeObjectPattern extends TypeScriptEstreeBase {
+	type: "ObjectPattern";
+	properties: TypeScriptEstreeChild[];
+	optional: boolean;
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeThisExpression extends TypeScriptEstreeBase {
+	type: "ThisExpression";
+}
+interface TypeScriptEstreeSuper extends TypeScriptEstreeBase {
+	type: "Super";
+}
+interface TypeScriptEstreeEmptyStatement extends TypeScriptEstreeBase {
+	type: "EmptyStatement";
+}
+interface TypeScriptEstreeDebuggerStatement extends TypeScriptEstreeBase {
+	type: "DebuggerStatement";
+}
+interface TypeScriptEstreeFunctionExpression extends TypeScriptEstreeBase {
+	type: "FunctionExpression";
+	id: TypeScriptEstreeChild;
+	expression: boolean;
+	generator?: boolean;
+	async?: boolean;
+	params: TypeScriptEstreeChild[];
+	body: TypeScriptEstreeChild;
+	typeParameters: TypeScriptEstreeChild;
+	returnType: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeFunctionDeclaration extends TypeScriptEstreeBase {
+	type: "FunctionDeclaration";
+	id: TypeScriptEstreeChild;
+	expression: boolean;
+	generator?: boolean;
+	async?: boolean;
+	params: TypeScriptEstreeChild[];
+	body: TypeScriptEstreeChild;
+	typeParameters: TypeScriptEstreeChild;
+	returnType: TypeScriptEstreeChild;
+	declare: boolean;
+}
+interface TypeScriptEstreeArrowFunctionExpression extends TypeScriptEstreeBase {
+	type: "ArrowFunctionExpression";
+	id: TypeScriptEstreeChild;
+	expression: boolean;
+	generator?: boolean;
+	async?: boolean;
+	params: TypeScriptEstreeChild[];
+	body: TypeScriptEstreeChild;
+	typeParameters: TypeScriptEstreeChild;
+	returnType: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeIfStatement extends TypeScriptEstreeBase {
+	type: "IfStatement";
+	test: TypeScriptEstreeChild;
+	consequent: TypeScriptEstreeChild;
+	alternate: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeConditionalExpression extends TypeScriptEstreeBase {
+	type: "ConditionalExpression";
+	test: TypeScriptEstreeChild;
+	consequent: TypeScriptEstreeChild;
+	alternate: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeParenthesizedExpression extends TypeScriptEstreeBase {
+	type: "ParenthesizedExpression";
+	expression: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreePropertyDefinition extends TypeScriptEstreeBase {
+	type: "PropertyDefinition";
+	static: boolean;
+	computed: boolean;
+	key: TypeScriptEstreeChild;
+	value: TypeScriptEstreeChild;
+	typeAnnotation: TypeScriptEstreeChild;
+	accessibility?: string | boolean;
+	readonly: boolean;
+	override: boolean;
+	optional: boolean;
+	definite: boolean;
+	declare: boolean;
+}
+interface TypeScriptEstreeMethodDefinition extends TypeScriptEstreeBase {
+	type: "MethodDefinition";
+	static: boolean;
+	computed: boolean;
+	key: TypeScriptEstreeChild;
+	kind: string | null;
+	value: TypeScriptEstreeChild;
+	accessibility?: string | boolean;
+	override: boolean;
+	optional: boolean;
+}
+interface TypeScriptEstreeTemplateElement extends TypeScriptEstreeBase {
+	type: "TemplateElement";
+	value: { raw: string; cooked: string | null };
+	tail: boolean;
+}
+interface TypeScriptEstreeTemplateLiteral extends TypeScriptEstreeBase {
+	type: "TemplateLiteral";
+	expressions: TypeScriptEstreeChild[];
+	quasis: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeTaggedTemplateExpression extends TypeScriptEstreeBase {
+	type: "TaggedTemplateExpression";
+	tag: TypeScriptEstreeChild;
+	quasi: TypeScriptEstreeChild;
+	typeArguments: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeSequenceExpression extends TypeScriptEstreeBase {
+	type: "SequenceExpression";
+	expressions: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeSwitchCase extends TypeScriptEstreeBase {
+	type: "SwitchCase";
+	consequent: TypeScriptEstreeChild[];
+	test: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeSwitchStatement extends TypeScriptEstreeBase {
+	type: "SwitchStatement";
+	discriminant: TypeScriptEstreeChild;
+	cases: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeForStatement extends TypeScriptEstreeBase {
+	type: "ForStatement";
+	init: TypeScriptEstreeChild;
+	test: TypeScriptEstreeChild;
+	update: TypeScriptEstreeChild;
+	body: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeForInStatement extends TypeScriptEstreeBase {
+	type: "ForInStatement";
+	left: TypeScriptEstreeChild;
+	right: TypeScriptEstreeChild;
+	body: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeForOfStatement extends TypeScriptEstreeBase {
+	type: "ForOfStatement";
+	await?: boolean;
+	left: TypeScriptEstreeChild;
+	right: TypeScriptEstreeChild;
+	body: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeWhileStatement extends TypeScriptEstreeBase {
+	type: "WhileStatement";
+	test: TypeScriptEstreeChild;
+	body: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeDoWhileStatement extends TypeScriptEstreeBase {
+	type: "DoWhileStatement";
+	body: TypeScriptEstreeChild;
+	test: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeWithStatement extends TypeScriptEstreeBase {
+	type: "WithStatement";
+	object: TypeScriptEstreeChild;
+	body: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeLabeledStatement extends TypeScriptEstreeBase {
+	type: "LabeledStatement";
+	body: TypeScriptEstreeChild;
+	label: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeBreakStatement extends TypeScriptEstreeBase {
+	type: "BreakStatement";
+	label: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeContinueStatement extends TypeScriptEstreeBase {
+	type: "ContinueStatement";
+	label: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTryStatement extends TypeScriptEstreeBase {
+	type: "TryStatement";
+	block: TypeScriptEstreeChild;
+	handler: TypeScriptEstreeChild;
+	finalizer: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeCatchClause extends TypeScriptEstreeBase {
+	type: "CatchClause";
+	param: TypeScriptEstreeChild;
+	body: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeClassDeclaration extends TypeScriptEstreeBase {
+	type: "ClassDeclaration";
+	id: TypeScriptEstreeChild;
+	superClass: TypeScriptEstreeChild;
+	body: TypeScriptEstreeChild;
+	typeParameters: TypeScriptEstreeChild;
+	superTypeArguments: TypeScriptEstreeChild;
+	implements: TypeScriptEstreeChild[];
+	abstract: boolean;
+	declare: boolean;
+}
+interface TypeScriptEstreeClassExpression extends TypeScriptEstreeBase {
+	type: "ClassExpression";
+	id: TypeScriptEstreeChild;
+	superClass: TypeScriptEstreeChild;
+	body: TypeScriptEstreeChild;
+	typeParameters: TypeScriptEstreeChild;
+	superTypeArguments: TypeScriptEstreeChild;
+	implements: TypeScriptEstreeChild[];
+	abstract: boolean;
+	declare: boolean;
+}
+interface TypeScriptEstreeChainExpression extends TypeScriptEstreeBase {
+	type: "ChainExpression";
+	expression: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeImportDeclaration extends TypeScriptEstreeBase {
+	type: "ImportDeclaration";
+	specifiers: TypeScriptEstreeChild[];
+	source: TypeScriptEstreeChild;
+	attributes?: TypeScriptEstreeChild[];
+	phase?: string | boolean;
+	importKind: string | null;
+}
+interface TypeScriptEstreeImportSpecifier extends TypeScriptEstreeBase {
+	type: "ImportSpecifier";
+	imported: TypeScriptEstreeChild;
+	local: TypeScriptEstreeChild;
+	importKind: string | null;
+}
+interface TypeScriptEstreeImportDefaultSpecifier extends TypeScriptEstreeBase {
+	type: "ImportDefaultSpecifier";
+	local: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeImportNamespaceSpecifier extends TypeScriptEstreeBase {
+	type: "ImportNamespaceSpecifier";
+	local: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeImportAttribute extends TypeScriptEstreeBase {
+	type: "ImportAttribute";
+	key: TypeScriptEstreeChild;
+	value: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeImportExpression extends TypeScriptEstreeBase {
+	type: "ImportExpression";
+	source: TypeScriptEstreeChild;
+	options?: TypeScriptEstreeChild;
+	phase?: string | boolean;
+}
+interface TypeScriptEstreeExportNamedDeclaration extends TypeScriptEstreeBase {
+	type: "ExportNamedDeclaration";
+	declaration: TypeScriptEstreeChild;
+	specifiers: TypeScriptEstreeChild[];
+	source: TypeScriptEstreeChild;
+	attributes?: TypeScriptEstreeChild[];
+	exportKind: string | null;
+}
+interface TypeScriptEstreeExportDefaultDeclaration extends TypeScriptEstreeBase {
+	type: "ExportDefaultDeclaration";
+	declaration: TypeScriptEstreeChild;
+	exportKind: string | null;
+}
+interface TypeScriptEstreeExportAllDeclaration extends TypeScriptEstreeBase {
+	type: "ExportAllDeclaration";
+	exported?: TypeScriptEstreeChild;
+	source: TypeScriptEstreeChild;
+	attributes?: TypeScriptEstreeChild[];
+	exportKind: string | null;
+}
+interface TypeScriptEstreeExportSpecifier extends TypeScriptEstreeBase {
+	type: "ExportSpecifier";
+	local: TypeScriptEstreeChild;
+	exported: TypeScriptEstreeChild;
+	exportKind: string | null;
+}
+interface TypeScriptEstreeMetaProperty extends TypeScriptEstreeBase {
+	type: "MetaProperty";
+	meta: TypeScriptEstreeChild;
+	property: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSAbstractMethodDefinition extends TypeScriptEstreeBase {
+	type: "TSAbstractMethodDefinition";
+	static: boolean;
+	computed: boolean;
+	key: TypeScriptEstreeChild;
+	kind: string | null;
+	value: TypeScriptEstreeChild;
+	accessibility?: string | boolean;
+	override: boolean;
+	optional: boolean;
+}
+interface TypeScriptEstreeTSAbstractPropertyDefinition extends TypeScriptEstreeBase {
+	type: "TSAbstractPropertyDefinition";
+	static: boolean;
+	computed: boolean;
+	key: TypeScriptEstreeChild;
+	value: TypeScriptEstreeChild;
+	typeAnnotation: TypeScriptEstreeChild;
+	accessibility?: string | boolean;
+	readonly: boolean;
+	override: boolean;
+	optional: boolean;
+	definite: boolean;
+	declare: boolean;
+}
+interface TypeScriptEstreeTSAnyKeyword extends TypeScriptEstreeBase {
+	type: "TSAnyKeyword";
+}
+interface TypeScriptEstreeTSArrayType extends TypeScriptEstreeBase {
+	type: "TSArrayType";
+	elementType: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSAsExpression extends TypeScriptEstreeBase {
+	type: "TSAsExpression";
+	expression: TypeScriptEstreeChild;
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSBigIntKeyword extends TypeScriptEstreeBase {
+	type: "TSBigIntKeyword";
+}
+interface TypeScriptEstreeTSBooleanKeyword extends TypeScriptEstreeBase {
+	type: "TSBooleanKeyword";
+}
+interface TypeScriptEstreeTSCallSignatureDeclaration extends TypeScriptEstreeBase {
+	type: "TSCallSignatureDeclaration";
+	typeParameters: TypeScriptEstreeChild;
+	params: TypeScriptEstreeChild[];
+	returnType: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSClassImplements extends TypeScriptEstreeBase {
+	type: "TSClassImplements";
+	expression: TypeScriptEstreeChild;
+	typeArguments: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSConditionalType extends TypeScriptEstreeBase {
+	type: "TSConditionalType";
+	checkType: TypeScriptEstreeChild;
+	extendsType: TypeScriptEstreeChild;
+	trueType: TypeScriptEstreeChild;
+	falseType: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSConstructSignatureDeclaration extends TypeScriptEstreeBase {
+	type: "TSConstructSignatureDeclaration";
+	typeParameters: TypeScriptEstreeChild;
+	params: TypeScriptEstreeChild[];
+	returnType: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSConstructorType extends TypeScriptEstreeBase {
+	type: "TSConstructorType";
+	abstract: boolean;
+	typeParameters: TypeScriptEstreeChild;
+	params: TypeScriptEstreeChild[];
+	returnType: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSDeclareFunction extends TypeScriptEstreeBase {
+	type: "TSDeclareFunction";
+	id: TypeScriptEstreeChild;
+	expression: boolean;
+	generator: boolean;
+	async: boolean;
+	params: TypeScriptEstreeChild[];
+	body: TypeScriptEstreeChild;
+	typeParameters: TypeScriptEstreeChild;
+	returnType: TypeScriptEstreeChild;
+	declare: boolean;
+}
+interface TypeScriptEstreeTSEmptyBodyFunctionExpression extends TypeScriptEstreeBase {
+	type: "TSEmptyBodyFunctionExpression";
+	id: TypeScriptEstreeChild;
+	expression: boolean;
+	generator: boolean;
+	async: boolean;
+	params: TypeScriptEstreeChild[];
+	body: TypeScriptEstreeChild;
+	typeParameters: TypeScriptEstreeChild;
+	returnType: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSEnumBody extends TypeScriptEstreeBase {
+	type: "TSEnumBody";
+	members: TypeScriptEstreeTSEnumMember[];
+}
+interface TypeScriptEstreeTSEnumDeclaration extends TypeScriptEstreeBase {
+	type: "TSEnumDeclaration";
+	const: boolean;
+	id: TypeScriptEstreeIdentifier;
+	body: TypeScriptEstreeTSEnumBody;
+	declare: boolean;
+}
+interface TypeScriptEstreeTSEnumMember extends TypeScriptEstreeBase {
+	type: "TSEnumMember";
+	computed: boolean;
+	id: TypeScriptEstreeChild;
+	initializer: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSExportAssignment extends TypeScriptEstreeBase {
+	type: "TSExportAssignment";
+	expression: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSExternalModuleReference extends TypeScriptEstreeBase {
+	type: "TSExternalModuleReference";
+	expression: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSFunctionType extends TypeScriptEstreeBase {
+	type: "TSFunctionType";
+	typeParameters: TypeScriptEstreeChild;
+	params: TypeScriptEstreeChild[];
+	returnType: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSImportEqualsDeclaration extends TypeScriptEstreeBase {
+	type: "TSImportEqualsDeclaration";
+	importKind: string | null;
+	id: TypeScriptEstreeChild;
+	moduleReference: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSImportType extends TypeScriptEstreeBase {
+	type: "TSImportType";
+	source: TypeScriptEstreeChild;
+	options: TypeScriptEstreeChild;
+	qualifier: TypeScriptEstreeChild;
+	typeArguments: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSIndexSignature extends TypeScriptEstreeBase {
+	type: "TSIndexSignature";
+	accessibility?: string | boolean;
+	static: boolean;
+	readonly: boolean;
+	parameters: TypeScriptEstreeChild[];
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSIndexedAccessType extends TypeScriptEstreeBase {
+	type: "TSIndexedAccessType";
+	objectType: TypeScriptEstreeChild;
+	indexType: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSInferType extends TypeScriptEstreeBase {
+	type: "TSInferType";
+	typeParameter: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSInstantiationExpression extends TypeScriptEstreeBase {
+	type: "TSInstantiationExpression";
+	expression: TypeScriptEstreeChild;
+	typeArguments: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSInterfaceBody extends TypeScriptEstreeBase {
+	type: "TSInterfaceBody";
+	body: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeTSInterfaceDeclaration extends TypeScriptEstreeBase {
+	type: "TSInterfaceDeclaration";
+	id: TypeScriptEstreeIdentifier;
+	typeParameters: TypeScriptEstreeChild;
+	extends: TypeScriptEstreeChild[];
+	body: TypeScriptEstreeChild;
+	declare: boolean;
+}
+interface TypeScriptEstreeTSInterfaceHeritage extends TypeScriptEstreeBase {
+	type: "TSInterfaceHeritage";
+	expression: TypeScriptEstreeChild;
+	typeArguments: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSIntersectionType extends TypeScriptEstreeBase {
+	type: "TSIntersectionType";
+	types: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeTSIntrinsicKeyword extends TypeScriptEstreeBase {
+	type: "TSIntrinsicKeyword";
+}
+interface TypeScriptEstreeTSLiteralType extends TypeScriptEstreeBase {
+	type: "TSLiteralType";
+	literal: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSMappedType extends TypeScriptEstreeBase {
+	type: "TSMappedType";
+	readonly?: string | boolean;
+	key: TypeScriptEstreeChild;
+	constraint: TypeScriptEstreeChild;
+	nameType: TypeScriptEstreeChild;
+	optional?: string | boolean;
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSMethodSignature extends TypeScriptEstreeBase {
+	type: "TSMethodSignature";
+	readonly: boolean;
+	computed: boolean;
+	key: TypeScriptEstreeChild;
+	kind: string | null;
+	optional: boolean;
+	typeParameters: TypeScriptEstreeChild;
+	params: TypeScriptEstreeChild[];
+	returnType: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSModuleBlock extends TypeScriptEstreeBase {
+	type: "TSModuleBlock";
+	body: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeTSModuleDeclaration extends TypeScriptEstreeBase {
+	type: "TSModuleDeclaration";
+	declare: boolean;
+	global: boolean;
+	kind: string | null;
+	id: TypeScriptEstreeChild;
+	body: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSNamedTupleMember extends TypeScriptEstreeBase {
+	type: "TSNamedTupleMember";
+	label: TypeScriptEstreeChild;
+	optional: boolean;
+	elementType: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSNamespaceExportDeclaration extends TypeScriptEstreeBase {
+	type: "TSNamespaceExportDeclaration";
+	id: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSNeverKeyword extends TypeScriptEstreeBase {
+	type: "TSNeverKeyword";
+}
+interface TypeScriptEstreeTSNonNullExpression extends TypeScriptEstreeBase {
+	type: "TSNonNullExpression";
+	expression: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSNullKeyword extends TypeScriptEstreeBase {
+	type: "TSNullKeyword";
+}
+interface TypeScriptEstreeTSNumberKeyword extends TypeScriptEstreeBase {
+	type: "TSNumberKeyword";
+}
+interface TypeScriptEstreeTSObjectKeyword extends TypeScriptEstreeBase {
+	type: "TSObjectKeyword";
+}
+interface TypeScriptEstreeTSOptionalType extends TypeScriptEstreeBase {
+	type: "TSOptionalType";
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSParameterProperty extends TypeScriptEstreeBase {
+	type: "TSParameterProperty";
+	accessibility?: string | boolean;
+	override: boolean;
+	readonly: boolean;
+	parameter: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSPropertySignature extends TypeScriptEstreeBase {
+	type: "TSPropertySignature";
+	readonly: boolean;
+	computed: boolean;
+	key: TypeScriptEstreeChild;
+	optional: boolean;
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSQualifiedName extends TypeScriptEstreeBase {
+	type: "TSQualifiedName";
+	left: TypeScriptEstreeChild;
+	right: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSRestType extends TypeScriptEstreeBase {
+	type: "TSRestType";
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSSatisfiesExpression extends TypeScriptEstreeBase {
+	type: "TSSatisfiesExpression";
+	expression: TypeScriptEstreeChild;
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSStringKeyword extends TypeScriptEstreeBase {
+	type: "TSStringKeyword";
+}
+interface TypeScriptEstreeTSSymbolKeyword extends TypeScriptEstreeBase {
+	type: "TSSymbolKeyword";
+}
+interface TypeScriptEstreeTSTemplateLiteralType extends TypeScriptEstreeBase {
+	type: "TSTemplateLiteralType";
+	quasis: TypeScriptEstreeChild[];
+	types: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeTSThisType extends TypeScriptEstreeBase {
+	type: "TSThisType";
+}
+interface TypeScriptEstreeTSTupleType extends TypeScriptEstreeBase {
+	type: "TSTupleType";
+	elementTypes: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeTSTypeAliasDeclaration extends TypeScriptEstreeBase {
+	type: "TSTypeAliasDeclaration";
+	id: TypeScriptEstreeIdentifier;
+	typeParameters: TypeScriptEstreeChild;
+	typeAnnotation: TypeScriptEstreeChild;
+	declare: boolean;
+}
+interface TypeScriptEstreeTSTypeAnnotation extends TypeScriptEstreeBase {
+	type: "TSTypeAnnotation";
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSTypeAssertion extends TypeScriptEstreeBase {
+	type: "TSTypeAssertion";
+	typeAnnotation: TypeScriptEstreeChild;
+	expression: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSTypeLiteral extends TypeScriptEstreeBase {
+	type: "TSTypeLiteral";
+	members: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeTSTypeOperator extends TypeScriptEstreeBase {
+	type: "TSTypeOperator";
+	operator: string | null;
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSTypeParameter extends TypeScriptEstreeBase {
+	type: "TSTypeParameter";
+	const: boolean;
+	in: boolean;
+	out: boolean;
+	name: TypeScriptEstreeChild;
+	constraint: TypeScriptEstreeChild;
+	default: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSTypeParameterDeclaration extends TypeScriptEstreeBase {
+	type: "TSTypeParameterDeclaration";
+	params: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeTSTypeParameterInstantiation extends TypeScriptEstreeBase {
+	type: "TSTypeParameterInstantiation";
+	params: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeTSTypePredicate extends TypeScriptEstreeBase {
+	type: "TSTypePredicate";
+	asserts: boolean;
+	parameterName: TypeScriptEstreeChild;
+	typeAnnotation: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSTypeQuery extends TypeScriptEstreeBase {
+	type: "TSTypeQuery";
+	exprName: TypeScriptEstreeChild;
+	typeArguments: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSTypeReference extends TypeScriptEstreeBase {
+	type: "TSTypeReference";
+	typeName: TypeScriptEstreeChild;
+	typeArguments: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeTSUndefinedKeyword extends TypeScriptEstreeBase {
+	type: "TSUndefinedKeyword";
+}
+interface TypeScriptEstreeTSUnionType extends TypeScriptEstreeBase {
+	type: "TSUnionType";
+	types: TypeScriptEstreeChild[];
+}
+interface TypeScriptEstreeTSUnknownKeyword extends TypeScriptEstreeBase {
+	type: "TSUnknownKeyword";
+}
+interface TypeScriptEstreeTSVoidKeyword extends TypeScriptEstreeBase {
+	type: "TSVoidKeyword";
+}
+
+type TypeScriptEstreeNode =
+	| TypeScriptEstreeIdentifier
+	| TypeScriptEstreePrivateIdentifier
+	| TypeScriptEstreeLiteral
+	| TypeScriptEstreeMemberExpression
+	| TypeScriptEstreeCallExpression
+	| TypeScriptEstreeNewExpression
+	| TypeScriptEstreeExpressionStatement
+	| TypeScriptEstreeVariableDeclarator
+	| TypeScriptEstreeVariableDeclaration
+	| TypeScriptEstreeProperty
+	| TypeScriptEstreeBinaryExpression
+	| TypeScriptEstreeLogicalExpression
+	| TypeScriptEstreeAssignmentExpression
+	| TypeScriptEstreeAssignmentPattern
+	| TypeScriptEstreeBlockStatement
+	| TypeScriptEstreeStaticBlock
+	| TypeScriptEstreeClassBody
+	| TypeScriptEstreeProgram
+	| TypeScriptEstreeReturnStatement
+	| TypeScriptEstreeThrowStatement
+	| TypeScriptEstreeAwaitExpression
+	| TypeScriptEstreeSpreadElement
+	| TypeScriptEstreeRestElement
+	| TypeScriptEstreeYieldExpression
+	| TypeScriptEstreeUnaryExpression
+	| TypeScriptEstreeUpdateExpression
+	| TypeScriptEstreeArrayExpression
+	| TypeScriptEstreeArrayPattern
+	| TypeScriptEstreeObjectExpression
+	| TypeScriptEstreeObjectPattern
+	| TypeScriptEstreeThisExpression
+	| TypeScriptEstreeSuper
+	| TypeScriptEstreeEmptyStatement
+	| TypeScriptEstreeDebuggerStatement
+	| TypeScriptEstreeFunctionExpression
+	| TypeScriptEstreeFunctionDeclaration
+	| TypeScriptEstreeArrowFunctionExpression
+	| TypeScriptEstreeIfStatement
+	| TypeScriptEstreeConditionalExpression
+	| TypeScriptEstreeParenthesizedExpression
+	| TypeScriptEstreePropertyDefinition
+	| TypeScriptEstreeMethodDefinition
+	| TypeScriptEstreeTemplateElement
+	| TypeScriptEstreeTemplateLiteral
+	| TypeScriptEstreeTaggedTemplateExpression
+	| TypeScriptEstreeSequenceExpression
+	| TypeScriptEstreeSwitchCase
+	| TypeScriptEstreeSwitchStatement
+	| TypeScriptEstreeForStatement
+	| TypeScriptEstreeForInStatement
+	| TypeScriptEstreeForOfStatement
+	| TypeScriptEstreeWhileStatement
+	| TypeScriptEstreeDoWhileStatement
+	| TypeScriptEstreeWithStatement
+	| TypeScriptEstreeLabeledStatement
+	| TypeScriptEstreeBreakStatement
+	| TypeScriptEstreeContinueStatement
+	| TypeScriptEstreeTryStatement
+	| TypeScriptEstreeCatchClause
+	| TypeScriptEstreeClassDeclaration
+	| TypeScriptEstreeClassExpression
+	| TypeScriptEstreeChainExpression
+	| TypeScriptEstreeImportDeclaration
+	| TypeScriptEstreeImportSpecifier
+	| TypeScriptEstreeImportDefaultSpecifier
+	| TypeScriptEstreeImportNamespaceSpecifier
+	| TypeScriptEstreeImportAttribute
+	| TypeScriptEstreeImportExpression
+	| TypeScriptEstreeExportNamedDeclaration
+	| TypeScriptEstreeExportDefaultDeclaration
+	| TypeScriptEstreeExportAllDeclaration
+	| TypeScriptEstreeExportSpecifier
+	| TypeScriptEstreeMetaProperty
+	| TypeScriptEstreeTSAbstractMethodDefinition
+	| TypeScriptEstreeTSAbstractPropertyDefinition
+	| TypeScriptEstreeTSAnyKeyword
+	| TypeScriptEstreeTSArrayType
+	| TypeScriptEstreeTSAsExpression
+	| TypeScriptEstreeTSBigIntKeyword
+	| TypeScriptEstreeTSBooleanKeyword
+	| TypeScriptEstreeTSCallSignatureDeclaration
+	| TypeScriptEstreeTSClassImplements
+	| TypeScriptEstreeTSConditionalType
+	| TypeScriptEstreeTSConstructSignatureDeclaration
+	| TypeScriptEstreeTSConstructorType
+	| TypeScriptEstreeTSDeclareFunction
+	| TypeScriptEstreeTSEmptyBodyFunctionExpression
+	| TypeScriptEstreeTSEnumBody
+	| TypeScriptEstreeTSEnumDeclaration
+	| TypeScriptEstreeTSEnumMember
+	| TypeScriptEstreeTSExportAssignment
+	| TypeScriptEstreeTSExternalModuleReference
+	| TypeScriptEstreeTSFunctionType
+	| TypeScriptEstreeTSImportEqualsDeclaration
+	| TypeScriptEstreeTSImportType
+	| TypeScriptEstreeTSIndexSignature
+	| TypeScriptEstreeTSIndexedAccessType
+	| TypeScriptEstreeTSInferType
+	| TypeScriptEstreeTSInstantiationExpression
+	| TypeScriptEstreeTSInterfaceBody
+	| TypeScriptEstreeTSInterfaceDeclaration
+	| TypeScriptEstreeTSInterfaceHeritage
+	| TypeScriptEstreeTSIntersectionType
+	| TypeScriptEstreeTSIntrinsicKeyword
+	| TypeScriptEstreeTSLiteralType
+	| TypeScriptEstreeTSMappedType
+	| TypeScriptEstreeTSMethodSignature
+	| TypeScriptEstreeTSModuleBlock
+	| TypeScriptEstreeTSModuleDeclaration
+	| TypeScriptEstreeTSNamedTupleMember
+	| TypeScriptEstreeTSNamespaceExportDeclaration
+	| TypeScriptEstreeTSNeverKeyword
+	| TypeScriptEstreeTSNonNullExpression
+	| TypeScriptEstreeTSNullKeyword
+	| TypeScriptEstreeTSNumberKeyword
+	| TypeScriptEstreeTSObjectKeyword
+	| TypeScriptEstreeTSOptionalType
+	| TypeScriptEstreeTSParameterProperty
+	| TypeScriptEstreeTSPropertySignature
+	| TypeScriptEstreeTSQualifiedName
+	| TypeScriptEstreeTSRestType
+	| TypeScriptEstreeTSSatisfiesExpression
+	| TypeScriptEstreeTSStringKeyword
+	| TypeScriptEstreeTSSymbolKeyword
+	| TypeScriptEstreeTSTemplateLiteralType
+	| TypeScriptEstreeTSThisType
+	| TypeScriptEstreeTSTupleType
+	| TypeScriptEstreeTSTypeAliasDeclaration
+	| TypeScriptEstreeTSTypeAnnotation
+	| TypeScriptEstreeTSTypeAssertion
+	| TypeScriptEstreeTSTypeLiteral
+	| TypeScriptEstreeTSTypeOperator
+	| TypeScriptEstreeTSTypeParameter
+	| TypeScriptEstreeTSTypeParameterDeclaration
+	| TypeScriptEstreeTSTypeParameterInstantiation
+	| TypeScriptEstreeTSTypePredicate
+	| TypeScriptEstreeTSTypeQuery
+	| TypeScriptEstreeTSTypeReference
+	| TypeScriptEstreeTSUndefinedKeyword
+	| TypeScriptEstreeTSUnionType
+	| TypeScriptEstreeTSUnknownKeyword
+	| TypeScriptEstreeTSVoidKeyword;
+type TypeScriptEstreeChild = TypeScriptEstreeNode | null;
 
 export = exports;
