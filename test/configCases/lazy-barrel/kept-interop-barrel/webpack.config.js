@@ -1,6 +1,7 @@
 "use strict";
 
 const path = require("path");
+const checkBuildOrder = require("../_helpers/checkBuildOrder");
 
 /** @import { Compiler, Configuration, NormalModule } from "../../../../" */
 
@@ -22,16 +23,20 @@ const checkDeferred = (compiler) => {
 };
 
 /** @type {Configuration[]} */
-module.exports = [false, true].map((concatenateModules) => ({
-	entry: "./index.js",
-	module: {
-		parser: { javascript: { exportsPresence: false } }
-	},
-	optimization: {
-		sideEffects: true,
-		providedExports: true,
-		usedExports: true,
-		concatenateModules
-	},
-	plugins: [checkDeferred]
-}));
+module.exports = [false, true].map((concatenateModules) =>
+	checkBuildOrder(
+		{
+			entry: "./index.js",
+			module: {
+				parser: { javascript: { exportsPresence: false } }
+			},
+			optimization: {
+				sideEffects: true,
+				providedExports: true,
+				usedExports: true,
+				concatenateModules
+			}
+		},
+		[checkDeferred]
+	)
+);
