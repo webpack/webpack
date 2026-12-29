@@ -3551,6 +3551,21 @@ describe("ironclad/compiled programs", () => {
 		expect(() => values[values.length - 1]).toThrow(
 			"a tree's values are gone once the next parse starts"
 		);
+		// Thousands of comments copied out grow the memory while they are read.
+		const ownSource = require("fs").readFileSync(
+			path.join(__dirname, "../../../lib/javascript/syntax-parser.js"),
+			"utf8"
+		);
+		const [copied, collected] = [facade, real].map((parser) => {
+			/** @type {import("../../../lib/javascript/syntax-parser").CollectedComment[]} */
+			const comments = [];
+			parser.parseProgram(ownSource, 0, { sourceType: "script", comments });
+			return comments.map(({ type, value, start, end }) =>
+				[type, start, end, value].join(" ")
+			);
+		});
+		expect(collected.length).toBeGreaterThan(1000);
+		expect(copied).toEqual(collected);
 		for (const cut of cutFixtures("javascript", "index.js", 60)) {
 			for (const options of [
 				{},
@@ -4833,6 +4848,20 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("starts each array as zeros, in memory used before and past it", async () => {
+		expect(
+			await differences("reused-arrays", [
+				...callsOf("reused", [
+					[1, 1],
+					[100, 60],
+					[5000, 3000],
+					[20000, 9000],
+					[90000, -9000]
+				])
+			])
+		).toEqual([]);
+	});
+
 	it("reads strings out after the memory grows, past the view it kept", async () => {
 		const long = "w".repeat(200000);
 		expect(
@@ -5906,7 +5935,7 @@ describe("ironclad/heap", () => {
 		["liveBlocks", []],
 		["release", [0]],
 		["release", [408]],
-		["release", [131488]],
+		["release", [100416]],
 		["liveBlocks", []]
 	];
 
@@ -5924,9 +5953,9 @@ describe("ironclad/heap", () => {
 		// The released block comes back for a size of the same class.
 		expect(heap.allocate(10)).toBe(first);
 		expect(heap.allocate(100000)).toBe(408);
-		expect(heap.allocate(2000)).toBe(131488);
+		expect(heap.allocate(2000)).toBe(100416);
 		expect(heap.liveBlocks()).toBe(4);
-		for (const address of [first, second, 408, 131488]) heap.release(address);
+		for (const address of [first, second, 408, 100416]) heap.release(address);
 		expect(() => heap.release(first)).toThrow("unreachable");
 		expect(heap.liveBlocks()).toBe(0);
 	});
@@ -5954,7 +5983,7 @@ describe("ironclad/heap", () => {
 			0,
 			0,
 			408,
-			131488,
+			100416,
 			2,
 			undefined,
 			undefined,
@@ -6019,6 +6048,60 @@ describe("ironclad/heap", () => {
 			"unreachable"
 		]);
 		expect(exercise(compiled)).toEqual(expected);
+	});
+
+	it("cuts huge blocks to size and merges the freed ones beside each other, compiled as on Node.js", async () => {
+		/**
+		 * @param {typeof import("../../../tooling/ironclad/heap")} heap a heap, fresh
+		 * @returns {(number | boolean)[]} what each step gave
+		 */
+		const exercise = (heap) => {
+			const [first, second, third, last] = [300000, 100000, 200000, 70000].map(
+				(size) => heap.allocate(size)
+			);
+			const log = [heap.blockSize(second), third - second];
+			// Freed out of order, the two merge, and the best fit is cut from them.
+			heap.release(second);
+			heap.release(first);
+			const cut = heap.allocate(150000);
+			const rest = heap.allocate(250000);
+			log.push(cut - first, rest - cut);
+			// The smaller of two that fit is taken.
+			heap.release(cut);
+			heap.release(third);
+			log.push(heap.allocate(140000) - first);
+			heap.release(first);
+			// The last one freed takes all of them back to where the heap began.
+			heap.release(rest);
+			heap.release(last);
+			log.push(heap.allocate(900000) - first);
+			heap.release(first);
+			// Between 1 and 64 KiB, two sizes to each power of two.
+			for (const size of [1025, 1537, 2049, 3073, 49153, 65536]) {
+				const block = heap.allocate(size);
+				log.push(heap.blockSize(block));
+				heap.release(block);
+			}
+			return [...log, heap.liveBlocks()];
+		};
+		const { loadFresh } = require("../../../tooling/ironclad/compare");
+		const expected = exercise(
+			/** @type {typeof import("../../../tooling/ironclad/heap")} */ (
+				/** @type {unknown} */ (loadFresh(HEAP))
+			)
+		);
+		expect(expected).toEqual([
+			100000, 100008, 0, 150008, 0, 0, 1536, 2048, 3072, 4096, 65536, 65536, 0
+		]);
+		expect(
+			exercise(
+				/** @type {typeof import("../../../tooling/ironclad/heap")} */ (
+					/** @type {unknown} */ (
+						instantiate(await compile(fs.readFileSync(HEAP, "utf8"), HEAP))
+					)
+				)
+			)
+		).toEqual(expected);
 	});
 
 	it("runs memory.js on Node.js as the instructions it stands for", () => {

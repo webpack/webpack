@@ -16,7 +16,7 @@ const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
-const { HEAP_START } = require("./heap");
+const { HEAP_START, UNTOUCHED } = require("./heap");
 const { DROP_METHOD, implementedClass, withImplBlocks } = require("./impls");
 const { instantiate } = require("./instantiate");
 const { BITS, LOW, STRING, VALUE } = require("./maps");
@@ -360,7 +360,7 @@ const addArrayHelpers = (module, binaryen) => {
 		NEW_ARRAY,
 		binaryen.createType([binaryen.i32, binaryen.i32]),
 		binaryen.i32,
-		[binaryen.i32, binaryen.i32],
+		[binaryen.i32, binaryen.i32, binaryen.i32],
 		module.block(
 			null,
 			[
@@ -373,6 +373,7 @@ const addArrayHelpers = (module, binaryen) => {
 					module.unreachable()
 				),
 				module.local.set(3, module.i32.shl(get(0), get(1))),
+				module.local.set(4, module.i32.load(0, 4, module.i32.const(UNTOUCHED))),
 				module.local.set(
 					2,
 					module.call(
@@ -383,10 +384,18 @@ const addArrayHelpers = (module, binaryen) => {
 				),
 				module.if(module.i32.eqz(get(2)), module.unreachable()),
 				module.i32.store(0, 4, get(2), get(0)),
-				module.memory.fill(
-					module.i32.add(get(2), module.i32.const(4)),
-					module.i32.const(0),
-					get(3)
+				// Memory never used is zero already, and stays untouched until written.
+				module.local.set(
+					4,
+					module.i32.sub(get(4), module.i32.add(get(2), module.i32.const(4)))
+				),
+				module.if(
+					module.i32.gt_s(get(4), module.i32.const(0)),
+					module.memory.fill(
+						module.i32.add(get(2), module.i32.const(4)),
+						module.i32.const(0),
+						module.select(module.i32.lt_u(get(4), get(3)), get(4), get(3))
+					)
 				),
 				get(2)
 			],

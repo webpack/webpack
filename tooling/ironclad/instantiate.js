@@ -146,6 +146,17 @@ const instantiate = (compiled) => {
 		if (bytes.buffer !== buffer) bytes = Buffer.from(buffer);
 		return bytes;
 	};
+	let view = new DataView(new ArrayBuffer(0));
+	/**
+	 * @returns {DataView} the memory as it is now, read at any alignment
+	 */
+	const memoryView = () => {
+		const { buffer } = memoryBytes();
+		if (view.buffer !== buffer) {
+			view = new DataView(/** @type {ArrayBuffer} */ (buffer));
+		}
+		return view;
+	};
 	let words = new Int32Array(0);
 	/**
 	 * @returns {Int32Array} the memory as it is now, as words
@@ -371,24 +382,23 @@ const instantiate = (compiled) => {
 	 */
 	const returnArrays = () => {
 		for (const [array, { address, element }] of lentArrays) {
-			const view = new DataView(
-				/** @type {WebAssembly.Memory} */ (raw.memory).buffer
-			);
-			const length = view.getInt32(address, true);
-			const data = view.getInt32(address + 12, true);
+			const length = memoryView().getInt32(address, true);
+			const data = memoryView().getInt32(address + 12, true);
 			const slot = slotOf(element);
 			array.length = length;
 			const shape = compiled.classes[element];
 			for (let i = 0; i < length; i++) {
 				if (shape !== undefined) {
-					array[i] = copyOut(shape, view.getInt32(data + i * slot, true));
+					// A getter copied out may grow the memory, which ends every view of it.
+					const item = memoryView().getInt32(data + i * slot, true);
+					array[i] = copyOut(shape, item);
 					continue;
 				}
-				array[i] = readItem(element, view, data + i * slot);
+				array[i] = readItem(element, memoryView(), data + i * slot);
 			}
 			if (element === "string") {
 				for (let i = 0; i < length; i++) {
-					const text = view.getInt32(data + i * 4, true);
+					const text = memoryView().getInt32(data + i * 4, true);
 					if (text !== 0) release(text);
 				}
 			}

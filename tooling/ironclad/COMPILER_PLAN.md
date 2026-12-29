@@ -584,6 +584,19 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
   | HTML, 4,198       | 94 ms   | 79 ms    |
   | CSS, 6,000        | 102 ms  | 98 ms    |
 
+- **Memory:** a block past 64 KiB took a power of two, up to twice its size, and
+  was never merged once freed. It is cut to size now, merges with its free
+  neighbors and goes back to the bump pointer at the end; an array in memory
+  never used is not cleared. `typescript.js` reserves 70 MB, not 107, and the
+  peaks fell from 38 to 28 MB for `tailwind.min.css` (Node.js 38), 56 to 48 for
+  the HTML document and 25 to 21 for the SVG, in the same time. V8 takes some 15
+  to 20 MB more a process to compile the module, whatever the input; smaller
+  functions saved 2.
+- **In a real build,** tried with a prototype: JavaScript builds took 0 to 6%
+  longer and 14 to 39 MB more, though big files parse twice as fast. Parsing is
+  5% of a production build and 13 to 24% of a development one, and reading the
+  tree from JavaScript, a string at a time, costs what it saves. Markdown read
+  by a loader took 4 to 11% less, but webpack has no Markdown module type.
 - **Inputs cut off anywhere:** `NaN` and a read past the end stop compiled code
   where Node.js goes on. The tests compare fixtures cut at any place: `let q`,
   `a?.` and `<!DOCTYPE d PUBLIC "` differed, and none of 681,678 do now.
