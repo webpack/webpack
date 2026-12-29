@@ -1,0 +1,5 @@
+[
+	{"mode":"minify","module":false,"ecma":2020,"compress":{"ecma":2020},"behavior":true},
+	{"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2},"behavior":true},
+	{"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false},"behavior":true}
+]

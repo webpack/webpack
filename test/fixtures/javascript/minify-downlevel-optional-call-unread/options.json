@@ -1,0 +1,11 @@
+[
+	{"mode":"minify","module":false,"behavior":true},
+	{"mode":"minify","module":false,"behavior":true,"ecma":2020,"compress":{"ecma":2020}},
+	{"mode":"minify","module":false,"behavior":true,"ecma":2020,"compress":{"passes":2,"ecma":2020},"toplevel":true},
+	{"mode":"minify","module":false,"behavior":true,"ecma":2020,"mangle":false,"compress":{"sequences":false,"ecma":2020}},
+	{"mode":"minify","module":false,"behavior":true,"ecma":2020,"compress":{"if_return":false,"conditionals":false,"ecma":2020}},
+	{"mode":"minify","module":false,"behavior":true,"ecma":2020,"compress":{"side_effects":false,"ecma":2020}},
+	{"mode":"minify","module":false,"behavior":true,"ecma":2020,"compress":{"unused":false,"ecma":2020}},
+	{"mode":"minify","module":false,"behavior":true,"ecma":2020,"compress":{"inline":false,"reduce_vars":false,"ecma":2020}},
+	{"mode":"minify","module":false,"behavior":true,"ecma":2015,"compress":{"ecma":2015}}
+]
