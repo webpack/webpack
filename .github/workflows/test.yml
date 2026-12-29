@@ -359,7 +359,8 @@ jobs:
             jest-leak-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-
             jest-leak-${{ runner.os }}-
 
-      - run: yarn test:leak --ci --cacheDirectory .jest-cache
+      # `--maxWorkers=100%`: Jest's default leaves one of the runner's cores idle.
+      - run: yarn test:leak --maxWorkers=100% --ci --cacheDirectory .jest-cache
         env:
           LEAK_SNAPSHOTS: ${{ runner.temp }}/leak-snapshots
 

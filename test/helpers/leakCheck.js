@@ -5,6 +5,9 @@ const path = require("path");
 
 /** @import { Chunk, ChunkGraph, ChunkGroup, CodeGenerationResults, Compilation, Compiler, ModuleGraph, MultiCompiler } from "../../" */
 /** @typedef {WeakRef<Compiler | Compilation | ModuleGraph | ChunkGraph | Chunk | ChunkGroup | CodeGenerationResults>} Tracked what a check holds weakly, to see whether it was freed */
+/** @typedef {{ compiler: Compiler | MultiCompiler | undefined, previous: Tracked[], all: Tracked[] }} Built a case built twice, its compiler still open: what its first build made, and what both did */
+/** @typedef {{ name: string, build: () => Promise<Built> }} LeakCase a case by its `category/name` */
+/** @typedef {{ heldPrevious: number, alive: number }} Leak how many of the first build's objects the rebuild kept, and how many of both outlived closing */
 
 /**
  * @param {[string, string[]][]} groups each reason, with the cases it explains
@@ -18,6 +21,15 @@ const byCase = (groups) => {
 	}
 	return reasons;
 };
+
+/**
+ * Ends the job that read a `WeakRef`, which keeps its target alive until then, so a heap snapshot shows only real retainers.
+ * @returns {Promise<void>} resolves in a later job
+ */
+const endJob = () =>
+	new Promise((resolve) => {
+		setImmediate(resolve);
+	});
 
 /**
  * @param {Tracked[]} refs what should be collected
@@ -38,12 +50,7 @@ const collect = async (refs) => {
 		/** @type {() => void} */ (global.gc)();
 		alive = refs.filter((ref) => ref.deref() !== undefined).length;
 	}
-	// ends the job that read them, so a heap snapshot shows only real retainers
-	await /** @type {Promise<void>} */ (
-		new Promise((resolve) => {
-			setImmediate(resolve);
-		})
-	);
+	await endJob();
 	return alive;
 };
 
@@ -129,11 +136,104 @@ const leftOpen = (before) => {
 	return left.sort();
 };
 
+// How many cases share their collections: each walks the whole heap, which cost
+// more than the builds when every case ran its own two.
+const BATCH_SIZE = 8;
+
+/**
+ * Splits cases into the batches `leaksOf` checks.
+ * @template T
+ * @param {T[]} cases the cases, in order
+ * @returns {T[][]} up to `BATCH_SIZE` of them at a time
+ */
+const inBatches = (cases) => {
+	/** @type {T[][]} */
+	const batches = [];
+	for (let i = 0; i < cases.length; i += BATCH_SIZE) {
+		batches.push(cases.slice(i, i + BATCH_SIZE));
+	}
+	return batches;
+};
+
+/**
+ * @param {Tracked[]} refs what should be collected
+ * @returns {number} how many are still alive
+ */
+const alive = (refs) => refs.filter((ref) => ref.deref() !== undefined).length;
+
+/**
+ * Builds a batch of cases, collects once while their compilers are open and once after they closed.
+ * What a later case takes the place of in a shared slot goes unseen, but the slot then holds that later case's build, so the batch still fails.
+ * @param {string} suite the suite, for its heap snapshots
+ * @param {LeakCase[]} cases the batch
+ * @returns {Promise<{ leaks: Record<string, Leak>, open: string[] }>} each case that leaked, and what the batch left running
+ */
+const leaksOf = async (suite, cases) => {
+	const before = activeResources();
+	/** @type {Map<string, Built>} */
+	const built = new Map();
+	/** @type {Map<string, number>} */
+	const held = new Map();
+	try {
+		for (const { name, build } of cases) {
+			try {
+				built.set(name, await build());
+			} catch (err) {
+				throw new Error(`${name} did not build`, { cause: err });
+			}
+		}
+		// a rebuild must free the build before it while the compiler is still open
+		await collect([...built.values()].flatMap(({ previous }) => previous));
+		const suspects = [...built].filter(
+			([, { previous }]) => alive(previous) > 0
+		);
+		if (suspects.length > 0) {
+			// Another case's open compiler may be what holds it: the errors of its last
+			// build hold a socket, which Node.js reuses for any compiler's requests.
+			for (const each of built.values()) {
+				if (each.compiler === undefined || alive(each.previous) > 0) continue;
+				await close(each.compiler);
+				each.compiler = undefined;
+			}
+			await collect(suspects.flatMap(([, { previous }]) => previous));
+			for (const [name, { previous }] of suspects) {
+				const count = alive(previous);
+				if (count === 0) continue;
+				held.set(name, count);
+			}
+			await endJob();
+			for (const name of held.keys()) snapshot(suite, `${name}-rebuild`);
+		}
+	} finally {
+		for (const each of built.values()) {
+			if (each.compiler !== undefined) await close(each.compiler);
+			each.compiler = undefined;
+		}
+	}
+	await collect([...built.values()].flatMap(({ all }) => all));
+	/** @type {Record<string, Leak>} */
+	const leaks = {};
+	for (const [name, { all }] of built) {
+		const heldPrevious = held.get(name) || 0;
+		const outlived = alive(all);
+		if (heldPrevious > 0 || outlived > 0) {
+			leaks[name] = { heldPrevious, alive: outlived };
+		}
+	}
+	await endJob();
+	for (const [name, leak] of Object.entries(leaks)) {
+		if (leak.alive > 0) snapshot(suite, name);
+	}
+	return { leaks, open: leftOpen(before) };
+};
+
 module.exports = {
 	activeResources,
 	byCase,
 	close,
 	collect,
+	inBatches,
+	leaksOf,
 	leftOpen,
 	snapshot,
 	trackBuild

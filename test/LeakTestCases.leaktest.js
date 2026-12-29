@@ -6,19 +6,17 @@ const fs = require("fs");
 const path = require("path");
 const rimraf = require("rimraf");
 const {
-	activeResources,
 	byCase,
 	close,
-	collect,
-	leftOpen,
-	snapshot,
+	inBatches,
+	leaksOf,
 	trackBuild
 } = require("./helpers/leakCheck");
 const { createOptions, variants } = require("./templates/TestCases");
 
 /** @import { Compilation, Compiler } from ".." */
 /** @import { SuiteConfig } from "./templates/TestCases.js" */
-/** @import { Tracked } from "./helpers/leakCheck.js" */
+/** @import { Built, LeakCase, Tracked } from "./helpers/leakCheck.js" */
 
 // Every `cases/` case built twice, then closed, under a few of the option sets
 // its suites use: the rebuild must free the build before it, and closing must
@@ -64,12 +62,11 @@ const run = (compiler) =>
  * @param {SuiteConfig} suite the option set
  * @param {string} category the case's category
  * @param {string} testName the case
- * @returns {Promise<{ heldPrevious: number, all: Tracked[] }>} how many of the first build's objects the open compiler kept after the second, and everything both builds made
+ * @returns {Promise<Built>} what both builds made, and the compiler, still open
  */
 const buildTwice = async (suite, category, testName) => {
 	const webpack = require("..");
 
-	const name = `${category}/${testName}`;
 	const outputDirectory = path.join(
 		__dirname,
 		"js",
@@ -120,31 +117,11 @@ const buildTwice = async (suite, category, testName) => {
 		const previous = current;
 		current = [];
 		await run(compiler);
-		// a rebuild must free the build before it while the compiler is still open
-		const heldPrevious = await collect(previous);
-		if (heldPrevious > 0) {
-			snapshot("LeakTestCases", `${suite.name}-${name}-rebuild`);
-		}
-		return { heldPrevious, all };
-	} finally {
+		return { compiler, previous, all };
+	} catch (err) {
 		await close(compiler);
+		throw err;
 	}
-};
-
-/**
- * @param {SuiteConfig} suite the option set
- * @param {string} category the case's category
- * @param {string} testName the case
- * @returns {Promise<{ heldPrevious: number, alive: number, open: string[] }>} how many of the first build's objects the rebuild kept, how many outlived closing, and what it left running
- */
-const leaked = async (suite, category, testName) => {
-	const before = activeResources();
-	const { heldPrevious, all } = await buildTwice(suite, category, testName);
-	const alive = await collect(all);
-	if (alive > 0) {
-		snapshot("LeakTestCases", `${suite.name}-${category}/${testName}`);
-	}
-	return { heldPrevious, alive, open: leftOpen(before) };
 };
 
 describe("LeakTestCases", () => {
@@ -162,6 +139,8 @@ describe("LeakTestCases", () => {
 				if (!fs.statSync(categoryDirectory).isDirectory()) continue;
 
 				describe(category, () => {
+					/** @type {LeakCase[]} */
+					const cases = [];
 					for (const testName of fs.readdirSync(categoryDirectory).sort()) {
 						// `_` names a fixture directory, as in `TestCases.js`
 						if (testName.includes("_")) continue;
@@ -175,19 +154,24 @@ describe("LeakTestCases", () => {
 						}
 						const known = KNOWN_LEAKS.get(name);
 
-						(known === undefined ? it : it.skip)(
-							known === undefined
-								? `${testName} frees every build, then everything`
-								: `${testName} leaks: ${known}`,
-							async () => {
-								expect(await leaked(suite, category, testName)).toEqual({
-									heldPrevious: 0,
-									alive: 0,
-									open: []
-								});
-							},
-							120000
-						);
+						if (known !== undefined) {
+							// eslint-disable-next-line jest/no-disabled-tests
+							it.skip(`${testName} leaks: ${known}`, () => {});
+
+							continue;
+						}
+						cases.push({
+							name: `${suite.name}-${name}`,
+							build: () => buildTwice(suite, category, testName)
+						});
+					}
+					for (const batch of inBatches(cases)) {
+						it(`${batch.map((each) => each.name).join(", ")} free every build, then everything`, async () => {
+							expect(await leaksOf("LeakTestCases", batch)).toEqual({
+								leaks: {},
+								open: []
+							});
+						}, 240000);
 					}
 				});
 			}
