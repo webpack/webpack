@@ -88,6 +88,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @typedef {object} CompileOptions
  * @property {string[]=} stubs functions, `name` or `Class.method`, that may stay refused although reached: each traps when called
  * @property {boolean=} sourceMap whether to map the module's code back to each statement's line, for a profiler
+ * @property {boolean=} keepNames whether the module names its functions, for a profile or to link more code to it
  */
 
 /**
@@ -19668,7 +19669,12 @@ const compile = async (
 				binaryen.setDebugInfo(debugInfo);
 			}
 		} else {
-			emitted = { binary: module.emitBinary(), sourceMap: null };
+			if (options.keepNames) binaryen.setDebugInfo(true);
+			try {
+				emitted = { binary: module.emitBinary(), sourceMap: null };
+			} finally {
+				binaryen.setDebugInfo(debugInfo);
+			}
 		}
 		const binary = /** @type {Uint8Array<ArrayBuffer>} */ (emitted.binary);
 		return {

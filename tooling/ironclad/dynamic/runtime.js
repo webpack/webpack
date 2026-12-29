@@ -20,7 +20,6 @@ const {
 	load64,
 	low32,
 	store64,
-	throwValue,
 	trap
 } = require("../memory");
 const {
@@ -43,9 +42,9 @@ const {
 	newSymbol,
 	nullValue,
 	numberOf,
-	openReserve,
 	pack,
 	startCells,
+	stress,
 	symbolDescription,
 	tagOf,
 	textOf,
@@ -68,6 +67,7 @@ const {
 	deleteProperty,
 	extraOf,
 	fail,
+	failStack,
 	fillAccessor,
 	foundFlags,
 	foundValue,
@@ -152,7 +152,6 @@ const {
 const ARRAY_PROTOTYPE = 2;
 const KEY_PROTOTYPE = 14;
 const GLOBAL_OBJECT = 8;
-const HOOK_FAIL = 32;
 const WORD_NEXT = 78;
 const WORD_DONE = 79;
 const WORD_VALUE = 80;
@@ -164,7 +163,6 @@ const ARRAY_ITERATOR_NEXT = 114;
 
 const FAIL_NOT_ITERABLE = 26;
 const FAIL_NOT_AN_OBJECT = 27;
-const FAIL_STACK = 14;
 const FAIL_NOT_FUNCTION = 1;
 const FAIL_READONLY = 4;
 const FAIL_UNINITIALIZED = 8;
@@ -189,24 +187,6 @@ const FRAME = 7;
 function start() {
 	startCells();
 	startObjects();
-}
-
-/**
- * Throws the error a stack that grew too deep is.
- * @returns {void}
- */
-function failStack() {
-	openReserve(true);
-	const error = callHook(
-		HOOK_FAIL,
-		1,
-		fromInt(FAIL_STACK),
-		undefinedValue(),
-		undefinedValue(),
-		undefinedValue()
-	);
-	openReserve(false);
-	throwValue(error);
 }
 
 /**
@@ -933,6 +913,7 @@ module.exports = {
 	startSlowIterator,
 	stepIterator,
 	stopOf,
+	stress,
 	strictEquals,
 	superOf,
 	symbolDescription,

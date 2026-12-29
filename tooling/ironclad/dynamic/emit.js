@@ -361,16 +361,174 @@ const isConstant = ({ op }) =>
 	op === "noScope";
 
 /**
+ * @param {Code} code an operation
+ * @returns {boolean} whether it reads what the caller gave, and keeps alive itself
+ */
+const isGiven = ({ op }) =>
+	op === "argument" ||
+	op === "receiver" ||
+	op === "newTarget" ||
+	op === "callee";
+
+/**
+ * @param {Code} code an operation
+ * @returns {boolean} whether it only orders others, and collects nothing itself
+ */
+const isControl = ({ op }) =>
+	op === "seq" ||
+	op === "if" ||
+	op === "logical" ||
+	op === "block" ||
+	op === "loop" ||
+	op === "try" ||
+	op === "drop" ||
+	op === "setLocal" ||
+	op === "setScoped" ||
+	op === "return" ||
+	op === "throw" ||
+	op === "truth" ||
+	op === "not" ||
+	op === "static";
+
+/**
+ * Finds the locals read after something that may collect, walking a function
+ * from its end. A set of locals is a bit for each one.
+ */
+class Liveness {
+	/**
+	 * @param {(code: Code) => boolean} collects whether an operation may collect, beside those it runs
+	 */
+	constructor(collects) {
+		/** @type {(code: Code) => boolean} */
+		this.collects = collects;
+		/** @type {Map<string, bigint>} */
+		this.labels = new Map();
+		// What the handler of the `try` around reads.
+		/** @type {bigint} */
+		this.thrown = BigInt(0);
+		/** @type {bigint} */
+		this.kept = BigInt(0);
+	}
+
+	/**
+	 * @param {Code} code a function's code
+	 * @returns {bigint} the locals live across a collection
+	 */
+	run(code) {
+		this.walk(code, BigInt(0));
+		return this.kept;
+	}
+
+	/**
+	 * @param {Code} code an operation
+	 * @param {bigint} after the locals read after it
+	 * @returns {bigint} those read from its start on
+	 */
+	walk(code, after) {
+		return this.walkOperation(code, after) | this.thrown;
+	}
+
+	/**
+	 * @param {Code} code an operation
+	 * @param {bigint} after the locals read after it
+	 * @returns {bigint} those read from its start on
+	 */
+	walkOperation(code, after) {
+		const { op, items = [], index = 0, name = "", from = -1 } = code;
+		const own =
+			op === "local" || op === "setLocal" || op === "newScope" || op === "try"
+				? BigInt(1) << BigInt(index)
+				: BigInt(0);
+		const cell = from >= 0 ? BigInt(1) << BigInt(from) : BigInt(0);
+		switch (op) {
+			case "local":
+				return after | own;
+			case "scope":
+			case "scoped":
+				return after | cell;
+			case "setLocal":
+				return this.walk(items[0], after & ~own);
+			case "setScoped":
+				return this.walk(items[0], after | cell);
+			case "seq": {
+				let live = after;
+				for (let i = items.length - 1; i >= 0; i--) {
+					live = this.walk(items[i], live);
+				}
+				return live;
+			}
+			case "if": {
+				const then = this.walk(items[1], after);
+				const otherwise = items.length > 2 ? this.walk(items[2], after) : after;
+				return this.walk(items[0], then | otherwise);
+			}
+			case "logical":
+				return this.walk(items[0], after | this.walk(items[1], after));
+			case "static":
+				return after | this.walk(items[0], after);
+			case "block":
+				this.labels.set(name, after);
+				return this.walk(items[0], after);
+			case "loop": {
+				let live = BigInt(0);
+				for (;;) {
+					this.labels.set(name, live);
+					const next = this.walk(items[0], after) | live;
+					if (next === live) break;
+					live = next;
+				}
+				// It may collect each time round.
+				this.kept |= live;
+				return live;
+			}
+			case "break":
+				return /** @type {bigint} */ (this.labels.get(name));
+			case "try": {
+				const handler = this.walk(items[1], after) & ~own;
+				const { thrown } = this;
+				this.thrown = handler;
+				const live = this.walk(items[0], after);
+				this.thrown = thrown;
+				return live;
+			}
+			case "return":
+				return this.walk(items[0], BigInt(0));
+			case "throw":
+				return this.walk(items[0], this.thrown);
+		}
+		let live = after;
+		if (op === "newScope") live &= ~own;
+		if (this.collects(code)) this.kept |= live | this.thrown;
+		// A local among the operands is read once they all have run.
+		for (const item of items) {
+			if (item.op === "local") {
+				live |= BigInt(1) << BigInt(/** @type {number} */ (item.index));
+			}
+		}
+		for (let i = items.length - 1; i >= 0; i--) {
+			live = this.walk(items[i], live);
+		}
+		return live;
+	}
+}
+
+/**
  * Writes one function.
  */
 class FunctionEmitter {
 	/**
 	 * @param {ProgramEmitter} program the program it is part of
 	 * @param {LoweredFunction} lowered the function
+	 * @param {boolean=} isFrameless whether it is known to keep nothing in a frame
 	 */
-	constructor(program, lowered) {
+	constructor(program, lowered, isFrameless = false) {
 		/** @type {ProgramEmitter} */
 		this.program = program;
+		/** @type {boolean} */
+		this.isFrameless = isFrameless;
+		// Whether something but a value kept needs the frame.
+		/** @type {boolean} */
+		this.needsFrame = lowered.isResumable;
 		/** @type {LoweredFunction} */
 		this.lowered = lowered;
 		/** @type {BinaryenModule} */
@@ -686,6 +844,43 @@ class FunctionEmitter {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Finds which locals the frame must keep: those holding a cell that are read
+	 * after something that may collect. An argument is kept by the caller.
+	 * @returns {boolean[]} whether each one is among them
+	 */
+	findKept() {
+		const { code, locals, isResumable } = this.lowered;
+		if (isResumable) return Array.from({ length: locals }, () => true);
+		/** @type {boolean[]} */
+		const holdsCell = Array.from({ length: locals }, () => false);
+		const visit = (/** @type {Code} */ item) => {
+			const index = /** @type {number} */ (item.index);
+			if (item.op === "newScope" || item.op === "try") {
+				holdsCell[index] = true;
+			} else if (item.op === "setLocal") {
+				const [value] = /** @type {Code[]} */ (item.items);
+				const kind = this.kindOf(value);
+				if (
+					!isConstant(value) &&
+					!isGiven(value) &&
+					kind !== "number" &&
+					kind !== "bool"
+				) {
+					holdsCell[index] = true;
+				}
+			}
+			for (const inner of item.items || []) visit(inner);
+		};
+		visit(code);
+		const kept = new Liveness(
+			(item) => this.collects(item) && !isControl(item)
+		).run(code);
+		return holdsCell.map(
+			(holds, i) => holds && (kept & (BigInt(1) << BigInt(i))) !== BigInt(0)
+		);
 	}
 
 	/**
@@ -1426,6 +1621,7 @@ class FunctionEmitter {
 	 */
 	restoreStack() {
 		const { module } = this;
+		this.needsFrame = true;
 		const set = module.i32.store(
 			0,
 			4,
@@ -1464,6 +1660,7 @@ class FunctionEmitter {
 	 */
 	leave() {
 		const { module } = this;
+		if (this.isFrameless) return module.nop();
 		return module.i32.store(
 			0,
 			4,
@@ -2229,20 +2426,24 @@ class FunctionEmitter {
 		if (lowered.isResumable) this.numberStops(lowered.code);
 		this.firstLocal = PARAMETERS + this.types.length;
 		for (const kind of this.kinds) this.types.push(this.typeOf(kind));
-		this.homes = this.kinds.map((kind) => {
-			const keeps = kind !== "number" || lowered.isResumable;
-			return keeps ? this.slot() : -1;
-		});
+		this.homes = this.findKept().map((isKept) => (isKept ? this.slot() : -1));
 		for (const [i, slot] of this.homes.entries()) {
 			if (slot !== -1) {
 				this.kept.push({ local: this.localOf(i), slot, kind: this.kinds[i] });
 			}
 		}
+		const { caches } = program;
 		const body = this.as(lowered.code, "none");
+		if (this.slots === 0 && !this.needsFrame && !this.isFrameless) {
+			// Nothing to keep: written again without the frame.
+			program.caches = caches;
+			new FunctionEmitter(program, lowered, true).emit();
+			return;
+		}
 		// At least this much, so the stack in memory ends before the engine's own.
 		const bytes = Math.max(this.slots * 8, SMALLEST_FRAME);
 		const steps = [
-			...this.enter(bytes),
+			...(this.isFrameless ? [] : this.enter(bytes)),
 			body,
 			this.writeReturn(program.word(UNDEFINED))
 		];

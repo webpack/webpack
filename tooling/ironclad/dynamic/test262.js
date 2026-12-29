@@ -10,7 +10,8 @@
  * the suite asks, and prints how many pass in each directory.
  *
  * `node test262.js [--out results.json] [--base results.json] [path…]`, each path
- * under `test/`; with a base, the tests whose outcome changed are listed.
+ * under `test/`; with a base, the tests whose outcome changed are listed. With
+ * `STRESS=1` the collector runs at every chance.
  */
 
 const childProcess = require("child_process");
@@ -18,6 +19,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
+/** @import { Library } from "./index.js" */
 /** @import { Unit } from "./lower.js" */
 
 const ROOT = path.join(__dirname, "../../../test/external/test262-cases");
@@ -132,7 +134,10 @@ const runOnce = async (test, file, isStrict) => {
 			{ optimize: false, isSplit: true }
 		);
 		phase = "runtime";
-		instantiate(compiled, { print: (text) => printed.push(text) });
+		instantiate(compiled, {
+			print: (text) => printed.push(text),
+			isStressed: process.env.STRESS === "1"
+		});
 	} catch (err) {
 		const { name, message } =
 			err instanceof Error ? err : new Error(String(err));
@@ -195,6 +200,7 @@ const testsIn = (from, into = []) => {
  * @returns {Promise<Map<string, string>>} each one's failure, `""` for none
  */
 const runAll = async (tests) => {
+	const library = await require("./index").loadLibrary();
 	/** @type {Map<string, string>} */
 	const results = new Map();
 	let next = 0;
@@ -206,8 +212,10 @@ const runAll = async (tests) => {
 				/** @type {NodeJS.Timeout | undefined} */
 				let timer;
 				const child = childProcess.fork(__filename, ["--worker"], {
+					serialization: "advanced",
 					stdio: ["ignore", "ignore", "ignore", "ipc"]
 				});
+				child.send(library);
 				const give = () => {
 					clearTimeout(timer);
 					if (next === tests.length) {
@@ -298,7 +306,11 @@ const main = async (args) => {
 };
 
 if (process.argv[2] === "--worker") {
-	process.on("message", (/** @type {string} */ test) => {
+	process.on("message", (/** @type {string | Library} */ test) => {
+		if (typeof test !== "string") {
+			require("./index").useLibrary(test);
+			return;
+		}
 		runTest(test).then(
 			(failure) =>
 				/** @type {NonNullable<typeof process.send>} */ (process.send)(failure),

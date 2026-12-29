@@ -93,7 +93,9 @@ const OBJECT_CLASS = 32;
 const OBJECT_ROOT_SHAPE = 36;
 const OBJECT_DATA = 40;
 const OBJECT_EXTRA = 48;
+// Where its first slots are, up to `INLINE_SLOTS`; more go to a block of their own.
 const OBJECT_SIZE = 56;
+const INLINE_SLOTS = 4;
 const IS_CALLABLE = 2;
 
 // What an object's properties are and which slot each one has.
@@ -150,6 +152,8 @@ const INTRINSICS = DYNAMIC_STATE + 72;
 const SCRATCH = DYNAMIC_STATE + 76;
 // Raised by every change that may end a cached lookup through a prototype.
 const EPOCH = DYNAMIC_STATE + 80;
+// Whether to collect at every chance, which finds a value nothing kept alive.
+const IS_STRESSED = DYNAMIC_STATE + 84;
 
 const INTRINSIC_COUNT = 192;
 // Compiled frames take up to three times as much of the engine's own stack.
@@ -829,7 +833,8 @@ function freeCell(cell) {
 	const kind = load8(cell);
 	if (kind === KIND_OBJECT) {
 		const slots = load32(cell + OBJECT_SLOTS);
-		if (slots !== 0) release(slots);
+		// The first ones are in the object itself.
+		if (slots !== cell + OBJECT_SIZE) release(slots);
 		const elements = load32(cell + OBJECT_ELEMENTS);
 		if (elements !== 0) release(elements);
 	} else if (kind === KIND_STRING) {
@@ -842,6 +847,8 @@ function freeCell(cell) {
 		const buckets = load32(cell + TABLE_BUCKETS);
 		if (buckets !== 0) release(buckets);
 	}
+	// Under stress, what still points here must not find what was.
+	if (load32(IS_STRESSED) !== 0) store64(cell, BigInt(-1));
 	release(cell);
 	store32(LIVE_CELLS, load32(LIVE_CELLS) - 1);
 }
@@ -940,7 +947,16 @@ function collect() {
 				? next | 0
 				: 2000000000
 	);
-	store32(COLLECT_DUE, 0);
+	store32(COLLECT_DUE, load32(IS_STRESSED));
+}
+
+/**
+ * Collects at every chance from now on, to test what keeps values alive.
+ * @returns {void}
+ */
+function stress() {
+	store32(IS_STRESSED, 1);
+	store32(COLLECT_DUE, 1);
 }
 
 /**
@@ -979,6 +995,7 @@ module.exports = {
 	ENTRY_SIZE,
 	EPOCH,
 	FLAGS,
+	INLINE_SLOTS,
 	INTRINSICS,
 	IS_CALLABLE,
 	KIND_ACCESSOR,
@@ -1004,6 +1021,7 @@ module.exports = {
 	SHAPE_SIBLING,
 	SHAPE_SIZE,
 	SHAPE_TABLE,
+	STACK_LIMIT,
 	STACK_TOP,
 	STRING_INDEX,
 	TABLE_BUCKETS,
@@ -1052,6 +1070,7 @@ module.exports = {
 	pack,
 	sameText,
 	startCells,
+	stress,
 	symbolDescription,
 	tagOf,
 	textOf,

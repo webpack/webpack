@@ -31,6 +31,7 @@ const { lowerProgram } = require("./lower");
 /**
  * @typedef {object} DynamicOptions
  * @property {boolean=} optimize whether Binaryen optimizes the program, at `-O3`; true by default
+ * @property {boolean=} keepNames whether functions keep their names, for a profile
  * @property {boolean=} isSplit whether the program is a module of its own beside the library's, which compiles far faster and runs slower; false by default
  */
 
@@ -59,6 +60,7 @@ const HOST_FUNCTIONS = [
 	"ownKeys",
 	"protect",
 	"push",
+	"stress",
 	"textOf",
 	"toKey",
 	"unprotect"
@@ -419,7 +421,9 @@ const buildLibrary = async () => {
 	const binaryen = await loadBinaryen();
 	const { binary, exports } = await compile(
 		fs.readFileSync(RUNTIME_FILE, "utf8"),
-		RUNTIME_FILE
+		RUNTIME_FILE,
+		RUNTIME_FILE,
+		{ keepNames: true }
 	);
 	const collecting = findCollecting();
 	/** @type {Map<string, RuntimeSignature>} */
@@ -520,6 +524,23 @@ const features = (binaryen) =>
 	binaryen.Features.ExceptionHandling;
 
 /**
+ * @returns {Promise<Library>} the library, compiled the first time
+ */
+const loadLibrary = () => {
+	if (building === undefined) building = buildLibrary();
+	return building;
+};
+
+/**
+ * Takes a library another process compiled.
+ * @param {Library} library what `loadLibrary` gave there
+ * @returns {void}
+ */
+const useLibrary = (library) => {
+	building = Promise.resolve(library);
+};
+
+/**
  * Compiles a program of plain JavaScript.
  * @param {Unit[]} units its files, the first `commonjs` one required once the others can be
  * @param {DynamicOptions=} options how
@@ -527,11 +548,10 @@ const features = (binaryen) =>
  */
 const compileDynamic = async (
 	units,
-	{ optimize = true, isSplit = false } = {}
+	{ optimize = true, isSplit = false, keepNames = !optimize } = {}
 ) => {
 	const binaryen = await loadBinaryen();
-	if (building === undefined) building = buildLibrary();
-	const library = await building;
+	const library = await loadLibrary();
 	const first = library.units;
 	const program = lowerProgram(
 		units.map((unit) => ({
@@ -582,7 +602,7 @@ const compileDynamic = async (
 		}
 		const binary = withSettings(
 			binaryen,
-			{ debugInfo: !optimize, optimize: 3 },
+			{ debugInfo: keepNames, optimize: 3 },
 			() => {
 				if (optimize) module.optimize();
 				return module.emitBinary();
@@ -599,4 +619,4 @@ const compileDynamic = async (
 	}
 };
 
-module.exports = { compileDynamic };
+module.exports = { compileDynamic, loadLibrary, useLibrary };

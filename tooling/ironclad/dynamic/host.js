@@ -18,6 +18,7 @@ const { INTRINSICS } = require("./intrinsics");
 
 /**
  * @typedef {object} HostOptions
+ * @property {boolean=} isStressed whether the collector runs at every chance, which finds a value nothing kept alive
  * @property {((text: string) => void)=} print where `print` and `console.log` write
  */
 
@@ -72,7 +73,10 @@ const moduleOf = (binary) => {
  * @param {HostOptions=} options what the host gives it
  * @returns {DynamicInstance} the program, once its files have run
  */
-const instantiate = ({ binary, library }, { print = console.log } = {}) => {
+const instantiate = (
+	{ binary, library },
+	{ print = console.log, isStressed = false } = {}
+) => {
 	const scratch = new DataView(new ArrayBuffer(8));
 	/** @type {Record<string, WasmFunction>} */
 	let run = {};
@@ -259,6 +263,7 @@ const instantiate = ({ binary, library }, { print = console.log } = {}) => {
 			/** @type {unknown} */ (exports)
 		));
 	guarded(() => run.startLibrary());
+	if (isStressed) run.stress();
 	const { startProgram } =
 		library === undefined
 			? run

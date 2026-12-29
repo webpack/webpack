@@ -36,6 +36,7 @@ const {
 	ENTRY_SIZE,
 	EPOCH,
 	FLAGS,
+	INLINE_SLOTS,
 	INTRINSICS,
 	IS_CALLABLE,
 	KIND_ACCESSOR,
@@ -60,6 +61,7 @@ const {
 	SHAPE_SIBLING,
 	SHAPE_SIZE,
 	SHAPE_TABLE,
+	STACK_LIMIT,
 	STACK_TOP,
 	STRING_INDEX,
 	TABLE_BUCKETS,
@@ -93,6 +95,7 @@ const {
 	newSymbol,
 	nullValue,
 	numberOf,
+	openReserve,
 	pack,
 	tagOf,
 	textOf,
@@ -183,6 +186,7 @@ const FAIL_NOT_EXTENSIBLE = 5;
 const FAIL_NO_SETTER = 6;
 const FAIL_UNINITIALIZED = 8;
 const FAIL_DELETE = 7;
+const FAIL_STACK = 14;
 const FAIL_NOT_CONSTRUCTOR = 16;
 const FAIL_ARRAY_LENGTH = 19;
 const FAIL_TO_OBJECT = 29;
@@ -259,10 +263,31 @@ function invoke(callee, receiver, newTarget, count, args) {
 	store64(top, callee);
 	store64(top + 8, receiver);
 	store64(top + 16, newTarget);
-	store32(STACK_TOP, top + 24);
+	// As much as a frame, so a getter that calls itself reaches the limit too.
+	for (let at = 24; at < 64; at += 8) store64(top + at, BigInt(0));
+	store32(STACK_TOP, top + 64);
+	if (top > load32(STACK_LIMIT)) failStack();
 	const result = callFunction(low32(callee), receiver, newTarget, count, args);
 	store32(STACK_TOP, top);
 	return result;
+}
+
+/**
+ * Throws the error a stack that grew too deep is.
+ * @returns {void}
+ */
+function failStack() {
+	openReserve(true);
+	const error = callHook(
+		HOOK_FAIL,
+		1,
+		fromInt(FAIL_STACK),
+		undefinedValue(),
+		undefinedValue(),
+		undefinedValue()
+	);
+	openReserve(false);
+	throwValue(error);
 }
 
 /**
@@ -362,7 +387,16 @@ function construct(callee, newTarget, count, args) {
  * @returns {i64} a new object
  */
 function createFrom(newTarget, fallback, kind) {
-	const prototype = get(newTarget, intrinsic(KEY_PROTOTYPE));
+	const constructor = low32(newTarget);
+	// Every constructor has it as its third property, and none can lose it.
+	const own = load64(load32(constructor + OBJECT_SLOTS) + 16);
+	const isThird =
+		(flagsOf(constructor) & HAS_HOOKS) === 0 &&
+		load32(load32(constructor + OBJECT_SHAPE) + SHAPE_COUNT) > 2 &&
+		load64(entryAt(load32(constructor + OBJECT_SHAPE), 2)) ===
+			intrinsic(KEY_PROTOTYPE);
+	const prototype =
+		isThird && isObject(own) ? own : get(newTarget, intrinsic(KEY_PROTOTYPE));
 	return newObject(isObject(prototype) ? prototype : intrinsic(fallback), kind);
 }
 
@@ -472,8 +506,10 @@ function rootShape(prototype) {
  * @returns {i32} a new object without properties
  */
 function newObjectOf(shape, kind) {
-	const object = newCell(KIND_OBJECT, OBJECT_SIZE);
+	const object = newCell(KIND_OBJECT, OBJECT_SIZE + INLINE_SLOTS * 8);
 	store32(object + OBJECT_SHAPE, shape);
+	store32(object + OBJECT_SLOTS, object + OBJECT_SIZE);
+	store32(object + OBJECT_SLOT_CAPACITY, INLINE_SLOTS);
 	store32(object + OBJECT_CLASS, kind);
 	return object;
 }
@@ -543,9 +579,7 @@ function newFunction(index, scope, name, length, flags) {
 	store32(object + OBJECT_DATA, index);
 	store32(object + OBJECT_DATA + 4, scope);
 	store64(object + OBJECT_EXTRA, undefinedValue());
-	const slots = newBlock(24);
-	store32(object + OBJECT_SLOTS, slots);
-	store32(object + OBJECT_SLOT_CAPACITY, 3);
+	const slots = object + OBJECT_SIZE;
 	store64(slots, fromInt(length));
 	store64(slots + 8, name);
 	// The object `materialize` puts here, once something looks.
@@ -667,13 +701,11 @@ function shapeWith(shape, key, flags) {
 function reserveSlot(object, index) {
 	const capacity = load32(object + OBJECT_SLOT_CAPACITY);
 	if (index < capacity) return;
-	const grown = capacity === 0 ? 4 : capacity * 2;
+	const grown = capacity * 2;
 	const slots = newBlock(grown * 8);
 	const old = load32(object + OBJECT_SLOTS);
-	if (old !== 0) {
-		copyBytes(slots, old, index * 8);
-		release(old);
-	}
+	copyBytes(slots, old, index * 8);
+	if (old !== object + OBJECT_SIZE) release(old);
 	store32(object + OBJECT_SLOTS, slots);
 	store32(object + OBJECT_SLOT_CAPACITY, grown);
 }
@@ -2279,6 +2311,7 @@ module.exports = {
 	elementPlace,
 	extraOf,
 	fail,
+	failStack,
 	fillAccessor,
 	foundFlags,
 	foundValue,
