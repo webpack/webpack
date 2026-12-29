@@ -132,6 +132,10 @@
 
 - Avoid recycling a second idle loader worker when growth is refused. (by [@alexander-akait](https://github.com/alexander-akait) in [#24597](https://github.com/webpack/webpack/pull/24597))
 
+- Reduce JavaScript minifier scans and fold more calls and loops in one pass. (by [@aryanraj45](https://github.com/aryanraj45) in [#24641](https://github.com/webpack/webpack/pull/24641))
+
+  <!-- cspell:ignore aryanraj -->
+
 ## 5.114.4
 
 ### Patch Changes
