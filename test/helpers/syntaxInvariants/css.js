@@ -44,9 +44,11 @@ const { lifecycleRelation } = require("./lifecycle");
 const {
 	hasher,
 	meaningRelation,
+	movingRespellings,
 	noticeRelation,
 	oneLine,
 	pathSpanWalk,
+	remembering,
 	shrink,
 	signed,
 	sliceRelation,
@@ -488,7 +490,7 @@ const cssPurityDigest = (css, print) => {
  * @param {string} css a stylesheet
  * @returns {string} its meaning, as the JSON of every token in order
  */
-const tokenMeaning = (css) => {
+const tokenMeaning = remembering((css) => {
 	const stream = new Tokenizer(css);
 	/** @type {string[]} */
 	const out = [];
@@ -499,7 +501,7 @@ const tokenMeaning = (css) => {
 		out.push(`${token.type}:${canonicalToken(token.type, text, token)}`);
 	}
 	return JSON.stringify(out);
-};
+});
 
 /**
  * Whether the last character of a token's text is escaped: a backslash run of
@@ -998,8 +1000,16 @@ const sweepRespellings = (minify, css, minified) => {
 	/** @type {import("./relations").Report[]} */
 	const reports = [];
 	const sites = cssSites(css);
-	for (const respelling of CSS_RESPELLINGS) {
-		if (!wantedRespelling(respelling.name)) continue;
+	const moving = movingRespellings({
+		respellings: CSS_RESPELLINGS.filter((one) => wantedRespelling(one.name)),
+		sites,
+		respell: (respelling) => respell(css, sites, respelling),
+		says: tokenMeaning,
+		minify,
+		source: css,
+		printed: minified
+	});
+	for (const respelling of moving) {
 		/**
 		 * @param {Site[]} subset the sites to respell
 		 * @returns {Finding | null} what moved

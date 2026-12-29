@@ -1,7 +1,7 @@
 "use strict";
 
 /** @import { CssNode, Declaration, Syntax } from "@eslint/css-tree" */
-/** @typedef {Pick<Syntax, "parse" | "walk" | "generate" | "toPlainObject" | "lexer" | "tokenize"> & { ident: { decode: (name: string) => string }, tokenTypes: typeof import("@eslint/css-tree").tokenTypes }} Reference */
+/** @typedef {Pick<Syntax, "fork" | "parse" | "walk" | "generate" | "toPlainObject" | "lexer" | "tokenize"> & { ident: { decode: (name: string) => string }, tokenTypes: typeof import("@eslint/css-tree").tokenTypes }} Reference */
 
 /**
  * Fold ASCII letters without changing other Unicode code points.
@@ -294,6 +294,29 @@ const legacyFilterNames = (reference, source) => {
 	return text + source.slice(cursor);
 };
 
+// The longest text a parser of its own reads, short of its smallest buffer.
+const FRAGMENT_LENGTH = 16000;
+
+// Clearing its whole buffer for each parse, a parser that read one large
+// stylesheet spends that on every fragment after it.
+/** @type {WeakMap<Reference, Pick<Reference, "parse">>} */
+const fragmentParsers = new WeakMap();
+
+/**
+ * @param {Reference} reference the css-tree package
+ * @param {string} source a text
+ * @returns {Pick<Reference, "parse">} the parser to read it with
+ */
+const parserFor = (reference, source) => {
+	if (source.length > FRAGMENT_LENGTH) return reference;
+	let parser = fragmentParsers.get(reference);
+	if (parser === undefined) {
+		parser = reference.fork({});
+		fragmentParsers.set(reference, parser);
+	}
+	return parser;
+};
+
 /**
  * WORKAROUND(css-tree 3.2.1): the token buffer a parse reuses is read one slot
  * past its text, and an opener left there can make an unmatched closer loop.
@@ -304,10 +327,9 @@ const legacyFilterNames = (reference, source) => {
  */
 const parseReference = (reference, source, context) => {
 	// One `;` for each character and one more leaves no opener in that slot.
-	reference.parse(";".repeat(source.length + 1), {
-		context: "declarationList"
-	});
-	return reference.parse(source, { context });
+	const parser = parserFor(reference, source);
+	parser.parse(";".repeat(source.length + 1), { context: "declarationList" });
+	return parser.parse(source, { context });
 };
 
 /**

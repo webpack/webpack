@@ -116,6 +116,110 @@ const shrink = (holds, sites, kind) => {
 };
 
 /**
+ * How one language writes a program with some of its tokens spelled otherwise.
+ * @template Site
+ * @typedef {{ name: string, write: (site: Site) => string | null }} SiteRespelling
+ */
+
+/**
+ * The respellings that may move the output. Those writing no site in common are
+ * asked by one print of the program respelled by all of them, so only a program
+ * that moves pays a print for each.
+ * @template Site
+ * @param {object} options what to ask
+ * @param {readonly SiteRespelling<Site>[]} options.respellings the respellings asked
+ * @param {readonly Site[]} options.sites every site of the program
+ * @param {(respelling: SiteRespelling<Site>) => string} options.respell writes the program respelled at every site
+ * @param {(text: string) => string} options.says what a text says, as a digest
+ * @param {(text: string) => string} options.minify the printer
+ * @param {string} options.source the program
+ * @param {string} options.printed what the printer made of it
+ * @returns {SiteRespelling<Site>[]} those to ask alone
+ */
+const movingRespellings = ({
+	respellings,
+	sites,
+	respell,
+	says,
+	minify,
+	source,
+	printed
+}) => {
+	/** @type {{ members: SiteRespelling<Site>[], written: Set<Site> }[]} */
+	const groups = [];
+	for (const respelling of respellings) {
+		const written = sites.filter((site) => respelling.write(site) !== null);
+		if (written.length === 0) continue;
+		let group = groups.find((one) =>
+			written.every((site) => !one.written.has(site))
+		);
+		if (group === undefined) {
+			group = { members: [], written: new Set() };
+			groups.push(group);
+		}
+		group.members.push(respelling);
+		for (const site of written) group.written.add(site);
+	}
+	/**
+	 * @param {SiteRespelling<Site>[]} members a group
+	 * @returns {boolean} whether respelling all of it moves the output, or what the program says
+	 */
+	const moves = (members) => {
+		const mutated = respell({
+			name: "every",
+			write: (site) => {
+				for (const respelling of members) {
+					const written = respelling.write(site);
+					if (written !== null) return written;
+				}
+				return null;
+			}
+		});
+		if (mutated === source) return false;
+		// One member moving what it says would drop the others with it.
+		if (says(mutated) !== says(source)) return true;
+		try {
+			return minify(mutated) !== printed;
+		} catch (_error) {
+			return true;
+		}
+	};
+	/** @type {SiteRespelling<Site>[]} */
+	const moving = [];
+	for (const { members } of groups) {
+		if (moves(members)) moving.push(...members);
+	}
+	return moving;
+};
+
+// The answers a memo keeps: a source and what the last few passes made of it.
+const REMEMBERED = 4;
+
+/**
+ * Remembers what a reading of a text answered for the last few texts, as the
+ * relations ask one source the same under every preset.
+ * @template T
+ * @param {(text: string) => T} read the reading
+ * @returns {(text: string) => T} it, read once for each text it remembers
+ */
+const remembering = (read) => {
+	/** @type {Map<string, T>} */
+	const answers = new Map();
+	return (text) => {
+		const known = answers.has(text);
+		const answer = known ? /** @type {T} */ (answers.get(text)) : read(text);
+		// Last again, as the oldest goes first.
+		if (known) {
+			answers.delete(text);
+		} else if (answers.size === REMEMBERED) {
+			answers.delete(/** @type {string} */ (answers.keys().next().value));
+		}
+		answers.set(text, answer);
+		return answer;
+	};
+};
+
+/**
  * Whether printing an already-printed source changes it. A printer that is done
  * is done, so a second pass that moves is work every build repeats.
  * @param {object} options what to hold to the relation
@@ -139,6 +243,8 @@ const idempotence = ({ minify, reprint = minify, source, says, repro }) => {
 			]
 		};
 	}
+	// The same pass over the same text, which `purity` holds to one answer.
+	if (printed === source && reprint === minify) return { printed, reports: [] };
 	/** @type {string} */
 	let again;
 	try {
@@ -929,11 +1035,13 @@ module.exports = {
 	hasher,
 	idempotence,
 	meaningRelation,
+	movingRespellings,
 	noticeRelation,
 	numberingRelation,
 	oneLine,
 	pathSpanWalk,
 	purityRelation,
+	remembering,
 	scalingRelation,
 	shrink,
 	signed,

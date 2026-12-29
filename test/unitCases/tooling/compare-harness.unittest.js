@@ -8,6 +8,10 @@ const { Readable } = require("stream");
 const { INVARIANT_BUDGET, fixture } = require("../../helpers/fixture");
 const supportsCpuProfiler = require("../../helpers/supportsCpuProfiler");
 const { invariantFindings } = require("../../helpers/syntaxInvariants");
+const {
+	movingRespellings,
+	remembering
+} = require("../../helpers/syntaxInvariants/relations");
 const { pathToFileURL } = require("url");
 const {
 	STAGES,
@@ -1133,6 +1137,17 @@ describe("compare-tools-harness", () => {
 			);
 		});
 
+		it("prints a source it leaves be once, unless its output is printed otherwise", () => {
+			const minify = jest.fn((/** @type {string} */ source) => source);
+			const reprint = jest.fn((/** @type {string} */ source) => source);
+
+			idempotence({ minify, source: "a", says });
+			expect(minify).toHaveBeenCalledTimes(1);
+
+			idempotence({ minify, reprint, source: "a", says });
+			expect(reprint).toHaveBeenCalledTimes(1);
+		});
+
 		it("reports a first print that throws", () => {
 			const { printed, reports } = idempotence({
 				minify: () => {
@@ -1172,6 +1187,105 @@ describe("compare-tools-harness", () => {
 			expect(formatSecond({ stable: true, delta: 0 })).toBe("-");
 			expect(formatSecond({ stable: false, delta: 0 })).toBe("moved");
 			expect(formatSecond({ stable: false, delta: -3 })).toBe("-3 B");
+		});
+	});
+
+	describe("movingRespellings", () => {
+		const source = "a1b2";
+		/** @type {{ at: number, text: string }[]} */
+		const sites = [...source].map((text, at) => ({ at, text }));
+		/**
+		 * @param {string} name how it is named
+		 * @param {string} from the character it respells
+		 * @param {string} to what it writes instead
+		 * @returns {{ name: string, write: (site: { text: string }) => string | null }} the respelling
+		 */
+		const writing = (name, from, to) => ({
+			name,
+			write: ({ text }) => (text === from ? to : null)
+		});
+		const letter = writing("letter", "a", "A");
+		const digit = writing("digit", "1", "I");
+		const unread = writing("unread", "z", "Z");
+		/**
+		 * @param {(text: string) => string} minify the printer
+		 * @param {ReturnType<typeof writing>[]} respellings the respellings asked
+		 * @param {(text: string) => string=} says what a text says
+		 * @returns {string[]} the names of those to ask alone
+		 */
+		const moving = (minify, respellings, says = () => "") =>
+			movingRespellings({
+				respellings,
+				sites,
+				respell: ({ write }) =>
+					sites.map((site) => write(site) || site.text).join(""),
+				says,
+				minify,
+				source,
+				printed: minify(source)
+			}).map(({ name }) => name);
+
+		it("asks those writing no site in common by one print", () => {
+			const minify = jest.fn(() => "");
+
+			expect(moving(minify, [letter, digit, unread])).toEqual([]);
+			// The source, then the program respelled by both.
+			expect(minify.mock.calls).toEqual([[source], ["AIb2"]]);
+		});
+
+		it("asks those writing the same site by a print each", () => {
+			const minify = jest.fn(() => "");
+
+			expect(moving(minify, [letter, writing("other", "a", "@")])).toEqual([]);
+			expect(minify.mock.calls).toEqual([[source], ["A1b2"], ["@1b2"]]);
+		});
+
+		it("names a group that moves the output, throws or says something else", () => {
+			expect(moving((text) => text, [letter, digit])).toEqual([
+				"letter",
+				"digit"
+			]);
+			expect(
+				moving(
+					(text) => {
+						if (text !== source) throw new Error("refused");
+						return text;
+					},
+					[letter]
+				)
+			).toEqual(["letter"]);
+			expect(
+				moving(
+					() => "",
+					[letter, digit],
+					(text) => text
+				)
+			).toEqual(["letter", "digit"]);
+		});
+
+		it("asks nothing of one writing what is there", () => {
+			const minify = jest.fn(() => "");
+
+			expect(moving(minify, [writing("same", "a", "a")])).toEqual([]);
+			expect(minify).toHaveBeenCalledTimes(1);
+		});
+	});
+
+	describe("remembering", () => {
+		it("reads each of the last few texts once", () => {
+			const read = jest.fn((/** @type {string} */ text) => text.length);
+			const length = remembering(read);
+
+			for (const text of ["a", "bb", "a", "ccc", "dddd", "a"]) {
+				expect(length(text)).toBe(text.length);
+			}
+			expect(read).toHaveBeenCalledTimes(4);
+			// The one asked for longest ago went, and "a" stayed.
+			length("eeeee");
+			length("a");
+			expect(read).toHaveBeenCalledTimes(5);
+			length("bb");
+			expect(read).toHaveBeenCalledTimes(6);
 		});
 	});
 

@@ -18,9 +18,11 @@ const {
 	firstDifference,
 	hasher,
 	meaningRelation,
+	movingRespellings,
 	noticeRelation,
 	oneLine,
 	pathSpanWalk,
+	remembering,
 	shrink,
 	signed,
 	sliceRelation,
@@ -98,9 +100,11 @@ const fieldsOf = (node) =>
 const childNodesOf = (node) => {
 	/** @type {AstNode[]} */
 	const children = [];
-	for (const [key, value] of fieldsOf(node)) {
-		if (NOT_CHILD_KEYS.has(key)) continue;
+	for (const key of Object.keys(node)) {
+		/** @type {AstField} */
+		const value = node[/** @type {keyof AstNode} */ (key)];
 		if (value === null || typeof value !== "object") continue;
+		if (NOT_CHILD_KEYS.has(key)) continue;
 		if (Array.isArray(value)) {
 			for (const item of value) {
 				if (item !== null && isNode(item)) children.push(item);
@@ -173,6 +177,39 @@ const spansEitherGoal = (source) => {
 	return options === null ? null : jsSpans(source, options);
 };
 
+/**
+ * @param {string} source a script or a module
+ * @param {"module" | "script"} sourceType the goal
+ * @returns {boolean} whether webpack's parser reads it under that goal, at the latest edition
+ */
+const parsesUnder = (source, sourceType) => {
+	try {
+		syntax.parser.parseProgram(source, 0, {
+			sourceType,
+			ecmaVersion: "latest",
+			allowHashBang: true,
+			importPhases: false
+		});
+		return true;
+	} catch (_error) {
+		return false;
+	}
+};
+
+// Whether each goal reads the last few sources: every relation asks of the same one.
+const latestParses = {
+	module: remembering((source) => parsesUnder(source, "module")),
+	script: remembering((source) => parsesUnder(source, "script"))
+};
+
+/**
+ * @param {string} source a program
+ * @param {boolean} module whether it is a module
+ * @returns {boolean} whether the parser reads it at the latest edition
+ */
+const parsesAsLatest = (source, module) =>
+	latestParses[module ? "module" : "script"](source);
+
 // Both goals a build reads a file under, in the order it tries them.
 /** @type {("module" | "script")[]} */
 const GOALS = ["module", "script"];
@@ -187,18 +224,13 @@ const goalFor = (source) => {
 	for (const sourceType of GOALS) {
 		// The options a build parses with, so what is held is what ships:
 		// `ranges` is on there, and a range is what this reads.
-		/** @type {Goal} */
-		const options = {
-			sourceType,
-			ecmaVersion: "latest",
-			ranges: true,
-			allowHashBang: true
-		};
-		try {
-			webpackParse(source, options);
-			return options;
-		} catch (_error) {
-			continue;
+		if (parsesAsLatest(source, sourceType === "module")) {
+			return {
+				sourceType,
+				ecmaVersion: "latest",
+				ranges: true,
+				allowHashBang: true
+			};
 		}
 	}
 	return null;
@@ -549,25 +581,42 @@ const printerFor = (minifySync, options, module) => {
 	 */
 	const pass = (given) => (code) =>
 		minifySync(code, { ...JSON.parse(JSON.stringify(given)), module }).code;
+	const minify = pass(options);
 	return {
-		minify: pass(options),
-		reprint: pass({
-			compress: false,
-			mangle: false,
-			format: options.format,
-			mode: options.mode
-		})
+		minify,
+		reprint:
+			options.compress === false && options.mangle === false
+				? minify
+				: pass({
+						compress: false,
+						mangle: false,
+						format: options.format,
+						mode: options.mode
+					})
 	};
 };
+
+// The comments webpack's printer keeps: a `/*!` or `//!`
+// notice, and one naming `@license` or `@preserve`.
+const LEGAL_NOTICE = /^\**!|@license|@preserve/i;
+
+/** @typedef {{ label: string, value: string, start: number, end: number }} ReadToken */
+
+/**
+ * One parse of a program: its tokens and where its legal notices end.
+ * @typedef {{ tokens: ReadToken[], notices: number[] } | null} TokenReading
+ */
 
 /**
  * @param {string} code a program
  * @param {boolean} module whether it is a module
- * @returns {{ label: string, value: string, start: number, end: number }[] | null} its tokens, or null where acorn refuses it
+ * @returns {TokenReading} what acorn reads of it, null where it refuses it
  */
-const tokensOf = (code, module) => {
+const readTokens = (code, module) => {
 	/** @type {import("acorn").Token[]} */
 	const tokens = [];
+	/** @type {number[]} */
+	const notices = [];
 	try {
 		// Read off a parse: the tokenizer alone takes a regexp after `yield`
 		// or a class for a division.
@@ -575,18 +624,39 @@ const tokensOf = (code, module) => {
 			ecmaVersion: "latest",
 			sourceType: module ? "module" : "script",
 			allowHashBang: true,
-			onToken: tokens
+			onToken: tokens,
+			onComment: (block, text, start, end) => {
+				if (LEGAL_NOTICE.test(text)) notices.push(end);
+			}
 		});
-		return tokens.map((token) => ({
+	} catch (_error) {
+		return null;
+	}
+	return {
+		tokens: tokens.map((token) => ({
 			label: token.type.label,
 			// acorn's types leave out the `value` every token carries.
 			value: String(/** @type {Token & { value: TokenValue }} */ (token).value),
 			start: token.start,
 			end: token.end
-		}));
-	} catch (_error) {
-		return null;
-	}
+		})),
+		notices
+	};
+};
+
+const tokenReadings = {
+	module: remembering((code) => readTokens(code, true)),
+	script: remembering((code) => readTokens(code, false))
+};
+
+/**
+ * @param {string} code a program
+ * @param {boolean} module whether it is a module
+ * @returns {ReadToken[] | null} its tokens, or null where acorn refuses it
+ */
+const tokensOf = (code, module) => {
+	const read = tokenReadings[module ? "module" : "script"](code);
+	return read === null ? null : read.tokens;
 };
 
 /**
@@ -746,31 +816,6 @@ const directiveStarts = (code, module) => {
 };
 
 /**
- * The respellings in groups that write no site in common, so one minify of a
- * program respelled by every member of a group asks them all.
- * @param {Respelling[]} respellings the respellings asked
- * @param {Site[]} sites every site of the program
- * @returns {Respelling[][]} the groups, in the order their first member is asked
- */
-const disjointGroups = (respellings, sites) => {
-	/** @type {{ members: Respelling[], written: Set<Site> }[]} */
-	const groups = [];
-	for (const respelling of respellings) {
-		const written = sites.filter((site) => respelling.write(site) !== null);
-		let group = groups.find((one) =>
-			written.every((site) => !one.written.has(site))
-		);
-		if (group === undefined) {
-			group = { members: [], written: new Set() };
-			groups.push(group);
-		}
-		group.members.push(respelling);
-		for (const site of written) group.written.add(site);
-	}
-	return groups.map((group) => group.members);
-};
-
-/**
  * @param {string} code a program
  * @param {Site[]} sites where it is respelled
  * @param {Respelling} respelling how
@@ -861,31 +906,15 @@ const sweepRespellings = (minify, code, module, minified) => {
 		end: token.end,
 		directive: directives.has(token.start)
 	}));
-	// Each group at once costs one minify, and only a program that moves pays
-	// one per respelling of the group.
-	/** @type {Respelling[]} */
-	const moving = [];
-	for (const group of disjointGroups(
-		JS_RESPELLINGS.filter((one) => wantedRespelling(one.name)),
-		sites
-	)) {
-		/** @type {Respelling} */
-		const every = {
-			name: "every",
-			write: (site) => {
-				for (const respelling of group) {
-					const written = respelling.write(site);
-					if (written !== null) return written;
-				}
-				return null;
-			}
-		};
-		if (
-			spellingFinding(minify, code, module, minified, sites, every) !== null
-		) {
-			moving.push(...group);
-		}
-	}
+	const moving = movingRespellings({
+		respellings: JS_RESPELLINGS.filter((one) => wantedRespelling(one.name)),
+		sites,
+		respell: (respelling) => respell(code, sites, respelling),
+		says: (text) => tokenMeaning(text, module),
+		minify,
+		source: code,
+		printed: minified
+	});
 	for (const respelling of moving) {
 		const touched = sites.filter((site) => respelling.write(site) !== null);
 		if (touched.length === 0) continue;
@@ -909,24 +938,6 @@ const sweepRespellings = (minify, code, module, minified) => {
 		});
 	}
 	return reports;
-};
-
-/**
- * @param {string} source a program
- * @param {boolean} module whether it is a module
- * @returns {boolean} whether the parser reads it at the latest edition
- */
-const parsesAsLatest = (source, module) => {
-	try {
-		webpackParse(source, {
-			sourceType: module ? "module" : "script",
-			ecmaVersion: "latest",
-			allowHashBang: true
-		});
-		return true;
-	} catch (_error) {
-		return false;
-	}
 };
 
 /**
@@ -1304,6 +1315,8 @@ let lastMeaning = null;
  * @returns {import("./relations").Report[]} what it means otherwise
  */
 const meaningReports = (source, printed, options) => {
+	// The same text means the same.
+	if (printed === source) return [];
 	if (source !== lastMeaningSource || options !== lastMeaningOptions) {
 		lastMeaningSource = source;
 		lastMeaningOptions = options;
@@ -1312,10 +1325,6 @@ const meaningReports = (source, printed, options) => {
 	if (lastMeaning === null) return [];
 	return meaningRelation(lastMeaning, jsMeaning(printed, options));
 };
-
-// The comments webpack's printer keeps: a `/*!` or `//!`
-// notice, and one naming `@license` or `@preserve`.
-const LEGAL_NOTICE = /^\**!|@license|@preserve/i;
 
 /**
  * The legal notices a program carries, read by acorn. A compressing print
@@ -1326,25 +1335,12 @@ const LEGAL_NOTICE = /^\**!|@license|@preserve/i;
  * @returns {(code: string) => number | null} how many a program carries, null where acorn refuses it
  */
 const legalNotices = (module, banner) => (code) => {
-	/** @type {number[]} */
-	const ends = [];
-	let first = Infinity;
-	try {
-		acornParse(code, {
-			ecmaVersion: "latest",
-			sourceType: module ? "module" : "script",
-			allowHashBang: true,
-			onComment: (block, text, start, end) => {
-				if (LEGAL_NOTICE.test(text)) ends.push(end);
-			},
-			onToken: (token) => {
-				if (first === Infinity) first = token.start;
-			}
-		});
-	} catch (_error) {
-		return null;
-	}
-	return banner ? ends.filter((end) => end <= first).length : ends.length;
+	const read = tokenReadings[module ? "module" : "script"](code);
+	if (read === null) return null;
+	const { tokens, notices } = read;
+	return banner
+		? notices.filter((end) => end <= tokens[0].start).length
+		: notices.length;
 };
 
 // The programs `behavior` runs: short enough that a run costs little, and
@@ -1966,6 +1962,27 @@ const lastAnswers = new Map();
  */
 
 /**
+ * Whether a module imports another, which no run links.
+ * @param {string} source a module
+ * @returns {boolean} true where a run of it answers for nothing
+ */
+const importsModule = (source) => {
+	if (!/\b(?:from|import)\b/.test(source)) return false;
+	try {
+		return webpackParse(source, {
+			sourceType: "module",
+			ecmaVersion: "latest",
+			allowHashBang: true
+		}).body.some(
+			(statement) => "source" in statement && Boolean(statement.source)
+		);
+	} catch (_error) {
+		// The run says how it is refused.
+		return false;
+	}
+};
+
+/**
  * Whether a printed program still prints and throws what its source does, its
  * promise reactions and timers included. A source V8 refuses, one that loops
  * and one whose two runs differ answer for nothing.
@@ -1988,6 +2005,8 @@ const behaviorDifference = (source, printed, run = {}) => {
 		lastSource = source;
 		lastModule = module;
 		lastAnswers.clear();
+		lastExpected = null;
+		if (module && importsModule(source)) return null;
 		// Watching the built-ins doubles a run, so only a compressed print asks.
 		lastContained = run.compressed ? selfContained(source, module) : undefined;
 		const first = behaviorOf(source, module, lastContained === true);
