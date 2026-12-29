@@ -15,9 +15,9 @@
 const fs = require("fs");
 const path = require("path");
 const { loadFresh } = require("./compare");
-const { compile, instantiate } = require("./compile");
+const { instantiate } = require("./instantiate");
 
-/** @import { CompiledModule } from "./compile.js" */
+/** @import { CompiledModule } from "./instantiate.js" */
 /** @typedef {typeof import("../../lib/html/syntax-parser")} HtmlParserExports */
 
 const ENTRY = path.join(__dirname, "html-parser-entry.js");
@@ -44,9 +44,15 @@ const OWN_FIELDS = new Set(["_input", "_cursorEpoch"]);
  * @returns {Promise<CompiledModule>} the entry compiled
  */
 const compileHtmlParser = () =>
-	compile(fs.readFileSync(ENTRY, "utf8"), "html-parser-entry.js", ENTRY, {
-		stubs: STUBS
-	});
+	// Loaded here, as only compiling one needs the compiler.
+	require("./compile").compile(
+		fs.readFileSync(ENTRY, "utf8"),
+		"html-parser-entry.js",
+		ENTRY,
+		{
+			stubs: STUBS
+		}
+	);
 
 /**
  * @param {CompiledModule=} compiled the entry compiled before, else compiled here

@@ -16,9 +16,9 @@ const fs = require("fs");
 const path = require("path");
 const LocConverter = require("../../lib/util/LocConverter");
 const { loadFresh } = require("./compare");
-const { compile, instantiate } = require("./compile");
+const { instantiate } = require("./instantiate");
 
-/** @import { CompiledModule } from "./compile.js" */
+/** @import { CompiledModule } from "./instantiate.js" */
 /** @typedef {typeof import("../../lib/css/syntax-parser")} CssParserExports */
 
 const ENTRY = path.join(__dirname, "css-parser-entry.js");
@@ -49,9 +49,15 @@ const SCALARS = new Set([
  * @returns {Promise<CompiledModule>} the entry compiled
  */
 const compileCssParser = () =>
-	compile(fs.readFileSync(ENTRY, "utf8"), "css-parser-entry.js", ENTRY, {
-		stubs: STUBS
-	});
+	// Loaded here, as only compiling one needs the compiler.
+	require("./compile").compile(
+		fs.readFileSync(ENTRY, "utf8"),
+		"css-parser-entry.js",
+		ENTRY,
+		{
+			stubs: STUBS
+		}
+	);
 
 /**
  * @param {string} listed node ids, each after a comma

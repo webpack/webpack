@@ -17,7 +17,7 @@ const util = require("util");
 const vm = require("vm");
 
 /** @typedef {[name: string, args: unknown[]]} Call */
-/** @import { CompiledModule } from "./compile.js" */
+/** @import { CompiledModule } from "./instantiate.js" */
 /** @typedef {(code: string, file: string) => Promise<CompiledModule>} Compile */
 
 /**

@@ -16,9 +16,9 @@ const fs = require("fs");
 const path = require("path");
 const LocConverter = require("../../lib/util/LocConverter");
 const { loadFresh } = require("./compare");
-const { compile, instantiate } = require("./compile");
+const { instantiate } = require("./instantiate");
 
-/** @import { CompiledModule } from "./compile.js" */
+/** @import { CompiledModule } from "./instantiate.js" */
 /** @import { MarkdownParseOptions } from "../../lib/markdown/syntax-parser.js" */
 /** @import { MarkdownFrontmatterKind } from "../../lib/markdown/syntax-core.js" */
 /** @typedef {typeof import("../../lib/markdown/syntax-parser")} MarkdownParserExports */
@@ -43,7 +43,12 @@ const SCALARS = new Set([
  * @returns {Promise<CompiledModule>} the entry compiled
  */
 const compileMarkdownParser = () =>
-	compile(fs.readFileSync(ENTRY, "utf8"), "markdown-parser-entry.js", ENTRY);
+	// Loaded here, as only compiling one needs the compiler.
+	require("./compile").compile(
+		fs.readFileSync(ENTRY, "utf8"),
+		"markdown-parser-entry.js",
+		ENTRY
+	);
 
 /**
  * Compiled code takes the frontmatter kinds listed, which `true` and one kind

@@ -25,7 +25,7 @@ const {
 } = require("./markdown-parser");
 const { makeHtml, makeSvg, median } = require("./measure-html");
 
-/** @import { CompiledModule } from "./compile.js" */
+/** @import { CompiledModule } from "./instantiate.js" */
 
 /** @typedef {"html" | "css" | "javascript" | "markdown"} Language */
 /** @typedef {(input: string) => unknown} Parse */

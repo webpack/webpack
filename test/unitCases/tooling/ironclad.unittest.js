@@ -1532,7 +1532,7 @@ describe("ironclad/compiled programs", () => {
 		);
 		// An entry whose whole export is one function compiles, keeping that export inside.
 		expect(
-			/** @type {import("../../../tooling/ironclad/compile").CompiledModule} */ (
+			/** @type {import("../../../tooling/ironclad/instantiate").CompiledModule} */ (
 				await compiled("linked-twice")
 			).unexported
 		).toEqual([
@@ -3190,7 +3190,7 @@ describe("ironclad/compiled programs", () => {
 		// Where Node.js reads a `0` or a fraction as an id, the program stops.
 		/**
 		 * @param {string} name a fixture
-		 * @returns {Promise<import("../../../tooling/ironclad/compile").CompiledModule>} its module
+		 * @returns {Promise<import("../../../tooling/ironclad/instantiate").CompiledModule>} its module
 		 */
 		const compiled = (name) => {
 			const filename = path.join(

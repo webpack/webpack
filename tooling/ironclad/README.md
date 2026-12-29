@@ -20,7 +20,7 @@ files are instrumented; it defaults to the entry's directory.
 ## Compiling to WebAssembly
 
 `compile.js` compiles ironclad's subset to WebAssembly, with Binaryen as the
-backend. It refuses a file that breaks a rule of [`SUBSET.md`](./SUBSET.md),
+backend. `instantiate.js` runs what it compiled, and loads none of the compiler. It refuses a file that breaks a rule of [`SUBSET.md`](./SUBSET.md),
 then lowers each top-level function to a control-flow graph of basic blocks,
 typed by `checkNumbers`, which Binaryen's Relooper turns into structured code.
 It compiles numbers, `boolean`, `if`, `while`, `do…while`, `for`, `break`,

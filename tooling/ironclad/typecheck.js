@@ -34,6 +34,17 @@ const {
 } = require("./markers");
 const { mutatingMethodsOf } = require("./mutability");
 const { withLinkedSteps } = require("./steps");
+const {
+	arrayOrFunctionOf,
+	boolClassOf,
+	boxedOf,
+	floatLiteralOf,
+	listElement,
+	optionalBase,
+	unionLiteralOf,
+	unwrapped,
+	wrapped
+} = require("./type-text");
 const types = require("./types");
 
 const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
@@ -475,18 +486,6 @@ const STRING_METHODS = new Map(
 );
 
 /**
- * @param {string | null} type a type
- * @returns {string | null} its element type when it is an `Array<T>`, else `null`
- */
-const listElement = (type) =>
-	type !== null && type.startsWith("Array<") && type.endsWith(">")
-		? type.slice(6, -1)
-		: null;
-
-// A number or boolean union with one string, `f64 | "latest"` or `bool | "never"`.
-const LITERAL_UNION = /^(f64|bool) \| "([^"\\]*)"$/;
-
-/**
  * @param {string} written a type or JSDoc block
  * @param {string[]} templates `@template` names
  * @param {string[]} given what stands for each, in order
@@ -540,94 +539,9 @@ const derivesIn = (name, filename) => {
 	return derived;
 };
 
-/**
- * @param {string} type a type
- * @returns {string | null} the string of a number or boolean union with one, `"latest"` of `f64 | "latest"`, kept apart by a value of its own, else `null`
- */
-const unionLiteralOf = (type) => {
-	const found = LITERAL_UNION.exec(type);
-	return found === null ? null : found[2];
-};
-
-/**
- * @param {string} type a type
- * @returns {string | null} the string of a number union with one, `f64 | "latest"`, kept apart by its own NaN, else `null`
- */
-const floatLiteralOf = (type) => {
-	const found = LITERAL_UNION.exec(type);
-	return found === null || found[1] !== "f64" ? null : found[2];
-};
-
 // `const Alias = /** @type {T} */ (Enum);` at module level: an enum by another name.
 const ENUM_ALIAS =
 	/^const ([A-Za-z_$][\w$]*) = (?:\/\*\*[^*]*\*\/ )?\(?([A-Za-z_$][\w$]*)\)?;$/gm;
-
-// A number, a string and perhaps one record or class: one NaN-boxed double.
-const BOXED = /^f64 \| string(?: \| (bool))?(?: \| ([^|()]+))?$/;
-
-/**
- * @param {string | null} type a type
- * @returns {{ bool: boolean, pointer: string | null } | null} whether `f64 | string | bool | R` may hold a boolean and the record or class it may hold, as JavaScript's own values are held, else `null`
- */
-const boxedOf = (type) => {
-	if (type === null) return null;
-	const found = BOXED.exec(type);
-	if (found === null || found[2] === "undefined" || found[2] === "null") {
-		return null;
-	}
-	return { bool: found[1] !== undefined, pointer: found[2] || null };
-};
-
-/**
- * @param {string | null} type a type
- * @returns {{ list: string, fn: string } | null} the array and the function of `Array<T> | (F)`, as `onToken` takes either, else `null`
- */
-const arrayOrFunctionOf = (type) => {
-	if (type === null || !type.startsWith("Array<") || !type.endsWith(")")) {
-		return null;
-	}
-	let depth = 0;
-	for (let i = 0; i < type.length; i++) {
-		if (type[i] === "<") {
-			depth++;
-		} else if (type[i] === ">" && --depth === 0) {
-			return type.startsWith(" | (", i + 1)
-				? { list: type.slice(0, i + 1), fn: type.slice(i + 5, -1) }
-				: null;
-		}
-	}
-	return null;
-};
-
-/**
- * @param {string | null} type a type
- * @returns {string | null} the class of `bool | C`, one pointer whose spare values are `undefined`, `true` and `false`, else `null`
- */
-const boolClassOf = (type) => {
-	const found =
-		type === null ? null : /^bool \| ([A-Za-z_$][\w$]*)$/.exec(type);
-	// `bool | undefined` is a boolean that may be absent, no class
-	return found === null || found[1] === "undefined" || found[1] === "null"
-		? null
-		: found[1];
-};
-
-/**
- * @param {string | null} type a type
- * @returns {string | null} what it holds when it is `T | undefined` or `T | null`, else `null`
- */
-const optionalBase = (type) =>
-	type === null
-		? null
-		: unionLiteralOf(type) !== null
-			? /** @type {RegExpExecArray} */ (LITERAL_UNION.exec(type))[1]
-			: type.endsWith(" | null | undefined")
-				? withoutParentheses(type.slice(0, -19))
-				: type.endsWith(" | undefined")
-					? withoutParentheses(type.slice(0, -12))
-					: type.endsWith(" | null")
-						? withoutParentheses(type.slice(0, -7))
-						: null;
 
 // What `exec` gives, owned: a match's text and its captures.
 const MATCH = "RegExpExecArray";
@@ -700,15 +614,6 @@ const isValueType = (type) => {
 		base === "string" ||
 		base === "bool"
 	);
-};
-
-/**
- * @param {string | null} type a type
- * @returns {string | null} it, or what it holds when it is `T | undefined`
- */
-const unwrapped = (type) => {
-	const base = optionalBase(type);
-	return base === null ? type : base;
 };
 
 /**
@@ -957,26 +862,6 @@ const isTuple = (type) => {
 	}
 	return depth === 1 && type.endsWith("]");
 };
-
-/**
- * @param {string} type a type
- * @returns {boolean} whether one pair of parentheses holds all of it
- */
-const wrapped = (type) => {
-	let depth = 0;
-	for (let i = 0; i < type.length - 1; i++) {
-		if (type[i] === "(") depth++;
-		else if (type[i] === ")") depth--;
-		if (depth === 0) return false;
-	}
-	return depth === 1 && type.endsWith(")");
-};
-
-/**
- * @param {string} type a type
- * @returns {string} it without the parentheses around it, as a function type takes in a union
- */
-const withoutParentheses = (type) => (wrapped(type) ? type.slice(1, -1) : type);
 
 /**
  * @param {string} type a type
@@ -7581,26 +7466,18 @@ module.exports = {
 	MODULE_EXPORT,
 	RULES,
 	STRING_METHODS,
-	arrayOrFunctionOf,
-	boolClassOf,
-	boxedOf,
 	charCodeLiteral,
 	checkNumbers,
 	checkSubset,
 	declarationTypes,
 	emptyFacts,
 	exportsOf,
-	floatLiteralOf,
 	foldedTableType,
 	functionOf,
 	importOf,
 	isStackTraceLimit,
-	listElement,
 	mapTypes,
-	optionalBase,
 	preludeOf,
 	recordShape,
-	setElement,
-	unionLiteralOf,
-	unwrapped
+	setElement
 };

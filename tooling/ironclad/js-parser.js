@@ -15,9 +15,9 @@
 const fs = require("fs");
 const path = require("path");
 const { loadFresh } = require("./compare");
-const { compile, instantiate } = require("./compile");
+const { instantiate } = require("./instantiate");
 
-/** @import { CompiledModule } from "./compile.js" */
+/** @import { CompiledModule } from "./instantiate.js" */
 /** @typedef {typeof import("../../lib/javascript/syntax-parser")} JavascriptParserExports */
 /** @import { CollectedComment, ReportedComment, SyntaxTree, TreeValue } from "../../lib/javascript/syntax-parser.js" */
 
@@ -77,9 +77,15 @@ class CopiedComment {
  * @returns {Promise<CompiledModule>} the entry compiled
  */
 const compileJsParser = () =>
-	compile(fs.readFileSync(ENTRY, "utf8"), "js-parser-entry.js", ENTRY, {
-		stubs: STUBS
-	});
+	// Loaded here, as only compiling one needs the compiler.
+	require("./compile").compile(
+		fs.readFileSync(ENTRY, "utf8"),
+		"js-parser-entry.js",
+		ENTRY,
+		{
+			stubs: STUBS
+		}
+	);
 
 /**
  * @param {CompiledModule=} compiled the entry compiled before, else compiled here

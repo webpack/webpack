@@ -533,6 +533,17 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
   type's reader and writer are made once now, 7.1 µs. Parsed once each, 1,500
   files of `node_modules` take 157 ms against 195, and 6,000 take 568 against
   537, loading the module aside, some 50 ms.
+- **Starting a parser:** it loaded the compiler too, some 50 ms. `instantiate.js`
+  loads none of it: 21 to 27 ms, the library it shares with Node.js included,
+  which takes 9 there. With that counted, files of `node_modules` parsed once each:
+
+  | Files | Node.js | Compiled |
+  | ----- | ------- | -------- |
+  | 50    | 54 ms   | 46 ms    |
+  | 300   | 91 ms   | 75 ms    |
+  | 1,500 | 207 ms  | 174 ms   |
+  | 6,000 | 546 ms  | 592 ms   |
+
 - **Inputs cut off anywhere:** `NaN` and a read past the end stop compiled code
   where Node.js goes on. The tests compare fixtures cut at any place: `let q`,
   `a?.` and `<!DOCTYPE d PUBLIC "` differed, and none of 681,678 do now.
