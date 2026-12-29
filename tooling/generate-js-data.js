@@ -3181,7 +3181,7 @@ const renderTypeScriptEstree = () => {
 			.split(" ")
 			.filter(Boolean)
 			.map((part) => {
-				const [field, kind, , edition] = part.split(":");
+				const [field, kind, , edition] = part.split(":", 4);
 				const optional =
 					kind === "optional" || (edition !== undefined && edition !== "0");
 				return `${field}${optional ? "?" : ""}: ${precise[`${name}.${field}`] || fieldTypes[kind]};`;
@@ -3389,7 +3389,7 @@ module.exports.collectIdentifierTables = collectIdentifierTables;
 module.exports.collectNarrowIdentifierTables = collectNarrowIdentifierTables;
 module.exports.collectNativeObjects = collectNativeObjects;
 module.exports.collectNodeFields = collectNodeFields;
-module.exports.renderTypeScriptEstree = renderTypeScriptEstree;
 module.exports.collectNodeTables = collectNodeTables;
 module.exports.collectUnicodeProperties = collectUnicodeProperties;
 module.exports.encodeRanges = encodeRanges;
+module.exports.renderTypeScriptEstree = renderTypeScriptEstree;
