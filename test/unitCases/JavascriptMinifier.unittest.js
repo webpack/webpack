@@ -5334,3 +5334,23 @@ describe("committed unread nullish arms", () => {
 		});
 	});
 });
+
+describe("native NaN array values", () => {
+	const checks = () =>
+		require("../fixtures/javascript/javascript-minifier-printing-a-syntax-tree-should-fold-literals-6/nan-checks.cjs");
+	it("finishes original array values under actual goals and independent module hints", () => {
+		expect(checks().checkOriginal(js(`${TREE}fold-literals-6`))).toEqual({
+			profiles: 6,
+			maps: 30
+		});
+	});
+	it("preserves coercion, errors, shadows and disabled options in native execution", () => {
+		expect(checks().checkGuards()).toEqual({ profiles: 23, maps: 115 });
+	});
+	it("maps values and resets global-name availability after errors and shadowed programs", () => {
+		expect(checks().checkRecovery(js(`${TREE}fold-literals-6`))).toEqual({
+			recovered: true,
+			mapped: true
+		});
+	});
+});

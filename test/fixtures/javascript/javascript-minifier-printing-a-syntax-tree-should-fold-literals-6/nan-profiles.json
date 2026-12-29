@@ -1,0 +1,885 @@
+[
+  {
+    "name": "original-module-module-True",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "0": {
+            "number": "5",
+            "minusZero": false
+          },
+          "3": {
+            "number": "2",
+            "minusZero": false
+          },
+          "foo": {
+            "number": "1",
+            "minusZero": false
+          },
+          "-1": {
+            "number": "3",
+            "minusZero": false
+          },
+          "a1": {
+            "number": "4",
+            "minusZero": false
+          }
+        },
+        "2",
+        "1",
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    },
+    "fixture": "index.js"
+  },
+  {
+    "name": "original-script-module-False",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "0": {
+            "number": "5",
+            "minusZero": false
+          },
+          "3": {
+            "number": "2",
+            "minusZero": false
+          },
+          "foo": {
+            "number": "1",
+            "minusZero": false
+          },
+          "-1": {
+            "number": "3",
+            "minusZero": false
+          },
+          "a1": {
+            "number": "4",
+            "minusZero": false
+          }
+        },
+        "2",
+        "1",
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    },
+    "fixture": "index.js"
+  },
+  {
+    "name": "original-script-module-True",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "0": {
+            "number": "5",
+            "minusZero": false
+          },
+          "3": {
+            "number": "2",
+            "minusZero": false
+          },
+          "foo": {
+            "number": "1",
+            "minusZero": false
+          },
+          "-1": {
+            "number": "3",
+            "minusZero": false
+          },
+          "a1": {
+            "number": "4",
+            "minusZero": false
+          }
+        },
+        "2",
+        "1",
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    },
+    "fixture": "index.js"
+  },
+  {
+    "name": "original-module-module-False",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "0": {
+            "number": "5",
+            "minusZero": false
+          },
+          "3": {
+            "number": "2",
+            "minusZero": false
+          },
+          "foo": {
+            "number": "1",
+            "minusZero": false
+          },
+          "-1": {
+            "number": "3",
+            "minusZero": false
+          },
+          "a1": {
+            "number": "4",
+            "minusZero": false
+          }
+        },
+        "2",
+        "1",
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    },
+    "fixture": "index.js"
+  },
+  {
+    "name": "computed-index-module",
+    "source": "x=[c,\"a\".charCodeAt(1+1)];",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "two-nan-results-module",
+    "source": "x=[c,\"a\".charCodeAt(9),Math.sqrt(-1)];",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "negative-zero-infinity-module",
+    "source": "x=[c,-0,1/0,-1/0,\"a\".charCodeAt(9)];",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "0",
+          "minusZero": true
+        },
+        {
+          "number": "Infinity",
+          "minusZero": false
+        },
+        {
+          "number": "-Infinity",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "coercion-effect-module",
+    "source": "var key={valueOf(){record(\"coerce\");return 9}};x=[c,\"a\".charCodeAt(key)];",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [
+        [
+          "coerce"
+        ]
+      ],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "getter-error-module",
+    "source": "var key={get value(){throw new Error(\"nan-array-native\")}};x=[c,Math.sqrt(key.value)];",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": null,
+      "errorName": "Error",
+      "errorMessage": "nan-array-native"
+    }
+  },
+  {
+    "name": "symbol-error-module",
+    "source": "x=[c,Math.sqrt(Symbol(\"nan-array\"))];",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": null,
+      "errorName": "TypeError"
+    }
+  },
+  {
+    "name": "shadowed-nan-module",
+    "source": "function read(NaN){return[c,NaN,\"a\".charCodeAt(9)]}x=read(7);",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "7",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "direct-eval-module",
+    "source": "eval(\"record('eval')\");x=[c,\"a\".charCodeAt(9)];",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [
+        [
+          "eval"
+        ]
+      ],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "ie8-module",
+    "source": "x=[c,\"a\".charCodeAt(9)];",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {
+        "ie8": true
+      },
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "evaluate-off-module",
+    "source": "x=[c,\"a\".charCodeAt(9)];",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {
+        "evaluate": false
+      },
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "comments-module",
+    "source": "x=[c,/*! retained native */\"a\".charCodeAt(9)];",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "computed-index-script",
+    "source": "x=[c,\"a\".charCodeAt(1+1)];",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "two-nan-results-script",
+    "source": "x=[c,\"a\".charCodeAt(9),Math.sqrt(-1)];",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "negative-zero-infinity-script",
+    "source": "x=[c,-0,1/0,-1/0,\"a\".charCodeAt(9)];",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "0",
+          "minusZero": true
+        },
+        {
+          "number": "Infinity",
+          "minusZero": false
+        },
+        {
+          "number": "-Infinity",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "coercion-effect-script",
+    "source": "var key={valueOf(){record(\"coerce\");return 9}};x=[c,\"a\".charCodeAt(key)];",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [
+        [
+          "coerce"
+        ]
+      ],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "getter-error-script",
+    "source": "var key={get value(){throw new Error(\"nan-array-native\")}};x=[c,Math.sqrt(key.value)];",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": null,
+      "errorName": "Error",
+      "errorMessage": "nan-array-native"
+    }
+  },
+  {
+    "name": "symbol-error-script",
+    "source": "x=[c,Math.sqrt(Symbol(\"nan-array\"))];",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": null,
+      "errorName": "TypeError"
+    }
+  },
+  {
+    "name": "shadowed-nan-script",
+    "source": "function read(NaN){return[c,NaN,\"a\".charCodeAt(9)]}x=read(7);",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "7",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "direct-eval-script",
+    "source": "eval(\"record('eval')\");x=[c,\"a\".charCodeAt(9)];",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [
+        [
+          "eval"
+        ]
+      ],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "ie8-script",
+    "source": "x=[c,\"a\".charCodeAt(9)];",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {
+        "ie8": true
+      },
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "evaluate-off-script",
+    "source": "x=[c,\"a\".charCodeAt(9)];",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {
+        "evaluate": false
+      },
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "comments-script",
+    "source": "x=[c,/*! retained native */\"a\".charCodeAt(9)];",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "with-nan-shadow",
+    "source": "with({NaN:7}){x=[c,\"a\".charCodeAt(9)]}",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "number": "0",
+          "minusZero": false
+        },
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    }
+  },
+  {
+    "name": "original-conservative-module",
+    "goal": "module",
+    "options": {
+      "sourceType": "module",
+      "module": true,
+      "compress": {
+        "toplevel": false
+      },
+      "mangle": {
+        "toplevel": false
+      }
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "0": {
+            "number": "5",
+            "minusZero": false
+          },
+          "3": {
+            "number": "2",
+            "minusZero": false
+          },
+          "foo": {
+            "number": "1",
+            "minusZero": false
+          },
+          "-1": {
+            "number": "3",
+            "minusZero": false
+          },
+          "a1": {
+            "number": "4",
+            "minusZero": false
+          }
+        },
+        "2",
+        "1",
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    },
+    "fixture": "index.js"
+  },
+  {
+    "name": "original-conservative-script",
+    "goal": "script",
+    "options": {
+      "sourceType": "script",
+      "module": false,
+      "compress": {
+        "toplevel": false
+      },
+      "mangle": {
+        "toplevel": false
+      }
+    },
+    "expected": {
+      "calls": [],
+      "value": [
+        {
+          "0": {
+            "number": "5",
+            "minusZero": false
+          },
+          "3": {
+            "number": "2",
+            "minusZero": false
+          },
+          "foo": {
+            "number": "1",
+            "minusZero": false
+          },
+          "-1": {
+            "number": "3",
+            "minusZero": false
+          },
+          "a1": {
+            "number": "4",
+            "minusZero": false
+          }
+        },
+        "2",
+        "1",
+        {
+          "number": "NaN",
+          "minusZero": false
+        }
+      ],
+      "errorName": null
+    },
+    "fixture": "index.js"
+  }
+]
