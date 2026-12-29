@@ -49,8 +49,8 @@ const { behaviorDifference } = syntax;
 const SECOND_PRINT_RELATION = "behavior again";
 
 /** @import { Report } from "./syntaxInvariants/relations.js" */
-/** @import { FixtureEntry, ParseEntry, Printers, PrintOptionSet } from "./fixture.js" */
-/** @import { EstreeSource, ParserOptions, SyntaxTree, Token } from "../../lib/javascript/syntax-parser.js" */
+/** @import { FixtureEntry, FixtureOptions, ParseEntry, Printers, PrintOptionSet } from "./fixture.js" */
+/** @import { EstreeSource, JavascriptParseOptions, ParserOptions, SyntaxTree, Token } from "../../lib/javascript/syntax-parser.js" */
 /** @import { SourceMap } from "../../lib/util/SourceProcessor.js" */
 /** @import { PlainData } from "./javascriptParse.js" */
 
@@ -262,15 +262,14 @@ const recording = (source, options, log) =>
  * Whether a program's tree holds each node once and after its children, and
  * the ESTree writer writes the same tree in one pass as in two.
  * @param {string} source a script or a module
+ * @param {JavascriptParseOptions | null=} goal what it is read as, by default as a build reads it
  * @returns {string[]} what breaks either
  */
-const treeFindings = (source) => {
-	const goal = syntax.goalFor(source);
+const treeFindings = (source, goal = syntax.goalFor(source)) => {
 	if (goal === null) return [];
 	/** @type {string[]} */
 	const findings = [];
-	/** @type {number} */
-	const program = parser.parseProgram(source, 0, goal);
+	const program = /** @type {number} */ (parser.parseProgram(source, 0, goal));
 	const tree = /** @type {SyntaxTree} */ (parser.takeParsedTree());
 	/** @type {Set<number>} */
 	const children = new Set();
@@ -426,23 +425,36 @@ const processorOf = () => {
 };
 
 /**
+ * A fixture whose `source` is JavaScript made from what its file holds:
+ * `written` is the file's text and `reading` what that is parsed with.
+ * @typedef {FixtureEntry & { written?: string, reading?: FixtureOptions }} JavascriptEntry
+ */
+
+/**
  * Snapshots each fixture of this part and holds it to the invariants. CI runs
  * `--parts=<n>`, so Jest takes the fixtures on n workers and Bun's `--smol`
  * heap holds each part; a fixture's part follows from its name alone.
+ * @param {JavascriptEntry[]=} entries the fixtures, JavaScript's by default
+ * @param {string=} title the name of the block holding them
  * @returns {void}
  */
-const describeFixtures = () => {
+const describeFixtures = (
+	entries = fixtures("javascript"),
+	title = "JavaScript syntax — invariants"
+) => {
 	// Every input the JavaScript tests read is a fixture, and each one is read,
 	// printed and held to the parser's and printer's own relations; a new fixture
 	// needs no code.
 	afterAll(saveFixtureSnapshots);
-	const all = fixtures("javascript").filter(({ name }) => isInPart(name));
+	const all = entries.filter(({ name }) => isInPart(name));
 	for (let start = 0; start < all.length; start += FIXTURES_PER_BLOCK) {
-		describe("JavaScript syntax — invariants", () => {
+		describe(title, () => {
 			for (const {
 				name,
 				dir,
 				source,
+				written = source,
+				reading,
 				options,
 				behavior,
 				gzipLimits,
@@ -500,9 +512,12 @@ const describeFixtures = () => {
 						snapshotEntries(
 							dir,
 							ENTRIES.parseProgram
-								.read(source, { sourceType: sourceTypeOf(source) }, undefined, {
-									pos: 0
-								})
+								.read(
+									written,
+									{ sourceType: sourceTypeOf(source), ...reading },
+									undefined,
+									{ pos: 0 }
+								)
 								.map(([label, value]) => [label, snapshotOf(source, value)])
 						);
 					});
@@ -808,4 +823,9 @@ const describeAcrossFixtures = () => {
 	});
 };
 
-module.exports = { describeAcrossFixtures, describeFixtures };
+module.exports = {
+	describeAcrossFixtures,
+	describeFixtures,
+	errorText,
+	treeFindings
+};

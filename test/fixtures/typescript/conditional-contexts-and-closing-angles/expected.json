@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "let n=flag?function",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves a binding read once beside the statements it drops, which a second compressing pass of its output still folds"
+	}
+]
