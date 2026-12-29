@@ -1,0 +1,65 @@
+.two-dead {
+	margin-top: unread1(1);
+	margin-top: unread2(1);
+	&:hover { top: 0 }
+	margin-top: 437px;
+}
+.three-dead {
+	padding-top: unread1(1);
+	padding-top: unread2(1);
+	padding-top: unread3(1);
+	&:hover { top: 0 }
+	padding-top: 1px;
+}
+.same-unit-past-an-unread {
+	margin-top: 1px;
+	margin-top: unread1(1);
+	&:hover { top: 0 }
+	margin-top: unread2(1);
+	margin-top: 2px;
+}
+.important-stays {
+	margin-top: 1px !important;
+	margin-top: unread1(1);
+	&:hover { top: 0 }
+	margin-top: 2px;
+}
+.family-merges {
+	margin-top: 1px;
+	margin-top: unread1(1);
+	margin-top: 2px;
+	margin-right: 3px;
+	margin-bottom: 4px;
+	margin-left: 5px;
+}
+.custom-property {
+	--a: 1;
+	margin-top: 1px;
+	margin-left: 1px;
+	--a: 2;
+	&:hover { top: 0 }
+	--a: 3;
+}
+.dead-write-inside-a-family {
+	overflow-y: 6rem;
+	overflow-x: 10rem;
+	top: 1px;
+	overflow-x: 69rem;
+}
+.dead-write-inside-a-placement {
+	grid-row: 1;
+	grid-column: 2;
+	top: 1px;
+	grid-column: 3;
+}
+.dead-write-inside-a-template {
+	grid-template-rows: 1px;
+	grid-template-columns: 2px;
+	grid-template-areas: none;
+	grid-template-columns: 3px;
+}
+.value-less-write {
+	margin-top: 1px;
+	margin-left: 2px;
+	margin-top:;
+}
