@@ -35,8 +35,12 @@ have large fixture and spec suites to compare against.
     tagged pointer; `typeof`, `===`, truthiness and `+` dispatch on the tag.
   - **Objects:** shapes (hidden classes) with a hash table fallback, so a
     dynamic object can gain properties.
-  - **Memory:** dynamic values are reference counted with a cycle collector, or
-    live in an arena freed when a run ends; strict values never are.
+  - **Memory:** a mark-and-sweep collector of its own, for dynamic values only;
+    strict values never are collected. Counting them would need a release for
+    every temporary, on every path an exception takes, and a cycle collector
+    besides. Its roots are a shadow stack in linear memory, so it needs nothing
+    from the engine and works the same in a native binary; it runs only where
+    compiled code asks, entering a function or repeating a loop.
   - **Boundary:** a strict value entering dynamic code is boxed; a dynamic value
     entering strict code is checked against the strict type, and a mismatch
     throws a `TypeError`, as a failed cast would.
@@ -163,7 +167,7 @@ objects, getters with side effects on shared data, `globalThis` writes.
    WebAssembly runtime in between. Last, an LLVM backend emits LLVM IR from the
    same IR, for every target LLVM supports; `zig cc` and `zig build-exe`
    compile and link it, and the C backend's output, for any platform from one
-   machine. See [Native backends, last](#phase-n-native-backends-last).
+   machine. See [Native backends](#phase-n-native-backends).
 8. **Runtime:** an allocator, strings, `Map`/`Set`, panics and unwinding, and
    the small part of Node's API the subset keeps (files, processes, timers).
    It is written in the subset itself over the memory intrinsics of
@@ -255,6 +259,13 @@ keep Polonius in mind for the cases NLL rejects.
   [Two modes](#two-modes-strict-and-dynamic).
 
 ## Steps
+
+**Order now:** the parsers proved the approach, so next come dynamic mode
+([Phase D](#phase-d-dynamic-mode-behind-a-flag)), then native backends
+([Phase N](#phase-n-native-backends)), then the full specification
+([Phase F](#phase-f-the-full-specification)); the printers and the rest of
+webpack ([Phases 5 and 6](#phase-5-and-milestone-b-the-printers-compiled-last))
+come after them.
 
 Sizes: **S** is days, **M** is one to three weeks. Each step ends with what
 proves it is done; a phase ends with a milestone that runs.
@@ -350,26 +361,28 @@ H.10's results, `node tooling/ironclad/measure-html.js 21` (Node.js 22, one core
 
 ### Phase D: dynamic mode, behind a flag
 
-For migrations; it can run beside Phases 4 to 6, and strict code never
-depends on it.
+For migrations and, later, any JavaScript; strict code never depends on it.
+`dynamic.js` generates the code, `values.js`, in the subset, is its runtime.
 
-| #   | Size | Step                                                                                                                                        | Done when                                                                     |
-| --- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| D.1 | M    | The flag and the pragma; untyped values as NaN-boxed slots with type tags; `typeof`, `===`, truthiness, arithmetic and `+` dispatch on tags | an untyped `gcd` and string concatenation compile under `--dynamic` and match |
-| D.2 | M    | Dynamic objects: shapes with a hash-table fallback, property reads and writes, `in`, `delete`                                               | an object built property by property matches Node.js                          |
-| D.3 | M    | Memory for dynamic values: reference counting with a cycle collector, or an arena freed when a run ends                                     | a cyclic dynamic graph leaves nothing live after the run                      |
-| D.4 | S    | The boundary: strict values boxed into dynamic code; dynamic values checked against the strict type on the way back, a `TypeError` when not | a mismatch throws as a failed cast would; a match costs one tag check         |
-| D.5 | S    | The migration report: per file and function, what compiles strict, what dynamic, and the annotation or rewrite each dynamic part needs      | run on `lib/javascript/`, it lists what blocks Milestone A                    |
+| #   | Size | Step                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Done when                                                                                             |
+| --- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| D.1 | M    | Done: `dynamic/`. The runtime (`cells.js`, `objects.js`, `operators.js`, `runtime.js`) is in the subset and compiled by the strict compiler, 49 KB; `scopes.js` and `lower.js` turn plain JavaScript into about 45 operations, `emit.js` writes those as WebAssembly; the built-ins are plain JavaScript in `library/`, compiled the same way. Every statement and expression but direct `eval`, `using` and modules is lowered: closures, classes with private names, generators, destructuring, `with`, Annex B. A flag on the command line and the pragma are left | an untyped `gcd` and string concatenation match; `test/fixtures/ironclad-dynamic/` runs as on Node.js |
+| D.2 | M    | Dynamic objects: shapes with a hash-table fallback, inline caches, property reads and writes, `in`, `delete`. Done, but for proxies' hooks, unused until `Proxy` exists                                                                                                                                                                                                                                                                                                                                                                                               | an object built property by property matches Node.js                                                  |
+| D.3 | M    | Memory for dynamic values: a mark-and-sweep collector with a shadow stack for its roots. Done; its speed is not measured yet                                                                                                                                                                                                                                                                                                                                                                                                                                          | nothing stays after a second run of a program, cycles included                                        |
+| D.4 | S    | The boundary: strict values boxed into dynamic code; dynamic values checked against the strict type on the way back, a `TypeError` when not. The host's side is done (`host.js`: plain data copied, functions wrapped)                                                                                                                                                                                                                                                                                                                                                | a mismatch throws as a failed cast would; a match costs one tag check                                 |
+| D.5 | S    | The migration report: per file and function, what compiles strict, what dynamic, and the annotation or rewrite each dynamic part needs                                                                                                                                                                                                                                                                                                                                                                                                                                | run on `lib/javascript/`, it lists what blocks Milestone A                                            |
+| D.8 | L    | The built-ins, in `library/`, each measured by its directory of test262's `built-ins/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | each directory passes, or its failures are listed                                                     |
+| D.9 | M    | Speed: `fib(30)` takes 3.4 times Node.js's, a million objects 13 times, before any work on it. Known costs: every call fills a frame, a function's locals are kept in memory whether or not they live across a collection, an object is 64 bytes and its slots a second block                                                                                                                                                                                                                                                                                         | a table against Node.js, each row's cost explained                                                    |
 
 ### Across the phases
 
-| #   | Size | Step                                                                                                                            | Done when                                                             |
-| --- | ---- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| X.1 | S    | test262 through `compare`: each test compiled strict, else dynamic, else refused; the pass rate per mode kept in a history file | CI records the rates on every push and shows what moved               |
-| X.2 | S    | Benchmarks against Node.js: string concatenation and comparison, a linked list, small and large allocations, a parser loop      | each reports time and peak memory beside Node's                       |
-| X.3 | M    | Effect bits on IR nodes, then the optimizations that need them: dead code, common subexpressions, loop-invariant loads          | a benchmark improves, and the comparison tests still match            |
-| X.4 | M    | A C backend: the same IR rendered to C, as Porffor does                                                                         | the comparison tests pass through a C compiler as through WebAssembly |
-| X.5 | M    | Self-hosting: ironclad compiles its own compiler                                                                                | the compiled compiler compiles the comparison tests to the same bytes |
+| #   | Size | Step                                                                                                                                                                                                                                                                                                                                     | Done when                                                             |
+| --- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| X.1 | S    | `dynamic/test262.js` runs the suite in 90 seconds for 20,555 tests, 13 ms a program, as the program is a WebAssembly module beside the library's. The first run passed 10,359 (50.4%) of `language/statements` and `language/expressions`, most failures a built-in that did not exist. Left: the strict mode's rate, and a history file | CI records the rates on every push and shows what moved               |
+| X.2 | S    | Benchmarks against Node.js: string concatenation and comparison, a linked list, small and large allocations, a parser loop                                                                                                                                                                                                               | each reports time and peak memory beside Node's                       |
+| X.3 | M    | Effect bits on IR nodes, then the optimizations that need them: dead code, common subexpressions, loop-invariant loads                                                                                                                                                                                                                   | a benchmark improves, and the comparison tests still match            |
+| X.4 | M    | A C backend: the same IR rendered to C, as Porffor does                                                                                                                                                                                                                                                                                  | the comparison tests pass through a C compiler as through WebAssembly |
+| X.5 | M    | Self-hosting: ironclad compiles its own compiler                                                                                                                                                                                                                                                                                         | the compiled compiler compiles the comparison tests to the same bytes |
 
 ### Phase 4: what every syntax layer needs
 
@@ -631,7 +644,7 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
   ones, 86,984 JavaScript ones, every test262 file among them, and 89,499
   Markdown runs, none different. An error's `raisedAt` does not cross.
 
-### Phase N: native backends, last
+### Phase N: native backends
 
 WebAssembly stays the first goal and the reference: every native backend must
 give the bytes and results the WebAssembly build gives. This phase decides how
@@ -645,9 +658,9 @@ to reach LLVM IR, then builds on it.
 | N.4 | S    | A target matrix in CI: x86-64 and arm64 on Linux, macOS and Windows, plus `wasm32-wasi`, each running the comparison tests                                                                                                                                                                                                                             | every target passes, or is listed with its reason                                                      |
 | N.5 | S    | Debug information (DWARF) and source maps back to the JavaScript, so a native crash names the line it came from                                                                                                                                                                                                                                        | a trap in a native build prints the JavaScript file and line                                           |
 
-### Phase F: the full specification, last
+### Phase F: the full specification
 
-After webpack compiles, dynamic mode grows to all of ECMAScript, so any
+Dynamic mode grows to all of ECMAScript, so any
 JavaScript compiles, as Porffor aims to. Strict mode's rules do not change:
 full coverage is dynamic mode's, and strict code never pays for it.
 

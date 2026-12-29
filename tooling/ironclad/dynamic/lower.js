@@ -1,0 +1,3559 @@
+/*
+	MIT License https://www.opensource.org/licenses/mit-license.php
+	Author Alexander Akait @alexander-akait
+*/
+
+"use strict";
+
+/**
+ * Turns a file of plain JavaScript into the few operations `emit.js` writes as
+ * WebAssembly: every name bound, every pattern, class, `finally` and iteration
+ * spelled out.
+ */
+
+const syntax = require("../../../lib/javascript/syntax");
+const { analyze, fieldOf, isCopied, listOf } = require("./scopes");
+const scopes = require("./scopes");
+
+const { Field, Flag, NodeType, Part } = syntax.parser;
+
+/** @import { JavascriptPath } from "../../../lib/javascript/syntax-parser.js" */
+/** @import { Analysis, FunctionInfo, FunctionKind, Goal, Reference, Scope, Variable } from "./scopes.js" */
+
+/**
+ * An operation, one of those the functions below make. Those without `op`s of
+ * their own to run are leaves.
+ * @typedef {object} Code
+ * @property {string} op which one
+ * @property {Code[]=} items what it runs, in order
+ * @property {string=} name a runtime function, an operator, a label or a word
+ * @property {number=} index a local, an argument, a cache or a number
+ * @property {number=} from the local holding a scope, `-1` for the function's own
+ * @property {number=} hops how many scopes above that one
+ * @property {number=} slot the variable's place there
+ * @property {LoweredFunction=} target the function made
+ * @property {boolean=} isValue whether the last item is what it gives
+ */
+
+/**
+ * A function ready to be written.
+ * @typedef {object} LoweredFunction
+ * @property {string} name its name in the source, for reports
+ * @property {number} index its place in the program's functions
+ * @property {number} length how many parameters it counts
+ * @property {number} flags what it may do, as the runtime's flags
+ * @property {boolean} isResumable whether it stops and goes on: a generator or an async function
+ * @property {string | null} starter the library function a call of a resumable one goes to
+ * @property {number} locals how many locals it has
+ * @property {Code} code what it does
+ */
+
+/**
+ * A program ready to be written.
+ * @typedef {object} LoweredProgram
+ * @property {LoweredFunction[]} functions its functions
+ * @property {number[]} entries each file's own function
+ * @property {string[]} strings its string literals
+ * @property {number} statics how many values are kept once made, a template's objects
+ */
+
+/**
+ * A file of a program.
+ * @typedef {object} Unit
+ * @property {string} code its source
+ * @property {string} file its name
+ * @property {Goal} goal how its own names are bound
+ * @property {boolean=} isLibrary whether it may call the runtime
+ * @property {Map<string, number>=} requires the place of each file it requires, by what it writes
+ */
+
+/**
+ * Where a `break`, a `continue` or a `return` may go, or what it crosses.
+ * @typedef {object} Target
+ * @property {"loop" | "continue" | "block" | "finally" | "function"} kind what it is
+ * @property {string} label the label its end or start has
+ * @property {Set<string>} names the names the source gives it
+ * @property {number=} mode for a `finally`, the local saying how it was entered
+ * @property {number=} held for a `finally`, the local with the value thrown or returned
+ * @property {{ to: Target, isReturn: boolean }[]=} exits for a `finally`, the jumps that cross it
+ */
+
+/**
+ * What an assignment writes to, its object and name evaluated once.
+ * @typedef {object} Place
+ * @property {Code[]} before what is run first
+ * @property {() => Code} read its value
+ * @property {(value: Code) => Code} write sets it, giving nothing
+ */
+
+// The runtime's flags for a function: see `objects.js`.
+const IS_CONSTRUCTOR = 4;
+const IS_CLASS = 128;
+const MAKES_THIS = 256;
+// A property's attributes, and a descriptor's fields.
+const METHOD = 5;
+const PLAIN = 7;
+const HAS_GETTER = 0x160;
+const HAS_SETTER = 0x260;
+const ENUMERABLE = 2;
+const CONFIGURABLE = 4;
+const ACCESSOR = 8;
+
+// What the runtime is told went wrong: see `library/errors.js`.
+const FAIL_UNINITIALIZED = 8;
+const FAIL_NOT_DEFINED = 9;
+const FAIL_CONSTANT = 10;
+const FAIL_CLASS_CALL = 17;
+const FAIL_NOT_AN_OBJECT = 27;
+const FAIL_SUPER_TWICE = 35;
+const FAIL_NO_SUPER = 36;
+const FAIL_DERIVED_RETURN = 37;
+const FAIL_DESTRUCTURE = 38;
+const FAIL_BAD_TARGET = 39;
+
+// Why a coroutine stops.
+const STOP_INITIAL = 1;
+const STOP_YIELD = 2;
+const STOP_AWAIT = 3;
+const STOP_DELEGATE = 4;
+
+const EMPTY = Object.freeze({ op: "seq", items: [], isValue: false });
+
+/**
+ * @param {string} op an operation
+ * @param {Partial<Code>=} rest its other parts
+ * @returns {Code} it
+ */
+const code = (op, rest) => ({ op, ...rest });
+
+const undefinedCode = () => code("undefined");
+const holeCode = () => code("hole");
+const nullCode = () => code("null");
+const int = (/** @type {number} */ index) => code("int", { index });
+const number = (/** @type {number} */ index) => code("number", { index });
+const boolean = (/** @type {boolean} */ value) =>
+	code("boolean", { index: value ? 1 : 0 });
+const local = (/** @type {number} */ index) => code("local", { index });
+const setLocal = (/** @type {number} */ index, /** @type {Code} */ value) =>
+	code("setLocal", { index, items: [value] });
+// A runtime function's call, and a library function's.
+const run = (/** @type {string} */ name, /** @type {Code[]} */ ...items) =>
+	code("run", { name, items });
+const library = (/** @type {string} */ name, /** @type {Code[]} */ ...items) =>
+	code("library", { name, items });
+const seq = (/** @type {Code[]} */ items) =>
+	items.length === 1 && items[0].op === "seq" && !items[0].isValue
+		? items[0]
+		: code("seq", { items, isValue: false });
+const valueOf = (/** @type {Code[]} */ ...items) =>
+	items.length === 1 ? items[0] : code("seq", { items, isValue: true });
+const drop = (/** @type {Code} */ value) => code("drop", { items: [value] });
+const truth = (/** @type {Code} */ value) => code("truth", { items: [value] });
+const not = (/** @type {Code} */ value) => code("not", { items: [value] });
+const same = (/** @type {Code} */ left, /** @type {Code} */ right) =>
+	code("same", { items: [left, right] });
+/**
+ * @param {Code} test a condition
+ * @param {Code} then what runs when it holds
+ * @param {Code=} otherwise what runs when it does not
+ * @returns {Code} an `if` statement
+ */
+const when = (test, then, otherwise) =>
+	code("if", {
+		items: otherwise === undefined ? [test, then] : [test, then, otherwise],
+		isValue: false
+	});
+const choose = (
+	/** @type {Code} */ test,
+	/** @type {Code} */ then,
+	/** @type {Code} */ otherwise
+) => code("if", { items: [test, then, otherwise], isValue: true });
+const block = (/** @type {string} */ name, /** @type {Code} */ body) =>
+	code("block", { name, items: [body] });
+const loop = (/** @type {string} */ name, /** @type {Code} */ body) =>
+	code("loop", { name, items: [body] });
+const jump = (/** @type {string} */ name) => code("break", { name });
+
+/**
+ * What the files of one program share: its functions, literals and statics.
+ */
+class ProgramLowering {
+	/**
+	 * @param {string[]} strings the literals that come first
+	 */
+	constructor(strings) {
+		/** @type {LoweredFunction[]} */
+		this.functions = [];
+		/** @type {Map<string, number>} */
+		this.strings = new Map(strings.map((text, i) => [text, i]));
+		/** @type {number} */
+		this.statics = 0;
+		/** @type {number} */
+		this.labels = 0;
+	}
+
+	/**
+	 * @param {string} text a string
+	 * @returns {Code} it as a literal
+	 */
+	string(text) {
+		let index = this.strings.get(text);
+		if (index === undefined) {
+			index = this.strings.size;
+			this.strings.set(text, index);
+		}
+		return code("string", { index, name: text });
+	}
+
+	/**
+	 * @param {string} name what the label is for
+	 * @returns {string} a label nothing else has
+	 */
+	label(name) {
+		return `${name}${this.labels++}`;
+	}
+
+	/**
+	 * @param {Unit} unit a file
+	 * @returns {number} its own function's place
+	 */
+	add(unit) {
+		let entry = -1;
+		new syntax.SourceProcessor()
+			.use({
+				[NodeType.Program]: (site) => {
+					const parameters =
+						unit.goal === "commonjs"
+							? ["exports", "require", "module", "__filename", "__dirname"]
+							: [];
+					const analysis = analyze(site, site.node, {
+						goal: unit.goal,
+						parameters
+					});
+					const file = new FileLowering(this, site, analysis, unit);
+					entry = file.lowerProgram(site.node, parameters);
+				}
+			})
+			.process(unit.code, {
+				sourceType: unit.goal === "module" ? "module" : "script"
+			});
+		return entry;
+	}
+}
+
+/**
+ * Lowers one file.
+ */
+class FileLowering {
+	/**
+	 * @param {ProgramLowering} program the program it is part of
+	 * @param {JavascriptPath} site the path of a visit of its program
+	 * @param {Analysis} analysis its scopes
+	 * @param {Unit} unit the file
+	 */
+	constructor(program, site, analysis, unit) {
+		/** @type {ProgramLowering} */
+		this.program = program;
+		/** @type {JavascriptPath} */
+		this.site = site;
+		/** @type {Analysis} */
+		this.analysis = analysis;
+		/** @type {Unit} */
+		this.unit = unit;
+	}
+
+	/**
+	 * @param {number} root the program's node
+	 * @param {string[]} parameters the names its function takes
+	 * @returns {number} its function's place
+	 */
+	lowerProgram(root, parameters) {
+		const { program } = this.analysis;
+		const lowering = new FunctionLowering(this, program, null);
+		const statements = listOf(this.site, Field.body, root);
+		return lowering.finish(
+			this.unit.file,
+			parameters.length,
+			0,
+			lowering.lowerFile(statements, parameters)
+		).index;
+	}
+
+	/**
+	 * @param {string} message what is not supported
+	 * @param {number} node where
+	 * @returns {Error} an error saying so
+	 */
+	refusal(message, node) {
+		const before = this.unit.code.slice(0, this.site.start(node)).split("\n");
+		return new Error(
+			`${this.unit.file}:${before.length}:${
+				before[before.length - 1].length + 1
+			}: ${message} is not supported in dynamic mode yet`
+		);
+	}
+}
+
+/**
+ * Lowers one function.
+ */
+class FunctionLowering {
+	/**
+	 * @param {FileLowering} file the file it is in
+	 * @param {FunctionInfo} info the function
+	 * @param {FunctionLowering | null} parent the function around it
+	 */
+	constructor(file, info, parent) {
+		/** @type {FileLowering} */
+		this.file = file;
+		/** @type {ProgramLowering} */
+		this.program = file.program;
+		/** @type {JavascriptPath} */
+		this.site = file.site;
+		/** @type {FunctionInfo} */
+		this.info = info;
+		/** @type {FunctionLowering | null} */
+		this.parent = parent;
+		/** @type {number} */
+		this.locals = 0;
+		// The scope the code being lowered is in.
+		/** @type {Scope} */
+		this.scope = info.scope;
+		/** @type {Target[]} */
+		this.targets = [{ kind: "function", label: "", names: new Set() }];
+		// The labels right before a statement, for the loop they name.
+		/** @type {string[]} */
+		this.labels = [];
+		// The label and the local of the optional chain being lowered.
+		/** @type {{ label: string, result: number } | null} */
+		this.chain = null;
+		/** @type {string} */
+		this.name = "";
+	}
+
+	/**
+	 * @returns {number} a new local
+	 */
+	local() {
+		return this.locals++;
+	}
+
+	/**
+	 * @param {string} name the function's name
+	 * @param {number} length how many parameters it counts
+	 * @param {number} flags what it may do
+	 * @param {Code} body what it does
+	 * @returns {LoweredFunction} it, among the program's
+	 */
+	finish(name, length, flags, body) {
+		const { isGenerator, isAsync } = this.info;
+		/** @type {LoweredFunction} */
+		const lowered = {
+			name,
+			index: this.program.functions.length,
+			length,
+			flags,
+			isResumable: isGenerator || isAsync,
+			starter: isGenerator
+				? isAsync
+					? "START_ASYNC_GENERATOR"
+					: "START_GENERATOR"
+				: isAsync
+					? "START_ASYNC"
+					: null,
+			locals: this.locals,
+			code: body
+		};
+		this.program.functions.push(lowered);
+		return lowered;
+	}
+
+	// Scopes and names
+
+	/**
+	 * @param {Scope} from a scope of this function
+	 * @param {Scope} to one around it, or itself, that has a cell
+	 * @returns {{ from: number, hops: number }} the local holding a cell, and how many above it is the one
+	 */
+	pathTo(from, to) {
+		/** @type {Scope | null} */
+		let at = from;
+		while (at !== null && at.owner === this.info) {
+			if (at.captures > 0 && at === to) return { from: at.local, hops: 0 };
+			at = at.parent;
+		}
+		let hops = 0;
+		while (at !== null && at !== to) {
+			if (at.captures > 0) hops++;
+			at = at.parent;
+		}
+		return { from: -1, hops };
+	}
+
+	/**
+	 * @param {Scope | null} scope a scope
+	 * @returns {Code} the nearest cell around it, a closure's or a new scope's parent
+	 */
+	cellAround(scope) {
+		let at = scope;
+		while (at !== null && at.captures === 0) at = at.parent;
+		if (at === null) return code("noScope");
+		const { from, hops } = this.pathTo(/** @type {Scope} */ (scope), at);
+		return code("scope", { from, hops });
+	}
+
+	/**
+	 * Makes a scope's cell and starts its variables.
+	 * @param {Scope} scope the scope
+	 * @returns {Code[]} what does it
+	 */
+	enter(scope) {
+		/** @type {Code[]} */
+		const steps = [];
+		if (scope.captures > 0) {
+			scope.local = this.local();
+			steps.push(
+				code("newScope", {
+					index: scope.local,
+					slot: scope.captures,
+					items: [this.cellAround(scope.parent)]
+				})
+			);
+		}
+		for (const variable of scope.variables.values()) {
+			if (!variable.captured) variable.place = this.local();
+			if (variable.kind === "var" && !variable.captured) {
+				steps.push(setLocal(variable.place, undefinedCode()));
+			}
+			if (variable.checked) {
+				steps.push(this.writeVariable(variable, scope, holeCode()));
+			}
+		}
+		this.scope = scope;
+		return steps;
+	}
+
+	/**
+	 * @param {Variable} variable a variable
+	 * @param {Scope} from the scope it is read in
+	 * @returns {Code} its value
+	 */
+	readVariable(variable, from) {
+		if (!variable.captured) return local(variable.place);
+		return code("scoped", {
+			...this.pathTo(from, variable.scope),
+			slot: variable.place
+		});
+	}
+
+	/**
+	 * @param {Variable} variable a variable
+	 * @param {Scope} from the scope it is written in
+	 * @param {Code} value its new value
+	 * @returns {Code} what sets it, giving nothing
+	 */
+	writeVariable(variable, from, value) {
+		if (!variable.captured) return setLocal(variable.place, value);
+		return code("setScoped", {
+			...this.pathTo(from, variable.scope),
+			slot: variable.place,
+			items: [value]
+		});
+	}
+
+	/**
+	 * @param {string} name a binding the language keeps
+	 * @returns {Code} its value
+	 */
+	hidden(name) {
+		const { variable } = this.file.analysis.hidden(name, this.scope);
+		if (variable === null) return undefinedCode();
+		const value = this.readVariable(variable, this.scope);
+		if (name !== "this" || this.thisKind() !== "derived") return value;
+		return run("checkThis", value);
+	}
+
+	/**
+	 * @param {string} name a binding the language keeps
+	 * @param {Code} value its value
+	 * @returns {Code} what sets it
+	 */
+	setHidden(name, value) {
+		const { variable } = this.file.analysis.hidden(name, this.scope);
+		return variable === null
+			? drop(value)
+			: this.writeVariable(variable, this.scope, value);
+	}
+
+	/**
+	 * @returns {FunctionKind} what the function whose `this` this one sees is
+	 */
+	thisKind() {
+		return this.info.receiver.kind;
+	}
+
+	/**
+	 * @param {Reference} reference a name in the source
+	 * @returns {Code} its value
+	 */
+	readReference(reference) {
+		let value = this.readBound(reference);
+		for (let i = reference.objects.length - 1; i >= 0; i--) {
+			const object = this.readVariable(reference.objects[i], this.scope);
+			value = choose(
+				truth(
+					library("HAS_IN_WITH", object, this.program.string(reference.name))
+				),
+				this.member(object, reference.name),
+				value
+			);
+		}
+		return value;
+	}
+
+	/**
+	 * @param {Reference} reference a name in the source
+	 * @returns {Code} its value, whatever `with` is around it
+	 */
+	readBound(reference) {
+		const { variable, name } = reference;
+		if (variable === null) {
+			if (name === "undefined") return undefinedCode();
+			return code("global", {
+				items: [this.program.string(name)],
+				isValue: true
+			});
+		}
+		const value = this.readVariable(variable, this.scope);
+		return reference.checked
+			? run("checkReady", value, this.program.string(name))
+			: value;
+	}
+
+	/**
+	 * @param {Reference} reference a name in the source
+	 * @param {Code} value its new value
+	 * @param {boolean=} isInitial whether this initializes it
+	 * @returns {Code} what sets it, giving nothing
+	 */
+	writeReference(reference, value, isInitial = false) {
+		const { variable, name, objects } = reference;
+		if (objects.length > 0) {
+			// Which object has the name is settled before the value is computed.
+			const target = this.local();
+			const held = this.local();
+			/** @type {Code[]} */
+			const steps = [setLocal(target, undefinedCode())];
+			for (let i = objects.length - 1; i >= 0; i--) {
+				const object = this.readVariable(objects[i], this.scope);
+				steps.push(
+					when(
+						truth(library("HAS_IN_WITH", object, this.program.string(name))),
+						setLocal(target, object)
+					)
+				);
+			}
+			steps.push(
+				setLocal(held, value),
+				when(
+					same(local(target), undefinedCode()),
+					this.writeReference(
+						{ ...reference, objects: [] },
+						local(held),
+						isInitial
+					),
+					this.setMember(local(target), name, local(held))
+				)
+			);
+			return seq(steps);
+		}
+		if (variable === null) {
+			return drop(
+				library(
+					"SET_GLOBAL",
+					this.program.string(name),
+					value,
+					boolean(this.info.strict),
+					boolean(isInitial)
+				)
+			);
+		}
+		if (isInitial) return this.writeVariable(variable, this.scope, value);
+		if (variable.isConstant) {
+			if (variable.kind === "self" && !this.info.strict) return drop(value);
+			return seq([
+				drop(value),
+				...(reference.checked ? [drop(this.readBound(reference))] : []),
+				this.fail(FAIL_CONSTANT, this.program.string(name))
+			]);
+		}
+		if (!reference.checked) {
+			return this.writeVariable(variable, this.scope, value);
+		}
+		const held = this.local();
+		return seq([
+			setLocal(held, value),
+			drop(this.readBound(reference)),
+			this.writeVariable(variable, this.scope, local(held))
+		]);
+	}
+
+	/**
+	 * @param {number} node an identifier's node
+	 * @returns {Reference} what it means
+	 */
+	referenceOf(node) {
+		const reference = this.file.analysis.references.get(node);
+		if (reference === undefined) {
+			throw this.file.refusal("this name", node);
+		}
+		return reference;
+	}
+
+	/**
+	 * @param {number} what what went wrong
+	 * @param {Code=} first a value the message names
+	 * @param {Code=} second another
+	 * @returns {Code} what throws the error
+	 */
+	fail(what, first = undefinedCode(), second = undefinedCode()) {
+		return run("fail", int(what), first, second);
+	}
+
+	// Functions
+
+	/**
+	 * @param {number[]} statements a file's statements
+	 * @param {string[]} parameters the names its function takes
+	 * @returns {Code} what the file does
+	 */
+	lowerFile(statements, parameters) {
+		const steps = this.enter(this.info.scope);
+		this.bindHidden(steps);
+		for (const [index, name] of parameters.entries()) {
+			steps.push(
+				this.writeVariable(
+					/** @type {Variable} */ (this.info.scope.variables.get(name)),
+					this.scope,
+					code("argument", { index })
+				)
+			);
+		}
+		if (this.file.unit.goal === "script") {
+			this.declareGlobals(statements, steps);
+		}
+		this.lowerStatements(statements, steps);
+		return seq(steps);
+	}
+
+	/**
+	 * A script's own names are the global object's, or shared with other scripts.
+	 * @param {number[]} statements the script's statements
+	 * @param {Code[]} steps where what declares them goes
+	 * @returns {void}
+	 */
+	declareGlobals(statements, steps) {
+		for (const variable of this.info.scope.variables.values()) {
+			if (variable.kind === "hidden") continue;
+			steps.push(
+				drop(
+					library(
+						"DECLARE_GLOBAL",
+						this.program.string(variable.name),
+						number(
+							variable.isLexical
+								? variable.kind === "const"
+									? 3
+									: 2
+								: variable.kind === "function"
+									? 1
+									: 0
+						)
+					)
+				)
+			);
+		}
+	}
+
+	/**
+	 * @param {Code[]} steps where what sets `this` and the like goes
+	 * @returns {void}
+	 */
+	bindHidden(steps) {
+		const { variables } = this.info.scope;
+		const receiver = variables.get("this");
+		const { kind, strict } = this.info;
+		if (receiver !== undefined) {
+			steps.push(
+				this.writeVariable(
+					receiver,
+					this.scope,
+					strict || kind === "derived" || kind === "constructor"
+						? code("receiver")
+						: run("sloppyThis", code("receiver"))
+				)
+			);
+		}
+		const newTarget = variables.get("new.target");
+		if (newTarget !== undefined) {
+			steps.push(this.writeVariable(newTarget, this.scope, code("newTarget")));
+		}
+		const callee = variables.get("%callee");
+		if (callee !== undefined) {
+			steps.push(this.writeVariable(callee, this.scope, code("callee")));
+		}
+		const args = variables.get("arguments");
+		if (args !== undefined && args.kind === "hidden") {
+			steps.push(
+				this.writeVariable(
+					args,
+					this.scope,
+					library(
+						"NEW_ARGUMENTS",
+						code("rest", { index: 0 }),
+						strict || !this.info.isSimple ? undefinedCode() : code("callee")
+					)
+				)
+			);
+		}
+	}
+
+	/**
+	 * @param {number} node a function's node
+	 * @param {string} name its name, for reports
+	 * @returns {LoweredFunction} the function lowered
+	 */
+	lowerFunction(node, name) {
+		const { site } = this;
+		const info = /** @type {FunctionInfo} */ (
+			this.file.analysis.functions.get(node)
+		);
+		const inner = new FunctionLowering(this.file, info, this);
+		const params = listOf(site, Field.params, node);
+		const steps = inner.enter(info.scope);
+		inner.bindHidden(steps);
+		const isClass = info.kind === "constructor" || info.kind === "derived";
+		if (isClass) inner.startConstructor(steps);
+		let length = params.findIndex(
+			(param) =>
+				site.type(param) === NodeType.AssignmentPattern ||
+				site.type(param) === NodeType.RestElement
+		);
+		if (length === -1) length = params.length;
+		// With an expression among them, each is unbound until its turn.
+		for (const [index, param] of params.entries()) {
+			if (site.type(param) === NodeType.RestElement) {
+				inner.bindPattern(
+					fieldOf(site, Field.argument, param),
+					code("rest", { index }),
+					true,
+					steps
+				);
+			} else {
+				inner.bindPattern(param, code("argument", { index }), true, steps);
+			}
+		}
+		if (info.body !== info.scope) {
+			steps.push(...inner.enter(info.body));
+			for (const variable of info.body.variables.values()) {
+				const param = info.scope.variables.get(variable.name);
+				if (variable.kind === "var" && param !== undefined) {
+					steps.push(
+						inner.writeVariable(
+							variable,
+							info.body,
+							inner.readVariable(param, info.body)
+						)
+					);
+				}
+			}
+		}
+		if (info.isGenerator) {
+			steps.push(
+				drop(code("yield", { index: STOP_INITIAL, items: [undefinedCode()] }))
+			);
+		}
+		const body = fieldOf(site, Field.body, node);
+		if (site.type(body) === NodeType.BlockStatement) {
+			inner.lowerStatements(listOf(site, Field.body, body), steps);
+		} else {
+			inner.returnValue(inner.lower(body), steps);
+		}
+		if (info.kind === "derived") {
+			steps.push(code("return", { items: [inner.hidden("this")] }));
+		}
+		const makes =
+			(info.kind === "function" || isClass) &&
+			!info.isGenerator &&
+			!info.isAsync;
+		return inner.finish(
+			name,
+			length,
+			(makes ? IS_CONSTRUCTOR : 0) |
+				(isClass ? IS_CLASS : 0) |
+				(info.kind === "derived" ? MAKES_THIS : 0),
+			seq(steps)
+		);
+	}
+
+	/**
+	 * What a class's constructor does before its own code.
+	 * @param {Code[]} steps where it goes
+	 * @returns {void}
+	 */
+	startConstructor(steps) {
+		steps.push(
+			when(
+				same(code("newTarget"), undefinedCode()),
+				this.fail(FAIL_CLASS_CALL, code("callee"))
+			)
+		);
+		if (this.info.kind === "constructor") {
+			steps.push(this.setFields(code("receiver")));
+		}
+	}
+
+	/**
+	 * @param {Code} object a new object
+	 * @returns {Code} what gives it its class's fields
+	 */
+	setFields(object) {
+		const { variable } = this.file.analysis.hidden("%fields", this.scope);
+		if (variable === null) return EMPTY;
+		const fields = this.readVariable(variable, this.scope);
+		return when(
+			not(same(fields, undefinedCode())),
+			drop(this.call(fields, object, []))
+		);
+	}
+
+	/**
+	 * @param {Code} callee what is called
+	 * @param {Code} receiver what `this` is
+	 * @param {Code[]} args its arguments
+	 * @param {string=} name how the source names it, for an error
+	 * @returns {Code} the call
+	 */
+	call(callee, receiver, args, name = "") {
+		// The error names it, by a literal.
+		this.program.string(name);
+		return code("call", {
+			items: [callee, receiver, ...args],
+			name
+		});
+	}
+
+	/**
+	 * @param {LoweredFunction} target a function
+	 * @param {Code} name its name
+	 * @returns {Code} what makes it here
+	 */
+	closure(target, name) {
+		return code("function", {
+			target,
+			items: [this.cellAround(this.scope), name]
+		});
+	}
+
+	/**
+	 * A function expression, a method or a class, named by what it is given to.
+	 * @param {number} node an expression
+	 * @param {Code | null} name the name, when it has none itself
+	 * @param {string} text the name when known, for reports
+	 * @returns {Code} its value
+	 */
+	lowerNamed(node, name, text) {
+		const { site } = this;
+		const type = site.type(node);
+		if (
+			type === NodeType.FunctionExpression ||
+			type === NodeType.ArrowFunctionExpression ||
+			type === NodeType.FunctionDeclaration
+		) {
+			const id = fieldOf(site, Field.id, node);
+			if (id !== 0) {
+				const own = site.name(id);
+				const self = this.file.analysis.scopes.get(id);
+				if (self === undefined) {
+					return this.closure(
+						this.lowerFunction(node, own),
+						this.program.string(own)
+					);
+				}
+				const outer = this.scope;
+				const steps = this.enter(self);
+				const variable = /** @type {Variable} */ (self.variables.get(own));
+				const made = this.local();
+				steps.push(
+					setLocal(
+						made,
+						this.closure(
+							this.lowerFunction(node, own),
+							this.program.string(own)
+						)
+					),
+					this.writeVariable(variable, self, local(made)),
+					local(made)
+				);
+				this.scope = outer;
+				return valueOf(...steps);
+			}
+			return this.closure(
+				this.lowerFunction(node, text),
+				name === null ? this.program.string("") : name
+			);
+		}
+		if (
+			type === NodeType.ClassExpression &&
+			fieldOf(site, Field.id, node) === 0
+		) {
+			return this.lowerClass(
+				node,
+				name === null ? this.program.string("") : name
+			);
+		}
+		return this.lower(node);
+	}
+
+	// Classes
+
+	/**
+	 * @param {number} node a class
+	 * @param {Code} name its name
+	 * @returns {Code} the class
+	 */
+	lowerClass(node, name) {
+		const { site } = this;
+		const { analysis } = this.file;
+		const scope = /** @type {Scope} */ (analysis.scopes.get(node));
+		const outer = this.scope;
+		const wasStrict = this.info.strict;
+		this.info.strict = true;
+		const steps = this.enter(scope);
+		const id = fieldOf(site, Field.id, node);
+		const text = id === 0 ? "" : site.name(id);
+		const superClass = fieldOf(site, Field.superClass, node);
+		const body = fieldOf(site, Field.body, node);
+		const elements = listOf(site, Field.body, body);
+		const parent = this.local();
+		const prototype = this.local();
+		const made = this.local();
+		for (const variable of scope.variables.values()) {
+			if (variable.name.startsWith("#")) {
+				steps.push(
+					this.writeVariable(
+						variable,
+						scope,
+						run("newPrivate", this.program.string(variable.name))
+					)
+				);
+			}
+		}
+		if (superClass === 0) {
+			steps.push(setLocal(prototype, run("newPlain")));
+		} else {
+			steps.push(
+				setLocal(parent, this.lower(superClass)),
+				setLocal(prototype, run("classPrototype", local(parent)))
+			);
+		}
+		const constructor = elements.find(
+			(element) =>
+				site.type(element) === NodeType.MethodDefinition &&
+				site.textOf(Part.kind, element) === "constructor"
+		);
+		steps.push(
+			setLocal(
+				made,
+				this.closure(
+					constructor === undefined
+						? this.defaultConstructor(superClass !== 0, text)
+						: this.lowerFunction(fieldOf(site, Field.value, constructor), text),
+					name
+				)
+			),
+			run(
+				"linkClass",
+				local(made),
+				local(prototype),
+				superClass === 0 ? undefinedCode() : local(parent)
+			)
+		);
+		/** @type {number[]} */
+		const instanceFields = [];
+		/** @type {number[]} */
+		const ownFields = [];
+		/** @type {number[]} */
+		const privateMethods = [];
+		/** @type {Code[]} */
+		const ownPrivates = [];
+		for (const element of elements) {
+			if (element === constructor) continue;
+			const type = site.type(element);
+			const isStatic = site.flag(Flag.static, element);
+			if (type === NodeType.StaticBlock) {
+				ownFields.push(element);
+				continue;
+			}
+			const key = fieldOf(site, Field.key, element);
+			const isComputed = site.flag(Flag.computed, element);
+			if (type === NodeType.PropertyDefinition) {
+				(isStatic ? ownFields : instanceFields).push(element);
+				if (isComputed) {
+					steps.push(
+						this.setHidden(
+							`key ${element}`,
+							run("toPropertyKey", this.lower(key))
+						)
+					);
+				}
+				continue;
+			}
+			const kind = /** @type {string} */ (site.textOf(Part.kind, element));
+			const value = fieldOf(site, Field.value, element);
+			const target = local(isStatic ? made : prototype);
+			if (site.type(key) === NodeType.PrivateIdentifier) {
+				const own = `#${site.name(key)}`;
+				const method = this.method(
+					value,
+					this.program.string(
+						kind === "get" || kind === "set" ? `${kind} ${own}` : own
+					),
+					own,
+					target
+				);
+				if (isStatic) {
+					ownPrivates.push(
+						this.addPrivate(local(made), own, method, kind, elements)
+					);
+				} else {
+					privateMethods.push(element);
+					steps.push(this.setHidden(`method ${element}`, method));
+				}
+				continue;
+			}
+			this.defineMethod(element, kind, value, target, METHOD, steps);
+		}
+		const { variable: fields } = analysis.hidden("%fields", scope);
+		const instance = /** @type {FunctionInfo} */ (analysis.fields.get(body));
+		steps.push(
+			this.writeVariable(
+				/** @type {Variable} */ (fields),
+				scope,
+				instanceFields.length + privateMethods.length === 0
+					? undefinedCode()
+					: this.initializer(
+							instance,
+							instanceFields,
+							privateMethods,
+							elements,
+							local(prototype)
+						)
+			)
+		);
+		if (id !== 0) {
+			steps.push(
+				this.writeVariable(
+					/** @type {Variable} */ (scope.variables.get(text)),
+					scope,
+					local(made)
+				)
+			);
+		}
+		steps.push(...ownPrivates);
+		if (ownFields.length > 0) {
+			const own = /** @type {FunctionInfo} */ (analysis.statics.get(body));
+			steps.push(
+				drop(
+					this.call(
+						this.initializer(own, ownFields, [], elements, local(made)),
+						local(made),
+						[]
+					)
+				)
+			);
+		}
+		steps.push(local(made));
+		this.scope = outer;
+		this.info.strict = wasStrict;
+		return valueOf(...steps);
+	}
+
+	/**
+	 * @param {boolean} isDerived whether its class extends another
+	 * @param {string} name the class's name
+	 * @returns {LoweredFunction} the constructor of a class that writes none
+	 */
+	defaultConstructor(isDerived, name) {
+		const info = new scopes.FunctionInfo(
+			0,
+			isDerived ? "derived" : "constructor",
+			this.info,
+			true
+		);
+		info.scope.parent = this.scope;
+		const inner = new FunctionLowering(this.file, info, this);
+		/** @type {Code[]} */
+		const steps = [];
+		inner.startConstructor(steps);
+		if (isDerived) {
+			const made = inner.local();
+			steps.push(
+				setLocal(
+					made,
+					run(
+						"constructArray",
+						run("getPrototype", code("callee")),
+						code("newTarget"),
+						code("rest", { index: 0 })
+					)
+				),
+				inner.setFields(local(made)),
+				code("return", { items: [local(made)] })
+			);
+		}
+		return inner.finish(
+			name,
+			0,
+			IS_CONSTRUCTOR | IS_CLASS | (isDerived ? MAKES_THIS : 0),
+			seq(steps)
+		);
+	}
+
+	/**
+	 * A method, tied to the object `super` starts from when it reads that.
+	 * @param {number} node its function
+	 * @param {Code} name its name
+	 * @param {string} text its name when known, for reports
+	 * @param {Code} home the object it is defined on
+	 * @returns {Code} the method
+	 */
+	method(node, name, text, home) {
+		const lowered = this.lowerFunction(node, text);
+		const info = /** @type {FunctionInfo} */ (
+			this.file.analysis.functions.get(node)
+		);
+		const made = this.closure(lowered, name);
+		if (!info.scope.variables.has("%callee")) return made;
+		const held = this.local();
+		return valueOf(
+			setLocal(held, made),
+			run("setExtra", local(held), home),
+			local(held)
+		);
+	}
+
+	/**
+	 * Defines a method, a getter or a setter of a class or an object.
+	 * @param {number} element its node
+	 * @param {string} kind `method`, `get` or `set`
+	 * @param {number} value its function
+	 * @param {Code} target the object it is defined on
+	 * @param {number} flags its attributes
+	 * @param {Code[]} steps where what defines it goes
+	 * @returns {void}
+	 */
+	defineMethod(element, kind, value, target, flags, steps) {
+		const { site } = this;
+		const key = fieldOf(site, Field.key, element);
+		const prefix = kind === "get" || kind === "set" ? `${kind} ` : "";
+		/** @type {Code} */
+		let name;
+		/** @type {Code} */
+		let where;
+		let text = "";
+		if (site.flag(Flag.computed, element)) {
+			const held = this.local();
+			steps.push(setLocal(held, run("toPropertyKey", this.lower(key))));
+			where = local(held);
+			name = library(
+				"SET_FUNCTION_NAME",
+				local(held),
+				this.program.string(prefix)
+			);
+		} else {
+			text = this.keyText(key);
+			where = this.key(text);
+			name = this.program.string(prefix + text);
+		}
+		const method = this.method(value, name, text, target);
+		steps.push(
+			drop(
+				kind === "get" || kind === "set"
+					? run(
+							"define",
+							target,
+							where,
+							int(
+								(flags & (ENUMERABLE | CONFIGURABLE)) |
+									(kind === "get" ? HAS_GETTER : HAS_SETTER)
+							),
+							kind === "get" ? method : undefinedCode(),
+							kind === "get" ? undefinedCode() : method
+						)
+					: run("defineData", target, where, method, int(flags))
+			)
+		);
+	}
+
+	/**
+	 * @param {Code} object what gets it
+	 * @param {string} name a private method's name
+	 * @param {Code} method the method
+	 * @param {string} kind `method`, `get` or `set`
+	 * @param {number[]} elements the class's elements, one of which may be the accessor's other half
+	 * @returns {Code} what gives it to the object
+	 */
+	addPrivate(object, name, method, kind, elements) {
+		const key = this.hidden(name);
+		if (kind !== "get" && kind !== "set") {
+			return run("addPrivate", object, key, method, int(0));
+		}
+		const isPair =
+			elements.filter(
+				(element) =>
+					fieldOf(this.site, Field.key, element) !== 0 &&
+					this.site.type(fieldOf(this.site, Field.key, element)) ===
+						NodeType.PrivateIdentifier &&
+					`#${this.site.name(fieldOf(this.site, Field.key, element))}` === name
+			).length > 1;
+		return run(
+			"addPrivateAccessor",
+			object,
+			key,
+			method,
+			int(kind === "get" ? 1 : 0),
+			int(isPair ? 1 : 0)
+		);
+	}
+
+	/**
+	 * The function that sets a class's fields, or a new object's.
+	 * @param {FunctionInfo} info the function
+	 * @param {number[]} elements the fields and static blocks, in order
+	 * @param {number[]} methods the private methods, given first
+	 * @param {number[]} all every element of the class
+	 * @param {Code} home where its `super` starts from
+	 * @returns {Code} the function
+	 */
+	initializer(info, elements, methods, all, home) {
+		const { site } = this;
+		const inner = new FunctionLowering(this.file, info, this);
+		const steps = inner.enter(info.scope);
+		inner.bindHidden(steps);
+		const receiver = () => inner.hidden("this");
+		for (const element of methods) {
+			steps.push(
+				inner.addPrivate(
+					receiver(),
+					`#${site.name(fieldOf(site, Field.key, element))}`,
+					inner.hidden(`method ${element}`),
+					/** @type {string} */ (site.textOf(Part.kind, element)),
+					all
+				)
+			);
+		}
+		for (const element of elements) {
+			if (site.type(element) === NodeType.StaticBlock) {
+				const own = /** @type {Scope} */ (
+					this.file.analysis.scopes.get(element)
+				);
+				steps.push(...inner.enter(own));
+				inner.lowerStatements(listOf(site, Field.body, element), steps);
+				inner.scope = info.scope;
+				continue;
+			}
+			const key = fieldOf(site, Field.key, element);
+			const value = fieldOf(site, Field.value, element);
+			if (site.type(key) === NodeType.PrivateIdentifier) {
+				const name = `#${site.name(key)}`;
+				steps.push(
+					run(
+						"addPrivate",
+						receiver(),
+						inner.hidden(name),
+						value === 0
+							? undefinedCode()
+							: inner.lowerNamed(value, this.program.string(name), name),
+						int(1)
+					)
+				);
+				continue;
+			}
+			const isComputed = site.flag(Flag.computed, element);
+			const text = isComputed ? "" : this.keyText(key);
+			const where = isComputed
+				? inner.hidden(`key ${element}`)
+				: this.key(text);
+			steps.push(
+				run(
+					"defineField",
+					receiver(),
+					where,
+					value === 0
+						? undefinedCode()
+						: inner.lowerNamed(
+								value,
+								isComputed
+									? library("SET_FUNCTION_NAME", where, this.program.string(""))
+									: this.program.string(text),
+								text
+							)
+				)
+			);
+		}
+		const made = this.closure(
+			inner.finish("", 0, 0, seq(steps)),
+			this.program.string("")
+		);
+		if (!info.scope.variables.has("%callee")) return made;
+		const held = this.local();
+		return valueOf(
+			setLocal(held, made),
+			run("setExtra", local(held), home),
+			local(held)
+		);
+	}
+
+	// Properties
+
+	/**
+	 * @param {number} node a property's name, not computed
+	 * @returns {string} it
+	 */
+	keyText(node) {
+		const { site } = this;
+		if (site.type(node) === NodeType.Identifier) return site.name(node);
+		if (site.type(node) === NodeType.PrivateIdentifier) {
+			return `#${site.name(node)}`;
+		}
+		return String(site.value(node));
+	}
+
+	/**
+	 * @param {string} text a property's name
+	 * @returns {Code} its key: a number for an array index
+	 */
+	key(text) {
+		const index = Number(text);
+		return String(index >>> 0) === text && index < 4294967295
+			? number(index)
+			: this.program.string(text);
+	}
+
+	/**
+	 * @param {Code} object a value
+	 * @param {string} name a property's name
+	 * @returns {Code} its value
+	 */
+	member(object, name) {
+		const key = this.key(name);
+		return code(key.op === "number" ? "getIndex" : "getMember", {
+			items: [object, key]
+		});
+	}
+
+	/**
+	 * @param {Code} object a value
+	 * @param {string} name a property's name
+	 * @param {Code} value its new value
+	 * @returns {Code} what sets it, giving nothing
+	 */
+	setMember(object, name, value) {
+		const key = this.key(name);
+		return code(key.op === "number" ? "setIndex" : "setMember", {
+			items: [object, key, value],
+			isValue: this.info.strict
+		});
+	}
+
+	/**
+	 * @param {number} node a member expression
+	 * @param {Code} object its object
+	 * @returns {Code} its value
+	 */
+	readMember(node, object) {
+		const { site } = this;
+		const property = fieldOf(site, Field.property, node);
+		if (site.type(property) === NodeType.PrivateIdentifier) {
+			return run(
+				"getPrivate",
+				object,
+				this.readBound(this.referenceOf(property))
+			);
+		}
+		if (site.flag(Flag.computed, node)) {
+			return code("getIndex", { items: [object, this.lower(property)] });
+		}
+		return this.member(object, site.name(property));
+	}
+
+	/**
+	 * What an assignment writes to, each part of it evaluated once.
+	 * @param {number} node an identifier or a member expression
+	 * @returns {Place} it
+	 */
+	place(node) {
+		const { site } = this;
+		const type = site.type(node);
+		if (type === NodeType.ParenthesizedExpression) {
+			return this.place(fieldOf(site, Field.expression, node));
+		}
+		if (type === NodeType.Identifier) {
+			const reference = this.referenceOf(node);
+			return {
+				before: [],
+				read: () => this.readReference(reference),
+				write: (value) => this.writeReference(reference, value)
+			};
+		}
+		if (type === NodeType.CallExpression) {
+			// Outside strict mode this throws once run, not when parsed.
+			return {
+				before: [drop(this.lower(node)), this.fail(FAIL_BAD_TARGET)],
+				read: undefinedCode,
+				write: drop
+			};
+		}
+		if (type !== NodeType.MemberExpression) {
+			throw this.file.refusal("this assignment target", node);
+		}
+		const property = fieldOf(site, Field.property, node);
+		const object = fieldOf(site, Field.object, node);
+		const isComputed = site.flag(Flag.computed, node);
+		if (site.type(object) === NodeType.Super) {
+			const receiver = this.local();
+			const key = this.local();
+			return {
+				before: [
+					setLocal(receiver, this.hidden("this")),
+					setLocal(
+						key,
+						isComputed
+							? run("toPropertyKey", this.lower(property))
+							: this.key(site.name(property))
+					)
+				],
+				read: () =>
+					run(
+						"getFrom",
+						run("superOf", this.hidden("%callee")),
+						local(key),
+						local(receiver)
+					),
+				write: (value) =>
+					run(
+						"setSuper",
+						run("superOf", this.hidden("%callee")),
+						local(key),
+						value,
+						local(receiver),
+						int(this.info.strict ? 1 : 0)
+					)
+			};
+		}
+		const held = this.local();
+		const before = [setLocal(held, this.lower(object))];
+		if (site.type(property) === NodeType.PrivateIdentifier) {
+			const reference = this.referenceOf(property);
+			return {
+				before,
+				read: () => run("getPrivate", local(held), this.readBound(reference)),
+				write: (value) =>
+					run("setPrivate", local(held), this.readBound(reference), value)
+			};
+		}
+		if (!isComputed) {
+			const name = site.name(property);
+			return {
+				before,
+				read: () => this.member(local(held), name),
+				write: (value) => this.setMember(local(held), name, value)
+			};
+		}
+		const key = this.local();
+		before.push(setLocal(key, this.lower(property)));
+		return {
+			before,
+			read: () => {
+				// Read then written, its name is converted once.
+				before.push(setLocal(key, run("keyFor", local(held), local(key))));
+				return code("getIndex", { items: [local(held), local(key)] });
+			},
+			write: (value) =>
+				code("setIndex", {
+					items: [local(held), local(key), value],
+					isValue: this.info.strict
+				})
+		};
+	}
+
+	// Patterns
+
+	/**
+	 * Binds a pattern's names, or assigns its targets.
+	 * @param {number} pattern the pattern
+	 * @param {Code} value what it takes apart
+	 * @param {boolean} isBinding whether it binds new names, else it assigns
+	 * @param {Code[]} steps where what does it goes
+	 * @returns {void}
+	 */
+	bindPattern(pattern, value, isBinding, steps) {
+		const { site } = this;
+		const type = site.type(pattern);
+		if (type === NodeType.AssignmentPattern) {
+			const left = fieldOf(site, Field.left, pattern);
+			const right = fieldOf(site, Field.right, pattern);
+			const isPlain =
+				site.type(left) !== NodeType.ArrayPattern &&
+				site.type(left) !== NodeType.ObjectPattern;
+			const place = isPlain && !isBinding ? this.place(left) : null;
+			if (place !== null) steps.push(...place.before);
+			const held = this.local();
+			const name =
+				site.type(left) === NodeType.Identifier ? site.name(left) : "";
+			steps.push(
+				setLocal(held, value),
+				when(
+					same(local(held), undefinedCode()),
+					setLocal(
+						held,
+						this.lowerNamed(
+							right,
+							name === "" ? null : this.program.string(name),
+							name
+						)
+					)
+				)
+			);
+			if (place !== null) steps.push(place.write(local(held)));
+			else this.bindPattern(left, local(held), isBinding, steps);
+			return;
+		}
+		if (type === NodeType.ArrayPattern) {
+			this.bindArray(pattern, value, isBinding, steps);
+			return;
+		}
+		if (type === NodeType.ObjectPattern) {
+			this.bindObject(pattern, value, isBinding, steps);
+			return;
+		}
+		if (isBinding) {
+			steps.push(this.writeReference(this.referenceOf(pattern), value, true));
+			return;
+		}
+		const place = this.place(pattern);
+		steps.push(...place.before, place.write(value));
+	}
+
+	/**
+	 * @param {number} pattern an array pattern
+	 * @param {Code} value what it takes apart
+	 * @param {boolean} isBinding whether it binds new names
+	 * @param {Code[]} steps where what does it goes
+	 * @returns {void}
+	 */
+	bindArray(pattern, value, isBinding, steps) {
+		const { site } = this;
+		const iterator = this.local();
+		steps.push(setLocal(iterator, run("startIterator", value)));
+		/** @type {Code[]} */
+		const inner = [];
+		const next = () => run("orUndefined", run("stepIterator", local(iterator)));
+		for (const item of listOf(site, Field.elements, pattern)) {
+			if (item === 0) {
+				inner.push(drop(run("stepIterator", local(iterator))));
+				continue;
+			}
+			if (site.type(item) === NodeType.RestElement) {
+				const target = fieldOf(site, Field.argument, item);
+				const place =
+					!isBinding && site.type(target) === NodeType.MemberExpression
+						? this.place(target)
+						: null;
+				if (place !== null) inner.push(...place.before);
+				const rest = run("restOf", local(iterator));
+				if (place !== null) inner.push(place.write(rest));
+				else this.bindPattern(target, rest, isBinding, inner);
+				continue;
+			}
+			const target =
+				site.type(item) === NodeType.AssignmentPattern
+					? fieldOf(site, Field.left, item)
+					: item;
+			if (!isBinding && site.type(target) === NodeType.MemberExpression) {
+				const place = this.place(target);
+				inner.push(...place.before);
+				const held = this.local();
+				inner.push(setLocal(held, next()));
+				if (target !== item) {
+					inner.push(
+						when(
+							same(local(held), undefinedCode()),
+							setLocal(held, this.lower(fieldOf(site, Field.right, item)))
+						)
+					);
+				}
+				inner.push(place.write(local(held)));
+				continue;
+			}
+			this.bindPattern(item, next(), isBinding, inner);
+		}
+		steps.push(
+			this.closing(
+				iterator,
+				null,
+				(body) => {
+					body.push(...inner);
+				},
+				true
+			)
+		);
+	}
+
+	/**
+	 * Runs code that reads an iterator, closing it when the code leaves early.
+	 * @param {number} iterator the local with its record
+	 * @param {Target | null} around what a `break` that ends the loop goes to
+	 * @param {(steps: Code[]) => void} body adds the code
+	 * @param {boolean} closesAfter whether it is closed when the code ends too
+	 * @param {boolean=} isAsync whether closing it waits
+	 * @returns {Code} what does it
+	 */
+	closing(iterator, around, body, closesAfter, isAsync = false) {
+		return this.protect(body, (mode, steps) => {
+			const close = (/** @type {number} */ checked) =>
+				isAsync
+					? this.closeAsync(iterator, checked === 1)
+					: run("closeIterator", local(iterator), int(checked));
+			const failed = this.local();
+			const closed = when(
+				same(local(mode), number(1)),
+				// The error that closed it hides one from closing it.
+				code("try", {
+					index: failed,
+					items: [close(0), EMPTY]
+				}),
+				close(1)
+			);
+			steps.push(
+				closesAfter ? closed : when(not(same(local(mode), number(0))), closed)
+			);
+		});
+	}
+
+	/**
+	 * @param {number} iterator the local with an async iterator's record
+	 * @param {boolean} isChecked whether what `return` gives must be an object
+	 * @returns {Code} what closes it
+	 */
+	closeAsync(iterator, isChecked) {
+		const method = this.local();
+		const result = this.local();
+		return seq([
+			setLocal(method, run("returnOf", local(iterator))),
+			when(
+				not(same(local(method), undefinedCode())),
+				seq([
+					setLocal(
+						result,
+						this.await(
+							this.call(
+								local(method),
+								run("iteratorTarget", local(iterator)),
+								[]
+							)
+						)
+					),
+					...(isChecked ? [this.checkObject(local(result))] : [])
+				])
+			)
+		]);
+	}
+
+	/**
+	 * @param {Code} value a value
+	 * @returns {Code} what throws when it is no object
+	 */
+	checkObject(value) {
+		return when(
+			not(run("isObject", value)),
+			this.fail(FAIL_NOT_AN_OBJECT, value)
+		);
+	}
+
+	/**
+	 * @param {number} pattern an object pattern
+	 * @param {Code} value what it takes apart
+	 * @param {boolean} isBinding whether it binds new names
+	 * @param {Code[]} steps where what does it goes
+	 * @returns {void}
+	 */
+	bindObject(pattern, value, isBinding, steps) {
+		const { site } = this;
+		const held = this.local();
+		const items = listOf(site, Field.properties, pattern);
+		const hasRest = items.some(
+			(item) => site.type(item) === NodeType.RestElement
+		);
+		const excluded = hasRest ? this.local() : -1;
+		steps.push(
+			setLocal(held, value),
+			when(
+				run("isNullish", local(held)),
+				this.fail(FAIL_DESTRUCTURE, local(held))
+			)
+		);
+		if (hasRest) {
+			steps.push(setLocal(excluded, run("newArray", int(0), int(0))));
+		}
+		for (const item of items) {
+			if (site.type(item) === NodeType.RestElement) {
+				const target = fieldOf(site, Field.argument, item);
+				const rest = this.local();
+				const place =
+					!isBinding && site.type(target) === NodeType.MemberExpression
+						? this.place(target)
+						: null;
+				if (place !== null) steps.push(...place.before);
+				steps.push(
+					setLocal(rest, run("newPlain")),
+					run("copyProperties", local(rest), local(held), local(excluded))
+				);
+				if (place !== null) steps.push(place.write(local(rest)));
+				else this.bindPattern(target, local(rest), isBinding, steps);
+				continue;
+			}
+			const key = fieldOf(site, Field.key, item);
+			/** @type {Code} */
+			let read;
+			if (site.flag(Flag.computed, item)) {
+				const name = this.local();
+				steps.push(setLocal(name, run("toPropertyKey", this.lower(key))));
+				read = run("get", local(held), local(name));
+				if (hasRest) steps.push(run("push", local(excluded), local(name)));
+			} else {
+				const text = this.keyText(key);
+				read = this.member(local(held), text);
+				if (hasRest) {
+					steps.push(run("push", local(excluded), this.key(text)));
+				}
+			}
+			const target = fieldOf(site, Field.value, item);
+			const plain =
+				site.type(target) === NodeType.AssignmentPattern
+					? fieldOf(site, Field.left, target)
+					: target;
+			if (!isBinding && site.type(plain) === NodeType.MemberExpression) {
+				const place = this.place(plain);
+				steps.push(...place.before);
+				const got = this.local();
+				steps.push(setLocal(got, read));
+				if (plain !== target) {
+					steps.push(
+						when(
+							same(local(got), undefinedCode()),
+							setLocal(got, this.lower(fieldOf(site, Field.right, target)))
+						)
+					);
+				}
+				steps.push(place.write(local(got)));
+				continue;
+			}
+			this.bindPattern(target, read, isBinding, steps);
+		}
+	}
+
+	// Leaving
+
+	/**
+	 * Runs code, then more code however it ends: a `finally`.
+	 * @param {(steps: Code[]) => void} body adds the code
+	 * @param {(mode: number, steps: Code[]) => void} after adds what runs after it, given the local saying how it ended: `0` at its end, `1` thrown, above for a jump
+	 * @returns {Code} what does it
+	 */
+	protect(body, after) {
+		const mode = this.local();
+		const held = this.local();
+		/** @type {Target} */
+		const target = {
+			kind: "finally",
+			label: this.program.label("finally"),
+			names: new Set(),
+			mode,
+			held,
+			exits: []
+		};
+		/** @type {Code[]} */
+		const inner = [];
+		this.targets.push(target);
+		body(inner);
+		this.targets.pop();
+		/** @type {Code[]} */
+		const steps = [
+			setLocal(mode, number(0)),
+			block(
+				target.label,
+				code("try", {
+					index: held,
+					items: [seq(inner), setLocal(mode, number(1))]
+				})
+			)
+		];
+		after(mode, steps);
+		steps.push(
+			when(
+				same(local(mode), number(1)),
+				code("throw", { items: [local(held)] })
+			)
+		);
+		for (const [
+			i,
+			{ to, isReturn }
+		] of /** @type {{ to: Target, isReturn: boolean }[]} */ (
+			target.exits
+		).entries()) {
+			/** @type {Code[]} */
+			const leave = [];
+			if (isReturn) this.returnRaw(local(held), leave);
+			else this.leaveTo(to, leave);
+			steps.push(when(same(local(mode), number(i + 2)), seq(leave)));
+		}
+		return seq(steps);
+	}
+
+	/**
+	 * Jumps out of a statement, through each `finally` in between.
+	 * @param {Target} to where
+	 * @param {Code[]} steps where what jumps goes
+	 * @returns {void}
+	 */
+	leaveTo(to, steps) {
+		const crossed = this.crossed(to);
+		if (crossed === null) {
+			steps.push(jump(to.label));
+			return;
+		}
+		steps.push(
+			setLocal(
+				/** @type {number} */ (crossed.mode),
+				number(this.exitOf(crossed, to, false))
+			),
+			jump(crossed.label)
+		);
+	}
+
+	/**
+	 * @param {Target | null} to where a jump goes, `null` out of the function
+	 * @returns {Target | null} the innermost `finally` it crosses
+	 */
+	crossed(to) {
+		for (let i = this.targets.length - 1; i >= 0; i--) {
+			if (this.targets[i] === to) return null;
+			if (this.targets[i].kind === "finally") return this.targets[i];
+		}
+		return null;
+	}
+
+	/**
+	 * @param {Target} crossed a `finally`
+	 * @param {Target} to where a jump through it goes
+	 * @param {boolean} isReturn whether it returns
+	 * @returns {number} what its mode is set to for that jump
+	 */
+	exitOf(crossed, to, isReturn) {
+		const exits = /** @type {{ to: Target, isReturn: boolean }[]} */ (
+			crossed.exits
+		);
+		let index = exits.findIndex(
+			(exit) => exit.isReturn === isReturn && (isReturn || exit.to === to)
+		);
+		if (index === -1) index = exits.push({ to, isReturn }) - 1;
+		return index + 2;
+	}
+
+	/**
+	 * `return value`.
+	 * @param {Code} value the value
+	 * @param {Code[]} steps where it goes
+	 * @returns {void}
+	 */
+	returnValue(value, steps) {
+		if (this.info.isGenerator && this.info.isAsync) {
+			value = this.await(value);
+		}
+		this.returnRaw(value, steps);
+	}
+
+	/**
+	 * @param {Code} value a value to return, through each `finally` around
+	 * @param {Code[]} steps where it goes
+	 * @returns {void}
+	 */
+	returnRaw(value, steps) {
+		const crossed = this.crossed(null);
+		if (crossed !== null) {
+			steps.push(
+				setLocal(/** @type {number} */ (crossed.held), value),
+				setLocal(
+					/** @type {number} */ (crossed.mode),
+					number(this.exitOf(crossed, this.targets[0], true))
+				),
+				jump(crossed.label)
+			);
+			return;
+		}
+		if (this.info.kind === "derived") {
+			const held = this.local();
+			steps.push(
+				setLocal(held, value),
+				when(
+					run("isObject", local(held)),
+					code("return", { items: [local(held)] })
+				),
+				when(
+					not(same(local(held), undefinedCode())),
+					this.fail(FAIL_DERIVED_RETURN)
+				),
+				code("return", { items: [this.hidden("this")] })
+			);
+			return;
+		}
+		steps.push(code("return", { items: [value] }));
+	}
+
+	// Coroutines
+
+	/**
+	 * @param {Code} value a value
+	 * @returns {Code} what it settles with
+	 */
+	await(value) {
+		const held = this.local();
+		return valueOf(
+			setLocal(held, code("yield", { index: STOP_AWAIT, items: [value] })),
+			when(
+				same(code("mode"), number(1)),
+				code("throw", { items: [local(held)] })
+			),
+			local(held)
+		);
+	}
+
+	/**
+	 * @param {Code} value a value to give out
+	 * @param {number} why `STOP_YIELD`, or `STOP_DELEGATE` for another iterator's result as it is
+	 * @returns {Code} what the generator is resumed with
+	 */
+	yield(value, why) {
+		const held = this.local();
+		const mode = this.local();
+		/** @type {Code[]} */
+		const leave = [];
+		this.returnValue(local(held), leave);
+		return valueOf(
+			setLocal(held, code("yield", { index: why, items: [value] })),
+			setLocal(mode, code("mode")),
+			when(
+				same(local(mode), number(1)),
+				code("throw", { items: [local(held)] })
+			),
+			when(same(local(mode), number(2)), seq(leave)),
+			local(held)
+		);
+	}
+
+	/**
+	 * `yield*`.
+	 * @param {number} node its operand
+	 * @returns {Code} what the inner iterator returned
+	 */
+	delegate(node) {
+		const { isAsync } = this.info;
+		const iterator = this.local();
+		const mode = this.local();
+		const received = this.local();
+		const result = this.local();
+		const label = this.program.label("delegate");
+		const again = this.program.label("again");
+		/** @type {Code[]} */
+		const leave = [];
+		this.returnRaw(isAsync ? local(received) : local(received), leave);
+		const step = library(
+			"DELEGATE",
+			run("iteratorTarget", local(iterator)),
+			run("iteratorMethod", local(iterator)),
+			local(mode),
+			local(received)
+		);
+		return valueOf(
+			setLocal(
+				iterator,
+				isAsync
+					? library("START_ASYNC_ITERATOR", this.lower(node))
+					: run("startSlowIterator", this.lower(node))
+			),
+			setLocal(mode, number(0)),
+			setLocal(received, undefinedCode()),
+			block(
+				label,
+				loop(
+					again,
+					seq([
+						setLocal(result, step),
+						// The iterator has no `return`: only this generator returns.
+						when(
+							same(local(result), undefinedCode()),
+							seq([
+								...(isAsync
+									? [setLocal(received, this.await(local(received)))]
+									: []),
+								seq(leave)
+							])
+						),
+						...(isAsync ? [setLocal(result, this.await(local(result)))] : []),
+						this.checkObject(local(result)),
+						when(
+							truth(this.member(local(result), "done")),
+							seq([
+								setLocal(received, this.member(local(result), "value")),
+								when(same(local(mode), number(2)), seq(leave)),
+								jump(label)
+							])
+						),
+						setLocal(
+							received,
+							code("yield", {
+								index: isAsync ? STOP_YIELD : STOP_DELEGATE,
+								items: [
+									isAsync ? this.member(local(result), "value") : local(result)
+								]
+							})
+						),
+						setLocal(mode, code("mode")),
+						jump(again)
+					])
+				)
+			),
+			local(received)
+		);
+	}
+
+	// Statements
+
+	/**
+	 * @param {number[]} statements the statements of a scope just entered
+	 * @param {Code[]} steps where their code goes
+	 * @returns {void}
+	 */
+	lowerStatements(statements, steps) {
+		this.hoist(statements, steps);
+		for (const statement of statements) this.lowerStatement(statement, steps);
+	}
+
+	/**
+	 * Makes the functions a scope declares, before its statements run.
+	 * @param {number[]} statements the scope's statements
+	 * @param {Code[]} steps where their code goes
+	 * @returns {void}
+	 */
+	hoist(statements, steps) {
+		const { site } = this;
+		for (let statement of statements) {
+			if (
+				site.type(statement) === NodeType.ExportNamedDeclaration ||
+				site.type(statement) === NodeType.ExportDefaultDeclaration
+			) {
+				statement = fieldOf(site, Field.declaration, statement);
+				if (statement === 0) continue;
+			}
+			while (site.type(statement) === NodeType.LabeledStatement) {
+				statement = fieldOf(site, Field.body, statement);
+			}
+			if (site.type(statement) !== NodeType.FunctionDeclaration) continue;
+			const id = fieldOf(site, Field.id, statement);
+			if (id === 0) continue;
+			const reference = this.referenceOf(id);
+			steps.push(
+				this.writeReference(
+					{ ...reference, objects: [] },
+					this.closure(
+						this.lowerFunction(statement, site.name(id)),
+						this.program.string(site.name(id))
+					),
+					true
+				)
+			);
+		}
+	}
+
+	/**
+	 * @param {number} node a statement
+	 * @returns {Code} what it does
+	 */
+	statement(node) {
+		/** @type {Code[]} */
+		const steps = [];
+		if (node !== 0) this.lowerStatement(node, steps);
+		return seq(steps);
+	}
+
+	/**
+	 * A statement's body: one that is a function has a block of its own.
+	 * @param {number} node a statement, `0` for none
+	 * @returns {Code} what it does
+	 */
+	body(node) {
+		if (node === 0 || this.site.type(node) !== NodeType.FunctionDeclaration) {
+			return this.statement(node);
+		}
+		const scope = this.file.analysis.scopes.get(node);
+		if (scope === undefined) return this.statement(node);
+		const outer = this.scope;
+		const steps = this.enter(scope);
+		this.lowerStatements([node], steps);
+		this.scope = outer;
+		return seq(steps);
+	}
+
+	/**
+	 * @param {number} node a statement
+	 * @param {Code[]} steps where its code goes
+	 * @returns {void}
+	 */
+	lowerStatement(node, steps) {
+		const { site } = this;
+		const type = site.type(node);
+		const names = this.labels;
+		if (type !== NodeType.LabeledStatement) this.labels = [];
+		switch (type) {
+			case NodeType.ExpressionStatement:
+				steps.push(drop(this.lower(fieldOf(site, Field.expression, node))));
+				return;
+			case NodeType.EmptyStatement:
+			case NodeType.DebuggerStatement:
+				return;
+			case NodeType.VariableDeclaration:
+				this.lowerDeclaration(node, steps);
+				return;
+			case NodeType.FunctionDeclaration: {
+				const id = fieldOf(site, Field.id, node);
+				const reference = this.referenceOf(id);
+				const { variable } = reference;
+				if (variable !== null && isCopied(variable)) {
+					let body = /** @type {Scope} */ (variable.scope.parent);
+					const owner = variable.scope.owner.body;
+					while (body !== owner && body.parent !== null) body = body.parent;
+					const outerVariable = body.variables.get(variable.name);
+					const value = this.readVariable(variable, this.scope);
+					steps.push(
+						this.file.unit.goal === "script" &&
+							variable.scope.owner.kind === "program"
+							? this.writeReference(
+									{ ...reference, variable: null, objects: [] },
+									value
+								)
+							: this.writeVariable(
+									/** @type {Variable} */ (outerVariable),
+									this.scope,
+									value
+								)
+					);
+				}
+				return;
+			}
+			case NodeType.ClassDeclaration: {
+				const id = fieldOf(site, Field.id, node);
+				steps.push(
+					this.writeReference(
+						this.referenceOf(id),
+						this.lowerClass(node, this.program.string(site.name(id))),
+						true
+					)
+				);
+				return;
+			}
+			case NodeType.ReturnStatement: {
+				const argument = fieldOf(site, Field.argument, node);
+				this.returnValue(
+					argument === 0 ? undefinedCode() : this.lower(argument),
+					steps
+				);
+				return;
+			}
+			case NodeType.ThrowStatement:
+				steps.push(
+					code("throw", {
+						items: [this.lower(fieldOf(site, Field.argument, node))]
+					})
+				);
+				return;
+			case NodeType.BlockStatement: {
+				const scope = /** @type {Scope} */ (
+					this.file.analysis.scopes.get(node)
+				);
+				const outer = this.scope;
+				steps.push(...this.enter(scope));
+				this.lowerStatements(listOf(site, Field.body, node), steps);
+				this.scope = outer;
+				return;
+			}
+			case NodeType.IfStatement: {
+				const alternate = fieldOf(site, Field.alternate, node);
+				const test = truth(this.lower(fieldOf(site, Field.test, node)));
+				const then = this.body(fieldOf(site, Field.consequent, node));
+				steps.push(
+					alternate === 0
+						? when(test, then)
+						: when(test, then, this.body(alternate))
+				);
+				return;
+			}
+			case NodeType.LabeledStatement: {
+				const name = site.name(fieldOf(site, Field.label, node));
+				const body = fieldOf(site, Field.body, node);
+				/** @type {Target} */
+				const target = {
+					kind: "block",
+					label: this.program.label(name),
+					names: new Set([name])
+				};
+				this.targets.push(target);
+				this.labels = [...names, name];
+				const inner = this.body(body);
+				this.labels = [];
+				this.targets.pop();
+				steps.push(block(target.label, inner));
+				return;
+			}
+			case NodeType.BreakStatement:
+			case NodeType.ContinueStatement: {
+				const label = fieldOf(site, Field.label, node);
+				const name = label === 0 ? "" : site.name(label);
+				const isBreak = type === NodeType.BreakStatement;
+				for (let i = this.targets.length - 1; i >= 0; i--) {
+					const target = this.targets[i];
+					const fits = isBreak
+						? name === ""
+							? target.kind === "loop"
+							: target.kind === "block" && target.names.has(name)
+						: target.kind === "continue" &&
+							(name === "" || target.names.has(name));
+					if (fits) {
+						this.leaveTo(target, steps);
+						return;
+					}
+				}
+				throw this.file.refusal("this jump", node);
+			}
+			case NodeType.ForStatement:
+				this.lowerFor(node, names, steps);
+				return;
+			case NodeType.WhileStatement: {
+				const again = this.program.label("again");
+				steps.push(
+					this.looping(names, (body, next) =>
+						loop(
+							again,
+							when(
+								truth(this.lower(fieldOf(site, Field.test, node))),
+								seq([next(fieldOf(site, Field.body, node)), jump(again)])
+							)
+						)
+					)
+				);
+				return;
+			}
+			case NodeType.DoWhileStatement: {
+				const again = this.program.label("again");
+				steps.push(
+					this.looping(names, (body, next) =>
+						loop(
+							again,
+							seq([
+								next(fieldOf(site, Field.body, node)),
+								when(
+									truth(this.lower(fieldOf(site, Field.test, node))),
+									jump(again)
+								)
+							])
+						)
+					)
+				);
+				return;
+			}
+			case NodeType.ForInStatement:
+				this.lowerForIn(node, names, steps);
+				return;
+			case NodeType.ForOfStatement:
+				this.lowerForOf(node, names, steps);
+				return;
+			case NodeType.SwitchStatement:
+				this.lowerSwitch(node, steps);
+				return;
+			case NodeType.TryStatement:
+				this.lowerTry(node, steps);
+				return;
+			case NodeType.WithStatement: {
+				const scope = /** @type {Scope} */ (
+					this.file.analysis.scopes.get(node)
+				);
+				const object = this.lower(fieldOf(site, Field.object, node));
+				const held = this.local();
+				const outer = this.scope;
+				steps.push(
+					setLocal(held, run("toObject", object)),
+					...this.enter(scope),
+					this.writeVariable(
+						/** @type {Variable} */ (scope.variables.get("%object")),
+						scope,
+						local(held)
+					),
+					this.body(fieldOf(site, Field.body, node))
+				);
+				this.scope = outer;
+				return;
+			}
+		}
+		throw this.file.refusal(
+			Object.keys(NodeType).find(
+				(name) => NodeType[/** @type {keyof typeof NodeType} */ (name)] === type
+			) || "this statement",
+			node
+		);
+	}
+
+	/**
+	 * @param {number} node a declaration
+	 * @param {Code[]} steps where its code goes
+	 * @returns {void}
+	 */
+	lowerDeclaration(node, steps) {
+		const { site } = this;
+		const kind = site.textOf(Part.kind, node);
+		if (kind !== "var" && kind !== "let" && kind !== "const") {
+			throw this.file.refusal(`\`${kind}\``, node);
+		}
+		for (const declarator of listOf(site, Field.declarations, node)) {
+			const id = fieldOf(site, Field.id, declarator);
+			const init = fieldOf(site, Field.init, declarator);
+			if (init === 0) {
+				if (kind === "let") {
+					this.bindPattern(id, undefinedCode(), true, steps);
+				}
+				continue;
+			}
+			if (site.type(id) === NodeType.Identifier) {
+				const name = site.name(id);
+				const value = this.lowerNamed(init, this.program.string(name), name);
+				// A `var` inside `with` may be the object's property.
+				steps.push(
+					this.writeReference(this.referenceOf(id), value, kind !== "var")
+				);
+				continue;
+			}
+			this.bindPattern(id, this.lower(init), kind !== "var", steps);
+		}
+	}
+
+	/**
+	 * A loop: where `break` and `continue` go in its body.
+	 * @param {string[]} names the labels before it
+	 * @param {(target: Target, body: (node: number) => Code) => Code} make makes the loop, given what lowers its body
+	 * @returns {Code} the loop
+	 */
+	looping(names, make) {
+		/** @type {Target} */
+		const target = {
+			kind: "loop",
+			label: this.program.label("break"),
+			names: new Set()
+		};
+		this.targets.push(target);
+		const made = make(target, (node) => this.continuing(names, node));
+		this.targets.pop();
+		return block(target.label, made);
+	}
+
+	/**
+	 * @param {string[]} names the labels before a loop
+	 * @param {number} node the loop's body
+	 * @returns {Code} what it does, up to where `continue` goes
+	 */
+	continuing(names, node) {
+		/** @type {Target} */
+		const target = {
+			kind: "continue",
+			label: this.program.label("continue"),
+			names: new Set(names)
+		};
+		this.targets.push(target);
+		const body = this.body(node);
+		this.targets.pop();
+		return block(target.label, body);
+	}
+
+	/**
+	 * @param {number} node a `for` statement
+	 * @param {string[]} names the labels before it
+	 * @param {Code[]} steps where its code goes
+	 * @returns {void}
+	 */
+	lowerFor(node, names, steps) {
+		const { site } = this;
+		const scope = /** @type {Scope} */ (this.file.analysis.scopes.get(node));
+		const outer = this.scope;
+		steps.push(...this.enter(scope));
+		const init = fieldOf(site, Field.init, node);
+		if (init !== 0) {
+			if (site.type(init) === NodeType.VariableDeclaration) {
+				this.lowerDeclaration(init, steps);
+			} else {
+				steps.push(drop(this.lower(init)));
+			}
+		}
+		// Each iteration has variables of its own, when a closure may keep them.
+		const renew =
+			scope.captures > 0 &&
+			[...scope.variables.values()].some(({ kind }) => kind === "let")
+				? [setLocal(scope.local, run("nextScope", local(scope.local)))]
+				: [];
+		steps.push(...renew);
+		const again = this.program.label("again");
+		steps.push(
+			this.looping(names, (target, body) => {
+				const test = fieldOf(site, Field.test, node);
+				const update = fieldOf(site, Field.update, node);
+				/** @type {Code[]} */
+				const once = [
+					body(fieldOf(site, Field.body, node)),
+					...renew,
+					...(update === 0 ? [] : [drop(this.lower(update))]),
+					jump(again)
+				];
+				return loop(
+					again,
+					test === 0 ? seq(once) : when(truth(this.lower(test)), seq(once))
+				);
+			})
+		);
+		this.scope = outer;
+	}
+
+	/**
+	 * Gives a loop's variable an iteration's value.
+	 * @param {number} node a `for…in` or `for…of` statement
+	 * @param {Code} value the value
+	 * @param {Code[]} steps where the code goes
+	 * @returns {void}
+	 */
+	bindLoop(node, value, steps) {
+		const { site } = this;
+		const left = fieldOf(site, Field.left, node);
+		if (site.type(left) !== NodeType.VariableDeclaration) {
+			this.bindPattern(left, value, false, steps);
+			return;
+		}
+		const kind = site.textOf(Part.kind, left);
+		if (kind !== "var" && kind !== "let" && kind !== "const") {
+			throw this.file.refusal(`\`${kind}\``, left);
+		}
+		this.bindPattern(
+			fieldOf(site, Field.id, fieldOf(site, Field.declarations, left)),
+			value,
+			kind !== "var",
+			steps
+		);
+	}
+
+	/**
+	 * @param {number} node a `for…in` or `for…of` statement
+	 * @returns {Code} what it iterates, evaluated where the loop's names are not yet bound
+	 */
+	iterated(node) {
+		const { site } = this;
+		const before = this.file.analysis.scopes.get(
+			fieldOf(site, Field.left, node)
+		);
+		const right = fieldOf(site, Field.right, node);
+		if (before === undefined) return this.lower(right);
+		const outer = this.scope;
+		const steps = this.enter(before);
+		steps.push(this.lower(right));
+		this.scope = outer;
+		return valueOf(...steps);
+	}
+
+	/**
+	 * @param {number} node a `for…in` statement
+	 * @param {string[]} names the labels before it
+	 * @param {Code[]} steps where its code goes
+	 * @returns {void}
+	 */
+	lowerForIn(node, names, steps) {
+		const { site } = this;
+		const left = fieldOf(site, Field.left, node);
+		const scope = /** @type {Scope} */ (this.file.analysis.scopes.get(node));
+		if (site.type(left) === NodeType.VariableDeclaration) {
+			// Annex B: `for (var a = 1 in object)`.
+			const declarator = fieldOf(site, Field.declarations, left);
+			if (fieldOf(site, Field.init, declarator) !== 0) {
+				this.lowerDeclaration(left, steps);
+			}
+		}
+		const object = this.local();
+		const keys = this.local();
+		const index = this.local();
+		const key = this.local();
+		const again = this.program.label("again");
+		steps.push(
+			setLocal(object, this.iterated(node)),
+			setLocal(keys, library("ENUMERATE", local(object))),
+			setLocal(index, number(0)),
+			this.looping(names, (target, body) => {
+				const outer = this.scope;
+				/** @type {Code[]} */
+				const once = this.enter(scope);
+				this.bindLoop(node, local(key), once);
+				once.push(body(fieldOf(site, Field.body, node)));
+				this.scope = outer;
+				return loop(
+					again,
+					when(
+						code("less", {
+							items: [local(index), this.member(local(keys), "length")]
+						}),
+						seq([
+							setLocal(
+								key,
+								code("getIndex", { items: [local(keys), local(index)] })
+							),
+							setLocal(
+								index,
+								code("binary", {
+									name: "+",
+									items: [local(index), number(1)]
+								})
+							),
+							// One deleted before its turn is left out.
+							when(run("isStillIn", local(key), local(object)), seq(once)),
+							jump(again)
+						])
+					)
+				);
+			})
+		);
+	}
+
+	/**
+	 * @param {number} node a `for…of` statement
+	 * @param {string[]} names the labels before it
+	 * @param {Code[]} steps where its code goes
+	 * @returns {void}
+	 */
+	lowerForOf(node, names, steps) {
+		const { site } = this;
+		const scope = /** @type {Scope} */ (this.file.analysis.scopes.get(node));
+		const isAsync = site.flag(Flag.await, node);
+		const iterator = this.local();
+		const value = this.local();
+		const again = this.program.label("again");
+		steps.push(
+			setLocal(
+				iterator,
+				isAsync
+					? library("START_ASYNC_ITERATOR", this.iterated(node))
+					: run("startIterator", this.iterated(node))
+			),
+			this.looping(names, (target, body) => {
+				/** @type {Code[]} */
+				const step = [];
+				if (isAsync) {
+					step.push(
+						setLocal(
+							value,
+							this.await(
+								this.call(
+									run("iteratorMethod", local(iterator)),
+									run("iteratorTarget", local(iterator)),
+									[]
+								)
+							)
+						),
+						this.checkObject(local(value)),
+						when(truth(this.member(local(value), "done")), jump(target.label)),
+						setLocal(value, this.member(local(value), "value"))
+					);
+				} else {
+					step.push(
+						setLocal(value, run("stepIterator", local(iterator))),
+						when(same(local(value), holeCode()), jump(target.label))
+					);
+				}
+				step.push(
+					this.closing(
+						iterator,
+						target,
+						(inner) => {
+							const outer = this.scope;
+							inner.push(...this.enter(scope));
+							this.bindLoop(node, local(value), inner);
+							inner.push(body(fieldOf(site, Field.body, node)));
+							this.scope = outer;
+						},
+						false,
+						isAsync
+					),
+					jump(again)
+				);
+				return loop(again, seq(step));
+			})
+		);
+	}
+
+	/**
+	 * @param {number} node a `switch` statement
+	 * @param {Code[]} steps where its code goes
+	 * @returns {void}
+	 */
+	lowerSwitch(node, steps) {
+		const { site } = this;
+		const value = this.local();
+		steps.push(
+			setLocal(value, this.lower(fieldOf(site, Field.discriminant, node)))
+		);
+		const scope = /** @type {Scope} */ (this.file.analysis.scopes.get(node));
+		const outer = this.scope;
+		steps.push(...this.enter(scope));
+		const cases = listOf(site, Field.cases, node);
+		for (const item of cases) {
+			this.hoist(listOf(site, Field.consequent, item), steps);
+		}
+		/** @type {Target} */
+		const target = {
+			kind: "loop",
+			label: this.program.label("switch"),
+			names: new Set()
+		};
+		const labels = cases.map(() => this.program.label("case"));
+		/** @type {Code[]} */
+		const tests = [];
+		let otherwise = target.label;
+		for (const [i, item] of cases.entries()) {
+			const test = fieldOf(site, Field.test, item);
+			if (test === 0) {
+				otherwise = labels[i];
+				continue;
+			}
+			tests.push(
+				when(
+					code("equals", { items: [local(value), this.lower(test)] }),
+					jump(labels[i])
+				)
+			);
+		}
+		tests.push(jump(otherwise));
+		this.targets.push(target);
+		let made = seq(tests);
+		for (const [i, item] of cases.entries()) {
+			/** @type {Code[]} */
+			const body = [block(labels[i], made)];
+			for (const statement of listOf(site, Field.consequent, item)) {
+				this.lowerStatement(statement, body);
+			}
+			made = seq(body);
+		}
+		this.targets.pop();
+		steps.push(block(target.label, made));
+		this.scope = outer;
+	}
+
+	/**
+	 * @param {number} node a `try` statement
+	 * @param {Code[]} steps where its code goes
+	 * @returns {void}
+	 */
+	lowerTry(node, steps) {
+		const { site } = this;
+		const handler = fieldOf(site, Field.handler, node);
+		const finalizer = fieldOf(site, Field.finalizer, node);
+		const guarded = (/** @type {Code[]} */ into) => {
+			const body = this.statement(fieldOf(site, Field.block, node));
+			if (handler === 0) {
+				into.push(body);
+				return;
+			}
+			const thrown = this.local();
+			const scope = /** @type {Scope} */ (
+				this.file.analysis.scopes.get(handler)
+			);
+			const outer = this.scope;
+			const caught = this.enter(scope);
+			const param = fieldOf(site, Field.param, handler);
+			if (param !== 0) this.bindPattern(param, local(thrown), true, caught);
+			this.lowerStatement(fieldOf(site, Field.body, handler), caught);
+			this.scope = outer;
+			into.push(code("try", { index: thrown, items: [body, seq(caught)] }));
+		};
+		if (finalizer === 0) {
+			guarded(steps);
+			return;
+		}
+		steps.push(
+			this.protect(guarded, (mode, after) => {
+				after.push(this.statement(finalizer));
+			})
+		);
+	}
+
+	// Expressions
+
+	/**
+	 * @param {number} node an expression
+	 * @returns {Code} its value
+	 */
+	lower(node) {
+		const { site } = this;
+		const type = site.type(node);
+		switch (type) {
+			case NodeType.Identifier:
+				return this.readReference(this.referenceOf(node));
+			case NodeType.Literal:
+				return this.lowerLiteral(node);
+			case NodeType.ThisExpression:
+				return this.hidden("this");
+			case NodeType.ParenthesizedExpression:
+				return this.lower(fieldOf(site, Field.expression, node));
+			case NodeType.TemplateLiteral:
+				return this.lowerTemplate(node);
+			case NodeType.TaggedTemplateExpression:
+				return this.lowerCall(node);
+			case NodeType.SequenceExpression: {
+				const items = listOf(site, Field.expressions, node).map((item) =>
+					this.lower(item)
+				);
+				const last = /** @type {Code} */ (items.pop());
+				return valueOf(...items.map(drop), last);
+			}
+			case NodeType.FunctionExpression:
+			case NodeType.ArrowFunctionExpression:
+				return this.lowerNamed(node, null, "");
+			case NodeType.ClassExpression: {
+				const id = fieldOf(site, Field.id, node);
+				return this.lowerClass(
+					node,
+					this.program.string(id === 0 ? "" : site.name(id))
+				);
+			}
+			case NodeType.UnaryExpression:
+				return this.lowerUnary(node);
+			case NodeType.UpdateExpression:
+				return this.lowerUpdate(node);
+			case NodeType.BinaryExpression:
+				return this.lowerBinary(node);
+			case NodeType.LogicalExpression:
+				return code("logical", {
+					name: /** @type {string} */ (site.textOf(Part.operator, node)),
+					items: [
+						this.lower(fieldOf(site, Field.left, node)),
+						this.lower(fieldOf(site, Field.right, node))
+					]
+				});
+			case NodeType.ConditionalExpression:
+				return choose(
+					truth(this.lower(fieldOf(site, Field.test, node))),
+					this.lower(fieldOf(site, Field.consequent, node)),
+					this.lower(fieldOf(site, Field.alternate, node))
+				);
+			case NodeType.AssignmentExpression:
+				return this.lowerAssignment(node);
+			case NodeType.ArrayExpression:
+				return this.lowerArray(listOf(site, Field.elements, node));
+			case NodeType.ObjectExpression:
+				return this.lowerObject(node);
+			case NodeType.CallExpression:
+			case NodeType.NewExpression:
+				return this.lowerCall(node);
+			case NodeType.MemberExpression: {
+				const object = fieldOf(site, Field.object, node);
+				if (site.type(object) === NodeType.Super) {
+					const place = this.place(node);
+					return valueOf(...place.before, place.read());
+				}
+				return this.readMember(node, this.optional(node, this.lower(object)));
+			}
+			case NodeType.ChainExpression:
+				return this.chained(undefinedCode(), () =>
+					this.lower(fieldOf(site, Field.expression, node))
+				);
+			case NodeType.YieldExpression: {
+				const argument = fieldOf(site, Field.argument, node);
+				if (site.flag(Flag.delegate, node)) return this.delegate(argument);
+				const value = argument === 0 ? undefinedCode() : this.lower(argument);
+				return this.yield(
+					this.info.isAsync ? this.await(value) : value,
+					STOP_YIELD
+				);
+			}
+			case NodeType.AwaitExpression:
+				return this.await(this.lower(fieldOf(site, Field.argument, node)));
+			case NodeType.MetaProperty:
+				if (site.name(fieldOf(site, Field.meta, node)) === "new") {
+					return this.hidden("new.target");
+				}
+				break;
+			case NodeType.ImportExpression:
+				return library("IMPORT", this.lower(fieldOf(site, Field.source, node)));
+		}
+		throw this.file.refusal(
+			Object.keys(NodeType).find(
+				(name) => NodeType[/** @type {keyof typeof NodeType} */ (name)] === type
+			) || "this expression",
+			node
+		);
+	}
+
+	/**
+	 * Lowers an optional chain, which gives a value where a link is missing.
+	 * @param {Code} missing that value
+	 * @param {() => Code} make lowers what the chain holds
+	 * @returns {Code} its value
+	 */
+	chained(missing, make) {
+		const outer = this.chain;
+		const label = this.program.label("chain");
+		const result = this.local();
+		this.chain = { label, result };
+		const value = make();
+		this.chain = outer;
+		return valueOf(
+			setLocal(result, missing),
+			block(label, setLocal(result, value)),
+			local(result)
+		);
+	}
+
+	/**
+	 * @param {number} node a link of a chain
+	 * @param {Code} value what it reads or calls
+	 * @returns {Code} it, leaving the chain when the link is optional and it is missing
+	 */
+	optional(node, value) {
+		if (!this.site.flag(Flag.optional, node) || this.chain === null) {
+			return value;
+		}
+		const held = this.local();
+		return valueOf(
+			setLocal(held, value),
+			when(run("isNullish", local(held)), jump(this.chain.label)),
+			local(held)
+		);
+	}
+
+	/**
+	 * @param {number} node a literal
+	 * @returns {Code} its value
+	 */
+	lowerLiteral(node) {
+		const { site } = this;
+		const value = site.value(node);
+		if (typeof value === "string") return this.program.string(value);
+		if (typeof value === "number") return number(value);
+		if (typeof value === "boolean") return boolean(value);
+		const raw = /** @type {string} */ (site.textOf(Part.raw, node));
+		if (raw === "null") return nullCode();
+		if (raw.startsWith("/")) {
+			const end = raw.lastIndexOf("/");
+			return library(
+				"NEW_REGEXP",
+				this.program.string(raw.slice(1, end)),
+				this.program.string(raw.slice(end + 1))
+			);
+		}
+		return this.once(
+			library(
+				"NEW_BIGINT",
+				this.program.string(raw.slice(0, -1).replace(/_/g, ""))
+			)
+		);
+	}
+
+	/**
+	 * @param {Code} value what makes a value
+	 * @returns {Code} that value, made the first time it is read and kept
+	 */
+	once(value) {
+		return code("static", { index: this.program.statics++, items: [value] });
+	}
+
+	/**
+	 * @param {number} node a template
+	 * @returns {Code} the string
+	 */
+	lowerTemplate(node) {
+		const { site } = this;
+		const quasis = listOf(site, Field.quasis, node);
+		const expressions = listOf(site, Field.expressions, node);
+		const textAt = (/** @type {number} */ i) =>
+			/** @type {{ cooked: string }} */ (site.value(quasis[i])).cooked;
+		/** @type {Code} */
+		let text = this.program.string(textAt(0));
+		for (const [i, expression] of expressions.entries()) {
+			const value = run("toText", this.lower(expression));
+			text = run("join", text, value);
+			if (textAt(i + 1) !== "") {
+				text = run("join", text, this.program.string(textAt(i + 1)));
+			}
+		}
+		return text;
+	}
+
+	/**
+	 * @param {number} node a tagged template's template
+	 * @returns {Code} the object its tag is called with first
+	 */
+	templateObject(node) {
+		const { site } = this;
+		const cooked = this.local();
+		const raw = this.local();
+		/** @type {Code[]} */
+		const steps = [
+			setLocal(cooked, run("newArray", int(0), int(0))),
+			setLocal(raw, run("newArray", int(0), int(0)))
+		];
+		for (const quasi of listOf(site, Field.quasis, node)) {
+			const value = /** @type {{ cooked: string | null, raw: string }} */ (
+				site.value(quasi)
+			);
+			steps.push(
+				run(
+					"push",
+					local(cooked),
+					typeof value.cooked === "string"
+						? this.program.string(value.cooked)
+						: undefinedCode()
+				),
+				run("push", local(raw), this.program.string(value.raw))
+			);
+		}
+		steps.push(library("NEW_TEMPLATE", local(cooked), local(raw)));
+		return this.once(valueOf(...steps));
+	}
+
+	/**
+	 * @param {number} node a unary expression
+	 * @returns {Code} its value
+	 */
+	lowerUnary(node) {
+		const { site } = this;
+		const operator = site.textOf(Part.operator, node);
+		const argument = fieldOf(site, Field.argument, node);
+		if (operator === "delete") return this.lowerDelete(argument);
+		if (operator === "typeof") {
+			if (site.type(argument) === NodeType.Identifier) {
+				const reference = this.referenceOf(argument);
+				if (
+					reference.variable === null &&
+					reference.objects.length === 0 &&
+					reference.name !== "undefined"
+				) {
+					return run(
+						"typeOf",
+						code("global", {
+							items: [this.program.string(reference.name)],
+							isValue: false
+						})
+					);
+				}
+			}
+			return run("typeOf", this.lower(argument));
+		}
+		const value = this.lower(argument);
+		if (operator === "void") return valueOf(drop(value), undefinedCode());
+		if (operator === "!") return code("not", { items: [truth(value)] });
+		if (operator === "-" && value.op === "number") {
+			return number(-(/** @type {number} */ (value.index)));
+		}
+		return code("unary", {
+			name: /** @type {string} */ (operator),
+			items: [value]
+		});
+	}
+
+	/**
+	 * @param {number} node what `delete` is given
+	 * @returns {Code} whether it is gone
+	 */
+	lowerDelete(node) {
+		const { site } = this;
+		const type = site.type(node);
+		if (type === NodeType.ParenthesizedExpression) {
+			return this.lowerDelete(fieldOf(site, Field.expression, node));
+		}
+		if (type === NodeType.ChainExpression) {
+			return this.chained(boolean(true), () =>
+				this.lowerDelete(fieldOf(site, Field.expression, node))
+			);
+		}
+		if (type === NodeType.Identifier) {
+			const reference = this.referenceOf(node);
+			let value = boolean(false);
+			if (reference.variable === null) {
+				value = run(
+					"deleteProperty",
+					run("intrinsic", int(8)),
+					this.key(reference.name),
+					int(0)
+				);
+			}
+			for (let i = reference.objects.length - 1; i >= 0; i--) {
+				const object = this.readVariable(reference.objects[i], this.scope);
+				value = choose(
+					truth(
+						library("HAS_IN_WITH", object, this.program.string(reference.name))
+					),
+					run("deleteProperty", object, this.key(reference.name), int(0)),
+					value
+				);
+			}
+			return value;
+		}
+		if (type !== NodeType.MemberExpression) {
+			return valueOf(drop(this.lower(node)), boolean(true));
+		}
+		const object = fieldOf(site, Field.object, node);
+		const property = fieldOf(site, Field.property, node);
+		if (site.type(object) === NodeType.Super) {
+			return valueOf(
+				drop(this.hidden("this")),
+				...(site.flag(Flag.computed, node) ? [drop(this.lower(property))] : []),
+				this.fail(FAIL_BAD_TARGET),
+				undefinedCode()
+			);
+		}
+		const strict = int(this.info.strict ? 1 : 0);
+		const target = this.optional(node, this.lower(object));
+		return site.flag(Flag.computed, node)
+			? run("deleteValue", target, this.lower(property), strict)
+			: run("deleteProperty", target, this.key(site.name(property)), strict);
+	}
+
+	/**
+	 * @param {number} node `++` or `--`
+	 * @returns {Code} its value
+	 */
+	lowerUpdate(node) {
+		const { site } = this;
+		const operator = site.textOf(Part.operator, node);
+		const place = this.place(fieldOf(site, Field.argument, node));
+		const read = place.read();
+		const old = this.local();
+		const step = code("unary", {
+			name: /** @type {string} */ (operator),
+			items: [local(old)]
+		});
+		if (site.flag(Flag.prefix, node)) {
+			return valueOf(
+				...place.before,
+				setLocal(old, code("numeric", { items: [read] })),
+				setLocal(old, step),
+				place.write(local(old)),
+				local(old)
+			);
+		}
+		return valueOf(
+			...place.before,
+			setLocal(old, code("numeric", { items: [read] })),
+			place.write(step),
+			local(old)
+		);
+	}
+
+	/**
+	 * @param {number} node a binary expression
+	 * @returns {Code} its value
+	 */
+	lowerBinary(node) {
+		const { site } = this;
+		const operator = /** @type {string} */ (site.textOf(Part.operator, node));
+		const left = fieldOf(site, Field.left, node);
+		if (operator === "in" && site.type(left) === NodeType.PrivateIdentifier) {
+			return run(
+				"isPrivateIn",
+				this.lower(fieldOf(site, Field.right, node)),
+				this.readBound(this.referenceOf(left))
+			);
+		}
+		return code("binary", {
+			name: operator,
+			items: [this.lower(left), this.lower(fieldOf(site, Field.right, node))]
+		});
+	}
+
+	/**
+	 * @param {number} node an assignment
+	 * @returns {Code} its value
+	 */
+	lowerAssignment(node) {
+		const { site } = this;
+		const operator = /** @type {string} */ (site.textOf(Part.operator, node));
+		const left = fieldOf(site, Field.left, node);
+		const right = fieldOf(site, Field.right, node);
+		const type = site.type(left);
+		const held = this.local();
+		const name = type === NodeType.Identifier ? site.name(left) : "";
+		const named = () =>
+			this.lowerNamed(
+				right,
+				name === "" ? null : this.program.string(name),
+				name
+			);
+		if (type === NodeType.ArrayPattern || type === NodeType.ObjectPattern) {
+			const steps = [setLocal(held, this.lower(right))];
+			this.bindPattern(left, local(held), false, steps);
+			return valueOf(...steps, local(held));
+		}
+		const place = this.place(left);
+		if (operator === "=") {
+			return valueOf(
+				...place.before,
+				setLocal(held, named()),
+				place.write(local(held)),
+				local(held)
+			);
+		}
+		const read = place.read();
+		if (operator === "&&=" || operator === "||=" || operator === "??=") {
+			const test =
+				operator === "??="
+					? run("isNullish", local(held))
+					: operator === "&&="
+						? truth(local(held))
+						: not(truth(local(held)));
+			return valueOf(
+				...place.before,
+				setLocal(held, read),
+				when(test, seq([setLocal(held, named()), place.write(local(held))])),
+				local(held)
+			);
+		}
+		return valueOf(
+			...place.before,
+			setLocal(
+				held,
+				code("binary", {
+					name: operator.slice(0, -1),
+					items: [read, this.lower(right)]
+				})
+			),
+			place.write(local(held)),
+			local(held)
+		);
+	}
+
+	/**
+	 * @param {number[]} items an array's elements or a call's arguments, `0` for a hole
+	 * @returns {Code} an array of them
+	 */
+	lowerArray(items) {
+		const { site } = this;
+		const hasSpread = items.some(
+			(item) => item !== 0 && site.type(item) === NodeType.SpreadElement
+		);
+		if (!hasSpread && items.length < 1000) {
+			return code("array", {
+				items: items.map((item) => (item === 0 ? holeCode() : this.lower(item)))
+			});
+		}
+		const array = this.local();
+		/** @type {Code[]} */
+		const steps = [setLocal(array, run("newArray", int(0), int(0)))];
+		for (const item of items) {
+			if (item === 0) {
+				steps.push(run("pushHole", local(array)));
+			} else if (site.type(item) === NodeType.SpreadElement) {
+				steps.push(
+					run(
+						"spread",
+						local(array),
+						this.lower(fieldOf(site, Field.argument, item))
+					)
+				);
+			} else {
+				steps.push(run("push", local(array), this.lower(item)));
+			}
+		}
+		steps.push(local(array));
+		return valueOf(...steps);
+	}
+
+	/**
+	 * @param {number} node an object literal
+	 * @returns {Code} the object
+	 */
+	lowerObject(node) {
+		const { site } = this;
+		const object = this.local();
+		/** @type {Code[]} */
+		const steps = [setLocal(object, run("newPlain"))];
+		for (const item of listOf(site, Field.properties, node)) {
+			if (site.type(item) === NodeType.SpreadElement) {
+				steps.push(
+					run(
+						"copyProperties",
+						local(object),
+						this.lower(fieldOf(site, Field.argument, item)),
+						undefinedCode()
+					)
+				);
+				continue;
+			}
+			const key = fieldOf(site, Field.key, item);
+			const value = fieldOf(site, Field.value, item);
+			const kind = /** @type {string} */ (site.textOf(Part.kind, item));
+			const isMethod = site.flag(Flag.method, item);
+			if (isMethod || kind === "get" || kind === "set") {
+				this.defineMethod(
+					item,
+					isMethod ? "method" : kind,
+					value,
+					local(object),
+					PLAIN,
+					steps
+				);
+				continue;
+			}
+			if (site.flag(Flag.computed, item)) {
+				const name = this.local();
+				steps.push(
+					setLocal(name, run("toPropertyKey", this.lower(key))),
+					drop(
+						run(
+							"defineData",
+							local(object),
+							local(name),
+							this.lowerNamed(
+								value,
+								library(
+									"SET_FUNCTION_NAME",
+									local(name),
+									this.program.string("")
+								),
+								""
+							),
+							int(PLAIN)
+						)
+					)
+				);
+				continue;
+			}
+			const text = this.keyText(key);
+			if (text === "__proto__" && !site.flag(Flag.shorthand, item)) {
+				steps.push(
+					run("setLiteralPrototype", local(object), this.lower(value))
+				);
+				continue;
+			}
+			steps.push(
+				code("defineMember", {
+					items: [
+						local(object),
+						this.key(text),
+						this.lowerNamed(value, this.program.string(text), text)
+					]
+				})
+			);
+		}
+		steps.push(local(object));
+		return valueOf(...steps);
+	}
+
+	/**
+	 * @param {number} node a callee
+	 * @returns {string} how an error names it
+	 */
+	calleeText(node) {
+		const { site } = this;
+		switch (site.type(node)) {
+			case NodeType.Identifier:
+				return site.name(node);
+			case NodeType.ThisExpression:
+				return "this";
+			case NodeType.Super:
+				return "(intermediate value)";
+			case NodeType.ParenthesizedExpression:
+			case NodeType.ChainExpression:
+				return this.calleeText(fieldOf(site, Field.expression, node));
+			case NodeType.MemberExpression: {
+				const object = this.calleeText(fieldOf(site, Field.object, node));
+				const property = fieldOf(site, Field.property, node);
+				return site.flag(Flag.computed, node)
+					? `${object}[...]`
+					: `${object}.${this.keyText(property)}`;
+			}
+		}
+		return "(intermediate value)";
+	}
+
+	/**
+	 * @param {number} node a call, a `new` or a tagged template
+	 * @returns {Code} what it gives
+	 */
+	lowerCall(node) {
+		const { site } = this;
+		const type = site.type(node);
+		if (type === NodeType.TaggedTemplateExpression) {
+			const quasi = fieldOf(site, Field.quasi, node);
+			return this.callWith(node, fieldOf(site, Field.tag, node), () => [
+				this.templateObject(quasi),
+				...listOf(site, Field.expressions, quasi).map((item) =>
+					this.lower(item)
+				)
+			]);
+		}
+		const items = listOf(site, Field.arguments, node);
+		const hasSpread = items.some(
+			(item) => site.type(item) === NodeType.SpreadElement
+		);
+		const callee = fieldOf(site, Field.callee, node);
+		if (type === NodeType.NewExpression) {
+			const held = this.local();
+			return valueOf(
+				setLocal(held, this.lower(callee)),
+				hasSpread
+					? run(
+							"constructArray",
+							local(held),
+							local(held),
+							this.lowerArray(items)
+						)
+					: code("construct", {
+							items: [
+								local(held),
+								local(held),
+								...items.map((item) => this.lower(item))
+							],
+							name: this.calleeText(callee)
+						})
+			);
+		}
+		if (site.type(callee) === NodeType.Super) return this.lowerSuper(items);
+		const required = this.requiredFile(callee, items);
+		if (required !== -1) return library("REQUIRE", number(required));
+		if (this.file.unit.isLibrary) {
+			const direct = this.lowerIntrinsic(callee, items);
+			if (direct !== null) return direct;
+		}
+		return this.callWith(
+			node,
+			callee,
+			hasSpread ? null : () => items.map((item) => this.lower(item)),
+			items
+		);
+	}
+
+	/**
+	 * @param {number} callee what is called
+	 * @param {number[]} items its arguments
+	 * @returns {number} the place of the file it requires, `-1` when it requires none known
+	 */
+	requiredFile(callee, items) {
+		const { site } = this;
+		const { requires, goal } = this.file.unit;
+		if (
+			requires === undefined ||
+			goal !== "commonjs" ||
+			items.length !== 1 ||
+			site.type(callee) !== NodeType.Identifier ||
+			site.name(callee) !== "require" ||
+			site.type(items[0]) !== NodeType.Literal
+		) {
+			return -1;
+		}
+		const { variable } = this.referenceOf(callee);
+		const place = requires.get(String(site.value(items[0])));
+		return variable !== null &&
+			variable.scope === this.file.analysis.program.scope &&
+			place !== undefined
+			? place
+			: -1;
+	}
+
+	/**
+	 * In the library, `runtime.name(…)` calls the runtime's function `name`, and
+	 * `runtime.NAME` is an intrinsic's place.
+	 * @param {number} callee what is called
+	 * @param {number[]} items its arguments
+	 * @returns {Code | null} that call, `null` for any other
+	 */
+	lowerIntrinsic(callee, items) {
+		const { site } = this;
+		if (
+			site.type(callee) !== NodeType.MemberExpression ||
+			site.type(fieldOf(site, Field.object, callee)) !== NodeType.Identifier ||
+			site.name(fieldOf(site, Field.object, callee)) !== "runtime"
+		) {
+			return null;
+		}
+		const name = site.name(fieldOf(site, Field.property, callee));
+		this.program.string("");
+		return code("intrinsicCall", {
+			name,
+			items: items.map((item) => this.lower(item))
+		});
+	}
+
+	/**
+	 * @param {number} node the call, whose link may be optional
+	 * @param {number} callee what is called
+	 * @param {(() => Code[]) | null} makeArgs lowers its arguments, `null` with a spread among them
+	 * @param {number[]=} items its arguments' nodes
+	 * @returns {Code} the call
+	 */
+	callWith(node, callee, makeArgs, items = []) {
+		const { site } = this;
+		const finish = (
+			/** @type {Code} */ target,
+			/** @type {Code} */ receiver
+		) =>
+			makeArgs === null
+				? run("callArray", target, receiver, this.lowerArray(items))
+				: this.call(target, receiver, makeArgs(), this.calleeText(callee));
+		let inner = callee;
+		while (site.type(inner) === NodeType.ParenthesizedExpression) {
+			inner = fieldOf(site, Field.expression, inner);
+		}
+		if (site.type(inner) === NodeType.MemberExpression) {
+			const object = fieldOf(site, Field.object, inner);
+			if (site.type(object) === NodeType.Super) {
+				const place = this.place(inner);
+				return valueOf(
+					...place.before,
+					finish(this.optional(node, place.read()), this.hidden("this"))
+				);
+			}
+			const receiver = this.local();
+			return valueOf(
+				setLocal(receiver, this.optional(inner, this.lower(object))),
+				finish(
+					this.optional(node, this.readMember(inner, local(receiver))),
+					local(receiver)
+				)
+			);
+		}
+		if (
+			site.type(inner) === NodeType.ChainExpression &&
+			site.type(fieldOf(site, Field.expression, inner)) ===
+				NodeType.MemberExpression
+		) {
+			// `(a?.b)()` keeps `a` as `this`.
+			const member = fieldOf(site, Field.expression, inner);
+			const receiver = this.local();
+			const target = this.local();
+			return valueOf(
+				setLocal(receiver, undefinedCode()),
+				setLocal(
+					target,
+					this.chained(undefinedCode(), () => {
+						const object = fieldOf(site, Field.object, member);
+						return valueOf(
+							setLocal(receiver, this.optional(member, this.lower(object))),
+							this.readMember(member, local(receiver))
+						);
+					})
+				),
+				finish(local(target), local(receiver))
+			);
+		}
+		if (site.type(inner) === NodeType.Identifier) {
+			const reference = this.referenceOf(inner);
+			if (reference.objects.length > 0) {
+				const receiver = this.local();
+				const target = this.local();
+				const steps = [
+					setLocal(receiver, undefinedCode()),
+					setLocal(target, this.readReference(reference))
+				];
+				for (let i = reference.objects.length - 1; i >= 0; i--) {
+					const object = this.readVariable(reference.objects[i], this.scope);
+					steps.push(
+						when(
+							truth(
+								library(
+									"HAS_IN_WITH",
+									object,
+									this.program.string(reference.name)
+								)
+							),
+							setLocal(receiver, object)
+						)
+					);
+				}
+				return valueOf(
+					...steps,
+					finish(this.optional(node, local(target)), local(receiver))
+				);
+			}
+		}
+		return finish(this.optional(node, this.lower(callee)), undefinedCode());
+	}
+
+	/**
+	 * `super(…)`.
+	 * @param {number[]} items its arguments
+	 * @returns {Code} the new `this`
+	 */
+	lowerSuper(items) {
+		const parent = this.local();
+		const made = this.local();
+		const { variable } = this.file.analysis.hidden("this", this.scope);
+		return valueOf(
+			setLocal(parent, run("getPrototype", this.hidden("%callee"))),
+			setLocal(
+				made,
+				run(
+					"constructArray",
+					local(parent),
+					this.hidden("new.target"),
+					this.lowerArray(items)
+				)
+			),
+			when(
+				not(
+					same(
+						this.readVariable(/** @type {Variable} */ (variable), this.scope),
+						holeCode()
+					)
+				),
+				this.fail(FAIL_SUPER_TWICE)
+			),
+			this.setHidden("this", local(made)),
+			this.setFields(local(made)),
+			local(made)
+		);
+	}
+}
+
+/**
+ * @param {Unit[]} units a program's files, in the order they run
+ * @param {string[]=} strings the literals that come first
+ * @returns {LoweredProgram} the program
+ */
+const lowerProgram = (units, strings = []) => {
+	const program = new ProgramLowering(strings);
+	const entries = units.map((unit) => program.add(unit));
+	return {
+		functions: program.functions,
+		entries,
+		strings: [...program.strings.keys()],
+		statics: program.statics
+	};
+};
+
+module.exports = {
+	ACCESSOR,
+	FAIL_NOT_DEFINED,
+	FAIL_NO_SUPER,
+	FAIL_UNINITIALIZED,
+	lowerProgram
+};

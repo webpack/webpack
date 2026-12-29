@@ -24,5 +24,6 @@
     "examples/**/webpack.config.mjs",
     "examples/**/test.filter.js",
     "examples/**/internals/*.js"
-  ]
+  ],
+  "exclude": ["tooling/ironclad/dynamic/library"]
 }

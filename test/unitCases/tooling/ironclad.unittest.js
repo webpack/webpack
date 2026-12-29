@@ -5922,20 +5922,20 @@ describe("ironclad/heap", () => {
 	const SCENARIO = [
 		["allocate", [16]],
 		["allocate", [16]],
-		["release", [360]],
+		["release", [648]],
 		["allocate", [10]],
-		["release", [384]],
-		["release", [360]],
+		["release", [672]],
+		["release", [648]],
 		["liveBlocks", []],
-		["release", [360]],
+		["release", [648]],
 		["allocate", [0]],
 		["allocate", [1073741825]],
 		["allocate", [100000]],
 		["allocate", [2000]],
 		["liveBlocks", []],
 		["release", [0]],
-		["release", [408]],
-		["release", [100416]],
+		["release", [696]],
+		["release", [100704]],
 		["liveBlocks", []]
 	];
 
@@ -5952,10 +5952,10 @@ describe("ironclad/heap", () => {
 		heap.release(first);
 		// The released block comes back for a size of the same class.
 		expect(heap.allocate(10)).toBe(first);
-		expect(heap.allocate(100000)).toBe(408);
-		expect(heap.allocate(2000)).toBe(100416);
+		expect(heap.allocate(100000)).toBe(696);
+		expect(heap.allocate(2000)).toBe(100704);
 		expect(heap.liveBlocks()).toBe(4);
-		for (const address of [first, second, 408, 100416]) heap.release(address);
+		for (const address of [first, second, 696, 100704]) heap.release(address);
 		expect(() => heap.release(first)).toThrow("unreachable");
 		expect(heap.liveBlocks()).toBe(0);
 	});
@@ -5972,18 +5972,18 @@ describe("ironclad/heap", () => {
 			}
 		});
 		expect(outcomes).toEqual([
-			360,
-			384,
+			648,
+			672,
 			undefined,
-			360,
+			648,
 			undefined,
 			undefined,
 			0,
 			"unreachable",
 			0,
 			0,
-			408,
-			100416,
+			696,
+			100704,
 			2,
 			undefined,
 			undefined,
@@ -6036,7 +6036,7 @@ describe("ironclad/heap", () => {
 			)
 		);
 		expect(expected).toEqual([
-			376,
+			664,
 			16,
 			2048,
 			true,

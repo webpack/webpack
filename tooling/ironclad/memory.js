@@ -196,6 +196,50 @@ const f64FromBits = (bits) => {
 };
 
 /**
+ * @param {i32} address where to read
+ * @returns {i64} the 64-bit word there
+ */
+const load64 = (address) => view.getBigInt64(address, true);
+
+/**
+ * @param {i32} address where to write
+ * @param {i64} value the 64-bit word
+ * @returns {void}
+ */
+const store64 = (address, value) => {
+	view.setBigInt64(address, value, true);
+};
+
+/**
+ * @param {i64} value a word
+ * @returns {i32} its low half, as WebAssembly's `i32.wrap_i64` gives it
+ */
+const low32 = (value) => Number(BigInt.asIntN(32, value));
+
+/**
+ * Calls a function of a dynamic program by its place in the table. Only
+ * compiled code has that table, so on Node.js it stops the program.
+ * @param {i32} _callee the function's cell, whose table index is loaded
+ * @param {i64} _receiver what `this` is
+ * @param {i64} _newTarget what `new.target` is
+ * @param {i32} _count how many arguments there are
+ * @param {i32} _args where they are
+ * @returns {i64} what it returned
+ */
+const callFunction = (_callee, _receiver, _newTarget, _count, _args) => {
+	throw new WebAssembly.RuntimeError("only compiled code calls the table");
+};
+
+/**
+ * Throws a dynamic value, caught by a dynamic program's `try`.
+ * @param {i64} _value the value
+ * @returns {void}
+ */
+const throwValue = (_value) => {
+	throw new WebAssembly.RuntimeError("only compiled code throws a value");
+};
+
+/**
  * Stops the program, as WebAssembly's `unreachable` does.
  * @returns {void}
  */
@@ -205,6 +249,7 @@ const trap = () => {
 
 module.exports = {
 	MAXIMUM_PAGES,
+	callFunction,
 	copy16,
 	copyBytes,
 	differing16,
@@ -217,10 +262,14 @@ module.exports = {
 	growMemory,
 	load16,
 	load32,
+	load64,
 	load8,
+	low32,
 	memoryPages,
 	store16,
 	store32,
+	store64,
 	store8,
+	throwValue,
 	trap
 };

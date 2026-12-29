@@ -1,0 +1,958 @@
+/*
+	MIT License https://www.opensource.org/licenses/mit-license.php
+	Author Alexander Akait @alexander-akait
+*/
+
+"use strict";
+
+/**
+ * The scopes of a dynamic program: which binding each name means, which ones
+ * closures keep, and which reads may come before the binding is initialized.
+ */
+
+const syntax = require("../../../lib/javascript/syntax");
+
+const { Field, Flag, NodeType, Part } = syntax.parser;
+
+/** @import { JavascriptPath } from "../../../lib/javascript/syntax-parser.js" */
+
+/** @typedef {"var" | "let" | "const" | "class" | "function" | "param" | "catch" | "self" | "hidden"} VariableKind */
+/** @typedef {"function" | "arrow" | "method" | "getter" | "setter" | "constructor" | "derived" | "fields" | "static" | "program"} FunctionKind */
+/** @typedef {"function" | "body" | "block" | "switch" | "with" | "class" | "program"} ScopeKind */
+
+/**
+ * A binding of the program, or one the language keeps: `this`, `new.target`,
+ * a class's private names.
+ */
+class Variable {
+	/**
+	 * @param {string} name its name
+	 * @param {VariableKind} kind how it is declared
+	 * @param {Scope} scope the scope it is in
+	 * @param {number} ready the offset past which its own scope's code finds it initialized, `-1` for everywhere
+	 */
+	constructor(name, kind, scope, ready) {
+		/** @type {string} */
+		this.name = name;
+		/** @type {VariableKind} */
+		this.kind = kind;
+		/** @type {Scope} */
+		this.scope = scope;
+		/** @type {number} */
+		this.ready = ready;
+		// Whether a closure keeps it, so that it lives in the heap.
+		/** @type {boolean} */
+		this.captured = false;
+		// Whether it starts as the hole, as some read must check.
+		/** @type {boolean} */
+		this.checked = false;
+		// Its place in its scope's cell when captured, else its local.
+		/** @type {number} */
+		this.place = -1;
+	}
+
+	/**
+	 * @returns {boolean} whether an assignment to it throws
+	 */
+	get isConstant() {
+		return this.kind === "const" || this.kind === "self";
+	}
+
+	/**
+	 * @returns {boolean} whether its scope binds it before it is initialized
+	 */
+	get isLexical() {
+		return (
+			this.kind === "let" || this.kind === "const" || this.kind === "class"
+		);
+	}
+}
+
+/**
+ * A scope: the bindings of a function, a block or a class.
+ */
+class Scope {
+	/**
+	 * @param {ScopeKind} kind what opened it
+	 * @param {Scope | null} parent the scope around it
+	 * @param {FunctionInfo} owner the function it is in
+	 */
+	constructor(kind, parent, owner) {
+		/** @type {ScopeKind} */
+		this.kind = kind;
+		/** @type {Scope | null} */
+		this.parent = parent;
+		/** @type {FunctionInfo} */
+		this.owner = owner;
+		/** @type {Map<string, Variable>} */
+		this.variables = new Map();
+		// How many of them closures keep: with any, the scope is a cell at run time.
+		/** @type {number} */
+		this.captures = 0;
+		// The local of its function holding that cell.
+		/** @type {number} */
+		this.local = -1;
+	}
+
+	/**
+	 * @param {string} name a name
+	 * @param {VariableKind} kind how it is declared
+	 * @param {number=} ready the offset past which it is initialized
+	 * @returns {Variable} its binding, the one there already when it has one
+	 */
+	declare(name, kind, ready = -1) {
+		const known = this.variables.get(name);
+		if (known !== undefined) {
+			if (kind === "function" && known.kind === "var") known.kind = kind;
+			return known;
+		}
+		const variable = new Variable(name, kind, this, ready);
+		this.variables.set(name, variable);
+		return variable;
+	}
+}
+
+/**
+ * A function of the program: one written, a class's field initializers, its
+ * static ones, or a whole file.
+ */
+class FunctionInfo {
+	/**
+	 * @param {number} node its node, `0` when it has none of its own
+	 * @param {FunctionKind} kind what it is
+	 * @param {FunctionInfo | null} parent the function around it
+	 * @param {boolean} strict whether it is in strict mode
+	 */
+	constructor(node, kind, parent, strict) {
+		/** @type {number} */
+		this.node = node;
+		/** @type {FunctionKind} */
+		this.kind = kind;
+		/** @type {FunctionInfo | null} */
+		this.parent = parent;
+		/** @type {boolean} */
+		this.strict = strict;
+		/** @type {boolean} */
+		this.isGenerator = false;
+		/** @type {boolean} */
+		this.isAsync = false;
+		// Whether every parameter is a plain name.
+		/** @type {boolean} */
+		this.isSimple = true;
+		/** @type {Scope} */
+		this.scope = new Scope(
+			kind === "program" ? "program" : "function",
+			null,
+			this
+		);
+		// Where its `var`s go: a scope of their own when a parameter has an expression.
+		/** @type {Scope} */
+		this.body = this.scope;
+	}
+
+	/**
+	 * @returns {FunctionInfo} the function whose `this` and `arguments` it sees
+	 */
+	get receiver() {
+		/** @type {FunctionInfo} */
+		let info = this;
+		while (info.kind === "arrow" && info.parent !== null) info = info.parent;
+		return info;
+	}
+}
+
+/**
+ * One name in the source, and what it means.
+ * @typedef {object} Reference
+ * @property {string} name the name
+ * @property {number} start where it is
+ * @property {Scope} scope the scope it is in
+ * @property {Variable | null} variable its binding, `null` for a global
+ * @property {boolean} checked whether it may be read before that is initialized
+ * @property {Variable[]} objects the objects of the `with`s around it, the nearest first
+ */
+
+/**
+ * What `analyze` found.
+ * @typedef {object} Analysis
+ * @property {FunctionInfo} program the file as a function
+ * @property {Map<number, FunctionInfo>} functions each function by its node
+ * @property {Map<number, FunctionInfo>} fields a class's field initializers, by its body's node
+ * @property {Map<number, FunctionInfo>} statics a class's static ones, by its body's node
+ * @property {Map<number, Scope>} scopes each block's scope, by its node
+ * @property {Map<number, Reference>} references each name, by its node
+ * @property {(name: string, scope: Scope) => Reference} hidden a reference to a binding the language keeps
+ */
+
+/**
+ * How a file's own names are bound: `commonjs` as a function's, `script` as
+ * the global ones, `module` as a module's.
+ * @typedef {"commonjs" | "script" | "module"} Goal
+ */
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a statement
+ * @returns {boolean} whether it is `"use strict"`
+ */
+const isUseStrict = (site, node) =>
+	site.type(node) === NodeType.ExpressionStatement &&
+	site.textOf(Part.directive, node) === "use strict";
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} field a list's field
+ * @param {number} node a node
+ * @returns {number[]} what the list holds, `0` for a hole
+ */
+const listOf = (site, field, node) => {
+	const count = site.fieldCount(field, node);
+	/** @type {number[]} */
+	const items = [];
+	for (let i = 0; i < count; i++) items.push(site.field(i, field, node));
+	return items;
+};
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} field a field
+ * @param {number} node a node
+ * @returns {number} what the field holds, `0` for nothing
+ */
+const fieldOf = (site, field, node) => site.field(0, field, node);
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} body a function's body or a program
+ * @returns {boolean} whether its directives ask for strict mode
+ */
+const asksStrict = (site, body) => {
+	if (
+		site.type(body) !== NodeType.BlockStatement &&
+		site.type(body) !== NodeType.Program
+	) {
+		return false;
+	}
+	for (const statement of listOf(site, Field.body, body)) {
+		if (
+			site.type(statement) !== NodeType.ExpressionStatement ||
+			site.textOf(Part.directive, statement) === null
+		) {
+			return false;
+		}
+		if (isUseStrict(site, statement)) return true;
+	}
+	return false;
+};
+
+/**
+ * Names a pattern binds, each by its node.
+ * @param {JavascriptPath} site the path
+ * @param {number} pattern a binding pattern, `0` for a hole
+ * @param {number[]} into where the names' nodes go
+ * @returns {number[]} them
+ */
+const namesOf = (site, pattern, into = []) => {
+	if (pattern === 0) return into;
+	switch (site.type(pattern)) {
+		case NodeType.Identifier:
+			into.push(pattern);
+			break;
+		case NodeType.ArrayPattern:
+			for (const item of listOf(site, Field.elements, pattern)) {
+				namesOf(site, item, into);
+			}
+			break;
+		case NodeType.ObjectPattern:
+			for (const item of listOf(site, Field.properties, pattern)) {
+				namesOf(
+					site,
+					site.type(item) === NodeType.Property
+						? fieldOf(site, Field.value, item)
+						: item,
+					into
+				);
+			}
+			break;
+		case NodeType.AssignmentPattern:
+			namesOf(site, fieldOf(site, Field.left, pattern), into);
+			break;
+		case NodeType.RestElement:
+			namesOf(site, fieldOf(site, Field.argument, pattern), into);
+			break;
+	}
+	return into;
+};
+
+/**
+ * @param {JavascriptPath} site the path of a visit of the program
+ * @param {number} root the program's node
+ * @param {{ goal: Goal, parameters: string[] }} options its goal, and the names a `commonjs` file's function takes
+ * @returns {Analysis} its scopes
+ */
+const analyze = (site, root, { goal, parameters }) => {
+	const program = new FunctionInfo(
+		root,
+		"program",
+		null,
+		goal === "module" || asksStrict(site, root)
+	);
+	/** @type {Map<number, FunctionInfo>} */
+	const functions = new Map([[root, program]]);
+	/** @type {Map<number, FunctionInfo>} */
+	const fields = new Map();
+	/** @type {Map<number, FunctionInfo>} */
+	const statics = new Map();
+	/** @type {Map<number, Scope>} */
+	const scopes = new Map();
+	/** @type {Map<number, Reference>} */
+	const references = new Map();
+	/** @type {Reference[]} */
+	const all = [];
+
+	/**
+	 * @param {string} name a name
+	 * @param {number} start where it is
+	 * @param {Scope} scope the scope it is in
+	 * @returns {Reference} what it means, bound once every scope is known
+	 */
+	const refer = (name, start, scope) => {
+		/** @type {Reference} */
+		const reference = {
+			name,
+			start,
+			scope,
+			variable: null,
+			checked: false,
+			objects: []
+		};
+		all.push(reference);
+		return reference;
+	};
+
+	/**
+	 * Keeps a binding of the language in the scope of the function that has it.
+	 * @param {string} name `this`, `new.target` or `callee`
+	 * @param {Scope} scope the scope it is read in
+	 * @returns {void}
+	 */
+	const referHidden = (name, scope) => {
+		scope.owner.receiver.scope.declare(name, "hidden");
+		refer(name, 0, scope);
+	};
+
+	/**
+	 * @param {number} pattern a binding pattern
+	 * @param {VariableKind} kind how its names are declared
+	 * @param {Scope} scope where
+	 * @param {number} ready the offset past which they are initialized
+	 * @returns {void}
+	 */
+	const declarePattern = (pattern, kind, scope, ready) => {
+		for (const name of namesOf(site, pattern)) {
+			scope.declare(site.name(name), kind, ready);
+		}
+	};
+
+	/**
+	 * Declares what a list of statements binds in the scope around it, before
+	 * any of them is walked: functions and lexical names.
+	 * @param {number[]} statements the statements
+	 * @param {Scope} scope the scope
+	 * @param {boolean} isTop whether they are a function's own, where a function is a `var`
+	 * @returns {void}
+	 */
+	const declareStatements = (statements, scope, isTop) => {
+		for (let statement of statements) {
+			if (statement === 0) continue;
+			if (site.type(statement) === NodeType.ExportNamedDeclaration) {
+				statement = fieldOf(site, Field.declaration, statement);
+				if (statement === 0) continue;
+			}
+			while (site.type(statement) === NodeType.LabeledStatement) {
+				statement = fieldOf(site, Field.body, statement);
+			}
+			const type = site.type(statement);
+			if (type === NodeType.VariableDeclaration) {
+				const kind = site.textOf(Part.kind, statement);
+				if (kind === "var") continue;
+				for (const declarator of listOf(site, Field.declarations, statement)) {
+					declarePattern(
+						fieldOf(site, Field.id, declarator),
+						kind === "let" ? "let" : "const",
+						scope,
+						site.end(declarator)
+					);
+				}
+			} else if (type === NodeType.ClassDeclaration) {
+				const id = fieldOf(site, Field.id, statement);
+				if (id !== 0) {
+					scope.declare(site.name(id), "class", site.end(statement));
+				}
+			} else if (type === NodeType.FunctionDeclaration) {
+				const id = fieldOf(site, Field.id, statement);
+				if (id === 0) continue;
+				const name = site.name(id);
+				if (isTop) {
+					scope.declare(name, "function");
+					continue;
+				}
+				scope.declare(name, "function");
+				// Annex B: outside strict mode a block's function is a `var` too,
+				// unless that would clash with a name in between.
+				if (
+					!scope.owner.strict &&
+					!site.flag(Flag.generator, statement) &&
+					!site.flag(Flag.async, statement)
+				) {
+					hoisted.push({ name, scope });
+				}
+			}
+		}
+	};
+
+	/** @type {{ name: string, scope: Scope }[]} */
+	const hoisted = [];
+
+	/**
+	 * @param {number} node a function's node
+	 * @param {FunctionKind} kind what it is
+	 * @param {Scope} scope the scope it is in
+	 * @returns {void}
+	 */
+	const walkFunction = (node, kind, scope) => {
+		const body = fieldOf(site, Field.body, node);
+		const info = new FunctionInfo(
+			node,
+			kind,
+			scope.owner,
+			scope.owner.strict || asksStrict(site, body)
+		);
+		info.isGenerator = site.flag(Flag.generator, node);
+		info.isAsync = site.flag(Flag.async, node);
+		functions.set(node, info);
+		info.scope.parent = scope;
+		const id = fieldOf(site, Field.id, node);
+		if (id !== 0 && site.type(node) === NodeType.FunctionExpression) {
+			// Its own name, in a scope around it.
+			const self = new Scope("block", scope, scope.owner);
+			self.declare(site.name(id), "self");
+			scopes.set(id, self);
+			info.scope.parent = self;
+		}
+		const params = listOf(site, Field.params, node);
+		info.isSimple = params.every(
+			(param) => site.type(param) === NodeType.Identifier
+		);
+		for (const param of params) declarePattern(param, "param", info.scope, -1);
+		for (const param of params) walkPattern(param, info.scope);
+		if (
+			params.some((param) =>
+				site.findNode(param, (inner) =>
+					site.type(inner) === NodeType.AssignmentPattern ||
+					site.flag(Flag.computed, inner)
+						? true
+						: undefined
+				)
+			)
+		) {
+			info.body = new Scope("body", info.scope, info);
+		}
+		if (site.type(body) === NodeType.BlockStatement) {
+			const statements = listOf(site, Field.body, body);
+			declareStatements(statements, info.body, true);
+			for (const statement of statements) walk(statement, info.body);
+		} else {
+			walk(body, info.body);
+		}
+	};
+
+	/**
+	 * @param {number} node a class
+	 * @param {Scope} outer the scope it is in
+	 * @returns {void}
+	 */
+	const walkClass = (node, outer) => {
+		const scope = new Scope("class", outer, outer.owner);
+		scopes.set(node, scope);
+		const wasStrict = outer.owner.strict;
+		outer.owner.strict = true;
+		const id = fieldOf(site, Field.id, node);
+		if (id !== 0) scope.declare(site.name(id), "const", site.end(node));
+		const superClass = fieldOf(site, Field.superClass, node);
+		if (superClass !== 0) walk(superClass, scope);
+		const body = fieldOf(site, Field.body, node);
+		const elements = listOf(site, Field.body, body);
+		for (const element of elements) {
+			const key = fieldOf(site, Field.key, element);
+			if (key !== 0 && site.type(key) === NodeType.PrivateIdentifier) {
+				scope.declare(`#${site.name(key)}`, "hidden");
+			}
+		}
+		// The function its constructor runs to set a new object's fields.
+		scope.declare("%fields", "hidden");
+		const instance = new FunctionInfo(0, "fields", outer.owner, true);
+		instance.scope.parent = scope;
+		fields.set(body, instance);
+		// A constructor reads it, one the class leaves out too.
+		refer("%fields", 0, instance.scope);
+		const own = new FunctionInfo(0, "static", outer.owner, true);
+		own.scope.parent = scope;
+		statics.set(body, own);
+		for (const element of elements) {
+			const type = site.type(element);
+			const isStatic = site.flag(Flag.static, element);
+			if (type === NodeType.StaticBlock) {
+				const block = new Scope("body", own.scope, own);
+				scopes.set(element, block);
+				own.body = block;
+				const statements = listOf(site, Field.body, element);
+				declareStatements(statements, block, true);
+				for (const statement of statements) walk(statement, block);
+				continue;
+			}
+			const key = fieldOf(site, Field.key, element);
+			if (site.flag(Flag.computed, element)) {
+				walk(key, scope);
+				// A field's computed name is read once, with the class.
+				if (type === NodeType.PropertyDefinition) {
+					scope.declare(`key ${element}`, "hidden");
+					refer(`key ${element}`, 0, isStatic ? own.scope : instance.scope);
+				}
+			} else if (site.type(key) === NodeType.PrivateIdentifier) {
+				refer(`#${site.name(key)}`, 0, isStatic ? own.scope : instance.scope);
+			}
+			const value = fieldOf(site, Field.value, element);
+			// A private method is made once, and given to each new object.
+			if (
+				type === NodeType.MethodDefinition &&
+				site.type(key) === NodeType.PrivateIdentifier &&
+				!isStatic
+			) {
+				scope.declare(`method ${element}`, "hidden");
+				refer(`method ${element}`, 0, instance.scope);
+				referHidden("this", instance.scope);
+			}
+			if (type === NodeType.PropertyDefinition) {
+				referHidden("this", isStatic ? own.scope : instance.scope);
+				if (value !== 0) walk(value, isStatic ? own.scope : instance.scope);
+				continue;
+			}
+			const kind = site.textOf(Part.kind, element);
+			walkFunction(
+				value,
+				kind === "get"
+					? "getter"
+					: kind === "set"
+						? "setter"
+						: kind === "constructor"
+							? superClass === 0
+								? "constructor"
+								: "derived"
+							: "method",
+				scope
+			);
+			if (kind === "constructor") {
+				const info = /** @type {FunctionInfo} */ (functions.get(value));
+				refer("%fields", 0, info.scope);
+				referHidden("this", info.scope);
+			}
+		}
+		outer.owner.strict = wasStrict;
+	};
+
+	/**
+	 * @param {number} pattern a pattern, whose names are bound or assigned
+	 * @param {Scope} scope the scope it is in
+	 * @returns {void}
+	 */
+	const walkPattern = (pattern, scope) => {
+		if (pattern !== 0) walk(pattern, scope);
+	};
+
+	/**
+	 * @param {number} node a node
+	 * @param {Scope} scope the scope it is in
+	 * @returns {void}
+	 */
+	const walk = (node, scope) => {
+		if (node === 0) return;
+		const type = site.type(node);
+		switch (type) {
+			case NodeType.Identifier: {
+				const name = site.name(node);
+				if (name === "arguments") {
+					const { receiver } = scope.owner;
+					if (receiver.kind !== "program" || goal === "commonjs") {
+						readsArguments.add(receiver);
+					}
+				}
+				references.set(node, refer(name, site.start(node), scope));
+				return;
+			}
+			case NodeType.PrivateIdentifier:
+				references.set(node, refer(`#${site.name(node)}`, 0, scope));
+				return;
+			case NodeType.ThisExpression:
+				referHidden("this", scope);
+				return;
+			case NodeType.MetaProperty:
+				if (site.name(fieldOf(site, Field.meta, node)) === "new") {
+					referHidden("new.target", scope);
+				}
+				return;
+			case NodeType.Super:
+				referHidden("%callee", scope);
+				referHidden("this", scope);
+				return;
+			case NodeType.CallExpression:
+				if (site.type(fieldOf(site, Field.callee, node)) === NodeType.Super) {
+					referHidden("new.target", scope);
+					// Its class's fields, read as `super()` returns.
+					refer("%fields", 0, scope);
+				}
+				break;
+			case NodeType.MemberExpression:
+				walk(fieldOf(site, Field.object, node), scope);
+				if (
+					site.flag(Flag.computed, node) ||
+					site.type(fieldOf(site, Field.property, node)) ===
+						NodeType.PrivateIdentifier
+				) {
+					walk(fieldOf(site, Field.property, node), scope);
+				}
+				return;
+			case NodeType.Property: {
+				if (site.flag(Flag.computed, node)) {
+					walk(fieldOf(site, Field.key, node), scope);
+				}
+				const value = fieldOf(site, Field.value, node);
+				const kind = site.textOf(Part.kind, node);
+				if (kind === "get" || kind === "set") {
+					walkFunction(value, kind === "get" ? "getter" : "setter", scope);
+				} else if (site.flag(Flag.method, node)) {
+					walkFunction(value, "method", scope);
+				} else {
+					walk(value, scope);
+				}
+				return;
+			}
+			case NodeType.FunctionDeclaration: {
+				const id = fieldOf(site, Field.id, node);
+				if (id !== 0) {
+					references.set(id, refer(site.name(id), site.start(id), scope));
+				}
+				walkFunction(node, "function", scope);
+				return;
+			}
+			case NodeType.FunctionExpression:
+				walkFunction(node, "function", scope);
+				return;
+			case NodeType.ArrowFunctionExpression:
+				walkFunction(node, "arrow", scope);
+				return;
+			case NodeType.ClassDeclaration:
+			case NodeType.ClassExpression: {
+				const id = fieldOf(site, Field.id, node);
+				if (id !== 0 && type === NodeType.ClassDeclaration) {
+					references.set(id, refer(site.name(id), site.end(node), scope));
+				}
+				walkClass(node, scope);
+				return;
+			}
+			case NodeType.VariableDeclaration: {
+				const kind = site.textOf(Part.kind, node);
+				for (const declarator of listOf(site, Field.declarations, node)) {
+					const id = fieldOf(site, Field.id, declarator);
+					if (kind === "var") {
+						declarePattern(id, "var", bodyOf(scope), -1);
+					}
+					walkPattern(id, scope);
+					walk(fieldOf(site, Field.init, declarator), scope);
+				}
+				return;
+			}
+			case NodeType.BlockStatement: {
+				const block = new Scope("block", scope, scope.owner);
+				scopes.set(node, block);
+				const statements = listOf(site, Field.body, node);
+				declareStatements(statements, block, false);
+				for (const statement of statements) walk(statement, block);
+				return;
+			}
+			case NodeType.SwitchStatement: {
+				walk(fieldOf(site, Field.discriminant, node), scope);
+				const block = new Scope("switch", scope, scope.owner);
+				scopes.set(node, block);
+				const cases = listOf(site, Field.cases, node);
+				for (const item of cases) {
+					declareStatements(listOf(site, Field.consequent, item), block, false);
+				}
+				for (const item of cases) {
+					walk(fieldOf(site, Field.test, item), block);
+					for (const statement of listOf(site, Field.consequent, item)) {
+						walk(statement, block);
+					}
+				}
+				return;
+			}
+			case NodeType.ForStatement: {
+				const loop = new Scope("block", scope, scope.owner);
+				scopes.set(node, loop);
+				const init = fieldOf(site, Field.init, node);
+				if (init !== 0) declareStatements([init], loop, false);
+				walk(init, loop);
+				walk(fieldOf(site, Field.test, node), loop);
+				walk(fieldOf(site, Field.update, node), loop);
+				walkBody(fieldOf(site, Field.body, node), loop);
+				return;
+			}
+			case NodeType.ForInStatement:
+			case NodeType.ForOfStatement: {
+				const left = fieldOf(site, Field.left, node);
+				const loop = new Scope("block", scope, scope.owner);
+				scopes.set(node, loop);
+				const right = fieldOf(site, Field.right, node);
+				const isLexical =
+					site.type(left) === NodeType.VariableDeclaration &&
+					site.textOf(Part.kind, left) !== "var";
+				if (isLexical) {
+					declareStatements([left], loop, false);
+					// The iterated value sees the names, not yet initialized.
+					const before = new Scope("block", scope, scope.owner);
+					scopes.set(left, before);
+					declareStatements([left], before, false);
+					for (const variable of before.variables.values()) {
+						variable.ready = site.end(node);
+					}
+					for (const variable of loop.variables.values()) {
+						variable.ready = site.end(left);
+					}
+					walk(right, before);
+				} else {
+					walk(right, scope);
+				}
+				walk(left, loop);
+				walkBody(fieldOf(site, Field.body, node), loop);
+				return;
+			}
+			case NodeType.CatchClause: {
+				const param = fieldOf(site, Field.param, node);
+				const clause = new Scope("block", scope, scope.owner);
+				scopes.set(node, clause);
+				if (param !== 0) {
+					declarePattern(param, "catch", clause, -1);
+					walkPattern(param, clause);
+				}
+				walk(fieldOf(site, Field.body, node), clause);
+				return;
+			}
+			case NodeType.WithStatement: {
+				walk(fieldOf(site, Field.object, node), scope);
+				const inner = new Scope("with", scope, scope.owner);
+				inner.declare("%object", "hidden");
+				scopes.set(node, inner);
+				walkBody(fieldOf(site, Field.body, node), inner);
+				return;
+			}
+			case NodeType.IfStatement:
+				walk(fieldOf(site, Field.test, node), scope);
+				walkBody(fieldOf(site, Field.consequent, node), scope);
+				walkBody(fieldOf(site, Field.alternate, node), scope);
+				return;
+			case NodeType.LabeledStatement:
+				walkBody(fieldOf(site, Field.body, node), scope);
+				return;
+			case NodeType.BreakStatement:
+			case NodeType.ContinueStatement:
+				return;
+			case NodeType.ImportDeclaration:
+				for (const item of listOf(site, Field.specifiers, node)) {
+					const local = fieldOf(site, Field.local, item);
+					scope.declare(site.name(local), "const");
+				}
+				return;
+			case NodeType.ExportNamedDeclaration:
+				walk(fieldOf(site, Field.declaration, node), scope);
+				if (fieldOf(site, Field.source, node) === 0) {
+					for (const item of listOf(site, Field.specifiers, node)) {
+						walk(fieldOf(site, Field.local, item), scope);
+					}
+				}
+				return;
+			case NodeType.ExportAllDeclaration:
+				return;
+		}
+		for (const child of site.children(node)) walk(child, scope);
+	};
+
+	/**
+	 * A statement that may be a function outside a block, which Annex B allows.
+	 * @param {number} node a statement, `0` for none
+	 * @param {Scope} scope the scope it is in
+	 * @returns {void}
+	 */
+	const walkBody = (node, scope) => {
+		if (node === 0) return;
+		if (
+			site.type(node) === NodeType.FunctionDeclaration &&
+			!scope.variables.has(site.name(fieldOf(site, Field.id, node)))
+		) {
+			const block = new Scope("block", scope, scope.owner);
+			scopes.set(node, block);
+			declareStatements([node], block, false);
+			walk(node, block);
+			return;
+		}
+		walk(node, scope);
+	};
+
+	/** @type {Set<FunctionInfo>} */
+	const readsArguments = new Set();
+
+	/**
+	 * @param {Scope} scope a scope
+	 * @returns {Scope} the one its `var`s go to
+	 */
+	const bodyOf = (scope) => {
+		/** @type {Scope} */
+		let body = scope;
+		while (
+			body.kind !== "body" &&
+			body.kind !== "function" &&
+			body.kind !== "program"
+		) {
+			body = /** @type {Scope} */ (body.parent);
+		}
+		return body;
+	};
+
+	for (const name of parameters) program.scope.declare(name, "param");
+	const statements = listOf(site, Field.body, root);
+	declareStatements(statements, program.scope, true);
+	for (const statement of statements) walk(statement, program.scope);
+
+	for (const { name, scope } of hoisted) {
+		const body = bodyOf(scope);
+		let above = /** @type {Scope} */ (scope.parent);
+		let clashes = false;
+		while (above !== body) {
+			const known = above.variables.get(name);
+			// A `catch (name)` of one name is the exception Annex B makes.
+			if (known !== undefined && known.kind !== "catch") clashes = true;
+			above = /** @type {Scope} */ (above.parent);
+		}
+		const known = body.variables.get(name);
+		const isParam =
+			body.owner.scope.variables.has(name) &&
+			/** @type {Variable} */ (body.owner.scope.variables.get(name)).kind ===
+				"param";
+		if (clashes || isParam || (known !== undefined && known.isLexical)) {
+			continue;
+		}
+		body.declare(name, "var");
+		const own = /** @type {Variable} */ (scope.variables.get(name));
+		copies.add(own);
+	}
+	for (const receiver of readsArguments) {
+		// A parameter, a function or a lexical name takes its place.
+		const known = receiver.scope.variables.get("arguments");
+		if (known === undefined || known.kind === "var") {
+			if (known !== undefined) receiver.scope.variables.delete("arguments");
+			receiver.scope.declare("arguments", "hidden");
+		}
+	}
+	for (const reference of all) bind(reference, goal);
+	/** @type {Set<Scope>} */
+	const placed = new Set();
+	for (const { variable } of all) {
+		if (variable === null || placed.has(variable.scope)) continue;
+		placed.add(variable.scope);
+		for (const kept of variable.scope.variables.values()) {
+			if (kept.captured) kept.place = variable.scope.captures++;
+		}
+	}
+	return {
+		program,
+		functions,
+		fields,
+		statics,
+		scopes,
+		references,
+		hidden: (name, scope) => {
+			/** @type {Reference} */
+			const reference = {
+				name,
+				start: 0,
+				scope,
+				variable: null,
+				checked: false,
+				objects: []
+			};
+			bind(reference, goal);
+			const { variable } = reference;
+			if (variable !== null && variable.captured && variable.place === -1) {
+				throw new Error(`\`${name}\` is kept by a closure no scope knew of`);
+			}
+			return reference;
+		}
+	};
+};
+
+/** @type {WeakSet<Variable>} */
+const copies = new WeakSet();
+
+/**
+ * @param {Variable} variable a block's function
+ * @returns {boolean} whether Annex B copies it to a `var` where it is declared
+ */
+const isCopied = (variable) => copies.has(variable);
+
+/**
+ * Finds what a name means.
+ * @param {Reference} reference the name
+ * @param {Goal} goal how the file's own names are bound
+ * @returns {void}
+ */
+const bind = (reference, goal) => {
+	const { name, scope, start } = reference;
+	const isHidden = name === "this" || name === "%callee" || name === "%fields";
+	/** @type {Scope | null} */
+	let at = scope;
+	while (at !== null) {
+		if (at.kind === "with" && start !== 0) {
+			const object = /** @type {Variable} */ (at.variables.get("%object"));
+			if (object.scope.owner !== scope.owner) object.captured = true;
+			reference.objects.push(object);
+		} else {
+			const variable = at.variables.get(name);
+			// A script's own names are the global object's, or shared with other scripts.
+			if (
+				variable !== undefined &&
+				(!(at.kind === "program" && goal === "script") || isHidden)
+			) {
+				reference.variable = variable;
+				if (at.owner !== scope.owner) variable.captured = true;
+				if (variable.isLexical) {
+					reference.checked =
+						at.owner !== scope.owner ||
+						start < variable.ready ||
+						at.kind === "switch";
+					if (reference.checked) variable.checked = true;
+				}
+				return;
+			}
+		}
+		at = at.parent;
+	}
+};
+
+module.exports.FunctionInfo = FunctionInfo;
+module.exports.Scope = Scope;
+module.exports.Variable = Variable;
+module.exports.analyze = analyze;
+module.exports.asksStrict = asksStrict;
+module.exports.fieldOf = fieldOf;
+module.exports.isCopied = isCopied;
+module.exports.listOf = listOf;
+module.exports.namesOf = namesOf;

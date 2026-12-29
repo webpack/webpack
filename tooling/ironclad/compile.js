@@ -262,6 +262,12 @@ const REGEXPS_PREFIX = "ironclad.regexps.";
 const NUMERALS_FILE = path.join(__dirname, "numerals.js");
 const NUMERALS_PREFIX = "ironclad.numerals.";
 
+// A `throw` outside a comment's own line.
+const THROWS = /^(?!\s*(?:\*|\/[/*])).*\bthrow\b/m;
+
+// What the dynamic mode's runtime calls of the module it is linked into.
+const DYNAMIC_PREFIX = "ironclad.dynamic.";
+
 // The number types `toString()` writes: every one.
 const TEXT_NUMBERS = new Set([
 	"i8",
@@ -8830,6 +8836,63 @@ const compile = async (
 							};
 						case "load32":
 							return { expression: module.i32.load(0, 4, arg(0)), type: "i32" };
+						case "load64":
+							return { expression: module.i64.load(0, 8, arg(0)), type: "i64" };
+						case "store64":
+							return {
+								expression: module.i64.store(
+									0,
+									8,
+									arg(0),
+									valueAs(args[1], "i64")
+								),
+								type: "void"
+							};
+						case "low32":
+							return {
+								expression: module.i32.wrap(valueAs(args[0], "i64")),
+								type: "i32"
+							};
+						// Replaced by `dynamic.js`, which has the table and the tag.
+						case "callFunction":
+						case "throwValue": {
+							const isCall = name === "callFunction";
+							const wasm = `${DYNAMIC_PREFIX}${name}`;
+							const results = isCall ? binaryen.i64 : binaryen.none;
+							if (module.getFunction(wasm) === 0) {
+								module.addFunctionImport(
+									wasm,
+									"dynamic",
+									name,
+									isCall
+										? binaryen.createType([
+												binaryen.i32,
+												binaryen.i64,
+												binaryen.i64,
+												binaryen.i32,
+												binaryen.i32
+											])
+										: binaryen.i64,
+									results
+								);
+							}
+							return {
+								expression: module.call(
+									wasm,
+									isCall
+										? [
+												arg(0),
+												valueAs(args[1], "i64"),
+												valueAs(args[2], "i64"),
+												arg(3),
+												arg(4)
+											]
+										: [valueAs(args[0], "i64")],
+									results
+								),
+								type: isCall ? "i64" : "void"
+							};
+						}
 						case "store16":
 							return {
 								expression: module.i32.store16(0, 0, arg(0), arg(1)),
@@ -18876,6 +18939,9 @@ const compile = async (
 										);
 										if (imported.filename === HEAP_FILE) usesHeap = true;
 										if (imported.filename === STRINGS_FILE) usesStrings = true;
+										if (imported.filename === NUMERALS_FILE) {
+											usesNumerals = true;
+										}
 										for (const [name, local] of imported.names) {
 											runtimeImports.set(local, runtimePrefix + name);
 										}
@@ -19124,6 +19190,22 @@ const compile = async (
 								continue;
 							}
 							const signature = facts.signatures.get(functionName);
+							// A function another program file declares, exported on.
+							if (
+								!functions.has(functionName) &&
+								programImports.has(functionName) &&
+								signature !== undefined
+							) {
+								module.addFunctionExport(
+									/** @type {string} */ (runtimeImports.get(functionName)),
+									exportName
+								);
+
+								exports[exportName] = signature;
+
+								defaults[exportName] = [];
+								continue;
+							}
 							if (!functions.has(functionName) || signature === undefined) {
 								refused.push(
 									new Refusal(
@@ -19245,7 +19327,7 @@ const compile = async (
 		};
 
 		const files = programFiles(code, filename);
-		programThrows = files.some((file) => /\bthrow\b/.test(file.code));
+		programThrows = files.some((file) => THROWS.test(file.code));
 		programMutating = mutatingMethods(
 			files.map((file) => ({ code: file.code }))
 		);

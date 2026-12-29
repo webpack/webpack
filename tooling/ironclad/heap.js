@@ -25,7 +25,9 @@ const FREE_LISTS = 8;
 const HUGE_LIST = 312;
 const UNTOUCHED = 316;
 const REGION = 348;
-const HEAP_START = 352;
+// Where the state of `dynamic/cells.js` starts, up to the heap.
+const DYNAMIC_STATE = 352;
+const HEAP_START = 640;
 // A block's header: its size class, or for a region's block the chunk
 // holding it; then whether it is allocated, the low bit. A region's and a huge
 // block keep their size above that bit, and a free huge one the next after it.
@@ -337,6 +339,7 @@ function liveBlocks() {
 }
 
 module.exports = {
+	DYNAMIC_STATE,
 	HEAP_START,
 	UNTOUCHED,
 	allocate,

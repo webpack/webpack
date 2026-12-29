@@ -421,6 +421,37 @@ export default defineConfig([
 		}
 	},
 	{
+		// NaN is told apart as compiled code does it, by comparing it with itself.
+		files: ["tooling/ironclad/dynamic/*.js"],
+		rules: {
+			"no-self-compare": "off",
+			"unicorn/no-subtraction-comparison": "off",
+			"unicorn/no-double-comparison": "off"
+		}
+	},
+	{
+		// The built-ins of ironclad's dynamic mode, which `runtime` is the way
+		// out of: they are what other code calls, so they call none of it.
+		files: ["tooling/ironclad/dynamic/library/*.js"],
+		languageOptions: {
+			globals: { runtime: "readonly" },
+			// Without types, as the programs this mode compiles.
+			parserOptions: { project: null, projectService: false }
+		},
+		rules: {
+			"new-cap": "off",
+			"no-self-compare": "off",
+			"no-throw-literal": "off",
+			"func-names": "off",
+			"func-style": "off",
+			"jsdoc/reject-function-type": "off",
+			"jsdoc/no-restricted-syntax": "off",
+			"unicorn/no-this-outside-of-class": "off",
+			"unicorn/require-array-join-separator": "off",
+			"unicorn/no-array-push-push": "off"
+		}
+	},
+	{
 		files: ["test/**/*.js"],
 		rules: {
 			// Some our tests contain `package.json` without `engines`, but tests should work on Node.js@10, so let's disable it

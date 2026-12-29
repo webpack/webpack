@@ -1,0 +1,284 @@
+/*
+	MIT License https://www.opensource.org/licenses/mit-license.php
+	Author Alexander Akait @alexander-akait
+*/
+
+"use strict";
+
+/**
+ * Runs a dynamic program: gives it what it imports, and carries values over
+ * the boundary, plain data copied and functions wrapped.
+ */
+
+const { INTRINSICS } = require("./intrinsics");
+
+/** @import { DynamicModule } from "./index.js" */
+
+/** @typedef {(...args: (number | bigint)[]) => EXPECTED_ANY} WasmFunction */
+
+/**
+ * @typedef {object} HostOptions
+ * @property {((text: string) => void)=} print where `print` and `console.log` write
+ */
+
+/**
+ * @typedef {object} DynamicInstance
+ * @property {unknown} exports what its first file exports
+ * @property {() => number} liveCells how many values its collector keeps, after a collection
+ * @property {() => number} liveBlocks how many blocks its heap holds
+ */
+
+const SHIFT = BigInt(48);
+const UNDEFINED = BigInt("0x7ff4000000000001");
+const NULL = BigInt("0x7ff4000000000002");
+const FALSE = BigInt("0x7ff3000000000000");
+const STRING_TAG = 0x7ff6;
+const OBJECT_TAG = 0x7ff7;
+const SYMBOL_TAG = 0x7ff5;
+const CLASS_ARRAY = 1;
+const CLASS_FUNCTION = 2;
+const CLASS_ERROR = 3;
+const PLAIN = 7;
+
+/** @type {Record<string, ErrorConstructor>} */
+const ERRORS = {
+	Error,
+	EvalError,
+	RangeError,
+	ReferenceError,
+	SyntaxError,
+	TypeError,
+	URIError
+};
+
+/** @type {WeakMap<Uint8Array, WebAssembly.Module>} */
+const modules = new WeakMap();
+
+/**
+ * @param {Uint8Array<ArrayBuffer>} binary a module's binary
+ * @returns {WebAssembly.Module} the module, compiled once
+ */
+const moduleOf = (binary) => {
+	let module = modules.get(binary);
+	if (module === undefined) {
+		module = new WebAssembly.Module(binary);
+		modules.set(binary, module);
+	}
+	return module;
+};
+
+/**
+ * @param {DynamicModule} compiled a compiled program
+ * @param {HostOptions=} options what the host gives it
+ * @returns {DynamicInstance} the program, once its files have run
+ */
+const instantiate = ({ binary, library }, { print = console.log } = {}) => {
+	const scratch = new DataView(new ArrayBuffer(8));
+	/** @type {Record<string, WasmFunction>} */
+	let run = {};
+	/** @type {WebAssembly.Memory} */
+	let memory;
+	/** @type {WebAssembly.Tag} */
+	let tag;
+
+	/**
+	 * @param {bigint} value a string's value
+	 * @returns {string} the string
+	 */
+	const readString = (value) => {
+		const text = run.textOf(value);
+		const view = new DataView(memory.buffer);
+		const length = view.getInt32(text + 4, true);
+		const isWide = view.getUint8(text + 8) === 2;
+		const bytes = Buffer.from(
+			memory.buffer,
+			text + 12,
+			isWide ? length * 2 : length
+		);
+		return bytes.toString(isWide ? "utf16le" : "latin1");
+	};
+
+	/**
+	 * @param {string} value a string
+	 * @returns {bigint} it as the program's
+	 */
+	const writeString = (value) => {
+		let isWide = false;
+		for (let i = 0; i < value.length; i++) {
+			if (value.charCodeAt(i) > 255) isWide = true;
+		}
+		const text = run["ironclad.stringNew"](value.length, isWide ? 2 : 1);
+		Buffer.from(memory.buffer).write(
+			value,
+			text + 12,
+			isWide ? "utf16le" : "latin1"
+		);
+		return run.fromText(text);
+	};
+
+	/**
+	 * @param {string} name a property's name
+	 * @returns {bigint} its key
+	 */
+	const keyOf = (name) => run.toKey(writeString(name));
+
+	/**
+	 * @param {bigint} value a value of the program
+	 * @param {Map<bigint, unknown>=} seen the objects copied already
+	 * @returns {unknown} it on Node.js
+	 */
+	const read = (value, seen = new Map()) => {
+		const bits = BigInt.asUintN(64, value);
+		const kind = Number(bits >> SHIFT);
+		if (kind < 0x7ff1 || kind > OBJECT_TAG) {
+			scratch.setBigUint64(0, bits);
+			return scratch.getFloat64(0);
+		}
+		if (bits === UNDEFINED) return undefined;
+		if (bits === NULL) return null;
+		if (bits >> SHIFT === FALSE >> SHIFT) return bits !== FALSE;
+		if (kind === STRING_TAG) return readString(bits);
+		if (kind === SYMBOL_TAG) return Symbol("symbol");
+		if (kind !== OBJECT_TAG) return undefined;
+		const known = seen.get(bits);
+		if (known !== undefined) return known;
+		const type = run.classOf(bits);
+		if (type === CLASS_FUNCTION) {
+			/**
+			 * @param {...unknown} args its arguments
+			 * @returns {unknown} what it returned
+			 */
+			const wrapper = (...args) => guarded(() => callValue(bits, args));
+			seen.set(bits, wrapper);
+			return wrapper;
+		}
+		if (type === CLASS_ERROR) {
+			const name = String(read(run.get(bits, keyOf("name")), seen));
+			const message = String(read(run.get(bits, keyOf("message")), seen));
+			const error = new (ERRORS[name] || Error)(message);
+			if (error.name !== name) error.name = name;
+			seen.set(bits, error);
+			return error;
+		}
+		/** @type {Record<string, unknown> | unknown[]} */
+		const copy = type === CLASS_ARRAY ? [] : {};
+		seen.set(bits, copy);
+		const keys = run.ownKeys(bits);
+		const count = Number(read(run.dataOf(keys)));
+		for (let i = 0; i < count; i++) {
+			const key = run.get(keys, keyOf(String(i)));
+			if (Number(BigInt.asUintN(64, key) >> SHIFT) !== STRING_TAG) continue;
+			const name = readString(key);
+			/** @type {Record<string, unknown>} */ (copy)[name] = read(
+				run.get(bits, run.toKey(key)),
+				seen
+			);
+		}
+		return copy;
+	};
+
+	/**
+	 * @param {unknown} value a value of Node.js: a primitive, an array or a plain object
+	 * @returns {bigint} it as the program's
+	 */
+	const write = (value) => {
+		if (typeof value === "number") {
+			scratch.setFloat64(0, value);
+			return Number.isNaN(value)
+				? BigInt("0x7ff8000000000000")
+				: scratch.getBigInt64(0);
+		}
+		if (value === undefined) return UNDEFINED;
+		if (value === null) return NULL;
+		if (typeof value === "boolean") return FALSE + BigInt(value ? 1 : 0);
+		if (typeof value === "string") return writeString(value);
+		if (Array.isArray(value)) {
+			const array = run.newArray(0, 0);
+			for (const item of value) run.push(array, write(item));
+			return array;
+		}
+		if (typeof value === "object") {
+			const object = run.newPlain();
+			for (const [name, item] of Object.entries(value)) {
+				run.defineData(object, keyOf(name), write(item), PLAIN);
+			}
+			return object;
+		}
+		throw new TypeError(`a ${typeof value} does not enter a dynamic program`);
+	};
+
+	/**
+	 * @param {bigint} callee a function of the program
+	 * @param {unknown[]} args its arguments
+	 * @returns {unknown} what it returned
+	 */
+	const callValue = (callee, args) => {
+		const top = run.protect(callee);
+		try {
+			const result = read(run.callArray(callee, UNDEFINED, write(args)));
+			run.runJobs();
+			return result;
+		} finally {
+			run.unprotect(top);
+		}
+	};
+
+	/**
+	 * @template T
+	 * @param {() => T} call runs the program
+	 * @returns {T} what it returned; what the program throws is thrown as Node.js's
+	 */
+	const guarded = (call) => {
+		try {
+			return call();
+		} catch (err) {
+			const { Exception } =
+				/** @type {{ Exception: new () => { is: (tag: WebAssembly.Tag) => boolean, getArg: (tag: WebAssembly.Tag, index: number) => bigint } }} */ (
+					/** @type {unknown} */ (WebAssembly)
+				);
+			if (err instanceof Exception && err.is(tag)) {
+				throw read(err.getArg(tag, 0));
+			}
+			throw err;
+		}
+	};
+
+	const instance = new WebAssembly.Instance(moduleOf(library || binary), {
+		host: {
+			print: (/** @type {bigint} */ value) => print(String(read(value))),
+			now: () => Date.now(),
+			random: () => Math.random()
+		}
+	});
+	const { exports } = instance;
+	run = /** @type {Record<string, WasmFunction>} */ (
+		/** @type {unknown} */ (exports)
+	);
+	({ memory, thrown: tag } =
+		/** @type {{ memory: WebAssembly.Memory, thrown: WebAssembly.Tag }} */ (
+			/** @type {unknown} */ (exports)
+		));
+	guarded(() => run.startLibrary());
+	const { startProgram } =
+		library === undefined
+			? run
+			: /** @type {{ startProgram: WasmFunction }} */ (
+					/** @type {unknown} */ (
+						new WebAssembly.Instance(new WebAssembly.Module(binary), {
+							library: exports
+						}).exports
+					)
+				);
+	guarded(() => startProgram());
+	guarded(() => run.runJobs());
+	return {
+		exports: read(run.intrinsic(INTRINSICS.PROGRAM_EXPORTS)),
+		liveCells: () => {
+			run.collect();
+			return run.liveCells();
+		},
+		liveBlocks: () => run["ironclad.liveBlocks"]()
+	};
+};
+
+module.exports = { instantiate };

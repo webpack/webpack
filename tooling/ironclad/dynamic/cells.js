@@ -1,0 +1,1059 @@
+/*
+	MIT License https://www.opensource.org/licenses/mit-license.php
+	Author Alexander Akait @alexander-akait
+*/
+
+"use strict";
+
+/**
+ * What the dynamic mode's values are, and the collector that frees them. A
+ * value is 64 bits: a number is its `f64`, anything else a NaN whose upper 16
+ * bits are its tag. A tagged pointer names a cell, a block of the heap that
+ * starts with its kind, its mark, its flags and the next cell. Collecting runs
+ * only where compiled code asks (`collect`), so no function here needs a root
+ * unless it calls the program back.
+ */
+
+/** @import { f64, i32, i64 } from "../numbers.d.ts" */
+
+const { allocate, allocatePermanent, release } = require("../heap");
+const {
+	copyBytes,
+	f64Bits,
+	f64FromBits,
+	load16,
+	load32,
+	load64,
+	load8,
+	low32,
+	store16,
+	store32,
+	store64,
+	store8,
+	trap
+} = require("../memory");
+const {
+	stringHash,
+	stringLength,
+	stringNew,
+	stringRelease
+} = require("../strings");
+
+// `DYNAMIC_STATE` of `heap.js` and `CHARACTERS` of `strings.js`.
+const DYNAMIC_STATE = 352;
+const CHARACTERS = 12;
+
+// The tags, a value's upper 16 bits: every other pattern is a number.
+const TAG_INTERNAL = 0x7ff1;
+const TAG_BIGINT = 0x7ff2;
+const TAG_BOOLEAN = 0x7ff3;
+const TAG_EMPTY = 0x7ff4;
+const TAG_SYMBOL = 0x7ff5;
+const TAG_STRING = 0x7ff6;
+const TAG_OBJECT = 0x7ff7;
+
+// What a cell is.
+const KIND_STRING = 1;
+const KIND_SYMBOL = 2;
+const KIND_BIGINT = 3;
+const KIND_OBJECT = 4;
+const KIND_SHAPE = 5;
+const KIND_TABLE = 6;
+const KIND_SCOPE = 7;
+const KIND_ACCESSOR = 8;
+
+// A cell's header: its kind, its mark, 16 flags, then the next cell.
+const MARK = 1;
+const FLAGS = 2;
+const NEXT = 4;
+
+// A string: its units as `strings.js` lays them out, `0` while it is a rope of
+// two others; then the atom with its units, and what chains the atoms.
+const STRING_FLAT = 8;
+const STRING_LENGTH = 12;
+const STRING_LEFT = 16;
+const STRING_RIGHT = 20;
+const STRING_ATOM_NEXT = 24;
+const STRING_INDEX = 28;
+const STRING_SIZE = 32;
+const STRING_IS_ATOM = 1;
+const STRING_IS_WIDE = 2;
+// Shorter than this, two strings are joined at once.
+const ROPE_LIMIT = 24;
+const MAXIMUM_LENGTH = 536870888;
+
+// An object: see `objects.js`. The last two fields hold values, except for a function.
+const OBJECT_SHAPE = 8;
+const OBJECT_SLOTS = 12;
+const OBJECT_SLOT_CAPACITY = 16;
+const OBJECT_ELEMENTS = 20;
+const OBJECT_ELEMENT_COUNT = 24;
+const OBJECT_ELEMENT_CAPACITY = 28;
+const OBJECT_CLASS = 32;
+const OBJECT_ROOT_SHAPE = 36;
+const OBJECT_DATA = 40;
+const OBJECT_EXTRA = 48;
+const OBJECT_SIZE = 56;
+const IS_CALLABLE = 2;
+
+// What an object's properties are and which slot each one has.
+const SHAPE_PROTOTYPE = 8;
+const SHAPE_TABLE = 12;
+const SHAPE_COUNT = 16;
+const SHAPE_CHILD = 20;
+const SHAPE_SIBLING = 24;
+const SHAPE_SIZE = 32;
+
+// The properties of one shape and those it grew from.
+const TABLE_USED = 8;
+const TABLE_CAPACITY = 12;
+const TABLE_ENTRIES = 16;
+const TABLE_BUCKETS = 20;
+const TABLE_SIZE = 24;
+const ENTRY_SIZE = 16;
+
+// The variables of one scope that closures keep.
+const SCOPE_PARENT = 8;
+const SCOPE_COUNT = 12;
+const SCOPE_SLOTS = 16;
+
+const ACCESSOR_GETTER = 8;
+const ACCESSOR_SETTER = 16;
+const ACCESSOR_SIZE = 24;
+
+const SYMBOL_DESCRIPTION = 8;
+const SYMBOL_SIZE = 16;
+
+// The collector's state, at fixed addresses compiled code reads too: whether a
+// collection is due, then the stack of the values that compiled frames hold.
+const COLLECT_DUE = DYNAMIC_STATE;
+const STACK_TOP = DYNAMIC_STATE + 4;
+const STACK_LIMIT = DYNAMIC_STATE + 8;
+const STACK_BASE = DYNAMIC_STATE + 12;
+const CELLS = DYNAMIC_STATE + 16;
+const SHAPES = DYNAMIC_STATE + 20;
+const ALLOCATED_BYTES = DYNAMIC_STATE + 24;
+const THRESHOLD = DYNAMIC_STATE + 28;
+const LIVE_CELLS = DYNAMIC_STATE + 32;
+const ROOTS = DYNAMIC_STATE + 36;
+const CACHES = DYNAMIC_STATE + 40;
+const ATOMS = DYNAMIC_STATE + 44;
+const ATOM_CAPACITY = DYNAMIC_STATE + 48;
+const ATOM_COUNT = DYNAMIC_STATE + 52;
+const PENDING = DYNAMIC_STATE + 56;
+const PENDING_COUNT = DYNAMIC_STATE + 60;
+const PENDING_CAPACITY = DYNAMIC_STATE + 64;
+const UNITS = DYNAMIC_STATE + 68;
+// The built-ins the runtime itself reads, one value each: see `INTRINSICS` in `objects.js`.
+const INTRINSICS = DYNAMIC_STATE + 72;
+// What `objects.js` keeps between two of its calls.
+const SCRATCH = DYNAMIC_STATE + 76;
+// Raised by every change that may end a cached lookup through a prototype.
+const EPOCH = DYNAMIC_STATE + 80;
+
+const INTRINSIC_COUNT = 192;
+// Compiled frames take up to three times as much of the engine's own stack.
+const STACK_BYTES = 327680;
+// What stays past the limit, for the error that says it is reached.
+const STACK_RESERVE = 65536;
+const FIRST_THRESHOLD = 4194304;
+
+/**
+ * @param {i32} tag a tag
+ * @param {i32} payload its low 32 bits
+ * @returns {i64} the value
+ */
+function pack(tag, payload) {
+	return (BigInt(tag) << BigInt(48)) | (BigInt(payload) & BigInt(4294967295));
+}
+
+/**
+ * @param {i64} value a value
+ * @returns {i32} its tag, meaningful when it is no number
+ */
+function tagOf(value) {
+	return low32(value >> BigInt(48)) & 0xffff;
+}
+
+/**
+ * @param {i64} value a value
+ * @returns {boolean} whether it is a number
+ */
+function isNumber(value) {
+	const tag = tagOf(value);
+	return tag < TAG_INTERNAL || tag > TAG_OBJECT;
+}
+
+/**
+ * @param {f64} value a number
+ * @returns {i64} it as a value; every NaN is the one no tag looks like
+ */
+function fromNumber(value) {
+	return value !== value ? pack(0x7ff8, 0) : f64Bits(value);
+}
+
+/**
+ * @param {i32} value an integer
+ * @returns {i64} it as a value
+ */
+function fromInt(value) {
+	return f64Bits(value);
+}
+
+/**
+ * @param {i64} value a number's value
+ * @returns {f64} the number
+ */
+function numberOf(value) {
+	return f64FromBits(value);
+}
+
+/**
+ * @param {boolean} value a boolean
+ * @returns {i64} it as a value
+ */
+function fromBoolean(value) {
+	return pack(TAG_BOOLEAN, value ? 1 : 0);
+}
+
+/**
+ * @returns {i64} `undefined`
+ */
+function undefinedValue() {
+	return pack(TAG_EMPTY, 1);
+}
+
+/**
+ * @returns {i64} `null`
+ */
+function nullValue() {
+	return pack(TAG_EMPTY, 2);
+}
+
+/**
+ * @returns {i64} what an array's hole and a variable not yet initialized hold
+ */
+function holeValue() {
+	return pack(TAG_EMPTY, 3);
+}
+
+/**
+ * @param {i64} value a value
+ * @returns {boolean} whether it is a string
+ */
+function isString(value) {
+	return tagOf(value) === TAG_STRING;
+}
+
+/**
+ * @param {i64} value a value
+ * @returns {boolean} whether it is a symbol
+ */
+function isSymbol(value) {
+	return tagOf(value) === TAG_SYMBOL;
+}
+
+/**
+ * @param {i64} value a value
+ * @returns {boolean} whether it is an object, a function included
+ */
+function isObject(value) {
+	return tagOf(value) === TAG_OBJECT;
+}
+
+/**
+ * @param {i64} value a value
+ * @returns {boolean} whether it is `undefined` or `null`
+ */
+function isNullish(value) {
+	return value === undefinedValue() || value === nullValue();
+}
+
+/**
+ * Sets up the collector's state, before anything else here runs.
+ * @returns {void}
+ */
+function startCells() {
+	const stack = allocatePermanent(STACK_BYTES + STACK_RESERVE);
+	const intrinsics = allocatePermanent(INTRINSIC_COUNT * 8);
+	const atoms = allocatePermanent(1024 * 4);
+	const units = allocatePermanent(256 * 8);
+	const scratch = allocatePermanent(64);
+	if (scratch === 0) trap();
+	store32(STACK_BASE, stack);
+	store32(STACK_TOP, stack);
+	store32(STACK_LIMIT, stack + STACK_BYTES);
+	for (let i = 0; i < INTRINSIC_COUNT; i++) {
+		store64(intrinsics + i * 8, undefinedValue());
+	}
+	store32(INTRINSICS, intrinsics);
+	for (let i = 0; i < 1024; i++) store32(atoms + i * 4, 0);
+	store32(ATOMS, atoms);
+	store32(ATOM_CAPACITY, 1024);
+	for (let i = 0; i < 256; i++) store64(units + i * 8, BigInt(0));
+	store32(UNITS, units);
+	store32(SCRATCH, scratch);
+	store32(THRESHOLD, FIRST_THRESHOLD);
+	store32(EPOCH, 1);
+	addRoots(intrinsics, INTRINSIC_COUNT);
+	addRoots(units, 256);
+}
+
+/**
+ * Moves the stack's limit by its reserve, for what must run once it is reached.
+ * @param {boolean} isOpen whether the reserve may be used
+ * @returns {void}
+ */
+function openReserve(isOpen) {
+	store32(
+		STACK_LIMIT,
+		load32(STACK_BASE) + STACK_BYTES + (isOpen ? STACK_RESERVE - 4096 : 0)
+	);
+}
+
+/**
+ * Values at a fixed place, live as long as the program is.
+ * @param {i32} start where they are
+ * @param {i32} count how many
+ * @returns {void}
+ */
+function addRoots(start, count) {
+	addRange(ROOTS, start, count);
+}
+
+/**
+ * The inline caches of a program, cleared by each collection, as a shape's
+ * address may name another one after it.
+ * @param {i32} start where they are
+ * @param {i32} bytes how many bytes they take
+ * @returns {void}
+ */
+function addCaches(start, bytes) {
+	addRange(CACHES, start, bytes);
+}
+
+/**
+ * @param {i32} list where the list of ranges starts
+ * @param {i32} start where the range starts
+ * @param {i32} count how much it holds
+ * @returns {void}
+ */
+function addRange(list, start, count) {
+	const range = allocatePermanent(12);
+	if (range === 0) trap();
+	store32(range, start);
+	store32(range + 4, count);
+	store32(range + 8, load32(list));
+	store32(list, range);
+}
+
+/**
+ * @param {i32} block where a block starts
+ * @param {i32} bytes how many bytes to clear, a multiple of 8
+ * @returns {void}
+ */
+function clearWords(block, bytes) {
+	for (let at = 0; at < bytes; at += 8) store64(block + at, BigInt(0));
+}
+
+/**
+ * Bytes a cell holds outside itself, which make a collection due sooner.
+ * @param {i32} bytes how many
+ * @returns {void}
+ */
+function countBytes(bytes) {
+	const total = load32(ALLOCATED_BYTES) + bytes;
+	store32(ALLOCATED_BYTES, total);
+	if (total > load32(THRESHOLD)) store32(COLLECT_DUE, 1);
+}
+
+/**
+ * A block a cell owns, freed with it.
+ * @param {i32} bytes how many bytes
+ * @returns {i32} the block, its bytes not yet written
+ */
+function newBlock(bytes) {
+	const block = allocate(bytes < 1 ? 1 : bytes);
+	if (block === 0) trap();
+	countBytes(bytes);
+	return block;
+}
+
+/**
+ * @param {i32} kind what the cell is
+ * @param {i32} size how many bytes it takes, a multiple of 8
+ * @returns {i32} the cell, zero past its header
+ */
+function newCell(kind, size) {
+	const cell = allocate(size);
+	if (cell === 0) trap();
+	countBytes(size + 8);
+	clearWords(cell, size);
+	store32(cell, kind);
+	const list = kind === KIND_SHAPE ? SHAPES : CELLS;
+	store32(cell + NEXT, load32(list));
+	store32(list, cell);
+	store32(LIVE_CELLS, load32(LIVE_CELLS) + 1);
+	return cell;
+}
+
+/**
+ * @param {i32} cell a cell
+ * @returns {i32} its flags
+ */
+function flagsOf(cell) {
+	return load16(cell + FLAGS);
+}
+
+/**
+ * @param {i32} cell a cell
+ * @param {i32} flags the flags to set
+ * @returns {void}
+ */
+function addFlags(cell, flags) {
+	store16(cell + FLAGS, load16(cell + FLAGS) | flags);
+}
+
+/**
+ * @param {i32} parent the scope around it, `0` for none
+ * @param {i32} count how many variables it holds
+ * @param {i64} initial what each one starts as
+ * @returns {i32} a new scope
+ */
+function newScope(parent, count, initial) {
+	const scope = newCell(KIND_SCOPE, SCOPE_SLOTS + count * 8);
+	store32(scope + SCOPE_PARENT, parent);
+	store32(scope + SCOPE_COUNT, count);
+	for (let i = 0; i < count; i++) {
+		store64(scope + SCOPE_SLOTS + i * 8, initial);
+	}
+	return scope;
+}
+
+/**
+ * The scope of a loop's next iteration, with what the last one left.
+ * @param {i32} scope a scope
+ * @returns {i32} a copy of it
+ */
+function copyScope(scope) {
+	const count = load32(scope + SCOPE_COUNT);
+	const copy = newCell(KIND_SCOPE, SCOPE_SLOTS + count * 8);
+	copyBytes(copy + 8, scope + 8, SCOPE_SLOTS - 8 + count * 8);
+	return copy;
+}
+
+/**
+ * @param {i64} description its description, `undefined` for none
+ * @returns {i64} a new symbol
+ */
+function newSymbol(description) {
+	const cell = newCell(KIND_SYMBOL, SYMBOL_SIZE);
+	store64(cell + SYMBOL_DESCRIPTION, description);
+	return pack(TAG_SYMBOL, cell);
+}
+
+/**
+ * @param {i64} symbol a symbol
+ * @returns {i64} its description
+ */
+function symbolDescription(symbol) {
+	return load64(low32(symbol) + SYMBOL_DESCRIPTION);
+}
+
+/**
+ * @param {i32} text a string of `strings.js`, whose reference this takes
+ * @returns {i64} it as a value
+ */
+function fromText(text) {
+	const cell = newCell(KIND_STRING, STRING_SIZE);
+	store32(cell + STRING_FLAT, text);
+	const length = stringLength(text);
+	store32(cell + STRING_LENGTH, length);
+	if (load8(text + 8) === 2) addFlags(cell, STRING_IS_WIDE);
+	countBytes(length * load8(text + 8));
+	return pack(TAG_STRING, cell);
+}
+
+/**
+ * @param {i32} unit a code unit
+ * @returns {i64} a string of it, made once for a one-byte unit
+ */
+function fromUnit(unit) {
+	if (unit < 256) {
+		const at = load32(UNITS) + unit * 8;
+		const known = load64(at);
+		if (known !== BigInt(0)) return known;
+		const text = stringNew(1, 1);
+		store8(text + CHARACTERS, unit);
+		const made = intern(fromText(text));
+		store64(at, made);
+		return made;
+	}
+	const text = stringNew(1, 2);
+	store16(text + CHARACTERS, unit);
+	return fromText(text);
+}
+
+/**
+ * @param {i64} value a string's value
+ * @returns {i32} how many units it has
+ */
+function lengthOf(value) {
+	return load32(low32(value) + STRING_LENGTH);
+}
+
+/**
+ * @param {i32} target a string of `strings.js` being written
+ * @param {i32} at the unit to write from
+ * @param {i32} text the string to copy there, no wider
+ * @returns {void}
+ */
+function writeText(target, at, text) {
+	const length = stringLength(text);
+	if (load8(target + 8) === load8(text + 8)) {
+		const width = load8(text + 8);
+		copyBytes(
+			target + CHARACTERS + at * width,
+			text + CHARACTERS,
+			length * width
+		);
+		return;
+	}
+	for (let i = 0; i < length; i++) {
+		store16(target + CHARACTERS + (at + i) * 2, load8(text + CHARACTERS + i));
+	}
+}
+
+/**
+ * @param {i32} value a word to keep on the pending list
+ * @returns {void}
+ */
+function pushPending(value) {
+	const count = load32(PENDING_COUNT);
+	const capacity = load32(PENDING_CAPACITY);
+	if (count === capacity) {
+		const grown = capacity === 0 ? 256 : capacity * 2;
+		const block = allocate(grown * 4);
+		if (block === 0) trap();
+		const old = load32(PENDING);
+		if (old !== 0) {
+			copyBytes(block, old, count * 4);
+			release(old);
+		}
+		store32(PENDING, block);
+		store32(PENDING_CAPACITY, grown);
+	}
+	store32(load32(PENDING) + count * 4, value);
+	store32(PENDING_COUNT, count + 1);
+}
+
+/**
+ * @returns {i32} the word last kept, taken off the list
+ */
+function popPending() {
+	const count = load32(PENDING_COUNT) - 1;
+	store32(PENDING_COUNT, count);
+	return load32(load32(PENDING) + count * 4);
+}
+
+/**
+ * Joins a rope's strings, from its end, as most ropes grow to the left.
+ * @param {i32} rope a string that is a rope
+ * @returns {i32} its units, which it keeps
+ */
+function flatten(rope) {
+	const length = load32(rope + STRING_LENGTH);
+	const wide = (flagsOf(rope) & STRING_IS_WIDE) !== 0;
+	const text = stringNew(length, wide ? 2 : 1);
+	const from = load32(PENDING_COUNT);
+	let end = length;
+	pushPending(rope);
+	while (load32(PENDING_COUNT) > from) {
+		const cell = popPending();
+		const flat = load32(cell + STRING_FLAT);
+		if (flat === 0) {
+			pushPending(load32(cell + STRING_LEFT));
+			pushPending(load32(cell + STRING_RIGHT));
+		} else {
+			end -= stringLength(flat);
+			writeText(text, end, flat);
+		}
+	}
+	store32(rope + STRING_FLAT, text);
+	store32(rope + STRING_LEFT, 0);
+	store32(rope + STRING_RIGHT, 0);
+	countBytes(length);
+	return text;
+}
+
+/**
+ * @param {i64} value a string's value
+ * @returns {i32} its units, as `strings.js` lays them out; borrowed
+ */
+function textOf(value) {
+	const cell = low32(value);
+	const flat = load32(cell + STRING_FLAT);
+	return flat === 0 ? flatten(cell) : flat;
+}
+
+/**
+ * @param {i64} left a string's value
+ * @param {i64} right another
+ * @returns {i64} both joined, a rope when long; `undefined` when no string is that long
+ */
+function concat(left, right) {
+	const first = low32(left);
+	const second = low32(right);
+	const firstLength = load32(first + STRING_LENGTH);
+	const secondLength = load32(second + STRING_LENGTH);
+	if (firstLength === 0) return right;
+	if (secondLength === 0) return left;
+	const length = firstLength + secondLength;
+	if (length > MAXIMUM_LENGTH) return undefinedValue();
+	const wide = (flagsOf(first) | flagsOf(second)) & STRING_IS_WIDE;
+	if (length < ROPE_LIMIT) {
+		const text = stringNew(length, wide === 0 ? 1 : 2);
+		writeText(text, 0, textOf(left));
+		writeText(text, firstLength, textOf(right));
+		return fromText(text);
+	}
+	const cell = newCell(KIND_STRING, STRING_SIZE);
+	addFlags(cell, wide);
+	store32(cell + STRING_LENGTH, length);
+	store32(cell + STRING_LEFT, first);
+	store32(cell + STRING_RIGHT, second);
+	return pack(TAG_STRING, cell);
+}
+
+/**
+ * @param {i32} first a string of `strings.js`
+ * @param {i32} second another
+ * @returns {boolean} whether they have the same units, whatever their width
+ */
+function sameText(first, second) {
+	const length = stringLength(first);
+	if (length !== stringLength(second)) return false;
+	const width = load8(first + 8);
+	if (width === load8(second + 8)) {
+		const bytes = length * width;
+		let at = 0;
+		while (at + 8 <= bytes) {
+			if (
+				load64(first + CHARACTERS + at) !== load64(second + CHARACTERS + at)
+			) {
+				return false;
+			}
+			at += 8;
+		}
+		while (at < bytes) {
+			if (load8(first + CHARACTERS + at) !== load8(second + CHARACTERS + at)) {
+				return false;
+			}
+			at++;
+		}
+		return true;
+	}
+	const narrow = width === 1 ? first : second;
+	const wide = width === 1 ? second : first;
+	for (let i = 0; i < length; i++) {
+		if (load8(narrow + CHARACTERS + i) !== load16(wide + CHARACTERS + i * 2)) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/**
+ * The one string cell with these units, by which properties are named.
+ * @param {i64} value a string's value
+ * @returns {i64} its atom's value
+ */
+function intern(value) {
+	const cell = low32(value);
+	if ((flagsOf(cell) & STRING_IS_ATOM) !== 0) return value;
+	const text = textOf(value);
+	const known = load32(cell + STRING_LEFT);
+	if (known !== 0) return pack(TAG_STRING, known);
+	if (load32(ATOM_COUNT) > load32(ATOM_CAPACITY)) growAtoms();
+	const hash = stringHash(text);
+	const bucket = load32(ATOMS) + (hash & (load32(ATOM_CAPACITY) - 1)) * 4;
+	for (
+		let atom = load32(bucket);
+		atom !== 0;
+		atom = load32(atom + STRING_ATOM_NEXT)
+	) {
+		if (sameText(load32(atom + STRING_FLAT), text)) {
+			store32(cell + STRING_LEFT, atom);
+			return pack(TAG_STRING, atom);
+		}
+	}
+	addFlags(cell, STRING_IS_ATOM);
+	store32(cell + STRING_ATOM_NEXT, load32(bucket));
+	store32(bucket, cell);
+	store32(ATOM_COUNT, load32(ATOM_COUNT) + 1);
+	store32(cell + STRING_INDEX, indexOfText(text));
+	return value;
+}
+
+/**
+ * @returns {void}
+ */
+function growAtoms() {
+	const old = load32(ATOMS);
+	const oldCapacity = load32(ATOM_CAPACITY);
+	const capacity = oldCapacity * 2;
+	const atoms = allocatePermanent(capacity * 4);
+	if (atoms === 0) trap();
+	for (let i = 0; i < capacity; i++) store32(atoms + i * 4, 0);
+	for (let i = 0; i < oldCapacity; i++) {
+		let atom = load32(old + i * 4);
+		while (atom !== 0) {
+			const next = load32(atom + STRING_ATOM_NEXT);
+			const bucket =
+				atoms + (stringHash(load32(atom + STRING_FLAT)) & (capacity - 1)) * 4;
+			store32(atom + STRING_ATOM_NEXT, load32(bucket));
+			store32(bucket, atom);
+			atom = next;
+		}
+	}
+	store32(ATOMS, atoms);
+	store32(ATOM_CAPACITY, capacity);
+}
+
+/**
+ * @param {i32} text a string of `strings.js`
+ * @returns {i32} the array index it writes, `-1` for none; those past 2^31 have
+ * their upper bit set, so `-1` stays free: 4294967295 is no array index
+ */
+function indexOfText(text) {
+	const length = stringLength(text);
+	if (length === 0 || length > 10 || load8(text + 8) !== 1) return -1;
+	const first = load8(text + CHARACTERS);
+	if (first === 48 && length > 1) return -1;
+	/** @type {f64} */
+	let index = 0;
+	for (let i = 0; i < length; i++) {
+		const digit = load8(text + CHARACTERS + i) - 48;
+		if (digit < 0 || digit > 9) return -1;
+		index = index * 10 + digit;
+		if (index > 4294967294) return -1;
+	}
+	return index | 0;
+}
+
+/**
+ * @param {i32} cell a cell, or `0` for none
+ * @returns {void}
+ */
+function markCell(cell) {
+	if (cell === 0 || load8(cell + MARK) !== 0) return;
+	store8(cell + MARK, 1);
+	pushPending(cell);
+}
+
+/**
+ * @param {i64} value a value
+ * @returns {void}
+ */
+function mark(value) {
+	const tag = tagOf(value);
+	if (
+		tag >= TAG_INTERNAL &&
+		tag <= TAG_OBJECT &&
+		tag !== TAG_BOOLEAN &&
+		tag !== TAG_EMPTY
+	) {
+		markCell(low32(value));
+	}
+}
+
+/**
+ * @param {i32} start where some values are
+ * @param {i32} count how many
+ * @returns {void}
+ */
+function markAll(start, count) {
+	for (let i = 0; i < count; i++) mark(load64(start + i * 8));
+}
+
+/**
+ * Marks what a cell holds.
+ * @param {i32} cell a cell just marked
+ * @returns {void}
+ */
+function trace(cell) {
+	const kind = load8(cell);
+	if (kind === KIND_OBJECT) {
+		const shape = load32(cell + OBJECT_SHAPE);
+		markCell(shape);
+		markAll(load32(cell + OBJECT_SLOTS), load32(shape + SHAPE_COUNT));
+		markAll(
+			load32(cell + OBJECT_ELEMENTS),
+			load32(cell + OBJECT_ELEMENT_COUNT)
+		);
+		markCell(load32(cell + OBJECT_ROOT_SHAPE));
+		// A function's first field is its place in the table and its scope.
+		if ((flagsOf(cell) & IS_CALLABLE) !== 0) {
+			markCell(load32(cell + OBJECT_DATA + 4));
+		} else {
+			mark(load64(cell + OBJECT_DATA));
+		}
+		mark(load64(cell + OBJECT_EXTRA));
+	} else if (kind === KIND_STRING) {
+		markCell(load32(cell + STRING_LEFT));
+		markCell(load32(cell + STRING_RIGHT));
+	} else if (kind === KIND_SCOPE) {
+		markCell(load32(cell + SCOPE_PARENT));
+		markAll(cell + SCOPE_SLOTS, load32(cell + SCOPE_COUNT));
+	} else if (kind === KIND_SHAPE) {
+		markCell(load32(cell + SHAPE_PROTOTYPE));
+		markCell(load32(cell + SHAPE_TABLE));
+	} else if (kind === KIND_TABLE) {
+		const entries = load32(cell + TABLE_ENTRIES);
+		const used = load32(cell + TABLE_USED);
+		for (let i = 0; i < used; i++) mark(load64(entries + i * ENTRY_SIZE));
+	} else if (kind === KIND_ACCESSOR) {
+		mark(load64(cell + ACCESSOR_GETTER));
+		mark(load64(cell + ACCESSOR_SETTER));
+	} else if (kind === KIND_SYMBOL) {
+		mark(load64(cell + SYMBOL_DESCRIPTION));
+	}
+}
+
+/**
+ * Frees a cell and what it owns outside itself.
+ * @param {i32} cell a cell nothing reaches
+ * @returns {void}
+ */
+function freeCell(cell) {
+	const kind = load8(cell);
+	if (kind === KIND_OBJECT) {
+		const slots = load32(cell + OBJECT_SLOTS);
+		if (slots !== 0) release(slots);
+		const elements = load32(cell + OBJECT_ELEMENTS);
+		if (elements !== 0) release(elements);
+	} else if (kind === KIND_STRING) {
+		const flat = load32(cell + STRING_FLAT);
+		if ((flagsOf(cell) & STRING_IS_ATOM) !== 0) forgetAtom(cell, flat);
+		stringRelease(flat);
+	} else if (kind === KIND_TABLE) {
+		const entries = load32(cell + TABLE_ENTRIES);
+		if (entries !== 0) release(entries);
+		const buckets = load32(cell + TABLE_BUCKETS);
+		if (buckets !== 0) release(buckets);
+	}
+	release(cell);
+	store32(LIVE_CELLS, load32(LIVE_CELLS) - 1);
+}
+
+/**
+ * @param {i32} cell an atom being freed
+ * @param {i32} text its units
+ * @returns {void}
+ */
+function forgetAtom(cell, text) {
+	let link =
+		load32(ATOMS) + (stringHash(text) & (load32(ATOM_CAPACITY) - 1)) * 4;
+	while (load32(link) !== cell) link = load32(link) + STRING_ATOM_NEXT;
+	store32(link, load32(cell + STRING_ATOM_NEXT));
+	store32(ATOM_COUNT, load32(ATOM_COUNT) - 1);
+}
+
+/**
+ * Frees the cells of a list that carry no mark, and clears the others' marks.
+ * @param {i32} list where the list starts
+ * @returns {void}
+ */
+function sweep(list) {
+	let link = list;
+	let cell = load32(link);
+	while (cell !== 0) {
+		const next = load32(cell + NEXT);
+		if (load8(cell + MARK) === 0) {
+			store32(link, next);
+			freeCell(cell);
+		} else {
+			store8(cell + MARK, 0);
+			link = cell + NEXT;
+		}
+		cell = next;
+	}
+}
+
+/**
+ * A shape lists those grown from it, but keeps none alive.
+ * @returns {void}
+ */
+function forgetShapes() {
+	let shape = load32(SHAPES);
+	while (shape !== 0) {
+		if (load8(shape + MARK) !== 0) {
+			let link = shape + SHAPE_CHILD;
+			let child = load32(link);
+			while (child !== 0) {
+				const next = load32(child + SHAPE_SIBLING);
+				if (load8(child + MARK) === 0) {
+					store32(link, next);
+				} else {
+					link = child + SHAPE_SIBLING;
+				}
+				child = next;
+			}
+		}
+		shape = load32(shape + NEXT);
+	}
+}
+
+/**
+ * Frees every cell that no root reaches. Called between two operations of
+ * compiled code, whose frames hold all it still needs.
+ * @returns {void}
+ */
+function collect() {
+	const base = load32(STACK_BASE);
+	markAll(base, (load32(STACK_TOP) - base) >> 3);
+	let range = load32(ROOTS);
+	while (range !== 0) {
+		markAll(load32(range), load32(range + 4));
+		range = load32(range + 8);
+	}
+	while (load32(PENDING_COUNT) !== 0) trace(popPending());
+	forgetShapes();
+	range = load32(CACHES);
+	while (range !== 0) {
+		clearWords(load32(range), load32(range + 4));
+		range = load32(range + 8);
+	}
+	const before = load32(ALLOCATED_BYTES);
+	const cells = load32(LIVE_CELLS);
+	sweep(CELLS);
+	sweep(SHAPES);
+	// The bytes that stay, estimated from the cells that did.
+	const live = cells === 0 ? 0 : (before / cells) * load32(LIVE_CELLS);
+	const next = live * 2;
+	store32(ALLOCATED_BYTES, live < 1073741824 ? live | 0 : 1073741824);
+	store32(
+		THRESHOLD,
+		next < FIRST_THRESHOLD
+			? FIRST_THRESHOLD
+			: next < 2000000000
+				? next | 0
+				: 2000000000
+	);
+	store32(COLLECT_DUE, 0);
+}
+
+/**
+ * @returns {i32} how many cells are live
+ */
+function liveCells() {
+	return load32(LIVE_CELLS);
+}
+
+/**
+ * Makes the string literals of a program: each a word with its length and, in
+ * the highest bit, whether its units take two bytes, then the units, padded to
+ * four bytes.
+ * @param {i32} data where they are written
+ * @param {i32} count how many
+ * @param {i32} into where their values go
+ * @returns {void}
+ */
+function makeLiterals(data, count, into) {
+	let at = data;
+	for (let i = 0; i < count; i++) {
+		const word = load32(at);
+		const length = word & 0x7fffffff;
+		const width = word < 0 ? 2 : 1;
+		const text = stringNew(length, width);
+		copyBytes(text + CHARACTERS, at + 4, length * width);
+		store64(into + i * 8, intern(fromText(text)));
+		at += (4 + length * width + 3) & -4;
+	}
+}
+
+module.exports = {
+	ACCESSOR_GETTER,
+	ACCESSOR_SETTER,
+	ACCESSOR_SIZE,
+	ENTRY_SIZE,
+	EPOCH,
+	FLAGS,
+	INTRINSICS,
+	IS_CALLABLE,
+	KIND_ACCESSOR,
+	KIND_BIGINT,
+	KIND_OBJECT,
+	KIND_SHAPE,
+	KIND_TABLE,
+	OBJECT_CLASS,
+	OBJECT_DATA,
+	OBJECT_ELEMENTS,
+	OBJECT_ELEMENT_CAPACITY,
+	OBJECT_ELEMENT_COUNT,
+	OBJECT_EXTRA,
+	OBJECT_ROOT_SHAPE,
+	OBJECT_SHAPE,
+	OBJECT_SIZE,
+	OBJECT_SLOTS,
+	OBJECT_SLOT_CAPACITY,
+	SCRATCH,
+	SHAPE_CHILD,
+	SHAPE_COUNT,
+	SHAPE_PROTOTYPE,
+	SHAPE_SIBLING,
+	SHAPE_SIZE,
+	SHAPE_TABLE,
+	STACK_TOP,
+	STRING_INDEX,
+	TABLE_BUCKETS,
+	TABLE_CAPACITY,
+	TABLE_ENTRIES,
+	TABLE_SIZE,
+	TABLE_USED,
+	TAG_BIGINT,
+	TAG_BOOLEAN,
+	TAG_EMPTY,
+	TAG_INTERNAL,
+	TAG_OBJECT,
+	TAG_STRING,
+	TAG_SYMBOL,
+	addCaches,
+	addFlags,
+	addRoots,
+	collect,
+	concat,
+	copyScope,
+	countBytes,
+	flagsOf,
+	fromBoolean,
+	fromInt,
+	fromNumber,
+	fromText,
+	fromUnit,
+	holeValue,
+	indexOfText,
+	intern,
+	isNullish,
+	isNumber,
+	isObject,
+	isString,
+	isSymbol,
+	lengthOf,
+	liveCells,
+	makeLiterals,
+	newBlock,
+	newCell,
+	newScope,
+	newSymbol,
+	nullValue,
+	numberOf,
+	openReserve,
+	pack,
+	sameText,
+	startCells,
+	symbolDescription,
+	tagOf,
+	textOf,
+	undefinedValue
+};
