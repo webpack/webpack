@@ -1,0 +1,7 @@
+.a{color:RED;background:url("data:text/css,a{b:c}")}.b{color:RED}
+.c{color:RED;background:url("data:text/css,a{b:c}")}
+.d{margin:0px 0px;background:url("data:text/css,a{b:c}")}
+.e{user-select:none;color:hwb(90 10% 10%)}.f{color:RED}
+.g{user-select:none;color:hwb(90 10% 10%)}
+@media print{.h{user-select:none;color:hwb(90 10% 10%)}}
+.i{margin:0px 0px;user-select:none;display:flex}
