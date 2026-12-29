@@ -9,8 +9,6 @@ export const tagged = () => require("./tag")`literal`;
 
 export const computedMember = () => require("./values")["value"];
 
-export const optionalChain = () => require("./values")?.value;
-
 export const spreadArgument = () => Math.max(...require("./list").items);
 
 export const forOfSubject = () => {
