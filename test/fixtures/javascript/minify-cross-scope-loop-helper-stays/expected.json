@@ -1,0 +1,6 @@
+[
+	{
+		"relation":"idempotence", "contains":"rename-only", "presets":["default"],
+		"why":"Name ranking counts source frequencies before compression, so a reread can choose other local names."
+	}
+]
