@@ -810,19 +810,22 @@ const createRequire = (currentDir, context) =>
 // for heavy cases (a regexp per code unit) inside jest's 30 s for the build too.
 const RUN_TIMEOUT = 20000;
 
-/** @type {(() => void) | undefined} */
+/** @type {((options: { type: "minor" }) => void) | undefined} */
 let engineCollectGarbage;
 
 /**
- * Collects garbage whether or not Node.js was started with `--expose-gc`.
+ * Collects garbage whether or not Node.js was started with `--expose-gc`. Only
+ * young objects, as a full collection walks all the worker holds, over 1 GB late in a run, and no case checks what was collected.
  * @returns {void}
  */
 const collectGarbage = () => {
 	if (engineCollectGarbage === undefined) {
 		v8.setFlagsFromString("--expose-gc");
-		engineCollectGarbage = /** @type {() => void} */ (vm.runInNewContext("gc"));
+		engineCollectGarbage =
+			/** @type {(options: { type: "minor" }) => void} */
+			(vm.runInNewContext("gc"));
 	}
-	engineCollectGarbage();
+	engineCollectGarbage({ type: "minor" });
 };
 
 /**
