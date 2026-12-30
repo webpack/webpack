@@ -8,3 +8,6 @@
 .read { margin-top: calc(1em + 1vw); margin-right: 1px; margin-bottom: 1px; margin-left: 1px }
 .alike { padding-top: 1dvh; padding-right: 2dvh; padding-bottom: 3dvh; padding-left: 4dvh }
 .inset-read { inset: calc(1em + 1vw) auto }
+
+/* An escaped parenthesis is part of a name. */
+.inset-escaped { inset: calc\(1em\) auto }
