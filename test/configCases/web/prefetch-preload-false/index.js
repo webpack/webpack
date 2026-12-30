@@ -18,3 +18,13 @@ it("should not prefetch or preload when the options are false", () => {
 		expect(link.href).not.toContain("off");
 	}
 });
+it("should not preload when preload is false", () => {
+	const before = document.head._children.length;
+	import("./parent");
+	const added = document.head._children.slice(before);
+	const preloads = added.filter((link) => link.rel === "preload");
+	expect(preloads.length).toBeGreaterThan(0);
+	for (const link of preloads) {
+		expect(link.href).not.toContain("preload-off");
+	}
+});
