@@ -41,6 +41,7 @@ const ENTRIES = fixtures("typescript");
 const REFUSED = [
 	"as-and-satisfies: refused by typescript-eslint",
 	"conditional-contexts-and-closing-angles: refused by typescript-eslint",
+	"declare-class-extends-operands: refused by typescript-eslint",
 	"declare-initializers-and-patterns: refused by typescript-eslint",
 	"esbuild-type-parameters: refused by both",
 	"import-type-forms: refused by typescript-eslint",
