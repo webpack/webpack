@@ -495,3 +495,23 @@ const natively = (run) => {
 for (const name of Object.keys(exports)) {
 	exports[name] = natively(exports[name]);
 }
+
+// What the program puts among the globals is its own: no proxy there is asked.
+exports.globalsOfTheProgram = () => {
+	const asked = [];
+	const watch = (/** @type {EXPECTED_ANY} */ target) =>
+		new Proxy(target, {
+			ownKeys(object) {
+				asked.push("ownKeys");
+				return Reflect.ownKeys(object);
+			}
+		});
+	globalThis.watchedObject = watch({ a: 1 });
+	globalThis.watchedFunction = watch(Array.from);
+	try {
+		return [linesOf(() => JSON.parse("{")).length > 0, asked];
+	} finally {
+		delete globalThis.watchedObject;
+		delete globalThis.watchedFunction;
+	}
+};

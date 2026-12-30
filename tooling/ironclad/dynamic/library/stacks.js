@@ -66,6 +66,20 @@ const MOST_FRAMES = 1048576;
 // How many of the library's own are likely among those asked for.
 const MOST_INNER = 22;
 
+// The globals that are neither functions nor the program's, whose methods are
+// built-in too.
+const NAMESPACES = {
+	__proto__: null,
+	Atomics: true,
+	Intl: true,
+	JSON: true,
+	Math: true,
+	Reflect: true,
+	Temporal: true,
+	console: true
+};
+const CLASS_PROXY = 40;
+
 // How V8 names each built-in function, by its place in the table, and whether
 // it is a constructor.
 let builtins;
@@ -93,7 +107,10 @@ const nameBuiltin = (value, type) => {
  * @returns {void}
  */
 const nameMethods = (object, type) => {
-	if (!runtime.isObject(object)) return;
+	// A proxy's keys are for the program to give.
+	if (!runtime.isObject(object) || runtime.classOf(object) === CLASS_PROXY) {
+		return;
+	}
 	const keys = runtime.ownKeys(object);
 	for (let i = 0; i < keys.length; i++) {
 		runtime.getOwn(object, runtime.toKey(keys[i]));
@@ -127,7 +144,7 @@ const builtinAt = (place) => {
 				}
 				nameMethods(value, "Function");
 				nameMethods(peek(value, "prototype"), name);
-			} else {
+			} else if (name in NAMESPACES) {
 				nameMethods(value, name);
 			}
 		}
