@@ -170,7 +170,7 @@
     "minimizer-webpack-plugin": "^5.16.3",
     "schema-utils": "^4.8.8",
     "tapable": "^2.3.5",
-    "watchpack": "^2.6.4",
+    "watchpack": "^2.8.0",
     "webpack-sources": "^3.8.0"
   },
   "devDependencies": {
