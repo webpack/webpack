@@ -77,6 +77,7 @@ const STATE_STOP = 64;
 const STATE_FRAME = 72;
 const ELEMENTS = 20;
 const ELEMENT_COUNT = 24;
+const MARK = 1;
 const FLAGS = 2;
 const IS_VIEW = 16384;
 const HAS_HOOKS = 16;
@@ -2346,13 +2347,16 @@ class FunctionEmitter {
 				);
 			case "setScoped": {
 				const held = this.addLocal(binaryen.i64);
+				const cell = this.addLocal(binaryen.i32);
 				return none(
 					module.block(null, [
 						module.local.set(held, this.as(items[0], "value")),
+						module.local.set(cell, this.cell(code)),
+						this.touch(cell, items[0]),
 						module.i64.store(
 							SCOPE_SLOTS + /** @type {number} */ (code.slot) * 8,
 							8,
-							this.cell(code),
+							module.local.get(cell, binaryen.i32),
 							this.get(held)
 						)
 					])
@@ -2862,6 +2866,7 @@ class FunctionEmitter {
 					null,
 					[
 						module.local.set(held, this.as(operand, "value")),
+						this.touch(this.state),
 						module.f64.store(STATE_PLACE, 8, state(), module.f64.const(id)),
 						module.f64.store(
 							STATE_STOP,
@@ -4483,6 +4488,21 @@ class FunctionEmitter {
 	}
 
 	/**
+	 * @param {number} cell the local holding a cell that is given a value
+	 * @param {Code=} code what gives the value; a number is no cell to keep alive
+	 * @returns {ExpressionRef} what tells the collector of an old one: see `touch` of `cells.js`
+	 */
+	touch(cell, code) {
+		const { module, binaryen } = this;
+		if (code !== undefined && isNumeric(this.kindOf(code))) return module.nop();
+		const get = () => module.local.get(cell, binaryen.i32);
+		return module.if(
+			module.i32.load8_u(MARK, 1, get()),
+			this.call("remember", [get()]).expression
+		);
+	}
+
+	/**
 	 * @param {ExpressionRef} address an address
 	 * @param {number} local the local holding a value
 	 * @param {"bits" | "value"} kind how it does
@@ -4536,9 +4556,12 @@ class FunctionEmitter {
 				module.local.set(value, values[2]),
 				module.if(
 					isAdding ? module.i32.and(test, this.canGrow(cell, cache)) : test,
-					isAdding
-						? this.grow(cell, cache, value, kind)
-						: this.storeAt(this.slotOf(cell, cache), value, kind),
+					module.block(null, [
+						this.touch(cell, items[2]),
+						isAdding
+							? this.grow(cell, cache, value, kind)
+							: this.storeAt(this.slotOf(cell, cache), value, kind)
+					]),
 					this.rarely(
 						code,
 						this.call("setCached", [
@@ -4612,7 +4635,7 @@ class FunctionEmitter {
 	 * @param {number} held the local holding the object
 	 * @param {{ local: number, kind: Kind }} index the local holding the index, and what it is
 	 * @param {ExpressionRef} otherwise what gives the element, or sets it, any other way
-	 * @param {(place: number, element: number) => ExpressionRef} make what is done with it, given the locals holding its address and what is there
+	 * @param {(place: number, element: number, object: number) => ExpressionRef} make what is done with it, given the locals holding its address, what is there and the object
 	 * @param {(cell: ExpressionRef, at: ExpressionRef, done: string) => ExpressionRef} view what leaves with that done to a typed array's element
 	 * @param {Type} type what each gives
 	 * @returns {ExpressionRef} that
@@ -4628,7 +4651,7 @@ class FunctionEmitter {
 		const get = (/** @type {number} */ local) => module.local.get(local, i32);
 		const leaveUnless = (/** @type {ExpressionRef} */ test) =>
 			module.br_if(slow, module.i32.eqz(test));
-		const made = make(at, element);
+		const made = make(at, element, cell);
 		const isWhole = index.kind === "long";
 		const name = () => this.get(index.local, index.kind);
 		const count = module.i32.load(
@@ -4819,8 +4842,11 @@ class FunctionEmitter {
 						this.int(isValue ? 1 : 0)
 					])
 				),
-				(place) =>
-					this.storeAt(module.local.get(place, binaryen.i32), value, stored),
+				(place, element, object) =>
+					module.block(null, [
+						this.touch(object, items[2]),
+						this.storeAt(module.local.get(place, binaryen.i32), value, stored)
+					]),
 				(cell, at, done) =>
 					module.br_if(
 						done,

@@ -103,6 +103,7 @@ const {
 	addFlags,
 	addRoots,
 	collect,
+	collectAll,
 	collectionsRun,
 	copyScope,
 	fromInt,
@@ -122,11 +123,13 @@ const {
 	nullValue,
 	numberOf,
 	pack,
+	remember,
 	startCells,
 	stress,
 	symbolDescription,
 	tagOf,
 	textOf,
+	touch,
 	undefinedValue
 } = require("./cells");
 const {
@@ -1025,6 +1028,7 @@ function newCoroutine(callee, receiver, count, args, slots) {
 function resume(state, mode, value) {
 	const cell = low32(state);
 	store64(cell + 48, fromInt(mode));
+	touch(cell);
 	store64(cell + 56, value);
 	const top = protect(state);
 	const callee = load64(cell + 24);
@@ -1420,6 +1424,7 @@ module.exports = {
 	closeIterator,
 	clz32,
 	collect,
+	collectAll,
 	collectionsRun,
 	compare,
 	compareBigInt,
@@ -1628,6 +1633,7 @@ module.exports = {
 	recordOf,
 	releaseInstance,
 	remainder,
+	remember,
 	remove,
 	removeOwn,
 	removePrototype,

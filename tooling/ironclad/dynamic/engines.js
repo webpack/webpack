@@ -246,7 +246,7 @@ const runCompiled = async (units) => {
 			}),
 			{
 				print: (text) => outcome.printed.push(text),
-				isStressed: process.env.STRESS === "1"
+				collectsEvery: Number(process.env.STRESS || 0)
 			}
 		);
 	} catch (err) {

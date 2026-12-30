@@ -117,6 +117,7 @@ const {
 	tagOf,
 	textOf,
 	textOfNumber,
+	touch,
 	undefinedValue
 } = require("./cells");
 const { failField, readField, writeField } = require("./instances");
@@ -607,6 +608,7 @@ function appendEntry(table, key, flags) {
 	const bucket =
 		load32(table + TABLE_BUCKETS) +
 		(hashOf(key) & (load32(table + TABLE_CAPACITY) - 1)) * 4;
+	touch(table);
 	store64(entry, key);
 	store32(entry + 8, flags);
 	store32(entry + 12, load32(bucket));
@@ -829,6 +831,7 @@ function materialize(value) {
 			value
 		);
 	}
+	touch(low32(value));
 	store64(load32(low32(value) + OBJECT_SLOTS) + 16, prototype);
 	return prototype;
 }
@@ -891,6 +894,7 @@ function ownShape(object) {
 		count
 	);
 	addFlags(own, IS_DICTIONARY);
+	touch(object);
 	store32(object + OBJECT_SHAPE, own);
 	return own;
 }
@@ -949,6 +953,7 @@ function reserveSlot(object, index) {
  * @returns {void}
  */
 function addProperty(object, key, flags, value) {
+	touch(object);
 	let shape = load32(object + OBJECT_SHAPE);
 	const count = load32(shape + SHAPE_COUNT);
 	if (
@@ -961,6 +966,7 @@ function addProperty(object, key, flags, value) {
 		const capacity = load32(table + TABLE_CAPACITY);
 		if (count === capacity) {
 			const grown = copyTable(table, count, capacity * 2);
+			touch(shape);
 			store32(shape + SHAPE_TABLE, grown);
 			appendEntry(grown, key, flags);
 		} else {
@@ -1012,6 +1018,7 @@ function removeProperty(object, index) {
 			store64(slots + used * 8, load64(slots + i * 8));
 			used++;
 		}
+		touch(shape);
 		store32(shape + SHAPE_TABLE, kept);
 		store32(shape + SHAPE_COUNT, used);
 		store32(shape + SHAPE_DELETED, 0);
@@ -1092,6 +1099,7 @@ function addElement(object, key, flags, value) {
 		reserveElements(object, at + 1);
 		const elements = load32(object + OBJECT_ELEMENTS);
 		for (let i = count; i < at; i++) store64(elements + i * 8, holeValue());
+		touch(object);
 		store64(elements + at * 8, value);
 		if (at >= count) store32(object + OBJECT_ELEMENT_COUNT, at + 1);
 		if ((flagsOf(object) & IS_PROTOTYPE) !== 0) changeEpoch();
@@ -1253,6 +1261,7 @@ function getOwnElement(view, index) {
 function mapArgument(value, index, scope, slot) {
 	const object = low32(value);
 	if (index >= load32(object + OBJECT_ELEMENT_COUNT)) return;
+	touch(object);
 	store64(object + OBJECT_EXTRA, scope);
 	store64(
 		load32(object + OBJECT_ELEMENTS) + index * 8,
@@ -1273,6 +1282,23 @@ function mappedPlace(object, place) {
 		SCOPE_SLOTS +
 		(low32(held) - MAPPED) * 8
 	);
+}
+
+/**
+ * `touch` before a write to where `getOwn` or `elementPlace` found a property.
+ * @param {i32} object the object that has it
+ * @returns {void}
+ */
+function touchPlace(object) {
+	touch(object);
+	const extra = load64(object + OBJECT_EXTRA);
+	// It may be one with a parameter: see `mapArgument`.
+	if (
+		load32(object + OBJECT_CLASS) === CLASS_ARGUMENTS &&
+		tagOf(extra) === TAG_INTERNAL
+	) {
+		touch(low32(extra));
+	}
 }
 
 /**
@@ -1436,6 +1462,7 @@ function setPrototype(value, prototype) {
 	let shape = rootShape(prototype);
 	if ((flagsOf(old) & IS_DICTIONARY) !== 0) {
 		shape = old;
+		touch(old);
 		store32(old + SHAPE_PROTOTYPE, isObject(prototype) ? low32(prototype) : 0);
 	} else {
 		const count = load32(old + SHAPE_COUNT);
@@ -1971,6 +1998,7 @@ function define(value, key, given, first, second) {
 			next = (next & ~WRITABLE) | (given & WRITABLE);
 		}
 	}
+	touchPlace(object);
 	if (next === flags) {
 		store64(place, kept);
 		return true;
@@ -2137,6 +2165,7 @@ function setFrom(value, key, held, receiver) {
 			if (holder === receiver) {
 				const place = foundPlace();
 				if (place !== 0) {
+					touchPlace(low32(holder));
 					store64(place, held);
 					return true;
 				}
@@ -2228,6 +2257,7 @@ function setCached(value, key, held, strict, cache) {
 	const object = low32(value);
 	const shape = load32(object + OBJECT_SHAPE);
 	if (load32(cache) === shape) {
+		touch(object);
 		store64(load32(object + OBJECT_SLOTS) + load32(cache + 4), held);
 		return;
 	}
@@ -2285,6 +2315,7 @@ function grow(object, offset, shape, held) {
 	if (offset >> 3 >= load32(object + OBJECT_SLOT_CAPACITY)) {
 		reserveSlot(object, offset >> 3);
 	}
+	touch(object);
 	store64(load32(object + OBJECT_SLOTS) + offset, held);
 	store32(object + OBJECT_SHAPE, shape);
 }
@@ -2551,6 +2582,7 @@ function push(array, value) {
 		return;
 	}
 	reserveElements(object, count + 1);
+	touch(object);
 	store64(load32(object + OBJECT_ELEMENTS) + count * 8, value);
 	store32(object + OBJECT_ELEMENT_COUNT, count + 1);
 	store64(object + OBJECT_DATA, fromInt(count + 1));
@@ -2627,6 +2659,7 @@ function copyPlain(target, source, excluded) {
 			store32(to + OBJECT_SLOTS, newBlock(count * 8));
 			store32(to + OBJECT_SLOT_CAPACITY, count);
 		}
+		touch(to);
 		copyBytes(load32(to + OBJECT_SLOTS), slots, count * 8);
 		store32(to + OBJECT_SHAPE, shape);
 		return true;
@@ -2914,6 +2947,7 @@ function classPrototype(parent) {
  */
 function linkClass(constructor, prototype, parent) {
 	const object = low32(constructor);
+	touch(object);
 	store64(load32(object + OBJECT_SLOTS) + 16, prototype);
 	store64(object + OBJECT_EXTRA, prototype);
 	if (isObject(parent)) setPrototype(constructor, parent);
@@ -2973,6 +3007,7 @@ function fillAccessor(value, key, method, isGetter) {
 	const object = low32(value);
 	const index = findEntry(load32(object + OBJECT_SHAPE), key);
 	const cell = low32(load64(load32(object + OBJECT_SLOTS) + index * 8));
+	touch(cell);
 	store64(cell + (isGetter === 0 ? ACCESSOR_SETTER : ACCESSOR_GETTER), method);
 }
 
@@ -3032,6 +3067,7 @@ function setPrivate(value, key, held) {
 		return;
 	}
 	if ((flags & WRITABLE) === 0) fail(FAIL_PRIVATE_READONLY, key, value);
+	touch(object);
 	store64(place, held);
 }
 
@@ -3066,6 +3102,7 @@ function dataOf(value) {
  * @returns {void}
  */
 function setData(value, data) {
+	touch(low32(value));
 	store64(low32(value) + OBJECT_DATA, data);
 }
 
@@ -3083,6 +3120,7 @@ function extraOf(value) {
  * @returns {void}
  */
 function setExtra(value, extra) {
+	touch(low32(value));
 	store64(low32(value) + OBJECT_EXTRA, extra);
 }
 
@@ -3178,6 +3216,7 @@ function enterRealm(realm) {
  */
 function copyCode(target, source) {
 	const object = low32(target);
+	touch(object);
 	store64(object + OBJECT_DATA, load64(low32(source) + OBJECT_DATA));
 	// A proxy runs in the realm that calls it.
 	store32(object + OBJECT_DATA, functionIndex(low32(source)));
@@ -3193,6 +3232,7 @@ function copyCode(target, source) {
 function moveElements(target, array) {
 	const to = low32(target);
 	const from = low32(array);
+	touch(to);
 	store32(to + OBJECT_ELEMENTS, load32(from + OBJECT_ELEMENTS));
 	store32(to + OBJECT_ELEMENT_COUNT, load32(from + OBJECT_ELEMENT_COUNT));
 	store32(to + OBJECT_ELEMENT_CAPACITY, load32(from + OBJECT_ELEMENT_CAPACITY));
@@ -3373,5 +3413,6 @@ module.exports = {
 	startObjects,
 	toKey,
 	toObject,
+	touchPlace,
 	unprotect
 };

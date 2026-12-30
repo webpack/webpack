@@ -22,7 +22,7 @@ const { zoneData } = require("./zones");
 
 /**
  * @typedef {object} HostOptions
- * @property {boolean=} isStressed whether the collector runs at every chance, which finds a value nothing kept alive
+ * @property {number=} collectsEvery at every how many chances the collector runs, to find a value nothing kept alive: `1` for what misses a root, a few for what misses `touch`
  * @property {((text: string) => void)=} print where `print` and `console.log` write
  * @property {((descriptor: number, bytes: Uint8Array) => void)=} write where `process.stdout` (`1`) and `process.stderr` (`2`) write
  * @property {Record<string, string | undefined>=} env the program's `process.env`
@@ -235,7 +235,7 @@ const instantiate = (
 	{ binary, library },
 	{
 		print = console.log,
-		isStressed = false,
+		collectsEvery = 0,
 		write: writeOut = fs.writeSync,
 		env = process.env,
 		args = process.argv,
@@ -252,6 +252,21 @@ const instantiate = (
 	// The program's promises it was given, by what settles their copies.
 	/** @type {{ value: bigint, resolve: (value: unknown) => void, reject: (reason: unknown) => void }[]} */
 	const waiting = [];
+	// An array of the program's functions Node.js has, which keeps them alive, how
+	// many places it has and which of them are free.
+	/** @type {bigint} */
+	let held;
+	let places = 0;
+	/** @type {number[]} */
+	const free = [];
+	const { FinalizationRegistry } =
+		/** @type {{ FinalizationRegistry: new (callback: (place: number) => void) => { register: (target: (...args: unknown[]) => unknown, place: number) => void } }} */ (
+			/** @type {unknown} */ (globalThis)
+		);
+	const dropped = new FinalizationRegistry((place) => {
+		run.defineData(held, keyOf(String(place)), UNDEFINED, PLAIN);
+		free.push(place);
+	});
 
 	/**
 	 * @param {bigint} value a string's value
@@ -322,6 +337,10 @@ const instantiate = (
 			 * @returns {unknown} what it returned
 			 */
 			const wrapper = (...args) => guarded(() => callValue(bits, args));
+			const place = free.pop();
+			const at = place === undefined ? places++ : place;
+			run.defineData(held, keyOf(String(at)), bits, PLAIN);
+			dropped.register(wrapper, at);
 			seen.set(bits, wrapper);
 			return wrapper;
 		}
@@ -370,7 +389,10 @@ const instantiate = (
 		/** @type {Record<string, unknown> | unknown[]} */
 		const copy = type === CLASS_ARRAY ? [] : {};
 		seen.set(bits, copy);
+		// A getter runs the program, which may collect.
+		const top = run.protect(bits);
 		const keys = run.ownKeys(bits);
+		run.protect(keys);
 		const count = Number(read(run.dataOf(keys)));
 		for (let i = 0; i < count; i++) {
 			const key = run.get(keys, keyOf(String(i)));
@@ -389,6 +411,7 @@ const instantiate = (
 				/** @type {Record<string, unknown>} */ (copy)[name] = item;
 			}
 		}
+		run.unprotect(top);
 		return copy;
 	};
 
@@ -596,7 +619,9 @@ const instantiate = (
 			/** @type {unknown} */ (exports)
 		));
 	guarded(() => run.startLibrary());
-	if (isStressed) run.stress();
+	held = run.newArray(0, 0);
+	run.protect(held);
+	if (collectsEvery > 0) run.stress(collectsEvery);
 	const { startProgram } =
 		library === undefined
 			? run
@@ -615,7 +640,7 @@ const instantiate = (
 	return {
 		exports: copied,
 		liveCells: () => {
-			run.collect();
+			run.collectAll();
 			return run.liveCells();
 		},
 		liveBlocks: () => run["ironclad.liveBlocks"]()

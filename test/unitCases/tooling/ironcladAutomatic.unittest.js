@@ -44,12 +44,12 @@ describeCompiled("ironclad's choice of a mode for each function", () => {
 				compareDynamic
 			} = require("../../../tooling/ironclad/dynamic/compare");
 
-			for (const isStressed of [false, true]) {
+			for (const collectsEvery of [0, 1, 7]) {
 				expect(
 					await compareDynamic(
 						path.join(FIXTURES, name),
 						{ optimize: false, isSplit: true },
-						{ isStressed }
+						{ collectsEvery }
 					)
 				).toEqual([]);
 			}

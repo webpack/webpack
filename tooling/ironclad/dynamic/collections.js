@@ -56,6 +56,7 @@ const {
 	numberOf,
 	pack,
 	tagOf,
+	touch,
 	undefinedValue
 } = require("./cells");
 const { protect, unprotect } = require("./objects");
@@ -187,6 +188,7 @@ function setHeld(collection, value, held) {
 	const cell = low32(collection);
 	const key = keyOf(value);
 	const known = findHeld(cell, key);
+	touch(cell);
 	if (known !== -1) {
 		store64(
 			load32(cell + COLLECTION_ENTRIES) + known * HELD_SIZE + HELD_VALUE,
@@ -336,6 +338,7 @@ function moveCursor(value) {
 		return false;
 	}
 	const entry = entries + index * HELD_SIZE;
+	touch(cursor);
 	store64(cursor + CURSOR_INDEX, fromInt(index + 1));
 	store64(cursor + CURSOR_ORDER, fromInt(load32(entry + HELD_ORDER)));
 	store64(cursor + CURSOR_KEY, load64(entry + HELD_KEY));

@@ -110,7 +110,7 @@ const HOST_FUNCTIONS = [
 	"get",
 	"intrinsic",
 	"liveCells",
-	"collect",
+	"collectAll",
 	"newArray",
 	"newBytes",
 	"newObject",
@@ -215,6 +215,7 @@ const findCollecting = () => {
 		}
 	}
 	found.add("collect");
+	found.add("collectAll");
 	return found;
 };
 

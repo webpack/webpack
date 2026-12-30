@@ -9,7 +9,8 @@
  * What the dynamic mode's values are, and the collector that frees them. A
  * value is 64 bits: a number is its `f64`, anything else a NaN whose upper 16
  * bits are its tag. A tagged pointer names a cell, a block of the heap that
- * starts with its kind, its mark, its flags and the next cell. Collecting runs
+ * starts with its kind, its mark, its flags and the next cell. Most collections
+ * look at young cells alone, so whatever writes to a cell calls `touch`. They run
  * only where compiled code asks (`collect`), so no function here needs a root
  * unless it calls the program back.
  */
@@ -197,8 +198,27 @@ const INTRINSICS = DYNAMIC_STATE + 72;
 const SCRATCH = DYNAMIC_STATE + 76;
 // Raised by every change that may end a cached lookup through a prototype.
 const EPOCH = DYNAMIC_STATE + 80;
-// Whether to collect at every chance, which finds a value nothing kept alive.
+// To collect at every so many chances, which finds a value nothing kept alive, and
+// how many have passed since the last collection. `0` is not to.
 const IS_STRESSED = DYNAMIC_STATE + 84;
+const CHANCES = DYNAMIC_STATE + 152;
+// What a mark is in this round: a full collection takes the other one, so every
+// old cell loses its own at once. A young cell has none.
+const COLOR = DYNAMIC_STATE + 180;
+// The cells that outlived a collection, then the shapes.
+const OLD_CELLS = DYNAMIC_STATE + 184;
+const OLD_SHAPES = DYNAMIC_STATE + 188;
+// The old cells written since the last collection: see `touch`.
+const REMEMBERED = DYNAMIC_STATE + 192;
+const REMEMBERED_COUNT = DYNAMIC_STATE + 196;
+const REMEMBERED_CAPACITY = DYNAMIC_STATE + 200;
+// About how many bytes the old cells take, and with how many, or where the heap
+// ends, the next collection is a full one.
+const OLD_BYTES = DYNAMIC_STATE + 204;
+const FULL_AT = DYNAMIC_STATE + 232;
+const FULL_END = DYNAMIC_STATE + 236;
+// Whether something a cache may name was freed.
+const IS_STALE = DYNAMIC_STATE + 148;
 // How much of the stack is there only for the large frames on it; `regexps.js` has 136.
 const STACK_ROOM = DYNAMIC_STATE + 144;
 // The weak collections a collection has reached, and how many have run.
@@ -273,7 +293,18 @@ const MOST_ROOM = 1048576;
 const STACK_RESERVE = 65536;
 // 64 bytes of `objects.js`, the 85 doubles of `math.js`, 24 bytes of `unicode.js`.
 const SCRATCH_BYTES = 768;
-const FIRST_THRESHOLD = 2097152;
+// What is allocated between two collections, from the least of it to the most as
+// the old cells grow, and the least of those that makes one a full one.
+const YOUNG_BYTES = 4194304;
+const MOST_YOUNG = 67108864;
+const LEAST_OLD = 4194304;
+const FIRST_REMEMBERED = 256;
+const MOST_BYTES = 2000000000;
+// Under stress, every so many collections is a full one.
+const STRESSED_ROUND = 16;
+// Of `objects.js`: a shape one object has to itself, and a class.
+const IS_DICTIONARY = 1;
+const IS_CLASS = 128;
 // 1024 places of 16 bytes.
 const LOOKUP_BYTES = 16384;
 const NUMBER_COUNT = 1024;
@@ -417,10 +448,15 @@ function startCells() {
 	clearWords(lookups, LOOKUP_BYTES);
 	store32(LOOKUPS, lookups);
 	addCaches(lookups, LOOKUP_BYTES);
-	store32(THRESHOLD, FIRST_THRESHOLD);
-	store32(BYTES_PAST, -FIRST_THRESHOLD);
+	store32(COLOR, 1);
+	store32(REMEMBERED, allocate(FIRST_REMEMBERED * 4));
+	store32(REMEMBERED_CAPACITY, FIRST_REMEMBERED);
+	store32(FULL_AT, LEAST_OLD);
+	store32(FULL_END, LEAST_OLD * 2);
+	store32(THRESHOLD, YOUNG_BYTES);
+	store32(BYTES_PAST, -YOUNG_BYTES);
 	store32(EPOCH, 1);
-	makeRoom(FIRST_THRESHOLD);
+	makeRoom(YOUNG_BYTES);
 	addRoots(units, 256);
 	clearWords(numbers, NUMBER_COUNT * 8);
 	store32(NUMBERS, numbers);
@@ -906,6 +942,7 @@ function intern(value) {
 		atom = load32(atom + STRING_ATOM_NEXT)
 	) {
 		if (sameText(load32(atom + STRING_FLAT), text)) {
+			touch(cell);
 			store32(cell + STRING_LEFT, atom);
 			return pack(TAG_STRING, atom);
 		}
@@ -988,9 +1025,51 @@ function indexOfText(text) {
  * @returns {void}
  */
 function markCell(cell) {
-	if (cell === 0 || load8(cell + MARK) !== 0) return;
-	store8(cell + MARK, 1);
+	const color = load32(COLOR);
+	if (cell === 0 || load8(cell + MARK) === color) return;
+	store8(cell + MARK, color);
 	pushPending(cell);
+}
+
+/**
+ * @param {i32} cell a cell
+ * @returns {boolean} whether this collection has reached it, or left it alone as an old one
+ */
+function isMarked(cell) {
+	return load8(cell + MARK) === load32(COLOR);
+}
+
+/**
+ * Called with every cell that is given a value or another cell to hold, before
+ * anything can collect: an old one is looked through again by the next
+ * collection, which else would free a young cell only it holds.
+ * @param {i32} cell the cell
+ * @returns {void}
+ */
+function touch(cell) {
+	if (load8(cell + MARK) !== 0) remember(cell);
+}
+
+/**
+ * @param {i32} cell an old cell, young again as to its mark
+ * @returns {void}
+ */
+function remember(cell) {
+	store8(cell + MARK, 0);
+	const count = load32(REMEMBERED_COUNT);
+	const capacity = load32(REMEMBERED_CAPACITY);
+	if (count === capacity) {
+		const grown = capacity * 2;
+		const block = allocate(grown * 4);
+		if (block === 0) trap();
+		const old = load32(REMEMBERED);
+		copyBytes(block, old, count * 4);
+		release(old);
+		store32(REMEMBERED, block);
+		store32(REMEMBERED_CAPACITY, grown);
+	}
+	store32(load32(REMEMBERED) + count * 4, cell);
+	store32(REMEMBERED_COUNT, count + 1);
 }
 
 /**
@@ -1136,7 +1215,7 @@ function traceWeak() {
  * @returns {boolean} whether it is marked
  */
 function isReached(key) {
-	return key !== holeValue() && load8(low32(key) + MARK) !== 0;
+	return key !== holeValue() && isMarked(low32(key));
 }
 
 /**
@@ -1209,6 +1288,10 @@ function freeCell(cell) {
 		if (slots !== cell + OBJECT_SIZE) release(slots);
 		const elements = load32(cell + OBJECT_ELEMENTS);
 		if (elements !== 0) release(elements);
+		// See `createInstance`.
+		if ((flagsOf(cell) & IS_CLASS) !== 0) {
+			store32(IS_STALE, load32(IS_STALE) | 1);
+		}
 	} else if (kind === KIND_STRING) {
 		const flat = load32(cell + STRING_FLAT);
 		if ((flagsOf(cell) & STRING_IS_ATOM) !== 0) forgetAtom(cell, flat);
@@ -1239,48 +1322,57 @@ function forgetAtom(cell, text) {
 	while (load32(link) !== cell) link = load32(link) + STRING_ATOM_NEXT;
 	store32(link, load32(cell + STRING_ATOM_NEXT));
 	store32(ATOM_COUNT, load32(ATOM_COUNT) - 1);
+	store32(IS_STALE, load32(IS_STALE) | 2);
 }
 
 /**
- * Frees the cells of a list that carry no mark, and clears the others' marks.
+ * Frees the cells of a list that carry no mark, and puts the others in front of
+ * another list. One of a full collection may be the same.
  * @param {i32} list where the list starts
+ * @param {i32} into where the list of those that stay does
  * @returns {i32} how many stay
  */
-function sweep(list) {
+function sweep(list, into) {
+	const color = load32(COLOR);
 	let link = list;
 	let cell = load32(link);
 	let kept = 0;
 	let freed = 0;
 	while (cell !== 0) {
 		const next = load32(cell + NEXT);
-		if (load8(cell + MARK) === 0) {
+		if (load8(cell + MARK) !== color) {
 			store32(link, next);
 			freeCell(cell);
 			freed++;
 		} else {
-			store8(cell + MARK, 0);
 			link = cell + NEXT;
 			kept++;
 		}
 		cell = next;
 	}
 	store32(FREED_CELLS, load32(FREED_CELLS) + freed);
+	if (list !== into && kept !== 0) {
+		store32(link, load32(into));
+		store32(into, load32(list));
+		store32(list, 0);
+	}
 	return kept;
 }
 
 /**
  * A shape lists those grown from it, but keeps none alive.
+ * @param {i32} list where a list of shapes starts
  * @returns {void}
  */
-function forgetShapes() {
-	let shape = load32(SHAPES);
+function forgetShapes(list) {
+	let shape = load32(list);
 	while (shape !== 0) {
-		if (load8(shape + MARK) !== 0) {
+		if (isMarked(shape)) {
 			let link = shape + SHAPE_CHILD;
 			let child = load32(link);
 			while (child !== 0) {
 				const next = load32(child + SHAPE_SIBLING);
-				if (load8(child + MARK) === 0) {
+				if (!isMarked(child)) {
 					store32(link, next);
 				} else {
 					link = child + SHAPE_SIBLING;
@@ -1332,7 +1424,7 @@ function markInstances() {
 		let record = load32(load32(INSTANCES) + i * 4);
 		while (record !== 0) {
 			const handle = load32(record + RECORD_HANDLE);
-			if (load8(handle + MARK) === 0 && isInstanceKept(record)) {
+			if (!isMarked(handle) && isInstanceKept(record)) {
 				markCell(handle);
 				isFound = true;
 			}
@@ -1360,7 +1452,7 @@ function isInstanceKept(record) {
 			: load32(load32(record + RECORD_ADDRESS) + holders) === 1;
 	if (isAlone) return false;
 	const parent = parentOf(record);
-	return parent === 0 || load8(load32(parent + RECORD_HANDLE) + MARK) !== 0;
+	return parent === 0 || isMarked(load32(parent + RECORD_HANDLE));
 }
 
 /**
@@ -1373,7 +1465,7 @@ function forgetInstances() {
 		let record = load32(load32(INSTANCES) + i * 4);
 		while (record !== 0) {
 			const parent = load32(record + RECORD_PARENT);
-			if (parent !== 0 && load8(load32(parent + RECORD_HANDLE) + MARK) === 0) {
+			if (parent !== 0 && !isMarked(load32(parent + RECORD_HANDLE))) {
 				store32(record + RECORD_PARENT, 0);
 			}
 			record = load32(record + RECORD_NEXT);
@@ -1385,7 +1477,7 @@ function forgetInstances() {
 		let record = load32(link);
 		while (record !== 0) {
 			const next = load32(record + RECORD_NEXT);
-			if (load8(load32(record + RECORD_HANDLE) + MARK) !== 0) {
+			if (isMarked(load32(record + RECORD_HANDLE))) {
 				link = record + RECORD_NEXT;
 			} else {
 				store32(link, next);
@@ -1416,11 +1508,96 @@ function makeRoom(bytes) {
 }
 
 /**
- * Frees every cell that no root reaches. Called between two operations of
+ * Marks what an old cell written since the last collection holds, and every
+ * young shape: old ones and caches name those without `touch`, so only a full
+ * collection frees them. One of a single object has none of these.
+ * @returns {void}
+ */
+function markRemembered() {
+	const cells = load32(REMEMBERED);
+	const count = load32(REMEMBERED_COUNT);
+	for (let i = 0; i < count; i++) markCell(load32(cells + i * 4));
+	let shape = load32(SHAPES);
+	while (shape !== 0) {
+		if ((flagsOf(shape) & IS_DICTIONARY) === 0) markCell(shape);
+		shape = load32(shape + NEXT);
+	}
+}
+
+/**
+ * Stops the program where an old cell holds one this collection would free,
+ * as something wrote it without `touch`. Only stress takes the time.
+ * @param {i32} list where a list of old cells starts
+ * @returns {void}
+ */
+function checkOld(list) {
+	let cell = load32(list);
+	while (cell !== 0) {
+		const isWeak =
+			load8(cell) === KIND_COLLECTION &&
+			(flagsOf(cell) & COLLECTION_IS_WEAK) !== 0;
+		if (!isWeak) trace(cell);
+		if (load32(PENDING_COUNT) !== 0) trap();
+		cell = load32(cell + NEXT);
+	}
+}
+
+/**
+ * Clears what remembers the addresses of cells that may be gone.
+ * @param {boolean} isFull whether shapes may be, which the caches of programs name
+ * @returns {void}
+ */
+function clearCaches(isFull) {
+	const stale = load32(IS_STALE);
+	store32(IS_STALE, 0);
+	if (!isFull && (stale & 1) === 0) {
+		if (stale !== 0) clearWords(load32(LOOKUPS), LOOKUP_BYTES);
+		return;
+	}
+	let range = load32(CACHES);
+	while (range !== 0) {
+		clearWords(load32(range), load32(range + 4));
+		range = load32(range + 8);
+	}
+}
+
+/**
+ * Collects as often as compiled code finds it due: the young cells, or every
+ * one once the old ones have doubled. Called between two operations of
  * compiled code, whose frames hold all it still needs.
  * @returns {void}
  */
 function collect() {
+	const stressed = load32(IS_STRESSED);
+	if (stressed !== 0) {
+		const chances = load32(CHANCES) + 1;
+		store32(CHANCES, chances < stressed ? chances : 0);
+		if (chances < stressed) return;
+	}
+	const isFull =
+		stressed !== 0
+			? load32(COLLECTIONS_RUN) % STRESSED_ROUND === 0
+			: load32(OLD_BYTES) >= load32(FULL_AT) ||
+				load32(HEAP_END) >>> 1 >= load32(FULL_END);
+	collectCells(isFull);
+}
+
+/**
+ * Frees every cell that no root reaches.
+ * @returns {void}
+ */
+function collectAll() {
+	collectCells(true);
+}
+
+/**
+ * @param {boolean} isFull whether to free old cells too
+ * @returns {void}
+ */
+function collectCells(isFull) {
+	if (isFull) store32(COLOR, 3 - load32(COLOR));
+	else markRemembered();
+	store32(REMEMBERED_COUNT, 0);
 	markStack();
 	let range = load32(ROOTS);
 	while (range !== 0) {
@@ -1439,15 +1616,23 @@ function collect() {
 	}
 	forgetWeak();
 	store32(COLLECTIONS_RUN, load32(COLLECTIONS_RUN) + 1);
-	forgetShapes();
-	range = load32(CACHES);
-	while (range !== 0) {
-		clearWords(load32(range), load32(range + 4));
-		range = load32(range + 8);
+	if (isFull) {
+		forgetShapes(SHAPES);
+		forgetShapes(OLD_SHAPES);
+	} else if (load32(IS_STRESSED) !== 0) {
+		checkOld(OLD_CELLS);
+		checkOld(OLD_SHAPES);
 	}
-	const before = load32(BYTES_PAST) + load32(THRESHOLD);
+	let before = load32(BYTES_PAST) + load32(THRESHOLD);
 	store32(FREED_CELLS, 0);
-	const kept = sweep(CELLS) + sweep(SHAPES);
+	let kept = 0;
+	if (isFull) {
+		before += load32(OLD_BYTES);
+		store32(OLD_BYTES, 0);
+		kept = sweep(OLD_CELLS, OLD_CELLS) + sweep(OLD_SHAPES, OLD_SHAPES);
+	}
+	kept += sweep(CELLS, OLD_CELLS) + sweep(SHAPES, OLD_SHAPES);
+	clearCaches(isFull);
 	// One dropped may own others, whose handles then own those.
 	while (dropped !== 0) {
 		const record = dropped;
@@ -1455,28 +1640,51 @@ function collect() {
 		dropInstance(load32(record + RECORD_KIND), load32(record + RECORD_ADDRESS));
 		release(record);
 	}
-	// The bytes that stay, estimated from the cells that did.
-	const live = (before / (kept + load32(FREED_CELLS) + 1)) * kept;
-	const next = live * 2;
-	const threshold =
-		next < FIRST_THRESHOLD
-			? FIRST_THRESHOLD
-			: next < 2000000000
-				? next | 0
-				: 2000000000;
-	store32(THRESHOLD, threshold);
-	const past = (live < 1073741824 ? live | 0 : 1073741824) - threshold;
-	store32(BYTES_PAST, past);
-	makeRoom(-past);
-	store32(COLLECT_DUE, load32(IS_STRESSED));
+	planNext(isFull, before, kept);
+	store32(COLLECT_DUE, load32(IS_STRESSED) === 0 ? 0 : 1);
 }
 
 /**
- * Collects at every chance from now on, to test what keeps values alive.
+ * Says when to collect next, and when to collect all.
+ * @param {boolean} isFull whether all of them just were
+ * @param {f64} before how many bytes the cells swept took
+ * @param {f64} kept how many of these cells stay
  * @returns {void}
  */
-function stress() {
-	store32(IS_STRESSED, 1);
+function planNext(isFull, before, kept) {
+	// The bytes that stay, estimated from the cells that did.
+	const live =
+		load32(OLD_BYTES) + (before / (kept + load32(FREED_CELLS) + 1)) * kept;
+	store32(OLD_BYTES, live < MOST_BYTES ? live | 0 : MOST_BYTES);
+	if (isFull) {
+		const most = live * 2;
+		store32(
+			FULL_AT,
+			most < LEAST_OLD ? LEAST_OLD : most < MOST_BYTES ? most | 0 : MOST_BYTES
+		);
+		// Half of where it is and half of that again, as an address may pass 2^31.
+		const end = load32(HEAP_END) >>> 1;
+		store32(FULL_END, end + (end < LEAST_OLD ? LEAST_OLD : end >>> 1));
+	}
+	// More with more old cells, as what looks through those written then is shared.
+	// Where most stay, collecting the young ones alone frees too little.
+	const share = load32(OLD_BYTES) >> (kept > load32(FREED_CELLS) ? 0 : 2);
+	const young =
+		share < YOUNG_BYTES ? YOUNG_BYTES : share < MOST_YOUNG ? share : MOST_YOUNG;
+	store32(THRESHOLD, young);
+	store32(BYTES_PAST, -young);
+	makeRoom(young);
+}
+
+/**
+ * Collects at every so many chances from now on, to test what keeps values
+ * alive. At every one, each value is old before its writer returns, so only
+ * fewer of them tell where `touch` is missing.
+ * @param {i32} every how many
+ * @returns {void}
+ */
+function stress(every) {
+	store32(IS_STRESSED, every);
 	store32(COLLECT_DUE, 1);
 }
 
@@ -1498,7 +1706,12 @@ function collectionsRun() {
  * @returns {i32} how many cells are live
  */
 function liveCells() {
-	return countCells(CELLS) + countCells(SHAPES);
+	return (
+		countCells(CELLS) +
+		countCells(OLD_CELLS) +
+		countCells(SHAPES) +
+		countCells(OLD_SHAPES)
+	);
 }
 
 /**
@@ -1649,6 +1862,7 @@ module.exports = {
 	addRoots,
 	bucketOf,
 	collect,
+	collectAll,
 	collectIsDue,
 	collectionsRun,
 	concat,
@@ -1686,6 +1900,7 @@ module.exports = {
 	openReserve,
 	pack,
 	parentOf,
+	remember,
 	sameBigInt,
 	sameText,
 	startCells,
@@ -1695,6 +1910,7 @@ module.exports = {
 	takeRoom,
 	textOf,
 	textOfNumber,
+	touch,
 	undefinedValue,
 	writeText
 };

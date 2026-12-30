@@ -70,6 +70,7 @@ const {
 	sameText,
 	tagOf,
 	textOf,
+	touch,
 	undefinedValue
 } = require("./cells");
 const { f16round } = require("./math");
@@ -269,6 +270,8 @@ function copyBuffer(target, to, source, from, count) {
  */
 function setView(view, buffer, offset, length) {
 	const object = low32(view);
+	// Making the buffer may have collected.
+	touch(object);
 	store64(object + OBJECT_DATA, buffer);
 	store32(object + VIEW_CELL, cellOf(buffer));
 	store32(object + VIEW_OFFSET, offset | 0);

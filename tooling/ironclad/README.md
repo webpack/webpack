@@ -262,7 +262,8 @@ node tooling/ironclad/dynamic/engines.js v8 ../v8 es6 harmony
 node tooling/ironclad/dynamic/engines.js core-js ../core-js
 ```
 
-`JOBS=2` keeps to two processes, and `STRESS=1` collects garbage at every chance.
+`JOBS=2` keeps to two processes, and `STRESS=1` collects garbage at every chance, `STRESS=7` at every
+seventh, which finds a write that does not `touch` an old cell.
 
 The built-ins are plain JavaScript in `dynamic/library/`. A program compiled to
 one module has only those it can reach; one beside the library's own module

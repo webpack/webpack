@@ -68,6 +68,7 @@ const {
 	push,
 	set,
 	toKey,
+	touchPlace,
 	unprotect
 } = require("./objects");
 
@@ -709,6 +710,7 @@ function getValue(value, name) {
 function setValue(value, name, held, strict) {
 	const place = elementPlace(value, name);
 	if (place !== 0) {
+		touchPlace(low32(value));
 		store64(place, held);
 		return;
 	}

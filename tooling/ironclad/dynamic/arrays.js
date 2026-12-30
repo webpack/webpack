@@ -45,6 +45,7 @@ const {
 	numberOf,
 	tagOf,
 	textOf,
+	touch,
 	undefinedValue,
 	writeText
 } = require("./cells");
@@ -199,6 +200,7 @@ function defineElement(target, index, held) {
 	) {
 		const count = load32(object + OBJECT_ELEMENT_COUNT);
 		if (index < count) {
+			touch(object);
 			store64(load32(object + OBJECT_ELEMENTS) + (index | 0) * 8, held);
 			return;
 		}
@@ -237,6 +239,7 @@ function newArrayOf(length) {
 function pushAll(array, count, from) {
 	const old = countOf(array);
 	reserveElements(low32(array), old + count);
+	touch(low32(array));
 	copyBytes(elementsOf(array) + old * 8, from, count * 8);
 	setCount(array, old + count);
 	return old + count;
@@ -304,6 +307,7 @@ function replaceElements(array, at, removed, count, from) {
 	if (count !== removed) {
 		copyBytes(place + count * 8, place + removed * 8, (old - at - removed) * 8);
 	}
+	touch(low32(array));
 	copyBytes(place, from, count * 8);
 	setCount(array, grown);
 }
@@ -466,6 +470,7 @@ function joinElements(array, separator) {
  * @returns {void}
  */
 function sortValues(values, keys, comparator) {
+	// Every value was there before, so what the sort moves needs no `touch`.
 	const top = protect(values);
 	protect(keys);
 	protect(comparator);

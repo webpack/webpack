@@ -45,6 +45,53 @@ describeCompiled("ironclad's dynamic mode", () => {
 		}, 240000);
 	}
 
+	it("keeps what only old values hold, however it was written there", async () => {
+		const {
+			compareDynamic
+		} = require("../../../tooling/ironclad/dynamic/compare");
+
+		// At every chance each value is old before anything could lose it, so some
+		// writes have to end between two collections.
+		for (const name of ["collector.js", "collector-once.js"]) {
+			for (const collectsEvery of [3, 17, 41]) {
+				expect(
+					await compareDynamic(
+						path.join(FIXTURES, name),
+						{ optimize: false, isSplit: true },
+						{ collectsEvery }
+					)
+				).toEqual([]);
+			}
+		}
+	}, 240000);
+
+	it("keeps the functions and exports Node.js is given", async () => {
+		const { compileDynamic } = require("../../../tooling/ironclad/dynamic");
+		const { instantiate } = require("../../../tooling/ironclad/dynamic/host");
+
+		const compiled = await compileDynamic(
+			[
+				{
+					file: "module.mjs",
+					goal: "module",
+					code: `export const make = (i) => { const own = { list: [i] }; return () => own.list.length + i; };
+export const churn = () => { let last; for (let i = 0; i < 200; i++) last = { a: [i] }; return last.a[0]; };
+export default class { static name2 = this.name; }`
+				}
+			],
+			{ optimize: false, isSplit: true }
+		);
+		for (const collectsEvery of [1, 7]) {
+			const { make, churn } =
+				/** @type {{ make: (i: number) => () => number, churn: () => number }} */ (
+					instantiate(compiled, { collectsEvery }).exports
+				);
+			const made = [1, 2, 3].map((i) => make(i));
+			expect(churn()).toBe(199);
+			expect(made.map((each) => each())).toEqual([2, 3, 4]);
+		}
+	}, 240000);
+
 	it("holds the runtime's places to the table of intrinsics", () => {
 		const {
 			INTRINSICS

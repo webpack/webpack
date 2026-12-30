@@ -86,9 +86,9 @@ describeCompiled("ironclad's programs of strict and dynamic files", () => {
 
 		const compiled = await compileRefused("ownership.js", false);
 		// Under stress the collector runs at every chance.
-		for (const isStressed of [false, true]) {
+		for (const collectsEvery of [0, 1, 7]) {
 			const { exports, liveBlocks, liveCells } = instantiate(compiled, {
-				isStressed
+				collectsEvery
 			});
 			const { run } = /** @type {{ run: () => string[] }} */ (exports);
 			expect(run()).toEqual([
@@ -157,7 +157,7 @@ describeCompiled("ironclad's programs of strict and dynamic files", () => {
 				await compareDynamic(
 					path.join(FIXTURES, name),
 					{ optimize: false, isSplit: true },
-					{ isStressed: true }
+					{ collectsEvery: 1 }
 				)
 			).toEqual([]);
 		},

@@ -27,6 +27,7 @@ const {
 	lengthOf,
 	numberOf,
 	textOf,
+	touch,
 	undefinedValue
 } = require("./cells");
 const { isFast, reserveElements } = require("./objects");
@@ -79,6 +80,7 @@ function quickPush(array, value) {
 	if (count === load32(object + OBJECT_ELEMENT_CAPACITY)) {
 		reserveElements(object, count + 1);
 	}
+	touch(object);
 	store64(load32(object + OBJECT_ELEMENTS) + count * 8, value);
 	const length = fromInt(count + 1);
 	store32(object + OBJECT_ELEMENT_COUNT, count + 1);

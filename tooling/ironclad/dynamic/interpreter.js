@@ -55,6 +55,7 @@ const {
 	pack,
 	tagOf,
 	takeRoom,
+	touch,
 	undefinedValue
 } = require("./cells");
 const {
@@ -784,6 +785,7 @@ function interpret(frame) {
 			}
 			case 2: {
 				// SET_CONSTANT
+				touch(code);
 				store64(code + load32(at + 8), load64(into));
 				at += 12;
 				break;
@@ -899,6 +901,7 @@ function interpret(frame) {
 			case 17: {
 				// SET_SCOPED
 				const cell = scopeAbove(load32(frame + FRAME_SCOPE), load32(at + 8));
+				touch(cell);
 				store64(cell + load32(at + 12), load64(into));
 				at += 16;
 				break;
@@ -919,6 +922,7 @@ function interpret(frame) {
 					load32(registers + load32(at + 16)),
 					load32(at + 8)
 				);
+				touch(cell);
 				store64(cell + load32(at + 12), load64(into));
 				at += 20;
 				break;
@@ -1205,6 +1209,7 @@ function interpret(frame) {
 				// YIELD
 				const state = load32(frame + FRAME_STATE);
 				const value = load64(registers + load32(at + 8));
+				touch(state);
 				store64(state + STATE_PLACE, fromInt(1));
 				store64(state + STATE_STOP, fromInt(load32(at + 12)));
 				copyBytes(state + STATE_FRAME, frame, frameSize(code));

@@ -11,7 +11,7 @@
  *
  * `node test262.js [--out results.json] [--base results.json] [path…]`, each path
  * under `test/`; with a base, the tests whose outcome changed are listed. With
- * `STRESS=1` the collector runs at every chance; with `EVALUATE=1` each script
+ * `STRESS=1` the collector runs at every chance, `STRESS=7` at every seventh; with `EVALUATE=1` each script
  * is compiled and interpreted by the program itself, as `$262.evalScript` does.
  */
 
@@ -99,7 +99,7 @@ const HOST = {
 			if (!buffer.detached) buffer.transfer();
 		},
 		gc() {
-			runtime.collect();
+			runtime.collectAll();
 		}
 	});
 	return hostOf(runtime.GLOBAL_OBJECT(), runtime.EVALUATE_SCRIPT());
@@ -267,7 +267,7 @@ const runOnce = async (test, file, isStrict) => {
 		phase = "runtime";
 		instantiate(compiled, {
 			print: (text) => printed.push(text),
-			isStressed: process.env.STRESS === "1"
+			collectsEvery: Number(process.env.STRESS || 0)
 		});
 	} catch (err) {
 		// The suite's own error is an object of the program, copied by the host.
