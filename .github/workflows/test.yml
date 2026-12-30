@@ -853,12 +853,12 @@ jobs:
           - os: ubuntu-latest
             node-version: lts/*
             use_main_branches: 1
-          # Code reached only on Windows or macOS; keep 24.x the current LTS.
+          # Code reached only on Windows or macOS; keep 26.x the current LTS.
           - os: windows-latest
-            node-version: 24.x
+            node-version: 26.x
             coverage: true
           - os: macos-latest
-            node-version: 24.x
+            node-version: 26.x
             coverage: true
           # Test on old Node.js versions, without the long tests (`part: a`)
           - os: ubuntu-latest
