@@ -262,7 +262,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-@import "a.css" supports(display:grid) screen and (width:40em);a{color:red;width:1px}@import "x.css" supports(content:"("attr(title)")");@import "x.css" supports((display:grid) and (content:"("attr(title)")"));
+@supports(display:grid){}@supports(display:flex){}@supports(font-family:"a:b/* text */"){}@supports(content:"("attr(title)")"){}@supports(background-image:linear-gradient(red,blue)){}@media (width:40em) and (orientation:landscape){}@media (aspect-ratio>=16/9){}@import "a.css" supports(display:grid) screen and (width:40em);@container card (width:40em){}@container card style(--query: "a:b/* text */"  var( --raw ,  RED )){}@supports(--custom:"a:b" var(--raw,RED)){}@supports(unknown(a:b)){}@supports selector(.a:hover){}@container style(color:/* note */red){}@supports(font-family:"A","B"){}a{color:red;width:1px}@import "x.css" supports(content:"("attr(title)")");@import "x.css" supports((display:grid) and (content:"("attr(title)")"));
 ```
 
 ## prints {"mode":"beautify","printWidth":40,"source":"input.css"}: code
@@ -485,7 +485,7 @@ a {
 ## prints {"mode":"minify","source":"input.css"}: code
 
 ```
-@import "a.css" supports(display:grid) screen and (width:40em);a{color:red;width:1px}@import "x.css" supports(content:"("attr(title)")");@import "x.css" supports((display:grid) and (content:"("attr(title)")"));
+@supports(display:grid){}@supports(display:flex){}@supports(font-family:"a:b/* text */"){}@supports(content:"("attr(title)")"){}@supports(background-image:linear-gradient(red,blue)){}@media (width:40em) and (orientation:landscape){}@media (aspect-ratio>=16/9){}@import "a.css" supports(display:grid) screen and (width:40em);@container card (width:40em){}@container card style(--query: "a:b/* text */"  var( --raw ,  RED )){}@supports(--custom:"a:b" var(--raw,RED)){}@supports(unknown(a:b)){}@supports selector(.a:hover){}@container style(color:/* note */red){}@supports(font-family:"A","B"){}a{color:red;width:1px}@import "x.css" supports(content:"("attr(title)")");@import "x.css" supports((display:grid) and (content:"("attr(title)")"));
 ```
 
 ## prints {"mode":"copy"}: code

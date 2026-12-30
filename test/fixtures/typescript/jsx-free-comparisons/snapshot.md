@@ -154,3 +154,21 @@ Program[0,171] sourceType="module"
             typeName: Identifier[164,165] name="b"
         arguments: Identifier[167,168] name="c"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const less = a < b;
+const greater = a > b;
+const shift = a >> b;
+const unsigned = a >>> b;
+const lessEqual = a <= b;
+const both = a < b && b > c;
+const generic = a<b>(c);
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const less=a<b;const greater=a>b;const shift=a>>b;const unsigned=a>>>b;const lessEqual=a<=b;const both=a<b&&b>c;const generic=a<b>(c);
+```

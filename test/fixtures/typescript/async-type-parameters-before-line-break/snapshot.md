@@ -81,3 +81,16 @@ const g = async
 (value);
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const f = async <T>(value: T) => value;
+const g = async<T>(value);
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const f=async<T>(value:T)=>value;const g=async<T>(value);
+```

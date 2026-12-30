@@ -100,3 +100,26 @@ Program[0,216] sourceType="module"
       id: Identifier[205,210] name="after"
       init: Literal[213,214] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+namespace Types {
+  export type Id = string;
+  interface Hidden {}
+  namespace Nested {
+    type Deep = number;
+  }
+}
+namespace Dotted.Name {}
+export namespace ExportedTypes {
+  export interface Shape {}
+}
+const after = 1;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+namespace Types{export type Id=string;interface Hidden{}namespace Nested{type Deep=number}}namespace Dotted.Name{}export namespace ExportedTypes{export interface Shape{}}const after=1;
+```

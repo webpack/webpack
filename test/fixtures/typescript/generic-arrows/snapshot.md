@@ -128,3 +128,18 @@ Program[0,188] sourceType="module"
               typeName: Identifier[175,176] name="T"
         body: Identifier[181,186] name="value"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const one = <T>(value: T) => value;
+const two = <T>(value: T): T => value;
+const constrained = <T extends string = "a">(value: T) => value;
+const asyncOne = async <T>(value: T) => value;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const one=<T>(value:T)=>value;const two=<T>(value:T):T=>value;const constrained=<T extends string="a">(value:T)=>value;const asyncOne=async<T>(value:T)=>value;
+```

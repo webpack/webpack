@@ -368,3 +368,38 @@ Program[0,388] sourceType="module"
         typeAnnotation: TSAnyKeyword[378,381]
       right: Literal[385,386] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+(x as 1) < 1;
+(x as 1n) < 1;
+(x as -1) < 1;
+(x as -1n) < 1;
+(x as "") < 1;
+(x as ``) < 1;
+(x as any) < 1;
+(x as bigint) < 1;
+(x as boolean) < 1;
+(x as false) < 1;
+(x as never) < 1;
+(x as null) < 1;
+(x as number) < 1;
+(x as object) < 1;
+(x as string) < 1;
+(x as symbol) < 1;
+(x as this) < 1;
+(x as true) < 1;
+(x as undefined) < 1;
+(x as unique symbol) < 1;
+(x as unknown) < 1;
+(x as void) < 1;
+(x as number.Foo<T>) < 1;
+(x as any) << 1;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+(x as 1)<1;(x as 1n)<1;(x as-1)<1;(x as-1n)<1;(x as"")<1;(x as``)<1;(x as any)<1;(x as bigint)<1;(x as boolean)<1;(x as false)<1;(x as never)<1;(x as null)<1;(x as number)<1;(x as object)<1;(x as string)<1;(x as symbol)<1;(x as this)<1;(x as true)<1;(x as undefined)<1;(x as unique symbol)<1;(x as unknown)<1;(x as void)<1;(x as number.Foo<T>)<1;(x as any)<<1;
+```

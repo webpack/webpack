@@ -169,3 +169,22 @@ Program[0,262] sourceType="module"
               elementType: TSTypeReference[255,256]
                 typeName: Identifier[255,256] name="T"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let a: keyof T;
+let b: readonly string[];
+let c: unique symbol;
+let d: T extends infer U ? U : never;
+let e: T extends infer U extends string ? U : never;
+let f: T extends [infer U extends string ? 1 : 2] ? U : never;
+let g: (string | number)[];
+let h: T[][];
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let a:keyof T;let b:readonly string[];let c:unique symbol;let d:T extends infer U?U:never;let e:T extends infer U extends string?U:never;let f:T extends[infer U extends string?1:2]?U:never;let g:(string|number)[];let h:T[][];
+```

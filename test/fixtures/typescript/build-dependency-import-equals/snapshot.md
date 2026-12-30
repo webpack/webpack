@@ -122,3 +122,21 @@ Program[0,252] sourceType="module"
     expression: ImportExpression[232,250]
       source: Literal[239,249] value="./r5.cjs" raw="\"./r5.cjs\""
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+import type T from "./t1.cjs";
+import type { U } from "./t2.cjs";
+import type A = require("./r1.cjs");
+const b = require("./r2.cjs");
+const c = (b as typeof A).c ? require("./r3.cjs") : null;
+require("./r4.cjs");
+import("./r5.cjs");
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+import type T from"./t1.cjs";import type{U}from"./t2.cjs";import type A=require("./r1.cjs");const b=require("./r2.cjs");const c=(b as typeof A).c?require("./r3.cjs"):null;require("./r4.cjs");import("./r5.cjs");
+```

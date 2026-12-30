@@ -21,3 +21,19 @@ Program[0,67] sourceType="module"
                   typeAnnotation: TSLiteralType[59,60]
                     literal: Literal[59,60] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+namespace Outer {
+  declare namespace Values {
+    let value: 1;
+  }
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+namespace Outer{declare namespace Values{let value:1}}
+```

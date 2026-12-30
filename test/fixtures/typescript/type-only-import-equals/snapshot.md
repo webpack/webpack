@@ -40,3 +40,16 @@ Program[0,67] sourceType="module"
 ;                            
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+export import type a = require("a");
+import type b = require("b");
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+export import type a=require("a");import type b=require("b");
+```

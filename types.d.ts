@@ -21291,6 +21291,11 @@ declare interface JavascriptReadOptions {
 	sourceType?: "commonjs" | "event-handler" | "module" | "script";
 
 	/**
+	 * whether to read TypeScript, as `parseProgram` does: `true` walks and prints its types, enums and namespaces too, `"strip"` leaves the JavaScript alone; no `minify` option or plugin goes with either
+	 */
+	typescript?: "strip" | boolean;
+
+	/**
 	 * the format options a print reads, as `minify` reads them under `format`
 	 */
 	format?: GivenFormatOptions;

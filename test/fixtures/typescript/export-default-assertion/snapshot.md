@@ -46,3 +46,21 @@ export default a;
 export default a                  ;
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+export default a! as B satisfies C;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+export default a!as B satisfies C;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+export default a;
+```

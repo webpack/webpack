@@ -221,3 +221,22 @@ Program[0,331] sourceType="module"
       argument: Identifier[323,324] name="i"
     body: BlockStatement[328,330]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let count: number = 1;
+const name: string = "webpack", flag: boolean = true;
+var list: Array<number> = [1, 2, 3];
+let maybe: string | undefined;
+let definite!: number;
+let [first, second]: [number, string] = [1, "a"];
+let { a, b }: { a: number; b: string } = { a: 1, b: "b" };
+for (let i: number = 0, j: number = 1; i < j; i++) {}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let count:number=1;const name:string="webpack",flag:boolean=true;var list:Array<number>=[1,2,3];let maybe:string|undefined;let definite!:number;let[first,second]:[number,string]=[1,"a"];let{a,b}:{a:number;b:string}={a:1,b:"b"};for(let i:number=0,j:number=1;i<j;i++){}
+```

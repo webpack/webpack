@@ -76,3 +76,16 @@ Program[0,67] sourceType="module"
           typeAnnotation: TSVoidKeyword[55,59]
         body: BlockStatement[63,65]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const before = (a): void => {};
+const inside = (a): void => {};
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const before=(a):void=>{};const inside=(a):void=>{};
+```

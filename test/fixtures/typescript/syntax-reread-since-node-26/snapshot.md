@@ -86,3 +86,20 @@ declare
 ;          
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const as = 1;
+export { type as };
+declare;
+let a;
+declare;
+type A = b;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const as=1;export{type as};declare;let a;declare;type A=b;
+```

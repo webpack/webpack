@@ -121,3 +121,19 @@ Program[0,155] sourceType="module"
       expression: Identifier[150,151] name="U"
     body: TSInterfaceBody[152,154]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+class A extends B<C> {}
+class D extends E.F<G> implements H.I<J>, K {}
+class L<M> extends N<M> {}
+class O implements P {}
+interface Q extends R.S<T>, U {}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+class A extends B<C>{}class D extends E.F<G>implements H.I<J>,K{}class L<M>extends N<M>{}class O implements P{}interface Q extends R.S<T>,U{}
+```

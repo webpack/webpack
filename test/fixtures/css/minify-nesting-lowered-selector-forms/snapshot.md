@@ -691,7 +691,7 @@ foo() {
 ## prints {"mode":"minify"}: code
 
 ```
-@namespace s url(x);a{*&{color:red}div&{top:0}>b{top:1px}+&{left:0}}s|a{*&{color:red}}.a{&|b{color:red}& .e,&#c,&.d{color:red}&:not(& &){top:0}}.a .b{&.c,.d,[data-x="&"]{top:0}}.a{.b,>{top:0}#1{top:0}.b>{top:0}5px,[0]{top:0}}.a{.b:unknown-thing,.c{.d{top:0}}}.a{.b:before,.c{.d{top:0}}}.a:host{.b &{top:0}}:is(.x,#y){.z &{top:0}}#b,.a{.c{top:0;.d &{left:0}}}.p{.q:hover>.r{top:0}.s{&:after{top:0}}}.e{.f,[x=y i]{left:0}[x y]{left:0}#{left:0}#1{left:0}}.g{&:hover &{left:0}& &{top:0}&&{right:0}}.t:before{&{color:red}content:"x";&:hover{top:0}}.u{.v:after{&{top:0}}}!,.w{.x{top:0}left:0}.y,.y>>.z{.x{top:0}left:0}.w{>>.x{top:0}/ .x{top:0}left:0}.i,foo(){.b{top:0}left:0}.i{.c,b foo(x){top:0}&.b,:nth-child(odd){top:0}left:0}
+@namespace s url(x);a{*&{color:red}div&{top:0}>b{top:1px}+&{left:0}}s|a{*&{color:red}}.a{&|b{color:red}& .e,&#c,&.d{color:red}&:not(& &){top:0}}.a .b{&.c,.d,[data-x="&"]{top:0}}.a{.b,>{top:0}#1{top:0}.b>{top:0}5px{top:0}[0]{top:0}}.a{.b:unknown-thing,.c{.d{top:0}}}.a{.b:before,.c{.d{top:0}}}.a:host{.b &{top:0}}:is(.x,#y){.z &{top:0}}#b,.a{.c{top:0;.d &{left:0}}}.p{.q:hover>.r{top:0}.s{&:after{top:0}}}.e{.f,[x=y i]{left:0}[x y]{left:0}#{left:0}#1{left:0}}.g{&:hover &{left:0}& &{top:0}&&{right:0}}.t:before{&{color:red}content:"x";&:hover{top:0}}.u{.v:after{&{top:0}}}!,.w{.x{top:0}left:0}.y,.y>>.z{.x{top:0}left:0}.w{>>.x{top:0}/ .x{top:0}left:0}.i,foo(){.b{top:0}left:0}.i{.c,b foo(x){top:0}&.b,:nth-child(odd){top:0}left:0}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","safari 15.4"]}}: code

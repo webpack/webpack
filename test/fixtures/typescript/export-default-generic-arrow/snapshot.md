@@ -58,3 +58,15 @@ export default a=>a;
 export default     (a   )    => a;
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+export default <T>(a: T): T => a;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+export default<T>(a:T):T=>a;
+```

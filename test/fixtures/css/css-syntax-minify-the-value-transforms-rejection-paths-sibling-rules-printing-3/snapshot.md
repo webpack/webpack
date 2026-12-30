@@ -42,7 +42,7 @@ Stylesheet[0,26]
 ## prints {"mode":"minify"}: code
 
 ```
-.a[x=1],.b>.c{top:0}
+.a[x=1]{top:0}.b>.c{top:0}
 ```
 
 ## prints {"mode":"copy"}: code

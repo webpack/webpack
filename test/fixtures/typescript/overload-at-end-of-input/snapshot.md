@@ -53,3 +53,16 @@ Program[0,50] sourceType="module"
     returnType: TSTypeAnnotation[44,50]
       typeAnnotation: TSVoidKeyword[46,50]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+function last(): void {}
+function overload(): void;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+function last():void{}function overload():void;
+```

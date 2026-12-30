@@ -82,3 +82,18 @@ export default function    (a   )    {
 }
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+export default function <T>(a: T): T;
+export default function <T>(a: T): T {
+  return a;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+export default function<T>(a:T):T;export default function<T>(a:T):T{return a}
+```

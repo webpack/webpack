@@ -1,0 +1,13 @@
+/* A declaration the target drops alone stays alone, and one it resets stays put. */
+.escaped-priority { --x: red!important; --x: \!important; color: red; color: red }
+.reset-between { text-decoration: underline; all: initial; text-decoration-line: overline; color: red; color: red }
+.overflow { overflow-y: hidden }
+.overflow { overflow-x: clip }
+.place { place-items: initial }
+.align { align-items: initial }
+.stretch-initial { font-stretch: initial }
+.stretch-keyword { font-stretch: condensed }
+.family-named-alike { font-family: system-ui, "foo-apple-system" }
+.wide-space-priority { --x: red!important; --x: ! important; color: red; color: red }
+.unread-by-one-each { align-content: end }
+.unread-by-one-each { justify-content: space-evenly }

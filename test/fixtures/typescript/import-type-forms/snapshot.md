@@ -62,3 +62,17 @@ Program[0,97] sourceType="module"
       id: Identifier[86,91] name="after"
       init: Literal[94,95] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+import type Alias = Other.Name;
+import type Qualified = require("./qualified");
+const after = 1;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+import type Alias=Other.Name;import type Qualified=require("./qualified");const after=1;
+```

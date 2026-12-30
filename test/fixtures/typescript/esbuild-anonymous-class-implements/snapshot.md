@@ -66,3 +66,16 @@ Program[0,72] sourceType="module"
             typeName: Identifier[64,65] name="T"
       body: ClassBody[67,69]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+export default class implements Foo<T> {}
+(class implements Foo<T> {});
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+export default class implements Foo<T>{}(class implements Foo<T>{});
+```

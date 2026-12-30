@@ -15,3 +15,15 @@ Program[0,26] sourceType="module"
         typeAnnotation: TSAnyKeyword[15,18]
         expression: Identifier[19,24] name="other"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const value = <any>other;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const value=<any>other;
+```

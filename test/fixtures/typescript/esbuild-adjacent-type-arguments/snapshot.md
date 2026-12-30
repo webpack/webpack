@@ -213,3 +213,22 @@ Program[0,277] sourceType="module"
         left: Identifier[269,270] name="a"
         right: Identifier[274,275] name="b"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+type Foo = Array<<T>(x: T) => T>;
+x;
+a?.b<<T>() => T>(c);
+type B = import("x").Type<<T>() => T>;
+const f = <T>(x: T) => foo<<U>() => U>(x);
+const result = flag ? (x: number): number => foo<<T>() => T>(x) : fallback;
+const g = async <T>(x: T) => x << 1;
+const shifted = a << b;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+type Foo=Array<<T>(x:T)=>T>;x;a?.b<<T>()=>T>(c);type B=import("x").Type<<T>()=>T>;const f=<T>(x:T)=>foo<<U>()=>U>(x);const result=flag?(x:number):number=>foo<<T>()=>T>(x):fallback;const g=async<T>(x:T)=>x<<1;const shifted=a<<b;
+```

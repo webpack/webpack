@@ -83,7 +83,7 @@ Stylesheet[0,293]
 ## prints {"mode":"minify"}: code
 
 ```
-@import "a.css" (-moz-device-pixel-ratio>=2);
+@media (-moz-device-pixel-ratio>=2){}@media (-moz-device-pixel-ratio<=2){}@media (-moz-device-pixel-ratio:2){}@media (-moz-device-pixel-ratio>=2){}@import "a.css" (-moz-device-pixel-ratio>=2);@media (-unknown-feature>=2){}
 ```
 
 ## prints {"mode":"beautify","printWidth":40,"source":"input.css"}: code
@@ -142,7 +142,7 @@ Stylesheet[0,293]
 ## prints {"mode":"minify","source":"input.css"}: code
 
 ```
-@import "a.css" (-moz-device-pixel-ratio>=2);
+@media (-moz-device-pixel-ratio>=2){}@media (-moz-device-pixel-ratio<=2){}@media (-moz-device-pixel-ratio:2){}@media (-moz-device-pixel-ratio>=2){}@import "a.css" (-moz-device-pixel-ratio>=2);@media (-unknown-feature>=2){}
 ```
 
 ## prints {"mode":"copy"}: code

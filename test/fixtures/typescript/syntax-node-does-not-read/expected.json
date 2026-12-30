@@ -1,0 +1,22 @@
+[
+	{
+		"relation": "full print",
+		"contains": "public static b",
+		"why": "the parser reads modifiers TypeScript refuses in this order, the print writes them in its own, and a member's print starts where its first one did"
+	},
+	{
+		"relation": "full print",
+		"contains": "declare public d",
+		"why": "the parser reads modifiers TypeScript refuses in this order, the print writes them in its own, and a member's print starts where its first one did"
+	},
+	{
+		"relation": "full print",
+		"contains": "declare static e",
+		"why": "the parser reads modifiers TypeScript refuses in this order, the print writes them in its own, and a member's print starts where its first one did"
+	},
+	{
+		"relation": "full print",
+		"contains": "declare static reado",
+		"why": "the parser reads modifiers TypeScript refuses in this order, the print writes them in its own, and a member's print starts where its first one did"
+	}
+]

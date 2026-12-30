@@ -97,3 +97,20 @@ Program[0,140] sourceType="module"
             typeAnnotation: TSTypeAnnotation[127,135]
               typeAnnotation: TSStringKeyword[129,135]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const Anonymous = class<T> extends Base<T> implements Thing {
+  private value?: T;
+};
+const Named = class Inner {
+  declare field: string;
+};
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const Anonymous=class<T>extends Base<T>implements Thing{private value?:T};const Named=class Inner{declare field:string};
+```

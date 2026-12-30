@@ -1,0 +1,17 @@
+/* A later vendor name wins over the property it copies. */
+.a { margin-inline-start: 1px }
+.a { -webkit-margin-start: 2px }
+.b { -webkit-flex-direction: column !important }
+.b { flex-direction: row }
+/* Neither a merge nor a fold steps over one that stays. */
+.c { margin-inline-end: 1px }
+.c { -webkit-margin-end: 0; margin-inline-start: 2px }
+.d { justify-content: normal }
+.d { -webkit-justify-content: flex-end; align-content: flex-end }
+.e { flex-flow: nowrap; -webkit-flex-flow: wrap; flex-direction: column }
+/* The same value again, but written over in between. */
+.f { column-rule-color: blue; -webkit-column-rule: none; -webkit-column-rule-color: blue }
+/* Nothing here is left standing. */
+.g { -webkit-margin-start: 2px }
+.g { margin-inline-start: 1px }
+.h { border-radius: 1px; -moz-border-radius: 1px; -webkit-border-radius: 1px }
