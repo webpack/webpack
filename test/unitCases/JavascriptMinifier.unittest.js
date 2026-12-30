@@ -5472,3 +5472,99 @@ describe("already dropped strict directives", () => {
 		}
 	});
 });
+
+describe("statement joins after late declaration removal", () => {
+	it("joins the newly adjacent expressions in one pass", () => {
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		const first = minify(js("one-pass-constant-through-write"), options);
+		expect(first).toBe(minify(first, { ...options, mangle: false }));
+	});
+
+	it("releases fresh wrapper state after a name counter throws", () => {
+		const processor = new JavascriptMinifier();
+		const source = js("one-pass-constant-through-write");
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		expect(() =>
+			minify(
+				source,
+				{
+					...options,
+					mangle: {
+						nthIdentifier: {
+							get() {
+								throw new Error("late join counter failure");
+							},
+							reset() {},
+							consider() {},
+							sort() {}
+						}
+					}
+				},
+				processor
+			)
+		).toThrow("late join counter failure");
+		expect(minify(source, options, processor)).toBe(minify(source, options));
+	});
+
+	it.each(["statement", "sequence"])(
+		"keeps the other occurrence of a shared %s unchanged",
+		(kind) => {
+			const source = fs.readFileSync(
+				path.join(
+					__dirname,
+					"../fixtures/javascript/one-pass-constant-through-write",
+					`shared-${kind}.mjs`
+				),
+				"utf8"
+			);
+			/** @type {JavascriptPlugin} */
+			const shared = {
+				option: "compress",
+				stage: -1,
+				/** @param {import("../../lib/javascript/syntax-printer").ParsedTree} parsed the original tree */
+				apply(parsed) {
+					const { tree, program } = parsed;
+					if (kind === "statement") {
+						const exported = tree.field(0, Field.body, program);
+						const fn = tree.field(0, Field.declaration, exported);
+						const block = tree.field(0, Field.body, fn);
+						const exit = tree.field(1, Field.body, block);
+						const statement = tree.field(2, Field.body, program);
+						tree.set(block, "body", [statement, exit]);
+					} else {
+						const first = tree.field(1, Field.body, program);
+						const second = tree.field(5, Field.body, program);
+						tree.set(
+							second,
+							"expression",
+							tree.field(0, Field.expression, first)
+						);
+					}
+				}
+			};
+			const processor = new javascript.syntax.SourceProcessor()
+				.use(shared)
+				.use(javascript.syntax.compressionPlugin)
+				.use(javascript.syntax.manglePlugin);
+			const options = {
+				sourceType: /** @type {const} */ ("module"),
+				module: true,
+				compress: {},
+				mangle: false
+			};
+			const result = processor.process(source, { ...options, mode: "minify" });
+			expect(result.code).toMatchSnapshot();
+			expect(result.code).toBe(minify(result.code, options));
+		}
+	);
+});

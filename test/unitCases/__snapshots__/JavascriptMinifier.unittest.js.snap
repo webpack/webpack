@@ -1,0 +1,5 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`statement joins after late declaration removal keeps the other occurrence of a shared sequence unchanged 1`] = `"export let leftBoundary=0;console.log(\\"S1\\"),console.log(\\"S2\\"),console.log(\\"R\\",2,2);export let middleBoundary=0;console.log(\\"S1\\"),console.log(\\"S2\\");export let rightBoundary=0;console.log(\\"module\\",function(){return this}()===void 0,function(a){return arguments[0]=2,a===1}(1),0,0,0);"`;
+
+exports[`statement joins after late declaration removal keeps the other occurrence of a shared statement unchanged 1`] = `"export function replay(a,b){console.log(\\"S1\\"),console.log(\\"S2\\");return\`\${a}\${b}\`}export let leftBoundary=0;console.log(\\"S1\\"),console.log(\\"S2\\"),console.log(\\"R\\",2,2);export let middleBoundary=0;Reflect.apply(replay,null,[1,2]);export let rightBoundary=0;console.log(\\"module\\",function(){return this}()===void 0,function(a){return arguments[0]=2,a===1}(1),0,0,0);"`;
