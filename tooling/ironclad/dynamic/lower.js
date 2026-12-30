@@ -4026,8 +4026,10 @@ class FunctionLowering {
 			);
 		}
 		if (site.type(callee) === NodeType.Super) return this.lowerSuper(items);
-		const required = this.requiredFile(callee, items);
-		if (required !== -1) return library("REQUIRE", number(required));
+		if (items.length === 1) {
+			const required = this.lowerRequire(callee, items[0]);
+			if (required !== null) return required;
+		}
 		if (this.file.unit.isLibrary) {
 			const direct = this.lowerIntrinsic(callee, items);
 			if (direct !== null) return direct;
@@ -4061,30 +4063,42 @@ class FunctionLowering {
 
 	/**
 	 * @param {number} callee what is called
-	 * @param {number[]} items its arguments
-	 * @returns {number} the place of the file it requires, `-1` when it requires none known
+	 * @param {number} request what with
+	 * @returns {Code | null} the file it requires, `null` when it requires none known
 	 */
-	requiredFile(callee, items) {
+	lowerRequire(callee, request) {
 		const { site } = this;
 		const { requires, goal, isBridge } = this.file.unit;
 		if (
 			requires === undefined ||
 			(goal !== "commonjs" && !isBridge) ||
-			items.length !== 1 ||
 			site.type(callee) !== NodeType.Identifier ||
-			site.name(callee) !== "require" ||
-			site.type(items[0]) !== NodeType.Literal
+			site.name(callee) !== "require"
 		) {
-			return -1;
+			return null;
 		}
+		// `require(test ? "a" : "b")` is a choice of files too.
+		if (site.type(request) === NodeType.ConditionalExpression) {
+			const first = fieldOf(site, Field.consequent, request);
+			const second = fieldOf(site, Field.alternate, request);
+			const one = this.lowerRequire(callee, first);
+			const other = one && this.lowerRequire(callee, second);
+			if (one === null || other === null) return null;
+			return choose(
+				truth(this.lower(fieldOf(site, Field.test, request))),
+				one,
+				other
+			);
+		}
+		if (site.type(request) !== NodeType.Literal) return null;
 		const { variable } = this.referenceOf(callee);
-		const place = requires.get(String(site.value(items[0])));
+		const place = requires.get(String(site.value(request)));
 		return (isBridge ||
 			(variable !== null &&
 				variable.scope === this.file.analysis.program.scope)) &&
 			place !== undefined
-			? place
-			: -1;
+			? library("REQUIRE", number(place))
+			: null;
 	}
 
 	/**

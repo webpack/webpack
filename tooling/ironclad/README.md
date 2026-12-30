@@ -150,6 +150,26 @@ functions between, and `test/fixtures/ironclad-mixed/` compares such programs
 with Node.js. The strict files are compiled with the runtime, so a change to one
 compiles the library again.
 
+### Which files a program is made of
+
+webpack finds them: `dynamic/graph.js` runs a build that stops at the finished
+module graph and emits nothing, set to resolve as Node.js does, and
+`dynamic/program.js` makes one unit of each module, with what each of its
+requests leads to. What cannot be found throws once it is required.
+
+`programUnits(file, isDynamic, config)` takes a webpack configuration: its
+`resolve`, its loaders and `DefinePlugin` change what is compiled. A plugin that
+changes code only as webpack writes a chunk, as `ProvidePlugin` does, does not.
+
+A module of Node.js is the file of its name in `dynamic/library/node/`. Of one
+that is not there each function throws, naming the module, once it is called.
+A global such as `process` or `Buffer` is linked only when a file names it.
+
+What a module may import of a CommonJS file by name is read off its text, as
+Node.js does (`dynamic/commonjs-exports.js`): webpack leaves that open for most
+packages. A `require` with a request only running tells finds modules of Node.js
+alone.
+
 ### What a dynamic program carries
 
 Two runners measure it. `dynamic/test262.js` runs test262, and

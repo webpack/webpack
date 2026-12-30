@@ -6,29 +6,23 @@
 "use strict";
 
 /**
- * Finds the files of a program: what it requires and imports by name, and what
- * those do, each found as Node.js finds it.
+ * Makes the files to compile from a program's module graph, with what of
+ * Node.js they need.
  */
 
 const fs = require("fs");
-const { createRequire, isBuiltin } = require("module");
 const path = require("path");
-const { fileURLToPath, pathToFileURL } = require("url");
-const syntax = require("../../../lib/javascript/syntax");
+const { pathToFileURL } = require("url");
+const { graphOf } = require("./graph");
 const { importKey, moduleOfText } = require("./modules");
 
-const { Field, Flag, NodeType, Part } = syntax.parser;
-
-/** @import { SyntaxPath, SyntaxTree } from "../../../lib/javascript/syntax-core.js" */
+/** @import { Configuration } from "../../../" */
+/** @import { GraphFile } from "./graph.js" */
 /** @import { Unit } from "./lower.js" */
 
 // A file that asks for a mode itself, before its first statement.
 const PRAGMA =
 	/^(?:#!.*\n)?(?:\s|\/\/.*\n|\/\*(?:[^*]|\*(?!\/))*\*\/)*?\/\*\*\s*@ironclad\s+(dynamic|strict)\b/;
-
-// `require` and what a package calls it to hide it from bundlers: of a module
-// of Node.js, the value of `require` finds that at run time.
-const REQUIRES = /^_*(?:node_*)?require_*$/i;
 
 const NODE_LIBRARY = path.join(__dirname, "library", "node");
 
@@ -59,227 +53,6 @@ const modeOf = (code) => {
 };
 
 /**
- * What a file names that may need another file.
- * @typedef {object} FileNames
- * @property {Set<string>} requests what it requires by a literal
- * @property {Map<string, { specifier: string, type: string }>} imports what it imports, by `importKey`
- * @property {Set<string>} needed what it requires outside of any `try`
- * @property {Set<string>} globals which of `GLOBALS` it names
- * @property {Set<string>} exports what a CommonJS file seems to export
- * @property {Set<string>} reexports what it requires to export all of
- */
-
-/**
- * @param {SyntaxPath} site the tree
- * @param {number} node an expression
- * @returns {string} the names it reads one off another with dots between, `""` for any other
- */
-const dottedName = (site, node) => {
-	if (site.type(node) === NodeType.Identifier) return site.name(node);
-	if (site.type(node) !== NodeType.MemberExpression) return "";
-	const object = dottedName(site, site.field(0, Field.object, node));
-	const property = site.field(0, Field.property, node);
-	const name = !site.flag(Flag.computed, node)
-		? site.name(property)
-		: site.type(property) === NodeType.Literal
-			? String(site.value(property))
-			: "";
-	return object === "" || name === "" ? "" : `${object}.${name}`;
-};
-
-/**
- * @param {SyntaxPath} site the tree
- * @param {number} node an expression
- * @returns {string} what it requires, `""` when it is no such call
- */
-const requestOf = (site, node) => {
-	if (
-		node === 0 ||
-		site.type(node) !== NodeType.CallExpression ||
-		site.fieldCount(Field.arguments, node) !== 1
-	) {
-		return "";
-	}
-	const callee = site.field(0, Field.callee, node);
-	const request = site.field(0, Field.arguments, node);
-	return site.type(callee) === NodeType.Identifier &&
-		REQUIRES.test(site.name(callee)) &&
-		site.type(request) === NodeType.Literal &&
-		typeof site.value(request) === "string"
-		? String(site.value(request))
-		: "";
-};
-
-/**
- * @param {SyntaxPath} site the tree
- * @param {number} node an expression
- * @returns {boolean} whether it is surely a text
- */
-const isPlainText = (site, node) => {
-	const type = site.type(node);
-	if (type === NodeType.TemplateLiteral) return true;
-	if (type === NodeType.BinaryExpression) {
-		return (
-			site.textOf(Part.operator, node) === "+" &&
-			(isPlainText(site, site.field(0, Field.left, node)) ||
-				isPlainText(site, site.field(0, Field.right, node)))
-		);
-	}
-	return type === NodeType.Literal && typeof site.value(node) === "string";
-};
-
-/**
- * @param {SyntaxPath} site the tree
- * @param {number} node a call
- * @returns {boolean} whether it is `console.log` of texts, for which the library's own will do
- */
-const isPlainLog = (site, node) => {
-	const callee = site.field(0, Field.callee, node);
-	if (dottedName(site, callee) !== "console.log") return false;
-	const count = site.fieldCount(Field.arguments, node);
-	const first = site.field(0, Field.arguments, node);
-	// Before others, a `%` may ask for one of them.
-	if (
-		count > 1 &&
-		(site.type(first) !== NodeType.Literal ||
-			String(site.value(first)).includes("%"))
-	) {
-		return false;
-	}
-	for (let i = 0; i < count; i++) {
-		if (!isPlainText(site, site.field(i, Field.arguments, node))) return false;
-	}
-	return true;
-};
-
-/**
- * @param {string} code a file's source
- * @param {"commonjs" | "module"} goal what it is
- * @returns {FileNames} what it requires and imports, and the globals of Node.js it names
- */
-const namesOfFile = (code, goal) => {
-	/** @type {FileNames} */
-	const names = {
-		requests: new Set(),
-		needed: new Set(),
-		imports: new Map(),
-		globals: new Set(),
-		exports: new Set(),
-		reexports: new Set()
-	};
-	/**
-	 * @param {SyntaxPath} site the tree
-	 * @param {number} node an import, or an export that may be one
-	 * @returns {void}
-	 */
-	const addImport = (site, node) => {
-		const source = site.field(0, Field.source, node);
-		if (source === 0 || site.type(source) !== NodeType.Literal) return;
-		const specifier = String(site.value(source));
-		let type = "";
-		const count =
-			site.type(node) === NodeType.ImportExpression
-				? 0
-				: site.fieldCount(Field.attributes, node);
-		for (let i = 0; i < count; i++) {
-			const item = site.field(i, Field.attributes, node);
-			type = String(site.value(site.field(0, Field.value, item)));
-		}
-		names.imports.set(importKey(specifier, type), { specifier, type });
-	};
-	/** @type {(site: SyntaxPath) => void} */
-	const visitImport = (site) => {
-		addImport(site, site.node);
-	};
-	const addExport = (/** @type {string} */ target) => {
-		const found = /^(?:module\.)?exports\.([^.]+)$/.exec(target);
-		if (found !== null) names.exports.add(found[1]);
-	};
-	/** @type {{ request: string, start: number }[]} */
-	const calls = [];
-	/** @type {{ start: number, end: number }[]} */
-	const attempts = [];
-	// How often the file names `console`, but for a plain `console.log`.
-	let consoles = 0;
-	new syntax.SourceProcessor()
-		.use({
-			[NodeType.TryStatement]: (site) => {
-				const block = site.field(0, Field.block, site.node);
-				attempts.push({ start: site.start(block), end: site.end(block) });
-			},
-			[NodeType.CallExpression]: (site) => {
-				if (isPlainLog(site, site.node)) consoles--;
-				const request = requestOf(site, site.node);
-				if (request !== "") {
-					names.requests.add(request);
-					calls.push({ request, start: site.start(site.node) });
-				}
-				const callee = dottedName(site, site.field(0, Field.callee, site.node));
-				const first = site.field(0, Field.arguments, site.node);
-				if (first === 0) return;
-				if (callee === "Object.defineProperty") {
-					const name = site.field(1, Field.arguments, site.node);
-					if (name !== 0 && site.type(name) === NodeType.Literal) {
-						addExport(`${dottedName(site, first)}.${String(site.value(name))}`);
-					}
-				} else if (/(?:^|\.)__export(?:Star)?$/.test(callee)) {
-					const all = requestOf(site, first);
-					if (all !== "") names.reexports.add(all);
-				}
-			},
-			[NodeType.AssignmentExpression]: (site) => {
-				const target = dottedName(site, site.field(0, Field.left, site.node));
-				addExport(target);
-				if (target !== "module.exports") return;
-				const value = site.field(0, Field.right, site.node);
-				const all = requestOf(site, value);
-				if (all !== "") names.reexports.add(all);
-				if (site.type(value) !== NodeType.ObjectExpression) return;
-				const count = site.fieldCount(Field.properties, value);
-				for (let i = 0; i < count; i++) {
-					const item = site.field(i, Field.properties, value);
-					if (site.type(item) !== NodeType.Property) {
-						const spread = requestOf(site, site.field(0, Field.argument, item));
-						if (spread !== "") names.reexports.add(spread);
-						continue;
-					}
-					const key = site.field(0, Field.key, item);
-					if (site.flag(Flag.computed, item)) continue;
-					names.exports.add(
-						site.type(key) === NodeType.Literal
-							? String(site.value(key))
-							: site.name(key)
-					);
-				}
-			},
-			[NodeType.ImportDeclaration]: visitImport,
-			[NodeType.ExportAllDeclaration]: visitImport,
-			[NodeType.ExportNamedDeclaration]: visitImport,
-			[NodeType.ImportExpression]: visitImport,
-			// A property too: `globalThis.process` is as good as `process`.
-			[NodeType.Identifier]: (site) => {
-				const name = site.name(site.node);
-				if (name === "console") consoles++;
-				else if (GLOBALS.has(name)) names.globals.add(name);
-			}
-		})
-		.process(code, { sourceType: goal });
-	if (consoles > 0) names.globals.add("console");
-	for (const { request, start } of calls) {
-		if (attempts.every((item) => !(item.start < start && start < item.end))) {
-			names.needed.add(request);
-		}
-	}
-	return names;
-};
-
-/**
- * @param {string} code a CommonJS file's source
- * @returns {Set<string>} what it requires by a literal
- */
-const requestsOf = (code) => namesOfFile(code, "commonjs").requests;
-
-/**
  * @param {string} name a global of Node.js
  * @returns {string} the source of what makes it, as Node.js does, once it is read
  */
@@ -302,91 +75,6 @@ Object.defineProperty(globalThis, "${name}", {
 	enumerable: false
 });`;
 };
-
-/**
- * @param {string} request what a file requires
- * @returns {string | null} the file of `library/node/` that is that module of Node.js, `null` for none
- */
-const nodeFile = (request) => {
-	if (!isBuiltin(request)) return null;
-	const name = request.replace(/^node:/, "").replace(/\//g, "-");
-	const file = path.join(NODE_LIBRARY, `${name}.js`);
-	return fs.existsSync(file) ? file : null;
-};
-
-/**
- * @param {string} file a file's absolute path
- * @param {string} code its source
- * @returns {"commonjs" | "module"} what Node.js takes it for
- */
-const goalOf = (file, code) => {
-	if (file.endsWith(".mjs")) return "module";
-	if (file.endsWith(".cjs")) return "commonjs";
-	for (let from = path.dirname(file); ; from = path.dirname(from)) {
-		const description = path.join(from, "package.json");
-		if (fs.existsSync(description)) {
-			const { type } = JSON.parse(fs.readFileSync(description, "utf8"));
-			if (type === "module" || type === "commonjs") return type;
-			break;
-		}
-		if (from === path.dirname(from)) break;
-	}
-	// Without a word on it, a file that only parses as a module is one.
-	return /^\s*(?:import|export)\b/m.test(code) && !isScript(code)
-		? "module"
-		: "commonjs";
-};
-
-/**
- * @param {string} code a file's source
- * @returns {boolean} whether it parses as CommonJS
- */
-const isScript = (code) => {
-	try {
-		syntax.parser.parseProgram(code, 0, { sourceType: "commonjs" });
-		/** @type {SyntaxTree} */ (syntax.parser.takeParsedTree()).release();
-		return true;
-	} catch (_err) {
-		return false;
-	}
-};
-
-/** @type {((directory: string, request: string) => string | false) | undefined} */
-let resolveModule;
-
-/**
- * @param {string} from a module's absolute path
- * @param {string} specifier what it imports
- * @returns {string | null} the file, `null` for none
- */
-const resolveImport = (from, specifier) => {
-	const known = nodeFile(specifier);
-	if (known !== null) return known;
-	if (specifier.startsWith("file:")) return fileURLToPath(specifier);
-	if (resolveModule === undefined) {
-		resolveModule = require("enhanced-resolve").create.sync({
-			conditionNames: ["node", "import", "module-sync"],
-			extensions: [".js", ".json", ".node"],
-			fullySpecified: true
-		});
-	}
-	try {
-		return (
-			/** @type {(directory: string, request: string) => string | false} */ (
-				resolveModule
-			)(path.dirname(from), specifier) || null
-		);
-	} catch (_err) {
-		return null;
-	}
-};
-
-// What a module imports instead of a CommonJS file or JSON: a module that has
-// what the file exports.
-const BRIDGE = "bridge\n";
-const JSON_MODULE = "json\n";
-// What a file gets instead of a module of Node.js there is none of here.
-const MISSING = "missing\n";
 
 /**
  * @param {string} target what the bridge requires
@@ -434,234 +122,291 @@ const missingSource = (name) => {
 	return parts.join("\n");
 };
 
+/** @type {Promise<Map<string, GraphFile>> | undefined} */
+let nodeLibrary;
+
+/**
+ * @returns {Promise<Map<string, GraphFile>>} the modules of Node.js the library has, by name
+ */
+const loadNodeLibrary = () => {
+	if (nodeLibrary === undefined) {
+		const names = fs.readdirSync(NODE_LIBRARY);
+		nodeLibrary = graphOf(
+			names.map((name) => path.join(NODE_LIBRARY, name))
+		).then(
+			(files) =>
+				new Map(
+					files.map((file, i) => [
+						names[i].slice(0, -3).replace(/-/g, "/"),
+						file
+					])
+				)
+		);
+	}
+	return nodeLibrary;
+};
+
+/**
+ * @param {GraphFile} entry a program's first file
+ * @returns {boolean} whether any of its files asks for a module or a global of Node.js
+ */
+const needsNode = (entry) => {
+	const files = new Set([entry]);
+	// The files grow as they are read.
+	for (const { globals, requests } of files) {
+		if (globals.size > 0) return true;
+		for (const { target } of requests) {
+			if (typeof target === "string") return true;
+			files.add(target);
+		}
+	}
+	return false;
+};
+
+/**
+ * What a file is compiled as: itself, what a module imports instead of one that
+ * is no module, or what makes a global.
+ * @typedef {object} Part
+ * @property {"file" | "bridge" | "json" | "missing" | "global"} kind which
+ * @property {GraphFile | undefined} file the file
+ * @property {string} name the module of Node.js there is none of here, or the global
+ */
+
 /**
  * The files of one program, as they are found.
  */
-class ProgramFiles {
+class ProgramUnits {
 	/**
+	 * @param {Map<string, GraphFile>} library the modules of Node.js the library has
 	 * @param {boolean} isDynamic whether a file that asks for no mode is dynamic
 	 */
-	constructor(isDynamic) {
+	constructor(library, isDynamic) {
+		/** @type {Map<string, GraphFile>} */
+		this.library = library;
+		/** @type {Map<GraphFile, string>} */
+		this.libraryNames = new Map();
+		for (const [name, file] of library) this.libraryNames.set(file, name);
 		/** @type {boolean} */
 		this.isDynamic = isDynamic;
-		// What each file is called here, by its place.
-		/** @type {Map<string, number>} */
+		// The place of each part, by its kind and then what it is of.
+		/** @type {Map<string, Map<GraphFile | string, number>>} */
 		this.places = new Map();
-		/** @type {Map<string, FileNames>} */
-		this.names = new Map();
+		/** @type {Part[]} */
+		this.parts = [];
 	}
 
 	/**
-	 * @param {string} key what a file is called here
+	 * @param {Part["kind"]} kind what the part is
+	 * @param {GraphFile | string} of the file it is of, or the name
 	 * @returns {number} its place
 	 */
-	placeOf(key) {
-		let place = this.places.get(key);
+	placeOf(kind, of) {
+		let known = this.places.get(kind);
+		if (known === undefined) {
+			known = new Map();
+			this.places.set(kind, known);
+		}
+		let place = known.get(of);
 		if (place === undefined) {
-			place = this.places.size;
-			this.places.set(key, place);
+			place = this.parts.length;
+			known.set(of, place);
+			this.parts.push(
+				typeof of === "string"
+					? { kind, file: undefined, name: of }
+					: { kind, file: of, name: "" }
+			);
 		}
 		return place;
 	}
 
 	/**
-	 * @param {string} file a file's absolute path
-	 * @param {string} code its source
-	 * @param {"commonjs" | "module"} goal what it is
-	 * @returns {FileNames} what it names
+	 * @param {GraphFile | string} target what an import leads to
+	 * @returns {number} the place of the module for it
 	 */
-	namesOf(file, code, goal) {
-		let names = this.names.get(file);
-		if (names === undefined) {
-			names = namesOfFile(code, goal);
-			this.names.set(file, names);
-		}
-		return names;
+	importPlace(target) {
+		const file =
+			typeof target === "string" ? this.library.get(target) || target : target;
+		if (typeof file === "string") return this.placeOf("bridge", file);
+		return this.placeOf(
+			file.kind === "json"
+				? "json"
+				: file.kind === "module"
+					? "file"
+					: "bridge",
+			file
+		);
 	}
 
 	/**
-	 * @param {string} file a CommonJS file's absolute path
-	 * @param {Set<string>} seen the files that lead here
+	 * @param {GraphFile | string} of a file, or the name of a module of Node.js
+	 * @param {Set<GraphFile>} seen the files that lead here
 	 * @returns {Set<string>} what it seems to export
 	 */
-	exportsOf(file, seen = new Set()) {
-		if (seen.has(file) || file.endsWith(".node")) return new Set();
-		if (file.startsWith(MISSING)) {
-			return new Set(Object.keys(require(file.slice(MISSING.length))));
+	exportsOf(of, seen = new Set()) {
+		if (typeof of === "string") return new Set(Object.keys(require(of)));
+		if (seen.has(of)) return new Set();
+		seen.add(of);
+		if (of.kind === "json") {
+			return new Set(Object.keys(new Object(JSON.parse(of.code))));
 		}
-		seen.add(file);
-		const code = fs.readFileSync(file, "utf8");
-		if (file.endsWith(".json")) {
-			const value = JSON.parse(code);
-			return new Set(
-				typeof value === "object" && value !== null ? Object.keys(value) : []
-			);
-		}
-		if (path.dirname(file) === NODE_LIBRARY) {
-			const name = path.basename(file, ".js").replace(/-/g, "/");
-			return new Set(Object.keys(require(name)));
-		}
-		const { exports, reexports } = this.namesOf(file, code, "commonjs");
-		const all = new Set(exports);
-		for (const request of reexports) {
-			const found = resolveRequire(file, request);
-			if (found !== null) {
-				for (const name of this.exportsOf(found, seen)) all.add(name);
-			}
+		const { names, requests } = of.exports;
+		const all = new Set(names);
+		for (const { request, target, isImport } of of.requests) {
+			if (isImport || !requests.has(request)) continue;
+			for (const name of this.exportsOf(target, seen)) all.add(name);
 		}
 		return all;
 	}
 
 	/**
-	 * @param {string} from a module's absolute path
-	 * @param {{ specifier: string, type: string }} wanted what it imports
-	 * @returns {number} the place of that module, `-1` for none
+	 * @param {Part} part a part
+	 * @returns {Unit} what is compiled for it
 	 */
-	importPlace(from, { specifier, type }) {
-		const file = resolveImport(from, specifier);
-		if (file === null || !fs.existsSync(file)) {
-			return isBuiltin(specifier)
-				? this.placeOf(`${BRIDGE}${MISSING}${specifier.replace(/^node:/, "")}`)
-				: -1;
+	unitOf({ kind, file, name }) {
+		if (kind === "global") return this.globalUnit(name);
+		if (kind === "missing") {
+			return { code: missingSource(name), file: name, goal: "commonjs" };
 		}
-		if (type === "json" || file.endsWith(".json")) {
-			return this.placeOf(`${JSON_MODULE}${file}`);
-		}
-		const isModule =
-			path.dirname(file) !== NODE_LIBRARY &&
-			goalOf(file, fs.readFileSync(file, "utf8")) === "module";
-		return this.placeOf(isModule ? file : `${BRIDGE}${file}`);
-	}
-
-	/**
-	 * @param {string} key what a file is called here
-	 * @returns {Unit} it
-	 */
-	unitOf(key) {
-		const known = GLOBALS.get(key);
-		if (known !== undefined) {
-			const { module } = known;
-			const file = /** @type {string} */ (nodeFile(module));
+		if (kind === "bridge") {
+			const known = file === undefined ? name : this.libraryNames.get(file);
+			const target = file === undefined ? name : file.file;
 			return {
-				code: globalSource(key),
-				file: key,
-				goal: "commonjs",
-				isLibrary: true,
-				isEager: true,
-				requires: new Map([[module, this.placeOf(file)]])
-			};
-		}
-		if (key.startsWith(BRIDGE)) {
-			const file = key.slice(BRIDGE.length);
-			return {
-				code: bridgeSource(file, this.exportsOf(file)),
-				file,
+				code: bridgeSource(
+					target,
+					known === undefined
+						? this.exportsOf(/** @type {GraphFile} */ (file))
+						: this.exportsOf(known)
+				),
+				file: target,
 				goal: "module",
 				isImported: true,
 				isBridge: true,
-				requires: new Map([[file, this.placeOf(file)]])
+				requires: new Map([
+					[
+						target,
+						file === undefined
+							? this.placeOf("missing", name)
+							: this.placeOf("file", file)
+					]
+				])
 			};
 		}
-		if (key.startsWith(MISSING)) {
-			const name = key.slice(MISSING.length);
+		const { code, file: at, kind: is } = /** @type {GraphFile} */ (file);
+		if (kind === "json") {
 			return {
-				code: missingSource(name),
-				file: name,
-				goal: "commonjs"
-			};
-		}
-		if (key.startsWith(JSON_MODULE)) {
-			const file = key.slice(JSON_MODULE.length);
-			return {
-				code: moduleOfText(fs.readFileSync(file, "utf8"), "json"),
-				file,
+				code: moduleOfText(code, "json"),
+				file: at,
 				goal: "module",
 				isImported: true
 			};
 		}
-		const code = fs.readFileSync(key, "utf8");
-		if (key.endsWith(".json")) {
-			return {
-				code: `module.exports = ${code};`,
-				file: key,
-				goal: "commonjs"
-			};
-		}
-		const isLibrary = path.dirname(key) === NODE_LIBRARY;
+		return is === "json"
+			? { code: `module.exports = ${code};`, file: at, goal: "commonjs" }
+			: this.fileUnit(/** @type {GraphFile} */ (file));
+	}
+
+	/**
+	 * @param {string} name a global of Node.js
+	 * @returns {Unit} what makes it
+	 */
+	globalUnit(name) {
+		const { module } = /** @type {{ module: string }} */ (GLOBALS.get(name));
+		return {
+			code: globalSource(name),
+			file: name,
+			goal: "commonjs",
+			isLibrary: true,
+			isEager: true,
+			requires: new Map([
+				[
+					module,
+					this.placeOf(
+						"file",
+						/** @type {GraphFile} */ (this.library.get(module))
+					)
+				]
+			])
+		};
+	}
+
+	/**
+	 * @param {GraphFile} file a file of code
+	 * @returns {Unit} it
+	 */
+	fileUnit(file) {
+		const { code } = file;
+		const libraryName = this.libraryNames.get(file);
+		const isLibrary = libraryName !== undefined;
 		const mode = modeOf(code);
 		const isStrict =
 			!isLibrary && (this.isDynamic ? mode === "strict" : mode !== "dynamic");
-		const goal = isLibrary || isStrict ? "commonjs" : goalOf(key, code);
-		const names = this.namesOf(key, code, goal);
+		const goal =
+			isLibrary || isStrict || file.kind !== "module" ? "commonjs" : "module";
 		if (!isLibrary && !isStrict) {
-			for (const name of names.globals) this.placeOf(name);
+			for (const name of file.globals) this.placeOf("global", name);
 		}
 		/** @type {Map<string, number>} */
 		const requires = new Map();
-		for (const request of goal === "module" ? [] : names.requests) {
-			// A strict file links those of its own program only.
-			if (isStrict && !request.startsWith(".")) continue;
-			const found = resolveRequire(key, request);
-			if (found !== null) {
-				requires.set(request, this.placeOf(found));
-			} else if (isBuiltin(request) && names.needed.has(request)) {
-				const name = request.replace(/^node:/, "");
-				requires.set(request, this.placeOf(`${MISSING}${name}`));
-			}
-		}
 		/** @type {Map<string, number>} */
 		const imports = new Map();
-		for (const [name, wanted] of names.imports) {
-			const place = this.importPlace(key, wanted);
-			if (place !== -1) imports.set(name, place);
+		for (const item of file.requests) {
+			const { request, target } = item;
+			if (item.isImport) {
+				imports.set(importKey(request, item.type), this.importPlace(target));
+				continue;
+			}
+			// A strict file links those of its own program only.
+			if (goal === "module" || (isStrict && !request.startsWith("."))) continue;
+			const found =
+				typeof target === "string"
+					? this.library.get(target) || target
+					: target;
+			if (typeof found !== "string") {
+				requires.set(request, this.placeOf("file", found));
+			} else if (!item.isOptional) {
+				requires.set(request, this.placeOf("missing", found));
+			}
 		}
 		return {
 			code,
-			file: isLibrary ? `node:${path.basename(key, ".js")}` : key,
+			file: isLibrary ? `node:${libraryName.replace(/\//g, "-")}` : file.file,
 			goal,
 			requires,
 			imports,
 			isLibrary,
 			isStrict,
 			...(goal === "module" && {
-				meta: {
-					dirname: path.dirname(key),
-					filename: key,
-					url: pathToFileURL(key).href
-				}
+				meta: path.isAbsolute(file.file)
+					? {
+							dirname: path.dirname(file.file),
+							filename: file.file,
+							url: pathToFileURL(file.file).href
+						}
+					: { url: file.file }
 			}),
-			isImported: this.placeOf(key) !== 0
+			isImported: this.placeOf("file", file) !== 0
 		};
 	}
 }
 
 /**
- * @param {string} from a file's absolute path
- * @param {string} request what it requires
- * @returns {string | null} the file, `null` for none to compile
- */
-const resolveRequire = (from, request) => {
-	const known = nodeFile(request);
-	if (known !== null) return known;
-	try {
-		const found = createRequire(from).resolve(request);
-		// A module of Node.js the library has not has no file.
-		return fs.existsSync(found) ? found : null;
-	} catch (_err) {
-		return null;
-	}
-};
-
-/**
  * @param {string} file a program's absolute path
  * @param {boolean=} isDynamic whether a file that asks for no mode is dynamic; true by default
- * @returns {Unit[]} its files, itself first; what cannot be found throws when it is required
+ * @param {Configuration=} config a webpack configuration to find and load its files with
+ * @returns {Promise<Unit[]>} its files, itself first; what cannot be found throws when it is required
  */
-const programUnits = (file, isDynamic = true) => {
-	const files = new ProgramFiles(isDynamic);
-	files.placeOf(file);
-	// The map grows as its files are read, and is read in that order.
-	return Array.from(files.places.keys(), (key) => files.unitOf(key));
+const programUnits = async (file, isDynamic = true, config = {}) => {
+	const [entry] = await graphOf([file], {
+		config,
+		globals: new Set(GLOBALS.keys())
+	});
+	const units = new ProgramUnits(
+		needsNode(entry) ? await loadNodeLibrary() : new Map(),
+		isDynamic
+	);
+	units.placeOf("file", entry);
+	// The parts grow as their units are made, and are made in that order.
+	return Array.from(units.parts, (part) => units.unitOf(part));
 };
 
-module.exports = { programUnits, requestsOf };
+module.exports = { programUnits };

@@ -18,14 +18,17 @@ const IRONCLAD = path.join(__dirname, "../../../tooling/ironclad");
  * @param {boolean=} isDynamic whether a file that asks for no mode is dynamic
  * @returns {Promise<import("../../../tooling/ironclad/dynamic/index.js").DynamicModule>} it compiled, with the files it requires
  */
-const compileRefused = (name, isDynamic) => {
+const compileRefused = async (name, isDynamic) => {
 	const { compileDynamic } = require("../../../tooling/ironclad/dynamic");
 	const { programUnits } = require("../../../tooling/ironclad/dynamic/program");
 
-	return compileDynamic(programUnits(path.join(REFUSED, name), isDynamic), {
-		optimize: false,
-		isSplit: true
-	});
+	return compileDynamic(
+		await programUnits(path.join(REFUSED, name), isDynamic),
+		{
+			optimize: false,
+			isSplit: true
+		}
+	);
 };
 
 describeCompiled("ironclad's programs of strict and dynamic files", () => {

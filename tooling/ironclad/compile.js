@@ -20058,7 +20058,7 @@ const main = async (args) => {
 
 	const { programUnits } = require("./dynamic/program");
 
-	const units = programUnits(file, flag !== -1);
+	const units = await programUnits(file, flag !== -1);
 	const { binary } = units.some(({ isStrict }) => isStrict === false)
 		? await require("./dynamic").compileDynamic(units)
 		: await compile(code, input, file);

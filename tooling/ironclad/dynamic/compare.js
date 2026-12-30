@@ -51,7 +51,7 @@ const run = async (exports, name) => {
 const compareDynamic = async (file, options, hostOptions) => {
 	const javascript = loadFresh(file);
 	const { exports, liveBlocks, liveCells } = instantiate(
-		await compileDynamic(programUnits(file), options),
+		await compileDynamic(await programUnits(file), options),
 		hostOptions
 	);
 	/** @type {string[]} */

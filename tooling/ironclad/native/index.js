@@ -81,7 +81,7 @@ const buildNative = (binary, sources, output, options) => {
  * @returns {Promise<void>} once it is built
  */
 const buildProgram = async (file, output, options) => {
-	const { binary } = await compileDynamic(programUnits(file));
+	const { binary } = await compileDynamic(await programUnits(file));
 	buildNative(
 		binary,
 		["main.c", "zones.c"].map((name) => path.join(__dirname, name)),

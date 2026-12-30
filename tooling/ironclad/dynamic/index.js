@@ -13,7 +13,6 @@
 
 const crypto = require("crypto");
 const fs = require("fs");
-const { createRequire } = require("module");
 const path = require("path");
 const v8 = require("v8");
 const { compile } = require("../compile");
@@ -22,7 +21,6 @@ const { linkBoundary } = require("./crossings");
 const { ProgramEmitter } = require("./emit");
 const { INTRINSICS } = require("./intrinsics");
 const { globalsOf, lowerProgram } = require("./lower");
-const { requestsOf } = require("./program");
 const { reach, takeApart, usesOf } = require("./reach");
 const { fillOnUse } = require("./segments");
 
@@ -924,30 +922,28 @@ const building = new Map();
 
 /**
  * @param {number} first the place of the evaluator's first file among the library's
- * @returns {Unit[]} the evaluator's files
+ * @returns {Promise<Unit[]>} the evaluator's files
  */
-const evaluatorUnits = (first) => {
-	const places = new Map([[EVALUATOR, first]]);
+const evaluatorUnits = async (first) => {
+	const { graphOf } = require("./graph");
+
+	const files = await graphOf([EVALUATOR], {
+		isWanted: (file) => EVALUATOR_FILES.has(file)
+	});
 	/** @type {Unit[]} */
 	const units = [];
-	// The map grows as its files are read, and is read in that order.
-	for (const file of places.keys()) {
-		const text = fs.readFileSync(file, "utf8");
-		const { resolve } = createRequire(file);
+	// The files grow as their requests are read, and are read in that order.
+	for (const { code, file, requests } of files) {
 		/** @type {Map<string, number>} */
 		const requires = new Map();
-		for (const request of requestsOf(text)) {
-			const found = resolve(request);
-			if (!EVALUATOR_FILES.has(found)) continue;
-			let place = places.get(found);
-			if (place === undefined) {
-				place = first + places.size;
-				places.set(found, place);
-			}
-			requires.set(request, place);
+		for (const { request, target } of requests) {
+			if (typeof target === "string") continue;
+			let place = files.indexOf(target);
+			if (place === -1) place = files.push(target) - 1;
+			requires.set(request, first + place);
 		}
 		units.push({
-			code: text,
+			code,
 			file: `evaluator/${path.basename(file)}`,
 			goal: "commonjs",
 			requires
@@ -968,21 +964,29 @@ const partsOf = (name) =>
 
 /**
  * @param {string[]} parts the parts it has
- * @returns {Unit[]} the library's files: `start.js`, then `index.js`, then the others
+ * @returns {string[]} the names of the library's files: `start.js`, then `index.js`, then the others
  */
-const libraryUnits = (parts) => {
-	const evaluates = parts.includes(EVALUATOR_PART);
+const libraryNames = (parts) => {
 	const files = fs.readdirSync(LIBRARY).filter((name) => {
 		if (!name.endsWith(".js")) return false;
 		if (SHARED.has(name)) return parts.some((part) => PARTS.has(part));
 		return partsOf(name).every((part) => parts.includes(part));
 	});
 	files.sort();
-	const ordered = [
+	return [
 		"start.js",
 		"index.js",
 		...files.filter((name) => name !== "start.js" && name !== "index.js")
 	];
+};
+
+/**
+ * @param {string[]} parts the parts it has
+ * @returns {Promise<Unit[]>} the library's files, in the order of `libraryNames`, then the evaluator's
+ */
+const libraryUnits = async (parts) => {
+	const evaluates = parts.includes(EVALUATOR_PART);
+	const ordered = libraryNames(parts);
 	/** @type {Map<string, number>} */
 	const requires = new Map(
 		ordered.map((name, i) => [`./${name.slice(0, -3)}`, i])
@@ -1004,7 +1008,7 @@ const libraryUnits = (parts) => {
 			isLibrary: true,
 			requires
 		})),
-		...(evaluates ? evaluatorUnits(ordered.length) : [])
+		...(evaluates ? await evaluatorUnits(ordered.length) : [])
 	];
 };
 
@@ -1153,7 +1157,7 @@ const buildLibrary = async (linked, boundary) => {
 	const evaluates = linked.includes(EVALUATOR_PART);
 	const binaryen = await loadBinaryen();
 	const { runtime, signatures } = await buildRuntime(evaluates, boundary);
-	const units = libraryUnits(linked);
+	const units = await libraryUnits(linked);
 	/** @type {LibraryParts | undefined} */
 	let parts;
 	const program = lowerProgram(
@@ -1222,8 +1226,12 @@ const libraryCache = (parts) => {
 		}
 	}
 	hash.update(require("binaryen/package.json").version);
-	for (const { file, code } of libraryUnits(parts)) {
-		hash.update(file).update(code);
+	const files = [
+		...libraryNames(parts).map((name) => path.join(LIBRARY, name)),
+		...(parts.includes(EVALUATOR_PART) ? EVALUATOR_FILES : [])
+	];
+	for (const file of files) {
+		hash.update(path.basename(file)).update(fs.readFileSync(file));
 	}
 	return path.join(
 		compiler,
