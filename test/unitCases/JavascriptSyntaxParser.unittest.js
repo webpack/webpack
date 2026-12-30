@@ -1908,6 +1908,24 @@ describe("fromEstreeObject", () => {
 });
 
 describe("Parser.tokenizer", () => {
+	it("should round a radix literal past the safe integers once", () => {
+		const source = fixture(
+			"javascript",
+			"minify-radix-literals-above-max-safe-integer"
+		);
+		for (const parser of [Parser, WebpackParser]) {
+			const values = [...parser.tokenizer(source, { ecmaVersion: "latest" })]
+				.map(({ value }) => value)
+				.filter((value) => typeof value === "number");
+			expect(values).toEqual([
+				Number("0x1000000000000281"),
+				Number("0x10000000000002810"),
+				2 ** 53 + 4,
+				2 ** 54 + 8
+			]);
+		}
+	});
+
 	it("should stop iterating at eof and keep returning eof", () => {
 		const tokenizer = Parser.tokenizer(
 			fixture(
