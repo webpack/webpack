@@ -66,7 +66,7 @@ function check(){var local;console.log("before");local.missing}try{check()}catch
 ## prints {"mode":"minify","compress":true,"mangle":true,"module":false}: code
 
 ```
-function check(){var o;console.log("before"),o.missing}try{check()}catch(o){console.log(o.name)}
+function check(){console.log("before"),(void 0).missing}try{check()}catch(o){console.log(o.name)}
 ```
 
 ## prints {"mode":"copy"}: code

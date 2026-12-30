@@ -116,7 +116,7 @@ function node(type,id,state,key,map){return{type:type,id:id,state:state,key:key,
 ## prints {"mode":"minify","ecma":2020,"compress":{"toplevel":true,"passes":1},"mangle":false}: code
 
 ```
-module.exports=(id,values)=>function(id,state,key,map){return{type:9,id,state,key,map}}(id,void 0,void 0,values),console.log(Object.keys(module.exports(1,2)).join(),module.exports(1,2).key),console.log(`undefined`in{undefined},`undefined`in{undefined});
+module.exports=(id,values)=>({type:9,id,state:void 0,key:void 0,map:values}),console.log(Object.keys(module.exports(1,2)).join(),module.exports(1,2).key),console.log(`undefined`in{undefined},`undefined`in{undefined});
 ```
 
 ## prints {"mode":"copy"}: code

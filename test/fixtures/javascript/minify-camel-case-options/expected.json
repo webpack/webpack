@@ -22,7 +22,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function e(){return 1}class n{}t(1).toBe(1),t(e.",
+		"contains": "function e(){return 1}t(1).toBe(1),t(e.name).toBe(\"namedFunction\"),t(c",
 		"presets": [
 			"default"
 		],

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function u(l){return e.push(\"hit\"+String",
+		"contains": "e=l(e)||1}(a)))}),console.log(e.join());",
 		"presets": [
 			"default"
 		],

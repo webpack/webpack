@@ -157,7 +157,7 @@ var c=0;!function(a){a=0}([{0:c=c+1,length:c=1+c},typeof void function(){console
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var c=0;c+=1,c=1+c,console.log("typeof void",c),c++,console.log("void",c),c++,c++,console.log("after",c),c++,console.log("property",c),console.log(c);
+console.log("typeof void",2),console.log("void",3),console.log("after",5),console.log("property",6),console.log(6);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

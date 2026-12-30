@@ -81,7 +81,7 @@ function () {
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-for(var i;;)g(i);!function(){for(var i;;)g(i)}(),h(),h(),function(){for(var i;;)g(i)}();
+for(;;)g(void 0);!function(){for(;;)g(void 0)}(),h(),h(),function(){for(;;)g(void 0)}();
 ```
 
 ## prints {"mode":"copy"}: code

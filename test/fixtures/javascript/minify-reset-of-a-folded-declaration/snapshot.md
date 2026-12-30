@@ -232,7 +232,7 @@ var log=[];function make(value){log.push("make"+String(value));return value?0:"m
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function make(e){return log.push("make"+String(e)),e?0:"made"}function hit(e){return log.push("hit"+String(e)),e}var fallback={member:1};function name(e){}function member(e){make(e)&&fallback.member}function chooses(e){e||hit(1)}function otherwise(e){e&&hit(1)}[null,0,1,"text"].forEach(function(e){log.push(String(name(e))),log.push(String(member(e))),log.push(String(chooses(e))),log.push(String(otherwise(e)))}),console.log(log.join());
+var log=[];function make(e){return log.push("make"+String(e)),e?0:"made"}function hit(e){return log.push("hit"+String(e)),e}var fallback={member:1};function name(e){}function member(e){make(e)&&fallback.member}function chooses(e){e||hit(1)}function otherwise(e){e&&hit(1)}[null,0,1,"text"].forEach(function(e){log.push(String(name())),log.push(String(member(e))),log.push(String(chooses(e))),log.push(String(otherwise(e)))}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code

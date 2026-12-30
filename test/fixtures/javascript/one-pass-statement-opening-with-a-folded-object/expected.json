@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var o=\"1/;console.log('text ran');//\";console.log(\"array read\"),{v:1}/",
+		"contains": "function(e){e!==1&&console.log(\"swapped\"),console.log(\"after\")}(Math.r",
 		"presets": [
 			"default"
 		],

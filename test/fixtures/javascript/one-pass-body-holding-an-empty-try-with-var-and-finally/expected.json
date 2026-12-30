@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(n){var l;r.push(\"x\"),r.push(typeof l)}else r.push(\"no\");i",
+		"contains": "if(n){r.push(\"x\"),r.push(\"undefined\")}else r.push(\"no\");if(n)var u;els",
 		"presets": [
 			"default"
 		],

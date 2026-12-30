@@ -201,7 +201,7 @@ var top=typeof top;console.log(top);function same(o){return o&&o.b}console.log(s
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var top=typeof top;console.log(top);function same(o){return o&&o.b}console.log(same({b:1}),same(null));function after(){return 1}console.log(after());function dead(){var a;return typeof a}console.log(dead());function exits(f){f(void 0)}exits(console.log);function loop(o){var k;for(var k in o);return k}console.log(loop({x:1}));
+var top=typeof top;console.log(top);function same(o){return o&&o.b}console.log(same({b:1}),same(null));function after(){return 1}console.log(after());function dead(){return"undefined"}console.log(dead());function exits(f){f(void 0)}exits(console.log);function loop(o){var k;for(var k in o);return k}console.log(loop({x:1}));
 ```
 
 ## prints {"mode":"copy"}: code

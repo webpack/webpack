@@ -201,7 +201,7 @@ var log=[];function run(value){return log.push(value),value}function returned(x)
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var log=[];function run(n){return log.push(n),n}console.log((run(1),2),[(run(3),4)],run((run(5),6)),(run(8),"nine").length,!(run(10),0),function(n){return run(11),12}(),log);
+var log=[];function run(n){return log.push(n),n}console.log((run(1),2),[(run(3),4)],run((run(5),6)),(run(8),"nine").length,!(run(10),0),function(){return run(11),12}(),log);
 ```
 
 ## prints {"mode":"copy"}: code

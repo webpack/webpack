@@ -82,7 +82,7 @@ function pick(flag){if(flag)var seen=false;return seen?"bad":"ok"}function count
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-function pick(flag){return`ok`}function count(flag){return flag?`set`:`unset`}console.log(pick(!0),pick(!1),count(!1));
+function pick(flag){return`ok`}function count(flag){return flag?`set`:`unset`}console.log(pick(),pick(),count(!1));
 ```
 
 ## prints {"mode":"copy"}: code

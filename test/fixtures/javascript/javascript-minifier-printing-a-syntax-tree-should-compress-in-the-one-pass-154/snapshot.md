@@ -168,7 +168,7 @@ Program[0,350] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-g(function(n){return n()}(function(){return 7})+3),g(9),g(function(n){return n.v}({v:5})+3);
+g(function(n){return n()}(function(){return 7})+3),g(9),g({v:5}.v+3);
 ```
 
 ## prints {"mode":"copy"}: code

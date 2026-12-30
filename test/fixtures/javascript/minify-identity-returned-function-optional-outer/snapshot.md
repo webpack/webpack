@@ -47,14 +47,7 @@ const id=x=>x;console.log(id(x=>x+1)?.(1));
 ## prints {"compress":{"defaults":false,"evaluate":true,"inline":true,"reduce_vars":true,"side_effects":true,"unused":true,"toplevel":true},"mangle":false,"module":false,"mode":"minify","ecma":2020}: code
 
 ```
-console.log((x=>x+1)(1));
-```
-
-## prints {"mode":"copy"}: code
-
-```
-const id=x=>x;console.log(id(x=>x+1)?.(1));
-
+console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"optionalAnswer"}}: code
@@ -67,4 +60,11 @@ console.log(2);
 
 ```
 {"profiles":166,"actualScript":83,"actualModule":83,"recovered":true}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const id=x=>x;console.log(id(x=>x+1)?.(1));
+
 ```

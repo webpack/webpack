@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known bug: source character frequencies change after compression, so the next pass chooses different mangled names"
-	},
-	{
-		"relation": "second pass",
-		"contains": "!0,s),o(!1,s),c(),c(),(s.method,!0),typeof s.method,u(!0,i)===u(!1,i))",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

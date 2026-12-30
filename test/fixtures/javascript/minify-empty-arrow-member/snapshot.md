@@ -125,13 +125,13 @@ export async function awaited(){let value;const empty=()=>{};value=await load();
 ## prints {"mode":"minify","module":true,"compress":{},"mangle":false}: code
 
 ```
-export async function awaited(){let value;value=await load(),await(()=>{})().then(()=>consume(value))}export function named(){return(()=>{})().then(consume)}export function direct(){return(()=>{})().value}export function asynchronous(){return(async()=>{})().then(consume)}export function argument(){return(void effect()).then(consume)}
+export async function awaited(){let value;value=await load(),await(void 0).then(()=>consume(value))}export function named(){return(void 0).then(consume)}export function direct(){return(void 0).value}export function asynchronous(){return(async()=>{})().then(consume)}export function argument(){return(void effect()).then(consume)}
 ```
 
 ## prints {"mode":"minify","module":true,"compress":{},"mangle":true}: code
 
 ```
-export async function awaited(){let e;e=await load(),await(()=>{})().then(()=>consume(e))}export function named(){return(()=>{})().then(consume)}export function direct(){return(()=>{})().value}export function asynchronous(){return(async()=>{})().then(consume)}export function argument(){return(void effect()).then(consume)}
+export async function awaited(){let e;e=await load(),await(void 0).then(()=>consume(e))}export function named(){return(void 0).then(consume)}export function direct(){return(void 0).value}export function asynchronous(){return(async()=>{})().then(consume)}export function argument(){return(void effect()).then(consume)}
 ```
 
 ## prints {"mode":"minify","module":true,"compress":{"inline":false},"mangle":false}: code
@@ -143,7 +143,7 @@ export async function awaited(){let value,empty=()=>{};value=await load(),await 
 ## prints {"mode":"minify","module":true,"compress":{"reduce_vars":false},"mangle":false}: code
 
 ```
-export async function awaited(){let value;value=await load(),await(()=>{})().then(()=>consume(value))}export function named(){return(()=>{})().then(consume)}export function direct(){return(()=>{})().value}export function asynchronous(){return(async()=>{})().then(consume)}export function argument(){return(void effect()).then(consume)}
+export async function awaited(){let value;value=await load(),await(void 0).then(()=>consume(value))}export function named(){return(void 0).then(consume)}export function direct(){return(void 0).value}export function asynchronous(){return(async()=>{})().then(consume)}export function argument(){return(void effect()).then(consume)}
 ```
 
 ## prints {"mode":"minify","module":true,"compress":false,"mangle":false}: code

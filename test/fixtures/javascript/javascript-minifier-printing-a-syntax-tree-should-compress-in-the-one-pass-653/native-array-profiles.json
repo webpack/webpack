@@ -1388,11 +1388,11 @@
     "unchangedFirst": false,
     "file": "getter.mjs",
     "control": {
-      "first": "var e={get value(){return 1}};x=[0/0],console.log(e.value);",
-      "next": "var e={get value(){return 1}};x=[NaN],console.log(e.value);",
-      "plain": "var e={get value(){return 1}};x=[0/0],console.log(e.value);",
-      "renamed": "var e={get value(){return 1}};x=[0/0],console.log(e.value);",
-      "renamePlain": "var e={get value(){return 1}};x=[0/0],console.log(e.value);"
+      "first": "x=[0/0],console.log({get value(){return 1}}.value);",
+      "next": "x=[NaN],console.log({get value(){return 1}}.value);",
+      "plain": "x=[0/0],console.log({get value(){return 1}}.value);",
+      "renamed": "x=[0/0],console.log({get value(){return 1}}.value);",
+      "renamePlain": "x=[0/0],console.log({get value(){return 1}}.value);"
     },
     "controlFlags": {
       "compression": false,

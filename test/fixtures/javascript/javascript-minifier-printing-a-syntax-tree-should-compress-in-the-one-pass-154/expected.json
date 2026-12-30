@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(n){return n()}(function(){return 7})+3),g(9),g(func",
+		"contains": "function(n){return n()}(function(){return 7})+3),g(9),g({v:5}.v+3);",
 		"presets": [
 			"default"
 		],

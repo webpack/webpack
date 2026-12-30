@@ -192,7 +192,7 @@ function a(){let t;return(t=o.f)()}function b(){let t;return(t=o?.f)``}function 
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-function a(){return(0,o.f)()}function b(){return(0,o?.f)``}function c(){return(0,eval)(x)}function d(){return g(o.f)+o.h}function e(){return f()}function h(){let t;return(t=o.f).g}function i(){let t;return typeof(t=x)}function j(){return o.f,!0}function k(){var t;return f(t=o.f),function(){return t}}
+function a(){return(0,o.f)()}function b(){return(0,o?.f)``}function c(){return(0,eval)(x)}function d(){return g(o.f)+o.h}function e(){return f()}function h(){return o.f.g}function i(){return typeof x}function j(){return o.f,!0}function k(){var t;return f(t=o.f),function(){return t}}
 ```
 
 ## prints {"mode":"copy"}: code

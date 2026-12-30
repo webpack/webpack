@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "return e||!t||!r",
+		"contains": "||!1)===t,!1),console.log(\"commented\"),console.log(\"no\"),console.log(!",
 		"presets": [
 			"default"
 		],
