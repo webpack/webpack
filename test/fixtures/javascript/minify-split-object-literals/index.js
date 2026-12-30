@@ -85,4 +85,34 @@
 		second: value(2)
 	};
 	log("accessor", accessor.first, accessor.second);
+
+	// `arguments` tells a method, which can't construct, from a function.
+	const calleeOf = (list) => list.callee;
+	const quoted = {
+		first() {
+			return "prototype" in arguments["callee"];
+		}
+	};
+	const keyed = {
+		first() {
+			return "prototype" in arguments[value("callee")];
+		}
+	};
+	const passed = {
+		first() {
+			return "prototype" in calleeOf(arguments);
+		}
+	};
+	const nested = {
+		first() {
+			return (() => "prototype" in arguments.callee)();
+		}
+	};
+	const counted = {
+		first() {
+			return arguments.length;
+		}
+	};
+	log("counted", counted.first(1, 2));
+	log("arguments", quoted.first(), keyed.first(), passed.first(), nested.first());
 })();
