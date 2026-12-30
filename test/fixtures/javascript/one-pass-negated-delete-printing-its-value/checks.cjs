@@ -324,10 +324,11 @@ module.exports.check = (source) => {
 					assert.equal(after.raw, written.raw, "source behavior changed");
 				}
 				if (!process.versions.bun) {
+					const before = gzipSync(profile.control[phase], { level: 9 }).length;
+					const after = gzipSync(printed[phase], { level: 9 }).length;
 					assert(
-						gzipSync(printed[phase], { level: 9 }).length <=
-							gzipSync(profile.control[phase], { level: 9 }).length,
-						"a phase grew under canonical Node gzip9"
+						after <= before,
+						`${profile.id} (${profile.name}) ${phase} grew under canonical Node gzip9: ${before} -> ${after}`
 					);
 				}
 			}

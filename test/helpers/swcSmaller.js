@@ -27,8 +27,7 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
 			"swc minifier: fixture/issues/2011/actual/input.js",
 			"swc minifier: fixture/issues/7241/input.js",
-			"swc minifier: fixture/next/33458/static/chunks/pages/spread-be872e60d968a0f7/input.js",
-			"swc minifier: fixture/next/46887/input.js"
+			"swc minifier: fixture/next/33458/static/chunks/pages/spread-be872e60d968a0f7/input.js"
 		]
 	],
 	[
@@ -37,7 +36,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what terser's `collapse_vars` tests cover",
-		["terser compress: collapse_vars/collapse_vars_throw"]
+		[]
 	],
 	[
 		"swc goes further than webpack on what swc's `fixture/next` tests cover",

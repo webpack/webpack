@@ -1,0 +1,10 @@
+[
+	{
+		"relation":"idempotence", "contains":"rename-only", "presets":["default"],
+		"why":"Name ranking counts source frequencies before compression, so the second pass swaps the helper and loop names."
+	},
+	{
+		"relation":"second pass", "contains":"function", "presets":["default"],
+		"why":"The default preset retains a loop helper on the first pass; analyzing its shortened body permits the move on the second pass."
+	}
+]

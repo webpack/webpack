@@ -1,0 +1,10 @@
+[
+	{
+		"relation":"idempotence", "contains":"rename-only", "presets":["default"],
+		"why":"Name ranking counts source frequencies before compression, so the second pass can swap the helper and parameter names."
+	},
+	{
+		"relation":"second pass", "contains":"function", "presets":["default"],
+		"why":"The default preset retains the helper while renaming; its compression-only reread moves the helper into its call and keeps its arguments frame."
+	}
+]
