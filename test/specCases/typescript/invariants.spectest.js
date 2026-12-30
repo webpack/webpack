@@ -488,6 +488,39 @@ describe("TypeScript fixtures", () => {
 		);
 	});
 
+	it("refuses a minify option for a kept tree of TypeScript", () => {
+		const source = fixture("typescript", "type-arguments-trailing-comma");
+		const message = /prints with no minify option or plugin yet/;
+		for (const typescript of /** @type {(true | "strip")[]} */ ([
+			true,
+			"strip"
+		])) {
+			const { tree } = new SourceProcessor().process(source, {
+				typescript,
+				tree: true
+			});
+			const options = /** @type {const} */ ({
+				mode: "minify",
+				compress: false
+			});
+			expect(() => new SourceProcessor().process(tree, options)).toThrow(
+				message
+			);
+			expect(() =>
+				new SourceProcessor()
+					.use(compressionPlugin)
+					.process(tree, { mode: "minify" })
+			).toThrow(message);
+			expect(() =>
+				new SourceProcessor().process(source, {
+					typescript,
+					tree: true,
+					compress: false
+				})
+			).toThrow(message);
+		}
+	});
+
 	it("prints a full tree whose JavaScript a visitor edits", () => {
 		const { NodeType } = parser;
 		const source = fixture("typescript", "edited-by-a-visitor");

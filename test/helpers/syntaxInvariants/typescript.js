@@ -227,8 +227,74 @@ const sequenceItems = (value) =>
 		: [value];
 
 /**
+ * @param {JsonObject} node a node
+ * @returns {boolean} whether it is a number too big for a double, or `1 / 0`
+ */
+const isInfinity = ({ type, raw, operator, left, right }) =>
+	(type === "Literal" && Number(raw) === Infinity) ||
+	(type === "BinaryExpression" &&
+		operator === "/" &&
+		isObject(left) &&
+		left.value === 1 &&
+		isObject(right) &&
+		right.value === 0);
+
+// The nodes whose names a map may hold no place of.
+/** @type {Set<number>} */
+const UNMAPPED = new Set([
+	parser.NodeType.ExportAllDeclaration,
+	parser.NodeType.ExportSpecifier,
+	parser.NodeType.ImportSpecifier,
+	parser.NodeType.MetaProperty,
+	parser.NodeType.TSModuleDeclaration
+]);
+
+// The nodes that hold a key.
+/** @type {Set<number>} */
+const KEYED = new Set([
+	parser.NodeType.Property,
+	parser.NodeType.PropertyDefinition,
+	parser.NodeType.MethodDefinition,
+	parser.NodeType.TSAbstractPropertyDefinition,
+	parser.NodeType.TSAbstractMethodDefinition,
+	parser.NodeType.TSPropertySignature,
+	parser.NodeType.TSMethodSignature
+]);
+
+/**
+ * @param {string} code a print
+ * @param {string} source its source
+ * @returns {string[]} the names each of the two spells once, which a map holds a place of
+ */
+const mapAnchors = (code, source) => {
+	const { Field, NodeType } = parser;
+	/** @type {Set<string>} */
+	const names = new Set();
+	new SourceProcessor()
+		.use({
+			[NodeType.Identifier]: (path) => {
+				const parent = /** @type {number} */ (path.parent);
+				const type = path.type(parent);
+				// No map holds a place of `b` in `a.b`, a member's key or a module's name.
+				if (
+					!UNMAPPED.has(type) &&
+					(type !== NodeType.MemberExpression ||
+						path.field(0, Field.property, parent) !== path.node) &&
+					(!KEYED.has(type) || path.field(0, Field.key, parent) !== path.node)
+				) {
+					names.add(path.name());
+				}
+			}
+		})
+		.process(code, { typescript: true });
+	return [...names].filter((name) =>
+		[code, source].every((text) => text.split(name).length === 2)
+	);
+};
+
+/**
  * A tree with what every print of it keeps: `() => { return a }` is `() => a`,
- * `(a, b), c` is `a, b, c`, a quoted name is that name, an empty statement nothing.
+ * `(a, b), c` is `a, b, c`, a quoted name is that name, `1e999` is `1/0`, an empty statement nothing.
  * @param {JsonValue} value a plain tree
  * @returns {JsonValue} it, as each print says it
  */
@@ -256,6 +322,7 @@ const printedTree = (value) => {
 	if (type === "SequenceExpression") {
 		return { type, expressions: sequenceItems(value).map(printedTree) };
 	}
+	if (isInfinity(value)) return { type: "Literal", value: "Infinity" };
 	/** @type {JsonObject} */
 	const printed = {};
 	for (const key of Object.keys(value)) {
@@ -384,7 +451,10 @@ const fullTree = {
 				});
 				return [
 					...difference("the print with a map differs", printed, code),
-					...mapReports(code, map, text, { names: true }).map((report) => ({
+					...mapReports(code, map, text, {
+						names: true,
+						anchors: mapAnchors(code, text)
+					}).map((report) => ({
 						...report,
 						relation: FULL_PRINT_RELATION
 					})),
