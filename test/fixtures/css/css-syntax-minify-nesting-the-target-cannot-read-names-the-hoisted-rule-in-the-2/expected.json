@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "-> i,a:hover{--webpack-light:",
+		"presets": [
+			"legacy"
+		],
+		"why": "two rules whose lists join leave their dark-scheme copies side by side, as rules written apart do, and only a second print reads those as neighbors"
+	}
+]

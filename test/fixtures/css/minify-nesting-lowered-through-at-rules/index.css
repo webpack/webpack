@@ -1,0 +1,13 @@
+.a { .t { @media print { .dark & { color: white; } } } }
+.b { color: red; @media (min-width: 100px) { color: blue; .x { color: tan; } margin: 0; } color: green; }
+.c { @supports (display: grid) { @media print { top: 0; } } }
+.d { @layer x { top: 0; .y { left: 0; } } @layer z; }
+.e { @container (min-width: 1px) { top: 0; } }
+.f { @scope (.g) { top: 0; } @unknown x { .h { top: 0; } } }
+.i { animation: k 1s; @keyframes k { from { top: 0; } } }
+.j { @media print {} .k {} }
+@media print { .l { top: 0; } .m { .n { top: 0; } } .o { left: 0; } }
+@supports (display: grid) { @keyframes q { from { top: 0; } } .r { .s { top: 0; } } }
+.t::-ms-clear { .u { top: 0; } }
+.v { .w::-ms-clear { .x { top: 0; } } .y { top: 0; } }
+. { @media print { top: 0; } .aa { top: 0; } }

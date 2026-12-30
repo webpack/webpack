@@ -44,7 +44,7 @@ a,e{>b{c{top:0}}}
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-:is(:is(a,e)>b) c{top:0}
+:is(a,e)>b c{top:0}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,0 +1,21 @@
+/* top */
+.card, .box {
+  color: red; /* after red */
+
+  /* about title */
+  .title, > .foot {
+    margin: 0 auto;
+    &:hover { color: BLUE }
+    .dark & { /* in dark */ color: white }
+  }
+
+  @media (min-width: 100px) { /* m */
+    padding: 1px;
+    .x { top: 0 }
+  }
+  /* late */
+  width: 10px;
+}
+
+@layer a { .p { &.q { top: 1px } } }
+.z{ x: y }

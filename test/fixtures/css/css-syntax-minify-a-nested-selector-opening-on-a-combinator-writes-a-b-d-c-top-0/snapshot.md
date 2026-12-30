@@ -45,7 +45,7 @@ a{&~d,b{c{top:0}}}
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-:is(a~d,a b) c{top:0}
+:is(a b,a~d) c{top:0}
 ```
 
 ## prints {"mode":"copy"}: code

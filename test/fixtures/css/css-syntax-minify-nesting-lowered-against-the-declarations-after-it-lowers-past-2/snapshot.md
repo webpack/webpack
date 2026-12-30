@@ -52,7 +52,7 @@ Stylesheet[0,54]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]},"transforms":{"removeDeadRules":false}}: code
 
 ```
-.a{color:red;.b{color:blue}color:green;.b{color:blue}}
+.a{color:red}.a .b{color:blue}.a{color:green}.a .b{color:blue}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code

@@ -1,0 +1,15 @@
+[
+	{
+		"mode": "beautify",
+		"environment": { "browsers": ["chrome 100"] },
+		"behavior": true
+	},
+	{
+		"mode": "beautify",
+		"environment": { "browsers": ["chrome 130"] }
+	},
+	{
+		"mode": "beautify",
+		"environment": { "browsers": ["chrome 60"] }
+	}
+]

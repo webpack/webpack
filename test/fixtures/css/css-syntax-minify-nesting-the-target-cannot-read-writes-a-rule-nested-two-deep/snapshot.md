@@ -47,7 +47,7 @@ a{color:red;& b{& c{color:green}}}
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-a{color:red}:is(a b) c{color:green}
+a{color:red}a b c{color:green}
 ```
 
 ## prints {"mode":"copy"}: code

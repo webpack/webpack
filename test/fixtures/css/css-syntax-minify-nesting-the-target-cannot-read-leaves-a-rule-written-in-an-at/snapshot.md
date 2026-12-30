@@ -40,7 +40,7 @@ a{color:red;@media print{color:blue}}
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-a{color:red;@media print{color:blue}}
+a{color:red}@media print{a{color:blue}}
 ```
 
 ## prints {"mode":"copy"}: code
