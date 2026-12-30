@@ -37,7 +37,7 @@ function f(a){a;g()}
 ## prints {"mode":"minify","compress":{"toplevel":false,"side_effects":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){n,g()}
+function f(a){a,g()}
 ```
 
 ## prints {"mode":"copy"}: code

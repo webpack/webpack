@@ -67,19 +67,19 @@ function f(a){var s=0;for(let a=0;a<3;a++)s+=a;for(const k of[1,2])s+=k;return s
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-function f(a){var r=0;for(let a=0;a<3;a++)r+=a;for(let a of[1,2])r+=a;return r+a}
+function f(a){var f=0;for(let a=0;a<3;a++)f+=a;for(let a of[1,2])f+=a;return f+a}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"safari10":true}: code
 
 ```
-function f(a){var r=0;for(let o=0;o<3;o++)r+=o;for(let o of[1,2])r+=o;return r+a}
+function f(a){var f=0;for(let o=0;o<3;o++)f+=o;for(let o of[1,2])f+=o;return f+a}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"safari10":true}}: code
 
 ```
-function f(a){var r=0;for(let o=0;o<3;o++)r+=o;for(let o of[1,2])r+=o;return r+a}
+function f(a){var f=0;for(let o=0;o<3;o++)f+=o;for(let o of[1,2])f+=o;return f+a}
 ```
 
 ## prints {"mode":"copy"}: code

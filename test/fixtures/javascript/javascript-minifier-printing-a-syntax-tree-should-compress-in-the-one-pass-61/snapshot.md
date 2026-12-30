@@ -33,7 +33,7 @@ Program[0,18] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-{using n=b()}
+{using a=b()}
 ```
 
 ## prints {"mode":"copy"}: code

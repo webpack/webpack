@@ -9,7 +9,7 @@
       "mangle": true,
       "compress": false
     },
-    "first": "var n=0;function e(){return false}e()||3&&(n=1)&&0;console.log(n);"
+    "first": "var f=0;function n(){return false}n()||3&&(f=1)&&0;console.log(f);"
   },
   {
     "name": "one-pass-unread-operand-folding-to-an-assignment",
@@ -23,7 +23,7 @@
         "evaluate": false
       }
     },
-    "first": "var n=0;n=1,console.log(n);"
+    "first": "var f=0;f=1,console.log(f);"
   },
   {
     "name": "one-pass-unread-operand-folding-to-an-assignment",
@@ -37,7 +37,7 @@
         "reduce_vars": false
       }
     },
-    "first": "var n=0;n=1,console.log(n);"
+    "first": "var f=0;f=1,console.log(f);"
   },
   {
     "name": "one-pass-unread-operand-folding-to-an-assignment",
@@ -51,7 +51,7 @@
         "defaults": false
       }
     },
-    "first": "var n=0;n=1;console.log(n);"
+    "first": "var f=0;f=1;console.log(f);"
   },
   {
     "name": "one-pass-unread-operand-folding-to-an-assignment",
@@ -65,7 +65,7 @@
         "sideEffects": false
       }
     },
-    "first": "var n=0;n=1,0,console.log(n);"
+    "first": "var f=0;f=1,0,console.log(f);"
   },
   {
     "name": "one-pass-unread-operand-folding-to-an-assignment",
@@ -79,7 +79,7 @@
         "expression": true
       }
     },
-    "first": "var n=0;n=1,console.log(n);"
+    "first": "var f=0;f=1,console.log(f);"
   },
   {
     "name": "one-pass-unread-operand-folding-to-an-assignment",
@@ -93,7 +93,7 @@
         "inline": false
       }
     },
-    "first": "var n=0;function e(){return!1}e()||(n=1),console.log(n);"
+    "first": "var f=0;function n(){return!1}n()||(f=1),console.log(f);"
   },
   {
     "name": "one-pass-unread-operand-folding-to-an-assignment",
@@ -107,7 +107,7 @@
         "pristineGlobals": false
       }
     },
-    "first": "var n=0;n=1,console.log(n);"
+    "first": "var f=0;f=1,console.log(f);"
   },
   {
     "name": "one-pass-unread-operand-folding-to-an-assignment",
@@ -121,7 +121,7 @@
         "unsafe": true
       }
     },
-    "first": "var n=0;n=1,console.log(n);"
+    "first": "var f=0;f=1,console.log(f);"
   },
   {
     "name": "one-pass-unread-operand-folding-to-an-assignment",
@@ -137,7 +137,7 @@
         }
       }
     },
-    "first": "var n=0;n=1,console.log(n);"
+    "first": "var f=0;f=1,console.log(f);"
   },
   {
     "name": "one-pass-unread-operand-folding-to-an-assignment",
@@ -153,7 +153,7 @@
         ]
       }
     },
-    "first": "var n=0;n=1,console.log(n);"
+    "first": "var f=0;f=1,console.log(f);"
   },
   {
     "name": "one-pass-unread-operand-folding-to-an-assignment",
@@ -168,7 +168,7 @@
         "comments": "all"
       }
     },
-    "first": "// ordinary retained owner token\nvar n=0;n=1,console.log(n);"
+    "first": "// ordinary retained owner token\nvar f=0;f=1,console.log(f);"
   },
   {
     "name": "one-pass-unread-operand-keeping-an-assignment",
@@ -180,7 +180,7 @@
       "mangle": true,
       "compress": false
     },
-    "first": "var n=0;function e(){return false}e()||((n=1)||0);e()||(n=2,n=3)&&1;console.log(n);"
+    "first": "var b=0;function f(){return false}f()||((b=1)||0);f()||(b=2,b=3)&&1;console.log(b);"
   },
   {
     "name": "one-pass-unread-operand-keeping-an-assignment",
@@ -194,7 +194,7 @@
         "evaluate": false
       }
     },
-    "first": "var n=0;n=1,n=2,n=3,console.log(n);"
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
   },
   {
     "name": "one-pass-unread-operand-keeping-an-assignment",
@@ -208,7 +208,7 @@
         "reduce_vars": false
       }
     },
-    "first": "var n=0;n=1,n=2,n=3,console.log(n);"
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
   },
   {
     "name": "one-pass-unread-operand-keeping-an-assignment",
@@ -222,7 +222,7 @@
         "defaults": false
       }
     },
-    "first": "var n=0;n=1;n=2,n=3;console.log(n);"
+    "first": "var b=0;b=1;b=2,b=3;console.log(b);"
   },
   {
     "name": "one-pass-unread-operand-keeping-an-assignment",
@@ -236,7 +236,7 @@
         "sideEffects": false
       }
     },
-    "first": "var n=0;n=1,n=2,n=3,1,console.log(n);"
+    "first": "var b=0;b=1,b=2,b=3,1,console.log(b);"
   },
   {
     "name": "one-pass-unread-operand-keeping-an-assignment",
@@ -250,7 +250,7 @@
         "expression": true
       }
     },
-    "first": "var n=0;n=1,n=2,n=3,console.log(n);"
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
   },
   {
     "name": "one-pass-unread-operand-keeping-an-assignment",
@@ -264,7 +264,7 @@
         "inline": false
       }
     },
-    "first": "var n=0;function e(){return!1}e()||(n=1),e()||(n=2,n=3),console.log(n);"
+    "first": "var b=0;function f(){return!1}f()||(b=1),f()||(b=2,b=3),console.log(b);"
   },
   {
     "name": "one-pass-unread-operand-keeping-an-assignment",
@@ -278,7 +278,7 @@
         "pristineGlobals": false
       }
     },
-    "first": "var n=0;n=1,n=2,n=3,console.log(n);"
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
   },
   {
     "name": "one-pass-unread-operand-keeping-an-assignment",
@@ -292,7 +292,7 @@
         "unsafe": true
       }
     },
-    "first": "var n=0;n=1,n=2,n=3,console.log(n);"
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
   },
   {
     "name": "one-pass-unread-operand-keeping-an-assignment",
@@ -308,7 +308,7 @@
         }
       }
     },
-    "first": "var n=0;n=1,n=2,n=3,console.log(n);"
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
   },
   {
     "name": "one-pass-unread-operand-keeping-an-assignment",
@@ -324,7 +324,7 @@
         ]
       }
     },
-    "first": "var n=0;n=1,n=2,n=3,console.log(n);"
+    "first": "var b=0;b=1,b=2,b=3,console.log(b);"
   },
   {
     "name": "one-pass-unread-operand-keeping-an-assignment",
@@ -339,6 +339,6 @@
         "comments": "all"
       }
     },
-    "first": "// ordinary retained owner token\nvar n=0;n=1,n=2,n=3,console.log(n);"
+    "first": "// ordinary retained owner token\nvar b=0;b=1,b=2,b=3,console.log(b);"
   }
 ]

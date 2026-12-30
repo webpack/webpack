@@ -70,7 +70,7 @@ function last(a,b){return a,b}function first(a,b){return b,a}function voided(a){
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function last(t,n){return n}function first(t,n){return t}function voided(t){}console.log(last(),first(),voided());
+function last(n,t){return t}function first(n,t){return n}function voided(n){}console.log(last(),first(),voided());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

@@ -159,7 +159,7 @@ var log=[];if(0)var shifted;shifted<<=0,log.push(shifted);if(0)var counted;count
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];if(0)var shifted;shifted<<=0,log.push(shifted);if(0)var counted;counted++,log.push(counted);for(var key in{})var unsigned;unsigned>>>=0,log.push(unsigned);var outer=10;function shadow(){if(0)var e;return e>>>1}log.push(shadow(),outer),console.log(log.join(","));
+var log=[];if(0)var shifted;shifted<<=0,log.push(shifted);if(0)var counted;counted++,log.push(counted);for(var key in{})var unsigned;unsigned>>>=0,log.push(unsigned);var outer=10;function shadow(){if(0)var o;return o>>>1}log.push(shadow(),outer),console.log(log.join(","));
 ```
 
 ## prints {"mode":"copy"}: code

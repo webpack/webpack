@@ -181,7 +181,7 @@ function sequenceResult(){let count=0;return count=1+count,count=1+count}functio
 ## prints {"mode":"minify","ecma":2020,"module":false,"mangle":true}: code
 
 ```
-function sequenceResult(){let e=0;return e=1+e,e=1+e}function localLet(){let e={};return e.bar=void 0,e}function localVar(){var e=1;globalThis[console.log(e)]=void 0}const result=localLet();console.log(sequenceResult(),Object.prototype.hasOwnProperty.call(result,`bar`),result.bar),localVar();
+function sequenceResult(){let l=0;return l=1+l,l=1+l}function localLet(){let l={};return l.bar=void 0,l}function localVar(){var l=1;globalThis[console.log(l)]=void 0}const result=localLet();console.log(sequenceResult(),Object.prototype.hasOwnProperty.call(result,`bar`),result.bar),localVar();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"ecma":2020}: code

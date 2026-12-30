@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "for(;void n(););var o=1;n();",
+		"contains": "or(;void f(););var n=1;f();",
 		"presets": [
 			"default"
 		],

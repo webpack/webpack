@@ -124,7 +124,7 @@ var log=[];function a(value){log.push("a"+value);return value}function loop(t,u)
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function a(o){return log.push("a"+o),o}function loop(o,l){for(var n=0;n<2;n++)log.push(n),a(o)||a(l)&&log.push("z")}loop(0,1),loop(1,0),console.log(log.join());
+var log=[];function a(o){return log.push("a"+o),o}function loop(o,l){for(var u=0;u<2;u++)log.push(u),a(o)||a(l)&&log.push("z")}loop(0,1),loop(1,0),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

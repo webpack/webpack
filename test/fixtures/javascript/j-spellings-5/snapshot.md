@@ -103,7 +103,7 @@ function run(list){console.log(list.length);function each(f){for(var i=0;i<list.
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function run(o){console.log(o.length),function(l){for(var n=0;n<o.length;n++)l(o[n])}(console.log)}run([1,2]),function(){console.log(3)}.call(this),console.log(4);
+function run(l){console.log(l.length),function(o){for(var n=0;n<l.length;n++)o(l[n])}(console.log)}run([1,2]),function(){console.log(3)}.call(this),console.log(4);
 ```
 
 ## prints {"mode":"copy"}: code

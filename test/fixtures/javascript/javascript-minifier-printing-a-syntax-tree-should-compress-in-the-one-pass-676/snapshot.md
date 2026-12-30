@@ -73,7 +73,7 @@ x=[new"abc1def",new(-1),new 1,new(g(1))];
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"literalNew"}}: check
 
 ```
-throws: literal new authored diagnostic phase changed
+{"profiles":136,"actualScript":68,"actualModule":68,"recovered":true}
 ```
 
 ## prints {"mode":"copy"}: code

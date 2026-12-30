@@ -100,10 +100,10 @@ function f(p){var o=[p];g();g();g();g();g();g();g();g();g();g();g();g();g();g();
 ## prints {"mode":"minify","compress":false,"mangle":true}: code
 
 ```
-length 12029, sha256 a7b68369200b07a0
-function f(o){var n=[o];g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();
+length 12029, sha256 48d4d28c0e141239
+function f(o){var f=[o];g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();
 …
-();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();h(n)}
+();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();h(f)}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code

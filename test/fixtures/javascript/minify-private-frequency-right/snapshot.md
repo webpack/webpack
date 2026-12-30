@@ -60,7 +60,7 @@ class Box{#zzzzzzzzzzzzzzzzzzzzzzzzzzzz=7;read(){const value=this.#zzzzzzzzzzzzz
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2022}: code
 
 ```
-class Box{#e=7;read(){return this.#e}}console.log((new Box).read());
+class Box{#o=7;read(){return this.#o}}console.log((new Box).read());
 ```
 
 ## prints {"mode":"copy"}: code

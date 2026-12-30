@@ -55,7 +55,7 @@ function f(){function g(a,b){return a}g=h;return[g(1,2),g(3,4)]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){function n(n,t){return n}return[(n=h)(1,2),n(3,4)]}
+function f(){function n(n,g){return n}return[(n=h)(1,2),n(3,4)]}
 ```
 
 ## prints {"mode":"copy"}: code

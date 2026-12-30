@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(e=>e===1)(i)&&i++):e<1&&i++;for(;i<3;++i)console.log(\"tick\",i)}(e,t,n",
+		"contains": "(e=>e===1)(d)&&d++):e<1&&d++;for(;d<3;++d)console.log(\"tick\",d)}(e,t,n",
 		"presets": [
 			"default"
 		],

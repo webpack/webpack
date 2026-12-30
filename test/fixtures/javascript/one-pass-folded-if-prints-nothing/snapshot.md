@@ -187,7 +187,7 @@ var log=[];function first(){log.push("first")}function plain(x){first(),log.push
 ## prints {"mode":"minify","compress":{"passes":1},"mangle":{}}: code
 
 ```
-var log=[];function first(){log.push("first")}function plain(n){first(),log.push("plain",n)}function labeled(n){first(),log.push("labeled",n)}function broken(){first(),log.push("broken")}function constant(){first(),log.push("constant")}plain(1),labeled(1),broken(),constant(),console.log(log.join());
+var log=[];function first(){log.push("first")}function plain(i){first(),log.push("plain",i)}function labeled(i){first(),log.push("labeled",i)}function broken(){first(),log.push("broken")}function constant(){first(),log.push("constant")}plain(1),labeled(1),broken(),constant(),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

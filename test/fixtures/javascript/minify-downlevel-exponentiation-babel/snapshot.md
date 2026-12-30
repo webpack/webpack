@@ -171,7 +171,7 @@ var _of,log=[],box={value:3},of=function(o){return log.push(o),o},count=2;count*
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-var a,o=[],t={value:3},p=function(a){return o.push(a),a},r=2;r**=3,t[a=p(`value`)]=Math.pow(t[a],p(2)),console.log(r,t.value,512,4,Math.pow(p(2),p(5)),.5,(r**=2)+1,o.join());
+var a,o=[],t={value:3},h=function(a){return o.push(a),a},p=2;p**=3,t[a=h(`value`)]=Math.pow(t[a],h(2)),console.log(p,t.value,512,4,Math.pow(h(2),h(5)),.5,(p**=2)+1,o.join());
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

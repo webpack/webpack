@@ -114,7 +114,7 @@ var log=[];function read(object){return object?.first,object?.second,object?.fir
 ## prints {"mode":"minify","ecma":2020,"compress":{"pure_getters":false,"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var n=[];function t(n){return n?.first,n?.second,n?.first.length,1}t({get first(){n.push(`first`);return``},get second(){n.push(`second`)}}),t(null),console.log(n.join());
+var n=[];function s(n){return n?.first,n?.second,n?.first.length,1}s({get first(){n.push(`first`);return``},get second(){n.push(`second`)}}),s(null),console.log(n.join());
 ```
 
 ## prints {"mode":"copy"}: code

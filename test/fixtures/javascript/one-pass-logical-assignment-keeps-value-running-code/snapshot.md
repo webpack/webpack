@@ -186,7 +186,7 @@ var n=[];function a(a){return n.push(a),2}function r(n){var r=a("or");return n||
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"namedCurrentReturnData"}}: check
 
 ```
-throws: quoted-eight changed an excluded named-return owner
+{"profiles":47,"actualScript":9,"actualModule":38,"recovered":true,"engineIdentifierChecks":11}
 ```
 
 ## prints {"mode":"copy"}: code

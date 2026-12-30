@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!function(e){var r,t;for(let o=0;o<e.length;o++){if(r=e[o],t={log:[]},",
+		"contains": "!function(e){var r,o;for(let t=0;t<e.length;t++){if(r=e[t],o={log:[]},",
 		"presets": [
 			"default"
 		],

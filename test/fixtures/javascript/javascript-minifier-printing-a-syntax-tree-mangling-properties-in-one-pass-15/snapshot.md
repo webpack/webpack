@@ -47,7 +47,7 @@ var o={zFooBar:1,zBazQux:2};console.log(o.zFooBar,o.zBazQux);
 ## prints {"mode":"minify","nameCache":{"props":{"props":{"$zFooBar":"x","$zBazQux":"o"}}},"compress":{},"mangle":{"cache":null,"properties":{"cache":{"props":{}}}}}: code
 
 ```
-var o={o:1,u:2};console.log(o.o,o.u);
+var o={o:1,B:2};console.log(o.o,o.B);
 ```
 
 ## prints {"mode":"minify","nameCache":{"props":{"props":{"$zFooBar":"x"}}},"compress":{},"mangle":{"cache":null,"properties":{}}}: code

@@ -37,5 +37,5 @@ export const t=[(l,c)=>g(l,c)];
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-export const t=[(c,e)=>g(c,e)];
+export const t=[(c,l)=>g(c,l)];
 ```

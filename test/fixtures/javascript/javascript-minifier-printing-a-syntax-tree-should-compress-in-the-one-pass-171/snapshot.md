@@ -42,7 +42,7 @@ function f(a,c){var b=a+1;return[b]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n,r){return[n+1]}
+function f(a,n){return[a+1]}
 ```
 
 ## prints {"mode":"copy"}: code

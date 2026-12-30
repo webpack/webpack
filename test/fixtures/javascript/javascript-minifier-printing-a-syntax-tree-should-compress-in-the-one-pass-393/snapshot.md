@@ -39,7 +39,7 @@ function f(a,b){x(a?a:b)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a,n){x(a||n)}
+function f(a,b){x(a||b)}
 ```
 
 ## prints {"mode":"copy"}: code

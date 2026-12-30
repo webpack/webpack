@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only",
+		"contains": "=1}={},[i]=[];function n(o=void 0,{b:d}={}){return[o,d]}console.log(o,",
 		"presets": [
 			"default"
 		],
@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function d(o=void 0,{b:n}={}){return[o,n]}console.log(o,n,i,0,d());",
+		"contains": "function n(o=void 0,{b:d}={}){return[o,d]}console.log(o,d,i,0,n());",
 		"presets": [
 			"default"
 		],

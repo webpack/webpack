@@ -82,7 +82,7 @@ var values=[0,null,true,"foo",false,-1/0,void 0];values.forEach(function(x){valu
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-var values=[0,null,!0,`foo`,!1,-1/0,void 0];values.forEach(function(o){values.forEach(function(a){values.forEach(function(n){console.log(o&&a||n)})})});
+var values=[0,null,!0,`foo`,!1,-1/0,void 0];values.forEach(function(o){values.forEach(function(a){values.forEach(function(l){console.log(o&&a||l)})})});
 ```
 
 ## prints {"mode":"copy"}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n=t[d]+n,e+=n;return s[0]=n,s[1]=e,s}",
+		"contains": "d=s[e]+d,n+=d;return t[0]=d,t[1]=n,t}",
 		"presets": [
 			"default"
 		],

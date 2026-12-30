@@ -39,7 +39,7 @@ function f(a){if(a)x();else y()}
 ## prints {"mode":"minify","compress":{"toplevel":false,"conditionals":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(e){if(e)x();else y()}
+function f(f){if(f)x();else y()}
 ```
 
 ## prints {"mode":"copy"}: code

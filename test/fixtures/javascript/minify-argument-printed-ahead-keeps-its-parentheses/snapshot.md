@@ -218,7 +218,7 @@ var seen=[];function log(){seen.push(arguments.length+":"+Array.prototype.join.c
 ## prints {"mode":"minify","compress":{},"mangle":{},"toplevel":true}: code
 
 ```
-var n=[];function t(){n.push(arguments.length+":"+Array.prototype.join.call(arguments))}t(!0),t(!0),t(8),t(3),console.log(n.join(" "));
+var n=[];function r(){n.push(arguments.length+":"+Array.prototype.join.call(arguments))}r(!0),r(!0),r(8),r(3),console.log(n.join(" "));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -218,13 +218,13 @@ export function logVariables(var1,var2,var3,var4,var5,var6,var7,var8,var9,var10,
 ## prints {"compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":{"reserved":["$"]},"mode":"minify","module":true,"sourceType":"module"}: code
 
 ```
-export function logVariables(o,e,n,l,t,r,i,a,s,c,u,g,f,p,d,b,m,x,h,v,y,w,k,S,E,C,T,A,O,P,I,M,D,R,N,L,F,j,V,_,B,H,G,U,W,X,z,q,K,Y,Q,Z,J,oo,eo,no,lo,to,ro,io){console.log(o,e,n,l,t,r,i,a,s,c,u,g,f,p,d,b,m,x,h,v,y,w,k,S,E,C,T,A,O,P)}
+export function logVariables(o,l,e,n,a,c,g,i,r,s,t,b,f,p,u,x,V,d,h,j,k,m,q,v,w,y,z,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,W,X,Y,Z,_,oo,lo,eo,no,ao,co,go){console.log(o,l,e,n,a,c,g,i,r,s,t,b,f,p,u,x,V,d,h,j,k,m,q,v,w,y,z,A,B,C)}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"reserved":["$"]}}: code
 
 ```
-export function logVariables(o,e,n,l,t,r,i,a,s,c,u,g,f,p,d,b,m,x,h,v,y,w,k,S,E,C,T,A,O,P,I,M,D,R,N,L,F,j,V,_,B,H,G,U,W,X,z,q,K,Y,Q,Z,J,oo,eo,no,lo,to,ro,io){console.log(o,e,n,l,t,r,i,a,s,c,u,g,f,p,d,b,m,x,h,v,y,w,k,S,E,C,T,A,O,P)}
+export function logVariables(o,l,e,n,a,c,g,i,r,s,t,b,f,p,u,x,V,d,h,j,k,m,q,v,w,y,z,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,W,X,Y,Z,_,oo,lo,eo,no,ao,co,go){console.log(o,l,e,n,a,c,g,i,r,s,t,b,f,p,u,x,V,d,h,j,k,m,q,v,w,y,z,A,B,C)}
 ```
 
 ## prints {"mode":"copy"}: code

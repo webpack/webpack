@@ -1176,37 +1176,37 @@ border : rebeccapurple`,styled.div`
     margin: 0;
   }
 `,styled.div`
-  ${t}
+  ${p}
   baz
 `,styled.span`
   foo
-  ${t}
+  ${p}
   baz
 `,styled.div`
   foo
-  ${t}
+  ${p}
   ${baz}
 `,styled.span`
   ${e}
-  ${t}
+  ${p}
 `,styled.div`
   ${e} bar
 `,styled.span`
-  ${e} ${t}
+  ${e} ${p}
   baz: ${e}
 `,styled.span`
 ${e};
-${t};
+${p};
 `,styled.span`
-${e}: ${t};
+${e}: ${p};
 `,styled.span`
-${e}: ${t}
-`,styled.span`
-${e}:
-${t}
+${e}: ${p}
 `,styled.span`
 ${e}:
-${t};
+${p}
+`,styled.span`
+${e}:
+${p};
 `,styled.a`
   ${feedbackCountBlockCss}
   text-decoration: none;
@@ -1241,7 +1241,7 @@ ${t};
 `,e=styled.div`
   display: flex;
   ${o=>o.useMixin&&r}
-`,t=(styled.div`
+`,p=(styled.div`
   color: red
 `,styled.div`
   color: red;

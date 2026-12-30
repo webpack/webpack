@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "o=console.log;let{a:t}={get a(){return o(\"getter\")}},{b:n}={__proto__:",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "}={},{}={},{h:{}}={h:{}},[g]=[],{...i}=(o(\"value\"),[]);",
+		"contains": "}={},{}={},{h:{}}={h:{}},[a]=[],{...k}=(o(\"value\"),[]);",
 		"presets": [
 			"default"
 		],

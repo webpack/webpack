@@ -45,7 +45,7 @@ function f(a,o){if(a)return;for(var k of o)g(k)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(o,r){if(!o)for(var f of r)g(f)}
+function f(f,o){if(!f)for(var r of o)g(r)}
 ```
 
 ## prints {"mode":"copy"}: code

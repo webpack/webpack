@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(t){return- -t()}(()=>1),2,1,- --{a:3}.a);",
+		"contains": "function(a){return- -a()}(()=>1),2,1,- --{a:3}.a);",
 		"presets": [
 			"default"
 		],

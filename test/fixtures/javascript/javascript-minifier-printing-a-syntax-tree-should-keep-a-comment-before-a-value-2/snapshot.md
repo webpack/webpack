@@ -57,10 +57,10 @@ function h(c){if(c.x)return c;return 2}console.log(h({x:1}).x,h({}));
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"}}: code
 
 ```
-function h(n){
+function h(c){
 /*c
 */
-return n.x?n:2}console.log(h({x:1}).x,h({}));
+return c.x?c:2}console.log(h({x:1}).x,h({}));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{var e=0;e<2}f(),a in b;",
+		"contains": "{var o=0;o<2}f(),a in b;",
 		"presets": [
 			"default"
 		],

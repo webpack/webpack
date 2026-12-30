@@ -38,7 +38,7 @@ function f(a){if(a){}else g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(e){e||g()}
+function f(f){f||g()}
 ```
 
 ## prints {"mode":"copy"}: code

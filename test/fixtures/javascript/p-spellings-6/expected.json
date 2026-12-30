@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n=o(a),r,a]}console.log(foo,y,f(String));",
+		"contains": "n=o(r),f,r]}console.log(foo,y,f(String));",
 		"presets": [
 			"default"
 		],

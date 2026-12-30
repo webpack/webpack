@@ -44,7 +44,7 @@ function f(a){var b=a+1;return"x"+b+"y"}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){return"x"+(n+1)+"y"}
+function f(a){return"x"+(a+1)+"y"}
 ```
 
 ## prints {"mode":"copy"}: code

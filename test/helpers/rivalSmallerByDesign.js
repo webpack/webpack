@@ -100,7 +100,6 @@ const BY_DESIGN = [
 		[
 			"swc minifier: fixture/issues/6279/2/input.js",
 			"swc minifier: fixture/issues/9468/input.js",
-			"swc minifier: fixture/issues/emotion/react/2/input.js",
 			"swc minifier: full/issues/8288/input.js",
 			"swc minifier: full/vercel/ms/1/input.js",
 			"terser compress: collapse_vars/issue_2436_8"
@@ -109,10 +108,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"swc moves a function read once into the loop calling it, which makes the function anew each turn; webpack keeps the function outside unless it can eliminate the call without recreating the function",
-		[
-			"swc minifier: fixture/issues/12128/input.js",
-			"terser compress: functions/issue_2476"
-		]
+		["terser compress: functions/issue_2476"]
 	],
 	[
 		"SWC_SMALLER",
@@ -226,10 +222,6 @@ const BY_DESIGN = [
 			"terser compress: issue-2001/export_default_class_2",
 			"terser compress: issue-2001/export_default_func_2",
 			"terser compress: issue-2001/export_func_2",
-			"terser compress: reduce_vars/issue_2450_4",
-			"terser compress: reduce_vars/issue_3113_5",
-			"terser compress: reduce_vars/perf_1",
-			"terser compress: reduce_vars/perf_5",
 			"terser compress: reduce_vars/var_assign_5"
 		]
 	],

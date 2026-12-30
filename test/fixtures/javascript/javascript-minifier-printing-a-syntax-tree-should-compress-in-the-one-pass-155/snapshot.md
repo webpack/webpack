@@ -41,7 +41,7 @@ function f(a){if(0)x();Math.PI}
 ## prints {"mode":"minify","compress":{"toplevel":false,"builtins_ecma":2020},"mangle":{"toplevel":false},"format":{"comments":false}}: code
 
 ```
-function f(t){}
+function f(f){}
 ```
 
 ## prints {"mode":"copy"}: code

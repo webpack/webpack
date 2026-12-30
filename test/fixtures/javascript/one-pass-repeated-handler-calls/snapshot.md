@@ -31,5 +31,5 @@ function id(value){console.log(value)}id("handler");id("handler");return id("han
 ## prints {"mode":"minify","sourceType":"event-handler","compress":{},"mangle":true}: code
 
 ```
-function e(e){console.log(e)}e("handler");e("handler");return e("handler")
+function d(d){console.log(d)}d("handler");d("handler");return d("handler")
 ```

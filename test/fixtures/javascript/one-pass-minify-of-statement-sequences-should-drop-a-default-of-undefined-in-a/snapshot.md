@@ -84,7 +84,7 @@ var{c=void 0,d=1}={},[x=void 0]=[];function f(a=void 0,{b=void 0}={}){return[a,b
 ## prints {"mode":"minify","ecma":5,"compress":{},"mangle":{}}: code
 
 ```
-var{c,d=1}={},[x]=[];function f(o=void 0,{b:n}={}){return[o,n]}console.log(c,d,x,0,f());
+var{c,d=1}={},[x]=[];function f(o=void 0,{b:d}={}){return[o,d]}console.log(c,d,x,0,f());
 ```
 
 ## prints {"mode":"minify","ecma":2015,"compress":{},"mangle":{}}: code

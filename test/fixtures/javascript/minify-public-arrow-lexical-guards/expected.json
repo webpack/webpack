@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";let t={get value(){return r.push(\"get\"),8}};console.log(t.value,r.joi",
+		"contains": ";let a={get value(){return l.push(\"get\"),8}};console.log(a.value,l.joi",
 		"presets": [
 			"default"
 		],

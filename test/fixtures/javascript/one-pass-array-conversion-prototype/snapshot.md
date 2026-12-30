@@ -92,7 +92,7 @@ Array.prototype.__proto__={valueOf:()=>7};function convert(flag){return[+[flag==
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-Array.prototype.__proto__={valueOf:()=>7};function convert(r){return[+[r===1,null],-[r===1,null],+[0,r===1,1]]}console.log(JSON.stringify(convert(1)));
+Array.prototype.__proto__={valueOf:()=>7};function convert(l){return[+[l===1,null],-[l===1,null],+[0,l===1,1]]}console.log(JSON.stringify(convert(1)));
 ```
 
 ## prints {"mode":"minify","compress":{"pureConversions":false},"mangle":false}: code

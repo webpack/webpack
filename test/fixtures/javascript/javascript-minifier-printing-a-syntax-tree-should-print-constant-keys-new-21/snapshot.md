@@ -44,7 +44,7 @@ export function q(x,o){return x?o.read():o.read()}
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":{},"module":true}: code
 
 ```
-export function q(r,e){return r,e.read()}
+export function q(o,r){return o,r.read()}
 ```
 
 ## prints {"mode":"copy"}: code

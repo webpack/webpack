@@ -41,7 +41,7 @@ function f(a,b){return a instanceof b?!0:!1}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n,t){return n instanceof t}
+function f(n,a){return n instanceof a}
 ```
 
 ## prints {"mode":"copy"}: code

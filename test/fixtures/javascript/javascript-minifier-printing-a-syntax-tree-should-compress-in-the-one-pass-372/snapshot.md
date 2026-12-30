@@ -46,7 +46,7 @@ function f(){try{g()}catch(r){h(r)}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"ecma":2020}: code
 
 ```
-function f(){try{g()}catch(t){h(t)}}
+function f(){try{g()}catch(c){h(c)}}
 ```
 
 ## prints {"mode":"copy"}: code

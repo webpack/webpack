@@ -322,7 +322,7 @@ Program[0,1054] sourceType="module"
 ## prints {"mode":"minify","sourceType":"script","compress":{"inline":false,"reduce_vars":false,"collapse_vars":false},"mangle":true,"ecma":2021}: code
 
 ```
-!function(){function n(){return 1}function t(){return[n].concat(say(1))}var r=[t(),t()];say(r.length,given(1))}(),function(){function n(){return 1}function t(){return[n,1]}var r=[t(),t()];say(r.length,given(1))}(),function(){function n(){return 1}function t(){return[n,1]}var r=[t(),t()];say(r===1,given(say)())}(),function(){function n(){return 1}function t(){return[n,1]}var r=[0,t()];say(r,r)}(),function(){function n(){return 1}function t(){return[n,1]}var r=[t(),t()];say(r[0][0]===r[1][0],r[given(0)][0]())}(),function(n,t=1){say([n,say(2),n,t,n,t].map(String).join(`,`))}(1,2);
+!function(){function n(){return 1}function t(){return[n].concat(say(1))}var c=[t(),t()];say(c.length,given(1))}(),function(){function n(){return 1}function t(){return[n,1]}var c=[t(),t()];say(c.length,given(1))}(),function(){function n(){return 1}function t(){return[n,1]}var c=[t(),t()];say(c===1,given(say)())}(),function(){function n(){return 1}function t(){return[n,1]}var c=[0,t()];say(c,c)}(),function(){function n(){return 1}function t(){return[n,1]}var c=[t(),t()];say(c[0][0]===c[1][0],c[given(0)][0]())}(),function(n,t=1){say([n,say(2),n,t,n,t].map(String).join(`,`))}(1,2);
 ```
 
 ## prints {"mode":"copy"}: code

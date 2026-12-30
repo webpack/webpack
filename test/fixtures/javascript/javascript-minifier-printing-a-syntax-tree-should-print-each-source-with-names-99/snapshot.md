@@ -36,13 +36,13 @@ throws: Unexpected token (1:7)
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-n:function f(){}if(a)function g(){}
+f:function f(){}if(a)function g(){}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-n:function f(){}if(a)function g(){}
+f:function f(){}if(a)function g(){}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
@@ -55,17 +55,17 @@ label:function f(){}if(a)function g(){}
 
 ```
 /* p */
-n:function f(){}if(a)function g(){}
+f:function f(){}if(a)function g(){}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-n:function f(){}if(a)function g(){}
+f:function f(){}if(a)function g(){}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-n:function f(){}if(a)function g(){}
+f:function f(){}if(a)function g(){}
 ```

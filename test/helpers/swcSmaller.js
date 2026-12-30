@@ -12,22 +12,22 @@ const SWC_SMALLER_BY_REASON = [
 		"real-world code, where no one transform above accounts for half the gap: several cut opposite ways, or the rival restructures the program too far for a token diff to attribute",
 		[
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
-			"swc minifier: fixture/next/octokit/static/chunks/357-72bd409f1472b1b8/input.js",
-			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/issues/moment/1/input.js"
 		]
 	],
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than swc's: `,` where swc keeps `;` between statements, operand order, `{0}` for an empty body",
-		["swc minifier: fixture/issues/react-autowhatever/1/input.js"]
+		[
+			"swc minifier: fixture/issues/react-autowhatever/1/input.js",
+			"swc minifier: fixture/next/cryptojs/input.js",
+			"swc minifier: fixture/projects/jquery/24/input.js"
+		]
 	],
 	[
 		"swc inlines a function into its call site, where terser keeps the call: one used once, a small one used a few times, or an IIFE unwrapped into statements",
 		[
 			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
 			"swc minifier: fixture/issues/2011/actual/input.js",
-			"swc minifier: fixture/issues/7241/input.js",
-			"swc minifier: fixture/next/33458/static/chunks/pages/spread-be872e60d968a0f7/input.js",
 			"swc minifier: fixture/next/46887/input.js"
 		]
 	],
@@ -83,7 +83,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc prints a parameter for an `arguments` index read after one the call did not pass, whose getter on `Object.prototype` may delete that index; webpack keeps the read",
-		["swc minifier: fixture/issues/arguments-canonical-index/input.js"]
+		[]
 	],
 	[
 		"swc extracts an unused class's instance computed keys without converting them to property keys; webpack keeps the class where those keys are not known primitives",

@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "A returned numeric power is still read inside a native Number call. The next pass folds that nested call and respells the NaN constructor."
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	}
 ]

@@ -70,7 +70,7 @@ try{leaked=1,console.log("ok")}catch(error){console.log(error.name)}
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true}: code
 
 ```
-try{leaked=1,console.log("ok")}catch(r){console.log(r.name)}
+try{leaked=1,console.log("ok")}catch(o){console.log(o.name)}
 ```
 
 ## prints {"mode":"copy"}: code

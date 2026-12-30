@@ -319,19 +319,19 @@ function read(property,input){var __proto__=7;var object={property:property,["__
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"ecma":2020},"mangle":true,"ecma":2020,"format":{"shorthand":false}}: code
 
 ```
-function read(o,e){var r={property:o,[`__proto__`]:7},{property:t,..._}=r,{value:n=9}=e;return[Object.keys(r).join(`,`),r.property,Object.getPrototypeOf(r)===Object.prototype,r.__proto__,t,_.__proto__,n]}console.log(read(3,{}).join(`|`));function originalName(o){return{originalValue:o}}console.log(Object.keys(originalName(4)).join(`,`),originalName(4).originalValue);function wide(o,e,r,t,_,n,i,a,p,c,l,u,g,s,d,y,j,f,b,v,O,m,w,k,h,N,x,S,P,E,C,T,A,I,M,D,R,L,F,V,$,B,H,G,U,W,X,z,q,K,Y,Q,Z,J,oo,eo,ro,to,_o,no){return{property:e,[`__proto__`]:o}}console.log(`wide`,Object.keys(wide(7,3)).join(`,`),wide(7,3).__proto__);
+function read(o,e){var r={property:o,[`__proto__`]:7},{property:_,...t}=r,{value:n=9}=e;return[Object.keys(r).join(`,`),r.property,Object.getPrototypeOf(r)===Object.prototype,r.__proto__,_,t.__proto__,n]}console.log(read(3,{}).join(`|`));function originalName(o){return{originalValue:o}}console.log(Object.keys(originalName(4)).join(`,`),originalName(4).originalValue);function wide(o,e,r,_,t,n,i,a,p,c,l,j,g,u,y,d,s,O,b,f,v,w,k,m,N,P,V,h,q,x,z,A,B,C,D,E,F,G,H,I,J,K,L,M,Q,R,S,T,U,W,X,Y,Z,$,oo,eo,ro,_o,to,no){return{property:e,[`__proto__`]:o}}console.log(`wide`,Object.keys(wide(7,3)).join(`,`),wide(7,3).__proto__);
 ```
 
 ## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"ecma":2020,"format":{"shorthand":false}}: code
 
 ```
-function read(o,e){var r={property:o,[`__proto__`]:7},{property:t,..._}=r,{value:n=9}=e;return[Object.keys(r).join(`,`),r.property,Object.getPrototypeOf(r)===Object.prototype,r.__proto__,t,_.__proto__,n]}console.log(read(3,{}).join(`|`));function originalName(o){return{originalValue:o}}console.log(Object.keys(originalName(4)).join(`,`),originalName(4).originalValue);function wide(o,e,r,t,_,n,i,a,p,c,l,u,g,s,d,y,j,f,b,v,O,m,w,k,h,N,x,S,P,E,C,T,A,I,M,D,R,L,F,V,$,B,H,G,U,W,X,z,q,K,Y,Q,Z,J,oo,eo,ro,to,_o,no){return{property:e,[`__proto__`]:o}}console.log(`wide`,Object.keys(wide(7,3)).join(`,`),wide(7,3).__proto__);
+function read(o,e){var r={property:o,[`__proto__`]:7},{property:_,...t}=r,{value:n=9}=e;return[Object.keys(r).join(`,`),r.property,Object.getPrototypeOf(r)===Object.prototype,r.__proto__,_,t.__proto__,n]}console.log(read(3,{}).join(`|`));function originalName(o){return{originalValue:o}}console.log(Object.keys(originalName(4)).join(`,`),originalName(4).originalValue);function wide(o,e,r,_,t,n,i,a,p,c,l,j,g,u,y,d,s,O,b,f,v,w,k,m,N,P,V,h,q,x,z,A,B,C,D,E,F,G,H,I,J,K,L,M,Q,R,S,T,U,W,X,Y,Z,$,oo,eo,ro,_o,to,no){return{property:e,[`__proto__`]:o}}console.log(`wide`,Object.keys(wide(7,3)).join(`,`),wide(7,3).__proto__);
 ```
 
 ## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"ecma":2020,"format":{"shorthand":true}}: code
 
 ```
-function read(o,e){var r={property:o,[`__proto__`]:7},{property:t,..._}=r,{value:p=9}=e;return[Object.keys(r).join(`,`),r.property,Object.getPrototypeOf(r)===Object.prototype,r.__proto__,t,_.__proto__,p]}console.log(read(3,{}).join(`|`));function originalName(o){return{originalValue:o}}console.log(Object.keys(originalName(4)).join(`,`),originalName(4).originalValue);function wide(o,e,r,t,_,p,i,l,a,n,c,y,g,s,d,u,j,b,O,m,w,k,v,f,h,N,x,S,P,E,C,T,V,A,I,M,D,R,L,F,$,B,H,G,U,W,X,z,q,K,Y,Q,Z,J,oo,eo,ro,to,_o,po){return{property:e,[`__proto__`]:o}}console.log(`wide`,Object.keys(wide(7,3)).join(`,`),wide(7,3).__proto__);
+function read(o,e){var r={property:o,[`__proto__`]:7},{property:_,...t}=r,{value:p=9}=e;return[Object.keys(r).join(`,`),r.property,Object.getPrototypeOf(r)===Object.prototype,r.__proto__,_,t.__proto__,p]}console.log(read(3,{}).join(`|`));function originalName(o){return{originalValue:o}}console.log(Object.keys(originalName(4)).join(`,`),originalName(4).originalValue);function wide(o,e,r,_,t,p,i,l,a,n,y,c,g,j,d,s,O,b,u,w,k,m,N,V,v,f,P,h,q,x,z,A,B,C,D,E,F,G,H,I,J,K,L,M,Q,R,S,T,U,W,X,Y,Z,$,oo,eo,ro,_o,to,po){return{property:e,[`__proto__`]:o}}console.log(`wide`,Object.keys(wide(7,3)).join(`,`),wide(7,3).__proto__);
 ```
 
 ## prints {"mode":"copy"}: code

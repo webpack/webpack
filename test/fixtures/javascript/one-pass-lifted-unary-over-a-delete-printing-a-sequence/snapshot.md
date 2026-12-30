@@ -72,7 +72,7 @@ console.log(5);
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"programUnaryEffects"}}: check
 
 ```
-throws: a retained owner changed bytes
+{"profiles":76,"actualScript":4,"actualModule":72,"actualCommonJS":0,"actualEventHandler":0,"maps":380,"sharedIR":1,"engineProfiles":4,"recovered":true}
 ```
 
 ## prints {"mode":"copy"}: code

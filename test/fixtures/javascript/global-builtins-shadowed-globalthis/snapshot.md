@@ -89,7 +89,7 @@ Program[0,145] sourceType="module"
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"sourceType":"script"}: code
 
 ```
-!function(t){t.Math.abs=function(){return 99},console.log(1,t.Math.abs(-1))}({Math:{}});
+!function(a){a.Math.abs=function(){return 99},console.log(1,a.Math.abs(-1))}({Math:{}});
 ```
 
 ## prints {"mode":"copy"}: code

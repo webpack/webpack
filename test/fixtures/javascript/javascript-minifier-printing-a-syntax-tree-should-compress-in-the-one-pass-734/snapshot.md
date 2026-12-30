@@ -53,7 +53,7 @@ o.__proto__=p;function a(){var{x,y}={x:1};return x}
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-o.__proto__=p;function a(){var{x:r,y:o}={x:1};return r}
+o.__proto__=p;function a(){var{x:o,y:r}={x:1};return o}
 ```
 
 ## prints {"mode":"copy"}: code

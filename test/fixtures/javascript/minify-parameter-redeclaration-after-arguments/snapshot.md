@@ -89,13 +89,13 @@ Program[0,199] sourceType="module"
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
 
 ```
-!function(r,a){var n=arguments[0],e=arguments[1];r=`foo`,a++,arguments[0]=`moo`,arguments[1]*=2,console.log(r,a,n,e,arguments[0],arguments[1])}(`bar`,42);
+!function(a,r){var n=arguments[0],o=arguments[1];a=`foo`,r++,arguments[0]=`moo`,arguments[1]*=2,console.log(a,r,n,o,arguments[0],arguments[1])}(`bar`,42);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":true,"ecma":2020}: code
 
 ```
-!function(r,a){var n=arguments[0],e=arguments[1],r=`foo`;a++,arguments[0]=`moo`,arguments[1]*=2,console.log(r,a,n,e,arguments[0],arguments[1])}(`bar`,42);
+!function(a,r){var n=arguments[0],o=arguments[1],a=`foo`;r++,arguments[0]=`moo`,arguments[1]*=2,console.log(a,r,n,o,arguments[0],arguments[1])}(`bar`,42);
 ```
 
 ## prints {"mode":"copy"}: code

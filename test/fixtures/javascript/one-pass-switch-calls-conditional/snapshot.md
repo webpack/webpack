@@ -400,7 +400,7 @@ function id(value){return value}function pick(x){x===id(1)?console.log("one"):co
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(e){return e}function o(e){console.log(e===1?"one":e)}o(1),o(2);console.log("one");console.log("one");var n=console.log,s;function l(o){o===e((n=e)(3))?n("three"):n("not three"),n=console.log}l(3),l(4);function c(e){e===5?console.log("five",e):console.log("other",[e,5])}c(5),c(6);function t(e){e===7?(console.log("seven"),console.log(e)):console.log("not seven")}t(7),t(8);function i(e){s=e===9?(console.log("nine"),9):(console.log("not nine"),0)}i(9),console.log(s),i(10),console.log(s);function a(e){e===11?console.log("eleven"):(console.log("not eleven"),console.log(e))}a(11),a(12);
+function e(e){return e}function o(e){console.log(e===1?"one":e)}o(1),o(2);console.log("one");console.log("one");var n=console.log,s;function l(o){o===e((n=e)(3))?n("three"):n("not three"),n=console.log}l(3),l(4);function c(e){e===5?console.log("five",e):console.log("other",[e,5])}c(5),c(6);function i(e){e===7?(console.log("seven"),console.log(e)):console.log("not seven")}i(7),i(8);function t(e){s=e===9?(console.log("nine"),9):(console.log("not nine"),0)}t(9),console.log(s),t(10),console.log(s);function a(e){e===11?console.log("eleven"):(console.log("not eleven"),console.log(e))}a(11),a(12);
 ```
 
 ## prints {"mode":"copy"}: code

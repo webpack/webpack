@@ -47,7 +47,7 @@ function s(w,x,y){switch(w(),42){case x():y()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function s(t,s,n){t(),s()===42&&n()}
+function s(c,s,w){c(),s()===42&&w()}
 ```
 
 ## prints {"mode":"copy"}: code

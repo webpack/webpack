@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "void(({value:n,done:r}=it.next())||r&&g(n));",
+		"contains": "void(({value:n,done:i}=it.next())||i&&g(n));",
 		"presets": [
 			"default"
 		],

@@ -219,7 +219,7 @@ function _type_of(t){return t&&t.constructor===Symbol?`symbol`:typeof t}var log=
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-function n(n){return n&&n.constructor===Symbol?`symbol`:typeof n}var o=[],e=function(n){try{return n()}catch{return`caught`}finally{o.push(`f`)}};console.log(e(function(){throw 1}),e(function(){return 2}),5,15,1e3,`a`,65535);var t=3;do{try{if(t===2)continue;o.push(t)}catch{}}while(--t);console.log(o.join());var r=function(o){return(typeof o>`u`?`undefined`:n(o))===`symbol`?`symbol`:typeof o>`u`?`undefined`:n(o)};console.log(r(Symbol()),r(null));
+function n(n){return n&&n.constructor===Symbol?`symbol`:typeof n}var o=[],e=function(n){try{return n()}catch{return`caught`}finally{o.push(`f`)}};console.log(e(function(){throw 1}),e(function(){return 2}),5,15,1e3,`a`,65535);var t=3;do{try{if(t===2)continue;o.push(t)}catch{}}while(--t);console.log(o.join());var u=function(o){return(typeof o>`u`?`undefined`:n(o))===`symbol`?`symbol`:typeof o>`u`?`undefined`:n(o)};console.log(u(Symbol()),u(null));
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

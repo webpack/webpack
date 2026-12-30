@@ -100,7 +100,7 @@ function f(r){var n,o;return!(n=(o=r.t).h)?.call(o)||r.x}console.log(f({t:{},x:!
 ## prints {"mode":"minify","compress":{"ecma":2020},"mangle":{},"ecma":2020}: code
 
 ```
-function f(l){var t,e;return!(t=(e=l.t).h)?.call(e)||l.x}console.log(f({t:{},x:!1}),f({t:{h:()=>!0},x:!1}));
+function f(l){var f,t;return!(f=(t=l.t).h)?.call(t)||l.x}console.log(f({t:{},x:!1}),f({t:{h:()=>!0},x:!1}));
 ```
 
 ## prints {"mode":"copy"}: code

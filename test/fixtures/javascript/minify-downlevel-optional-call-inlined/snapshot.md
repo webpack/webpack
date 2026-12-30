@@ -119,7 +119,7 @@ let removed=[];console.log(function(world){return!!world.added&&(world.native?.r
 ## prints {"mode":"minify","ecma":2015,"compress":{"ecma":2015},"module":true}: code
 
 ```
-let e=[];console.log(function(e){var n;return!!e.added&&((n=e.native)==null||n.remove(`body`),!0)}({added:!0,native:{remove:o=>e.push(o)}}),e);
+let e=[];console.log(function(e){var d;return!!e.added&&((d=e.native)==null||d.remove(`body`),!0)}({added:!0,native:{remove:o=>e.push(o)}}),e);
 ```
 
 ## prints {"mode":"copy"}: code

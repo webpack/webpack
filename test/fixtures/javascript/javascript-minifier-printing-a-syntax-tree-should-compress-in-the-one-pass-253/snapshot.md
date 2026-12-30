@@ -40,7 +40,7 @@ function f(a,b){if(a)return;if(b)return 1}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n,r){if(!n&&r)return 1}
+function f(f,n){if(!f&&n)return 1}
 ```
 
 ## prints {"mode":"copy"}: code

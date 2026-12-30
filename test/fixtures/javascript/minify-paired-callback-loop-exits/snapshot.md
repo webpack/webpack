@@ -225,7 +225,7 @@ export const obj={each:function(obj,callback,args){var i=0,length=obj.length,isA
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-export const obj={each:function(a,l,e){var i=0,r=a.length,o=isArraylike(a);if(e){if(o)for(;i<r&&!1!==l.apply(a[i],e);i++);else for(i in a)if(!1===l.apply(a[i],e))break}else if(o)for(;i<r&&!1!==l.call(a[i],i,a[i]);i++);else for(i in a)if(!1===l.call(a[i],i,a[i]))break;return a}};
+export const obj={each:function(a,l,e){var i=0,r=a.length,b=isArraylike(a);if(e){if(b)for(;i<r&&!1!==l.apply(a[i],e);i++);else for(i in a)if(!1===l.apply(a[i],e))break}else if(b)for(;i<r&&!1!==l.call(a[i],i,a[i]);i++);else for(i in a)if(!1===l.call(a[i],i,a[i]))break;return a}};
 ```
 
 ## prints {"mode":"copy"}: code

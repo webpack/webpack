@@ -51,7 +51,7 @@ function f(){try{g()}catch{h()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){try{g()}catch(t){h()}}
+function f(){try{g()}catch(c){h()}}
 ```
 
 ## prints {"mode":"copy"}: code

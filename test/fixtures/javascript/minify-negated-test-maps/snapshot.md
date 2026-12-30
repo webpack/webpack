@@ -52,7 +52,7 @@ function f(a,b){if(a!==void 0||b!==void 0)throw 0}
 ## prints {"mode":"minify","ecma":2020,"mangle":true}: code
 
 ```
-function f(n,e){if(n!==void 0||e!==void 0)throw 0}
+function f(n,f){if(n!==void 0||f!==void 0)throw 0}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020,"map":true}: code

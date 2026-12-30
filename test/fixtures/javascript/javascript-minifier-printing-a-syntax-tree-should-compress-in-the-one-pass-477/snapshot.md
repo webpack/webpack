@@ -126,7 +126,7 @@ function f(a){if(a){x();throw e}y()}for(;;){if(b){x();break}y()}function g(a){if
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){if(n){x();throw e}y()}for(;;){if(b){x();break}y()}function g(n){n||y()}function h(n){n&&x()}for(;;){if(b){x();continue}y()}
+function f(f){if(f){x();throw e}y()}for(;;){if(b){x();break}y()}function g(f){f||y()}function h(f){f&&x()}for(;;){if(b){x();continue}y()}
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"loopExits"}}: code

@@ -41,13 +41,13 @@ function f(c){c?a():b();return d}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){return n?a():b(),d}
+function f(c){return c?a():b(),d}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"source":"a.js"}: code
 
 ```
-function f(n){return n?a():b(),d}
+function f(c){return c?a():b(),d}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!function(e){try{t(e.name).toBe(\"\"),t(e.name).toBe(\"\")}catch(e){throw",
+		"contains": "!function(e){try{o(e.name).toBe(\"\"),o(e.name).toBe(\"\")}catch(e){throw",
 		"presets": [
 			"default"
 		],

@@ -90,7 +90,7 @@ function run(){var a=100,t=a++;return[a,t]}function wrap(){var a=100,b=a++;retur
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function run(){var r=100,a=r++;return[r,a]}function wrap(){var r=100,a=r++;return[r,a]}console.log(run(),wrap());
+function run(){var a=100,r=a++;return[a,r]}function wrap(){var a=100,r=a++;return[a,r]}console.log(run(),wrap());
 ```
 
 ## prints {"mode":"copy"}: code

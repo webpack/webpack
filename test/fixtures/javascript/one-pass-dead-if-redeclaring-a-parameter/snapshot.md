@@ -61,7 +61,7 @@ function g(q){return q}console.log(g(2),g(3));
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function g(n){return n}console.log(g(2),g(3));
+function g(g){return g}console.log(g(2),g(3));
 ```
 
 ## prints {"mode":"copy"}: code

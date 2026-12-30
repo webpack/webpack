@@ -67,7 +67,7 @@ function u(b,c){var j=b||c;return j??1}function z(b,c){var j=b+c,k;k=j;return k}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function u(n,r){return(n||r)??1}function z(n,r){return n+r}
+function u(c,n){return(c||n)??1}function z(c,n){return c+n}
 ```
 
 ## prints {"mode":"copy"}: code

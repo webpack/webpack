@@ -46,7 +46,7 @@ function c(){return 1}console.log(c());
 ## prints {"mode":"minify","compress":{"toplevel":true,"top_retain":["c"]},"mangle":{"toplevel":true}}: code
 
 ```
-function n(){return 1}console.log(n());
+function c(){return 1}console.log(c());
 ```
 
 ## prints {"mode":"copy"}: code

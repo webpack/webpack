@@ -2765,7 +2765,7 @@ describe("bare global declaration prefixes", () => {
 				"var foo;var foobar;"
 			],
 			[{ compress: { toplevel: true }, mangle: false }, ""],
-			[{ compress: { unused: false }, mangle: { toplevel: true } }, "var o,r;"],
+			[{ compress: { unused: false }, mangle: { toplevel: true } }, "var o,a;"],
 			[
 				{ compress: { unused: false }, mangle: { module: true } },
 				"var foo;var foobar;"

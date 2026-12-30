@@ -102,5 +102,5 @@ throws: Binding arguments in strict mode (13:4)
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var _calls_=10,a=100,b=10,c=0;function f0(n){b+=a}var a_2=f0(0);console.log(b);
+var _calls_=10,a=100,b=10,c=0;function f0(f){b+=a}var a_2=f0(0);console.log(b);
 ```

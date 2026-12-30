@@ -132,7 +132,7 @@ function validateFragmentProps(fragment){{var keys=Object.keys(fragment.props);f
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-function validateFragmentProps(e){for(var t=Object.keys(e.props),r=0;r<t.length;r++){var n=t[r];if(n!==`children`&&n!==`key`){setCurrentlyValidatingElement$1(e),error("Invalid prop `%s` supplied to `React.Fragment`. React.Fragment can only have `key` and `children` props.",n),setCurrentlyValidatingElement$1(null);break}}if(e.ref!==null)setCurrentlyValidatingElement$1(e),error("Invalid attribute `ref` supplied to `React.Fragment`."),setCurrentlyValidatingElement$1(null)}
+function validateFragmentProps(e){for(var r=Object.keys(e.props),t=0;t<r.length;t++){var n=r[t];if(n!==`children`&&n!==`key`){setCurrentlyValidatingElement$1(e),error("Invalid prop `%s` supplied to `React.Fragment`. React.Fragment can only have `key` and `children` props.",n),setCurrentlyValidatingElement$1(null);break}}if(e.ref!==null)setCurrentlyValidatingElement$1(e),error("Invalid attribute `ref` supplied to `React.Fragment`."),setCurrentlyValidatingElement$1(null)}
 ```
 
 ## prints {"mode":"copy"}: code

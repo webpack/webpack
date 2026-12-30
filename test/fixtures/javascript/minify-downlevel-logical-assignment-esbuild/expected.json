@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ",e=()=>(s.push(\"of\"),n);for(let x of[null,0,1]){n.x=x,(o=e()).v!=null|",
+		"contains": ",x=()=>(s.push(\"of\"),n);for(let _ of[null,0,1]){n.x=_,(o=x()).v!=null|",
 		"presets": [
 			"default"
 		],

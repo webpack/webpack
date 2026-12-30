@@ -241,7 +241,7 @@ function _typeof(o){"@babel/helpers - typeof";return _typeof="function"==typeof 
 ## prints {"mode":"minify","module":false,"ecma":2020,"compress":{"ecma":2020}}: code
 
 ```
-function _typeof(t){return _typeof=`symbol`==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&t.constructor===Symbol&&t!==Symbol.prototype?`symbol`:typeof t},_typeof(t)}var log=[],attempt=function(t){try{return t()}catch{return`caught`}finally{log.push(`f`)}};console.log(attempt(function(){throw 1}),attempt(function(){return 2}),5,15,1e3,`a`,65535);var i=3;do{try{if(i===2)continue;log.push(i)}catch{}}while(--i);console.log(log.join());var typed=function(t){return _typeof(t)===`symbol`?`symbol`:_typeof(t)};console.log(typed(Symbol()),typed(null));
+function _typeof(o){return _typeof=`symbol`==typeof Symbol.iterator?function(o){return typeof o}:function(o){return o&&o.constructor===Symbol&&o!==Symbol.prototype?`symbol`:typeof o},_typeof(o)}var log=[],attempt=function(o){try{return o()}catch{return`caught`}finally{log.push(`f`)}};console.log(attempt(function(){throw 1}),attempt(function(){return 2}),5,15,1e3,`a`,65535);var i=3;do{try{if(i===2)continue;log.push(i)}catch{}}while(--i);console.log(log.join());var typed=function(o){return _typeof(o)===`symbol`?`symbol`:_typeof(o)};console.log(typed(Symbol()),typed(null));
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code

@@ -65,7 +65,7 @@ Program[0,114] sourceType="module"
 ## prints {"mode":"minify","sourceType":"script","compress":{}}: code
 
 ```
-{let t=function(){};function G(){return t}var first=G();console.log(first===this.G())}
+{let n=function(){};function G(){return n}var first=G();console.log(first===this.G())}
 ```
 
 ## prints {"mode":"copy"}: code

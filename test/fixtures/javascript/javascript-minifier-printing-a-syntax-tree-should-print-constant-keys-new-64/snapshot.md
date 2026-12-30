@@ -67,7 +67,7 @@ export function f(o){var e;o.a();e=o.test;e()}export class C extends B{#x;#m(){}
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function f(e){e.a(),(0,e.test)()}export class C extends B{#e;#t(){}}
+export function f(e){e.a(),(0,e.test)()}export class C extends B{#e;#o(){}}
 ```
 
 ## prints {"mode":"copy"}: code

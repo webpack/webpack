@@ -76,7 +76,7 @@ export function r(j){const i=j("i",[]);return j("d",[j("b",[]),i])}export functi
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function r(t){return t("d",[t("b",[]),t("i",[])])}export function s(t,n){let i=t("i",[]);return t("d",[n("b"),i])}
+export function r(i){return i("d",[i("b",[]),i("i",[])])}export function s(i,n){let t=i("i",[]);return i("d",[n("b"),t])}
 ```
 
 ## prints {"mode":"copy"}: code

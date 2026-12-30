@@ -50,7 +50,7 @@ function f(a){return a}f(1);
 ## prints {"mode":"minify","compress":{},"mangle":{"reserved":{"fixture":"reservedSet"}}}: code
 
 ```
-function f(n){return n}f(1);
+function f(f){return f}f(1);
 ```
 
 ## prints {"mode":"copy"}: code

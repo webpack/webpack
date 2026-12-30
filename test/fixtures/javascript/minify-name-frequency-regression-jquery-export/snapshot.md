@@ -123,7 +123,7 @@ export const obj={inArray:function(elem,arr,i){var len;if(arr){if(core_indexOf){
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-export const obj={inArray:function(r,n,e){var t;if(n){if(core_indexOf)return core_indexOf.call(n,r,e);for(t=n.length,e=e?e<0?Math.max(0,t+e):e:0;e<t;e++)if(e in n&&n[e]===r)return e}return-1}};
+export const obj={inArray:function(r,n,e){var i;if(n){if(core_indexOf)return core_indexOf.call(n,r,e);for(i=n.length,e=e?e<0?Math.max(0,i+e):e:0;e<i;e++)if(e in n&&n[e]===r)return e}return-1}};
 ```
 
 ## prints {"mode":"copy"}: code

@@ -200,7 +200,7 @@ const mark=(object,value)=>{object.value=value};(function(){const single={};mark
 ## prints {"mode":"minify","mangle":true}: code
 
 ```
-const mark=(n,e)=>{n.value=e};{let n={};mark(n,1),console.log(n.value)}!function(){var n={};mark(n,1),mark(n,2),console.log(n.value)}();{let n=[];mark(n,3),mark(n,4),console.log(n.value,n.length)}console.log({value:5});
+const mark=(n,c)=>{n.value=c};{let n={};mark(n,1),console.log(n.value)}!function(){var n={};mark(n,1),mark(n,2),console.log(n.value)}();{let n=[];mark(n,3),mark(n,4),console.log(n.value,n.length)}console.log({value:5});
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "delete{p:e}.p}function t(e){return delete[e][0]}console.log(e(1),e(),",
+		"contains": "delete{p:e}.p}function l(e){return delete[e][0]}console.log(e(1),e(),",
 		"presets": [
 			"default"
 		],

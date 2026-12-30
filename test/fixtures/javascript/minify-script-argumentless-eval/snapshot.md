@@ -57,5 +57,5 @@ throws: Unexpected token (2:0)
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"toplevel":true,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-console.log((0,Math.abs)(-1));var e=eval;console.log(e());var kept=2;console.log(e("kept"));
+console.log((0,Math.abs)(-1));var o=eval;console.log(o());var kept=2;console.log(o("kept"));
 ```

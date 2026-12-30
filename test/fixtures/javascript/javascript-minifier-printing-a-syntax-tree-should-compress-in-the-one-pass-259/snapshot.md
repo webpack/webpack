@@ -43,7 +43,7 @@ function f(a){return[a?x:!0,a?x:!1]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){return[!n||x,!!n&&x]}
+function f(a){return[!a||x,!!a&&x]}
 ```
 
 ## prints {"mode":"copy"}: code

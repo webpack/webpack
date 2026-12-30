@@ -78,7 +78,7 @@ function f(){let a=g();return a?.b}function h(b){let a=g();return b?.[a]}functio
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){return g()?.b}function h(t){let n=g();return t?.[n]}function k(){return g().c?.(d)}
+function f(){return g()?.b}function h(n){let t=g();return n?.[t]}function k(){return g().c?.(d)}
 ```
 
 ## prints {"mode":"copy"}: code

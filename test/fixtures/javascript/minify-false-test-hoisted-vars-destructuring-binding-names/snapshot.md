@@ -85,7 +85,7 @@ var events=[],a,c;events.push("test"),console.log(typeof a,typeof c,events.join(
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
 
 ```
-var e=[],n,t;e.push("test"),console.log(typeof n,typeof t,e.join("|"));
+var e=[],n,o;e.push("test"),console.log(typeof n,typeof o,e.join("|"));
 ```
 
 ## prints {"mode":"copy"}: code

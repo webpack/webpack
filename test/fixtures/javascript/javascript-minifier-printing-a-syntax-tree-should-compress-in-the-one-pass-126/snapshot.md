@@ -63,7 +63,7 @@ function f(x){if(!!!x)g();if(!!!!x)h();return[!!!x?1:2,!!!x]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){n||g(),n&&h();return[n?2:1,!n]}
+function f(x){x||g(),x&&h();return[x?2:1,!x]}
 ```
 
 ## prints {"mode":"copy"}: code

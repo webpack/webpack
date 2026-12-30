@@ -33,5 +33,5 @@ throws: 'with' in strict mode (1:0)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-with(o)x=0/0;function f(t){return 0/0}
+with(o)x=0/0;function f(a){return 0/0}
 ```

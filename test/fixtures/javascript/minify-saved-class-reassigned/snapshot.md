@@ -93,7 +93,7 @@ const Child=(()=>{console.log("init");let saved;let parent=Array;var Result=clas
 ## prints {"mode":"minify","compress":true,"mangle":true,"module":false}: code
 
 ```
-const Child=(()=>{console.log("init");let e,t=Array;return class extends t{static{e=this}static{e=Array}},e})();console.log(new Child instanceof Array,Child===Array);
+const Child=(()=>{console.log("init");let e,s=Array;return class extends s{static{e=this}static{e=Array}},e})();console.log(new Child instanceof Array,Child===Array);
 ```
 
 ## prints {"mode":"copy"}: code

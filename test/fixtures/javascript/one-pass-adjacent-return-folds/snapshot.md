@@ -323,11 +323,11 @@ return callback(other?2:3)}function commentsElse(test,callback){if(test)return c
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-"use strict";function choose(e,t,c,l){return t(e?c:l)}function shared(e,t){return e||t(),this}function chain(e,t,c,l){return e||t?c():l()}function elseShared(e,t){return e||t(),this}function comments(e,t,c){if(e){
+"use strict";function choose(e,c,t,l){return c(e?t:l)}function shared(e,c){return e||c(),this}function chain(e,c,t,l){return e||c?t():l()}function elseShared(e,c){return e||c(),this}function comments(e,c,t){if(e){
 /*! @license return choice branch */
-return c(1)}
+return t(1)}
 /*! @license return choice middle */
-return c(t?2:3)}function commentsElse(e,t){if(e)return t(4);else{return t(5);
+return t(c?2:3)}function commentsElse(e,c){if(e)return c(4);else{return c(5);
 /*! @preserve return choice tail */
 }}function callback(e){return console.log("callback",e),e}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver),chain(!1,!0,effect,callback),chain(!1,!1,effect,callback),comments(console.test,console.other,callback),commentsElse(console.test,callback);
 ```

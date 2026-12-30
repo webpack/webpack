@@ -74,7 +74,7 @@ result=function(){try{throw 2}catch(t){return 1}}();
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"catchAliases"}}: check
 
 ```
-throws: A held carrier changed: 36 first
+undefined
 ```
 
 ## prints {"mode":"copy"}: code

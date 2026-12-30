@@ -67,7 +67,7 @@ var log=console.log;function f(b,c){var a=b<<=c;if(b)return b;log(a)}f(false,1);
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-var log=console.log;function f(o,r){var e=o<<=r;if(o)return o;log(e)}f(!1,1),f(!0,2);
+var log=console.log;function f(f,o){var l=f<<=o;if(f)return f;log(l)}f(!1,1),f(!0,2);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
@@ -79,13 +79,13 @@ var log=console.log;function f(b,c){var a=b<<=c;if(b)return b;log(a)}f(!1,1),f(!
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true}: code
 
 ```
-var log=console.log;function f(o,r){var a=o<<=r;if(o)return o;log(a)}f(!1,1),f(!0,2);
+var log=console.log;function f(f,o){var a=f<<=o;if(f)return f;log(a)}f(!1,1),f(!0,2);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
 
 ```
-var o=console.log;function r(r,a){var e=r<<=a;if(r)return r;o(e)}r(!1,1),r(!0,2);
+var f=console.log;function o(o,a){var l=o<<=a;if(o)return o;f(l)}o(!1,1),o(!0,2);
 ```
 
 ## prints {"mode":"copy"}: code

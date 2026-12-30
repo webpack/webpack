@@ -111,7 +111,7 @@ function build(key,value){return{kind:9,id:key,label:void 0,data:value,extra:voi
 ## prints {"mode":"minify","ecma":2020,"compress":{"toplevel":true},"mangle":true}: code
 
 ```
-function build(e,t){return{kind:9,id:e,label:void 0,data:t,extra:void 0,meta:void 0}}console.log(JSON.stringify(Object.entries(build(1,`first`))),build(2,`second`).data);
+function build(e,d){return{kind:9,id:e,label:void 0,data:d,extra:void 0,meta:void 0}}console.log(JSON.stringify(Object.entries(build(1,`first`))),build(2,`second`).data);
 ```
 
 ## prints {"mode":"copy"}: code

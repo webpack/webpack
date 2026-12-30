@@ -2102,9 +2102,9 @@
     "unchanged": true,
     "mustChangeFirst": false,
     "control": {
-      "first": "export function probe(e){function t(e){return e.keys({1:\"x\"})}console.log(t({keys(){return[\"custom\"]}})),console.log(\"function-source\",t.toString())}",
-      "next": "export function probe(e){function t(e){return e.keys({1:\"x\"})}console.log(t({keys(){return[\"custom\"]}})),console.log(\"function-source\",t.toString())}",
-      "plain": "export function probe(e){function t(e){return e.keys({1:\"x\"})}console.log(t({keys(){return[\"custom\"]}})),console.log(\"function-source\",t.toString())}",
+      "first": "export function probe(e){function o(e){return e.keys({1:\"x\"})}console.log(o({keys(){return[\"custom\"]}})),console.log(\"function-source\",o.toString())}",
+      "next": "export function probe(e){function o(e){return e.keys({1:\"x\"})}console.log(o({keys(){return[\"custom\"]}})),console.log(\"function-source\",o.toString())}",
+      "plain": "export function probe(e){function o(e){return e.keys({1:\"x\"})}console.log(o({keys(){return[\"custom\"]}})),console.log(\"function-source\",o.toString())}",
       "renamed": "export function probe(o){function e(o){return o.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}})),console.log(\"function-source\",e.toString())}",
       "renamePlain": "export function probe(o){function e(o){return o.keys({1:\"x\"})}console.log(e({keys(){return[\"custom\"]}})),console.log(\"function-source\",e.toString())}"
     },

@@ -82,7 +82,7 @@ export class C{#a(){return 1}#b=2;#c=g();get#d(){return 1}set#d(v){}static#e(){}
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export class C{#r=g();#a;m(){return this.#a}}
+export class C{#r=g();#c;m(){return this.#c}}
 ```
 
 ## prints {"mode":"copy"}: code

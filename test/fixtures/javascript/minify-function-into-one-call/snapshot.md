@@ -174,7 +174,7 @@ var e=[];e.push("1000");function r(e){return e}function n(){return{read:r}}e.pus
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"passedPrimitiveArgumentData"}}: check
 
 ```
-throws: original-parentheses changed an excluded argument owner
+{"profiles":34,"actualScript":12,"actualModule":22,"recovered":true,"quoteCertificates":10}
 ```
 
 ## prints {"mode":"copy"}: code

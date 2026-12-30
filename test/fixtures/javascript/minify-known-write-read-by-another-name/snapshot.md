@@ -158,7 +158,7 @@ var log=[];function truncated(){var width=1.5;let whole=width|=0;return log.push
 ## prints {"mode":"minify","sourceType":"script","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-var log=[];function truncated(){var n=1.5;let r=n|=0;return log.push(String(r)),n}function doubled(){var n=1.5;return String(n*=2)+n}function unread(){var n=1.5;return n|=0,n}function alone(){return`1`}log.push(truncated(),doubled(),unread(),alone()),console.log(log.join(`|`));
+var log=[];function truncated(){var n=1.5;let o=n|=0;return log.push(String(o)),n}function doubled(){var n=1.5;return String(n*=2)+n}function unread(){var n=1.5;return n|=0,n}function alone(){return`1`}log.push(truncated(),doubled(),unread(),alone()),console.log(log.join(`|`));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"discardedCompoundData"}}: code

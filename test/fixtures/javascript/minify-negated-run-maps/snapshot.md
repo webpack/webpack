@@ -52,7 +52,7 @@ function g(a,b,c){if(a&&b&&c)throw 0}
 ## prints {"mode":"minify","ecma":2020,"mangle":true}: code
 
 ```
-function g(t,n,r){if(t&&n&&r)throw 0}
+function g(n,r,t){if(n&&r&&t)throw 0}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020,"map":true}: code

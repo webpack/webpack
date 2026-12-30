@@ -46,7 +46,7 @@ var f=function g(a,b){return typeof g};console.log(f());
 ## prints {"mode":"minify","compress":{},"mangle":true,"ie8":true}: code
 
 ```
-var f=function o(n,e){return typeof o};console.log(f());
+var f=function o(f,n){return typeof o};console.log(f());
 ```
 
 ## prints {"mode":"copy"}: code

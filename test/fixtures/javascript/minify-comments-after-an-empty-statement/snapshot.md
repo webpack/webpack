@@ -143,7 +143,7 @@ say(9);
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2,"ecma":2020},"ecma":2020,"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-/*! a block opening with an empty statement */say(1);/*! two of them */say(2);/*! before it */ /*! and after it */say(3);say(4);/*! after a call */say(5);{/*! nested */}say(6);function a(){/*! a function's body */}a();if(say){/*! an if */}for(let a=0;a<1;a++){/*! a loop */}try{/*! a try */}finally{say(7)}{/*! dropped with its block, before */}/*! another */say(8);say(9);{/*! at the end */}/*! after it */
+/*! a block opening with an empty statement */say(1);/*! two of them */say(2);/*! before it */ /*! and after it */say(3);say(4);/*! after a call */say(5);{/*! nested */}say(6);function y(){/*! a function's body */}y();if(say){/*! an if */}for(let y=0;y<1;y++){/*! a loop */}try{/*! a try */}finally{say(7)}{/*! dropped with its block, before */}/*! another */say(8);say(9);{/*! at the end */}/*! after it */
 ```
 
 ## prints {"mode":"copy"}: code

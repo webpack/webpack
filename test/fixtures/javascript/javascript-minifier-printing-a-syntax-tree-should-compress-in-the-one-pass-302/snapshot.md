@@ -73,7 +73,7 @@ function k(a,p){function A(x,y){x.push(1);x.push(2)}if(p){a.push(3);A(a,p)}retur
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function k(n,u){return u&&(n.push(3),n.push(1),n.push(2)),n}
+function k(p,u){return u&&(p.push(3),p.push(1),p.push(2)),p}
 ```
 
 ## prints {"mode":"copy"}: code

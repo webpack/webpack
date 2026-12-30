@@ -189,7 +189,7 @@ const events=[],value={[Symbol.toPrimitive]:hint=>(events.push(hint),2n)};consol
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=[],o={[Symbol.toPrimitive]:o=>(e.push(o),2n)};console.log(o+3n,o<3,o==2,333n,-8n,~0n);try{console.log(o+3)}catch(e){console.log(e.name)}try{console.log(+o)}catch(e){console.log(e.name)}console.log({[o]:4}[2],e.join("|")),console.log(Object.is(-0,-0),Object.is(0,-0),1/-0,65535);
+let o=[],e={[Symbol.toPrimitive]:e=>(o.push(e),2n)};console.log(e+3n,e<3,e==2,333n,-8n,~0n);try{console.log(e+3)}catch(o){console.log(o.name)}try{console.log(+e)}catch(o){console.log(o.name)}console.log({[e]:4}[2],o.join("|")),console.log(Object.is(-0,-0),Object.is(0,-0),1/-0,65535);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
@@ -201,9 +201,9 @@ const events=[],value={[Symbol.toPrimitive]:hint=>(events.push(hint),2n)};consol
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
 
 ```
-const events=[],value={[Symbol.toPrimitive]:e=>(events.push(e),2n)}
+const events=[],value={[Symbol.toPrimitive]:o=>(events.push(o),2n)}
 console.log(value+3n,value<3,value==2,333n,-8n,~0n)
-try{console.log(value+3)}catch(e){console.log(e.name)}try{console.log(+value)}catch(e){console.log(e.name)}const object={[value]:4}
+try{console.log(value+3)}catch(o){console.log(o.name)}try{console.log(+value)}catch(o){console.log(o.name)}const object={[value]:4}
 console.log(object[2],events.join("|"))
 console.log(Object.is(-0,-0),Object.is(0,-0),1/-0,65535)
 

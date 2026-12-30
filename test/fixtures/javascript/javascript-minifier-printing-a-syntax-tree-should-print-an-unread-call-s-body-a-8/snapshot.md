@@ -60,7 +60,7 @@ function f(b,c,d){var t=b??c;return t&&d}console.log(f(1,2,3),f(null,0,1));
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function f(n,t,o){return(n??t)&&o}console.log(f(1,2,3),f(null,0,1));
+function f(n,c,f){return(n??c)&&f}console.log(f(1,2,3),f(null,0,1));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code

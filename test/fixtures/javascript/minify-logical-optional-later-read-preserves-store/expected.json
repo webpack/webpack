@@ -1,15 +1,7 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
-	},
-	{
 		"relation": "second pass",
-		"contains": "!function(t){let l;(l=t.ref)!=null&&l.run()||console.log(\"fallback\"),c",
+		"contains": "!function(l){let o;(o=l.ref)!=null&&o.run()||console.log(\"fallback\"),c",
 		"presets": [
 			"default"
 		],

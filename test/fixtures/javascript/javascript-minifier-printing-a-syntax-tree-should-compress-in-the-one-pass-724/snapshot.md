@@ -128,7 +128,7 @@ function a(x,y){return(0|!(x<0))^y}function b(x,y){return y^(0|!x)}function c(x)
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-function a(n,t){return!(n<0)^t}function b(n,t){return t^!n}function c(n){return!n&1}function d(n,t){return n*t^1}function e(n,t){return(0|n)^t}function f(n){return(0|n)^1n}function g(n,t){return(0|-n)<<t}
+function a(n,r){return!(n<0)^r}function b(n,r){return r^!n}function c(n){return!n&1}function d(n,r){return n*r^1}function e(n,r){return(0|n)^r}function f(n){return(0|n)^1n}function g(n,r){return(0|-n)<<r}
 ```
 
 ## prints {"mode":"copy"}: code

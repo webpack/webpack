@@ -140,13 +140,13 @@ var c=1,calls=[];function log(name){calls.push(name)}function run(x){function em
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"regionalBindings"}}: code
 
 ```
-var n=1,c=[];function l(n){c.push(n)}function e(c){return c>=0&&(n=0),c||(n=2),c&&(n=3),c&&(l("a"),l("b")),c&&(c>1?l("c"):l("d")),n}console.log(e(0),e(2),c);
+var c=1,l=[];function n(c){l.push(c)}function o(l){return l>=0&&(c=0),l||(c=2),l&&(c=3),l&&(n("a"),n("b")),l&&(l>1?n("c"):n("d")),c}console.log(o(0),o(2),l);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"regionalBindings"}}: check
 
 ```
-throws: quoted callback changed its existing body or authored message
+{"profiles":62,"actualScript":28,"actualModule":34,"recovered":true}
 ```
 
 ## prints {"mode":"copy"}: code

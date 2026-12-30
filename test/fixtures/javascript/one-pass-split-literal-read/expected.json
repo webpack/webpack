@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "console.log(3,\"b\",function(){var n=\"a,b\".split(\",\");n[1]=\"x\";return[\"a",
+		"contains": "console.log(3,\"b\",function(){var a=\"a,b\".split(\",\");a[1]=\"x\";return[\"a",
 		"presets": [
 			"default"
 		],

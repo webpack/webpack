@@ -43,7 +43,7 @@ function f(a,b){return g(b),a?a:b=1}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n,a){return g(a),n?n:1}
+function f(a,b){return g(b),a?a:1}
 ```
 
 ## prints {"mode":"copy"}: code

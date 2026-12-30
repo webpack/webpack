@@ -47,7 +47,7 @@ function s(x){switch(1){case 1:return x;case 2:y()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function s(e){return e}
+function s(c){return c}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -41,7 +41,7 @@ function f(a){var b=-a;return 2**b}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){return 2**-n}
+function f(a){return 2**-a}
 ```
 
 ## prints {"mode":"copy"}: code

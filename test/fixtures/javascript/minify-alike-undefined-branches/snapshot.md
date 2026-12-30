@@ -97,7 +97,7 @@ function nothing(flag){}function early(flag,log){flag||log.push("late")}var log=
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"emptyGroups"}}: code
 
 ```
-function l(o,l){o||l.push("late")}var n=[];console.log(void 0,void 0,l(1,n),l(0,n),n.join());
+function l(o,l){o||l.push("late")}var g=[];console.log(void 0,void 0,l(1,g),l(0,g),g.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"emptyGroups"}}: check

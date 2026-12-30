@@ -78,7 +78,7 @@ function h(){var m=Math,w=window,j=JSON.parse,u=undeclaredThing,k=JSON[x],q=JSON
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function h(){undeclaredThing,JSON[x]}function t(){try{Math}catch(t){}}
+function h(){undeclaredThing,JSON[x]}function t(){try{Math}catch(a){}}
 ```
 
 ## prints {"mode":"copy"}: code

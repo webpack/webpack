@@ -184,7 +184,7 @@ if(0){let foo=6;const bar=12;class Baz{}var qux;(()=>{var z})()}function f(){if(
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var qux,h,j,k;function f(){var o,a,e,r,f;return[typeof o,a,e,r,f].join()}console.log(typeof j);function u(){}console.log(typeof qux,f(),typeof k,u());
+var qux,h,j,k;function f(){var o,a,e,f,r;return[typeof o,a,e,f,r].join()}console.log(typeof j);function u(){}console.log(typeof qux,f(),typeof k,u());
 ```
 
 ## prints {"mode":"copy"}: code

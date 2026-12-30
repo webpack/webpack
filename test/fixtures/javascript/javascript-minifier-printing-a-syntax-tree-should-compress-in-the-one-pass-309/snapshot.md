@@ -45,7 +45,7 @@ function f(o,p){var x=p.q;o.f(x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(o,n){var t=n.q;o.f(t)}
+function f(f,o){var n=o.q;f.f(n)}
 ```
 
 ## prints {"mode":"copy"}: code

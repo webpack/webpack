@@ -41,7 +41,7 @@ function f(a){var b=-a;return b**2}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){return(-n)**2}
+function f(a){return(-a)**2}
 ```
 
 ## prints {"mode":"copy"}: code

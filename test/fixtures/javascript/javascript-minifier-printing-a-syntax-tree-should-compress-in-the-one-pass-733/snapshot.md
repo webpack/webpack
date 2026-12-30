@@ -77,7 +77,7 @@ Object.prototype.y=1;function a(){var{x,y}={x:1};return x}function b(){var{x,z}=
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-Object.prototype.y=1;function a(){var{x:t,y:r}={x:1};return t}function b(){var{x:t}={x:1};return t}
+Object.prototype.y=1;function a(){var{x:r,y:t}={x:1};return r}function b(){var{x:r}={x:1};return r}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -265,14 +265,14 @@ function a(v){switch(v){case E:{let{data}=v;call(data)}}}function b(v){switch(v)
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-function a(c){if(c===E){let{data:t}=c;call(t)}}function b(c){c===E&&call(function(){})}function c(c,t){c===E?call(c):t()}function d(c){c===E&&call(c)}function e(c){if(c===E){let c=h();g(c,c)}}function f(c){return c===E&&(g(),h()),1}function i(c){E}function j(c){switch(c){case E:if(c)break;g()}}function k(c){c===E?g():m()}
+function a(c){if(c===E){let{data:a}=c;call(a)}}function b(c){c===E&&call(function(){})}function c(c,a){c===E?call(c):a()}function d(c){c===E&&call(c)}function e(c){if(c===E){let c=h();g(c,c)}}function f(c){return c===E&&(g(),h()),1}function i(c){E}function j(c){switch(c){case E:if(c)break;g()}}function k(c){c===E?g():m()}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false},"format":{"semicolons":false}}: code
 
 ```
-function a(c){if(c===E){let{data:t}=c
-call(t)}}function b(c){c===E&&call(function(){})}function c(c,t){c===E?call(c):t()}function d(c){c===E&&call(c)}function e(c){if(c===E){let c=h()
+function a(c){if(c===E){let{data:a}=c
+call(a)}}function b(c){c===E&&call(function(){})}function c(c,a){c===E?call(c):a()}function d(c){c===E&&call(c)}function e(c){if(c===E){let c=h()
 g(c,c)}}function f(c){return c===E&&(g(),h()),1}function i(c){E}function j(c){switch(c){case E:if(c)break
 g()}}function k(c){c===E?g():m()}
 ```

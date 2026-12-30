@@ -40,7 +40,7 @@ function f(a){if(!a)b();else c()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(e){e?c():b()}
+function f(f){f?c():b()}
 ```
 
 ## prints {"mode":"copy"}: code

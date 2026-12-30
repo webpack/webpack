@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var n;try{console.log(l.p===l.p)}catch(e){console.log(e.name)}var l={p",
+		"contains": "var l;try{console.log(a.p===a.p)}catch(e){console.log(e.name)}var a={p",
 		"presets": [
 			"default"
 		],

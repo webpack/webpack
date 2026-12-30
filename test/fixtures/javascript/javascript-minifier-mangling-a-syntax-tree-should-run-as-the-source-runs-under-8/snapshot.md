@@ -81,19 +81,19 @@ result=function(){var fns=[];for(let i=0;i<3;i++){const j=i*2;fns.push(()=>i+j)}
 ## prints {"mode":"minify","compress":{},"mangle":{},"ie8":true}: code
 
 ```
-result=function(){var n=[];for(let i=0;i<3;i++){let t=i*2;n.push(()=>i+t)}return n.map(n=>n()).join()}();
+result=function(){var n=[];for(let f=0;f<3;f++){let i=f*2;n.push(()=>f+i)}return n.map(n=>n()).join()}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"safari10":true}: code
 
 ```
-result=function(){var n=[];for(let i=0;i<3;i++){let t=i*2;n.push(()=>i+t)}return n.map(n=>n()).join()}();
+result=function(){var n=[];for(let f=0;f<3;f++){let i=f*2;n.push(()=>f+i)}return n.map(n=>n()).join()}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"ie8":true,"safari10":true}}: code
 
 ```
-result=function(){var n=[];for(let i=0;i<3;i++){let t=i*2;n.push(()=>i+t)}return n.map(n=>n()).join()}();
+result=function(){var n=[];for(let f=0;f<3;f++){let i=f*2;n.push(()=>f+i)}return n.map(n=>n()).join()}();
 ```
 
 ## prints {"mode":"copy"}: code

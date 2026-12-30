@@ -43,7 +43,7 @@ function f(x){x=x>>>g();h(x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){n>>>=g(),h(n)}
+function f(x){x>>>=g(),h(x)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -82,7 +82,7 @@ export function and(left,right){return!!(left.value&&!right.value)}export functi
 ## prints {"mode":"minify","module":true,"ecma":2020,"compress":{"ecma":2020},"mangle":true}: code
 
 ```
-export function and(e,n){return!(!e.value||n.value)}export function or(e,n){return!(!e.value&&n.value)}export function single(e,n){return!e.value||!n.value}
+export function and(e,u){return!(!e.value||u.value)}export function or(e,u){return!(!e.value&&u.value)}export function single(e,u){return!e.value||!u.value}
 ```
 
 ## prints {"mode":"minify","module":true,"ecma":2020,"compress":{"ecma":2020},"mangle":false}: code

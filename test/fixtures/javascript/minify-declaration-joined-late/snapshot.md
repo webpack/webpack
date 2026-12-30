@@ -304,13 +304,13 @@ const make=ask=>{var Failure=class extends Error{},Job;return ask(Job=class{cons
 ## prints {"mode":"minify","ecma":2020,"compress":{"passes":2},"mangle":true}: code
 
 ```
-const make=e=>{var o=class extends Error{},t;return e(t=class{constructor(e){this.value=e||5}fail(){throw new o(this.value)}},o),t},Job=make(()=>{});console.log((new Job).value,new Job(2).value);try{new Job(3).fail()}catch(e){console.log(e.message)}const lexical=()=>{let e;e=typeof e;let o,t=(o=1)+1,l=()=>l;return[e,o,t,l()===l].join()};console.log(lexical());const recursive=e=>{let o=()=>o;for(;e>0;e--);return typeof o()};console.log(recursive(2));const counted=()=>3;console.log(counted());
+const make=e=>{var o=class extends Error{},l;return e(l=class{constructor(e){this.value=e||5}fail(){throw new o(this.value)}},o),l},Job=make(()=>{});console.log((new Job).value,new Job(2).value);try{new Job(3).fail()}catch(e){console.log(e.message)}const lexical=()=>{let e;e=typeof e;let o,l=(o=1)+1,t=()=>t;return[e,o,l,t()===t].join()};console.log(lexical());const recursive=e=>{let o=()=>o;for(;e>0;e--);return typeof o()};console.log(recursive(2));const counted=()=>3;console.log(counted());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-let e=(e=>{var o=class extends Error{},t;return e(t=class{constructor(e){this.value=e||5}fail(){throw new o(this.value)}},o),t})(()=>{});console.log((new e).value,new e(2).value);try{new e(3).fail()}catch(e){console.log(e.message)}console.log((()=>{let e;e=typeof e;let o,t=(o=1)+1,r=()=>r;return[e,o,t,r()===r].join()})()),console.log((e=>{let o=()=>o;for(;e>0;e--);return typeof o()})(2)),console.log(3);
+let e=(e=>{var o=class extends Error{},t;return e(t=class{constructor(e){this.value=e||5}fail(){throw new o(this.value)}},o),t})(()=>{});console.log((new e).value,new e(2).value);try{new e(3).fail()}catch(e){console.log(e.message)}console.log((()=>{let e;e=typeof e;let o,t=(o=1)+1,l=()=>l;return[e,o,t,l()===l].join()})()),console.log((e=>{let o=()=>o;for(;e>0;e--);return typeof o()})(2)),console.log(3);
 ```
 
 ## prints {"mode":"copy"}: code

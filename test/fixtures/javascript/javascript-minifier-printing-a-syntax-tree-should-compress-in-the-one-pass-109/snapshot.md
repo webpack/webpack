@@ -36,7 +36,7 @@ function f(a){if(0)x()}
 ## prints {"mode":"minify","compress":{"toplevel":false,"dead_code":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){0&&x()}
+function f(f){0&&x()}
 ```
 
 ## prints {"mode":"copy"}: code

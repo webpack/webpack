@@ -47,7 +47,7 @@ export class C{#a(){}m(o){return#a in o}}
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export class C{#r(){}m(r){return#r in r}}
+export class C{#a(){}m(a){return#a in a}}
 ```
 
 ## prints {"mode":"copy"}: code

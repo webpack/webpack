@@ -133,7 +133,7 @@ function f(m,c,e){const s=e;let t=s;g(s.kind,t,{s:s});var o=n=>n+t;m.exports=o;i
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(t,s,n){g(n.kind,n,{s:n}),t.exports=t=>t+n;if(s)var c=()=>1;g(c);switch(s){case 1:var o=()=>2;case 2:g(o)}let r=()=>3;for(;;)g(r);g(function(){})}
+function f(c,s,t){g(t.kind,t,{s:t}),c.exports=c=>c+t;if(s)var n=()=>1;g(n);switch(s){case 1:var o=()=>2;case 2:g(o)}let r=()=>3;for(;;)g(r);g(function(){})}
 ```
 
 ## prints {"mode":"copy"}: code

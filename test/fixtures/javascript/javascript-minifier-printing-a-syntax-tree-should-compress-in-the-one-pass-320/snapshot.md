@@ -52,7 +52,7 @@ function f(){function g(a,b){return a}return[g(1,()=>2),g(3,()=>4)]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){function n(n,t){return n}return[n(1,()=>/*! keep */2),3]}
+function f(){function n(n,r){return n}return[n(1,()=>/*! keep */2),3]}
 ```
 
 ## prints {"mode":"copy"}: code

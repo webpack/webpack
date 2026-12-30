@@ -37,7 +37,7 @@ function f(a,b){return a?b:a}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n,a){return n&&a}
+function f(a,n){return a&&n}
 ```
 
 ## prints {"mode":"copy"}: code

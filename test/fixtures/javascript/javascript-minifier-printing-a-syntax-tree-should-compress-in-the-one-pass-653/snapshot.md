@@ -57,7 +57,7 @@ x=[NaN,NaN,NaN,NaN,NaN];
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"nativeArrayNaN"}}: check
 
 ```
-throws: quoted changed a retained owner
+{"profiles":95,"nativeProfiles":171,"actualScript":47,"actualModule":48,"maps":95,"recovered":true,"sharedReadRefused":true}
 ```
 
 ## prints {"mode":"copy"}: code

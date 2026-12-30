@@ -47,7 +47,7 @@ function h(c){if(c){var a=f(),b=2}return b}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function h(n){if(n){f();var r=2}return r}
+function h(c){if(c){f();var n=2}return n}
 ```
 
 ## prints {"mode":"copy"}: code

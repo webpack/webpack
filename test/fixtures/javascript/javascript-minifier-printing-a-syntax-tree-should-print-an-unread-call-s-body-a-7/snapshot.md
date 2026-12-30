@@ -47,7 +47,7 @@ function f(a,c){return c?a:a}console.log(f(1,1));
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"}}: code
 
 ```
-function f(n,o){return o?n/*x*/:n}console.log(f(1,1));
+function f(c,n){return n?c/*x*/:c}console.log(f(1,1));
 ```
 
 ## prints {"mode":"copy"}: code

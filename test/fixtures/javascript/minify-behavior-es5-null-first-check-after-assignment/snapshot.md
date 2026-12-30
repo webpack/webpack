@@ -611,7 +611,7 @@ function push(target,value){value!=null&&(value=value.html)!=null&&target.push("
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-function l(l,e){e!=null&&(e=e.html)!=null&&l.push(""+e)}function e(l){return(l=l.html)==null}function t(l){return(l=l.html)!=null}function u(l){return l.html!=null}function n(l,e){return l.html!=null}function a(l){return l.html!=null}function o(l,e){return l.html!=null}function r(l){return l.html!=null}var i=[];function h(l,e){var t;i.push(t),(e=e.html)!=null&&l.push(""+e)}function s(l,e){return l.html!=null}function v(l,e,t){(e=e.html)!=null&&l.push(""+e)}var d=0,m={get html(){d++;return"x"}},g=[];l(g,{html:'{"data":123}'}),l(g,{html:null}),l(g,null),console.log(g.join("|")),console.log(e({html:"x"}),e({}),e({html:null})),console.log(t({html:"x"}),t({}),t({html:null})),console.log(u({html:"x"}),u({}),u({html:null})),console.log(n({html:"x"}),n({})),console.log(a({html:"x"}),a({html:null})),console.log(o(m,1),r(m),d),console.log(o({},1),r({html:null}));var c=[];h(c,{html:"{}"}),h(c,{html:null}),v(c,{html:"[]"},1),v(c,{html:null},1),console.log(c.join("|"),i.length),console.log(s(m,1),s({},1),d);
+function l(l,e){e!=null&&(e=e.html)!=null&&l.push(""+e)}function e(l){return(l=l.html)==null}function t(l){return(l=l.html)!=null}function u(l){return l.html!=null}function n(l,e){return l.html!=null}function a(l){return l.html!=null}function o(l,e){return l.html!=null}function r(l){return l.html!=null}var h=[];function i(l,e){var t;h.push(t),(e=e.html)!=null&&l.push(""+e)}function s(l,e){return l.html!=null}function v(l,e,t){(e=e.html)!=null&&l.push(""+e)}var d=0,m={get html(){d++;return"x"}},g=[];l(g,{html:'{"data":123}'}),l(g,{html:null}),l(g,null),console.log(g.join("|")),console.log(e({html:"x"}),e({}),e({html:null})),console.log(t({html:"x"}),t({}),t({html:null})),console.log(u({html:"x"}),u({}),u({html:null})),console.log(n({html:"x"}),n({})),console.log(a({html:"x"}),a({html:null})),console.log(o(m,1),r(m),d),console.log(o({},1),r({html:null}));var c=[];i(c,{html:"{}"}),i(c,{html:null}),v(c,{html:"[]"},1),v(c,{html:null},1),console.log(c.join("|"),h.length),console.log(s(m,1),s({},1),d);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
@@ -623,9 +623,9 @@ function push(target,value){value!=null&&(value=value.html)!=null&&target.push("
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
 
 ```
-function push(n,l){l!=null&&(l=l.html)!=null&&n.push(""+l)}function isMissing(n){return(n=n.html)==null}function isPresent(n){return(n=n.html)!=null}function read(n){return n.html!=null}function readConditional(n,l){return n.html!=null}function readCall(n){return n.html!=null}function readVoidName(n,l){return n.html!=null}function readVoidOne(n){return n.html!=null}var seen=[]
-function pushUnset(n,l){var t
-seen.push(t);(l=l.html)!=null&&n.push(""+l)}function readVoidRight(n,l){return n.html!=null}function pushVoidRight(n,l,t){(l=l.html)!=null&&n.push(""+l)}var reads=0,counted={get html(){reads++
+function push(l,n){n!=null&&(n=n.html)!=null&&l.push(""+n)}function isMissing(l){return(l=l.html)==null}function isPresent(l){return(l=l.html)!=null}function read(l){return l.html!=null}function readConditional(l,n){return l.html!=null}function readCall(l){return l.html!=null}function readVoidName(l,n){return l.html!=null}function readVoidOne(l){return l.html!=null}var seen=[]
+function pushUnset(l,n){var t
+seen.push(t);(n=n.html)!=null&&l.push(""+n)}function readVoidRight(l,n){return l.html!=null}function pushVoidRight(l,n,t){(n=n.html)!=null&&l.push(""+n)}var reads=0,counted={get html(){reads++
 return"x"}},target=[]
 push(target,{html:'{"data":123}'})
 push(target,{html:null})

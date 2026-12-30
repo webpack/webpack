@@ -1,10 +1,10 @@
 [
-  {
-    "relation": "idempotence",
-    "contains": "rename-only",
-    "presets": [
-      "default"
-    ],
-    "why": "Compression changes the source character frequencies, so mangling the printed output chooses different names without changing its structure."
-  }
+	{
+		"relation": "idempotence",
+		"contains": "w}={w:8,x:3,y:4},s;console.log(c,w);let{w:n,...e}={w:9,x:5,y:6};consol",
+		"presets": [
+			"default"
+		],
+		"why": "Compression changes the source character frequencies, so mangling the printed output chooses different names without changing its structure."
+	}
 ]

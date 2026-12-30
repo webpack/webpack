@@ -44,7 +44,7 @@ function f(x){switch(x){case 1:g()}return x}
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(t){return t===1&&g(),t}
+function f(c){return c===1&&g(),c}
 ```
 
 ## prints {"mode":"copy"}: code

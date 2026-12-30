@@ -46,7 +46,7 @@ function h(NaN,Infinity){Math.abs(-NaN);Math.abs(Infinity)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function h(n,a){Math.abs(-n),Math.abs(a)}
+function h(a,n){Math.abs(-a),Math.abs(n)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -77,7 +77,7 @@ Object.assign(Math,o),x=[Math.abs(-1),Number.isNaN(1),"ab"];
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"nativeAliasData"}}: check
 
 ```
-throws: object-getter changed an excluded argument owner
+{"profiles":48,"actualScript":19,"actualModule":29,"recovered":true,"originalExecuted":false}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -49,7 +49,7 @@ var zKey=read();var{zOther}=zKey;sink({zKey:zKey,zOther:zOther});
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{}}}: code
 
 ```
-var zKey=read(),{i:zOther}=zKey;sink({o:zKey,i:zOther});
+var zKey=read(),{K:zOther}=zKey;sink({v:zKey,K:zOther});
 ```
 
 ## prints {"mode":"copy"}: code

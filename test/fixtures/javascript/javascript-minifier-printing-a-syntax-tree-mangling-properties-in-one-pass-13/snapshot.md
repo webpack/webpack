@@ -64,7 +64,7 @@ function f({zKey,zOther=1},zLast){return{zKey:zKey,zOther:zOther,zLast:zLast}}si
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":{"properties":{}}}: code
 
 ```
-function f({i:zKey,u:zOther=1},t){return{i:zKey,u:zOther,o:t}}sink(f({i:1},2).o);
+function f({K:zKey,L:zOther=1},z){return{K:zKey,L:zOther,i:z}}sink(f({K:1},2).i);
 ```
 
 ## prints {"mode":"copy"}: code

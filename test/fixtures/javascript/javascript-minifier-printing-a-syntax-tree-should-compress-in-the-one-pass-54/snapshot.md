@@ -58,7 +58,7 @@ function f(){var{a,b:[c]}=o;var[d,,e]=o;return a+c+d+e}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){var{a:r,b:[a]}=o,[e,,n]=o;return r+a+e+n}
+function f(){var{a,b:[r]}=o,[c,,e]=o;return a+r+c+e}
 ```
 
 ## prints {"mode":"copy"}: code

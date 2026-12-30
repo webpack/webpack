@@ -42,7 +42,7 @@ function f(x){x=x&&1;h(x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){h(n&&1)}
+function f(x){h(x&&1)}
 ```
 
 ## prints {"mode":"copy"}: code

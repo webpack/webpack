@@ -50,7 +50,7 @@ function f(x){x=x|((g(),h())|f(c));k(x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){n|=(g(),h())|f(c),k(n)}
+function f(x){x|=(g(),h())|f(c),k(x)}
 ```
 
 ## prints {"mode":"copy"}: code

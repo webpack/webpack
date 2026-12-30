@@ -42,13 +42,13 @@ Program[0,25] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-{class s{}g(s,s)}
+{class A{}g(A,A)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
-{class s{}g(s,s)}
+{class A{}g(A,A)}
 ```
 
 ## prints {"mode":"copy"}: code

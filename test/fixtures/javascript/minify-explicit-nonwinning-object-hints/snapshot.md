@@ -209,19 +209,19 @@ function Limit(n,e){var r=Math.abs(n-e);function reachedMin(e){return e<n}functi
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"format":{"shorthand":false}}: code
 
 ```
-function Limit(n,e){var r=Math.abs(n-e);function t(e){return e<n}function a(n){return n>e}function i(n){return t(n)||a(n)}return{length:r,max:e,min:n,constrain:function(r){return i(r)?t(r)?n:e:r},reachedAny:i,reachedMax:a,reachedMin:t,removeOffset:function(n){return r?n-r*Math.ceil((n-e)/r):n}}}console.log("The result should be 0. And it is:",Limit(0,3).constrain(-1));
+function Limit(n,e){var r=Math.abs(n-e);function a(e){return e<n}function t(n){return n>e}function i(n){return a(n)||t(n)}return{length:r,max:e,min:n,constrain:function(r){return i(r)?a(r)?n:e:r},reachedAny:i,reachedMax:t,reachedMin:a,removeOffset:function(n){return r?n-r*Math.ceil((n-e)/r):n}}}console.log("The result should be 0. And it is:",Limit(0,3).constrain(-1));
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":true,"module":false}: code
 
 ```
-function Limit(n,e){var r=Math.abs(n-e);function t(e){return e<n}function a(n){return n>e}function i(n){return t(n)||a(n)}function c(r){if(!i(r))return r;return t(r)?n:e}function h(n){if(!r)return n;return n-r*Math.ceil((n-e)/r)}var o={length:r,max:e,min:n,constrain:c,reachedAny:i,reachedMax:a,reachedMin:t,removeOffset:h};return o}console.log("The result should be 0. And it is:",Limit(0,3).constrain(-1));
+function Limit(n,e){var r=Math.abs(n-e);function a(e){return e<n}function t(n){return n>e}function i(n){return a(n)||t(n)}function c(r){if(!i(r))return r;return a(r)?n:e}function h(n){if(!r)return n;return n-r*Math.ceil((n-e)/r)}var m={length:r,max:e,min:n,constrain:c,reachedAny:i,reachedMax:t,reachedMin:a,removeOffset:h};return m}console.log("The result should be 0. And it is:",Limit(0,3).constrain(-1));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":{"eval":true},"module":false}: code
 
 ```
-function Limit(n,e){var r=Math.abs(n-e);function t(e){return e<n}function a(n){return n>e}function i(n){return t(n)||a(n)}return{length:r,max:e,min:n,constrain:function(r){return i(r)?t(r)?n:e:r},reachedAny:i,reachedMax:a,reachedMin:t,removeOffset:function(n){return r?n-r*Math.ceil((n-e)/r):n}}}console.log("The result should be 0. And it is:",Limit(0,3).constrain(-1));
+function Limit(n,e){var r=Math.abs(n-e);function a(e){return e<n}function t(n){return n>e}function i(n){return a(n)||t(n)}return{length:r,max:e,min:n,constrain:function(r){return i(r)?a(r)?n:e:r},reachedAny:i,reachedMax:t,reachedMin:a,removeOffset:function(n){return r?n-r*Math.ceil((n-e)/r):n}}}console.log("The result should be 0. And it is:",Limit(0,3).constrain(-1));
 ```
 
 ## prints {"mode":"copy"}: code

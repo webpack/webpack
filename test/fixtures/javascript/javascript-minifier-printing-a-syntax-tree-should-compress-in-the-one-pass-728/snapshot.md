@@ -370,7 +370,7 @@ function a([x,y,z]){return y}function b(){var[x,y,{p,q}]=[1,2,{q:3}];return[y,q]
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-function a([r,n,t]){return n}function b(){var[,n,{q:o}]=[1,2,{q:3}];return[n,o]}function c(r){var[n=g(),t]=r;return t}function d(r){var[n=1,t]=r;return t}function e(r){var[n,...t]=r;return t}function f(r){var[n,[t]]=r;return n}function h(r){var[n,t]=r;return n}try{t()}catch([r,n]){w(n)}function i(r){var[n,...t]=r;return t}function j(){var[r,[,t]]=[1,[2,3]];return[r,t]}function k(){var[,{p:n,q:t}]=[...s,{q:1}];return t}function l(){var[,{p:n,q:t}]=[1];return t}function m(){var[,{p:n,q:t}]=[,{q:1}];return t}function n(r){var[n,t,,]=r;return n}function o(r){var[n,t,o]=r;return[n,o]}function p(r){var{y:[n,t]}=r;return t}function q(r){var[[n,t]=[]]=r;return t}var r=([r,n])=>n;
+function a([r,n,o]){return n}function b(){var[,n,{q:t}]=[1,2,{q:3}];return[n,t]}function c(r){var[n=g(),o]=r;return o}function d(r){var[n=1,o]=r;return o}function e(r){var[n,...o]=r;return o}function f(r){var[n,[o]]=r;return n}function h(r){var[n,o]=r;return n}try{t()}catch([r,n]){w(n)}function i(r){var[n,...o]=r;return o}function j(){var[r,[,o]]=[1,[2,3]];return[r,o]}function k(){var[,{p:n,q:o}]=[...s,{q:1}];return o}function l(){var[,{p:n,q:o}]=[1];return o}function m(){var[,{p:n,q:o}]=[,{q:1}];return o}function n(r){var[n,o,,]=r;return n}function o(r){var[n,o,t]=r;return[n,t]}function p(r){var{y:[n,o]}=r;return o}function q(r){var[[n,o]=[]]=r;return o}var r=([r,n])=>n;
 ```
 
 ## prints {"mode":"copy"}: code

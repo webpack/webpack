@@ -340,7 +340,7 @@ var calls=[];var _loop_1=function(i,n){if(i===1)return"continue";var j=i*2;calls
 ## prints {"mode":"minify","module":false,"ecma":2020,"compress":{"ecma":2020}}: code
 
 ```
-for(var calls=[],_loop_1=function(o,n){if(o===1)return`continue`;var r=o*2;calls.push(function(){return[o,r++,r].join()})},i=0,n=3;i<n;i++)_loop_1(i,n);var calls_1=`inner`,calls_2=`deep`;console.log(calls_2),console.log(calls_1);var find=function(){for(var o=0;o<5;o++){var n=function(o){var n=function(){return o};if(n()===3)return{value:n}}(o);if(`object`==typeof n)return n.value}},x_1=`case`;console.log(x_1);var x=`default`;console.log(x);for(var loop=0,_loop_2=function(){var o,n=loop++;if(n)o=n;calls.push(function(){return String(o)})};loop<3;)_loop_2();console.log(calls.map(function(o){return o()}).join(`|`),find()());try{throw 1}catch(o){var f=o,e_1=2;console.log(e_1,f)}
+for(var calls=[],_loop_1=function(o,n){if(o===1)return`continue`;var l=o*2;calls.push(function(){return[o,l++,l].join()})},i=0,n=3;i<n;i++)_loop_1(i,n);var calls_1=`inner`,calls_2=`deep`;console.log(calls_2),console.log(calls_1);var find=function(){for(var o=0;o<5;o++){var n=function(o){var n=function(){return o};if(n()===3)return{value:n}}(o);if(`object`==typeof n)return n.value}},x_1=`case`;console.log(x_1);var x=`default`;console.log(x);for(var loop=0,_loop_2=function(){var o,n=loop++;if(n)o=n;calls.push(function(){return String(o)})};loop<3;)_loop_2();console.log(calls.map(function(o){return o()}).join(`|`),find()());try{throw 1}catch(o){var f=o,e_1=2;console.log(e_1,f)}
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code

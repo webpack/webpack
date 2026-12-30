@@ -181,7 +181,7 @@ console.log(5);
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":true,"module":false,"sourceType":"script"}: code
 
 ```
-!function(){for(var t=5;0;);console.log(t)}();
+!function(){for(var o=5;0;);console.log(o)}();
 ```
 
 ## prints {"mode":"minify","compress":{"evaluate":false},"mangle":false,"module":true,"sourceType":"module"}: code
@@ -205,7 +205,7 @@ console.log(5);
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":true,"module":true,"sourceType":"module"}: code
 
 ```
-for(var t=5;0;);console.log(t);
+for(var o=5;0;);console.log(o);
 ```
 
 ## prints {"mode":"copy"}: code

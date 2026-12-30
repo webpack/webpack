@@ -43,7 +43,7 @@ function f(o,p){var x=p;x.f(x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n,o){o.f(o)}
+function f(f,x){x.f(x)}
 ```
 
 ## prints {"mode":"copy"}: code

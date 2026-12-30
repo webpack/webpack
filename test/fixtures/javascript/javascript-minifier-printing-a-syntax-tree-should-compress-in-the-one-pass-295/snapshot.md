@@ -53,7 +53,7 @@ function f(b){return[!(0||(a=b))?c:d,!(0||(x(),b)())?c:d]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){return[(a=n)?d:c,(x(),n)()?d:c]}
+function f(b){return[(a=b)?d:c,(x(),b)()?d:c]}
 ```
 
 ## prints {"mode":"copy"}: code

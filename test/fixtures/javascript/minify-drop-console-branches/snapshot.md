@@ -162,7 +162,7 @@ export function branches(a,b,run){if(a)if(b())console.log("nested");if(a)run(1);
 ## prints {"mode":"minify","compress":{"drop_console":true},"mangle":{}}: code
 
 ```
-export function branches(e,o,n){e&&o(),e?n(1):o(),e||n(2),o()}export function calls(e){let o=e(4);return e(5),e(6),o}export function commented(e,o){if(e)o(7);else/*! kept */;}
+export function branches(o,e,n){o&&e(),o?n(1):e(),o||n(2),e()}export function calls(o){let e=o(4);return o(5),o(6),e}export function commented(o,e){if(o)e(7);else/*! kept */;}
 ```
 
 ## prints {"mode":"minify","compress":{"drop_console":true,"side_effects":false},"mangle":false}: code

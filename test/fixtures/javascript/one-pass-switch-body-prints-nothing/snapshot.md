@@ -154,7 +154,7 @@ var log=[],count=0;function effect(){log.push("effect")}function chosen(x){x&&ef
 ## prints {"mode":"minify","compress":{"passes":1},"mangle":{}}: code
 
 ```
-var log=[],count=0;function effect(){log.push("effect")}function chosen(e){e&&effect(),log.push("chosen")}function looped(){for(;count<2;count++);for(;count++<4;);log.push(count)}chosen(0),chosen(1),looped(),console.log(log.join());
+var log=[],count=0;function effect(){log.push("effect")}function chosen(o){o&&effect(),log.push("chosen")}function looped(){for(;count<2;count++);for(;count++<4;);log.push(count)}chosen(0),chosen(1),looped(),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

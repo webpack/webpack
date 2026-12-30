@@ -67,7 +67,7 @@ console.log(2);
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"deleteAssignmentEffects"}}: check
 
 ```
-throws: a retained owner changed bytes
+throws: a stable relation regressed
 ```
 
 ## prints {"mode":"copy"}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "t=function(){function t(){this.n=1}return Object.defineProperty(t.prot",
+		"contains": "r=function(){function r(){this.n=1}return Object.defineProperty(r.prot",
 		"presets": [
 			"default"
 		],

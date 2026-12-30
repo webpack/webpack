@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "=1}=n,{d:n=b}=c;",
+		"contains": "c=1}=b,{c:t=1}=d,{d=b}=t;",
 		"presets": [
 			"default"
 		],

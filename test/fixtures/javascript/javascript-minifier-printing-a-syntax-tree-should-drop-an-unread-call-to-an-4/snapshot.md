@@ -38,7 +38,7 @@ export default function f(){g()}f();
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export default function t(){g()}
+export default function f(){g()}
 ```
 
 ## prints {"mode":"copy"}: code
