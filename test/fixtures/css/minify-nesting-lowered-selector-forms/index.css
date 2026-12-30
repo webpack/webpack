@@ -17,3 +17,5 @@ s|a { *& { color: red; } }
 .w, ! { .x { top: 0; } left: 0; }
 .y > > .z, .y { .x { top: 0; } left: 0; }
 .w { > > .x { top: 0; } / .x { top: 0; } left: 0; }
+.i, foo() { .b { top: 0; } left: 0; }
+.i { b foo(x), .c { top: 0; } :nth-child(odd), &:is(.b) { top: 0; } left: 0; }
