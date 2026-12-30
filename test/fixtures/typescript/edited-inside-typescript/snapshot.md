@@ -7,7 +7,7 @@ error[0,9]:unsupported-typescript-syntax
 ## writes TypeScript's nodes: tree
 
 ```
-Program[0,99] sourceType="module"
+Program[0,95] sourceType="module"
   body[0]: TSModuleDeclaration[0,30] kind="namespace"
     id: Identifier[10,11] name="N"
     body: TSModuleBlock[12,30]
@@ -26,17 +26,13 @@ Program[0,99] sourceType="module"
               left: Identifier[63,64] name="a"
               right: Literal[67,68] value=1 raw="1"
           body: BlockStatement[70,72]
-  body[2]: ExpressionStatement[75,98]
-    expression: CallExpression[75,97]
+  body[2]: ExpressionStatement[75,94]
+    expression: CallExpression[75,93]
       callee: Identifier[75,76] name="f"
       arguments[0]: BinaryExpression[78,83] operator="<"
         left: Identifier[78,79] name="a"
         right: Identifier[82,83] name="b"
-      arguments[1]: BinaryExpression[86,96] operator=">"
-        left: Identifier[86,87] name="c"
-        right: SequenceExpression[91,95]
-          expressions[0]: Identifier[91,92] name="d"
-          expressions[1]: Identifier[94,95] name="e"
+      arguments[1]: Identifier[86,92] name="edited"
 ```
 
 ## prints {"typescript":true,"mode":"beautify"}: code
@@ -48,11 +44,11 @@ namespace N {
 class A {
   constructor(private a = 1) {}
 }
-f((a < b), c > (d, e));
+f(a < b, edited);
 ```
 
 ## prints {"typescript":true,"mode":"minify"}: code
 
 ```
-namespace N{const x=1}class A{constructor(private a=1){}}f((a<b),c>(d,e));
+namespace N{const x=1}class A{constructor(private a=1){}}f(a<b,edited);
 ```

@@ -521,6 +521,10 @@ describe("TypeScript fixtures", () => {
 		const processor = new SourceProcessor().use({
 			[NodeType.Literal]: (path) => {
 				if (path.source() === "1") path.replaceWith("2");
+			},
+			// The comparison before it has printed by now.
+			[NodeType.Identifier]: (path) => {
+				if (path.source() === "edited") path.replaceWith("c > (d, e)");
 			}
 		});
 		const options = /** @type {const} */ ({ mode: "minify", typescript: true });

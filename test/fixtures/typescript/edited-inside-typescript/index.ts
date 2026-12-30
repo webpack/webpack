@@ -4,4 +4,4 @@ namespace N {
 class A {
   constructor(private a = 1) {}
 }
-f((a < b), c > (d, e));
+f((a < b), edited);
