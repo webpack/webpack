@@ -889,6 +889,11 @@ const createImportModuleDynamically =
 		return module;
 	};
 
+// A case loading a module, itself included: run unbundled nothing links it, so
+// it would fail there whatever the engine supports.
+const LOADS_MODULES =
+	/\bimport\s*[.(]|^\s*(?:import\b|export\b[^;]*\bfrom\s*["'])/m;
+
 /**
  * @param {Context} context the realm
  * @param {string} code the source
@@ -1457,7 +1462,7 @@ const describeCases = ({
 
 								// The engine misses some of what the library cases test, and some
 								// abandon a rejection, which the unbundled case tells apart.
-								if (comparesUnbundled && !/\bimport\s*[.(]/.test(content)) {
+								if (comparesUnbundled && !LOADS_MODULES.test(content)) {
 									const abandoned = await takeAbandonedRejections();
 									if (abandoned.length > 0 || (errored && !meta.negative)) {
 										const unbundled = await runUnbundled(content, meta, {
