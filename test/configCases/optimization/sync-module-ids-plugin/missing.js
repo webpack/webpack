@@ -1,7 +1,7 @@
 const a = require("./a");
 
 const expectModuleIdInSource = (source, id) => {
-	expect(source).toMatch(new RegExp("/\\*\\*\\*/ " + id + "\\n"));
+	expect(source).toContain("/***/ " + JSON.stringify(id) + "\n");
 };
 
 if (process.env.SYNC_MISSING) {
@@ -18,10 +18,10 @@ if (process.env.SYNC_MISSING) {
 			"utf-8"
 		);
 
-		expect(typeof ids["./missing.js"]).toBe("number");
+		expect(typeof ids["./missing.js"]).toBe("string");
 		expect(source).not.toMatch(/\/\*\*\*\/ undefined\n/);
 		for (const name of ["./a.js", "./b.js", "./c.js"]) {
-			expect(typeof ids[name]).toBe("number");
+			expect(typeof ids[name]).toBe("string");
 			expectModuleIdInSource(source, ids[name]);
 		}
 	});

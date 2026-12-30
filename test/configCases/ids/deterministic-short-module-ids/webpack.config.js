@@ -4,13 +4,13 @@ const path = require("path");
 const webpack = require("../../../../");
 
 /**
- * @param {{ selects?: boolean, numeric?: boolean }} kind what the variant asks for
+ * @param {{ selects?: boolean, length?: number }} kind what the variant asks for
  * @returns {import("../../../../").WebpackPluginInstance} the plugin
  */
-const definition = ({ selects = false, numeric = false }) =>
+const definition = ({ selects = false, length = 2 }) =>
 	new webpack.DefinePlugin({
 		__TEST_SELECTS__: JSON.stringify(selects),
-		__TEST_NUMERIC__: JSON.stringify(numeric)
+		__TEST_LENGTH__: JSON.stringify(length)
 	});
 
 /** @type {import("../../../../").Configuration[]} */
@@ -38,8 +38,33 @@ module.exports = [
 	{
 		optimization: { moduleIds: false },
 		plugins: [
-			definition({ numeric: true }),
+			definition({ length: 3 }),
 			new webpack.ids.DeterministicModuleIdsPlugin({ maxLength: 3 })
+		]
+	},
+	{
+		optimization: { moduleIds: false },
+		plugins: [
+			definition({ length: 3 }),
+			new webpack.ids.DeterministicModuleIdsPlugin({ fixedLength: true })
+		]
+	},
+	{
+		optimization: { moduleIds: false },
+		plugins: [
+			definition({ length: 1 }),
+			new webpack.ids.DeterministicModuleIdsPlugin({
+				maxLength: 1,
+				fixedLength: true
+			})
+		]
+	},
+	{
+		optimization: { moduleIds: false },
+		plugins: [
+			// 16 modules want 80 ids, more than one character holds.
+			definition({ length: 2 }),
+			new webpack.ids.DeterministicModuleIdsPlugin({ maxLength: 1 })
 		]
 	}
 ];

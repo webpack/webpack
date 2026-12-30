@@ -1,19 +1,17 @@
-it("should give each module an id of the kind its options ask for", function () {
+it("should give each module a short string id of the length its options ask for", function () {
 	var ids = [];
 	for (var i = __TEST_SELECTS__ ? 2 : 1; i <= 15; i++) {
 		var id = require("./files/file" + i + ".js");
-		if (__TEST_NUMERIC__) {
-			expect(typeof id).toBe("number");
-		} else {
-			expect(typeof id).toBe("string");
-			expect(id).toMatch(/^[a-zA-Z_$][a-zA-Z0-9_$]?$/);
-		}
+		expect(typeof id).toBe("string");
+		expect(id).toMatch(/^[a-zA-Z_$][a-zA-Z0-9_$]*$/);
+		expect(id.length).toBeLessThanOrEqual(__TEST_LENGTH__);
 		expect(ids.indexOf(id)).toBe(-1);
 		ids.push(id);
 	}
+	expect(Math.max.apply(null, ids.map(function (id) { return id.length; }))).toBe(__TEST_LENGTH__);
 });
 
 it("should leave modules the selector skips to the next plugin", function () {
 	var id = require("./files/file1.js");
-	expect(typeof id).toBe(__TEST_SELECTS__ || __TEST_NUMERIC__ ? "number" : "string");
+	expect(typeof id).toBe(__TEST_SELECTS__ ? "number" : "string");
 });

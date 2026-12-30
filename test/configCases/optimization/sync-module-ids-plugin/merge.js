@@ -2,7 +2,7 @@ const a = require("./a");
 const b = require("./b");
 
 const expectModuleIdInSource = (source, id) => {
-	expect(source).toMatch(new RegExp("/\\*\\*\\*/ " + id + "\\n"));
+	expect(source).toContain("/***/ " + JSON.stringify(id) + "\n");
 };
 
 if (__STATS_I__ === 3) {
@@ -15,9 +15,9 @@ if (__STATS_I__ === 3) {
 			fs.readFileSync(path.join(__dirname, "merge-module-ids.json"), "utf-8")
 		);
 
-		expect(typeof ids["./a.js"]).toBe("number");
-		expect(typeof ids["./b.js"]).toBe("number");
-		expect(typeof ids["./merge.js"]).toBe("number");
+		expect(typeof ids["./a.js"]).toBe("string");
+		expect(typeof ids["./b.js"]).toBe("string");
+		expect(typeof ids["./merge.js"]).toBe("string");
 
 		const source = fs.readFileSync(
 			path.join(__dirname, "bundle" + __STATS_I__ + ".js"),

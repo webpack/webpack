@@ -2,7 +2,7 @@ const a = require("./a");
 const b = require("./b");
 
 const expectModuleIdInSource = (source, id) => {
-	expect(source).toMatch(new RegExp("/\\*\\*\\*/ " + id + "\\n"));
+	expect(source).toContain("/***/ " + JSON.stringify(id) + "\n");
 };
 
 it("should sync module ids across compilers", () => {
@@ -14,8 +14,8 @@ it("should sync module ids across compilers", () => {
 		fs.readFileSync(path.join(__dirname, "read-module-ids.json"), "utf-8")
 	);
 
-	expect(typeof ids["./a.js"]).toBe("number");
-	expect(typeof ids["./b.js"]).toBe("number");
+	expect(typeof ids["./a.js"]).toBe("string");
+	expect(typeof ids["./b.js"]).toBe("string");
 
 	const source = fs.readFileSync(
 		path.join(__dirname, "bundle" + __STATS_I__ + ".js"),

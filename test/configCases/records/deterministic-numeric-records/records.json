@@ -1,0 +1,9 @@
+{
+	"modules": {
+		"byIdentifier": {
+			"./a.js": 711,
+			"./b.js": 330
+		},
+		"usedIds": [330, 711]
+	}
+}

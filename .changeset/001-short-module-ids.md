@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Write deterministic module ids as short strings to shrink production bundles.
+Write deterministic module ids as short strings, with `maxLength` in characters, to shrink production bundles.

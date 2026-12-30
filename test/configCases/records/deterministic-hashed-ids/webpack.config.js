@@ -6,7 +6,7 @@ const webpack = require("../../../../");
 /** @import { Configuration } from "../../../../" */
 
 /**
- * @param {"default" | "numeric" | "strict"} kind how the variant gives ids
+ * @param {"default" | "length" | "strict"} kind how the variant gives ids
  * @returns {(env: Env, options: TestOptions) => Configuration} the variant
  */
 const variant =
@@ -21,10 +21,10 @@ const variant =
 				? []
 				: [
 						new webpack.ids.DeterministicModuleIdsPlugin(
-							kind === "numeric" ? { maxLength: 3 } : { failOnConflict: true }
+							kind === "length" ? { maxLength: 3 } : { failOnConflict: true }
 						)
 					])
 		]
 	});
 
-module.exports = [variant("default"), variant("numeric"), variant("strict")];
+module.exports = [variant("default"), variant("length"), variant("strict")];

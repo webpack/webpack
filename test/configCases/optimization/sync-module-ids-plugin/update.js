@@ -1,7 +1,7 @@
 const a = require("./a");
 
 const expectModuleIdInSource = (source, id) => {
-	expect(source).toMatch(new RegExp("/\\*\\*\\*/ " + id + "\\n"));
+	expect(source).toContain("/***/ " + JSON.stringify(id) + "\n");
 };
 
 if (__STATS_I__ === 5) {
@@ -14,8 +14,8 @@ if (__STATS_I__ === 5) {
 			fs.readFileSync(path.join(__dirname, "update-module-ids.json"), "utf-8")
 		);
 
-		expect(typeof ids["./a.js"]).toBe("number");
-		expect(typeof ids["./update.js"]).toBe("number");
+		expect(typeof ids["./a.js"]).toBe("string");
+		expect(typeof ids["./update.js"]).toBe("string");
 		expect(ids).not.toHaveProperty("./b.js");
 		expect(ids).not.toHaveProperty("./c.js");
 

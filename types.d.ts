@@ -9123,7 +9123,7 @@ declare interface DeterministicModuleIdsPluginOptions {
 	test?: (module: Module) => boolean;
 
 	/**
-	 * maximum id length in digits (used as starting point); set, or with `fixedLength`, ids are numbers
+	 * maximum id length in characters (used as starting point), 3 when only `fixedLength` is set
 	 */
 	maxLength?: number;
 
