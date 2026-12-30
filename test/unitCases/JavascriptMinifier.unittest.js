@@ -5568,3 +5568,104 @@ describe("statement joins after late declaration removal", () => {
 		}
 	);
 });
+
+describe("statement joins after unread return removal", () => {
+	it("joins the retained template tail in one pass", () => {
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		const first = minify(js("minify-returned-unread-template"), options);
+		expect(first).toBe(minify(first, { ...options, mangle: false }));
+	});
+
+	it("restores the processor after a name counter throws", () => {
+		const source = js("minify-returned-unread-template");
+		const processor = new JavascriptMinifier();
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		expect(() =>
+			minify(
+				source,
+				{
+					...options,
+					mangle: {
+						nthIdentifier: {
+							get() {
+								throw new Error("tail join counter failure");
+							},
+							reset() {},
+							consider() {},
+							sort() {}
+						}
+					}
+				},
+				processor
+			)
+		).toThrow("tail join counter failure");
+		expect(minify(source, options, processor)).toBe(minify(source, options));
+	});
+
+	it.each(["statement", "sequence"])(
+		"keeps the other occurrence of a shared %s unchanged",
+		(kind) => {
+			const source = fs.readFileSync(
+				path.join(
+					__dirname,
+					"../fixtures/javascript/minify-returned-unread-template",
+					`shared-${kind}.mjs`
+				),
+				"utf8"
+			);
+			/** @type {JavascriptPlugin} */
+			const shared = {
+				option: "compress",
+				stage: -1,
+				/** @param {import("../../lib/javascript/syntax-printer").ParsedTree} parsed the original tree */
+				apply(parsed) {
+					const { tree, program } = parsed;
+					const statement = tree.field(2, Field.body, program);
+					const call = tree.field(0, Field.expression, statement);
+					let fn = tree.field(0, Field.callee, call);
+					if (tree.type(fn) === NodeType.ParenthesizedExpression) {
+						fn = tree.field(0, Field.expression, fn);
+					}
+					const block = tree.field(0, Field.body, fn);
+					if (kind === "statement") {
+						const donor = tree.field(4, Field.body, program);
+						const exit = tree.field(1, Field.body, block);
+						tree.set(block, "body", [donor, exit]);
+					} else {
+						const donor = tree.field(3, Field.body, program);
+						const first = tree.field(0, Field.body, block);
+						tree.set(
+							first,
+							"expression",
+							tree.field(0, Field.expression, donor)
+						);
+					}
+				}
+			};
+			const processor = new javascript.syntax.SourceProcessor()
+				.use(shared)
+				.use(javascript.syntax.compressionPlugin)
+				.use(javascript.syntax.manglePlugin);
+			const options = {
+				mode: /** @type {const} */ ("minify"),
+				sourceType: /** @type {"module" | "script"} */ (
+					kind === "statement" ? "module" : "script"
+				),
+				module: kind !== "statement",
+				compress: {},
+				mangle: kind !== "statement"
+			};
+			expect(processor.process(source, options).code).toMatchSnapshot();
+		}
+	);
+});
