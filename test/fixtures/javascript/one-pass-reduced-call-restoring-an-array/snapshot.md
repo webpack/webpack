@@ -119,7 +119,7 @@ function run(){return function(x){let a=[1,2];return function(p,q){return[p[0],p
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function run(){return function(){let a=[1,2];return function(p,q){return[p[0],p[1],q]}(a,[3])}()}console.log(String(run()));function stable(x){return[1,2,x]}console.log(String(stable(3)));
+function run(){return function(){return function(p,q){return[p[0],p[1],q]}([1,2],[3])}()}console.log(String(run()));function stable(x){return[1,2,x]}console.log(String(stable(3)));
 ```
 
 ## prints {"mode":"copy"}: code

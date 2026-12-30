@@ -283,107 +283,102 @@ function retainedProductOne(){return 1}globalThis.ownedProductChecks={late(value
 ## prints {"mode":"minify","sourceType":"script","module":false,"mangle":false,"compress":{"toplevel":true}}: code
 
 ```
-function retainedProductOne(){return 1}globalThis.ownedProductChecks={late(value){return value*2},erased(value){return value*2},copied(value){return value*2},unary(value){return-(value*2)},length(value){return value*2},epsilon(value){return value*1*Number.EPSILON},minimum(value){return value*5e-324},retained(value){return value*retainedProductOne()*2},prefix(value){return value*1*(globalThis.recordOwnedProduct("before"),2)},getter(value){return value*1*globalThis.ownedCoefficient.value},callee(value){return value*1*globalThis.ownedCoefficient.two()}};
+globalThis.ownedProductChecks={late(value){return value*2},erased(value){return value*2},copied(value){return value*2},unary(value){return-(value*2)},length(value){return value*2},epsilon(value){return value*1*Number.EPSILON},minimum(value){return value*5e-324},retained(value){return value*2},prefix(value){return value*1*(globalThis.recordOwnedProduct("before"),2)},getter(value){return value*1*globalThis.ownedCoefficient.value},callee(value){return value*1*globalThis.ownedCoefficient.two()}};
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"mangle":true,"compress":{"toplevel":true}}: code
 
 ```
-function retainedProductOne(){return 1}globalThis.ownedProductChecks={late(e){return e*2},erased(e){return e*2},copied(e){return e*2},unary(e){return-(e*2)},length(e){return e*2},epsilon(e){return e*1*Number.EPSILON},minimum(e){return e*5e-324},retained(e){return e*retainedProductOne()*2},prefix(e){return e*1*(globalThis.recordOwnedProduct("before"),2)},getter(e){return e*1*globalThis.ownedCoefficient.value},callee(e){return e*1*globalThis.ownedCoefficient.two()}};
+globalThis.ownedProductChecks={late(e){return e*2},erased(e){return e*2},copied(e){return e*2},unary(e){return-(e*2)},length(e){return e*2},epsilon(e){return e*1*Number.EPSILON},minimum(e){return e*5e-324},retained(e){return e*2},prefix(e){return e*1*(globalThis.recordOwnedProduct("before"),2)},getter(e){return e*1*globalThis.ownedCoefficient.value},callee(e){return e*1*globalThis.ownedCoefficient.two()}};
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"mangle":false,"compress":{"toplevel":true}}: code
 
 ```
-function retainedProductOne(){return 1}globalThis.ownedProductChecks={late(value){return value*2},erased(value){return value*2},copied(value){return value*2},unary(value){return-(value*2)},length(value){return value*2},epsilon(value){return value*1*Number.EPSILON},minimum(value){return value*5e-324},retained(value){return value*retainedProductOne()*2},prefix(value){return value*1*(globalThis.recordOwnedProduct("before"),2)},getter(value){return value*1*globalThis.ownedCoefficient.value},callee(value){return value*1*globalThis.ownedCoefficient.two()}};
+globalThis.ownedProductChecks={late(value){return value*2},erased(value){return value*2},copied(value){return value*2},unary(value){return-(value*2)},length(value){return value*2},epsilon(value){return value*1*Number.EPSILON},minimum(value){return value*5e-324},retained(value){return value*2},prefix(value){return value*1*(globalThis.recordOwnedProduct("before"),2)},getter(value){return value*1*globalThis.ownedCoefficient.value},callee(value){return value*1*globalThis.ownedCoefficient.two()}};
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"mangle":true,"compress":{"toplevel":true}}: code
 
 ```
-function e(){return 1}globalThis.ownedProductChecks={late(e){return e*2},erased(e){return e*2},copied(e){return e*2},unary(e){return-(e*2)},length(e){return e*2},epsilon(e){return e*1*Number.EPSILON},minimum(e){return e*5e-324},retained(r){return r*e()*2},prefix(e){return e*1*(globalThis.recordOwnedProduct("before"),2)},getter(e){return e*1*globalThis.ownedCoefficient.value},callee(e){return e*1*globalThis.ownedCoefficient.two()}};
+globalThis.ownedProductChecks={late(e){return e*2},erased(e){return e*2},copied(e){return e*2},unary(e){return-(e*2)},length(e){return e*2},epsilon(e){return e*1*Number.EPSILON},minimum(e){return e*5e-324},retained(r){return r*2},prefix(e){return e*1*(globalThis.recordOwnedProduct("before"),2)},getter(e){return e*1*globalThis.ownedCoefficient.value},callee(e){return e*1*globalThis.ownedCoefficient.two()}};
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"map":true}: code
 
 ```
-function retainedProductOne(){return 1}globalThis.ownedProductChecks={late(value){return value*2},erased(value){return value*2},copied(value){return value*2},unary(value){return-(value*2)},length(value){return value*2},epsilon(value){return value*1*Number.EPSILON},minimum(value){return value*5e-324},retained(value){return value*retainedProductOne()*2},prefix(value){return value*1*(globalThis.recordOwnedProduct("before"),2)},getter(value){return value*1*globalThis.ownedCoefficient.value},callee(value){return value*1*globalThis.ownedCoefficient.two()}};
+globalThis.ownedProductChecks={late(value){return value*2},erased(value){return value*2},copied(value){return value*2},unary(value){return-(value*2)},length(value){return value*2},epsilon(value){return value*1*Number.EPSILON},minimum(value){return value*5e-324},retained(value){return value*2},prefix(value){return value*1*(globalThis.recordOwnedProduct("before"),2)},getter(value){return value*1*globalThis.ownedCoefficient.value},callee(value){return value*1*globalThis.ownedCoefficient.two()}};
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"map":true}: map
 
 ```
-1:0 function  <- 1:0
-1:9 retainedProductOne(){ <- 1:9 retainedProductOne
-1:30 return  <- 2:1
-1:37 1} <- 2:8
-1:39 globalThis.ownedProductChecks= <- 4:0 globalThis
-1:69 { <- 4:32
-1:70 late( <- 5:1
-1:75 value){ <- 5:6 value
-1:82 return  <- 6:2
-1:89 value* <- 6:9 value
-1:95 2}, <- 6:21
-1:98 erased( <- 10:1
-1:105 value){ <- 10:8 value
-1:112 return  <- 11:2
-1:119 value* <- 11:9 value
-1:125 2}, <- 13:9
-1:128 copied( <- 15:1
-1:135 value){ <- 15:8 value
-1:142 return  <- 19:2
-1:149 value* <- 16:18 value
-1:155 2}, <- 19:21
-1:158 unary( <- 21:1
-1:164 value){ <- 21:7 value
-1:171 return <- 22:2
-1:177 - <- 22:9
-1:178 ( <- 22:11
-1:179 value* <- 22:11 value
-1:185 2)}, <- 22:23
-1:189 length( <- 26:1
-1:196 value){ <- 26:8 value
-1:203 return  <- 27:2
-1:210 value* <- 27:9 value
-1:216 2}, <- 27:21
-1:219 epsilon( <- 29:1
-1:227 value){ <- 29:9 value
-1:234 return  <- 30:2
-1:241 value* <- 30:9 value
-1:247 1* <- 30:17
-1:249 Number.EPSILON}, <- 30:21 Number
-1:265 minimum( <- 32:1
-1:273 value){ <- 32:9 value
-1:280 return  <- 33:2
-1:287 value* <- 33:9 value
-1:293 5e-324}, <- 33:21
-1:301 retained( <- 35:1
-1:310 value){ <- 35:10 value
-1:317 return  <- 36:2
-1:324 value* <- 36:9 value
-1:330 retainedProductOne()* <- 36:17 retainedProductOne
-1:351 2}, <- 36:40
-1:354 prefix( <- 38:1
-1:361 value){ <- 38:8 value
-1:368 return  <- 39:2
-1:375 value* <- 39:9 value
-1:381 1* <- 39:17
-1:383 ( <- 39:21
-1:384 globalThis.recordOwnedProduct( <- 40:3 globalThis
-1:414 "before"), <- 40:33
-1:424 2)}, <- 41:10
-1:428 getter( <- 44:1
-1:435 value){ <- 44:8 value
-1:442 return  <- 45:2
-1:449 value* <- 45:9 value
-1:455 1* <- 45:17
-1:457 globalThis.ownedCoefficient.value}, <- 45:21 globalThis
-1:492 callee( <- 47:1
-1:499 value){ <- 47:8 value
-1:506 return  <- 48:2
-1:513 value* <- 48:9 value
-1:519 1* <- 48:17
-1:521 globalThis.ownedCoefficient.two()}}; <- 48:21 globalThis
+1:0 globalThis.ownedProductChecks= <- 4:0 globalThis
+1:30 { <- 4:32
+1:31 late( <- 5:1
+1:36 value){ <- 5:6 value
+1:43 return  <- 6:2
+1:50 value* <- 6:9 value
+1:56 2}, <- 6:21
+1:59 erased( <- 10:1
+1:66 value){ <- 10:8 value
+1:73 return  <- 11:2
+1:80 value* <- 11:9 value
+1:86 2}, <- 13:9
+1:89 copied( <- 15:1
+1:96 value){ <- 15:8 value
+1:103 return  <- 19:2
+1:110 value* <- 16:18 value
+1:116 2}, <- 19:21
+1:119 unary( <- 21:1
+1:125 value){ <- 21:7 value
+1:132 return <- 22:2
+1:138 - <- 22:9
+1:139 ( <- 22:11
+1:140 value* <- 22:11 value
+1:146 2)}, <- 22:23
+1:150 length( <- 26:1
+1:157 value){ <- 26:8 value
+1:164 return  <- 27:2
+1:171 value* <- 27:9 value
+1:177 2}, <- 27:21
+1:180 epsilon( <- 29:1
+1:188 value){ <- 29:9 value
+1:195 return  <- 30:2
+1:202 value* <- 30:9 value
+1:208 1* <- 30:17
+1:210 Number.EPSILON}, <- 30:21 Number
+1:226 minimum( <- 32:1
+1:234 value){ <- 32:9 value
+1:241 return  <- 33:2
+1:248 value* <- 33:9 value
+1:254 5e-324}, <- 33:21
+1:262 retained( <- 35:1
+1:271 value){ <- 35:10 value
+1:278 return  <- 36:2
+1:285 value* <- 36:9 value
+1:291 2}, <- 36:40
+1:294 prefix( <- 38:1
+1:301 value){ <- 38:8 value
+1:308 return  <- 39:2
+1:315 value* <- 39:9 value
+1:321 1* <- 39:17
+1:323 ( <- 39:21
+1:324 globalThis.recordOwnedProduct( <- 40:3 globalThis
+1:354 "before"), <- 40:33
+1:364 2)}, <- 41:10
+1:368 getter( <- 44:1
+1:375 value){ <- 44:8 value
+1:382 return  <- 45:2
+1:389 value* <- 45:9 value
+1:395 1* <- 45:17
+1:397 globalThis.ownedCoefficient.value}, <- 45:21 globalThis
+1:432 callee( <- 47:1
+1:439 value){ <- 47:8 value
+1:446 return  <- 48:2
+1:453 value* <- 48:9 value
+1:459 1* <- 48:17
+1:461 globalThis.ownedCoefficient.two()}}; <- 48:21 globalThis
 ```
 
 ## prints {"mode":"copy"}: code

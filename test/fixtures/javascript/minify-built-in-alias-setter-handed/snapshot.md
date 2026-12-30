@@ -110,13 +110,13 @@ Program[0,399] sourceType="module"
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-!function(){"use strict";var log=[];let proto;(proto=Function.prototype).__defineSetter__("minifyMark",function(value){log.push(value)}),function(){}.minifyMark="set",delete Function.prototype.minifyMark,console.log(log.join(" "))}();
+!function(){"use strict";var log=[];Function.prototype.__defineSetter__("minifyMark",function(value){log.push(value)}),function(){}.minifyMark="set",delete Function.prototype.minifyMark,console.log(log.join(" "))}();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-!function(){"use strict";var n=[];let t;(t=Function.prototype).__defineSetter__("minifyMark",function(t){n.push(t)}),function(){}.minifyMark="set",delete Function.prototype.minifyMark,console.log(n.join(" "))}();
+!function(){"use strict";var n=[];Function.prototype.__defineSetter__("minifyMark",function(t){n.push(t)}),function(){}.minifyMark="set",delete Function.prototype.minifyMark,console.log(n.join(" "))}();
 ```
 
 ## prints {"mode":"copy"}: code

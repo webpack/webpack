@@ -106,7 +106,7 @@ const log=[];function sets(value){var unset;(function(parameter){return paramete
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[];function sets(value){}function counts(){var parameter1,unset;parameter1=unset,parameter1++,log.push("undefined")}sets(1),counts(),console.log(log.join(),typeof unset);
+const log=[];function sets(value){}function counts(){var parameter1,unset;parameter1=unset,parameter1++,log.push("undefined")}sets(),counts(),console.log(log.join(),typeof unset);
 ```
 
 ## prints {"mode":"copy"}: code

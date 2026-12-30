@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "n(!1),[]]));",
+		"contains": "function n(n){return n?null:7}console.log(JSON.stringify([n(!0)===null",
 		"presets": [
 			"default"
 		],

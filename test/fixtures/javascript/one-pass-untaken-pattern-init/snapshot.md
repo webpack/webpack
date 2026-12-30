@@ -116,13 +116,13 @@ function patterns(){if(false){var[,,b]=[1,2,3],{c}={c:1},a=1,[d]=[]}console.log(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(void 0,void 0,void 0,void 0);var y=2;console.log("undefined",y);
+console.log(void 0,void 0,void 0,void 0),console.log("undefined",2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function patterns(){console.log(void 0,void 0,void 0,void 0)}patterns();function defaults(){var y=2;console.log("undefined",y)}defaults();
+function patterns(){console.log(void 0,void 0,void 0,void 0)}patterns();function defaults(){console.log("undefined",2)}defaults();
 ```
 
 ## prints {"mode":"copy"}: code

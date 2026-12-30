@@ -106,7 +106,7 @@ var first,second;let box={get x(){console.log("get");return null}};(first=box.x)
 ## prints {"mode":"minify","compress":{"toplevel":true}}: code
 
 ```
-var first,second;let box={get x(){return console.log("get"),null}};(first=box.x)!=null||(box.y=1),(second=box.x)==null&&(box.z=2),console.log(box.y,box.z);
+let box={get x(){return console.log("get"),null}};box.x!=null||(box.y=1),box.x==null&&(box.z=2),console.log(box.y,box.z);
 ```
 
 ## prints {"mode":"copy"}: code

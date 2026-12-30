@@ -160,7 +160,7 @@ export function a(v){let s,k=function(x){s=x;g(x)};v.forEach(x=>{s=x});v.forEach
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function a(t){t.forEach(t=>{}),t.forEach(function(t){g(t)})}export function b(t){let n=()=>{o=t};n();let o;n()}export function c(t){let n;n=t}export function d(t){let n;t.forEach(t=>{n=t});return()=>n}
+export function a(t){t.forEach(t=>{}),t.forEach(function(t){g(t)})}export function b(t){let n=()=>{o=t};n();let o;n()}export function c(t){}export function d(t){let n;t.forEach(t=>{n=t});return()=>n}
 ```
 
 ## prints {"mode":"copy"}: code

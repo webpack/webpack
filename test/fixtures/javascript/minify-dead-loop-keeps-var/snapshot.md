@@ -46,7 +46,7 @@ function f(){for(;0;)try{}catch(e){var e=1}return e}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(){var e;return e}
+function f(){return void 0}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var n=[];console.log(n.join());",
+		"contains": "[].join());",
 		"presets": [
 			"default"
 		],

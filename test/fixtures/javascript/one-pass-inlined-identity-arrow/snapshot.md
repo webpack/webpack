@@ -192,7 +192,7 @@ const id=x=>x;const same=function(x){return x};const five=()=>5;console.log(id(1
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(1,2,"a",5,5);try{early(1)}catch(e){console.log("dead zone")}let early=x=>x;console.log(2),console.log((x=>x)(3)),console.log((console.log("runs"),4));switch(1){case 0:let skipped=x=>x;case 1:try{console.log(skipped(5))}catch(e){console.log("skipped")}}
+console.log(1,2,"a",5,5);try{early(1)}catch(e){console.log("dead zone")}let early=x=>x;console.log(2),console.log(3),console.log((console.log("runs"),4));switch(1){case 0:let skipped=x=>x;case 1:try{console.log(skipped(5))}catch(e){console.log("skipped")}}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

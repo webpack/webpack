@@ -1,4 +1,4 @@
 {
-  "script": "globalThis.f=function(value){return value*((n=>n+1)(1)-1)},console.log(\"after\");",
-  "module": "globalThis.f=function(value){return value*((n=>n+1)(1)-1)},console.log(\"after\");"
+  "script": "globalThis.f=function(value){return value*1},console.log(\"after\");",
+  "module": "globalThis.f=function(value){return value*1},console.log(\"after\");"
 }

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "){let t=[1,2];return function(n,t){return[n[0],n[1],t]}(t,[3",
+		"contains": ",t){return[n[0],n[1],t]}([1,2],[3]))),console.log(String([1,2,3]));",
 		"presets": [
 			"default"
 		],

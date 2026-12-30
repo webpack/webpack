@@ -160,13 +160,13 @@ console.log(two(4), two("4"));
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("GOOD!!"),console.log(5);var a="Y";console.log(a+"!");function two(n){return n+1}console.log(two(4),two("4"));
+console.log("GOOD!!"),console.log(5),console.log("Y!");function two(n){return n+1}console.log(two(4),two("4"));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function two(n){return n+1}console.log("GOOD!!"),console.log(5),function(){var a="Y";console.log(a+"!")}(),console.log(two(4),two("4"));
+function two(n){return n+1}console.log("GOOD!!"),console.log(5),function(){console.log("Y!")}(),console.log(two(4),two("4"));
 ```
 
 ## prints {"mode":"copy"}: code

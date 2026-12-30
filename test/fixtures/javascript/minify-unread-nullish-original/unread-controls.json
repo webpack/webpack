@@ -325,11 +325,11 @@
     },
     "sourceHash": "e6e07304aae48e5ac0c1a318088217b3e3332c9af268da679e3662222ba649fd",
     "control": [
-      "var a=1;(a=_a)!=null||b;",
       "_a!=null||b;",
-      "var a=1;(a=_a)!=null||b;",
-      "var a=1;(a=_a)!=null||b;",
-      "var a=1;(a=_a)!=null||b;"
+      "_a!=null||b;",
+      "_a!=null||b;",
+      "_a!=null||b;",
+      "_a!=null||b;"
     ],
     "expectedFirst": null,
     "inactive": true,
@@ -349,11 +349,11 @@
     },
     "sourceHash": "87acf67edf283aa9faecd0035769458d198b9cc3345955192ae0483f5d190c97",
     "control": [
-      "let a;(a=_a)!=null||b;",
       "_a!=null||b;",
-      "let a;(a=_a)!=null||b;",
-      "let a;(a=_a)!=null||b;",
-      "let a;(a=_a)!=null||b;"
+      "_a!=null||b;",
+      "_a!=null||b;",
+      "_a!=null||b;",
+      "_a!=null||b;"
     ],
     "expectedFirst": null,
     "inactive": true,
@@ -473,11 +473,11 @@
     },
     "sourceHash": "00292212007013f87236ae8e2120d2589c90872139b2c68bebbb3fba0882cd5a",
     "control": [
-      "var a;(a=_a)!=null||b;",
       "_a!=null||b;",
-      "var a;(a=_a)!=null||b;",
-      "var a;(a=_a)!=null||b;",
-      "var a;(a=_a)!=null||b;"
+      "_a!=null||b;",
+      "_a!=null||b;",
+      "_a!=null||b;",
+      "_a!=null||b;"
     ],
     "expectedFirst": null,
     "inactive": true,

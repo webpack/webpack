@@ -1,10 +1,10 @@
 [
 	{
-		"relation": "second pass",
-		"contains": ",o={get U(){e.push(\"get U\");return\"undef",
+		"relation": "idempotence",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "A later pass consumes the now-single-read object binding directly at its getter access. The getter body and its effect remain on the object literal; the reference is not dropped."
+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
 	}
 ]

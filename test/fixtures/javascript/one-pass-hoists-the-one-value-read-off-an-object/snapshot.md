@@ -476,7 +476,7 @@ function run(C,n){return new C(n).value}var shapes={Box:class Foo{constructor(n)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var shapes=class{constructor(n){this.value=n*10}};console.log(shapes===shapes,new shapes(1).value,new shapes(2).value);var log=function(x){return"got "+typeof x};console.log(log(log),log(1));var pattern=/a/g;console.log(pattern.test("aa"),pattern.lastIndex,pattern.source),console.log(function(){var o_p=function(n){return n+1};return o_p(3)+o_p.length}()),console.log(3);var self={f:function(){return this===self},a:1};console.log(self.f(),self.a),console.log(function(){return{f:function(){},g:()=>{},a:1}.f.name+1}()),console.log(function(){return typeof{f:function(){return 1},f:function(){return 2},x:3}.f+",3"}()),console.log("6,function,8");
+var shapes=class{constructor(n){this.value=n*10}};console.log(shapes===shapes,new shapes(1).value,new shapes(2).value);var log=function(x){return"got "+typeof x};console.log(log(log),log(1));var pattern=/a/g;console.log(pattern.test("aa"),pattern.lastIndex,pattern.source),console.log(function(){var o_p=function(n){return n+1};return o_p(3)+o_p.length}()),console.log(3);var self={f:function(){return this===self},a:1};console.log(self.f(),self.a),console.log({f:function(){},g:()=>{},a:1}.f.name+1),console.log(typeof{f:function(){return 1},f:function(){return 2},x:3}.f+",3"),console.log("6,function,8");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

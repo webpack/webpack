@@ -371,11 +371,11 @@
       "compress": {},
       "mangle": false
     },
-    "first": "function f(x){return x}console.log(1,2),handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(first,second,third,fourth,fifth,sixth,seventh,eighth,f(1))}),console.log(2);",
+    "first": "console.log(1,2),handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(first,second,third,fourth,fifth,sixth,seventh,eighth,1)}),console.log(2);",
     "next": "console.log(1,2),handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(first,second,third,fourth,fifth,sixth,seventh,eighth,1)}),console.log(2);",
-    "plain": "function f(x){return x}console.log(1,2),handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(first,second,third,fourth,fifth,sixth,seventh,eighth,f(1))}),console.log(2);",
-    "renamed": "function t(t){return t}console.log(1,2),handler(function(h,o,e,n,f,i,s,r){console.log(h,o,e,n,f,i,s,r,t(1))}),console.log(2);",
-    "renamePlain": "function t(t){return t}console.log(1,2),handler(function(h,o,e,n,f,i,s,r){console.log(h,o,e,n,f,i,s,r,t(1))}),console.log(2);"
+    "plain": "console.log(1,2),handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(first,second,third,fourth,fifth,sixth,seventh,eighth,1)}),console.log(2);",
+    "renamed": "console.log(1,2),handler(function(h,t,o,e,i,s,n,f){console.log(h,t,o,e,i,s,n,f,1)}),console.log(2);",
+    "renamePlain": "console.log(1,2),handler(function(h,t,o,e,i,s,n,f){console.log(h,t,o,e,i,s,n,f,1)}),console.log(2);"
   },
   {
     "name": "quoted-eight",
@@ -385,11 +385,11 @@
       "compress": {},
       "mangle": true
     },
-    "first": "function e(t){return t}console.log(1,2),handler(function(t,h,o,r,s,a,f,i){console.log(t,h,o,r,s,a,f,i,e(1))}),console.log(2);",
+    "first": "console.log(1,2),handler(function(t,h,o,r,s,a,f,i){console.log(t,h,o,r,s,a,f,i,1)}),console.log(2);",
     "next": "console.log(1,2),handler(function(t,h,o,r,s,a,f,i){console.log(t,h,o,r,s,a,f,i,1)}),console.log(2);",
-    "plain": "function e(t){return t}console.log(1,2),handler(function(t,h,o,r,s,a,f,i){console.log(t,h,o,r,s,a,f,i,e(1))}),console.log(2);",
-    "renamed": "function o(o){return o}console.log(1,2),handler(function(n,e,l,t,c,r,s,f){console.log(n,e,l,t,c,r,s,f,o(1))}),console.log(2);",
-    "renamePlain": "function o(o){return o}console.log(1,2),handler(function(n,e,l,t,c,r,s,f){console.log(n,e,l,t,c,r,s,f,o(1))}),console.log(2);"
+    "plain": "console.log(1,2),handler(function(t,h,o,r,s,a,f,i){console.log(t,h,o,r,s,a,f,i,1)}),console.log(2);",
+    "renamed": "console.log(1,2),handler(function(o,l,n,s,c,e,a,f){console.log(o,l,n,s,c,e,a,f,1)}),console.log(2);",
+    "renamePlain": "console.log(1,2),handler(function(o,l,n,s,c,e,a,f){console.log(o,l,n,s,c,e,a,f,1)}),console.log(2);"
   },
   {
     "name": "local-bad",
@@ -483,11 +483,11 @@
       "compress": {},
       "mangle": false
     },
-    "first": "console.log(1,2);function f(x){return x}try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){return f(first)+second+third+fourth+fifth+sixth+seventh+eighth})}catch(error){console.log(error.message)}console.log(1,2);",
+    "first": "console.log(1,2);try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){return first+second+third+fourth+fifth+sixth+seventh+eighth})}catch(error){console.log(error.message)}console.log(1,2);",
     "next": "console.log(1,2);try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){return first+second+third+fourth+fifth+sixth+seventh+eighth})}catch(error){console.log(error.message)}console.log(1,2);",
-    "plain": "console.log(1,2);function f(x){return x}try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){return f(first)+second+third+fourth+fifth+sixth+seventh+eighth})}catch(error){console.log(error.message)}console.log(1,2);",
-    "renamed": "console.log(1,2);function t(t){return t}try{noncallable(function(e,o,r,h,n,s,f,i){return t(e)+o+r+h+n+s+f+i})}catch(t){console.log(t.message)}console.log(1,2);",
-    "renamePlain": "console.log(1,2);function t(t){return t}try{noncallable(function(e,o,r,h,n,s,f,i){return t(e)+o+r+h+n+s+f+i})}catch(t){console.log(t.message)}console.log(1,2);"
+    "plain": "console.log(1,2);try{noncallable(function(first,second,third,fourth,fifth,sixth,seventh,eighth){return first+second+third+fourth+fifth+sixth+seventh+eighth})}catch(error){console.log(error.message)}console.log(1,2);",
+    "renamed": "console.log(1,2);try{noncallable(function(t,e,o,h,r,s,n,i){return t+e+o+h+r+s+n+i})}catch(t){console.log(t.message)}console.log(1,2);",
+    "renamePlain": "console.log(1,2);try{noncallable(function(t,e,o,h,r,s,n,i){return t+e+o+h+r+s+n+i})}catch(t){console.log(t.message)}console.log(1,2);"
   },
   {
     "name": "catch-diagnostic",
@@ -497,11 +497,11 @@
       "compress": {},
       "mangle": true
     },
-    "first": "console.log(1,2);function e(r){return r}try{noncallable(function(r,t,o,a,h,s,n,f){return e(r)+t+o+a+h+s+n+f})}catch(r){console.log(r.message)}console.log(1,2);",
+    "first": "console.log(1,2);try{noncallable(function(r,t,o,a,h,s,n,f){return r+t+o+a+h+s+n+f})}catch(r){console.log(r.message)}console.log(1,2);",
     "next": "console.log(1,2);try{noncallable(function(r,t,o,a,h,s,n,f){return r+t+o+a+h+s+n+f})}catch(r){console.log(r.message)}console.log(1,2);",
-    "plain": "console.log(1,2);function e(r){return r}try{noncallable(function(r,t,o,a,h,s,n,f){return e(r)+t+o+a+h+s+n+f})}catch(r){console.log(r.message)}console.log(1,2);",
-    "renamed": "console.log(1,2);function o(o){return o}try{noncallable(function(n,r,e,l,c,t,s,a){return o(n)+r+e+l+c+t+s+a})}catch(o){console.log(o.message)}console.log(1,2);",
-    "renamePlain": "console.log(1,2);function o(o){return o}try{noncallable(function(n,r,e,l,c,t,s,a){return o(n)+r+e+l+c+t+s+a})}catch(o){console.log(o.message)}console.log(1,2);"
+    "plain": "console.log(1,2);try{noncallable(function(r,t,o,a,h,s,n,f){return r+t+o+a+h+s+n+f})}catch(r){console.log(r.message)}console.log(1,2);",
+    "renamed": "console.log(1,2);try{noncallable(function(o,n,l,c,e,r,s,a){return o+n+l+c+e+r+s+a})}catch(o){console.log(o.message)}console.log(1,2);",
+    "renamePlain": "console.log(1,2);try{noncallable(function(o,n,l,c,e,r,s,a){return o+n+l+c+e+r+s+a})}catch(o){console.log(o.message)}console.log(1,2);"
   },
   {
     "name": "getter-receiver",

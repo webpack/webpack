@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(()=>e++)(),e&&2))()),t((e=>((()=>{e=1})(),e?\"set\":\"unset\"))()),t(func",
+		"contains": "(()=>{e=1})(),e?\"set\":\"unset\"))()),t(function(){let e;!function(){e=3}",
 		"presets": [
 			"default"
 		],
