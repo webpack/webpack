@@ -212,6 +212,11 @@ calls `f` with the function's own arguments, as `wordsRegexp` gives
 module `let` of an object may start as a constant `null`, `NO_CACHE`, and is
 allocated on first use.
 
+A class whose JSDoc says `@ironclad never` is left out of the program, as
+Rust's `#[cfg]` leaves out an item, and so is an `@overload` that says it before
+its own tag: code Node.js alone runs, such as the JavaScript parser's
+`TypeScriptParser`. A function naming such a class is refused.
+
 Numbers and one string, `3 | 5 | 2015 | "latest"`, are an `f64` whose string
 is a NaN of its own, as `undefined` of `f64 | undefined` is: `=== "latest"`
 tests for it, and arithmetic reads the union as its number, stopping the

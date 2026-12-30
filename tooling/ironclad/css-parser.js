@@ -24,8 +24,10 @@ const { instantiate } = require("./instantiate");
 const ENTRY = path.join(__dirname, "css-parser-entry.js");
 const PARSER = path.join(__dirname, "../../lib/css/syntax-parser.js");
 const CORE = path.join(__dirname, "../../lib/css/syntax-core.js");
-// The streaming printer no parse reaches: it stays refused, a trap each.
+// The printer's streaming and its reading of plain preludes, which no parse
+// reaches: each stays refused, a trap.
 const STUBS = [
+	"consumeAPlainPrelude",
 	"heldForLayerGather",
 	"streamActivate",
 	"streamFinishBlock",

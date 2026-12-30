@@ -2770,6 +2770,10 @@ describe("ironclad/compiled programs", () => {
 		expect(trapped).toEqual(["unsupported"]);
 	});
 
+	it("leaves out a class and an overload tagged `@ironclad never`", async () => {
+		expect(await differences("left-out", [["run", [2]]])).toEqual([]);
+	});
+
 	it("matches Node.js on the HTML and XML parser compiled whole, its tree walkers left as traps", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const { compare } = require("../../../tooling/ironclad/compare");
@@ -2835,7 +2839,7 @@ describe("ironclad/compiled programs", () => {
 		expect(trapped.sort()).toEqual(["enterNode", "exitNode", "walkRun"]);
 	}, 240000);
 
-	it("matches Node.js on the JavaScript parser compiled whole, its comments collected and its regular expressions validated, no function left a trap", async () => {
+	it("matches Node.js on the JavaScript parser compiled whole, its comments collected and its regular expressions validated, the full TypeScript parse alone left a trap", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const { compare } = require("../../../tooling/ironclad/compare");
 		const filename = path.join(
@@ -2914,7 +2918,9 @@ describe("ironclad/compiled programs", () => {
 			),
 			{
 				compile: async (code, file) => {
-					const compiled = await compile(code, file, filename);
+					const compiled = await compile(code, file, filename, {
+						stubs: ["parseTypeScript"]
+					});
 					trapped.push(...compiled.trapped);
 					built = compiled;
 					return compiled;
@@ -2968,7 +2974,7 @@ describe("ironclad/compiled programs", () => {
 				}))
 			);
 		}
-		expect(trapped).toEqual([]);
+		expect(trapped).toEqual(["parseTypeScript"]);
 	}, 240000);
 
 	it("matches Node.js on the CSS tokenizer compiled whole, its token lent through every lexing function", async () => {
@@ -3004,6 +3010,7 @@ describe("ironclad/compiled programs", () => {
 			"../../fixtures/ironclad-programs/css-parse.js"
 		);
 		const stubs = [
+			"consumeAPlainPrelude",
 			"heldForLayerGather",
 			"streamActivate",
 			"streamFinishBlock",
@@ -3489,9 +3496,12 @@ describe("ironclad/compiled programs", () => {
 			// A lookahead that leaves fewer contexts than it found, and a type ending the source.
 			[
 				"babel-parser-core-categorized-02-regex-js-fbfa0c1934",
-				{ typescript: true }
+				{ typescript: "strip" }
 			],
-			["babel-parser-flow-array-types-1-js-a4bb4635ef", { typescript: true }],
+			[
+				"babel-parser-flow-array-types-1-js-a4bb4635ef",
+				{ typescript: "strip" }
+			],
 			// A hexadecimal literal past 2 ** 31, as an older edition reads it.
 			["one-pass-integer-or-zero", { ecmaVersion: 5 }]
 		];
@@ -3545,8 +3555,8 @@ describe("ironclad/compiled programs", () => {
 			"javascript",
 			"parser-parses-like-acorn-for-every-program-as-script-latest-721"
 		);
-		expect(errorPlace(facade, unopened, { typescript: true })).toBe(
-			errorPlace(real, unopened, { typescript: true })
+		expect(errorPlace(facade, unopened, { typescript: "strip" })).toBe(
+			errorPlace(real, unopened, { typescript: "strip" })
 		);
 		expect(() => values[values.length - 1]).toThrow(
 			"a tree's values are gone once the next parse starts"

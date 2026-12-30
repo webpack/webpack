@@ -18,6 +18,7 @@ const LocConverter = require("../../lib/util/LocConverter");
 const { readSource, redirectOf } = require("./externals");
 const {
 	DROP_METHOD,
+	LEFT_OUT_REGEXP,
 	implementedClass,
 	withDropMethods,
 	withImplBlocks
@@ -524,7 +525,7 @@ const derivesIn = (name, filename) => {
 	/** @type {string} */
 	let text;
 	try {
-		text = readSource(filename);
+		text = readSource(filename).replace(LEFT_OUT_REGEXP, "");
 	} catch (_err) {
 		text = "";
 	}

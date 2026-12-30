@@ -23,9 +23,9 @@ const { instantiate } = require("./instantiate");
 
 const ENTRY = path.join(__dirname, "js-parser-entry.js");
 const PARSER = path.join(__dirname, "../../lib/javascript/syntax-parser.js");
-// Every function the parser reaches compiles: none stays a trap.
-/** @type {string[]} */
-const STUBS = [];
+// Every function the parser reaches compiles but the full TypeScript parse,
+// whose classes are left out: `parseProgram` refuses that before the trap.
+const STUBS = ["parseTypeScript"];
 // JavaScript's line terminators, `\r\n` one of them.
 const LINE_BREAK_REGEXP = /\r\n?|[\n\u2028\u2029]/g;
 
@@ -312,6 +312,11 @@ const loadJsParser = async (compiled) => {
 					/** @type {number} */ pos = 0,
 					/** @type {import("../../lib/javascript/syntax-parser").JavascriptParseOptions} */ options = {}
 				) => {
+					if (options.typescript === true) {
+						throw new Error(
+							'js-parser: the compiled parser writes no TypeScript tree; read the JavaScript alone with `typescript: "strip"`'
+						);
+					}
 					const collected = options.comments;
 					/** @type {{ type: "Block" | "Line", start: number, end: number, value: string }[]} */
 					const lentComments = [];

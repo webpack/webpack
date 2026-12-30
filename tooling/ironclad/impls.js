@@ -118,16 +118,53 @@ const implementedClass = (name) =>
  */
 const blank = (text) => text.replace(/[^\n]/g, " ");
 
+// What no compiled code has: a JSDoc tagged `@ironclad never`, and the class it
+// documents, or an `@overload` alone.
+const LEFT_OUT_REGEXP =
+	/\/\*\*(?:[^*]|\*(?!\/))*?@ironclad\s+never\b(?:[^*]|\*(?!\/))*\*\/(\s*class\b)?/g;
+
+/**
+ * Leaves out each class and `@overload` tagged `@ironclad never`, as `#[cfg]`
+ * does an item in Rust. Offsets and lines stay.
+ * @param {string} written a file's source
+ * @returns {string} it with each such class, its JSDoc and each such `@overload` blank
+ */
+const withoutLeftOut = (written) => {
+	if (!written.includes("@ironclad never")) return written;
+	/** @type {Map<number, number>} */
+	const ends = new Map();
+	new JavascriptSourceProcessor()
+		.use({
+			[NodeType.ClassDeclaration]: (site) => {
+				ends.set(site.start(site.node), site.end(site.node));
+			}
+		})
+		.process(written, { sourceType: "script" });
+	/** @type {[number, number, string][]} */
+	const spans = [];
+	for (const match of written.matchAll(LEFT_OUT_REGEXP)) {
+		/** @type {number} */
+		const start = match.index;
+		const end = start + match[0].length;
+		const classEnd =
+			match[1] === undefined ? undefined : ends.get(end - "class".length);
+		if (classEnd !== undefined) spans.push([start, classEnd, ""]);
+		else if (match[0].includes("@overload")) spans.push([start, end, ""]);
+	}
+	return applySpans(written, spans);
+};
+
 /**
  * Each top-level `const install = () => { const proto = C.prototype; proto.m =
  * function m() {}; … }` called once, `install();`, becomes `class C$impl { m() {} … }`,
  * as Rust's `impl C` adds methods in another module; `[Symbol.dispose]`, Rust's
- * `impl Drop`, is named `DROP_METHOD`. Offsets and lines stay.
+ * `impl Drop`, is named `DROP_METHOD`, and what is tagged `@ironclad never` is
+ * left out. Offsets and lines stay.
  * @param {string} source a file's source
  * @returns {string} it with each such installer rewritten
  */
 const withImplBlocks = (source) => {
-	const written = withDropMethods(source);
+	const written = withDropMethods(withoutLeftOut(source));
 	if (!INSTALLER_REGEXP.test(written)) return written;
 	/** @type {{ name: string, header: [number, number, string], installs: [number, number][] }[]} */
 	const installers = [];
@@ -282,6 +319,7 @@ const withImplBlocks = (source) => {
 
 module.exports = {
 	DROP_METHOD,
+	LEFT_OUT_REGEXP,
 	implementedClass,
 	isDisposeSymbol,
 	withDropMethods,

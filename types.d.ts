@@ -45340,10 +45340,7 @@ declare namespace exports {
 					options?: { typescript?: boolean }
 				) => Map<string, boolean>;
 				export let defaultOptions: DraftOptions;
-				export let fromEstreeObject: (
-					program: Program,
-					input: string
-				) => number;
+				export let fromEstreeObject: fromEstreeObject;
 				export let getLineInfo: (input: string, offset: number) => Position;
 				export let getOptions: (
 					opts?: null | Partial<OptionsSyntaxParser>

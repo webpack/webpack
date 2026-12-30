@@ -80,7 +80,8 @@ source string, from `css-parser-entry.js`. `js-parser.js` does the same for
 `lib/javascript/syntax-parser.js`: `loadJsParser()` gives its exports with
 `parseProgram` running in WebAssembly, from `js-parser-entry.js`; the tree's
 values are copied once a parse, and the regular expressions and BigInt literals compiled
-code builds none of are built there, as on Node.js.
+code builds none of are built there, as on Node.js. It reads TypeScript with
+`typescript: "strip"` alone and refuses `typescript: true`, whose tree only Node.js writes.
 
 ```sh
 node tooling/ironclad/compile.js <file> -o <module.wasm>

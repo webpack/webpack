@@ -80,6 +80,7 @@ const EVALUATOR_FILES = new Set(
 		path.join(PARSER, "javascript/syntax-core.js"),
 		path.join(PARSER, "javascript/syntax-parser.js"),
 		path.join(PARSER, "javascript/syntax-tokenizer.js"),
+		path.join(PARSER, "javascript/syntax-tree-fields.js"),
 		path.join(PARSER, "javascript/syntax.js"),
 		path.join(PARSER, "util/memoize.js")
 	].map((file) => fs.realpathSync(file))
