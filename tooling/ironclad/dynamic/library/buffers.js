@@ -15,6 +15,8 @@ const { defineConstructor, defineMethods } = require("./define");
 const { RangeError, TypeError, showPlain } = require("./errors");
 const { defineTag } = require("./iterators");
 
+// The largest one the runtime makes: see `buffers.js` there.
+const MOST_BYTES = 1073741824;
 const CLASS_ARRAY_BUFFER = 90;
 const CLASS_SHARED_ARRAY_BUFFER = 91;
 const CLASS_DATA_VIEW = 92;
@@ -78,7 +80,12 @@ const isDetached = (buffer) =>
  * @returns {object} what a buffer holds
  */
 const allocate = (length, maximum) => {
-	const bytes = runtime.newBytes(length, maximum);
+	let bytes = runtime.newBytes(length, maximum);
+	if (bytes === undefined && length <= MOST_BYTES) {
+		// Buffers nothing holds any more may have what it takes.
+		runtime.collectAll();
+		bytes = runtime.newBytes(length, maximum);
+	}
 	if (bytes === undefined) {
 		throw new RangeError("Array buffer allocation failed");
 	}

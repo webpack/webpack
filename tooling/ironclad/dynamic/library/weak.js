@@ -15,7 +15,7 @@
 require("./promises");
 
 const { defineConstructor, defineMethods } = require("./define");
-const { TypeError, show } = require("./errors");
+const { TypeError, showPlain } = require("./errors");
 const { checkCallable, defineTag } = require("./iterators");
 const { addEntries, adderOf, checkNew, heldOf } = require("./maps");
 
@@ -273,7 +273,7 @@ defineMethods(registryPrototype, {
 			);
 		}
 		if (token !== undefined && !isWeakKey(token)) {
-			throw new TypeError(`Invalid unregisterToken ('${show(token)}')`);
+			throw new TypeError(`Invalid unregisterToken ('${showPlain(token)}')`);
 		}
 		runtime.push(state.cells, {
 			target: newWeak(target),
@@ -288,7 +288,7 @@ defineMethods(registryPrototype, {
 			"FinalizationRegistry.prototype.unregister"
 		);
 		if (!isWeakKey(token)) {
-			throw new TypeError(`Invalid unregisterToken ('${show(token)}')`);
+			throw new TypeError(`Invalid unregisterToken ('${showPlain(token)}')`);
 		}
 		return filterCells(
 			state.cells,

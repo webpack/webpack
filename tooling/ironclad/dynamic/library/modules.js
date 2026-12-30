@@ -24,6 +24,8 @@ const { defineExotic } = require("./proxies");
 
 const CLASS_NAMESPACE = 71;
 const HAS_HOOKS = 16;
+// What the runtime reads for a private name, which asks no hook.
+const NOT_EXTENSIBLE = 1;
 
 // What a module is doing.
 const UNLINKED = 0;
@@ -373,7 +375,10 @@ const namespaceOf = (module, isDeferred) => {
 	const namespace = runtime.newObject(null, CLASS_NAMESPACE);
 	runtime.setData(namespace, module);
 	runtime.setExtra(namespace, isDeferred);
-	runtime.setObjectFlags(namespace, runtime.objectFlags(namespace) | HAS_HOOKS);
+	runtime.setObjectFlags(
+		namespace,
+		runtime.objectFlags(namespace) | HAS_HOOKS | NOT_EXTENSIBLE
+	);
 	if (isDeferred) module.deferred = namespace;
 	else module.namespace = namespace;
 	return namespace;

@@ -9,8 +9,13 @@
  * `Function` and its prototype.
  */
 
-const { CONFIGURABLE, defineMethods, defineValue } = require("./define");
-const { TypeError, showPlain, showType } = require("./errors");
+const {
+	CONFIGURABLE,
+	HIDDEN,
+	defineMethods,
+	defineValue
+} = require("./define");
+const { TypeError, describeApply } = require("./errors");
 
 const CLASS_FUNCTION = 2;
 const IS_CONSTRUCTOR = 4;
@@ -179,6 +184,7 @@ const sourceOf = (value) => {
 	}
 	return undefined;
 };
+runtime.FUNCTION_SOURCE(sourceOf);
 
 /**
  * @param {unknown[]} first an array the program cannot reach
@@ -198,9 +204,7 @@ const BINDING = runtime.newPrivate("");
 defineMethods(prototype, {
 	apply(receiver, args) {
 		if (typeof this !== "function") {
-			throw new TypeError(
-				`Function.prototype.apply was called on ${showPlain(this)}, which is ${showType(this)} and not a function`
-			);
+			throw new TypeError(describeApply("apply", this));
 		}
 		return runtime.callArray(
 			this,
@@ -261,15 +265,41 @@ defineMethods(prototype, {
 			CONFIGURABLE
 		);
 		return bound;
-	},
+	}
+});
+
+/**
+ * Calls `call` by itself, as often as its arguments say so, on one frame.
+ * @param {unknown} receiver what `call` was called on
+ * @param {unknown[]} args what it was called with
+ * @returns {unknown} what the function they come to returned
+ */
+const callItself = (receiver, args) => {
+	let callee = receiver;
+	let next = 0;
+	while (callee === callFunction && next < args.length) callee = args[next++];
+	const rest = [];
+	for (let i = next + 1; i < args.length; i++) runtime.push(rest, args[i]);
+	if (typeof callee !== "function") {
+		throw new TypeError(describeApply("call", callee));
+	}
+	return runtime.callArray(callee, args[next], rest);
+};
+
+const { call: callFunction } = {
 	call(receiver, ...args) {
 		if (typeof this !== "function") {
-			throw new TypeError(
-				`Function.prototype.call was called on ${showPlain(this)}, which is ${showType(this)} and not a function`
-			);
+			throw new TypeError(describeApply("call", this));
+		}
+		if (typeof receiver === "function" && this === callFunction) {
+			return callItself(receiver, args);
 		}
 		return runtime.callArray(this, receiver, args);
-	},
+	}
+};
+defineValue(prototype, "call", callFunction, HIDDEN);
+
+defineMethods(prototype, {
 	toString() {
 		if (typeof this !== "function") {
 			throw new TypeError(

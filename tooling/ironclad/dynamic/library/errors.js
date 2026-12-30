@@ -19,11 +19,18 @@ const { headerOf, peek } = require("./headers");
 
 const CLASS_ARRAY = 1;
 const CLASS_ERROR = 3;
+const CLASS_FUNCTION = 2;
 const PLAIN = 7;
 // From a typed array's class to its prototype's place among the intrinsics.
 const VIEW_PROTOTYPES = 159;
 const HAS_HOOKS = 16;
+// The flag of a private name's symbol.
+const IS_PRIVATE = 1;
 const FAIL_STACK = 14;
+const FAIL_BIGINT_TEXT = 91;
+const FAIL_COLLECTION_SIZE = 46;
+// How much of a text that is no `BigInt` the error of that shows.
+const MOST_DIGITS = 1000;
 
 /**
  * @param {Function} value a function
@@ -34,6 +41,23 @@ const nameOf = (value) => {
 	return typeof name === "string" ? name : "";
 };
 
+// The longest text of a function or a symbol a message shows whole.
+const LONGEST_SHOWN = 128;
+
+/**
+ * @param {string} text what a message shows
+ * @param {number} head how much of its start stays when it is too long
+ * @param {number} tail how much of its end
+ * @returns {string} it, as short as V8 makes it
+ */
+const elide = (text, head, tail) =>
+	text.length > LONGEST_SHOWN
+		? `${runtime.sliceText(text, 0, head)}...<omitted>...${runtime.sliceText(text, text.length - tail, text.length)}`
+		: text;
+
+// The errors being shown, one of which may be its own name.
+let showing;
+
 /**
  * @param {unknown} value any value
  * @returns {string} it as an error's message shows it, without running any code
@@ -41,11 +65,17 @@ const nameOf = (value) => {
 const show = (value) => {
 	if (typeof value === "string") return `"${value}"`;
 	if (typeof value === "function") {
+		const readSource = runtime.FUNCTION_SOURCE();
+		const source =
+			readSource === undefined || runtime.classOf(value) !== CLASS_FUNCTION
+				? undefined
+				: readSource(value);
+		if (source !== undefined) return elide(source, 111, 2);
 		return nameOf(value) === "" ? "function" : `function ${nameOf(value)}`;
 	}
 	if (typeof value === "symbol") {
 		const description = runtime.symbolDescription(value);
-		return `Symbol(${description === undefined ? "" : description})`;
+		return `Symbol(${description === undefined ? "" : elide(description, 56, 56)})`;
 	}
 	if (!runtime.isObject(value)) return `${value}`;
 	const kind = runtime.classOf(value);
@@ -53,6 +83,13 @@ const show = (value) => {
 	if (kind === CLASS_ERROR) {
 		const name = peek(value, "name");
 		const message = peek(value, "message");
+		if (name === value || showing === value) return "";
+		if (runtime.isObject(name) && typeof message === "string") {
+			showing = value;
+			const first = show(name);
+			showing = undefined;
+			return message === "" ? first : `${first}: ${message}`;
+		}
 		if (typeof name === "string" && typeof message === "string") {
 			return message === "" ? name : `${name}: ${message}`;
 		}
@@ -78,9 +115,41 @@ const showPlain = (value) => (typeof value === "string" ? value : show(value));
  * @returns {string} its type, as the errors of `call` and `apply` name it
  */
 const showType = (value) => {
+	if (value === null) return "null";
 	const type = typeof value;
-	if (value === undefined) return type;
 	return `${type === "object" ? "an" : "a"} ${type}`;
+};
+
+/**
+ * @param {unknown} value what is called, or is to be, and cannot be
+ * @returns {string} it as the error of a built-in function names it
+ */
+const showCalled = (value) => {
+	const type = typeof value;
+	if (type === "string") return `string "${value}"`;
+	return value === null || type === "number" || type === "boolean"
+		? `${type} ${value}`
+		: type;
+};
+
+/**
+ * @param {string} name the method of functions called
+ * @param {unknown} value what it was called on, no function
+ * @returns {string} the message of the error that is
+ */
+const describeApply = (name, value) =>
+	`Function.prototype.${name} was called on ${showPlain(value)}, which is ${showType(value)} and not a function`;
+
+/**
+ * @param {symbol} key a private name's key
+ * @param {boolean} isBrand whether what an error asks for instead is wanted
+ * @returns {string} the name, or that: `""` for a field, whose error names it
+ */
+const readPrivate = (key, isBrand) => {
+	const text = runtime.symbolDescription(key);
+	const at = runtime.findText(text, "\n", 0);
+	if (!isBrand) return at === -1 ? text : runtime.sliceText(text, 0, at);
+	return at === -1 ? "" : runtime.sliceText(text, at + 1, text.length);
 };
 
 /**
@@ -198,12 +267,7 @@ defineMethods(ErrorClass.prototype, {
 				`Method set Error.prototype.stack called on incompatible receiver ${showPlain(this)}`
 			);
 		}
-		// Programs clear it so, which engines let them.
-		if (typeof value !== "string" && value !== undefined) {
-			throw new TypeErrorClass(
-				`An error's stack is a string, not ${show(value)}`
-			);
-		}
+		// Any value, as Node.js lets a program set one that is no string.
 		const key = runtime.toKey("stack");
 		if (runtime.getOwn(this, key)) {
 			runtime.set(this, key, value, 1);
@@ -298,9 +362,9 @@ const MESSAGES = {
 	27: "TIterator result &0 is not an object",
 	28: "TResult of the Symbol.iterator method is not an object",
 	29: "TCannot convert undefined or null to object",
-	30: "TClass extends value $0 is not a constructor or null",
+	30: "TClass extends value &0 is not a constructor or null",
 	31: "TClass extends value does not have valid prototype property $0",
-	32: "TCannot read private member #0 from an object whose class did not declare it",
+	32: "",
 	33: "TCannot initialize #0 twice on the same object",
 	34: "TPrivate method '#0' is not writable",
 	35: "FSuper constructor may only be called once",
@@ -310,10 +374,11 @@ const MESSAGES = {
 	39: "FInvalid left-hand side in assignment",
 	40: "",
 	41: "TCannot define private member #0, object is not extensible",
-	42: "TCannot write private member #0 to an object whose class did not declare it",
+	42: "",
 	43: "T'#0' was defined without a getter",
 	44: "T'#0' was defined without a setter",
 	45: "TCallSite method %0 expects CallSite as receiver",
+	46: "R%0 maximum size exceeded",
 	60: "RDivision by zero",
 	61: "RMaximum BigInt size exceeded",
 	62: "RExponent must be non-negative",
@@ -345,7 +410,7 @@ const fillMessage = (message, first, second) => {
 					: mark === "@"
 						? showKey(value)
 						: mark === "#"
-							? runtime.symbolDescription(value)
+							? readPrivate(value, false)
 							: value
 		}`;
 		from = i + 2;
@@ -363,7 +428,8 @@ const fillMessage = (message, first, second) => {
 const describeFailure = (what, first, second) => {
 	switch (what) {
 		case 1:
-			return `${first === "" || typeof first !== "string" ? show(second) : first} is not a function`;
+			if (first === null) return describeApply("apply", second);
+			return `${first === "" || typeof first !== "string" ? showCalled(second) : first} is not a function`;
 		case 4:
 			if (hasHooks(second)) {
 				return `'set' on proxy: trap returned falsish for property '${showKey(first)}'`;
@@ -379,15 +445,31 @@ const describeFailure = (what, first, second) => {
 				? `'deleteProperty' on proxy: trap returned falsish for property '${showKey(first)}'`
 				: `Cannot delete property '${showKey(first)}' of ${show(second)}`;
 		case 16:
-			return `${typeof first === "function" ? nameOf(first) || "(intermediate value)" : show(first)} is not a constructor`;
+			if (typeof second === "string" && second !== "") {
+				return `${second} is not a constructor`;
+			}
+			return `${typeof first === "function" ? nameOf(first) || "(intermediate value)" : showPlain(first)} is not a constructor`;
 		case 17:
 			return nameOf(first) === ""
 				? "Class constructors cannot be invoked without 'new'"
 				: `Class constructor ${nameOf(first)} cannot be invoked without 'new'`;
 		case 20:
-			return `Cannot use 'in' operator to search for '${showKey(first)}' in ${showPlain(second)}`;
+			return `Cannot use 'in' operator to search for '${typeof first === "symbol" && (runtime.objectFlags(first) & IS_PRIVATE) !== 0 ? readPrivate(first, false) : showKey(first)}' in ${showPlain(second)}`;
 		case 21:
 			return `Right-hand side of 'instanceof' is not ${runtime.isObject(first) ? "callable" : "an object"}`;
+		case 32:
+		case 42: {
+			const brand = readPrivate(first, true);
+			const name = readPrivate(first, false);
+			const isRead = what === 32;
+			if (second === undefined || second === null) {
+				return `Cannot ${isRead ? "read" : "set"} properties of ${second} (${isRead ? "reading" : "setting"} '${name}')`;
+			}
+			if (brand !== "") return `Receiver must be ${brand}`;
+			return isRead
+				? `Cannot read private member ${name} from an object whose class did not declare it`
+				: `Cannot write private member ${name} to an object whose class did not declare it`;
+		}
 		case 38: {
 			// What is said of it ends with a space when its value belongs there.
 			const text = second === undefined ? "" : second;
@@ -402,12 +484,47 @@ const describeFailure = (what, first, second) => {
 	}
 };
 
+/**
+ * @param {string} text what is no `BigInt`
+ * @returns {string} it as the error of that shows it
+ */
+const showDigits = (text) =>
+	text.length > MOST_DIGITS
+		? `${runtime.sliceText(text, 0, MOST_DIGITS)}…`
+		: text;
+
+/**
+ * @param {number} what the number of a failure
+ * @param {unknown} first the first value it tells of
+ * @param {unknown} second the second
+ * @returns {string} its message, as V8 has one that no string has room for
+ */
+const messageOf = (what, first, second) => {
+	const message = MESSAGES[what];
+	try {
+		return message === "" || message === undefined
+			? describeFailure(what, first, second)
+			: fillMessage(
+					message,
+					what === FAIL_BIGINT_TEXT
+						? showDigits(first)
+						: what === FAIL_COLLECTION_SIZE
+							? first
+								? "Set"
+								: "Map"
+							: first,
+					second
+				);
+	} catch (error) {
+		if (peek(error, "message") !== "Invalid string length") throw error;
+		return "<error>";
+	}
+};
+
 runtime.HOOK_FAIL((what, first, second) => {
 	const message = MESSAGES[what];
-	if (message === "" || message === undefined) {
-		return new TypeErrorClass(describeFailure(what, first, second));
-	}
-	const text = fillMessage(message, first, second);
+	const text = messageOf(what, first, second);
+	if (message === "" || message === undefined) return new TypeErrorClass(text);
 	switch (message[0]) {
 		case "F":
 			return new ReferenceErrorClass(text);
@@ -433,9 +550,11 @@ module.exports = {
 	SyntaxError: SyntaxErrorClass,
 	TypeError: TypeErrorClass,
 	URIError: URIErrorClass,
+	describeApply,
 	makeErrorClass,
 	show,
+	showCalled,
+	showDigits,
 	showKey,
-	showPlain,
-	showType
+	showPlain
 };

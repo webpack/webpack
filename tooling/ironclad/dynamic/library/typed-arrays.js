@@ -24,7 +24,7 @@ const {
 	defineValue,
 	makeConstructor
 } = require("./define");
-const { RangeError, TypeError, show, showPlain } = require("./errors");
+const { RangeError, TypeError, showPlain } = require("./errors");
 const { checkCallable, newArrayIterator } = require("./iterators");
 
 /** @typedef {Uint8Array | BigInt64Array} TypedArray */
@@ -97,7 +97,7 @@ const checkView = (value, name) => {
  */
 const checkCallback = (callback) => {
 	if (!runtime.isCallable(callback)) {
-		throw new TypeError(`${show(callback)} is not a function`);
+		throw new TypeError(`${showPlain(callback)} is not a function`);
 	}
 };
 
@@ -299,7 +299,7 @@ const makeClass = (kind) => {
 		if (!runtime.isObject(source)) {
 			const count = toIndex(
 				source,
-				`Invalid typed array length: ${show(source)}`
+				`Invalid typed array length: ${showPlain(source)}`
 			);
 			return allocate(runtime.createFrom(new.target, place, kind), count);
 		}
@@ -350,7 +350,7 @@ for (let i = 0; i < NAMES.length; i++) {
  */
 const checkConstructor = (constructor) => {
 	if (!runtime.isConstructor(constructor)) {
-		throw new TypeError(`${show(constructor)} is not a constructor`);
+		throw new TypeError(`${showPlain(constructor)} is not a constructor`);
 	}
 };
 
@@ -634,15 +634,23 @@ defineMethods(prototype, {
 	map(callback, receiver = undefined) {
 		const length = lengthOf(this, titleOf("map"));
 		checkCallback(callback);
-		const made = createLike(this, length);
+		const own = classes[runtime.classOf(this) - FIRST_CLASS];
+		const constructor = speciesOf(this, own);
+		const made = checkContent(this, createWith(constructor, length));
+		// The callback may detach only one the program has seen, which V8 refuses.
+		const isSeen = constructor !== own;
 		for (let i = 0; i < length; i++) {
-			made[i] = runtime.call(
+			const value = runtime.call(
 				callback,
 				receiver,
 				runtime.viewAt(this, i),
 				i,
 				this
 			);
+			if (isSeen && runtime.bufferLength(runtime.dataOf(made)) === -1) {
+				lengthOf(made, titleOf("map"));
+			}
+			made[i] = value;
 		}
 		return made;
 	},

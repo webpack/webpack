@@ -33,6 +33,8 @@ const { stringLength } = require("../strings");
 const {
 	KIND_PROGRAM,
 	SCOPE_SLOTS,
+	STACK_LIMIT,
+	STACK_TOP,
 	TAG_INTERNAL,
 	fromInt,
 	fromText,
@@ -129,7 +131,9 @@ const LAST_UNIT = 0xffff;
 const LAST_POINT = 0x10ffff;
 const INFINITE = 0x7fffffff;
 const MOST_GROUPS = 32767;
-const MOST_DEPTH = 1000;
+// How much of the stack each group in another one stands for, whose reading
+// takes twice as much of the engine's own.
+const GROUP_BYTES = 128;
 const NO_UNIT = -1;
 
 // Errors, by their place in the messages of `library/regexps.js`.
@@ -1916,12 +1920,20 @@ function operandRange(low, high) {
 }
 
 /**
+ * @param {i32} depth how many groups or sets are open
+ * @returns {boolean} whether the stack may have no room for them
+ */
+function isTooDeep(depth) {
+	return load32(STACK_TOP) + depth * GROUP_BYTES > load32(STACK_LIMIT);
+}
+
+/**
  * Reads a class with the `v` flag, its bracket the current unit.
  * @returns {i32} its set; its strings are in `FOUND_STRINGS`
  */
 function parseClassSet() {
 	const depth = stateOf(DEPTH) + 1;
-	if (depth > MOST_DEPTH) return refuse(FAIL_TOO_LARGE);
+	if (isTooDeep(depth)) return refuse(FAIL_TOO_LARGE);
 	setState(DEPTH, depth);
 	advance(1);
 	const isNegated = peek(0) === 94;
@@ -2527,7 +2539,7 @@ function parseAlternative() {
  */
 function parseDisjunction() {
 	const depth = stateOf(DEPTH) + 1;
-	if (depth > MOST_DEPTH) return refuse(FAIL_TOO_LARGE);
+	if (isTooDeep(depth)) return refuse(FAIL_TOO_LARGE);
 	setState(DEPTH, depth);
 	const outer = stateOf(BRANCH);
 	const disjunction = stateOf(DISJUNCTIONS) + 1;

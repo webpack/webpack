@@ -134,7 +134,7 @@ const harnessUnit = (name) => {
  * @returns {string} its source as a module, one that does not parse when the file is not of that type
  */
 const readModule = (file, type) => {
-	const text = fs.readFileSync(file, "utf8");
+	const text = fs.readFileSync(file, type === "bytes" ? "latin1" : "utf8");
 	if (type === "") return text;
 
 	const { moduleOfText } = require("./modules");
@@ -174,7 +174,7 @@ const withModules = (main, file, first) => {
 				if (name.includes("_FIXTURE")) names.push(`./${name}`);
 			}
 		}
-		const types = ["", "json", "text"].filter(
+		const types = ["", "json", "text", "bytes"].filter(
 			(type) => type === "" || new RegExp(`["']${type}["']`).test(source)
 		);
 		unit.imports = new Map();
@@ -255,6 +255,8 @@ const runOnce = async (test, file, isStrict) => {
 		const compiled = await compileDynamic([...units, ...files], {
 			optimize: false,
 			isSplit: true,
+			// Such a test reads the source of functions.
+			keepSource: test.includes.includes("nativeFunctionMatcher.js"),
 			parts: usedParts([
 				...units,
 				{ code: text, file, goal: isModule ? "module" : "script" }

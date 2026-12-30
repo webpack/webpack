@@ -317,7 +317,9 @@ const takeFrame = (taking, i, given, isOverflow) => {
 			builtin === undefined ||
 			// V8 makes an array without a frame.
 			builtin.name === "Array" ||
-			builtin.name === "captureStackTrace"
+			builtin.name === "captureStackTrace" ||
+			// Nor is there one for what its own errors read `stack` by.
+			builtin.name === "get stack"
 		) {
 			return;
 		}

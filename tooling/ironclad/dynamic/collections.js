@@ -42,6 +42,8 @@ const {
 	TAG_BIGINT,
 	TAG_INTERNAL,
 	addFlags,
+	flagsOf,
+	fromBoolean,
 	fromInt,
 	fromNumber,
 	hashKey,
@@ -59,10 +61,14 @@ const {
 	touch,
 	undefinedValue
 } = require("./cells");
-const { protect, unprotect } = require("./objects");
+const { fail, protect, unprotect } = require("./objects");
 const { strictEquals } = require("./operators");
 
 const FIRST_CAPACITY = 4;
+// As many as V8 lets one have, and the flag of what a `Set` holds, for the error.
+const MOST_HELD = 16777216;
+const COLLECTION_IS_SET = 2;
+const FAIL_COLLECTION_SIZE = 46;
 
 // A cursor, a scope: its collection, the index after the last entry it saw,
 // that one's number, then its key and value.
@@ -86,6 +92,14 @@ function newCollection(isWeak) {
 	store32(cell + COLLECTION_CAPACITY, FIRST_CAPACITY);
 	linkBuckets(cell);
 	return pack(TAG_INTERNAL, cell);
+}
+
+/**
+ * @param {i64} collection a new collection, which a `Set` holds
+ * @returns {void}
+ */
+function markSet(collection) {
+	addFlags(low32(collection), COLLECTION_IS_SET);
 }
 
 /**
@@ -160,6 +174,10 @@ function growCollection(cell) {
 	const old = load32(cell + COLLECTION_ENTRIES);
 	const used = load32(cell + COLLECTION_USED);
 	const live = load32(cell + COLLECTION_LIVE);
+	if (live >= MOST_HELD) {
+		const isSet = (flagsOf(cell) & COLLECTION_IS_SET) !== 0;
+		fail(FAIL_COLLECTION_SIZE, fromBoolean(isSet), undefinedValue());
+	}
 	let capacity = load32(cell + COLLECTION_CAPACITY);
 	if (live > capacity >> 1) capacity *= 2;
 	const entries = newBlock(capacity * (HELD_SIZE + 4));
@@ -370,6 +388,7 @@ module.exports = {
 	deleteHeld,
 	getHeld,
 	hasHeld,
+	markSet,
 	moveCursor,
 	newCollection,
 	newCursor,

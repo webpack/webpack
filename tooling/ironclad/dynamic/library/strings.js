@@ -16,7 +16,7 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { RangeError, TypeError, show, showPlain } = require("./errors");
+const { RangeError, TypeError, showCalled, showPlain } = require("./errors");
 const { iteratorPrototype } = require("./iterators");
 
 const STRING_PROTOTYPE = 3;
@@ -190,9 +190,7 @@ const methodOf = (pattern, symbol) => {
 	const method = pattern[symbol];
 	if (method === undefined || method === null) return undefined;
 	if (typeof method !== "function") {
-		throw new TypeError(
-			`${typeof method}${runtime.isObject(method) ? "" : ` ${show(method)}`} is not a function`
-		);
+		throw new TypeError(`${showCalled(method)} is not a function`);
 	}
 	return method;
 };

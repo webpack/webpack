@@ -149,6 +149,19 @@ const describeModule = (site, root) => {
 		return place;
 	};
 	const statements = listOf(site, Field.body, root);
+	// Modules run in the order the source names them, whether by an import or an export.
+	for (const statement of statements) {
+		const type = site.type(statement);
+		if (
+			type !== NodeType.ImportDeclaration &&
+			type !== NodeType.ExportAllDeclaration &&
+			type !== NodeType.ExportNamedDeclaration
+		) {
+			continue;
+		}
+		const source = fieldOf(site, Field.source, statement);
+		if (source !== 0) request(statement, source);
+	}
 	for (const statement of statements) {
 		if (site.type(statement) !== NodeType.ImportDeclaration) continue;
 		const from = request(statement, fieldOf(site, Field.source, statement));
@@ -457,12 +470,17 @@ const literalOf = (value) => {
 
 /**
  * The module a file of another type stands for: its `default` is what it holds.
- * @param {string} text the file's text
- * @param {string} type `json` or `text`
+ * @param {string} text the file's text, a character for each byte of `bytes`
+ * @param {string} type `json`, `text` or `bytes`
  * @returns {string} the module's source; what is wrong with the file is thrown
  */
-const moduleOfText = (text, type) =>
-	`export default (${type === "json" ? literalOf(JSON.parse(text)) : JSON.stringify(text)});`;
+const moduleOfText = (text, type) => {
+	if (type === "bytes") {
+		const bytes = `new Uint8Array([${Array.from(text, (unit) => unit.charCodeAt(0))}])`;
+		return `export default new Uint8Array(${bytes}.buffer.transferToImmutable());`;
+	}
+	return `export default (${type === "json" ? literalOf(JSON.parse(text)) : JSON.stringify(text)});`;
+};
 
 module.exports = {
 	describeModule,

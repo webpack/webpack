@@ -128,7 +128,8 @@ const RUNTIME_CALLS = [
 	"toPropertyKey",
 	"toText",
 	"typeOf",
-	"skipItem"
+	"skipItem",
+	"callSpread"
 ];
 
 // What a frame holds before its registers.
@@ -219,7 +220,7 @@ const positionOf = ({ op, at = 0, items = [], on, name }) => {
 	if (op === "construct" || (op === "run" && name === "constructArray")) {
 		return place + 2;
 	}
-	if (op !== "call" && (op !== "run" || name !== "callArray")) return place;
+	if (op !== "call" && (op !== "run" || name !== "callSpread")) return place;
 	return on === undefined && items[1].op === "undefined"
 		? place + 1
 		: place + 3;
@@ -633,7 +634,13 @@ class FunctionAssembler {
 			}
 			case "construct": {
 				const first = this.list(items);
-				words.push(OPERATIONS.CONSTRUCT, register, first, items.length - 2);
+				words.push(
+					OPERATIONS.CONSTRUCT,
+					register,
+					first,
+					items.length - 2,
+					this.constant(name)
+				);
 				return;
 			}
 			case "array": {

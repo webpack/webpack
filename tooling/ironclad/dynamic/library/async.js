@@ -11,7 +11,7 @@
  */
 
 const { CONFIGURABLE, defineMethods, defineValue } = require("./define");
-const { TypeError, show, showPlain } = require("./errors");
+const { TypeError, showPlain } = require("./errors");
 const { generatorPrototype } = require("./iterators");
 const {
 	Promise: PromiseClass,
@@ -353,7 +353,9 @@ const continueFromSync = (result, promise, iterator, closes) => {
  */
 const checkResult = (result) => {
 	if (!runtime.isObject(result)) {
-		throw new TypeError(`Iterator result ${show(result)} is not an object`);
+		throw new TypeError(
+			`Iterator result ${showPlain(result)} is not an object`
+		);
 	}
 	return result;
 };
@@ -410,15 +412,20 @@ defineMethods(fromSyncPrototype, {
 	}
 });
 
-runtime.START_ASYNC_ITERATOR((value) => {
+// How the source names a call: see `callees.js`.
+const CALLED = "(...)";
+
+runtime.START_ASYNC_ITERATOR((value, name) => {
 	const method = value[runtime.SYMBOL_ASYNC_ITERATOR()];
-	if (method !== undefined && method !== null) {
-		return runtime.iteratorOf(runtime.call(method, value));
-	}
-	const start = value[runtime.SYMBOL_ITERATOR()];
+	const isAsync = method !== undefined && method !== null;
+	const start = isAsync ? method : value[runtime.SYMBOL_ITERATOR()];
 	if (typeof start !== "function") {
-		throw new TypeError(`${show(value)} is not async iterable`);
+		const isCall = runtime.isTextAt(name, CALLED, name.length - CALLED.length);
+		throw new TypeError(
+			`${name} is not ${isCall ? "a function or its return value is not " : ""}async iterable`
+		);
 	}
+	if (isAsync) return runtime.iteratorOf(runtime.call(start, value));
 	const iterator = runtime.call(start, value);
 	if (!runtime.isObject(iterator)) {
 		throw new TypeError(

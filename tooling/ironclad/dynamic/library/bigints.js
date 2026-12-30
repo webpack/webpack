@@ -15,7 +15,13 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { RangeError, SyntaxError, TypeError, show } = require("./errors");
+const {
+	RangeError,
+	SyntaxError,
+	TypeError,
+	show,
+	showDigits
+} = require("./errors");
 const { isIntegral } = require("./numbers");
 
 const CLASS_BIGINT = 8;
@@ -36,7 +42,7 @@ const primitiveBigInt = (value) => {
 	if (typeof value === "string") {
 		const integer = runtime.bigIntOfText(value);
 		if (integer === undefined) {
-			throw new SyntaxError(`Cannot convert ${value} to a BigInt`);
+			throw new SyntaxError(`Cannot convert ${showDigits(value)} to a BigInt`);
 		}
 		return integer;
 	}

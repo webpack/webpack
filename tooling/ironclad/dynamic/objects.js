@@ -510,11 +510,13 @@ function fail(what, first, second) {
  * @param {i64} newTarget what `new.target` is
  * @param {i32} count how many arguments there are
  * @param {i32} args where they are, on the stack
+ * @param {i32} name where the source's name of what it is given is, `0` for none
  * @returns {i64} the object made
  */
-function construct(callee, newTarget, count, args) {
+function construct(callee, newTarget, count, args, name) {
 	if (!isConstructor(callee)) {
-		fail(FAIL_NOT_CONSTRUCTOR, callee, undefinedValue());
+		const text = name === 0 ? undefinedValue() : load64(name);
+		fail(FAIL_NOT_CONSTRUCTOR, callee, text);
 	}
 	const top = chargeStack(CONSTRUCT_CHARGE);
 	if ((flagsOf(low32(callee)) & MAKES_THIS) !== 0) {
@@ -3435,6 +3437,10 @@ function realmOf(value) {
  * @returns {i32} the table of intrinsics of the realm its code runs in
  */
 function homeOf(callee) {
+	// A proxy runs in the realm that calls it.
+	if (classOf(pack(TAG_OBJECT, callee)) === CLASS_PROXY) {
+		return load32(INTRINSICS);
+	}
 	return load32(callee + OBJECT_DATA) === load32(CROSSING)
 		? load32(callee + FUNCTION_REALM)
 		: load32(HOME_REALM);
@@ -3460,7 +3466,7 @@ function copyCode(target, source) {
 	const object = low32(target);
 	touch(object);
 	store64(object + OBJECT_DATA, load64(low32(source) + OBJECT_DATA));
-	// A proxy runs in the realm that calls it.
+	// Not the realm the function is of: see `homeOf`.
 	store32(object + OBJECT_DATA, functionIndex(low32(source)));
 	addFlags(object, IS_CALLABLE);
 }
@@ -3549,6 +3555,14 @@ function isArray(value) {
 	return classOf(at) === CLASS_ARRAY;
 }
 
+/**
+ * @param {i64} value any value
+ * @returns {boolean} whether it is a proxy that was revoked
+ */
+function isRevoked(value) {
+	return classOf(value) === CLASS_PROXY && !isObject(proxyTarget(value));
+}
+
 module.exports = {
 	CLASS_ARRAY,
 	CLASS_FUNCTION,
@@ -3613,6 +3627,7 @@ module.exports = {
 	isExtensible,
 	isFast,
 	isListed,
+	isRevoked,
 	isTrue,
 	keyValue,
 	linkClass,

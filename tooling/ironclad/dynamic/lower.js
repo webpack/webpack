@@ -12,6 +12,7 @@
  */
 
 const syntax = require("../../../lib/javascript/syntax");
+const { CalleePrinter } = require("./callees");
 const { describeModule, linkModules, phaseOf } = require("./modules");
 const { parseSource } = require("./parse");
 const {
@@ -205,6 +206,23 @@ const FAIL_BAD_TARGET = 39;
 const CLASS_VARIABLES = 113;
 // Added to what `DECLARE_GLOBAL` takes for a name evaluated code declares, which `delete` removes.
 const IS_DELETABLE = 8;
+
+// What code reads of a function to ask what its call was given, or what called it.
+const ASKS_OF_FUNCTION = /\.\s*(?:arguments|caller)\b/;
+// Code that runs nothing of the program, so that it makes no global.
+const MAKES_NOTHING = new Set([
+	"boolean",
+	"constant",
+	"function",
+	"int",
+	"local",
+	"null",
+	"number",
+	"scoped",
+	"shared",
+	"string",
+	"undefined"
+]);
 
 // Why a coroutine stops.
 const STOP_INITIAL = 1;
@@ -1014,9 +1032,15 @@ class FunctionLowering {
 	 * @param {Reference} reference a name in the source
 	 * @param {Code} value its new value
 	 * @param {boolean=} isInitial whether this initializes it
+	 * @param {Code=} wasThere for a name nothing declares, whether the global object had it
 	 * @returns {Code} what sets it, giving nothing
 	 */
-	writeReference(reference, value, isInitial = false) {
+	writeReference(
+		reference,
+		value,
+		isInitial = false,
+		wasThere = boolean(true)
+	) {
 		const { variable, name, objects } = reference;
 		if (objects.length > 0) {
 			// Which object has the name is settled before the value is computed.
@@ -1035,7 +1059,8 @@ class FunctionLowering {
 					this.program.string(name),
 					value,
 					boolean(this.info.strict),
-					boolean(isInitial)
+					boolean(isInitial),
+					wasThere
 				)
 			);
 		}
@@ -1248,6 +1273,7 @@ class FunctionLowering {
 					this.program.string(name),
 					value,
 					boolean(false),
+					boolean(true),
 					boolean(true)
 				)
 			);
@@ -1644,7 +1670,12 @@ class FunctionLowering {
 					this.writeVariable(
 						variable,
 						scope,
-						run("newPrivate", this.program.string(variable.name))
+						run(
+							"newPrivate",
+							this.program.string(
+								this.privateText(variable.name, elements, own)
+							)
+						)
 					)
 				);
 			}
@@ -1836,7 +1867,8 @@ class FunctionLowering {
 								code("intrinsicCall", {
 									name: "argumentsFrom",
 									items: [int(0)]
-								})
+								}),
+								int(0)
 							)
 				),
 				inner.setFields(local(made)),
@@ -2074,6 +2106,28 @@ class FunctionLowering {
 	// Properties
 
 	/**
+	 * @param {string} name a private name
+	 * @param {number[]} elements the elements of its class
+	 * @param {string} own the class's name, `""` for none
+	 * @returns {string} what its key is described as: for a method or an accessor, with what an error asks for instead
+	 */
+	privateText(name, elements, own) {
+		const { site } = this;
+		for (const element of elements) {
+			if (site.type(element) !== NodeType.MethodDefinition) continue;
+			const key = fieldOf(site, Field.key, element);
+			if (
+				site.type(key) !== NodeType.PrivateIdentifier ||
+				this.keyText(key) !== name
+			) {
+				continue;
+			}
+			return `${name}\n${site.flag(Flag.static, element) ? "" : "an instance of "}class ${own || "anonymous"}`;
+		}
+		return name;
+	}
+
+	/**
 	 * @param {number} node a property's name, not computed
 	 * @returns {string} it
 	 */
@@ -2194,16 +2248,19 @@ class FunctionLowering {
 		const { site } = this;
 		if (name !== "arguments" && name !== "caller") return false;
 		if (site.type(node) !== NodeType.Identifier) return false;
+		// What evaluated code names may be a function of the program.
+		if (this.program.isEvaluated) return true;
 		// `arguments` is any object's: only a name that is a function's asks for it.
 		const text = site.name(node);
 		const variable =
 			this.referenceOf(node).variable ||
 			this.file.analysis.program.scope.variables.get(text);
+		// Outside strict mode a function may be given to a name nothing declares.
+		if (variable === undefined) return name === "caller" && !this.info.strict;
 		return (
-			variable !== undefined &&
-			(variable.kind === "function" ||
-				variable.kind === "self" ||
-				(name === "caller" && variable.kind === "var"))
+			variable.kind === "function" ||
+			variable.kind === "self" ||
+			(name === "caller" && variable.kind === "var")
 		);
 	}
 
@@ -2936,7 +2993,11 @@ class FunctionLowering {
 			setLocal(
 				iterator,
 				isAsync
-					? library("START_ASYNC_ITERATOR", this.lower(node))
+					? library(
+							"START_ASYNC_ITERATOR",
+							this.lower(node),
+							this.program.string(this.calleeText(node))
+						)
 					: run("startSlowIterator", this.lower(node))
 			),
 			setLocal(mode, number(0)),
@@ -3788,7 +3849,13 @@ class FunctionLowering {
 				iterator,
 				standing(site.start(fieldOf(site, Field.right, node)), () =>
 					isAsync
-						? library("START_ASYNC_ITERATOR", this.iterated(node))
+						? library(
+								"START_ASYNC_ITERATOR",
+								this.iterated(node),
+								this.program.string(
+									this.calleeText(fieldOf(site, Field.right, node))
+								)
+							)
 						: run("startIterator", this.iterated(node))
 				)
 			),
@@ -4631,9 +4698,32 @@ class FunctionLowering {
 		const write = () =>
 			standing(this.after(left), () => place.write(local(held)));
 		if (operator === "=") {
+			const value = named();
+			if (
+				type === NodeType.Identifier &&
+				this.info.strict &&
+				!MAKES_NOTHING.has(value.op)
+			) {
+				const reference = this.referenceOf(left);
+				if (reference.variable === null && reference.objects.length === 0) {
+					// What the value runs may make the global, which strict code misses still.
+					const known = this.local();
+					return valueOf(
+						setLocal(
+							known,
+							library("HAS_GLOBAL", this.program.string(reference.name))
+						),
+						setLocal(held, value),
+						standing(this.after(left), () =>
+							this.writeReference(reference, local(held), false, local(known))
+						),
+						local(held)
+					);
+				}
+			}
 			return valueOf(
 				...place.before,
-				setLocal(held, named()),
+				setLocal(held, value),
 				write(),
 				local(held)
 			);
@@ -4916,56 +5006,11 @@ class FunctionLowering {
 	 * @returns {string} how an error names it
 	 */
 	calleeText(node) {
-		const { site } = this;
-		if (this.known.has(node)) return "(intermediate value)";
-		switch (site.type(node)) {
-			case NodeType.Identifier:
-				return site.name(node);
-			case NodeType.ThisExpression:
-				return "this";
-			case NodeType.Super:
-				return "(intermediate value)";
-			case NodeType.ParenthesizedExpression:
-			case NodeType.ChainExpression:
-				return this.calleeText(fieldOf(site, Field.expression, node));
-			case NodeType.MemberExpression: {
-				const object = this.calleeText(fieldOf(site, Field.object, node));
-				const property = fieldOf(site, Field.property, node);
-				if (!site.flag(Flag.computed, node)) {
-					return `${object}.${this.keyText(property)}`;
-				}
-				return site.type(property) === NodeType.Literal &&
-					typeof site.value(property) === "string"
-					? `${object}.${String(site.value(property))}`
-					: `${object}[${this.calleeText(property)}]`;
-			}
-			case NodeType.LogicalExpression: {
-				// One text for a chain of the same operator.
-				const operator = site.textOf(Part.operator, node);
-				const parts = [];
-				let left = node;
-				while (
-					site.type(left) === NodeType.LogicalExpression &&
-					site.textOf(Part.operator, left) === operator
-				) {
-					parts.unshift(this.calleeText(fieldOf(site, Field.right, left)));
-					left = fieldOf(site, Field.left, left);
-				}
-				parts.unshift(this.calleeText(left));
-				return `(${parts.join(` ${operator} `)})`;
-			}
-			case NodeType.CallExpression:
-				return `${this.calleeText(fieldOf(site, Field.callee, node))}(...)`;
-			case NodeType.Literal: {
-				const value = site.value(node);
-				return typeof value === "string"
-					? `"${value}"`
-					: typeof value === "object" && value !== null
-						? "(intermediate value)"
-						: String(value);
-			}
-		}
-		return "(intermediate value)";
+		// An error names what a built-in function calls by its value alone.
+		if (this.file.unit.isLibrary) return "";
+		return new CalleePrinter(this.site, this.file.unit.code, this.known).print(
+			node
+		);
 	}
 
 	/**
@@ -5001,6 +5046,8 @@ class FunctionLowering {
 		if (type === NodeType.NewExpression) {
 			const held = this.local();
 			const target = this.knownClass(callee);
+			const name = this.calleeText(callee);
+			this.program.string(name);
 			return valueOf(
 				setLocal(held, this.lower(callee)),
 				hasSpread
@@ -5016,7 +5063,7 @@ class FunctionLowering {
 								local(held),
 								...items.map((item) => this.lower(item))
 							],
-							name: this.calleeText(callee),
+							name,
 							target
 						})
 			);
@@ -5194,6 +5241,21 @@ class FunctionLowering {
 	}
 
 	/**
+	 * @param {number} callee what is called
+	 * @param {number[]} items its arguments, a spread among them
+	 * @returns {Code} how an error names it, `null` for what V8 calls by `apply`
+	 */
+	spreadText(callee, items) {
+		const { site } = this;
+		const first = items.findIndex(
+			(item) => site.type(item) === NodeType.SpreadElement
+		);
+		return first === items.length - 1
+			? this.program.string(this.calleeText(callee))
+			: nullCode();
+	}
+
+	/**
 	 * @param {number} node the call, whose link may be optional
 	 * @param {number} callee what is called
 	 * @param {(() => Code[]) | null} makeArgs lowers its arguments, `null` with a spread among them
@@ -5214,7 +5276,13 @@ class FunctionLowering {
 				this.file.analysis.evals.has(node)
 					? this.directEval(node, target, receiver, items)
 					: makeArgs === null
-						? run("callArray", target, receiver, this.lowerArray(items))
+						? run(
+								"callSpread",
+								target,
+								receiver,
+								this.lowerArray(items),
+								this.spreadText(callee, items)
+							)
 						: this.typedCall(
 								inner,
 								this.call(target, receiver, makeArgs(), this.calleeText(callee))
@@ -5345,6 +5413,13 @@ class FunctionLowering {
 		/** @type {Code[]} */
 		const namespaces = [];
 		const { isEvaluated } = this.program;
+		const given =
+			items.length > 0 && this.site.type(items[0]) === NodeType.Literal
+				? this.site.value(items[0])
+				: "";
+		if (typeof given === "string" && ASKS_OF_FUNCTION.test(given)) {
+			this.program.recordsCalls = true;
+		}
 		// Its code may import what the file may.
 		this.file.isImporting = true;
 		const text = writeScopes(

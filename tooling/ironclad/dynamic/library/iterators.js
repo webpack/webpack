@@ -15,7 +15,7 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { RangeError, TypeError, show, showPlain } = require("./errors");
+const { RangeError, TypeError, showCalled, showPlain } = require("./errors");
 
 const CLASS_GENERATOR = 30;
 const CLASS_ARRAY_ITERATOR = 31;
@@ -70,24 +70,12 @@ const refuse = (iterator, error) => {
 };
 
 /**
- * @param {unknown} value what a method is given to call
- * @returns {string} it as the error that it is no function names it
- */
-const showNotCallable = (value) => {
-	const type = typeof value;
-	if (type === "string") return `string "${value}"`;
-	return value === null || type === "number" || type === "boolean"
-		? `${type} ${value}`
-		: type;
-};
-
-/**
  * @param {unknown} callback what a method is given to call
  * @returns {void}
  */
 const checkCallable = (callback) => {
 	if (!runtime.isCallable(callback)) {
-		throw new TypeError(`${showNotCallable(callback)} is not a function`);
+		throw new TypeError(`${showCalled(callback)} is not a function`);
 	}
 };
 
@@ -114,7 +102,7 @@ const iterateWith = (value, name, callback) => {
 	if (!runtime.isCallable(callback)) {
 		refuse(
 			iterator,
-			new TypeError(`${showNotCallable(callback)} is not a function`)
+			new TypeError(`${showCalled(callback)} is not a function`)
 		);
 	}
 	return runtime.iteratorOf(iterator);
@@ -363,7 +351,7 @@ const flattenable = (value, takesStrings) => {
 		!runtime.isObject(value) &&
 		!(takesStrings && typeof value === "string")
 	) {
-		throw new TypeError(`${show(value)} is not an object`);
+		throw new TypeError(`${showPlain(value)} is not an object`);
 	}
 	const method = value[runtime.SYMBOL_ITERATOR()];
 	return runtime.iteratorOf(
@@ -420,7 +408,7 @@ const toLimit = (iterator, value) => {
 		runtime.toInteger(limit) < 0 ||
 		(limit > MAXIMUM_INTEGER && limit !== INFINITE)
 	) {
-		refuse(iterator, new RangeError(`${show(value)} must be positive`));
+		refuse(iterator, new RangeError(`${showPlain(value)} must be positive`));
 	}
 	return runtime.toInteger(limit);
 };
@@ -432,7 +420,7 @@ const toLimit = (iterator, value) => {
  */
 const checkSize = (iterator, size) => {
 	if (typeof size !== "number" || size % 1 !== 0) {
-		refuse(iterator, new TypeError(`${show(size)} is not an integer`));
+		refuse(iterator, new TypeError(`${showPlain(size)} is not an integer`));
 	}
 	if (size < 1 || size > MAXIMUM_LENGTH) {
 		refuse(iterator, new RangeError(`${size} is out of range`));
@@ -554,7 +542,10 @@ defineMethods(iteratorPrototype, {
 				skipped !== skipped ||
 				runtime.toInteger(skipped) !== skipped
 			) {
-				refuse(iterator, new TypeError(`${show(skipped)} is not an integer`));
+				refuse(
+					iterator,
+					new TypeError(`${showPlain(skipped)} is not an integer`)
+				);
 			}
 			if (skipped < 0 || (skipped > MAXIMUM_INTEGER && skipped !== INFINITE)) {
 				refuse(iterator, new RangeError(`${skipped} is out of range`));
@@ -661,7 +652,7 @@ defineMethods(iteratorPrototype, {
 			refuse(
 				iterator,
 				new TypeError(
-					`${show(undersized)} is not "only-full" or "allow-partial"`
+					`${showPlain(undersized)} is not "only-full" or "allow-partial"`
 				)
 			);
 		}
@@ -780,20 +771,20 @@ defineMethods(wrappedPrototype, {
 const zipOptions = (options) => {
 	if (options === undefined) return { mode: "shortest", padding: undefined };
 	if (!runtime.isObject(options)) {
-		throw new TypeError(`${show(options)} is not an object`);
+		throw new TypeError(`${showPlain(options)} is not an object`);
 	}
 	let { mode } = options;
 	if (mode === undefined) mode = "shortest";
 	if (mode !== "shortest" && mode !== "longest" && mode !== "strict") {
 		throw new TypeError(
-			`${show(mode)} is not "shortest", "longest" or "strict"`
+			`${showPlain(mode)} is not "shortest", "longest" or "strict"`
 		);
 	}
 	let padding;
 	if (mode === "longest") {
 		({ padding } = options);
 		if (padding !== undefined && !runtime.isObject(padding)) {
-			throw new TypeError(`${show(padding)} is not an object`);
+			throw new TypeError(`${showPlain(padding)} is not an object`);
 		}
 	}
 	return { mode, padding };
@@ -895,11 +886,11 @@ defineMethods(IteratorClass, {
 		const methods = [];
 		for (let i = 0; i < items.length; i++) {
 			if (!runtime.isObject(items[i])) {
-				throw new TypeError(`${show(items[i])} is not an object`);
+				throw new TypeError(`${showPlain(items[i])} is not an object`);
 			}
 			const method = items[i][runtime.SYMBOL_ITERATOR()];
 			if (!runtime.isCallable(method)) {
-				throw new TypeError(`${show(items[i])} is not iterable`);
+				throw new TypeError(`${showPlain(items[i])} is not iterable`);
 			}
 			runtime.push(methods, method);
 		}
@@ -938,7 +929,7 @@ defineMethods(IteratorClass, {
 	},
 	zip(iterables, options = undefined) {
 		if (!runtime.isObject(iterables)) {
-			throw new TypeError(`${show(iterables)} is not an object`);
+			throw new TypeError(`${showPlain(iterables)} is not an object`);
 		}
 		const { mode, padding } = zipOptions(options);
 		const sources = [];
@@ -967,7 +958,7 @@ defineMethods(IteratorClass, {
 	},
 	zipKeyed(iterables, options = undefined) {
 		if (!runtime.isObject(iterables)) {
-			throw new TypeError(`${show(iterables)} is not an object`);
+			throw new TypeError(`${showPlain(iterables)} is not an object`);
 		}
 		const { mode, padding } = zipOptions(options);
 		const sources = [];

@@ -15,7 +15,7 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { TypeError, show } = require("./errors");
+const { TypeError, showPlain } = require("./errors");
 
 const INFINITY = 1 / 0;
 // The least number above zero is two to this power: every number is an integer times it.
@@ -246,7 +246,7 @@ defineMethods(math, {
 		let special = 0;
 		for (const item of items) {
 			if (typeof item !== "number") {
-				throw new TypeError(`${show(item)} is not a number`);
+				throw new TypeError(`${showPlain(item)} is not a number`);
 			}
 			if (!(item < INFINITY && item > -INFINITY)) {
 				special += item;

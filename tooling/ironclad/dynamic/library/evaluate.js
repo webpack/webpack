@@ -52,11 +52,16 @@ const compile = (name, args) => {
 		realm = runtime.makeRealm(1);
 		runtime.EVALUATOR_REALM(realm);
 	}
-	return runtime.callWithin(realm, runtime.intrinsicOf(realm, COMPILE_SOURCE), [
-		name,
-		args,
-		origin
-	]);
+	const room = runtime.widenStack();
+	try {
+		return runtime.callWithin(
+			realm,
+			runtime.intrinsicOf(realm, COMPILE_SOURCE),
+			[name, args, origin]
+		);
+	} finally {
+		runtime.narrowStack(room);
+	}
 };
 
 // What evaluates the code being compiled.
@@ -87,14 +92,17 @@ runtime.COMPILE_SOURCE((name, args, origin) => {
  * @param {unknown} code what the evaluator gave: code, what is wrong with a source, or `undefined` when that nests too deep
  * @param {unknown} scope the scope around it
  * @param {unknown} receiver what `this` is
+ * @param {boolean=} isDirect whether a direct `eval` runs it, which `findCall` passes over
  * @returns {unknown} what running it gives
  */
-const run = (code, scope, receiver) => {
+const run = (code, scope, receiver, isDirect = false) => {
 	if (typeof code === "string") throw new SyntaxError(code);
 	if (code === undefined) {
 		throw new RangeError("Maximum call stack size exceeded");
 	}
-	return runtime.call(runtime.newInterpreted(code, scope, ""), receiver);
+	const made = runtime.newInterpreted(code, scope, "");
+	if (isDirect) runtime.setExtra(made, true);
+	return runtime.call(made, receiver);
 };
 
 const { eval: evaluate } = {
@@ -119,7 +127,8 @@ runtime.DIRECT_EVAL(
 		return run(
 			compile("compileCode", [text, false, scopes, base, namespaces]),
 			scope,
-			undefined
+			undefined,
+			true
 		);
 	}
 );

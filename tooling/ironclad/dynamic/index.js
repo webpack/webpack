@@ -73,6 +73,7 @@ const EVALUATOR_FILES = new Set(
 		path.join(__dirname, "lower.js"),
 		path.join(__dirname, "modules.js"),
 		path.join(__dirname, "parse.js"),
+		path.join(__dirname, "callees.js"),
 		path.join(__dirname, "scopes.js"),
 		path.join(PARSER, "javascript/data.js"),
 		path.join(PARSER, "javascript/regexp.js"),
@@ -129,6 +130,7 @@ const HOST_FUNCTIONS = [
 	"toKey",
 	"toText",
 	"unprotect",
+	"useStack",
 	"viewLength",
 	"viewOffset"
 ];

@@ -223,6 +223,39 @@ const compileCode = (text, isScript, scopes, base, namespaces) =>
 	});
 
 /**
+ * @param {string} prefix what a function starts with
+ * @param {string} parameters the source of its parameters, which are none
+ * @param {unknown} err what the parser said of them
+ * @returns {unknown} the error, as V8 words it where they end before their source does
+ */
+const describeParameters = (prefix, parameters, err) => {
+	if (!(err instanceof SyntaxError)) return err;
+	const failed = parsing;
+	const { message, pos = 0 } = /** @type {SyntaxError & { pos?: number }} */ (
+		err
+	);
+	if (message.startsWith("Unterminated comment")) {
+		return new SyntaxError("Unexpected end of arg string");
+	}
+	// Where the parser stopped, or a bracket before that.
+	let end = pos - prefix.length - 3;
+	if (end >= parameters.length) end = parameters.lastIndexOf(")");
+	for (; end > -1; end = end > 0 ? parameters.lastIndexOf(")", end - 1) : -1) {
+		try {
+			parse(
+				`(${prefix} (${parameters.slice(0, end)}) {})`,
+				false
+			).site.release();
+			return new SyntaxError("Arg string terminates parameters early");
+		} catch (_err) {
+			// They do not end there.
+		}
+	}
+	parsing = failed;
+	return err;
+};
+
+/**
  * `CreateDynamicFunction`.
  * @param {string} prefix what a function of its kind starts with
  * @param {string} parameters its parameters' source
@@ -231,15 +264,29 @@ const compileCode = (text, isScript, scopes, base, namespaces) =>
  */
 const compileFunction = (prefix, parameters, body) =>
 	guarded(() => {
-		// Each must be whole by itself.
-		parseWithin(`(${prefix} () {`, `\n${body}`, "})", false).site.release();
-		parseWithin(
-			`(${prefix} (${parameters}\n) {`,
-			"",
-			"})",
-			false
-		).site.release();
+		// Each must be whole by itself, the parameters first.
+		try {
+			parseWithin(
+				`(${prefix} (${parameters}\n) {`,
+				"",
+				"})",
+				false
+			).site.release();
+		} catch (err) {
+			throw describeParameters(prefix, parameters, err);
+		}
 		const text = `${prefix} anonymous(${parameters}\n) {\n${body}\n}`;
+		let isWhole = false;
+		try {
+			parseWithin(`(${prefix} () {`, `\n${body}`, "})", false).site.release();
+			isWhole = true;
+		} catch (_err) {
+			// Told below, as what V8 finds, which reads all at once.
+		}
+		if (!isWhole) {
+			parse(`(${text})`, false).site.release();
+			throw new SyntaxError("Single function literal required");
+		}
 		const { root, site } = parse(text, false);
 		try {
 			source = text;

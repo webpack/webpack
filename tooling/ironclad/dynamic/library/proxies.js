@@ -16,9 +16,11 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { TypeError, show, showKey, showPlain } = require("./errors");
+const { RangeError, TypeError, show, showKey, showPlain } = require("./errors");
 const { toDescriptor } = require("./objects");
 
+// The most elements an array may have.
+const MOST_LENGTH = 4294967295;
 const CLASS_PROXY = 40;
 
 // A property's attributes, then which fields a descriptor has.
@@ -150,6 +152,7 @@ const keysOf = (result, seen) => {
 	}
 	const names = [];
 	const length = runtime.toInteger(result.length);
+	if (length > MOST_LENGTH) throw new RangeError("Invalid array length");
 	let isTwice = false;
 	for (let i = 0; i < length; i++) {
 		const name = result[i];
@@ -575,6 +578,34 @@ runtime.HOOK_PREVENT_EXTENSIONS((object) =>
 );
 
 /**
+ * The internal methods `[[Call]]` and `[[Construct]]` of a proxy.
+ */
+runtime.CALL_PROXY((proxy, receiver, args, newTarget) => {
+	const callee = runtime.proxyTarget(proxy);
+	if (newTarget === undefined) {
+		const trap = trapOf(proxy, "apply");
+		return trap === undefined
+			? runtime.callArray(callee, receiver, args)
+			: runtime.call(trap, runtime.proxyHandler(proxy), callee, receiver, args);
+	}
+	const trap = trapOf(proxy, "construct");
+	if (trap === undefined) {
+		return runtime.constructArray(callee, newTarget, args);
+	}
+	const result = runtime.call(
+		trap,
+		runtime.proxyHandler(proxy),
+		callee,
+		args,
+		newTarget
+	);
+	if (!runtime.isObject(result)) {
+		throw new TypeError("proxy [[Construct]] must return an object");
+	}
+	return result;
+});
+
+/**
  * `ProxyCreate`.
  * @param {unknown} target what the proxy stands for
  * @param {unknown} handler the object with its traps
@@ -590,28 +621,14 @@ const createProxy = (target, handler) => {
 		return runtime.newProxy(target, handler, undefined);
 	}
 	const proxy = runtime.newProxy(target, handler, function (...args) {
-		const callee = runtime.proxyTarget(proxy);
-		if (new.target === undefined) {
-			const trap = trapOf(proxy, "apply");
-			return trap === undefined
-				? runtime.callArray(callee, this, args)
-				: runtime.call(trap, runtime.proxyHandler(proxy), callee, this, args);
-		}
-		const trap = trapOf(proxy, "construct");
-		if (trap === undefined) {
-			return runtime.constructArray(callee, new.target, args);
-		}
-		const result = runtime.call(
-			trap,
-			runtime.proxyHandler(proxy),
-			callee,
+		return runtime.call(
+			runtime.CALL_PROXY(),
+			undefined,
+			proxy,
+			this,
 			args,
 			new.target
 		);
-		if (!runtime.isObject(result)) {
-			throw new TypeError("proxy [[Construct]] must return an object");
-		}
-		return result;
 	});
 	return proxy;
 };

@@ -66,6 +66,7 @@ const {
 	dataOf,
 	defineData,
 	deleteProperty,
+	extraOf,
 	fail,
 	failStack,
 	foundValue,
@@ -119,6 +120,7 @@ const { compilePattern } = require("./regexps");
 const {
 	addPrivateAccessor,
 	callArray,
+	callSpread,
 	checkReady,
 	checkThis,
 	closeIterator,
@@ -354,6 +356,7 @@ function findCall(callee, isCaller) {
 	let count = -1;
 	let caller = nullValue();
 	let last = nullValue();
+	let around = nullValue();
 	while (at < top) {
 		const word = load64(at);
 		const next = load64(at + 8);
@@ -369,7 +372,9 @@ function findCall(callee, isCaller) {
 					: numberOf(load64(at + 24)) | 0;
 				caller = last;
 			}
-			last = next;
+			// What a direct `eval` runs is part of what called that.
+			if (extraOf(next) !== fromBoolean(true)) around = next;
+			last = around;
 			at += isInterpreted ? frameSize(low32(word)) : 40;
 		} else {
 			// Past a gap it is the runtime that calls.
@@ -795,6 +800,8 @@ function callRuntime(which, at) {
 			return typeOf(first);
 		case 57: // skipItem
 			return fromBoolean(skipItem(first));
+		case 58: // callSpread
+			return callSpread(first, second, third, load64(at + 24));
 		default:
 			trap();
 	}
@@ -1063,9 +1070,15 @@ function interpret(frame) {
 				const base = registers + load32(at + 8);
 				store64(
 					into,
-					construct(load64(base), load64(base + 8), load32(at + 12), base + 16)
+					construct(
+						load64(base),
+						load64(base + 8),
+						load32(at + 12),
+						base + 16,
+						registers + load32(at + 16)
+					)
 				);
-				at += 16;
+				at += 20;
 				break;
 			}
 			// A function of the library, by its place among the intrinsics.

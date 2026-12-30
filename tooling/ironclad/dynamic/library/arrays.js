@@ -18,7 +18,7 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { RangeError, TypeError, show, showPlain } = require("./errors");
+const { RangeError, TypeError, showPlain } = require("./errors");
 const {
 	checkCallable,
 	closeQuietly,
@@ -202,7 +202,9 @@ const collectAsync = async (constructor, items, mapper, receiver) => {
 	checkCallable(method);
 	const iterator = runtime.call(method, items);
 	if (!runtime.isObject(iterator)) {
-		throw new TypeError(`Iterator result ${show(iterator)} is not an object`);
+		throw new TypeError(
+			`Iterator result ${showPlain(iterator)} is not an object`
+		);
 	}
 	// Read before the constructor runs, which might change it.
 	const { next } = iterator;
@@ -307,6 +309,45 @@ runtime.SPECIES_GETTER(runtime.getterOf(runtime.foundValue()));
 const LONGEST_TEXT = 536870888;
 // Shorter than this, an array is read element by element.
 const SPARSE_LENGTH = 65536;
+const PLAIN = 7;
+const ACCESSOR = 8;
+const HAS_HOOKS = 16;
+
+/**
+ * @param {object} object an array-like object, some elements of which may be a prototype's
+ * @param {number} length its length
+ * @returns {number[] | undefined} the indexes of the elements it has or inherits, in order; `undefined` when looking for them may run code
+ */
+const indexesAround = (object, length) => {
+	// An object lists its indexes in order, each once.
+	const found = runtime.newObject(null, 0);
+	for (
+		let holder = object;
+		holder !== null;
+		holder = runtime.getPrototype(holder)
+	) {
+		if (
+			(runtime.objectFlags(holder) & HAS_HOOKS) !== 0 ||
+			runtime.isView(holder)
+		) {
+			return undefined;
+		}
+		const names = runtime.ownKeys(holder);
+		for (let i = 0; i < names.length; i++) {
+			const key = runtime.toKey(names[i]);
+			if (typeof key !== "number") break;
+			if (key >= length) continue;
+			runtime.getOwn(holder, key);
+			if ((runtime.foundFlags() & ACCESSOR) !== 0) return undefined;
+			runtime.defineData(found, key, true, PLAIN);
+		}
+	}
+	const indexes = runtime.ownKeys(found);
+	for (let i = 0; i < indexes.length; i++) {
+		indexes[i] = runtime.toKey(indexes[i]);
+	}
+	return indexes;
+};
 
 /**
  * @param {object} object an array-like object
@@ -316,7 +357,7 @@ const SPARSE_LENGTH = 65536;
 const indexesOf = (object, length) => {
 	if (length < SPARSE_LENGTH || runtime.isFast(object)) return undefined;
 	const indexes = runtime.elementIndexes(object);
-	return runtime.isHole(indexes) ? undefined : indexes;
+	return runtime.isHole(indexes) ? indexesAround(object, length) : indexes;
 };
 
 // The arrays `join` is at work on, as one that holds itself is empty there.
@@ -333,6 +374,8 @@ const joinSlowly = (object, separator, convert = undefined) => {
 	for (let i = 0; i < depth; i++) if (joined[i] === object) return "";
 	const length = runtime.lengthOfObject(object);
 	const between = separator === undefined ? "," : `${separator}`;
+	// The class V8 throws here, unlike for the text's own length.
+	if (length > MAXIMUM_LENGTH) throw new TypeError("Invalid array length");
 	if (between.length * (length - 1) > LONGEST_TEXT) {
 		throw new RangeError("Invalid string length");
 	}

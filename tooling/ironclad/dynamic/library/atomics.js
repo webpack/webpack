@@ -12,7 +12,7 @@
 
 const { CLASS_SHARED_ARRAY_BUFFER, toIndex } = require("./buffers");
 const { defineGlobal, defineMethods } = require("./define");
-const { RangeError, TypeError, show } = require("./errors");
+const { RangeError, TypeError, showPlain } = require("./errors");
 const { defineTag } = require("./iterators");
 const { newPromise, resolvePromise } = require("./promises");
 const { clearTimer, startTimer } = require("./timers");
@@ -64,7 +64,7 @@ const checkView = (view, name, isWaited, isWritten) => {
 			kind !== CLASS_FLOAT64_ARRAY;
 	if (!isRight) {
 		throw new TypeError(
-			`${show(view)} is not an ${isWaited ? "int32 or BigInt64" : "integer"} typed array.`
+			`${showPlain(view)} is not an ${isWaited ? "int32 or BigInt64" : "integer"} typed array.`
 		);
 	}
 	checkAttached(view, name);
@@ -203,7 +203,7 @@ const wait = (view, index, value, timeout, isAsync) => {
 	checkView(view, isAsync ? "waitAsync" : "wait", true, false);
 	const buffer = runtime.dataOf(view);
 	if (runtime.classOf(buffer) !== CLASS_SHARED_ARRAY_BUFFER) {
-		throw new TypeError(`${show(view)} is not a shared typed array.`);
+		throw new TypeError(`${showPlain(view)} is not a shared typed array.`);
 	}
 	const at = placeOf(view, index);
 	const kind = runtime.classOf(view);
@@ -316,7 +316,7 @@ defineMethods(atomics, {
 			iterationNumber !== undefined &&
 			(typeof iterationNumber !== "number" || iterationNumber % 1 !== 0)
 		) {
-			throw new TypeError(`${show(iterationNumber)} is not an integer`);
+			throw new TypeError(`${showPlain(iterationNumber)} is not an integer`);
 		}
 	},
 	store(typedArray, index, value) {

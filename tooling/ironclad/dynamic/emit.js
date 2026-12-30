@@ -471,7 +471,7 @@ class ProgramEmitter {
 		const run = op === "run" ? code.name : "";
 		const parent = by === undefined ? -1 : this.siteOf(lowered, by.call);
 		const { index } = by === undefined ? lowered : by.target;
-		const isCall = op === "call" || run === "callArray";
+		const isCall = op === "call" || run === "callSpread";
 		const kind =
 			op === "construct" || run === "constructArray"
 				? SITE_NEW
@@ -3609,7 +3609,7 @@ class FunctionEmitter {
 					!this.isCold &&
 					!this.hasStop(code)
 					? this.writeDirectConstruct(code.target, shape, items)
-					: this.writeConstruct(items);
+					: this.writeConstruct(items, name);
 			}
 			case "array": {
 				const { steps, from } = this.storeAll(items);
@@ -6004,9 +6004,10 @@ class FunctionEmitter {
 
 	/**
 	 * @param {Code[]} items what `new` is given, `new.target`, then the arguments
+	 * @param {string=} name how the source names what it is given
 	 * @returns {Emitted} the object made
 	 */
-	writeConstruct(items) {
+	writeConstruct(items, name = "") {
 		const { module, binaryen } = this;
 		const { steps, from } = this.storeAll(items);
 		const load = (/** @type {number} */ slot) =>
@@ -6017,7 +6018,8 @@ class FunctionEmitter {
 				load(from),
 				load(from + 1),
 				this.int(items.length - 2),
-				this.address(from + 2)
+				this.address(from + 2),
+				name === "" ? this.int(0) : this.cacheAt(this.stringIndex(name) * 8)
 			])
 		);
 	}

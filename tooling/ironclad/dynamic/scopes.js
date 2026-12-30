@@ -1287,9 +1287,11 @@ const analyze = (
 	 */
 	const walkBody = (node, scope) => {
 		if (node === 0) return;
+		// Not one the scope around it declared already, which a label may be before.
 		if (
 			site.type(node) === NodeType.FunctionDeclaration &&
-			!scope.variables.has(site.name(fieldOf(site, Field.id, node)))
+			(scope.variables.get(site.name(fieldOf(site, Field.id, node))) || {})
+				.init !== node
 		) {
 			const block = new Scope("block", scope, scope.owner);
 			scopes.set(node, block);

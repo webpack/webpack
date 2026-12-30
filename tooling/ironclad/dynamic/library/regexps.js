@@ -19,7 +19,7 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { SyntaxError, TypeError, show, showPlain } = require("./errors");
+const { SyntaxError, TypeError, showPlain } = require("./errors");
 const { iteratorPrototype } = require("./iterators");
 const { CLASS_REGEXP, isRegExp, substitute } = require("./strings");
 
@@ -465,7 +465,7 @@ defineMethods(prototype, {
 	get flags() {
 		if (!runtime.isObject(this)) {
 			throw new TypeError(
-				`RegExp.prototype.flags getter called on non-object ${show(this)}`
+				`RegExp.prototype.flags getter called on non-object ${showPlain(this)}`
 			);
 		}
 		if (runtime.isPlainRegExp(this)) {
@@ -865,7 +865,7 @@ const escapeUnit = (text, at) => {
 defineMethods(RegExpClass, {
 	escape(string) {
 		if (typeof string !== "string") {
-			throw new TypeError(`${show(string)} is not a string`);
+			throw new TypeError(`${showPlain(string)} is not a string`);
 		}
 		let escaped = "";
 		for (let i = 0; i < string.length; i++) {
@@ -895,7 +895,7 @@ defineMethods(RegExpClass, {
  */
 const checkClass = (value, name) => {
 	if (value !== RegExpClass) {
-		throw new TypeError(`RegExp.${name} getter called on ${show(value)}`);
+		throw new TypeError(`RegExp.${name} getter called on ${showPlain(value)}`);
 	}
 };
 

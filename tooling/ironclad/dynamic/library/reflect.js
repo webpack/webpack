@@ -15,7 +15,7 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { TypeError, showPlain, showType } = require("./errors");
+const { TypeError, describeApply, showPlain } = require("./errors");
 const { listOf } = require("./functions");
 const { checkPrototype, describe, toDescriptor } = require("./objects");
 
@@ -45,9 +45,7 @@ defineMethods(reflect, {
 	},
 	apply(target, receiver, args) {
 		if (typeof target !== "function") {
-			throw new TypeError(
-				`Function.prototype.apply was called on ${showPlain(target)}, which is ${showType(target)} and not a function`
-			);
+			throw new TypeError(describeApply("apply", target));
 		}
 		return runtime.callArray(target, receiver, listOf(args));
 	},

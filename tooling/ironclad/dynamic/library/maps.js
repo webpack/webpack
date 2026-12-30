@@ -16,7 +16,7 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { RangeError, TypeError, show, showPlain } = require("./errors");
+const { RangeError, TypeError, showPlain } = require("./errors");
 const { checkCallable, defineTag, iteratorPrototype } = require("./iterators");
 
 const CLASS_MAP = 52;
@@ -66,7 +66,7 @@ const adderOf = (target, name) => {
 	const adder = target[name];
 	if (!runtime.isCallable(adder)) {
 		throw new TypeError(
-			`'${show(adder)}' returned for property '${name}' of object '${show(target)}' is not a function`
+			`'${showPlain(adder)}' returned for property '${name}' of object '${showPlain(target)}' is not a function`
 		);
 	}
 	return adder;
@@ -542,6 +542,7 @@ const SetClass = defineConstructor(
 		checkNew(new.target, "Set");
 		const set = runtime.createFrom(new.target, SET_PROTOTYPE, CLASS_SET);
 		const held = runtime.newCollection(false);
+		runtime.markSet(held);
 		runtime.setData(set, held);
 		if (iterable !== undefined && iterable !== null) {
 			const adder = adderOf(set, "add");

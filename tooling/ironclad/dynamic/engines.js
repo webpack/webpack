@@ -26,7 +26,7 @@ const {
 	asScript
 } = require("./engines-qunit");
 const { expectCrash, runAll, serve, summarize } = require("./workers");
-const { EVALUATOR_PART } = require("./index");
+const { EVALUATOR_PART, usedParts } = require("./index");
 
 /** @import { Unit } from "./lower.js" */
 
@@ -90,6 +90,8 @@ var d8 = { file: { execute() {} }, test: {} };
 var load = () => {};
 var gc = () => {};
 var testRunner = undefined;
+console.error = print;
+delete globalThis.global;
 `
 	},
 	quickjs: {
@@ -247,7 +249,8 @@ const runCompiled = async (units) => {
 				isSplit: true,
 				keepSource: true,
 				evaluates: true,
-				parts: []
+				// The harness needs none of them.
+				parts: usedParts(units.slice(-1))
 			}),
 			{
 				print: (text) => outcome.printed.push(text),
@@ -292,7 +295,9 @@ const runTest = async (name) => {
 		printed
 			.filter((line) => !line.startsWith("# "))
 			.join("\n")
-			.replace(OWN_FRAMES, "");
+			.replace(OWN_FRAMES, "")
+			// The harness of V8 lines frames up, those of Node.js among them.
+			.replace(/ {2,}/g, " ");
 	const wanted = textOf(expected);
 	const printed = textOf(actual);
 	return printed === wanted
@@ -336,11 +341,19 @@ const main = async (args) => {
 		testsIn(root, from)
 	);
 	const prefix = `${suite}\n${checkout}\n`;
+	/** @type {Map<string, string[]>} */
+	const needed = new Map([["", [EVALUATOR_PART]]]);
+	for (const test of all) {
+		const { units, reason } = readTest(SUITES[suite], checkout, test);
+		if (reason !== "") continue;
+		const parts = usedParts(units.slice(-1));
+		needed.set(parts.join("+"), [EVALUATOR_PART, ...parts]);
+	}
 	const outcomes = await runAll(
 		__filename,
 		all.map((test) => prefix + test),
 		TIMEOUT,
-		[[EVALUATOR_PART]]
+		[...needed.values()]
 	);
 	const results = new Map(
 		all.map((test) => [

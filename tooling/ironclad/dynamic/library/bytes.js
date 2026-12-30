@@ -11,7 +11,7 @@
  */
 
 const { defineMethods } = require("./define");
-const { SyntaxError, TypeError, show, showPlain } = require("./errors");
+const { SyntaxError, TypeError, showPlain } = require("./errors");
 const { lengthOf, newTyped } = require("./typed-arrays");
 
 const CLASS_UINT8_ARRAY = 94;
@@ -46,7 +46,7 @@ const checkBytes = (value, name) => {
  */
 const checkText = (value) => {
 	if (typeof value !== "string") {
-		throw new TypeError(`${show(value)} is not a string`);
+		throw new TypeError(`${showPlain(value)} is not a string`);
 	}
 	return value;
 };
@@ -58,7 +58,7 @@ const checkText = (value) => {
 const checkOptions = (value) => {
 	if (value === undefined) return runtime.newObject(null, 0);
 	if (!runtime.isObject(value)) {
-		throw new TypeError(`${show(value)} is not an object`);
+		throw new TypeError(`${showPlain(value)} is not an object`);
 	}
 	return value;
 };
@@ -71,7 +71,7 @@ const isForUrls = (options) => {
 	const { alphabet } = options;
 	if (alphabet === undefined || alphabet === "base64") return false;
 	if (alphabet === "base64url") return true;
-	throw new TypeError(`Invalid alphabet: ${show(alphabet)}`);
+	throw new TypeError(`Invalid alphabet: ${showPlain(alphabet)}`);
 };
 
 /**
@@ -261,7 +261,7 @@ const lastOf = (options) => {
 	if (last === "loose" || last === "strict" || last === "stop-before-partial") {
 		return last;
 	}
-	throw new TypeError(`Invalid lastChunkHandling: ${show(last)}`);
+	throw new TypeError(`Invalid lastChunkHandling: ${showPlain(last)}`);
 };
 
 /**

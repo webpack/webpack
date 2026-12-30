@@ -83,7 +83,14 @@ runtime.DECLARE_GLOBAL((name, kind) => {
 	}
 });
 
-runtime.SET_GLOBAL((name, value, isStrict, isInitial) => {
+runtime.HAS_GLOBAL((name) => {
+	const key = runtime.toKey(name);
+	return (
+		runtime.getOwn(lexicals, key) || runtime.has(runtime.GLOBAL_OBJECT(), key)
+	);
+});
+
+runtime.SET_GLOBAL((name, value, isStrict, isInitial, wasThere) => {
 	const key = runtime.toKey(name);
 	if (runtime.getOwn(lexicals, key)) {
 		if (!isInitial) {
@@ -100,7 +107,7 @@ runtime.SET_GLOBAL((name, value, isStrict, isInitial) => {
 		return;
 	}
 	const global = runtime.GLOBAL_OBJECT();
-	if (isStrict && !runtime.has(global, key)) {
+	if (isStrict && (!wasThere || !runtime.has(global, key))) {
 		throw new ReferenceError(`${name} is not defined`);
 	}
 	runtime.set(global, key, value, isStrict ? 1 : 0);

@@ -117,6 +117,20 @@ const zoneName = (time) => {
 	return name === null ? "" : name[1];
 };
 
+// The kilobytes Node.js lets its stack take, and the bytes of those the frames of
+// a program may: its own stack ends first then.
+const NODE_STACK = 984;
+const PROGRAM_STACK = 327680;
+
+/**
+ * @returns {number} how many bytes a program's frames may take, more where Node.js was started with `--stack-size`
+ */
+const stackBytes = () => {
+	const given = /--stack[-_]size[= ](\d+)/.exec(process.execArgv.join(" "));
+	const size = given === null ? NODE_STACK : Number(given[1]);
+	return Math.trunc((size * PROGRAM_STACK) / NODE_STACK / 16) * 16;
+};
+
 /** @type {WeakMap<Uint8Array, WebAssembly.Module>} */
 const modules = new WeakMap();
 
@@ -557,6 +571,7 @@ const instantiate = (
 		/** @type {{ memory: WebAssembly.Memory, thrown: WebAssembly.Tag }} */ (
 			/** @type {unknown} */ (exports)
 		));
+	run.useStack(stackBytes());
 	guarded(() => run.startLibrary());
 	held = run.newArray(0, 0);
 	run.protect(held);

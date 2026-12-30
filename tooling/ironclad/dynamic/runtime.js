@@ -117,6 +117,7 @@ const {
 	isSymbol,
 	liveCells,
 	makeLiterals,
+	narrowStack,
 	newBlock,
 	newIntrinsics,
 	newScope,
@@ -131,7 +132,9 @@ const {
 	tagOf,
 	textOf,
 	touch,
-	undefinedValue
+	undefinedValue,
+	useStack,
+	widenStack
 } = require("./cells");
 const {
 	clearHeld,
@@ -141,6 +144,7 @@ const {
 	deleteHeld,
 	getHeld,
 	hasHeld,
+	markSet,
 	moveCursor,
 	newCollection,
 	newCursor,
@@ -277,6 +281,7 @@ const {
 	isExtensible,
 	isFast,
 	isListed,
+	isRevoked,
 	keyValue,
 	linkClass,
 	listsAlone,
@@ -794,7 +799,7 @@ function nextResult(iterator) {
 	store64(record + ENDED, fromInt(1));
 	const method = load64(record + METHOD);
 	if (!isCallable(method)) {
-		fail(FAIL_NOT_FUNCTION, method, undefinedValue());
+		fail(FAIL_NOT_FUNCTION, undefinedValue(), method);
 	}
 	const top = protect(iterator);
 	const result = callWith(
@@ -848,7 +853,7 @@ function closeIterator(iterator, checked) {
 	const method = get(target, intrinsic(WORD_RETURN));
 	if (isNullish(method)) return;
 	if (!isCallable(method)) {
-		fail(FAIL_NOT_FUNCTION, method, undefinedValue());
+		fail(FAIL_NOT_FUNCTION, undefinedValue(), method);
 	}
 	const result = callWith(
 		method,
@@ -1058,6 +1063,19 @@ function callArray(callee, receiver, args) {
 }
 
 /**
+ * A call with a spread among its arguments.
+ * @param {i64} callee what is called
+ * @param {i64} receiver what `this` is
+ * @param {i64} args an array the program cannot reach
+ * @param {i64} name how the source names it, `null` for what an error says `apply` was given
+ * @returns {i64} what it returned
+ */
+function callSpread(callee, receiver, args, name) {
+	if (!isCallable(callee)) failCall(callee, name);
+	return callArray(callee, receiver, args);
+}
+
+/**
  * @param {i64} callee what `new` is given
  * @param {i64} newTarget what `new.target` is
  * @param {i64} args an array the program cannot reach
@@ -1069,7 +1087,8 @@ function constructArray(callee, newTarget, args) {
 		callee,
 		newTarget,
 		numberOf(dataOf(args)) | 0,
-		elementsOf(args)
+		elementsOf(args),
+		0
 	);
 	unprotect(top);
 	return result;
@@ -1557,6 +1576,7 @@ module.exports = {
 	callMethod3,
 	callMethod,
 	callRecords,
+	callSpread,
 	calleeOf,
 	catchInterpreted,
 	cbrt,
@@ -1680,6 +1700,7 @@ module.exports = {
 	isPlainRegExp,
 	isPlainlyIterable,
 	isPrivateIn,
+	isRevoked,
 	isStillIn,
 	isSymbol,
 	isTextAt,
@@ -1710,6 +1731,7 @@ module.exports = {
 	makeImmutable,
 	makeLiterals,
 	mapArgument,
+	markSet,
 	matchAllTexts,
 	matchEdge,
 	matchGroups,
@@ -1718,6 +1740,7 @@ module.exports = {
 	moveBytes,
 	moveCursor,
 	moveElements,
+	narrowStack,
 	newAccessor,
 	newArray,
 	newArrayOf,
@@ -1890,6 +1913,7 @@ module.exports = {
 	unitTextAt,
 	unprotect,
 	upperText,
+	useStack,
 	utf8Length,
 	viewAt,
 	viewBytes,
@@ -1897,6 +1921,7 @@ module.exports = {
 	viewLength,
 	viewOffset,
 	viewSet,
+	widenStack,
 	wordOfBigInt,
 	wrapBigInt,
 	writeBytes,

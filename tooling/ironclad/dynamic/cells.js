@@ -231,6 +231,8 @@ const FULL_END = DYNAMIC_STATE + 236;
 const IS_STALE = DYNAMIC_STATE + 148;
 // How much of the stack is there only for the large frames on it; `regexps.js` has 136.
 const STACK_ROOM = DYNAMIC_STATE + 144;
+// How many bytes frames may take.
+const STACK_SIZE = DYNAMIC_STATE + 140;
 // The weak collections a collection has reached, and how many have run.
 const WEAK_COLLECTIONS = DYNAMIC_STATE + 128;
 const COLLECTIONS_RUN = DYNAMIC_STATE + 132;
@@ -313,7 +315,8 @@ const RUN_NEXT = 8;
 const RUN_END = 12;
 
 const INTRINSIC_COUNT = 512;
-// Compiled frames take up to three times as much of the engine's own stack.
+// Compiled frames take up to three times as much of the engine's own stack, of
+// which there is this much where the host tells nothing else: see `useStack`.
 const STACK_BYTES = 327680;
 // An empty value on the stack with this much and more stands for so many bytes
 // past it, which only say how much of the engine's stack the runtime takes.
@@ -462,11 +465,22 @@ function isNullish(value) {
 }
 
 /**
+ * Says how much room the engine's own stack has, before anything else here runs.
+ * @param {i32} bytes how many bytes frames may take
+ * @returns {void}
+ */
+function useStack(bytes) {
+	store32(STACK_SIZE, bytes);
+}
+
+/**
  * Sets up the collector's state, before anything else here runs.
  * @returns {void}
  */
 function startCells() {
-	const stack = allocatePermanent(STACK_BYTES + MOST_ROOM + STACK_RESERVE);
+	if (load32(STACK_SIZE) === 0) store32(STACK_SIZE, STACK_BYTES);
+	const size = load32(STACK_SIZE);
+	const stack = allocatePermanent(size + MOST_ROOM + STACK_RESERVE);
 	const atoms = allocatePermanent(1024 * 4);
 	const units = allocatePermanent(256 * 8);
 	const scratch = allocatePermanent(SCRATCH_BYTES);
@@ -478,7 +492,7 @@ function startCells() {
 	store32(BINS, bins);
 	store32(STACK_BASE, stack);
 	store32(STACK_TOP, stack);
-	store32(STACK_LIMIT, stack + STACK_BYTES);
+	store32(STACK_LIMIT, stack + size);
 	armEntries();
 	for (let i = 0; i < 1024; i++) store32(atoms + i * 4, 0);
 	store32(ATOMS, atoms);
@@ -545,7 +559,7 @@ function openReserve(isOpen) {
 	store32(
 		STACK_LIMIT,
 		load32(STACK_BASE) +
-			STACK_BYTES +
+			load32(STACK_SIZE) +
 			load32(STACK_ROOM) +
 			(isOpen ? STACK_RESERVE - 4096 : 0)
 	);
@@ -575,6 +589,32 @@ function takeRoom(size, isEntered) {
 	store32(STACK_LIMIT, load32(STACK_LIMIT) + room);
 	armEntries();
 	return true;
+}
+
+/**
+ * Moves the stack's limit while what reads source text runs, whose frames are
+ * known to take less of the engine's own than others may.
+ * @returns {i32} how far, for `narrowStack`
+ */
+function widenStack() {
+	const left = load32(STACK_LIMIT) - load32(STACK_TOP);
+	const room = left > 0 ? (left >> 7) * 21 : 0;
+	const taken = load32(STACK_ROOM) + room;
+	if (taken > MOST_ROOM) return 0;
+	store32(STACK_ROOM, taken);
+	store32(STACK_LIMIT, load32(STACK_LIMIT) + room);
+	armEntries();
+	return room;
+}
+
+/**
+ * @param {i32} room what `widenStack` gave
+ * @returns {void}
+ */
+function narrowStack(room) {
+	store32(STACK_ROOM, load32(STACK_ROOM) - room);
+	store32(STACK_LIMIT, load32(STACK_LIMIT) - room);
+	armEntries();
 }
 
 /**
@@ -2214,6 +2254,7 @@ module.exports = {
 	liveCells,
 	makeLiterals,
 	makeRoom,
+	narrowStack,
 	newBlock,
 	newCell,
 	newIntrinsics,
@@ -2238,5 +2279,7 @@ module.exports = {
 	textOfNumber,
 	touch,
 	undefinedValue,
+	useStack,
+	widenStack,
 	writeText
 };

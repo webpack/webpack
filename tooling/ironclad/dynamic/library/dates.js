@@ -906,11 +906,16 @@ defineValue(DateClass.UTC, "length", 7, CONFIGURABLE);
 
 /**
  * @param {unknown} value `this` of a method
+ * @param {string=} name how the error of one that is no date names the method, `""` for one that leaves it out
  * @returns {number} the time it holds
  */
-const timeIn = (value) => {
+const timeIn = (value, name = "") => {
 	if (runtime.classOf(value) !== CLASS_DATE) {
-		throw new TypeError("this is not a Date object.");
+		throw new TypeError(
+			name === ""
+				? "this is not a Date object."
+				: `Method Date.prototype.${name} called on incompatible receiver ${showPlain(value)}`
+		);
 	}
 	return runtime.dataOf(value);
 };
@@ -918,10 +923,11 @@ const timeIn = (value) => {
 /**
  * @param {unknown} value `this` of a method
  * @param {boolean} isLocal whether as clocks show it
+ * @param {string=} name the method's, as `timeIn` takes it
  * @returns {Parts | undefined} its time's parts, `undefined` when it has none
  */
-const partsIn = (value, isLocal) => {
-	const time = timeIn(value);
+const partsIn = (value, isLocal, name = "") => {
+	const time = timeIn(value, name);
 	if (time !== time) return undefined;
 	return partsOf(isLocal ? toLocal(time) : time);
 };
@@ -971,7 +977,7 @@ const defineParts = (infix, isLocal) => {
 			return parts === undefined ? NOT_A_NUMBER : parts.month;
 		},
 		[`set${infix}Date`](date) {
-			const parts = partsIn(this, isLocal);
+			const parts = partsIn(this, isLocal, `set${infix}Date`);
 			const onDay = runtime.toNumber(date);
 			if (parts === undefined) return NOT_A_NUMBER;
 			return setTime(
@@ -982,7 +988,7 @@ const defineParts = (infix, isLocal) => {
 		},
 		[`set${infix}FullYear`](year, month, date) {
 			// A date without a time gets one here, the start of 1970.
-			const parts = partsIn(this, isLocal) || partsOf(0);
+			const parts = partsIn(this, isLocal, `set${infix}FullYear`) || partsOf(0);
 			const count = runtime.argumentCount();
 			const inYear = runtime.toNumber(year);
 			const inMonth = count > 1 ? runtime.toNumber(month) : parts.month;
@@ -994,7 +1000,7 @@ const defineParts = (infix, isLocal) => {
 			);
 		},
 		[`set${infix}Month`](month, date) {
-			const parts = partsIn(this, isLocal);
+			const parts = partsIn(this, isLocal, `set${infix}Month`);
 			const inMonth = runtime.toNumber(month);
 			let onDay = parts === undefined ? 0 : parts.date;
 			if (runtime.argumentCount() > 1) onDay = runtime.toNumber(date);
@@ -1018,7 +1024,7 @@ const defineParts = (infix, isLocal) => {
 					: partOf(parts.time, unit, count);
 			},
 			[write]() {
-				const parts = partsIn(this, isLocal);
+				const parts = partsIn(this, isLocal, write);
 				const args = runtime.argumentList(0);
 				/** @type {number[]} */
 				const times = [];
@@ -1064,15 +1070,15 @@ defineMethods(prototype, {
 			: -runtime.trunc(offsetAt(time) / MINUTE) + 0;
 	},
 	getYear() {
-		const parts = partsIn(this, true);
+		const parts = partsIn(this, true, "getYear");
 		return parts === undefined ? NOT_A_NUMBER : parts.year - 1900;
 	},
 	setTime(time) {
-		timeIn(this);
+		timeIn(this, "setTime");
 		return setTime(this, runtime.toNumber(time), false);
 	},
 	setYear(year) {
-		const parts = partsIn(this, true) || partsOf(0);
+		const parts = partsIn(this, true, "setYear") || partsOf(0);
 		const full = makeFullYear(runtime.toNumber(year));
 		return setTime(
 			this,
@@ -1081,11 +1087,11 @@ defineMethods(prototype, {
 		);
 	},
 	toDateString() {
-		const parts = partsIn(this, true);
+		const parts = partsIn(this, true, "toDateString");
 		return parts === undefined ? "Invalid Date" : dateText(parts);
 	},
 	toISOString() {
-		const parts = partsIn(this, false);
+		const parts = partsIn(this, false, "toISOString");
 		if (parts === undefined) throw new RangeError("Invalid time value");
 		const { year, month, date, time } = parts;
 		const isLong = year < 0 || year > 9999;
@@ -1103,23 +1109,23 @@ defineMethods(prototype, {
 		return runtime.call(toISOString, object);
 	},
 	toLocaleDateString() {
-		return toLocaleText(timeIn(this), true, false);
+		return toLocaleText(timeIn(this, "toLocaleDateString"), true, false);
 	},
 	toLocaleString() {
-		return toLocaleText(timeIn(this), true, true);
+		return toLocaleText(timeIn(this, "toLocaleString"), true, true);
 	},
 	toLocaleTimeString() {
-		return toLocaleText(timeIn(this), false, true);
+		return toLocaleText(timeIn(this, "toLocaleTimeString"), false, true);
 	},
 	toString() {
-		return toText(timeIn(this));
+		return toText(timeIn(this, "toString"));
 	},
 	toTimeString() {
-		const time = timeIn(this);
+		const time = timeIn(this, "toTimeString");
 		return time !== time ? "Invalid Date" : localText(time);
 	},
 	toUTCString() {
-		const parts = partsIn(this, false);
+		const parts = partsIn(this, false, "toUTCString");
 		if (parts === undefined) return "Invalid Date";
 		const { day, date, month, year, time } = parts;
 		return `${DAY_NAMES[day]}, ${pad(date, 2)} ${MONTH_NAMES[month]} ${yearText(year)} ${clockText(time)} GMT`;

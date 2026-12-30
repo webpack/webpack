@@ -13,7 +13,7 @@
  */
 
 const { defineConstructor, defineMethods } = require("./define");
-const { RangeError, TypeError, show, showKey, showPlain } = require("./errors");
+const { RangeError, TypeError, showKey, showPlain } = require("./errors");
 
 const CLASS_ERROR = 3;
 const CLASS_BOOLEAN = 4;
@@ -100,7 +100,7 @@ const toDescriptor = (value) => {
 		(flags & (HAS_VALUE | HAS_WRITABLE)) !== 0
 	) {
 		throw new TypeError(
-			`Invalid property descriptor. Cannot both specify accessors and a value or writable attribute, ${show(value)}`
+			`Invalid property descriptor. Cannot both specify accessors and a value or writable attribute, ${showPlain(value)}`
 		);
 	}
 	return { flags, first, second };
@@ -332,7 +332,7 @@ const setPrototypeOrThrow = (object, parent) => {
 	throw new TypeError(
 		runtime.isExtensible(object)
 			? "Cyclic __proto__ value"
-			: `${show(object)} is not extensible`
+			: `${showPlain(object)} is not extensible`
 	);
 };
 
@@ -409,6 +409,11 @@ const lookUpAccessor = (self, name, isGetter) => {
  * @returns {string} what `Object.prototype.toString` calls it when it names itself nothing else
  */
 const builtinTag = (object) => {
+	if (runtime.isRevoked(object)) {
+		throw new TypeError(
+			"Cannot perform 'Object.prototype.toString' on a proxy that has been revoked"
+		);
+	}
 	if (runtime.isArray(object)) return "Array";
 	if (typeof object === "function") return "Function";
 	const kind = runtime.classOf(object);

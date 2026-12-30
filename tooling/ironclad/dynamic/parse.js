@@ -34,12 +34,20 @@ const MESSAGES = new Map([
 	["Expected number in radix 8", "Invalid or unexpected token"],
 	["Expected number in radix 16", "Invalid or unexpected token"],
 	["Code point out of bounds", "Undefined Unicode code-point"],
-	["Invalid number", "Octal literals are not allowed in strict mode."],
+	[
+		"Numeric separator is not allowed at the first of digits",
+		"Invalid or unexpected token"
+	],
 	[
 		"Octal literal in strict mode",
 		"Octal escape sequences are not allowed in strict mode."
 	],
 	["Bad character escape sequence", "Invalid Unicode escape sequence"],
+	["Expecting Unicode escape sequence \\uXXXX", "Invalid or unexpected token"],
+	[
+		"Bad escape sequence in untagged template literal",
+		"Invalid Unicode escape sequence"
+	],
 	["Invalid regular expression flag", "Invalid regular expression flags"],
 	["Duplicate regular expression flag", "Invalid regular expression flags"],
 	[
@@ -69,10 +77,6 @@ const MESSAGES = new Map([
 	["Parenthesized pattern", BAD_PATTERN],
 	["Binding rvalue", BAD_PATTERN],
 	["Binding parenthesized expression", BAD_PATTERN],
-	[
-		"Comma is not permitted after the rest element",
-		"Rest element must be last element"
-	],
 	[
 		"Argument name clash",
 		"Duplicate parameter name not allowed in this context"
@@ -173,6 +177,9 @@ const describeToken = (text, at) => {
 	TOKEN.lastIndex = at;
 	const [, token] = /** @type {RegExpExecArray} */ (TOKEN.exec(text));
 	if (token === undefined) return "Unexpected end of input";
+	if (token === "." && /\d/.test(text[TOKEN.lastIndex])) {
+		return "Unexpected number";
+	}
 	if (token === '"' || token === "'") return "Unexpected string";
 	if (token === "`") return "Unexpected template string";
 	if (/^\d/.test(token)) return "Unexpected number";
@@ -185,19 +192,137 @@ const describeToken = (text, at) => {
 
 /**
  * @param {string} text a source
+ * @param {number} at a place in it
+ * @returns {number} where the bracket open there is, as far as brackets alone tell, `-1` for none
+ */
+const openBracket = (text, at) => {
+	let depth = 0;
+	for (let i = at - 1; i >= 0; i--) {
+		const unit = text[i];
+		if (/[)\]}]/.test(unit)) depth++;
+		else if (/[([{]/.test(unit) && depth-- === 0) return i;
+	}
+	return -1;
+};
+
+// A literal among the elements of what a pattern takes apart.
+const LITERAL_ELEMENT =
+	/(?:(?:^|[^\w$)\]\s])\s*\[|[,:])\s*(?:[\d"'`]|(?:false|null|true)\b)/;
+// The keywords that are values.
+const VALUE = /^(?:false|null|super|this|true)$/;
+// What comes before a parenthesis that starts no arguments.
+const NO_CALL =
+	/(?:\bfunction\s*(?:\*\s*)?[\w$]*|\b(?:await|case|catch|delete|do|else|for|if|in|instanceof|new|of|return|switch|throw|typeof|void|while|with|yield))\s*$/;
+// A number or a string where an object literal has a name, up to its end.
+const LITERAL_NAME = /[{,]\s*(?:\d[\w.]*|(["'])(?:(?!\1)[^\\\n]|\\.)*\1)\s*$/;
+
+/**
+ * Words the errors V8 has a name for where the parser only met a token.
+ * @param {string} text a source
+ * @param {number} pos where the token is
+ * @returns {string} what V8 says of it
+ */
+const describeUnexpected = (text, pos) => {
+	const before = text.slice(Math.max(pos - 200, 0), pos);
+	TOKEN.lastIndex = pos;
+	const [, token = ""] = /** @type {RegExpExecArray} */ (TOKEN.exec(text));
+	if (before.endsWith("/") && /^\w*\\/.test(token)) {
+		return "Invalid regular expression flags";
+	}
+	if (/\bawait\s+$/.test(before)) {
+		return "await is only valid in async functions and the top level bodies of modules";
+	}
+	if (token === "(" && /\bfunction\s*(?:\*\s*)?$/.test(before)) {
+		return "Function statements require a function name";
+	}
+	const word = /(\.?)\s*([\w$]+)\s*$/.exec(before);
+	const isWhole =
+		word === null
+			? /[)\]}"'`]\s*$/.test(before)
+			: word[1] !== "" || !RESERVED.test(word[2]) || VALUE.test(word[2]);
+	if (token !== "," && token !== "(" && isWhole) {
+		const opener = openBracket(text, pos);
+		if (
+			text[opener] === "(" &&
+			/[\w$)\]]\s*$/.test(text.slice(0, opener)) &&
+			!NO_CALL.test(text.slice(0, opener))
+		) {
+			return "missing ) after argument list";
+		}
+	}
+	const name =
+		token === "}" || token === "," ? LITERAL_NAME.exec(before) : null;
+	if (name !== null && text[openBracket(text, pos)] === "{") {
+		return name[1] === undefined ? "Unexpected number" : "Unexpected string";
+	}
+	if (
+		RESERVED.test(token) &&
+		/[{,]\s*$/.test(before) &&
+		/(?:[(,=:[?&|!+]|\b(?:await|case|delete|in|instanceof|new|of|return|throw|typeof|void|yield))\s*\{$/.test(
+			text.slice(0, openBracket(text, pos) + 1)
+		)
+	) {
+		// It is a name there, so what follows is wrong.
+		const next = text.indexOf(token, pos) + token.length;
+		if (!/^\s*[,}]/.test(text.slice(next))) return describeToken(text, next);
+	}
+	return describeToken(text, pos);
+};
+
+/**
+ * @param {string} text a source
+ * @param {number} pos the comma after a rest element
+ * @returns {string} what V8 says of it
+ */
+const describeRest = (text, pos) => {
+	const opener = openBracket(text, pos);
+	if (text[opener] === "(") {
+		return "Rest parameter must be last formal parameter";
+	}
+	return LITERAL_ELEMENT.test(text.slice(opener, pos))
+		? BAD_PATTERN
+		: "Rest element must be last element";
+};
+
+/**
+ * @param {string} text a source
  * @param {ParseError} error what the parser said of it
  * @returns {string} what V8 says
  */
-const describeParseError = (text, { message, pos, target }) => {
+const describeParseError = (text, { message, pos = 0, target }) => {
 	if (target !== undefined) return target;
 	const own = message.replace(/ \(\d+:\d+\)$/, "");
+	if (own === "Invalid number") {
+		// V8 goes on, and tells of the last one.
+		const numbers = text.slice(pos).match(/(?:^|[^\w$.])0\d+/g) || [""];
+		return !/^0\d/.test(text.slice(pos))
+			? "Invalid or unexpected token"
+			: /[89]/.test(numbers[numbers.length - 1])
+				? "Decimals with leading zeros are not allowed in strict mode."
+				: "Octal literals are not allowed in strict mode.";
+	}
+	if (own === "Comma is not permitted after the rest element") {
+		return describeRest(text, pos);
+	}
+	if (
+		own === "Bad character escape sequence" &&
+		/\\x[^\\]{0,2}$/.test(text.slice(0, pos + 1))
+	) {
+		return "Invalid hexadecimal escape sequence";
+	}
+	if (own.startsWith("Logical expressions and coalesce")) {
+		return describeToken(text, pos);
+	}
+	if (own.startsWith("The only valid meta property for new")) {
+		return describeToken(text, pos);
+	}
 	const known = MESSAGES.get(own);
 	if (known !== undefined) return known;
 	if (own === "Unexpected token") {
 		if (text.startsWith("**", pos)) {
 			return "Unary operator used immediately before exponentiation expression. Parenthesis must be used to disambiguate operator precedence";
 		}
-		return describeToken(text, /** @type {number} */ (pos));
+		return describeUnexpected(text, pos);
 	}
 	if (own.startsWith("Unexpected character")) {
 		return "Invalid or unexpected token";
@@ -240,7 +365,7 @@ const describeParseError = (text, { message, pos, target }) => {
 			: `Undefined label '${name}'`;
 	}
 	if (own.startsWith("Unexpected keyword")) {
-		return own.replace("keyword", "token");
+		return describeUnexpected(text, pos);
 	}
 	if (own.startsWith("Escape sequence in keyword")) {
 		return "Keyword must not contain escaped characters";

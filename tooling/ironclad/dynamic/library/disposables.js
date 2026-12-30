@@ -22,7 +22,6 @@ const {
 	ReferenceError,
 	TypeError,
 	makeErrorClass,
-	show,
 	showPlain
 } = require("./errors");
 const { newPromise, rejectPromise, resolvePromise } = require("./promises");
@@ -80,7 +79,7 @@ const methodOf = (object, symbol) => {
 	const method = object[symbol];
 	if (method === undefined || method === null) return undefined;
 	if (typeof method !== "function") {
-		throw new TypeError(`${show(method)} is not a function`);
+		throw new TypeError(`${showPlain(method)} is not a function`);
 	}
 	return method;
 };
@@ -125,7 +124,7 @@ const addResource = (resources, value, isAsync) => {
 		return;
 	}
 	if (!runtime.isObject(value)) {
-		throw new TypeError(`${show(value)} is not an object`);
+		throw new TypeError(`${showPlain(value)} is not an object`);
 	}
 	const method = disposeMethodOf(value, isAsync);
 	if (method === undefined) {
@@ -268,7 +267,7 @@ const defineStack = (name, kind, place, isAsync) => {
 	 */
 	const checkCallback = (callback) => {
 		if (typeof callback !== "function") {
-			throw new TypeError(`${show(callback)} is not a function`);
+			throw new TypeError(`${showPlain(callback)} is not a function`);
 		}
 	};
 

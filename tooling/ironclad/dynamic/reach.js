@@ -118,6 +118,7 @@ const OPTIONAL = new Set([
 	"ASYNC_GENERATOR_SHAPE",
 	"ASYNC_SHAPE",
 	"EVALUATOR_REALM",
+	"FUNCTION_SOURCE",
 	"GENERATOR_PROTOTYPE",
 	"GENERATOR_SHAPE",
 	"HOOK_DEFINE",
@@ -157,6 +158,7 @@ const OPTIONAL = new Set([
 // name that brings the setter of an intrinsic, or another name.
 /** @type {Record<string, string>} */
 const PLACE_GOES_WITH = {
+	FUNCTION_SOURCE: "functions.js:kept",
 	HOOK_DEFINE: "proxies.js:exotics",
 	HOOK_DELETE: "proxies.js:exotics",
 	HOOK_GET: "proxies.js:exotics",

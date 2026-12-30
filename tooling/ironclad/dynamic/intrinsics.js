@@ -110,6 +110,11 @@ const INTRINSICS = {
 	THROW_TYPE_ERROR: 141,
 	RUN_JOBS: 142,
 	DESCRIBE: 143,
+	// What a call of a proxy runs, that of the realm that calls it.
+	CALL_PROXY: 144,
+	HAS_GLOBAL: 145,
+	// What gives the source of a function that has one.
+	FUNCTION_SOURCE: 146,
 	// What makes any value an array's length, as `ArraySetLength` does.
 	HOOK_ARRAY_LENGTH: 150,
 	GET_IN_WITH: 151,

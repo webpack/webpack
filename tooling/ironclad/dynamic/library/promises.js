@@ -16,7 +16,7 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { AggregateError, TypeError, show, showPlain } = require("./errors");
+const { AggregateError, TypeError, showPlain } = require("./errors");
 
 const CLASS_PROMISE = 70;
 // The place of `PROMISE_PROTOTYPE` among the intrinsics.
@@ -307,7 +307,7 @@ const newCapability = (constructor, method = "") => {
 		throw new TypeError(`Promise.${method} called on non-object`);
 	}
 	if (!runtime.isConstructor(constructor)) {
-		throw new TypeError(`${show(constructor)} is not a constructor`);
+		throw new TypeError(`${showPlain(constructor)} is not a constructor`);
 	}
 	const capability = {
 		promise: undefined,
@@ -446,7 +446,9 @@ const PromiseClass = function (executor) {
 		throw new TypeError("Promise constructor cannot be invoked without 'new'");
 	}
 	if (typeof executor !== "function") {
-		throw new TypeError(`Promise resolver ${show(executor)} is not a function`);
+		throw new TypeError(
+			`Promise resolver ${showPlain(executor)} is not a function`
+		);
 	}
 	const promise = runtime.createFrom(
 		new.target,
@@ -663,7 +665,7 @@ const combineKeyed = (constructor, promises, kind) => {
 	try {
 		const resolve = resolveOf(constructor);
 		if (!runtime.isObject(promises)) {
-			throw new TypeError(`${show(promises)} is not an object`);
+			throw new TypeError(`${showPlain(promises)} is not an object`);
 		}
 		const values = runtime.newObject(null, 0);
 		const combination = { values, remaining: 1, capability, finish: fulfill };
