@@ -372,6 +372,9 @@ const main = async (args) => {
 };
 
 if (process.argv[2] === "--worker") {
+	// What a test leaves rejected is its own affair.
+	process.on("unhandledRejection", () => {});
+	process.on("uncaughtException", () => {});
 	serve(runTest);
 } else {
 	main(process.argv.slice(2)).catch((err) => {

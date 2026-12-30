@@ -855,6 +855,9 @@ class FileTypes {
 		this.analysis = analysis;
 		/** @type {TypeScope} */
 		this.scope = { file: this, given: new Map() };
+		// The types with parameters that are being read.
+		/** @type {Set<string>} */
+		this.making = new Set();
 		/** @type {Map<string, NamedType>} */
 		this.named = new Map();
 		// What each variable is declared with.
@@ -1058,7 +1061,14 @@ class FileTypes {
 						: new TypeReader(defaults[i], this.scope).union()
 			);
 		}
-		return make({ file: this, given });
+		// One that is part of itself would never end; others are kept by `once`.
+		if (this.making.has(name)) return null;
+		this.making.add(name);
+		try {
+			return make({ file: this, given });
+		} finally {
+			this.making.delete(name);
+		}
 	}
 
 	/**

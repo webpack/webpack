@@ -39,6 +39,7 @@ const { addExports } = require("./commonjs-exports");
  * @property {string} code its source
  * @property {"commonjs" | "module" | "json"} kind what it is
  * @property {GraphRequest[]} requests what it asks for; what is not found is left out
+ * @property {Map<string, string>} resolves the path of each request of a `require.resolve`
  * @property {Set<string>} globals which of the wanted globals it names
  * @property {CommonJsExports} exports what it seems to export, when it is a CommonJS file
  */
@@ -468,6 +469,7 @@ class ProgramGraph {
 			code: replacements.length === 0 ? code : replaced(code, replacements),
 			kind,
 			requests: [],
+			resolves: new Map(),
 			globals: new Set(
 				(seen === undefined ? [] : seen.globals)
 					.filter(({ start }) =>
@@ -499,6 +501,13 @@ class ProgramGraph {
 		)) {
 			const { dependency } = connection;
 			if (!dependency || !("request" in dependency)) continue;
+			if (dependency.type === "require.resolve") {
+				const { request } = /** @type {{ request: string }} */ (dependency);
+				const { module: found } = connection;
+				const file = found && found.nameForCondition();
+				made.resolves.set(request, file ? file.replace(/\0/g, "") : request);
+				continue;
+			}
 			const isImport = dependency.category === "esm";
 			if (
 				!isImport &&

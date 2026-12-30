@@ -40,5 +40,6 @@ require("./evaluate");
 require("./modules");
 require("./disposables");
 require("./timers");
+require("./unhandled");
 require("./atomics");
 require("./strict");

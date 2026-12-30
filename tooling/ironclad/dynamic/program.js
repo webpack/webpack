@@ -11,6 +11,7 @@
  */
 
 const fs = require("fs");
+const { isBuiltin } = require("module");
 const path = require("path");
 const { pathToFileURL } = require("url");
 const { graphOf } = require("./graph");
@@ -30,7 +31,15 @@ const NODE_LIBRARY = path.join(__dirname, "library", "node");
 // module of `library/node/` that has each.
 /** @type {Map<string, { module: string, name: string }>} */
 const GLOBALS = new Map([
+	["AbortController", { module: "event/target", name: "AbortController" }],
+	["AbortSignal", { module: "event/target", name: "AbortSignal" }],
 	["Buffer", { module: "buffer", name: "Buffer" }],
+	["CustomEvent", { module: "event/target", name: "CustomEvent" }],
+	["DOMException", { module: "event/target", name: "DOMException" }],
+	["MessageChannel", { module: "worker_threads", name: "MessageChannel" }],
+	["MessagePort", { module: "worker_threads", name: "MessagePort" }],
+	["Event", { module: "event/target", name: "Event" }],
+	["EventTarget", { module: "event/target", name: "EventTarget" }],
 	["TextDecoder", { module: "util", name: "TextDecoder" }],
 	["TextEncoder", { module: "util", name: "TextEncoder" }],
 	["URL", { module: "url", name: "URL" }],
@@ -40,7 +49,39 @@ const GLOBALS = new Map([
 	["console", { module: "console", name: "" }],
 	["crypto", { module: "crypto", name: "webcrypto" }],
 	["performance", { module: "perf_hooks", name: "performance" }],
-	["process", { module: "process", name: "" }]
+	["process", { module: "process", name: "" }],
+	["structuredClone", { module: "structured/clone", name: "structuredClone" }]
+]);
+
+// What a file of the library is linked with only for a program that names one of
+// these, as it brings much that others do without: it says so where it is asked for.
+/** @type {Map<string, string[]>} */
+const OPTIONAL_FILES = new Map([
+	[
+		"./crypto-hashes",
+		[
+			"Hash",
+			"Hmac",
+			"createHash",
+			"createHmac",
+			"getHashes",
+			"hash",
+			"pbkdf2",
+			"pbkdf2Sync"
+		]
+	],
+	[
+		"./fs-streams",
+		[
+			"FileReadStream",
+			"FileWriteStream",
+			"ReadStream",
+			"WriteStream",
+			"createReadStream",
+			"createWriteStream"
+		]
+	],
+	["./process-stdin", ["stdin"]]
 ]);
 
 /**
@@ -99,28 +140,58 @@ const bridgeSource = (target, names) => {
 };
 
 /**
+ * @param {string} name a module of Node.js
+ * @param {string} code the source of the one the library has, `""` for none
+ * @returns {string[]} the functions it has and that never names
+ */
+const missingFunctions = (name, code) => {
+	const known = require(name);
+
+	return Object.keys(known).filter((key) => {
+		// Not read: one that is deprecated may warn of that.
+		const property = Object.getOwnPropertyDescriptor(known, key);
+		return (
+			property !== undefined &&
+			typeof property.value === "function" &&
+			!new RegExp(`\\b${key.replace(/\$/g, "\\$&")}\\b`).test(code)
+		);
+	});
+};
+
+/**
  * Packages load more of Node.js than they use: what is not here throws once it
- * is called, unless it was required in a `try`, where that itself throws.
+ * is called, unless a whole module was required in a `try`, where that itself throws.
+ * @param {string} name a module of Node.js
+ * @param {string} code the source of the one the library has, `""` for none
+ * @returns {string} the source that adds the functions it has not, each of which throws
+ */
+const refusingSource = (name, code) => {
+	const names = missingFunctions(name, code);
+	if (names.length === 0) return "";
+	return `for (const name of ${JSON.stringify(names.join(" "))}.split(" ")) {
+	if (name in module.exports) continue;
+	module.exports[name] = function () {
+		throw new Error(\`${name}.\${name}: the dynamic mode does not have ${
+			code === "" ? `the module ${name}` : "this part"
+		} of Node.js\`);
+	};
+}
+`;
+};
+
+/**
  * @param {string} name a module of Node.js the library has not
  * @returns {string} the source of a module whose functions throw
  */
-const missingSource = (name) => {
-	const known = require(name);
-
-	const parts = [
-		`const refuse = (name) => function () {
-	throw new Error(\`\${name}: the dynamic mode does not have the module ${name} of Node.js\`);
-};`,
-		`module.exports = ${typeof known === "function" ? `refuse(${JSON.stringify(name)})` : "{}"};`
-	];
-	for (const key of Object.keys(known)) {
-		if (typeof known[key] !== "function") continue;
-		parts.push(
-			`module.exports[${JSON.stringify(key)}] = refuse(${JSON.stringify(`${name}.${key}`)});`
-		);
-	}
-	return parts.join("\n");
-};
+const missingSource = (name) =>
+	`module.exports = ${
+		typeof require(name) === "function"
+			? `function () {
+	throw new Error("${name}: the dynamic mode does not have the module ${name} of Node.js");
+}`
+			: "{}"
+	};
+${refusingSource(name, "")}`;
 
 /** @type {Promise<Map<string, GraphFile>> | undefined} */
 let nodeLibrary;
@@ -147,20 +218,32 @@ const loadNodeLibrary = () => {
 };
 
 /**
- * @param {GraphFile} entry a program's first file
- * @returns {boolean} whether any of its files asks for a module or a global of Node.js
+ * What a program uses of Node.js.
+ * @typedef {object} NodeUses
+ * @property {boolean} isAny whether any of its files asks for a module or a global of it
+ * @property {Set<string>} names what they name of it, the names of `OPTIONAL_FILES` too
  */
-const needsNode = (entry) => {
+
+/**
+ * @param {GraphFile} entry a program's first file
+ * @returns {NodeUses} what its files use
+ */
+const nodeUses = (entry) => {
 	const files = new Set([entry]);
+	/** @type {NodeUses} */
+	const uses = { isAny: false, names: new Set() };
 	// The files grow as they are read.
 	for (const { globals, requests } of files) {
-		if (globals.size > 0) return true;
+		for (const name of globals) {
+			uses.names.add(name);
+			if (GLOBALS.has(name)) uses.isAny = true;
+		}
 		for (const { target } of requests) {
-			if (typeof target === "string") return true;
-			files.add(target);
+			if (typeof target === "string") uses.isAny = true;
+			else files.add(target);
 		}
 	}
-	return false;
+	return uses;
 };
 
 /**
@@ -179,8 +262,9 @@ class ProgramUnits {
 	/**
 	 * @param {Map<string, GraphFile>} library the modules of Node.js the library has
 	 * @param {boolean} isDynamic whether a file that asks for no mode is dynamic
+	 * @param {Set<string>} names what the program names of Node.js
 	 */
-	constructor(library, isDynamic) {
+	constructor(library, isDynamic, names) {
 		/** @type {Map<string, GraphFile>} */
 		this.library = library;
 		/** @type {Map<GraphFile, string>} */
@@ -188,6 +272,8 @@ class ProgramUnits {
 		for (const [name, file] of library) this.libraryNames.set(file, name);
 		/** @type {boolean} */
 		this.isDynamic = isDynamic;
+		/** @type {Set<string>} */
+		this.names = names;
 		// The place of each part, by its kind and then what it is of.
 		/** @type {Map<string, Map<GraphFile | string, number>>} */
 		this.places = new Map();
@@ -259,6 +345,24 @@ class ProgramUnits {
 	}
 
 	/**
+	 * @param {string} name a module of Node.js
+	 * @returns {string[]} what a module may import of it by name
+	 */
+	namesOf(name) {
+		const file = this.library.get(name);
+		if (file === undefined) return [...this.exportsOf(name)];
+		// What it is not linked with throws as it is read.
+		const left = new Set(
+			file.requests.flatMap(({ request }) =>
+				this.isLinked(request)
+					? []
+					: /** @type {string[]} */ (OPTIONAL_FILES.get(request))
+			)
+		);
+		return [...this.exportsOf(name)].filter((item) => !left.has(item));
+	}
+
+	/**
 	 * @param {Part} part a part
 	 * @returns {Unit} what is compiled for it
 	 */
@@ -275,7 +379,7 @@ class ProgramUnits {
 					target,
 					known === undefined
 						? this.exportsOf(/** @type {GraphFile} */ (file))
-						: this.exportsOf(known)
+						: this.namesOf(known)
 				),
 				file: target,
 				goal: "module",
@@ -330,6 +434,15 @@ class ProgramUnits {
 	}
 
 	/**
+	 * @param {string} request what a file of the library asks for
+	 * @returns {boolean} whether this program has it
+	 */
+	isLinked(request) {
+		const names = OPTIONAL_FILES.get(request);
+		return names === undefined || names.some((name) => this.names.has(name));
+	}
+
+	/**
 	 * @param {GraphFile} file a file of code
 	 * @returns {Unit} it
 	 */
@@ -343,7 +456,9 @@ class ProgramUnits {
 		const goal =
 			isLibrary || isStrict || file.kind !== "module" ? "commonjs" : "module";
 		if (!isLibrary && !isStrict) {
-			for (const name of file.globals) this.placeOf("global", name);
+			for (const name of file.globals) {
+				if (GLOBALS.has(name)) this.placeOf("global", name);
+			}
 		}
 		/** @type {Map<string, number>} */
 		const requires = new Map();
@@ -351,6 +466,7 @@ class ProgramUnits {
 		const imports = new Map();
 		for (const item of file.requests) {
 			const { request, target } = item;
+			if (isLibrary && !this.isLinked(request)) continue;
 			if (item.isImport) {
 				imports.set(importKey(request, item.type), this.importPlace(target));
 				continue;
@@ -368,10 +484,14 @@ class ProgramUnits {
 			}
 		}
 		return {
-			code,
+			code:
+				isLibrary && isBuiltin(libraryName)
+					? `${code}\n${refusingSource(libraryName, code)}`
+					: code,
 			file: isLibrary ? `node:${libraryName.replace(/\//g, "-")}` : file.file,
 			goal,
 			requires,
+			resolves: file.resolves,
 			imports,
 			isLibrary,
 			isStrict,
@@ -399,11 +519,16 @@ class ProgramUnits {
 const programUnits = async (file, isDynamic = true, config = {}) => {
 	const [entry] = await graphOf([file], {
 		config,
-		globals: new Set(GLOBALS.keys())
+		globals: new Set([
+			...GLOBALS.keys(),
+			...[...OPTIONAL_FILES.values()].flat()
+		])
 	});
+	const { isAny, names } = nodeUses(entry);
 	const units = new ProgramUnits(
-		needsNode(entry) ? await loadNodeLibrary() : new Map(),
-		isDynamic
+		isAny ? await loadNodeLibrary() : new Map(),
+		isDynamic,
+		names
 	);
 	units.placeOf("file", entry);
 	// The parts grow as their units are made, and are made in that order.

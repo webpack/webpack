@@ -117,7 +117,14 @@ const console = {
 	info: writeOutput,
 	debug: writeOutput,
 	error: writeError,
-	dirxml: writeOutput
+	dirxml: writeOutput,
+	// Of the inspector's, there being none.
+	profile() {},
+	profileEnd() {},
+	timeStamp() {},
+	createTask: () => ({
+		run: (/** @type {() => unknown} */ callback) => callback()
+	})
 };
 
 /**

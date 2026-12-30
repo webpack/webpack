@@ -113,6 +113,7 @@ const GIVEN = new Set([
 // What the runtime does nothing with while nothing has set it: a program has no
 // object then that needs it.
 const OPTIONAL = new Set([
+	"ASYNC_CONTEXT",
 	"ASYNC_GENERATOR_PROTOTYPE",
 	"ASYNC_GENERATOR_SHAPE",
 	"ASYNC_SHAPE",
@@ -147,6 +148,7 @@ const OPTIONAL = new Set([
 	"SET_ITERATOR_PROTOTYPE",
 	"SET_SIZE",
 	"SET_VALUES",
+	"UNCAUGHT",
 	"VIEW_LENGTH_ACCESSOR",
 	"VIEW_VALUES",
 	"WATCH"
@@ -177,6 +179,7 @@ const PLACE_GOES_WITH = {
 const FILE_GOES_WITH = {
 	"promises.js:RUN_JOBS": ["promises.js:enqueue"],
 	"timers.js:RUN_TIMERS": ["timers.js:insert"],
+	"unhandled.js:RUN_TIMERS": ["promises.js:enqueue"],
 	"weak.js:RUN_JOBS": ["weak.js:kept", "weak.js:registries"]
 };
 // The intrinsics whoever reads only goes on from: `start.js` sets them.

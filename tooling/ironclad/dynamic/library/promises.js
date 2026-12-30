@@ -42,10 +42,11 @@ let lastJob;
  * @param {unknown} first what it is given
  * @param {unknown} second another value
  * @param {unknown} third a third
+ * @param {unknown} context what `AsyncLocalStorage` keeps for it
  * @returns {void}
  */
-const enqueue = (run, first, second, third) => {
-	const job = { run, first, second, third, next: undefined };
+const enqueue = (run, first, second, third, context) => {
+	const job = { run, first, second, third, context, next: undefined };
 	if (lastJob === undefined) firstJob = job;
 	else lastJob.next = job;
 	lastJob = job;
@@ -61,8 +62,10 @@ const runJobs = () => {
 		firstJob = job.next;
 		if (firstJob === undefined) lastJob = undefined;
 		const { run } = job;
+		runtime.ASYNC_CONTEXT(job.context);
 		run(job.first, job.second, job.third);
 	}
+	runtime.ASYNC_CONTEXT(undefined);
 };
 runtime.RUN_JOBS(runJobs);
 
@@ -85,11 +88,41 @@ const isPromise = (value) =>
 
 // The pending promises the host waits for, which nothing else may keep.
 let watched = [];
-runtime.WATCH((promise) => {
+
+// The promises rejected so far with nothing that takes the reason.
+let unhandled = [];
+
+/**
+ * @returns {Promise<unknown>[]} those, from then on forgotten
+ */
+const takeUnhandled = () => {
+	const taken = unhandled;
+	unhandled = [];
+	return taken;
+};
+
+/**
+ * @returns {boolean} whether there is one
+ */
+const hasUnhandled = () => unhandled.length > 0;
+
+/**
+ * @param {Promise<unknown>[]} promises some promises
+ * @param {Promise<unknown>} promise another
+ * @returns {Promise<unknown>[]} those that are not it
+ */
+const without = (promises, promise) => {
 	const others = [];
-	for (let i = 0; i < watched.length; i++) {
-		if (watched[i] !== promise) runtime.push(others, watched[i]);
+	for (let i = 0; i < promises.length; i++) {
+		if (promises[i] !== promise) runtime.push(others, promises[i]);
 	}
+	return others;
+};
+
+runtime.WATCH((promise) => {
+	// The host takes the reason.
+	if (unhandled.length > 0) unhandled = without(unhandled, promise);
+	const others = without(watched, promise);
 	if (others.length === watched.length) runtime.push(others, promise);
 	watched = others;
 });
@@ -103,6 +136,7 @@ runtime.WATCH((promise) => {
  * @property {Promise<unknown> | undefined} promise a promise only this settles
  * @property {Capability | undefined} capability what is settled by its functions
  * @property {Activity | undefined} activity what waits for the promise itself
+ * @property {unknown} context what `AsyncLocalStorage` kept when it was made
  * @property {Reaction | undefined} next the reaction after it
  * @property {Reaction | undefined} last the last one, on the first
  */
@@ -171,9 +205,16 @@ const settle = (promise, status, value) => {
 	let reaction = runtime.dataOf(promise);
 	runtime.setExtra(promise, status);
 	runtime.setData(promise, value);
+	if (
+		status === REJECTED &&
+		reaction === undefined &&
+		without(watched, promise).length === watched.length
+	) {
+		runtime.push(unhandled, promise);
+	}
 	while (reaction !== undefined) {
 		const { next } = reaction;
-		enqueue(runReaction, reaction, status, value);
+		enqueue(runReaction, reaction, status, value, reaction.context);
 		reaction = next;
 	}
 };
@@ -220,7 +261,7 @@ const resolvePromise = (promise, resolution) => {
 		return;
 	}
 	if (typeof then === "function") {
-		enqueue(runThenable, promise, resolution, then);
+		enqueue(runThenable, promise, resolution, then, runtime.ASYNC_CONTEXT());
 	} else {
 		settle(promise, FULFILLED, resolution);
 	}
@@ -320,7 +361,10 @@ const react = (promise, reaction) => {
 	const status = runtime.extraOf(promise);
 	const held = runtime.dataOf(promise);
 	if (status !== PENDING) {
-		enqueue(runReaction, reaction, status, held);
+		if (status === REJECTED && unhandled.length > 0) {
+			unhandled = without(unhandled, promise);
+		}
+		enqueue(runReaction, reaction, status, held, reaction.context);
 	} else if (held === undefined) {
 		reaction.last = reaction;
 		runtime.setData(promise, reaction);
@@ -346,6 +390,7 @@ const performThen = (promise, onFulfilled, onRejected, derived, capability) => {
 		promise: derived,
 		capability,
 		activity: undefined,
+		context: runtime.ASYNC_CONTEXT(),
 		next: undefined,
 		last: undefined
 	});
@@ -364,6 +409,7 @@ const awaitValue = (value, activity) => {
 		promise: undefined,
 		capability: undefined,
 		activity,
+		context: runtime.ASYNC_CONTEXT(),
 		next: undefined,
 		last: undefined
 	});
@@ -714,7 +760,13 @@ defineGlobal(
 					'The "callback" argument must be of type function.'
 				);
 			}
-			enqueue(runCallback, callback, undefined, undefined);
+			enqueue(
+				runCallback,
+				callback,
+				undefined,
+				undefined,
+				runtime.ASYNC_CONTEXT()
+			);
 		}
 	}.queueMicrotask
 );
@@ -738,6 +790,7 @@ module.exports = {
 	Promise: PromiseClass,
 	awaitValue,
 	enqueue,
+	hasUnhandled,
 	isPromise,
 	newCapability,
 	newPromise,
@@ -745,5 +798,6 @@ module.exports = {
 	promiseResolve,
 	rejectPromise,
 	resolvePromise,
-	runJobs
+	runJobs,
+	takeUnhandled
 };

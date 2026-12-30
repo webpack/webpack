@@ -6,10 +6,15 @@
 "use strict";
 
 /**
- * `events`: `EventEmitter`, `once` and `on` without signals.
+ * `events`: `EventEmitter`, `once` and `on`.
  */
 
-const { checkFunction, makeError, outOfRange } = require("./errors");
+const {
+	abortError,
+	checkFunction,
+	makeError,
+	outOfRange
+} = require("./errors");
 
 const ERROR_MONITOR = Symbol("events.errorMonitor");
 const REJECTION = Symbol.for("nodejs.rejection");
@@ -261,23 +266,143 @@ for (const name of Object.keys(methods)) {
 }
 
 /**
- * @param {EventEmitter | { addEventListener: Function }} emitter an emitter
+ * @param {EventEmitter | EventTarget} emitter an emitter, or a target of the web's events
  * @param {string | symbol} type an event
+ * @param {Function} listener what runs then
+ * @returns {() => void} takes the listener back
+ */
+const listen = (emitter, type, listener) => {
+	if (typeof emitter.on === "function") {
+		emitter.on(type, listener);
+		return () => {
+			emitter.removeListener(type, listener);
+		};
+	}
+	emitter.addEventListener(type, listener);
+	return () => {
+		emitter.removeEventListener(type, listener);
+	};
+};
+
+/**
+ * @param {EventEmitter | EventTarget} emitter an emitter
+ * @param {string | symbol} type an event
+ * @param {{ signal?: AbortSignal }=} options what gives it up
  * @returns {Promise<unknown[]>} what the event is next emitted with
  */
-const once = (emitter, type) =>
-	new Promise((resolve, reject) => {
-		const fail = (/** @type {unknown} */ error) => {
-			emitter.removeListener(type, succeed);
-			reject(error);
+const once = (emitter, type, options = {}) => {
+	const { signal } = options || {};
+	return new Promise((resolve, reject) => {
+		if (signal && signal.aborted) {
+			reject(abortError(signal.reason));
+			return;
+		}
+		/** @type {(() => void)[]} */
+		const undo = [];
+		const settle = (/** @type {() => void} */ run) => {
+			for (const back of undo) back();
+			run();
 		};
-		const succeed = (/** @type {unknown[]} */ ...args) => {
-			emitter.removeListener("error", fail);
-			resolve(args);
-		};
-		emitter.once(type, succeed);
-		if (type !== "error") emitter.once("error", fail);
+		undo.push(
+			listen(emitter, type, (/** @type {unknown[]} */ ...args) => {
+				settle(() => resolve(args));
+			})
+		);
+		if (type !== "error" && typeof emitter.on === "function") {
+			undo.push(
+				listen(emitter, "error", (/** @type {unknown} */ error) => {
+					settle(() => reject(error));
+				})
+			);
+		}
+		if (signal) {
+			undo.push(
+				listen(signal, "abort", () => {
+					settle(() => reject(abortError(signal.reason)));
+				})
+			);
+		}
 	});
+};
+
+/**
+ * @param {EventEmitter | EventTarget} emitter an emitter
+ * @param {string | symbol} type an event
+ * @param {{ signal?: AbortSignal, close?: string[], isFirstAlone?: boolean }=} options what ends it
+ * @returns {AsyncIterableIterator<unknown>} what each of those events is emitted with
+ */
+const on = (emitter, type, options = {}) => {
+	const { close = [], isFirstAlone = false, signal } = options || {};
+	if (signal && signal.aborted) throw abortError(signal.reason);
+	/** @type {unknown[]} */
+	const events = [];
+	/** @type {{ resolve: (result: object) => void, reject: (error: unknown) => void }[]} */
+	const waiting = [];
+	/** @type {(() => void)[]} */
+	const undo = [];
+	/** @type {{ error: unknown } | undefined} */
+	let failure;
+	let isDone = false;
+	const finish = () => {
+		for (const back of undo) back();
+		undo.length = 0;
+		isDone = true;
+		for (const { resolve } of waiting.splice(0)) {
+			resolve({ value: undefined, done: true });
+		}
+		return Promise.resolve({ value: undefined, done: true });
+	};
+	const fail = (/** @type {unknown} */ error) => {
+		const first = waiting.shift();
+		if (first === undefined) failure = { error };
+		else first.reject(error);
+		finish();
+	};
+	const iterator = {
+		next() {
+			if (events.length > 0) {
+				return Promise.resolve({ value: events.shift(), done: false });
+			}
+			if (failure !== undefined) {
+				const { error } = failure;
+				failure = undefined;
+				return Promise.reject(error);
+			}
+			if (isDone) return finish();
+			return new Promise((resolve, reject) => {
+				waiting.push({ resolve, reject });
+			});
+		},
+		return: finish,
+		throw(/** @type {unknown} */ error) {
+			fail(error);
+			return Promise.resolve({ value: undefined, done: true });
+		},
+		[Symbol.asyncIterator]() {
+			return this;
+		}
+	};
+	undo.push(
+		listen(emitter, type, (/** @type {unknown[]} */ ...args) => {
+			const value = isFirstAlone ? args[0] : args;
+			const first = waiting.shift();
+			if (first === undefined) events.push(value);
+			else first.resolve({ value, done: false });
+		})
+	);
+	if (type !== "error" && typeof emitter.on === "function") {
+		undo.push(listen(emitter, "error", fail));
+	}
+	for (const name of close) undo.push(listen(emitter, name, finish));
+	if (signal) {
+		undo.push(
+			listen(signal, "abort", () => {
+				fail(abortError(signal.reason));
+			})
+		);
+	}
+	return iterator;
+};
 
 EventEmitter.init = function () {
 	if (
@@ -291,6 +416,7 @@ EventEmitter.init = function () {
 };
 EventEmitter.EventEmitter = EventEmitter;
 EventEmitter.once = once;
+EventEmitter.on = on;
 EventEmitter.errorMonitor = ERROR_MONITOR;
 EventEmitter.captureRejectionSymbol = REJECTION;
 EventEmitter.captureRejections = false;

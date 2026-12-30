@@ -256,7 +256,11 @@ const INTRINSICS = {
 	SEGMENTER_PROTOTYPE: 367,
 	DISPLAY_NAMES_PROTOTYPE: 368,
 	// What `arguments` and `caller` of a function outside strict mode give.
-	READ_CALL: 400
+	READ_CALL: 400,
+	// What `AsyncLocalStorage` keeps, for what runs now.
+	ASYNC_CONTEXT: 440,
+	// What `process.on` has for an error nothing caught: whether it took it.
+	UNCAUGHT: 441
 };
 
 module.exports = { INTRINSICS };

@@ -7,22 +7,28 @@
 
 /**
  * `process`, what a program sees of itself: its arguments, its environment as
- * the host gives it, the two outputs and `nextTick`.
+ * the host gives it, its input, its outputs and `nextTick`.
  */
 
-const { checkFunction, makeError } = require("./errors");
+const { checkFunction, notSupported } = require("./errors");
 const EventEmitter = require("./events");
 const {
 	ARGUMENTS,
+	AWAIT_END,
+	CHANGE,
 	ENVIRONMENT,
+	FACT,
 	IS_TERMINAL,
 	PLATFORM,
 	STANDARD_ERROR,
 	STANDARD_OUTPUT,
 	WORKING_DIRECTORY,
+	ask,
 	askList,
+	askValue,
 	encode,
-	give
+	give,
+	systemError
 } = require("./system");
 
 const VERSION = "22.12.0";
@@ -43,7 +49,7 @@ const argv = askList(ARGUMENTS, "");
 const [platform, arch, id] = askList(PLATFORM, "");
 const started = Date.now();
 
-/** @type {{ callback: Function, args: unknown[] }[]} */
+/** @type {{ callback: Function, args: unknown[], context: unknown }[]} */
 let ticks = [];
 
 /**
@@ -55,15 +61,18 @@ const runTicks = () => {
 		const running = ticks;
 		ticks = [];
 		for (let i = 0; i < running.length; i++) {
-			const { callback, args } = running[i];
+			const { callback, args, context } = running[i];
+			runtime.ASYNC_CONTEXT(context);
 			try {
 				callback(...args);
 			} catch (error) {
 				// Those after the one that threw still run, later.
 				ticks = [...running.slice(i + 1), ...ticks];
+				runtime.ASYNC_CONTEXT(undefined);
 				throw error;
 			}
 		}
+		runtime.ASYNC_CONTEXT(undefined);
 	}
 };
 
@@ -119,6 +128,8 @@ const outputOf = (descriptor) => {
 
 const process = Object.assign(Object.create(EventEmitter.prototype), {
 	title: "ironclad",
+	// Not there, as in an older Node.js: programs test for it before they ask.
+	getActiveResourcesInfo: undefined,
 	version: `v${VERSION}`,
 	versions: { node: VERSION },
 	arch,
@@ -130,17 +141,35 @@ const process = Object.assign(Object.create(EventEmitter.prototype), {
 	argv0: argv[0],
 	env,
 	pid: Number(id),
-	exitCode: undefined,
 	features: {},
 	config: {},
 	stdout: outputOf(STANDARD_OUTPUT),
 	stderr: outputOf(STANDARD_ERROR),
 	cwd: () => askList(WORKING_DIRECTORY, "")[0],
 	uptime: () => (Date.now() - started) / 1000,
+	getBuiltinModule(/** @type {string} */ name) {
+		const { isBuiltin } = require("./module");
+
+		if (!isBuiltin(`${name}`)) return undefined;
+		// Without its name, the compiler would look for a file.
+		const find = require;
+		return find(name);
+	},
 	umask: () => 18,
+	kill(/** @type {number} */ target, /** @type {string | number=} */ signal) {
+		if (!Number.isInteger(target)) {
+			throw require("./errors").wrongType("pid", "number", target);
+		}
+		const answer = ask(
+			CHANGE,
+			`kill\0${target}\0${signal === undefined ? "SIGTERM" : signal}`
+		);
+		if (typeof answer === "number") throw systemError(answer, "kill");
+		return true;
+	},
 	nextTick(/** @type {unknown} */ callback, /** @type {unknown[]} */ ...args) {
 		checkFunction(callback, "callback");
-		ticks.push({ callback, args });
+		ticks.push({ callback, args, context: runtime.ASYNC_CONTEXT() });
 		if (!isRunning) Promise.resolve().then(runTicks);
 	},
 	hrtime: Object.assign(
@@ -160,13 +189,10 @@ const process = Object.assign(Object.create(EventEmitter.prototype), {
 		},
 		{ bigint: () => BigInt(Math.floor(runtime.now() * 1000)) * 1000n }
 	),
-	memoryUsage: () => {
-		throw makeError(
-			Error,
-			"ERR_METHOD_NOT_IMPLEMENTED",
-			"process.memoryUsage is not part of the dynamic mode"
-		);
-	},
+	memoryUsage: Object.assign(
+		() => askValue(FACT, "memoryUsage", "process.memoryUsage"),
+		{ rss: () => process.memoryUsage().rss }
+	),
 	exit(/** @type {number | undefined} */ code) {
 		if (code !== undefined) process.exitCode = code;
 		if (!process._exiting) {
@@ -178,12 +204,12 @@ const process = Object.assign(Object.create(EventEmitter.prototype), {
 	abort() {
 		runtime.exit(134);
 	},
-	chdir() {
-		throw makeError(
-			Error,
-			"ERR_METHOD_NOT_IMPLEMENTED",
-			"process.chdir is not part of the dynamic mode"
-		);
+	chdir(/** @type {unknown} */ directory) {
+		require("./errors").checkString(directory, "directory");
+		const answer = ask(CHANGE, `chdir\0${directory}`);
+		if (typeof answer === "number") {
+			throw systemError(answer, "chdir", ` ${process.cwd()} -> '${directory}'`);
+		}
 	},
 	emitWarning(
 		/** @type {string | Error} */ warning,
@@ -211,6 +237,131 @@ const process = Object.assign(Object.create(EventEmitter.prototype), {
 	}
 });
 EventEmitter.call(process);
+
+/** @type {string | undefined} */
+let end;
+
+/**
+ * Has the host tell of the end of the program, for what listens to it and for
+ * the code it ends with.
+ * @returns {void}
+ */
+const awaitEnd = () => {
+	if (end !== undefined) return;
+
+	const { follow } = require("./handles");
+
+	end = askValue(AWAIT_END, "", "process.on");
+	follow(end, (kind, code) => {
+		if (process._exiting) return;
+		if (kind === "exit") process._exiting = true;
+		process.emit(kind, process.exitCode || code || 0);
+		if (kind !== "exit") return;
+		if (process.exitCode) runtime.exit(Number(process.exitCode));
+	});
+};
+
+/**
+ * @param {unknown} error what nothing caught
+ * @param {string} origin `uncaughtException` or `unhandledRejection`
+ * @param {Promise<unknown>=} promise the promise rejected with it
+ * @returns {boolean} whether the program has something that took it
+ */
+const tellUncaught = (error, origin, promise) => {
+	if (promise !== undefined && process.emit(origin, error, promise)) {
+		return true;
+	}
+	if (process.listenerCount("uncaughtException") === 0) return false;
+	process.emit("uncaughtException", error, origin);
+	return true;
+};
+
+/**
+ * @param {(value: unknown) => unknown} run runs jobs, or timers
+ * @returns {(value: unknown) => unknown} the same, going on after an error a listener took
+ */
+const catching = (run) => (value) => {
+	for (;;) {
+		try {
+			return run(value);
+		} catch (error) {
+			if (!tellUncaught(error, "uncaughtException")) throw error;
+		}
+	}
+};
+
+let isCatching = false;
+
+/**
+ * Has what the timers, the jobs and the events throw go to the listeners.
+ * @returns {void}
+ */
+const catchAll = () => {
+	if (isCatching) return;
+	isCatching = true;
+	// First, as what runs its events has to be within.
+	require("./handles");
+
+	runtime.UNCAUGHT(tellUncaught);
+	const runJobs = runtime.RUN_JOBS();
+	runtime.RUN_JOBS(catching(runJobs));
+	const runTimers = runtime.RUN_TIMERS();
+	runtime.RUN_TIMERS(catching(runTimers));
+};
+process.on("newListener", (type) => {
+	if (type === "exit" || type === "beforeExit") {
+		awaitEnd();
+	} else if (type === "uncaughtException" || type === "unhandledRejection") {
+		catchAll();
+	}
+});
+/** @type {number | string | undefined} */
+let exitCode;
+Object.defineProperties(process, {
+	exitCode: {
+		get: () => exitCode,
+		set(value) {
+			exitCode = value;
+			awaitEnd();
+		},
+		configurable: true,
+		enumerable: true
+	},
+	ppid: {
+		get: () => askValue(FACT, "parent", "process.ppid"),
+		configurable: true,
+		enumerable: true
+	},
+	stdin: {
+		get() {
+			let stdin;
+			try {
+				stdin = require("./process-stdin");
+			} catch (error) {
+				if (error.code !== "MODULE_NOT_FOUND") throw error;
+				throw notSupported("process.stdin of a program that names no `stdin`");
+			}
+			Object.defineProperty(process, "stdin", {
+				value: stdin,
+				configurable: true,
+				enumerable: true
+			});
+			return stdin;
+		},
+		configurable: true,
+		enumerable: true
+	}
+});
+if (platform !== "win32") {
+	for (const [i, name] of [
+		"getuid",
+		"getgid",
+		"geteuid",
+		"getegid"
+	].entries()) {
+		process[name] = () => askValue(FACT, "user", `process.${name}`)[i];
+	}
+}
 Object.defineProperty(process, Symbol.toStringTag, {
 	value: "process",
 	configurable: true

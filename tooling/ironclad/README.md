@@ -277,13 +277,40 @@ requests leads to. What cannot be found throws once it is required.
 changes code only as webpack writes a chunk, as `ProvidePlugin` does, does not.
 
 A module of Node.js is the file of its name in `dynamic/library/node/`. Of one
-that is not there each function throws, naming the module, once it is called.
-A global such as `process` or `Buffer` is linked only when a file names it.
+that is not there, and of what one that is there leaves out, each function
+throws, naming itself, once it is called. A global such as `process` or `Buffer`
+is linked only when a file names it, and so are the streams of `fs`, the hashes
+of `crypto` and `process.stdin`.
+
+| there                                                                                                     | but for                                                                                     |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `stream`, `events`, `querystring`, `string_decoder`, `path`, `url`, `util`, `assert`                      | `compose`, `duplexPair`, `Duplex.from`, a `concurrency` above one, streams of the web       |
+| `zlib`                                                                                                    | Brotli and the like; at level 0 the blocks may be cut elsewhere than Node.js cuts them      |
+| `crypto`: MD5, SHA-1, SHA-2, keyed hashes, `pbkdf2`, random bytes                                         | ciphers, keys, signatures, other hashes, `subtle`                                           |
+| `fs`: whole files, descriptors, directories, links, streams, watchers, promises                           | `bigint` stats, `glob`, `promises.watch`                                                    |
+| `net`, `http`, and `tls` and `https` for a client; `dns.lookup`                                           | `tls.createServer`, `https.createServer`, `http2`, certificates of the peer, other of `dns` |
+| `child_process`                                                                                           | `fork` and an `ipc` channel                                                                 |
+| `async_hooks`: `AsyncLocalStorage`, `AsyncResource`                                                       | `createHook` and the ids                                                                    |
+| `worker_threads`: `MessageChannel` and that this is the main thread                                       | `Worker`                                                                                    |
+| `readline`                                                                                                | editing a line, which is left to the terminal                                               |
+| `module`: `isBuiltin`, and a `createRequire` that finds the modules of Node.js the program is linked with | `Module` itself                                                                             |
+
+What only the system knows is asked of the host by the numbers of
+`library/node/system.js`: of `dynamic/systems.js` on Node.js, and of
+`native/host.c` in a native program, which has files, directories and the names
+of its machine, but no processes, sockets or watchers yet. What goes on by itself
+is a handle there; `library/node/handles.js` runs what waits for its events.
+
+An error that a timer, a job or an event throws ends the program, and so does a
+promise rejected with nothing that takes the reason (`library/unhandled.js`),
+but for what `process.on("uncaughtException")` or `"unhandledRejection"` has for
+it. One the program's first run throws, before any of these, always ends it.
 
 What a module may import of a CommonJS file by name is read off its text, as
 Node.js does (`dynamic/commonjs-exports.js`): webpack leaves that open for most
 packages. A `require` with a request only running tells finds modules of Node.js
-alone.
+alone. A `require.resolve` of a literal is the path found as the program is
+compiled.
 
 ### What a dynamic program carries
 

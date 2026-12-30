@@ -71,7 +71,7 @@ const compareDynamic = async (file, options, hostOptions) => {
 	// A leak grows with every run; the first ones may fill caches and buffers.
 	let kept = [liveCells(), liveBlocks()];
 	let grown = [0, 0];
-	for (let i = 0; i < 3; i++) {
+	for (let i = 0; i < 10; i++) {
 		for (const name of names) await run(exports, name);
 		const left = [liveCells(), liveBlocks()];
 		grown = [left[0] - kept[0], left[1] - kept[1]];

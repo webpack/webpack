@@ -3,7 +3,7 @@
 	Author Alexander Akait @alexander-akait
 */
 
-/* cspell:ignore DATAA xorshift errno dirent isatty getcwd environ urandom */
+/* cspell:ignore DATAA xorshift errno dirent isatty getcwd environ urandom utsname nodename mkdtemp pread pwrite futimens utimensat CLOEXEC birthtimespec futime mtim atim ctim ETXTBSY geteuid getegid */
 
 /* What a native program needs of its machine: memory, a clock, the output,
    and a way to stop. Linked with the C of `wasm-to-c.js`. */
@@ -15,6 +15,8 @@
 #include "runtime.h"
 
 #include <errno.h>
+#include <fcntl.h>
+#include <math.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -32,6 +34,7 @@
 #else
 #include <dirent.h>
 #include <sys/mman.h>
+#include <sys/utsname.h>
 #include <unistd.h>
 extern char **environ;
 #endif
@@ -182,7 +185,8 @@ void write_text(FILE *file, u32 text) {
 }
 
 /* What `process` and `fs` ask, by the numbers of `library/node/system.js`: the
-   answer is kept until it is taken, a list's items each ended by a zero. */
+   answer is kept until it is taken, a list's items each ended by a zero.
+   Processes and sockets are not here: what asks for them is told `ENOSYS`. */
 
 enum {
 	READ_FILE,
@@ -194,9 +198,36 @@ enum {
 	PLATFORM,
 	IS_TERMINAL,
 	RANDOM_BYTES,
-	REAL_PATH
+	REAL_PATH,
+	STAT_LINK,
+	READ_LINK,
+	CHANGE,
+	MAKE_TEMPORARY,
+	OPEN,
+	READ,
+	STAT_DESCRIPTOR,
+	ERROR_NAME,
+	FACT,
+	NEXT_EVENT,
+	AWAIT_END = 27
 };
-enum { STANDARD_OUTPUT = 1, STANDARD_ERROR, WRITE_FILE, APPEND_FILE };
+enum {
+	STANDARD_OUTPUT = 1,
+	STANDARD_ERROR,
+	WRITE_FILE,
+	APPEND_FILE,
+	WRITE_DESCRIPTOR
+};
+
+/* Whether the program waits for its end, and what of that comes next: nothing,
+   `beforeExit` or `exit`. */
+static int awaits_end;
+static int host_ending;
+
+int host_end(int what) {
+	host_ending = what;
+	return awaits_end;
+}
 
 int host_argument_count;
 char **host_arguments;
@@ -288,16 +319,211 @@ static int add_directory(const char *name) {
 #endif
 }
 
+static int add_found(const struct stat *found) {
+	add_number(found->st_mode);
+	add_number((double)found->st_size);
+#if defined(_WIN32)
+	add_number((double)found->st_mtime * 1000.0);
+	add_number((double)found->st_atime * 1000.0);
+	add_number((double)found->st_ctime * 1000.0);
+	add_number((double)found->st_ctime * 1000.0);
+#else
+#ifdef __APPLE__
+	const struct timespec *times[] = {&found->st_mtimespec, &found->st_atimespec,
+	                                  &found->st_ctimespec,
+	                                  &found->st_birthtimespec};
+#else
+	const struct timespec *times[] = {&found->st_mtim, &found->st_atim,
+	                                  &found->st_ctim, &found->st_ctim};
+#endif
+	for (int i = 0; i < 4; i++) {
+		add_number((double)times[i]->tv_sec * 1000.0 +
+		           (double)times[i]->tv_nsec / 1000000.0);
+	}
+#endif
+	add_number((double)found->st_dev);
+	add_number((double)found->st_ino);
+	add_number((double)found->st_nlink);
+	add_number(found->st_uid);
+	add_number(found->st_gid);
+	add_number((double)found->st_rdev);
+#ifdef _WIN32
+	add_number(4096);
+	add_number(0);
+#else
+	add_number((double)found->st_blksize);
+	add_number((double)found->st_blocks);
+#endif
+	return 0;
+}
+
 static int add_stat(const char *name) {
 	struct stat found;
-	if (stat(name, &found) != 0) return errno;
-	add_number(found.st_mode);
-	add_number((double)found.st_size);
-	add_number((double)found.st_mtime * 1000.0);
-	add_number((double)found.st_atime * 1000.0);
-	add_number((double)found.st_ctime * 1000.0);
-	add_number((double)found.st_ctime * 1000.0);
+	return stat(name, &found) == 0 ? add_found(&found) : errno;
+}
+
+/* What `CHANGE` names first, with the parts after it. */
+#ifdef _WIN32
+static int change(const char *parts, size_t length) {
+	(void)parts;
+	(void)length;
+	return ENOSYS;
+}
+#else
+static const char *after(const char *part, const char *end) {
+	const char *next = part + strlen(part) + 1;
+	return next > end ? end : next;
+}
+
+static struct timespec time_of(const char *text) {
+	double seconds = strtod(text, 0);
+	double whole = floor(seconds);
+	struct timespec time = {(time_t)whole, (long)((seconds - whole) * 1e9)};
+	return time;
+}
+
+static int change(const char *what, size_t length) {
+	const char *end = what + length;
+	const char *first = after(what, end);
+	const char *second = after(first, end);
+	const char *third = after(second, end);
+	int descriptor = atoi(first);
+	long number = strtol(second, 0, 10);
+	int result;
+	if (strcmp(what, "mkdir") == 0) {
+		result = mkdir(first, (mode_t)number);
+	} else if (strcmp(what, "unlink") == 0) {
+		result = unlink(first);
+	} else if (strcmp(what, "rmdir") == 0) {
+		result = rmdir(first);
+	} else if (strcmp(what, "rename") == 0) {
+		result = rename(first, second);
+	} else if (strcmp(what, "link") == 0) {
+		result = link(first, second);
+	} else if (strcmp(what, "symlink") == 0) {
+		result = symlink(first, second);
+	} else if (strcmp(what, "chmod") == 0) {
+		result = chmod(first, (mode_t)number);
+	} else if (strcmp(what, "fchmod") == 0) {
+		result = fchmod(descriptor, (mode_t)number);
+	} else if (strcmp(what, "chown") == 0) {
+		result = chown(first, (uid_t)number, (gid_t)strtol(third, 0, 10));
+	} else if (strcmp(what, "utime") == 0) {
+		struct timespec times[2] = {time_of(second), time_of(third)};
+		result = utimensat(AT_FDCWD, first, times, 0);
+	} else if (strcmp(what, "futime") == 0) {
+		struct timespec times[2] = {time_of(second), time_of(third)};
+		result = futimens(descriptor, times);
+	} else if (strcmp(what, "access") == 0) {
+		result = access(first, (int)number);
+	} else if (strcmp(what, "ftruncate") == 0) {
+		result = ftruncate(descriptor, strtoll(second, 0, 10));
+	} else if (strcmp(what, "fsync") == 0) {
+		result = fsync(descriptor);
+	} else if (strcmp(what, "close") == 0) {
+		result = close(descriptor);
+	} else if (strcmp(what, "chdir") == 0) {
+		result = chdir(first);
+	} else {
+		return ENOSYS;
+	}
+	return result == 0 ? 0 : errno;
+}
+
+static int open_file(const char *name, size_t length) {
+	const char *end = name + length;
+	const char *flags = after(name, end);
+	const char *mode = after(flags, end);
+	int file = open(name, atoi(flags) | O_CLOEXEC, (mode_t)atoi(mode));
+	if (file < 0) return errno;
+	add_number(file);
 	return 0;
+}
+
+static int read_some(const char *descriptor, size_t length) {
+	const char *end = descriptor + length;
+	const char *count = after(descriptor, end);
+	const char *position = after(count, end);
+	size_t wanted = strtoul(count, 0, 10);
+	char *bytes = malloc(wanted + 1);
+	if (bytes == 0) return ENOMEM;
+	int file = atoi(descriptor);
+	ssize_t found = position[0] == 0
+	                    ? read(file, bytes, wanted)
+	                    : pread(file, bytes, wanted, strtoll(position, 0, 10));
+	int error = found < 0 ? errno : 0;
+	if (found > 0) add_bytes(bytes, (size_t)found);
+	free(bytes);
+	return error;
+}
+
+static double write_some(const char *descriptor, size_t length,
+                         const void *bytes, size_t count) {
+	const char *position = after(descriptor, descriptor + length);
+	int file = atoi(descriptor);
+	ssize_t written = position[0] == 0
+	                      ? write(file, bytes, count)
+	                      : pwrite(file, bytes, count, strtoll(position, 0, 10));
+	return written < 0 ? -(double)errno : (double)written;
+}
+#endif
+
+static int add_error(int number) {
+	static const struct {
+		int number;
+		const char *name;
+		const char *message;
+	} errors[] = {
+		{ENOSYS, "ENOSYS", "function not implemented"},
+		{ENOTEMPTY, "ENOTEMPTY", "directory not empty"},
+		{ENAMETOOLONG, "ENAMETOOLONG", "name too long"},
+		{EBUSY, "EBUSY", "resource busy or locked"},
+		{EAGAIN, "EAGAIN", "resource temporarily unavailable"},
+		{ENOMEM, "ENOMEM", "not enough memory"},
+#ifndef _WIN32
+		{ELOOP, "ELOOP", "too many symbolic links encountered"},
+		{ETXTBSY, "ETXTBSY", "text file is busy"},
+#endif
+		{ESRCH, "ESRCH", "no such process"},
+	};
+	for (size_t i = 0; i < sizeof errors / sizeof errors[0]; i++) {
+		if (errors[i].number != number) continue;
+		add_item(errors[i].name);
+		add_item(errors[i].message);
+		return 0;
+	}
+	add_item("UNKNOWN");
+	add_item("unknown error");
+	return 0;
+}
+
+/* Facts are JSON; the names these hold need no escapes. */
+static int add_fact(const char *what) {
+#ifdef _WIN32
+	(void)what;
+	return ENOSYS;
+#else
+	char text[1024];
+	struct utsname names;
+	if (uname(&names) != 0) return errno;
+	const char *found = strcmp(what, "hostname") == 0  ? names.nodename
+	                    : strcmp(what, "release") == 0 ? names.release
+	                    : strcmp(what, "version") == 0 ? names.version
+	                    : strcmp(what, "machine") == 0 ? names.machine
+	                                                   : 0;
+	if (found != 0) {
+		snprintf(text, sizeof text, "\"%s\"", found);
+	} else if (strcmp(what, "parent") == 0) {
+		snprintf(text, sizeof text, "%d", (int)getppid());
+	} else if (strcmp(what, "user") == 0) {
+		snprintf(text, sizeof text, "[%u,%u,%u,%u]", (unsigned)getuid(),
+		         (unsigned)getgid(), (unsigned)geteuid(), (unsigned)getegid());
+	} else {
+		return ENOSYS;
+	}
+	add_bytes(text, strlen(text));
+	return 0;
+#endif
 }
 
 static int add_platform(void) {
@@ -346,7 +572,7 @@ static int add_real_path(const char *name) {
 	return 0;
 }
 
-static int add_answer(int what, const char *name) {
+static int add_answer(int what, const char *name, size_t length) {
 	char here[4096];
 	switch (what) {
 		case READ_FILE: {
@@ -381,14 +607,59 @@ static int add_answer(int what, const char *name) {
 			return add_random(strtoul(name, 0, 10));
 		case REAL_PATH:
 			return add_real_path(name);
+		case CHANGE:
+			return change(name, length);
+		case ERROR_NAME:
+			return add_error(abs(atoi(name)));
+		case FACT:
+			return add_fact(name);
+		case NEXT_EVENT:
+			if (awaits_end && host_ending != 0) {
+				const char *event = host_ending == 1 ? "[\"end\",\"beforeExit\",0]\n"
+				                                     : "[\"end\",\"exit\",0]\n";
+				host_ending = 0;
+				add_bytes(event, strlen(event));
+			}
+			return 0;
+		case AWAIT_END:
+			awaits_end = 1;
+			add_bytes("\"end\"", 5);
+			return 0;
+#ifndef _WIN32
+		case STAT_LINK: {
+			struct stat found;
+			return lstat(name, &found) == 0 ? add_found(&found) : errno;
+		}
+		case READ_LINK: {
+			ssize_t count = readlink(name, here, sizeof here - 1);
+			if (count < 0) return errno;
+			here[count] = 0;
+			add_item(here);
+			return 0;
+		}
+		case MAKE_TEMPORARY: {
+			snprintf(here, sizeof here, "%sXXXXXX", name);
+			if (mkdtemp(here) == 0) return errno;
+			add_item(here);
+			return 0;
+		}
+		case OPEN:
+			return open_file(name, length);
+		case READ:
+			return read_some(name, length);
+		case STAT_DESCRIPTOR: {
+			struct stat found;
+			return fstat(atoi(name), &found) == 0 ? add_found(&found) : errno;
+		}
+#endif
 	}
-	return EINVAL;
+	return ENOSYS;
 }
 
 double host_host_ask(double what, u32 at, u32 length) {
 	char *name = name_at(at, length);
 	answer_length = 0;
-	int error = add_answer((int)what, name);
+	int error = add_answer((int)what, name, length);
 	free(name);
 	return error == 0 ? (double)answer_length : -(double)error;
 }
@@ -413,7 +684,17 @@ double host_host_give(double what, u32 name_place, u32 name_length, u32 at,
 		fflush(output);
 		return length;
 	}
+	if (kind > WRITE_DESCRIPTOR) return -(double)ENOSYS;
 	char *name = name_at(name_place, name_length);
+	if (kind == WRITE_DESCRIPTOR) {
+#ifdef _WIN32
+		double written = -(double)ENOSYS;
+#else
+		double written = write_some(name, name_length, bytes, length);
+#endif
+		free(name);
+		return written;
+	}
 	FILE *file = fopen(name, kind == APPEND_FILE ? "ab" : "wb");
 	int error = file == 0 ? errno : 0;
 	free(name);

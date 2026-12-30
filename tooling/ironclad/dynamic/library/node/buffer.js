@@ -276,7 +276,7 @@ const fromArrayBuffer = (buffer, byteOffset, length) => {
  * @param {unknown} length how many bytes of a buffer
  * @returns {Buffer} its bytes
  */
-const from = (value, encodingOrOffset, length) => {
+const from = function (value, encodingOrOffset, length) {
 	if (typeof value === "string") return fromText(value, encodingOrOffset);
 	if (typeof value === "object" && value !== null) {
 		if (types.isAnyArrayBuffer(value)) {
@@ -866,7 +866,8 @@ Object.assign(Buffer, {
 	poolSize: 8192,
 	from,
 	of: (/** @type {number[]} */ ...items) => fromList(items),
-	alloc(
+	// Functions, no methods: packages write `new Buffer.alloc(0)`.
+	alloc: function alloc(
 		/** @type {number} */ size,
 		/** @type {unknown} */ fill,
 		/** @type {unknown} */ encoding
@@ -877,11 +878,11 @@ Object.assign(Buffer, {
 			? buffer.fill(fill, encoding)
 			: buffer;
 	},
-	allocUnsafe(/** @type {number} */ size) {
+	allocUnsafe: function allocUnsafe(/** @type {number} */ size) {
 		checkSize(size);
 		return newBuffer(size);
 	},
-	allocUnsafeSlow(/** @type {number} */ size) {
+	allocUnsafeSlow: function allocUnsafeSlow(/** @type {number} */ size) {
 		checkSize(size);
 		return newBuffer(size);
 	},

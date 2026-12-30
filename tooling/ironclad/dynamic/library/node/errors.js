@@ -83,7 +83,14 @@ const alternatives = (items) =>
 const wrongType = (name, expected, value) => {
 	const all = Array.isArray(expected) ? expected : [expected];
 	const types = all.filter((item) => PRIMITIVES.includes(item));
-	const classes = all.filter((item) => !PRIMITIVES.includes(item));
+	const isClass = (/** @type {string} */ item) =>
+		/^[A-Z][A-Za-z0-9]*$/.test(item);
+	const classes = all.filter(
+		(item) => !PRIMITIVES.includes(item) && isClass(item)
+	);
+	const others = all.filter(
+		(item) => !PRIMITIVES.includes(item) && !isClass(item)
+	);
 	const parts = [];
 	if (types.length > 0) {
 		parts.push(
@@ -92,6 +99,13 @@ const wrongType = (name, expected, value) => {
 	}
 	if (classes.length > 0) {
 		parts.push(`an instance of ${alternatives(classes)}`);
+	}
+	if (others.length > 0) {
+		parts.push(
+			others.length > 1
+				? `one of ${alternatives(others)}`
+				: `${others[0].toLowerCase() === others[0] ? "" : "an "}${others[0]}`
+		);
 	}
 	const what = name.endsWith(" argument")
 		? `The ${name}`
@@ -156,10 +170,68 @@ const checkFunction = (value, name) => {
 	if (typeof value !== "function") throw wrongType(name, "function", value);
 };
 
+/**
+ * @param {unknown} value an argument
+ * @param {string} name its name
+ * @returns {void}
+ */
+const checkObject = (value, name) => {
+	if (value === null || typeof value !== "object" || Array.isArray(value)) {
+		throw wrongType(name, "object", value);
+	}
+};
+
+/**
+ * @param {string} name the argument
+ * @param {unknown} value what it is
+ * @param {string=} reason why it may not be that
+ * @returns {TypeError} the error saying so
+ */
+const invalidValue = (name, value, reason = "is invalid") =>
+	makeError(
+		TypeError,
+		"ERR_INVALID_ARG_VALUE",
+		`The ${name.includes(".") ? "property" : "argument"} '${name}' ${reason}. Received ${require("./util").inspect(value)}`
+	);
+
+/**
+ * @param {unknown=} cause why something was given up
+ * @returns {Error} the error saying that it was
+ */
+const abortError = (cause) => {
+	const error = makeError(Error, "ABORT_ERR", "The operation was aborted");
+	if (cause !== undefined) {
+		Object.defineProperty(error, "cause", {
+			value: cause,
+			configurable: true,
+			enumerable: false,
+			writable: true
+		});
+	}
+	error.name = "AbortError";
+	return error;
+};
+
+/**
+ * What Node.js has and the dynamic mode does not, said once it is called.
+ * @param {string} name the function or the option
+ * @returns {Error} the error saying so
+ */
+const notSupported = (name) =>
+	makeError(
+		Error,
+		"ERR_FEATURE_UNAVAILABLE_ON_PLATFORM",
+		`${name}: the dynamic mode does not have this part of Node.js`
+	);
+
 module.exports = {
+	abortError,
 	checkFunction,
+	checkObject,
 	checkString,
+	invalidValue,
 	makeError,
+	notSupported,
 	outOfRange,
 	received,
 	wrongType

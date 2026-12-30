@@ -564,7 +564,7 @@ runtime.RUN_MODULES((place) => {
 		},
 		(error) => {
 			// Nobody waits for the program itself: the host is told.
-			enqueue(fail, error, undefined, undefined);
+			enqueue(fail, error, undefined, undefined, undefined);
 		},
 		undefined,
 		undefined
@@ -771,7 +771,8 @@ runtime.IMPORT((specifier, options, referrer, phase) => {
 			load,
 			{ promise, specifier: text, phase },
 			place === undefined ? undefined : modules[place],
-			undefined
+			undefined,
+			runtime.ASYNC_CONTEXT()
 		);
 	} catch (error) {
 		rejectPromise(promise, error);

@@ -330,7 +330,7 @@ const linkRuntime = (module, binaryen, evaluates) => {
 			binaryen.createType([binaryen.f64, binaryen.f64]),
 			binaryen.f64
 		],
-		// What `library/node/` has of the system: see `host.js`.
+		// What `library/node/` has of the system: see `systems.js`.
 		["ask", binaryen.createType([f64, i32, i32]), f64],
 		["takeAnswer", i32, none],
 		["give", binaryen.createType([f64, i32, i32, i32, i32]), f64],

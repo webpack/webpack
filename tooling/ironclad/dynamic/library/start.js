@@ -67,7 +67,7 @@ let nodePlaces;
 
 // What Node.js has and the dynamic mode has not, for the message.
 const MISSING =
-	" async_hooks child_process cluster dgram dns domain http http2 https inspector module net punycode querystring readline repl sea sqlite stream test tls trace_events v8 vm wasi worker_threads zlib ";
+	" cluster dgram domain http2 inspector punycode repl sea sqlite test trace_events v8 vm wasi ";
 
 /**
  * `require` as a value: of a module of Node.js, or of a name the compiler did
@@ -77,10 +77,9 @@ const MISSING =
  */
 const requireUnknown = (name) => {
 	const text = `${name}`;
-	const bare =
-		text.length > 5 && runtime.isTextAt(text, "node:", 0)
-			? runtime.sliceText(text, 5, text.length)
-			: text;
+	const bare = runtime.isTextAt(text, "node:", 0)
+		? runtime.sliceText(text, 5, text.length)
+		: text;
 	if (nodePlaces !== undefined) {
 		const key = runtime.toKey(bare);
 		if (runtime.getOwn(nodePlaces, key)) return requireFile(nodePlaces[key]);
@@ -93,7 +92,10 @@ const requireUnknown = (name) => {
 	error.code = "MODULE_NOT_FOUND";
 	throw error;
 };
-requireUnknown.resolve = requireUnknown;
+requireUnknown.resolve = (name) => {
+	requireUnknown(name);
+	return name;
+};
 requireUnknown.main = undefined;
 requireUnknown.cache = {};
 

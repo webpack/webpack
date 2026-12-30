@@ -19,6 +19,7 @@
 
 extern int host_argument_count;
 extern char **host_arguments;
+extern int host_end(int what);
 
 extern void module_start(void);
 extern void wasm_startLibrary(void);
@@ -59,15 +60,20 @@ static void wait_for(double milliseconds) {
 #endif
 }
 
-/* Runs the timers, each when it is due; `0` when one of them threw. */
-static int run_timers(void) {
-	u64 is_due = FALSE_VALUE;
+/* Whether the last `run_timers` had one to wait for. */
+static int has_waited;
+
+/* Runs the timers, each when it is due, those due now only when asked to;
+   `0` when one of them threw. */
+static int run_timers(u64 is_due) {
+	has_waited = 0;
 	for (;;) {
 		u64 bits = wasm_runTimers(is_due);
 		double wait;
 		if (failed()) return 0;
 		memcpy(&wait, &bits, sizeof wait);
 		if (wait < 0) return 1;
+		has_waited = 1;
 		fflush(stdout);
 		wait_for(wait);
 		is_due = TRUE_VALUE;
@@ -84,6 +90,16 @@ int main(int count, char **arguments) {
 	if (failed()) return 1;
 	wasm_runJobs(0);
 	if (failed()) return 1;
-	if (!run_timers()) return 1;
+	if (!run_timers(FALSE_VALUE)) return 1;
+	if (host_end(1)) {
+		/* What `beforeExit` starts has the program go on, and tell it again. */
+		for (;;) {
+			if (!run_timers(TRUE_VALUE)) return 1;
+			if (!has_waited) break;
+			host_end(1);
+		}
+		host_end(2);
+		if (!run_timers(TRUE_VALUE)) return 1;
+	}
 	return fflush(stdout) == 0 ? 0 : 1;
 }

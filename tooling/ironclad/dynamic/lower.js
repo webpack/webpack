@@ -113,6 +113,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {Goal} goal how its own names are bound
  * @property {boolean=} isLibrary whether it may call the runtime
  * @property {Map<string, number>=} requires the place of each file it requires, by what it writes
+ * @property {Map<string, string>=} resolves the path of each file it only asks the path of, by what it writes
  * @property {Map<string, number>=} imports the place of each module it may import, by what it writes
  * @property {Record<string, string>=} meta what its `import.meta` has
  * @property {boolean=} isEager whether it runs before the program's first file, as what makes a global does
@@ -4938,6 +4939,21 @@ class FunctionLowering {
 					? `${object}.${String(site.value(property))}`
 					: `${object}[${this.calleeText(property)}]`;
 			}
+			case NodeType.LogicalExpression: {
+				// One text for a chain of the same operator.
+				const operator = site.textOf(Part.operator, node);
+				const parts = [];
+				let left = node;
+				while (
+					site.type(left) === NodeType.LogicalExpression &&
+					site.textOf(Part.operator, left) === operator
+				) {
+					parts.unshift(this.calleeText(fieldOf(site, Field.right, left)));
+					left = fieldOf(site, Field.left, left);
+				}
+				parts.unshift(this.calleeText(left));
+				return `(${parts.join(` ${operator} `)})`;
+			}
 			case NodeType.CallExpression:
 				return `${this.calleeText(fieldOf(site, Field.callee, node))}(...)`;
 			case NodeType.Literal: {
@@ -5007,7 +5023,9 @@ class FunctionLowering {
 		}
 		if (site.type(callee) === NodeType.Super) return this.lowerSuper(items);
 		if (items.length === 1) {
-			const required = this.lowerRequire(callee, items[0]);
+			const required =
+				this.lowerRequire(callee, items[0]) ||
+				this.lowerResolve(callee, items[0]);
 			if (required !== null) return required;
 		}
 		if (this.file.unit.isLibrary) {
@@ -5113,6 +5131,41 @@ class FunctionLowering {
 				variable.scope === this.file.analysis.program.scope)) &&
 			place !== undefined
 			? library("REQUIRE", number(place))
+			: null;
+	}
+
+	/**
+	 * @param {number} callee what is called
+	 * @param {number} request its first argument
+	 * @returns {Code | null} the path, for a `require.resolve` of a file known by now
+	 */
+	lowerResolve(callee, request) {
+		const { site } = this;
+		const { resolves } = this.file.unit;
+		if (
+			resolves === undefined ||
+			resolves.size === 0 ||
+			site.type(callee) !== NodeType.MemberExpression ||
+			site.type(request) !== NodeType.Literal
+		) {
+			return null;
+		}
+		const object = fieldOf(site, Field.object, callee);
+		const property = fieldOf(site, Field.property, callee);
+		if (
+			site.type(object) !== NodeType.Identifier ||
+			site.name(object) !== "require" ||
+			site.type(property) !== NodeType.Identifier ||
+			site.name(property) !== "resolve"
+		) {
+			return null;
+		}
+		const { variable } = this.referenceOf(object);
+		const path = resolves.get(String(site.value(request)));
+		return path !== undefined &&
+			variable !== null &&
+			variable.scope === this.file.analysis.program.scope
+			? this.program.string(path)
 			: null;
 	}
 

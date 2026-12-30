@@ -10,11 +10,10 @@
  * the boundary, plain data copied and functions wrapped.
  */
 
-const crypto = require("crypto");
 const fs = require("fs");
-const os = require("os");
 const { INTRINSICS } = require("./intrinsics");
 const { hasSites } = require("./sites");
+const { systemImports } = require("./systems");
 const { traceImports } = require("./traces");
 const { zoneData } = require("./zones");
 
@@ -116,100 +115,6 @@ const zoneOffset = (time) => {
 const zoneName = (time) => {
 	const name = /\((.*)\)/.exec(new Date(time).toString());
 	return name === null ? "" : name[1];
-};
-
-/**
- * What a program that requires `process` or `fs` asks of the system, by the
- * numbers of `library/node/system.js`. An answer is bytes, a list's items
- * ended by a zero; what fails throws an error with a `code`.
- * @param {Required<Pick<HostOptions, "env" | "args" | "write" | "exit">>} options what the host gives the program
- * @param {() => ArrayBuffer} memoryOf its memory
- * @returns {Record<string, (...args: number[]) => number | void>} the functions it imports
- */
-const systemImports = ({ env, args, write, exit }, memoryOf) => {
-	/** @type {Uint8Array} */
-	let answer = Buffer.alloc(0);
-	const list = (/** @type {string[]} */ items) =>
-		Buffer.from(items.map((item) => `${item}\0`).join(""));
-	/** @type {((name: string) => Uint8Array)[]} */
-	const questions = [
-		(name) => fs.readFileSync(name),
-		(name) => list(fs.readdirSync(name)),
-		(name) => {
-			const stat = fs.statSync(name);
-			return list(
-				[
-					stat.mode,
-					stat.size,
-					stat.mtimeMs,
-					stat.atimeMs,
-					stat.ctimeMs,
-					stat.birthtimeMs
-				].map(String)
-			);
-		},
-		() =>
-			list(
-				Object.entries(env).map(([name, value]) => `${name}=${String(value)}`)
-			),
-		() => list(args),
-		() => list([process.cwd()]),
-		() => list([process.platform, process.arch, String(process.pid)]),
-		(descriptor) =>
-			list([
-				String(
-					Number(
-						Boolean(
-							(descriptor === "1" ? process.stdout : process.stderr).isTTY
-						)
-					)
-				)
-			]),
-		(count) => crypto.randomBytes(Number(count)),
-		(name) => list([fs.realpathSync(name)])
-	];
-	/**
-	 * @param {() => number} run asks the system
-	 * @returns {number} what it returned, below `0` the number of the error it threw
-	 */
-	const attempt = (run) => {
-		try {
-			return run();
-		} catch (err) {
-			const { code } = /** @type {NodeJS.ErrnoException} */ (err);
-			const number = Object.entries(os.constants.errno).find(
-				([name]) => name === code
-			);
-			return number === undefined ? -os.constants.errno.EIO : -number[1];
-		}
-	};
-	const bytesAt = (/** @type {number} */ at, /** @type {number} */ length) =>
-		Buffer.from(memoryOf(), at, length);
-	return {
-		ask: (what, at, length) =>
-			attempt(() => {
-				answer = questions[what](bytesAt(at, length).toString());
-				return answer.length;
-			}),
-		takeAnswer: (at) => {
-			new Uint8Array(memoryOf()).set(answer, at);
-			answer = Buffer.alloc(0);
-		},
-		give: (what, nameAt, nameLength, at, length) =>
-			attempt(() => {
-				// A copy: the memory may move before the bytes are written.
-				const bytes = Buffer.from(bytesAt(at, length));
-				if (what < 3) {
-					write(what, bytes);
-				} else {
-					const name = bytesAt(nameAt, nameLength).toString();
-					if (what === 3) fs.writeFileSync(name, bytes);
-					else fs.appendFileSync(name, bytes);
-				}
-				return length;
-			}),
-		exit
-	};
 };
 
 /** @type {WeakMap<Uint8Array, WebAssembly.Module>} */
@@ -556,13 +461,24 @@ const instantiate = (
 	 * @returns {void}
 	 */
 	const schedule = (isDue) => {
-		const wait = /** @type {number} */ (
-			read(/** @type {bigint} */ (guarded(() => run.runTimers(isDue))))
-		);
-		settle();
-		clearTimeout(timer);
-		if (wait !== -1) {
-			timer = setTimeout(schedule, wait, FALSE + BigInt(1));
+		// Where one throws and the process goes on, so do the others.
+		let wait = 0;
+		try {
+			wait = /** @type {number} */ (
+				read(/** @type {bigint} */ (guarded(() => run.runTimers(isDue))))
+			);
+			settle();
+		} finally {
+			clearTimeout(timer);
+			if (wait !== -1) {
+				// Below that, those left do not keep the process going.
+				timer = setTimeout(
+					schedule,
+					wait < 0 ? -2 - wait : wait,
+					FALSE + BigInt(1)
+				);
+				if (wait < 0) timer.unref();
+			}
 		}
 	};
 
@@ -617,7 +533,10 @@ const instantiate = (
 				index < zoneName(time).length ? zoneName(time).charCodeAt(index) : 0,
 			...systemImports(
 				{ env, args, write: writeOut, exit },
-				() => memory.buffer
+				() => memory.buffer,
+				() => {
+					schedule(FALSE + BigInt(1));
+				}
 			),
 			...traceImports(program, linked, {
 				isStarting: () => isStarting,
