@@ -14,7 +14,7 @@
     "cssnano": "10.1.1",
     "dom-serializer": "3.2.0",
     "html-minifier-next": "9.1.4",
-    "html-minifier-terser": "7.2.0",
+    "html-minifier-terser": "8.0.0",
     "html5-boilerplate": "9.0.1",
     "htmlnano": "3.8.0",
     "htmlparser2": "12.0.0",
