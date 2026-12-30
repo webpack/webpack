@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "p=o=>(n.push(o),o),u=2;u=o(u,3),t[_=p(\"value\")]=",
+		"contains": "u=o=>(t.push(o),o),p=2;p=o(p,3),n[_=u(\"value\")]=o(n[_],u(2)),console.l",
 		"presets": [
 			"default"
 		],

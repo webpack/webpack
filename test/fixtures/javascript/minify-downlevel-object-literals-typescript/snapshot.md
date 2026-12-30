@@ -278,7 +278,7 @@ var _a,log=[],key=function(e){return log.push(e),e},a=1,base={hi:function(){retu
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-var e,n=[],t=function(e){return n.push(e),e},a=1,r=(e={a},e[t("k")]=t("v"),Object.defineProperty(e,t("g"),{get:function(){return this.a},enumerable:!1,configurable:!0}),Object.defineProperty(e,"g",{set:function(e){this.a=e},enumerable:!1,configurable:!0}),e.method=function(){return this.a},e["quoted-name"]=2,e.async=3,e.v=7,e),i={__proto__:{hi:function(){return"base"+this.v}},v:1,hi:function(){return"own"+this.v}};r.g=5,console.log(JSON.stringify(r),r.method(),i.hi(),Object.keys(i).join(),n.join());
+var e,t=[],n=function(e){return t.push(e),e},a=1,r=(e={a},e[n("k")]=n("v"),Object.defineProperty(e,n("g"),{get:function(){return this.a},enumerable:!1,configurable:!0}),Object.defineProperty(e,"g",{set:function(e){this.a=e},enumerable:!1,configurable:!0}),e.method=function(){return this.a},e["quoted-name"]=2,e.async=3,e.v=7,e),i={__proto__:{hi:function(){return"base"+this.v}},v:1,hi:function(){return"own"+this.v}};r.g=5,console.log(JSON.stringify(r),r.method(),i.hi(),Object.keys(i).join(),t.join());
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

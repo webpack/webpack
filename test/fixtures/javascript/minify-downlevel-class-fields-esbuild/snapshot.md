@@ -365,7 +365,7 @@ var __defProp=Object.defineProperty,__defNormalProp=(e,l,s)=>l in e?__defProp(e,
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-var s=Object.defineProperty,e=(e,t,o)=>t in e?s(e,t,{enumerable:!0,configurable:!0,writable:!0,value:o}):e[t]=o,t=(s,t,o)=>e(s,`symbol`!=typeof t?t+``:t,o),o;let r=[],a=s=>(r.push(s),s);o=a(`key`);let c=class{constructor(){t(this,`a`,a(`a`)),t(this,o,1),t(this,`arrow`,()=>this.a)}};t(c,`s`,a(`static`)),c.block=c.s+`block`,a(`block`);let l=c;class n extends l{constructor(s){a(`before`),super(),t(this,`b`,this.a+`b`),t(this,`a`),a(`after`),this.x=s}}let u=new n(5);console.log(Object.keys(u).join(),u.b,u.a,u.arrow.call(null),l.block,r.join());class i{set v(s){r.push(`setter`)}}class b extends i{constructor(){super(...arguments),t(this,`v`,1)}}console.log(Object.keys(new b).join(),n.s);
+var s=Object.defineProperty,e=(e,t,r)=>t in e?s(e,t,{enumerable:!0,configurable:!0,writable:!0,value:r}):e[t]=r,t=(s,t,r)=>e(s,`symbol`!=typeof t?t+``:t,r),r;let o=[],a=s=>(o.push(s),s);r=a(`key`);let c=class{constructor(){t(this,`a`,a(`a`)),t(this,r,1),t(this,`arrow`,()=>this.a)}};t(c,`s`,a(`static`)),c.block=c.s+`block`,a(`block`);let n=c;class l extends n{constructor(s){a(`before`),super(),t(this,`b`,this.a+`b`),t(this,`a`),a(`after`),this.x=s}}let i=new l(5);console.log(Object.keys(i).join(),i.b,i.a,i.arrow.call(null),n.block,o.join());class u{set v(s){o.push(`setter`)}}class b extends u{constructor(){super(...arguments),t(this,`v`,1)}}console.log(Object.keys(new b).join(),l.s);
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

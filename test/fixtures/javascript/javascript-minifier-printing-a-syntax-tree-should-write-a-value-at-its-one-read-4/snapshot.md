@@ -156,7 +156,7 @@ async function a(f){var v=g();let n=await h();f(v,n)}function b(f){var v=g();let
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-async function a(n){n(g(),await h())}function b(n){n(g(),h(),k())}function c(n){var f=g();n(h(),f)}function d(n){let f=g();n(f,h(),f)}function e(n){var f=g();n(f,h(),void 0)}
+async function a(n){n(g(),await h())}function b(n){n(g(),h(),k())}function c(n){var t=g();n(h(),t)}function d(n){let t=g();n(t,h(),t)}function e(n){var t=g();n(t,h(),void 0)}
 ```
 
 ## prints {"mode":"copy"}: code

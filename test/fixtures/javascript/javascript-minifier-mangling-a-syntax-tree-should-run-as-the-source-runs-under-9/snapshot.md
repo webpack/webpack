@@ -85,19 +85,19 @@ result=function(a){var s=0;for(let a=0;a<3;a++)s+=a;for(const k of[1,2])s+=k;for
 ## prints {"mode":"minify","compress":{},"mangle":{},"ie8":true}: code
 
 ```
-result=function(){var r=0;for(let a=0;a<3;a++)r+=a;for(let a of[1,2])r+=a;for(let a in{x:1})r+=a;return r+10}();
+result=function(){var a=0;for(let r=0;r<3;r++)a+=r;for(let r of[1,2])a+=r;for(let r in{x:1})a+=r;return a+10}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"safari10":true}: code
 
 ```
-result=function(){var r=0;for(let s=0;s<3;s++)r+=s;for(let s of[1,2])r+=s;for(let s in{x:1})r+=s;return r+10}();
+result=function(){var a=0;for(let t=0;t<3;t++)a+=t;for(let t of[1,2])a+=t;for(let t in{x:1})a+=t;return a+10}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"ie8":true,"safari10":true}}: code
 
 ```
-result=function(){var r=0;for(let s=0;s<3;s++)r+=s;for(let s of[1,2])r+=s;for(let s in{x:1})r+=s;return r+10}();
+result=function(){var a=0;for(let t=0;t<3;t++)a+=t;for(let t of[1,2])a+=t;for(let t in{x:1})a+=t;return a+10}();
 ```
 
 ## prints {"mode":"copy"}: code

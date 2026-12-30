@@ -51,7 +51,7 @@ function f(){var value=g();h({get x(){},y:value})}f();
 ## prints {"sourceType":"script","mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){var a=g();h({get x(){},y:a})}f();
+function f(){var e=g();h({get x(){},y:e})}f();
 ```
 
 ## prints {"mode":"copy"}: code

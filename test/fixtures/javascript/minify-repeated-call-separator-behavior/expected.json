@@ -1,8 +1,10 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only:",
-		"presets": ["default"],
-		"why": "Compression changes character frequencies; another mangling pass chooses different names while preserving the other tokens."
+		"relation": "second pass",
+		"contains": ";function l(){return globalThis.tick}console.log(l()||!1);console.log(",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

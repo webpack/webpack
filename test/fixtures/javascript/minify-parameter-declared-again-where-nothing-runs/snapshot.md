@@ -284,7 +284,7 @@ const log=[],note=e=>(log.push(e),e);function branches(e,n){return n?function(n)
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"toplevel":true}}: code
 
 ```
-const e=[],n=n=>(e.push(n),n);function r(e,r){return r?function(r){return n(r)?2:e=2}(e):n(2)}function a(e){try{return n(e)}finally{n("finally")}}function t(e){for(;!(e>2);)e++;return e}function l(e){if(e)return n(arguments[0]);throw n("thrown")}function o(e,r){return n(e?void 0:r)}n(r(5,1)),n(r(6,0)),a(3),n(t(0)),l(4),n(o(1,7)),n(o(0,7)),console.log(e.join());
+const e=[],n=n=>(e.push(n),n);function r(e,r){return r?function(r){return n(r)?2:e=2}(e):n(2)}function t(e){try{return n(e)}finally{n("finally")}}function a(e){for(;!(e>2);)e++;return e}function l(e){if(e)return n(arguments[0]);throw n("thrown")}function o(e,r){return n(e?void 0:r)}n(r(5,1)),n(r(6,0)),t(3),n(a(0)),l(4),n(o(1,7)),n(o(0,7)),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,14 +1,18 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "function e(e,n,t,s){return e?t:n?s:void 0}console.",
-		"presets": ["default"],
-		"why": "The remaining conditional call returns undefined. Its helper is removed only after a later pass consumes that call."
-	},
-	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	},
+	{
+		"relation": "second pass",
+		"contains": "function e(e,t,n,s){return e?n:t?s:void 0}console.log(\"first\",\"second\"",
+		"presets": [
+			"default"
+		],
+		"why": "The remaining conditional call returns undefined. Its helper is removed only after a later pass consumes that call."
 	}
 ]

@@ -111,7 +111,7 @@ _.sortedIndex=function(array,obj,iterator,context){iterator=iterator==null?_.ide
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify","sourceType":"script"}: code
 
 ```
-_.sortedIndex=function(l,r,t,e){t=t==null?_.identity:lookupIterator(t);for(var n=t.call(e,r),a=0,o=l.length;a<o;){var i=a+o>>>1;t.call(e,l[i])<n?a=i+1:o=i}return a};
+_.sortedIndex=function(t,r,l,e){l=l==null?_.identity:lookupIterator(l);for(var n=l.call(e,r),a=0,o=t.length;a<o;){var i=a+o>>>1;l.call(e,t[i])<n?a=i+1:o=i}return a};
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":false,"module":false}: code
@@ -123,19 +123,19 @@ _.sortedIndex=function(array,obj,iterator,context){iterator=iterator==null?_.ide
 ## prints {"mode":"minify","compress":{"collapse_vars":false},"mangle":true,"module":false}: code
 
 ```
-_.sortedIndex=function(r,t,o,a){o=o==null?_.identity:lookupIterator(o);for(var e=o.call(a,t),i=0,l=r.length;i<l;){var h=i+l>>>1;o.call(a,r[h])<e?i=h+1:l=h}return i};
+_.sortedIndex=function(t,r,o,a){o=o==null?_.identity:lookupIterator(o);for(var e=o.call(a,r),i=0,l=t.length;i<l;){var n=i+l>>>1;o.call(a,t[n])<e?i=n+1:l=n}return i};
 ```
 
 ## prints {"mode":"minify","compress":{"loops":false},"mangle":true,"module":false}: code
 
 ```
-_.sortedIndex=function(r,t,o,a){o=o==null?_.identity:lookupIterator(o);for(var e=o.call(a,t),i=0,l=r.length;i<l;){var h=i+l>>>1;o.call(a,r[h])<e?i=h+1:l=h}return i};
+_.sortedIndex=function(t,r,o,a){o=o==null?_.identity:lookupIterator(o);for(var e=o.call(a,r),i=0,l=t.length;i<l;){var n=i+l>>>1;o.call(a,t[n])<e?i=n+1:l=n}return i};
 ```
 
 ## prints {"mode":"minify","compress":{"joinVars":false},"mangle":true,"module":false}: code
 
 ```
-_.sortedIndex=function(r,t,o,a){o=o==null?_.identity:lookupIterator(o);var e=o.call(a,t);var i=0,l=r.length;for(;i<l;){var h=i+l>>>1;o.call(a,r[h])<e?i=h+1:l=h}return i};
+_.sortedIndex=function(t,r,o,a){o=o==null?_.identity:lookupIterator(o);var e=o.call(a,r);var i=0,l=t.length;for(;i<l;){var n=i+l>>>1;o.call(a,t[n])<e?i=n+1:l=n}return i};
 ```
 
 ## prints {"mode":"copy"}: code

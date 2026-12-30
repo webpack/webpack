@@ -47,7 +47,7 @@ export function f(){const c=(n,U)=>g(n,U);return c("file",h)}
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-export function f(){return(c=>g("file",c))(h)}
+export function f(){return(t=>g("file",t))(h)}
 ```
 
 ## prints {"mode":"copy"}: code

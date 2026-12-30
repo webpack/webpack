@@ -34,7 +34,7 @@ f(m=>1);
 f(
 /*! a
  b */
-f=>1);
+e=>1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
@@ -43,7 +43,7 @@ f=>1);
 f(
 /*! a
  b */
-/* dropped */f=>1);
+/* dropped */e=>1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
@@ -62,7 +62,7 @@ f(
 f((
 /*! a
  b */
-/* dropped */f=>1))
+/* dropped */e=>1))
 
 ```
 
@@ -72,7 +72,7 @@ f((
 f(
 /*! a
  b */
-f=>1);
+e=>1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
@@ -81,7 +81,7 @@ f=>1);
 f(
 /*! a
  b */
-f=>1);
+e=>1);
 ```
 
 ## prints {"mode":"copy"}: code

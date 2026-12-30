@@ -63,7 +63,7 @@ function written(){var value=void 0;function write(){value=1}write();return valu
 ## prints {"mode":"minify","compress":{"toplevel":true}}: code
 
 ```
-console.log(!1);
+console.log(function(){var e=void 0;return(e=1)===void 0}());
 ```
 
 ## prints {"mode":"copy"}: code

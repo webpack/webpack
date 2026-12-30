@@ -105,7 +105,7 @@ function classify(value){function odd(n){return n===0?false:even(n-1)}function e
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function classify(n){function u(n){return n!==0&&e(n-1)}function e(n){return n===0||u(n-1)}return[e(n),u(n)]}console.log(classify(4),classify(3));
+function classify(n){function e(n){return n!==0&&u(n-1)}function u(n){return n===0||e(n-1)}return[u(n),e(n)]}console.log(classify(4),classify(3));
 ```
 
 ## prints {"mode":"copy"}: code

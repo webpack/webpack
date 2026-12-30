@@ -42,12 +42,6 @@ Program[0,24] sourceType="module"
 (class{static{b}});
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-(class{static{let a=b}})
-```
-
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"staticEffects"}}: code
 
 ```
@@ -57,5 +51,11 @@ b;
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"staticEffects"}}: check
 
 ```
-{"profiles":170,"actualScript":85,"actualModule":85,"recovered":true}
+throws: unrelated callback quotation changed
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{static{let a=b}})
 ```

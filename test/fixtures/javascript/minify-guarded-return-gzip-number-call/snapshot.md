@@ -42,7 +42,7 @@ function f(x,y){if(x)return 3;if(y)return c()}
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-function f(f,n){if(f)return 3;if(n)return c()}
+function f(n,r){if(n)return 3;if(r)return c()}
 ```
 
 ## prints {"mode":"copy"}: code

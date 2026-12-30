@@ -258,7 +258,7 @@ var{w:w1,...V}={w:7,x:1,y:2};console.log(w1,V);let{w:w2,...L}={w:8,x:3,y:4};cons
 ## prints {"mode":"minify","compress":{"defaults":false},"mangle":{"toplevel":true}}: code
 
 ```
-var{w,...o}={w:7,x:1,y:2};console.log(w,o);let{w:l,...c}={w:8,x:3,y:4};console.log(l,c);const{w:n,...e}={w:9,x:5,y:6};console.log(n,e);let b;({b,...o}={a:1,b:2,c:3});console.log(o);({b,...c}={a:4,b:5,c:6});console.log(c);!function({y,...o}){console.log(o)}({x:1,y:2,z:3});(({y,...o})=>{console.log(o)})({x:4,y:5,z:6});const s={a:1,b:2};console.log({...s,w:0,...c,K:9});
+var{w,...o}={w:7,x:1,y:2};console.log(w,o);let{w:l,...n}={w:8,x:3,y:4},b;console.log(l,n);const{w:c,...e}={w:9,x:5,y:6};console.log(c,e);({b,...o}={a:1,b:2,c:3});console.log(o);({b,...n}={a:4,b:5,c:6});console.log(n);!function({y,...o}){console.log(o)}({x:1,y:2,z:3});(({y,...o})=>{console.log(o)})({x:4,y:5,z:6});const s={a:1,b:2};console.log({...s,w:0,...n,K:9});
 ```
 
 ## prints {"mode":"copy"}: code

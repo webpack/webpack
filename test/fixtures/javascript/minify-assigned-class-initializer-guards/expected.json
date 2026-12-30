@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "The first pass removes or rewrites source text before printing; a later mangling pass ranks characters from that shorter output and changes only local names."
+	},
+	{
+		"relation": "second pass",
+		"contains": ",e=[2,t.name,new t(3).x,new t(4).field];console.log(JSON.stringify(e))",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

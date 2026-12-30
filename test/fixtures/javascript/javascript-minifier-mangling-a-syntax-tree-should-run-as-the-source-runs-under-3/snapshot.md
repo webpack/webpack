@@ -63,19 +63,19 @@ result=function(){var e="outer";function q(){try{throw"in"}catch(e){return e}}re
 ## prints {"mode":"minify","compress":{},"mangle":{},"ie8":true}: code
 
 ```
-result=function(){var r="outer";function t(){try{throw"in"}catch(r){return r}}return t()+r}();
+result=function(){var t="outer";function r(){try{throw"in"}catch(t){return t}}return r()+t}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"safari10":true}: code
 
 ```
-result=function(){var r="outer";function t(){try{throw"in"}catch(r){return r}}return t()+r}();
+result=function(){var t="outer";function r(){try{throw"in"}catch(t){return t}}return r()+t}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"ie8":true,"safari10":true}}: code
 
 ```
-result=function(){var r="outer";function t(){try{throw"in"}catch(r){return r}}return t()+r}();
+result=function(){var t="outer";function r(){try{throw"in"}catch(t){return t}}return r()+t}();
 ```
 
 ## prints {"mode":"copy"}: code

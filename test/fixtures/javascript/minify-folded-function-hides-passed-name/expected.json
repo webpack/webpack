@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "o=>(n(e),o).name)(e)},globalThis.moved=function(e){return(o=>(e=>o)(n(",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

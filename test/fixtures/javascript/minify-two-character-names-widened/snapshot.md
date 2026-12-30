@@ -70,10 +70,10 @@ globalThis.total=function(seed){var v0=seed,v1=seed,v2=seed,v3=seed,v4=seed,v5=s
 ## prints {"mode":"minify","compress":false,"mangle":true,"check":{"fixture":"check"}}: code
 
 ```
-length 9852, sha256 e0c8d1545a261be4
-globalThis.total=function(e){var v=e,s=e,d=e,t=e,a=e,l=e,n=e,o=e,r=e,i=e,u=e,b=e,c=e,f=e,g=e,h=e,T=e,j=e,k=e,m=e,p=e,q=e,w=e,x=e,y=e,z=e,A=e,B=e,C=e,D=e,E=e,F=e,G=e,H=e,I=e,J=e,K=e,L=e,M=e,N=e,O=e,P=e
+length 9852, sha256 89cb1f76509cc605
+globalThis.total=function(e){var s=e,v=e,d=e,t=e,n=e,r=e,a=e,o=e,l=e,i=e,u=e,c=e,f=e,h=e,g=e,p=e,b=e,m=e,y=e,x=e,T=e,w=e,k=e,S=e,E=e,C=e,A=e,O=e,P=e,I=e,M=e,D=e,R=e,N=e,L=e,F=e,j=e,_=e,$=e,B=e,H=e,G=e
 …
-=e,yY=e,zY=e,AY=e,BY=e,CY=e,DY=e,eZ=e,vZ=e,sZ=e,dZ=e,tZ=e,aZ=e,lZ=e,nZ=e,oZ=e,rZ=e,iZ=e,uZ=e,bZ=e,cZ=e,fZ=e,gZ=e,hZ=e,TZ=e,jZ=e,kZ=e,mZ=e,pZ=e,qZ=e,wZ=e,xZ=e,yZ=e,zZ=e,AZ=e,BZ=e,CZ=e,DZ=e;return v+e};
+=e,EY=e,CY=e,AY=e,OY=e,PY=e,IY=e,eQ=e,sQ=e,vQ=e,dQ=e,tQ=e,nQ=e,rQ=e,aQ=e,oQ=e,lQ=e,iQ=e,uQ=e,cQ=e,fQ=e,hQ=e,gQ=e,pQ=e,bQ=e,mQ=e,yQ=e,xQ=e,TQ=e,wQ=e,kQ=e,SQ=e,EQ=e,CQ=e,AQ=e,OQ=e,PQ=e,IQ=e;return s+e};
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":true,"check":{"fixture":"check"}}: check

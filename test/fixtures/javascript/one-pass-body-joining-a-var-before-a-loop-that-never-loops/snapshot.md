@@ -82,7 +82,7 @@ var runs=0;function count(){runs++}function run(flag){if(flag){var left=5;while(
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var runs=0;function count(){runs++}function run(n){if(n){var r=5,l;count()}return[r,l]}console.log(run(!1),runs);
+var runs=0;function count(){runs++}function run(n){if(n){var r=5,t;count()}return[r,t]}console.log(run(!1),runs);
 ```
 
 ## prints {"mode":"copy"}: code

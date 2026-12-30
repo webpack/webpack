@@ -123,7 +123,7 @@ function observe(x){console.log(String(x))}function run(){const o={n:7,r:/x/};ob
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function observe(x){console.log(String(x))}console.log(function(){let o={n:7,r:/x/};return observe(o.r),7}()),console.log(function(){var o={n:7,r:/x/};return observe(o.r),o.n}());
+var o1;function observe(x){console.log(String(x))}console.log(function(){let o={n:7,r:/x/};return observe(o.r),7}()),console.log((observe((o1={n:7,r:/x/}).r),o1.n));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

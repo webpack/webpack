@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "let n;n=t}export function d(t){let n;t.forEach(t=>{n=t});ret",
+		"contains": "let n=t}export function d(t){let n;t.forEach(t=>{n=t});return()=>n}",
 		"presets": [
 			"default"
 		],

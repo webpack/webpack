@@ -39,7 +39,7 @@ function f(a){if(a)return;for(;;)g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f){if(!f)for(;;)g()}
+function f(n){if(!n)for(;;)g()}
 ```
 
 ## prints {"mode":"copy"}: code

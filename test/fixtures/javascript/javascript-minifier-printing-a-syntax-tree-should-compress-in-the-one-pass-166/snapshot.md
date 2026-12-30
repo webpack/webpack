@@ -41,7 +41,7 @@ function f(a){var b=-a;return b(1)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a){return(-a)(1)}
+function f(n){return(-n)(1)}
 ```
 
 ## prints {"mode":"copy"}: code

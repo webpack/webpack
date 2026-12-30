@@ -262,7 +262,7 @@ function update(tag,payload,state,flags){var next=state;a:switch(tag){case 3:fla
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-function a(a,t,e,l){var s=e;a:switch(a){case 3:l.value=l.value&-65537|128;case 0:if((s="function"==typeof(l=t)?l.call(null,e,s):l)==null)break a;e=Object.assign({},e,s);break a;case 2:e=null}return e}console.log(JSON.stringify(a(0,{a:1},{b:2},{}))),console.log(JSON.stringify(a(3,{a:1},{b:2},{value:0}))),console.log(JSON.stringify(a(0,function(a){return{c:a.b}},{b:2},{}))),console.log(JSON.stringify(a(0,null,{b:2},{}))),console.log(JSON.stringify(a(2,{a:1},{b:2},{})));
+function a(a,t,e,s){var l=e;a:switch(a){case 3:s.value=s.value&-65537|128;case 0:if((l="function"==typeof(s=t)?s.call(null,e,l):s)==null)break a;e=Object.assign({},e,l);break a;case 2:e=null}return e}console.log(JSON.stringify(a(0,{a:1},{b:2},{}))),console.log(JSON.stringify(a(3,{a:1},{b:2},{value:0}))),console.log(JSON.stringify(a(0,function(a){return{c:a.b}},{b:2},{}))),console.log(JSON.stringify(a(0,null,{b:2},{}))),console.log(JSON.stringify(a(2,{a:1},{b:2},{})));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
@@ -274,14 +274,14 @@ function update(tag,payload,state,flags){var next=state;a:switch(tag){case 3:fla
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
 
 ```
-function update(a,e,l,n){var o=l
-a:switch(a){case 3:n.value=n.value&-65537|128
-case 0:if((o="function"==typeof(n=e)?n.call(null,l,o):n)==null)break a
-l=Object.assign({},l,o)
-break a
-case 2:l=null}return l}console.log(JSON.stringify(update(0,{a:1},{b:2},{})))
+function update(e,n,a,l){var o=a
+e:switch(e){case 3:l.value=l.value&-65537|128
+case 0:if((o="function"==typeof(l=n)?l.call(null,a,o):l)==null)break e
+a=Object.assign({},a,o)
+break e
+case 2:a=null}return a}console.log(JSON.stringify(update(0,{a:1},{b:2},{})))
 console.log(JSON.stringify(update(3,{a:1},{b:2},{value:0})))
-console.log(JSON.stringify(update(0,function(a){return{c:a.b}},{b:2},{})))
+console.log(JSON.stringify(update(0,function(e){return{c:e.b}},{b:2},{})))
 console.log(JSON.stringify(update(0,null,{b:2},{})))
 console.log(JSON.stringify(update(2,{a:1},{b:2},{})))
 

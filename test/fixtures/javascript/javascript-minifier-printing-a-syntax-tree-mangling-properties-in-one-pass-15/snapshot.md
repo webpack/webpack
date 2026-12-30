@@ -47,17 +47,17 @@ var o={zFooBar:1,zBazQux:2};console.log(o.zFooBar,o.zBazQux);
 ## prints {"mode":"minify","nameCache":{"props":{"props":{"$zFooBar":"x","$zBazQux":"o"}}},"compress":{},"mangle":{"cache":null,"properties":{"cache":{"props":{}}}}}: code
 
 ```
-var o={o:1,B:2};console.log(o.o,o.B);
-```
-
-## prints {"mode":"copy"}: code
-
-```
-var o = { zFooBar: 1, zBazQux: 2 }; console.log(o.zFooBar, o.zBazQux);
+var o={o:1,u:2};console.log(o.o,o.u);
 ```
 
 ## prints {"mode":"minify","nameCache":{"props":{"props":{"$zFooBar":"x"}}},"compress":{},"mangle":{"cache":null,"properties":{}}}: code
 
 ```
 var o={x:1,o:2};console.log(o.x,o.o);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = { zFooBar: 1, zBazQux: 2 }; console.log(o.zFooBar, o.zBazQux);
 ```

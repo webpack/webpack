@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "s&&e===1}function labelHoldsNothing(s,e)",
+		"contains": "e&&s===1}function labelHoldsNothing(e,s){e&&say(s)}function scopedCase",
 		"presets": [
 			"default"
 		],

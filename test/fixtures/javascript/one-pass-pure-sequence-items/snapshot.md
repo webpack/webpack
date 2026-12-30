@@ -179,7 +179,7 @@ var log=[];var object={method:function(){log.push(this===object)}};function chec
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var o=[],e={method:function(){o.push(this===e)}};function c(){return o.push("check"),o.length}function u(){return o.push("value"),2}function l(){c()&&u();for(var l=0;l<2&&c();)l++;o.push(5,(0,e.method)(),c()||u()),o.push(`${u()}`,(c(),u())**2)}l();l();console.log(o.join());
+var o=[],e={method:function(){o.push(this===e)}};function c(){return o.push("check"),o.length}function u(){return o.push("value"),2}function n(){c()&&u();for(var n=0;n<2&&c();)n++;o.push(5,(0,e.method)(),c()||u()),o.push(`${u()}`,(c(),u())**2)}n();n();console.log(o.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

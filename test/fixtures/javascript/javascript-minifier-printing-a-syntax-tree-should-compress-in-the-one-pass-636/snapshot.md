@@ -44,7 +44,7 @@ function f(x){x=x+(a-b);h(x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"format":{"comments":"all"}}: code
 
 ```
-function f(x){h(x+(/*k*/a-b))}
+function f(n){h(n+(/*k*/a-b))}
 ```
 
 ## prints {"mode":"copy"}: code

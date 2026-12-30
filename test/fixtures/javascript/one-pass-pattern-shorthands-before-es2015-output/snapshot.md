@@ -159,7 +159,7 @@ function declared(options){let{width,height:tall,depth=1}=options;return[width,t
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function declared(t){let{width:e,height:l,depth:i=1}=t;return[e,l,i]}function parameter({name:t,list:[e]}){return t+e}let left,right;({left,right}={left:1,right:2});for(let{key:t}of[{key:"a"}])console.log(t);const literal={left:left,right:right};console.log(declared({width:2,height:3}),parameter({name:"n",list:[1]}),literal);
+function declared(t){let{width:e,height:l,depth:r=1}=t;return[e,l,r]}function parameter({name:t,list:[e]}){return t+e}let left,right;({left,right}={left:1,right:2});for(let{key:t}of[{key:"a"}])console.log(t);const literal={left:left,right:right};console.log(declared({width:2,height:3}),parameter({name:"n",list:[1]}),literal);
 ```
 
 ## prints {"mode":"copy"}: code

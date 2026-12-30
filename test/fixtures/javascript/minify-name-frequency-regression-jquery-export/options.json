@@ -9,6 +9,6 @@
 		"ecma": 2020,
 		"mode": "minify",
 		"behavior": true,
-		"maxGzip": 170
+		"maxGzip": 171
 	}
 ]

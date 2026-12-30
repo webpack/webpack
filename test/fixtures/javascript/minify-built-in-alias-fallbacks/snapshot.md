@@ -230,7 +230,7 @@ Program[0,1112] sourceType="module"
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-!function(){"use strict";var l=[];l.push(typeof globalThis.Math);let o=globalThis,t=Date.now()>0?"Math":"";l.push(typeof o[t]);let n=Object.prototype,a=Date.now()>0?"minifyFallback":"";n[a]=1;for(let l=0;l<1;l++)n[`$minifyFallback${l}`]=2;l.push({}.minifyFallback,{}.$minifyFallback0),delete n[a],delete n.$minifyFallback0;let i=Symbol("minify-fallback");globalThis[i]=3,l.push(globalThis[i]),delete globalThis[i],function(){return l}.displayName="Unused",console.log(l.join(" "))}();
+!function(){"use strict";var l=[];l.push(typeof globalThis.Math);let t=globalThis,o=Date.now()>0?"Math":"";l.push(typeof t[o]);let n=Object.prototype,i=Date.now()>0?"minifyFallback":"";n[i]=1;for(let l=0;l<1;l++)n[`$minifyFallback${l}`]=2;l.push({}.minifyFallback,{}.$minifyFallback0),delete n[i],delete n.$minifyFallback0;let a=Symbol("minify-fallback");globalThis[a]=3,l.push(globalThis[a]),delete globalThis[a],function(){return l}.displayName="Unused",console.log(l.join(" "))}();
 ```
 
 ## prints {"mode":"copy"}: code

@@ -52,18 +52,7 @@ function f(a,b){if(a!==void 0||b!==void 0)throw 0}
 ## prints {"mode":"minify","ecma":2020,"mangle":true}: code
 
 ```
-function f(n,f){if(n!==void 0||f!==void 0)throw 0}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-function f(a, b) {
-    if (!(a === undefined && b === undefined)) {
-        throw 0;
-    }
-}
-
+function f(n,e){if(n!==void 0||e!==void 0)throw 0}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020,"map":true}: code
@@ -86,4 +75,15 @@ function f(a,b){if(a!==void 0||b!==void 0)throw 0}
 1:35 void 0) <- 2:35
 1:42 throw  <- 3:8
 1:48 0} <- 3:14
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b) {
+    if (!(a === undefined && b === undefined)) {
+        throw 0;
+    }
+}
+
 ```

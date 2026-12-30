@@ -42,7 +42,7 @@ function f(x){x=x+1;g(x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(x){g(x+1)}
+function f(n){g(n+1)}
 ```
 
 ## prints {"mode":"copy"}: code

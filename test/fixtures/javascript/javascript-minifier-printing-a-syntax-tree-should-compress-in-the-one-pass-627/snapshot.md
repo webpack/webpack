@@ -247,7 +247,7 @@ function f(){let a=0;for(;a<9;a++)use(a);use(a)}function h(){var a=1;for(a in b)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){let a=0;for(;a<9;a++)use(a);use(a)}function h(){var a=1;for(a in b)use(a)}function k(){var a,u;for(u in c)use(a,u)}function m(){for(var a=use(a);;a++)use(a)}function n(){for(x(),y();;)use()}function p(){"use strict";for(;;)use()}function r(){let a;for(a=use();a<9;a++)use(a)}function u(){var a=use();for(x.y=a;;)use()}function v(){var a=use(),u;for(u in b)use(u,a)}function w(a){for(;a;)a(2)}function z(a){for(;a;)a()}
+function f(){let a=0;for(;a<9;a++)use(a);use(a)}function h(){var a=1;for(a in b)use(a)}function k(){var a,n;for(n in c)use(a,n)}function m(){for(var a=use(a);;a++)use(a)}function n(){for(x(),y();;)use()}function p(){"use strict";for(;;)use()}function r(){let a;for(a=use();a<9;a++)use(a)}function u(){var a=use();for(x.y=a;;)use()}function v(){var a=use(),n;for(n in b)use(n,a)}function w(a){for(;a;)a(2)}function z(a){for(;a;)a()}
 ```
 
 ## prints {"mode":"copy"}: code

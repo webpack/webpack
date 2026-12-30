@@ -42,7 +42,7 @@ f=b=>{console.log(1);return b};
 ## prints {"mode":"minify","compress":{"toplevel":false,"drop_console":true},"mangle":{"toplevel":false}}: code
 
 ```
-f=o=>o;
+f=e=>e;
 ```
 
 ## prints {"mode":"copy"}: code

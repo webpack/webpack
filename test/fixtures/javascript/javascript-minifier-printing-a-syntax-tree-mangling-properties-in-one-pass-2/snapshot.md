@@ -197,19 +197,19 @@ class Base{constructor(v){this.zValue=v}get zDoubled(){return this.zValue*2}set 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{"props":{}}}}}: code
 
 ```
-class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static B=0;["V"](){return this.v}#e=4;get D(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.V(),Child.B,Base.C(2).i(),c.D);
+class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static m=0;["B"](){return this.v}#e=4;get D(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.B(),Child.m,Base.C(2).i(),c.D);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{"props":{}}}}}: code
 
 ```
-class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static B=0;["zComputed"](){return this.v}#e=4;get V(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.zComputed(),Child.B,Base.C(2).i(),c.V);
+class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static m=0;["zComputed"](){return this.v}#e=4;get B(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.zComputed(),Child.m,Base.C(2).i(),c.B);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{"props":{}}}}}: code
 
 ```
-class Base{constructor(e){this.zValue=e}get o(){return this.zValue*2}set o(e){this.zValue=e/2}u(){return this.zValue+1}static i(e){return new Base(e)}}class Child extends Base{C=3;static v=0;["B"](){return this.C}#e=4;get V(){return this.#e+this.C}}const c=new Child(4);c.o=20,console.log(c.zValue,c.o,c.u(),c.B(),Child.v,Base.i(2).u(),c.V);
+class Base{constructor(e){this.zValue=e}get o(){return this.zValue*2}set o(e){this.zValue=e/2}u(){return this.zValue+1}static i(e){return new Base(e)}}class Child extends Base{C=3;static v=0;["m"](){return this.C}#e=4;get B(){return this.#e+this.C}}const c=new Child(4);c.o=20,console.log(c.zValue,c.o,c.u(),c.m(),Child.v,Base.i(2).u(),c.B);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":"^(zAlpha|zLit|zValue)$","cache":{"props":{}}}}}: code
@@ -233,7 +233,7 @@ class Base{constructor(e){this._$zValue$S_=e}get _$zDoubled$S_(){return this._$z
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{"props":{}}}}}: code
 
 ```
-class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static B=0;["V"](){return this.v}#e=4;get D(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.V(),Child.B,Base.C(2).i(),c.D);
+class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static m=0;["B"](){return this.v}#e=4;get D(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.B(),Child.m,Base.C(2).i(),c.D);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"only_annotated":true,"cache":{"props":{}}}}}: code
@@ -245,37 +245,31 @@ class Base{constructor(e){this.zValue=e}get zDoubled(){return this.zValue*2}set 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{"props":{}}}}}: code
 
 ```
-class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static B=0;["zComputed"](){return this.v}#e=4;get V(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.D(),Child.B,Base.C(2).i(),c.V);
-```
-
-## prints {"mode":"copy"}: code
-
-```
-class Base { constructor(v) { this.zValue = v; } get zDoubled() { return this.zValue * 2; } set zDoubled(v) { this.zValue = v / 2; } zMethod() { return this.zValue + 1; } static zCreate(v) { return new Base(v); } } class Child extends Base { zField = 3; static zCount = 0; ["zComputed"]() { return this.zField; } #zSecret = 4; get zBoth() { return this.#zSecret + this.zField; } } const c = new Child(4); c.zDoubled = 20; console.log(c.zValue, c.zDoubled, c.zMethod(), c.zComputed(), Child.zCount, Base.zCreate(2).zMethod(), c.zBoth);
+class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static m=0;["zComputed"](){return this.v}#e=4;get B(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.D(),Child.m,Base.C(2).i(),c.B);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{}}}}: code
 
 ```
-class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static B=0;["V"](){return this.v}#e=4;get D(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.V(),Child.B,Base.C(2).i(),c.D);
+class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static m=0;["B"](){return this.v}#e=4;get D(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.B(),Child.m,Base.C(2).i(),c.D);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{}}}}: code
 
 ```
-class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static B=0;["zComputed"](){return this.v}#e=4;get V(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.zComputed(),Child.B,Base.C(2).i(),c.V);
+class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static m=0;["zComputed"](){return this.v}#e=4;get B(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.zComputed(),Child.m,Base.C(2).i(),c.B);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{}}}}: code
 
 ```
-class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static B=0;["zComputed"](){return this.v}#e=4;get V(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.D(),Child.B,Base.C(2).i(),c.V);
+class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static m=0;["zComputed"](){return this.v}#e=4;get B(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.D(),Child.m,Base.C(2).i(),c.B);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{}}}}: code
 
 ```
-class Base{constructor(e){this.zValue=e}get o(){return this.zValue*2}set o(e){this.zValue=e/2}u(){return this.zValue+1}static i(e){return new Base(e)}}class Child extends Base{C=3;static v=0;["B"](){return this.C}#e=4;get V(){return this.#e+this.C}}const c=new Child(4);c.o=20,console.log(c.zValue,c.o,c.u(),c.B(),Child.v,Base.i(2).u(),c.V);
+class Base{constructor(e){this.zValue=e}get o(){return this.zValue*2}set o(e){this.zValue=e/2}u(){return this.zValue+1}static i(e){return new Base(e)}}class Child extends Base{C=3;static v=0;["m"](){return this.C}#e=4;get B(){return this.#e+this.C}}const c=new Child(4);c.o=20,console.log(c.zValue,c.o,c.u(),c.m(),Child.v,Base.i(2).u(),c.B);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":{"regexp":"^_"},"cache":{}}}}: code
@@ -300,4 +294,10 @@ class Base{constructor(e){this._$zValue$_=e}get _$zDoubled$_(){return this._$zVa
 
 ```
 class Base{constructor(e){this._$zValue$S_=e}get _$zDoubled$S_(){return this._$zValue$S_*2}set _$zDoubled$S_(e){this._$zValue$S_=e/2}_$zMethod$S_(){return this._$zValue$S_+1}static _$zCreate$S_(e){return new Base(e)}}class Child extends Base{_$zField$S_=3;static _$zCount$S_=0;["_$zComputed$S_"](){return this._$zField$S_}#e=4;get _$zBoth$S_(){return this.#e+this._$zField$S_}}const c=new Child(4);c._$zDoubled$S_=20,console.log(c._$zValue$S_,c._$zDoubled$S_,c._$zMethod$S_(),c._$zComputed$S_(),Child._$zCount$S_,Base._$zCreate$S_(2)._$zMethod$S_(),c._$zBoth$S_);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Base { constructor(v) { this.zValue = v; } get zDoubled() { return this.zValue * 2; } set zDoubled(v) { this.zValue = v / 2; } zMethod() { return this.zValue + 1; } static zCreate(v) { return new Base(v); } } class Child extends Base { zField = 3; static zCount = 0; ["zComputed"]() { return this.zField; } #zSecret = 4; get zBoth() { return this.#zSecret + this.zField; } } const c = new Child(4); c.zDoubled = 20; console.log(c.zValue, c.zDoubled, c.zMethod(), c.zComputed(), Child.zCount, Base.zCreate(2).zMethod(), c.zBoth);
 ```

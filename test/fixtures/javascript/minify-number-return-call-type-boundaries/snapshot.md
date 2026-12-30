@@ -243,7 +243,7 @@ Program[0,843] sourceType="module"
 ## prints {"mode":"minify","compress":{"inline":false,"collapse_vars":false,"reduce_funcs":false},"mangle":true,"ecma":2020}: code
 
 ```
-!function(){function n(n){return n+0}function o(n,o){return n|o}function e(n){if(n)return 0}function r(n){return n*0}function l(n){return n*1}let t=n=>+n,c={get nan(){return console.log(`read-nan`),1/0},get zero(){console.log(`read-zero`);return-0}};console.log(`plus`,n(`0`)===0),console.log(`bigint`,o(1n,0n)===1),console.log(`fallthrough`,e(!1)===null),console.log(`nan`,r(c.nan)==0,r(c.nan)!=0),console.log(`zero`,l(c.zero)==0,1/l(c.zero)==-1/0),console.log(`arrow`,t(`2`)==2)}();
+!function(){function n(n){return n+0}function o(n,o){return n|o}function e(n){if(n)return 0}function r(n){return n*0}function t(n){return n*1}let l=n=>+n,c={get nan(){return console.log(`read-nan`),1/0},get zero(){console.log(`read-zero`);return-0}};console.log(`plus`,n(`0`)===0),console.log(`bigint`,o(1n,0n)===1),console.log(`fallthrough`,e(!1)===null),console.log(`nan`,r(c.nan)==0,r(c.nan)!=0),console.log(`zero`,t(c.zero)==0,1/t(c.zero)==-1/0),console.log(`arrow`,l(`2`)==2)}();
 ```
 
 ## prints {"mode":"copy"}: code

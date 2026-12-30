@@ -67,7 +67,7 @@ const r=new RegExp("a","g");function run(str,r){let m;while(m=r.exec(str)){conso
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-const r=RegExp(`a`,`g`);function run(e,n){let c;for(;c=n.exec(e);)console.log(c)}run(`abcda`,r);
+const r=RegExp(`a`,`g`);function run(e,n){let o;for(;o=n.exec(e);)console.log(o)}run(`abcda`,r);
 ```
 
 ## prints {"mode":"copy"}: code

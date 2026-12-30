@@ -144,7 +144,7 @@ function u(){g();var z="z1",w="w2",v="v3";function k(){return w}h(function(){ret
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function u(){return g(),h(function(){return"z1"},function(){return function(){return"v3"}}),function(){return"w2"}}function f(n){let r=()=>this;return[function(r){return r+n},function(){return function(){return this}()},function(){return r()}]}
+function u(){return g(),h(function(){return"z1"},function(){return function(){return"v3"}}),function(){return"w2"}}function f(n){let t=()=>this;return[function(t){return t+n},function(){return function(){return this}()},function(){return t()}]}
 ```
 
 ## prints {"mode":"copy"}: code

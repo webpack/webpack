@@ -46,7 +46,7 @@ function outer(){var a=1,b=2;return a+b}outer();
 ## prints {"mode":"minify","compress":false,"mangle":{"reserved":["n","t"]}}: code
 
 ```
-function outer(){var r=1,u=2;return r+u}outer();
+function outer(){var r=1,e=2;return r+e}outer();
 ```
 
 ## prints {"mode":"copy"}: code

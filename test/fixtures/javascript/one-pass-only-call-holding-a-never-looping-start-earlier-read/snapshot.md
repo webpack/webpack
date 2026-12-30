@@ -62,7 +62,7 @@ Program[0,108] sourceType="module"
 ## prints {"mode":"minify","sourceType":"script","mangle":true,"compress":{}}: code
 
 ```
-!function(){console.log("before",o);var o=5;console.log("after",o)}();
+!function(){console.log("before",e);var e=5;console.log("after",e)}();
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{}}: code
@@ -74,7 +74,7 @@ console.log("before",value);var value=5;console.log("after",value);
 ## prints {"mode":"minify","sourceType":"module","mangle":true,"compress":{}}: code
 
 ```
-console.log("before",o);var o=5;console.log("after",o);
+console.log("before",e);var e=5;console.log("after",e);
 ```
 
 ## prints {"mode":"copy"}: code

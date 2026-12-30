@@ -174,7 +174,7 @@ console.inspectReturnedObject=function(receiver,change){var object={p:function()
 ## prints {"mode":"minify","sourceType":"script","mangle":true,"compress":{"toplevel":true}}: code
 
 ```
-console.inspectReturnedObject=function(e,n){var o={p:function(){return{a:1}}};return n(o),o.p().a+e.p().a},console.log(console.inspectReturnedObject({get p(){return console.log("external-callee-get"),function(){console.log("external-call");return{get a(){return console.log("external-value-get"),109}}}}},function(e){console.log("external-change"),e.p=function(){console.log("external-replacement");return{a:110}}}));
+console.inspectReturnedObject=function(e,n){var t={p:function(){return{a:1}}};return n(t),t.p().a+e.p().a},console.log(console.inspectReturnedObject({get p(){return console.log("external-callee-get"),function(){console.log("external-call");return{get a(){return console.log("external-value-get"),109}}}}},function(e){console.log("external-change"),e.p=function(){console.log("external-replacement");return{a:110}}}));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{"toplevel":true}}: code
@@ -186,7 +186,7 @@ console.inspectReturnedObject=function(receiver,change){var object={p:function()
 ## prints {"mode":"minify","sourceType":"module","mangle":true,"compress":{"toplevel":true}}: code
 
 ```
-console.inspectReturnedObject=function(e,n){var o={p:function(){return{a:1}}};return n(o),o.p().a+e.p().a},console.log(console.inspectReturnedObject({get p(){return console.log("external-callee-get"),function(){console.log("external-call");return{get a(){return console.log("external-value-get"),109}}}}},function(e){console.log("external-change"),e.p=function(){console.log("external-replacement");return{a:110}}}));
+console.inspectReturnedObject=function(e,n){var t={p:function(){return{a:1}}};return n(t),t.p().a+e.p().a},console.log(console.inspectReturnedObject({get p(){return console.log("external-callee-get"),function(){console.log("external-call");return{get a(){return console.log("external-value-get"),109}}}}},function(e){console.log("external-change"),e.p=function(){console.log("external-replacement");return{a:110}}}));
 ```
 
 ## prints {"mode":"copy"}: code

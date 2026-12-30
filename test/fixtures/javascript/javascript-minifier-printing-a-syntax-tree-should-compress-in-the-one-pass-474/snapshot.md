@@ -45,7 +45,7 @@ function f(a){if(a){x();return}y()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"format":{"semicolons":false}}: code
 
 ```
-function f(f){f?x():y()}
+function f(n){n?x():y()}
 ```
 
 ## prints {"mode":"copy"}: code

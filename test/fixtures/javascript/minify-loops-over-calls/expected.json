@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var t=function(e){};whil",
+		"contains": "while(void 0);say(\"walked\")}function stepsOther(e){for(var t=given;t(e",
 		"presets": [
 			"default"
 		],

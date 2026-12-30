@@ -2,13 +2,9 @@
 	{
 		"relation": "second pass",
 		"contains": "function e(e){return NaN**e}console.log(Number.isN",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "A returned numeric power is still read inside a native Number call. The next pass folds that nested call and respells the NaN constructor."
-	},
-	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": ["default"],
-		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
 	}
 ]

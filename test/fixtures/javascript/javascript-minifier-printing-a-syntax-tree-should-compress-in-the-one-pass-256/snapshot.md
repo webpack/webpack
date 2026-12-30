@@ -42,7 +42,7 @@ function f(a){if(a)return;g();h()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f){f||(g(),h())}
+function f(n){n||(g(),h())}
 ```
 
 ## prints {"mode":"copy"}: code

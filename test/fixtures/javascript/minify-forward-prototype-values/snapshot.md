@@ -157,7 +157,7 @@ console.log(Item.label);
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-"use strict";function install(target,methods){for(let method of methods)target[method.key]=method.value}let Item=function(){function Item(){}return install(Item.prototype,[{key:"read",value:function(){return 42}}]),Item}();console.log((new Item).read()),install(Item,[{key:"label",value:"item"}]),console.log(Item.label);
+"use strict";function install(target,methods){for(let method of methods)target[method.key]=method.value}let Item=function(){var methods1;function Item(){}return methods1=[{key:"read",value:function(){return 42}}],install(Item.prototype,methods1),Item}();console.log((new Item).read()),install(Item,[{key:"label",value:"item"}]),console.log(Item.label);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true}: code

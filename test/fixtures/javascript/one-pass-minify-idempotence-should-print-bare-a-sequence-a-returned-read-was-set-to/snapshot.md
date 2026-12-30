@@ -62,12 +62,6 @@ f(), t();
 function f(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}f(),t();
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function f(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}f(),t();
-```
-
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
 
 ```
@@ -243,11 +237,17 @@ g(),h(),function(){throw g(),h()}();
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":false,"mangle":true}: code
 
 ```
-function a(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}a(),t();
+function t(){var t=(g(),h());return t}function a(){var t=(g(),h());throw t}t(),a();
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"inline":false},"mangle":true}: code
 
 ```
-function a(){return g(),h()}function t(){throw g(),h()}a(),t();
+function t(){return g(),h()}function a(){throw g(),h()}t(),a();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}f(),t();
 ```

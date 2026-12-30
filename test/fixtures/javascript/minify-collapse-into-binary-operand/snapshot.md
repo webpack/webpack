@@ -215,13 +215,13 @@ var calls=0;function next(){return++calls}function endOf(unit){var time,dividend
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var calls=0;function next(){return++calls}function endOf(unit){var time=next();return time+=100-((time+100)%100+100)%100-1,unit+time}var box={f:function(){return this===box}};function rest(a){var d,e;return[a-(d=next(),d-1),a+(e=next())+e,a*(d=next()).toString(),a-(d=[next()]).length,(d=box,d.f)(),a-(d={x:next()},d.x*2),a-(d=next(),d-1)+d]}console.log(endOf("t"),rest(10).join(),calls);
+var calls=0;function next(){return++calls}function endOf(unit){var time=next();return time+=100-((time+100)%100+100)%100-1,unit+time}var box={f:function(){return this===box}};function rest(a){var d,e;return[a-((d=next())-1),a+(e=next())+e,a*(d=next()).toString(),a-(d=[next()]).length,(0,(d=box).f)(),a-(d={x:next()}).x*2,a-((d=next())-1)+d]}console.log(endOf("t"),rest(10).join(),calls);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var calls=0;function next(){return++calls}function endOf(unit){var time=next();return time+=100-((time+100)%100+100)%100-1,unit+time}var box={f:function(){return this===box}};function rest(a){var d,e;return[a-(d=next(),d-1),a+(e=next())+e,a*(d=next()).toString(),a-(d=[next()]).length,(d=box,d.f)(),a-(d={x:next()},d.x*2),a-(d=next(),d-1)+d]}console.log(endOf(`t`),rest(10).join(),calls);
+var calls=0;function next(){return++calls}function endOf(unit){var time=next();return time+=100-((time+100)%100+100)%100-1,unit+time}var box={f:function(){return this===box}};function rest(a){var d,e;return[a-((d=next())-1),a+(e=next())+e,a*(d=next()).toString(),a-(d=[next()]).length,(0,(d=box).f)(),a-(d={x:next()}).x*2,a-((d=next())-1)+d]}console.log(endOf(`t`),rest(10).join(),calls);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -253,7 +253,7 @@ const log=[],note=n=>(log.push(n),n%3);function branch(n,o){n?note(1):(note(2),o
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let n=[],o=o=>(n.push(o),o%3);for(let e of[function(n,t){n?o(1):(o(2),t&&o(3))},function(n,t){n?o(4):t&&o(5)},function(n){if(n)o(6);else for(let n=0;n<2;n++)o(7)},function(n){n&&(o(8),o(9))}])e(0,1),e(1,1),e(0,0),n.push("|");console.log(n.join(""));
+let n=[],o=o=>(n.push(o),o%3);for(let t of[function(n,t){n?o(1):(o(2),t&&o(3))},function(n,t){n?o(4):t&&o(5)},function(n){if(n)o(6);else for(let n=0;n<2;n++)o(7)},function(n){n&&(o(8),o(9))}])t(0,1),t(1,1),t(0,0),n.push("|");console.log(n.join(""));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"conditionals":false},"mangle":false}: code

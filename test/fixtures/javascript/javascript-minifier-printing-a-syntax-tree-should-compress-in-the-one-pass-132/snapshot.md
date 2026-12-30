@@ -88,7 +88,7 @@ function f(a,b,c){for(const t of a){if(t<1)continue;if(t>9){continue}g(t)}if(a)r
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(t,f,n){for(let f of t)f<1||f>9||g(f);t||(f=n)||(t??f)||(n&&break_(),g())}
+function f(t,n,i){for(let n of t)n<1||n>9||g(n);t||(n=i)||(t??n)||(i&&break_(),g())}
 ```
 
 ## prints {"mode":"copy"}: code

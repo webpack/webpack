@@ -43,7 +43,7 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-{let a=g();using b=a;h(b)}
+{let n=g();using a=n;h(a)}
 ```
 
 ## prints {"mode":"copy"}: code

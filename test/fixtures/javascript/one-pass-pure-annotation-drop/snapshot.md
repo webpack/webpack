@@ -183,9 +183,9 @@ var log=[];function a(v){return{x:function(){return this},y:v}}function b(){retu
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"format":{"preserve_annotations":true,"comments":"all"}}: code
 
 ```
-var a=[];function n(a){return{x:function(){return this},y:a}}function o(){return a.push("b"),2}n(5).x();
-/*@__PURE__*/n(6).y;o();a.length>100;
-/*! kept */var t=/*@__PURE__*/n(10);console.log(a.join(),t.y,o());
+var n=[];function a(n){return{x:function(){return this},y:n}}function o(){return n.push("b"),2}a(5).x();
+/*@__PURE__*/a(6).y;o();n.length>100;
+/*! kept */var t=/*@__PURE__*/a(10);console.log(n.join(),t.y,o());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -61,7 +61,7 @@ function f(o){const[,a]=o,{b}=o;const[c]=o;c=1;return a+b+c}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(o){const[,c]=o,{b:n}=o,[t]=o;return t=1,c+n+t}
+function f(o){const[,n]=o,{b:c}=o,[t]=o;return t=1,n+c+t}
 ```
 
 ## prints {"mode":"copy"}: code

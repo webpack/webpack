@@ -103,7 +103,7 @@ var count=3,second="b";function kept(index){var parts="a,b".split(",");parts[1]=
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-var count=3,second="b";function kept(t){var a="a,b".split(",");a[1]="x";return["a,b,c".split(",")[5],"a,b,c".split(",")[t],a]}console.log(count,second,kept(0));
+var count=3,second="b";function kept(t){var n="a,b".split(",");n[1]="x";return["a,b,c".split(",")[5],"a,b,c".split(",")[t],n]}console.log(count,second,kept(0));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code

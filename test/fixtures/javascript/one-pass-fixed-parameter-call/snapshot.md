@@ -131,7 +131,7 @@ console.items={0:"first",1:"last",length:2,eq:function(jqLite,index){"use strict
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-console.items={0:"first",1:"last",length:2,eq:function(e,n){"use strict";return e(n>=0?this[n]:this[this.length+n])}},console.log(console.items.eq(function(e){return console.log("call",e),e},{valueOf:function(){return console.log("convert"),0}}));
+console.items={0:"first",1:"last",length:2,eq:function(e,t){"use strict";return e(t>=0?this[t]:this[this.length+t])}},console.log(console.items.eq(function(e){return console.log("call",e),e},{valueOf:function(){return console.log("convert"),0}}));
 ```
 
 ## prints {"mode":"copy"}: code

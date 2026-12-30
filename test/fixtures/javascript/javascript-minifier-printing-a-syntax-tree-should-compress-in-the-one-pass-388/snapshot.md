@@ -37,7 +37,7 @@ function*f(a,b){return a?a:yield}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function*f(a,n){return a?a:yield}
+function*f(n,a){return n?n:yield}
 ```
 
 ## prints {"mode":"copy"}: code

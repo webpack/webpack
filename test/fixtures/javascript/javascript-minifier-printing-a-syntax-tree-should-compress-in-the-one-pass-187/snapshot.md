@@ -45,7 +45,7 @@ function f(a,c){var b=(a,(c+1).x);return b}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a,c){return(c+1).x}
+function f(n,r){return(r+1).x}
 ```
 
 ## prints {"mode":"copy"}: code

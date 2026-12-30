@@ -63,7 +63,7 @@ function f(a,b){var r=function(x,y){var v;v=g(y);return v}(a,b);return[r,r]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(r,n){var v=g(n);return[v,v]}
+function f(r,n){var t=g(n);return[t,t]}
 ```
 
 ## prints {"mode":"copy"}: code

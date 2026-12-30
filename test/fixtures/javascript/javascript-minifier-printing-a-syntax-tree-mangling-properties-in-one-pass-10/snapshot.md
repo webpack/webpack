@@ -110,107 +110,107 @@ var k="zDyn";var o={["zLit"]:1,[k]:2,["zA"+"zB"]:3};o.zLit2=o["zLit"];function p
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{"props":{}}}}}: code
 
 ```
-var k="zDyn",o={["o"]:1,[k]:2,["L"]:3};o.i=o.o;function pick(z){return o[z?"o":"i"]}console.log(o.o,o.i,o.L,o.L,pick(!0),pick(!1),o?.o,globalThis.zGlobal);
+var k="zDyn",o={["o"]:1,[k]:2,["L"]:3};o.i=o.o;function pick(i){return o[i?"o":"i"]}console.log(o.o,o.i,o.L,o.L,pick(!0),pick(!1),o?.o,globalThis.zGlobal);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{"props":{}}}}}: code
 
 ```
-var k="zDyn",o={["zLit"]:1,[k]:2,["o"]:3};o.zLit2=o.zLit;function pick(z){return o[z?"zLit":"zLit2"]}console.log(o.zLit,o.zLit2,o.o,o.o,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
+var k="zDyn",o={["zLit"]:1,[k]:2,["o"]:3};o.zLit2=o.zLit;function pick(i){return o[i?"zLit":"zLit2"]}console.log(o.zLit,o.zLit2,o.o,o.o,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{"props":{}}}}}: code
 
 ```
-var k="zDyn",o={["o"]:1,[k]:2,["L"]:3};o.i=o.o;function pick(z){return o[z?"o":"i"]}console.log(o.o,o.i,o.L,o.L,pick(!0),pick(!1),o?.o,globalThis.zGlobal);
+var k="zDyn",o={["o"]:1,[k]:2,["L"]:3};o.i=o.o;function pick(i){return o[i?"o":"i"]}console.log(o.o,o.i,o.L,o.L,pick(!0),pick(!1),o?.o,globalThis.zGlobal);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":"^(zAlpha|zLit|zValue)$","cache":{"props":{}}}}}: code
 
 ```
-var k="zDyn",o={["o"]:1,[k]:2,["zAzB"]:3};o.zLit2=o.o;function pick(z){return o[z?"o":"zLit2"]}console.log(o.o,o.zLit2,o.zAzB,o.zAzB,pick(!0),pick(!1),o?.o,globalThis.zGlobal);
+var k="zDyn",o={["o"]:1,[k]:2,["zAzB"]:3};o.zLit2=o.o;function pick(i){return o[i?"o":"zLit2"]}console.log(o.o,o.zLit2,o.zAzB,o.zAzB,pick(!0),pick(!1),o?.o,globalThis.zGlobal);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":true,"cache":{"props":{}}}}}: code
 
 ```
-var k="zDyn",o={["_$zLit$_"]:1,[k]:2,["_$zAzB$_"]:3};o._$zLit2$_=o._$zLit$_;function pick(z){return o[z?"_$zLit$_":"_$zLit2$_"]}console.log(o._$zLit$_,o._$zLit2$_,o._$zAzB$_,o._$zAzB$_,pick(!0),pick(!1),o?._$zLit$_,globalThis.zGlobal);
+var k="zDyn",o={["_$zLit$_"]:1,[k]:2,["_$zAzB$_"]:3};o._$zLit2$_=o._$zLit$_;function pick(i){return o[i?"_$zLit$_":"_$zLit2$_"]}console.log(o._$zLit$_,o._$zLit2$_,o._$zAzB$_,o._$zAzB$_,pick(!0),pick(!1),o?._$zLit$_,globalThis.zGlobal);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":"S","cache":{"props":{}}}}}: code
 
 ```
-var k="zDyn",o={["_$zLit$S_"]:1,[k]:2,["_$zAzB$S_"]:3};o._$zLit2$S_=o._$zLit$S_;function pick(z){return o[z?"_$zLit$S_":"_$zLit2$S_"]}console.log(o._$zLit$S_,o._$zLit2$S_,o._$zAzB$S_,o._$zAzB$S_,pick(!0),pick(!1),o?._$zLit$S_,globalThis.zGlobal);
+var k="zDyn",o={["_$zLit$S_"]:1,[k]:2,["_$zAzB$S_"]:3};o._$zLit2$S_=o._$zLit$S_;function pick(i){return o[i?"_$zLit$S_":"_$zLit2$S_"]}console.log(o._$zLit$S_,o._$zLit2$S_,o._$zAzB$S_,o._$zAzB$S_,pick(!0),pick(!1),o?._$zLit$S_,globalThis.zGlobal);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{"props":{}}}}}: code
 
 ```
-var k="zDyn",o={["o"]:1,[k]:2,["L"]:3};o.i=o.o;function pick(z){return o[z?"o":"i"]}console.log(o.o,o.i,o.L,o.L,pick(!0),pick(!1),o?.o,globalThis.u);
+var k="zDyn",o={["o"]:1,[k]:2,["L"]:3};o.i=o.o;function pick(i){return o[i?"o":"i"]}console.log(o.o,o.i,o.L,o.L,pick(!0),pick(!1),o?.o,globalThis.u);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"only_annotated":true,"cache":{"props":{}}}}}: code
 
 ```
-var k="zDyn",o={["zLit"]:1,[k]:2,["zAzB"]:3};o.zLit2=o.zLit;function pick(z){return o[z?"zLit":"zLit2"]}console.log(o.zLit,o.zLit2,o.zAzB,o.zAzB,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
+var k="zDyn",o={["zLit"]:1,[k]:2,["zAzB"]:3};o.zLit2=o.zLit;function pick(i){return o[i?"zLit":"zLit2"]}console.log(o.zLit,o.zLit2,o.zAzB,o.zAzB,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{"props":{}}}}}: code
 
 ```
-var k="zDyn",o={["zLit"]:1,[k]:2,["L"]:3};o.o=o.zLit;function pick(z){return o[z?"zLit":"zLit2"]}console.log(o.i,o.o,o.L,o.L,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
+var k="zDyn",o={["zLit"]:1,[k]:2,["L"]:3};o.o=o.zLit;function pick(i){return o[i?"zLit":"zLit2"]}console.log(o.i,o.o,o.L,o.L,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{}}}}: code
+
+```
+var k="zDyn",o={["o"]:1,[k]:2,["L"]:3};o.i=o.o;function pick(i){return o[i?"o":"i"]}console.log(o.o,o.i,o.L,o.L,pick(!0),pick(!1),o?.o,globalThis.zGlobal);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{}}}}: code
+
+```
+var k="zDyn",o={["zLit"]:1,[k]:2,["o"]:3};o.zLit2=o.zLit;function pick(i){return o[i?"zLit":"zLit2"]}console.log(o.zLit,o.zLit2,o.o,o.o,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{}}}}: code
+
+```
+var k="zDyn",o={["zLit"]:1,[k]:2,["L"]:3};o.o=o.zLit;function pick(i){return o[i?"zLit":"zLit2"]}console.log(o.i,o.o,o.L,o.L,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":{"regexp":"^_"},"cache":{}}}}: code
+
+```
+var k="zDyn",o={["zLit"]:1,[k]:2,["zAzB"]:3};o.zLit2=o.zLit;function pick(i){return o[i?"zLit":"zLit2"]}console.log(o.zLit,o.zLit2,o.zAzB,o.zAzB,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":"^(zAlpha|zLit|zValue)$","cache":{}}}}: code
+
+```
+var k="zDyn",o={["o"]:1,[k]:2,["zAzB"]:3};o.zLit2=o.o;function pick(i){return o[i?"o":"zLit2"]}console.log(o.o,o.zLit2,o.zAzB,o.zAzB,pick(!0),pick(!1),o?.o,globalThis.zGlobal);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":true,"cache":{}}}}: code
+
+```
+var k="zDyn",o={["_$zLit$_"]:1,[k]:2,["_$zAzB$_"]:3};o._$zLit2$_=o._$zLit$_;function pick(i){return o[i?"_$zLit$_":"_$zLit2$_"]}console.log(o._$zLit$_,o._$zLit2$_,o._$zAzB$_,o._$zAzB$_,pick(!0),pick(!1),o?._$zLit$_,globalThis.zGlobal);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":"S","cache":{}}}}: code
+
+```
+var k="zDyn",o={["_$zLit$S_"]:1,[k]:2,["_$zAzB$S_"]:3};o._$zLit2$S_=o._$zLit$S_;function pick(i){return o[i?"_$zLit$S_":"_$zLit2$S_"]}console.log(o._$zLit$S_,o._$zLit2$S_,o._$zAzB$S_,o._$zAzB$S_,pick(!0),pick(!1),o?._$zLit$S_,globalThis.zGlobal);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{}}}}: code
+
+```
+var k="zDyn",o={["o"]:1,[k]:2,["L"]:3};o.i=o.o;function pick(i){return o[i?"o":"i"]}console.log(o.o,o.i,o.L,o.L,pick(!0),pick(!1),o?.o,globalThis.u);
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 var k = "zDyn"; var o = { ["zLit"]: 1, [k]: 2, ["zA" + "zB"]: 3 }; o.zLit2 = o["zLit"]; function pick(c) { return o[c ? "zLit" : "zLit2"]; } console.log(o.zLit, o.zLit2, o.zAzB, o["zA" + "zB"], pick(true), pick(false), o?.["zLit"], globalThis.zGlobal);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{}}}}: code
-
-```
-var k="zDyn",o={["o"]:1,[k]:2,["L"]:3};o.i=o.o;function pick(z){return o[z?"o":"i"]}console.log(o.o,o.i,o.L,o.L,pick(!0),pick(!1),o?.o,globalThis.zGlobal);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{}}}}: code
-
-```
-var k="zDyn",o={["zLit"]:1,[k]:2,["o"]:3};o.zLit2=o.zLit;function pick(z){return o[z?"zLit":"zLit2"]}console.log(o.zLit,o.zLit2,o.o,o.o,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{}}}}: code
-
-```
-var k="zDyn",o={["zLit"]:1,[k]:2,["L"]:3};o.o=o.zLit;function pick(z){return o[z?"zLit":"zLit2"]}console.log(o.i,o.o,o.L,o.L,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":{"regexp":"^_"},"cache":{}}}}: code
-
-```
-var k="zDyn",o={["zLit"]:1,[k]:2,["zAzB"]:3};o.zLit2=o.zLit;function pick(z){return o[z?"zLit":"zLit2"]}console.log(o.zLit,o.zLit2,o.zAzB,o.zAzB,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":"^(zAlpha|zLit|zValue)$","cache":{}}}}: code
-
-```
-var k="zDyn",o={["o"]:1,[k]:2,["zAzB"]:3};o.zLit2=o.o;function pick(z){return o[z?"o":"zLit2"]}console.log(o.o,o.zLit2,o.zAzB,o.zAzB,pick(!0),pick(!1),o?.o,globalThis.zGlobal);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":true,"cache":{}}}}: code
-
-```
-var k="zDyn",o={["_$zLit$_"]:1,[k]:2,["_$zAzB$_"]:3};o._$zLit2$_=o._$zLit$_;function pick(z){return o[z?"_$zLit$_":"_$zLit2$_"]}console.log(o._$zLit$_,o._$zLit2$_,o._$zAzB$_,o._$zAzB$_,pick(!0),pick(!1),o?._$zLit$_,globalThis.zGlobal);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":"S","cache":{}}}}: code
-
-```
-var k="zDyn",o={["_$zLit$S_"]:1,[k]:2,["_$zAzB$S_"]:3};o._$zLit2$S_=o._$zLit$S_;function pick(z){return o[z?"_$zLit$S_":"_$zLit2$S_"]}console.log(o._$zLit$S_,o._$zLit2$S_,o._$zAzB$S_,o._$zAzB$S_,pick(!0),pick(!1),o?._$zLit$S_,globalThis.zGlobal);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{}}}}: code
-
-```
-var k="zDyn",o={["o"]:1,[k]:2,["L"]:3};o.i=o.o;function pick(z){return o[z?"o":"i"]}console.log(o.o,o.i,o.L,o.L,pick(!0),pick(!1),o?.o,globalThis.u);
 ```

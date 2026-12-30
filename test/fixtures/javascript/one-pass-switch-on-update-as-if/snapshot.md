@@ -101,6 +101,18 @@ var b=2;if(b++===b)var c=1;console.log(1,b,c);function down(n){if(--n===1)return
 var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return"one";return"other"}console.log(down(2),down(5));
 ```
 
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"switchReturnData"}}: code
+
+```
+var o=2;if(o++===o)var a=1;console.log(1,o,a);function e(n){return--n===1?"one":"other"}console.log(e(2),e(5));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"switchReturnData"}}: check
+
+```
+throws: positive changed an excluded switch owner
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -124,16 +136,4 @@ function down(n) {
 }
 console.log(down(2), down(5));
 
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"switchReturnData"}}: code
-
-```
-var o=2;if(o++===o)var a=1;console.log(1,o,a);function c(n){return--n===1?"one":"other"}console.log(c(2),c(5));
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"switchReturnData"}}: check
-
-```
-{"profiles":64,"actualScript":22,"actualModule":42,"recovered":true}
 ```

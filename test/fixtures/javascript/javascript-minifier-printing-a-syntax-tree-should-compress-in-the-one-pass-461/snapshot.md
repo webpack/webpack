@@ -38,5 +38,5 @@ throws: Unexpected token (1:44)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){switch(n){case typeof t:n:function t(){}return 1}return 2}
+function f(t){switch(t){case typeof n:t:function n(){}return 1}return 2}
 ```

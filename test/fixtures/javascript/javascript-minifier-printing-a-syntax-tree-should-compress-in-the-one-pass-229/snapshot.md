@@ -51,7 +51,7 @@ v=function(a,b){"a"+ +b;"a"+ ++b;b+++"a"};
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-v=function(a,b){+b,""+ ++b,b+++""};
+v=function(a,n){+n,""+ ++n,n+++""};
 ```
 
 ## prints {"mode":"copy"}: code

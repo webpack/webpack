@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function e(n,t){return(n?1:t)+1}t(e(1,5)),t(e(0,5));function o(n,t){re",
+		"contains": "1+1),t(5+1),t(1),t(2),t((t(\"passed\"),3)),t(function(){return t(\"local\"",
 		"presets": [
 			"default"
 		],

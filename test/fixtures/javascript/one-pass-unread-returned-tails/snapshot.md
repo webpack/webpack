@@ -443,7 +443,7 @@ var l=[],a=function(a){l.push(a)};a(1),a(2),a(3),a(4),a(5),a(6),(l=>a(l.a+l.a))(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[],log=function(value){seen.push(value)};log(1),log(2),log(3),log(4),log(5),log(6),(value=>log(value.a+value.a))({a:8}),(value=>({}.constructor.call(log,value.a,value.a)))({a:8}),(value=>(log(value.a),log(value.a)))({a:8}),(value=>(log(value.a),log(value.a)))({a:8}),(value=>(log(value.a),log(value.a)))({a:8}),(value=>(log(value.a),log(value.a+1)))({a:10}),((first=log(11))=>(log(12),log(13)))(),((first=log(14))=>(log(15),log(16)))(),((first=log(20))=>(log(21),log(22)))();var count=0,Counter=function(value){count+=value};((first=log(17))=>new Counter(1))(),((first=log(18))=>count+=1)(),((first=log(19))=>count++)(),log((log(7),6));var object={toString:function(){log("toString");return"o"}};log(object),`${object}`,console.log(seen.join(),count);
+var seen=[],log=function(value){seen.push(value)};log(1),log(2),log(3),log(4),log(5),log(6),(value=>log(value.a+value.a))({a:8}),(value=>({}.constructor.call(log,value.a,value.a)))({a:8}),(value=>(log(value.a),log(value.a)))({a:8}),(value=>(log(value.a),log(value.a)))({a:8}),(value=>(log(value.a),log(value.a)))({a:8}),(value=>(log(value.a),log(value.a+1)))({a:10}),((first=log(11))=>(log(12),log(13)))(),((first=log(14))=>(log(15),log(16)))(),((first=log(20))=>(log(21),log(22)))();var count=0,Counter=function(value){count+=value};((first=log(17))=>new Counter(1))(),((first=log(18))=>count+=1)(),((first=log(19))=>count++)(),log((log(7),6));var object={toString:function(){log("toString");return"o"}};(value=>(log(value),`${value}`))(object),console.log(seen.join(),count);
 ```
 
 ## prints {"mode":"copy"}: code

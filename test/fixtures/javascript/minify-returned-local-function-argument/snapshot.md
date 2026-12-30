@@ -167,7 +167,7 @@ console.log(
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-"use strict";function argument(){return console.log("argument"),2}console.log(42),console.log(function(){return e;function e(u){return u>1?e(u-1):u}}()(3)),console.log(function(e){return console.log(arguments[0],e),e}(argument()));
+"use strict";function argument(){return console.log("argument"),2}console.log(42),console.log(function(){return e;function e(n){return n>1?e(n-1):n}}()(3)),console.log(function(e){return console.log(arguments[0],e),e}(argument()));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
@@ -179,7 +179,7 @@ console.log(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-"use strict";console.log(42),console.log(function(){return e;function e(u){return u>1?e(u-1):u}}()(3)),console.log(function(e){return console.log(arguments[0],e),e}((console.log("argument"),2)));
+"use strict";console.log(42),console.log(function(){return e;function e(n){return n>1?e(n-1):n}}()(3)),console.log(function(e){return console.log(arguments[0],e),e}((console.log("argument"),2)));
 ```
 
 ## prints {"mode":"copy"}: code

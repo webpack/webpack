@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only: p -> t, e -> r, r -> e, …",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],

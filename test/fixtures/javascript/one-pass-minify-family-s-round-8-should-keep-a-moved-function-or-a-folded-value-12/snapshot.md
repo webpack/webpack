@@ -55,12 +55,6 @@ console.log(g(1, 2));
 function g(a,b){var r=a+b;return[r][0].toFixed(1)}console.log(g(1,2));
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function g(a,b){var r=a+b;return[r][0].toFixed(1)}console.log(g(1,2))
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
@@ -70,11 +64,17 @@ function g(a,b){return(a+b).toFixed(1)}console.log(g(1,2));
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"sourceType":"script"}: code
 
 ```
-function g(o,r){return(o+r).toFixed(1)}console.log(g(1,2));
+function g(r,o){return(r+o).toFixed(1)}console.log(g(1,2));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"module"}: code
 
 ```
 console.log("3.0");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(a,b){var r=a+b;return[r][0].toFixed(1)}console.log(g(1,2))
 ```

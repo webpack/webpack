@@ -90,7 +90,7 @@ class Local{}Local.extra=1;export async function sums(){let a=(0).pairs;for(let[
 
 ```
 // kept
-class Local{}Local.extra=1;export async function sums(){let a=(0).pairs;for(let[o,e]of a);}export async function loops(value){for(;;)for(;eval(value)&&value.tag!==1;);}
+class Local{}Local.extra=1;export async function sums(){let a=(0).pairs;for(let[e,o]of a);}export async function loops(value){for(;;)for(;eval(value)&&value.tag!==1;);}
 ```
 
 ## prints {"mode":"copy"}: code

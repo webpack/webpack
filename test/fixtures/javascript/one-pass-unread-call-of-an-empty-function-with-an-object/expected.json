@@ -1,8 +1,0 @@
-[
-  {
-    "relation": "idempotence",
-    "contains": "rename-only",
-    "presets": ["default"],
-    "why": "known bug: removing an empty function changes the character frequencies used to choose local names; the next pass swaps equivalent local names"
-  }
-]

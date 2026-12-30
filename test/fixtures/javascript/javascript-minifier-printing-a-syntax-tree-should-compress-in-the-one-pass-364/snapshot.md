@@ -44,7 +44,7 @@ function f(x){x=x-(a-b);h(x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(x){h(x-(a-b))}
+function f(n){h(n-(a-b))}
 ```
 
 ## prints {"mode":"copy"}: code

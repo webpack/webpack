@@ -166,7 +166,7 @@ const log=[],attempt=t=>{try{return t()}catch{return`caught`}finally{log.push(`f
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-let o=[],l=l=>{try{return l()}catch{return`caught`}finally{o.push(`f`)}};console.log(l(()=>{throw 1}),l(()=>2),5,15,1e3,`a`,65535);let t=3;do{try{if(t===2)continue;o.push(t)}catch{}}while(--t);console.log(o.join()),console.log((o=>`symbol`==typeof o?`symbol`:typeof o)(Symbol()),`object`);
+let o=[],t=t=>{try{return t()}catch{return`caught`}finally{o.push(`f`)}};console.log(t(()=>{throw 1}),t(()=>2),5,15,1e3,`a`,65535);let l=3;do{try{if(l===2)continue;o.push(l)}catch{}}while(--l);console.log(o.join()),console.log((o=>`symbol`==typeof o?`symbol`:typeof o)(Symbol()),`object`);
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

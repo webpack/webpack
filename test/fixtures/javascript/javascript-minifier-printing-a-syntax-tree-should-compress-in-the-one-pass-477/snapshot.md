@@ -126,13 +126,7 @@ function f(a){if(a){x();throw e}y()}for(;;){if(b){x();break}y()}function g(a){if
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f){if(f){x();throw e}y()}for(;;){if(b){x();break}y()}function g(f){f||y()}function h(f){f&&x()}for(;;){if(b){x();continue}y()}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-function f(a){if(a){x();throw e}y()}for(;;){if(b){x();break}y()}function g(a){if(a){0;return}y()}function h(a){if(a){x();return}0}for(;;){if(b){x();continue}let q=y()}
+function f(n){if(n){x();throw e}y()}for(;;){if(b){x();break}y()}function g(n){n||y()}function h(n){n&&x()}for(;;){if(b){x();continue}y()}
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"loopExits"}}: code
@@ -145,4 +139,10 @@ for(;;){if(b){x();break}y()}for(;;)b?x():y();
 
 ```
 {"profiles":46,"actualScript":22,"actualModule":24,"recovered":true}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a){x();throw e}y()}for(;;){if(b){x();break}y()}function g(a){if(a){0;return}y()}function h(a){if(a){x();return}0}for(;;){if(b){x();continue}let q=y()}
 ```

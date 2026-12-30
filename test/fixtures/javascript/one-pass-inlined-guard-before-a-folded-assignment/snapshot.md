@@ -76,7 +76,7 @@ var x={y:1};x.y=2,console.log(x.y);
 ## prints {"mode":"minify","compress":{},"mangle":true,"toplevel":true}: code
 
 ```
-var f={y:1};f.y=2,console.log(f.y);
+var n={y:1};n.y=2,console.log(n.y);
 ```
 
 ## prints {"mode":"copy"}: code

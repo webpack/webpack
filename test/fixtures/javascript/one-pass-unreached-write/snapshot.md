@@ -184,7 +184,7 @@ function afterReturn(){var a=1,b=0;!function(){b++;return;a=2}();console.log(a)}
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(1),console.log(void 0),console.log(function(){var a="kept";return console.log(a),a}(),3,function(){var a=1;if(Math.random()<2)a=2;return a}());
+var a1;console.log(1),console.log(void 0),console.log((a1="kept",console.log(a1),a1),3,function(){var a=1;if(Math.random()<2)a=2;return a}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

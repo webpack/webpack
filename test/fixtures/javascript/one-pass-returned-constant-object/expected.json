@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";var o={get value(){a++;return\"getter\"}};console.log(o.value,a);functi",
+		"contains": ";var c={get value(){a++;return\"getter\"}};console.log(c.value,a);functi",
 		"presets": [
 			"default"
 		],

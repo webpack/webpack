@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "console.log(3,\"b\",function(){var n=\"a,b\".split(\",\");n[1]=\"x\";return[\"a",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

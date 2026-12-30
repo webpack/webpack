@@ -56,7 +56,7 @@ x=[()=>void 0,()=>undefined,()=>void 0,a=>void 0,()=>void f(),()=>g];
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=[()=>{},()=>{},()=>{},d=>{},()=>void f(),()=>g];
+x=[()=>{},()=>{},()=>{},i=>{},()=>void f(),()=>g];
 ```
 
 ## prints {"mode":"copy"}: code

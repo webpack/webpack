@@ -222,7 +222,7 @@ function bumped(count){count++;console.log(count*1)}bumped(2);function added(tex
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(3),console.log("ab",5),console.log(function(step){return--step}(10));function twice(value){value++,console.log(value)}twice(1),twice(2),function(value){value++,console.log(value)}.apply(null,[5]),function(value){value++,console.log(value,arguments[0])}(7);function looped(value){value++,console.log(value)}for(var i=0;i<2;i++)looped(i);
+console.log(3),console.log("ab",5),console.log(function(step){return--step}(10));function twice(value){value++,console.log(value)}twice(1),twice(2),function(value){value++,console.log(value)}.apply(null,[5]),function(value){value++,console.log(value,arguments[0])}(7);for(var i=0;i<2;i++)!function(value){value++,console.log(value)}(i);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

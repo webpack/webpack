@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "(e=2)||{});return e})()),console.log((()=>{let e={self(){return this==",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

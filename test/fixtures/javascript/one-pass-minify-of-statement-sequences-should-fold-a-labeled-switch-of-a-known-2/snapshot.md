@@ -57,7 +57,7 @@ function s(x,y){A:switch(1){case 1:x();y();break;case 2:y()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function s(c,s){c(),s()}
+function s(e,s){e(),s()}
 ```
 
 ## prints {"mode":"copy"}: code

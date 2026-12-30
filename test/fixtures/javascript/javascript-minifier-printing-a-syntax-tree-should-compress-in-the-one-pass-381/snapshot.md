@@ -39,7 +39,7 @@ function f(a,b){return a?a:b=1}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a,n){return a?a:1}
+function f(n,a){return n?n:1}
 ```
 
 ## prints {"mode":"copy"}: code

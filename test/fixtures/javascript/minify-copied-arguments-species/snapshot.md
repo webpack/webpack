@@ -123,7 +123,7 @@ function collect(){var values=[];for(var index=0;index<arguments.length;index++)
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":true,"module":true}: code
 
 ```
-function o(){var o=[...arguments];return o.concat(0)}globalThis.previous=Array.prototype.concat;try{Array.prototype.concat=function(){return this.length},console.log(`concat`,o(1,2),o(3))}finally{Array.prototype.concat=globalThis.previous}
+function t(){var t=[...arguments];return t.concat(0)}globalThis.previous=Array.prototype.concat;try{Array.prototype.concat=function(){return this.length},console.log(`concat`,t(1,2),t(3))}finally{Array.prototype.concat=globalThis.previous}
 ```
 
 ## prints {"mode":"copy"}: code

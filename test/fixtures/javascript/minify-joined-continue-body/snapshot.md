@@ -79,6 +79,18 @@ run(() => ++index <= 3, () => index === 2, (value) => console.log(value));
 function run(test,skip,hit){while(test()){hit("test");if(skip())continue;else hit("body");hit("end")}}let index=0;run(()=>++index<=3,()=>index===2,value=>console.log(value));
 ```
 
+## prints {"mode":"minify","compress":{"inline":false},"mangle":false}: code
+
+```
+function run(test,skip,hit){for(;test();)hit("test"),skip()||(hit("body"),hit("end"))}let index=0;run(()=>++index<=3,()=>index===2,value=>console.log(value));
+```
+
+## prints {"mode":"minify","compress":{"inline":false},"mangle":true}: code
+
+```
+function run(e,t,i){for(;e();)i("test"),t()||(i("body"),i("end"))}let index=0;run(()=>++index<=3,()=>index===2,e=>console.log(e));
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -93,16 +105,4 @@ function run(test, skip, hit) {
 let index = 0;
 run(() => ++index <= 3, () => index === 2, value => console.log(value));
 
-```
-
-## prints {"mode":"minify","compress":{"inline":false},"mangle":false}: code
-
-```
-function run(test,skip,hit){for(;test();)hit("test"),skip()||(hit("body"),hit("end"))}let index=0;run(()=>++index<=3,()=>index===2,value=>console.log(value));
-```
-
-## prints {"mode":"minify","compress":{"inline":false},"mangle":true}: code
-
-```
-function run(e,i,t){for(;e();)t("test"),i()||(t("body"),t("end"))}let index=0;run(()=>++index<=3,()=>index===2,e=>console.log(e));
 ```

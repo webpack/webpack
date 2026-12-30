@@ -38,7 +38,7 @@ function f(b){return b+1}export default f;
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"module":true}: code
 
 ```
-export default(function(f){return f+1});
+export default(function(t){return t+1});
 ```
 
 ## prints {"mode":"copy"}: code

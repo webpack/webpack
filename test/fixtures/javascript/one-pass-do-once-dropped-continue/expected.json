@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var c=0;c++,c>9||console.log(\"continue\",c),console.log(c);",
+		"contains": "var l=0;l++,l>9||console.log(\"continue\",l),console.log(l);",
 		"presets": [
 			"default"
 		],

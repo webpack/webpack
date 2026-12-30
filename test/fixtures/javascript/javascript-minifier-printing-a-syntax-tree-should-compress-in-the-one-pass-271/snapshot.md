@@ -40,7 +40,7 @@ function f(a){if(a)return;while(a)g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a){if(!a)for(;a;)g()}
+function f(n){if(!n)for(;n;)g()}
 ```
 
 ## prints {"mode":"copy"}: code

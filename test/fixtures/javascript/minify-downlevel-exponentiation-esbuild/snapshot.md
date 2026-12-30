@@ -159,7 +159,7 @@ var __pow=Math.pow,_a;const log=[],box={value:3},of=o=>(log.push(o),o);let count
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-var o=Math.pow,a;let e=[],l={value:3},n=o=>(e.push(o),o),t=2;t=o(t,3),l[a=n(`value`)]=o(l[a],n(2)),console.log(t,l.value,o(2,o(3,2)),o(-2,2),o(n(2),n(5)),o(2,-1),(t=o(t,2))+1,e.join());
+var o=Math.pow,e;let t=[],n={value:3},a=o=>(t.push(o),o),l=2;l=o(l,3),n[e=a(`value`)]=o(n[e],a(2)),console.log(l,n.value,o(2,o(3,2)),o(-2,2),o(a(2),a(5)),o(2,-1),(l=o(l,2))+1,t.join());
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

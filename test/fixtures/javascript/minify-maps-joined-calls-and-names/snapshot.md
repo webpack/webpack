@@ -71,13 +71,13 @@ console.log(report(5, 100), report(15, 200), report(25, 300));
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-"use strict";function o(o,e){let t=o+e;return console.log(t),t}console.log(o(5,100),o(15,200),o(25,300));
+"use strict";function e(e,o){let t=e+o;return console.log(t),t}console.log(e(5,100),e(15,200),e(25,300));
 ```
 
 ## prints {"mode":"minify","print":"jsMinify","minimizer":{"sourceMap":"input.map"},"compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-"use strict";function o(o,e){let t=o+e;return console.log(t),t}console.log(o(5,100),o(15,200),o(25,300));
+"use strict";function e(e,o){let t=e+o;return console.log(t),t}console.log(e(5,100),e(15,200),e(25,300));
 ── map
 {"version":3,"file":"index.js","sources":["index.js"],"sourcesContent":["\"use strict\";\n\nfunction report(longOriginalName, offset) {\n\tconst adjusted = longOriginalName + offset;\n\tconsole.log(adjusted);\n\treturn adjusted;\n}\n\nconsole.log(report(5, 100), report(15, 200), report(25, 300));\n"],"names":["report","longOriginalName","offset","adjusted","console"],"mappings":"AAAA,aAEA,SAASA,EAAOC,EAAkBC,GACjC,IAAMC,EAAWF,EAAmBC,EAEpC,OADAE,YAAYD,GACLA,EAGRC,YAAYJ,EAAO,EAAG,KAAMA,EAAO,GAAI,KAAMA,EAAO,GAAI"}
 ```

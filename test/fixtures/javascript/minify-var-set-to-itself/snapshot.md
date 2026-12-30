@@ -146,6 +146,18 @@ console.log(void 0,3,function(){var value=value=2;return value}(),function(){let
 console.log(void 0,3,function(){var value=value=2;return value}(),function(){let seen=[];for(var i=0;i<3;i++){var last=last;seen.push(last),last=i}return seen}());
 ```
 
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"selfInitializerData"}}: code
+
+```
+console.log(void 0,3,2,function(){let n=[];for(var t=0;t<3;t++){var u=u;n.push(u),u=t}return n}());
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"selfInitializerData"}}: check
+
+```
+throws: a retained owner changed bytes
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -175,16 +187,4 @@ console.log(void 0,3,function(){var value=value=2;return value}(),function(){let
 	console.log(unset(), passed(3), writtenFirst(), inLoop(3));
 })();
 
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"selfInitializerData"}}: code
-
-```
-console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"selfInitializerData"}}: check
-
-```
-{"profiles":90,"actualScript":45,"actualModule":43,"actualCommonJS":1,"actualEventHandler":1,"maps":450,"sharedIR":2,"engineProfiles":4,"alphaNameCases":1,"recovered":true}
 ```

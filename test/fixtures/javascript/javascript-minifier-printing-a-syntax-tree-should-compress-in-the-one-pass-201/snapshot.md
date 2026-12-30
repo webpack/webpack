@@ -49,7 +49,7 @@ const f=(a,b)=>{if({}.x)return 1;if(b)return 2;return 3};
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-const f=(r,n)=>n?2:3;
+const f=(r,t)=>t?2:3;
 ```
 
 ## prints {"mode":"copy"}: code

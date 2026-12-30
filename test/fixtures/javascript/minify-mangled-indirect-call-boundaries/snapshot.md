@@ -69,7 +69,7 @@ throws: Binding eval in strict mode (7:16)
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-!function(o){o(),(0,o.bar)(),(0,eval)(`console.log(foo);`)}(),function(o){var l=console;o(),(0,o.bar)(),l(`console.log(foo);`)}();
+!function(o){o(),(0,o.bar)(),(0,eval)(`console.log(foo);`)}(),function(o){var n=console;o(),(0,o.bar)(),n(`console.log(foo);`)}();
 ```
 
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":false,"ecma":2020,"mode":"minify"}: code

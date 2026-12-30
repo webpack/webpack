@@ -40,7 +40,7 @@ function f(a){var b=(a,1);return b}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a){return 1}
+function f(n){return 1}
 ```
 
 ## prints {"mode":"copy"}: code

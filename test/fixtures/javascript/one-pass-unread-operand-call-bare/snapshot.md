@@ -323,7 +323,19 @@ var r={},i=0,o={length:0,needDrain:1,emit(){console.log("d")}},c=0;["a","b"].for
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var r={},ok=1,i=0,o={length:0,needDrain:1,emit(){console.log("d")}},c=0;ok&&["a","b"].forEach(function(t){r[t]||(r[t]=function(){return t})}),i||o.length===0&&o.needDrain&&(o.needDrain=!1,o.emit("drain")),c++,ok&&(c=c||1),ok||i&&c++,ok&&i&&c++,ok??void(i||c++),ok?c+=1:(c=2,i++),ok&&(c>>=1),ok&&c>=1&&i++,ok&&c++,ok&&c++,console.log(Object.keys(r),c,i,o.needDrain);
+var r={},ok=1,i=0,o={length:0,needDrain:1,emit(){console.log("d")}},c=0;ok&&["a","b"].forEach(function(t){r[t]||(r[t]=function(){return t})}),i||function(s){s.length===0&&s.needDrain&&(s.needDrain=!1,s.emit("drain"))}(o),c++,ok&&(c=c||1),ok||i&&c++,ok&&i&&c++,ok??void(i||c++),ok?c+=1:(c=2,i++),ok&&(c>>=1),ok&&c>=1&&i++,ok&&c++,ok&&c++,console.log(Object.keys(r),c,i,o.needDrain);
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"toplevel":true},"mangle":true}: code
+
+```
+var r={},i=0,o={length:0,needDrain:1,emit(){console.log("d")}},c=0;["a","b"].forEach(function(n){r[n]||(r[n]=function(){return n})}),i||o.length===0&&o.needDrain&&(o.needDrain=!1,o.emit("drain")),c++,c=c||1,i&&c++,c+=1,c>>=1,c>=1&&i++,c++,c++,console.log(Object.keys(r),c,i,o.needDrain);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{"toplevel":true},"mangle":true}: code
+
+```
+var n={},o=0,c={length:0,needDrain:1,emit(){console.log("d")}},i=0;["a","b"].forEach(function(o){n[o]||(n[o]=function(){return o})}),o||c.length===0&&c.needDrain&&(c.needDrain=!1,c.emit("drain")),i++,i=i||1,o&&i++,i+=1,i>>=1,i>=1&&o++,i++,i++,console.log(Object.keys(n),i,o,c.needDrain);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -343,16 +355,4 @@ ok&&function(){var q=o?.length;c++}();
 ok&&function(){(()=>c++)()}();
 console.log(Object.keys(r),c,i,o.needDrain);
 
-```
-
-## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"toplevel":true},"mangle":true}: code
-
-```
-var r={},i=0,o={length:0,needDrain:1,emit(){console.log("d")}},c=0;["a","b"].forEach(function(n){r[n]||(r[n]=function(){return n})}),i||o.length===0&&o.needDrain&&(o.needDrain=!1,o.emit("drain")),c++,c=c||1,i&&c++,c+=1,c>>=1,c>=1&&i++,c++,c++,console.log(Object.keys(r),c,i,o.needDrain);
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{"toplevel":true},"mangle":true}: code
-
-```
-var n={},o=0,c={length:0,needDrain:1,emit(){console.log("d")}},i=0;["a","b"].forEach(function(o){n[o]||(n[o]=function(){return o})}),o||c.length===0&&c.needDrain&&(c.needDrain=!1,c.emit("drain")),i++,i=i||1,o&&i++,i+=1,i>>=1,i>=1&&o++,i++,i++,console.log(Object.keys(n),i,o,c.needDrain);
 ```

@@ -89,7 +89,7 @@ function foo(longName,other){var local=longName+other;return local*2}foo(1,2);fo
 ## prints {"mode":"minify","compress":{},"mangle":{},"toplevel":true}: code
 
 ```
-print((new class{#o=1;read(){return this.#o}}).read());
+print((new class{#e=1;read(){return this.#e}}).read());
 ```
 
 ## prints {"mode":"copy"}: code

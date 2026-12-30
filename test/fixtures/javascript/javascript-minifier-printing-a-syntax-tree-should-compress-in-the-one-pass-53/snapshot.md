@@ -46,7 +46,7 @@ function f(H){var x;x=g();H(...x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(x){x(...g())}
+function f(n){n(...g())}
 ```
 
 ## prints {"mode":"copy"}: code

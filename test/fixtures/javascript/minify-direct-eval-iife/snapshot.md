@@ -105,7 +105,7 @@ function test(){(function(module){function FormatSendData(data){}eval()})();func
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-function test(){(function(module){function FormatSendData(t){}eval()})();function n(o){var r=t[o];if(r!==void 0)return r.exports;var u=t[o]={exports:{}};return e[o](u,u.exports,n),u.exports}}test();
+function test(){(function(module){function FormatSendData(t){}eval()})();function n(r){var o=t[r];if(o!==void 0)return o.exports;var i=t[r]={exports:{}};return e[r](i,i.exports,n),i.exports}}test();
 ```
 
 ## prints {"mode":"copy"}: code

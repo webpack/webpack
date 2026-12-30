@@ -80,7 +80,19 @@ export function guarded(items,skips){for(const item of items){if(skips(item))con
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-export function guarded(i,o){for(let t of i)o(t)}console.log("after");
+export function guarded(i,t){for(let e of i)t(e)}console.log("after");
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"check":{"fixture":"actualCalls"}}: code
+
+```
+export function guarded(items,skips){for(let item of items)skips(item)}console.log("after");
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"check":{"fixture":"actualCalls"}}: check
+
+```
+{"profiles":32,"actualScript":14,"actualModule":18,"recovered":true}
 ```
 
 ## prints {"mode":"copy"}: code
@@ -104,16 +116,4 @@ export function guarded(items, skips) {
 })();
 console.log("after");
 
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"check":{"fixture":"actualCalls"}}: code
-
-```
-export function guarded(items,skips){for(let item of items)skips(item)}console.log("after");
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"check":{"fixture":"actualCalls"}}: check
-
-```
-{"profiles":32,"actualScript":14,"actualModule":18,"recovered":true}
 ```

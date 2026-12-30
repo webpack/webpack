@@ -68,12 +68,6 @@ Object.assign(Math,o);function q(a=Number){}var s=String;x=[Math.abs(-1),Number.
 Object.assign(Math,o);function q(a=Number){}var s=String;x=[Math.abs(-1),Number.isNaN(1),"a".concat("b")];
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-Object.assign(Math,o);function q(a=Number){}var s=String;x=[Math.abs(-1),Number.isNaN(1),"a".concat("b")]
-```
-
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"nativeAliasData"}}: code
 
 ```
@@ -83,5 +77,11 @@ Object.assign(Math,o),x=[Math.abs(-1),Number.isNaN(1),"ab"];
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"nativeAliasData"}}: check
 
 ```
-{"profiles":48,"actualScript":19,"actualModule":29,"recovered":true,"originalExecuted":false}
+throws: object-getter changed an excluded argument owner
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.assign(Math,o);function q(a=Number){}var s=String;x=[Math.abs(-1),Number.isNaN(1),"a".concat("b")]
 ```

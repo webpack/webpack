@@ -192,7 +192,7 @@ const events=[];function thenable(value){return{get then(){return events.push("g
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=[];function n(n){return{get then(){return e.push("get then:"+n),function(t,r){throw e.push("call then:"+n),t(n),r(Error("ignored")),Error("ignored")}}}}let t=async function(){try{e.push("start");let t=await n(2);return e.push("await:"+t),n(3)}finally{e.push("finally")}}();e.push("after call"),Promise.resolve().then(()=>e.push("tick")),t.then(n=>console.log(n,e.join("|")));
+let e=[];function t(t){return{get then(){return e.push("get then:"+t),function(n,r){throw e.push("call then:"+t),n(t),r(Error("ignored")),Error("ignored")}}}}let n=async function(){try{e.push("start");let n=await t(2);return e.push("await:"+n),t(3)}finally{e.push("finally")}}();e.push("after call"),Promise.resolve().then(()=>e.push("tick")),n.then(t=>console.log(t,e.join("|")));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

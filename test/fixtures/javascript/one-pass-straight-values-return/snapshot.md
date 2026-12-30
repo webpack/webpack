@@ -205,6 +205,12 @@ console.log(1.5),console.log(4);function divide(){return 3/2}var it=function*(){
 var a=2;a=3/a,console.log(a);var c=1;c++,c+=2,console.log(c);function divide(){return 3/2}function scale(){throw 6}function kept(){var b=2;try{return b=3}finally{console.log(b)}}function*steps(){return yield 1,2}var it=steps();console.log(divide(),divide(),kept(),it.next().value,it.next().value);try{scale()}catch(e){console.log(e)}
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
+
+```
+console.log(1.5),console.log(4);function e(){return 3/2}var t=function*(){return yield 1,2}();console.log(e(),e(),function(){var e=2;try{return e=3}finally{console.log(e)}}(),t.next().value,t.next().value);try{throw 6}catch(e){console.log(e)}
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -246,10 +252,4 @@ try {
 	console.log(e);
 }
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
-
-```
-console.log(1.5),console.log(4);function t(){return 3/2}var n=function*(){return yield 1,2}();console.log(t(),t(),function(){var e=2;try{return e=3}finally{console.log(e)}}(),n.next().value,n.next().value);try{throw 6}catch(e){console.log(e)}
 ```

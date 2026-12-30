@@ -46,7 +46,7 @@ t(function(){new function f(){"use strict";f=1}});
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-t(function(){new function n(){"use strict";n=1}});
+t(function(){new function t(){"use strict";t=1}});
 ```
 
 ## prints {"mode":"copy"}: code

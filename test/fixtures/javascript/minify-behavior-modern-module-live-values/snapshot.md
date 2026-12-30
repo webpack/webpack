@@ -129,7 +129,7 @@ export let value=1;export{value as alias};export const read=()=>value;let events
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":true}: code
 
 ```
-export let value=1;export{value as alias};export const read=()=>value;let e=[],a=read();await Promise.resolve(),value=2,e.push(read());let s=await(async()=>{try{return value++}finally{e.push(read())}})();console.log(a,s,value,e.join("|"));
+export let value=1;export{value as alias};export const read=()=>value;let e=[],a=read();await Promise.resolve(),value=2,e.push(read());let t=await(async()=>{try{return value++}finally{e.push(read())}})();console.log(a,t,value,e.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":true}: code
@@ -144,12 +144,12 @@ export let value=1;export{value as alias};export const read=()=>value;let events
 export let value=1
 export{value as alias}
 export const read=()=>value
-let a=[],e=read()
+let e=[],a=read()
 await Promise.resolve()
 value=2
-a.push(read())
-let l=await(async()=>{try{return value++}finally{a.push(read())}})()
-console.log(e,l,value,a.join("|"))
+e.push(read())
+let o=await(async()=>{try{return value++}finally{e.push(read())}})()
+console.log(a,o,value,e.join("|"))
 
 ```
 

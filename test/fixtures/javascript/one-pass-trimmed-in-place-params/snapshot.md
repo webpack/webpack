@@ -261,7 +261,7 @@ var log=[];console.log(function(){for(var i=0;i<1;i++)log.push(i);return log.len
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];console.log(function(){for(var i=0;i<1;i++)log.push(i);return log.length}(log.push("a"),log.push("b"))),console.log(function(){"use strict";for(var i=0;i<1;i++)log.push(i);return arguments.length+arguments[1]}(1,2)),console.log(function(o,n){for(var i=0;i<1;i++)log.push(i);return arguments.length+arguments[1]}(1,2)),console.log(function o(n,i){for(var r=0;r<1;r++)log.push(r);return o.length}()),console.log((()=>{for(var i=0;i<1;i++)log.push(i);return 3})()),console.log(log.join());
+var log=[];console.log(function(){for(var r=0;r<1;r++)log.push(r);return log.length}(log.push("a"),log.push("b"))),console.log(function(){"use strict";for(var r=0;r<1;r++)log.push(r);return arguments.length+arguments[1]}(1,2)),console.log(function(o,n){for(var r=0;r<1;r++)log.push(r);return arguments.length+arguments[1]}(1,2)),console.log(function o(n,r){for(var i=0;i<1;i++)log.push(i);return o.length}()),console.log((()=>{for(var r=0;r<1;r++)log.push(r);return 3})()),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

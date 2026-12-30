@@ -246,25 +246,25 @@ function deadExpression(){let flag;const unused=function(){flag=true};if(!flag)c
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function deadExpression(){console.log("dead expression")}deadExpression();function deadDeclaration(){console.log("dead declaration")}deadDeclaration();function deadVar(){console.log(void 0)}deadVar();function called(){let flag;flag=!0,flag||console.log("never"),console.log(flag)}called();function passed(run){let flag;run(function(){flag=!0}),console.log(flag)}passed(fn=>fn());function alsoWritten(){console.log(2)}alsoWritten();
+function deadExpression(){console.log("dead expression")}deadExpression();function deadDeclaration(){console.log("dead declaration")}deadDeclaration();function deadVar(){console.log(void 0)}deadVar();function called(){let flag=!0;flag||console.log("never"),console.log(flag)}called();function passed(run){let flag;run(function(){flag=!0}),console.log(flag)}passed(fn=>fn());function alsoWritten(){console.log(2)}alsoWritten();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function deadExpression(){console.log("dead expression")}deadExpression();function deadDeclaration(){console.log("dead declaration")}deadDeclaration();function deadVar(){console.log(void 0)}deadVar();function called(){let n;n=!0,n||console.log("never"),console.log(n)}called();function passed(n){let e;n(function(){e=!0}),console.log(e)}passed(n=>n());function alsoWritten(){console.log(2)}alsoWritten();
+function deadExpression(){console.log("dead expression")}deadExpression();function deadDeclaration(){console.log("dead declaration")}deadDeclaration();function deadVar(){console.log(void 0)}deadVar();function called(){let n=!0;n||console.log("never"),console.log(n)}called();function passed(n){let e;n(function(){e=!0}),console.log(e)}passed(n=>n());function alsoWritten(){console.log(2)}alsoWritten();
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("dead expression"),console.log("dead declaration"),console.log(void 0);{let flag;flag=!0,flag||console.log("never"),console.log(flag)}{let flag;(fn=>fn())(function(){flag=!0}),console.log(flag)}console.log(2);
+console.log("dead expression"),console.log("dead declaration"),console.log(void 0);{let flag=!0;flag||console.log("never"),console.log(flag)}{let flag;(fn=>fn())(function(){flag=!0}),console.log(flag)}console.log(2);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log("dead expression"),console.log("dead declaration"),console.log(void 0);{let n;n=!0,n||console.log("never"),console.log(n)}{let e;(n=>n())(function(){e=!0}),console.log(e)}console.log(2);
+console.log("dead expression"),console.log("dead declaration"),console.log(void 0);{let n=!0;n||console.log("never"),console.log(n)}{let e;(n=>n())(function(){e=!0}),console.log(e)}console.log(2);
 ```
 
 ## prints {"mode":"copy"}: code

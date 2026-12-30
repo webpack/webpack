@@ -155,7 +155,7 @@ function load(exports,require){exports.run=function(render,props){return wrap(re
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-function load(exports,require){exports.run=function(render,props){return wrap(render,props)},exports.again=function(render,props){return wrap(render,props)},require("lib");function wrap(render,props){return render(props)}}var exportsObject={};load(exportsObject,function(){return{}}),console.log(exportsObject.run(function(props){return props.a},{a:1}));
+function load(exports,require){exports.run=function(render,props){return render(props)},exports.again=function(render,props){return render(props)},require("lib")}var exportsObject={};load(exportsObject,function(){return{}}),console.log(exportsObject.run(function(props){return props.a},{a:1}));
 ```
 
 ## prints {"mode":"copy"}: code

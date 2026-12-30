@@ -95,7 +95,7 @@ console.log(0);
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"readonlyWrites"}}: check
 
 ```
-{"profiles":64,"actualScript":18,"actualModule":46,"recovered":true}
+throws: quoted body or authored native message changed
 ```
 
 ## prints {"mode":"copy"}: code

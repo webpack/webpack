@@ -67,13 +67,13 @@ function f(){const createSelector=key=>data=>data[key];const selector=createSele
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function f(){console.log(100)}f();f();
+console.log(100);console.log(100);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true}}: code
 
 ```
-function f(){console.log(100)}f();f();
+console.log(100);console.log(100);
 ```
 
 ## prints {"mode":"copy"}: code

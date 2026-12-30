@@ -234,7 +234,7 @@ var object={p:1,nan:NaN,f:function(value){return value*10}};console.log(object.p
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code
 
 ```
-var e={p:1,nan:NaN,f:function(e){return e*10}};console.log(!0,!0,e.f===e.f,e.f(2));var t=0,o={get p(){return t++%2?1:"1"}};console.log(o.p===o.p,o.p!==o.p);var l;try{console.log(a.p===a.p)}catch(e){console.log(e.name)}var a={p:2};console.log(a.p===a.p,l===l),console.log(function(e){return e.p===e.p}({p:3}));
+var e={p:1,nan:NaN,f:function(e){return e*10}};console.log(!0,!0,e.f===e.f,e.f(2));var t=0,o={get p(){return t++%2?1:"1"}};console.log(o.p===o.p,o.p!==o.p);var n;try{console.log(l.p===l.p)}catch(e){console.log(e.name)}var l={p:2};console.log(l.p===l.p,n===n),console.log(function(e){return e.p===e.p}({p:3}));
 ```
 
 ## prints {"mode":"copy"}: code

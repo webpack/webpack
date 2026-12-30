@@ -56,31 +56,31 @@ function t(a,b){try{a()}catch(e){b(e)}var c=b;return c}
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-function t(c,t){try{c()}catch(c){t(c)}return t}
+function t(t,c){try{t()}catch(t){c(t)}return c}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"ie8":true}: code
 
 ```
-function t(c,t){try{c()}catch(a){t(a)}return t}
+function t(t,c){try{t()}catch(r){c(r)}return c}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"safari10":true}: code
 
 ```
-function t(c,t){try{c()}catch(a){t(a)}return t}
+function t(t,c){try{t()}catch(r){c(r)}return c}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"ie8":true}}: code
 
 ```
-function t(c,t){try{c()}catch(a){t(a)}return t}
+function t(t,c){try{t()}catch(r){c(r)}return c}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"safari10":true}}: code
 
 ```
-function t(c,t){try{c()}catch(a){t(a)}return t}
+function t(t,c){try{t()}catch(r){c(r)}return c}
 ```
 
 ## prints {"mode":"copy"}: code

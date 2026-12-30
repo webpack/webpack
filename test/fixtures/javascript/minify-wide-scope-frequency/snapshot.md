@@ -273,7 +273,7 @@ function e(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,A,B,C,D,E,F,G,H,I
 ## prints {"mode":"minify","compress":{"defaults":false},"mangle":true,"format":{"shorthand":true}}: code
 
 ```
-function e(e,o,l,n,g,c,h,i,j,s,t,a,b,d,f,k,m,p,q,r,u,v,w,x,y,z,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,$,_,ee){return[e,o,l,n,g,c,h,i,j,s,t,a,b,d,f,k,m,p,q,r,u,v,w,x,y,z,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,$,_,ee]}console.log(e(1,2).join(","),e(3).length);
+function e(e,o,n,l,t,i,s,c,r,a,g,h,u,d,f,p,m,v,y,b,x,w,k,S,E,C,T,A,O,P,I,M,j,D,R,N,L,F,_,$,B,H,G,V,U,W,X,z,q,K,Y,Q,Z,J,ee){return[e,o,n,l,t,i,s,c,r,a,g,h,u,d,f,p,m,v,y,b,x,w,k,S,E,C,T,A,O,P,I,M,j,D,R,N,L,F,_,$,B,H,G,V,U,W,X,z,q,K,Y,Q,Z,J,ee]}console.log(e(1,2).join(","),e(3).length);
 ```
 
 ## prints {"mode":"copy"}: code

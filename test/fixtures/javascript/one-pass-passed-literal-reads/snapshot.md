@@ -415,7 +415,7 @@ console.log({x:1,y:2}),console.log(3);var q={a:1,b:2};console.log(q.a+q.b,q),con
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var o={a:1,b:2};console.log({x:o.a,y:o.b});var p={a:1,b:2};console.log(p.a+p.b);var q={a:1,b:2};console.log(q.a+q.b,q);var r={a:1,b:2};console.log(function(c){return arguments[0]={a:9},c.a}(r));var s={a:1,b:2};console.log((s.a=5,s.a+s.b));var t={a:-1,b:2};console.log(-t.a);try{console.log(u.a+u.b)}catch(e){console.log("unset")}var u={a:1,b:2},v={a:1,b:2};function pick(c){return c.a+c.b}console.log(pick(v));var w={a:1,b:2};console.log(w.a,w.b),console.log(w.a);var x={a:1,b:2};console.log(function(c,d){return c.a+d}(x,x.b));
+var o={a:1,b:2};console.log({x:o.a,y:o.b});var p={a:1,b:2};console.log(p.a+p.b);var q={a:1,b:2};console.log(q.a+q.b,q);var r={a:1,b:2};console.log(function(c){return arguments[0]={a:9},c.a}(r));var s={a:1,b:2};console.log(function(c){return c.a=5,c.a+c.b}(s));var t={a:-1,b:2};console.log(-t.a);try{console.log(u.a+u.b)}catch(e){console.log("unset")}var u={a:1,b:2},v={a:1,b:2};function pick(c){return c.a+c.b}console.log(pick(v));var w={a:1,b:2};console.log(w.a,w.b),console.log(w.a);var x={a:1,b:2};console.log(function(c,d){return c.a+d}(x,x.b));
 ```
 
 ## prints {"mode":"copy"}: code

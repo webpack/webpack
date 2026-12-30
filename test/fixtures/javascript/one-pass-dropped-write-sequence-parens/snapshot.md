@@ -287,7 +287,7 @@ var e=[];var a={b:function(){return this===a?"a":"other"}};function h(){e.push("
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var e=[],a={b:function(){return this===a?"a":"other"}};function h(){e.push("h")}function f3(v){return(h(),v)?"t":"f"}function f6(o,flag){return flag?"y":"n"}h(),e.push("x"),console.log(1+(h(),2),f3(0),f3(1),(0,a.b)(),f6(1,0),f6(1,1)),function(step){step(2)}(function(v){e.push("s"+v)}),e.push("fn"),console.log(e.join());
+var e=[],a={b:function(){return this===a?"a":"other"}};function h(){e.push("h")}function f3(v){return(h(),v)?"t":"f"}function f6(o,flag){return flag?"y":"n"}h(),e.push("x"),console.log(1+(h(),2),f3(0),f3(1),(0,a.b)(),f6(1,0),f6(1,1)),function(v){e.push("s"+v)}(2),e.push("fn"),console.log(e.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

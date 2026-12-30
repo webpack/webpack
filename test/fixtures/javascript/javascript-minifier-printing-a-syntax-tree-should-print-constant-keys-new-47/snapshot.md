@@ -141,7 +141,7 @@ export function f(r){var h;h=x=>x+1;r.add([h])}export function g(r){var a,b;b=r(
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function f(r){r.add([r=>r+1])}export function g(r){return[void 0,r()]}export function h(){return 1}export function k(r){let t;t=r();if(r===1){var a;r(a=r(),a)}return[t,t]}
+export function f(r){r.add([r=>r+1])}export function g(r){return[void 0,r()]}export function h(){return 1}export function k(r){let t=r();if(r===1){var a;r(a=r(),a)}return[t,t]}
 ```
 
 ## prints {"mode":"copy"}: code

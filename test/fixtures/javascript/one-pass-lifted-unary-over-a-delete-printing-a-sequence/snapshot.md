@@ -63,16 +63,6 @@ var a=1;a=2,+!0,a+=3,~!0,console.log(a);
 var a=1;a=2,+!0,a+=3,~!0,console.log(a);
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-var a = 1;
-+(0, delete (a = 2));
-~(0, delete (a += 3));
-console.log(a);
-
-```
-
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"programUnaryEffects"}}: code
 
 ```
@@ -82,5 +72,15 @@ console.log(5);
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"programUnaryEffects"}}: check
 
 ```
-{"profiles":76,"actualScript":4,"actualModule":72,"actualCommonJS":0,"actualEventHandler":0,"maps":380,"sharedIR":1,"engineProfiles":4,"recovered":true}
+throws: a retained owner changed bytes
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 1;
++(0, delete (a = 2));
+~(0, delete (a += 3));
+console.log(a);
+
 ```

@@ -36,5 +36,5 @@ throws: 'with' in strict mode (1:22)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function w(a){var q;with(a)var m=Math,r=q}
+function w(t){var q;with(t)var m=Math,r=q}
 ```

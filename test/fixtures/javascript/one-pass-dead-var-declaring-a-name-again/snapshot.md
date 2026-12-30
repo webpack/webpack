@@ -115,7 +115,7 @@ function looped(x){return[typeof d,typeof e,x];var d,e}function twice(x){return[
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function looped(e){return[typeof r,typeof t,e];var r,t}function twice(e){return["undefined",e]}function pattern(e){return e;var{a:r}=e}console.log(looped(1),twice(2),pattern(3));
+function looped(e){return[typeof t,typeof r,e];var t,r}function twice(e){return["undefined",e]}function pattern(e){return e;var{a:t}=e}console.log(looped(1),twice(2),pattern(3));
 ```
 
 ## prints {"mode":"copy"}: code

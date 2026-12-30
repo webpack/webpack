@@ -2,7 +2,17 @@
 	{
 		"relation": "second pass",
 		"contains": "function n(){return n}let e=n();return e()===e}(),function(){function",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "The first pass inlines `capture`, so the function returns itself only once printed; read again, its declaration moves to its one call."
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	}
 ]

@@ -74,7 +74,7 @@ function describe(value){return[`number`==typeof value,`function`==typeof value]
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-function describe(o){return[`number`==typeof o,`function`==typeof o]}console.log(describe(4).join(`,`)),console.log(describe(function(){}).join(`,`));
+function describe(e){return[`number`==typeof e,`function`==typeof e]}console.log(describe(4).join(`,`)),console.log(describe(function(){}).join(`,`));
 ```
 
 ## prints {"mode":"copy"}: code

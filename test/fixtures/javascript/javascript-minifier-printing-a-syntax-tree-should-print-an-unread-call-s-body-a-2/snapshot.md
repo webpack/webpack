@@ -67,7 +67,7 @@ function f(){var t=function(){return 1};++t().a}try{f()}catch(e){console.log(e.n
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function f(){++1..a}try{f()}catch(n){console.log(n.name)}
+function f(){++1..a}try{f()}catch(t){console.log(t.name)}
 ```
 
 ## prints {"mode":"copy"}: code

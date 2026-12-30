@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only",
+		"contains": "e}=Object,{e:n=console.log(\"default\")}={};return\"b\"}(),function(o){let",
 		"presets": [
 			"default"
 		],

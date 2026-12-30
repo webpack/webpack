@@ -39,7 +39,7 @@ function g(){using x=f()}g();
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-function g(){using g=f()}g();
+function g(){using n=f()}g();
 ```
 
 ## prints {"mode":"copy"}: code

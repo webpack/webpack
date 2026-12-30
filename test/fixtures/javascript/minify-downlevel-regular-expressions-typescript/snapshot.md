@@ -102,7 +102,7 @@ var date=/(?<year>\d{4})-(?<month>\d\d)/u,_a=date.exec(`on 2026-12`).groups,year
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-var e=/(?<year>\d{4})-(?<month>\d\d)/u,a=e.exec(`on 2026-12`).groups;console.log(a.year,a.month,`2026-12`.replace(e,`$<month>/$<year>`),/a.b/s.test(`a\nb`),/^.$/u.test(`😀`),2,/a/y.test(`ba`),/(?<x>.)\k<x>/.test(`aa`));
+var e=/(?<year>\d{4})-(?<month>\d\d)/u,t=e.exec(`on 2026-12`).groups;console.log(t.year,t.month,`2026-12`.replace(e,`$<month>/$<year>`),/a.b/s.test(`a\nb`),/^.$/u.test(`😀`),2,/a/y.test(`ba`),/(?<x>.)\k<x>/.test(`aa`));
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

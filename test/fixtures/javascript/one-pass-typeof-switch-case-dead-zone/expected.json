@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "let e=[];return\"object\";case 1:return 1}}console.log(e(funct",
+		"contains": "let t=[];return\"object\";case 1:return 1}}console.log(e(function(){retu",
 		"presets": [
 			"default"
 		],

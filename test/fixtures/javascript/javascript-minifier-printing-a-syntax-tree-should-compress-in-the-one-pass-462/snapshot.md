@@ -33,5 +33,5 @@ throws: Unexpected token (1:16)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){{f:function f(){}}g(typeof f)}
+function f(){{n:function n(){}}g(typeof n)}
 ```

@@ -392,7 +392,7 @@ var _a,_b,_c,_d,_e,_f;const log=[],target={n:0,deep:{list:[1,2],call(l){return l
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-var l,e,n,u,d,o;let i=[],t={n:0,deep:{list:[1,2],call(l){return i.push(l),this===t.deep}},get got(){return i.push(`get`),this.deep}};for(let s of[t,null,void 0,{deep:null}])(e=(l=s?.deep)==null?void 0:l.call)!=null&&e.call(l,`tested`)?i.push(`then`):i.push(`else`),(n=s?.got)==null||n.call(`unread`),i.push((d=(u=s?.deep)==null?void 0:u.list)==null?void 0:d[1],s==null||delete s.n,typeof(s==null?void 0:s.deep),!s?.deep,(o=s?.deep)==null?void 0:o.list.length);let s=l=>{var e,n;return(e=l?.deep)?.list?`early`:((n=l?.missing)?.call(l,i.push(`never`)),`late`)};console.log(s(t),s(null),JSON.stringify(i));
+var l,e,n,u,o,i;let d=[],t={n:0,deep:{list:[1,2],call(l){return d.push(l),this===t.deep}},get got(){return d.push(`get`),this.deep}};for(let s of[t,null,void 0,{deep:null}])(e=(l=s?.deep)==null?void 0:l.call)!=null&&e.call(l,`tested`)?d.push(`then`):d.push(`else`),(n=s?.got)==null||n.call(`unread`),d.push((o=(u=s?.deep)==null?void 0:u.list)==null?void 0:o[1],s==null||delete s.n,typeof(s==null?void 0:s.deep),!s?.deep,(i=s?.deep)==null?void 0:i.list.length);let s=l=>{var e,n;return(e=l?.deep)?.list?`early`:((n=l?.missing)?.call(l,d.push(`never`)),`late`)};console.log(s(t),s(null),JSON.stringify(d));
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

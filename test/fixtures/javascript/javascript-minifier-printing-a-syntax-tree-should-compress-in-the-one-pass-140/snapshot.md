@@ -79,7 +79,7 @@ function f(){function r(){return a()}function a(){return arguments.callee}functi
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){function n(){return r()}function r(){return arguments.callee}function t(){return()=>1}return[n(),n(),t(),t()]}
+function f(){function n(){return arguments.callee}function r(){return()=>1}return[n(),n(),r(),r()]}
 ```
 
 ## prints {"mode":"copy"}: code

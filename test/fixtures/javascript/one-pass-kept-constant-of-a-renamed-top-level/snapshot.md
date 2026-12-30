@@ -62,7 +62,7 @@ const PREFIX_AFTER_PROPERTY="after-property";const PREFIX_AFTER_VALUE="after-val
 ## prints {"mode":"minify","sourceType":"commonjs","compress":{},"mangle":true}: code
 
 ```
-const E="after-property",R="after-value",F=[E,R],P=[R,E];console.log(F.join(),P.join());
+const E="after-property",R="after-value",o=[E,R],P=[R,E];console.log(o.join(),P.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

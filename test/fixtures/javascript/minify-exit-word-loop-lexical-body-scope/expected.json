@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{let e;e=()=>2,console.log(e(),typeof va",
+		"contains": "{let e=()=>2;console.log(e(),typeof value)}",
 		"presets": [
 			"default"
 		],

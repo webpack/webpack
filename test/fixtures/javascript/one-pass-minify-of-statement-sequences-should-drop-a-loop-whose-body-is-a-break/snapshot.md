@@ -50,7 +50,7 @@ function f(a){for(;;){break}while(1)break;for(;a;f())break;g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a){g()}
+function f(r){g()}
 ```
 
 ## prints {"mode":"copy"}: code

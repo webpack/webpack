@@ -128,13 +128,13 @@ x={a:a,if:if_,b:if_,Infinity:1/0,c:1/0,async:async,get:get,set:set,static:s};x={
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-x={a:a,if:if_,b:if_,Infinity:1/0,c:1/0,async:async,get:get,set:set,static:s},x={get(){},set(s){},async(){},*gen(){},async*ag(){},get[k](){},set[k](s){},async[k](){},q(){},1(){},[k]:1};
+x={a:a,if:if_,b:if_,Infinity:1/0,c:1/0,async:async,get:get,set:set,static:s},x={get(){},set(t){},async(){},*gen(){},async*ag(){},get[k](){},set[k](t){},async[k](){},q(){},1(){},[k]:1};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-x={a:a,if:if_,b:if_,Infinity:1/0,c:1/0,async:async,get:get,set:set,static:s},x={get(){},set(s){},async(){},*gen(){},async*ag(){},get[k](){},set[k](s){},async[k](){},q(){},1(){},[k]:1};
+x={a:a,if:if_,b:if_,Infinity:1/0,c:1/0,async:async,get:get,set:set,static:s},x={get(){},set(t){},async(){},*gen(){},async*ag(){},get[k](){},set[k](t){},async[k](){},q(){},1(){},[k]:1};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
@@ -147,20 +147,20 @@ x={a,if:if_,b:if_,Infinity:1/0,c:1/0,async,get,set,static:s},x={get(){},set(v){}
 
 ```
 /* p */
-x={a:a,"if":if_,b:if_,Infinity:1/0,c:1/0,async:async,get:get,set:set,"static":s},x={get(){},set(s){},async(){},*gen(){},async*ag(){},get[k](){},set[k](s){},async[k](){},q(){},1(){},[k]:1}
+x={a:a,"if":if_,b:if_,Infinity:1/0,c:1/0,async:async,get:get,set:set,"static":s},x={get(){},set(t){},async(){},*gen(){},async*ag(){},get[k](){},set[k](t){},async[k](){},q(){},1(){},[k]:1}
 
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-x={a,if:if_,b:if_,Infinity:1/0,c:1/0,async,get,set,static:s},x={get(){},set(s){},async(){},*gen(){},async*ag(){},get[k](){},set[k](s){},async[k](){},q(){},1(){},[k]:1};
+x={a,if:if_,b:if_,Infinity:1/0,c:1/0,async,get,set,static:s},x={get(){},set(t){},async(){},*gen(){},async*ag(){},get[k](){},set[k](t){},async[k](){},q(){},1(){},[k]:1};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-x={a,if:if_,b:if_,Infinity:1/0,c:1/0,async,get,set,static:s},x={get(){},set(s){},async(){},*gen(){},async*ag(){},get[k](){},set[k](s){},async[k](){},q(){},1(){},[k]:1};
+x={a,if:if_,b:if_,Infinity:1/0,c:1/0,async,get,set,static:s},x={get(){},set(t){},async(){},*gen(){},async*ag(){},get[k](){},set[k](t){},async[k](){},q(){},1(){},[k]:1};
 ```
 
 ## prints {"mode":"copy"}: code

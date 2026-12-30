@@ -1,10 +1,10 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only",
+		"relation": "second pass",
+		"contains": "return((e,l)=>{globalThis.note(l)})(\"wrong\",globalThis.note(e)),e},con",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: compression changes the character frequencies, so a second mangling pass renames bindings"
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

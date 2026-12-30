@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "?c=o.read():0,console.log(\"after\"),{value:c}):c}for(let o of[!1,!0])fo",
+		"contains": "?t=r.read():0,console.log(\"after\"),{value:t}):t}({get enabled(){return",
 		"presets": [
 			"default"
 		],

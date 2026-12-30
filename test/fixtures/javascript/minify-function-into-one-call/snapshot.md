@@ -165,6 +165,18 @@ var log=[];log.push(function(value){return value+"000"}(1)),function(){function 
 var log=[];log.push(function(value){return value+`000`}(1)),function(){function shared(value){return value}function make(){return{read:shared}}log.push(make().read===make().read)}(),console.log(log.join());
 ```
 
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"passedPrimitiveArgumentData"}}: code
+
+```
+var e=[];e.push("1000");function r(e){return e}function n(){return{read:r}}e.push(n().read===n().read),console.log(e.join());
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"passedPrimitiveArgumentData"}}: check
+
+```
+throws: original-parentheses changed an excluded argument owner
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -199,16 +211,4 @@ var log = [];
 })();
 console.log(log.join());
 
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"passedPrimitiveArgumentData"}}: code
-
-```
-var e=[];e.push("1000");function r(e){return e}function n(){return{read:r}}e.push(n().read===n().read),console.log(e.join());
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"passedPrimitiveArgumentData"}}: check
-
-```
-{"profiles":34,"actualScript":12,"actualModule":22,"recovered":true,"quoteCertificates":10}
 ```

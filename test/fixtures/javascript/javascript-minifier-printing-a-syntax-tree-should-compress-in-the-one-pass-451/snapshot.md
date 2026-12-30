@@ -44,7 +44,7 @@ function f(){switch(d){case 1:function q(){}q()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){switch(d){case 1:function c(){}c()}}
+function f(){switch(d){case 1:function n(){}n()}}
 ```
 
 ## prints {"mode":"copy"}: code

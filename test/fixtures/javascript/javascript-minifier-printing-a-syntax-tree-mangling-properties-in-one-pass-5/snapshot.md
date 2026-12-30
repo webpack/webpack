@@ -63,7 +63,7 @@ var conf={zQuoted:1,zPlain:2};conf["zQuoted"]+=1;conf.zPlain+=conf["zQuoted"];co
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{"props":{}}}}}: code
 
 ```
-var conf={o:1,u:2};conf.o+=1,conf.u+=conf.o,console.log(conf.o,conf.u);
+var conf={o:1,i:2};conf.o+=1,conf.i+=conf.o,console.log(conf.o,conf.i);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{"props":{}}}}}: code
@@ -81,7 +81,7 @@ var conf={zQuoted:1,o:2};conf.zQuoted+=1,conf.o+=conf.zQuoted,console.log(conf.z
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{"props":{}}}}}: code
 
 ```
-var conf={o:1,u:2};conf.o+=1,conf.u+=conf.o,console.log(conf.o,conf.u);
+var conf={o:1,i:2};conf.o+=1,conf.i+=conf.o,console.log(conf.o,conf.i);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":"^(zAlpha|zLit|zValue)$","cache":{"props":{}}}}}: code
@@ -105,7 +105,7 @@ var conf={_$zQuoted$S_:1,_$zPlain$S_:2};conf._$zQuoted$S_+=1,conf._$zPlain$S_+=c
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{"props":{}}}}}: code
 
 ```
-var conf={o:1,u:2};conf.o+=1,conf.u+=conf.o,console.log(conf.o,conf.u);
+var conf={o:1,i:2};conf.o+=1,conf.i+=conf.o,console.log(conf.o,conf.i);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"only_annotated":true,"cache":{"props":{}}}}}: code
@@ -114,16 +114,10 @@ var conf={o:1,u:2};conf.o+=1,conf.u+=conf.o,console.log(conf.o,conf.u);
 var conf={zQuoted:1,zPlain:2};conf.zQuoted+=1,conf.zPlain+=conf.zQuoted,console.log(conf.zQuoted,conf.zPlain);
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-var conf = { "zQuoted": 1, zPlain: 2 }; conf["zQuoted"] += 1; conf.zPlain += conf["zQuoted"]; console.log(conf["zQuoted"], conf.zPlain);
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{}}}}: code
 
 ```
-var conf={o:1,u:2};conf.o+=1,conf.u+=conf.o,console.log(conf.o,conf.u);
+var conf={o:1,i:2};conf.o+=1,conf.i+=conf.o,console.log(conf.o,conf.i);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{}}}}: code
@@ -148,4 +142,10 @@ var conf={_$zQuoted$_:1,_$zPlain$_:2};conf._$zQuoted$_+=1,conf._$zPlain$_+=conf.
 
 ```
 var conf={_$zQuoted$S_:1,_$zPlain$S_:2};conf._$zQuoted$S_+=1,conf._$zPlain$S_+=conf._$zQuoted$S_,console.log(conf._$zQuoted$S_,conf._$zPlain$S_);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var conf = { "zQuoted": 1, zPlain: 2 }; conf["zQuoted"] += 1; conf.zPlain += conf["zQuoted"]; console.log(conf["zQuoted"], conf.zPlain);
 ```

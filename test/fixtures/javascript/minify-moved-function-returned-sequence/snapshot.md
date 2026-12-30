@@ -170,19 +170,19 @@ var count=0;function step(){count++;return"step"}console.log(function(){return s
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var count=0;function step(){count++;return"step"}console.log(function(){return step(),3}(),count),function(n){console.log([n()],n.length)}(function(){return step(),4}),function(n){n(),console.log(count)}(function(){return step(),5});var total=1;total+=(total=2,1),console.log(total);
+var count=0;function step(){count++;return"step"}console.log(function(){return step(),3}(),count),function(t){console.log([t()],t.length)}(function(){return step(),4}),function(t){t(),console.log(count)}(function(){return step(),5});var total=1;total+=(total=2,1),console.log(total);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=0;function step(){count++;return"step"}console.log(function(){return step(),3}(),count),function(read){console.log([read()],read.length)}(function(){return step(),4}),function(read){read(),console.log(count)}(function(){return step(),5});var total=1;total+=(total=2,1),console.log(total);
+var count=0;function step(){count++;return"step"}console.log(function(){return step(),3}(),count);var read=function(){return step(),4};console.log([read()],read.length),function(read){read(),console.log(count)}(function(){return step(),5});var total=1;total+=(total=2,1),console.log(total);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var n=0;function t(){n++;return"step"}console.log(function(){return t(),3}(),n),function(n){console.log([n()],n.length)}(function(){return t(),4}),function(t){t(),console.log(n)}(function(){return t(),5});var o=1;o+=(o=2,1),console.log(o);
+var t=0;function n(){t++;return"step"}console.log(function(){return n(),3}(),t),function(t){console.log([t()],t.length)}(function(){return n(),4}),function(n){n(),console.log(t)}(function(){return n(),5});var o=1;o+=(o=2,1),console.log(o);
 ```
 
 ## prints {"mode":"copy"}: code

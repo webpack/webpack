@@ -82,7 +82,7 @@ function m(o){var add=g(),b=h();function f(a){o.x(a)}var c="x";var __proto__=g()
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"ecma":2015}: code
 
 ```
-function m(_){var r=g(),b=h();return{add:r,b,f:function(r){_.x(r)},c:`x`,[`__proto__`]:g()}}
+function m(r){var o=g(),b=h();return{add:o,b,f:function(o){r.x(o)},c:`x`,[`__proto__`]:g()}}
 ```
 
 ## prints {"mode":"copy"}: code

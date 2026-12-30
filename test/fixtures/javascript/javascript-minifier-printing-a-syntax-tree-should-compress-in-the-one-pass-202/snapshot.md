@@ -54,7 +54,7 @@ function f(a,b,c){if(a){if(b)return 1;if(c)return 4;return 2}return 3}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(r,n,f){return r?n?1:f?4:2:3}
+function f(r,n,t){return r?n?1:t?4:2:3}
 ```
 
 ## prints {"mode":"copy"}: code

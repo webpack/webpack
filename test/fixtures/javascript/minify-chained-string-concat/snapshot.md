@@ -46,7 +46,7 @@ export function join(first,second,last){return"prefix".concat(first).concat(seco
 ## prints {"mode":"minify","module":true,"ecma":2020,"compress":{"ecma":2020},"mangle":true}: code
 
 ```
-export function join(n,c,o){return`prefix`.concat(n).concat(c,o())}
+export function join(n,t,o){return`prefix`.concat(n).concat(t,o())}
 ```
 
 ## prints {"mode":"minify","module":true,"ecma":2020,"compress":{"ecma":2020},"mangle":false}: code

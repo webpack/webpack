@@ -45,7 +45,7 @@ Program[0,41] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-{using a=b(),c=d();f(a,c)}
+{using n=b(),i=d();f(n,i)}
 ```
 
 ## prints {"mode":"copy"}: code

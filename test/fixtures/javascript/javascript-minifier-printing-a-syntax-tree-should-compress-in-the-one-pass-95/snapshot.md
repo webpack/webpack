@@ -49,7 +49,7 @@ function f(){var a=g(),b=h(),c=k();use(a,c)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){var a=g(),c=(h(),k());use(a,c)}
+function f(){var a=g(),n=(h(),k());use(a,n)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -42,7 +42,7 @@ function f(x){x=y+x;h(x)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(x){h(y+x)}
+function f(n){h(y+n)}
 ```
 
 ## prints {"mode":"copy"}: code

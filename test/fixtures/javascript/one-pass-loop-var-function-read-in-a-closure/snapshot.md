@@ -210,7 +210,7 @@ Program[0,514] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-!function(){var n;for(let f=0;f<2;f++){var o=function(){return f};if(f==0)n=()=>o()}console.log(n())}(),function(){var n=[];for(let f of["a","b"]){var o=function(){return f};n.push(()=>o())}console.log(n.map(n=>n()).join())}(),function(){for(var n=[],o=0;o<2;){let g=o++;var f=function(){return g};n.push(()=>f())}console.log(n.map(n=>n()).join())}();
+!function(){var n;for(let s=0;s<2;s++){var o=function(){return s};if(s==0)n=()=>o()}console.log(n())}(),function(){var n=[];for(let s of["a","b"]){var o=function(){return s};n.push(()=>o())}console.log(n.map(n=>n()).join())}(),function(){for(var n=[],o=0;o<2;){let r=o++;var s=function(){return r};n.push(()=>s())}console.log(n.map(n=>n()).join())}();
 ```
 
 ## prints {"mode":"copy"}: code

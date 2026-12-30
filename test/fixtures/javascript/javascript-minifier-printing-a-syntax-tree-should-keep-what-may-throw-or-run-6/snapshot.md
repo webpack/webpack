@@ -47,13 +47,13 @@ t(function(k){(0)[k];o[1];o["a"]});
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-t(function(k){o[1],o.a});
+t(function(t){o[1],o.a});
 ```
 
 ## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":{}}: code
 
 ```
-t(function(k){(0)[k],o[1],o.a});
+t(function(t){(0)[t],o[1],o.a});
 ```
 
 ## prints {"mode":"copy"}: code

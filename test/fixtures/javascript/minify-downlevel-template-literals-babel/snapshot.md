@@ -353,7 +353,7 @@ var _templateObject,_templateObject2,_templateObject3;function _taggedTemplateLi
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-var n,e,o;function r(n,e){return e||(e=n.slice(0)),Object.freeze(Object.defineProperties(n,{raw:{value:Object.freeze(e)}}))}var t=[],c=function(n){t.push(Object.isFrozen(n));var o=[...arguments].slice(1);return n.raw.join(`|`)+o.join(`+`)+n[0]},a=function(){return n||(n=r([`a`,``]))};console.log(`a2bx`,`${{toString:function(){return`string`},valueOf:function(){return`value`}}}`,`xx`,"line\n\t\"quoted\" 'single' `",c(e||r([`one\n`,`two`,``],[`one\\n`,`two`,``]),`x`,2),c(o||r([``])),a()===a(),t.join());try{`${Symbol(`s`)}`,console.log(`none`)}catch(n){console.log(n instanceof TypeError)}
+var n,e,r;function o(n,e){return e||(e=n.slice(0)),Object.freeze(Object.defineProperties(n,{raw:{value:Object.freeze(e)}}))}var t=[],c=function(n){t.push(Object.isFrozen(n));var r=[...arguments].slice(1);return n.raw.join(`|`)+r.join(`+`)+n[0]},a=function(){return n||(n=o([`a`,``]))};console.log(`a2bx`,`${{toString:function(){return`string`},valueOf:function(){return`value`}}}`,`xx`,"line\n\t\"quoted\" 'single' `",c(e||o([`one\n`,`two`,``],[`one\\n`,`two`,``]),`x`,2),c(r||o([``])),a()===a(),t.join());try{`${Symbol(`s`)}`,console.log(`none`)}catch(n){console.log(n instanceof TypeError)}
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

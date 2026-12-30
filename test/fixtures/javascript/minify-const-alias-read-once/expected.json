@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "let a=t=>n(t);a(\"first\"),a(\"second\");{let s=[n(\"item\")];t.push(s.lengt",
+		"contains": ";t.push(!0)}{let s={b:n(2)},/*! kept */a=s;t.push(s.b)}console.log(t.m",
 		"presets": [
 			"default"
 		],

@@ -47,5 +47,5 @@ export const f=(a,b,c=(x?false:!!b.d))=>g(a,b,c);
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-export const f=(a,b,c=!x&&!!b.d)=>g(a,b,c);
+export const f=(a,e,t=!x&&!!e.d)=>g(a,e,t);
 ```

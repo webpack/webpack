@@ -43,7 +43,7 @@ function f(a,b){if(a)return;if(b)return 1;else g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(e,f){if(!e){if(f)return 1;g()}}
+function f(e,n){if(!e){if(n)return 1;g()}}
 ```
 
 ## prints {"mode":"copy"}: code

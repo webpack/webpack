@@ -41,7 +41,7 @@ function f(a){var b=class{};return b.name}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a){return class{}.name}
+function f(n){return class{}.name}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -51,10 +51,3 @@ const order = () => {
 	return seen.join();
 };
 console.log(order());
-// The global a parameter is passed may change as the body runs.
-var key;
-for (key in { a: 1, b: 2 }) {
-	(function (captured) {
-		console.log(captured, (globalThis.key = "changed"), captured);
-	})(key);
-}

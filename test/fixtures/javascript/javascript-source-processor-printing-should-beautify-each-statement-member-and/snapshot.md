@@ -97,8 +97,8 @@ function f(a,b){if(a){return b in a}for(;;)x()}class A{m(){}}switch(x){case 1:y(
 ## prints {"mode":"beautify","compress":{},"mangle":{}}: code
 
 ```
-function f(a, c) {
-  if (a) return c in a;
+function f(a, e) {
+  if (a) return e in a;
   for (;;) x();
 }
 class A {

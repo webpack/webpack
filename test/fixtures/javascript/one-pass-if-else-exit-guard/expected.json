@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(!r()){r();return}r(),console.log(\"dro",
+		"contains": "!function(){if(!i()){i();return}i(),console.log(\"dropped\")}();",
 		"presets": [
 			"default"
 		],

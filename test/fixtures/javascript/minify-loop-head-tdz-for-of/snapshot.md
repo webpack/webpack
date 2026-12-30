@@ -46,7 +46,7 @@ function f(){var a;for(let a of(a=1,[]))foo()}
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-function f(){for(let f of f=1);}
+function f(){for(let o of o=1);}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -92,19 +92,19 @@ var out=[];function f(a){try{throw a+1}catch(e){out.push(e);var g=function(){ret
 ## prints {"mode":"minify","compress":{},"mangle":{},"ie8":true}: code
 
 ```
-var out=[];function f(t){try{throw t+1}catch(r){out.push(r);var u=function(){return r}}return u()}var x=5;out.push(f(x),x),result=out.join();
+var out=[];function f(t){try{throw t+1}catch(u){out.push(u);var r=function(){return u}}return r()}var x=5;out.push(f(x),x),result=out.join();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"safari10":true}: code
 
 ```
-var out=[];function f(t){try{throw t+1}catch(r){out.push(r);var u=function(){return r}}return u()}var x=5;out.push(f(x),x),result=out.join();
+var out=[];function f(t){try{throw t+1}catch(u){out.push(u);var r=function(){return u}}return r()}var x=5;out.push(f(x),x),result=out.join();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"ie8":true,"safari10":true}}: code
 
 ```
-var out=[];function f(t){try{throw t+1}catch(r){out.push(r);var u=function(){return r}}return u()}var x=5;out.push(f(x),x),result=out.join();
+var out=[];function f(t){try{throw t+1}catch(u){out.push(u);var r=function(){return u}}return r()}var x=5;out.push(f(x),x),result=out.join();
 ```
 
 ## prints {"mode":"copy"}: code

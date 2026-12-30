@@ -99,7 +99,7 @@ var c=1;function run(k){for(;k&&++a;){var a=0;c=0}for(;k&&g();){var a=h();c=2}}f
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var c=1;function run(a){for(;a&&++n;){var n=0;c=0}for(;a&&g();){var n=h();c=2}}function g(){}function h(){}run(0),console.log(c);
+var c=1;function run(n){for(;n&&++a;){var a=0;c=0}for(;n&&g();){var a=h();c=2}}function g(){}function h(){}run(0),console.log(c);
 ```
 
 ## prints {"mode":"copy"}: code

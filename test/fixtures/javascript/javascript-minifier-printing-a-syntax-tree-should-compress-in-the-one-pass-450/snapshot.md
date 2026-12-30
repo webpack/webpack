@@ -50,7 +50,7 @@ function f(){switch(d){case 1:{let x=g();h(x)}}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(d===1){let c=g();h(c)}}
+function f(){if(d===1){let t=g();h(t)}}
 ```
 
 ## prints {"mode":"copy"}: code

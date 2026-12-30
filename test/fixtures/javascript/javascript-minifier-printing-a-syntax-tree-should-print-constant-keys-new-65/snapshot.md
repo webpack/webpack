@@ -95,7 +95,7 @@ export function f(){var i=0;var log=g;var x=i++;var y=i++;log(y,x)}export functi
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function f(){var r=0,n=g,o=r++;n(r++,o)}export function k(){const r=1;return r=2}export function m(r){return r++**2}
+export function f(){var r=0,t=g,n=r++;t(r++,n)}export function k(){const r=1;return r=2}export function m(r){return r++**2}
 ```
 
 ## prints {"mode":"copy"}: code

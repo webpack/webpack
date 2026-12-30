@@ -53,7 +53,7 @@ Program[0,99] sourceType="module"
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"module":false,"mangle":true}: code
 
 ```
-(l=>{let n=console.log(`argument`);l?.(n)})(JSON.parse(`null`));
+(n=>{let e=console.log(`argument`);n?.(e)})(JSON.parse(`null`));
 ```
 
 ## prints {"mode":"copy"}: code

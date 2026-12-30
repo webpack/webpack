@@ -47,7 +47,7 @@ function _(body,other){if(a)return{body:body};if(b)return{other:other}}
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-function _(r,o){if(a)return{body:r};if(b)return{other:o}}
+function _(r,t){if(a)return{body:r};if(b)return{other:t}}
 ```
 
 ## prints {"mode":"copy"}: code

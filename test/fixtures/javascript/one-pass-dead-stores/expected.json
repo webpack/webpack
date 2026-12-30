@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "o=>[\"foo\",arguments[0]])(\"bar\")}(\"outer\")),console.log(funct",
+		"contains": "try{throw\"FAIL1\"}catch(o){}console.log(\"PASS\"),console.log(function(o)",
 		"presets": [
 			"default"
 		],

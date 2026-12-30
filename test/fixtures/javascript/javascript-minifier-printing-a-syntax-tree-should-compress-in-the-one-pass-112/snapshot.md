@@ -83,7 +83,7 @@ function f(a,b){const T=1;if(a)for(;;)g();else y();if(h(),b)x();else y();if(0){l
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f,e){if(f)for(;;)g();else y();h(),e?x():y(),g([f])}
+function f(e,f){if(e)for(;;)g();else y();h(),f?x():y(),g([e])}
 ```
 
 ## prints {"mode":"copy"}: code

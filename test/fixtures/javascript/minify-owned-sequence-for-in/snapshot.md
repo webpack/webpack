@@ -64,7 +64,7 @@ function keep(){for(var k in console.log("prefix"),7)console.log(k)}keep();
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":false,"pure_getters":false},"mangle":true}: code
 
 ```
-function keep(){for(var o in console.log("prefix"),7)console.log(o)}keep();
+function keep(){for(var e in console.log("prefix"),7)console.log(e)}keep();
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"unsafe":false,"pure_getters":false},"mangle":false}: code
@@ -76,7 +76,7 @@ for(var k in console.log("prefix"),7)console.log(k);
 ## prints {"mode":"minify","sourceType":"module","compress":{"unsafe":false,"pure_getters":false},"mangle":true}: code
 
 ```
-for(var o in console.log("prefix"),7)console.log(o);
+for(var e in console.log("prefix"),7)console.log(e);
 ```
 
 ## prints {"mode":"copy"}: code

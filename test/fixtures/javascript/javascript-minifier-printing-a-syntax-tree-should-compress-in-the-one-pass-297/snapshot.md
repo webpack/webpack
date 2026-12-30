@@ -56,7 +56,7 @@ function f(x,y){return[!!x?!0:y,!!x?y:!1,!!x?!0:!1]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(x,n){return[!!x||n,!!x&&n,!!x]}
+function f(n,t){return[!!n||t,!!n&&t,!!n]}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -84,19 +84,19 @@ var o={zMarked:1,zUnmarked:2,_zUnder:3};Object.defineProperty(o,"zDefined",{valu
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{"props":{}}}}}: code
 
 ```
-var o={o:1,i:2,U:3};Object.defineProperty(o,"m",{value:4,enumerable:!0}),console.log(o.o,o.i,o.U,o.U,o.m,"m"in o);
+var o={o:1,i:2,u:3};Object.defineProperty(o,"m",{value:4,enumerable:!0}),console.log(o.o,o.i,o.u,o.u,o.m,"m"in o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{"props":{}}}}}: code
 
 ```
-var o={o:1,i:2,_zUnder:3};Object.defineProperty(o,"U",{value:4,enumerable:!0}),console.log(o.o,o.i,o._zUnder,o._zUnder,o.U,"U"in o);
+var o={o:1,i:2,_zUnder:3};Object.defineProperty(o,"u",{value:4,enumerable:!0}),console.log(o.o,o.i,o._zUnder,o._zUnder,o.u,"u"in o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{"props":{}}}}}: code
 
 ```
-var o={o:1,i:2,U:3};Object.defineProperty(o,"m",{value:4,enumerable:!0}),console.log(o.o,o.i,o.U,o.U,o.m,"m"in o);
+var o={o:1,i:2,u:3};Object.defineProperty(o,"m",{value:4,enumerable:!0}),console.log(o.o,o.i,o.u,o.u,o.m,"m"in o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":"^(zAlpha|zLit|zValue)$","cache":{"props":{}}}}}: code
@@ -120,7 +120,7 @@ var o={_$zMarked$S_:1,_$zUnmarked$S_:2,_$_zUnder$S_:3};Object.defineProperty(o,"
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{"props":{}}}}}: code
 
 ```
-var o={o:1,i:2,U:3};Object.defineProperty(o,"m",{value:4,enumerable:!0}),console.log(o.o,o.i,o.U,o.U,o.m,"m"in o);
+var o={o:1,i:2,u:3};Object.defineProperty(o,"m",{value:4,enumerable:!0}),console.log(o.o,o.i,o.u,o.u,o.m,"m"in o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"only_annotated":true,"cache":{"props":{}}}}}: code
@@ -132,31 +132,25 @@ var o={o:1,zUnmarked:2,_zUnder:3};Object.defineProperty(o,"zDefined",{value:4,en
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{"props":{}}}}}: code
 
 ```
-var o={o:1,i:2,U:3};Object.defineProperty(o,"m",{value:4,enumerable:!0}),console.log(o.o,o.i,o.U,o._zUnder,o.m,"m"in o);
-```
-
-## prints {"mode":"copy"}: code
-
-```
-var o = { /*@__MANGLE_PROP__*/ zMarked: 1, zUnmarked: 2, _zUnder: 3 }; Object.defineProperty(o, "zDefined", { value: 4, enumerable: true }); console.log(o.zMarked, o.zUnmarked, o._zUnder, o["_zUnder"], o.zDefined, "zDefined" in o);
+var o={o:1,i:2,u:3};Object.defineProperty(o,"m",{value:4,enumerable:!0}),console.log(o.o,o.i,o.u,o._zUnder,o.m,"m"in o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{}}}}: code
 
 ```
-var o={o:1,i:2,U:3};Object.defineProperty(o,"m",{value:4,enumerable:!0}),console.log(o.o,o.i,o.U,o.U,o.m,"m"in o);
+var o={o:1,i:2,u:3};Object.defineProperty(o,"m",{value:4,enumerable:!0}),console.log(o.o,o.i,o.u,o.u,o.m,"m"in o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{}}}}: code
 
 ```
-var o={o:1,i:2,_zUnder:3};Object.defineProperty(o,"U",{value:4,enumerable:!0}),console.log(o.o,o.i,o._zUnder,o._zUnder,o.U,"U"in o);
+var o={o:1,i:2,_zUnder:3};Object.defineProperty(o,"u",{value:4,enumerable:!0}),console.log(o.o,o.i,o._zUnder,o._zUnder,o.u,"u"in o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{}}}}: code
 
 ```
-var o={o:1,i:2,U:3};Object.defineProperty(o,"m",{value:4,enumerable:!0}),console.log(o.o,o.i,o.U,o._zUnder,o.m,"m"in o);
+var o={o:1,i:2,u:3};Object.defineProperty(o,"m",{value:4,enumerable:!0}),console.log(o.o,o.i,o.u,o._zUnder,o.m,"m"in o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":{"regexp":"^_"},"cache":{}}}}: code
@@ -181,4 +175,10 @@ var o={_$zMarked$_:1,_$zUnmarked$_:2,_$_zUnder$_:3};Object.defineProperty(o,"_$z
 
 ```
 var o={_$zMarked$S_:1,_$zUnmarked$S_:2,_$_zUnder$S_:3};Object.defineProperty(o,"_$zDefined$S_",{value:4,enumerable:!0}),console.log(o._$zMarked$S_,o._$zUnmarked$S_,o._$_zUnder$S_,o._$_zUnder$S_,o._$zDefined$S_,"_$zDefined$S_"in o);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = { /*@__MANGLE_PROP__*/ zMarked: 1, zUnmarked: 2, _zUnder: 3 }; Object.defineProperty(o, "zDefined", { value: 4, enumerable: true }); console.log(o.zMarked, o.zUnmarked, o._zUnder, o["_zUnder"], o.zDefined, "zDefined" in o);
 ```

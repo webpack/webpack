@@ -44,7 +44,7 @@ function f(){const c=undefined;g(c);g(c)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){let c;g(c),g(c)}
+function f(){let n;g(n),g(n)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -59,7 +59,7 @@ function s(x,y){A:switch(1){case 1:x();if(y())break;if(x())break A;y()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function s(i,a){i:switch(1){case 1:i();if(a())break;if(i())break i;a()}}
+function s(i,e){i:switch(1){case 1:i();if(e())break;if(i())break i;e()}}
 ```
 
 ## prints {"mode":"copy"}: code

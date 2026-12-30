@@ -59,7 +59,7 @@ function s(w,x,y){switch(w(),42){case 13:x();case 42:y();default:x()}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function s(c,s,a){c(),a(),s()}
+function s(e,t,s){e(),s(),t()}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -56,13 +56,13 @@ function f(a,list){a=g(a);if(list){for(const s of list)h(s)}return a}
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-function f(s,t){s=g(s);if(t)for(let s of t)h(s);return s}
+function f(t,s){t=g(t);if(s)for(let t of s)h(t);return t}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"safari10":true}: code
 
 ```
-function f(s,t){s=g(s);if(t)for(let f of t)h(f);return s}
+function f(t,s){t=g(t);if(s)for(let i of s)h(i);return t}
 ```
 
 ## prints {"mode":"copy"}: code

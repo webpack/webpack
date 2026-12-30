@@ -42,7 +42,7 @@ function f(a){if(a()){}if(a){}else b()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f){f(),f||b()}
+function f(i){i(),i||b()}
 ```
 
 ## prints {"mode":"copy"}: code

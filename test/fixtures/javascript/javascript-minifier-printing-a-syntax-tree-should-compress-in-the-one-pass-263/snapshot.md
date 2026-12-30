@@ -59,7 +59,7 @@ function f(a,b){if(a!==b)return;h(a==b?x:!0,a===b?!1:x,!(a==b))}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a,b){a!==b||h(a!=b||x,a!==b&&x,a!=b)}
+function f(a,n){a!==n||h(a!=n||x,a!==n&&x,a!=n)}
 ```
 
 ## prints {"mode":"copy"}: code

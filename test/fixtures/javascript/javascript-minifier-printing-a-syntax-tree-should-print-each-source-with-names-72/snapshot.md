@@ -92,13 +92,13 @@ try{a}catch{b}try{a}catch(e){b}finally{c}try{a}finally{b}try{}catch({a,b:c}){}de
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-try{a}catch{b}try{a}catch(a){b}finally{c}try{a}finally{b}throw a;function f(){}
+try{a}catch{b}try{a}catch(t){b}finally{c}try{a}finally{b}throw a;function f(){}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-try{a}catch{b}try{a}catch(a){b}finally{c}try{a}finally{b}throw a;function f(){}
+try{a}catch{b}try{a}catch(t){b}finally{c}try{a}finally{b}throw a;function f(){}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
@@ -111,7 +111,7 @@ try{a}catch{b}try{a}catch(e){b}finally{c}try{a}finally{b}throw a;function f(){}
 
 ```
 /* p */
-try{a}catch{b}try{a}catch(a){b}finally{c}try{a}finally{b}throw a
+try{a}catch{b}try{a}catch(t){b}finally{c}try{a}finally{b}throw a
 function f(){}
 ```
 

@@ -82,13 +82,13 @@ var{a,b:{c=1},...d}=e;({a,b:c}=d);[a,[b],...c]=d;function f({q:r,[s]:t=1},[u=2],
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-var{a,b:{c=1},...d}=e;({a,b:c}=d),[a,[b],...c]=d;function f({q:a,[s]:c=1},[b=2]){}
+var{a,b:{c=1},...d}=e;({a,b:c}=d),[a,[b],...c]=d;function f({q:a,[s]:c=1},[t=2]){}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-var{a,b:{c=1},...d}=e;({a,b:c}=d),[a,[b],...c]=d;function f({q:a,[s]:c=1},[b=2]){}
+var{a,b:{c=1},...d}=e;({a,b:c}=d),[a,[b],...c]=d;function f({q:a,[s]:c=1},[t=2]){}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
@@ -102,7 +102,7 @@ var{a,b:{c=1},...d}=e;({a,b:c}=d),[a,[b],...c]=d;function f({"q":r,[s]:t=1},[u=2
 ```
 /* p */
 var{a,b:{c=1},...d}=e;({a,b:c}=d),[a,[b],...c]=d
-function f({q:a,[s]:c=1},[b=2]){}
+function f({q:a,[s]:c=1},[t=2]){}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code

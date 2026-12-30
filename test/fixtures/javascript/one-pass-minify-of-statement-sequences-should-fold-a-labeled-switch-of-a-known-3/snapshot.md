@@ -46,7 +46,7 @@ function s(x){A:switch(1){case 2:x();break A}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function s(c){}
+function s(e){}
 ```
 
 ## prints {"mode":"copy"}: code
