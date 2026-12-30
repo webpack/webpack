@@ -1,0 +1,14 @@
+.a { mask-border: cubic-bezier(0.25, 0.1, 0.25, 1) }
+.b { mask-border-source: steps(1, end) }
+.c { box-flex-group: .0 }
+.d { tab-size: 1.0 }
+.e { order: .0 }
+.f { perspective: calc(2 * 3) }
+/* A write that prints nothing repeats nothing. */
+.g { margin-top: !important; margin-top: 1px; margin-right: 2px; margin-bottom: 3px; margin-left: 4px }
+/* A joined shorthand is lowered as a written one is. */
+.h { text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: purple }
+.h { text-decoration-style: double }
+/* A closer of another kind ends no block. */
+.i { border-width: 2px; border-bottom-width: var(--name, ()]) }
+.i { border-left-width: 0; &:hover { top: 0 } }

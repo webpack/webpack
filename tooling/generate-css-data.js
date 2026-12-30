@@ -1617,18 +1617,23 @@ const numericLeaves = (syntax) => {
  * purpose: it is read to refuse a rewrite (a non-integer where an integer is
  * expected is rounded, not dropped — `z-index: calc(1.5)` computes to `2`), so
  * naming one property too many costs a rewrite and naming one too few is a bug.
+ * Every other spelling of one is named with it, so a vendor copy prints alike.
+ * @param {[string, string][]} aliases `[spelling, property]` for every other spelling
  * @returns {string[]} the property names, sorted
  */
-const collectIntegerProperties = () => {
-	/** @type {string[]} */
-	const out = [];
+const collectIntegerProperties = (aliases) => {
+	/** @type {Set<string>} */
+	const out = new Set();
 	for (const [name, entry] of Object.entries(properties)) {
 		if (typeof entry.syntax !== "string") continue;
 		if (numericLeaves(entry.syntax).some(([type]) => type === "integer")) {
-			out.push(name);
+			out.add(name);
 		}
 	}
-	return out.sort();
+	for (const [spelling, name] of aliases) {
+		if (out.has(name)) out.add(spelling);
+	}
+	return [...out].sort();
 };
 
 /**
@@ -4609,6 +4614,7 @@ const SUPPLEMENT = {
 	// and `perspective`'s own two spellings are refused by all three anyway — so
 	// keeping the `calc()` there costs a declaration that does nothing either way.
 	numberOnlyOutsideCalcProperties: [
+		"-moz-perspective",
 		"-webkit-perspective",
 		"perspective",
 		"stroke-dasharray",
@@ -7938,7 +7944,6 @@ const collectData = async () => {
 		mathFunctions,
 		mathFunctionArity
 	);
-	const integerProperties = collectIntegerProperties();
 	const zeroUnitKeepingProperties = [
 		...new Set([
 			...SUPPLEMENT.zeroUnitKeepingProperties,
@@ -8014,6 +8019,7 @@ const collectData = async () => {
 	const eighthTurnCosine = collectEighthTurnCosine();
 	const prefixedProperties = collectPrefixTable(bcd.css.properties, true, true);
 	const propertyAliases = collectPropertyAliases(prefixedProperties);
+	const integerProperties = collectIntegerProperties(propertyAliases);
 	const declarationRanks = collectDeclarationRanks(
 		[
 			...Object.keys(properties),
