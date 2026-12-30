@@ -297,7 +297,13 @@ describe("TypeScript fixtures", () => {
 					try {
 						stripped = strip(source);
 					} catch (error) {
-						refusal = /** @type {{ code: string }} */ (error).code;
+						const { code, message } = /** @type {Error & { code: string }} */ (
+							error
+						);
+						// Node.js 26 calls an assertion it cannot strip invalid
+						refusal = message.includes("after type erasure")
+							? "ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX"
+							: code;
 					}
 					/** @type {string | undefined} */
 					let difference;

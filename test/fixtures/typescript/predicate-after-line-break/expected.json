@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js refuses it",
+		"why": "TypeScript reads `is` after a line break behind `asserts c`; Node.js does not"
+	}
+]

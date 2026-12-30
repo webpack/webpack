@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js refuses it (ERR_INVALID_TYPESCRIPT_SYNTAX)",
+		"nodeBefore": 26,
+		"why": "Node.js before 26 refuses a string export name after `type`, a line break before `with`, and a function with a body after `declare` on its own line"
+	}
+]
