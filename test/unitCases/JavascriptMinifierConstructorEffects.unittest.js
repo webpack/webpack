@@ -2,6 +2,7 @@
 
 const vm = require("vm");
 const jsMinify = require("../../lib/javascript/js-minify");
+const { fixture } = require("../helpers/fixture");
 
 /**
  * @param {string} code a program
@@ -15,30 +16,14 @@ const run = (code) => {
 };
 
 describe("built-in constructor effects", () => {
-	it.each([
-		["Map", "set", "[[{}, 1]]"],
-		["Set", "add", "[{}]"],
-		["WeakMap", "set", "[[{}, 1]]"],
-		["WeakSet", "add", "[{}]"]
-	])(
+	it.each(["map", "set", "weakmap", "weakset"])(
 		"keeps the adder lookup and call for %s",
-		async (name, adder, iterable) => {
-			for (const [write, argument] of [
-				[
-					`${name}.prototype.${adder} = function () { throw new Error("call"); }`,
-					iterable
-				],
-				[`const p = ${name}.prototype; p.${adder} = 0`, iterable],
-				[
-					`Object.defineProperty(${name}.prototype, "${adder}", { get() { throw new Error("get"); } })`,
-					"[]"
-				]
-			]) {
-				const source = `globalThis.result = (function () {
-				${write};
-				try { new ${name}(${argument}); return "ok"; }
-				catch (error) { return error.name + ":" + error.message; }
-			})();`;
+		async (name) => {
+			for (const kind of ["call", "alias", "get"]) {
+				const source = fixture(
+					"javascript",
+					`constructor-effects-${name}-${kind}`
+				);
 				const { code } = await jsMinify({ "input.js": source }, undefined, {
 					ecma: 2020
 				});
@@ -47,18 +32,13 @@ describe("built-in constructor effects", () => {
 		}
 	);
 
-	it.each([
-		"4, { maxByteLength: 1 }",
-		"4, { maxByteLength: -1 }",
-		"4, { maxByteLength: { valueOf() { throw new Error('value'); } } }",
-		"4, { get maxByteLength() { throw new Error('get'); } }"
-	])(
-		"keeps the ArrayBuffer options conversion in new ArrayBuffer(%s)",
-		async (args) => {
-			const source = `globalThis.result = (function () {
-			try { new ArrayBuffer(${args}); return "ok"; }
-			catch (error) { return error.name; }
-		})();`;
+	it.each(["short", "negative", "value", "get"])(
+		"keeps the ArrayBuffer options conversion (%s)",
+		async (kind) => {
+			const source = fixture(
+				"javascript",
+				`constructor-effects-arraybuffer-${kind}`
+			);
 			const { code } = await jsMinify({ "input.js": source }, undefined, {
 				ecma: 2020
 			});
@@ -67,18 +47,17 @@ describe("built-in constructor effects", () => {
 	);
 
 	it.each([
-		"new Map([[1, 2]])",
-		"new Set([1])",
-		"new WeakMap([[{}, 1]])",
-		"new WeakSet([{}])",
-		"new ArrayBuffer(4)",
-		"new ArrayBuffer(4, undefined)"
-	])("still drops an unused %s", async (source) => {
-		const { code } = await jsMinify(
-			{ "input.js": `${source}; globalThis.result = 1;` },
-			undefined,
-			{ ecma: 2020 }
-		);
+		"map",
+		"set",
+		"weakmap",
+		"weakset",
+		"arraybuffer",
+		"arraybuffer-undefined"
+	])("still drops an unused constructor (%s)", async (name) => {
+		const source = fixture("javascript", `constructor-effects-unused-${name}`);
+		const { code } = await jsMinify({ "input.js": source }, undefined, {
+			ecma: 2020
+		});
 		expect(code).not.toContain("new ");
 	});
 });
