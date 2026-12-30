@@ -198,7 +198,9 @@ const buildWith = (cli, serve) => async () => {
 					require(bin);
 				} else {
 					/** @type {typeof DevServer} */
-					const Server = require(path.join(ROOT, "node_modules/webpack-dev-server")).default;
+					const Server = require(
+						path.join(ROOT, "node_modules/webpack-dev-server")
+					).default;
 
 					new Server(devServer, require(INDEX)(configuration))
 						.start()
