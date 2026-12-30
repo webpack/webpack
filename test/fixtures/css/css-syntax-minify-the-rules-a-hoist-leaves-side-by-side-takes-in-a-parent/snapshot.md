@@ -43,7 +43,7 @@ a,b{top:0;.x{top:0}}
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-:is(a,b) .x,a,b{top:0}
+a,b{top:0}:is(a,b) .x{top:0}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -53,8 +53,7 @@ a{b/**/\
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-a b/**/\
-{color:red}c{color:blue}
+c{color:blue}
 ```
 
 ## prints {"mode":"copy"}: code

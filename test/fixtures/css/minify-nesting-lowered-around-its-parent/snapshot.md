@@ -341,7 +341,7 @@ Stylesheet[0,580]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","safari 16"]}}: code
 
 ```
-.a .t{color:#000}.dark :is(.a .t){color:#fff}.b .i{margin:1px}:is(.b .i)+:is(.b .i){margin:0}.b .i>.x{color:red}.b .i:hover{color:tan}.c .d .e{color:red}:is(.c .d .e) .f{color:tan}.g .h{color:red}:not(:is(.g .h)){top:0}.j{@media (min-width:100px){.l :is(& .k){color:red}}}@media (min-width:100px){.n .m{color:red}}.o .p:-webkit-full-screen{color:red}.o .p:fullscreen{color:red}.q :not(:not(.o .p:-webkit-full-screen)){color:tan}.q :is(.o .p:fullscreen){color:tan}.y :is(:is(:is(.r,.s) :is(.u,.v)) :is(.w,.x)){color:red}.ac :not(:not(.z .aa:-webkit-any-link,.z .ab)){color:red}:is(.ad ol li,.ad ul li) .ae{color:red}
+.a .t{color:#000}.dark :is(.a .t){color:#fff}.b .i{margin:1px}.b .i+:is(.b .i){margin:0}.b .i>.x{color:red}.b .i:hover{color:tan}.c .d .e{color:red}.c .d .e .f{color:tan}.g .h{color:red}:not(:is(.g .h)){top:0}@media (min-width:100px){.l :is(.j .k){color:red}.n .m{color:red}}.o .p:-webkit-full-screen{color:red}.o .p:fullscreen{color:red}.q :is(.o .p:-webkit-full-screen){color:tan}.q :is(.o .p:fullscreen){color:tan}.y :is(:is(.r,.s) :is(.u,.v) :is(.w,.x)){color:red}.ac :not(:not(.z .aa:-webkit-any-link,.z .ab)){color:red}:is(.ad ul li,.ad ol li) .ae{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

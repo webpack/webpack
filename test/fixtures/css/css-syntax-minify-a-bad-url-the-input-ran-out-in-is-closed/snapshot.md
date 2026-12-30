@@ -45,7 +45,7 @@ warning[37,38]:unexpected-character-in-url error[38,38]:eof-in-qualified-rule
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-.p{url(x")}.p .q{content:")}.x{color:red}"}
+.p .q{content:")}.x{color:red}"}.p{url(x")}
 ```
 
 ## prints {"mode":"copy"}: code

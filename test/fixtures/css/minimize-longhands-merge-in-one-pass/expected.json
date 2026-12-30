@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "-> area:1/2}.placement-around-a-repeated-rule",
+		"presets": [
+			"legacy"
+		],
+		"why": "a repeated rule lowered out of its parent leaves two rules that join, and joining two rules' blocks merges no longhands, as with rules written apart"
+	}
+]

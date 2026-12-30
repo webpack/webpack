@@ -61,5 +61,5 @@ Stylesheet[0,55]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
 
 ```
-:not(:not(.parent,.z:before,:unknown)) .target{color:#010203}
+:not(:not(.parent,:unknown,.z:before)) .target{color:#010203}
 ```

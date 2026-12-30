@@ -67,3 +67,15 @@ a{color:red;& b{color:blue}}
 ```
 a{color:red;& b{color:blue}}
 ```
+
+## prints {"mode":"beautify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+a {
+  color: red;
+}
+a b {
+  color: blue;
+}
+
+```

@@ -1,0 +1,4 @@
+.gone { top: 0; &:hover { top: 1px; } .b & { top: 2px; } }
+.gone, .c { .d { top: 0; } }
+.e { .gone & { top: 0; } #gone, .f { .g & { top: 1px; } } :not(.gone) { left: 0; } }
+@media print { .gone { .b { top: 0; } } }

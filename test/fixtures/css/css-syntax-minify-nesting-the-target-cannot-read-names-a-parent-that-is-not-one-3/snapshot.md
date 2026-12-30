@@ -40,7 +40,7 @@ a>b{& c{color:red}}
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-:is(a>b) c{color:red}
+a>b c{color:red}
 ```
 
 ## prints {"mode":"copy"}: code
