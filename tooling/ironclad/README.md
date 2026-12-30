@@ -226,7 +226,44 @@ Arrays stay dynamic, as each side has its own copy: summing 1,000 items takes
 from an object: it cannot be frozen, or extended by a dynamic class.
 
 A program one of whose functions goes strict compiles its runtime again, as one
-that mixes files does.
+that mixes files does. The result is kept beside the library, for the next time
+the same strict functions are compiled.
+
+### What types give a function that stays dynamic
+
+Most functions read objects, so they do not go strict. Their types still say what
+is likely, and the emitted code tries that first, behind a test of the value; any
+other value takes the way code without types takes. Values stay ordinary ones the
+collector owns, so nothing is copied, and a type that is wrong costs that test.
+
+| the type says                                                    | what is emitted                                                                        |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| a typed array of integers, `T._types[node]`                      | the element read or written in place                                                   |
+| a string, `text.charCodeAt(at)`, `text.length`                   | the unit and the length read in place                                                  |
+| a string, a `Map`, a `Set`: `map.get(key)`, `text.indexOf(part)` | one call of the runtime, instead of the built-in function                              |
+| a function or a method of the program, of any file               | a call by its name, or what it does in place of the call when that is a few operations |
+| a class with a getter, `path.node`                               | what the getter does, in the same way, instead of a lookup                             |
+| an array, a property that may be left out                        | what is past the end, a hole and a missing property found without a lookup             |
+
+In a loop that calls nothing, where a typed array's elements or a string's units
+are is found once, and again after anything that could have moved them.
+
+`dynamic/declared.js` reads the types: `@param`, `@returns`, `@type` on a variable,
+a field or a cast, `@typedef`, `@callback`, `@import`, and what follows from them,
+as the type of `tree.types[0]`. It checks nothing, and one it does not understand
+counts as none. `dynamic/inline.js` puts functions in place of their calls. A file
+without such a comment compiles to the same bytes as it would without all this.
+
+What that gives on webpack's own files, optimized, on Node.js 22, the best of many
+runs in milliseconds. Memory is most of what is left, which types do not spare:
+
+| what runs                             | Node.js | without types | with types | module size | time to compile |
+| ------------------------------------- | ------- | ------------- | ---------- | ----------- | --------------- |
+| CSS minifier, 100 KB                  | 7.4     | 46.1          | 35.5       | +4%         | the same        |
+| Markdown minifier, 93 KB              | 2.7     | 16.8          | 11.5       | +3%         | the same        |
+| HTML minifier, 48 KB                  | 0.4     | 3.2           | 2.5        | +4%         | the same        |
+| JavaScript parser, 546 KB             | 3.5     | 25.7          | 22.5       | +5%         | +14%            |
+| JavaScript minifier, the same in full | 172     | 706           | 592        | +5%         | +14%            |
 
 ### Which files a program is made of
 

@@ -1672,6 +1672,50 @@ function getSeen(value, key, receiver, cache) {
 }
 
 /**
+ * Finds the getter that reading a name calls, and remembers it by the shape
+ * when a prototype has it.
+ * @param {i64} value any value
+ * @param {i64} key an atom
+ * @param {i32} place the place in the table of the function it should be
+ * @param {i32} cache the place's cache
+ * @returns {i64} the getter, `undefined` when it is another or there is none
+ */
+function findGetter(value, key, place, cache) {
+	if (!isObject(value)) return undefinedValue();
+	const shape = load32(low32(value) + OBJECT_SHAPE);
+	let holder = value;
+	while (isObject(holder)) {
+		if ((flagsOf(low32(holder)) & (HAS_HOOKS | IS_EXOTIC)) !== 0) break;
+		if (getOwn(holder, key)) {
+			if ((foundFlags() & ACCESSOR) === 0) break;
+			const getter = getterOf(foundValue());
+			if (
+				!isObject(getter) ||
+				(flagsOf(low32(getter)) & IS_CALLABLE) === 0 ||
+				load32(low32(getter) + OBJECT_DATA) !== place
+			) {
+				break;
+			}
+			const slot = foundPlace();
+			if (
+				holder !== value &&
+				slot !== 0 &&
+				(flagsOf(shape) & IS_DICTIONARY) === 0
+			) {
+				store32(cache + 8, shape);
+				store32(cache + 12, load32(EPOCH));
+				// The accessors may be exchanged there for others.
+				store32(cache + 16, slot);
+				store32(cache + 20, low32(getter));
+			}
+			return getter;
+		}
+		holder = getPrototype(holder);
+	}
+	return undefinedValue();
+}
+
+/**
  * Finds a property and remembers where it was.
  * @param {i64} value a string or an object
  * @param {i64} key an atom
@@ -2001,6 +2045,8 @@ function define(value, key, given, first, second) {
 	touchPlace(object);
 	if (next === flags) {
 		store64(place, kept);
+		// A cache may name the getter it had, gone from here on.
+		if (isAccessor && (flagsOf(object) & IS_PROTOTYPE) !== 0) changeEpoch();
 		return true;
 	}
 	if (isNumber(key)) slowElements(object);
@@ -3339,6 +3385,7 @@ module.exports = {
 	failStack,
 	fillAccessor,
 	findEntry,
+	findGetter,
 	foundFlags,
 	foundPlace,
 	foundValue,

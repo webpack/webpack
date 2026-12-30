@@ -205,6 +205,16 @@ const INTRINSICS = {
 	STRICT_INVOKER: 397,
 	STRICT_REFUSE: 398,
 	STRICT_LIST: 399,
+	// Those that are tried where a type says what they are called on.
+	MAP_GET: 420,
+	MAP_HAS: 421,
+	MAP_SET: 422,
+	SET_ADD: 423,
+	SET_HAS: 424,
+	STRING_CHAR_AT: 425,
+	STRING_INCLUDES: 426,
+	STRING_INDEX_OF: 427,
+	STRING_STARTS_WITH: 428,
 	// What compiled code and hosts call of `library/evaluate.js`.
 	DIRECT_EVAL: 300,
 	EVALUATE_SCRIPT: 301,

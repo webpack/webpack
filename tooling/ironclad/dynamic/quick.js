@@ -13,16 +13,27 @@
 
 /** @import { f64, i32, i64 } from "../numbers.d.ts" */
 
-const { load16, load32, load8, low32, store32, store64 } = require("../memory");
+const {
+	load16,
+	load32,
+	load64,
+	load8,
+	low32,
+	store32,
+	store64
+} = require("../memory");
 const { countOf, popElement } = require("./arrays");
 const {
+	OBJECT_CLASS,
 	OBJECT_DATA,
 	OBJECT_ELEMENTS,
 	OBJECT_ELEMENT_CAPACITY,
 	OBJECT_ELEMENT_COUNT,
+	fromBoolean,
 	fromInt,
 	holeValue,
 	isNumber,
+	isObject,
 	isString,
 	lengthOf,
 	numberOf,
@@ -30,11 +41,16 @@ const {
 	touch,
 	undefinedValue
 } = require("./cells");
+const { getHeld, hasHeld, setHeld } = require("./collections");
 const { isFast, reserveElements } = require("./objects");
-const { sliceText } = require("./texts");
+const { getValue } = require("./operators");
+const { findText, isTextAt, sliceText, unitTextAt } = require("./texts");
 
 // Where a string's units start: see `strings.js`.
 const CHARACTERS = 12;
+// The classes `library/maps.js` gives its collections.
+const CLASS_MAP = 52;
+const CLASS_SET = 53;
 
 /**
  * @param {i64} value a string `charCodeAt` is called on
@@ -96,4 +112,163 @@ function quickPop(array) {
 	return isFast(array) && countOf(array) > 0 ? popElement(array) : holeValue();
 }
 
-module.exports = { quickCodeAt, quickPop, quickPush, quickSlice };
+/**
+ * @param {i64} value any value
+ * @param {i32} kind the class of a collection
+ * @returns {boolean} whether it is one of that class
+ */
+function isCollection(value, kind) {
+	return isObject(value) && load32(low32(value) + OBJECT_CLASS) === kind;
+}
+
+/**
+ * @param {i64} map what `get` is called on
+ * @param {i64} key its argument
+ * @returns {i64} what a `Map` holds for it, the hole for anything but a `Map`
+ */
+function quickMapGet(map, key) {
+	if (!isCollection(map, CLASS_MAP)) return holeValue();
+	const held = getHeld(load64(low32(map) + OBJECT_DATA), key);
+	return held === holeValue() ? undefinedValue() : held;
+}
+
+/**
+ * @param {i64} map what `has` is called on
+ * @param {i64} key its argument
+ * @returns {i64} whether a `Map` has it, the hole for anything but a `Map`
+ */
+function quickMapHas(map, key) {
+	if (!isCollection(map, CLASS_MAP)) return holeValue();
+	return fromBoolean(hasHeld(load64(low32(map) + OBJECT_DATA), key));
+}
+
+/**
+ * @param {i64} map what `set` is called on
+ * @param {i64} key its first argument
+ * @param {i64} value its second
+ * @returns {i64} the `Map`, the hole for anything but one
+ */
+function quickMapSet(map, key, value) {
+	if (!isCollection(map, CLASS_MAP)) return holeValue();
+	setHeld(load64(low32(map) + OBJECT_DATA), key, value);
+	return map;
+}
+
+/**
+ * @param {i64} set what `has` is called on
+ * @param {i64} key its argument
+ * @returns {i64} whether a `Set` has it, the hole for anything but a `Set`
+ */
+function quickSetHas(set, key) {
+	if (!isCollection(set, CLASS_SET)) return holeValue();
+	return fromBoolean(hasHeld(load64(low32(set) + OBJECT_DATA), key));
+}
+
+/**
+ * @param {i64} set what `add` is called on
+ * @param {i64} key its argument
+ * @returns {i64} the `Set`, the hole for anything but one
+ */
+function quickSetAdd(set, key) {
+	if (!isCollection(set, CLASS_SET)) return holeValue();
+	// `-0` is held as `0`.
+	const kept = isNumber(key) && numberOf(key) === 0 ? fromInt(0) : key;
+	setHeld(load64(low32(set) + OBJECT_DATA), kept, kept);
+	return set;
+}
+
+/**
+ * @param {i64} text a string something is looked for in
+ * @param {i64} position the place given to start from
+ * @returns {i32} it, `-1` unless it is one there or `undefined`
+ */
+function placeFrom(text, position) {
+	if (position === undefinedValue()) return 0;
+	if (!isNumber(position)) return -1;
+	const at = numberOf(position) | 0;
+	return at === numberOf(position) && at <= lengthOf(text) ? at : -1;
+}
+
+/**
+ * @param {i64} text what `indexOf` is called on
+ * @param {i64} search its first argument
+ * @param {i64} position its second
+ * @returns {i64} where a string first has another, the hole for anything else
+ */
+function quickIndexOf(text, search, position) {
+	if (!isString(text) || !isString(search)) return holeValue();
+	const from = placeFrom(text, position);
+	return from < 0 ? holeValue() : fromInt(findText(text, search, from) | 0);
+}
+
+/**
+ * @param {i64} text what `includes` is called on
+ * @param {i64} search its first argument
+ * @param {i64} position its second
+ * @returns {i64} whether a string has another, the hole for anything else
+ */
+function quickIncludes(text, search, position) {
+	if (!isString(text) || !isString(search)) return holeValue();
+	const from = placeFrom(text, position);
+	return from < 0
+		? holeValue()
+		: fromBoolean(findText(text, search, from) !== -1);
+}
+
+/**
+ * @param {i64} text what `startsWith` is called on
+ * @param {i64} search its first argument
+ * @param {i64} position its second
+ * @returns {i64} whether a string has another there, the hole for anything else
+ */
+function quickStartsWith(text, search, position) {
+	if (!isString(text) || !isString(search)) return holeValue();
+	const from = placeFrom(text, position);
+	return from < 0 ? holeValue() : fromBoolean(isTextAt(text, search, from));
+}
+
+/**
+ * @param {i64} text what `charAt` is called on
+ * @param {i64} position its argument
+ * @returns {i64} a string's unit there, the hole unless there is one
+ */
+function quickCharAt(text, position) {
+	if (!isString(text) || !isNumber(position)) return holeValue();
+	const at = numberOf(position) | 0;
+	return at === numberOf(position) && at >= 0 && at < lengthOf(text)
+		? unitTextAt(text, at)
+		: holeValue();
+}
+
+/**
+ * An element of what is likely an array, one past its end or a hole too.
+ * @param {i64} value any value
+ * @param {i64} index any value
+ * @returns {i64} what `value[index]` gives
+ */
+function quickElement(value, index) {
+	if (!isNumber(index) || !isFast(value)) return getValue(value, index);
+	const at = numberOf(index) | 0;
+	if (at !== numberOf(index) || at < 0) return getValue(value, index);
+	const object = low32(value);
+	if (at >= load32(object + OBJECT_ELEMENT_COUNT)) return undefinedValue();
+	const held = load64(load32(object + OBJECT_ELEMENTS) + at * 8);
+	return held === holeValue() ? undefinedValue() : held;
+}
+
+module.exports = {
+	quickCharAt,
+	quickCodeAt,
+	quickElement,
+	quickIncludes,
+	quickIndexOf,
+	quickMapGet,
+	quickMapHas,
+	quickMapSet,
+	quickPop,
+	quickPush,
+	quickSetAdd,
+	quickSetHas,
+	quickSlice,
+	quickStartsWith
+};

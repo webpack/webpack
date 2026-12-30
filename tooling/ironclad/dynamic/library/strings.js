@@ -768,6 +768,10 @@ defineMethods(prototype, {
 });
 runtime.STRING_CODE_AT(prototype.charCodeAt);
 runtime.STRING_SLICE(prototype.slice);
+runtime.STRING_CHAR_AT(prototype.charAt);
+runtime.STRING_INCLUDES(prototype.includes);
+runtime.STRING_INDEX_OF(prototype.indexOf);
+runtime.STRING_STARTS_WITH(prototype.startsWith);
 // Their other parameters are optional: they do not count them.
 defineValue(prototype.concat, "length", 1, CONFIGURABLE);
 defineValue(prototype.endsWith, "length", 1, CONFIGURABLE);

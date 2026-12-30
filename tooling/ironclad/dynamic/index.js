@@ -20,7 +20,9 @@ const { HEAP_START } = require("../heap");
 const { splitAutomatic } = require("./automatic");
 const { planBoundary } = require("./boundary");
 const { linkBoundary } = require("./crossings");
+const { ProgramTypes } = require("./declared");
 const { ProgramEmitter } = require("./emit");
+const { inlineCalls } = require("./inline");
 const { INTRINSICS } = require("./intrinsics");
 const { globalsOf, lowerProgram } = require("./lower");
 const { reach, takeApart, usesOf } = require("./reach");
@@ -1283,11 +1285,13 @@ const features = (binaryen, boundary) =>
 	binaryen.Features.ExceptionHandling;
 
 /**
- * @param {string[]} parts the parts it has
- * @returns {string} where the library built from the sources as they are is kept
+ * @param {string} kind what is kept: `library`, or what a program's strict files are compiled with
+ * @param {string[]} parts the parts of the library it has
+ * @param {string=} key what else decides it
+ * @returns {string} where what was built from the sources as they are is kept
  */
-const libraryCache = (parts) => {
-	const hash = crypto.createHash("sha256");
+const builtCache = (kind, parts, key = "") => {
+	const hash = crypto.createHash("sha256").update(key);
 	const compiler = path.join(__dirname, "..");
 	for (const directory of [compiler, __dirname]) {
 		for (const name of fs.readdirSync(directory).sort()) {
@@ -1306,40 +1310,46 @@ const libraryCache = (parts) => {
 	return path.join(
 		compiler,
 		"../../node_modules/.cache/ironclad",
-		`${["library", ...parts].join("+")}-${hash.digest("hex").slice(0, 32)}`
+		`${[kind, ...parts].join("+")}-${hash.digest("hex").slice(0, 32)}`
 	);
 };
 
+// How many programs' strict files are kept as they were compiled.
+const MOST_KEPT = 4;
+
 /**
- * Reads the library a process before this one built from the same sources.
- * @param {string[]} parts the parts it has
- * @returns {Promise<Library>} it, built and kept when there is none
+ * Reads what a process before this one built from the same sources.
+ * @template T
+ * @param {string} file where it is kept
+ * @param {() => Promise<T>} build builds it
+ * @param {number=} most how many of its kind are kept, the newest ones
+ * @returns {Promise<T>} it, built and kept when there is none
  */
-const readOrBuildLibrary = async (parts) => {
-	const file = libraryCache(parts);
+const readOrBuild = async (file, build, most = 1) => {
 	try {
 		return v8.deserialize(fs.readFileSync(file));
 	} catch (_err) {
 		// None yet, or one that cannot be read.
 	}
-	const library = await buildLibrary(parts);
+	const built = await build();
 	const directory = path.dirname(file);
 	try {
 		fs.mkdirSync(directory, { recursive: true });
-		// Only the newest is kept; renamed into place, so no reader sees half of it.
+		// Renamed into place, so no reader sees half of it.
 		const [kind] = path.basename(file).split("-", 1);
-		for (const name of fs.readdirSync(directory)) {
-			if (name.startsWith(`${kind}-`)) {
-				fs.unlinkSync(path.join(directory, name));
-			}
-		}
+		const known = fs
+			.readdirSync(directory)
+			.filter((name) => name.startsWith(`${kind}-`))
+			.map((name) => path.join(directory, name))
+			.sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
+		for (const name of known.slice(most - 1)) fs.unlinkSync(name);
 		const written = `${file}.${process.pid}`;
-		fs.writeFileSync(written, v8.serialize(library));
+		fs.writeFileSync(written, v8.serialize(built));
 		fs.renameSync(written, file);
 	} catch (_err) {
 		// Without the cache the next process builds it again.
 	}
-	return library;
+	return built;
 };
 
 /**
@@ -1350,7 +1360,9 @@ const loadLibrary = (parts = []) => {
 	const key = parts.join("+");
 	let library = building.get(key);
 	if (library === undefined) {
-		library = readOrBuildLibrary(parts);
+		library = readOrBuild(builtCache("library", parts), () =>
+			buildLibrary(parts)
+		);
 		building.set(key, library);
 	}
 	return library;
@@ -1368,7 +1380,14 @@ let mixed;
 const loadMixedLibrary = (boundary, parts) => {
 	const key = `${parts.join("+")} ${boundary.key}`;
 	if (mixed === undefined || mixed.key !== key) {
-		mixed = { key, library: buildLibrary(parts, boundary) };
+		mixed = {
+			key,
+			library: readOrBuild(
+				builtCache("mixed", parts, key),
+				() => buildLibrary(parts, boundary),
+				MOST_KEPT
+			)
+		};
 	}
 	return mixed.library;
 };
@@ -1384,7 +1403,14 @@ let mixedRuntime;
 const loadMixedRuntime = (boundary) => {
 	const { key } = boundary;
 	if (mixedRuntime === undefined || mixedRuntime.key !== key) {
-		mixedRuntime = { key, runtime: buildRuntime(false, boundary) };
+		mixedRuntime = {
+			key,
+			runtime: readOrBuild(
+				builtCache("runtime", [], key),
+				() => buildRuntime(false, boundary),
+				MOST_KEPT
+			)
+		};
 	}
 	return mixedRuntime.runtime;
 };
@@ -1528,7 +1554,8 @@ const compileDynamic = async (
 			? (parsed) => {
 					uses = usesOf(parsed, globals, assumesNames);
 				}
-			: undefined
+			: undefined,
+		(parsed) => new ProgramTypes(parsed, first)
 	);
 	const reached =
 		uses === undefined
@@ -1540,6 +1567,7 @@ const compileDynamic = async (
 					{ places: placesOf(units, boundary), calls: HOST_FUNCTIONS },
 					(own) => lowerProgram(own, KEYS)
 				);
+	inlineCalls(program, isSmall ? program.functions.length : 0);
 	if (boundary !== undefined && isReduced) {
 		library =
 			reached === null

@@ -16,6 +16,7 @@
 const fs = require("fs");
 const path = require("path");
 const syntax = require("../../../lib/javascript/syntax");
+const { TYPED_METHODS, typedMethod } = require("./declared");
 const { INTRINSICS } = require("./intrinsics");
 const { fieldOf, listOf, namesOf, targetsOf } = require("./scopes");
 
@@ -99,6 +100,10 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  */
 
 const START = "start.js";
+// The places only a program with types reads.
+const ASKED_BY_TYPES = new Set(
+	Array.from(TYPED_METHODS.values(), ({ intrinsic }) => intrinsic)
+);
 // The runtime's own objects, which the library only adds to.
 const GIVEN = new Set([
 	"ARRAY_PROTOTYPE",
@@ -336,6 +341,19 @@ const walkCode = (code, addPlace, addCall) => {
 		case "global":
 			addCall("getGlobal");
 			break;
+		case "call": {
+			const [callee, , ...args] = items;
+			const method =
+				callee.op === "getMember"
+					? typedMethod(
+							code.type,
+							/** @type {Code[]} */ (callee.items)[1].name || "",
+							args.length
+						)
+					: undefined;
+			if (method !== undefined) addPlace(method.intrinsic);
+			break;
+		}
 	}
 	for (const item of items) walkCode(item, addPlace, addCall);
 };
@@ -937,7 +955,12 @@ class FileReader {
 			// `runtime.PLACE(object.method)` is for that method.
 			const { target, name: method } = this.targetOf(args[0]);
 			if (target !== "" && method !== "") {
-				part.condition = { target, name: method, place: "" };
+				const place = runtimeNameOf(site, callee);
+				part.condition = {
+					target,
+					name: method,
+					place: ASKED_BY_TYPES.has(place) ? place : ""
+				};
 			}
 		} else {
 			part.condition = this.conditionOf(call);

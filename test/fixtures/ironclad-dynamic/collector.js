@@ -296,3 +296,32 @@ exports.others = () => {
 		)
 	];
 };
+
+// A function only the call that runs it keeps, made with arguments that take
+// places on the stack of their own.
+exports.callees = () => {
+	const found = [];
+	const twice = (/** @type {(least: number, most: number) => void} */ then) => {
+		/**
+		 * @param {number[]} numbers some numbers
+		 * @returns {void}
+		 */
+		function test(numbers) {
+			const least = Math.min.apply(null, numbers);
+			const most = Math.max.apply(null, numbers);
+			churn();
+			then(least, most);
+		}
+		test([1, 2]);
+	};
+	for (let i = 0; i < 5; i++) {
+		twice((least, most) => {
+			const each = () => {
+				churn();
+				found.push([i, least, most]);
+			};
+			each();
+		});
+	}
+	return found;
+};

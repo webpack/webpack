@@ -31,6 +31,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 
 /** @import { LinkedModules, ModuleShape } from "./modules.js" */
 /** @import { SyntaxTree } from "../../../lib/javascript/syntax-core.js" */
+/** @import { FileTypes, ProgramTypes } from "./declared.js" */
 /** @import { Analysis, FunctionInfo, FunctionKind, EvalSite, Goal, OuterScopes, Reference, Scope, Variable } from "./scopes.js" */
 
 /**
@@ -46,6 +47,12 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {number=} slot the variable's place there
  * @property {LoweredFunction=} target the function made, or for a call the one known to be called
  * @property {boolean=} isValue whether the last item is what it gives
+ * @property {string=} type what the object a property is read, written or called of is said to be: see `declared.js`
+ * @property {{ place: number, node: number }=} said for a call, the function it is said to be of
+ * @property {LoweredFunction=} likely that function, once all are lowered
+ * @property {boolean=} mayLack for a property, whether its type says that an object may be without it
+ * @property {boolean=} isRare for a call, whether it is likely never run
+ * @property {number=} of for a scope that is another function's own, the local holding that: see `inline.js`
  * @property {boolean=} isMethod for a property read, whether it is called at once
  * @property {boolean=} isAdding for a property write, whether it likely adds the property
  * @property {unknown=} value the value itself, in evaluated code
@@ -63,6 +70,8 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {number} locals how many locals it has
  * @property {boolean} isEscaping whether something but a call that knows it may call it
  * @property {Code} code what it does
+ * @property {boolean=} isTyped whether its file says what its values are
+ * @property {Scope | null=} around the nearest scope with a cell around it
  * @property {[number, number]} source where its source starts and ends in its file
  */
 
@@ -282,6 +291,9 @@ class ProgramLowering {
 		// Whether its source asks what a running function was called with.
 		/** @type {boolean} */
 		this.recordsCalls = false;
+		// The calls whose function a type names.
+		/** @type {Code[]} */
+		this.said = [];
 	}
 
 	/**
@@ -354,8 +366,17 @@ class FileLowering {
 	 * @param {Unit} unit the file
 	 * @param {number} place its place among the program's files
 	 * @param {Evaluation | null=} evaluation how it is evaluated, `null` for a file compiled ahead
+	 * @param {FileTypes | null=} types what its JSDoc says, `null` for none
 	 */
-	constructor(program, site, analysis, unit, place, evaluation = null) {
+	constructor(
+		program,
+		site,
+		analysis,
+		unit,
+		place,
+		evaluation = null,
+		types = null
+	) {
 		/** @type {ProgramLowering} */
 		this.program = program;
 		/** @type {SyntaxTree} */
@@ -380,6 +401,17 @@ class FileLowering {
 		this.metaSlot = -1;
 		/** @type {Evaluation | null} */
 		this.evaluation = evaluation;
+		/** @type {FileTypes | null} */
+		this.types = types;
+	}
+
+	/**
+	 * @param {number} node an expression
+	 * @returns {string | undefined} what kind of value it is said to give
+	 */
+	typeOf(node) {
+		const type = this.types === null ? null : this.types.typeOf(node);
+		return type === null ? undefined : type.kind;
 	}
 
 	/**
@@ -388,6 +420,34 @@ class FileLowering {
 	meta() {
 		if (this.metaSlot === -1) this.metaSlot = this.program.statics++;
 		return this.metaSlot;
+	}
+
+	/**
+	 * @param {number} node a member expression
+	 * @returns {boolean} whether the object is said to be one that may be without that property
+	 */
+	mayLack(node) {
+		const { site, types } = this;
+		if (types === null || site.flag(Flag.computed, node)) return false;
+		const type = types.typeOf(fieldOf(site, Field.object, node));
+		return (
+			type !== null &&
+			type.optional !== undefined &&
+			type.optional.has(site.name(fieldOf(site, Field.property, node)))
+		);
+	}
+
+	/**
+	 * @param {number} node a member expression
+	 * @returns {{ place: number, node: number } | null} the getter that reading it is said to call
+	 */
+	getterOf(node) {
+		const { site, types } = this;
+		if (types === null || site.flag(Flag.computed, node)) return null;
+		const type = types.typeOf(fieldOf(site, Field.object, node));
+		return type === null || type.getter === undefined
+			? null
+			: type.getter(site.name(fieldOf(site, Field.property, node)));
 	}
 
 	/**
@@ -542,6 +602,12 @@ class FunctionLowering {
 			source: this.source,
 			isEscaping: true
 		};
+		if (this.file.types !== null) {
+			lowered.isTyped = true;
+			let around = this.parent === null ? null : this.parent.scope;
+			while (around !== null && around.captures === 0) around = around.parent;
+			lowered.around = around;
+		}
 		if (this.info.node !== 0) {
 			const known = this.file.knownFunction(this.info.node);
 			if (known.index === -1) {
@@ -1941,15 +2007,31 @@ class FunctionLowering {
 				this.readBound(this.referenceOf(property))
 			);
 		}
-		if (site.flag(Flag.computed, node)) {
-			return code("getIndex", { items: [object, this.lower(property)] });
-		}
-		const name = site.name(property);
-		if (this.asksOfCall(name, fieldOf(site, Field.object, node))) {
+		if (
+			!site.flag(Flag.computed, node) &&
+			this.asksOfCall(site.name(property), fieldOf(site, Field.object, node))
+		) {
 			this.program.recordsCalls = true;
-			return library("READ_CALL", object, this.program.string(name));
+			return library(
+				"READ_CALL",
+				object,
+				this.program.string(site.name(property))
+			);
 		}
-		return this.member(object, name);
+		const type = this.file.typeOf(fieldOf(site, Field.object, node));
+		const read = site.flag(Flag.computed, node)
+			? code("getIndex", { items: [object, this.lower(property)] })
+			: this.member(object, site.name(property));
+		if (type !== undefined) {
+			read.type = type;
+			if (this.file.mayLack(node)) read.mayLack = true;
+			const getter = this.file.getterOf(node);
+			if (getter !== null) {
+				read.said = getter;
+				this.program.said.push(read);
+			}
+		}
+		return read;
 	}
 
 	/**
@@ -2079,17 +2161,23 @@ class FunctionLowering {
 		}
 		const key = this.local();
 		before.push(setLocal(key, this.lower(property)));
+		const written = this.file.typeOf(object);
+		const typed = written === undefined ? {} : { type: written };
 		return {
 			before,
 			read: () => {
 				// Read then written, its name is converted once.
 				before.push(setLocal(key, run("keyFor", local(held), local(key))));
-				return code("getIndex", { items: [local(held), local(key)] });
+				return code("getIndex", {
+					items: [local(held), local(key)],
+					...typed
+				});
 			},
 			write: (value) =>
 				code("setIndex", {
 					items: [local(held), local(key), value],
-					isValue: this.info.strict
+					isValue: this.info.strict,
+					...typed
 				})
 		};
 	}
@@ -4754,6 +4842,10 @@ class FunctionLowering {
 	 */
 	callWith(node, callee, makeArgs, items = []) {
 		const { site } = this;
+		let inner = callee;
+		while (site.type(inner) === NodeType.ParenthesizedExpression) {
+			inner = fieldOf(site, Field.expression, inner);
+		}
 		const finish = (
 			/** @type {Code} */ target,
 			/** @type {Code} */ receiver
@@ -4762,11 +4854,10 @@ class FunctionLowering {
 				? this.directEval(node, target, receiver, items)
 				: makeArgs === null
 					? run("callArray", target, receiver, this.lowerArray(items))
-					: this.call(target, receiver, makeArgs(), this.calleeText(callee));
-		let inner = callee;
-		while (site.type(inner) === NodeType.ParenthesizedExpression) {
-			inner = fieldOf(site, Field.expression, inner);
-		}
+					: this.typedCall(
+							inner,
+							this.call(target, receiver, makeArgs(), this.calleeText(callee))
+						);
 		if (site.type(inner) === NodeType.MemberExpression) {
 			const object = fieldOf(site, Field.object, inner);
 			if (site.type(object) === NodeType.Super) {
@@ -4847,6 +4938,27 @@ class FunctionLowering {
 			}
 		}
 		return finish(this.optional(node, this.lower(callee)), undefinedCode());
+	}
+
+	/**
+	 * Adds to a call what the types say of it.
+	 * @param {number} callee what is called
+	 * @param {Code} made the call
+	 * @returns {Code} it
+	 */
+	typedCall(callee, made) {
+		const { site, file } = this;
+		if (file.types === null) return made;
+		if (site.type(callee) === NodeType.MemberExpression) {
+			const type = file.typeOf(fieldOf(site, Field.object, callee));
+			if (type !== undefined) made.type = type;
+		}
+		const type = file.types.typeOf(callee);
+		if (type !== null && type.target !== undefined) {
+			made.said = type.target;
+			this.program.said.push(made);
+		}
+		return made;
 	}
 
 	/**
@@ -5114,13 +5226,15 @@ const lowerSources = (program, units, counts) => {
  * @param {string[]=} strings the literals that come first
  * @param {boolean=} keepSource whether functions give their source as a text
  * @param {((parsed: ParsedUnit[], program: LoweredProgram) => void) | null=} inspect is given the files that could be parsed too, before their trees go
+ * @param {((parsed: (ParsedUnit | null)[]) => ProgramTypes) | null=} readTypes reads what the files' JSDoc says, `null` to leave it out
  * @returns {LoweredProgram} the program
  */
 const lowerProgram = (
 	units,
 	strings = [],
 	keepSource = false,
-	inspect = null
+	inspect = null,
+	readTypes = null
 ) => {
 	const program = new ProgramLowering(strings);
 	program.string("");
@@ -5159,6 +5273,7 @@ const lowerProgram = (
 			}
 		}
 		shareVariables(program, parsed, linked);
+		const types = readTypes === null ? null : readTypes(parsed);
 		/** @type {(FileLowering | null)[]} */
 		const files = [];
 		/** @type {number[]} */
@@ -5171,12 +5286,28 @@ const lowerProgram = (
 				return 0;
 			}
 			const { site, analysis, unit, root, parameters } = file;
-			const lowering = new FileLowering(program, site, analysis, unit, place);
+			const lowering = new FileLowering(
+				program,
+				site,
+				analysis,
+				unit,
+				place,
+				null,
+				types === null ? null : types.fileAt(place)
+			);
 			files.push(lowering);
 			const { index } = lowering.lowerProgram(root, parameters);
 			counts[place] = program.functions.length;
 			return index;
 		});
+		for (const call of program.said) {
+			const { place, node } = /** @type {NonNullable<Code["said"]>} */ (
+				call.said
+			);
+			const file = files[place];
+			const target = file === null ? undefined : file.known.get(node);
+			if (target !== undefined && target.index !== -1) call.likely = target;
+		}
 		const linker = lowerLinker(program, linked, files, entries);
 		const sources =
 			keepSource && program.functions.length > 0

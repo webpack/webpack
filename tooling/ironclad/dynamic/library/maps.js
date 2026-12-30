@@ -241,6 +241,9 @@ defineValue(
 );
 
 runtime.MAP_ENTRIES(mapPrototype.entries);
+runtime.MAP_GET(mapPrototype.get);
+runtime.MAP_HAS(mapPrototype.has);
+runtime.MAP_SET(mapPrototype.set);
 
 const mapSet = mapPrototype.set;
 
@@ -523,6 +526,8 @@ defineValue(
 );
 
 runtime.SET_VALUES(setPrototype.values);
+runtime.SET_ADD(setPrototype.add);
+runtime.SET_HAS(setPrototype.has);
 
 const setAdd = setPrototype.add;
 
