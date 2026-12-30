@@ -265,6 +265,13 @@ const printedTree = (value) => {
 			printed[key] = printedTree(/** @type {JsonValue} */ (field));
 		}
 	}
+	if (type === "TaggedTemplateExpression") {
+		// A tag reads the text as written.
+		const { quasis } = /** @type {{ quasis: { value: { raw: string } }[] }} */ (
+			/** @type {JsonValue} */ (value.quasi)
+		);
+		printed.raw = quasis.map((quasi) => quasi.value.raw);
+	}
 	return printed;
 };
 

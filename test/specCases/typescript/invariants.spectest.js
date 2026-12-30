@@ -515,6 +515,28 @@ describe("TypeScript fixtures", () => {
 		);
 	});
 
+	it("prints JavaScript a visitor edits inside TypeScript's own nodes", () => {
+		const { Flag, NodeType } = parser;
+		const source = fixture("typescript", "edited-inside-typescript");
+		const processor = new SourceProcessor().use({
+			[NodeType.Literal]: (path) => {
+				if (path.source() === "1") path.replaceWith("2");
+			}
+		});
+		const options = /** @type {const} */ ({ mode: "minify", typescript: true });
+		expect(processor.process(source, options).code).toBe(
+			"namespace N{const x=2}class A{constructor(private a=2){}}f((a<b),c>(d,e));"
+		);
+		const flagging = new SourceProcessor().use({
+			[NodeType.TSParameterProperty]: (path) => {
+				path.setFlag(Flag.readonly, true);
+			}
+		});
+		expect(() => flagging.process(source, options)).toThrow(
+			/a TSParameterProperty takes no edit yet/
+		);
+	});
+
 	it("refuses a minify option or plugin with TypeScript", () => {
 		const source = fixture("typescript", "edited-by-a-visitor");
 		const message = /prints with no minify option or plugin yet/;

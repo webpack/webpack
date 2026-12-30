@@ -38,3 +38,6 @@ new x.y!.z();
 x?.y!.z;
 (a ? b : c)!;
 type Keys = (keyof T)[] | (typeof x)[] | (new () => T)[] | (A | B)["c"];
+type Infinite = 1e999 | -1e999;
+x as 1e999;
+enum Tagged { a = f`\x61` }

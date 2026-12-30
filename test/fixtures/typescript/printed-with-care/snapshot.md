@@ -7,7 +7,7 @@ error[130,131]:unsupported-typescript-syntax
 ## writes TypeScript's nodes: tree
 
 ```
-Program[0,785] sourceType="module"
+Program[0,857] sourceType="module"
   body[0]: ExpressionStatement[73,80]
     expression: AssignmentExpression[73,79] operator="="
       left: TSNonNullExpression[73,75]
@@ -283,6 +283,28 @@ Program[0,785] sourceType="module"
             typeName: Identifier[776,777] name="B"
         indexType: TSLiteralType[779,782]
           literal: Literal[779,782] value="c" raw="\"c\""
+  body[37]: TSTypeAliasDeclaration[785,816]
+    id: Identifier[790,798] name="Infinite"
+    typeAnnotation: TSUnionType[801,815]
+      types[0]: TSLiteralType[801,806]
+        literal: Literal[801,806] value=null raw="1e999"
+      types[1]: TSLiteralType[809,815]
+        literal: UnaryExpression[809,815] prefix operator="-"
+          argument: Literal[810,815] value=null raw="1e999"
+  body[38]: ExpressionStatement[817,828]
+    expression: TSAsExpression[817,827]
+      expression: Identifier[817,818] name="x"
+      typeAnnotation: TSLiteralType[822,827]
+        literal: Literal[822,827] value=null raw="1e999"
+  body[39]: TSEnumDeclaration[829,856]
+    id: Identifier[834,840] name="Tagged"
+    body: TSEnumBody[841,856]
+      members: TSEnumMember[843,854]
+        id: Identifier[843,844] name="a"
+        initializer: TaggedTemplateExpression[847,854]
+          tag: Identifier[847,848] name="f"
+          quasi: TemplateLiteral[848,854]
+            quasis: TemplateElement[849,853] value={"raw":"\\x61","cooked":"a"} tail
 ```
 
 ## prints {"typescript":true,"mode":"beautify"}: code
@@ -333,10 +355,15 @@ new x.y!.z();
 x?.y!.z;
 (a ? b : c)!;
 type Keys = (keyof T)[] | (typeof x)[] | (new () => T)[] | (A | B)["c"];
+type Infinite = 1e999 | -1e999;
+x as 1e999;
+enum Tagged {
+  a = f`\x61`,
+}
 ```
 
 ## prints {"typescript":true,"mode":"minify"}: code
 
 ```
-a! =b;a! ==b;[c! =1]=d;class A{b!:T}x< <T>y;x<<y;const generic=< <T>()=>T>x;enum Computed{["a"]=1,[`b`]=2}enum Lines{"a\n\n\n\nb"=1,c="x\n\n\n\n\n\ny"}type Text="x\n\n\n\n\n\ny";type Module=import("x\n\n\n\n\n\ny").Z;(x as T)`a`;(x satisfies T)`a`;x!`a`;(<T>x)`a`;(f<T>)`a`;(<T>x)**2;2**<number>x;[(e<f),g>h];[e<f,,g];f((e<f),g>(h,i));f(g>(h,i),e<f);(e<f),g>h;(e<f)&g;(await x)!;await x!;await(x as T);(yield_ as T)++;(x,y)as T;(()=>x)as T;new(x as any);new x!;new x.y!.z;(x?.y)!.z;x?.y!.z;(a?b:c)!;type Keys=(keyof T)[]|(typeof x)[]|(new()=>T)[]|(A|B)["c"];
+a! =b;a! ==b;[c! =1]=d;class A{b!:T}x< <T>y;x<<y;const generic=< <T>()=>T>x;enum Computed{["a"]=1,[`b`]=2}enum Lines{"a\n\n\n\nb"=1,c="x\n\n\n\n\n\ny"}type Text="x\n\n\n\n\n\ny";type Module=import("x\n\n\n\n\n\ny").Z;(x as T)`a`;(x satisfies T)`a`;x!`a`;(<T>x)`a`;(f<T>)`a`;(<T>x)**2;2**<number>x;[(e<f),g>h];[e<f,,g];f((e<f),g>(h,i));f(g>(h,i),e<f);(e<f),g>h;(e<f)&g;(await x)!;await x!;await(x as T);(yield_ as T)++;(x,y)as T;(()=>x)as T;new(x as any);new x!;new x.y!.z;(x?.y)!.z;x?.y!.z;(a?b:c)!;type Keys=(keyof T)[]|(typeof x)[]|(new()=>T)[]|(A|B)["c"];type Infinite=1e999|-1e999;x as 1e999;enum Tagged{a=f`\x61`}
 ```
