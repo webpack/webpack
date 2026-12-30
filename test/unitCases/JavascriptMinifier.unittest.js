@@ -128,6 +128,18 @@ describe("what only the engine decides", () => {
 });
 
 describe("a print after another", () => {
+	it("should settle unread block function tests before trimming actuals", () => {
+		const source = js("minify-iife-function-declarations");
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		const first = minify(source, options);
+		expect(minify(first, { ...options, mangle: false })).toBe(first);
+	});
+
 	it("should preserve numeric spellings after many distinct literals", () => {
 		const options = { compress: false, mangle: false };
 		const source = js("minify-number-spelling-reuse");
