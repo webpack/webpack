@@ -26197,6 +26197,15 @@ declare class Module<
 	identifier(): string;
 
 	/**
+	 * Returns the identifier with absolute paths made relative to the context.
+	 * Override it when `identifier()` nests paths that splitting at `|` and `!` can't reach.
+	 */
+	getRelativeIdentifier(
+		context: string,
+		associatedObjectForCache?: object
+	): string;
+
+	/**
 	 * Returns a human-readable identifier for this module.
 	 */
 	readableIdentifier(requestShortener: RequestShortener): string;
