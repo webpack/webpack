@@ -32,7 +32,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-@import "foo.css";@import "bar.css";
+@import "foo.css";a{}@import "bar.css";
 ```
 
 ## prints {"mode":"copy"}: code

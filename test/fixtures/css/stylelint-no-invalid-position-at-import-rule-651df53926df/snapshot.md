@@ -28,7 +28,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-@import "foo.css";
+a{}@import "foo.css";
 ```
 
 ## prints {"mode":"copy"}: code

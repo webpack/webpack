@@ -45,7 +45,7 @@ Stylesheet[0,47]
 ## prints {"mode":"minify"}: code
 
 ```
-@media x{a{b:url(c)1px f(g)}}@import "d";
+@media x{a{b:url(c)1px f(g)}}@import "d";[h]{}
 ```
 
 ## prints {"mode":"copy"}: code

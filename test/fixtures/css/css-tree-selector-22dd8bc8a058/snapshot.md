@@ -29,7 +29,7 @@ Stylesheet[0,27]
 ## prints {"mode":"minify"}: code
 
 ```
-var(--test){color:red}
+:is(var(--test)){color:red}
 ```
 
 ## prints {"mode":"copy"}: code

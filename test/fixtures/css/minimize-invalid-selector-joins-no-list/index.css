@@ -1,0 +1,16 @@
+.a { top: 0; } [0] { top: 0; }
+.b { top: 1px; } 5px { top: 1px; }
+.c { top: 2px; } #1 { top: 2px; }
+.e { top: 4px; } [x=1] { top: 4px; }
+.f { .g { top: 0; } [0] { top: 0; } }
+.h, :is([0]) { top: 5px; }
+.i, :is(5px) { top: 6px; }
+.j, :is(!) { top: 7px; }
+.k, :is(foo(x)) { top: 8px; }
+.l, :is((x)) { top: 9px; }
+.m, :is("x") { top: 10px; }
+.n, :is(#1) { top: 11px; }
+.o { top: 12px; } -p { top: 12px; } --q { top: 12px; } \31 r { top: 12px; } #-s { top: 12px; } é { top: 12px; }
+.t, :is(.u:not(.v)) { top: 13px; }
+.w, :is([x="y" i]#z) { top: 14px; }
+.y, :is(--q):is(.z) { top: 15px; }
