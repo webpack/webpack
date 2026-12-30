@@ -77,12 +77,6 @@ readItems(3);
 "use strict";export function readItems(count){function readValue(value){console.log("read",value);return value+1}for(var index=0;index<count;index++){console.log(readValue(index))}}readItems(3);
 ```
 
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
-
-```
-function e(e){return console.log("read",e),e.getAttribute("title")}for(var t=0;t<3;t++)console.log(e({getAttribute:e=>e+t}));
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

@@ -1,0 +1,6 @@
+[
+	{
+		"relation":"idempotence", "contains":"rename-only", "presets":["default"],
+		"why":"Removing the helper changes the source frequencies used to rank local names on a reread."
+	}
+]
