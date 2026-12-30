@@ -157,7 +157,7 @@ function run(o,x){var seen=[];for(var k in o){try{}catch(e){var a=1}finally{seen
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function run(o,x){var seen=[];for(var k in o){var a;seen.push(k);break}if(x){var b;seen.push("x"),seen.push(typeof b)}else seen.push("no");if(x)var d;else seen.push("none");return[seen,a,d]}console.log(run({p:1,q:2},!0),run({},!1));
+function run(o,x){var seen=[];for(var k in o){var a;seen.push(k);break}if(x){seen.push("x"),seen.push("undefined")}else seen.push("no");if(x)var d;else seen.push("none");return[seen,a,d]}console.log(run({p:1,q:2},!0),run({},!1));
 ```
 
 ## prints {"mode":"copy"}: code

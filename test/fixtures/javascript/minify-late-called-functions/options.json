@@ -1,0 +1,15 @@
+[
+	{ "mode": "beautify", "sourceType": "script", "module": false },
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": { "keepFnames": true },
+		"mangle": false,
+		"behavior": true
+	}
+]

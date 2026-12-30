@@ -111,7 +111,7 @@ throws: The keyword 'yield' is reserved (1:4)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(1),console.log(function(){let read=()=>2;function call(){return read()}return console.log(call()),call=null}()),console.log(function(){return(()=>"name")()}());
+console.log(1),console.log(function(){let read=()=>2;function call(){return read()}return console.log(call()),call=null}()),console.log("name");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

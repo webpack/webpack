@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ",t;if(!{}.isPrototypeOf.call(u.prototype,this))t",
+		"contains": "e++,e)}!function(e,i,a){t(e.prototype,i),t(e,a),Object.defineProperty(",
 		"presets": [
 			"default"
 		],

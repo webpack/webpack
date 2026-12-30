@@ -178,7 +178,7 @@ function member(o){const key="x";({[key]:o.result}=o);return o.result;key=1}func
 ## prints {"mode":"minify","compress":{"computedProps":false},"mangle":false}: code
 
 ```
-function member(o){return({["x"]:o.result}=o),o.result}function name(o){let value=0;return({["x"]:value}=o),value}function forOf(o){for({["x"]:o.result}of[o]);return o.result}function shorthand(o){return 1}console.log(member({x:5}),name({x:7}),forOf({x:8}),shorthand());
+function member(o){return({["x"]:o.result}=o),o.result}function name(o){let value=0;return({["x"]:value}=o),value}function forOf(o){for({["x"]:o.result}of[o]);return o.result}function shorthand(o){return 1}console.log(member({x:5}),name({x:7}),forOf({x:8}),shorthand({a:2}));
 ```
 
 ## prints {"mode":"minify","compress":{"computedProps":false,"deadCode":false},"mangle":true}: code
@@ -190,7 +190,7 @@ function member(e){return({["x"]:e.result}=e),e.result;key=1}function name(e){le
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function member(o){return({x:o.result}=o),o.result}function name(o){let value=0;return({x:value}=o),value}function forOf(o){for({x:o.result}of[o]);return o.result}function shorthand(o){return 1}console.log(member({x:5}),name({x:7}),forOf({x:8}),shorthand());
+function member(o){return({x:o.result}=o),o.result}function name(o){let value=0;return({x:value}=o),value}function forOf(o){for({x:o.result}of[o]);return o.result}function shorthand(o){return 1}console.log(member({x:5}),name({x:7}),forOf({x:8}),shorthand({a:2}));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

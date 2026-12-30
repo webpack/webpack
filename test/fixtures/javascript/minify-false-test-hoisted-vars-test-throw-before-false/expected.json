@@ -1,15 +1,7 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only:",
-		"presets": [
-			"default"
-		],
-		"why": "Known naming limitation: the first pass ranks identifier characters from the original source before printing; compression changes emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
-	},
-	{
 		"relation": "second pass",
-		"contains": "!function(){e.push(\"test\");throw\"boom\"}();var n}catch(n){e.p",
+		"contains": "!function(){e.push(\"test\");throw\"boom\"}()}catch(n){e.push(n)}console.l",
 		"presets": [
 			"default"
 		],

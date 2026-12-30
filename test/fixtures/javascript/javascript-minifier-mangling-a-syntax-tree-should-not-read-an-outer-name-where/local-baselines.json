@@ -148,25 +148,25 @@
 			"renamePlain": "result=function(){let t=1;try{throw 2}catch(e){return t+e}}();"
 		},
 		{
-			"first": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"next": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"plain": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"renamed": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"renamePlain": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);"
+			"first": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"next": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"plain": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"renamed": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"renamePlain": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);"
 		},
 		{
-			"first": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"next": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"plain": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"renamed": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"renamePlain": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);"
+			"first": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"next": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"plain": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"renamed": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"renamePlain": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);"
 		},
 		{
-			"first": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"next": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"plain": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"renamed": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"renamePlain": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);"
+			"first": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"next": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"plain": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"renamed": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"renamePlain": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);"
 		},
 		{
 			"first": "result=function(){let e=1;try{throw 2}catch(t){return e}}();",
@@ -633,25 +633,25 @@
 			"renamePlain": "result=function(){let t=1;try{throw 2}catch(e){return t+e}}();"
 		},
 		{
-			"first": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"next": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"plain": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"renamed": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"renamePlain": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);"
+			"first": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"next": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"plain": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"renamed": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"renamePlain": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);"
 		},
 		{
-			"first": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"next": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"plain": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"renamed": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"renamePlain": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);"
+			"first": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"next": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"plain": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"renamed": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"renamePlain": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);"
 		},
 		{
-			"first": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"next": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"plain": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"renamed": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);",
-			"renamePlain": "function k(t){let e=t;g();try{throw 2}catch(t){return e}}function g(){}result=k(1);"
+			"first": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"next": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"plain": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"renamed": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);",
+			"renamePlain": "function k(t){let e=t;g(e);try{throw 2}catch(t){return e}}function g(){}result=k(1);"
 		},
 		{
 			"first": "result=function(){let e=1;try{throw 2}catch(t){return e}}();",

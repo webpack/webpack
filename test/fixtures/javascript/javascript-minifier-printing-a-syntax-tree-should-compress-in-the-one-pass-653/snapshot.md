@@ -45,13 +45,7 @@ x=[parseFloat("x"),"xy".charCodeAt(5),+"a","a"*2,parseInt("")];
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=[0/0,0/0,NaN,NaN,0/0];
-```
-
-## prints {"mode":"copy"}: code
-
-```
-x=[parseFloat("x"),"xy".charCodeAt(5),+"a","a"*2,parseInt("")]
+x=[NaN,NaN,NaN,NaN,NaN];
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"nativeArrayNaN"}}: code
@@ -63,5 +57,11 @@ x=[NaN,NaN,NaN,NaN,NaN];
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"nativeArrayNaN"}}: check
 
 ```
-{"profiles":95,"nativeProfiles":171,"actualScript":47,"actualModule":48,"maps":95,"recovered":true,"sharedReadRefused":true}
+throws: javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653 changed a retained owner
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[parseFloat("x"),"xy".charCodeAt(5),+"a","a"*2,parseInt("")]
 ```

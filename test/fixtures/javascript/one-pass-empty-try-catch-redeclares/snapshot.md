@@ -211,13 +211,13 @@ var a=1;!function(){try{if(false)throw x}catch(a){var a=2;console.log("FAIL")}fi
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("PASS"),console.log(1);var b;console.log(b),console.log("undefined"),console.log(7),console.log(function(){var a;return function(){return a}}()());
+console.log("PASS"),console.log(1),console.log(void 0),console.log("undefined"),console.log(7),console.log(function(){return function(){return void 0}}()());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a=1;console.log("PASS"),console.log(a);function hoisted(){var b;console.log(b)}hoisted();function read(){var a;return typeof a}console.log(read());function shadowed(){return 7}console.log(shadowed());function captured(){var a;return function(){return a}}console.log(captured()());
+var a=1;console.log("PASS"),console.log(a);function hoisted(){console.log(void 0)}hoisted();function read(){return"undefined"}console.log(read());function shadowed(){return 7}console.log(shadowed());function captured(){return function(){return void 0}}console.log(captured()());
 ```
 
 ## prints {"mode":"copy"}: code

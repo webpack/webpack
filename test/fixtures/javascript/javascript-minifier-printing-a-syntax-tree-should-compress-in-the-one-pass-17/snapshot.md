@@ -48,7 +48,7 @@ function f(){const b=2;var u=1;return void 0}f(undefined);
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function f(){}f();
+function f(){}f(void 0);
 ```
 
 ## prints {"mode":"copy"}: code

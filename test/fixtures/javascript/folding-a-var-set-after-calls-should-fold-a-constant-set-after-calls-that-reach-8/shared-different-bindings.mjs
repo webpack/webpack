@@ -1,0 +1,1 @@
+export const leftFence=0;(function(x=init()){var A=4;function g(){return A}console.log("one",g(),g())})();export const middleFence=0;(function(x=init()){var A=5;function g(){return A}console.log("two",g(),g())})();export const rightFence=0;

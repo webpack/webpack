@@ -56,7 +56,7 @@ function f(c){var x;if(c)x=(g(),h());else x=(g(),h());return x}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(c){var x;return g(),x=h()}
+function f(c){return g(),h()}
 ```
 
 ## prints {"mode":"copy"}: code

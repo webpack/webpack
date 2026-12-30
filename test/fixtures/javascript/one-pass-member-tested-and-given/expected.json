@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(n){return n.a.b||0}({a:{b:2}}),function(n){return n",
+		"contains": "{a:{b:2}}.a.b||0,function(n){return n[0]||\"none\"}([]),function(){try{r",
 		"presets": [
 			"default"
 		],

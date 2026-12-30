@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "switch(a){case b:let a=1;break;default:d}",
+		"contains": "switch(a){case b:break;default:d}",
 		"presets": [
 			"default"
 		],

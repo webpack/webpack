@@ -663,7 +663,7 @@
     "shared": null,
     "sourceHash": "d2687c0eab2b7202f6c1a4b62f5e7844cdce2d013184a88b22382a37a5c0ef06",
     "control": {
-      "first": "var a=1,seen=0;seen++,a=2,seen++,a+=3,console.log(a,seen);",
+      "first": "var a=1;a=2,a+=3,console.log(a,2);",
       "next": "console.log(5,2);",
       "plain": "var a=1,seen=0;seen++,a=2,seen++,a+=3,console.log(a,seen);",
       "renamed": "var e=1,a=0;a++,e=2,a++,e+=3,console.log(e,a);",
@@ -690,7 +690,7 @@
     "shared": null,
     "sourceHash": "d2687c0eab2b7202f6c1a4b62f5e7844cdce2d013184a88b22382a37a5c0ef06",
     "control": {
-      "first": "var e=1,a=0;a++,e=2,a++,e+=3,console.log(e,a);",
+      "first": "var e=1;e=2,e+=3,console.log(e,2);",
       "next": "console.log(5,2);",
       "plain": "var e=1,a=0;a++,e=2,a++,e+=3,console.log(e,a);",
       "renamed": "var a=1,e=0;e++,a=2,e++,a+=3,console.log(a,e);",

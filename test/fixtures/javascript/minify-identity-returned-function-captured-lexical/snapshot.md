@@ -62,7 +62,7 @@ const id=x=>x;let outer=7;function run(outer){return id(x=>x+outer)(1)}console.l
 ## prints {"compress":{"defaults":false,"evaluate":true,"inline":true,"reduce_vars":true,"side_effects":true,"unused":true,"toplevel":true},"mangle":false,"module":false,"mode":"minify","ecma":2020}: code
 
 ```
-console.log((x=>x+3)(1));
+console.log(4);
 ```
 
 ## prints {"mode":"copy"}: code

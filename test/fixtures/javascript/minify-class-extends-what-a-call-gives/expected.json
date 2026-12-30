@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "{let a=say(\"value\");give",
+		"contains": "{say(\"value\"),given(\"static\")}a(()=>{class a extends(1){}}),a(()=>{cla",
 		"presets": [
 			"default"
 		],

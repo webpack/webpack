@@ -61,6 +61,7 @@ bin/* eol=lf
 test/fixtures/css/*/index.css -text
 test/fixtures/html/*/index.html -text
 test/fixtures/javascript/*/index.js -text
+test/fixtures/javascript/one-pass-negated-typeof-undefined/*.mjs eol=lf
 test/fixtures/json/*/index.json -text
 test/fixtures/markdown/*/index.md -text
 test/fixtures/markdown/_shared/*/index.md -text

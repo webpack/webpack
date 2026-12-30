@@ -45,13 +45,13 @@ h();
 ## prints {"mode":"minify","compress":{"negate_iife":false},"mangle":{},"module":true}: code
 
 ```
-for(var i;;)g(i);h();
+for(;;)g(void 0);h();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true,"format":{"wrap_iife":true}}: code
 
 ```
-for(var i;;)g(i);h();
+for(;;)g(void 0);h();
 ```
 
 ## prints {"mode":"copy"}: code

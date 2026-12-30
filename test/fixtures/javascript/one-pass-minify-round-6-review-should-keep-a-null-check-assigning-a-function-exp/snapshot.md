@@ -70,7 +70,7 @@ h(function f(v){return(f=v)!=null?f.answer:void 0},function(v){var n;return(n=v)
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-h(function f(v){return(f=v)?.answer},function(v){var n;return(n=v)?.answer});
+h(function f(v){return(f=v)?.answer},function(v){return v?.answer});
 ```
 
 ## prints {"mode":"copy"}: code

@@ -59,7 +59,7 @@ function f(b,c,d){return b?false:true}console.log(f(1,2,3),f(0,"",null),f("1",[]
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function f(f,l,n){return!f}console.log(f(1),f(0),f("1"));
+function f(f,l,n){return!f}console.log(f(1,2,3),f(0,"",null),f("1",[],{}));
 ```
 
 ## prints {"mode":"copy"}: code

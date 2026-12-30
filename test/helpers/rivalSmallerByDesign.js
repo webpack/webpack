@@ -11,6 +11,21 @@
 const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
+		"Another script, or a setter or getter the script runs, can set a script global to a function that reads arguments. swc drops the arguments its declaration does not take.",
+		[
+			"swc minifier: fixture/issues/11645/control-known-arity-drop/input.js",
+			"swc minifier: fixture/issues/11684/identifier-reduce-vars-only/input.js",
+			"swc minifier: fixture/issues/11684/identifier-unused-only/input.js",
+			"swc minifier: fixture/issues/12212/safe-unused-rest/input.js"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"Only the quotes and the short names differ. At equal raw size, the rival saves 1 gzip byte.",
+		["swc minifier: fixture/issues/11684/identifier-side-effects/input.js"]
+	],
+	[
+		"SWC_SMALLER",
 		"swc splits a constant object into variables where its members are called: `React.createElement(x)` hands an imported function the object as `this`, which the split takes away.",
 		[
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/.compat.2f7d9500/input.js"
