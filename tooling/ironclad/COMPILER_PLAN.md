@@ -5,6 +5,20 @@
 A plan, by steps. Ironclad's rules become the compiler's borrow checker; what it
 checks today at run time has to be proven before the program runs.
 
+## Where we are
+
+| Order | Step                                            | State                                                                                                                                                                                                                           | Next                                                                                   |
+| ----- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| 1     | Parsers in strict mode (Milestone A)            | Done: CSS, HTML and XML, JavaScript, Markdown, with Node.js's result on every input compared                                                                                                                                    | Nothing                                                                                |
+| 2     | Dynamic mode (Phase D)                          | Nearly done: plain JavaScript compiles as it is. Over 99% of test262 and 98% of V8's own tests pass, and 98 of 102 npm packages give Node.js's results. 3 to 5 times slower than Node.js on webpack's minifiers, enough for now | `Worker`, web streams, ciphers, TLS servers, `http2`; more speed later                 |
+| 3     | Native programs (Phase N)                       | Works on Linux: files, timers, promises                                                                                                                                                                                         | `error.stack`, processes, sockets, `http`; run on macOS, Windows and ARM               |
+| 4     | Types, ownership and lifetimes for all of `lib` | At the last count 1,550 of 3,726 functions in `lib/javascript/` and 582 of 1,331 in `lib/css/` compile strict as they are                                                                                                       | Read more of the types already written, then the language features strict mode refuses |
+| 5     | The printers (Milestone B)                      | Waits                                                                                                                                                                                                                           | [Phase 5](#phase-5-and-milestone-b-the-printers-compiled-last)                         |
+| 6     | The rest of webpack (Milestone C)               | Waits                                                                                                                                                                                                                           | [Phase 6](#phase-6-the-rest-of-webpack-last)                                           |
+
+Left out by choice: `Atomics` between threads, `ShadowRealm` and proper tail
+calls.
+
 ## Goal
 
 Compile a typed subset of JavaScript to native code that manages memory the
@@ -260,13 +274,7 @@ keep Polonius in mind for the cases NLL rejects.
 
 ## Steps
 
-**Order now:** dynamic mode first, until it is complete; its native programs
-work, and wait. The parsers proved the approach, so next come dynamic mode
-([Phase D](#phase-d-dynamic-mode-behind-a-flag)), then native backends
-([Phase N](#phase-n-native-backends)), then the full specification
-([Phase F](#phase-f-the-full-specification)); the printers and the rest of
-webpack ([Phases 5 and 6](#phase-5-and-milestone-b-the-printers-compiled-last))
-come after them.
+The order is the one of [Where we are](#where-we-are).
 
 Sizes: **S** is days, **M** is one to three weeks. Each step ends with what
 proves it is done; a phase ends with a milestone that runs.
@@ -732,7 +740,7 @@ ready and change rarely.
   in CI, and the allocator counting what is still allocated when a test ends.
 - **Validation:** every emitted module passes Binaryen's validator.
 
-## What we have today
+## What Ironclad had before the compiler
 
 - **Ironclad's rules**, each with a rustc twin: moves (E0382), mutability
   (E0384, E0594, E0596), borrows (E0499, E0502, E0506), lifetimes (E0106, E0597,
