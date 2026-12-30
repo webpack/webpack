@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "o(),l=isoDates.length;i<l;)isoDates[i][1].exec()&&isoTimes[i][1].exec(",
+		"contains": "e(),l=isoDates.length;i<l;)isoDates[i][1].exec()&&isoTimes[i][1].exec(",
 		"presets": [
 			"default"
 		],

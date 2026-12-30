@@ -308,7 +308,7 @@ var log=[];function make(e){return log.push("make"+String(e)),e?0:"made"}functio
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var e=[];function a(l){return e.push("hit"+String(l)),l}[null,0,1,"text"].forEach(function(l){e.push(String(function(e){switch(e){case e=0:case e="text":a(e)}}(l))),e.push(String(function(e){var{[e]:l}=(a(e="a"),{a:1,1:2});return l}(l))),e.push(String(function(e){var l;return({[e]:l}=(a(e="a"),{a:1,1:2})),l}(l))),e.push(String(function(e){var l;return[l=e]=a(e=[]),typeof l}(l))),e.push(String(function(e){var{b:{[e]:l}=(a(e="a"),{a:1})}={};return l}(l)))}),console.log(e.join());
+var e=[];function l(l){return e.push("hit"+String(l)),l}[null,0,1,"text"].forEach(function(a){e.push(String(function(e){switch(e){case e=0:case e="text":l(e)}}(a))),e.push(String(function(e){var{[e]:a}=(l(e="a"),{a:1,1:2});return a}(a))),e.push(String(function(e){var a;return({[e]:a}=(l(e="a"),{a:1,1:2})),a}(a))),e.push(String(function(e){var a;return[a=e]=l(e=[]),typeof a}(a))),e.push(String(function(e){var{b:{[e]:a}=(l(e="a"),{a:1})}={};return a}(a)))}),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

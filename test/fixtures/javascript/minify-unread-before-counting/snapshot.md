@@ -222,7 +222,7 @@ Program[0,980] sourceType="module"
 ## prints {"mode":"minify","mangle":true}: code
 
 ```
-!function(){log("wrapped",(t=>t+1)(value(1))),log("flag",void 0),log("link",value(5)),log("throws",attempt(()=>(undeclaredName,"no"))),log("dead zone",attempt(()=>{t;let t=1;return"no"}));var n="no";try{throw value(1)}catch(t){try{throw value(0)}catch(r){if(t)n="yes"}}log("caught",n)}();
+!function(){log("wrapped",(t=>t+1)(value(1))),log("flag",void 0),log("link",value(5)),log("throws",attempt(()=>(undeclaredName,"no"))),log("dead zone",attempt(()=>{t;let t=1;return"no"}));var t="no";try{throw value(1)}catch(n){try{throw value(0)}catch(r){if(n)t="yes"}}log("caught",t)}();
 ```
 
 ## prints {"mode":"minify","mangle":{"keep_fnames":true}}: code
