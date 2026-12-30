@@ -1,0 +1,15 @@
+/* No longhand here reads what this math measures. */
+.area { margin-top: calc(1px * 1em); margin-right: 1px; margin-bottom: 1px; margin-left: 1px }
+.number { padding-top: max(1em, 1); padding-right: 1px; padding-bottom: 1px; padding-left: 1px }
+.time { row-gap: calc(1em + 1s); column-gap: 1px }
+.percentage { scroll-margin-top: calc(1em + 5%); scroll-margin-right: 1px; scroll-margin-bottom: 1px; scroll-margin-left: 1px }
+.anchor { margin-top: calc(anchor(top) + 1px); margin-right: 1px; margin-bottom: 1px; margin-left: 1px }
+.line { grid-row-start: abs(1em / 2em); grid-row-end: 3 }
+
+/* Each longhand reads these. */
+.sum { margin-top: calc(1em + 5% * 2); margin-right: 1px; margin-bottom: 1px; margin-left: 1px }
+.nested { padding-top: max(1em, 2 * (1vw + 1px)); padding-right: 1px; padding-bottom: 1px; padding-left: 1px }
+.angle { margin-top: calc(1em * sin(1rad)); margin-right: 1px; margin-bottom: 1px; margin-left: 1px }
+.clamp { row-gap: clamp(none, 1vw, 2em); column-gap: 1px }
+.round { row-gap: round(up, 1vw, 2em); column-gap: 1px }
+.sibling { flex-grow: calc(1 * sibling-index()); flex-shrink: 1; flex-basis: 1px }

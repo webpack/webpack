@@ -1,0 +1,10 @@
+/* A target drops one side alone, and the shorthand whole. */
+.function { margin-top: min(1em, 1vw); margin-right: 1px; margin-bottom: 1px; margin-left: 1px }
+.unit { padding-top: 1dvh; padding-right: 1px; padding-bottom: 1px; padding-left: 1px }
+.inset-function { inset: min(1em, 1vw) auto }
+.inset-unit { inset: 0 1cqw }
+
+/* It reads every one, or none for one reason. */
+.read { margin-top: calc(1em + 1vw); margin-right: 1px; margin-bottom: 1px; margin-left: 1px }
+.alike { padding-top: 1dvh; padding-right: 2dvh; padding-bottom: 3dvh; padding-left: 4dvh }
+.inset-read { inset: calc(1em + 1vw) auto }
