@@ -148,7 +148,7 @@ Stylesheet[226,1077]
 ## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
 
 ```
-.a,.b,.c{text-decoration:underline;text-decoration-style:dotted}.d{& i{top:0}text-decoration:underline;text-decoration-style:dotted}.e{text-decoration:overline!important;text-decoration:underline;text-decoration-style:dotted}.f{text-decoration-line:underline;text-decoration:underline;text-decoration-style:dotted}.g{text-decoration:var(--x)}
+.a,.b,.c{text-decoration:underline;text-decoration-style:dotted}.d i{top:0}.d{text-decoration:underline;text-decoration-style:dotted}.e{text-decoration:overline!important;text-decoration:underline;text-decoration-style:dotted}.f{text-decoration-line:underline;text-decoration:underline;text-decoration-style:dotted}.g{text-decoration:var(--x)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -51,7 +51,19 @@ function make(){const api={run:()=>arguments.length};return()=>api.run()}export 
 ## prints {"mode":"minify","compress":true,"mangle":false,"module":true}: code
 
 ```
-export default(function(){let api={run:()=>arguments.length};return()=>api.run()}());
+export default(function(){return()=>arguments.length}());
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false,"module":true}: code
+
+```
+export default(function(){return()=>arguments.length}());
+```
+
+## prints {"mode":"minify","compress":{"arrows":false,"ecma":2020},"ecma":2020,"mangle":false,"module":true}: code
+
+```
+export default(function(){return()=>arguments.length}());
 ```
 
 ## prints {"mode":"copy"}: code
@@ -63,16 +75,4 @@ function make() {
 }
 export default make();
 
-```
-
-## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false,"module":true}: code
-
-```
-export default(function(){let api={run:()=>arguments.length};return()=>api.run()}());
-```
-
-## prints {"mode":"minify","compress":{"arrows":false,"ecma":2020},"ecma":2020,"mangle":false,"module":true}: code
-
-```
-export default(function(){let api={run:()=>arguments.length};return()=>api.run()}());
 ```

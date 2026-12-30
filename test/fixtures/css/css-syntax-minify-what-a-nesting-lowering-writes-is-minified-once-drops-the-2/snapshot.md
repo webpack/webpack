@@ -52,7 +52,7 @@ Stylesheet[0,47]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-.z{top:1px}.y{.y{color:olive}--c:1;color:olive}
+.z{top:1px}.y .y{color:olive}.y{--c:1;color:olive}
 ```
 
 ## prints {"mode":"copy"}: code

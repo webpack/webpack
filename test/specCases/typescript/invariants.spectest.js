@@ -41,23 +41,31 @@ const ENTRIES = fixtures("typescript");
 
 // The fixtures either parser refuses: typescript-eslint checks more of
 // TypeScript's grammar than its syntax, and TypeScript reads past a line break
-// before an arrow.
+// before an arrow and `interface` as a module's name.
 const REFUSED = [
 	"as-and-satisfies: refused by typescript-eslint",
 	"conditional-contexts-and-closing-angles: refused by typescript-eslint",
+	"declare-class-extends-operands: refused by typescript-eslint",
 	"declare-initializers-and-patterns: refused by typescript-eslint",
 	"esbuild-type-parameters: refused by both",
 	"import-type-forms: refused by typescript-eslint",
 	"invalid-abstract-property-initializer: refused by both",
 	"invalid-as-before-regexp: refused by both",
 	"invalid-async-line-break-before-arrow: refused by webpack",
+	"invalid-call-of-generic-async-arrow: refused by both",
+	"invalid-declare-class-without-body: refused by both",
+	"invalid-declare-class-without-body-or-heritage: refused by both",
+	"invalid-declare-enum-without-body: refused by both",
 	"invalid-line-break-before-arrow: refused by webpack",
+	"invalid-member-of-generic-async-arrow: refused by both",
 	"invalid-object-method-optional: refused by both",
 	"invalid-pattern-without-initializer: refused by webpack",
 	"invalid-return-type-closes-angle: refused by both",
 	"invalid-return-type-closes-early: refused by both",
 	"invalid-type: refused by both",
-	"printed-with-care: refused by typescript-eslint"
+	"namespace-declarations-parted-from-names: refused by both",
+	"printed-with-care: refused by typescript-eslint",
+	"unsupported-namespace-with-parted-interface: refused by webpack"
 ];
 
 /**

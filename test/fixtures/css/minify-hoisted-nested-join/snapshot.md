@@ -349,7 +349,7 @@ Stylesheet[176,1485]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-.a .x,.a .y{top:0}.b .o,.b .p,.b .q{left:0}.c,.c .x,.c .y{right:0}.d{bottom:1px}.d .x,.d .y{bottom:0}.e .x{margin:0}.e .y{margin:1px}.e .z{margin:0}@media print{.f .x,.f .y{padding:0}}.g{top:0;.x{top:0}left:0}.h,.i .x{color:teal}.j .x,.k .y{outline-width:1px}.l,.m .x{outline-color:red}.n,.o,.o .x{order:3}
+.a .x,.a .y{top:0}.b .o,.b .p,.b .q{left:0}.c,.c .x,.c .y{right:0}.d{bottom:1px}.d .x,.d .y{bottom:0}.e .x{margin:0}.e .y{margin:1px}.e .z{margin:0}@media print{.f .x,.f .y{padding:0}}.g,.g .x{top:0}.g{left:0}.h,.i .x{color:teal}.j .x,.k .y{outline-width:1px}.l,.m .x{outline-color:red}.n,.o,.o .x{order:3}
 ```
 
 ## prints {"mode":"copy"}: code

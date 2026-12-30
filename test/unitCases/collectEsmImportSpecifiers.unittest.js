@@ -588,6 +588,10 @@ describe("collectEsmImportSpecifiers", () => {
 			)
 		],
 		[
+			"names outside the basic plane",
+			fixture("javascript", "collect-esm-import-specifiers-cases-astral-names")
+		],
+		[
 			"non-ASCII name starting with export",
 			fixture(
 				"javascript",

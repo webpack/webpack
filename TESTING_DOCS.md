@@ -45,7 +45,7 @@ Directories come first, in alphabetical order, then the individual files worth t
 #### `test262-cases/`
 
 - **Purpose**: ECMAScript test262 conformance test cases.
-- **Usage**: Git submodule — initialize with `git submodule update --init test/external/test262-cases`. Test runners: `test/specCases/test262.spectest.js`, which builds and runs each test in development, in production unminified (a failure there is webpack's own, not a minimizer's), and in production minified with webpack's printer. The minified mode keeps function and class names, and turns `pure_getters`, `pure_conversions` and `pure_heritage` off, as test262 reads names and properties that throw and converts and extends values that run code or throw on purpose. What each minimizer still fails is listed by reason in its `MINIFIED_FAILURES` table, and a listed case that passes fails the suite until removed. And `test/specCases/minify-corpora.spectest.js`, which minifies each test with webpack's printer and with terser.
+- **Usage**: Git submodule — initialize with `git submodule update --init test/external/test262-cases`. Test runners: `test/specCases/test262.spectest.js`, which builds and runs each test under `test/language` in development, in production unminified (a failure there is webpack's own, not a minimizer's), and in production minified with webpack's printer. The minified mode keeps function and class names, and turns `pure_getters`, `pure_conversions` and `pure_heritage` off, as test262 reads names and properties that throw and converts and extends values that run code or throw on purpose. What each minimizer still fails is listed by reason in its `MINIFIED_FAILURES` table, and a listed case that passes fails the suite until removed. `test/specCases/test262-library.spectest.js` runs every other test the same way (`built-ins`, `annexB`, `intl402`, `staging` and `harness`). An engine misses some of what those test, so a case that fails there and also fails unbundled passes, and the cases that need agents (the host's threads) are skipped. And `test/specCases/minify-corpora.spectest.js`, which minifies each test with webpack's printer and with terser.
 
 #### `html5lib-tests/`
 
@@ -260,6 +260,7 @@ JavaScript (`parser.Parser.tokenizer`; kinds are token type labels, such as `nam
 - **Files**:
   - `<lang>/invariants.spectest.js` — `yarn test:unit:invariants`: every fixture of `fixtures/<lang>/`, snapshotted and held to the syntax invariants
   - `test262.spectest.js` — `yarn test:test262 --parts=3`: defined whole, its ~175k tests overflow Jest's stack, so it always runs in [parts](#splitting-one-file-across-workers), as CI does
+  - `test262-library.spectest.js` — `yarn test:test262-library --parts=3`: test262 outside `test/language`, always in parts too
   - `test262-parser.spectest.js` — `yarn test:test262-parser`
   - `html5lib.spectest.js` — `yarn test:html5lib`
   - `syntaxEquivalence.spectest.js` — `yarn test:syntax-equivalence`
@@ -480,7 +481,7 @@ Upstream test suites webpack runs against but doesn't maintain — upstream's to
 
 Git submodules, all under `test/external/`, checked out on demand: `yarn setup` doesn't fetch them, and each CI job fetches only its own, one commit deep.
 
-- `test/external/test262-cases` — [tc39/test262](https://github.com/tc39/test262); fetched by `test262`, `spec`
+- `test/external/test262-cases` — [tc39/test262](https://github.com/tc39/test262); fetched by `test262`, `test262-library`, `spec`
 - `test/external/html5lib-tests` — [html5lib/html5lib-tests](https://github.com/html5lib/html5lib-tests); fetched by `spec`
 - `test/external/wpt` — [web-platform-tests/wpt](https://github.com/web-platform-tests/wpt); fetched by `spec`, `syntax-equivalence` (browsers)
 - `test/external/css-parsing-tests` — [CourtBouillon/css-parsing-tests](https://github.com/CourtBouillon/css-parsing-tests); fetched by `spec`
@@ -537,7 +538,7 @@ Every command is a `package.json` script; `AGENTS.md` lists the few whose use is
 - `yarn test:unit:invariants` — Every language's syntax fixtures, their snapshots and invariants, which `test:unit` leaves out.
 - `yarn test:integration` — Integration suites (`basictest`/`longtest`/`test`).
 - `yarn test:leak` — Every config case built twice (on the memory and on the filesystem cache), every `cases/` case built twice under five option sets, every watch case watched through its steps and every hot case built through its updates, then closed, checking nothing outlives them ([details](#leak-cases)).
-- `yarn test:test262` / `test:html5lib` / `test:css-parsing` / `test:xmlconf` — Spec-conformance suites.
+- `yarn test:test262` / `test:test262-library` / `test:html5lib` / `test:css-parsing` / `test:xmlconf` — Spec-conformance suites.
 - `yarn test:minify-corpora` — webpack's one-pass JS minifier vs the published one it replaces, run for run and size for size, over every JS corpus ([details](./docs/syntax.md#javascript)).
 - `yarn test:syntax-equivalence` — HTML/CSS/XML prints vs browser DOM and styles (`configCases`, XML fixtures, `wpt`).
 - `yarn test:size` — Generated-code size over all `configCases/` (per asset, plus runtime modules per runtime).

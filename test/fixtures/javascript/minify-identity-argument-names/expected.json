@@ -2,13 +2,17 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	},
 	{
 		"relation": "second pass",
-		"contains": ",o={run(e){let t=Math.floor(e);return e++,t+e}};console.log(e.se",
-		"presets": ["default"],
+		"contains": "={setup(e){let t=Math.abs(e);return t>3&&t<9?\"in\":\"out\"}},t={t:{comput",
+		"presets": [
+			"default"
+		],
 		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

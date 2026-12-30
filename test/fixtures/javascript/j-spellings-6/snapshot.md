@@ -127,7 +127,25 @@ function log2(v){var r,shift;r=(v>65535)<<4;v>>>=r;shift=(v>255)<<3;v>>>=shift;r
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function log2(v){var r=(v>65535)<<4,shift;return v>>>=r,v>>>=shift=(v>255)<<3,r|=shift,r|v>>1}function keep(v){var a=v+1,d=v;return[a,a,d,d]}console.log(log2(65536),keep(1));
+function log2(v){var r=(v>65535)<<4,shift;return v>>>=r,v>>>=shift=(v>255)<<3,r|=shift,r|v>>1}function keep(v){var a=v+1;return[a,a,v,v]}console.log(log2(65536),keep(1));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
+
+```
+console.log(function(r){var v=(r>65535)<<4,t;return r>>>=v,r>>>=t=(r>255)<<3,v|=t,v|r>>1}(65536),[2,2,1,1]);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"ownedArrayReturns"}}: code
+
+```
+console.log(function(r){var v=(r>65535)<<4,t;return r>>>=v,r>>>=t=(r>255)<<3,v|=t,v|r>>1}(65536),[2,2,1,1]);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"ownedArrayReturns"}}: check
+
+```
+{"profiles":120,"actualScript":60,"actualModule":60,"recovered":true}
 ```
 
 ## prints {"mode":"copy"}: code
@@ -151,22 +169,4 @@ function keep(v) {
 }
 console.log(log2(65536), keep(1));
 
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
-
-```
-console.log(function(r){var v=(r>65535)<<4,t;return r>>>=v,r>>>=t=(r>255)<<3,v|=t,v|r>>1}(65536),[2,2,1,1]);
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"ownedArrayReturns"}}: code
-
-```
-console.log(function(r){var v=(r>65535)<<4,t;return r>>>=v,r>>>=t=(r>255)<<3,v|=t,v|r>>1}(65536),[2,2,1,1]);
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"ownedArrayReturns"}}: check
-
-```
-{"profiles":120,"actualScript":60,"actualModule":60,"recovered":true}
 ```

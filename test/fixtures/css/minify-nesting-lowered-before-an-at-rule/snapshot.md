@@ -430,7 +430,7 @@ Stylesheet[0,868]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-.a{.r{color:red}@media (min-width:100px){.r{color:blue}}}.b{.r{color:red}@media (min-width:100px){& .r{@supports(display:grid){color:blue}}}}.b .s{color:tan}.c{@media (min-width:100px){.r{color:blue}}}.c .r{color:red}.d .e{.r{color:red}@media (min-width:100px){.r{color:blue}}}.d .s{color:tan}.f{.e .r{color:red}@media (min-width:100px){.r{color:blue}}}.g{&{color:red}@media (min-width:100px){color:blue}}.h .r{color:red}.h .s{color:tan}.i{@layer x{.r,.s{color:blue}}}.i .r{color:red}.i .s{color:tan}.j{.r{@layer y{color:red}}@layer z{.r{color:blue}}}.k{@layer z{.r{color:blue}}}.k .r{@layer y{color:red}}
+.a .r{color:red}@media (min-width:100px){.a .r{color:blue}}.b .r{color:red}@media (min-width:100px){@supports(display:grid){.b .r{color:blue}}}.b .s{color:tan}@media (min-width:100px){.c .r{color:blue}}.c .r,.d .e .r{color:red}@media (min-width:100px){.d .e .r{color:blue}}.d .s{color:tan}.f .e .r{color:red}@media (min-width:100px){.f .r{color:blue}}.g{color:red}@media (min-width:100px){.g{color:blue}}.h .r{color:red}.h .s{color:tan}.i .r{color:red}@layer x{.i .r,.i .s{color:blue}}.i .s{color:tan}@layer y{.j .r,.k .r{color:red}}@layer z{.j .r,.k .r{color:blue}}
 ```
 
 ## prints {"mode":"copy"}: code

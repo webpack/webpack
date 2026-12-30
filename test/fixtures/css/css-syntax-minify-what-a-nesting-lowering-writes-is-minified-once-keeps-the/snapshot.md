@@ -69,7 +69,7 @@ a{.b{x:y}.c{z:w}}@namespace url(x);a .b{x:y}a .c{z:w}
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-a{}@namespace url(x);a .b{x:y}a .c{z:w}
+a .b{x:y}@namespace url(x);a .b{x:y}a .c{z:w}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,0 +1,6 @@
+.a .b:fullscreen { color: red; .c & { top: 0; } }
+.d, .e:fullscreen { .f { top: 0; } .g { left: 0; .h & { right: 0; } } }
+.i { &:fullscreen { .j & { top: 0; } } }
+.k::placeholder { .l & { top: 0; } }
+.m:fullscreen:hover { .n & { top: 0; } }
+.o:fullscreen, .p:any-link { .q & { top: 0; } }

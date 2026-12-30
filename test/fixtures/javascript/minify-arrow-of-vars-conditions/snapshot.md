@@ -329,7 +329,7 @@ const log=[];const note=value=>log.push(JSON.stringify(value));const make=value=
 ## prints {"mode":"minify","sourceType":"script","ecma":2015,"compress":{"ecma":2015},"mangle":{}}: code
 
 ```
-const log=[],note=n=>log.push(JSON.stringify(n)),make=n=>({value:n});function outer(n){note(function(){var n=0,n=make(1);return log.length,n}()),note(function(){var n=make(2),n=make(n);return note(n),n}()),note(function(){var t=[n];return t.push(arguments.length,this===void 0),t}.call(void 0,1,2)),note(function(){"use strict";var n={};return n.is=!0,n}()),note((n=>(note(4),n))(make(3))),note(function(){var n=make(5);return note(typeof n),n;function n(){}}()),note(function(){var n=make(6);return note(n),n}()),note((t=>(note(t),t))(make(n)))}outer(1),outer(2),console.log(log.join());
+const log=[],note=n=>log.push(JSON.stringify(n)),make=n=>({value:n});function outer(n){note(function(){var n=0,n=make(1);return log.length,n}()),note(function(){var n=make(2),n=make(n);return note(n),n}()),note(function(){var t=[n];return t.push(arguments.length,this===void 0),t}.call(void 0,1,2)),note(function(){"use strict";var n={};return n.is=!0,n}()),note((n=>(note(4),n))(make(3))),note(function(){var n=make(5);return note(typeof n),n;function n(){}}()),note(function(){var n=make(6);return note(n),n}()),note((n=>(note(n),n))(make(n)))}outer(1),outer(2),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","ecma":2015,"compress":{"ecma":2015},"mangle":false}: code
@@ -341,7 +341,7 @@ const log=[],note=value=>log.push(JSON.stringify(value)),make=value=>({value});f
 ## prints {"mode":"minify","sourceType":"script","ecma":2020,"compress":{"ecma":2020},"mangle":{}}: code
 
 ```
-const log=[],note=n=>log.push(JSON.stringify(n)),make=n=>({value:n});function outer(n){note(function(){var n=0,n=make(1);return log.length,n}()),note(function(){var n=make(2),n=make(n);return note(n),n}()),note(function(){var t=[n];return t.push(arguments.length,this===void 0),t}.call(void 0,1,2)),note(function(){"use strict";var n={};return n.is=!0,n}()),note((n=>(note(4),n))(make(3))),note(function(){var n=make(5);return note(typeof n),n;function n(){}}()),note(function(){var n=make(6);return note(n),n}()),note((t=>(note(t),t))(make(n)))}outer(1),outer(2),console.log(log.join());
+const log=[],note=n=>log.push(JSON.stringify(n)),make=n=>({value:n});function outer(n){note(function(){var n=0,n=make(1);return log.length,n}()),note(function(){var n=make(2),n=make(n);return note(n),n}()),note(function(){var t=[n];return t.push(arguments.length,this===void 0),t}.call(void 0,1,2)),note(function(){"use strict";var n={};return n.is=!0,n}()),note((n=>(note(4),n))(make(3))),note(function(){var n=make(5);return note(typeof n),n;function n(){}}()),note(function(){var n=make(6);return note(n),n}()),note((n=>(note(n),n))(make(n)))}outer(1),outer(2),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","ecma":2020,"compress":{"ecma":2020},"mangle":false}: code

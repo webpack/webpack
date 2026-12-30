@@ -72,10 +72,10 @@ length 32599, sha256 5a95ffcb770812e1
 ## prints {"print":"cssMinify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-length 1622872, sha256 fceb226207ea6c9d
+length 1629369, sha256 53f9bb3607d950da
 .aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 …
-AAA,ohgBAAA,ohgBAAA,ohgBAAA,ohgBAAA,ohgBAAA,ohgBAAA,ohgBAAA,ohgBAAA"}
+AAkB,kBAAkB,kBAAkB,kBAAkB,kBAAkB,kBAAkB,kBAAkB,kBAAkB,kBAAkB,kBAAkB"}
 ── warnings
 CSS minification: writing every nested rule out would grow the stylesheet past its size bound, so some are left nested
 ```
