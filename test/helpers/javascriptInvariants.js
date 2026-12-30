@@ -409,10 +409,6 @@ const PRINTERS = {
 // Jest passes a block's tests as one call's arguments, which overflow the stack
 // where one block holds every fixture.
 const FIXTURES_PER_BLOCK = 4000;
-const SKIPS_BABEL_CORPUS = process.versions.deno !== undefined;
-// Bun and Deno build zlib differently, so the same bytes compress otherwise.
-const WEIGHS_GZIP =
-	process.versions.bun === undefined && process.versions.deno === undefined;
 
 /**
  * @returns {import("./fixture").FixtureProcessor} a fresh processor, as `printFixture` calls it
@@ -465,13 +461,7 @@ const describeFixtures = (
 				parses,
 				expected
 			} of all.slice(start, start + FIXTURES_PER_BLOCK)) {
-				// Babel's corpus runs the same parser and printer code on every runtime;
-				// Deno skips it, as its runs there take the runtimes job past its timeout.
-				const register =
-					SKIPS_BABEL_CORPUS && name.startsWith("babel-parser-")
-						? describe.skip
-						: describe;
-				register(name, () => {
+				describe(name, () => {
 					it("tokenizes", () => {
 						snapshotEntries(dir, [
 							[
@@ -579,7 +569,7 @@ const describeFixtures = (
 							// A kept tree owes the print its source has.
 							expect(print.kept).toBe(print.direct);
 							const limit = gzipLimits.get(one);
-							if (limit !== undefined && WEIGHS_GZIP) {
+							if (limit !== undefined) {
 								expect(gzipSync(code, { level: 9 }).length).toBeLessThanOrEqual(
 									limit
 								);
@@ -736,13 +726,9 @@ const describeFixtures = (
 											? { module: true }
 											: {}
 									);
-									// A marked fixture that is never run would hold nothing; Bun runs no
-									// program that may make a promise, and an older V8 refuses newer syntax.
-									if (
-										reports === null &&
-										(process.versions.bun !== undefined ||
-											refusedHere(run(source)))
-									) {
+									// A marked fixture that is never run would hold nothing, but an older
+									// V8 refuses newer syntax.
+									if (reports === null && refusedHere(run(source))) {
 										return;
 									}
 									expect(reports).not.toBeNull();
