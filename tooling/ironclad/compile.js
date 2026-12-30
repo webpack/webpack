@@ -16,6 +16,7 @@ const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
+const { threadBranches } = require("./dynamic/branches");
 const { isExternal, readSource, withRedirects } = require("./externals");
 const { HEAP_START, UNTOUCHED } = require("./heap");
 const { DROP_METHOD, implementedClass, withImplBlocks } = require("./impls");
@@ -20298,6 +20299,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				"optimize-instructions",
 				"vacuum"
 			]);
+			threadBranches(module, binaryen);
 		} finally {
 			binaryen.setDebugInfo(debugInfo);
 			binaryen.setOptimizeLevel(optimizeLevel);

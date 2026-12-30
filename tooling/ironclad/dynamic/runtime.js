@@ -250,6 +250,7 @@ const {
 	failStack,
 	fillAccessor,
 	findGetter,
+	findMethod,
 	foundFlags,
 	foundPlace,
 	foundValue,
@@ -315,6 +316,7 @@ const {
 	setPrivate,
 	setPrototype,
 	setterOf,
+	startAgain,
 	startKeys,
 	startObjects,
 	toKey,
@@ -951,6 +953,92 @@ function callMethod(
 }
 
 /**
+ * `callMethod` with nothing, which takes less code where it is called.
+ * @param {i64} callee what is called
+ * @param {i64} receiver what `this` is
+ * @param {i64} name how the source names the callee
+ * @returns {i64} what it returned
+ */
+function callMethod0(callee, receiver, name) {
+	return callMethod(
+		callee,
+		receiver,
+		name,
+		0,
+		undefinedValue(),
+		undefinedValue(),
+		undefinedValue(),
+		undefinedValue()
+	);
+}
+
+/**
+ * `callMethod` with one argument, which takes less code where it is called.
+ * @param {i64} callee what is called
+ * @param {i64} receiver what `this` is
+ * @param {i64} name how the source names the callee
+ * @param {i64} first an argument
+ * @returns {i64} what it returned
+ */
+function callMethod1(callee, receiver, name, first) {
+	return callMethod(
+		callee,
+		receiver,
+		name,
+		1,
+		first,
+		undefinedValue(),
+		undefinedValue(),
+		undefinedValue()
+	);
+}
+
+/**
+ * `callMethod` with two arguments, which takes less code where it is called.
+ * @param {i64} callee what is called
+ * @param {i64} receiver what `this` is
+ * @param {i64} name how the source names the callee
+ * @param {i64} first an argument
+ * @param {i64} second another
+ * @returns {i64} what it returned
+ */
+function callMethod2(callee, receiver, name, first, second) {
+	return callMethod(
+		callee,
+		receiver,
+		name,
+		2,
+		first,
+		second,
+		undefinedValue(),
+		undefinedValue()
+	);
+}
+
+/**
+ * `callMethod` with three arguments, which takes less code where it is called.
+ * @param {i64} callee what is called
+ * @param {i64} receiver what `this` is
+ * @param {i64} name how the source names the callee
+ * @param {i64} first an argument
+ * @param {i64} second another
+ * @param {i64} third a third
+ * @returns {i64} what it returned
+ */
+function callMethod3(callee, receiver, name, first, second, third) {
+	return callMethod(
+		callee,
+		receiver,
+		name,
+		3,
+		first,
+		second,
+		third,
+		undefinedValue()
+	);
+}
+
+/**
  * Calls a value with the elements of an array the program cannot reach.
  * @param {i64} callee what is called
  * @param {i64} receiver what `this` is
@@ -1463,6 +1551,10 @@ module.exports = {
 	call,
 	callArray,
 	callHook,
+	callMethod0,
+	callMethod1,
+	callMethod2,
+	callMethod3,
 	callMethod,
 	callRecords,
 	calleeOf,
@@ -1532,6 +1624,7 @@ module.exports = {
 	findLastText,
 	findLoneSurrogate,
 	findMatch,
+	findMethod,
 	findPlain,
 	findText,
 	fixedText,
@@ -1757,6 +1850,7 @@ module.exports = {
 	sqrt,
 	stackHook,
 	start,
+	startAgain,
 	startInterpreted,
 	startIterator,
 	startKeys,

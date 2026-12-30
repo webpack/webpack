@@ -22,7 +22,7 @@ const { addPassiveData } = require("./segments");
 /** @typedef {import("binaryen").default.ExpressionRef} ExpressionRef */
 /** @typedef {import("binaryen").default.Module} BinaryenModule */
 /** @typedef {import("binaryen").default.Type} Type */
-/** @import { Builtin } from "./declared.js" */
+/** @import { Builtin, GivenKind } from "./declared.js" */
 /** @import { Code, LoweredFunction, LoweredProgram } from "./lower.js" */
 /** @typedef {typeof import("binaryen").default} Binaryen */
 
@@ -35,6 +35,8 @@ const { addPassiveData } = require("./segments");
  */
 
 /** @typedef {{ expression: ExpressionRef, kind: Kind }} Emitted */
+
+/** @typedef {"object" | "string" | "unknown" | undefined} Sure what something always is, when that is known */
 
 /** @typedef {[number, number]} Range the least and the greatest integer something can be */
 
@@ -63,6 +65,10 @@ const DYNAMIC_STATE = 352;
 const COLLECT_DUE = DYNAMIC_STATE;
 const STACK_TOP = 356;
 const STACK_LIMIT = 360;
+const ENTRY_LIMIT = DYNAMIC_STATE + 156;
+const REMEMBERED_NEXT = DYNAMIC_STATE + 196;
+const REMEMBERED_END = DYNAMIC_STATE + 200;
+const LIKELY_METHOD = DYNAMIC_STATE + 96;
 const INTRINSICS_AT = 424;
 const EPOCH = 432;
 // An object's fields, a function's place and scope, and a scope's own.
@@ -99,6 +105,7 @@ const ACCESSOR_GETTER = 8;
 // A string's units, its length, and the first of them: see `strings.js`.
 const STRING_FLAT = 8;
 const STRING_LENGTH = 12;
+const BIGINT_COUNT = 8;
 const TEXT_WIDTH = 8;
 const TEXT_UNITS = 12;
 // What a typed array has past its slots, and a buffer: see `buffers.js`.
@@ -120,6 +127,11 @@ const MOST_LOCALS = 48;
 const SMALLEST_COLD_FRAME = 96;
 
 const tagged = (/** @type {number} */ tag) => BigInt(tag) << BigInt(48);
+const TAG_BIGINT = 0x7ff2;
+const TAG_BOOLEAN = 0x7ff3;
+const TAG_SYMBOL = 0x7ff5;
+const TAG_STRING = 0x7ff6;
+const TAG_OBJECT = 0x7ff7;
 const INTERNAL = tagged(0x7ff1);
 const BOOLEAN = tagged(0x7ff3);
 const EMPTY = tagged(0x7ff4);
@@ -253,6 +265,9 @@ const ELEMENT_LAYOUTS = new Map([
 	["Uint32Array", { size: 4, isSigned: false }]
 ]);
 
+// The most units a string has: `MAXIMUM_LENGTH` of `cells.js`.
+/** @type {Range} */
+const LENGTH_RANGE = [0, 536870888];
 // The operators that convert both operands to 32 bits.
 const BITWISE = new Set(["&", "|", "^", "<<", ">>", ">>>"]);
 /** @type {Range} */
@@ -361,6 +376,8 @@ class ProgramEmitter {
 		this.hasColdEnter = false;
 		/** @type {boolean} */
 		this.hasCodeReader = false;
+		/** @type {Set<string>} */
+		this.keepers = new Set();
 		/** @type {Set<LoweredFunction>} */
 		this.getterReaders = new Set();
 		// Where the calls stand, and the place of each among them.
@@ -531,7 +548,13 @@ class ProgramEmitter {
 		for (const lowered of program.functions) {
 			const shape = this.direct.get(lowered);
 			if (shape !== undefined) {
-				new FunctionEmitter(this, lowered, { shape }).emit();
+				const given = this.isCold(lowered)
+					? []
+					: findGiven(lowered, shape.parameters.length);
+				new FunctionEmitter(this, lowered, { shape, given }).emit();
+				if (given.some(Boolean)) {
+					new FunctionEmitter(this, lowered, { shape, isOther: true }).emit();
+				}
 				this.emitEntry(lowered, shape);
 			} else {
 				new FunctionEmitter(this, lowered).emit();
@@ -719,6 +742,14 @@ class ProgramEmitter {
 	}
 
 	/**
+	 * @param {number} index a function's place in the program
+	 * @returns {string} the name of the one it calls when it is not given what its types say
+	 */
+	otherName(index) {
+		return `${this.functionName(index)}?`;
+	}
+
+	/**
 	 * @param {LoweredFunction} lowered a function
 	 * @returns {boolean} whether it calls the runtime for all it does outside its loops, as a file's own code, which runs once
 	 */
@@ -727,7 +758,7 @@ class ProgramEmitter {
 	}
 
 	/**
-	 * @returns {string} the function that gives a cold function its frame, all zero, of a size that is a multiple of 16
+	 * @returns {string} the function that gives a cold function its frame, of a size that is a multiple of 16, as much of it zero as it is told
 	 */
 	coldEnter() {
 		const { module, binaryen, names } = this;
@@ -736,22 +767,28 @@ class ProgramEmitter {
 		if (this.hasColdEnter) return name;
 		this.hasColdEnter = true;
 		const int = (/** @type {number} */ value) => module.i32.const(value);
-		const top = () => module.local.get(1, i32);
-		const at = () => module.local.get(2, i32);
+		const end = () => module.local.get(2, i32);
+		const at = () => module.local.get(3, i32);
 		const frame = () => module.i32.load(0, 4, int(STACK_TOP));
 		module.addFunction(
 			name,
-			i32,
+			binaryen.createType([i32, i32]),
 			i32,
 			[i32, i32],
 			module.block(
 				null,
 				[
-					module.local.set(2, frame()),
-					module.local.set(1, module.i32.add(at(), module.local.get(0, i32))),
+					module.local.set(3, frame()),
+					module.local.set(2, module.i32.add(at(), module.local.get(1, i32))),
 					module.if(
-						module.i32.gt_u(top(), module.i32.load(0, 4, int(STACK_LIMIT))),
-						module.call(this.runtime.nameOf("failStack"), [], none)
+						module.i32.gt_u(
+							module.i32.add(at(), module.local.get(0, i32)),
+							module.i32.load(0, 4, int(STACK_LIMIT))
+						),
+						module.block(null, [
+							module.call(this.runtime.nameOf("failStack"), [], none),
+							module.unreachable()
+						])
 					),
 					module.loop(
 						"clear",
@@ -765,18 +802,35 @@ class ProgramEmitter {
 							module.br_if(
 								"clear",
 								module.i32.lt_u(
-									module.local.tee(2, module.i32.add(at(), int(16)), i32),
-									top()
+									module.local.tee(3, module.i32.add(at(), int(16)), i32),
+									end()
 								)
 							)
 						])
 					),
-					module.i32.store(0, 4, int(STACK_TOP), top()),
+					module.local.set(
+						3,
+						module.i32.sub(module.local.get(0, i32), module.local.get(1, i32))
+					),
+					// The rest holds nothing: see `leaveGap` of `cells.js`.
+					module.if(
+						at(),
+						module.i64.store(
+							0,
+							8,
+							end(),
+							module.i64.add(
+								module.i64.extend_u(at()),
+								this.word(EMPTY + BigInt(GAP - 8))
+							)
+						)
+					),
+					module.i32.store(0, 4, int(STACK_TOP), module.i32.add(end(), at())),
 					module.if(
 						module.i32.load(0, 4, int(COLLECT_DUE)),
 						module.call(this.runtime.nameOf("collect"), [], none)
 					),
-					module.i32.sub(top(), module.local.get(0, i32))
+					module.i32.sub(end(), module.local.get(1, i32))
 				],
 				i32
 			)
@@ -850,6 +904,88 @@ class ProgramEmitter {
 			)
 		);
 		this.addHelper(name, added, [refusal, call]);
+		return name;
+	}
+
+	/**
+	 * @param {string} target a function of the runtime, as this module names it
+	 * @param {Type[]} types what it takes
+	 * @param {Type} result what it gives
+	 * @param {number} count how many values are kept while it runs
+	 * @returns {string} the function that does that, given those after its arguments
+	 */
+	keeper(target, types, result, count) {
+		const { module, binaryen, names, runtime } = this;
+		const { i32, i64, none } = binaryen;
+		const name = `${names.prefix}keep${count}:${target}`;
+		if (this.keepers.has(name)) return name;
+		this.keepers.add(name);
+		const top = types.length + count;
+		const [size, protect] = /** @type {[number, string]} */ (
+			KEEPERS.find(([most]) => most >= count)
+		);
+		const call = module.call(
+			target,
+			types.map((type, i) => module.local.get(i, type)),
+			result
+		);
+		const leave = module.i32.store(
+			0,
+			4,
+			module.i32.const(STACK_TOP),
+			module.local.get(top, i32)
+		);
+		const enter = module.local.set(
+			top,
+			module.call(
+				runtime.nameOf(protect),
+				Array.from({ length: size }, (_, i) =>
+					i < count
+						? module.local.get(types.length + i, i64)
+						: this.word(BigInt(0))
+				),
+				i32
+			)
+		);
+		// What this takes of the engine's stack, as the runtime says it of its own.
+		const past = () => module.i32.load(0, 4, module.i32.const(STACK_TOP));
+		const leaveGap = module.block(null, [
+			module.i64.store(
+				0,
+				8,
+				past(),
+				this.word(EMPTY + BigInt(GAP + KEEPER_FRAME - 8))
+			),
+			module.i32.store(
+				0,
+				4,
+				module.i32.const(STACK_TOP),
+				module.i32.add(past(), module.i32.const(KEEPER_FRAME))
+			)
+		]);
+		const added = module.addFunction(
+			name,
+			binaryen.createType([
+				...types,
+				...Array.from({ length: count }, () => i64)
+			]),
+			result,
+			result === none ? [i32] : [i32, result],
+			result === none
+				? module.block(null, [enter, leaveGap, call, leave])
+				: module.block(
+						null,
+						[
+							enter,
+							leaveGap,
+							module.local.set(top + 1, call),
+							leave,
+							module.local.get(top + 1, result)
+						],
+						result
+					)
+		);
+		this.addHelper(name, added, [call]);
 		return name;
 	}
 
@@ -1195,6 +1331,13 @@ const KEEPERS = /** @type {const} */ ([
 	[4, "protectFour"]
 ]);
 
+// The runtime's functions that only throw.
+const NEVER_RETURNS = new Set(["fail", "failCall", "failStack"]);
+// How many values one function keeps with a call, and a third of what it takes of
+// the engine's stack: see `keeping`.
+const MOST_KEPT = 4;
+const KEEPER_FRAME = 48;
+
 /**
  * @param {Kind} kind what an expression gives
  * @returns {boolean} whether it is a number, whatever holds it
@@ -1438,6 +1581,79 @@ const completes = ({ op, items = [], name = "" }) => {
 };
 
 /**
+ * Finds the parameters worth a look as a function starts: strings and integers
+ * its loops ask again and again what they are.
+ * @param {LoweredFunction} lowered a function
+ * @param {number} count how many parameters it is called with
+ * @returns {(GivenKind | undefined)[]} what it looks for, `undefined` for one left as it is
+ */
+const findGiven = ({ code, isResumable, given = [] }, count) => {
+	const said = given.slice(0, count);
+	if (isResumable || !said.some(Boolean)) return [];
+	// The parameter each local is given first.
+	/** @type {Map<number, number>} */
+	const parameterOf = new Map();
+	const isAsked = said.map(() => false);
+	const isPlace = said.map(() => false);
+	/**
+	 * @param {Code} item an operation
+	 * @returns {number} the parameter it most likely gives, `-1` for none
+	 */
+	const from = ({ op, index = 0, items = [], isValue }) => {
+		if (op === "argument") return index;
+		if (op === "local") {
+			const parameter = parameterOf.get(index);
+			return parameter === undefined ? -1 : parameter;
+		}
+		return op === "numeric" || (op === "seq" && isValue)
+			? from(items[items.length - 1])
+			: -1;
+	};
+	/**
+	 * @param {Code} inner an operation
+	 * @param {boolean} isInLoop whether a loop repeats it
+	 * @returns {void}
+	 */
+	const walk = (inner, isInLoop) => {
+		const { op, index = 0, items = [], name = "" } = inner;
+		if (op === "setLocal") {
+			const parameter = from(items[0]);
+			if (parameter !== -1 && !parameterOf.has(index)) {
+				parameterOf.set(index, parameter);
+			}
+		} else if (isInLoop) {
+			const isIndexed = op === "getIndex" || op === "setIndex";
+			const isRead = isCodeAt(inner);
+			const asked = isRead
+				? items.slice(1)
+				: isIndexed
+					? [items[1]]
+					: op === "unary" || op === "binary"
+						? items
+						: op === "getMember" && items[1].name === "length"
+							? [items[0]]
+							: [];
+			for (const item of asked) isAsked[from(item)] = true;
+			if (isIndexed || isRead) isPlace[from(items[isRead ? 2 : 1])] = true;
+			if (BITWISE.has(name)) {
+				for (const item of items) isPlace[from(item)] = true;
+			}
+		}
+		for (const item of items) walk(item, isInLoop || op === "loop");
+	};
+	walk(code, false);
+	return said.map((kind, i) =>
+		!isAsked[i]
+			? undefined
+			: kind === "number"
+				? isPlace[i]
+					? "int"
+					: undefined
+				: kind
+	);
+};
+
+/**
  * Finds the locals read after something that may collect, walking a function
  * from its end. A set of locals is a bit for each one.
  */
@@ -1584,9 +1800,13 @@ class FunctionEmitter {
 	/**
 	 * @param {ProgramEmitter} program the program it is part of
 	 * @param {LoweredFunction} lowered the function
-	 * @param {{ isFrameless?: boolean, shape?: DirectShape }=} options whether it is known to keep nothing in a frame, and how it is called by its name when that is what is written
+	 * @param {{ isFrameless?: boolean, shape?: DirectShape, given?: (GivenKind | undefined)[], isOther?: boolean }=} options whether it is known to keep nothing in a frame, how it is called by its name when that is what is written, what its parameters are seen to be first, and whether it is what runs when they are not
 	 */
-	constructor(program, lowered, { isFrameless = false, shape } = {}) {
+	constructor(
+		program,
+		lowered,
+		{ isFrameless = false, shape, given = [], isOther = false } = {}
+	) {
 		/** @type {ProgramEmitter} */
 		this.program = program;
 		/** @type {DirectShape | undefined} */
@@ -1596,6 +1816,16 @@ class FunctionEmitter {
 			shape === undefined
 				? PARAMETERS
 				: DIRECT_PARAMETERS + shape.parameters.length;
+		/** @type {(GivenKind | undefined)[]} */
+		this.given = given;
+		/** @type {boolean} */
+		this.isOther = isOther;
+		// The locals with the parameters that are integers.
+		/** @type {number[]} */
+		this.words = [];
+		// What each local always is.
+		/** @type {Sure[]} */
+		this.sure = [];
 		/** @type {boolean} */
 		this.isFrameless = isFrameless;
 		// Whether something but a value kept needs the frame.
@@ -1663,7 +1893,7 @@ class FunctionEmitter {
 		// Whether what is written now calls the runtime for all it does, as what
 		// makes an error does too, and whether the function starts so.
 		/** @type {boolean} */
-		this.isCold = program.isCold(lowered);
+		this.isCold = isOther || program.isCold(lowered);
 		/** @type {boolean} */
 		this.startsCold = this.isCold;
 		// The typed arrays and strings remembered in the loop being written, by
@@ -1917,6 +2147,17 @@ class FunctionEmitter {
 			this.mark(expression);
 			this.program.throwing.add(called);
 		}
+		if (NEVER_RETURNS.has(name) && signature.returns === "none") {
+			// So told, the engine puts it past the rest, whose registers it leaves.
+			return {
+				expression: this.module.block(
+					null,
+					[expression, this.module.unreachable()],
+					this.binaryen.none
+				),
+				kind: "none"
+			};
+		}
 		return { expression, kind: signature.returns };
 	}
 
@@ -1952,9 +2193,10 @@ class FunctionEmitter {
 			case "library":
 			case "yield":
 				return OFTEN;
+			case "getMember":
+				return this.isTextLength(op, items) ? NEVER : rarely;
 			case "loop":
 			case "global":
-			case "getMember":
 			case "getIndex":
 			case "setMember":
 			case "setIndex":
@@ -1981,6 +2223,36 @@ class FunctionEmitter {
 			}
 		}
 		return NEVER;
+	}
+
+	/**
+	 * A call of the runtime with values kept until it is done, by a function that
+	 * does both: such calls are many and seldom run, so they are to take little
+	 * room between what does run.
+	 * @param {ExpressionRef} expression the call
+	 * @param {Kind} kind what it gives
+	 * @param {ExpressionRef[]} values what is kept
+	 * @returns {ExpressionRef | null} it, `null` for more than one call or too many values
+	 */
+	keeping(expression, kind, values) {
+		const { binaryen, program } = this;
+		if (values.length > MOST_KEPT) return null;
+		if (binaryen.getExpressionId(expression) !== binaryen.CallId) return null;
+		const { target, operands } =
+			/** @type {import("binaryen").default.CallInfo} */ (
+				binaryen.getExpressionInfo(expression)
+			);
+		const types = operands.map((operand) =>
+			binaryen.getExpressionType(operand)
+		);
+		if (types.includes(binaryen.unreachable)) return null;
+		// Its place in the source is that of the one written instead.
+		this.marks = this.marks.filter(({ call }) => call !== expression);
+		return this.callOf(
+			program.keeper(target, types, this.typeOf(kind), values.length),
+			[...operands, ...values],
+			this.typeOf(kind)
+		);
 	}
 
 	/**
@@ -2013,6 +2285,10 @@ class FunctionEmitter {
 		if (values.length === 0) {
 			return this.forgetting({ expression, kind }).expression;
 		}
+		const kept = this.keeping(expression, kind, values);
+		if (kept !== null) {
+			return this.forgetting({ expression: kept, kind }).expression;
+		}
 		const top = this.addLocal(binaryen.i32);
 		/** @type {ExpressionRef[]} */
 		const steps = [];
@@ -2020,13 +2296,13 @@ class FunctionEmitter {
 			const [count, name] = /** @type {[number, string]} */ (
 				KEEPERS.find(([most]) => most >= values.length - i) || KEEPERS[2]
 			);
-			const kept = this.call(
+			const held = this.call(
 				name,
 				Array.from({ length: count }, (_, k) =>
 					i + k < values.length ? values[i + k] : this.program.word(BigInt(0))
 				)
 			).expression;
-			steps.push(i === 0 ? module.local.set(top, kept) : module.drop(kept));
+			steps.push(i === 0 ? module.local.set(top, held) : module.drop(held));
 			i += count;
 		}
 		const leave = module.i32.store(
@@ -2223,7 +2499,11 @@ class FunctionEmitter {
 			case "argument":
 				return this.shape === undefined
 					? "value"
-					: this.shape.parameters[/** @type {number} */ (code.index)];
+					: this.given[/** @type {number} */ (code.index)] === "int"
+						? "int"
+						: this.shape.parameters[/** @type {number} */ (code.index)];
+			case "getMember":
+				return this.isTextLength(op, items) ? "int" : "value";
 			case "call": {
 				const direct = code.target && this.program.direct.get(code.target);
 				return direct ? direct.returns : "value";
@@ -2300,6 +2580,10 @@ class FunctionEmitter {
 					: undefined;
 			case "int":
 				return INT_RANGE;
+			case "argument":
+				return this.given[index] === "int" ? INT_RANGE : undefined;
+			case "getMember":
+				return this.isTextLength(op, items) ? LENGTH_RANGE : undefined;
 			case "local":
 				return this.ranges[index];
 			case "numeric":
@@ -2358,6 +2642,124 @@ class FunctionEmitter {
 	}
 
 	/**
+	 * @param {Code} code an operation
+	 * @returns {Sure} what it always gives, `"unknown"` while that depends on a local not looked at yet
+	 */
+	sureOf({ op, items = [], index = 0, isValue, isObject, name = "" }) {
+		if (isObject === true) return "object";
+		switch (op) {
+			case "string":
+				return "string";
+			case "array":
+			case "construct":
+			case "function":
+			case "object":
+				return "object";
+			case "argument":
+				return this.given[index] === "string" ? "string" : undefined;
+			case "local":
+				return this.sure[index];
+			case "seq":
+				return isValue === true
+					? this.sureOf(items[items.length - 1])
+					: undefined;
+			case "if":
+				return isValue === true
+					? this.sureOfBoth(items[1], items[2])
+					: undefined;
+			case "logical":
+				return this.sureOfBoth(items[0], items[1]);
+			case "binary": {
+				if (name !== "+") return undefined;
+				const kinds = items.map((item) => this.sureOf(item));
+				return kinds.includes("string")
+					? "string"
+					: kinds.includes("unknown")
+						? "unknown"
+						: undefined;
+			}
+			case "run":
+				return name === "checkReady" ? this.sureOf(items[0]) : undefined;
+		}
+		return undefined;
+	}
+
+	/**
+	 * @param {Code} one an operation
+	 * @param {Code} other another
+	 * @returns {Sure} what each always gives
+	 */
+	sureOfBoth(one, other) {
+		const first = this.sureOf(one);
+		const second = this.sureOf(other);
+		return first === "unknown" || first === second
+			? second
+			: second === "unknown"
+				? first
+				: undefined;
+	}
+
+	/**
+	 * Finds what each local always is, from what it is given.
+	 * @param {Code[][]} given that
+	 * @param {("value" | "bits" | "number" | "long" | "scope")[]} kinds what each one holds, `number` for one that is only ever given a value
+	 * @returns {void}
+	 */
+	inferSure(given, kinds) {
+		const { isResumable } = this.lowered;
+		const { sure } = this;
+		for (const [i, codes] of given.entries()) {
+			sure[i] =
+				!isResumable && codes.length > 0 && kinds[i] === "number"
+					? "unknown"
+					: undefined;
+		}
+		for (let isDone = false; !isDone;) {
+			isDone = true;
+			for (const [i, codes] of given.entries()) {
+				for (const code of codes) {
+					const old = sure[i];
+					if (old === undefined) break;
+					const next = this.sureOf(code);
+					if (next === "unknown" || next === old) continue;
+					sure[i] = old === "unknown" ? next : undefined;
+					isDone = false;
+				}
+			}
+		}
+		for (const [i, kind] of sure.entries()) {
+			if (kind === "unknown") sure[i] = undefined;
+		}
+	}
+
+	/**
+	 * @param {Code} code an operation
+	 * @returns {boolean} whether what it gives is always a string
+	 */
+	isText(code) {
+		return this.sureOf(code) === "string";
+	}
+
+	/**
+	 * @param {Code} code an operation
+	 * @returns {boolean} whether what it gives is always an object
+	 */
+	isObject(code) {
+		return this.sureOf(code) === "object";
+	}
+
+	/**
+	 * @param {string} op an operation
+	 * @param {Code[]} items what it runs
+	 * @returns {boolean} whether it reads the length of what is always a string
+	 */
+	isTextLength(op, items) {
+		return (
+			op === "getMember" && items[1].name === "length" && this.isText(items[0])
+		);
+	}
+
+	/**
 	 * Finds what each local holds: a number when all it is given are numbers.
 	 * @returns {void}
 	 */
@@ -2381,6 +2783,7 @@ class FunctionEmitter {
 		});
 		this.kinds = kinds;
 		this.ranges = kinds.map(() => undefined);
+		this.inferSure(given, kinds);
 		for (let isDone = false; !isDone;) {
 			isDone = true;
 			this.known.clear();
@@ -2398,6 +2801,7 @@ class FunctionEmitter {
 		for (const [i, codes] of given.entries()) {
 			if (
 				kinds[i] === "value" &&
+				this.sure[i] === undefined &&
 				codes.some((code) => isArithmetic(code) || givesNumber(code)) &&
 				!isThrown.has(i)
 			) {
@@ -3019,6 +3423,12 @@ class FunctionEmitter {
 					)
 				);
 			case "argument":
+				if (this.given[index] === "int") {
+					return {
+						expression: module.local.get(this.words[index], binaryen.i32),
+						kind: "int"
+					};
+				}
 				if (this.shape !== undefined) {
 					const kind = this.shape.parameters[index];
 					return {
@@ -3171,6 +3581,13 @@ class FunctionEmitter {
 							? known
 							: undefined;
 					if (
+						candidates.length === 1 &&
+						builtin === undefined &&
+						args.length <= MOST_ARGUMENTS
+					) {
+						return this.writeLikelyCall(candidates[0], items, name);
+					}
+					if (
 						(candidates.length > 0 && args.length <= MOST_ARGUMENTS) ||
 						builtin !== undefined
 					) {
@@ -3289,33 +3706,80 @@ class FunctionEmitter {
 	}
 
 	/**
-	 * What collects as a function called by its name starts, when nothing but
-	 * its locals may hold what it was given.
-	 * @param {DirectShape} shape how it is called
-	 * @returns {ExpressionRef[]} it
+	 * Adds what a function goes to when a collection is due as it starts, or the
+	 * stack has no room: that collects, with all it was given kept, and calls the
+	 * function again. In place it would cost each call the registers.
+	 * @param {number} bytes how many bytes the function's frame takes
+	 * @returns {void}
 	 */
-	pollKeeping({ parameters }) {
-		const { module, binaryen } = this;
-		const keep = (/** @type {number} */ local) =>
-			module.drop(this.call("protect", [this.get(local)]).expression);
-		return [
-			module.if(
-				module.i32.load(0, 4, this.int(COLLECT_DUE)),
-				module.block(null, [
-					keep(RECEIVER),
-					...parameters.flatMap((kind, i) =>
-						kind === "value" ? keep(DIRECT_PARAMETERS + i) : []
+	emitAgain(bytes) {
+		const { module, binaryen, program, shape } = this;
+		const { i32, i64 } = binaryen;
+		const types = this.parameterTypes();
+		const held = types.length;
+		const parameters = types.map((type, i) => module.local.get(i, type));
+		const result = this.typeOf(shape === undefined ? "value" : shape.returns);
+		// What is called through the table is kept by who calls it.
+		const kept =
+			shape === undefined
+				? []
+				: [
+						RECEIVER,
+						...shape.parameters.flatMap((kind, i) =>
+							kind === "value" ? DIRECT_PARAMETERS + i : []
+						)
+					];
+		module.addFunction(
+			`${this.name()}+`,
+			binaryen.createType(types),
+			result,
+			[i32],
+			module.block(
+				null,
+				[
+					module.local.set(held, module.i32.load(0, 4, this.int(STACK_TOP))),
+					...kept.map((local) =>
+						module.drop(this.call("protect", [this.get(local)]).expression)
 					),
-					this.call("collect", []).expression,
+					module.call(
+						program.runtime.nameOf("startAgain"),
+						[module.i32.add(module.local.get(held, i32), this.int(bytes))],
+						binaryen.none
+					),
 					module.i32.store(
 						0,
 						4,
 						this.int(STACK_TOP),
-						module.local.get(this.top, binaryen.i32)
-					)
-				])
+						module.local.get(held, i32)
+					),
+					module.call(this.name(), parameters, result)
+				],
+				result === i64 ? i64 : binaryen.f64
 			)
-		];
+		);
+	}
+
+	/**
+	 * @returns {string} the function's name in the module
+	 */
+	name() {
+		const { program, lowered, shape, isOther } = this;
+		return shape === undefined
+			? program.functionName(lowered.index)
+			: isOther
+				? program.otherName(lowered.index)
+				: program.directName(lowered.index);
+	}
+
+	/**
+	 * @returns {Type[]} what the function takes in the module
+	 */
+	parameterTypes() {
+		const { binaryen, shape } = this;
+		const { i32, i64 } = binaryen;
+		return shape === undefined
+			? [i32, i64, i64, i32, i32]
+			: [i32, i64, ...shape.parameters.map((kind) => this.typeOf(kind))];
 	}
 
 	/**
@@ -3631,15 +4095,46 @@ class FunctionEmitter {
 	truthOf(value) {
 		const { module, program, binaryen } = this;
 		if (this.isCold) return this.call("toBoolean", [value]).expression;
+		const { i32, i64, f64 } = module;
 		const held = this.addLocal(binaryen.i64);
-		return module.if(
-			this.hasTag(module.local.tee(held, value, binaryen.i64), BOOLEAN),
-			module.i32.wrap(module.i64.and(this.get(held), program.word(BigInt(1)))),
-			module.if(
-				this.hasTag(this.get(held), OBJECT),
-				this.int(1),
-				this.call("toBoolean", [this.get(held)]).expression
-			)
+		const tag = this.sharedLocal("tag", binaryen.i32);
+		const is = (/** @type {number} */ word) =>
+			i32.eq(module.local.get(tag, binaryen.i32), this.int(word));
+		// `toBoolean` in place: a call would cost what comes next its registers.
+		return module.block(
+			null,
+			[
+				module.local.set(held, value),
+				module.local.set(
+					tag,
+					i32.wrap(i64.shr_u(this.get(held), program.word(BigInt(48))))
+				),
+				module.if(
+					is(TAG_BOOLEAN),
+					i32.wrap(i64.and(this.get(held), program.word(BigInt(1)))),
+					module.if(
+						i32.or(is(TAG_STRING), is(TAG_BIGINT)),
+						i32.ne(
+							// The length of one, how many words the other has.
+							i32.load(
+								BIGINT_COUNT,
+								4,
+								i32.add(
+									i32.wrap(this.get(held)),
+									i32.shl(is(TAG_STRING), this.int(2))
+								)
+							),
+							this.int(0)
+						),
+						i32.or(
+							// Any other tag's is a NaN.
+							f64.gt(f64.abs(f64.reinterpret(this.get(held))), f64.const(0)),
+							i32.or(is(TAG_OBJECT), is(TAG_SYMBOL))
+						)
+					)
+				)
+			],
+			binaryen.i32
 		);
 	}
 
@@ -4394,10 +4889,16 @@ class FunctionEmitter {
 					module.local.set(held, this.as(variable, "value")),
 					module.if(
 						module.i64.eq(this.get(held), program.word(HOLE)),
-						module.drop(
-							this.call("checkReady", [this.get(held), this.as(name, "value")])
-								.expression
-						)
+						module.block(null, [
+							module.drop(
+								this.call("checkReady", [
+									this.get(held),
+									this.as(name, "value")
+								]).expression
+							),
+							// It throws there: see `NEVER_RETURNS`.
+							module.unreachable()
+						])
 					),
 					this.get(held)
 				],
@@ -4729,6 +5230,24 @@ class FunctionEmitter {
 	}
 
 	/**
+	 * @param {ExpressionRef} callee what is called
+	 * @param {ExpressionRef} receiver what `this` is
+	 * @param {string} name how the source names the callee
+	 * @param {ExpressionRef[]} args its arguments, not more than `MOST_ARGUMENTS`
+	 * @returns {Emitted} the call, through the runtime
+	 */
+	callMethod(callee, receiver, name, args) {
+		const first = [
+			callee,
+			receiver,
+			this.as({ op: "string", index: this.stringIndex(name) }, "value")
+		];
+		return args.length === MOST_ARGUMENTS
+			? this.call("callMethod", [...first, this.int(args.length), ...args])
+			: this.call(`callMethod${args.length}`, [...first, ...args]);
+	}
+
+	/**
 	 * A call that is likely never run, through the runtime.
 	 * @param {Code} code the call, its arguments in locals
 	 * @returns {Emitted} it
@@ -4741,15 +5260,7 @@ class FunctionEmitter {
 		return {
 			expression: this.rarely(
 				code,
-				this.call("callMethod", [
-					callee,
-					receiver,
-					this.as({ op: "string", index: this.stringIndex(name) }, "value"),
-					this.int(args.length),
-					...Array.from({ length: MOST_ARGUMENTS }, (_, i) =>
-						i < args.length ? args[i] : this.program.word(UNDEFINED)
-					)
-				])
+				this.callMethod(callee, receiver, name, args)
 			),
 			kind: "value"
 		};
@@ -4866,6 +5377,121 @@ class FunctionEmitter {
 	}
 
 	/**
+	 * A call of a method that is likely one function of the program, which its
+	 * cache names: one test finds the method and that it is that.
+	 * @param {LoweredFunction} target the function
+	 * @param {Code[]} items the callee, what `this` is, then the arguments
+	 * @param {string} name how the source names it
+	 * @returns {Emitted} the call
+	 */
+	writeLikelyCall(target, items, name) {
+		const { module, program, binaryen } = this;
+		const { i32, i64 } = binaryen;
+		const [member, receiver, ...args] = items;
+		const [object, key] = /** @type {Code[]} */ (member.items);
+		const shape = /** @type {DirectShape} */ (program.direct.get(target));
+		const place = target.index + program.names.tableBase;
+		this.needsFrame = true;
+		const cache = this.newCache();
+		// Where the method itself is kept.
+		this.newCache();
+		const held = this.addLocal(i64);
+		const cell = this.addLocal(i32);
+		const callee = this.addLocal(i64);
+		const isIt = this.addLocal(i32);
+		const known = () => module.i64.load(CACHE_BYTES, 8, this.cacheAt(cache));
+		const isKnown = module.if(
+			this.hasShape(held, cell, this.cached(cache, 8), this.isObject(object)),
+			module.if(
+				this.isInEpoch(cache),
+				module.i64.eq(
+					module.local.tee(
+						callee,
+						module.i64.load(0, 8, this.cached(cache, 16)),
+						i64
+					),
+					known()
+				),
+				this.int(0)
+			),
+			this.int(0)
+		);
+		const find = module.block(null, [
+			module.local.set(
+				callee,
+				this.rarely(
+					member,
+					this.call("findMethod", [
+						this.get(held),
+						this.as(key, "value"),
+						this.int(place),
+						this.cacheAt(cache)
+					])
+				)
+			),
+			module.local.set(
+				isIt,
+				module.i64.eq(
+					this.get(callee),
+					module.i64.load(0, 8, this.int(LIKELY_METHOD))
+				)
+			)
+		]);
+		/** @type {ExpressionRef[]} */
+		const before = [
+			module.local.set(held, this.as(object, "value")),
+			module.if(isKnown, module.local.set(isIt, this.int(1)), find)
+		];
+		// The method may take itself off its object, and still be called.
+		if (shape.usesCallee || args.some((arg) => this.collects(arg) !== NEVER)) {
+			const slot = this.slot();
+			before.push(this.store(slot, this.get(callee)));
+			this.kept.push({ local: callee, slot, kind: "value" });
+		}
+		const operands = this.operands(
+			[receiver, ...args],
+			items.slice(1).map(() => "value")
+		);
+		before.push(...operands.before);
+		const locals = operands.values.map((value) => {
+			const local = this.addLocal(i64);
+			before.push(module.local.set(local, value));
+			return local;
+		});
+		const [self, ...given] = locals;
+		const isDirect = program.names.isShared
+			? // Called from another realm, it is not.
+				module.i32.and(
+					module.local.get(isIt, i32),
+					module.i32.eqz(module.i32.load(0, 4, this.int(IS_ABROAD)))
+				)
+			: module.local.get(isIt, i32);
+		return this.after(before, {
+			expression: module.if(
+				isDirect,
+				this.convert(
+					this.callDirect(
+						target.index,
+						shape,
+						module.i32.wrap(this.get(callee)),
+						this.get(self),
+						(i) =>
+							i < given.length ? this.get(given[i]) : program.word(UNDEFINED)
+					),
+					"value"
+				),
+				this.callMethod(
+					this.get(callee),
+					this.get(self),
+					name,
+					given.map((local) => this.get(local))
+				).expression
+			),
+			kind: "value"
+		});
+	}
+
+	/**
 	 * A call of a method, tried on the built-in and the program's functions of
 	 * that name before the table.
 	 * @param {LoweredFunction[]} candidates those functions
@@ -4901,13 +5527,12 @@ class FunctionEmitter {
 				).usesCallee
 		);
 		const slot = isKept ? this.slot() : -1;
-		let made = this.call("callMethod", [
+		let made = this.callMethod(
 			this.get(callee),
 			this.get(receiver),
-			this.as({ op: "string", index: this.stringIndex(name) }, "value"),
-			this.int(args.length),
-			...Array.from({ length: MOST_ARGUMENTS }, (_, i) => argument(i))
-		]).expression;
+			name,
+			args.map((arg) => this.get(arg))
+		).expression;
 		for (const { index } of candidates) {
 			const shape = /** @type {DirectShape} */ (
 				program.direct.get(program.program.functions[index])
@@ -5072,7 +5697,9 @@ class FunctionEmitter {
 		const isText = (/** @type {ExpressionRef} */ test) =>
 			module.if(
 				module.i32.and(test, this.isIntrinsic(callee, "STRING_CODE_AT")),
-				this.hasTag(this.get(receiver), STRING),
+				this.isText(object)
+					? this.int(1)
+					: this.hasTag(this.get(receiver), STRING),
 				this.int(0)
 			);
 		const unit = module.if(
@@ -5098,7 +5725,7 @@ class FunctionEmitter {
 				module.if(
 					isText(this.wholeIndex(index, kind, at)),
 					module.if(
-						module.i32.lt_u(get(at), loadLength()),
+						this.isBelow(index, kind, at, loadLength()),
 						loadUnits(),
 						this.int(0)
 					),
@@ -5109,7 +5736,7 @@ class FunctionEmitter {
 		const { value, count } = known;
 		const isWhole = this.sharedLocal("isWhole", i32);
 		before.push(module.local.set(isWhole, this.wholeIndex(index, kind, at)));
-		const isBelow = () => module.i32.lt_u(get(at), get(count));
+		const isBelow = () => this.isBelow(index, kind, at, get(count));
 		const looks = module.if(
 			isText(get(isWhole)),
 			module.block(
@@ -5180,19 +5807,32 @@ class FunctionEmitter {
 	 * @param {number} index the local holding an index, any value but a `long` as an `f64`
 	 * @param {"long" | "number" | "bits"} kind what it is
 	 * @param {number} at the local it goes to as an `i32`
-	 * @returns {ExpressionRef} whether it is one
+	 * @returns {ExpressionRef} whether it is one, which `isBelow` says of a `long`
 	 */
 	wholeIndex(index, kind, at) {
 		const { module, binaryen } = this;
 		const name = () => this.get(index, kind);
 		return kind === "long"
-			? module.i64.eq(
-					module.i64.extend_s(
-						module.local.tee(at, module.i32.wrap(name()), binaryen.i32)
-					),
-					name()
+			? module.block(
+					null,
+					[module.local.set(at, module.i32.wrap(name())), this.int(1)],
+					binaryen.i32
 				)
 			: this.isWhole(name(), index, at);
+	}
+
+	/**
+	 * @param {number} index the local holding an index `wholeIndex` has seen
+	 * @param {"long" | "number" | "bits"} kind what it is
+	 * @param {number} at the local with it as an `i32`
+	 * @param {ExpressionRef} count how many elements there are
+	 * @returns {ExpressionRef} whether it is the place of one
+	 */
+	isBelow(index, kind, at, count) {
+		const { module, binaryen } = this;
+		return kind === "long"
+			? module.i64.lt_u(this.get(index, kind), module.i64.extend_u(count))
+			: module.i32.lt_u(module.local.get(at, binaryen.i32), count);
 	}
 
 	/**
@@ -5458,22 +6098,22 @@ class FunctionEmitter {
 	 * @param {number} held the local holding a value
 	 * @param {number} cell the local its cell goes to
 	 * @param {ExpressionRef} shape a shape
+	 * @param {boolean=} isObject whether it is known to be an object
 	 * @returns {ExpressionRef} whether it is an object with that shape
 	 */
-	hasShape(held, cell, shape) {
+	hasShape(held, cell, shape, isObject = false) {
 		const { module, binaryen } = this;
-		return module.if(
-			this.hasTag(this.get(held), OBJECT),
-			module.i32.eq(
-				module.i32.load(
-					OBJECT_SHAPE,
-					4,
-					module.local.tee(cell, module.i32.wrap(this.get(held)), binaryen.i32)
-				),
-				shape
+		const test = module.i32.eq(
+			module.i32.load(
+				OBJECT_SHAPE,
+				4,
+				module.local.tee(cell, module.i32.wrap(this.get(held)), binaryen.i32)
 			),
-			this.int(0)
+			shape
 		);
+		return isObject
+			? test
+			: module.if(this.hasTag(this.get(held), OBJECT), test, this.int(0));
 	}
 
 	/**
@@ -5497,6 +6137,16 @@ class FunctionEmitter {
 		const { module, binaryen } = this;
 		// Of what is called, a prototype likely has it.
 		const { items = [], isMethod = false } = code;
+		if (this.isTextLength(code.op, items)) {
+			return {
+				expression: module.i32.load(
+					STRING_LENGTH,
+					4,
+					module.i32.wrap(this.as(items[0], "value"))
+				),
+				kind: "int"
+			};
+		}
 		const cache = this.newCache();
 		if (this.isCold) {
 			const made = this.call(
@@ -5578,16 +6228,22 @@ class FunctionEmitter {
 		}
 		const { name = "" } = items[1];
 		// The cache of a string's method has its realm's for a shape.
-		const isText = () =>
-			module.i32.and(
-				this.hasTag(this.get(held), STRING),
-				module.i32.eq(
-					this.cached(cache, 8),
-					module.i32.add(this.realm(), this.int(1))
-				)
+		const isText = () => {
+			const isCached = module.i32.eq(
+				this.cached(cache, 8),
+				module.i32.add(this.realm(), this.int(1))
 			);
+			return this.isText(items[0])
+				? isCached
+				: module.i32.and(this.hasTag(this.get(held), STRING), isCached);
+		};
 		const hasShape = () =>
-			this.hasShape(held, cell, this.cached(cache, isMethod ? 8 : 0));
+			this.hasShape(
+				held,
+				cell,
+				this.cached(cache, isMethod ? 8 : 0),
+				this.isObject(items[0])
+			);
 		const isKnown =
 			isMethod && name === "charCodeAt"
 				? isText()
@@ -5635,7 +6291,12 @@ class FunctionEmitter {
 		const { module } = this;
 		return module.if(
 			module.i32.and(
-				this.hasShape(held, cell, this.cached(cache, 8)),
+				this.hasShape(
+					held,
+					cell,
+					this.cached(cache, 8),
+					this.isObject(/** @type {Code[]} */ (code.items)[0])
+				),
 				this.isInEpoch(cache)
 			),
 			module.i64.load(0, 8, this.cached(cache, 16)),
@@ -5665,11 +6326,11 @@ class FunctionEmitter {
 
 	/**
 	 * @param {number} local the local holding a value
-	 * @param {"bits" | "value"} kind how it does
+	 * @param {"bits" | "long" | "value"} kind how it does
 	 * @returns {ExpressionRef} the value
 	 */
 	storedValue(local, kind) {
-		return kind === "bits" ? this.valueOf(local) : this.get(local);
+		return this.convert({ expression: this.get(local, kind), kind }, "value");
 	}
 
 	/**
@@ -5681,23 +6342,46 @@ class FunctionEmitter {
 		const { module, binaryen } = this;
 		if (code !== undefined && isNumeric(this.kindOf(code))) return module.nop();
 		const get = () => module.local.get(cell, binaryen.i32);
+		const test = module.i32.load8_u(MARK, 1, get());
+		if (this.isCold) {
+			return module.if(test, this.call("remember", [get()]).expression);
+		}
+		const next = this.sharedLocal("next", binaryen.i32);
+		const read = () => module.local.get(next, binaryen.i32);
+		const isLast = module.i32.lt_u(
+			read(),
+			module.i32.load(0, 4, this.int(REMEMBERED_END))
+		);
 		return module.if(
-			module.i32.load8_u(MARK, 1, get()),
-			this.call("remember", [get()]).expression
+			test,
+			module.block(null, [
+				module.i32.store8(MARK, 1, get(), this.int(0)),
+				module.local.set(
+					next,
+					module.i32.load(0, 4, this.int(REMEMBERED_NEXT))
+				),
+				module.i32.store(0, 4, read(), get()),
+				module.i32.store(
+					0,
+					4,
+					this.int(REMEMBERED_NEXT),
+					module.i32.add(read(), module.i32.shl(isLast, this.int(2)))
+				)
+			])
 		);
 	}
 
 	/**
 	 * @param {ExpressionRef} address an address
 	 * @param {number} local the local holding a value
-	 * @param {"bits" | "value"} kind how it does
+	 * @param {"bits" | "long" | "value"} kind how it does
 	 * @returns {ExpressionRef} what stores the value there
 	 */
 	storeAt(address, local, kind) {
 		const { module } = this;
 		return kind === "bits"
 			? module.f64.store(0, 8, address, this.get(local, kind))
-			: module.i64.store(0, 8, address, this.get(local));
+			: module.i64.store(0, 8, address, this.storedValue(local, kind));
 	}
 
 	/**
@@ -5732,7 +6416,8 @@ class FunctionEmitter {
 		const test = this.hasShape(
 			held,
 			cell,
-			this.cached(cache, isAdding ? 8 : 0)
+			this.cached(cache, isAdding ? 8 : 0),
+			this.isObject(items[0])
 		);
 		return {
 			expression: module.block(null, [
@@ -5818,14 +6503,15 @@ class FunctionEmitter {
 	 * What finds an element that can be read and written in place, by an index
 	 * that is a number.
 	 * @param {number} held the local holding the object
-	 * @param {{ local: number, kind: Kind }} index the local holding the index, and what it is
+	 * @param {{ local: number, kind: "long" | "number" | "bits" }} index the local holding the index, and what it is
 	 * @param {ExpressionRef} otherwise what gives the element, or sets it, any other way
 	 * @param {(place: number, element: number, object: number) => ExpressionRef} make what is done with it, given the locals holding its address, what is there and the object
 	 * @param {(cell: ExpressionRef, at: ExpressionRef, done: string) => ExpressionRef} view what leaves with that done to a typed array's element
 	 * @param {Type} type what each gives
+	 * @param {boolean} isObject whether the object is known to be one
 	 * @returns {ExpressionRef} that
 	 */
-	atElement(held, index, otherwise, make, view, type) {
+	atElement(held, index, otherwise, make, view, type, isObject) {
 		const { module, binaryen, program } = this;
 		const { i32, i64 } = binaryen;
 		const cell = this.addLocal(i32);
@@ -5837,8 +6523,6 @@ class FunctionEmitter {
 		const leaveUnless = (/** @type {ExpressionRef} */ test) =>
 			module.br_if(slow, module.i32.eqz(test));
 		const made = make(at, element, cell);
-		const isWhole = index.kind === "long";
-		const name = () => this.get(index.local, index.kind);
 		const count = module.i32.load(
 			ELEMENT_COUNT,
 			4,
@@ -5848,19 +6532,23 @@ class FunctionEmitter {
 			done,
 			[
 				module.block(slow, [
-					leaveUnless(this.hasTag(this.get(held), OBJECT)),
-					module.local.set(
-						at,
-						isWhole ? module.i32.wrap(name()) : this.wordOf(name())
-					),
-					leaveUnless(
-						isWhole
-							? module.i64.eq(module.i64.extend_s(get(at)), name())
-							: module.f64.eq(module.f64.convert_s.i32(get(at)), name())
-					),
+					...(isObject
+						? []
+						: [leaveUnless(this.hasTag(this.get(held), OBJECT))]),
+					leaveUnless(this.wholeIndex(index.local, index.kind, at)),
 					module.if(
-						module.i32.ge_u(get(at), count),
+						module.i32.eqz(this.isBelow(index.local, index.kind, at, count)),
 						module.block(null, [
+							...(index.kind !== "long"
+								? []
+								: [
+										leaveUnless(
+											module.i64.eq(
+												module.i64.extend_s(get(at)),
+												this.get(index.local, "long")
+											)
+										)
+									]),
 							leaveUnless(
 								module.i32.and(
 									module.i32.load16_u(FLAGS, 2, get(cell)),
@@ -5947,16 +6635,17 @@ class FunctionEmitter {
 		const kind = this.indexKind(items[1]);
 		const { before, values } = this.operands(items, ["value", kind]);
 		const held = this.addLocal(binaryen.i64);
-		const index = this.addLocal(kind === "long" ? binaryen.i64 : binaryen.f64);
-		before.push(
-			module.local.set(held, values[0]),
-			module.local.set(index, values[1])
-		);
+		const index = {
+			local: this.addLocal(kind === "long" ? binaryen.i64 : binaryen.f64),
+			kind
+		};
+		before.push(module.local.set(held, values[0]));
+		before.push(module.local.set(index.local, values[1]));
 		const slow = this.rarely(
 			code,
 			this.call(code.type === "array" ? "quickElement" : "getValue", [
 				this.get(held),
-				this.indexValue(index, kind)
+				this.indexValue(index.local, kind)
 			])
 		);
 		const layout = ELEMENT_LAYOUTS.get(code.type || "");
@@ -5965,7 +6654,7 @@ class FunctionEmitter {
 				expression: this.inView(
 					/** @type {string} */ (code.type),
 					held,
-					{ local: index, kind },
+					index,
 					(place) => this.convert(this.readElement(layout, place), "value"),
 					slow,
 					this.sourceOf(items[0])
@@ -5976,7 +6665,7 @@ class FunctionEmitter {
 		return this.after(before, {
 			expression: this.atElement(
 				held,
-				{ local: index, kind },
+				index,
 				wantsBits ? this.toBits(slow) : slow,
 				(place, element) =>
 					wantsBits
@@ -5990,7 +6679,8 @@ class FunctionEmitter {
 						wantsBits ? this.toBits(expression) : expression
 					);
 				},
-				wantsBits ? binaryen.f64 : binaryen.i64
+				wantsBits ? binaryen.f64 : binaryen.i64,
+				this.isObject(items[0])
 			),
 			kind: wantsBits ? "bits" : "value"
 		});
@@ -6019,23 +6709,28 @@ class FunctionEmitter {
 			});
 		}
 		const kind = this.indexKind(items[1]);
-		const stored = this.storedKind(items[2]);
+		const layout = ELEMENT_LAYOUTS.get(code.type || "");
+		const range = this.rangeOf(items[2]);
+		const isWhole =
+			layout !== undefined && range !== undefined && range[1] <= FARTHEST;
+		const stored = isWhole ? "long" : this.storedKind(items[2]);
 		const { before, values } = this.operands(items, ["value", kind, stored]);
 		const held = this.addLocal(binaryen.i64);
-		const index = this.addLocal(kind === "long" ? binaryen.i64 : binaryen.f64);
+		const index = {
+			local: this.addLocal(kind === "long" ? binaryen.i64 : binaryen.f64),
+			kind
+		};
 		const value = this.addLocal(this.typeOf(stored));
-		before.push(
-			module.local.set(held, values[0]),
-			module.local.set(index, values[1]),
-			module.local.set(value, values[2])
-		);
-		const layout = ELEMENT_LAYOUTS.get(code.type || "");
+		before.push(module.local.set(held, values[0]));
+		before.push(module.local.set(index.local, values[1]));
+		before.push(module.local.set(value, values[2]));
 		if (layout !== undefined) {
 			return this.after(before, {
 				expression: this.writeViewElement(
 					code,
 					layout,
-					{ held, index, kind },
+					held,
+					index,
 					value,
 					stored
 				),
@@ -6045,12 +6740,12 @@ class FunctionEmitter {
 		return this.after(before, {
 			expression: this.atElement(
 				held,
-				{ local: index, kind },
+				index,
 				this.rarely(
 					code,
 					this.call("setValue", [
 						this.get(held),
-						this.indexValue(index, kind),
+						this.indexValue(index.local, kind),
 						this.storedValue(value, stored),
 						this.int(isValue ? 1 : 0)
 					])
@@ -6066,7 +6761,8 @@ class FunctionEmitter {
 						this.call("viewSet", [cell, at, this.storedValue(value, stored)])
 							.expression
 					),
-				binaryen.none
+				binaryen.none,
+				this.isObject(items[0])
 			),
 			kind: "none"
 		});
@@ -6143,11 +6839,13 @@ class FunctionEmitter {
 					: module.i32.shl(get(at), this.int(size === 2 ? 1 : 2))
 			);
 		const isIndex = this.wholeIndex(index.local, index.kind, at);
+		const isBelow = (/** @type {ExpressionRef} */ most) =>
+			this.isBelow(index.local, index.kind, at, most);
 		if (known === undefined) {
 			return module.if(
 				module.if(
 					module.if(isIndex, isOfClass, this.int(0)),
-					module.i32.and(isWhole(), module.i32.lt_u(get(at), loadCount())),
+					module.i32.and(isWhole(), isBelow(loadCount())),
 					this.int(0)
 				),
 				make(placeFrom(loadStart())),
@@ -6155,7 +6853,6 @@ class FunctionEmitter {
 			);
 		}
 		const { value, start, count } = known;
-		const isBelow = () => module.i32.lt_u(get(at), get(count));
 		const looks = module.if(
 			isOfClass,
 			module.block(
@@ -6167,7 +6864,7 @@ class FunctionEmitter {
 						module.select(isWhole(), loadCount(), this.int(0))
 					),
 					module.local.set(start, loadStart()),
-					isBelow()
+					isBelow(get(count))
 				],
 				i32
 			),
@@ -6179,7 +6876,7 @@ class FunctionEmitter {
 				module.if(
 					module.i32.and(
 						module.i64.eq(this.get(held), this.get(value)),
-						isBelow()
+						isBelow(get(count))
 					),
 					this.int(1),
 					looks
@@ -6213,12 +6910,13 @@ class FunctionEmitter {
 	/**
 	 * @param {Code} code a `setIndex` of what is said to be a typed array
 	 * @param {{ size: 1 | 2 | 4, isSigned: boolean }} layout what its elements are
-	 * @param {{ held: number, index: number, kind: "long" | "number" | "bits" }} locals those holding the array and the index, and what that is
+	 * @param {number} held the local holding the array
+	 * @param {{ local: number, kind: "long" | "number" | "bits" }} index the local holding the index, and what it is
 	 * @param {number} value the local holding the value
-	 * @param {"bits" | "value"} stored how it does
+	 * @param {"bits" | "long" | "value"} stored how it does
 	 * @returns {ExpressionRef} what writes it, in place when it is an integer
 	 */
-	writeViewElement(code, { size }, { held, index, kind }, value, stored) {
+	writeViewElement(code, { size }, held, index, value, stored) {
 		const { module, binaryen } = this;
 		const { i64, f64 } = binaryen;
 		const bits = this.sharedLocal("bits", f64);
@@ -6229,12 +6927,31 @@ class FunctionEmitter {
 				code,
 				this.call("setValue", [
 					this.get(held),
-					this.indexValue(index, kind),
+					this.indexValue(index.local, index.kind),
 					this.storedValue(value, stored),
 					this.int(code.isValue ? 1 : 0)
 				])
 			);
 		const done = this.program.label();
+		const write = (/** @type {ExpressionRef} */ place) => {
+			const word = module.i32.wrap(this.get(whole));
+			return module.block(null, [
+				size === 1
+					? module.i32.store8(0, 1, place, word)
+					: size === 2
+						? module.i32.store16(0, 2, place, word)
+						: module.i32.store(0, 4, place, word),
+				module.br(done)
+			]);
+		};
+		const key = this.sourceOf(/** @type {Code[]} */ (code.items)[0]);
+		if (stored === "long") {
+			return module.block(done, [
+				module.local.set(whole, this.get(value, "long")),
+				this.inView(type, held, index, write, module.nop(), key),
+				slow()
+			]);
+		}
 		return module.block(done, [
 			module.local.set(
 				bits,
@@ -6268,24 +6985,7 @@ class FunctionEmitter {
 						this.program.word(LAST_BITS_EXPONENT)
 					)
 				),
-				this.inView(
-					type,
-					held,
-					{ local: index, kind },
-					(place) => {
-						const word = module.i32.wrap(this.get(whole));
-						return module.block(null, [
-							size === 1
-								? module.i32.store8(0, 1, place, word)
-								: size === 2
-									? module.i32.store16(0, 2, place, word)
-									: module.i32.store(0, 4, place, word),
-							module.br(done)
-						]);
-					},
-					module.nop(),
-					this.sourceOf(/** @type {Code[]} */ (code.items)[0])
-				)
+				this.inView(type, held, index, write, module.nop(), key)
 			),
 			slow()
 		]);
@@ -6301,6 +7001,9 @@ class FunctionEmitter {
 		const { module, binaryen, program, lowered } = this;
 		this.inferKinds();
 		if (lowered.isResumable) this.numberStops(lowered.code);
+		this.words = this.given.map((kind) =>
+			kind === "int" ? this.addLocal(binaryen.i32) : -1
+		);
 		this.firstLocal = this.parameters + this.types.length;
 		for (const kind of this.kinds) this.types.push(this.typeOf(kind));
 		const { recordsCalls } = program.program;
@@ -6319,15 +7022,20 @@ class FunctionEmitter {
 			program.caches = caches;
 			new FunctionEmitter(program, lowered, {
 				isFrameless: true,
-				shape: this.shape
+				shape: this.shape,
+				given: this.given,
+				isOther: this.isOther
 			}).emit();
 			return;
 		}
 		// At least this much, so the stack in memory ends before the engine's own.
 		const bytes = this.isCold
-			? Math.max(Math.ceil(this.slots / 2) * 16, SMALLEST_COLD_FRAME)
+			? // The one that calls the other has taken as much of the engine's own.
+				Math.max(Math.ceil(this.slots / 2) * 16, SMALLEST_COLD_FRAME) +
+				(this.isOther ? Math.ceil(this.leastFrame() / 16) * 16 : 0)
 			: Math.max(this.slots * 8, this.leastFrame());
 		const steps = [
+			...this.lookAtGiven(),
 			...(this.isFrameless ? [] : this.enter(bytes)),
 			body,
 			this.shape !== undefined && this.shape.returns === "number"
@@ -6337,7 +7045,7 @@ class FunctionEmitter {
 		if (this.shape === undefined) {
 			this.writeSites(
 				module.addFunction(
-					program.functionName(lowered.index),
+					this.name(),
 					program.signature,
 					binaryen.i64,
 					this.types,
@@ -6348,17 +7056,71 @@ class FunctionEmitter {
 		}
 		this.writeSites(
 			module.addFunction(
-				program.directName(lowered.index),
-				binaryen.createType([
-					binaryen.i32,
-					binaryen.i64,
-					...this.shape.parameters.map((kind) => this.typeOf(kind))
-				]),
+				this.name(),
+				binaryen.createType(this.parameterTypes()),
 				this.typeOf(this.shape.returns),
 				this.types,
 				module.block(null, steps, this.typeOf(this.shape.returns))
 			)
 		);
+	}
+
+	/**
+	 * What its types say is seen to be so first, where that is worth it: else
+	 * another function does it all, through the runtime.
+	 * @returns {ExpressionRef[]} what does that
+	 */
+	lookAtGiven() {
+		const { module, binaryen, program, given, shape } = this;
+		if (shape === undefined || !given.some(Boolean)) return [];
+		const { i32, i64 } = binaryen;
+		const slow = program.label();
+		const fast = program.label();
+		const steps = given.flatMap((kind, i) => {
+			if (kind === undefined) return [];
+			const as = shape.parameters[i];
+			const value = (/** @type {Kind} */ wanted) =>
+				this.convert(
+					{ expression: this.get(DIRECT_PARAMETERS + i, as), kind: as },
+					wanted
+				);
+			return module.br_if(
+				slow,
+				kind === "string"
+					? module.i32.eqz(this.hasTag(value("value"), STRING))
+					: // Not `-0` either, whose bits are others.
+						module.i64.ne(
+							module.i64.reinterpret(
+								module.f64.convert_s.i32(
+									module.local.tee(
+										this.words[i],
+										this.wordOf(value("number")),
+										i32
+									)
+								)
+							),
+							value("value")
+						)
+			);
+		});
+		return [
+			module.block(fast, [
+				module.block(slow, [...steps, module.br(fast)]),
+				module.return(
+					module.call(
+						program.otherName(this.lowered.index),
+						[
+							module.local.get(CALLEE, i32),
+							module.local.get(RECEIVER, i64),
+							...shape.parameters.map((kind, i) =>
+								this.get(DIRECT_PARAMETERS + i, kind)
+							)
+						],
+						this.typeOf(shape.returns)
+					)
+				)
+			])
+		];
 	}
 
 	/**
@@ -6407,16 +7169,26 @@ class FunctionEmitter {
 		const { i32, i64 } = binaryen;
 		const frame = () => module.local.get(this.frame, i32);
 		const { top } = this;
-		if (this.isCold && !lowered.isResumable) {
+		// What the other keeps is what it was given, before it may collect.
+		if (this.isCold && !this.isOther && !lowered.isResumable) {
+			// `findCall` takes a gap for a call of the runtime's.
+			const held = program.program.recordsCalls
+				? bytes
+				: Math.max(Math.ceil(this.slots / 2), 1) * 16;
 			return [
 				module.local.set(
 					this.frame,
-					module.call(program.coldEnter(), [this.int(bytes)], i32)
+					module.call(
+						program.coldEnter(),
+						[this.int(bytes), this.int(held)],
+						i32
+					)
 				),
 				module.local.set(top, module.i32.add(frame(), this.int(bytes))),
 				...this.recordCall()
 			];
 		}
+		if (!lowered.isResumable) this.emitAgain(bytes);
 		/** @type {ExpressionRef[]} */
 		const steps = [
 			module.local.set(this.frame, module.i32.load(0, 4, this.int(STACK_TOP))),
@@ -6424,9 +7196,25 @@ class FunctionEmitter {
 			module.if(
 				module.i32.gt_u(
 					module.local.get(top, i32),
-					module.i32.load(0, 4, this.int(STACK_LIMIT))
+					module.i32.load(
+						0,
+						4,
+						this.int(lowered.isResumable ? STACK_LIMIT : ENTRY_LIMIT)
+					)
 				),
-				this.call("failStack", []).expression
+				lowered.isResumable
+					? this.call("failStack", []).expression
+					: module.return(
+							module.call(
+								`${this.name()}+`,
+								this.parameterTypes().map((type, i) =>
+									module.local.get(i, type)
+								),
+								this.typeOf(
+									this.shape === undefined ? "value" : this.shape.returns
+								)
+							)
+						)
 			)
 		];
 		if (lowered.isResumable) {
@@ -6557,9 +7345,7 @@ class FunctionEmitter {
 		steps.push(
 			...this.recordCall(),
 			module.i32.store(0, 4, this.int(STACK_TOP), module.local.get(top, i32)),
-			...(this.shape === undefined
-				? this.poll(null)
-				: this.pollKeeping(this.shape))
+			...(lowered.isResumable ? this.poll(null) : [])
 		);
 		return steps;
 	}

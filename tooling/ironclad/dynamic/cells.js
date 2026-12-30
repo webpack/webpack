@@ -207,6 +207,9 @@ const EPOCH = DYNAMIC_STATE + 80;
 // how many have passed since the last collection. `0` is not to.
 const IS_STRESSED = DYNAMIC_STATE + 84;
 const CHANCES = DYNAMIC_STATE + 152;
+// The stack's limit as compiled functions see it: `0` while a collection is due,
+// so that one test as they start finds either.
+const ENTRY_LIMIT = DYNAMIC_STATE + 156;
 // What a mark is in this round: a full collection takes the other one, so every
 // old cell loses its own at once. A young cell has none.
 const COLOR = DYNAMIC_STATE + 180;
@@ -215,8 +218,10 @@ const OLD_CELLS = DYNAMIC_STATE + 184;
 const OLD_SHAPES = DYNAMIC_STATE + 188;
 // The old cells written since the last collection: see `touch`.
 const REMEMBERED = DYNAMIC_STATE + 192;
-const REMEMBERED_COUNT = DYNAMIC_STATE + 196;
-const REMEMBERED_CAPACITY = DYNAMIC_STATE + 200;
+// Where the next one goes, and the last place there: one put there again and again
+// says that there were too many, and the next collection looks at all cells.
+const REMEMBERED_NEXT = DYNAMIC_STATE + 196;
+const REMEMBERED_END = DYNAMIC_STATE + 200;
 // About how many bytes the old cells take, and with how many, or where the heap
 // ends, the next collection is a full one.
 const OLD_BYTES = DYNAMIC_STATE + 204;
@@ -280,6 +285,8 @@ const CROSSING = DYNAMIC_STATE + 276;
 // The first realm's table of intrinsics, and whether another one's code runs.
 const HOME_REALM = DYNAMIC_STATE + 280;
 const IS_ABROAD = DYNAMIC_STATE + 284;
+// What `findMethod` found last when it is the likely one, else the hole.
+const LIKELY_METHOD = DYNAMIC_STATE + 96;
 
 // The table with, at as many bytes as cells of a size take: where the next one
 // goes and where the free run it is in ends, then the pages of that size, and the
@@ -327,7 +334,7 @@ const SCRATCH_BYTES = 768;
 const YOUNG_BYTES = 4194304;
 const MOST_YOUNG = 67108864;
 const LEAST_OLD = 4194304;
-const FIRST_REMEMBERED = 256;
+const FIRST_REMEMBERED = 4096;
 const MOST_BYTES = 2000000000;
 // Under stress, every so many collections is a full one.
 const STRESSED_ROUND = 16;
@@ -335,6 +342,7 @@ const STRESSED_ROUND = 16;
 const IS_DICTIONARY = 1;
 const IS_CACHED = 2;
 const IS_CLASS = 128;
+const IS_NOTED = 2048;
 // 1024 places of 16 bytes.
 const LOOKUP_BYTES = 16384;
 const NUMBER_COUNT = 1024;
@@ -471,6 +479,7 @@ function startCells() {
 	store32(STACK_BASE, stack);
 	store32(STACK_TOP, stack);
 	store32(STACK_LIMIT, stack + STACK_BYTES);
+	armEntries();
 	for (let i = 0; i < 1024; i++) store32(atoms + i * 4, 0);
 	store32(ATOMS, atoms);
 	store32(ATOM_CAPACITY, 1024);
@@ -484,8 +493,7 @@ function startCells() {
 	store32(LOOKUPS, lookups);
 	addCaches(lookups, LOOKUP_BYTES);
 	store32(COLOR, 1);
-	store32(REMEMBERED, allocate(FIRST_REMEMBERED * 4));
-	store32(REMEMBERED_CAPACITY, FIRST_REMEMBERED);
+	makeRemembered(FIRST_REMEMBERED);
 	store32(FULL_AT, LEAST_OLD);
 	store32(FULL_END, LEAST_OLD * 2);
 	store32(THRESHOLD, YOUNG_BYTES);
@@ -499,6 +507,19 @@ function startCells() {
 	newIntrinsics();
 	store32(HOME_REALM, load32(INTRINSICS));
 	store32(CROSSING, -1);
+}
+
+/**
+ * Makes the list of the old cells written, in place of another that is empty.
+ * @param {i32} count how many fit
+ * @returns {void}
+ */
+function makeRemembered(count) {
+	const block = allocate(count * 4 + 4);
+	if (block === 0) trap();
+	store32(REMEMBERED, block);
+	store32(REMEMBERED_NEXT, block);
+	store32(REMEMBERED_END, block + count * 4);
 }
 
 /**
@@ -528,6 +549,15 @@ function openReserve(isOpen) {
 			load32(STACK_ROOM) +
 			(isOpen ? STACK_RESERVE - 4096 : 0)
 	);
+	armEntries();
+}
+
+/**
+ * Has the functions that start look for what is due, or not.
+ * @returns {void}
+ */
+function armEntries() {
+	store32(ENTRY_LIMIT, load32(COLLECT_DUE) === 0 ? load32(STACK_LIMIT) : 0);
 }
 
 /**
@@ -543,6 +573,7 @@ function takeRoom(size, isEntered) {
 	if (taken > MOST_ROOM) return false;
 	store32(STACK_ROOM, taken);
 	store32(STACK_LIMIT, load32(STACK_LIMIT) + room);
+	armEntries();
 	return true;
 }
 
@@ -599,7 +630,10 @@ function clearWords(block, bytes) {
 function countBytes(bytes) {
 	const past = load32(BYTES_PAST) + bytes;
 	store32(BYTES_PAST, past);
-	if (past > 0) store32(COLLECT_DUE, 1);
+	if (past > 0) {
+		store32(COLLECT_DUE, 1);
+		store32(ENTRY_LIMIT, 0);
+	}
 }
 
 /**
@@ -668,6 +702,17 @@ function newInRun(kind, bytes) {
 		end = load32(run + RUN_END);
 		store32(page + PAGE_RUNS, load32(run + RUN_NEXT));
 		store32(bin + BIN_PAGE, page);
+	}
+	if (load32(IS_STRESSED) !== 0 && end > run + bytes) {
+		// One cell a run, so that each is counted.
+		const rest = run + bytes;
+		// A page just taken holds what it did before.
+		fillBytes(rest, 0, end - rest);
+		store32(rest + RUN_NEXT, load32(page + PAGE_RUNS));
+		store32(rest + RUN_END, end);
+		store32(page + PAGE_RUNS, rest);
+		store32(bin + BIN_PAGE, page);
+		end = rest;
 	}
 	store32(page + PAGE_IS_USED, 1);
 	const free = end - run;
@@ -1209,25 +1254,15 @@ function touch(cell) {
 }
 
 /**
+ * Compiled code does the same in place, as a call would cost it its registers.
  * @param {i32} cell an old cell, young again as to its mark
  * @returns {void}
  */
 function remember(cell) {
 	store8(cell + MARK, 0);
-	const count = load32(REMEMBERED_COUNT);
-	const capacity = load32(REMEMBERED_CAPACITY);
-	if (count === capacity) {
-		const grown = capacity * 2;
-		const block = allocate(grown * 4);
-		if (block === 0) trap();
-		const old = load32(REMEMBERED);
-		copyBytes(block, old, count * 4);
-		release(old);
-		store32(REMEMBERED, block);
-		store32(REMEMBERED_CAPACITY, grown);
-	}
-	store32(load32(REMEMBERED) + count * 4, cell);
-	store32(REMEMBERED_COUNT, count + 1);
+	const next = load32(REMEMBERED_NEXT);
+	store32(next, cell);
+	if (next < load32(REMEMBERED_END)) store32(REMEMBERED_NEXT, next + 4);
 }
 
 /**
@@ -1446,8 +1481,8 @@ function emptyCell(cell) {
 		if (slots !== cell + OBJECT_SIZE) release(slots);
 		const elements = load32(cell + OBJECT_ELEMENTS);
 		if (elements !== 0 && elements !== cell + OBJECT_SIZE) release(elements);
-		// See `createInstance`.
-		if ((flagsOf(cell) & IS_CLASS) !== 0) {
+		// See `createInstance` and `findMethod`.
+		if ((flagsOf(cell) & (IS_CLASS | IS_NOTED)) !== 0) {
 			store32(IS_STALE, load32(IS_STALE) | 1);
 		}
 	} else if (kind === KIND_STRING) {
@@ -1777,8 +1812,8 @@ function makeRoom(bytes) {
  */
 function markRemembered() {
 	const cells = load32(REMEMBERED);
-	const count = load32(REMEMBERED_COUNT);
-	for (let i = 0; i < count; i++) markCell(load32(cells + i * 4));
+	const end = load32(REMEMBERED_NEXT);
+	for (let at = cells; at < end; at += 4) markCell(load32(at));
 	let shape = load32(SHAPES);
 	while (shape !== 0) {
 		if ((flagsOf(shape) & (IS_DICTIONARY | IS_CACHED)) !== IS_DICTIONARY) {
@@ -1851,7 +1886,13 @@ function collect() {
 			? load32(COLLECTIONS_RUN) % STRESSED_ROUND === 0
 			: load32(OLD_BYTES) >= load32(FULL_AT) ||
 				load32(HEAP_END) >>> 1 >= load32(FULL_END);
-	collectCells(isFull);
+	const isShort = load32(REMEMBERED_NEXT) === load32(REMEMBERED_END);
+	collectCells(isFull || isShort);
+	if (isShort) {
+		const old = load32(REMEMBERED);
+		makeRemembered(((load32(REMEMBERED_END) - old) >> 2) * 2);
+		release(old);
+	}
 }
 
 /**
@@ -1869,7 +1910,7 @@ function collectAll() {
 function collectCells(isFull) {
 	if (isFull) store32(COLOR, 3 - load32(COLOR));
 	else markRemembered();
-	store32(REMEMBERED_COUNT, 0);
+	store32(REMEMBERED_NEXT, load32(REMEMBERED));
 	markStack();
 	let range = load32(ROOTS);
 	while (range !== 0) {
@@ -1916,6 +1957,7 @@ function collectCells(isFull) {
 	}
 	planNext(isFull, before, kept);
 	store32(COLLECT_DUE, load32(IS_STRESSED) === 0 ? 0 : 1);
+	armEntries();
 }
 
 /**
@@ -1946,7 +1988,8 @@ function planNext(isFull, before, kept) {
 	const young =
 		share < YOUNG_BYTES ? YOUNG_BYTES : share < MOST_YOUNG ? share : MOST_YOUNG;
 	store32(THRESHOLD, young);
-	store32(BYTES_PAST, -young);
+	// Under stress, whatever is allocated has the next function that starts collect.
+	store32(BYTES_PAST, load32(IS_STRESSED) === 0 ? -young : 0);
 	makeRoom(young);
 }
 
@@ -1960,6 +2003,7 @@ function planNext(isFull, before, kept) {
 function stress(every) {
 	store32(IS_STRESSED, every);
 	store32(COLLECT_DUE, 1);
+	armEntries();
 }
 
 /**
@@ -2042,7 +2086,9 @@ module.exports = {
 	COLLECTION_ORDER,
 	COLLECTION_SIZE,
 	COLLECTION_USED,
+	COLLECT_DUE,
 	CROSSING,
+	ENTRY_LIMIT,
 	ENTRY_SIZE,
 	EPOCH,
 	FLAGS,
@@ -2072,6 +2118,7 @@ module.exports = {
 	KIND_PROGRAM,
 	KIND_SHAPE,
 	KIND_TABLE,
+	LIKELY_METHOD,
 	LOOKUPS,
 	LOOSE_COUNT,
 	MAXIMUM_LENGTH,

@@ -272,6 +272,21 @@ const withSettings = (binaryen, { debugInfo, optimize }, run) => {
 const MERGING = ["duplicate-function-elimination", "code-folding"];
 
 /**
+ * Has what a function seldom goes to as it starts stay out of it: see
+ * `emitAgain` and `otherName` of `emit.js`.
+ * @param {BinaryenModule} module the module
+ * @param {Binaryen} binaryen Binaryen
+ * @returns {void}
+ */
+const keepApart = (module, binaryen) => {
+	for (const pattern of ["*+", "*?"]) {
+		binaryen.setPassArgument("no-inline", pattern);
+		module.runPasses(["no-inline"]);
+	}
+	binaryen.setPassArgument("no-inline", null);
+};
+
+/**
  * Optimizes a module so that each call that is left stands where it did.
  * @param {BinaryenModule} module the module
  * @param {Binaryen} binaryen Binaryen
@@ -1295,6 +1310,7 @@ const buildLibrary = async (linked, boundary) => {
 			throw new Error("the dynamic library is not valid WebAssembly");
 		}
 		return withSettings(binaryen, { debugInfo: true, optimize: 2 }, () => {
+			keepApart(module, binaryen);
 			module.optimize();
 			return {
 				binary: addSites(module.emitBinary(), "", null, true),
@@ -1706,6 +1722,7 @@ const compileDynamic = async (
 			binaryen,
 			{ debugInfo: keepNames, optimize: 3 },
 			() => {
+				if (optimize) keepApart(module, binaryen);
 				if (optimize && hasSites) {
 					optimizeApart(module, binaryen, emitter.throwing);
 				} else if (optimize) {

@@ -31,7 +31,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 
 /** @import { LinkedModules, ModuleShape } from "./modules.js" */
 /** @import { SyntaxTree } from "../../../lib/javascript/syntax-core.js" */
-/** @import { FileTypes, ProgramTypes } from "./declared.js" */
+/** @import { FileTypes, GivenKind, ProgramTypes } from "./declared.js" */
 /** @import { Analysis, FunctionInfo, FunctionKind, EvalSite, Goal, OuterScopes, Reference, Scope, Variable } from "./scopes.js" */
 
 /**
@@ -50,6 +50,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {string=} type what the object a property is read, written or called of is said to be: see `declared.js`
  * @property {{ place: number, node: number }=} said for a call, the function it is said to be of
  * @property {LoweredFunction=} likely that function, once all are lowered
+ * @property {boolean=} isObject for a variable read, whether it is one that always has an object once it is initialized
  * @property {boolean=} mayLack for a property, whether its type says that an object may be without it
  * @property {boolean=} isRare for a call, whether it is likely never run
  * @property {number=} of for a scope that is another function's own, the local holding that: see `inline.js`
@@ -82,6 +83,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {boolean} isEscaping whether something but a call that knows it may call it
  * @property {Code} code what it does
  * @property {boolean=} isTyped whether its file says what its values are
+ * @property {(GivenKind | undefined)[]=} given what its file says each parameter is
  * @property {Scope | null=} around the nearest scope with a cell around it
  * @property {[number, number]} source where its source starts and ends in its file
  * @property {string=} shown its name as `error.stack` has it, when that is another one
@@ -161,6 +163,16 @@ const LONGEST_CHAIN = 64;
 // The runtime's flags for a function: see `objects.js`.
 const IS_CONSTRUCTOR = 4;
 const IS_CLASS = 128;
+// The expressions that always give an object.
+/** @type {Set<number>} */
+const MAKES_OBJECT = new Set([
+	NodeType.ArrayExpression,
+	NodeType.ArrowFunctionExpression,
+	NodeType.ClassExpression,
+	NodeType.FunctionExpression,
+	NodeType.NewExpression,
+	NodeType.ObjectExpression
+]);
 const MAKES_THIS = 256;
 const IS_SLOPPY = 1024;
 const IS_GENERATOR = 4096;
@@ -663,6 +675,9 @@ class FunctionLowering {
 		};
 		if (this.file.types !== null) {
 			lowered.isTyped = true;
+			if (this.info.node !== 0) {
+				lowered.given = this.file.types.givenTo(this.info.node);
+			}
 			let around = this.parent === null ? null : this.parent.scope;
 			while (around !== null && around.captures === 0) around = around.parent;
 			lowered.around = around;
@@ -916,12 +931,27 @@ class FunctionLowering {
 			if (constant !== null) return constant;
 		}
 		const value = this.readVariable(variable, this.scope);
+		if (this.isObject(variable)) value.isObject = true;
 		// The library's files run in an order that initializes each name first.
 		return reference.checked &&
 			!this.file.unit.isLibrary &&
 			(variable.kind !== "import" || variable.isLate)
 			? run("checkReady", value, this.program.string(name))
 			: value;
+	}
+
+	/**
+	 * @param {Variable} variable a variable
+	 * @returns {boolean} whether it is an object from when it is initialized on
+	 */
+	isObject({ kind, isAssigned, init }) {
+		if (kind !== "const" || isAssigned || init === 0) return false;
+		const { site } = this;
+		let node = init;
+		while (site.type(node) === NodeType.ParenthesizedExpression) {
+			node = fieldOf(site, Field.expression, node);
+		}
+		return MAKES_OBJECT.has(site.type(node));
 	}
 
 	/**

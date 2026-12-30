@@ -45,6 +45,8 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 
 /** @typedef {() => DeclaredType | null} Lazy */
 
+/** @typedef {"int" | "number" | "string"} GivenKind what a parameter alone is said to be: a 32-bit integer, any number or a string */
+
 // The typed arrays of numbers, each with its class in `buffers.js`.
 /** @type {ReadonlyMap<string, number>} */
 const TYPED_ARRAYS = new Map([
@@ -145,6 +147,19 @@ for (const name of [
 for (const name of TYPED_ARRAYS.keys()) {
 	PLAIN.set(name, { kind: name, element: () => NUMBER });
 }
+
+// The types of a parameter that a function looks for as it starts: see
+// `findGiven` of `emit.js`.
+/** @type {ReadonlyMap<string, GivenKind>} */
+const GIVEN_KINDS = new Map([
+	["i8", "int"],
+	["i16", "int"],
+	["i32", "int"],
+	["number", "number"],
+	["string", "string"],
+	["u8", "int"],
+	["u16", "int"]
+]);
 
 // What stands for no value, left out of a union.
 const NOTHING = new Set(["never", "null", "undefined", "void"]);
@@ -1343,6 +1358,30 @@ class FileTypes {
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * @param {number} node a function
+	 * @returns {(GivenKind | undefined)[]} what each parameter is said to be, with nothing else beside
+	 */
+	givenTo(node) {
+		const { site } = this;
+		const doc = this.docs.get(node);
+		if (doc === undefined) return [];
+		/** @type {Map<string, GivenKind | undefined>} */
+		const said = new Map();
+		for (const { type, rest } of tagsOf(doc, "param")) {
+			const written = NAME.exec(rest);
+			// One in brackets may be left out.
+			if (written !== null && !written[0].includes("[")) {
+				said.set(written[1], GIVEN_KINDS.get(type.trim()));
+			}
+		}
+		return listOf(site, Field.params, node).map((param) =>
+			site.type(param) === NodeType.Identifier
+				? said.get(site.name(param))
+				: undefined
+		);
 	}
 
 	/**

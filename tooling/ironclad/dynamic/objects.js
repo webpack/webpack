@@ -40,7 +40,9 @@ const {
 	ACCESSOR_SETTER,
 	ACCESSOR_SIZE,
 	COLLECTION_LIVE,
+	COLLECT_DUE,
 	CROSSING,
+	ENTRY_LIMIT,
 	ENTRY_SIZE,
 	EPOCH,
 	FLAGS,
@@ -52,6 +54,7 @@ const {
 	KIND_OBJECT,
 	KIND_SHAPE,
 	KIND_TABLE,
+	LIKELY_METHOD,
 	LOOKUPS,
 	OBJECT_CLASS,
 	OBJECT_DATA,
@@ -91,6 +94,7 @@ const {
 	TAG_SYMBOL,
 	VIEW_SIZE,
 	addFlags,
+	collect,
 	copyFew,
 	countBytes,
 	flagsOf,
@@ -137,6 +141,8 @@ const IS_CLASS = 128;
 const MAKES_THIS = 256;
 // What `bind` returned.
 const IS_BOUND = 512;
+// A place in the program has noted that it is the method called there.
+const IS_NOTED = 2048;
 // What a function of another realm than the first keeps past its first slots:
 // the place of its own code in the table, and its realm.
 const FUNCTION_INDEX = 88;
@@ -416,6 +422,18 @@ function failStack() {
 	);
 	openReserve(false);
 	throwValue(error);
+}
+
+/**
+ * What a function does as it starts when its frame would be past what
+ * `ENTRY_LIMIT` says: it throws, or collects and may start again.
+ * @param {i32} top where its frame would end
+ * @returns {void}
+ */
+function startAgain(top) {
+	if (top > load32(STACK_LIMIT)) failStack();
+	if (load32(COLLECT_DUE) !== 0) collect();
+	store32(ENTRY_LIMIT, load32(STACK_LIMIT));
 }
 
 /**
@@ -1749,6 +1767,35 @@ function getSeen(value, key, receiver, cache) {
 		}
 	}
 	return findCached(value, key, receiver, shape, cache);
+}
+
+/**
+ * `getCached` of a method that is likely a function of the program, noted past
+ * the cache when it is and the cache finds it, and in `LIKELY_METHOD`.
+ * @param {i64} value any value
+ * @param {i64} key an atom
+ * @param {i32} place the place in the table of that function
+ * @param {i32} cache the place's cache, with 8 bytes past it for the method
+ * @returns {i64} the property's value
+ */
+function findMethod(value, key, place, cache) {
+	const method = getCached(value, key, cache);
+	const isIt =
+		isObject(method) &&
+		(flagsOf(low32(method)) & IS_CALLABLE) !== 0 &&
+		load32(low32(method) + OBJECT_DATA) === place;
+	store64(LIKELY_METHOD, isIt ? method : holeValue());
+	// Only one found where the cache looks is compared with what is noted there.
+	if (
+		load32(cache + 8) !== 0 &&
+		load32(cache + 12) === load32(EPOCH) &&
+		load64(load32(cache + 16)) === method
+	) {
+		store64(cache + 24, isIt ? method : holeValue());
+		// Another function may take its place in memory: see `emptyCell`.
+		if (isIt) addFlags(low32(method), IS_NOTED);
+	}
+	return method;
 }
 
 /**
@@ -3538,6 +3585,7 @@ module.exports = {
 	fillAccessor,
 	findEntry,
 	findGetter,
+	findMethod,
 	foundFlags,
 	foundPlace,
 	foundValue,
@@ -3608,6 +3656,7 @@ module.exports = {
 	setPrivate,
 	setPrototype,
 	setterOf,
+	startAgain,
 	startKeys,
 	startObjects,
 	toKey,
