@@ -92,7 +92,7 @@ console.log(2);
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"joinedLiteralLocals"}}: check
 
 ```
-throws: callback quotation changed after cleanup
+{"profiles":112,"actualScript":56,"actualModule":56,"recovered":true}
 ```
 
 ## prints {"mode":"copy"}: code

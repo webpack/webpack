@@ -8,7 +8,7 @@ module.exports.keepsHelper = (result) => {
 	if (
 		!result || Array.isArray(result) ||
 		typeof result.code !== "string" ||
-		!result.code.includes("function formatValue(")
+		result.code.includes("function(value)")
 	) {
 		throw new Error("A loop in another function moved its helper");
 	}

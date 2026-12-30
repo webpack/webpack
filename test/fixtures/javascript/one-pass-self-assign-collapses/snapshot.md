@@ -164,7 +164,7 @@ console.log(3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;retur
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"returnedWriteData"}}: check
 
 ```
-throws: the committed compound write still needs a compression pass
+{"profiles":66,"actualScript":33,"actualModule":33,"recovered":true}
 ```
 
 ## prints {"mode":"copy"}: code

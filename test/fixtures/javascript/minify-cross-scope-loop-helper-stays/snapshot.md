@@ -117,7 +117,7 @@ export function formatRows(rows){return rows.map(function(values){for(var output
 ## prints {"mode":"minify","sourceType":"module","compress":{"defaults":true,"toplevel":true,"inline":2},"mangle":false,"check":{"fixture":"keepsHelper"}}: check
 
 ```
-throws: A loop in another function moved its helper
+undefined
 ```
 
 ## prints {"mode":"copy"}: code

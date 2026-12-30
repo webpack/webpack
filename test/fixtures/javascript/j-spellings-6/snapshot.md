@@ -145,7 +145,7 @@ console.log(function(r){var v=(r>65535)<<4,t;return r>>>=v,r>>>=t=(r>255)<<3,v|=
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"ownedArrayReturns"}}: check
 
 ```
-throws: callback quotation changed after cleanup
+{"profiles":120,"actualScript":60,"actualModule":60,"recovered":true}
 ```
 
 ## prints {"mode":"copy"}: code

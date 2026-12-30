@@ -67,7 +67,7 @@ console.log(2);
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"deleteAssignmentEffects"}}: check
 
 ```
-throws: a stable relation regressed
+{"profiles":109,"actualScript":44,"actualModule":63,"actualCommonJS":1,"actualEventHandler":1,"maps":545,"sharedIR":1,"engineProfiles":16,"recovered":true}
 ```
 
 ## prints {"mode":"copy"}: code

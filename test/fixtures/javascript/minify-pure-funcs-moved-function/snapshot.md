@@ -72,7 +72,7 @@ var log=[];function debug(message){log.push(message)}debug(function(){log.push("
 ## prints {"mode":"minify","compress":{"pure_funcs":["debug"],"toplevel":true},"mangle":false}: code
 
 ```
-var log=[],message=void 0;log.push(message),console.log(log.join());
+var log=[];log.push("argument ran"),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code
