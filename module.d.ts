@@ -233,6 +233,8 @@ interface ImportMeta {
 
 declare const __resourceQuery: string;
 declare var __webpack_public_path__: string;
+declare var __webpack_cross_origin_loading__:
+	false | "anonymous" | "use-credentials";
 declare var __webpack_nonce__: string;
 declare const __webpack_chunkname__: string;
 declare var __webpack_base_uri__: string;
