@@ -19,6 +19,7 @@ const { compile } = require("../compile");
 const { HEAP_START } = require("../heap");
 const { splitAutomatic } = require("./automatic");
 const { planBoundary } = require("./boundary");
+const { threadBranches } = require("./branches");
 const { linkBoundary } = require("./crossings");
 const { ProgramTypes } = require("./declared");
 const { ProgramEmitter } = require("./emit");
@@ -1710,6 +1711,7 @@ const compileDynamic = async (
 				} else if (optimize) {
 					module.optimize();
 				}
+				if (optimize) threadBranches(module, binaryen);
 				if (!hasSites) return module.emitBinary();
 				binaryen.setDebugInfo(true);
 				const { binary: named, sourceMap } = module.emitBinary("sites");

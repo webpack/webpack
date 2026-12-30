@@ -47,6 +47,7 @@ const {
 	TAG_EMPTY,
 	TAG_STRING,
 	addFlags,
+	copyFew,
 	flagsOf,
 	fromBoolean,
 	fromInt,
@@ -60,6 +61,7 @@ const {
 	isSymbol,
 	lengthOf,
 	newBlock,
+	newText,
 	nullValue,
 	numberOf,
 	tagOf,
@@ -286,7 +288,7 @@ function readString(base, width, from, length, isKey) {
 	const isBare = count === 0;
 	count += at - run;
 	const wide = every > 255 ? 2 : 1;
-	const text = stringNew(count, wide);
+	const text = newText(count, wide);
 	const target = text + CHARACTERS;
 	if (isBare && width === wide) {
 		copyFew(target, base + from * width, count * width);
@@ -644,7 +646,7 @@ function parseJson(value, hasRecords) {
 			if (held === holeValue()) break;
 			at = load32(READ_AT);
 			if (hasRecords) {
-				const source = stringNew(at - from, width);
+				const source = newText(at - from, width);
 				copyBytes(
 					source + CHARACTERS,
 					base + from * width,
@@ -735,27 +737,6 @@ function jsonPlace() {
  */
 function jsonFailure() {
 	return load32(READ_FAILURE);
-}
-
-/**
- * Copies units of one byte, words at a time as most are few.
- * @param {i32} to where they go
- * @param {i32} from where they are
- * @param {i32} count how many
- * @returns {void}
- */
-function copyFew(to, from, count) {
-	if (count < 8) {
-		for (let i = 0; i < count; i++) store8(to + i, load8(from + i));
-		return;
-	}
-	if (count > 256) {
-		copyBytes(to, from, count);
-		return;
-	}
-	const last = count - 8;
-	for (let i = 0; i < last; i += 8) store64(to + i, load64(from + i));
-	store64(to + last, load64(from + last));
 }
 
 /**
@@ -1155,7 +1136,7 @@ function writeObject(at, object, depth) {
 function endWriting(at) {
 	const written = load32(TARGET);
 	const width = load32(WIDTH);
-	const text = stringNew(at, width);
+	const text = newText(at, width);
 	copyBytes(text + CHARACTERS, written + CHARACTERS, at * width);
 	stringRelease(written);
 	return fromText(text);

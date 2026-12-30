@@ -97,7 +97,7 @@ describeCompiled("ironclad's choice of a mode for each function", () => {
 		});
 		const texts = await chosen("texts.js");
 		expect(texts.given).toBe(
-			"it has no loop and calls no built-in: entering strict code costs as much as it does"
+			"it has no loop and calls no built-in but what is computed in place: entering strict code costs as much as it does"
 		);
 		expect(texts.dashed).toBe("strict");
 	}, 60000);

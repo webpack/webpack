@@ -220,6 +220,10 @@ const INTRINSICS = {
 	STRING_INCLUDES: 426,
 	STRING_INDEX_OF: 427,
 	STRING_STARTS_WITH: 428,
+	// The getters of `size`, which the runtime computes itself.
+	MAP_SIZE: 429,
+	SET_SIZE: 430,
+	MATH_IMUL: 431,
 	// What compiled code and hosts call of `library/evaluate.js`.
 	DIRECT_EVAL: 300,
 	EVALUATE_SCRIPT: 301,

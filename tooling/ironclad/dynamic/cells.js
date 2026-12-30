@@ -8,11 +8,12 @@
 /**
  * What the dynamic mode's values are, and the collector that frees them. A
  * value is 64 bits: a number is its `f64`, anything else a NaN whose upper 16
- * bits are its tag. A tagged pointer names a cell, a block of the heap that
- * starts with its kind, its mark, its flags and the next cell. Most collections
- * look at young cells alone, so whatever writes to a cell calls `touch`. They run
- * only where compiled code asks (`collect`), so no function here needs a root
- * unless it calls the program back.
+ * bits are its tag. A tagged pointer names a cell, which starts with its kind,
+ * its mark and its flags, and lies in a page of cells of one size: a new one
+ * takes the next place of a free run there. Most collections look at young cells
+ * alone, so whatever writes to a cell calls `touch`. They run only where compiled
+ * code asks (`collect`), so no function here needs a root unless it calls the
+ * program back.
  */
 
 /** @import { f64, i32, i64 } from "../numbers.d.ts" */
@@ -22,6 +23,7 @@ const {
 	copyBytes,
 	f64Bits,
 	f64FromBits,
+	fillBytes,
 	growMemory,
 	load16,
 	load32,
@@ -71,13 +73,15 @@ const KIND_COLLECTION = 12;
 const KIND_PROGRAM = 20;
 const KIND_BUFFER = 14;
 
-// A cell's header: its kind, its mark, 16 flags, then the next cell.
+// A cell's header: its kind, its mark, 16 flags, then the next cell of a list,
+// for a shape and for a cell too large for a page.
 const MARK = 1;
 const FLAGS = 2;
 const NEXT = 4;
 
 // A string: its units as `strings.js` lays them out, `0` while it is a rope of
-// two others; then the atom with its units, and what chains the atoms.
+// two others; then the atom with its units, and what chains the atoms. Few units
+// follow in the cell itself, whose count of references is then `LENT`.
 const STRING_FLAT = 8;
 const STRING_LENGTH = 12;
 const STRING_LEFT = 16;
@@ -85,6 +89,7 @@ const STRING_RIGHT = 20;
 const STRING_ATOM_NEXT = 24;
 const STRING_INDEX = 28;
 const STRING_SIZE = 32;
+const LENT = -2;
 const STRING_IS_ATOM = 1;
 const STRING_IS_WIDE = 2;
 // Known to go into JSON as it is: see `json.js`.
@@ -104,9 +109,9 @@ const OBJECT_CLASS = 32;
 const OBJECT_ROOT_SHAPE = 36;
 const OBJECT_DATA = 40;
 const OBJECT_EXTRA = 48;
-// Where its first slots are, up to `INLINE_SLOTS`; more go to a block of their own.
+// Where the slots an object is made with are, or the elements of an array; when
+// it needs more, they go to a block of their own.
 const OBJECT_SIZE = 56;
-const INLINE_SLOTS = 4;
 const IS_CALLABLE = 2;
 
 // What an object's properties are and which slot each one has.
@@ -276,6 +281,30 @@ const CROSSING = DYNAMIC_STATE + 276;
 const HOME_REALM = DYNAMIC_STATE + 280;
 const IS_ABROAD = DYNAMIC_STATE + 284;
 
+// The table with, at as many bytes as cells of a size take: where the next one
+// goes and where the free run it is in ends, then the pages of that size, and the
+// one whose runs come after it, `0` for a page not used yet.
+const BINS = DYNAMIC_STATE + 88;
+const BIN_LIMIT = 4;
+const BIN_PAGES = 8;
+const BIN_PAGE = 12;
+const CELL_STEP = 16;
+const MOST_CELL = 512;
+// The pages without a cell.
+const EMPTY_PAGES = DYNAMIC_STATE + 92;
+// A page: the next one, its cells' size, its first free run, where its cells
+// end, whether one was taken since the last collection, and how many are old.
+const PAGE_CELL = 4;
+const PAGE_RUNS = 8;
+const PAGE_END = 12;
+const PAGE_IS_USED = 16;
+const PAGE_OLD = 20;
+const PAGE_CELLS = 32;
+const PAGE_BYTES = 32768;
+// A free run: a word of no kind, then the next run and where this one ends.
+const RUN_NEXT = 8;
+const RUN_END = 12;
+
 const INTRINSIC_COUNT = 512;
 // Compiled frames take up to three times as much of the engine's own stack.
 const STACK_BYTES = 327680;
@@ -302,8 +331,9 @@ const FIRST_REMEMBERED = 256;
 const MOST_BYTES = 2000000000;
 // Under stress, every so many collections is a full one.
 const STRESSED_ROUND = 16;
-// Of `objects.js`: a shape one object has to itself, and a class.
+// Of `objects.js`: a shape one object has to itself, one a cache names, and a class.
 const IS_DICTIONARY = 1;
+const IS_CACHED = 2;
 const IS_CLASS = 128;
 // 1024 places of 16 bytes.
 const LOOKUP_BYTES = 16384;
@@ -434,7 +464,10 @@ function startCells() {
 	const scratch = allocatePermanent(SCRATCH_BYTES);
 	const lookups = allocatePermanent(LOOKUP_BYTES);
 	const numbers = allocatePermanent(NUMBER_COUNT * 8);
-	if (numbers === 0) trap();
+	const bins = allocatePermanent(MOST_CELL + CELL_STEP);
+	if (numbers === 0 || bins === 0) trap();
+	clearWords(bins, MOST_CELL + CELL_STEP);
+	store32(BINS, bins);
 	store32(STACK_BASE, stack);
 	store32(STACK_TOP, stack);
 	store32(STACK_LIMIT, stack + STACK_BYTES);
@@ -582,28 +615,94 @@ function newBlock(bytes) {
 }
 
 /**
- * @param {i32} kind what the cell is
+ * @param {i32} kind what the cell is, no shape
  * @param {i32} size how many bytes it takes, a multiple of 8
  * @returns {i32} the cell, zero past its header
  */
 function newCell(kind, size) {
-	const cell = allocate(size);
-	if (cell === 0) trap();
-	countBytes(size + 8);
-	let at = cell;
-	const end = cell + size;
-	for (; at + 32 <= end; at += 32) {
-		store64(at, BigInt(0));
-		store64(at + 8, BigInt(0));
-		store64(at + 16, BigInt(0));
-		store64(at + 24, BigInt(0));
-	}
-	for (; at < end; at += 8) store64(at, BigInt(0));
+	const bytes = (size + CELL_STEP - 1) & -CELL_STEP;
+	if (bytes > MOST_CELL) return newListed(kind, bytes, CELLS);
+	const bin = load32(BINS) + bytes;
+	const cell = load32(bin);
+	const end = cell + bytes;
+	if (end > load32(bin + BIN_LIMIT)) return newInRun(kind, bytes);
+	store32(bin, end);
 	store32(cell, kind);
-	const list = kind === KIND_SHAPE ? SHAPES : CELLS;
+	return cell;
+}
+
+/**
+ * A cell in a block of its own, found through a list.
+ * @param {i32} kind what the cell is
+ * @param {i32} size how many bytes it takes, a multiple of 8
+ * @param {i32} list where the list starts
+ * @returns {i32} the cell, zero past its header
+ */
+function newListed(kind, size, list) {
+	const cell = newBlock(size);
+	clearWords(cell, size);
+	store32(cell, kind);
 	store32(cell + NEXT, load32(list));
 	store32(list, cell);
 	return cell;
+}
+
+/**
+ * `newCell` where the free run the last one was in has ended.
+ * @param {i32} kind what the cell is
+ * @param {i32} bytes how many bytes it takes
+ * @returns {i32} the cell, zero past its header
+ */
+function newInRun(kind, bytes) {
+	const bin = load32(BINS) + bytes;
+	let page = load32(bin + BIN_PAGE);
+	while (page !== 0 && load32(page + PAGE_RUNS) === 0) page = load32(page);
+	let run = 0;
+	let end = 0;
+	if (page === 0) {
+		page = newPage(bytes);
+		run = page + PAGE_CELLS;
+		end = load32(page + PAGE_END);
+	} else {
+		run = load32(page + PAGE_RUNS);
+		end = load32(run + RUN_END);
+		store32(page + PAGE_RUNS, load32(run + RUN_NEXT));
+		store32(bin + BIN_PAGE, page);
+	}
+	store32(page + PAGE_IS_USED, 1);
+	const free = end - run;
+	if (free > 256) fillBytes(run, 0, free);
+	else clearWords(run, free);
+	countBytes(free);
+	store32(bin, run + bytes);
+	store32(bin + BIN_LIMIT, end);
+	store32(run, kind);
+	return run;
+}
+
+/**
+ * @param {i32} bytes the size of its cells
+ * @returns {i32} a page of them, in front of the others, which have no place left
+ */
+function newPage(bytes) {
+	let page = load32(EMPTY_PAGES);
+	if (page !== 0) {
+		store32(EMPTY_PAGES, load32(page));
+	} else {
+		page = allocatePermanent(PAGE_BYTES);
+		if (page === 0) trap();
+	}
+	const bin = load32(BINS) + bytes;
+	const cells = page + PAGE_CELLS;
+	const count = ((PAGE_BYTES - PAGE_CELLS) / bytes) | 0;
+	store32(page, load32(bin + BIN_PAGES));
+	store32(page + PAGE_CELL, bytes);
+	store32(page + PAGE_RUNS, 0);
+	store32(page + PAGE_END, cells + count * bytes);
+	store32(page + PAGE_OLD, 0);
+	store32(bin + BIN_PAGES, page);
+	store32(bin + BIN_PAGE, 0);
+	return page;
 }
 
 /**
@@ -670,10 +769,30 @@ function symbolDescription(symbol) {
 }
 
 /**
+ * @param {i32} length how many units
+ * @param {i32} width bytes per unit, 1 or 2
+ * @returns {i32} a string of `strings.js`, its units not yet written, only for `fromText`
+ */
+function newText(length, width) {
+	const bytes = CHARACTERS + length * width;
+	if (bytes > MOST_CELL - STRING_SIZE) return stringNew(length, width);
+	const cell = newCell(KIND_STRING, STRING_SIZE + bytes);
+	const text = cell + STRING_SIZE;
+	store32(cell + STRING_FLAT, text);
+	store32(cell + STRING_LENGTH, length);
+	if (width === 2) addFlags(cell, STRING_IS_WIDE);
+	store32(text, LENT);
+	store32(text + 4, length);
+	store32(text + 8, width);
+	return text;
+}
+
+/**
  * @param {i32} text a string of `strings.js`, whose reference this takes
  * @returns {i64} it as a value
  */
 function fromText(text) {
+	if (load32(text) === LENT) return pack(TAG_STRING, text - STRING_SIZE);
 	const cell = newCell(KIND_STRING, STRING_SIZE);
 	store32(cell + STRING_FLAT, text);
 	const length = stringLength(text);
@@ -692,13 +811,13 @@ function fromUnit(unit) {
 		const at = load32(UNITS) + unit * 8;
 		const known = load64(at);
 		if (known !== BigInt(0)) return known;
-		const text = stringNew(1, 1);
+		const text = newText(1, 1);
 		store8(text + CHARACTERS, unit);
 		const made = intern(fromText(text));
 		store64(at, made);
 		return made;
 	}
-	const text = stringNew(1, 2);
+	const text = newText(1, 2);
 	store16(text + CHARACTERS, unit);
 	return fromText(text);
 }
@@ -713,7 +832,7 @@ function fromWhole(value) {
 	if (value < NUMBER_COUNT && load64(known) !== BigInt(0)) return load64(known);
 	let length = 2;
 	for (let least = 100; length < 10 && value >= least; least *= 10) length++;
-	const text = stringNew(length, 1);
+	const text = newText(length, 1);
 	let rest = value;
 	for (let at = length - 1; at >= 0; at--) {
 		// A tenth of it, as the reciprocal of ten times 2^35 gives.
@@ -764,6 +883,27 @@ function lengthOf(value) {
 }
 
 /**
+ * Copies bytes, words at a time as most are few.
+ * @param {i32} to where they go
+ * @param {i32} from where they are
+ * @param {i32} count how many
+ * @returns {void}
+ */
+function copyFew(to, from, count) {
+	if (count < 8) {
+		for (let i = 0; i < count; i++) store8(to + i, load8(from + i));
+		return;
+	}
+	if (count > 256) {
+		copyBytes(to, from, count);
+		return;
+	}
+	const last = count - 8;
+	for (let i = 0; i < last; i += 8) store64(to + i, load64(from + i));
+	store64(to + last, load64(from + last));
+}
+
+/**
  * @param {i32} target a string of `strings.js` being written
  * @param {i32} at the unit to write from
  * @param {i32} text the string to copy there, no wider
@@ -773,7 +913,7 @@ function writeText(target, at, text) {
 	const length = stringLength(text);
 	if (load8(target + 8) === load8(text + 8)) {
 		const width = load8(text + 8);
-		copyBytes(
+		copyFew(
 			target + CHARACTERS + at * width,
 			text + CHARACTERS,
 			length * width
@@ -858,6 +998,22 @@ function textOf(value) {
 }
 
 /**
+ * `textOf` for strict code, which may keep a reference to it past its cell.
+ * @param {i64} value a string's value
+ * @returns {i32} its units, in a block of their own
+ */
+function countedTextOf(value) {
+	const lent = textOf(value);
+	if (load32(lent) !== LENT) return lent;
+	const length = stringLength(lent);
+	const text = stringNew(length, load8(lent + 8));
+	copyBytes(text + 8, lent + 8, 4 + length * load8(lent + 8));
+	store32(low32(value) + STRING_FLAT, text);
+	countBytes(length);
+	return text;
+}
+
+/**
  * @param {i64} left a string's value
  * @param {i64} right another
  * @returns {i64} both joined, a rope when long; `undefined` when no string is that long
@@ -873,7 +1029,7 @@ function concat(left, right) {
 	if (length > MAXIMUM_LENGTH) return undefinedValue();
 	const wide = (flagsOf(first) | flagsOf(second)) & STRING_IS_WIDE;
 	if (length < ROPE_LIMIT) {
-		const text = stringNew(length, wide === 0 ? 1 : 2);
+		const text = newText(length, wide === 0 ? 1 : 2);
 		writeText(text, 0, textOf(left));
 		writeText(text, firstLength, textOf(right));
 		return fromText(text);
@@ -1278,18 +1434,18 @@ function linkBuckets(cell) {
 }
 
 /**
- * Frees a cell and what it owns outside itself.
+ * Frees what a cell owns outside itself.
  * @param {i32} cell a cell nothing reaches
  * @returns {void}
  */
-function freeCell(cell) {
+function emptyCell(cell) {
 	const kind = load8(cell);
 	if (kind === KIND_OBJECT) {
 		const slots = load32(cell + OBJECT_SLOTS);
 		// The first ones are in the object itself.
 		if (slots !== cell + OBJECT_SIZE) release(slots);
 		const elements = load32(cell + OBJECT_ELEMENTS);
-		if (elements !== 0) release(elements);
+		if (elements !== 0 && elements !== cell + OBJECT_SIZE) release(elements);
 		// See `createInstance`.
 		if ((flagsOf(cell) & IS_CLASS) !== 0) {
 			store32(IS_STALE, load32(IS_STALE) | 1);
@@ -1297,7 +1453,7 @@ function freeCell(cell) {
 	} else if (kind === KIND_STRING) {
 		const flat = load32(cell + STRING_FLAT);
 		if ((flagsOf(cell) & STRING_IS_ATOM) !== 0) forgetAtom(cell, flat);
-		stringRelease(flat);
+		if (flat !== cell + STRING_SIZE) stringRelease(flat);
 	} else if (kind === KIND_TABLE) {
 		const entries = load32(cell + TABLE_ENTRIES);
 		if (entries !== 0) release(entries);
@@ -1308,9 +1464,6 @@ function freeCell(cell) {
 	} else if (kind === KIND_BUFFER) {
 		release(load32(cell + BUFFER_BYTES));
 	}
-	// Under stress, what still points here must not find what was.
-	if (load32(IS_STRESSED) !== 0) store64(cell, BigInt(-1));
-	release(cell);
 }
 
 /**
@@ -1344,7 +1497,10 @@ function sweep(list, into) {
 		const next = load32(cell + NEXT);
 		if (load8(cell + MARK) !== color) {
 			store32(link, next);
-			freeCell(cell);
+			emptyCell(cell);
+			// Under stress, what still points here must not find what was.
+			if (load32(IS_STRESSED) !== 0) store64(cell, BigInt(-1));
+			release(cell);
 			freed++;
 		} else {
 			link = cell + NEXT;
@@ -1359,6 +1515,110 @@ function sweep(list, into) {
 		store32(list, 0);
 	}
 	return kept;
+}
+
+/**
+ * `sweep` of the pages cells were taken from, or of every one.
+ * @param {boolean} isFull whether it is of every one
+ * @returns {i32} how many cells stay that were not old, or how many stay in all
+ */
+function sweepPages(isFull) {
+	let kept = 0;
+	for (let bytes = CELL_STEP; bytes <= MOST_CELL; bytes += CELL_STEP) {
+		const bin = load32(BINS) + bytes;
+		let link = bin + BIN_PAGES;
+		let page = load32(link);
+		while (page !== 0) {
+			const next = load32(page);
+			if (isFull || load32(page + PAGE_IS_USED) !== 0) {
+				const old = isFull ? 0 : load32(page + PAGE_OLD);
+				const stay = sweepPage(page);
+				kept += stay - old;
+				if (stay === 0) {
+					store32(link, next);
+					store32(page, load32(EMPTY_PAGES));
+					store32(EMPTY_PAGES, page);
+				} else {
+					link = page;
+				}
+			} else {
+				link = page;
+			}
+			page = next;
+		}
+		store32(bin, 0);
+		store32(bin + BIN_LIMIT, 0);
+		store32(bin + BIN_PAGE, load32(bin + BIN_PAGES));
+	}
+	return kept;
+}
+
+/**
+ * Frees the cells of a page that carry no mark, and lists its free runs.
+ * @param {i32} page the page
+ * @returns {i32} how many cells stay
+ */
+function sweepPage(page) {
+	const color = load32(COLOR);
+	const isStressed = load32(IS_STRESSED) !== 0;
+	const bytes = load32(page + PAGE_CELL);
+	const end = load32(page + PAGE_END);
+	let link = page + PAGE_RUNS;
+	let run = 0;
+	let kept = 0;
+	let freed = 0;
+	for (let cell = page + PAGE_CELLS; cell < end; cell += bytes) {
+		const word = load32(cell);
+		if (((word >>> 8) & 0xff) === color) {
+			kept++;
+			if (run !== 0) {
+				store32(link, run);
+				store32(run + RUN_END, cell);
+				link = run + RUN_NEXT;
+				run = 0;
+			}
+			continue;
+		}
+		if (word !== 0) {
+			emptyCell(cell);
+			if (isStressed) fillBytes(cell, 255, bytes);
+			store32(cell, 0);
+			freed++;
+		}
+		if (run === 0) run = cell;
+	}
+	if (run !== 0) {
+		store32(link, run);
+		store32(run + RUN_END, end);
+		link = run + RUN_NEXT;
+	}
+	store32(link, 0);
+	store32(page + PAGE_IS_USED, 0);
+	store32(page + PAGE_OLD, kept);
+	store32(FREED_CELLS, load32(FREED_CELLS) + freed);
+	return kept;
+}
+
+/**
+ * Calls `trace` with the old cells of the pages, and counts all: see `checkOld`.
+ * @param {boolean} isChecked whether to trace them
+ * @returns {i32} how many cells there are
+ */
+function walkPages(isChecked) {
+	let count = 0;
+	for (let bytes = CELL_STEP; bytes <= MOST_CELL; bytes += CELL_STEP) {
+		let page = load32(load32(BINS) + bytes + BIN_PAGES);
+		while (page !== 0) {
+			const end = load32(page + PAGE_END);
+			for (let cell = page + PAGE_CELLS; cell < end; cell += bytes) {
+				if (load32(cell) === 0) continue;
+				count++;
+				if (isChecked && isMarked(cell)) checkCell(cell);
+			}
+			page = load32(page);
+		}
+	}
+	return count;
 }
 
 /**
@@ -1512,7 +1772,7 @@ function makeRoom(bytes) {
 /**
  * Marks what an old cell written since the last collection holds, and every
  * young shape: old ones and caches name those without `touch`, so only a full
- * collection frees them. One of a single object has none of these.
+ * collection frees them. One of a single object has none of these unless it is `IS_CACHED`.
  * @returns {void}
  */
 function markRemembered() {
@@ -1521,7 +1781,9 @@ function markRemembered() {
 	for (let i = 0; i < count; i++) markCell(load32(cells + i * 4));
 	let shape = load32(SHAPES);
 	while (shape !== 0) {
-		if ((flagsOf(shape) & IS_DICTIONARY) === 0) markCell(shape);
+		if ((flagsOf(shape) & (IS_DICTIONARY | IS_CACHED)) !== IS_DICTIONARY) {
+			markCell(shape);
+		}
 		shape = load32(shape + NEXT);
 	}
 }
@@ -1535,13 +1797,21 @@ function markRemembered() {
 function checkOld(list) {
 	let cell = load32(list);
 	while (cell !== 0) {
-		const isWeak =
-			load8(cell) === KIND_COLLECTION &&
-			(flagsOf(cell) & COLLECTION_IS_WEAK) !== 0;
-		if (!isWeak) trace(cell);
-		if (load32(PENDING_COUNT) !== 0) trap();
+		checkCell(cell);
 		cell = load32(cell + NEXT);
 	}
+}
+
+/**
+ * @param {i32} cell an old cell
+ * @returns {void}
+ */
+function checkCell(cell) {
+	const isWeak =
+		load8(cell) === KIND_COLLECTION &&
+		(flagsOf(cell) & COLLECTION_IS_WEAK) !== 0;
+	if (!isWeak) trace(cell);
+	if (load32(PENDING_COUNT) !== 0) trap();
 }
 
 /**
@@ -1622,6 +1892,7 @@ function collectCells(isFull) {
 		forgetShapes(SHAPES);
 		forgetShapes(OLD_SHAPES);
 	} else if (load32(IS_STRESSED) !== 0) {
+		walkPages(true);
 		checkOld(OLD_CELLS);
 		checkOld(OLD_SHAPES);
 	}
@@ -1633,7 +1904,8 @@ function collectCells(isFull) {
 		store32(OLD_BYTES, 0);
 		kept = sweep(OLD_CELLS, OLD_CELLS) + sweep(OLD_SHAPES, OLD_SHAPES);
 	}
-	kept += sweep(CELLS, OLD_CELLS) + sweep(SHAPES, OLD_SHAPES);
+	kept +=
+		sweepPages(isFull) + sweep(CELLS, OLD_CELLS) + sweep(SHAPES, OLD_SHAPES);
 	clearCaches(isFull);
 	// One dropped may own others, whose handles then own those.
 	while (dropped !== 0) {
@@ -1709,6 +1981,7 @@ function collectionsRun() {
  */
 function liveCells() {
 	return (
+		walkPages(false) +
 		countCells(CELLS) +
 		countCells(OLD_CELLS) +
 		countCells(SHAPES) +
@@ -1745,7 +2018,7 @@ function makeLiterals(data, count, into) {
 		const word = load32(at);
 		const length = word & 0x7fffffff;
 		const width = word < 0 ? 2 : 1;
-		const text = stringNew(length, width);
+		const text = newText(length, width);
 		copyBytes(text + CHARACTERS, at + 4, length * width);
 		store64(into + i * 8, intern(fromText(text)));
 		at += (4 + length * width + 3) & -4;
@@ -1780,7 +2053,6 @@ module.exports = {
 	HELD_SIZE,
 	HELD_VALUE,
 	HOME_REALM,
-	INLINE_SLOTS,
 	INSTANCES,
 	INSTANCE_CAPACITY,
 	INSTANCE_COUNT,
@@ -1829,6 +2101,7 @@ module.exports = {
 	RECORD_WINDOWS,
 	SCOPE_SLOTS,
 	SCRATCH,
+	SHAPES,
 	SHAPE_CHILD,
 	SHAPE_COUNT,
 	SHAPE_PROTOTYPE,
@@ -1868,8 +2141,10 @@ module.exports = {
 	collectIsDue,
 	collectionsRun,
 	concat,
+	copyFew,
 	copyScope,
 	countBytes,
+	countedTextOf,
 	flagsOf,
 	fromBoolean,
 	fromInt,
@@ -1895,8 +2170,10 @@ module.exports = {
 	newBlock,
 	newCell,
 	newIntrinsics,
+	newListed,
 	newScope,
 	newSymbol,
+	newText,
 	nullValue,
 	numberOf,
 	openReserve,

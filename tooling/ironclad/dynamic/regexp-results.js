@@ -13,7 +13,6 @@
 /** @import { f64, i32, i64 } from "../numbers.d.ts" */
 
 const {
-	copyBytes,
 	load16,
 	load32,
 	load64,
@@ -23,7 +22,7 @@ const {
 	store32,
 	store64
 } = require("../memory");
-const { stringLength, stringNew } = require("../strings");
+const { stringLength } = require("../strings");
 const {
 	EPOCH,
 	OBJECT_SHAPE,
@@ -31,6 +30,7 @@ const {
 	SCOPE_SLOTS,
 	TAG_INTERNAL,
 	TAG_OBJECT,
+	copyFew,
 	fromBoolean,
 	fromInt,
 	fromText,
@@ -38,6 +38,7 @@ const {
 	isNumber,
 	isObject,
 	lengthOf,
+	newText,
 	nullValue,
 	numberOf,
 	pack,
@@ -62,6 +63,7 @@ const {
 	newObject,
 	newObjectOf,
 	push,
+	reserveSlot,
 	setData,
 	setExtra,
 	setIntrinsic
@@ -321,6 +323,7 @@ function newMatch(record) {
 		addProperty(first, intrinsic(KEY_GROUPS), PLAIN, undefinedValue());
 		setIntrinsic(MATCH_SAMPLE, sample);
 	}
+	reserveSlot(object, 2);
 	const slots = load32(object + OBJECT_SLOTS);
 	store64(slots, fromInt(matchEdge(0)));
 	store64(slots + 8, matchInput());
@@ -553,7 +556,7 @@ function joinParts() {
 	if (length > MAXIMUM_LENGTH) {
 		fail(FAIL_STRING_LENGTH, undefinedValue(), undefinedValue());
 	}
-	const text = stringNew(length | 0, isWide ? 2 : 1);
+	const text = newText(length | 0, isWide ? 2 : 1);
 	let at = text + CHARACTERS;
 	for (let i = 0; i < count; i += 3) {
 		const part = wordOf(RANGES, i);
@@ -561,7 +564,7 @@ function joinParts() {
 		const units = wordOf(RANGES, i + 2);
 		const width = load8(part + 8);
 		if (width === 2 || !isWide) {
-			copyBytes(at, part + CHARACTERS + from * width, units * width);
+			copyFew(at, part + CHARACTERS + from * width, units * width);
 			at += units * width;
 		} else {
 			for (let j = 0; j < units; j++) {

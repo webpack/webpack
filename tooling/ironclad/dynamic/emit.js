@@ -202,6 +202,7 @@ const BUILTINS = new Map([
 		}
 	],
 	["floor", { intrinsic: "MATH_FLOOR", counts: [1], number: "floor" }],
+	["imul", { intrinsic: "MATH_IMUL", counts: [2], quick: "quickImul" }],
 	["max", { intrinsic: "MATH_MAX", counts: [2], number: "max" }],
 	["min", { intrinsic: "MATH_MIN", counts: [2], number: "min" }],
 	["pop", { intrinsic: "ARRAY_POP", counts: [0], quick: "quickPop" }],
@@ -216,6 +217,28 @@ const BUILTINS = new Map([
 		}
 	],
 	["sqrt", { intrinsic: "MATH_SQRT", counts: [1], number: "sqrt" }]
+]);
+
+// The methods likely called on a string, some of which arrays have too: a site
+// that calls one remembers where it is for either.
+const TEXT_METHODS = new Set([
+	"charAt",
+	"codePointAt",
+	"endsWith",
+	"includes",
+	"indexOf",
+	"lastIndexOf",
+	"match",
+	"padStart",
+	"repeat",
+	"replace",
+	"slice",
+	"split",
+	"startsWith",
+	"substring",
+	"toLowerCase",
+	"toUpperCase",
+	"trim"
 ]);
 
 // How the elements of a typed array of integers are read and written in place:
@@ -4226,13 +4249,27 @@ class FunctionEmitter {
 			module.local.set(right, values[1])
 		);
 		if (isStrict && (items[0].op === "string" || items[1].op === "string")) {
-			const [value, text] =
-				items[1].op === "string" ? [left, right] : [right, left];
+			const isSecond = items[1].op === "string";
+			const [value, text] = isSecond ? [left, right] : [right, left];
+			const { index = 0 } = items[isSecond ? 1 : 0];
+			// One of another length is another string.
+			const mayBe = module.if(
+				this.hasTag(this.get(value), STRING),
+				module.i32.eq(
+					module.i32.load(STRING_LENGTH, 4, module.i32.wrap(this.get(value))),
+					this.int(this.program.program.strings[index].length)
+				),
+				this.int(0)
+			);
 			return this.after(before, {
 				expression: module.if(
 					module.i64.eq(this.get(left), this.get(right)),
 					this.int(1),
-					this.call("isAtom", [this.get(value), this.get(text)]).expression
+					module.if(
+						mayBe,
+						this.call("isAtom", [this.get(value), this.get(text)]).expression,
+						this.int(0)
+					)
 				),
 				kind: "bool"
 			});
@@ -5539,18 +5576,24 @@ class FunctionEmitter {
 				kind: "value"
 			};
 		}
-		const builtin = BUILTINS.get(items[1].name || "");
+		const { name = "" } = items[1];
 		// The cache of a string's method has its realm's for a shape.
+		const isText = () =>
+			module.i32.and(
+				this.hasTag(this.get(held), STRING),
+				module.i32.eq(
+					this.cached(cache, 8),
+					module.i32.add(this.realm(), this.int(1))
+				)
+			);
+		const hasShape = () =>
+			this.hasShape(held, cell, this.cached(cache, isMethod ? 8 : 0));
 		const isKnown =
-			isMethod && builtin !== undefined && builtin.isText === true
-				? module.i32.and(
-						this.hasTag(this.get(held), STRING),
-						module.i32.eq(
-							this.cached(cache, 8),
-							module.i32.add(this.realm(), this.int(1))
-						)
-					)
-				: this.hasShape(held, cell, this.cached(cache, isMethod ? 8 : 0));
+			isMethod && name === "charCodeAt"
+				? isText()
+				: isMethod && TEXT_METHODS.has(name)
+					? module.if(isText(), this.int(1), hasShape())
+					: hasShape();
 		return {
 			expression: module.block(
 				null,
@@ -6463,11 +6506,37 @@ class FunctionEmitter {
 		} else {
 			// `findCall` takes a gap for a call of the runtime's.
 			const held = program.program.recordsCalls ? bytes : this.slots * 8;
-			if (held > 256) {
+			const zero = () => module.v128.const(Array.from({ length: 16 }, () => 0));
+			if (held > 4096) {
 				steps.push(module.memory.fill(frame(), this.int(0), this.int(held)));
+			} else if (held > 256) {
+				// The engine calls its own code to fill memory: far slower than this.
+				const at = this.addLocal(i32);
+				const label = program.label();
+				const step = Math.ceil(held / 64) * 64;
+				steps.push(
+					module.local.set(at, frame()),
+					module.loop(
+						label,
+						module.block(null, [
+							...[0, 16, 32, 48].map((offset) =>
+								module.v128.store(offset, 8, module.local.get(at, i32), zero())
+							),
+							module.br_if(
+								label,
+								module.i32.lt_u(
+									module.local.tee(
+										at,
+										module.i32.add(module.local.get(at, i32), this.int(64)),
+										i32
+									),
+									module.i32.add(frame(), this.int(step))
+								)
+							)
+						])
+					)
+				);
 			} else {
-				const zero = () =>
-					module.v128.const(Array.from({ length: 16 }, () => 0));
 				for (let at = 0; at + 16 <= held; at += 16) {
 					steps.push(module.v128.store(at, 8, frame(), zero()));
 				}

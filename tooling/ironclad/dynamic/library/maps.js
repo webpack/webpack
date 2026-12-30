@@ -244,6 +244,8 @@ runtime.MAP_ENTRIES(mapPrototype.entries);
 runtime.MAP_GET(mapPrototype.get);
 runtime.MAP_HAS(mapPrototype.has);
 runtime.MAP_SET(mapPrototype.set);
+runtime.getOwn(mapPrototype, runtime.toKey("size"));
+runtime.MAP_SIZE(runtime.getterOf(runtime.foundValue()));
 
 const mapSet = mapPrototype.set;
 
@@ -528,6 +530,8 @@ defineValue(
 runtime.SET_VALUES(setPrototype.values);
 runtime.SET_ADD(setPrototype.add);
 runtime.SET_HAS(setPrototype.has);
+runtime.getOwn(setPrototype, runtime.toKey("size"));
+runtime.SET_SIZE(runtime.getterOf(runtime.foundValue()));
 
 const setAdd = setPrototype.add;
 

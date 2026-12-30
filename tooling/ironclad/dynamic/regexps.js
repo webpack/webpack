@@ -29,7 +29,7 @@ const {
 	store8,
 	trap
 } = require("../memory");
-const { stringLength, stringNew } = require("../strings");
+const { stringLength } = require("../strings");
 const {
 	KIND_PROGRAM,
 	SCOPE_SLOTS,
@@ -40,6 +40,7 @@ const {
 	lengthOf,
 	newCell,
 	newScope,
+	newText,
 	pack,
 	textOf,
 	undefinedValue
@@ -3358,7 +3359,7 @@ function valueOfString(string) {
 		if (point > LAST_UNIT) length++;
 	}
 	const width = every > 255 ? 2 : 1;
-	const text = stringNew(length, width);
+	const text = newText(length, width);
 	let at = text + CHARACTERS;
 	for (let i = 1; i <= count; i++) {
 		const point = wordOf(DATA, string + i);

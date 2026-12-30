@@ -190,6 +190,17 @@ function placeFrom(text, position) {
 }
 
 /**
+ * @param {i64} math what `imul` is called on, which it takes no notice of
+ * @param {i64} first its first argument
+ * @param {i64} second its second
+ * @returns {i64} the low 32 bits of their product, the hole unless both are numbers
+ */
+function quickImul(math, first, second) {
+	if (!isNumber(first) || !isNumber(second)) return holeValue();
+	return fromInt(Math.imul(numberOf(first) | 0, numberOf(second) | 0));
+}
+
+/**
  * @param {i64} text what `indexOf` is called on
  * @param {i64} search its first argument
  * @param {i64} position its second
@@ -260,6 +271,7 @@ module.exports = {
 	quickCharAt,
 	quickCodeAt,
 	quickElement,
+	quickImul,
 	quickIncludes,
 	quickIndexOf,
 	quickMapGet,

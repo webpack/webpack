@@ -14,6 +14,8 @@
 /** @import { f64, i32, i64 } from "../numbers.d.ts" */
 
 const {
+	copy16,
+	copyBytes,
 	f64Bits,
 	f64FromBits,
 	load16,
@@ -21,7 +23,8 @@ const {
 	load64,
 	load8,
 	low32,
-	store16
+	store16,
+	store32
 } = require("../memory");
 const {
 	parseDecimal,
@@ -50,6 +53,7 @@ const {
 	fromText,
 	fromUnit,
 	lengthOf,
+	newText,
 	numberOf,
 	textOf
 } = require("./cells");
@@ -97,6 +101,32 @@ function unitTextAt(value, index) {
 }
 
 /**
+ * @param {i32} text a string of `strings.js`
+ * @param {i32} from a position in it
+ * @param {i32} to another, not before it
+ * @returns {i32} what is between them, for `fromText`
+ */
+function sliceUnits(text, from, to) {
+	const width = load8(text + 8);
+	const slice = newText(to - from, width);
+	const source = text + CHARACTERS + from * width;
+	const target = slice + CHARACTERS;
+	const bytes = (to - from) * width;
+	// What a cell holds takes a multiple of 16 bytes, and one may read past a text.
+	if (bytes <= 4) {
+		store32(target, load32(source));
+	} else if (bytes > 256) {
+		copyBytes(target, source, bytes);
+	} else {
+		for (let i = 0; i < bytes - 16; i += 16) copy16(target + i, source + i);
+		// The last 16 overlap those before.
+		const last = bytes > 16 ? bytes - 16 : 0;
+		copy16(target + last, source + last);
+	}
+	return slice;
+}
+
+/**
  * @param {i64} value a string
  * @param {i32} from a position in it
  * @param {i32} to another, not before it
@@ -106,7 +136,7 @@ function sliceText(value, from, to) {
 	const count = to - from;
 	if (count === lengthOf(value)) return value;
 	if (count === 1) return unitTextAt(value, from);
-	return fromText(stringSlice(textOf(value), from, to));
+	return fromText(sliceUnits(textOf(value), from, to));
 }
 
 /**
@@ -204,7 +234,7 @@ function textOfUnits(units) {
 		every |= (numberOf(load64(elements + i * 8)) | 0) & 0xffff;
 	}
 	const width = every > 255 ? 2 : 1;
-	const text = stringNew(count, width);
+	const text = newText(count, width);
 	for (let i = 0; i < count; i++) {
 		const unit = (numberOf(load64(elements + i * 8)) | 0) & 0xffff;
 		if (width === 1) stringSetUnit(text, i, unit);

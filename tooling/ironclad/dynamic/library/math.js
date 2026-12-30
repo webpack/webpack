@@ -281,6 +281,7 @@ defineValue(math, runtime.SYMBOL_TO_STRING_TAG(), "Math", CONFIGURABLE);
 defineGlobal("Math", math);
 runtime.MATH_FLOOR(math.floor);
 runtime.MATH_ABS(math.abs);
+runtime.MATH_IMUL(math.imul);
 runtime.MATH_SQRT(math.sqrt);
 runtime.MATH_MIN(math.min);
 runtime.MATH_MAX(math.max);

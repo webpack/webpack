@@ -533,15 +533,22 @@ defineMethods(prototype, {
 		return `/${runtime.toText(this.source)}/${runtime.toText(this.flags)}`;
 	},
 	test(string) {
-		checkObject(this, "test");
-		const text = runtime.toText(string);
-		const found = runtime.findPlain(this, text, true);
+		let text = string;
+		let found = 2;
+		if (typeof string === "string") {
+			found = runtime.findPlain(this, string, true);
+		} else {
+			checkObject(this, "test");
+			text = runtime.toText(string);
+			found = runtime.findPlain(this, text, true);
+		}
 		if (found === 0) return false;
 		if (found === 1) {
 			told = true;
 			given = undefined;
 			return true;
 		}
+		checkObject(this, "test");
 		return matchBy(this, text) !== null;
 	},
 	get unicodeSets() {

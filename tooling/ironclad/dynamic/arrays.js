@@ -23,7 +23,7 @@ const {
 	store32,
 	store64
 } = require("../memory");
-const { stringCompare, stringNew } = require("../strings");
+const { stringCompare } = require("../strings");
 const {
 	OBJECT_CLASS,
 	OBJECT_DATA,
@@ -42,6 +42,7 @@ const {
 	isString,
 	isSymbol,
 	lengthOf,
+	newText,
 	numberOf,
 	tagOf,
 	textOf,
@@ -446,7 +447,7 @@ function joinElements(array, separator) {
 		fail(FAIL_STRING_LENGTH, undefinedValue(), undefinedValue());
 	}
 	unprotect(top);
-	const joined = stringNew(length | 0, isWide ? 2 : 1);
+	const joined = newText(length | 0, isWide ? 2 : 1);
 	const step = lengthOf(separator);
 	let at = 0;
 	for (let i = 0; i < count; i++) {

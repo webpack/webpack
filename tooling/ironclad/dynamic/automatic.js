@@ -63,7 +63,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {Set<string>} calls the functions of the file it calls
  * @property {Set<string>} constants the module's constants it reads
  * @property {Set<string>} builtins what it calls of the language, `owner name`, its owner `""` for the global object
- * @property {boolean} isWorth whether it does enough to pay for the crossing: a loop, or a call of a built-in
+ * @property {boolean} isWorth whether it does enough to pay for the crossing: a loop, or a call of a built-in not of `IN_PLACE`
  * @property {number[]} counters where the `0` is of each variable that starts as an integer and is no loop's
  * @property {Reason | null} reason why it stays dynamic, `null` as long as nothing says so
  */
@@ -122,6 +122,16 @@ const NUMBER_FUNCTIONS = new Set([
 	"parseInt"
 ]);
 const TEXT_FUNCTIONS = new Set(["fromCharCode", "fromCodePoint"]);
+// What dynamic code computes in place too, so that entering strict code gains nothing.
+const IN_PLACE = new Set([
+	"abs",
+	"charCodeAt",
+	"floor",
+	"imul",
+	"max",
+	"min",
+	"sqrt"
+]);
 const GLOBAL_FUNCTIONS = new Set([
 	"Boolean",
 	"Number",
@@ -1109,7 +1119,7 @@ class FunctionReader {
 				(owner === "String" && TEXT_FUNCTIONS.has(name))
 			) {
 				candidate.builtins.add(` ${owner}`).add(`${owner} ${name}`);
-				candidate.isWorth = true;
+				if (!IN_PLACE.has(name)) candidate.isWorth = true;
 				return;
 			}
 			throw this.stays(node, `\`${owner}.${name}\` does not go over`);
@@ -1121,7 +1131,7 @@ class FunctionReader {
 		candidate.builtins.add(`${isText ? "String" : "Number"}.prototype ${name}`);
 		// A string has one too.
 		if (name === "toString") candidate.builtins.add(`String.prototype ${name}`);
-		candidate.isWorth = true;
+		if (!IN_PLACE.has(name)) candidate.isWorth = true;
 		this.expression(object);
 	}
 }
@@ -1329,7 +1339,7 @@ const splitAutomatic = async (units) => {
 			candidate.reason = {
 				start: candidate.from,
 				message:
-					"it has no loop and calls no built-in: entering strict code costs as much as it does"
+					"it has no loop and calls no built-in but what is computed in place: entering strict code costs as much as it does"
 			};
 		}
 		choices.set(

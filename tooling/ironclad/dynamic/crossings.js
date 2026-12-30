@@ -395,7 +395,7 @@ class CrossingWriter {
 				module.local.set(
 					into,
 					isText
-						? this.call("textOf", [given()], i32)
+						? this.call("countedTextOf", [given()], i32)
 						: module.i32.wrap(given())
 				)
 			]);
@@ -1311,7 +1311,7 @@ class CrossingWriter {
 				module.local.set(
 					text,
 					this.call(
-						"textOf",
+						"countedTextOf",
 						[
 							this.call(
 								given,
@@ -1609,7 +1609,11 @@ class CrossingWriter {
 								this.call(
 									"strict$throw",
 									[name, message].map((text) =>
-										this.call("textOf", [module.local.get(text, i64)], i32)
+										this.call(
+											"countedTextOf",
+											[module.local.get(text, i64)],
+											i32
+										)
 									),
 									none
 								),

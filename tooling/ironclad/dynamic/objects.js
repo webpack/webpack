@@ -17,7 +17,6 @@
 const { allocate, release } = require("../heap");
 const {
 	callFunction,
-	copyBytes,
 	load32,
 	load64,
 	low32,
@@ -40,12 +39,12 @@ const {
 	ACCESSOR_GETTER,
 	ACCESSOR_SETTER,
 	ACCESSOR_SIZE,
+	COLLECTION_LIVE,
 	CROSSING,
 	ENTRY_SIZE,
 	EPOCH,
 	FLAGS,
 	HOME_REALM,
-	INLINE_SLOTS,
 	INTRINSICS,
 	IS_ABROAD,
 	IS_CALLABLE,
@@ -68,6 +67,7 @@ const {
 	PLAIN_EPOCH,
 	SCOPE_SLOTS,
 	SCRATCH,
+	SHAPES,
 	SHAPE_CHILD,
 	SHAPE_COUNT,
 	SHAPE_PROTOTYPE,
@@ -91,6 +91,7 @@ const {
 	TAG_SYMBOL,
 	VIEW_SIZE,
 	addFlags,
+	copyFew,
 	countBytes,
 	flagsOf,
 	fromInt,
@@ -107,6 +108,7 @@ const {
 	lengthOf,
 	newBlock,
 	newCell,
+	newListed,
 	newScope,
 	newSymbol,
 	nullValue,
@@ -148,8 +150,18 @@ const IS_INSTANCE = 32768;
 // It answers for its properties in a way of its own.
 const IS_EXOTIC = HAS_HOOKS | IS_VIEW;
 
+// How many slots an object starts with, a function, and one with something past
+// them; the least a literal has, and the most a cell of `MOST_CELL` bytes.
+const FIRST_SLOTS = 5;
+const FUNCTION_SLOTS = 3;
+const VIEW_SLOTS = 4;
+const LEAST_SLOTS = 3;
+const MOST_SLOTS = 57;
+
 // A shape one object has to itself, changed in place.
 const IS_DICTIONARY = 1;
+// Such a shape that a cache names, so that it ends with what the cache knows.
+const IS_CACHED = 2;
 const SHAPE_DELETED = 28;
 const SHAPE_LIMIT = 256;
 
@@ -223,6 +235,11 @@ const GENERATOR_PROTOTYPE = 213;
 const ASYNC_GENERATOR_PROTOTYPE = 214;
 // What `%TypedArray%.prototype.length` holds, its getter.
 const VIEW_LENGTH_ACCESSOR = 251;
+// The getters of `size` of a `Map` and a `Set`: see `library/maps.js`.
+const MAP_SIZE = 429;
+const SET_SIZE = 430;
+const CLASS_MAP = 52;
+const CLASS_SET = 53;
 // The functions of `library/` the runtime calls.
 const HOOK_FAIL = 32;
 const HOOK_GET_OWN = 33;
@@ -525,13 +542,12 @@ function createInstance(callee, cache) {
 function newLiteral(count, from, keys, cache) {
 	const known = load32(cache);
 	if (known !== 0 && load32(cache + 4) === load32(INTRINSICS)) {
-		const object = newObjectOf(known, CLASS_OBJECT);
-		let slots = object + OBJECT_SIZE;
-		if (count > INLINE_SLOTS) {
-			slots = newBlock(count * 8);
-			store32(object + OBJECT_SLOTS, slots);
-			store32(object + OBJECT_SLOT_CAPACITY, count);
-		}
+		const object = newObjectWith(
+			known,
+			CLASS_OBJECT,
+			count < LEAST_SLOTS ? LEAST_SLOTS : count
+		);
+		const slots = load32(object + OBJECT_SLOTS);
 		for (let at = 0; at < count * 8; at += 8) {
 			store64(slots + at, load64(from + at));
 		}
@@ -646,7 +662,7 @@ function copyTable(table, count, capacity) {
  * @returns {i32} a new shape
  */
 function newShape(prototype, table, count) {
-	const shape = newCell(KIND_SHAPE, SHAPE_SIZE);
+	const shape = newListed(KIND_SHAPE, SHAPE_SIZE, SHAPES);
 	store32(shape + SHAPE_PROTOTYPE, prototype);
 	store32(shape + SHAPE_TABLE, table);
 	store32(shape + SHAPE_COUNT, count);
@@ -680,17 +696,50 @@ function rootShape(prototype) {
  * @returns {i32} a new object without properties
  */
 function newObjectOf(shape, kind) {
+	if (kind < CLASS_FUNCTION) return newObjectWith(shape, kind, FIRST_SLOTS);
 	const isView = kind >= CLASS_DATA_VIEW && kind <= CLASS_BIGUINT64_ARRAY;
-	const isAbroad = kind === CLASS_FUNCTION && load32(IS_ABROAD) !== 0;
-	const object = newCell(
-		KIND_OBJECT,
-		OBJECT_SIZE + INLINE_SLOTS * 8 + (isView || isAbroad ? VIEW_SIZE : 0)
-	);
+	const isFunction = kind === CLASS_FUNCTION;
+	if (!isView && (!isFunction || load32(IS_ABROAD) === 0)) {
+		return newObjectWith(
+			shape,
+			kind,
+			isFunction ? FUNCTION_SLOTS : FIRST_SLOTS
+		);
+	}
+	const object = newCell(KIND_OBJECT, OBJECT_SIZE + VIEW_SLOTS * 8 + VIEW_SIZE);
 	if (isView && kind !== CLASS_DATA_VIEW) addFlags(object, IS_VIEW);
 	store32(object + OBJECT_SHAPE, shape);
 	store32(object + OBJECT_SLOTS, object + OBJECT_SIZE);
-	store32(object + OBJECT_SLOT_CAPACITY, INLINE_SLOTS);
+	store32(object + OBJECT_SLOT_CAPACITY, VIEW_SLOTS);
 	store32(object + OBJECT_CLASS, kind);
+	return object;
+}
+
+/**
+ * @param {i32} shape its shape
+ * @param {i32} kind its class, no view
+ * @param {i32} count how many slots it has room for, which an array has for its elements
+ * @returns {i32} a new object without properties
+ */
+function newObjectWith(shape, kind, count) {
+	// An odd number of them fills a cell's last 16 bytes.
+	const room = count | 1;
+	const isApart = room > MOST_SLOTS;
+	const object = newCell(
+		KIND_OBJECT,
+		OBJECT_SIZE + (isApart ? FIRST_SLOTS : room) * 8
+	);
+	const slots = isApart ? newBlock(room * 8) : object + OBJECT_SIZE;
+	store32(object + OBJECT_SHAPE, shape);
+	store32(object + OBJECT_CLASS, kind);
+	if (kind === CLASS_ARRAY) {
+		store32(object + OBJECT_SLOTS, object + OBJECT_SIZE);
+		store32(object + OBJECT_ELEMENTS, slots);
+		store32(object + OBJECT_ELEMENT_CAPACITY, room);
+	} else {
+		store32(object + OBJECT_SLOTS, slots);
+		store32(object + OBJECT_SLOT_CAPACITY, room);
+	}
 	return object;
 }
 
@@ -718,21 +767,20 @@ function newPlain() {
  * @returns {i64} a new array
  */
 function newArray(count, from) {
-	const array = newObject(intrinsic(ARRAY_PROTOTYPE), CLASS_ARRAY);
-	const object = low32(array);
+	const object = newObjectWith(
+		rootShape(intrinsic(ARRAY_PROTOTYPE)),
+		CLASS_ARRAY,
+		count < FIRST_SLOTS ? FIRST_SLOTS : count
+	);
+	const elements = load32(object + OBJECT_ELEMENTS);
 	store64(object + OBJECT_DATA, fromInt(count));
-	if (count > 0) {
-		const elements = newBlock(count * 8);
-		store32(object + OBJECT_ELEMENTS, elements);
-		store32(object + OBJECT_ELEMENT_CAPACITY, count);
-		store32(object + OBJECT_ELEMENT_COUNT, count);
-		if (from === 0) {
-			for (let i = 0; i < count; i++) store64(elements + i * 8, holeValue());
-		} else {
-			copyBytes(elements, from, count * 8);
-		}
+	store32(object + OBJECT_ELEMENT_COUNT, count);
+	if (from === 0) {
+		for (let i = 0; i < count; i++) store64(elements + i * 8, holeValue());
+	} else {
+		copyFew(elements, from, count * 8);
 	}
-	return array;
+	return pack(TAG_OBJECT, object);
 }
 
 /**
@@ -878,13 +926,25 @@ function entryAt(shape, index) {
 }
 
 /**
- * Gives an object a shape of its own, to change in place.
+ * Gives an object a shape of its own, to change in place, which no cache names.
  * @param {i32} object an object
  * @returns {i32} its shape
  */
 function ownShape(object) {
 	const shape = load32(object + OBJECT_SHAPE);
-	if ((flagsOf(shape) & IS_DICTIONARY) !== 0) return shape;
+	if ((flagsOf(shape) & IS_DICTIONARY) !== 0) {
+		if ((flagsOf(shape) & IS_CACHED) === 0) return shape;
+		const next = newShape(
+			load32(shape + SHAPE_PROTOTYPE),
+			load32(shape + SHAPE_TABLE),
+			load32(shape + SHAPE_COUNT)
+		);
+		store32(next + SHAPE_DELETED, load32(shape + SHAPE_DELETED));
+		addFlags(next, IS_DICTIONARY);
+		touch(object);
+		store32(object + OBJECT_SHAPE, next);
+		return next;
+	}
 	const count = load32(shape + SHAPE_COUNT);
 	let capacity = 4;
 	while (capacity < count + 1) capacity *= 2;
@@ -935,10 +995,10 @@ function shapeWith(shape, key, flags) {
 function reserveSlot(object, index) {
 	const capacity = load32(object + OBJECT_SLOT_CAPACITY);
 	if (index < capacity) return;
-	const grown = capacity * 2;
+	const grown = capacity < 2 ? 4 : capacity * 2;
 	const slots = newBlock(grown * 8);
 	const old = load32(object + OBJECT_SLOTS);
-	copyBytes(slots, old, index * 8);
+	copyFew(slots, old, index * 8);
 	if (old !== object + OBJECT_SIZE) release(old);
 	store32(object + OBJECT_SLOTS, slots);
 	store32(object + OBJECT_SLOT_CAPACITY, grown);
@@ -961,7 +1021,13 @@ function addProperty(object, key, flags, value) {
 		isNumber(key) ||
 		(flagsOf(shape) & IS_DICTIONARY) !== 0
 	) {
-		shape = ownShape(object);
+		// One more ends nothing a cache knows, unless the slots move.
+		if (
+			(flagsOf(shape) & IS_DICTIONARY) === 0 ||
+			count >= load32(object + OBJECT_SLOT_CAPACITY)
+		) {
+			shape = ownShape(object);
+		}
 		const table = load32(shape + SHAPE_TABLE);
 		const capacity = load32(table + TABLE_CAPACITY);
 		if (count === capacity) {
@@ -1043,7 +1109,7 @@ function slowElements(object) {
 		const value = load64(elements + i * 8);
 		if (value !== holeValue()) addProperty(object, fromInt(i), PLAIN, value);
 	}
-	if (elements !== 0) release(elements);
+	if (elements !== 0 && elements !== object + OBJECT_SIZE) release(elements);
 }
 
 /**
@@ -1063,8 +1129,8 @@ function reserveElements(object, count) {
 	countBytes(grown * 8);
 	const old = load32(object + OBJECT_ELEMENTS);
 	if (old !== 0) {
-		copyBytes(elements, old, load32(object + OBJECT_ELEMENT_COUNT) * 8);
-		release(old);
+		copyFew(elements, old, load32(object + OBJECT_ELEMENT_COUNT) * 8);
+		if (old !== object + OBJECT_SIZE) release(old);
 	}
 	store32(object + OBJECT_ELEMENTS, elements);
 	store32(object + OBJECT_ELEMENT_CAPACITY, grown);
@@ -1574,12 +1640,7 @@ function getFrom(value, key, receiver) {
 		if (getOwn(holder, key)) {
 			const held = foundValue();
 			if ((foundFlags() & ACCESSOR) === 0) return held;
-			const getter = getterOf(held);
-			if (!isObject(getter)) return undefinedValue();
-			const top = chargeStack(GETTER_CHARGE);
-			const result = invoke(getter, receiver, undefinedValue(), 0, top);
-			unprotect(top);
-			return result;
+			return callGetter(getterOf(held), receiver);
 		}
 		holder = getPrototype(holder);
 	}
@@ -1617,6 +1678,15 @@ function lookupAt(shape, key) {
 }
 
 /**
+ * @param {i32} known a place that remembers something else
+ * @returns {i32} the one that remembers what was in it before
+ */
+function lookupBeside(known) {
+	const start = load32(LOOKUPS);
+	return start + ((known - start) ^ 16);
+}
+
+/**
  * `get` of a name, remembered by the shape it was read of. A cache of the
  * place in the program keeps the shape of an object with the property itself
  * and the slot's offset, then the shape of one whose prototype has it, the
@@ -1648,16 +1718,26 @@ function getSeen(value, key, receiver, cache) {
 				? load32(INTRINSICS) + 1
 				: 0;
 	if (shape === 0) return getFrom(holderOf(value, key), key, receiver);
-	const known = lookupAt(shape, key);
+	let known = lookupAt(shape, key);
+	if (load32(known) !== shape || load32(known + 4) !== low32(key)) {
+		known = lookupBeside(known);
+	}
 	if (load32(known) === shape && load32(known + 4) === low32(key)) {
 		const epoch = load32(known + 8);
 		const at = load32(known + 12);
 		if (epoch === 0) {
+			const place = load32(low32(value) + OBJECT_SLOTS) + at;
 			if (cache !== 0) {
 				store32(cache, shape);
 				store32(cache + 4, at);
+				if ((flagsOf(shape) & IS_DICTIONARY) !== 0) {
+					// One object alone has the shape, so a method is where this one's is.
+					store32(cache + 8, shape);
+					store32(cache + 12, load32(EPOCH));
+					store32(cache + 16, place);
+				}
 			}
-			return load64(load32(low32(value) + OBJECT_SLOTS) + at);
+			return load64(place);
 		}
 		if (epoch === load32(EPOCH)) {
 			if (cache !== 0) {
@@ -1668,7 +1748,7 @@ function getSeen(value, key, receiver, cache) {
 			return load64(at);
 		}
 	}
-	return findCached(value, key, receiver, shape, known);
+	return findCached(value, key, receiver, shape, cache);
 }
 
 /**
@@ -1716,18 +1796,69 @@ function findGetter(value, key, place, cache) {
 }
 
 /**
- * Finds a property and remembers where it was.
+ * Remembers where a property was found, with what one other place remembers.
+ * @param {i32} shape the shape it was read of, or what stands for a string's
+ * @param {i32} key its key
+ * @param {i32} epoch the epoch, `0` for an object's own
+ * @param {i32} at its slot's offset, or where it is
+ * @returns {void}
+ */
+function rememberLookup(shape, key, epoch, at) {
+	const first = lookupAt(shape, pack(TAG_STRING, key));
+	if (load32(first) !== shape || load32(first + 4) !== key) {
+		const second = lookupBeside(first);
+		store64(second, load64(first));
+		store64(second + 8, load64(first + 8));
+	}
+	store32(first, shape);
+	store32(first + 4, key);
+	store32(first + 8, epoch);
+	store32(first + 12, at);
+}
+
+/**
+ * @param {i64} getter an accessor property's getter
+ * @param {i64} receiver what it is called on
+ * @returns {i64} what it gives
+ */
+function callGetter(getter, receiver) {
+	if (!isObject(getter)) return undefinedValue();
+	const kind = classOf(receiver);
+	if (
+		(kind === CLASS_MAP && getter === intrinsic(MAP_SIZE)) ||
+		(kind === CLASS_SET && getter === intrinsic(SET_SIZE))
+	) {
+		return fromInt(
+			load32(low32(load64(low32(receiver) + OBJECT_DATA)) + COLLECTION_LIVE)
+		);
+	}
+	const top = chargeStack(GETTER_CHARGE);
+	const result = invoke(getter, receiver, undefinedValue(), 0, top);
+	unprotect(top);
+	return result;
+}
+
+/**
+ * Finds a property and remembers where it was. A cache keeps the shape less
+ * one of an object whose prototype has a getter of it.
  * @param {i64} value a string or an object
  * @param {i64} key an atom
  * @param {i64} receiver what a getter is called on
  * @param {i32} shape its shape, or what stands for a string's
- * @param {i32} known the place that remembers it
+ * @param {i32} cache the place's cache, `0` for none
  * @returns {i64} its property's value
  */
-function findCached(value, key, receiver, shape, known) {
+function findCached(value, key, receiver, shape, cache) {
 	const isText = isString(value);
 	const isLength = key === intrinsic(KEY_LENGTH);
 	if (isText && isLength) return fromInt(lengthOf(value));
+	if (
+		cache !== 0 &&
+		load32(cache + 8) === shape - 1 &&
+		load32(cache + 12) === load32(EPOCH)
+	) {
+		return callGetter(getterOf(load64(load32(cache + 16))), receiver);
+	}
 	const start = holderOf(value, key);
 	// A shape that changes in place cannot tell what it lacks.
 	const isStable = isText || (flagsOf(shape) & IS_DICTIONARY) === 0;
@@ -1741,18 +1872,28 @@ function findCached(value, key, receiver, shape, known) {
 			}
 		}
 		if (getOwn(holder, key)) {
-			if ((foundFlags() & ACCESSOR) !== 0) {
-				return getFrom(holder, key, receiver);
-			}
 			const place = foundPlace();
+			if ((foundFlags() & ACCESSOR) !== 0) {
+				const getter = getterOf(foundValue());
+				if (cache !== 0 && place !== 0 && isStable && holder !== start) {
+					store32(cache + 8, shape - 1);
+					store32(cache + 12, load32(EPOCH));
+					store32(cache + 16, place);
+				}
+				return callGetter(getter, receiver);
+			}
 			// A function's `prototype` is made once read, so no slot tells what it holds.
-			if (place !== 0 && isStable && key !== intrinsic(KEY_PROTOTYPE)) {
-				const isOwn = !isText && holder === start;
-				store32(known, shape);
-				store32(known + 4, low32(key));
-				store32(known + 8, isOwn ? 0 : load32(EPOCH));
-				store32(
-					known + 12,
+			const isOwn = !isText && holder === start;
+			if (
+				place !== 0 &&
+				(isStable || isOwn) &&
+				key !== intrinsic(KEY_PROTOTYPE)
+			) {
+				if (!isStable) addFlags(shape, IS_CACHED);
+				rememberLookup(
+					shape,
+					low32(key),
+					isOwn ? 0 : load32(EPOCH),
 					isOwn ? place - load32(object + OBJECT_SLOTS) : place
 				);
 				if (isText) addFlags(object, IS_PROTOTYPE);
@@ -1765,10 +1906,12 @@ function findCached(value, key, receiver, shape, known) {
 	// An array's length is no property of its shape, nor a typed array's elements.
 	const index = indexOfKey(key);
 	if (isStable && !isLength && index !== index) {
-		store32(known, shape);
-		store32(known + 4, low32(key));
-		store32(known + 8, load32(EPOCH));
-		store32(known + 12, load32(INTRINSICS) + NOTHING * 8);
+		rememberLookup(
+			shape,
+			low32(key),
+			load32(EPOCH),
+			load32(INTRINSICS) + NOTHING * 8
+		);
 	}
 	return undefinedValue();
 }
@@ -2416,7 +2559,11 @@ function getLength(value, key, cache) {
 			const count = countView(object);
 			return fromInt(count < 0 ? 0 : count);
 		}
+	} else if (isString(value)) {
+		return fromInt(lengthOf(value));
 	}
+	// What `hasPlainLength` keeps goes, as this writes over some of it.
+	if (cache !== 0 && (load32(cache) & 1) !== 0) store32(cache, 0);
 	return getCached(value, key, cache);
 }
 
@@ -2701,12 +2848,12 @@ function copyPlain(target, source, excluded) {
 		load32(empty + SHAPE_COUNT) === 0 &&
 		load32(empty + SHAPE_PROTOTYPE) === load32(shape + SHAPE_PROTOTYPE)
 	) {
-		if (count > INLINE_SLOTS) {
+		if (count > load32(to + OBJECT_SLOT_CAPACITY)) {
 			store32(to + OBJECT_SLOTS, newBlock(count * 8));
 			store32(to + OBJECT_SLOT_CAPACITY, count);
 		}
 		touch(to);
-		copyBytes(load32(to + OBJECT_SLOTS), slots, count * 8);
+		copyFew(load32(to + OBJECT_SLOTS), slots, count * 8);
 		store32(to + OBJECT_SHAPE, shape);
 		return true;
 	}
@@ -3185,9 +3332,11 @@ function objectFlags(value) {
  */
 function setObjectFlags(value, flags) {
 	const object = low32(value);
+	const shape = load32(object + OBJECT_SHAPE);
 	if (
 		(flags & HAS_HOOKS) !== 0 &&
-		load32(load32(object + OBJECT_SHAPE) + SHAPE_PROTOTYPE) === 0
+		(load32(shape + SHAPE_PROTOTYPE) === 0 ||
+			(flagsOf(shape) & IS_DICTIONARY) !== 0)
 	) {
 		// So that no cached access to an object without a prototype fits it.
 		ownShape(object);
@@ -3270,7 +3419,7 @@ function copyCode(target, source) {
 }
 
 /**
- * Hands an array's elements over to another object, without copying them.
+ * Hands an array's elements over to another object, copying only a few.
  * @param {i64} target an object without elements
  * @param {i64} array an array nothing else uses
  * @returns {void}
@@ -3278,6 +3427,9 @@ function copyCode(target, source) {
 function moveElements(target, array) {
 	const to = low32(target);
 	const from = low32(array);
+	if (load32(from + OBJECT_ELEMENTS) === from + OBJECT_SIZE) {
+		reserveElements(from, load32(from + OBJECT_ELEMENT_CAPACITY) + 1);
+	}
 	touch(to);
 	store32(to + OBJECT_ELEMENTS, load32(from + OBJECT_ELEMENTS));
 	store32(to + OBJECT_ELEMENT_COUNT, load32(from + OBJECT_ELEMENT_COUNT));
