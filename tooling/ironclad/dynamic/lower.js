@@ -4607,52 +4607,50 @@ const lowerFunctionSource = (text, site, root, node) => {
 };
 
 /**
- * @param {Unit[]} units a program's files
- * @returns {boolean} whether one names `eval`, or `Function` for more than to compare with it, where nothing of its own has that name
+ * @param {Unit} unit a file
+ * @returns {Set<string>} the globals it names, `Function` only for more than to compare with it
  */
-const namesEvaluation = (units) =>
-	units.some((unit) => {
-		if (!/\b(?:eval|Function)\b/.test(unit.code)) return false;
-		/** @type {ParsedUnit} */
-		let parsed;
-		try {
-			parsed = parseUnit(unit);
-		} catch (_err) {
-			// Compiling the program says what is wrong with it.
-			return false;
-		}
-		const { site, analysis, root } = parsed;
-		// `Function.prototype` and `value instanceof Function` compile nothing.
-		/** @type {Set<number>} */
-		const passive = new Set();
-		site.findNode(root, (node) => {
-			if (site.type(node) === NodeType.MemberExpression) {
-				const property = fieldOf(site, Field.property, node);
-				if (
-					!site.flag(Flag.computed, node) &&
-					site.name(property) === "prototype"
-				) {
-					passive.add(fieldOf(site, Field.object, node));
-				}
-			} else if (
-				site.type(node) === NodeType.BinaryExpression &&
-				/^(?:[!=]==?|instanceof)$/.test(
-					String(site.textOf(Part.operator, node))
-				)
+const globalsOf = (unit) => {
+	/** @type {Set<string>} */
+	const names = new Set();
+	/** @type {ParsedUnit} */
+	let parsed;
+	try {
+		parsed = parseUnit(unit);
+	} catch (_err) {
+		// Compiling the program says what is wrong with it.
+		return names;
+	}
+	const { site, analysis, root } = parsed;
+	// `Function.prototype` and `value instanceof Function` compile nothing.
+	/** @type {Set<number>} */
+	const passive = new Set();
+	site.findNode(root, (node) => {
+		if (site.type(node) === NodeType.MemberExpression) {
+			const property = fieldOf(site, Field.property, node);
+			if (
+				!site.flag(Flag.computed, node) &&
+				site.name(property) === "prototype"
 			) {
-				passive.add(fieldOf(site, Field.left, node));
-				passive.add(fieldOf(site, Field.right, node));
+				passive.add(fieldOf(site, Field.object, node));
 			}
-			return undefined;
-		});
-		const isNamed = [...analysis.references].some(
-			([node, { name, variable }]) =>
-				variable === null &&
-				(name === "eval" || (name === "Function" && !passive.has(node)))
-		);
-		site.release();
-		return isNamed;
+		} else if (
+			site.type(node) === NodeType.BinaryExpression &&
+			/^(?:[!=]==?|instanceof)$/.test(String(site.textOf(Part.operator, node)))
+		) {
+			passive.add(fieldOf(site, Field.left, node));
+			passive.add(fieldOf(site, Field.right, node));
+		}
+		return undefined;
 	});
+	for (const [node, { name, variable }] of analysis.references) {
+		if (variable === null && (name !== "Function" || !passive.has(node))) {
+			names.add(name);
+		}
+	}
+	site.release();
+	return names;
+};
 
 /**
  * Places the variables modules share, and points each import at its own.
@@ -4697,9 +4695,9 @@ module.exports = {
 	FAIL_NOT_DEFINED,
 	FAIL_NO_SUPER,
 	FAIL_UNINITIALIZED,
+	globalsOf,
 	lowerEvaluated,
 	lowerFunctionSource,
 	lowerProgram,
-	namesEvaluation,
 	readScopes
 };

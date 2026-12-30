@@ -214,7 +214,7 @@ const withModules = (main, file, first) => {
  * @returns {Promise<string>} `""` when it passes, else why not
  */
 const runOnce = async (test, file, isStrict) => {
-	const { compileDynamic } = require("./index");
+	const { compileDynamic, usedParts } = require("./index");
 	const { instantiate } = require("./host");
 
 	const isModule = test.flags.has("module");
@@ -255,6 +255,10 @@ const runOnce = async (test, file, isStrict) => {
 		const compiled = await compileDynamic([...units, ...files], {
 			optimize: false,
 			isSplit: true,
+			parts: usedParts([
+				...units,
+				{ code: text, file, goal: isModule ? "module" : "script" }
+			]),
 			evaluates:
 				isEvaluated ||
 				files.some(({ code }) => EVALUATES.test(code)) ||
@@ -346,7 +350,25 @@ const main = async (args) => {
 	const tests = (args.length === 0 ? ["language", "built-ins"] : args).flatMap(
 		(from) => testsIn(from)
 	);
-	summarize(tests, await runAll(__filename, tests, TIMEOUT), { out, base });
+
+	const { EVALUATOR_PART, usedParts } = require("./index");
+
+	/** @type {Map<string, string[]>} */
+	const needed = new Map([["", []]]);
+	for (const file of tests) {
+		const { code, includes } = readTest(path.join(TESTS, file));
+		const parts = usedParts([
+			{ code, file, goal: "script" },
+			...includes.map(harnessUnit)
+		]);
+		// A worker finds what is missing here itself.
+		if (IS_EVALUATED || EVALUATES.test(code)) parts.unshift(EVALUATOR_PART);
+		needed.set(parts.join("+"), parts);
+	}
+	const results = await runAll(__filename, tests, TIMEOUT, [
+		...needed.values()
+	]);
+	summarize(tests, results, { out, base });
 };
 
 if (process.argv[2] === "--worker") {

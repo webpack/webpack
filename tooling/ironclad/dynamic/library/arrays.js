@@ -1047,4 +1047,4 @@ const hidden = [
 for (let i = 0; i < hidden.length; i++) unscopables[hidden[i]] = true;
 defineValue(prototype, runtime.SYMBOL_UNSCOPABLES(), unscopables, CONFIGURABLE);
 
-module.exports = { ArrayClass };
+module.exports = { ArrayClass, joinSlowly, prototype };

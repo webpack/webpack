@@ -140,4 +140,4 @@ defineMethods(prototype, {
 });
 defineValue(prototype, runtime.SYMBOL_TO_STRING_TAG(), "BigInt", CONFIGURABLE);
 
-module.exports = { BigIntClass, toBigInt };
+module.exports = { BigIntClass, bigIntOf, prototype, toBigInt };

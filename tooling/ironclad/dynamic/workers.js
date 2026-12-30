@@ -22,10 +22,15 @@ const { loadLibrary, useLibrary } = require("./index");
  * @param {string} script the file whose `serve` runs them
  * @param {string[]} tests the tests
  * @param {number} timeout how many milliseconds one may take
+ * @param {string[][]} needed the parts of the library each of them may be linked with
  * @returns {Promise<Map<string, string>>} what became of each, `""` for one that passes
  */
-const runAll = async (script, tests, timeout) => {
-	const libraries = [await loadLibrary(false), await loadLibrary(true)];
+const runAll = async (script, tests, timeout, needed) => {
+	/** @type {[Library, string[]][]} */
+	const libraries = [];
+	for (const parts of needed) {
+		libraries.push([await loadLibrary(parts), parts]);
+	}
 	/** @type {Map<string, string>} */
 	const results = new Map();
 	let next = 0;
@@ -91,13 +96,16 @@ const serve = (runTest) => {
 	const send = (/** @type {string} */ result) => {
 		/** @type {NonNullable<typeof process.send>} */ (process.send)(result);
 	};
-	process.on("message", (/** @type {string | Library[]} */ test) => {
-		if (typeof test !== "string") {
-			for (const [i, library] of test.entries()) useLibrary(library, i === 1);
-			return;
+	process.on(
+		"message",
+		(/** @type {string | [Library, string[]][]} */ test) => {
+			if (typeof test !== "string") {
+				for (const [library, parts] of test) useLibrary(library, parts);
+				return;
+			}
+			runTest(test).then(send, (err) => send(`runner: ${err}`));
 		}
-		runTest(test).then(send, (err) => send(`runner: ${err}`));
-	});
+	);
 };
 
 /**

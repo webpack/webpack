@@ -1152,3 +1152,5 @@ defineValue(
 	conversions[runtime.SYMBOL_TO_PRIMITIVE()],
 	CONFIGURABLE
 );
+
+module.exports = { DateClass, dayOfMonth, partsOf, prototype, timeIn };

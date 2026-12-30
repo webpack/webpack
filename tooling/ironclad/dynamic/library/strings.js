@@ -784,5 +784,7 @@ module.exports = {
 	descriptionOf,
 	isRegExp,
 	newStringIterator,
-	substitute
+	prototype,
+	substitute,
+	textOfThis
 };

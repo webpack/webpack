@@ -26,6 +26,7 @@ const {
 	asScript
 } = require("./engines-qunit");
 const { runAll, serve, summarize } = require("./workers");
+const { EVALUATOR_PART } = require("./index");
 
 /** @import { Unit } from "./lower.js" */
 
@@ -236,7 +237,8 @@ const runCompiled = async (units) => {
 				optimize: false,
 				isSplit: true,
 				keepSource: true,
-				evaluates: true
+				evaluates: true,
+				parts: []
 			}),
 			{
 				print: (text) => outcome.printed.push(text),
@@ -323,7 +325,8 @@ const main = async (args) => {
 	const outcomes = await runAll(
 		__filename,
 		all.map((test) => prefix + test),
-		TIMEOUT
+		TIMEOUT,
+		[[EVALUATOR_PART]]
 	);
 	const results = new Map(
 		all.map((test) => [

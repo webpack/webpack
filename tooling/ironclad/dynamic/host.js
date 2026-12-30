@@ -14,6 +14,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const os = require("os");
 const { INTRINSICS } = require("./intrinsics");
+const { zoneData } = require("./zones");
 
 /** @import { DynamicModule } from "./index.js" */
 
@@ -578,7 +579,12 @@ const instantiate = (
 			...systemImports(
 				{ env, args, write: writeOut, exit },
 				() => memory.buffer
-			)
+			),
+			zoneData: (
+				/** @type {number} */ what,
+				/** @type {bigint} */ name,
+				/** @type {number} */ at
+			) => zoneData(what, readString(name), at)
 		}
 	});
 	const { exports } = instance;

@@ -800,4 +800,4 @@ runtime.VIEW_VALUES(prototype.values);
 runtime.getOwn(prototype, runtime.toKey("length"));
 runtime.VIEW_LENGTH_ACCESSOR(runtime.foundValue());
 
-module.exports = { FIRST_CLASS, NAMES, SIZES, lengthOf, newTyped };
+module.exports = { FIRST_CLASS, NAMES, SIZES, lengthOf, newTyped, prototype };

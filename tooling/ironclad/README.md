@@ -194,8 +194,34 @@ an error that shows an object made by `Object(1)` and its like, where the
 source does not ask for a `constructor`. A strict function called as a method of
 the global object, whose `this` then goes somewhere, is not looked for.
 
+`Temporal` and `Intl` are parts of the library that a program gets only when it
+asks for them, `isSplit` or not:
+
+| the program has                                                                   | it is linked with |
+| --------------------------------------------------------------------------------- | ----------------- |
+| `Temporal` or `toTemporalInstant`, by itself, as a property's name or in a string | `temporal`        |
+| `Intl`, the same way                                                              | `intl`            |
+| `localeCompare` or `toLocaleString` and its like, given a locale                  | `intl`            |
+| `Temporal`, and a call of `toLocaleString` or its like                            | both              |
+
+The files of `library/` whose names start so are that part's; one named after
+both, `intl-temporal.js`, is there with both. Of a part a program compiled to
+one module again carries only what it reaches: `Temporal.PlainDate` brings no
+`ZonedDateTime`. Without `intl`, those methods write American English, and
+`localeCompare` orders what is past ASCII by code points.
+
+`Temporal` has the calendars `iso8601`, `gregory`, `buddhist`, `roc` and
+`japanese`. `Intl` has `en`, which every other locale falls back to; Thai,
+Chinese and Japanese words are not found, for lack of a dictionary. The tables
+of both are generated: `generate-intl-data.js --write` and
+`generate-segments.js --write`, which only check without it. Time zones are the
+host's: `Intl.DateTimeFormat` of Node.js (`dynamic/zones.js`), the system's
+time zone database in a native program (`native/zones.c`; on Windows only `UTC`).
+
 Options of `compileDynamic`:
 
+- `parts: ["temporal", "intl"]` links these parts and no others. A name only
+  running tells (`globalThis[name]`) is not looked for.
 - `globals: ["Uint8Array"]` adds what only the host asks for. A host that gives
   a program a typed array which names none gets an error that says so.
 - `assumesNames: true` takes it that a name a program computes is never a

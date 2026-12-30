@@ -82,7 +82,12 @@ const buildNative = (binary, sources, output, options) => {
  */
 const buildProgram = async (file, output, options) => {
 	const { binary } = await compileDynamic(programUnits(file));
-	buildNative(binary, [path.join(__dirname, "main.c")], output, options);
+	buildNative(
+		binary,
+		["main.c", "zones.c"].map((name) => path.join(__dirname, name)),
+		output,
+		options
+	);
 };
 
 module.exports = { buildNative, buildProgram };

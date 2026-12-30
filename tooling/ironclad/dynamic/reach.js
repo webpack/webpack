@@ -1067,6 +1067,11 @@ const takeApart = (parsed, names, program) => {
 			const [from, key] = imported.split(":", 2);
 			const reader = byName.get(from);
 			if (reader === undefined) continue;
+			if (reader.file.exports[key] in reader.file.imports) {
+				throw new Error(
+					`library/${from} exports \`${key}\`, which another file declares`
+				);
+			}
 			file.imports[name] = `${from}:${reader.file.exports[key]}`;
 		}
 	}
@@ -1639,10 +1644,12 @@ const unitsOf = ({ files, parts }, { reached }) => {
 		});
 	}
 	const names = new Set(written.map(({ file }) => file.name));
-	const { order } = files[1];
+	// Then those only an intrinsic brings, which no other file requires.
+	const order = new Set([...files[1].order, ...names]);
+	order.delete(START);
 	written.splice(1, 0, {
 		file: files[1],
-		text: `"use strict";\n${order
+		text: `"use strict";\n${[...order]
 			.filter((name) => names.has(name))
 			.map((name) => `require("./${name.slice(0, -3)}");`)
 			.join("\n")}`

@@ -296,4 +296,4 @@ defineValue(global, "Infinity", INFINITY, 0);
 defineValue(global, "undefined", undefined, 0);
 defineGlobal("globalThis", global);
 
-module.exports = { isFiniteNumber, isIntegral };
+module.exports = { isFiniteNumber, isIntegral, numberOf, prototype };

@@ -21,7 +21,7 @@ const { planBoundary } = require("./boundary");
 const { linkBoundary } = require("./crossings");
 const { ProgramEmitter } = require("./emit");
 const { INTRINSICS } = require("./intrinsics");
-const { lowerProgram, namesEvaluation } = require("./lower");
+const { globalsOf, lowerProgram } = require("./lower");
 const { requestsOf } = require("./program");
 const { reach, takeApart, usesOf } = require("./reach");
 const { fillOnUse } = require("./segments");
@@ -48,6 +48,7 @@ const { fillOnUse } = require("./segments");
  * @property {boolean=} assumesNames whether whatever the program asks of a built-in stands in its source by name, which a name it computes breaks; false by default
  * @property {boolean=} isSmall whether the program's functions take less room, and run slower outside their loops; false by default
  * @property {boolean=} evaluates whether it is linked with what compiles and runs source text; by default when a file names the global `eval` or `Function`
+ * @property {string[]=} parts the other parts of the library it is linked with, of `PARTS`; by default those a file names
  */
 
 const RUNTIME_FILE = path.join(__dirname, "runtime.js");
@@ -130,6 +131,19 @@ const HOOKS = [
 	["RUN_TIMERS", "runTimers"],
 	["WATCH", "watch"]
 ];
+
+// The parts of the library only some programs need, each the files called so or
+// starting so, by what a program that needs it names.
+const PARTS = new Map([
+	["temporal", ["Temporal", "toTemporalInstant"]],
+	["intl", ["Intl"]]
+]);
+// What compiles source text at run time, which is a part, too.
+const EVALUATOR_PART = "evaluator";
+// The files of those that `library/index.js` runs, where they are linked.
+const ENTRIES = ["./temporal", "./intl", "./intl-methods", "./intl-temporal"];
+// What only the parts above need, and more than one of them.
+const SHARED = new Set(["rounding.js", "zones.js"]);
 
 /** @type {Record<string, Kind>} */
 const KINDS = {
@@ -260,7 +274,12 @@ const linkRuntime = (module, binaryen, evaluates) => {
 		["ask", binaryen.createType([f64, i32, i32]), f64],
 		["takeAnswer", i32, none],
 		["give", binaryen.createType([f64, i32, i32, i32, i32]), f64],
-		["exit", f64, none]
+		["exit", f64, none],
+		[
+			"zoneData",
+			binaryen.createType([binaryen.f64, i64, binaryen.f64]),
+			binaryen.f64
+		]
 	])) {
 		module.addFunctionImport(`host.${name}`, "host", name, parameters, results);
 		module.addFunctionExport(`host.${name}`, name);
@@ -899,8 +918,8 @@ const addLibrary = (module, binaryen, program, units, signatures) => {
  * @property {LibraryParts=} parts what the library is made of, for that; none with the evaluator, which may ask for any of it
  */
 
-// Each library, by whether it has the evaluator.
-/** @type {Map<boolean, Promise<Library>>} */
+// Each library, by the parts it has.
+/** @type {Map<string, Promise<Library>>} */
 const building = new Map();
 
 /**
@@ -938,26 +957,32 @@ const evaluatorUnits = (first) => {
 };
 
 /**
- * @returns {string[]} the names of the library's files, in the order of its units
+ * @param {string} name a file of the library
+ * @returns {string[]} the parts it belongs to, each of which has to be linked; none for what every program has
  */
-const libraryNames = () => {
-	const files = fs
-		.readdirSync(LIBRARY)
-		.filter((name) => name.endsWith(".js"))
-		.sort();
-	return [
+const partsOf = (name) =>
+	name
+		.slice(0, -3)
+		.split("-")
+		.filter((part) => PARTS.has(part));
+
+/**
+ * @param {string[]} parts the parts it has
+ * @returns {Unit[]} the library's files: `start.js`, then `index.js`, then the others
+ */
+const libraryUnits = (parts) => {
+	const evaluates = parts.includes(EVALUATOR_PART);
+	const files = fs.readdirSync(LIBRARY).filter((name) => {
+		if (!name.endsWith(".js")) return false;
+		if (SHARED.has(name)) return parts.some((part) => PARTS.has(part));
+		return partsOf(name).every((part) => parts.includes(part));
+	});
+	files.sort();
+	const ordered = [
 		"start.js",
 		"index.js",
 		...files.filter((name) => name !== "start.js" && name !== "index.js")
 	];
-};
-
-/**
- * @param {boolean} evaluates whether the evaluator is among them
- * @returns {Unit[]} the library's files: `start.js`, then `index.js`, then the others
- */
-const libraryUnits = (evaluates) => {
-	const ordered = libraryNames();
 	/** @type {Map<string, number>} */
 	const requires = new Map(
 		ordered.map((name, i) => [`./${name.slice(0, -3)}`, i])
@@ -965,7 +990,15 @@ const libraryUnits = (evaluates) => {
 	if (evaluates) requires.set("../evaluator", ordered.length);
 	return [
 		...ordered.map((name) => ({
-			code: fs.readFileSync(path.join(LIBRARY, name), "utf8"),
+			// `index.js` requires what every program has, then its parts.
+			code: [
+				fs.readFileSync(path.join(LIBRARY, name), "utf8"),
+				...(name === "index.js"
+					? ENTRIES.filter((entry) => requires.has(entry)).map(
+							(entry) => `require("${entry}");`
+						)
+					: [])
+			].join("\n"),
 			file: `library/${name}`,
 			goal: /** @type {const} */ ("commonjs"),
 			isLibrary: true,
@@ -1049,6 +1082,11 @@ const buildRuntime = async (evaluates, boundary) => {
 			collects: false
 		});
 	}
+	signatures.set("zoneData", {
+		parameters: ["number", "value", "number"],
+		returns: "number",
+		collects: false
+	});
 	signatures.set("makeRealm", {
 		parameters: ["int"],
 		returns: "int",
@@ -1107,14 +1145,15 @@ const buildRuntime = async (evaluates, boundary) => {
 
 /**
  * Compiles the runtime and the library.
- * @param {boolean} evaluates whether the evaluator is part of it
+ * @param {string[]} linked the parts of the library it has
  * @param {Boundary=} boundary the strict files compiled with them
  * @returns {Promise<Library>} them
  */
-const buildLibrary = async (evaluates, boundary) => {
+const buildLibrary = async (linked, boundary) => {
+	const evaluates = linked.includes(EVALUATOR_PART);
 	const binaryen = await loadBinaryen();
 	const { runtime, signatures } = await buildRuntime(evaluates, boundary);
-	const units = libraryUnits(evaluates);
+	const units = libraryUnits(linked);
 	/** @type {LibraryParts | undefined} */
 	let parts;
 	const program = lowerProgram(
@@ -1170,42 +1209,42 @@ const features = (binaryen) =>
 	binaryen.Features.ExceptionHandling;
 
 /**
- * @param {boolean} evaluates whether it has the evaluator
+ * @param {string[]} parts the parts it has
  * @returns {string} where the library built from the sources as they are is kept
  */
-const libraryCache = (evaluates) => {
+const libraryCache = (parts) => {
 	const hash = crypto.createHash("sha256");
 	const compiler = path.join(__dirname, "..");
-	for (const directory of [compiler, __dirname, LIBRARY]) {
+	for (const directory of [compiler, __dirname]) {
 		for (const name of fs.readdirSync(directory).sort()) {
 			if (!name.endsWith(".js")) continue;
 			hash.update(name).update(fs.readFileSync(path.join(directory, name)));
 		}
 	}
 	hash.update(require("binaryen/package.json").version);
-	if (evaluates) {
-		for (const file of EVALUATOR_FILES) hash.update(fs.readFileSync(file));
+	for (const { file, code } of libraryUnits(parts)) {
+		hash.update(file).update(code);
 	}
 	return path.join(
 		compiler,
 		"../../node_modules/.cache/ironclad",
-		`${evaluates ? "evaluator" : "library"}-${hash.digest("hex").slice(0, 32)}`
+		`${["library", ...parts].join("+")}-${hash.digest("hex").slice(0, 32)}`
 	);
 };
 
 /**
  * Reads the library a process before this one built from the same sources.
- * @param {boolean} evaluates whether it has the evaluator
+ * @param {string[]} parts the parts it has
  * @returns {Promise<Library>} it, built and kept when there is none
  */
-const readOrBuildLibrary = async (evaluates) => {
-	const file = libraryCache(evaluates);
+const readOrBuildLibrary = async (parts) => {
+	const file = libraryCache(parts);
 	try {
 		return v8.deserialize(fs.readFileSync(file));
 	} catch (_err) {
 		// None yet, or one that cannot be read.
 	}
-	const library = await buildLibrary(evaluates);
+	const library = await buildLibrary(parts);
 	const directory = path.dirname(file);
 	try {
 		fs.mkdirSync(directory, { recursive: true });
@@ -1226,14 +1265,15 @@ const readOrBuildLibrary = async (evaluates) => {
 };
 
 /**
- * @param {boolean=} evaluates whether it has what compiles and runs source text
+ * @param {string[]=} parts the parts it has, as `usedParts` gives them
  * @returns {Promise<Library>} the library, compiled the first time
  */
-const loadLibrary = (evaluates = false) => {
-	let library = building.get(evaluates);
+const loadLibrary = (parts = []) => {
+	const key = parts.join("+");
+	let library = building.get(key);
 	if (library === undefined) {
-		library = readOrBuildLibrary(evaluates);
-		building.set(evaluates, library);
+		library = readOrBuildLibrary(parts);
+		building.set(key, library);
 	}
 	return library;
 };
@@ -1244,13 +1284,13 @@ let mixed;
 
 /**
  * @param {Boundary} boundary the strict files of a program
- * @param {boolean} evaluates whether it has what compiles and runs source text
+ * @param {string[]} parts the parts of the library it has
  * @returns {Promise<Library>} the library compiled with them, kept until others are
  */
-const loadMixedLibrary = (boundary, evaluates) => {
-	const key = `${evaluates} ${boundary.key}`;
+const loadMixedLibrary = (boundary, parts) => {
+	const key = `${parts.join("+")} ${boundary.key}`;
 	if (mixed === undefined || mixed.key !== key) {
-		mixed = { key, library: buildLibrary(evaluates, boundary) };
+		mixed = { key, library: buildLibrary(parts, boundary) };
 	}
 	return mixed.library;
 };
@@ -1292,11 +1332,68 @@ const placesOf = (units, boundary) => {
 /**
  * Takes a library another process compiled.
  * @param {Library} library what `loadLibrary` gave there
- * @param {boolean=} evaluates what that was given
+ * @param {string[]=} parts what that was given
  * @returns {void}
  */
-const useLibrary = (library, evaluates = false) => {
-	building.set(evaluates, Promise.resolve(library));
+const useLibrary = (library, parts = []) => {
+	building.set(parts.join("+"), Promise.resolve(library));
+};
+
+/**
+ * @param {string} code a file's source
+ * @returns {boolean} whether it seems to give a method a locale or its options, which only `Intl` reads
+ */
+const passesLocale = (code) => {
+	const calls = /\b(localeCompare|toLocale\w+)\s*\(/g;
+	for (let call = calls.exec(code); call !== null; call = calls.exec(code)) {
+		// A comparison takes them after what it compares with.
+		let missing = call[1] === "localeCompare" ? 1 : 0;
+		let depth = 0;
+		for (let i = calls.lastIndex; i < code.length && depth >= 0; i++) {
+			const unit = code[i];
+			if ("([{".includes(unit)) depth++;
+			else if (")]}".includes(unit)) depth--;
+			else if (unit === "," && depth === 0) missing--;
+			if (missing === 0 && depth >= 0 && !/[\s,]/.test(unit)) return true;
+		}
+	}
+	return false;
+};
+
+/**
+ * @param {Unit[]} units a program's files
+ * @returns {boolean} whether they make code from strings, as far as their names tell
+ */
+const namesEvaluation = (units) =>
+	units.some((unit) => {
+		if (!/\b(?:eval|Function)\b/.test(unit.code)) return false;
+		const globals = globalsOf(unit);
+		return globals.has("eval") || globals.has("Function");
+	});
+
+/**
+ * @param {Unit[]} units a program's files
+ * @returns {string[]} the parts of the library they use but the evaluator, as far as their names tell
+ */
+const usedParts = (units) => {
+	// As a property's name or in a string, or as a name of no variable.
+	const isNamed = (/** @type {string} */ name) =>
+		units.some(
+			(unit) =>
+				unit.code.includes(name) &&
+				(new RegExp(`(?:[.["'\`{,]\\s*|\\?\\.)${name}\\b`).test(unit.code) ||
+					globalsOf(unit).has(name))
+		);
+	const used = [...PARTS.keys()].filter((part) =>
+		/** @type {string[]} */ (PARTS.get(part)).some(isNamed)
+	);
+	// The dates of `Temporal` are only written for people with `Intl`.
+	const isWritten = units.some(
+		({ code }) =>
+			passesLocale(code) ||
+			(used.includes("temporal") && /\.\s*toLocale\w*String\b/.test(code))
+	);
+	return isWritten && !used.includes("intl") ? [...used, "intl"] : used;
 };
 
 /**
@@ -1315,7 +1412,8 @@ const compileDynamic = async (
 		globals = [],
 		assumesNames = false,
 		isSmall = false,
-		evaluates
+		evaluates,
+		parts
 	} = {}
 ) => {
 	const binaryen = await loadBinaryen();
@@ -1323,12 +1421,14 @@ const compileDynamic = async (
 		? planBoundary(files)
 		: undefined;
 	const units = boundary === undefined ? files : boundary.units;
+	const linked = parts === undefined ? usedParts(units) : [...parts];
 	const isEvaluating =
 		evaluates === undefined ? namesEvaluation(units) : evaluates;
+	if (isEvaluating) linked.unshift(EVALUATOR_PART);
 	const isReduced = !isSplit && !isEvaluating;
 	let library = await (boundary === undefined || isReduced
-		? loadLibrary(isEvaluating)
-		: loadMixedLibrary(boundary, isEvaluating));
+		? loadLibrary(linked)
+		: loadMixedLibrary(boundary, linked));
 	const first = library.units;
 	/** @type {ProgramUses | undefined} */
 	let uses;
@@ -1360,7 +1460,7 @@ const compileDynamic = async (
 	if (boundary !== undefined && isReduced) {
 		library =
 			reached === null
-				? await loadMixedLibrary(boundary, false)
+				? await loadMixedLibrary(boundary, linked)
 				: { ...library, ...(await loadMixedRuntime(boundary)) };
 	}
 	const module = isSplit
@@ -1435,4 +1535,10 @@ const compileDynamic = async (
 	}
 };
 
-module.exports = { compileDynamic, loadLibrary, useLibrary };
+module.exports = {
+	EVALUATOR_PART,
+	compileDynamic,
+	loadLibrary,
+	useLibrary,
+	usedParts
+};

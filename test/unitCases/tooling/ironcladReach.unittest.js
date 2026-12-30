@@ -26,6 +26,7 @@ const PROGRAMS = {
 	Float32Array: "new Float32Array([1.5, 2.1])[1]",
 	Infinity: "-Infinity",
 	Int8Array: "Int8Array.of(1, 300).join()",
+	Intl: 'new Intl.NumberFormat("en-US").format(1234567.891)',
 	Iterator: "Iterator.from([1, 2]).map((item) => item * 2).toArray()",
 	JSON: 'JSON.stringify(JSON.parse("[1,{\\"a\\":null}]"))',
 	Map: 'new Map([["a", 1]]).get("a")',
@@ -45,6 +46,7 @@ const PROGRAMS = {
 	SuppressedError: 'new SuppressedError(1, 2, "a").suppressed',
 	Symbol: 'Symbol.for("a").description',
 	SyntaxError: 'String(new SyntaxError("a"))',
+	Temporal: 'String(Temporal.PlainDate.from("2024-01-31").add({ months: 1 }))',
 	TypeError: 'String(new TypeError("a"))',
 	URIError: 'String(new URIError("a"))',
 	Uint8Array: "new Uint8Array([3, 1, 2]).sort()",
@@ -82,6 +84,12 @@ const SYNTAX = {
 		"(([a, ...b], { c, ...d }) => [a, b, c, d])([1, 2], { c: 3, d: 4 })",
 	arguments: "(function () { return arguments.length; })(1, 2)",
 	"a name computed": '((name) => [3, 1, 2]["s" + name]().join())("ort")',
+	"a number for people":
+		'(1234.5).toLocaleString("en-US", { style: "currency", currency: "EUR" })',
+	"a date for people":
+		'new Date(0).toLocaleDateString("en-US", { timeZone: "UTC", dateStyle: "full" })',
+	"a comparison for people":
+		'["a10", "B", "a9"].sort((a, b) => a.localeCompare(b, "en", { numeric: true }))',
 	"a constructor found":
 		"[(5).constructor.name, [].constructor.name, (() => {}).constructor.name]",
 	"an own error":
@@ -187,6 +195,47 @@ describeCompiled(
 				'module.exports = () => { const root = (function () { return this; })(); return typeof root["Weak" + "Map"]; };'
 			);
 			expect(compiled()).toBe("function");
+		}, 60000);
+
+		it("has what Temporal and Intl need of one another, and nothing else of them", async () => {
+			const options = { optimize: true };
+			const { binary: date, exports: added } = await run(
+				'module.exports = () => String(Temporal.PlainDate.from("2024-01-31").add({ months: 1 }));',
+				options
+			);
+			expect(added()).toBe("2024-02-29");
+			const { binary: written, exports: text } = await run(
+				'module.exports = () => Temporal.PlainDate.from("2024-01-31").toLocaleString("en-US", { dateStyle: "full" });',
+				options
+			);
+			expect(text()).toBe("Wednesday, January 31, 2024");
+			const { binary: all, exports: whole } = await run(
+				"module.exports = (part, name) => [typeof globalThis[part][name], typeof Temporal, typeof Intl];",
+				options
+			);
+			expect(whole("Temporal", "ZonedDateTime")).toEqual([
+				"function",
+				"object",
+				"object"
+			]);
+			expect(whole("Intl", "Segmenter")).toEqual([
+				"function",
+				"object",
+				"object"
+			]);
+			expect(date.length).toBeLessThan(written.length);
+			expect(written.length).toBeLessThan(all.length / 2);
+		}, 120000);
+
+		it("has the classes of Temporal that only another one makes", async () => {
+			const { exports: compiled } = await run(
+				'module.exports = () => [String(Temporal.PlainDate.from("2024-01-31").until("2024-03-01")), String(Temporal.PlainDate.from("2024-01-31").toZonedDateTime("UTC"))];'
+			);
+			expect(compiled()).toEqual(["P30D", "2024-01-31T00:00:00+00:00[UTC]"]);
+			const { exports: converted } = await run(
+				"module.exports = () => String(new Date(0).toTemporalInstant());"
+			);
+			expect(converted()).toBe("1970-01-01T00:00:00Z");
 		}, 60000);
 
 		it("leaves out what is not reached", async () => {
