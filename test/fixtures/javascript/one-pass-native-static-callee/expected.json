@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "Math.max(n(5),2),String.fromCharCode(n(33)),function(a){var ",
+		"contains": "var n=function(n){return n*2};console.log(function(n){return Math.pow(",
 		"presets": [
 			"default"
 		],

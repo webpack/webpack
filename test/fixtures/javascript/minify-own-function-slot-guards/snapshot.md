@@ -451,25 +451,25 @@ throws: The keyword 'yield' is reserved (38:8)
 ## prints {"mode":"minify","compress":{"defaults":true,"inline":2,"passes":10},"mangle":false,"module":false}: code
 
 ```
-var callbacks=[],first;function inspect(fn){return first||(first=fn),console.log("identity",first===fn,fn.length),fn(2)}function store(reader){callbacks.push(reader),console.log("during",reader())}function build(register,handoff){let amount=10,load=value=>amount+value,reader=()=>handoff(load);return register(reader),amount=11,reader}var read=build(store,inspect);console.log("after",read(),callbacks[0]());function shadow(register,handoff){let box={slot:value=>value+1},reader=load=>handoff(box.slot);return register(reader),reader}var shadowRead=shadow(function(reader){callbacks.push(reader)},function(fn){return fn(3)});console.log("shadow",shadowRead(function(){return 99}),callbacks[1](null));function early(register,handoff){let reader=()=>handoff(box.slot);register(reader);let box={slot:value=>value+1};return reader}try{early(function(reader){reader()},inspect)}catch(error){console.log("early",error.name)}function keyword(register,handoff){let box={slot:value=>value+100},reader=()=>{"use strict";return handoff(box.slot)};return register(reader),reader}var keywordRead=keyword(function(reader){callbacks.push(reader)},function(fn){return fn(4)});console.log("keyword",keywordRead(),callbacks[2]());function getter(register,handoff){let load=value=>value+1,box={get slot(){return console.log("getter"),load}},reader=()=>handoff(box.slot);return register(reader),reader}var getterRead=getter(function(reader){callbacks.push(reader)},function(fn){return fn(5)});console.log("get",getterRead(),callbacks[3]());function unused(){return 42}console.log("unused",unused());
+var callbacks=[],first;function inspect(fn){return first||(first=fn),console.log("identity",first===fn,fn.length),fn(2)}function store(reader){callbacks.push(reader),console.log("during",reader())}function build(register,handoff){let amount=10,load=value=>amount+value,reader=()=>handoff(load);return register(reader),amount=11,reader}var read=build(store,inspect);console.log("after",read(),callbacks[0]());function shadow(register,handoff){let box_slot_=value=>value+1,reader=load=>handoff(box_slot_);return register(reader),reader}var shadowRead=shadow(function(reader){callbacks.push(reader)},function(fn){return fn(3)});console.log("shadow",shadowRead(function(){return 99}),callbacks[1](null));function early(register,handoff){let reader=()=>handoff(box.slot);register(reader);let box={slot:value=>value+1};return reader}try{early(function(reader){reader()},inspect)}catch(error){console.log("early",error.name)}function keyword(register,handoff){let box_slot__=value=>value+100,reader=()=>{"use strict";return handoff(box_slot__)};return register(reader),reader}var keywordRead=keyword(function(reader){callbacks.push(reader)},function(fn){return fn(4)});console.log("keyword",keywordRead(),callbacks[2]());function getter(register,handoff){let load=value=>value+1,box={get slot(){return console.log("getter"),load}},reader=()=>handoff(box.slot);return register(reader),reader}var getterRead=getter(function(reader){callbacks.push(reader)},function(fn){return fn(5)});console.log("get",getterRead(),callbacks[3]());function unused(){return 42}console.log("unused",unused());
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":true,"inline":2,"passes":10},"mangle":true,"module":false}: code
 
 ```
-var callbacks=[],first;function inspect(e){return first||(first=e),console.log("identity",first===e,e.length),e(2)}function store(e){callbacks.push(e),console.log("during",e())}function build(e,r){let o=10,n={slot:e=>o+e},a=()=>r(n.slot);return e(a),o=11,a}var read=build(store,inspect);console.log("after",read(),callbacks[0]());function shadow(e,r){let o={slot:e=>e+1},n=e=>r(o.slot);return e(n),n}var shadowRead=shadow(function(e){callbacks.push(e)},function(e){return e(3)});console.log("shadow",shadowRead(function(){return 99}),callbacks[1](null));function early(e,r){let o=()=>r(n.slot);e(o);let n={slot:e=>e+1};return o}try{early(function(e){e()},inspect)}catch(e){console.log("early",e.name)}function keyword(e,r){let o={slot:e=>e+100},n=()=>{"use strict";return r(o.slot)};return e(n),n}var keywordRead=keyword(function(e){callbacks.push(e)},function(e){return e(4)});console.log("keyword",keywordRead(),callbacks[2]());function getter(e,r){let o=e=>e+1,n={get slot(){return console.log("getter"),o}},a=()=>r(n.slot);return e(a),a}var getterRead=getter(function(e){callbacks.push(e)},function(e){return e(5)});console.log("get",getterRead(),callbacks[3]());function unused(){return 42}console.log("unused",unused());
+var callbacks=[],first;function inspect(e){return first||(first=e),console.log("identity",first===e,e.length),e(2)}function store(e){callbacks.push(e),console.log("during",e())}function build(e,r){let o=10,n=e=>o+e,a=()=>r(n);return e(a),o=11,a}var read=build(store,inspect);console.log("after",read(),callbacks[0]());function shadow(e,r){let n=e=>e+1,o=e=>r(n);return e(o),o}var shadowRead=shadow(function(e){callbacks.push(e)},function(e){return e(3)});console.log("shadow",shadowRead(function(){return 99}),callbacks[1](null));function early(e,r){let o=()=>r(n.slot);e(o);let n={slot:e=>e+1};return o}try{early(function(e){e()},inspect)}catch(e){console.log("early",e.name)}function keyword(e,r){let n=e=>e+100,o=()=>{"use strict";return r(n)};return e(o),o}var keywordRead=keyword(function(e){callbacks.push(e)},function(e){return e(4)});console.log("keyword",keywordRead(),callbacks[2]());function getter(e,r){let o=e=>e+1,n={get slot(){return console.log("getter"),o}},a=()=>r(n.slot);return e(a),a}var getterRead=getter(function(e){callbacks.push(e)},function(e){return e(5)});console.log("get",getterRead(),callbacks[3]());function unused(){return 42}console.log("unused",unused());
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":true,"inline":2,"passes":10,"properties":false},"mangle":false,"module":false}: code
 
 ```
-var callbacks=[],first;function inspect(fn){return first||(first=fn),console.log("identity",first===fn,fn.length),fn(2)}function store(reader){callbacks.push(reader),console.log("during",reader())}function build(register,handoff){let amount=10,box={slot:value=>amount+value},reader=()=>handoff(box.slot);return register(reader),amount=11,reader}var read=build(store,inspect);console.log("after",read(),callbacks[0]());function shadow(register,handoff){let box={slot:value=>value+1},reader=load=>handoff(box.slot);return register(reader),reader}var shadowRead=shadow(function(reader){callbacks.push(reader)},function(fn){return fn(3)});console.log("shadow",shadowRead(function(){return 99}),callbacks[1](null));function early(register,handoff){let reader=()=>handoff(box.slot);register(reader);let box={slot:value=>value+1};return reader}try{early(function(reader){reader()},inspect)}catch(error){console.log("early",error.name)}function keyword(register,handoff){let box={slot:value=>value+100},reader=()=>{"use strict";return handoff(box.slot)};return register(reader),reader}var keywordRead=keyword(function(reader){callbacks.push(reader)},function(fn){return fn(4)});console.log("keyword",keywordRead(),callbacks[2]());function getter(register,handoff){let load=value=>value+1,box={get slot(){return console.log("getter"),load}},reader=()=>handoff(box.slot);return register(reader),reader}var getterRead=getter(function(reader){callbacks.push(reader)},function(fn){return fn(5)});console.log("get",getterRead(),callbacks[3]());function unused(){return 42}console.log("unused",unused());
+var callbacks=[],first;function inspect(fn){return first||(first=fn),console.log("identity",first===fn,fn.length),fn(2)}function store(reader){callbacks.push(reader),console.log("during",reader())}function build(register,handoff){let amount=10,load=value=>amount+value,reader=()=>handoff(load);return register(reader),amount=11,reader}var read=build(store,inspect);console.log("after",read(),callbacks[0]());function shadow(register,handoff){let box_slot_=value=>value+1,reader=load=>handoff(box_slot_);return register(reader),reader}var shadowRead=shadow(function(reader){callbacks.push(reader)},function(fn){return fn(3)});console.log("shadow",shadowRead(function(){return 99}),callbacks[1](null));function early(register,handoff){let reader=()=>handoff(box.slot);register(reader);let box={slot:value=>value+1};return reader}try{early(function(reader){reader()},inspect)}catch(error){console.log("early",error.name)}function keyword(register,handoff){let box_slot__=value=>value+100,reader=()=>{"use strict";return handoff(box_slot__)};return register(reader),reader}var keywordRead=keyword(function(reader){callbacks.push(reader)},function(fn){return fn(4)});console.log("keyword",keywordRead(),callbacks[2]());function getter(register,handoff){let load=value=>value+1,box={get slot(){return console.log("getter"),load}},reader=()=>handoff(box.slot);return register(reader),reader}var getterRead=getter(function(reader){callbacks.push(reader)},function(fn){return fn(5)});console.log("get",getterRead(),callbacks[3]());function unused(){return 42}console.log("unused",unused());
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":true,"inline":2,"passes":10,"reduce_vars":false},"mangle":false,"module":false}: code
 
 ```
-var callbacks=[],first;function inspect(fn){return first||(first=fn),console.log("identity",first===fn,fn.length),fn(2)}function store(reader){callbacks.push(reader),console.log("during",reader())}function build(register,handoff){let amount=10,box={slot:value=>amount+value},reader=()=>handoff(box.slot);return register(reader),amount=11,reader}var read=build(store,inspect);console.log("after",read(),callbacks[0]());function shadow(register,handoff){let box={slot:value=>value+1},reader=load=>handoff(box.slot);return register(reader),reader}var shadowRead=shadow(function(reader){callbacks.push(reader)},function(fn){return fn(3)});console.log("shadow",shadowRead(function(){return 99}),callbacks[1](null));function early(register,handoff){let reader=()=>handoff(box.slot);register(reader);let box={slot:value=>value+1};return reader}try{early(function(reader){reader()},inspect)}catch(error){console.log("early",error.name)}function keyword(register,handoff){let box={slot:value=>value+100},reader=()=>{"use strict";return handoff(box.slot)};return register(reader),reader}var keywordRead=keyword(function(reader){callbacks.push(reader)},function(fn){return fn(4)});console.log("keyword",keywordRead(),callbacks[2]());function getter(register,handoff){let load=value=>value+1,box={get slot(){return console.log("getter"),load}},reader=()=>handoff(box.slot);return register(reader),reader}var getterRead=getter(function(reader){callbacks.push(reader)},function(fn){return fn(5)});console.log("get",getterRead(),callbacks[3]());function unused(){return 42}console.log("unused",unused());
+var callbacks=[],first;function inspect(fn){return first||(first=fn),console.log("identity",first===fn,fn.length),fn(2)}function store(reader){callbacks.push(reader),console.log("during",reader())}function build(register,handoff){let amount=10,load=value=>amount+value,reader=()=>handoff(load);return register(reader),amount=11,reader}var read=build(store,inspect);console.log("after",read(),callbacks[0]());function shadow(register,handoff){let box_slot_=value=>value+1,reader=load=>handoff(box_slot_);return register(reader),reader}var shadowRead=shadow(function(reader){callbacks.push(reader)},function(fn){return fn(3)});console.log("shadow",shadowRead(function(){return 99}),callbacks[1](null));function early(register,handoff){let reader=()=>handoff(box.slot);register(reader);let box={slot:value=>value+1};return reader}try{early(function(reader){reader()},inspect)}catch(error){console.log("early",error.name)}function keyword(register,handoff){let box_slot__=value=>value+100,reader=()=>{"use strict";return handoff(box_slot__)};return register(reader),reader}var keywordRead=keyword(function(reader){callbacks.push(reader)},function(fn){return fn(4)});console.log("keyword",keywordRead(),callbacks[2]());function getter(register,handoff){let load=value=>value+1,box={get slot(){return console.log("getter"),load}},reader=()=>handoff(box.slot);return register(reader),reader}var getterRead=getter(function(reader){callbacks.push(reader)},function(fn){return fn(5)});console.log("get",getterRead(),callbacks[3]());function unused(){return 42}console.log("unused",unused());
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":true,"inline":2,"passes":10,"unused":false},"mangle":false,"module":false}: code
@@ -481,7 +481,7 @@ var callbacks=[],first;function inspect(fn){return first||(first=fn),console.log
 ## prints {"mode":"minify","compress":{"defaults":true,"inline":2,"passes":10},"mangle":false,"module":false,"map":true}: code
 
 ```
-var callbacks=[],first;function inspect(fn){return first||(first=fn),console.log("identity",first===fn,fn.length),fn(2)}function store(reader){callbacks.push(reader),console.log("during",reader())}function build(register,handoff){let amount=10,load=value=>amount+value,reader=()=>handoff(load);return register(reader),amount=11,reader}var read=build(store,inspect);console.log("after",read(),callbacks[0]());function shadow(register,handoff){let box={slot:value=>value+1},reader=load=>handoff(box.slot);return register(reader),reader}var shadowRead=shadow(function(reader){callbacks.push(reader)},function(fn){return fn(3)});console.log("shadow",shadowRead(function(){return 99}),callbacks[1](null));function early(register,handoff){let reader=()=>handoff(box.slot);register(reader);let box={slot:value=>value+1};return reader}try{early(function(reader){reader()},inspect)}catch(error){console.log("early",error.name)}function keyword(register,handoff){let box={slot:value=>value+100},reader=()=>{"use strict";return handoff(box.slot)};return register(reader),reader}var keywordRead=keyword(function(reader){callbacks.push(reader)},function(fn){return fn(4)});console.log("keyword",keywordRead(),callbacks[2]());function getter(register,handoff){let load=value=>value+1,box={get slot(){return console.log("getter"),load}},reader=()=>handoff(box.slot);return register(reader),reader}var getterRead=getter(function(reader){callbacks.push(reader)},function(fn){return fn(5)});console.log("get",getterRead(),callbacks[3]());function unused(){return 42}console.log("unused",unused());
+var callbacks=[],first;function inspect(fn){return first||(first=fn),console.log("identity",first===fn,fn.length),fn(2)}function store(reader){callbacks.push(reader),console.log("during",reader())}function build(register,handoff){let amount=10,load=value=>amount+value,reader=()=>handoff(load);return register(reader),amount=11,reader}var read=build(store,inspect);console.log("after",read(),callbacks[0]());function shadow(register,handoff){let box_slot_=value=>value+1,reader=load=>handoff(box_slot_);return register(reader),reader}var shadowRead=shadow(function(reader){callbacks.push(reader)},function(fn){return fn(3)});console.log("shadow",shadowRead(function(){return 99}),callbacks[1](null));function early(register,handoff){let reader=()=>handoff(box.slot);register(reader);let box={slot:value=>value+1};return reader}try{early(function(reader){reader()},inspect)}catch(error){console.log("early",error.name)}function keyword(register,handoff){let box_slot__=value=>value+100,reader=()=>{"use strict";return handoff(box_slot__)};return register(reader),reader}var keywordRead=keyword(function(reader){callbacks.push(reader)},function(fn){return fn(4)});console.log("keyword",keywordRead(),callbacks[2]());function getter(register,handoff){let load=value=>value+1,box={get slot(){return console.log("getter"),load}},reader=()=>handoff(box.slot);return register(reader),reader}var getterRead=getter(function(reader){callbacks.push(reader)},function(fn){return fn(5)});console.log("get",getterRead(),callbacks[3]());function unused(){return 42}console.log("unused",unused());
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":true,"inline":2,"passes":10},"mangle":false,"module":false,"map":true}: map
@@ -528,7 +528,7 @@ var callbacks=[],first;function inspect(fn){return first||(first=fn),console.log
 1:269 reader= <- 12:8 reader
 1:276 ()=> <- 12:17
 1:280 handoff( <- 12:23 handoff
-1:288 load); <- 11:22 load
+1:288 load); <- 12:31 box_slot
 1:294 return  <- 15:2
 1:301 register( <- 13:2 register
 1:310 reader), <- 13:11 reader
@@ -550,16 +550,14 @@ var callbacks=[],first;function inspect(fn){return first||(first=fn),console.log
 1:424 register, <- 19:16 register
 1:433 handoff){ <- 19:26 handoff
 1:442 let  <- 20:2
-1:446 box= <- 21:8 box
-1:450 { <- 21:14
-1:451 slot: <- 21:16
+1:446 box_slot_= <- 21:16 box_slot_
 1:456 value=> <- 20:15 value
 1:463 value+ <- 20:24 value
-1:469 1}, <- 20:32
-1:472 reader= <- 22:8 reader
-1:479 load=> <- 22:17 load
-1:485 handoff( <- 22:25 handoff
-1:493 box.slot); <- 22:33 box
+1:469 1, <- 20:32
+1:471 reader= <- 22:8 reader
+1:478 load=> <- 22:17 load
+1:484 handoff( <- 22:25 handoff
+1:492 box_slot_); <- 22:33 box_slot_
 1:503 return  <- 24:2
 1:510 register( <- 23:2 register
 1:519 reader), <- 23:11 reader
@@ -622,85 +620,83 @@ var callbacks=[],first;function inspect(fn){return first||(first=fn),console.log
 1:935 register, <- 37:17 register
 1:944 handoff){ <- 37:27 handoff
 1:953 let  <- 38:2
-1:957 box= <- 39:8 box
-1:961 { <- 39:14
-1:962 slot: <- 39:16
-1:967 value=> <- 38:16 value
-1:974 value+ <- 38:25 value
-1:980 100}, <- 38:33
+1:957 box_slot__= <- 39:16 box_slot__
+1:968 value=> <- 38:16 value
+1:975 value+ <- 38:25 value
+1:981 100, <- 38:33
 1:985 reader= <- 40:8 reader
 1:992 ()=>{ <- 40:17
 1:997 "use strict"; <- 40:25
 1:1010 return  <- 40:39
 1:1017 handoff( <- 40:46 handoff
-1:1025 box.slot)}; <- 40:54 box
-1:1036 return  <- 42:2
-1:1043 register( <- 41:2 register
-1:1052 reader), <- 41:11 reader
-1:1060 reader} <- 42:9 reader
-1:1067 var  <- 44:0
-1:1071 keywordRead= <- 44:4 keywordRead
-1:1083 keyword( <- 44:18 keyword
-1:1091 function( <- 44:26
-1:1100 reader){ <- 44:35 reader
-1:1108 callbacks.push( <- 44:44 callbacks
-1:1123 reader)}, <- 44:59 reader
-1:1132 function( <- 44:71
-1:1141 fn){ <- 44:80 fn
-1:1145 return  <- 44:85
-1:1152 fn( <- 44:92 fn
-1:1155 4)}); <- 44:95
-1:1160 console.log( <- 45:0 console
-1:1172 "keyword", <- 45:12
-1:1182 keywordRead(), <- 45:23 keywordRead
-1:1196 callbacks[ <- 45:38 callbacks
-1:1206 2]()); <- 45:48
-1:1212 function  <- 46:0
-1:1221 getter( <- 46:9 getter
-1:1228 register, <- 46:16 register
-1:1237 handoff){ <- 46:26 handoff
-1:1246 let  <- 47:2
-1:1250 load= <- 47:8 load
-1:1255 value=> <- 47:15 value
-1:1262 value+ <- 47:24 value
-1:1268 1, <- 47:32
-1:1270 box= <- 48:8 box
-1:1274 { <- 48:14
-1:1275 get slot(){ <- 48:16
-1:1286 return  <- 48:51
-1:1293 console.log( <- 48:28 console
-1:1305 "getter"), <- 48:40
-1:1315 load}}, <- 48:58 load
-1:1322 reader= <- 49:8 reader
-1:1329 ()=> <- 49:17
-1:1333 handoff( <- 49:23 handoff
-1:1341 box.slot); <- 49:31 box
-1:1351 return  <- 51:2
-1:1358 register( <- 50:2 register
-1:1367 reader), <- 50:11 reader
-1:1375 reader} <- 51:9 reader
-1:1382 var  <- 53:0
-1:1386 getterRead= <- 53:4 getterRead
-1:1397 getter( <- 53:17 getter
-1:1404 function( <- 53:24
-1:1413 reader){ <- 53:33 reader
-1:1421 callbacks.push( <- 53:42 callbacks
-1:1436 reader)}, <- 53:57 reader
-1:1445 function( <- 53:69
-1:1454 fn){ <- 53:78 fn
-1:1458 return  <- 53:83
-1:1465 fn( <- 53:90 fn
-1:1468 5)}); <- 53:93
-1:1473 console.log( <- 54:0 console
-1:1485 "get", <- 54:12
-1:1491 getterRead(), <- 54:19 getterRead
-1:1504 callbacks[ <- 54:33 callbacks
-1:1514 3]()); <- 54:43
-1:1520 function  <- 55:0
-1:1529 unused(){ <- 55:9 unused
-1:1538 return  <- 59:2
-1:1545 42} <- 59:9
-1:1548 console.log( <- 61:0 console
-1:1560 "unused", <- 61:12
-1:1569 unused()); <- 61:22 unused
+1:1025 box_slot__)}; <- 40:54 box_slot__
+1:1038 return  <- 42:2
+1:1045 register( <- 41:2 register
+1:1054 reader), <- 41:11 reader
+1:1062 reader} <- 42:9 reader
+1:1069 var  <- 44:0
+1:1073 keywordRead= <- 44:4 keywordRead
+1:1085 keyword( <- 44:18 keyword
+1:1093 function( <- 44:26
+1:1102 reader){ <- 44:35 reader
+1:1110 callbacks.push( <- 44:44 callbacks
+1:1125 reader)}, <- 44:59 reader
+1:1134 function( <- 44:71
+1:1143 fn){ <- 44:80 fn
+1:1147 return  <- 44:85
+1:1154 fn( <- 44:92 fn
+1:1157 4)}); <- 44:95
+1:1162 console.log( <- 45:0 console
+1:1174 "keyword", <- 45:12
+1:1184 keywordRead(), <- 45:23 keywordRead
+1:1198 callbacks[ <- 45:38 callbacks
+1:1208 2]()); <- 45:48
+1:1214 function  <- 46:0
+1:1223 getter( <- 46:9 getter
+1:1230 register, <- 46:16 register
+1:1239 handoff){ <- 46:26 handoff
+1:1248 let  <- 47:2
+1:1252 load= <- 47:8 load
+1:1257 value=> <- 47:15 value
+1:1264 value+ <- 47:24 value
+1:1270 1, <- 47:32
+1:1272 box= <- 48:8 box
+1:1276 { <- 48:14
+1:1277 get slot(){ <- 48:16
+1:1288 return  <- 48:51
+1:1295 console.log( <- 48:28 console
+1:1307 "getter"), <- 48:40
+1:1317 load}}, <- 48:58 load
+1:1324 reader= <- 49:8 reader
+1:1331 ()=> <- 49:17
+1:1335 handoff( <- 49:23 handoff
+1:1343 box.slot); <- 49:31 box
+1:1353 return  <- 51:2
+1:1360 register( <- 50:2 register
+1:1369 reader), <- 50:11 reader
+1:1377 reader} <- 51:9 reader
+1:1384 var  <- 53:0
+1:1388 getterRead= <- 53:4 getterRead
+1:1399 getter( <- 53:17 getter
+1:1406 function( <- 53:24
+1:1415 reader){ <- 53:33 reader
+1:1423 callbacks.push( <- 53:42 callbacks
+1:1438 reader)}, <- 53:57 reader
+1:1447 function( <- 53:69
+1:1456 fn){ <- 53:78 fn
+1:1460 return  <- 53:83
+1:1467 fn( <- 53:90 fn
+1:1470 5)}); <- 53:93
+1:1475 console.log( <- 54:0 console
+1:1487 "get", <- 54:12
+1:1493 getterRead(), <- 54:19 getterRead
+1:1506 callbacks[ <- 54:33 callbacks
+1:1516 3]()); <- 54:43
+1:1522 function  <- 55:0
+1:1531 unused(){ <- 55:9 unused
+1:1540 return  <- 59:2
+1:1547 42} <- 59:9
+1:1550 console.log( <- 61:0 console
+1:1562 "unused", <- 61:12
+1:1571 unused()); <- 61:22 unused
 ```

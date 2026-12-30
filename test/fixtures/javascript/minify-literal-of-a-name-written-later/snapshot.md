@@ -223,13 +223,13 @@ var log=[];function run(callback){callback()}function copied(value){const before
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function run(e){e()}function copied(e){let o={before:e};return run(()=>{e="after"}),log.push(e),o}function counted(e){let o=[e];return e++,log.push(o.join()),e}function joined(e){var o={text:e+""};return e.push("later"),o}function nested(e){let o={before:e},r;return run(()=>{e="nested"}),r=o,log.push(e),r}console.log(copied("copied").before,counted(1),joined(["joined"]).text,nested("first").before,log.join());
+var log=[];function run(e){e()}function copied(e){let o={before:e};return run(()=>{e="after"}),log.push(e),o}function counted(e){let o=[e];return e++,log.push(o.join()),e}function joined(e){var o={text:e+""};return e.push("later"),o}function nested(e){let o={before:e};return run(()=>{e="nested"}),log.push(e),o}console.log(copied("copied").before,counted(1),joined(["joined"]).text,nested("first").before,log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function run(callback){callback()}console.log(function(value){let record={before:value};return run(()=>{value="after"}),log.push(value),record}("copied").before,function(){let list=[1];return log.push(list.join()),2}(),function(list){var record={text:list+""};return list.push("later"),record}(["joined"]).text,function(value){let record={before:value},made;return run(()=>{value="nested"}),made=record,log.push(value),made}("first").before,log.join());
+var log=[];function run(callback){callback()}console.log(function(value){let record={before:value};return run(()=>{value="after"}),log.push(value),record}("copied").before,function(){let list=[1];return log.push(list.join()),2}(),function(list){var record={text:list+""};return list.push("later"),record}(["joined"]).text,function(value){let record={before:value};return run(()=>{value="nested"}),log.push(value),record}("first").before,log.join());
 ```
 
 ## prints {"mode":"copy"}: code

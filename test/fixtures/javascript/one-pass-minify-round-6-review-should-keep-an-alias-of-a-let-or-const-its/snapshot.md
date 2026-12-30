@@ -95,14 +95,14 @@ h(a, b, c);
 function a(){var x=y;var g=function(){return x};const y=1;return g}function b(){var x=y;const y=1;return x}function c(){const y=g();var x=y;return x+x}h(a,b,c);
 ```
 
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
+
+```
+function a(){var x=y;let y=1;return function(){return x}}function b(){var x=y;let y=1;return x}function c(){let y=g();return y+y}h(a,b,c);
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 function a(){var x=y;var g=function(){return x};const y=1;return g}function b(){var x=y;const y=1;return x}function c(){const y=g();var x=y;return x+x}h(a,b,c);
-```
-
-## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
-
-```
-function a(){var x=y;let y=1;return function(){return x}}function b(){var x=y;let y=1;return x}function c(){var x=g();return x+x}h(a,b,c);
 ```

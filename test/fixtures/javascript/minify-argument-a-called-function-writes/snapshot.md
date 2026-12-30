@@ -190,13 +190,13 @@ var log=[];function declared(value){log.push(function(before){change();return be
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function declared(e){return log.push(function(n){return e="declared",n}(e)),e}function handed(e){return(e=>(runs[0](),e))(e)+e}var runs=[()=>log.push("run")];function stored(e){return(e=>(runs.pop()(),e))(e)+e}console.log(declared("first"),handed("second"),stored("third"),log.join());
+var log=[];function declared(e){return log.push(function(n){return e="declared",n}(e)),e}function handed(e){return(runs[0](),e)+e}var runs=[()=>log.push("run")];function stored(e){return(runs.pop()(),e)+e}console.log(declared("first"),handed("second"),stored("third"),log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[],runs=[()=>log.push("run")];console.log(function(value){return log.push(function(before){return value="declared",before}(value)),value}("first"),function(value){return(before=>(runs[0](),before))(value)+value}("second"),function(value){return(held=>(runs.pop()(),held))(value)+value}("third"),log.join());
+var log=[],runs=[()=>log.push("run")];console.log(function(value){return log.push(function(before){return value="declared",before}(value)),value}("first"),(runs[0](),"second")+"second",(runs.pop()(),"third")+"third",log.join());
 ```
 
 ## prints {"mode":"copy"}: code

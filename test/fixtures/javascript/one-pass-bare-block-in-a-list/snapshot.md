@@ -200,7 +200,7 @@ var log=[];function run(make,sink){sink(make()),sink(make()+1),function(){try{th
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function run(n,e){e(n()),e(n()+1),function(){try{throw Error("x")}catch(r){e(r.message);return}}()}function scoped(){{function n(){return"inner"}}return typeof n}run(function(){return log.push("made"),log.length},function(n){log.push(n)}),console.log(scoped(),log);
+var log=[];function run(n,e){e(n()),e(n()+1),function(){try{throw Error("x")}catch(n){e(n.message);return}}()}function scoped(){{function n(){return"inner"}}return typeof n}run(function(){return log.push("made"),log.length},function(n){log.push(n)}),console.log(scoped(),log);
 ```
 
 ## prints {"mode":"copy"}: code

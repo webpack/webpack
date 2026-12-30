@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "e){e.set=\"set\"}(holder.item=holder.made),note(holder.item.set),f",
+		"contains": "e){e&&console.log(\"first\");for(var n=0;n<2;n++)console.log(n)}(counter",
 		"presets": [
 			"default"
 		],

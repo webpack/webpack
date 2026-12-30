@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "(()=>({a:arguments.length}))().a}(1)),console.log(\"async\"),console.log",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

@@ -187,7 +187,7 @@ function f(x,y){var a=x+"a"+-y;a+=x+"b"+-y;var o={k:x+"c"+-y},c=y?x+"e"+-y:x+"f"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(x,y){var a=x+"a"+-y;a+=x+"b"+-y;var o={k:x+"c"+-y},c=y?x+"e"+-y:x+"f"+-y,l=y&&x+"g"+-y,b=x+"h"+-y<y,t=`${x+"i"+-y}!`;return console.log(a,o.k,x+"d"+-y,c,l,b,t,[x+"j"+-y],new String(x+"k"+-y)+""),x+"l"+-y+(x+"m"+-y)}console.log(f(1,2));
+function f(x,y){var a=x+"a"+-y;a+=x+"b"+-y;var o_k=x+"c"+-y,c=y?x+"e"+-y:x+"f"+-y,l=y&&x+"g"+-y,b=x+"h"+-y<y,t=`${x+"i"+-y}!`;return console.log(a,o_k,x+"d"+-y,c,l,b,t,[x+"j"+-y],new String(x+"k"+-y)+""),x+"l"+-y+(x+"m"+-y)}console.log(f(1,2));
 ```
 
 ## prints {"mode":"copy"}: code
