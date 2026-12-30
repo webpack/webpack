@@ -304,6 +304,21 @@ defineMethods(ArrayClass, {
 runtime.getOwn(ArrayClass, runtime.SYMBOL_SPECIES());
 runtime.SPECIES_GETTER(runtime.getterOf(runtime.foundValue()));
 
+const LONGEST_TEXT = 536870888;
+// Shorter than this, an array is read element by element.
+const SPARSE_LENGTH = 65536;
+
+/**
+ * @param {object} object an array-like object
+ * @param {number} length its length
+ * @returns {number[] | undefined} the indexes of the elements it has where only those need reading, in order
+ */
+const indexesOf = (object, length) => {
+	if (length < SPARSE_LENGTH || runtime.isFast(object)) return undefined;
+	const indexes = runtime.elementIndexes(object);
+	return runtime.isHole(indexes) ? undefined : indexes;
+};
+
 // The arrays `join` is at work on, as one that holds itself is empty there.
 const joined = [];
 
@@ -318,16 +333,24 @@ const joinSlowly = (object, separator, convert = undefined) => {
 	for (let i = 0; i < depth; i++) if (joined[i] === object) return "";
 	const length = runtime.lengthOfObject(object);
 	const between = separator === undefined ? "," : `${separator}`;
+	if (between.length * (length - 1) > LONGEST_TEXT) {
+		throw new RangeError("Invalid string length");
+	}
 	runtime.push(joined, object);
 	try {
 		let text = "";
+		// How many separators wait for an element, or the end.
+		let waiting = 0;
 		for (let i = 0; i < length; i++) {
-			if (i > 0) text += between;
 			const item = object[i];
+			if (i > 0) waiting++;
 			if (item !== undefined && item !== null) {
+				if (waiting > 0) text += runtime.repeatText(between, waiting);
+				waiting = 0;
 				text += `${convert === undefined ? item : convert(item)}`;
 			}
 		}
+		if (waiting > 0) text += runtime.repeatText(between, waiting);
 		return text;
 	} finally {
 		joined.length = depth;
@@ -485,6 +508,14 @@ defineMethods(prototype, {
 			}
 			const count = runtime.lengthOfObject(item);
 			checkSafe(length + count);
+			const indexes = indexesOf(item, count);
+			if (indexes !== undefined) {
+				for (let j = 0; j < indexes.length; j++) {
+					runtime.defineElement(target, length + indexes[j], item[indexes[j]]);
+				}
+				length += count;
+				continue;
+			}
 			for (let j = 0; j < count; j++) {
 				const held = runtime.elementAt(item, j);
 				if (!runtime.isHole(held)) {
@@ -630,7 +661,9 @@ defineMethods(prototype, {
 		const from = toIndex(start, length, 0);
 		// An `undefined` may be a hole, and a NaN is equal to nothing.
 		if (target !== undefined && target === target && runtime.isFast(object)) {
-			return runtime.findForward(object, target, from) !== -1;
+			const at = runtime.findForward(object, target, from);
+			// Converting the start may have made it longer.
+			return at !== -1 && at < length;
 		}
 		for (let i = from; i < length; i++) {
 			if (runtime.sameValueZero(object[i], target)) return true;
@@ -643,7 +676,8 @@ defineMethods(prototype, {
 		if (length === 0) return -1;
 		const from = toIndex(start, length, 0);
 		if (runtime.isFast(object)) {
-			return runtime.findForward(object, target, from);
+			const at = runtime.findForward(object, target, from);
+			return at < length ? at : -1;
 		}
 		for (let i = from; i < length; i++) {
 			const item = runtime.elementAt(object, i);

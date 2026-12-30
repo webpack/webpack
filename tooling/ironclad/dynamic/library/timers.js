@@ -101,9 +101,15 @@ const functions = {
 	setImmediate(callback, ...args) {
 		return start(callback, 0, 0, false, args);
 	},
-	clearTimeout: clear,
-	clearInterval: clear,
-	clearImmediate: clear
+	clearTimeout(id) {
+		clear(id);
+	},
+	clearInterval(id) {
+		clear(id);
+	},
+	clearImmediate(id) {
+		clear(id);
+	}
 };
 defineGlobal("setTimeout", functions.setTimeout);
 defineGlobal("setInterval", functions.setInterval);

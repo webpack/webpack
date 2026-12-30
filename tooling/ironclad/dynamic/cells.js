@@ -199,6 +199,8 @@ const SCRATCH = DYNAMIC_STATE + 76;
 const EPOCH = DYNAMIC_STATE + 80;
 // Whether to collect at every chance, which finds a value nothing kept alive.
 const IS_STRESSED = DYNAMIC_STATE + 84;
+// How much of the stack is there only for the large frames on it; `regexps.js` has 136.
+const STACK_ROOM = DYNAMIC_STATE + 144;
 // The weak collections a collection has reached, and how many have run.
 const WEAK_COLLECTIONS = DYNAMIC_STATE + 128;
 const COLLECTIONS_RUN = DYNAMIC_STATE + 132;
@@ -257,6 +259,16 @@ const IS_ABROAD = DYNAMIC_STATE + 284;
 const INTRINSIC_COUNT = 512;
 // Compiled frames take up to three times as much of the engine's own stack.
 const STACK_BYTES = 327680;
+// An empty value on the stack with this much and more stands for so many bytes
+// past it, which only say how much of the engine's stack the runtime takes.
+const GAP = 16;
+// One that says what a call is told of is past it: its function, `undefined` for
+// one in strict mode, where its arguments are and how many. See `findCall`.
+const CALL_RECORD = 8;
+// A large frame of `interpreter.js` takes no more of the engine's own, so what
+// it is past this comes from here instead.
+const LARGE_FRAME = 4096;
+const MOST_ROOM = 1048576;
 // What stays past the limit, for the error that says it is reached.
 const STACK_RESERVE = 65536;
 // 64 bytes of `objects.js`, the 85 doubles of `math.js`, 24 bytes of `unicode.js`.
@@ -385,7 +397,7 @@ function isNullish(value) {
  * @returns {void}
  */
 function startCells() {
-	const stack = allocatePermanent(STACK_BYTES + STACK_RESERVE);
+	const stack = allocatePermanent(STACK_BYTES + MOST_ROOM + STACK_RESERVE);
 	const atoms = allocatePermanent(1024 * 4);
 	const units = allocatePermanent(256 * 8);
 	const scratch = allocatePermanent(SCRATCH_BYTES);
@@ -440,8 +452,27 @@ function newIntrinsics() {
 function openReserve(isOpen) {
 	store32(
 		STACK_LIMIT,
-		load32(STACK_BASE) + STACK_BYTES + (isOpen ? STACK_RESERVE - 4096 : 0)
+		load32(STACK_BASE) +
+			STACK_BYTES +
+			load32(STACK_ROOM) +
+			(isOpen ? STACK_RESERVE - 4096 : 0)
 	);
+}
+
+/**
+ * Moves the stack's limit by what a frame takes past the usual.
+ * @param {i32} size how many bytes the frame takes
+ * @param {boolean} isEntered whether it is put there, or gone
+ * @returns {boolean} whether there was room for it
+ */
+function takeRoom(size, isEntered) {
+	if (size <= LARGE_FRAME) return true;
+	const room = isEntered ? size - LARGE_FRAME : LARGE_FRAME - size;
+	const taken = load32(STACK_ROOM) + room;
+	if (taken > MOST_ROOM) return false;
+	store32(STACK_ROOM, taken);
+	store32(STACK_LIMIT, load32(STACK_LIMIT) + room);
+	return true;
 }
 
 /**
@@ -988,6 +1019,32 @@ function markAll(start, count) {
 }
 
 /**
+ * Marks what the stack holds, past its gaps.
+ * @returns {void}
+ */
+function markStack() {
+	const top = load32(STACK_TOP);
+	let at = load32(STACK_BASE);
+	while (at < top) {
+		const value = load64(at);
+		at += 8;
+		if (tagOf(value) !== TAG_EMPTY) mark(value);
+		else if (low32(value) > GAP) at += low32(value) - GAP;
+	}
+}
+
+/**
+ * Takes some of the stack that holds no value.
+ * @param {i32} at its top
+ * @param {i32} bytes how much, more than 8 and a multiple of it
+ * @returns {i32} its top then
+ */
+function leaveGap(at, bytes) {
+	store64(at, pack(TAG_EMPTY, GAP + bytes - 8));
+	return at + bytes;
+}
+
+/**
  * Marks what a cell holds.
  * @param {i32} cell a cell just marked
  * @returns {void}
@@ -1364,8 +1421,7 @@ function makeRoom(bytes) {
  * @returns {void}
  */
 function collect() {
-	const base = load32(STACK_BASE);
-	markAll(base, (load32(STACK_TOP) - base) >> 3);
+	markStack();
 	let range = load32(ROOTS);
 	while (range !== 0) {
 		markAll(load32(range), load32(range + 4));
@@ -1489,6 +1545,7 @@ module.exports = {
 	BUFFER_LENGTH,
 	BUFFER_MAXIMUM,
 	BUFFER_SIZE,
+	CALL_RECORD,
 	COLLECTION_CAPACITY,
 	COLLECTION_ENTRIES,
 	COLLECTION_FIRST,
@@ -1501,6 +1558,7 @@ module.exports = {
 	ENTRY_SIZE,
 	EPOCH,
 	FLAGS,
+	GAP,
 	HELD_KEY,
 	HELD_NEXT,
 	HELD_ORDER,
@@ -1529,6 +1587,7 @@ module.exports = {
 	KIND_TABLE,
 	LOOKUPS,
 	LOOSE_COUNT,
+	MAXIMUM_LENGTH,
 	OBJECT_CLASS,
 	OBJECT_DATA,
 	OBJECT_ELEMENTS,
@@ -1561,6 +1620,7 @@ module.exports = {
 	SHAPE_SIBLING,
 	SHAPE_SIZE,
 	SHAPE_TABLE,
+	STACK_BASE,
 	STACK_LIMIT,
 	STACK_TOP,
 	STRICT_DEPTH,
@@ -1610,10 +1670,12 @@ module.exports = {
 	isObject,
 	isString,
 	isSymbol,
+	leaveGap,
 	lengthOf,
 	linkBuckets,
 	liveCells,
 	makeLiterals,
+	makeRoom,
 	newBlock,
 	newCell,
 	newIntrinsics,
@@ -1630,6 +1692,7 @@ module.exports = {
 	stress,
 	symbolDescription,
 	tagOf,
+	takeRoom,
 	textOf,
 	textOfNumber,
 	undefinedValue,

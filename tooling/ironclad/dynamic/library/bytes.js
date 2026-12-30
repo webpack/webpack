@@ -11,7 +11,7 @@
  */
 
 const { defineMethods } = require("./define");
-const { SyntaxError, TypeError, show } = require("./errors");
+const { SyntaxError, TypeError, show, showPlain } = require("./errors");
 const { lengthOf, newTyped } = require("./typed-arrays");
 
 const CLASS_UINT8_ARRAY = 94;
@@ -34,7 +34,7 @@ const UNLIMITED = 9007199254740991;
 const checkBytes = (value, name) => {
 	if (runtime.classOf(value) !== CLASS_UINT8_ARRAY) {
 		throw new TypeError(
-			`Method Uint8Array.prototype.${name} called on incompatible receiver ${show(value)}`
+			`Method Uint8Array.prototype.${name} called on incompatible receiver ${showPlain(value)}`
 		);
 	}
 	return value;

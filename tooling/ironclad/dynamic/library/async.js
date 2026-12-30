@@ -11,7 +11,7 @@
  */
 
 const { CONFIGURABLE, defineMethods, defineValue } = require("./define");
-const { TypeError, show } = require("./errors");
+const { TypeError, show, showPlain } = require("./errors");
 const { generatorPrototype } = require("./iterators");
 const {
 	Promise: PromiseClass,
@@ -216,7 +216,7 @@ const request = (generator, mode, value, name) => {
 		rejectPromise(
 			promise,
 			new TypeError(
-				`${name} method called on incompatible receiver ${show(generator)}`
+				`${name} method called on incompatible receiver ${showPlain(generator)}`
 			)
 		);
 		return promise;

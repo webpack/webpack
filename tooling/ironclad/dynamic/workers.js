@@ -18,6 +18,11 @@ const { loadLibrary, useLibrary } = require("./index");
 
 /** @import { Library } from "./index.js" */
 
+const CRASHED = "crashed or never ended";
+// Frames of code that is not optimized take more of the engine's stack than the
+// dynamic mode's own limit allows for, which must be reached first.
+const STACK = process.platform === "win32" ? [] : ["--stack-size=3900"];
+
 /**
  * @param {string} script the file whose `serve` runs them
  * @param {string[]} tests the tests
@@ -41,7 +46,10 @@ const runAll = async (script, tests, timeout, needed) => {
 				let current = null;
 				/** @type {NodeJS.Timeout | undefined} */
 				let timer;
+				// What a test that takes the process with it comes to.
+				let crash = CRASHED;
 				const child = childProcess.fork(script, ["--worker"], {
+					execArgv: [...process.execArgv, ...STACK],
 					serialization: "advanced",
 					stdio: ["ignore", "ignore", "ignore", "ipc"]
 				});
@@ -54,20 +62,28 @@ const runAll = async (script, tests, timeout, needed) => {
 						return;
 					}
 					current = tests[next++];
+					crash = CRASHED;
 					timer = setTimeout(() => child.kill("SIGKILL"), timeout);
 					child.send(current);
 				};
-				child.on("message", (/** @type {string} */ failure) => {
-					if (current !== null) results.set(current, failure);
-					give();
-				});
+				child.on(
+					"message",
+					(/** @type {string | { crash: string }} */ result) => {
+						if (typeof result !== "string") {
+							({ crash } = result);
+							return;
+						}
+						if (current !== null) results.set(current, result);
+						give();
+					}
+				);
 				child.on("exit", () => {
 					clearTimeout(timer);
 					if (current === null) {
 						resolve();
 						return;
 					}
-					results.set(current, "crashed or never ended");
+					results.set(current, crash);
 					work().then(resolve);
 				});
 				give();
@@ -85,6 +101,15 @@ const runAll = async (script, tests, timeout, needed) => {
 		)
 	);
 	return results;
+};
+
+/**
+ * Says what the test being run came to should it end the process.
+ * @param {string=} crash it, what `runAll` says by itself when left out
+ * @returns {void}
+ */
+const expectCrash = (crash = CRASHED) => {
+	/** @type {NonNullable<typeof process.send>} */ (process.send)({ crash });
 };
 
 /**
@@ -159,6 +184,7 @@ const summarize = (tests, results, { out, base }) => {
 	}
 };
 
+module.exports.expectCrash = expectCrash;
 module.exports.runAll = runAll;
 module.exports.serve = serve;
 module.exports.summarize = summarize;

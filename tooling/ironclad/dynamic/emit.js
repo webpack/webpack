@@ -62,6 +62,7 @@ const FUNCTION_SCOPE = 44;
 const SCOPE_PARENT = 8;
 const SCOPE_SLOTS = 16;
 const IS_CALLABLE = 2;
+const IS_SLOPPY = 1024;
 // The place in the table of what functions of other realms are called through,
 // and whether one of those runs.
 const CROSSING = DYNAMIC_STATE + 276;
@@ -84,9 +85,11 @@ const IS_PROTOTYPE = 8;
 // An inline cache: a shape and a slot's offset, then a shape, the epoch and
 // what a property found or added past the object itself needs.
 const CACHE_BYTES = 24;
-const SMALLEST_FRAME = 64;
+const SMALLEST_FRAME = 40;
+// More locals than this seldom live at once, once Binaryen has shared them.
+const MOST_LOCALS = 48;
 // A cold function calls through another one, which takes the engine's stack too.
-const SMALLEST_COLD_FRAME = 128;
+const SMALLEST_COLD_FRAME = 96;
 
 const tagged = (/** @type {number} */ tag) => BigInt(tag) << BigInt(48);
 const INTERNAL = tagged(0x7ff1);
@@ -97,6 +100,9 @@ const OBJECT = tagged(0x7ff7);
 const UNDEFINED = EMPTY + BigInt(1);
 const NULL = EMPTY + BigInt(2);
 const HOLE = EMPTY + BigInt(3);
+// `CALL_RECORD` and `GAP` of `cells.js`.
+const CALL_RECORD = EMPTY + BigInt(8);
+const GAP = 16;
 
 // The parameters of every function: its cell, `this`, `new.target`, how many
 // arguments and where they are.
@@ -229,6 +235,7 @@ const OPPOSITES = new Map([
  * @property {number} cold how many of its functions, the first ones, are worth more code to run faster only in their loops
  * @property {number=} base where its values are in memory, when that is fixed: see `reserve` of `cells.js`
  * @property {boolean} isShared whether other realms run it too, so that what it calls may be of another
+ * @property {boolean} isPlain whether Binaryen leaves it as it is written
  */
 
 /**
@@ -396,7 +403,10 @@ class ProgramEmitter {
 			else for (const lowered of found) targets.add(lowered);
 		}
 		for (const lowered of targets) {
-			const shape = this.isCold(lowered) ? null : shapeOf(lowered);
+			const shape =
+				this.isCold(lowered) || this.program.recordsCalls
+					? null
+					: shapeOf(lowered);
 			if (shape !== null) this.direct.set(lowered, shape);
 		}
 		for (const [name, found] of this.methods) {
@@ -1622,6 +1632,7 @@ class FunctionEmitter {
 				return signature === undefined ? "value" : signature.returns;
 			}
 			case "drop":
+			case "hold":
 			case "setLocal":
 			case "setScoped":
 			case "setShared":
@@ -2400,6 +2411,8 @@ class FunctionEmitter {
 				};
 			case "drop":
 				return none(this.as(items[0], "none"));
+			case "hold":
+				return none(this.store(this.slot(), this.as(items[0], "value")));
 			case "seq":
 				return this.writeSequence(code);
 			case "if":
@@ -4832,6 +4845,8 @@ class FunctionEmitter {
 		if (lowered.isResumable) this.numberStops(lowered.code);
 		this.firstLocal = this.parameters + this.types.length;
 		for (const kind of this.kinds) this.types.push(this.typeOf(kind));
+		const { recordsCalls } = program.program;
+		if (recordsCalls) for (let i = 0; i < 4; i++) this.slot();
 		this.homes = this.findKept().map((isKept) => (isKept ? this.slot() : -1));
 		for (const [i, slot] of this.homes.entries()) {
 			if (slot !== -1) {
@@ -4850,10 +4865,9 @@ class FunctionEmitter {
 			return;
 		}
 		// At least this much, so the stack in memory ends before the engine's own.
-		const bytes = Math.max(
-			this.isCold ? Math.ceil(this.slots / 2) * 16 : this.slots * 8,
-			this.isCold ? SMALLEST_COLD_FRAME : SMALLEST_FRAME
-		);
+		const bytes = this.isCold
+			? Math.max(Math.ceil(this.slots / 2) * 16, SMALLEST_COLD_FRAME)
+			: Math.max(this.slots * 8, this.leastFrame());
 		const steps = [
 			...(this.isFrameless ? [] : this.enter(bytes)),
 			body,
@@ -4885,6 +4899,47 @@ class FunctionEmitter {
 	}
 
 	/**
+	 * @returns {number} a third of what the function may take of the engine's stack, as measured on functions that call themselves
+	 */
+	leastFrame() {
+		const { shape, types, lowered } = this;
+		const { names } = this.program;
+		const parameters = shape === undefined ? 4 : shape.parameters.length + 2;
+		// One called by name has another for calls that are not, which calls it.
+		const isTwice = shape !== undefined && lowered.isEscaping;
+		const most =
+			(isTwice ? 40 : 16) +
+			parameters * 5 +
+			(names.isPlain
+				? types.length * 4 + 88
+				: Math.min(types.length, MOST_LOCALS));
+		return Math.max(Math.ceil(most / 8) * 8, SMALLEST_FRAME);
+	}
+
+	/**
+	 * @returns {ExpressionRef[]} what starts the frame with what `findCall` reads, where the program asks for it
+	 */
+	recordCall() {
+		const { module, binaryen, program, lowered } = this;
+		if (!program.program.recordsCalls) return [];
+		const place = (/** @type {number} */ local) =>
+			module.i64.reinterpret(
+				module.f64.convert_s.i32(module.local.get(local, binaryen.i32))
+			);
+		return [
+			this.store(0, program.word(CALL_RECORD)),
+			this.store(
+				1,
+				(lowered.flags & IS_SLOPPY) === 0
+					? program.word(UNDEFINED)
+					: this.as({ op: "callee" }, "value")
+			),
+			this.store(2, place(ARGS)),
+			this.store(3, place(COUNT))
+		];
+	}
+
+	/**
 	 * @param {number} bytes how many bytes the frame takes
 	 * @returns {ExpressionRef[]} what sets the frame up
 	 */
@@ -4899,7 +4954,8 @@ class FunctionEmitter {
 					this.frame,
 					module.call(program.coldEnter(), [this.int(bytes)], i32)
 				),
-				module.local.set(top, module.i32.add(frame(), this.int(bytes)))
+				module.local.set(top, module.i32.add(frame(), this.int(bytes))),
+				...this.recordCall()
 			];
 		}
 		/** @type {ExpressionRef[]} */
@@ -4988,18 +5044,33 @@ class FunctionEmitter {
 					)
 				)
 			);
-		} else if (bytes <= 256) {
-			const zero = () => module.v128.const(Array.from({ length: 16 }, () => 0));
-			for (let at = 0; at + 16 <= bytes; at += 16) {
-				steps.push(module.v128.store(at, 8, frame(), zero()));
-			}
-			if (bytes % 16 !== 0) {
-				steps.push(this.store(bytes / 8 - 1, program.word(BigInt(0))));
-			}
 		} else {
-			steps.push(module.memory.fill(frame(), this.int(0), this.int(bytes)));
+			// `findCall` takes a gap for a call of the runtime's.
+			const held = program.program.recordsCalls ? bytes : this.slots * 8;
+			if (held > 256) {
+				steps.push(module.memory.fill(frame(), this.int(0), this.int(held)));
+			} else {
+				const zero = () =>
+					module.v128.const(Array.from({ length: 16 }, () => 0));
+				for (let at = 0; at + 16 <= held; at += 16) {
+					steps.push(module.v128.store(at, 8, frame(), zero()));
+				}
+				if (held % 16 !== 0) {
+					steps.push(this.store(held / 8 - 1, program.word(BigInt(0))));
+				}
+			}
+			// The rest holds nothing: see `leaveGap` of `cells.js`.
+			if (bytes > held) {
+				steps.push(
+					this.store(
+						this.slots,
+						program.word(EMPTY + BigInt(GAP + bytes - held - 8))
+					)
+				);
+			}
 		}
 		steps.push(
+			...this.recordCall(),
 			module.i32.store(0, 4, this.int(STACK_TOP), module.local.get(top, i32)),
 			...(this.shape === undefined
 				? this.poll(null)

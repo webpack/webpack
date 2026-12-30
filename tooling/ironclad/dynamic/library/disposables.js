@@ -22,7 +22,8 @@ const {
 	ReferenceError,
 	TypeError,
 	makeErrorClass,
-	show
+	show,
+	showPlain
 } = require("./errors");
 const { newPromise, rejectPromise, resolvePromise } = require("./promises");
 
@@ -240,7 +241,7 @@ const defineStack = (name, kind, place, isAsync) => {
 	const resourcesOf = (stack, method) => {
 		if (!runtime.isObject(stack) || runtime.classOf(stack) !== kind) {
 			throw new TypeError(
-				`Method ${name}.prototype.${method} called on incompatible receiver ${show(stack)}`
+				`Method ${name}.prototype.${method} called on incompatible receiver ${showPlain(stack)}`
 			);
 		}
 		return runtime.dataOf(stack);

@@ -11,7 +11,7 @@
  */
 
 const { defineGlobal, defineMethods, defineValue } = require("./define");
-const { SyntaxError, TypeError, show } = require("./errors");
+const { RangeError, SyntaxError, TypeError, show } = require("./errors");
 const { defineTag } = require("./iterators");
 
 const CLASS_BOOLEAN = 4;
@@ -21,6 +21,7 @@ const CLASS_BIGINT = 8;
 const CLASS_RAW = 106;
 const ENUMERABLE = 2;
 const PLAIN = 7;
+const LONGEST_TEXT = 536870888;
 // How much of a long text an error shows before and after what is wrong.
 const SHOWN = 10;
 
@@ -297,6 +298,8 @@ const write = (state, holder, name) => {
 			? namesOf(value)
 			: state.names;
 	const count = isArray ? runtime.lengthOfObject(value) : names.length;
+	// A unit an element, and one between two.
+	if (count > LONGEST_TEXT / 2) throw new RangeError("Invalid string length");
 	const separator = gap === "" ? "," : `,\n${inner}`;
 	let text = "";
 	for (let i = 0; i < count; i++) {

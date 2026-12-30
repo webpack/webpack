@@ -19,7 +19,7 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { SyntaxError, TypeError, show } = require("./errors");
+const { SyntaxError, TypeError, show, showPlain } = require("./errors");
 const { iteratorPrototype } = require("./iterators");
 const { CLASS_REGEXP, isRegExp, substitute } = require("./strings");
 
@@ -223,7 +223,7 @@ runtime.REGEXP_SAMPLE(
 const checkObject = (value, name) => {
 	if (!runtime.isObject(value)) {
 		throw new TypeError(
-			`Method RegExp.prototype.${name} called on incompatible receiver ${show(value)}`
+			`Method RegExp.prototype.${name} called on incompatible receiver ${showPlain(value)}`
 		);
 	}
 };
@@ -236,7 +236,7 @@ const checkObject = (value, name) => {
 const checkPattern = (value, name) => {
 	if (!hasPattern(value)) {
 		throw new TypeError(
-			`Method RegExp.prototype.${name} called on incompatible receiver ${show(value)}`
+			`Method RegExp.prototype.${name} called on incompatible receiver ${showPlain(value)}`
 		);
 	}
 };
@@ -362,34 +362,50 @@ const replaceByCall = (regexp, text, replace, isGlobal) => {
 	const isSticky = (bits & STICKY) !== 0;
 	const isUnicode = (bits & (UNICODE | UNICODE_SETS)) !== 0;
 	const hasNames = runtime.patternPart(record, 3) !== undefined;
-	let result = "";
-	let last = 0;
+	// Every match is found before the function first runs, which may look at the
+	// last one: for each its edges and its groups'.
+	const edges = [];
+	const named = [];
+	let size = 0;
 	let from = 0;
 	while (
 		from <= text.length &&
 		runtime.findMatch(record, text, from, isSticky)
 	) {
-		const at = runtime.matchEdge(0);
+		size = runtime.pushEdges(edges);
+		if (hasNames) runtime.push(named, runtime.newMatch(record).groups);
+		if (!isGlobal) break;
 		const end = runtime.matchEdge(1);
-		const count = runtime.matchGroups();
+		from = end === runtime.matchEdge(0) ? advance(text, end, isUnicode) : end;
+	}
+	let result = "";
+	let last = 0;
+	for (let place = 0; place < edges.length; place += size) {
+		const at = edges[place];
+		const end = edges[place + 1];
+		const match = runtime.sliceText(text, at, end);
 		let made;
-		if (count === 1) {
-			made = runtime.call(replace, undefined, runtime.matchText(0), at, text);
+		if (size === 2) {
+			made = runtime.call(replace, undefined, match, at, text);
 		} else {
-			const args = [];
-			for (let i = 0; i < count; i++) runtime.push(args, runtime.matchText(i));
-			const groups = hasNames ? runtime.newMatch(record).groups : undefined;
+			const args = [match];
+			for (let i = place + 2; i < place + size; i += 2) {
+				runtime.push(
+					args,
+					edges[i] === -1
+						? undefined
+						: runtime.sliceText(text, edges[i], edges[i + 1])
+				);
+			}
 			runtime.push(args, at);
 			runtime.push(args, text);
-			if (hasNames) runtime.push(args, groups);
+			if (hasNames) runtime.push(args, named[place / size]);
 			made = runtime.callArray(replace, undefined, args);
 		}
 		result += runtime.sliceText(text, last, at) + runtime.toText(made);
 		last = end;
-		if (!isGlobal) break;
-		from = end === at ? advance(text, end, isUnicode) : end;
 	}
-	return last === 0 && result === ""
+	return edges.length === 0
 		? text
 		: result + runtime.sliceText(text, last, text.length);
 };
@@ -775,7 +791,7 @@ defineMethods(regExpIteratorPrototype, {
 			runtime.classOf(this) !== CLASS_REGEXP_ITERATOR
 		) {
 			throw new TypeError(
-				`Method %RegExpStringIterator%.prototype.next called on incompatible receiver ${show(this)}`
+				`Method %RegExpStringIterator%.prototype.next called on incompatible receiver ${showPlain(this)}`
 			);
 		}
 		const matcher = runtime.dataOf(this);

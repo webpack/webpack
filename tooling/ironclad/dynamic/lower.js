@@ -13,6 +13,7 @@
 
 const syntax = require("../../../lib/javascript/syntax");
 const { describeModule, linkModules, phaseOf } = require("./modules");
+const { parseSource } = require("./parse");
 const {
 	DEFAULT_NAME,
 	EVAL_VARIABLES,
@@ -75,6 +76,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {number} statics how many values are kept once made, a template's objects
  * @property {number} linker the function that names the modules to the library, `-1` without any
  * @property {number} sources the function that tells it each function's source, `-1` unless they are kept
+ * @property {boolean=} recordsCalls whether each call leaves a record for `findCall`
  */
 
 /**
@@ -130,6 +132,8 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {(value: Code) => Code} write sets it, giving nothing
  */
 
+// How many links of a chain are lowered into one another.
+const LONGEST_CHAIN = 64;
 // The runtime's flags for a function: see `objects.js`.
 const IS_CONSTRUCTOR = 4;
 const IS_CLASS = 128;
@@ -205,6 +209,9 @@ const seq = (/** @type {Code[]} */ items) =>
 const valueOf = (/** @type {Code[]} */ ...items) =>
 	items.length === 1 ? items[0] : code("seq", { items, isValue: true });
 const drop = (/** @type {Code} */ value) => code("drop", { items: [value] });
+// Has a local's value be made there: Binaryen would put it back where it is read.
+const hold = (/** @type {number} */ index) =>
+	code("hold", { items: [local(index)] });
 const truth = (/** @type {Code} */ value) => code("truth", { items: [value] });
 const not = (/** @type {Code} */ value) => code("not", { items: [value] });
 const same = (/** @type {Code} */ left, /** @type {Code} */ right) =>
@@ -272,6 +279,9 @@ class ProgramLowering {
 		// Whether it is code evaluated at run time.
 		/** @type {boolean} */
 		this.isEvaluated = false;
+		// Whether its source asks what a running function was called with.
+		/** @type {boolean} */
+		this.recordsCalls = false;
 	}
 
 	/**
@@ -466,6 +476,9 @@ class FunctionLowering {
 		// The label and the local of the optional chain being lowered.
 		/** @type {{ label: string, result: number } | null} */
 		this.chain = null;
+		// The calls made ahead of the chain they are in, by node: the local of each result.
+		/** @type {Map<number, number>} */
+		this.known = new Map();
 		/** @type {string} */
 		this.name = "";
 		// How the source names what the next pattern takes apart, for an error:
@@ -1931,7 +1944,34 @@ class FunctionLowering {
 		if (site.flag(Flag.computed, node)) {
 			return code("getIndex", { items: [object, this.lower(property)] });
 		}
-		return this.member(object, site.name(property));
+		const name = site.name(property);
+		if (this.asksOfCall(name, fieldOf(site, Field.object, node))) {
+			this.program.recordsCalls = true;
+			return library("READ_CALL", object, this.program.string(name));
+		}
+		return this.member(object, name);
+	}
+
+	/**
+	 * @param {string} name a property's name
+	 * @param {number} node what it is read of
+	 * @returns {boolean} whether it asks what a running function was called with, or by
+	 */
+	asksOfCall(name, node) {
+		const { site } = this;
+		if (name !== "arguments" && name !== "caller") return false;
+		if (site.type(node) !== NodeType.Identifier) return false;
+		// `arguments` is any object's: only a name that is a function's asks for it.
+		const text = site.name(node);
+		const variable =
+			this.referenceOf(node).variable ||
+			this.file.analysis.program.scope.variables.get(text);
+		return (
+			variable !== undefined &&
+			(variable.kind === "function" ||
+				variable.kind === "self" ||
+				(name === "caller" && variable.kind === "var"))
+		);
 	}
 
 	/**
@@ -2185,7 +2225,7 @@ class FunctionLowering {
 		const bind = (/** @type {Code[]} */ inner) => {
 			for (const item of listOf(site, Field.elements, pattern)) {
 				if (item === 0) {
-					inner.push(drop(run("stepIterator", local(iterator))));
+					inner.push(drop(run("skipItem", local(iterator))));
 					continue;
 				}
 				if (site.type(item) === NodeType.RestElement) {
@@ -3051,6 +3091,29 @@ class FunctionLowering {
 				return;
 			}
 			case NodeType.IfStatement: {
+				const links = this.elsesOf(node);
+				const isLong = links.length > LONGEST_CHAIN;
+				const done = isLong ? this.program.label("else") : "";
+				/** @type {Code[]} */
+				const parts = [];
+				// Side by side rather than each in the last one's `else`.
+				for (const link of isLong ? links.slice(0, -1) : []) {
+					parts.push(
+						...this.complete(undefinedCode()),
+						when(
+							truth(this.lower(fieldOf(site, Field.test, link))),
+							seq([
+								this.body(fieldOf(site, Field.consequent, link)),
+								jump(done)
+							])
+						)
+					);
+				}
+				if (isLong) {
+					this.lowerStatement(links[links.length - 1], parts);
+					steps.push(block(done, seq(parts)));
+					return;
+				}
 				steps.push(...this.complete(undefinedCode()));
 				const alternate = fieldOf(site, Field.alternate, node);
 				const test = truth(this.lower(fieldOf(site, Field.test, node)));
@@ -3532,6 +3595,29 @@ class FunctionLowering {
 			names: new Set()
 		};
 		const labels = cases.map(() => this.program.label("case"));
+		// One that runs nothing itself goes where the next one does.
+		for (let i = cases.length - 2; i >= 0; i--) {
+			if (site.fieldCount(Field.consequent, cases[i]) === 0) {
+				labels[i] = labels[i + 1];
+			}
+		}
+		const bodies = [...cases.entries()].filter(
+			([i]) => labels[i] !== labels[i + 1]
+		);
+		// Each clause goes around those before it, so many take turns: the place of
+		// the one to start at is found first.
+		const isLong = bodies.length > LONGEST_CHAIN * 4;
+		const start = isLong ? this.local() : -1;
+		const found = this.program.label("found");
+		const places = new Map(bodies.map(([i], place) => [labels[i], place]));
+		places.set(target.label, bodies.length);
+		const goTo = (/** @type {string} */ label) =>
+			isLong
+				? seq([
+						setLocal(start, number(/** @type {number} */ (places.get(label)))),
+						jump(found)
+					])
+				: jump(label);
 		/** @type {Code[]} */
 		const tests = [];
 		let otherwise = target.label;
@@ -3544,20 +3630,55 @@ class FunctionLowering {
 			tests.push(
 				when(
 					code("equals", { items: [local(value), this.lower(test)] }),
-					jump(labels[i])
+					goTo(labels[i])
 				)
 			);
 		}
-		tests.push(jump(otherwise));
+		tests.push(goTo(otherwise));
 		this.targets.push(target);
-		let made = seq(tests);
-		for (const [i, item] of cases.entries()) {
-			/** @type {Code[]} */
-			const body = [block(labels[i], made)];
-			for (const statement of listOf(site, Field.consequent, item)) {
-				this.lowerStatement(statement, body);
+		const lowerBodies = (
+			/** @type {[number, number][]} */ from,
+			/** @type {Code} */ before
+		) => {
+			let made = before;
+			for (const [i, item] of from) {
+				/** @type {Code[]} */
+				const body = [block(labels[i], made)];
+				for (const statement of listOf(site, Field.consequent, item)) {
+					this.lowerStatement(statement, body);
+				}
+				made = seq(body);
 			}
-			made = seq(body);
+			return made;
+		};
+		/** @type {Code} */
+		let made;
+		if (isLong) {
+			const parts = [block(found, seq(tests))];
+			for (let from = 0; from < bodies.length; from += LONGEST_CHAIN) {
+				const turn = bodies.slice(from, from + LONGEST_CHAIN);
+				const jumps = turn.map(([i], at) =>
+					at === 0
+						? jump(labels[i])
+						: when(
+								code("equals", { items: [local(start), number(from + at)] }),
+								jump(labels[i])
+							)
+				);
+				// Its first clause also follows the last turn's.
+				jumps.push(/** @type {Code} */ (jumps.shift()));
+				parts.push(
+					when(
+						code("less", {
+							items: [local(start), number(from + turn.length)]
+						}),
+						lowerBodies(turn, seq(jumps))
+					)
+				);
+			}
+			made = seq(parts);
+		} else {
+			made = lowerBodies(bodies, seq(tests));
 		}
 		this.targets.pop();
 		steps.push(block(target.label, made));
@@ -3658,19 +3779,17 @@ class FunctionLowering {
 			case NodeType.BinaryExpression:
 				return this.lowerBinary(node);
 			case NodeType.LogicalExpression:
-				return code("logical", {
-					name: /** @type {string} */ (site.textOf(Part.operator, node)),
-					items: [
-						this.lower(fieldOf(site, Field.left, node)),
-						this.lower(fieldOf(site, Field.right, node))
-					]
-				});
-			case NodeType.ConditionalExpression:
-				return choose(
-					truth(this.lower(fieldOf(site, Field.test, node))),
-					this.lower(fieldOf(site, Field.consequent, node)),
-					this.lower(fieldOf(site, Field.alternate, node))
+				return this.lowerLinks(
+					this.linksOf(node, Field.left),
+					Field.left,
+					(link, left) =>
+						code("logical", {
+							name: /** @type {string} */ (site.textOf(Part.operator, link)),
+							items: [left, this.lower(fieldOf(site, Field.right, link))]
+						})
 				);
+			case NodeType.ConditionalExpression:
+				return this.lowerConditional(node);
 			case NodeType.AssignmentExpression:
 				return this.lowerAssignment(node);
 			case NodeType.ArrayExpression:
@@ -3678,8 +3797,10 @@ class FunctionLowering {
 			case NodeType.ObjectExpression:
 				return this.lowerObject(node);
 			case NodeType.CallExpression:
-			case NodeType.NewExpression:
-				return this.lowerCall(node);
+			case NodeType.NewExpression: {
+				const held = this.known.get(node);
+				return held === undefined ? this.lowerCall(node) : local(held);
+			}
 			case NodeType.MemberExpression: {
 				const object = fieldOf(site, Field.object, node);
 				if (site.type(object) === NodeType.Super) {
@@ -3687,7 +3808,11 @@ class FunctionLowering {
 					const read = place.read();
 					return valueOf(...place.before, read);
 				}
-				return this.readMember(node, this.optional(node, this.lower(object)));
+				return this.lowerLinks(
+					this.linksOf(node, Field.object),
+					Field.object,
+					(link, value) => this.readMember(link, this.optional(link, value))
+				);
 			}
 			case NodeType.ChainExpression:
 				return this.chained(undefinedCode(), () =>
@@ -3777,9 +3902,16 @@ class FunctionLowering {
 		const { site } = this;
 		const value = site.value(node);
 		if (typeof value === "string") return this.program.string(value);
-		if (typeof value === "number") return number(value);
 		if (typeof value === "boolean") return boolean(value);
 		const raw = /** @type {string} */ (site.textOf(Part.raw, node));
+		if (typeof value === "number") {
+			// The parser adds up digits of another base, each time rounded.
+			return number(
+				value > Number.MAX_SAFE_INTEGER && /^0[box]/i.test(raw)
+					? Number(raw.replace(/_/g, ""))
+					: value
+			);
+		}
 		if (raw === "null") return nullCode();
 		if (raw.startsWith("/")) {
 			const end = raw.lastIndexOf("/");
@@ -3997,19 +4129,163 @@ class FunctionLowering {
 	 */
 	lowerBinary(node) {
 		const { site } = this;
-		const operator = /** @type {string} */ (site.textOf(Part.operator, node));
 		const left = fieldOf(site, Field.left, node);
-		if (operator === "in" && site.type(left) === NodeType.PrivateIdentifier) {
+		if (site.type(left) === NodeType.PrivateIdentifier) {
 			return run(
 				"isPrivateIn",
 				this.lower(fieldOf(site, Field.right, node)),
 				this.readBound(this.referenceOf(left))
 			);
 		}
-		return code("binary", {
-			name: operator,
-			items: [this.lower(left), this.lower(fieldOf(site, Field.right, node))]
-		});
+		return this.lowerLinks(
+			this.linksOf(node, Field.left),
+			Field.left,
+			(link, value) =>
+				code("binary", {
+					name: /** @type {string} */ (site.textOf(Part.operator, link)),
+					items: [value, this.lower(fieldOf(site, Field.right, link))]
+				})
+		);
+	}
+
+	/**
+	 * @param {number} node an operator or a member
+	 * @param {number} field what holds its first operand
+	 * @returns {number[]} it, then each like it down the first operands
+	 */
+	linksOf(node, field) {
+		const { site } = this;
+		const type = site.type(node);
+		/** @type {number[]} */
+		const links = [];
+		let at = node;
+		while (site.type(at) === type) {
+			const first = fieldOf(site, field, at);
+			// These are lowered with what they belong to.
+			if (
+				links.length > 0 &&
+				(site.type(first) === NodeType.PrivateIdentifier ||
+					site.type(first) === NodeType.Super)
+			) {
+				break;
+			}
+			links.push(at);
+			at = first;
+		}
+		return links;
+	}
+
+	/**
+	 * Lowers a chain of operators or members, whose parts are kept in locals in
+	 * between where it is long: nothing that reads code may go too deep.
+	 * @param {number[]} links what `linksOf` found
+	 * @param {number} field what holds their first operands
+	 * @param {(link: number, first: Code) => Code} make lowers one, given its first operand
+	 * @returns {Code} the value
+	 */
+	lowerLinks(links, field, make) {
+		/** @type {Code[]} */
+		const steps = [];
+		const last = links.length - 1;
+		let value = this.lower(fieldOf(this.site, field, links[last]));
+		for (let i = last; i >= 0; i--) {
+			value = make(links[i], value);
+			if (i > 0 && (last - i) % LONGEST_CHAIN === LONGEST_CHAIN - 1) {
+				const held = this.local();
+				steps.push(setLocal(held, value), hold(held));
+				value = local(held);
+			}
+		}
+		return valueOf(...steps, value);
+	}
+
+	/**
+	 * Finds where a long chain of calls is cut in two, each on what the one before
+	 * it returned.
+	 * @param {number} node a call
+	 * @returns {number} the call to make first, `0` when the chain is short
+	 */
+	farCall(node) {
+		const { site } = this;
+		let at = node;
+		for (let left = LONGEST_CHAIN; left > 0;) {
+			const type = site.type(at);
+			if (this.known.has(at)) return 0;
+			if (type === NodeType.CallExpression) {
+				at = fieldOf(site, Field.callee, at);
+				left--;
+			} else if (type === NodeType.MemberExpression) {
+				at = fieldOf(site, Field.object, at);
+			} else {
+				return 0;
+			}
+		}
+		while (site.type(at) === NodeType.MemberExpression) {
+			at = fieldOf(site, Field.object, at);
+		}
+		return site.type(at) === NodeType.CallExpression && !this.known.has(at)
+			? at
+			: 0;
+	}
+
+	/**
+	 * @param {number} node a conditional or an `if`
+	 * @returns {number[]} it, then each one that is the last one's `else`
+	 */
+	elsesOf(node) {
+		const { site } = this;
+		const type = site.type(node);
+		/** @type {number[]} */
+		const links = [];
+		let at = node;
+		while (at !== 0 && site.type(at) === type) {
+			links.push(at);
+			at = fieldOf(site, Field.alternate, at);
+		}
+		return links;
+	}
+
+	/**
+	 * @param {number} node a conditional
+	 * @returns {Code} its value
+	 */
+	lowerConditional(node) {
+		const { site } = this;
+		const links = this.elsesOf(node);
+		const last = fieldOf(site, Field.alternate, links[links.length - 1]);
+		if (links.length < LONGEST_CHAIN) {
+			const parts = links.map((link) => [
+				truth(this.lower(fieldOf(site, Field.test, link))),
+				this.lower(fieldOf(site, Field.consequent, link))
+			]);
+			return parts.reduceRight(
+				(otherwise, [test, then]) => choose(test, then, otherwise),
+				this.lower(last)
+			);
+		}
+		const result = this.local();
+		const done = this.program.label("else");
+		return valueOf(
+			block(
+				done,
+				seq([
+					...links.map((link) =>
+						when(
+							truth(this.lower(fieldOf(site, Field.test, link))),
+							seq([
+								setLocal(
+									result,
+									this.lower(fieldOf(site, Field.consequent, link))
+								),
+								jump(done)
+							])
+						)
+					),
+					setLocal(result, this.lower(last))
+				])
+			),
+			local(result)
+		);
 	}
 
 	/**
@@ -4245,6 +4521,7 @@ class FunctionLowering {
 	 */
 	calleeText(node) {
 		const { site } = this;
+		if (this.known.has(node)) return "(intermediate value)";
 		switch (site.type(node)) {
 			case NodeType.Identifier:
 				return site.name(node);
@@ -4287,6 +4564,15 @@ class FunctionLowering {
 	lowerCall(node) {
 		const { site } = this;
 		const type = site.type(node);
+		if (type === NodeType.CallExpression) {
+			const inner = this.farCall(node);
+			if (inner !== 0) {
+				const held = this.local();
+				const before = setLocal(held, this.lower(inner));
+				this.known.set(inner, held);
+				return valueOf(before, hold(held), this.lowerCall(node));
+			}
+		}
 		if (type === NodeType.TaggedTemplateExpression) {
 			const quasi = fieldOf(site, Field.quasi, node);
 			return this.callWith(node, fieldOf(site, Field.tag, node), () => [
@@ -4671,11 +4957,10 @@ class FunctionLowering {
  */
 const parseUnit = (unit) => {
 	const { goal } = unit;
-	const root = syntax.parser.parseProgram(unit.code, 0, {
+	const { root, site } = parseSource(unit.code, {
 		sourceType: goal === "eval" ? "script" : goal,
 		importPhases: true
 	});
-	const site = /** @type {SyntaxTree} */ (syntax.parser.takeParsedTree());
 	const parameters =
 		goal === "commonjs"
 			? ["exports", "require", "module", "__filename", "__dirname"]
@@ -4905,7 +5190,8 @@ const lowerProgram = (
 			keys: program.keys,
 			statics: program.statics,
 			linker,
-			sources
+			sources,
+			recordsCalls: program.recordsCalls
 		};
 		if (inspect !== null) {
 			inspect(

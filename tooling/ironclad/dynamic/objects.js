@@ -14,7 +14,7 @@
 
 /** @import { f64, i32, i64 } from "../numbers.d.ts" */
 
-const { release } = require("../heap");
+const { allocate, release } = require("../heap");
 const {
 	callFunction,
 	copyBytes,
@@ -91,6 +91,7 @@ const {
 	TAG_SYMBOL,
 	VIEW_SIZE,
 	addFlags,
+	countBytes,
 	flagsOf,
 	fromInt,
 	fromNumber,
@@ -102,6 +103,7 @@ const {
 	isObject,
 	isString,
 	isSymbol,
+	leaveGap,
 	lengthOf,
 	newBlock,
 	newCell,
@@ -236,6 +238,16 @@ const HOOK_PREVENT_EXTENSIONS = 43;
 const HOOK_ARRAY_LENGTH = 150;
 
 // What went wrong, which `library/errors.js` puts in words.
+// What `chargeStack` counts, a third of what each path was seen to take.
+const GETTER_CHARGE = 248;
+const CALL_CHARGE = 192;
+const CONSTRUCT_CHARGE = 64;
+
+// How far a walk up the prototypes goes before it is taken for an endless one.
+const MOST_PROTOTYPES = 1048576;
+// The most elements a block of them holds.
+const MOST_ELEMENTS = 134217728;
+
 const FAIL_NOT_FUNCTION = 1;
 const FAIL_GET_OF_NULLISH = 2;
 const FAIL_SET_OF_NULLISH = 3;
@@ -256,6 +268,8 @@ const FAIL_PRIVATE_READONLY = 34;
 const FAIL_REVOKED = 40;
 const FAIL_PRIVATE_FROZEN = 41;
 const FAIL_NO_PRIVATE_TO_SET = 42;
+const FAIL_NO_PRIVATE_GETTER = 43;
+const FAIL_NO_PRIVATE_SETTER = 44;
 const FAIL_FIELD = 170;
 
 /**
@@ -336,6 +350,18 @@ function isConstructor(value) {
 }
 
 /**
+ * Counts what the runtime takes of the engine's stack before it calls back into
+ * the program, or a getter that calls itself would run out of that first.
+ * @param {i32} bytes a third of it
+ * @returns {i32} what `unprotect` takes
+ */
+function chargeStack(bytes) {
+	const top = load32(STACK_TOP);
+	store32(STACK_TOP, leaveGap(top, bytes));
+	return top;
+}
+
+/**
  * Calls back into the program, whose stack holds what the call needs.
  * @param {i64} callee a callable object
  * @param {i64} receiver what `this` is
@@ -349,9 +375,7 @@ function invoke(callee, receiver, newTarget, count, args) {
 	store64(top, callee);
 	store64(top + 8, receiver);
 	store64(top + 16, newTarget);
-	// As much as a frame, so a getter that calls itself reaches the limit too.
-	for (let at = 24; at < 64; at += 8) store64(top + at, BigInt(0));
-	store32(STACK_TOP, top + 64);
+	store32(STACK_TOP, leaveGap(top + 24, 56));
 	if (top > load32(STACK_LIMIT)) failStack();
 	const result = callFunction(low32(callee), receiver, newTarget, count, args);
 	store32(STACK_TOP, top);
@@ -409,7 +433,7 @@ function callWith(callee, receiver, count, first, second, third, fourth) {
 	store64(top + 8, second);
 	store64(top + 16, third);
 	store64(top + 24, fourth);
-	store32(STACK_TOP, top + 32);
+	store32(STACK_TOP, leaveGap(top + 32, CALL_CHARGE));
 	const result = invoke(callee, receiver, undefinedValue(), count, top);
 	store32(STACK_TOP, top);
 	return result;
@@ -456,10 +480,13 @@ function construct(callee, newTarget, count, args) {
 	if (!isConstructor(callee)) {
 		fail(FAIL_NOT_CONSTRUCTOR, callee, undefinedValue());
 	}
+	const top = chargeStack(CONSTRUCT_CHARGE);
 	if ((flagsOf(low32(callee)) & MAKES_THIS) !== 0) {
-		return invoke(callee, holeValue(), newTarget, count, args);
+		const own = invoke(callee, holeValue(), newTarget, count, args);
+		unprotect(top);
+		return own;
 	}
-	const top = protect(callee);
+	protect(callee);
 	protect(newTarget);
 	const made = createFrom(newTarget, OBJECT_PROTOTYPE, CLASS_OBJECT);
 	protect(made);
@@ -1022,7 +1049,11 @@ function reserveElements(object, count) {
 	if (count <= capacity) return;
 	let grown = capacity + (capacity >> 1) + 4;
 	if (grown < count) grown = count;
-	const elements = newBlock(grown * 8);
+	const elements = grown > MOST_ELEMENTS ? 0 : allocate(grown * 8);
+	if (elements === 0) {
+		fail(FAIL_ARRAY_LENGTH, undefinedValue(), undefinedValue());
+	}
+	countBytes(grown * 8);
 	const old = load32(object + OBJECT_ELEMENTS);
 	if (old !== 0) {
 		copyBytes(elements, old, load32(object + OBJECT_ELEMENT_COUNT) * 8);
@@ -1358,6 +1389,17 @@ function getPrototype(value) {
 }
 
 /**
+ * `getPrototype` for a walk up to the last one, which a proxy can make endless.
+ * @param {i64} value an object
+ * @param {i32} steps how many the walk has taken
+ * @returns {i64} its prototype, an object or `null`
+ */
+function getPrototypeAt(value, steps) {
+	if (steps > MOST_PROTOTYPES) failStack();
+	return getPrototype(value);
+}
+
+/**
  * @param {i64} value an object
  * @param {i64} prototype an object or `null`
  * @returns {boolean} whether it is its prototype now
@@ -1507,7 +1549,10 @@ function getFrom(value, key, receiver) {
 			if ((foundFlags() & ACCESSOR) === 0) return held;
 			const getter = getterOf(held);
 			if (!isObject(getter)) return undefinedValue();
-			return invoke(getter, receiver, undefinedValue(), 0, load32(STACK_TOP));
+			const top = chargeStack(GETTER_CHARGE);
+			const result = invoke(getter, receiver, undefinedValue(), 0, top);
+			unprotect(top);
+			return result;
 		}
 		holder = getPrototype(holder);
 	}
@@ -2381,7 +2426,15 @@ function hasNoElementsAbove(object) {
 	// What is remembered is the first realm's.
 	const isUsual =
 		load32(IS_ABROAD) === 0 && above === low32(intrinsic(ARRAY_PROTOTYPE));
-	if (isUsual && load32(PLAIN_EPOCH) === load32(EPOCH)) return true;
+	// An element added to a prototype alone ends no epoch.
+	if (
+		isUsual &&
+		load32(PLAIN_EPOCH) === load32(EPOCH) &&
+		load32(above + OBJECT_ELEMENT_COUNT) === 0 &&
+		load32(low32(intrinsic(OBJECT_PROTOTYPE)) + OBJECT_ELEMENT_COUNT) === 0
+	) {
+		return true;
+	}
 	while (above !== 0) {
 		if (
 			load32(above + OBJECT_ELEMENT_COUNT) !== 0 ||
@@ -2648,7 +2701,7 @@ function ownKeys(value) {
 	}
 	const shape = load32(object + OBJECT_SHAPE);
 	const used = load32(shape + SHAPE_COUNT);
-	if ((flagsOf(object) & SLOW_ELEMENTS) !== 0) pushIndexes(shape, keys);
+	if ((flagsOf(object) & SLOW_ELEMENTS) !== 0) pushIndexes(shape, keys, true);
 	if (kind === CLASS_ARRAY || kind === CLASS_STRING) {
 		push(keys, intrinsic(KEY_LENGTH));
 	}
@@ -2697,11 +2750,44 @@ function listsAlone(value) {
 }
 
 /**
+ * What a method that reads every element of an array needs to look at only.
+ * @param {i64} value any value
+ * @returns {i64} an array of the indexes of its elements, in order; the hole when reading the others may show, or run code
+ */
+function elementIndexes(value) {
+	const object = low32(value);
+	if (
+		classOf(value) !== CLASS_ARRAY ||
+		(flagsOf(object) & HAS_HOOKS) !== 0 ||
+		!hasNoElementsAbove(object)
+	) {
+		return holeValue();
+	}
+	const found = newArray(0, 0);
+	const elements = load32(object + OBJECT_ELEMENTS);
+	const count = load32(object + OBJECT_ELEMENT_COUNT);
+	for (let i = 0; i < count; i++) {
+		if (load64(elements + i * 8) !== holeValue()) push(found, fromInt(i));
+	}
+	const shape = load32(object + OBJECT_SHAPE);
+	if ((flagsOf(object) & SLOW_ELEMENTS) === 0) return found;
+	for (let i = 0; i < load32(shape + SHAPE_COUNT); i++) {
+		const entry = entryAt(shape, i);
+		if (isNumber(load64(entry)) && (load32(entry + 8) & ACCESSOR) !== 0) {
+			return holeValue();
+		}
+	}
+	pushIndexes(shape, found, false);
+	return found;
+}
+
+/**
  * @param {i32} shape a shape with array indexes among its keys
  * @param {i64} keys the array they go to, in order
+ * @param {boolean} isNamed whether as the program sees them, else as numbers
  * @returns {void}
  */
-function pushIndexes(shape, keys) {
+function pushIndexes(shape, keys, isNamed) {
 	const used = load32(shape + SHAPE_COUNT);
 	const sorted = newBlock((used + 1) * 8);
 	let count = 0;
@@ -2719,7 +2805,10 @@ function pushIndexes(shape, keys) {
 		store64(sorted + end * 8, greatest);
 		sink(sorted, 0, end);
 	}
-	for (let i = 0; i < count; i++) push(keys, keyValue(load64(sorted + i * 8)));
+	for (let i = 0; i < count; i++) {
+		const key = load64(sorted + i * 8);
+		push(keys, isNamed ? keyValue(key) : key);
+	}
 	release(sorted);
 }
 
@@ -2909,8 +2998,11 @@ function getPrivate(value, key) {
 	const entry = entryAt(load32(object + OBJECT_SHAPE), index);
 	if ((load32(entry + 8) & ACCESSOR) === 0) return held;
 	const getter = getterOf(held);
-	if (!isObject(getter)) fail(FAIL_NO_PRIVATE, key, value);
-	return invoke(getter, value, undefinedValue(), 0, load32(STACK_TOP));
+	if (!isObject(getter)) fail(FAIL_NO_PRIVATE_GETTER, key, value);
+	const top = chargeStack(GETTER_CHARGE);
+	const result = invoke(getter, value, undefinedValue(), 0, top);
+	unprotect(top);
+	return result;
 }
 
 /**
@@ -2927,7 +3019,7 @@ function setPrivate(value, key, held) {
 	const flags = load32(entryAt(load32(object + OBJECT_SHAPE), index) + 8);
 	if ((flags & ACCESSOR) !== 0) {
 		const setter = setterOf(load64(place));
-		if (!isObject(setter)) fail(FAIL_PRIVATE_READONLY, key, value);
+		if (!isObject(setter)) fail(FAIL_NO_PRIVATE_SETTER, key, value);
 		callWith(
 			setter,
 			value,
@@ -3183,6 +3275,7 @@ module.exports = {
 	call,
 	callHook,
 	callWith,
+	chargeStack,
 	classOf,
 	classPrototype,
 	construct,
@@ -3196,6 +3289,7 @@ module.exports = {
 	defineCached,
 	defineData,
 	deleteProperty,
+	elementIndexes,
 	elementPlace,
 	enterRealm,
 	entryAt,
@@ -3218,6 +3312,7 @@ module.exports = {
 	getOwn,
 	getPrivate,
 	getPrototype,
+	getPrototypeAt,
 	getSeen,
 	getterOf,
 	has,

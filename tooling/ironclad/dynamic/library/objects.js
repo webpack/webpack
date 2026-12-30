@@ -393,13 +393,13 @@ const defineAccessor = (self, name, method, isGetter) => {
 const lookUpAccessor = (self, name, isGetter) => {
 	let object = runtime.toObject(self);
 	const key = runtime.toPropertyKey(name);
-	while (object !== null) {
+	for (let steps = 0; object !== null; steps++) {
 		if (runtime.getOwn(object, key)) {
 			if ((runtime.foundFlags() & ACCESSOR) === 0) return undefined;
 			const held = runtime.foundValue();
 			return isGetter ? runtime.getterOf(held) : runtime.setterOf(held);
 		}
-		object = runtime.getPrototype(object);
+		object = runtime.getPrototypeAt(object, steps);
 	}
 	return undefined;
 };
@@ -442,9 +442,9 @@ defineMethods(prototype, {
 		if (!runtime.isObject(value)) return false;
 		const object = runtime.toObject(this);
 		let above = runtime.getPrototype(value);
-		while (above !== null) {
+		for (let steps = 1; above !== null; steps++) {
 			if (above === object) return true;
-			above = runtime.getPrototype(above);
+			above = runtime.getPrototypeAt(above, steps);
 		}
 		return false;
 	},

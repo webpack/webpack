@@ -15,15 +15,18 @@ const syntax = require("../../../lib/javascript/syntax");
 const { assemble } = require("./bytecode");
 const { INTRINSICS } = require("./intrinsics");
 const { lowerEvaluated, lowerFunctionSource, readScopes } = require("./lower");
+const { describeParseError, parseSource } = require("./parse");
 const { fieldOf } = require("./scopes");
 
 const { Field, NodeType } = syntax.parser;
 
 /** @import { SyntaxTree } from "../../../lib/javascript/syntax-core.js" */
 /** @import { LoweredFunction } from "./lower.js" */
+/** @import { Parsed } from "./parse.js" */
 /** @import { OuterScopes, Scope } from "./scopes.js" */
 
-/** @typedef {{ root: number, site: SyntaxTree }} Parsed */
+// The text that was parsed last.
+let parsing = "";
 
 /**
  * @param {string} text a source
@@ -31,16 +34,13 @@ const { Field, NodeType } = syntax.parser;
  * @returns {Parsed} its tree
  */
 const parse = (text, strict) => {
-	const root = syntax.parser.parseProgram(text, 0, {
+	parsing = text;
+	return parseSource(text, {
 		sourceType: "script",
-		allowHashBang: false,
+		allowHashBang: true,
 		importPhases: true,
 		strict
 	});
-	return {
-		root,
-		site: /** @type {SyntaxTree} */ (syntax.parser.takeParsedTree())
-	};
 };
 
 /**
@@ -152,11 +152,16 @@ const guarded = (make) => {
 	try {
 		return make();
 	} catch (err) {
-		if (err instanceof SyntaxError) return err.message;
 		if (err instanceof RangeError) return undefined;
+		if (err instanceof SyntaxError) {
+			return err.message.startsWith("Not enough stack")
+				? undefined
+				: describeParseError(parsing, err);
+		}
 		throw err;
 	} finally {
 		source = "";
+		parsing = "";
 	}
 };
 

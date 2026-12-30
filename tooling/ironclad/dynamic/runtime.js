@@ -96,6 +96,8 @@ const {
 	ITERATION_NEXT,
 	OBJECT_ELEMENTS,
 	OBJECT_ELEMENT_COUNT,
+	STACK_LIMIT,
+	STACK_TOP,
 	TAG_INTERNAL,
 	addCaches,
 	addFlags,
@@ -163,6 +165,7 @@ const {
 	catchInterpreted,
 	edgeOfCode,
 	enterInterpreted,
+	findCall,
 	interpret,
 	interpretedCode,
 	newCode,
@@ -231,6 +234,7 @@ const {
 	defineCached,
 	defineData,
 	deleteProperty,
+	elementIndexes,
 	elementPlace,
 	enterRealm,
 	enumerableNames,
@@ -251,6 +255,7 @@ const {
 	getOwn,
 	getPrivate,
 	getPrototype,
+	getPrototypeAt,
 	getSeen,
 	getterOf,
 	has,
@@ -354,6 +359,7 @@ const {
 	newRegExp,
 	nextIndex,
 	patternPart,
+	pushEdges,
 	replaceByText,
 	splitByPattern
 } = require("./regexp-results");
@@ -416,9 +422,15 @@ const CLASS_SET_ITERATOR = 55;
 
 // A block's header: see `heap.js`.
 const HEADER = 8;
+// An object the library answers for, and a property with a getter or a setter.
+const HAS_HOOKS = 16;
+const ACCESSOR = 8;
+// How much of the stack a realm's library may take as it starts.
+const REALM_STACK = 65536;
 
 const FAIL_NOT_ITERABLE = 26;
 const FAIL_NOT_AN_OBJECT = 27;
+const FAIL_NOT_AN_ITERATOR = 28;
 const FAIL_NOT_FUNCTION = 1;
 const FAIL_GET_OF_NULLISH = 2;
 const FAIL_SET_OF_NULLISH = 3;
@@ -455,6 +467,8 @@ function start() {
  * @returns {i32} its table of intrinsics
  */
 function newRealm(isHidden) {
+	// Half a library could not even say that the stack ended.
+	if (load32(STACK_TOP) + REALM_STACK > load32(STACK_LIMIT)) failStack();
 	newIntrinsics();
 	for (let i = SHARED_FIRST; i <= SHARED_LAST; i++) {
 		setIntrinsic(i, load64(load32(HOME_REALM) + i * 8));
@@ -550,11 +564,27 @@ function iteratesWith(value, method, prototype, next) {
 	return (
 		isObject(expected) &&
 		isObject(intrinsic(method)) &&
-		get(value, intrinsic(SYMBOL_ITERATOR)) === intrinsic(method) &&
+		peek(value, intrinsic(SYMBOL_ITERATOR)) === intrinsic(method) &&
 		getOwn(intrinsic(prototype), intrinsic(WORD_NEXT)) &&
 		foundValue() === expected &&
 		!has(intrinsic(prototype), intrinsic(WORD_RETURN))
 	);
+}
+
+/**
+ * @param {i64} value an object
+ * @param {i64} key a key
+ * @returns {i64} its property's value, `undefined` when reading that runs code
+ */
+function peek(value, key) {
+	let holder = value;
+	while (isObject(holder) && (objectFlags(holder) & HAS_HOOKS) === 0) {
+		if (getOwn(holder, key)) {
+			return (foundFlags() & ACCESSOR) === 0 ? foundValue() : undefinedValue();
+		}
+		holder = getPrototype(holder);
+	}
+	return undefinedValue();
 }
 
 /**
@@ -658,7 +688,7 @@ function startIterator(value) {
  */
 function iteratorOf(iterator) {
 	if (!isObject(iterator)) {
-		fail(FAIL_NOT_AN_OBJECT, iterator, undefinedValue());
+		fail(FAIL_NOT_AN_ITERATOR, iterator, undefinedValue());
 	}
 	const top = protect(iterator);
 	const next = get(iterator, intrinsic(WORD_NEXT));
@@ -757,12 +787,15 @@ function nextResult(iterator) {
 
 /**
  * `IteratorStep`, whose value nothing reads.
- * @param {i64} iterator an iterator's record, no plain array's
+ * @param {i64} iterator an iterator's record
  * @returns {boolean} whether it had one more
  */
 function skipItem(iterator) {
 	const record = low32(iterator);
 	if (load64(record + ENDED) !== undefinedValue()) return false;
+	if (load64(record + ITEMS) !== undefinedValue()) {
+		return stepIterator(iterator) !== holeValue();
+	}
 	if (!isObject(nextResult(iterator))) return false;
 	store64(record + ENDED, undefinedValue());
 	return true;
@@ -1419,6 +1452,7 @@ module.exports = {
 	detach,
 	edgeOfCode,
 	elementAt,
+	elementIndexes,
 	enterInterpreted,
 	enterRealm,
 	enumerableNames,
@@ -1431,6 +1465,7 @@ module.exports = {
 	failCall,
 	failStack,
 	fillView,
+	findCall,
 	findForward,
 	findInView,
 	findLastText,
@@ -1457,6 +1492,7 @@ module.exports = {
 	getOwn,
 	getPrivate,
 	getPrototype,
+	getPrototypeAt,
 	getSuper,
 	getValue,
 	getterOf,
@@ -1576,6 +1612,7 @@ module.exports = {
 	proxyTarget,
 	push,
 	pushAll,
+	pushEdges,
 	pushHole,
 	quickCodeAt,
 	quickPop,

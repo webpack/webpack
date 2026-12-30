@@ -50,6 +50,7 @@ const {
 const { pow } = require("./math");
 const {
 	callWith,
+	chargeStack,
 	dataOf,
 	elementPlace,
 	extraOf,
@@ -57,6 +58,7 @@ const {
 	get,
 	getCached,
 	getPrototype,
+	getPrototypeAt,
 	has,
 	intrinsic,
 	isCallable,
@@ -84,7 +86,6 @@ const WORD_BIGINT = 74;
 const WORD_DEFAULT = 75;
 const WORD_VALUE_OF = 76;
 const WORD_TO_STRING = 77;
-const WORD_VALUE = 80;
 const KEY_PROTOTYPE = 14;
 // Whether a string is the one that names properties: see `cells.js`.
 const IS_ATOM = 1;
@@ -98,8 +99,12 @@ const SYMBOL_HAS_INSTANCE = 97;
 const HINT_DEFAULT = 0;
 const HINT_NUMBER = 1;
 const HINT_STRING = 2;
+// What `chargeStack` counts for `toPrimitive` and what it calls.
+const PRIMITIVE_CHARGE = 144;
 
 const FAIL_NOT_FUNCTION = 1;
+const FAIL_GET_OF_NULLISH = 2;
+const FAIL_SET_OF_NULLISH = 3;
 const FAIL_READONLY = 4;
 const FAIL_SYMBOL_TO_STRING = 11;
 const FAIL_SYMBOL_TO_NUMBER = 12;
@@ -170,7 +175,8 @@ function typeOf(value) {
  */
 function toPrimitive(value, hint) {
 	if (!isObject(value)) return value;
-	const top = protect(value);
+	const top = chargeStack(PRIMITIVE_CHARGE);
+	protect(value);
 	const method = get(value, intrinsic(SYMBOL_TO_PRIMITIVE));
 	if (!isNullish(method)) {
 		if (!isCallable(method)) {
@@ -195,8 +201,9 @@ function toPrimitive(value, hint) {
 		unprotect(top);
 		return result;
 	}
+	const result = ordinaryToPrimitive(value, hint);
 	unprotect(top);
-	return ordinaryToPrimitive(value, hint);
+	return result;
 }
 
 /**
@@ -643,12 +650,12 @@ function ordinaryHasInstance(target, value) {
 	}
 	protect(prototype);
 	let above = getPrototype(value);
-	while (isObject(above)) {
+	for (let steps = 1; isObject(above); steps++) {
 		if (above === prototype) {
 			unprotect(top);
 			return true;
 		}
-		above = getPrototype(above);
+		above = getPrototypeAt(above, steps);
 	}
 	unprotect(top);
 	return false;
@@ -678,14 +685,12 @@ function getValue(value, name) {
 	if (isNumber(name) && isView(value)) return viewAt(value, numberOf(name));
 	const place = elementPlace(value, name);
 	if (place !== 0) return load64(place);
-	if (isString(name) && !isNullish(value)) {
+	if (isNullish(value)) fail(FAIL_GET_OF_NULLISH, value, name);
+	if (isString(name)) {
 		const key = toKey(name);
 		return isNumber(key) ? get(value, key) : getCached(value, key, 0);
 	}
-	if (isNumber(name) || isNullish(value)) {
-		if (isNumber(name)) return get(value, toKey(name));
-		return get(value, isObject(name) ? name : toPropertyKey(name));
-	}
+	if (isNumber(name)) return get(value, toKey(name));
 	const top = protect(value);
 	const key = toPropertyKey(name);
 	protect(key);
@@ -725,9 +730,10 @@ function setValue(value, name, held, strict) {
 		set(value, toKey(name), held, strict);
 		return;
 	}
+	if (isNullish(value)) fail(FAIL_SET_OF_NULLISH, value, name);
 	const top = protect(value);
 	protect(held);
-	const key = isNullish(value) ? intrinsic(WORD_VALUE) : toPropertyKey(name);
+	const key = toPropertyKey(name);
 	unprotect(top);
 	set(value, key, held, strict);
 }

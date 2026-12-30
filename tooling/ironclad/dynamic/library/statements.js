@@ -19,6 +19,8 @@ const ENUMERABLE = 2;
 const CONFIGURABLE = 4;
 const IS_ACCESSOR = 8;
 const CLASS_ARGUMENTS = 9;
+// Of a function written outside strict mode.
+const IS_SLOPPY = 1024;
 
 const lexicals = runtime.newObject(null, 0);
 runtime.GLOBAL_LEXICALS(lexicals);
@@ -137,9 +139,9 @@ runtime.ENUMERATE((value) => {
 		if (listed !== undefined) return listed;
 	}
 	let seen;
-	while (object !== null) {
+	for (let steps = 0; object !== null; steps++) {
 		const own = runtime.ownKeys(object);
-		const above = isAlone ? null : runtime.getPrototype(object);
+		const above = isAlone ? null : runtime.getPrototypeAt(object, steps);
 		for (let i = 0; i < own.length; i++) {
 			const name = own[i];
 			if (typeof name === "symbol") continue;
@@ -179,7 +181,12 @@ runtime.NEW_TEMPLATE((cooked, raw) => {
 	return cooked;
 });
 
-runtime.NEW_ARGUMENTS((values, callee) => {
+/**
+ * @param {unknown[]} values a function's arguments
+ * @param {Function | undefined} callee the function, for one outside strict mode
+ * @returns {object} its `arguments`
+ */
+const newArguments = (values, callee) => {
 	const object = runtime.newObject(runtime.OBJECT_PROTOTYPE(), CLASS_ARGUMENTS);
 	defineValue(object, "length", values.length, HIDDEN);
 	runtime.moveElements(object, values);
@@ -196,6 +203,21 @@ runtime.NEW_ARGUMENTS((values, callee) => {
 		defineValue(object, "callee", callee, HIDDEN);
 	}
 	return object;
+};
+runtime.NEW_ARGUMENTS(newArguments);
+
+runtime.READ_CALL((value, name) => {
+	if (
+		typeof value !== "function" ||
+		(runtime.objectFlags(value) & IS_SLOPPY) === 0 ||
+		runtime.getOwn(value, runtime.toKey(name))
+	) {
+		return value[name];
+	}
+	const found = runtime.findCall(value, name === "caller");
+	return name === "caller" || found === null
+		? found
+		: newArguments(found, value);
 });
 
 runtime.SET_FUNCTION_NAME((key, prefix) => {

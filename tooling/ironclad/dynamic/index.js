@@ -68,6 +68,7 @@ const EVALUATOR_FILES = new Set(
 		path.join(__dirname, "intrinsics.js"),
 		path.join(__dirname, "lower.js"),
 		path.join(__dirname, "modules.js"),
+		path.join(__dirname, "parse.js"),
 		path.join(__dirname, "scopes.js"),
 		path.join(PARSER, "javascript/data.js"),
 		path.join(PARSER, "javascript/regexp.js"),
@@ -598,14 +599,24 @@ const addCrossing = (module, binaryen) => {
  * @param {BinaryenModule} module the module
  * @param {Binaryen} binaryen Binaryen
  * @param {LoweredProgram} program the program
- * @param {{ units: Unit[], first: number, prefix: string, tableBase: number, signatures: Map<string, RuntimeSignature>, isSplit: boolean, base: number | undefined, cold: number }} options its files, the place of the first one among all, what its names start with, where its functions go in the table, the runtime's signatures, whether that is another module, where its values are when that is fixed and how many functions are cold
+ * @param {{ units: Unit[], first: number, prefix: string, tableBase: number, signatures: Map<string, RuntimeSignature>, isSplit: boolean, base: number | undefined, cold: number, isPlain?: boolean }} options its files, the place of the first one among all, what its names start with, where its functions go in the table, the runtime's signatures, whether that is another module, where its values are when that is fixed, how many functions are cold and whether it is not optimized
  * @returns {{ start: string, end: number }} the function that starts it, and where its values end
  */
 const addProgram = (
 	module,
 	binaryen,
 	program,
-	{ units, first, prefix, tableBase, signatures, isSplit, base, cold }
+	{
+		units,
+		first,
+		prefix,
+		tableBase,
+		signatures,
+		isSplit,
+		base,
+		cold,
+		isPlain = false
+	}
 ) => {
 	const { i32, i64, none } = binaryen;
 	const names = isSplit ? new Map() : exportedFunctions(module, binaryen);
@@ -651,6 +662,7 @@ const addProgram = (
 		tableBase,
 		base,
 		isShared: hasInterpreter,
+		isPlain,
 		cold
 	});
 	const literals = emitter.emit();
@@ -1569,7 +1581,8 @@ const compileDynamic = async (
 			signatures: library.signatures,
 			isSplit,
 			base,
-			cold: isSmall ? program.functions.length : 0
+			cold: isSmall ? program.functions.length : 0,
+			isPlain: !optimize
 		});
 		if (!isSplit) {
 			// The program's values go after the library's: both are made room for first.

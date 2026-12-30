@@ -340,6 +340,17 @@ function newMatch(record) {
 }
 
 /**
+ * Keeps where the last match is, for when others follow it.
+ * @param {i64} edges an array the edges of the match and of its groups are added to
+ * @returns {i32} how many those are
+ */
+function pushEdges(edges) {
+	const count = matchGroups() * 2;
+	for (let i = 0; i < count; i++) push(edges, fromInt(matchEdge(i)));
+	return count;
+}
+
+/**
  * Every match of a pattern.
  * @param {i64} record its record
  * @param {i64} input the text
@@ -652,6 +663,7 @@ module.exports = {
 	newRegExp,
 	nextIndex,
 	patternPart,
+	pushEdges,
 	replaceByText,
 	splitByPattern
 };

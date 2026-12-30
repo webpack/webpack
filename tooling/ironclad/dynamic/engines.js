@@ -25,7 +25,7 @@ const {
 	asScope,
 	asScript
 } = require("./engines-qunit");
-const { runAll, serve, summarize } = require("./workers");
+const { expectCrash, runAll, serve, summarize } = require("./workers");
 const { EVALUATOR_PART } = require("./index");
 
 /** @import { Unit } from "./lower.js" */
@@ -122,9 +122,13 @@ var testRunner = undefined;
  * @returns {string} its name and message
  */
 const describeError = (err) => {
-	const { name, message } =
-		/** @type {{ name?: unknown, message?: unknown }} */ (new Object(err));
-	return message === undefined ? String(err) : `${name}: ${message}`;
+	try {
+		const { name, message } =
+			/** @type {{ name?: unknown, message?: unknown }} */ (new Object(err));
+		return message === undefined ? String(err) : `${name}: ${message}`;
+	} catch (_err) {
+		return "an object that throws once it is shown";
+	}
 };
 
 /**
@@ -260,7 +264,9 @@ const runTest = async (name) => {
 	const [suite, checkout, test] = name.split("\n", 3);
 	const { units, reason } = readTest(SUITES[suite], checkout, test);
 	if (reason !== "") return `${SKIPPED}${reason}`;
+	expectCrash(`${SKIPPED}Node.js crashed or never ended`);
 	const expected = await runOnNode(units);
+	expectCrash();
 	if (expected.error !== "") return `${SKIPPED}on Node.js ${expected.error}`;
 	const actual = await runCompiled(units);
 	if (actual.error !== "") {

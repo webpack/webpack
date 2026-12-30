@@ -494,15 +494,20 @@ defineConstructor(
 		const outside = `Start offset ${showPlain(byteOffset)} is outside the bounds of the buffer`;
 		const offset = toIndex(byteOffset, outside);
 		checkAttached(buffer, "DataView constructor");
-		if (offset > runtime.bufferLength(buffer)) throw new RangeError(outside);
+		// Converting the length may detach it, which is looked for only after.
+		const total = runtime.bufferLength(buffer);
+		if (offset > total) throw new RangeError(outside);
 		let length = -1;
 		if (byteLength !== undefined) {
-			length = toIndex(byteLength, `Invalid DataView length ${byteLength}`);
-			if (offset + length > runtime.bufferLength(buffer)) {
+			length = toIndex(
+				byteLength,
+				`Invalid DataView length ${showPlain(byteLength)}`
+			);
+			if (offset + length > total) {
 				throw new RangeError(`Invalid DataView length ${length}`);
 			}
 		} else if (runtime.bufferMaximum(buffer) === -1) {
-			length = runtime.bufferLength(buffer) - offset;
+			length = total - offset;
 		}
 		const view = runtime.createFrom(
 			new.target,

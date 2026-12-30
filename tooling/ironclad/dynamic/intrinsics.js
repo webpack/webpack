@@ -235,7 +235,9 @@ const INTRINSICS = {
 	LIST_FORMAT_PROTOTYPE: 365,
 	RELATIVE_TIME_FORMAT_PROTOTYPE: 366,
 	SEGMENTER_PROTOTYPE: 367,
-	DISPLAY_NAMES_PROTOTYPE: 368
+	DISPLAY_NAMES_PROTOTYPE: 368,
+	// What `arguments` and `caller` of a function outside strict mode give.
+	READ_CALL: 400
 };
 
 module.exports = { INTRINSICS };

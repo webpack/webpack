@@ -16,7 +16,7 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { AggregateError, TypeError, show } = require("./errors");
+const { AggregateError, TypeError, show, showPlain } = require("./errors");
 
 const CLASS_PROMISE = 70;
 // The place of `PROMISE_PROTOTYPE` among the intrinsics.
@@ -254,10 +254,14 @@ const anonymous = (callback) => callback;
 /**
  * `NewPromiseCapability`.
  * @param {Function} constructor a constructor of promises
+ * @param {string=} method the method of `Promise` that needs one
  * @returns {Capability} a new promise of it, and what settles that
  */
-const newCapability = (constructor) => {
+const newCapability = (constructor, method = "") => {
 	if (constructor === PromiseClass) return makeResolving(newPromise());
+	if (method !== "" && !runtime.isObject(constructor)) {
+		throw new TypeError(`Promise.${method} called on non-object`);
+	}
 	if (!runtime.isConstructor(constructor)) {
 		throw new TypeError(`${show(constructor)} is not a constructor`);
 	}
@@ -416,7 +420,7 @@ defineMethods(prototype, {
 	then(onFulfilled, onRejected) {
 		if (!isPromise(this)) {
 			throw new TypeError(
-				`Method Promise.prototype.then called on incompatible receiver ${show(this)}`
+				`Method Promise.prototype.then called on incompatible receiver ${showPlain(this)}`
 			);
 		}
 		const constructor = speciesConstructor(this, PromiseClass);
@@ -525,6 +529,7 @@ const ALL = 0;
 const ALL_SETTLED = 1;
 const ANY = 2;
 const RACE = 3;
+const METHODS = ["all", "allSettled", "any", "race"];
 
 /**
  * @param {number} kind which combinator
@@ -560,7 +565,7 @@ const include = (kind, combination, key, promise) => {
  * @returns {object} the promise of the outcome
  */
 const combine = (constructor, iterable, kind) => {
-	const capability = newCapability(constructor);
+	const capability = newCapability(constructor, METHODS[kind]);
 	let iterator;
 	try {
 		const resolve = resolveOf(constructor);
@@ -689,7 +694,7 @@ defineMethods(PromiseClass, {
 		return promiseResolve(this, result);
 	},
 	withResolvers() {
-		const { promise, resolve, reject } = newCapability(this);
+		const { promise, resolve, reject } = newCapability(this, "withResolvers");
 		return { promise, resolve, reject };
 	},
 	get [runtime.SYMBOL_SPECIES()]() {

@@ -30,7 +30,14 @@ const {
 	stringToLowerCase,
 	stringToUpperCase
 } = require("../strings");
-const { SCRATCH, fromText, textOf } = require("./cells");
+const {
+	MAXIMUM_LENGTH,
+	SCRATCH,
+	fromText,
+	textOf,
+	undefinedValue
+} = require("./cells");
+const { fail } = require("./objects");
 const {
 	CANONICAL,
 	CASED,
@@ -45,6 +52,7 @@ const {
 
 // `CHARACTERS` of `strings.js`.
 const CHARACTERS = 12;
+const FAIL_STRING_LENGTH = 15;
 
 // The slots past those of `math.js` in the runtime's scratch memory: where each
 // table read is, `0` before, then the string of code points being made.
@@ -223,10 +231,18 @@ function hasProperty(table, point) {
  */
 function startPoints(capacity) {
 	const block = allocate(capacity * 4);
-	if (block === 0) trap();
+	if (block === 0) failLength();
 	setSlot(POINTS_AT, block);
 	setSlot(POINT_COUNT, 0);
 	setSlot(POINT_CAPACITY, capacity);
+}
+
+/**
+ * Throws as no string is long enough.
+ * @returns {void}
+ */
+function failLength() {
+	fail(FAIL_STRING_LENGTH, undefinedValue(), undefinedValue());
 }
 
 /**
@@ -239,7 +255,10 @@ function addPoint(point) {
 	let block = slotOf(POINTS_AT);
 	if (count === capacity) {
 		const grown = allocate(capacity * 8);
-		if (grown === 0) trap();
+		if (grown === 0) {
+			release(block);
+			failLength();
+		}
 		copyBytes(grown, block, count * 4);
 		release(block);
 		block = grown;
@@ -262,6 +281,10 @@ function finishPoints() {
 		const point = load32(block + i * 4) & LAST_POINT;
 		every |= point;
 		if (point > 0xffff) length++;
+	}
+	if (length > MAXIMUM_LENGTH) {
+		release(block);
+		failLength();
 	}
 	const isWide = every > 0xff;
 	const text = stringNew(length, isWide ? 2 : 1);

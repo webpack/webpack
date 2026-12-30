@@ -37,7 +37,7 @@ const VARIABLE_KINDS = [
 
 /** @typedef {"var" | "let" | "const" | "class" | "function" | "param" | "catch" | "self" | "hidden" | "import"} VariableKind */
 /** @typedef {"function" | "arrow" | "method" | "getter" | "setter" | "constructor" | "derived" | "fields" | "static" | "program" | "eval"} FunctionKind */
-/** @typedef {"function" | "body" | "block" | "switch" | "with" | "class" | "program"} ScopeKind */
+/** @typedef {"function" | "body" | "block" | "switch" | "with" | "class" | "heritage" | "program"} ScopeKind */
 
 /**
  * A binding of the program, or one the language keeps: `this`, `new.target`,
@@ -230,11 +230,14 @@ class FunctionInfo {
 	}
 }
 
+// Where a name the source does not write is.
+const NOWHERE = -1;
+
 /**
  * One name in the source, and what it means.
  * @typedef {object} Reference
  * @property {string} name the name
- * @property {number} start where it is
+ * @property {number} start where it is, `NOWHERE` when the source does not write it
  * @property {Scope} scope the scope it is in
  * @property {Variable | null} variable its binding, `null` for a global
  * @property {boolean} checked whether it may be read before that is initialized
@@ -668,7 +671,7 @@ const analyze = (
 	 */
 	const referHidden = (name, scope) => {
 		scope.owner.receiver.scope.declare(name, "hidden");
-		refer(name, 0, scope);
+		refer(name, NOWHERE, scope);
 	};
 
 	/**
@@ -854,7 +857,9 @@ const analyze = (
 			if (isInert(site, node)) variable.kept = site.start(node);
 		}
 		const superClass = fieldOf(site, Field.superClass, node);
-		if (superClass !== 0) walk(superClass, scope);
+		if (superClass !== 0) {
+			walk(superClass, new Scope("heritage", scope, scope.owner));
+		}
 		const body = fieldOf(site, Field.body, node);
 		const elements = listOf(site, Field.body, body);
 		for (const element of elements) {
@@ -879,7 +884,7 @@ const analyze = (
 		instance.start = site.start(node);
 		fields.set(body, instance);
 		// A constructor reads it, one the class leaves out too.
-		refer("%fields", 0, instance.scope);
+		refer("%fields", NOWHERE, instance.scope);
 		const own = new FunctionInfo(0, "static", outer.owner, true);
 		own.scope.parent = scope;
 		own.start = site.start(node);
@@ -902,10 +907,18 @@ const analyze = (
 				// A field's computed name is read once, with the class.
 				if (type === NodeType.PropertyDefinition) {
 					scope.declare(`key ${element}`, "hidden");
-					refer(`key ${element}`, 0, isStatic ? own.scope : instance.scope);
+					refer(
+						`key ${element}`,
+						NOWHERE,
+						isStatic ? own.scope : instance.scope
+					);
 				}
 			} else if (site.type(key) === NodeType.PrivateIdentifier) {
-				refer(`#${site.name(key)}`, 0, isStatic ? own.scope : instance.scope);
+				refer(
+					`#${site.name(key)}`,
+					NOWHERE,
+					isStatic ? own.scope : instance.scope
+				);
 			}
 			const value = fieldOf(site, Field.value, element);
 			// A private method is made once, and given to each new object.
@@ -915,7 +928,7 @@ const analyze = (
 				!isStatic
 			) {
 				scope.declare(`method ${element}`, "hidden");
-				refer(`method ${element}`, 0, instance.scope);
+				refer(`method ${element}`, NOWHERE, instance.scope);
 				referHidden("this", instance.scope);
 			}
 			if (type === NodeType.PropertyDefinition) {
@@ -939,7 +952,7 @@ const analyze = (
 			);
 			if (kind === "constructor") {
 				const info = /** @type {FunctionInfo} */ (functions.get(value));
-				refer("%fields", 0, info.scope);
+				refer("%fields", NOWHERE, info.scope);
 				referHidden("this", info.scope);
 			}
 		}
@@ -987,7 +1000,7 @@ const analyze = (
 				return;
 			}
 			case NodeType.PrivateIdentifier:
-				references.set(node, refer(`#${site.name(node)}`, 0, scope));
+				references.set(node, refer(`#${site.name(node)}`, NOWHERE, scope));
 				return;
 			case NodeType.ThisExpression:
 				referHidden("this", scope);
@@ -1001,24 +1014,11 @@ const analyze = (
 				referHidden("%callee", scope);
 				referHidden("this", scope);
 				return;
+			case NodeType.BinaryExpression:
+			case NodeType.LogicalExpression:
 			case NodeType.CallExpression:
-				if (site.type(fieldOf(site, Field.callee, node)) === NodeType.Super) {
-					referHidden("new.target", scope);
-					// Its class's fields, read as `super()` returns.
-					refer("%fields", 0, scope);
-				} else if (isDirectEval(site, node)) {
-					keepScopes(node, scope);
-				}
-				break;
 			case NodeType.MemberExpression:
-				walk(fieldOf(site, Field.object, node), scope);
-				if (
-					site.flag(Flag.computed, node) ||
-					site.type(fieldOf(site, Field.property, node)) ===
-						NodeType.PrivateIdentifier
-				) {
-					walk(fieldOf(site, Field.property, node), scope);
-				}
+				walkChain(node, scope);
 				return;
 			case NodeType.Property: {
 				if (site.flag(Flag.computed, node)) {
@@ -1159,9 +1159,9 @@ const analyze = (
 					// Annex B lets a `var` go past a parameter that is one name.
 					declarePattern(
 						param,
-						site.type(param) === NodeType.Identifier ? "catch" : "param",
+						site.type(param) === NodeType.Identifier ? "catch" : "let",
 						clause,
-						-1
+						site.end(param)
 					);
 					walkPattern(param, clause);
 				}
@@ -1176,11 +1176,26 @@ const analyze = (
 				walkBody(fieldOf(site, Field.body, node), inner);
 				return;
 			}
-			case NodeType.IfStatement:
-				walk(fieldOf(site, Field.test, node), scope);
-				walkBody(fieldOf(site, Field.consequent, node), scope);
-				walkBody(fieldOf(site, Field.alternate, node), scope);
+			case NodeType.IfStatement: {
+				let link = node;
+				while (link !== 0 && site.type(link) === type) {
+					walk(fieldOf(site, Field.test, link), scope);
+					walkBody(fieldOf(site, Field.consequent, link), scope);
+					link = fieldOf(site, Field.alternate, link);
+				}
+				walkBody(link, scope);
 				return;
+			}
+			case NodeType.ConditionalExpression: {
+				let link = node;
+				while (site.type(link) === type) {
+					walk(fieldOf(site, Field.test, link), scope);
+					walk(fieldOf(site, Field.consequent, link), scope);
+					link = fieldOf(site, Field.alternate, link);
+				}
+				walk(link, scope);
+				return;
+			}
 			case NodeType.LabeledStatement:
 				walkBody(fieldOf(site, Field.body, node), scope);
 				return;
@@ -1214,6 +1229,54 @@ const analyze = (
 		const children = [];
 		site.pushChildren(node, children);
 		for (const child of children) walk(child, scope);
+	};
+
+	/**
+	 * Walks operators, calls and members down their first operands without a
+	 * call for each one, as a chain of them may have thousands.
+	 * @param {number} node an expression
+	 * @param {Scope} scope the scope it is in
+	 * @returns {void}
+	 */
+	const walkChain = (node, scope) => {
+		/** @type {number[]} */
+		const rest = [];
+		let first = node;
+		for (;;) {
+			const type = site.type(first);
+			if (
+				type === NodeType.BinaryExpression ||
+				type === NodeType.LogicalExpression
+			) {
+				rest.push(fieldOf(site, Field.right, first));
+				first = fieldOf(site, Field.left, first);
+			} else if (type === NodeType.MemberExpression) {
+				const property = fieldOf(site, Field.property, first);
+				if (
+					site.flag(Flag.computed, first) ||
+					site.type(property) === NodeType.PrivateIdentifier
+				) {
+					rest.push(property);
+				}
+				first = fieldOf(site, Field.object, first);
+			} else if (type === NodeType.CallExpression) {
+				const callee = fieldOf(site, Field.callee, first);
+				if (site.type(callee) === NodeType.Super) {
+					referHidden("new.target", scope);
+					// Its class's fields, read as `super()` returns.
+					refer("%fields", NOWHERE, scope);
+				} else if (isDirectEval(site, first)) {
+					keepScopes(first, scope);
+				}
+				const given = listOf(site, Field.arguments, first);
+				for (let i = given.length - 1; i >= 0; i--) rest.push(given[i]);
+				first = callee;
+			} else {
+				break;
+			}
+		}
+		walk(first, scope);
+		for (let i = rest.length - 1; i >= 0; i--) walk(rest[i], scope);
 	};
 
 	/**
@@ -1252,7 +1315,7 @@ const analyze = (
 		for (const name of ["this", "new.target", "%callee"]) {
 			referHidden(name, scope);
 		}
-		refer("%fields", 0, scope);
+		refer("%fields", NOWHERE, scope);
 		if (
 			!receiver.isOuter &&
 			receiver.kind !== "fields" &&
@@ -1427,7 +1490,7 @@ const analyze = (
 			/** @type {Reference} */
 			const reference = {
 				name,
-				start: 0,
+				start: NOWHERE,
 				scope,
 				variable: null,
 				checked: false,
@@ -1673,7 +1736,10 @@ const bind = (reference, goal) => {
 	/** @type {Scope | null} */
 	let at = scope;
 	while (at !== null) {
-		if (at.kind === "with" && start !== 0) {
+		// What a class extends sees its name, but none of its private ones.
+		if (at.kind === "heritage" && name.startsWith("#")) {
+			at = /** @type {Scope} */ (at.parent);
+		} else if (at.kind === "with" && start !== NOWHERE) {
 			const object = /** @type {Variable} */ (at.variables.get("%object"));
 			if (object.scope.owner !== scope.owner) object.captured = true;
 			reference.objects.push(object);
@@ -1689,7 +1755,7 @@ const bind = (reference, goal) => {
 				// An expression among the parameters may read one before its turn.
 				if (
 					variable.kind === "param" &&
-					start !== 0 &&
+					start !== NOWHERE &&
 					start < variable.ready
 				) {
 					reference.checked = true;
@@ -1704,7 +1770,7 @@ const bind = (reference, goal) => {
 				return;
 			}
 			const added = at.variables.get(EVAL_VARIABLES);
-			if (added !== undefined && start !== 0) {
+			if (added !== undefined && start !== NOWHERE) {
 				if (at.owner !== scope.owner) added.captured = true;
 				reference.objects.push(added);
 			}

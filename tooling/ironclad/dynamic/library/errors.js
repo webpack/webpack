@@ -189,7 +189,7 @@ defineMethods(ErrorClass.prototype, {
 	toString() {
 		if (!runtime.isObject(this)) {
 			throw new TypeErrorClass(
-				`Method Error.prototype.toString called on incompatible receiver ${show(this)}`
+				`Method Error.prototype.toString called on incompatible receiver ${showPlain(this)}`
 			);
 		}
 		const { name } = this;
@@ -202,7 +202,7 @@ defineMethods(ErrorClass.prototype, {
 	get stack() {
 		if (!runtime.isObject(this)) {
 			throw new TypeErrorClass(
-				`Method get Error.prototype.stack called on incompatible receiver ${show(this)}`
+				`Method get Error.prototype.stack called on incompatible receiver ${showPlain(this)}`
 			);
 		}
 		return runtime.classOf(this) === CLASS_ERROR ? headerOf(this) : undefined;
@@ -210,10 +210,11 @@ defineMethods(ErrorClass.prototype, {
 	set stack(value) {
 		if (!runtime.isObject(this) || this === ErrorClass.prototype) {
 			throw new TypeErrorClass(
-				`Method set Error.prototype.stack called on incompatible receiver ${show(this)}`
+				`Method set Error.prototype.stack called on incompatible receiver ${showPlain(this)}`
 			);
 		}
-		if (typeof value !== "string") {
+		// Programs clear it so, which engines let them.
+		if (typeof value !== "string" && value !== undefined) {
 			throw new TypeErrorClass(
 				`An error's stack is a string, not ${show(value)}`
 			);
@@ -232,7 +233,18 @@ defineMethods(ErrorClass, {
 		if (!runtime.isObject(object)) {
 			throw new TypeErrorClass("Invalid object passed to captureStackTrace");
 		}
-		defineValue(object, "stack", headerOf(object), HIDDEN);
+		if (
+			!runtime.defineData(
+				object,
+				runtime.toKey("stack"),
+				headerOf(object),
+				HIDDEN
+			)
+		) {
+			throw new TypeErrorClass(
+				"Cannot define property stack, object is not extensible"
+			);
+		}
 	},
 	isError(value) {
 		return runtime.classOf(value) === CLASS_ERROR;
@@ -261,7 +273,7 @@ const hasOwnText = (value, key) => {
 
 /**
  * The messages by the numbers of `FAIL_*` in the runtime's files, each after
- * the letter of its error's class. `$`, `@`, `#` and `%` put a value, a
+ * the letter of its error's class. `$`, `&` (without quotes), `@`, `#` and `%` put a value, a
  * property's name, a private one's and a plain text there: the first value the
  * error tells of with `0` after them, the second with `1`. An empty message is
  * one of `describeFailure`.
@@ -292,12 +304,13 @@ const MESSAGES = {
 	24: "TCannot convert a BigInt value to a number",
 	25: "TFunction has non-object prototype '$0' in instanceof check",
 	26: "T$0 is not iterable",
-	27: "TIterator result $0 is not an object",
+	27: "TIterator result &0 is not an object",
+	28: "TResult of the Symbol.iterator method is not an object",
 	29: "TCannot convert undefined or null to object",
 	30: "TClass extends value $0 is not a constructor or null",
 	31: "TClass extends value does not have valid prototype property $0",
 	32: "TCannot read private member #0 from an object whose class did not declare it",
-	33: "TCannot initialize private methods of a class twice on the same object",
+	33: "TCannot initialize #0 twice on the same object",
 	34: "TPrivate method '#0' is not writable",
 	35: "FSuper constructor may only be called once",
 	36: "FMust call super constructor in derived class before accessing 'this' or returning from derived constructor",
@@ -307,6 +320,8 @@ const MESSAGES = {
 	40: "",
 	41: "TCannot define private member #0, object is not extensible",
 	42: "TCannot write private member #0 to an object whose class did not declare it",
+	43: "T'#0' was defined without a getter",
+	44: "T'#0' was defined without a setter",
 	60: "RDivision by zero",
 	61: "RMaximum BigInt size exceeded",
 	62: "RExponent must be non-negative",
@@ -333,11 +348,13 @@ const fillMessage = (message, first, second) => {
 		text += `${runtime.sliceText(message, from, i)}${
 			mark === "$"
 				? show(value)
-				: mark === "@"
-					? showKey(value)
-					: mark === "#"
-						? runtime.symbolDescription(value)
-						: value
+				: mark === "&"
+					? showPlain(value)
+					: mark === "@"
+						? showKey(value)
+						: mark === "#"
+							? runtime.symbolDescription(value)
+							: value
 		}`;
 		from = i + 2;
 	}

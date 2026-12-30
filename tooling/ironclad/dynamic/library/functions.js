@@ -192,6 +192,9 @@ const joined = (first, rest) => {
 	return args;
 };
 
+// What a bound function keeps: its target, its `this` and its first arguments.
+const BINDING = runtime.newPrivate("");
+
 defineMethods(prototype, {
 	apply(receiver, args) {
 		if (typeof this !== "function") {
@@ -214,17 +217,24 @@ defineMethods(prototype, {
 		// A method, as it has no `prototype` of its own.
 		const { bound } = {
 			bound(...rest) {
-				const args = hasArguments ? joined(first, rest) : rest;
-				if (new.target === undefined) {
-					return runtime.callArray(target, receiver, args);
+				let args = hasArguments ? joined(first, rest) : rest;
+				let callee = target;
+				let given = receiver;
+				let made = new.target === bound ? target : new.target;
+				// Not one inside another: they may be bound thousands of times.
+				while ((runtime.objectFlags(callee) & IS_BOUND) !== 0) {
+					const record = runtime.getPrivate(callee, BINDING);
+					if (made === callee) [made] = record;
+					if (record[2].length > 0) args = joined(record[2], args);
+					given = record[1];
+					callee = record[0];
 				}
-				return runtime.constructArray(
-					target,
-					new.target === bound ? target : new.target,
-					args
-				);
+				return made === undefined
+					? runtime.callArray(callee, given, args)
+					: runtime.constructArray(callee, made, args);
 			}
 		};
+		runtime.addPrivate(bound, BINDING, [target, receiver, first], 0);
 		runtime.setObjectFlags(
 			bound,
 			runtime.objectFlags(bound) |

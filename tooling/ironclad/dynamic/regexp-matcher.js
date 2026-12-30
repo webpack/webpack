@@ -491,6 +491,16 @@ function refer(pc, frame, at, start, end, width, mask) {
 	if (other < start || other + length > end) return 0;
 	const isFolded = (flags & REFERS_FOLDED) !== 0;
 	const isUnicode = (flags & REFERS_UNICODE) !== 0;
+	// No code point starts in the middle of a pair.
+	if (
+		isUnicode &&
+		isBackward &&
+		width === 2 &&
+		other > start &&
+		pointBytes(other - 2, end, width) === 4
+	) {
+		return 0;
+	}
 	let i = 0;
 	while (i < length) {
 		const bytes = isUnicode ? pointBytes(from + i, to, width) : width;

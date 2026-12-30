@@ -16,7 +16,7 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { RangeError, TypeError, show } = require("./errors");
+const { RangeError, TypeError, show, showPlain } = require("./errors");
 const { iteratorPrototype } = require("./iterators");
 
 const STRING_PROTOTYPE = 3;
@@ -396,7 +396,7 @@ defineMethods(stringIteratorPrototype, {
 	next() {
 		if (runtime.classOf(this) !== CLASS_STRING_ITERATOR) {
 			throw new TypeError(
-				`Method String Iterator.prototype.next called on incompatible receiver ${show(this)}`
+				`Method String Iterator.prototype.next called on incompatible receiver ${showPlain(this)}`
 			);
 		}
 		const text = runtime.dataOf(this);

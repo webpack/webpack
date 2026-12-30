@@ -127,7 +127,8 @@ const RUNTIME_CALLS = [
 	"toObject",
 	"toPropertyKey",
 	"toText",
-	"typeOf"
+	"typeOf",
+	"skipItem"
 ];
 
 // What a frame holds before its registers.
@@ -685,6 +686,7 @@ class FunctionAssembler {
 			case "drop":
 				this.run(items[0]);
 				return;
+			case "hold":
 			case "local":
 			case "undefined":
 			case "string":

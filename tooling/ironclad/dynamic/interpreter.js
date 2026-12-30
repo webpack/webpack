@@ -28,13 +28,18 @@ const {
 } = require("../memory");
 const { bigIntOfText } = require("./bigints");
 const {
+	CALL_RECORD,
+	GAP,
 	INTERPRETER,
+	STACK_BASE,
 	STACK_LIMIT,
 	STACK_TOP,
+	TAG_EMPTY,
 	TAG_INTERNAL,
 	TAG_OBJECT,
 	collect,
 	collectIsDue,
+	flagsOf,
 	fromBoolean,
 	fromInt,
 	fromNumber,
@@ -45,9 +50,11 @@ const {
 	isObject,
 	isString,
 	newScope,
+	nullValue,
 	numberOf,
 	pack,
 	tagOf,
+	takeRoom,
 	undefinedValue
 } = require("./cells");
 const {
@@ -133,6 +140,7 @@ const {
 	returnOf,
 	setLiteralPrototype,
 	setSuper,
+	skipItem,
 	sloppyThis,
 	spread,
 	startIterator,
@@ -177,6 +185,8 @@ const FRAME_PLACE = 40;
 const FRAME_SCOPE = 48;
 const FRAME_STATE = 56;
 const REGISTERS = 64;
+// Of a function written outside strict mode: see `objects.js`.
+const IS_SLOPPY = 1024;
 // At least this much, so the stack in memory ends before the engine's own.
 const SMALLEST_FRAME = 384;
 
@@ -293,6 +303,53 @@ function frameSize(code) {
 }
 
 /**
+ * Finds the last call of a function that has not returned. A program whose
+ * source asks for one leaves a record of each call.
+ * @param {i64} callee the function
+ * @param {boolean} isCaller whether what called it is wanted, not its arguments
+ * @returns {i64} the function that did, or an array of them; `null` when nothing tells
+ */
+function findCall(callee, isCaller) {
+	const top = load32(STACK_TOP);
+	let at = load32(STACK_BASE);
+	let args = 0;
+	let count = -1;
+	let caller = nullValue();
+	let last = nullValue();
+	while (at < top) {
+		const word = load64(at);
+		const next = load64(at + 8);
+		const isInterpreted =
+			tagOf(word) === TAG_INTERNAL && interpretedCode(next) === word;
+		if (isInterpreted || word === pack(TAG_EMPTY, CALL_RECORD)) {
+			if (next === callee) {
+				args = isInterpreted
+					? load32(at + FRAME_ARGS)
+					: numberOf(load64(at + 16)) | 0;
+				count = isInterpreted
+					? load32(at + FRAME_COUNT)
+					: numberOf(load64(at + 24)) | 0;
+				caller = last;
+			}
+			last = next;
+			at += isInterpreted ? frameSize(low32(word)) : 32;
+		} else {
+			// Past a gap it is the runtime that calls.
+			if (tagOf(word) === TAG_EMPTY && low32(word) > GAP) {
+				at += low32(word) - GAP;
+				last = nullValue();
+			}
+			at += 8;
+		}
+	}
+	if (count === -1) return nullValue();
+	if (!isCaller) return newArray(count, args);
+	return isCallable(caller) && (flagsOf(low32(caller)) & IS_SLOPPY) !== 0
+		? caller
+		: nullValue();
+}
+
+/**
  * Sets up the frame of a call, or puts back that of a coroutine that goes on.
  * @param {i32} callee the function
  * @param {i64} receiver what `this` is
@@ -309,7 +366,11 @@ function enterInterpreted(callee, receiver, newTarget, count, args) {
 	if (!isResumed && load32(code + CODE_STARTER) !== 0) return 0;
 	const frame = load32(STACK_TOP);
 	const size = frameSize(code);
-	if (frame + size > load32(STACK_LIMIT)) failStack();
+	if (!takeRoom(size, true)) failStack();
+	if (frame + size > load32(STACK_LIMIT)) {
+		takeRoom(size, false);
+		failStack();
+	}
 	const state = low32(newTarget);
 	const words =
 		code +
@@ -415,8 +476,18 @@ function catchInterpreted(frame, thrown) {
 			return true;
 		}
 	}
-	store32(STACK_TOP, frame);
+	leaveFrame(frame, code);
 	return false;
+}
+
+/**
+ * @param {i32} frame a frame that is done with
+ * @param {i32} code its function's code
+ * @returns {void}
+ */
+function leaveFrame(frame, code) {
+	takeRoom(frameSize(code), false);
+	store32(STACK_TOP, frame);
 }
 
 /**
@@ -641,6 +712,8 @@ function callRuntime(which, at) {
 			return toText(first);
 		case 56: // typeOf
 			return typeOf(first);
+		case 57: // skipItem
+			return fromBoolean(skipItem(first));
 		default:
 			trap();
 	}
@@ -1135,7 +1208,7 @@ function interpret(frame) {
 				store64(state + STATE_PLACE, fromInt(1));
 				store64(state + STATE_STOP, fromInt(load32(at + 12)));
 				copyBytes(state + STATE_FRAME, frame, frameSize(code));
-				store32(STACK_TOP, frame);
+				leaveFrame(frame, code);
 				return value;
 			}
 			case 47: {
@@ -1144,7 +1217,7 @@ function interpret(frame) {
 				if (tagOf(load64(frame + FRAME_STATE)) === TAG_INTERNAL) {
 					store64(load32(frame + FRAME_STATE) + STATE_STOP, fromInt(0));
 				}
-				store32(STACK_TOP, frame);
+				leaveFrame(frame, code);
 				return value;
 			}
 			case 48: {
@@ -1204,6 +1277,7 @@ module.exports = {
 	catchInterpreted,
 	edgeOfCode,
 	enterInterpreted,
+	findCall,
 	interpret,
 	interpretedCode,
 	newCode,

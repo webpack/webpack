@@ -2331,11 +2331,8 @@ function newReference(group) {
 	setField(
 		node,
 		FLAG,
-		(stateOf(MODIFIERS) & IGNORES_CASE) === 0
-			? 0
-			: stateOf(IS_UNICODE) === 0
-				? REFERS_FOLDED
-				: REFERS_FOLDED | REFERS_UNICODE
+		((stateOf(MODIFIERS) & IGNORES_CASE) === 0 ? 0 : REFERS_FOLDED) |
+			(stateOf(IS_UNICODE) === 0 ? 0 : REFERS_UNICODE)
 	);
 	return node;
 }

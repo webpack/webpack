@@ -221,7 +221,7 @@ const showBuffer = (view, buffer, byteOffset, length) => {
 	const size = SIZES[place];
 	const offset = toIndex(
 		byteOffset,
-		`Start offset ${byteOffset} is outside the bounds of the buffer`
+		`Start offset ${showPlain(byteOffset)} is outside the bounds of the buffer`
 	);
 	if (offset % size !== 0) {
 		throw new RangeError(
@@ -231,7 +231,7 @@ const showBuffer = (view, buffer, byteOffset, length) => {
 	const count =
 		length === undefined
 			? -1
-			: toIndex(length, `Invalid typed array length: ${length}`);
+			: toIndex(length, `Invalid typed array length: ${showPlain(length)}`);
 	const bytes = runtime.bufferLength(buffer);
 	if (bytes === -1) {
 		throw new TypeError("Cannot perform Construct on a detached ArrayBuffer");
@@ -498,7 +498,9 @@ defineMethods(prototype, {
 	at(index) {
 		const length = lengthOf(this, titleOf("at"));
 		const relative = runtime.toInteger(index);
-		return runtime.viewAt(this, relative < 0 ? length + relative : relative);
+		const at = relative < 0 ? length + relative : relative;
+		// Converting the index may have made it longer.
+		return at < length ? runtime.viewAt(this, at) : undefined;
 	},
 	get buffer() {
 		checkView(this, "get %TypedArray%.prototype.buffer");
