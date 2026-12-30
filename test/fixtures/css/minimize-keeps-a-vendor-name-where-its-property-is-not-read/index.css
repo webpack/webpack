@@ -6,6 +6,8 @@
 .e { -webkit-column-count: 2; column-count: 1 2 }
 .f { -webkit-flex-direction: column; flex-direction: 1px !important }
 .o { -webkit-flex-grow: 2; flex-grow: "a b" }
+.p { -webkit-flex-grow: 2; flex-grow: foo"bar" }
+.q { -webkit-flex-grow: 2; flex-grow: calc(1)foo }
 /* Read, so the copy goes. */
 .g { -webkit-flex-grow: 2; flex-grow: 3 }
 .h { -webkit-mask: none; mask: url(a.png) 0 0 / auto }
