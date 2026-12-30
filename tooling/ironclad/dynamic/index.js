@@ -177,6 +177,7 @@ const findCollecting = () => {
 		"buffers.js",
 		"cells.js",
 		"interpreter.js",
+		"instances.js",
 		"collections.js",
 		"math.js",
 		"regexps.js",
@@ -1027,7 +1028,7 @@ const libraryUnits = async (parts) => {
  */
 const buildRuntime = async (evaluates, boundary) => {
 	const binaryen = await loadBinaryen();
-	const { binary, exports } =
+	const compiled =
 		boundary === undefined
 			? await compile(
 					fs.readFileSync(RUNTIME_FILE, "utf8"),
@@ -1039,8 +1040,14 @@ const buildRuntime = async (evaluates, boundary) => {
 					boundary.code,
 					path.basename(boundary.filename),
 					boundary.filename,
-					{ keepNames: true, redirects: boundary.redirects }
+					{
+						keepNames: true,
+						redirects: boundary.redirects,
+						exposure: boundary.exposure,
+						stubs: boundary.adapters
+					}
 				);
+	const { binary, exports } = compiled;
 	const collecting = findCollecting();
 	/** @type {Map<string, RuntimeSignature>} */
 	const signatures = new Map();
@@ -1119,7 +1126,7 @@ const buildRuntime = async (evaluates, boundary) => {
 		}
 	);
 	try {
-		module.setFeatures(features(binaryen));
+		module.setFeatures(features(binaryen, boundary));
 		module.addTable(TABLE, TABLE_SIZE, TABLE_SIZE);
 		linkRuntime(module, binaryen, evaluates);
 		if (evaluates) {
@@ -1131,7 +1138,8 @@ const buildRuntime = async (evaluates, boundary) => {
 				module,
 				binaryen,
 				boundary,
-				TAG
+				TAG,
+				compiled
 			)) {
 				signatures.set(name, signature);
 			}
@@ -1176,7 +1184,7 @@ const buildLibrary = async (linked, boundary) => {
 	);
 	const module = binaryen.readBinary(runtime);
 	try {
-		module.setFeatures(features(binaryen));
+		module.setFeatures(features(binaryen, boundary));
 		addLibrary(module, binaryen, program, units, signatures);
 		module.addTableExport(TABLE, "table");
 		if (!module.validate()) {
@@ -1200,9 +1208,11 @@ const buildLibrary = async (linked, boundary) => {
 
 /**
  * @param {Binaryen} binaryen Binaryen
+ * @param {Boundary=} boundary the strict files among a program's, whose function values have a table of their own
  * @returns {number} the features of WebAssembly dynamic code uses, as `compile.js` does
  */
-const features = (binaryen) =>
+const features = (binaryen, boundary) =>
+	(boundary === undefined ? 0 : binaryen.Features.ReferenceTypes) |
 	binaryen.Features.MVP |
 	binaryen.Features.MutableGlobals |
 	binaryen.Features.NontrappingFPToInt |
@@ -1475,7 +1485,7 @@ const compileDynamic = async (
 		? new binaryen.Module()
 		: binaryen.readBinary(reached === null ? library.binary : library.runtime);
 	try {
-		module.setFeatures(features(binaryen));
+		module.setFeatures(features(binaryen, boundary));
 		if (isSplit) {
 			module.addMemoryImport(MEMORY, "library", MEMORY);
 			module.addTableImport(TABLE, "library", "table");

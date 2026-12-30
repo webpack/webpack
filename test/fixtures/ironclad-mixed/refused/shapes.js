@@ -2,8 +2,8 @@
 
 "use strict";
 
-/** @import { i32, i64 } from "../../../../tooling/ironclad/numbers" */
-/** @import { Borrowed } from "../../../../tooling/ironclad/markers" */
+/** @import { i32 } from "../../../../tooling/ironclad/numbers" */
+/** @import { Borrowed, Mutable, MutablyBorrowed } from "../../../../tooling/ironclad/markers" */
 
 class Point {
 	/**
@@ -15,34 +15,62 @@ class Point {
 	}
 }
 
-/**
- * @param {i32} x a number
- * @returns {Point} a point there
- */
-function make(x) {
-	return new Point(x);
+class Failure extends Error {
+	/**
+	 * @param {string} message what went wrong
+	 */
+	constructor(message) {
+		super(message);
+		this.name = "Failure";
+	}
 }
 
 /**
- * @param {Borrowed<string[]>} items texts
+ * @param {string[]} items texts
  * @returns {i32} how many
  */
-function count(items) {
+function owns(items) {
 	return items.length;
 }
 
 /**
- * @param {i64} value a number
- * @returns {void}
+ * @param {Borrowed<Point[]>} points points
+ * @returns {i32} how many
  */
-function wide(value) {}
+function count(points) {
+	return points.length;
+}
 
 /**
- * @param {(value: i32) => i32} run a function
- * @returns {i32} what it gives
+ * @param {MutablyBorrowed<i32[]>} items numbers
+ * @param {(value: i32) => i32} change what each becomes
+ * @returns {void}
  */
-function apply(run) {
-	return run(1);
+function update(items, change) {
+	for (let i = 0; i < items.length; i++) items[i] = change(items[i]);
+}
+
+/**
+ * @param {(items: Borrowed<i32[]>) => void} run a function
+ * @returns {void}
+ */
+function lend(run) {
+	run([1]);
+}
+
+/**
+ * @param {Borrowed<Map<string, i32>>} table a table
+ * @returns {i32} how large it is
+ */
+function size(table) {
+	return table.size;
+}
+
+/**
+ * @returns {Int32Array} a new typed array
+ */
+function typed() {
+	return new Int32Array(2);
 }
 
 /**
@@ -55,4 +83,15 @@ function fine(value) {
 
 const names = ["a", "b"];
 
-module.exports = { Point, apply, count, fine, make, names, wide };
+module.exports = {
+	Failure,
+	Point,
+	count,
+	fine,
+	lend,
+	names,
+	owns,
+	size,
+	typed,
+	update
+};

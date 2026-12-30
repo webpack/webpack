@@ -92,6 +92,38 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {boolean=} keepNames whether the module names its functions, for a profile or to link more code to it
  * @property {Map<string, string>=} redirects by `redirectKey` of `externals.js`, the file declaring what a strict file takes of a dynamic one
  * @property {Trial=} trial set to only find what is refused, and build no module
+ * @property {Exposure=} exposure what of the program's classes a dynamic file reaches
+ */
+
+/**
+ * The classes whose instances dynamic files hold: see `dynamic/boundary.js`.
+ * @typedef {object} Exposure
+ * @property {string[]} classes them, by name
+ * @property {ExposedMethod[]} methods the methods the module exports
+ * @property {string} keeper the file whose `keepInstance` is asked before an instance is freed, and tells whether it stays
+ */
+
+/**
+ * @typedef {object} ExposedMethod
+ * @property {string} name the export's name
+ * @property {string} className the class of its receiver
+ * @property {string} method the method, `get:name` for an accessor
+ */
+
+/**
+ * @typedef {object} ExposedReceiver
+ * @property {boolean} lends whether what it returns stays its owner's
+ * @property {boolean} mutates whether it takes its receiver mutably
+ */
+
+/**
+ * What the module says of an exposed class.
+ * @typedef {object} ExposedClass
+ * @property {string} drop the export that lets go of an instance
+ * @property {[string, number | null][]} members itself and each class that extends it, with the number in an instance's first word, `null` for a class alone
+ * @property {number | null} holders where a `Shared` instance counts its holders, `null` for any other
+ * @property {boolean} isStatic whether its instances live as long as the program, uncounted
+ * @property {Map<string, { offset: number, type: string | null }>} fields its fields
  */
 
 /**
@@ -2286,6 +2318,11 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			return programClasses.has(base === null ? type : base);
 		};
 
+		const { exposure } = options;
+		const exposedClasses = new Set(exposure && exposure.classes);
+		const keeperName = () =>
+			`${filePrefixes.get(/** @type {Exposure} */ (exposure).keeper)}keepInstance`;
+
 		// Each class JavaScript reads through a facade: its fields where they are, and its drop glue.
 		/** @type {Record<string, SharedClass>} */
 		const sharedClasses = {};
@@ -2379,6 +2416,71 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		// Each program file's functions lending what they return, by path.
 		/** @type {Map<string, Set<string>>} */
 		const lendersByFile = new Map();
+		/**
+		 * @returns {Record<string, ExposedReceiver>} how each exposed method takes its receiver, by the export's name
+		 */
+		const exposeMethods = () => {
+			/** @type {Record<string, ExposedReceiver>} */
+			const exposed = {};
+			const lenders = new Set(
+				[...lendersByFile.values()].flatMap((names) => [...names])
+			);
+			for (const { name, className, method } of exposure === undefined
+				? []
+				: exposure.methods) {
+				const runs = familyOf(className).map(
+					(member) => /** @type {string} */ (methodOf(member, method))
+				);
+				const signatures = runs.map(
+					(run) => /** @type {Signature} */ (programMethods.get(run))
+				);
+				const lending = runs.filter(
+					(run, i) => lenders.has(run) || signatures[i].lendsThis === true
+				);
+				if (lending.length > 0 && lending.length < runs.length) {
+					throw new Error(
+						`\`${className}.${method}\` does not enter a dynamic file: \`${lending[0]}\` lends what it returns, and another override gives it away`
+					);
+				}
+				exposed[name] = {
+					lends: lending.length > 0,
+					mutates: signatures.some(({ mutatesThis }) => mutatesThis)
+				};
+			}
+			return exposed;
+		};
+		/**
+		 * Exports what drops an instance of each exposed class.
+		 * @returns {Record<string, ExposedClass>} what the dynamic side needs of each
+		 */
+		const exposeClasses = () => {
+			/** @type {Record<string, ExposedClass>} */
+			const exposed = {};
+			for (const className of exposedClasses) {
+				const layout = layouts.get(className);
+				if (layout === undefined) continue;
+				const drop = `ironclad.expose:${className}`;
+				module.addFunctionExport(
+					`${classPrefix(className)}ironclad.drop.${className}`,
+					drop
+				);
+				exposed[className] = {
+					drop,
+					members: familyOf(className).map((member) => {
+						const id = classIds.get(member);
+						return [member, id === undefined ? null : id];
+					}),
+					holders: programShared.has(className)
+						? classIds.has(className)
+							? 4
+							: 0
+						: null,
+					isStatic: programStatic.has(className),
+					fields: layout.fields
+				};
+			}
+			return exposed;
+		};
 		/** @type {Map<string, { prefix: string, globals: Map<string, string>, values: Map<string, number | bigint>, texts: Map<string, string>, enums: Set<string>, unreadable: Map<string, string>, mutable: Set<string>, regexps: Map<string, RegExpEntry> }>} */
 		const fileGlobals = new Map();
 
@@ -3550,6 +3652,15 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					const instance = () => module.local.get(0, binaryen.i32);
 					/** @type {ExpressionRef[]} */
 					const code = [module.if(module.i32.eqz(instance()), module.return())];
+					// One a dynamic file still holds stays, and is that one's from here on.
+					if (exposedClasses.has(className)) {
+						code.push(
+							module.if(
+								module.call(keeperName(), [instance()], binaryen.i32),
+								module.return()
+							)
+						);
+					}
 					for (const [field, { offset, type }] of fields) {
 						if (type !== null && boxedOf(optionalBase(type) || type) !== null) {
 							code.push(
@@ -9714,6 +9825,23 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								if (!passes(count, runtime)) {
 									throw arityError(name, runtime, node);
 								}
+								if (
+									runtime.parameters.some(
+										(type) => functionOf(unwrapped(type)) !== null
+									)
+								) {
+									return spilledCall(
+										argumentsOf(args, runtime, []),
+										runtime.parameters,
+										(values) =>
+											module.call(
+												runtimeName,
+												values,
+												wasmType(returnType, binaryen)
+											),
+										returnType
+									);
+								}
 								return calledFor(
 									runtimeName,
 									module.call(
@@ -9740,7 +9868,11 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							if (!passes(count, called)) throw arityError(name, called, node);
 							const returnType = /** @type {string} */ (called.returns);
 							const wasm = wasmType(returnType, binaryen);
-							if (called.parameters.some((type) => functionOf(type) !== null)) {
+							if (
+								called.parameters.some(
+									(type) => functionOf(unwrapped(type)) !== null
+								)
+							) {
 								// What it is given may call back a closure reading this function's slots.
 								return spilledCall(
 									argumentsOf(args, called, []),
@@ -10351,7 +10483,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							wasmType(returnType, binaryen)
 						);
 						// What it is given may call back a closure reading this function's slots.
-						return method.parameters.some((type) => functionOf(type) !== null)
+						return method.parameters.some(
+							(type) => functionOf(unwrapped(type)) !== null
+						)
 							? spilled(call, returnType)
 							: calledFor(target, call, returnType);
 					}
@@ -15215,12 +15349,15 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						}
 						// Moved, lent or copied as each parameter takes it, as any call's.
 						args.push(...argumentsOf(given, constructor, []));
+						const call = module.call(
+							methodName(/** @type {string} */ (constructorName)),
+							args,
+							binaryen.none
+						);
 						code.push(
-							module.call(
-								methodName(/** @type {string} */ (constructorName)),
-								args,
-								binaryen.none
-							)
+							parameters.some((type) => functionOf(unwrapped(type)) !== null)
+								? spilled(call, "void").expression
+								: call
 						);
 					}
 					// A field that may be absent starts so, as a symbol's slot or an added field does:
@@ -16255,6 +16392,26 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					if (lifted.level !== level) {
 						throw new Refusal(
 							"a closure stored past its function captures only its function's own names yet",
+							site.start(node)
+						);
+					}
+					// Beside dynamic files what is lent may be gone by then: one may call again.
+					for (const read of options.exposure === undefined
+						? []
+						: lifted.reads) {
+						const isFunction =
+							functionOf(unwrapped(read.type) || read.type) !== null;
+						if (
+							!isFunction &&
+							((read.mode !== "borrow" && read.mode !== "borrowMut") ||
+								isShared(read.type))
+						) {
+							continue;
+						}
+						throw new Refusal(
+							`a closure stored past its function captures \`${read.name}\`, ${
+								isFunction ? "a function" : "which is"
+							} only lent for the call`,
 							site.start(node)
 						);
 					}
@@ -19289,6 +19446,26 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							});
 							stubbed.push(...found);
 						}
+						if (exposure !== undefined) {
+							for (const { name, className, method } of exposure.methods) {
+								if (
+									!programClasses.has(className) ||
+									classPrefix(className) !== prefix ||
+									files.every((other) => other.filename !== filename)
+								) {
+									continue;
+								}
+								try {
+									module.addFunctionExport(
+										methodTarget(className, method, 0),
+										name
+									);
+								} catch (err) {
+									if (!(err instanceof Refusal)) throw err;
+									refused.push(err);
+								}
+							}
+						}
 						// A runtime file's exports are reached through its prefixed names.
 						for (const [exportName, functionName, start] of prefix === ""
 							? exported
@@ -19508,6 +19685,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			);
 		}
 		layOutClasses();
+		for (const className of exposedClasses) {
+			for (const member of familyOf(className)) exposedClasses.add(member);
+		}
 		for (const className of loadTimeClasses(files)) {
 			if (programShared.has(className) && !classIds.has(className)) {
 				programStatic.add(className);
@@ -19571,6 +19751,15 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				share(/** @type {string} */ (type));
 			}
 		}
+		const exposed =
+			exposure === undefined
+				? undefined
+				: {
+						classes: exposeClasses(),
+						methods: exposeMethods(),
+						lenders: lendersByFile,
+						values: valueFunctions
+					};
 		if (usesNumerals) {
 			lowerFile(
 				fs.readFileSync(NUMERALS_FILE, "utf8"),
@@ -19868,7 +20057,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			imports: hostImports,
 			hostTypes: [...hostTypes],
 			classes: sharedClasses,
-			trapped
+			trapped,
+			...(exposed !== undefined && { exposed })
 		};
 	} finally {
 		module.dispose();

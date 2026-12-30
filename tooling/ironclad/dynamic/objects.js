@@ -116,6 +116,7 @@ const {
 	textOf,
 	undefinedValue
 } = require("./cells");
+const { failField, readField, writeField } = require("./instances");
 
 // What an object may do, its cell's flags beside `IS_CALLABLE`, which is 2.
 const NOT_EXTENSIBLE = 1;
@@ -138,6 +139,8 @@ const FUNCTION_REALM = 92;
 
 // It is a typed array, whose elements `buffers.js` reads and writes.
 const IS_VIEW = 16384;
+// It is a strict class's instance, whose fields `instances.js` reads and writes.
+const IS_INSTANCE = 32768;
 // It answers for its properties in a way of its own.
 const IS_EXOTIC = HAS_HOOKS | IS_VIEW;
 
@@ -174,6 +177,11 @@ const ENUMERABLE = 2;
 const CONFIGURABLE = 4;
 const PLAIN = 7;
 const ACCESSOR = 8;
+// A handle's own, a field of its instance: its slot has the field's number. No
+// other object has one, so no other has a handle's shape.
+const FIELD = 1024;
+// The payload of what a field is found as that dynamic code cannot read.
+const UNREADABLE = 5;
 // Which fields a descriptor has, above its attributes.
 const HAS_WRITABLE = 16;
 const HAS_ENUMERABLE = 32;
@@ -245,6 +253,7 @@ const FAIL_PRIVATE_READONLY = 34;
 const FAIL_REVOKED = 40;
 const FAIL_PRIVATE_FROZEN = 41;
 const FAIL_NO_PRIVATE_TO_SET = 42;
+const FAIL_FIELD = 170;
 
 /**
  * @param {i32} index a place in the table of intrinsics
@@ -991,7 +1000,12 @@ function addElement(object, key, flags, value) {
  * @returns {i64} the value or accessors `getOwn` found
  */
 function foundValue() {
-	return load64(load32(SCRATCH));
+	const held = load64(load32(SCRATCH));
+	// A field that does not cross is there all the same, until its value is asked for.
+	if (held === pack(TAG_EMPTY, UNREADABLE)) {
+		failField(load32(load32(SCRATCH) + 16));
+	}
+	return held;
 }
 
 /**
@@ -1072,10 +1086,38 @@ function getOwn(value, key) {
 	const index = findEntry(shape, key);
 	if (index === -1) return false;
 	let place = load32(object + OBJECT_SLOTS) + index * 8;
+	if ((flags & IS_INSTANCE) !== 0 && isField(value, key)) {
+		store32(load32(SCRATCH) + 16, numberOf(load64(place)) | 0);
+		return found(readField(value, load64(place)), PLAIN, 0);
+	}
 	if (kind === CLASS_ARGUMENTS) place = mappedPlace(object, place);
 	let held = load64(place);
 	if (held === pack(TAG_EMPTY, 4)) held = materialize(value);
 	return found(held, load32(entryAt(shape, index) + 8), place);
+}
+
+/**
+ * @param {i64} value an object
+ * @param {i64} key a key
+ * @returns {boolean} whether that is a field of the instance it is a handle of
+ */
+function isField(value, key) {
+	const object = low32(value);
+	if ((flagsOf(object) & IS_INSTANCE) === 0) return false;
+	const shape = load32(object + OBJECT_SHAPE);
+	const index = findEntry(shape, key);
+	return index !== -1 && (load32(entryAt(shape, index) + 8) & FIELD) !== 0;
+}
+
+/**
+ * @param {i64} value a handle
+ * @param {i64} key the name of a field of its instance
+ * @returns {i64} the field's number, as its slot holds it
+ */
+function fieldAt(value, key) {
+	const object = low32(value);
+	const index = findEntry(load32(object + OBJECT_SHAPE), key);
+	return load64(load32(object + OBJECT_SLOTS) + index * 8);
 }
 
 /**
@@ -1636,6 +1678,16 @@ function define(value, key, given, first, second) {
 			}
 		}
 	}
+	if (isField(value, key)) {
+		// It can be written, and is nothing else than a plain property.
+		if (((given >> 4) & 7 & ~given) !== 0 || given >= HAS_GETTER) {
+			fail(FAIL_FIELD, keyValue(key), value);
+		}
+		if ((given & HAS_VALUE) !== 0) {
+			writeField(value, fieldAt(value, key), first);
+		}
+		return true;
+	}
 	const isArray = load32(object + OBJECT_CLASS) === CLASS_ARRAY;
 	if (isArray && key === intrinsic(KEY_LENGTH)) {
 		return defineLength(value, given, first);
@@ -1863,6 +1915,11 @@ function setFrom(value, key, held, receiver) {
 				callHook(HOOK_SET, 4, holder, keyValue(key), held, receiver)
 			);
 		}
+		if (isField(holder, key)) {
+			if (holder !== receiver) break;
+			writeField(holder, fieldAt(holder, key), held);
+			return true;
+		}
 		if (getOwn(holder, key)) {
 			const flags = foundFlags();
 			if ((flags & ACCESSOR) !== 0) {
@@ -1985,7 +2042,7 @@ function setCached(value, key, held, strict, cache) {
 	set(value, key, held, strict);
 	const after = load32(object + OBJECT_SHAPE);
 	if (
-		(flagsOf(object) & (HAS_HOOKS | IS_PROTOTYPE)) !== 0 ||
+		(flagsOf(object) & (HAS_HOOKS | IS_PROTOTYPE | IS_INSTANCE)) !== 0 ||
 		(flagsOf(shape) & IS_DICTIONARY) !== 0 ||
 		(flagsOf(after) & IS_DICTIONARY) !== 0 ||
 		key === intrinsic(KEY_PROTOTYPE)
@@ -2180,6 +2237,7 @@ function remove(value, key) {
 			)
 		);
 	}
+	if (isField(value, key)) fail(FAIL_FIELD, keyValue(key), value);
 	if (!getOwn(value, key)) return true;
 	if ((foundFlags() & CONFIGURABLE) === 0) return false;
 	if ((flagsOf(object) & IS_VIEW) !== 0) {

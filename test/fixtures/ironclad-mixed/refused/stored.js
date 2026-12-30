@@ -1,0 +1,25 @@
+/** @ironclad strict */
+
+"use strict";
+
+/** @import { i32 } from "../../../../tooling/ironclad/numbers" */
+
+class Listener {
+	/**
+	 * @param {(value: i32) => i32} run a function
+	 */
+	constructor(run) {
+		/** @type {(value: i32) => i32} */
+		this.run = (value) => run(value);
+	}
+
+	/**
+	 * @param {i32} value a number
+	 * @returns {i32} what the function gives for it
+	 */
+	tell(value) {
+		return this.run(value);
+	}
+}
+
+module.exports = { Listener };

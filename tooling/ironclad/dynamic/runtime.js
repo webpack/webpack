@@ -47,11 +47,13 @@ const {
 	bigIntArithmetic,
 	bigIntOfNumber,
 	bigIntOfText,
+	bigIntOfWord,
 	bigIntText,
 	bigIntUnary,
 	compareBigInt,
 	isBigIntTrue,
 	numberOfBigInt,
+	wordOfBigInt,
 	wrapBigInt
 } = require("./bigints");
 const {
@@ -138,6 +140,17 @@ const {
 	writeUnits,
 	writeUtf8
 } = require("./encodings");
+const {
+	acquireInstance,
+	addField,
+	closeInstance,
+	giveInstance,
+	handleOf,
+	openInstance,
+	recordOf,
+	releaseInstance,
+	takeInstance
+} = require("./instances");
 const {
 	catchInterpreted,
 	edgeOfCode,
@@ -1224,8 +1237,10 @@ function removePrototype(value) {
 module.exports = {
 	acos,
 	acosh,
+	acquireInstance,
 	add,
 	addCaches,
+	addField,
 	addPrivate,
 	addPrivateAccessor,
 	addRoots,
@@ -1239,6 +1254,7 @@ module.exports = {
 	bigIntArithmetic,
 	bigIntOfNumber,
 	bigIntOfText,
+	bigIntOfWord,
 	bigIntText,
 	bigIntUnary,
 	bufferLength,
@@ -1256,6 +1272,7 @@ module.exports = {
 	classOf,
 	classPrototype,
 	clearHeld,
+	closeInstance,
 	closeIterator,
 	clz32,
 	collect,
@@ -1330,6 +1347,8 @@ module.exports = {
 	getSuper,
 	getValue,
 	getterOf,
+	giveInstance,
+	handleOf,
 	has,
 	hasHeld,
 	hasPlainSpecies,
@@ -1420,6 +1439,7 @@ module.exports = {
 	normalizeText,
 	numberOfBigInt,
 	objectFlags,
+	openInstance,
 	orUndefined,
 	ordinaryHasInstance,
 	ordinaryToPrimitive,
@@ -1446,6 +1466,8 @@ module.exports = {
 	readUnits,
 	readUtf8,
 	realmOf,
+	recordOf,
+	releaseInstance,
 	remainder,
 	remove,
 	removeOwn,
@@ -1509,6 +1531,7 @@ module.exports = {
 	strictEquals,
 	superOf,
 	symbolDescription,
+	takeInstance,
 	tan,
 	tanh,
 	textOf,
@@ -1540,6 +1563,7 @@ module.exports = {
 	viewLength,
 	viewOffset,
 	viewSet,
+	wordOfBigInt,
 	wrapBigInt,
 	writeBytes,
 	writeJson,

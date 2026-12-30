@@ -386,6 +386,8 @@ const describeFailure = (what, first, second) => {
 				text !== "" && !runtime.isTextBefore(text, " ", text.length);
 			return `Cannot destructure ${text}${isNamed ? "" : `'${first}'`} as it is ${first}.`;
 		}
+		case 170:
+			return `Cannot delete or redefine property '${showKey(first)}' of ${show(second)}, a field of a strict class`;
 		default:
 			return `Cannot perform '${first === 0 ? "IsArray" : "get"}' on a proxy that has been revoked`;
 	}
@@ -393,7 +395,7 @@ const describeFailure = (what, first, second) => {
 
 runtime.HOOK_FAIL((what, first, second) => {
 	const message = MESSAGES[what];
-	if (message === "") {
+	if (message === "" || message === undefined) {
 		return new TypeErrorClass(describeFailure(what, first, second));
 	}
 	const text = fillMessage(message, first, second);

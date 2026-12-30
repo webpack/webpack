@@ -5098,9 +5098,12 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				// A closure the function defines is called by its binding, whose type names its signature.
 				const local = lookup(name);
+				// One that may be absent, called once tested, as its field above is.
+				const present = unwrapped(local);
+				const called = arrayOrFunctionOf(present) === null ? present : local;
 				const signature =
-					functionOf(local) !== null
-						? signatureOfFunctionType(/** @type {string} */ (local))
+					functionOf(called) !== null
+						? signatureOfFunctionType(/** @type {string} */ (called))
 						: signatures.get(
 								local !== null && local.startsWith(CLOSURE) ? local : name
 							);

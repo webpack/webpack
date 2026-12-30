@@ -17,10 +17,12 @@ const path = require("path");
 const syntax = require("../../../lib/javascript/syntax");
 const LocConverter = require("../../../lib/util/LocConverter");
 const { compile } = require("../compile");
+const { checkSubset, emptyFacts } = require("../typecheck");
 const { readStrict, takeDynamic } = require("./boundary");
 const { lowerProgram } = require("./lower");
 
 const { fieldOf, listOf } = require("./scopes");
+const { Surface } = require("./surface");
 
 const { Field, NodeType } = syntax.parser;
 
@@ -43,6 +45,7 @@ const { Field, NodeType } = syntax.parser;
  * @property {string} name its name, `Class.method` for a method
  * @property {number} line where it starts, 1-based
  * @property {"strict" | "dynamic" | "none"} mode the strictest mode it compiles in
+ * @property {boolean} crosses whether a dynamic file may call it while it is strict
  * @property {Cause | null} cause the first thing that keeps it from compiling strict
  * @property {number} causes how many there are in it
  */
@@ -59,7 +62,7 @@ const { Field, NodeType } = syntax.parser;
 /**
  * @typedef {object} Report
  * @property {FileReport[]} files each file
- * @property {{ files: number, strictFiles: number, functions: number, strictFunctions: number, dynamicFunctions: number }} totals how many there are
+ * @property {{ files: number, strictFiles: number, functions: number, strictFunctions: number, crossingFunctions: number, dynamicFunctions: number }} totals how many there are
  * @property {{ cause: string, functions: number }[]} causes what keeps the most functions from compiling strict first
  */
 
@@ -288,11 +291,76 @@ const lineAt = (code, start) =>
 	code.slice(start, start + SOURCE_LENGTH).split("\n", 1)[0];
 
 /**
+ * Finds the functions and methods whose types dynamic files know too.
+ * @param {string[]} files their absolute paths
+ * @returns {Map<string, Set<string>>} their names, by file
+ */
+const crossingOf = (files) => {
+	/** @type {Unit[]} */
+	const units = files.map((file) => ({
+		code: fs.readFileSync(file, "utf8"),
+		file,
+		goal: "commonjs",
+		isStrict: true
+	}));
+	const strict = new Map(
+		units.map(({ code, file }) => [file, readStrict(code, file)])
+	);
+	const surface = new Surface(units, strict);
+	/** @type {Map<string, Set<string>>} */
+	const found = new Map();
+	const checked = units.map(({ code, file }) => {
+		const facts = emptyFacts();
+		try {
+			checkSubset(code, file, facts);
+		} catch (_err) {
+			// What the checker cannot get through crosses nowhere.
+		}
+		return facts;
+	});
+	const isRefused = (/** @type {string} */ name) =>
+		surface.refusedClass(
+			name,
+			checked[/** @type {number} */ (surface.declared.get(name))]
+		) !== "";
+	for (const [place, { file }] of units.entries()) {
+		/** @type {Set<string>} */
+		const names = new Set();
+		found.set(file, names);
+		const facts = checked[place];
+		const { functions, classes } =
+			/** @type {ReturnType<typeof readStrict>} */ (strict.get(file));
+		const declared = new Map(functions);
+		for (const [className, { members }] of classes) {
+			if (isRefused(className)) continue;
+			for (const [method, own] of members) {
+				if (own !== null) declared.set(`${className}.${method}`, own);
+			}
+		}
+		for (const [name, own] of declared) {
+			const signature = facts.signatures.get(name);
+			if (signature === undefined || signature.thisType !== undefined) continue;
+			const shape = surface.shapeOf(signature, own, place);
+			if (
+				typeof shape !== "string" &&
+				[shape.returns, ...shape.parameters].every(
+					({ type, isInstance }) => !(isInstance === true && isRefused(type))
+				)
+			) {
+				names.add(name.replace(/\.(?:get|set):/, "."));
+			}
+		}
+	}
+	return found;
+};
+
+/**
  * @param {string} file a file's absolute path
  * @param {FileTrial | string | undefined} tried what the strict compiler found of it
+ * @param {Set<string>} crossing the names of the functions whose types cross
  * @returns {FileReport} its report
  */
-const reportFile = (file, tried) => {
+const reportFile = (file, tried, crossing) => {
 	const code = fs.readFileSync(file, "utf8");
 	const locations = new LocConverter(code, "javascript");
 	const { functions, classes } = placesOf(code);
@@ -406,6 +474,7 @@ const reportFile = (file, tried) => {
 			name: place.name,
 			line,
 			mode: cause === null ? "strict" : other,
+			crosses: cause === null && crossing.has(place.name),
 			cause,
 			causes: causes.length
 		};
@@ -462,7 +531,10 @@ const report = async (names) => {
 	const paths = filesOf(names);
 	if (paths.length === 0) throw new Error("no JavaScript file is there");
 	const tried = await tryStrict(paths);
-	const files = paths.map((file) => reportFile(file, tried.get(file)));
+	const crossing = crossingOf(paths);
+	const files = paths.map((file) =>
+		reportFile(file, tried.get(file), crossing.get(file) || new Set())
+	);
 	/** @type {Map<string, number>} */
 	const causes = new Map();
 	const totals = {
@@ -470,12 +542,14 @@ const report = async (names) => {
 		strictFiles: 0,
 		functions: 0,
 		strictFunctions: 0,
+		crossingFunctions: 0,
 		dynamicFunctions: 0
 	};
 	for (const { mode, functions } of files) {
 		if (mode === "strict") totals.strictFiles++;
-		for (const { mode: own, cause } of functions) {
+		for (const { mode: own, cause, crosses } of functions) {
 			totals.functions++;
+			if (crosses) totals.crossingFunctions++;
 			if (own === "strict") totals.strictFunctions++;
 			else if (own === "dynamic") totals.dynamicFunctions++;
 			if (cause === null) continue;
@@ -521,7 +595,7 @@ const formatReport = ({ files, totals, causes }, isSummary) => {
 	}
 	lines.push(
 		"",
-		`${totals.strictFiles} of ${totals.files} files and ${totals.strictFunctions} of ${totals.functions} functions compile strict; ${totals.dynamicFunctions} functions only dynamic.`
+		`${totals.strictFiles} of ${totals.files} files and ${totals.strictFunctions} of ${totals.functions} functions compile strict, ${totals.crossingFunctions} of them for dynamic callers too; ${totals.dynamicFunctions} functions only dynamic.`
 	);
 	if (causes.length > 0) {
 		lines.push("What each of the others needs first:");

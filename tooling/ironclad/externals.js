@@ -28,7 +28,8 @@ let redirects = new Map();
  * @returns {string} its source, of one on disk or of one made for this compilation
  */
 const readSource = (filename) => {
-	const made = sources.get(filename);
+	const added = redirects.get(redirectKey("", filename));
+	const made = added === undefined ? sources.get(filename) : added;
 	return made === undefined ? fs.readFileSync(filename, "utf8") : made;
 };
 
@@ -66,7 +67,7 @@ const addSource = (filename, source, hasImports) => {
 
 /**
  * @template T
- * @param {Map<string, string>} used by `redirectKey`, the file read in place of a dynamic one
+ * @param {Map<string, string>} used by `redirectKey`, the file read in place of a dynamic one; from no file, the source read in place of a file's
  * @param {() => T} run what reads them
  * @returns {T} what it returned
  */

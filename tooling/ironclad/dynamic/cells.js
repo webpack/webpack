@@ -38,6 +38,7 @@ const {
 	stringNew,
 	stringRelease
 } = require("../strings");
+const { dropInstance } = require("./adapters");
 
 // `DYNAMIC_STATE` of `heap.js` and `CHARACTERS` of `strings.js`.
 const DYNAMIC_STATE = 352;
@@ -196,6 +197,36 @@ const IS_STRESSED = DYNAMIC_STATE + 84;
 // The weak collections a collection has reached, and how many have run.
 const WEAK_COLLECTIONS = DYNAMIC_STATE + 128;
 const COLLECTIONS_RUN = DYNAMIC_STATE + 132;
+
+// The handles of strict classes' instances, by the instance's address: the
+// buckets, how many there are, how many records are in them.
+const INSTANCES = DYNAMIC_STATE + 160;
+const INSTANCE_CAPACITY = DYNAMIC_STATE + 164;
+const INSTANCE_COUNT = DYNAMIC_STATE + 168;
+// How many strict functions dynamic code called are running, and how many
+// instances are borrowed whose owner is not known.
+const STRICT_DEPTH = DYNAMIC_STATE + 172;
+const LOOSE_COUNT = DYNAMIC_STATE + 176;
+
+// What is kept of a handle: see `instances.js`. The instance, the handle's cell,
+// the class's number.
+const RECORD_ADDRESS = 0;
+const RECORD_HANDLE = 4;
+const RECORD_KIND = 8;
+// How many calls borrow it shared, `-1` for one that may write it.
+const RECORD_STATE = 12;
+// Whether the instance is dropped once the handle is gone.
+const RECORD_IS_OWNED = 16;
+// How many strict functions lend it to dynamic ones now.
+const RECORD_WINDOWS = 20;
+// What it borrows itself while it is borrowed.
+const RECORD_HELD = 24;
+// The record of the instance whose field it was read from, and that field's place.
+const RECORD_PARENT = 28;
+const RECORD_OFFSET = 32;
+const RECORD_NEXT = 36;
+const RECORD_HOLDERS = 40;
+const RECORD_SIZE = 48;
 
 // What `json.js` keeps between its functions, eight words.
 const JSON_STATE = DYNAMIC_STATE + 240;
@@ -1127,6 +1158,117 @@ function forgetShapes() {
 }
 
 /**
+ * @param {i32} address an instance's
+ * @returns {i32} where the list of the records of its bucket starts
+ */
+function bucketOf(address) {
+	const spread = Math.imul(address >>> 4, 0x297a2d39);
+	return (
+		load32(INSTANCES) +
+		((spread ^ (spread >>> 15)) & (load32(INSTANCE_CAPACITY) - 1)) * 4
+	);
+}
+
+/**
+ * @param {i32} record a record
+ * @returns {i32} the one of the instance that owns this one, `0` when none is known to
+ */
+function parentOf(record) {
+	const parent = load32(record + RECORD_PARENT);
+	if (parent === 0) return 0;
+	const address = load32(record + RECORD_ADDRESS);
+	const field =
+		load32(parent + RECORD_ADDRESS) + load32(record + RECORD_OFFSET);
+	// The field may hold another by now, and another holder may use this one.
+	if (load32(field) !== address) return 0;
+	const holders = load32(record + RECORD_HOLDERS);
+	return holders >= 0 && load32(address + holders) !== 2 ? 0 : parent;
+}
+
+/**
+ * Marks the handles of instances strict code still has, as one it lends again
+ * has to be the same object.
+ * @returns {boolean} whether there was one not marked yet
+ */
+function markInstances() {
+	let isFound = false;
+	const capacity = load32(INSTANCE_CAPACITY);
+	for (let i = 0; i < capacity; i++) {
+		let record = load32(load32(INSTANCES) + i * 4);
+		while (record !== 0) {
+			const handle = load32(record + RECORD_HANDLE);
+			if (load8(handle + MARK) === 0 && isInstanceKept(record)) {
+				markCell(handle);
+				isFound = true;
+			}
+			record = load32(record + RECORD_NEXT);
+		}
+	}
+	return isFound;
+}
+
+/**
+ * @param {i32} record a record whose handle is not marked
+ * @returns {boolean} whether strict code may still lend the instance
+ */
+function isInstanceKept(record) {
+	if (
+		load32(record + RECORD_STATE) !== 0 ||
+		load32(record + RECORD_WINDOWS) !== 0
+	) {
+		return true;
+	}
+	const holders = load32(record + RECORD_HOLDERS);
+	const isAlone =
+		holders < 0
+			? load32(record + RECORD_IS_OWNED) === 1
+			: load32(load32(record + RECORD_ADDRESS) + holders) === 1;
+	if (isAlone) return false;
+	const parent = parentOf(record);
+	return parent === 0 || load8(load32(parent + RECORD_HANDLE) + MARK) !== 0;
+}
+
+/**
+ * Takes the records of the handles nothing reaches out of their buckets.
+ * @returns {i32} the list of those whose instance is to be dropped
+ */
+function forgetInstances() {
+	const capacity = load32(INSTANCE_CAPACITY);
+	for (let i = 0; i < capacity; i++) {
+		let record = load32(load32(INSTANCES) + i * 4);
+		while (record !== 0) {
+			const parent = load32(record + RECORD_PARENT);
+			if (parent !== 0 && load8(load32(parent + RECORD_HANDLE) + MARK) === 0) {
+				store32(record + RECORD_PARENT, 0);
+			}
+			record = load32(record + RECORD_NEXT);
+		}
+	}
+	let dropped = 0;
+	for (let i = 0; i < capacity; i++) {
+		let link = load32(INSTANCES) + i * 4;
+		let record = load32(link);
+		while (record !== 0) {
+			const next = load32(record + RECORD_NEXT);
+			if (load8(load32(record + RECORD_HANDLE) + MARK) !== 0) {
+				link = record + RECORD_NEXT;
+			} else {
+				store32(link, next);
+				store32(INSTANCE_COUNT, load32(INSTANCE_COUNT) - 1);
+				if (load32(record + RECORD_IS_OWNED) === 0) {
+					release(record);
+				} else {
+					store32(record + RECORD_NEXT, dropped);
+					dropped = record;
+				}
+			}
+			record = next;
+		}
+	}
+	return dropped;
+}
+
+/**
  * Frees every cell that no root reaches. Called between two operations of
  * compiled code, whose frames hold all it still needs.
  * @returns {void}
@@ -1141,6 +1283,14 @@ function collect() {
 	}
 	traceAll();
 	traceWeak();
+	let dropped = 0;
+	if (load32(INSTANCE_COUNT) !== 0) {
+		while (markInstances()) {
+			traceAll();
+			traceWeak();
+		}
+		dropped = forgetInstances();
+	}
 	forgetWeak();
 	store32(COLLECTIONS_RUN, load32(COLLECTIONS_RUN) + 1);
 	forgetShapes();
@@ -1153,6 +1303,13 @@ function collect() {
 	const cells = load32(LIVE_CELLS);
 	sweep(CELLS);
 	sweep(SHAPES);
+	// One dropped may own others, whose handles then own those.
+	while (dropped !== 0) {
+		const record = dropped;
+		dropped = load32(record + RECORD_NEXT);
+		dropInstance(load32(record + RECORD_KIND), load32(record + RECORD_ADDRESS));
+		release(record);
+	}
 	// The bytes that stay, estimated from the cells that did.
 	const live = cells === 0 ? 0 : (before / cells) * load32(LIVE_CELLS);
 	const next = live * 2;
@@ -1247,6 +1404,9 @@ module.exports = {
 	HELD_VALUE,
 	HOME_REALM,
 	INLINE_SLOTS,
+	INSTANCES,
+	INSTANCE_CAPACITY,
+	INSTANCE_COUNT,
 	INTERPRETER,
 	INTRINSICS,
 	IS_ABROAD,
@@ -1260,6 +1420,7 @@ module.exports = {
 	KIND_PROGRAM,
 	KIND_SHAPE,
 	KIND_TABLE,
+	LOOSE_COUNT,
 	OBJECT_CLASS,
 	OBJECT_DATA,
 	OBJECT_ELEMENTS,
@@ -1271,6 +1432,18 @@ module.exports = {
 	OBJECT_SIZE,
 	OBJECT_SLOTS,
 	OBJECT_SLOT_CAPACITY,
+	RECORD_ADDRESS,
+	RECORD_HANDLE,
+	RECORD_HELD,
+	RECORD_HOLDERS,
+	RECORD_IS_OWNED,
+	RECORD_KIND,
+	RECORD_NEXT,
+	RECORD_OFFSET,
+	RECORD_PARENT,
+	RECORD_SIZE,
+	RECORD_STATE,
+	RECORD_WINDOWS,
 	SCOPE_SLOTS,
 	SCRATCH,
 	SHAPE_CHILD,
@@ -1281,6 +1454,7 @@ module.exports = {
 	SHAPE_TABLE,
 	STACK_LIMIT,
 	STACK_TOP,
+	STRICT_DEPTH,
 	STRING_INDEX,
 	STRING_IS_BARE,
 	STRING_IS_WIDE,
@@ -1304,6 +1478,7 @@ module.exports = {
 	addCaches,
 	addFlags,
 	addRoots,
+	bucketOf,
 	collect,
 	collectIsDue,
 	collectionsRun,
@@ -1339,6 +1514,7 @@ module.exports = {
 	numberOf,
 	openReserve,
 	pack,
+	parentOf,
 	sameBigInt,
 	sameText,
 	startCells,

@@ -139,14 +139,48 @@ value again once a dynamic file catches it; strict code sees its name and
 message. A caught error has a type only in a file that names `Error`, in a
 comment too.
 
-What crosses is a number, a string, a boolean, any of them with `undefined` or
-`null`, and a constant or an enum written with literals. An array, an instance, a 64-bit
-integer or a function is refused as the program compiles, with its place, when a
-dynamic file may read it: `const { gcd } = require("./numbers")` reads one
-export, a `require` passed on reads all. `-0` enters an integer as `0`. Strict top-level code runs as the program compiles, so it calls no dynamic function.
+What crosses, checked against the strict type each time, with a `TypeError` where
+it does not fit:
 
-`dynamic/boundary.js` finds what crosses, `dynamic/crossings.js` writes the
-functions between, and `test/fixtures/ironclad-mixed/` compares such programs
+| a value                               | how it goes over                                                                                    |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| a number, a string, a boolean         | as itself, `undefined` and `null` too where the type has one of them; `-0` enters an integer as `0` |
+| `i64`, `u64`                          | a `BigInt` that fits, never a number                                                                |
+| a dynamic function                    | lent for the call: what it is given and returns is checked, and what it throws passes through       |
+| a strict function                     | one of the top level is one object for good; a closure throws once the call it was lent for is over |
+| an instance of a strict class         | itself, held by its _handle_, one object per instance                                               |
+| an array a strict function borrows    | read as the call starts, written back as it ends when it is `MutablyBorrowed<T>`                    |
+| a new array a strict function returns | item by item into a new array                                                                       |
+
+**A handle** has the class's methods, accessors and fields, and works with
+`instanceof`, `Object.keys`, spread and `JSON.stringify`. One side owns the
+instance: strict code gives it away by returning it, dynamic code by passing it
+where a `T` is taken. When strict code lets go of one whose handle is still
+reachable, the handle owns it from there on, and the collector frees it with
+the handle; so nothing is freed while either side can reach it. A `Shared`
+instance counts its handle as a holder. A handle borrows as a `RefCell` does:
+using an instance while a strict function that still runs has it borrowed the
+other way, or giving strict code one it owns already, throws. A field whose
+type does not cross throws when it is read, and one cannot be deleted, frozen
+or made an accessor. No dynamic class extends a strict one.
+
+Refused as the program compiles, with its place, when a dynamic file may read it
+(`const { gcd } = require("./numbers")` reads one export, a `require` passed on
+reads all): an array taken for good (`T[]`, not `Borrowed<T[]>`), one written
+while dynamic code may run, one of instances passed in, one passed to a dynamic
+function or returned by it, a typed array returned, a `Map`, a `Set`, a record, a class extending
+`Error`, a closure given to dynamic code by its name, and one stored that
+captures a function it was lent. Strict top-level code runs as the program
+compiles, so it calls no dynamic function.
+
+A lent closure's `length` is that of its type. As in strict code alone, what a
+module keeps at its top level is not borrow checked: a dynamic function called
+while strict code reads such a value must not have another strict function
+change it.
+
+`dynamic/boundary.js` finds what crosses, `dynamic/surface.js` writes the strict
+functions and the classes dynamic files see, `dynamic/crossings.js` those
+between, `dynamic/instances.js` keeps the handles, and `test/fixtures/ironclad-mixed/` compares such programs
 with Node.js. The strict files are compiled with the runtime, so a change to one
 compiles the library again.
 

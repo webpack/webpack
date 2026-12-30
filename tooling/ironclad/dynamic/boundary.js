@@ -19,7 +19,6 @@ const path = require("path");
 const syntax = require("../../../lib/javascript/syntax");
 const LocConverter = require("../../../lib/util/LocConverter");
 const { addSource, redirectKey, withRedirects } = require("../externals");
-const { optionalBase, unionLiteralOf } = require("../type-text");
 const {
 	MODULE_EXPORT,
 	checkSubset,
@@ -28,29 +27,26 @@ const {
 	importOf
 } = require("../typecheck");
 const { fieldOf, listOf } = require("./scopes");
+const {
+	NUMBER_TYPES,
+	Surface,
+	flatNames,
+	flatten,
+	isEitherAbsent,
+	leftOut,
+	notCrossing,
+	parametersOf,
+	requestFor,
+	wordsOf
+} = require("./surface");
 
 const { Field, Flag, NodeType, Part } = syntax.parser;
 
 /** @import { JavascriptPath } from "../../../lib/javascript/syntax-parser.js" */
 /** @import { Facts, Signature } from "../typecheck.js" */
+/** @import { Exposure } from "../compile.js" */
 /** @import { Unit } from "./lower.js" */
-
-/**
- * A type both sides know.
- * @typedef {object} Crossing
- * @property {string} type the strict type, without its `undefined` or `null`
- * @property {boolean} takesUndefined whether it may be `undefined`
- * @property {boolean} takesNull whether it may be `null`
- * @property {boolean=} isFalseAbsent whether `undefined` is `false` there
- */
-
-/**
- * A function that crosses, either way.
- * @typedef {object} Crosser
- * @property {string} name its name in the compiled module: an export of a strict function, an import of a dynamic one
- * @property {Crossing[]} parameters its parameters
- * @property {Crossing} returns what it returns
- */
+/** @import { ClassPlan, Crosser, Crossing, Declared, FieldPlan, StrictFile } from "./surface.js" */
 
 /**
  * @typedef {object} Boundary
@@ -60,93 +56,19 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {Crosser[]} exported each strict function a dynamic file may call, by its number
  * @property {Crosser[]} imported each dynamic function a strict file calls, by its number
  * @property {Unit[]} units the program's files, each strict one replaced by what stands for it
+ * @property {ClassPlan[]} classes the classes dynamic files hold instances of
+ * @property {FieldPlan[]} fields their fields, by number
+ * @property {Exposure} exposure what the strict compiler is told of them
+ * @property {string[]} adapters the functions written for this, which the compiler may refuse
  * @property {string} key what decides all of it
- */
-
-/**
- * What a strict file's function is to its callers.
- * @typedef {object} Declared
- * @property {string[]} parameters each parameter's name, `""` for a pattern
- * @property {(string | null)[]} defaults each one's default, as the source writes it
- * @property {boolean} isPlain whether each default is a literal and none is a rest parameter
- * @property {boolean} isArrow whether it is an arrow function
- */
-
-/**
- * A strict file as its text says it.
- * @typedef {object} StrictFile
- * @property {Map<string, Declared>} functions its top-level functions
- * @property {Map<string, string>} constants its top-level constants written with literals alone, as written
- * @property {Map<string, { request: string, name: string }>} imports what each name it requires is
- * @property {[string, string | null, number][]} exports each exported name, its local one and where
- * @property {Set<number>} replaced where the first name of each `module.exports = { … }` is, which gives up the object before it
- * @property {{ request: string, start: number, names: [string, string][] | null, type: string | null }[]} requires each file it requires, the names it takes with the type it gives them
  */
 
 const RUNTIME_FILE = path.join(__dirname, "runtime.js");
 const STRINGS_FILE = path.join(__dirname, "../strings.js");
 const NUMBERS_FILE = path.join(__dirname, "../numbers");
-const NUMBER_TYPES = [
-	"NonZeroI32",
-	"f32",
-	"f64",
-	"i16",
-	"i32",
-	"i8",
-	"isize",
-	"u16",
-	"u32",
-	"u8",
-	"usize"
-];
-const WHOLE = new Set(NUMBER_TYPES.filter((type) => !type.startsWith("f")));
-/** @type {Map<string, string>} */
-const WORDS = new Map([
-	["bool", "a boolean"],
-	["f32", "an f32"],
-	["f64", "a number"],
-	["string", "a string"],
-	["u8", "a u8"],
-	["u16", "a u16"],
-	["u32", "a u32"],
-	["usize", "a usize"],
-	["NonZeroI32", "a NonZeroI32"]
-]);
-
-/**
- * @param {string | null} type a type of the checker
- * @returns {Crossing | null} it as both sides know it, `null` when it does not cross
- */
-const crossingOf = (type) => {
-	if (type === null || unionLiteralOf(type) !== null) return null;
-	const base = optionalBase(type);
-	const plain = base === null ? type : base;
-	if (
-		!WHOLE.has(plain) &&
-		!WORDS.has(plain) &&
-		(plain !== "void" || base !== null)
-	) {
-		return null;
-	}
-	return {
-		type: plain,
-		takesUndefined: /\| undefined$/.test(type),
-		takesNull: /\| null(?: \| undefined)?$/.test(type)
-	};
-};
-
-/**
- * What a parameter written `{T=}` takes: its type names no `undefined` for a
- * string, which is a pointer to nothing, nor for a boolean, which is `false`.
- * @param {Crossing} crossing its type
- * @returns {Crossing} it with `undefined`
- */
-const leftOut = (crossing) => ({
-	...crossing,
-	takesUndefined: true,
-	isFalseAbsent: crossing.type === "bool" && !crossing.takesUndefined
-});
-
+const ADAPTERS_FILE = path.join(__dirname, "adapters.js");
+const CELLS_FILE = path.join(__dirname, "cells.js");
+const INSTANCES_FILE = path.join(__dirname, "instances.js");
 /**
  * @param {string} name an export
  * @param {Set<string> | null} used what may be read of a file's exports, `null` for all
@@ -154,15 +76,6 @@ const leftOut = (crossing) => ({
  */
 const isRead = (name, used) =>
 	used === null || (used.size > 0 && name === MODULE_EXPORT) || used.has(name);
-
-/**
- * @param {Crossing} crossing a type
- * @returns {string} it as an error's message names it
- */
-const wordsOf = ({ type, takesUndefined, takesNull }) =>
-	`${WORDS.get(type) || `an ${type}`}${takesUndefined ? " or undefined" : ""}${
-		takesNull ? " or null" : ""
-	}`;
 
 /**
  * @param {JavascriptPath} site the path
@@ -230,6 +143,40 @@ const declaredOf = (site, fn) => {
 
 /**
  * @param {JavascriptPath} site the path
+ * @param {number} node a class
+ * @returns {Map<string, Declared | null>} its methods
+ */
+const membersOf = (site, node) => {
+	/** @type {Map<string, Declared | null>} */
+	const members = new Map();
+	for (const member of listOf(
+		site,
+		Field.body,
+		fieldOf(site, Field.body, node)
+	)) {
+		const key = fieldOf(site, Field.key, member);
+		const isNamed =
+			site.type(key) === NodeType.Identifier &&
+			!site.flag(Flag.computed, member);
+		const text = site.source(site.start(key), site.end(key));
+		if (!isNamed && text !== "Symbol.dispose") continue;
+		const name = isNamed ? site.name(key) : "Symbol$dispose$";
+		if (site.flag(Flag.static, member)) {
+			members.set(`static:${name}`, null);
+			continue;
+		}
+		if (site.type(member) !== NodeType.MethodDefinition) continue;
+		const kind = site.textOf(Part.kind, member);
+		members.set(
+			kind === "get" || kind === "set" ? `${kind}:${name}` : name,
+			declaredOf(site, fieldOf(site, Field.value, member))
+		);
+	}
+	return members;
+};
+
+/**
+ * @param {JavascriptPath} site the path
  * @param {number} node a node
  * @returns {string | null} what it requires, when it is `require` of a literal
  */
@@ -289,12 +236,19 @@ const readStrict = (code, file) => {
 	/** @type {StrictFile} */
 	const found = {
 		functions: new Map(),
+		classes: new Map(),
 		constants: new Map(),
 		imports: new Map(),
 		exports: [],
 		replaced: new Set(),
+		calls: [],
 		requires: []
 	};
+	// The closures declared inside functions.
+	/** @type {Set<string>} */
+	const closures = new Set();
+	/** @type {{ callee: string, start: number, given: string[] }[]} */
+	const calls = [];
 	/** @type {Map<number, { names: [string, string][] | null, type: string | null }>} */
 	const bound = new Map();
 	new syntax.SourceProcessor()
@@ -314,6 +268,12 @@ const readStrict = (code, file) => {
 							site.name(fieldOf(site, Field.id, statement)),
 							declaredOf(site, statement)
 						);
+					}
+					if (site.type(statement) === NodeType.ClassDeclaration) {
+						found.classes.set(site.name(fieldOf(site, Field.id, statement)), {
+							start: site.start(statement),
+							members: membersOf(site, statement)
+						});
 					}
 					if (site.type(statement) !== NodeType.VariableDeclaration) continue;
 					for (const item of listOf(site, Field.declarations, statement)) {
@@ -358,6 +318,18 @@ const readStrict = (code, file) => {
 				}
 			},
 			[NodeType.CallExpression]: (site) => {
+				const callee = fieldOf(site, Field.callee, site.node);
+				if (site.type(callee) === NodeType.Identifier) {
+					calls.push({
+						callee: site.name(callee),
+						start: site.start(site.node),
+						given: listOf(site, Field.arguments, site.node).map((argument) =>
+							site.type(argument) === NodeType.Identifier
+								? site.name(argument)
+								: ""
+						)
+					});
+				}
 				const request = requestOf(site, site.node);
 				if (request === null) return;
 				found.requires.push({
@@ -365,9 +337,32 @@ const readStrict = (code, file) => {
 					start: site.start(site.node),
 					...(bound.get(site.node) || { names: null, type: null })
 				});
+			},
+			[NodeType.VariableDeclarator]: (site) => {
+				const init = fieldOf(site, Field.init, site.node);
+				const id = fieldOf(site, Field.id, site.node);
+				if (
+					init !== 0 &&
+					site.type(id) === NodeType.Identifier &&
+					(site.type(init) === NodeType.ArrowFunctionExpression ||
+						site.type(init) === NodeType.FunctionExpression)
+				) {
+					closures.add(site.name(id));
+				}
+			},
+			[NodeType.FunctionDeclaration]: (site) => {
+				closures.add(site.name(fieldOf(site, Field.id, site.node)));
 			}
 		})
 		.process(code, { sourceType: "script" });
+	for (const { callee, start, given } of calls) {
+		const passed = given.flatMap((name, place) =>
+			closures.has(name) && !found.functions.has(name) ? { place, name } : []
+		);
+		if (passed.length > 0) {
+			found.calls.push({ callee, start, closures: passed });
+		}
+	}
 	return found;
 };
 
@@ -447,19 +442,6 @@ const usedOf = (code, request) => {
 	}
 	return unknown === 0 ? used : null;
 };
-
-/**
- * @param {string} does what a function does with a value of a type, `takes` or `returns`
- * @param {string | null} type the type
- * @param {string=} parameter the parameter that is of it
- * @returns {string} that, and why it is refused
- */
-const notCrossing = (does, type, parameter = "") =>
-	`${does} ${
-		type === null ? "a type the checker cannot read" : `\`${type}\``
-	}${parameter === "" ? "" : ` as \`${parameter}\``}, and only ${
-		type === "i64" || type === "u64" ? "smaller " : ""
-	}numbers, strings and booleans cross between strict and dynamic files`;
 
 /**
  * @param {string} text a type
@@ -544,19 +526,6 @@ const declarationsOf = (type) => {
 };
 
 /**
- * @param {string} from a file's absolute path
- * @param {string} to another's
- * @returns {string} what the first requires the second by
- */
-const requestFor = (from, to) => {
-	const request = path
-		.relative(path.dirname(from), to)
-		.split(path.sep)
-		.join("/");
-	return request.startsWith(".") ? request : `./${request}`;
-};
-
-/**
  * @returns {string[]} what `runtime.js` exports
  */
 const runtimeNames = () => {
@@ -621,7 +590,6 @@ function strict$isCrossed(error) {
  * What strict files take of dynamic ones, declared.
  * @typedef {object} Takings
  * @property {Map<string, string>} redirects by `redirectKey`, the file declaring it
- * @property {Crosser[]} imported each function
  * @property {string[][]} steps what the file standing for each strict one does with it, by its place
  * @property {string[]} sources the files made
  */
@@ -630,19 +598,38 @@ function strict$isCrossed(error) {
  * @param {Unit[]} units files
  * @param {Map<string, StrictFile>} strict the strict ones, by path
  * @param {(unit: Unit, start: number, message: string) => void} refuse told what cannot be declared
+ * @param {InstanceType<typeof Surface>=} surface what crosses, which what they take is added to
  * @returns {Takings} what they take of the others
  */
-const takeDynamic = (units, strict, refuse) => {
+const takeDynamic = (
+	units,
+	strict,
+	refuse,
+	surface = new Surface(units, strict)
+) => {
 	const directory = path.dirname(units[0].file);
 	/** @type {Map<string, string>} */
 	const redirects = new Map();
-	/** @type {Crosser[]} */
-	const imported = [];
+	const { imported } = surface;
 	// What each strict file does for the dynamic side, by its place.
 	/** @type {string[][]} */
 	const steps = units.map(() => []);
 	/** @type {string[]} */
 	const sources = [];
+	// Each strict file with its classes exported by the names `overlayOf` gives them.
+	/** @type {[string, string][]} */
+	const exportingClasses = [];
+	for (const { file, code } of units) {
+		const read = strict.get(file);
+		if (read === undefined || read.classes.size === 0) continue;
+		const names = [...read.classes.keys()].map(
+			(name) => `module.exports.strict$${name} = ${name};`
+		);
+		exportingClasses.push([
+			redirectKey("", file),
+			`${code}\n${names.join("\n")}\n`
+		]);
+	}
 
 	/**
 	 * What a strict file takes of a dynamic one, each function once.
@@ -703,38 +690,45 @@ const takeDynamic = (units, strict, refuse) => {
 	const declareTaken = (place, other, { start, functions }) => {
 		const unit = units[place];
 		const relative = path.relative(directory, other.file);
+		const declarations = [...functions.values()]
+			.map(({ declaration }) => declaration)
+			.join("\n");
+		for (const word of new Set(declarations.match(/\b[A-Za-z_$][\w$]*/g))) {
+			if (surface.declared.has(word)) surface.planClass(word);
+		}
 		const code = `"use strict";\n\n/** @import { ${NUMBER_TYPES.join(", ")} } from "${requestFor(
 			other.file,
 			NUMBERS_FILE
-		)}" */\n\n${[...functions.values()]
-			.map(({ declaration }) => declaration)
-			.join(
-				"\n"
-			)}\nmodule.exports = { ${[...functions.keys()].join(", ")} };\n`;
+		)}" */\n${surface.requiresOf(other.file, declarations, "", true)}\n${declarations}\nmodule.exports = { ${[...functions.keys()].join(", ")} };\n`;
 		const hash = crypto.createHash("sha256").update(code).digest("hex");
 		const made = `${other.file} ${hash.slice(0, 16)}.js`;
 		addSource(made, code, true);
 		sources.push(made, code);
 		redirects.set(redirectKey(unit.file, other.file), made);
 		const facts = emptyFacts();
-		const [problem] = checkSubset(code, made, facts);
+		const [problem] = withRedirects(
+			new Map([...redirects, ...exportingClasses]),
+			() => checkSubset(code, made, facts)
+		);
 		if (problem !== undefined) {
 			refuse(unit, start, `${problem.message} in the types of ${relative}`);
 			return;
 		}
 		for (const [name, { local }] of functions) {
-			const { parameters, returns, required } = /** @type {Signature} */ (
-				facts.signatures.get(name)
-			);
+			const { parameters, returns, required, modes } =
+				/** @type {Signature} */ (facts.signatures.get(name));
 			const types = [returns, ...parameters];
 			const crossings = types.map((type, i) => {
-				const crossing = crossingOf(type);
-				return crossing !== null && i > required ? leftOut(crossing) : crossing;
+				const crossing = surface.crossingOf(type);
+				if (crossing === null) return null;
+				crossing.mode = i === 0 ? "move" : modes[i - 1];
+				return i > required ? leftOut(crossing) : crossing;
 			});
 			const at = crossings.findIndex(
 				(crossing, i) =>
 					crossing === null ||
-					(i === 0 && crossing.takesNull && crossing.takesUndefined)
+					isEitherAbsent(crossing) ||
+					(i === 0 && crossing.shape !== undefined)
 			);
 			if (at !== -1) {
 				refuse(
@@ -750,11 +744,30 @@ const takeDynamic = (units, strict, refuse) => {
 					name
 				)}, ${JSON.stringify(wordsOf(result))}, ${local});`
 			);
-			imported.push({
+			/** @type {Crosser} */
+			const crosser = {
 				name: `${path.relative(directory, made)}:${name}`,
-				parameters: rest,
+				parameters: [],
 				returns: result
-			});
+			};
+			imported.push(crosser);
+			crosser.parameters = rest.map((crossing) =>
+				surface.withInvoker(crossing)
+			);
+			const { calls } = /** @type {StrictFile} */ (strict.get(unit.file));
+			for (const { callee, closures, start: at } of calls) {
+				if (callee !== local) continue;
+				for (const { place: index, name: closure } of closures) {
+					if (rest[index] === undefined || rest[index].shape === undefined) {
+						continue;
+					}
+					refuse(
+						unit,
+						at,
+						`\`${closure}\` does not enter a dynamic file: a closure given twice would be two functions there; write it in place, or declare it at the top level`
+					);
+				}
+			}
 		}
 	};
 
@@ -784,10 +797,12 @@ const takeDynamic = (units, strict, refuse) => {
 				} } = require(${JSON.stringify(request)});`
 			);
 		}
-		for (const [at, taken] of takings) declareTaken(place, units[at], taken);
+		for (const [at, taken] of takings) {
+			declareTaken(place, units[at], taken);
+		}
 	}
 
-	return { redirects, imported, steps, sources };
+	return { redirects, steps, sources };
 };
 
 /**
@@ -797,7 +812,6 @@ const takeDynamic = (units, strict, refuse) => {
  */
 const planBoundary = (units) => {
 	const directory = path.dirname(units[0].file);
-	const filename = path.join(directory, "ironclad boundary.js");
 	/** @type {string[]} */
 	const refused = [];
 	/**
@@ -817,15 +831,13 @@ const planBoundary = (units) => {
 	for (const { isStrict, code, file } of units) {
 		if (isStrict) strict.set(file, readStrict(code, file));
 	}
-	const { redirects, imported, steps, sources } = takeDynamic(
+	const surface = new Surface(units, strict);
+	const { redirects, steps, sources } = takeDynamic(
 		units,
 		strict,
-		refuse
+		refuse,
+		surface
 	);
-	/** @type {Crosser[]} */
-	const exported = [];
-	/** @type {string[]} */
-	const requires = [];
 	/** @type {Map<string, Facts>} */
 	const checked = new Map();
 	const factsOf = (/** @type {Unit} */ unit) => {
@@ -850,8 +862,6 @@ const planBoundary = (units) => {
 		const file = /** @type {StrictFile} */ (strict.get(unit.file));
 		/** @type {Set<string>} */
 		const known = new Set();
-		/** @type {string[]} */
-		const taken = [];
 		/** @type {string[]} */
 		const given = [];
 		for (const [name, local, start] of file.exports) {
@@ -881,6 +891,12 @@ const planBoundary = (units) => {
 				give(`(${constant})`);
 				continue;
 			}
+			if (file.classes.has(local)) {
+				surface.planClass(local);
+				const { kind } = /** @type {ClassPlan} */ (surface.classes.get(local));
+				give(`runtime.STRICT_TEMPLATES()[${kind}].constructor`);
+				continue;
+			}
 			if (isKnown) {
 				give(local);
 				continue;
@@ -891,73 +907,47 @@ const planBoundary = (units) => {
 				refuse(
 					unit,
 					start,
-					`\`${name}\` does not enter a dynamic file: functions of numbers, strings and booleans do, and constants written with literals`
+					`\`${name}\` does not enter a dynamic file: functions and classes do, and constants written with literals`
 				);
 				continue;
 			}
-			const { parameters, returns, required } = signature;
-			const crossings = parameters.map((type, i) => {
-				const crossing = crossingOf(type);
-				return crossing !== null &&
-					i >= required &&
-					declared.defaults[i] === null
-					? leftOut(crossing)
-					: crossing;
-			});
-			const result = crossingOf(returns);
-			const wrong = crossings.indexOf(null);
-			if (
-				wrong !== -1 ||
-				result === null ||
-				(result.takesNull && result.takesUndefined)
-			) {
+			const shape = surface.shapeOf(signature, declared, place);
+			if (typeof shape === "string" || signature.thisType !== undefined) {
 				refuse(
 					unit,
 					start,
-					wrong === -1
-						? `\`${name}\` ${notCrossing("returns", returns)}`
-						: `\`${name}\` ${notCrossing("takes", parameters[wrong], declared.parameters[wrong])}`
+					`\`${name}\` ${typeof shape === "string" ? shape : "does not enter a dynamic file: it has a `this`"}`
 				);
 				continue;
 			}
-			if (!declared.isPlain || signature.thisType !== undefined) {
-				refuse(
-					unit,
-					start,
-					`\`${name}\` does not enter a dynamic file: it has ${signature.thisType === undefined ? "a rest parameter, or a default that is no literal" : "a `this`"}`
-				);
-				continue;
-			}
-			const number = exported.length;
-			const list = declared.parameters.map((_name, i) => `a${i}`);
-			const written = list.map((parameter, i) =>
-				declared.defaults[i] === null
-					? parameter
-					: `${parameter} = ${declared.defaults[i]}`
+			const number = surface.addFunction(
+				place,
+				local,
+				shape,
+				declared.parameters
 			);
-			const call = `return runtime.strict${number}(${list.join(", ")});`;
+			const { names, written } = parametersOf(declared);
+			const call = surface.callOf(
+				place,
+				number,
+				local,
+				names,
+				declared.parameters,
+				shape
+			);
 			steps[place].push(
 				declared.isArrow
-					? `const ${local} = (${written.join(", ")}) => { ${call} };`
-					: `function ${local}(${written.join(", ")}) { ${call} }`,
-				`runtime.STRICT_REGISTER()(${number}, ${JSON.stringify(
+					? `const ${local} = (${written}) => { ${call} };`
+					: `function ${local}(${written}) { ${call} }`,
+				surface.register(
+					number,
+					local,
+					flatNames(shape.parameters, declared.parameters),
+					flatten(shape.parameters, shape.returns).parameters,
 					local
-				)}, ${JSON.stringify(declared.parameters)}, ${JSON.stringify(
-					/** @type {Crossing[]} */ (crossings).map(wordsOf)
-				)});`
+				)
 			);
 			give(local);
-			exported.push({
-				name: `strict$${number}`,
-				parameters: /** @type {Crossing[]} */ (crossings),
-				returns: result
-			});
-			taken.push(`${isWhole ? "" : `${name}: `}strict$${number}`);
-		}
-		for (const name of taken) {
-			requires.push(
-				`const ${name.includes(":") ? `{ ${name} }` : name} = require("${requestFor(filename, unit.file)}");`
-			);
 		}
 		steps[place].push(...given);
 	};
@@ -999,12 +989,135 @@ const planBoundary = (units) => {
 		if (!unit.isStrict) continue;
 		giveExports(place, used[place]);
 	}
+	const classes = surface.writeClasses(factsOf, refuse);
 	if (refused.length > 0) throw new Error(refused.join("\n"));
 
+	return finishBoundary({ units, surface, redirects, steps, sources }, [
+		...surface.steps,
+		...classes
+	]);
+};
+
+/**
+ * Writes the files the strict compiler is given beside a program's own.
+ * @param {{ units: Unit[], surface: InstanceType<typeof Surface>, redirects: Map<string, string>, steps: string[][], sources: string[] }} planned what crosses
+ * @param {string[]} shared what the dynamic side does before any file of the program runs
+ * @returns {Boundary} it, for `linkBoundary` too
+ */
+const finishBoundary = (
+	{ units, surface, redirects, steps, sources },
+	shared
+) => {
+	const directory = path.dirname(units[0].file);
+	const filename = path.join(directory, "ironclad boundary.js");
+	const { exported, imported, classes } = surface;
+	const plans = [...classes.values()];
+
+	/**
+	 * Adds a strict file no disk has, named by what is in it.
+	 * @param {string} name what it is
+	 * @param {string} code its code
+	 * @param {boolean} isExternal whether `crossings.js` writes its functions
+	 * @returns {string} its path
+	 */
+	const addFile = (name, code, isExternal) => {
+		const hash = crypto.createHash("sha256").update(code).digest("hex");
+		const made = path.join(
+			directory,
+			`ironclad ${name} ${hash.slice(0, 16)}.js`
+		);
+		addSource(made, code, isExternal);
+		sources.push(made, code);
+		return made;
+	};
+	const declared = surface.callbacks.join("\n");
+	const callbacksFile =
+		declared === ""
+			? ""
+			: addFile(
+					"callbacks",
+					`"use strict";\n\n${surface.requiresOf(
+						filename,
+						declared,
+						"",
+						true
+					)}\n${declared}\nmodule.exports = { ${[
+						...new Set(declared.match(/\bstrict\$call\d+\b/g))
+					].join(", ")} };\n`,
+					true
+				);
+	const invoking = surface.invokers.join("\n");
+	const invokers = exported.flatMap(({ name, isInvoker }) =>
+		isInvoker === true ? name : []
+	);
+	const invokersFile =
+		invoking === ""
+			? ""
+			: addFile(
+					"invokers",
+					`"use strict";\n\n${surface.requiresOf(
+						filename,
+						invoking,
+						callbacksFile,
+						true
+					)}\n${invoking}\nmodule.exports = { ${invokers.join(", ")} };\n`,
+					false
+				);
+	if (plans.length > 0) {
+		// Written by `crossings.js`, in place of functions that stop the program.
+		const adapters = addFile(
+			"adapters",
+			fs
+				.readFileSync(ADAPTERS_FILE, "utf8")
+				.replace("../numbers.d.ts", requestFor(filename, NUMBERS_FILE))
+				.replace(/^const \{ trap \}.*$/m, "")
+				.replace(/^\ttrap\(\);$/gm, '\tthrow new Error("");'),
+			true
+		);
+		for (const file of [CELLS_FILE, INSTANCES_FILE]) {
+			redirects.set(redirectKey(file, ADAPTERS_FILE), adapters);
+		}
+	}
+	/** @type {string[]} */
+	const requires = [];
+	for (const [place, { isStrict, code, file }] of units.entries()) {
+		if (!isStrict) continue;
+		const isChanged =
+			surface.added[place].length > 0 ||
+			plans.some((plan) => plan.place === place);
+		const added = isChanged ? surface.overlayOf(place, callbacksFile) : "";
+		if (isChanged) redirects.set(redirectKey("", file), `${code}\n${added}`);
+		sources.push(file, code, added);
+		const taken = exported.flatMap(({ name, origin, adapter }) =>
+			origin !== undefined && origin.file === file && adapter === undefined
+				? `${exportedAs(/** @type {StrictFile} */ (surface.strict.get(file)), origin.name)}: ${name}`
+				: []
+		);
+		const own = new Set(
+			surface.added[place].join("\n").match(/^module\.exports\.strict\$\d+/gm)
+		);
+		for (const name of own) taken.push(name.slice("module.exports.".length));
+		if (taken.length === 0 && !isChanged) continue;
+		const whole = taken.filter((name) => name.startsWith(`${MODULE_EXPORT}:`));
+		const request = requestFor(filename, file);
+		for (const name of whole) {
+			requires.push(
+				`const ${name.slice(MODULE_EXPORT.length + 2)} = require("${request}");`
+			);
+		}
+		requires.push(
+			`const { ${taken.filter((name) => !whole.includes(name)).join(", ")} } = require("${request}");`
+		);
+	}
+	if (invokersFile !== "") {
+		requires.push(
+			`const { ${invokers.join(", ")} } = require("${requestFor(filename, invokersFile)}");`
+		);
+	}
 	const names = runtimeNames();
 	const helpers =
 		imported.length === 0
-			? []
+			? ["strict$retain"]
 			: ["strict$throw", "strict$isCrossed", "strict$retain"];
 	const code = `"use strict";
 
@@ -1026,33 +1139,59 @@ function strict$retain(text) {
 module.exports = { ${[
 		...names,
 		...helpers,
-		...(imported.length === 0 ? ["strict$retain"] : []),
-		...exported.map(({ name }) => name)
+		...exported.flatMap(({ name, receiver }) => (receiver === name ? [] : name))
 	].join(", ")} };
 `;
 	addSource(filename, code, false);
-	for (const { isStrict, code: source, file } of units) {
-		if (isStrict) sources.push(file, source);
-	}
+	const last = units.length;
 	return {
 		code,
 		filename,
 		redirects,
 		exported,
 		imported,
-		units: units.map((unit, place) =>
-			unit.isStrict
-				? {
-						code: `"use strict";\n\n${steps[place].join("\n")}\n`,
-						file: unit.file,
-						goal: "commonjs",
-						isLibrary: true,
-						requires: unit.requires
-					}
-				: unit
-		),
+		classes: plans,
+		fields: surface.fields,
+		exposure: {
+			classes: plans.map(({ name }) => name),
+			methods: surface.methods,
+			keeper: INSTANCES_FILE
+		},
+		adapters: exported.flatMap(({ adapter }) => adapter || []),
+		units: [
+			...units.map((unit, place) =>
+				unit.isStrict
+					? {
+							code: `"use strict";\n\nrequire("ironclad");\n${steps[place].join("\n")}\n`,
+							file: unit.file,
+							goal: /** @type {const} */ ("commonjs"),
+							isLibrary: true,
+							requires: new Map([...(unit.requires || []), ["ironclad", last]])
+						}
+					: unit
+			),
+			{
+				code: `"use strict";\n\n${shared.join("\n")}\n`,
+				file: filename,
+				goal: "commonjs",
+				isLibrary: true,
+				requires: new Map()
+			}
+		],
 		key: [code, ...sources].join("\0")
 	};
+};
+
+/**
+ * @param {StrictFile} file a strict file
+ * @param {string} local one of its functions
+ * @returns {string} a name it exports that by
+ */
+const exportedAs = (file, local) => {
+	const [name] = /** @type {[string, string | null, number]} */ (
+		file.exports.find((exported) => exported[1] === local)
+	);
+	return name;
 };
 
 module.exports = { planBoundary, readStrict, takeDynamic };

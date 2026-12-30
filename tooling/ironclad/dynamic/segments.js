@@ -27,6 +27,12 @@
 // wide its units are, see `strings.js`.
 const LITERAL_HEADER = "\\ff\\ff\\ff\\ff";
 const HEADER_BYTES = 12;
+// How the text of a module writes the bytes it has a letter for.
+const ESCAPES = new Map([
+	["\\t", "\t"],
+	["\\n", "\n"],
+	["\\r", "\r"]
+]);
 // What a shorter literal would save is less than the function that fills it in.
 const SMALLEST_TABLE = 256;
 
@@ -62,6 +68,27 @@ const addPassiveData = (module, binaryen, name, bytes) => {
 };
 
 /**
+ * @param {string} data a segment's bytes, as Binaryen writes them
+ * @param {number} length how many there are
+ * @returns {boolean} whether they are one string literal and no other data after it
+ */
+const isLiteral = (data, length) => {
+	if (length < SMALLEST_TABLE || !data.startsWith(LITERAL_HEADER)) return false;
+	const header = Buffer.from(
+		(data.match(/\\(?:[\da-f]{2}|.)|[^\\]/g) || [])
+			.slice(0, HEADER_BYTES)
+			.map((unit) =>
+				unit.length === 3
+					? Number.parseInt(unit.slice(1), 16)
+					: (ESCAPES.get(unit) || unit.slice(-1)).charCodeAt(0)
+			)
+	);
+	// Top-level code run ahead leaves one segment of all that is near.
+	const end = HEADER_BYTES + header.readInt32LE(4) * header.readUInt8(8);
+	return length <= ((end + 7) & -8);
+};
+
+/**
  * Has each long string literal of a module copied into its place the first
  * time code asks for its address, not as the module starts.
  * @param {string} text a module, as Binaryen writes it
@@ -74,9 +101,7 @@ const fillOnUse = (text) => {
 		/^ \(data (\S+) \(i32\.const (\d+)\) "((?:[^"\\]|\\.)*)"\)$/gm,
 		(whole, name, address, data) => {
 			const length = data.replace(/\\(?:[\da-f]{2}|.)/g, "_").length;
-			if (length < SMALLEST_TABLE || !data.startsWith(LITERAL_HEADER)) {
-				return whole;
-			}
+			if (!isLiteral(data, length)) return whole;
 			const start = Number(address);
 			const table = `$literal:${start}`;
 			tables.set(start, table);
