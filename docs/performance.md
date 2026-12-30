@@ -55,6 +55,26 @@ Pitfalls that produced wrong conclusions here:
 
 Read the "emitted nothing" note first: a case whose build now errors contributes no bytes, which otherwise looks like an improvement. When the numbers moved, say what it reported in the PR.
 
+## Minimizer pool cutoffs
+
+Under `parallel: "auto"`, `minimizer-webpack-plugin` starts a worker pool only for enough input. Each minimizer that can run on a worker answers how much through `getMinPoolInputSize(workers)`, a **measured** number: a faster minimizer needs more input to pay for a pool, a slower one less.
+
+**Re-measure in the same PR** as any change to a minimizer's time or memory (`js-minify.js`, `css-minify.js`, `html-minify.js`, `json-minify.js`, or the parser, printer and plugins under them), and update the function, this table and `test/unitCases/SyntaxContracts.unittest.js`. If the numbers hold, say so in the PR.
+
+1. Build with `MinimizerPlugin` on 6 equal assets of real source, one minimizer at a time, once with `parallel: false` and once with `parallel: 3`, on 4 CPUs. Use a fresh process per run, interleave the two, and take the median of 3 or more.
+2. Time from before to after `PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE`, and read peak memory from `process.resourceUsage().maxRSS`.
+3. Raise the input size until the pool saves about 15% of that time. That size is the cutoff; `Infinity` when it never does, or saves too little to be worth the pool's memory.
+4. For more workers than the machine has CPUs, give 3 workers only the share each would get. This is a best case: it leaves out what starting the other workers costs.
+
+| Minimizer    | Cutoff                          | Measured                                                                                   |
+| ------------ | ------------------------------- | ------------------------------------------------------------------------------------------ |
+| `jsMinify`   | 16 MiB, or 1 MiB from 4 workers | 3 workers: 3% saved at 2 MB, 12% at 12 MB, 18% at 16 MB; at 1 MB 18% with 4 and 38% with 7 |
+| `cssMinify`  | 12 MiB, or 1 MiB from 5 workers | 3 workers: 8% lost at 2 MB, 17% saved at 12 MB; at 1 MB 17% with 5 and 33% with 7          |
+| `htmlMinify` | `Infinity`                      | 3 workers: 10% lost at 2 MB, 8% saved at 24 MB                                             |
+| `jsonMinify` | `Infinity`                      | 3 workers: 73% lost at 2 MB; 22% saved at 12 MB is only 47 ms                              |
+
+`xmlMinify` never runs on a worker, so it has none.
+
 ## Startup cost
 
 Every process starts cold, and loading code is most of that start, so pay only for what this input and these options use:

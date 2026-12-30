@@ -14,6 +14,7 @@ const { fixture } = require("../helpers/fixture");
  * @property {(name: string) => boolean} filter whether it takes a file
  * @property {() => boolean=} supportsWorker whether it runs in a process
  * @property {() => boolean} supportsWorkerThreads whether it runs in a thread
+ * @property {((workers: number) => number)=} getMinPoolInputSize how many bytes pay for a pool
  * @property {() => boolean=} supportsBinary whether it reads bytes
  */
 
@@ -26,6 +27,7 @@ const { fixture } = require("../helpers/fixture");
  * @property {string=} banner where its banner goes
  * @property {boolean=} worker what `supportsWorker` answers
  * @property {boolean} threads what `supportsWorkerThreads` answers
+ * @property {number[]=} pool what `getMinPoolInputSize` answers for 3, 4 and 5 workers, in MiB
  * @property {boolean=} binary what `supportsBinary` answers
  * @property {string[]} takes files it minifies
  * @property {string[]} leaves files it leaves alone
@@ -43,6 +45,7 @@ const CONTRACTS = [
 			// Last, so a `@charset` the print opens with stays the file's first bytes.
 			banner: "end",
 			threads: true,
+			pool: [12, 12, 1],
 			takes: ["a.css"],
 			leaves: ["a.html"]
 		}
@@ -56,6 +59,7 @@ const CONTRACTS = [
 			embeds: "css",
 			banner: "end",
 			threads: true,
+			pool: [Infinity, Infinity, Infinity],
 			takes: ["a.html"],
 			leaves: ["a.css"]
 		}
@@ -81,6 +85,7 @@ const CONTRACTS = [
 			file: "../../lib/javascript/js-minify",
 			type: "javascript",
 			threads: true,
+			pool: [16, 1, 1],
 			takes: ["app.js", "app.mjs?v=1", "app.cjs"],
 			leaves: ["styles.css"]
 		}
@@ -92,6 +97,7 @@ const CONTRACTS = [
 			file: "../../lib/json/json-minify",
 			type: "json",
 			threads: true,
+			pool: [Infinity, Infinity, Infinity],
 			takes: [
 				"data.json",
 				"data.JSON?v=1",
@@ -114,6 +120,11 @@ describe("the minimizer contract", () => {
 		expect(minify.supportsWorker && minify.supportsWorker()).toBe(
 			contract.worker
 		);
+		const { getMinPoolInputSize } = minify;
+		expect(
+			getMinPoolInputSize &&
+				[3, 4, 5].map((workers) => getMinPoolInputSize(workers) / 1024 ** 2)
+		).toEqual(contract.pool);
 		expect(minify.supportsBinary && minify.supportsBinary()).toBe(
 			contract.binary
 		);

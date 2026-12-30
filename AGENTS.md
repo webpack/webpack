@@ -343,7 +343,7 @@ Runtime-emitting code (chunk loading, resource hints, library and externals pres
 
 ### Performance and memory
 
-Users measure a build tool by build time and peak heap. Much of `lib/` sits on per-module hot paths (sometimes per module × runtime, or per chunk × module), so constant factors compound: weigh time and memory in every change, bug fixes and refactors included. Less allocation, smaller `Map`/`Set` footprints and fewer closures retained on hot paths are wins. Ask whether per-`Compilation` state can be released after seal/emit so large structures aren't retained longer than needed (see #15521). Sanity-check perf changes with `FILTER="<case-name>" yarn benchmark` before CI's benchmarks flag them.
+Users measure a build tool by build time and peak heap. Much of `lib/` sits on per-module hot paths (sometimes per module × runtime, or per chunk × module), so constant factors compound: weigh time and memory in every change, bug fixes and refactors included. Less allocation, smaller `Map`/`Set` footprints and fewer closures retained there are wins. Release per-`Compilation` state after seal/emit where possible (see #15521). **Changing a minimizer's time or memory? Re-measure its `getMinPoolInputSize`** ([how](./docs/performance.md#minimizer-pool-cutoffs)). Check perf changes with `FILTER="<case-name>" yarn benchmark` before CI does.
 
 ### Startup cost
 
