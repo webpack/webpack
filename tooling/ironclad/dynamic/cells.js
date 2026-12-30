@@ -445,6 +445,8 @@ function startCells() {
 	store32(UNITS, units);
 	clearWords(scratch, SCRATCH_BYTES);
 	store32(SCRATCH, scratch);
+	// The value `getOwn` found, which may be made for it: see `found`.
+	addRoots(scratch, 1);
 	clearWords(lookups, LOOKUP_BYTES);
 	store32(LOOKUPS, lookups);
 	addCaches(lookups, LOOKUP_BYTES);

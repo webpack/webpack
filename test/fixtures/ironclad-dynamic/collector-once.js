@@ -132,7 +132,16 @@ exports.views = () => {
 	const views = [];
 	for (let i = 0; i < 40; i++) views.push(new Uint8Array([i, i + 1]));
 	churn();
-	return views.map((view) => [...view, view.buffer.byteLength]);
+	const big = new BigInt64Array(40).map((_value, i) => BigInt(i) * 3n);
+	const described = [];
+	for (let i = 0; i < 40; i++) {
+		// The value is made as it is read, and in nothing but its descriptor.
+		described.push(String(Object.getOwnPropertyDescriptor(big, i).value));
+	}
+	return [
+		described,
+		views.map((view) => [...view, view.buffer.byteLength])
+	];
 };
 
 exports.scopes = () => {
