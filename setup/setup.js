@@ -147,8 +147,10 @@ function exec(command, args, description) {
 		cp.on("error", (error) => {
 			reject(new Error(`${description} failed with ${error}`));
 		});
-		cp.on("exit", (exitCode) => {
-			if (exitCode) {
+		cp.on("exit", (exitCode, signal) => {
+			if (signal) {
+				reject(new Error(`${description} failed with signal ${signal}`));
+			} else if (exitCode !== 0) {
 				reject(new Error(`${description} failed with exit code ${exitCode}`));
 			} else {
 				resolve();
@@ -175,8 +177,10 @@ function execGetOutput(command, args, description) {
 		cp.on("error", (error) => {
 			reject(new Error(`${description} failed with ${error}`));
 		});
-		cp.on("exit", (exitCode) => {
-			if (exitCode) {
+		cp.on("exit", (exitCode, signal) => {
+			if (signal) {
+				reject(new Error(`${description} failed with signal ${signal}`));
+			} else if (exitCode !== 0) {
 				reject(new Error(`${description} failed with exit code ${exitCode}`));
 			} else {
 				resolve(Buffer.concat(buffers).toString("utf8").trim());

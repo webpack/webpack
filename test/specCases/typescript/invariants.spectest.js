@@ -1,5 +1,6 @@
 "use strict";
 
+const nodeModule = require("module");
 const { parser, scopes } = require("../../../lib/javascript/syntax");
 const { blankTypeScript } = require("../../../lib/typescript/blankTypeScript");
 const { PrintContext } = require("../../../lib/util/SourceProcessor");
@@ -60,12 +61,9 @@ const REFUSED = [
  * @type {((code: string) => string) | undefined}
  */
 const stripTypeScriptTypes =
-	// Deno and Bun have the API too, with errors of their own
-	process.versions.deno === undefined && process.versions.bun === undefined
-		? /** @type {{ stripTypeScriptTypes?: (code: string) => string }} */ (
-				require("module")
-			).stripTypeScriptTypes
-		: undefined;
+	/** @type {{ stripTypeScriptTypes?: (code: string) => string }} */ (
+		nodeModule
+	).stripTypeScriptTypes;
 
 /**
  * @typedef {object} Read

@@ -1,5 +1,6 @@
 "use strict";
 
+const Module = require("../../lib/module/Module");
 const {
 	compareIds,
 	compareIterables,
@@ -11,9 +12,26 @@ const {
 } = require("../../lib/util/comparators");
 
 /** @import Compiler from "../../lib/Compiler" */
-/** @import Module from "../../lib/module/Module" */
 
-/** @typedef {Module & { calls: number }} CountingModule */
+/** A module that counts its identifier calls. */
+class CountingModule extends Module {
+	/**
+	 * @param {string} name module identifier
+	 */
+	constructor(name) {
+		super("javascript/dynamic");
+		this.name = name;
+		this.calls = 0;
+	}
+
+	/**
+	 * @returns {string} module identifier
+	 */
+	identifier() {
+		this.calls++;
+		return this.name;
+	}
+}
 
 describe("comparators", () => {
 	describe("compareIds", () => {
@@ -116,27 +134,12 @@ describe("comparators", () => {
 	});
 
 	describe("compareModulesByFullName", () => {
-		/**
-		 * @param {string} identifier module identifier
-		 * @returns {CountingModule} module that counts its identifier calls
-		 */
-		const createModule = (identifier) => {
-			const module = {
-				calls: 0,
-				identifier: () => {
-					module.calls++;
-					return identifier;
-				}
-			};
-			return /** @type {CountingModule} */ (module);
-		};
-
 		it("should order modules by their name relative to the context", () => {
 			const compare = compareModulesByFullName(
 				/** @type {Compiler} */ ({ context: "/app", root: {} })
 			);
 			const modules = ["/app/src/b.js", "/lib/a.js", "/app/src/a.js"].map(
-				createModule
+				(name) => new CountingModule(name)
 			);
 			modules.sort(compare);
 			// "../lib/a.js" sorts before "./src/a.js"
@@ -154,7 +157,7 @@ describe("comparators", () => {
 			/** @type {CountingModule[]} */
 			const modules = [];
 			for (let i = 0; i < 50; i++) {
-				modules.push(createModule(`/app/src/${(i * 7) % 50}.js`));
+				modules.push(new CountingModule(`/app/src/${(i * 7) % 50}.js`));
 			}
 			modules.sort(compare);
 			modules.sort(compare);

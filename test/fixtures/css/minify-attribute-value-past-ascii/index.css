@@ -1,0 +1,11 @@
+[lang="é"] {
+	color: red;
+}
+
+[lang="-é"] {
+	color: blue;
+}
+
+[lang="é e"] {
+	color: green;
+}

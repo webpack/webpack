@@ -133,10 +133,7 @@ const processorOf = () => {
 };
 
 // The reference renderer is ESM and needs a modern Node VM module loader.
-const rendersReference =
-	Number(process.versions.node.split(".", 1)[0]) >= 22 &&
-	process.versions.bun === undefined &&
-	process.versions.deno === undefined;
+const rendersReference = Number(process.versions.node.split(".", 1)[0]) >= 22;
 
 describe("Markdown syntax — invariants", () => {
 	const all = fixtures("markdown").map((entry) => {

@@ -13,3 +13,6 @@
 .clamp { row-gap: clamp(none, 1vw, 2em); column-gap: 1px }
 .round { row-gap: round(up, 1vw, 2em); column-gap: 1px }
 .sibling { flex-grow: calc(1 * sibling-index()); flex-shrink: 1; flex-basis: 1px }
+
+/* An escaped parenthesis is part of a name. */
+.escaped { margin-top: calc\(1em\); margin-right: 1px; margin-bottom: 1px; margin-left: 1px }

@@ -1,0 +1,6 @@
+[
+	{
+		"print": "jsMinify",
+		"ecma": 2020
+	}
+]
