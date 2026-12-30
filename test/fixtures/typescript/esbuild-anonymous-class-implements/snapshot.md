@@ -44,3 +44,25 @@ export default class                   {}
 (class                   {});
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,72] sourceType="module"
+  body[0]: ExportDefaultDeclaration[0,41] exportKind="value"
+    declaration: ClassDeclaration[15,41]
+      implements: TSClassImplements[32,38]
+        expression: Identifier[32,35] name="Foo"
+        typeArguments: TSTypeParameterInstantiation[35,38]
+          params: TSTypeReference[36,37]
+            typeName: Identifier[36,37] name="T"
+      body: ClassBody[39,41]
+  body[1]: ExpressionStatement[42,71]
+    expression: ClassExpression[43,69]
+      implements: TSClassImplements[60,66]
+        expression: Identifier[60,63] name="Foo"
+        typeArguments: TSTypeParameterInstantiation[63,66]
+          params: TSTypeReference[64,65]
+            typeName: Identifier[64,65] name="T"
+      body: ClassBody[67,69]
+```

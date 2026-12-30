@@ -297,3 +297,262 @@ const arrow = (a = ")")       => {};
 const arrowWithComment = (/* b */ b        ) => b;
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,1167] sourceType="module"
+  body[0]: TSDeclareFunction[0,37]
+    id: Identifier[9,19] name="objectType"
+    returnType: TSTypeAnnotation[21,36]
+      typeAnnotation: TSTypeLiteral[23,36]
+        members: TSPropertySignature[25,34]
+          key: Identifier[25,26] name="a"
+          typeAnnotation: TSTypeAnnotation[26,34]
+            typeAnnotation: TSNumberKeyword[28,34]
+  body[1]: FunctionDeclaration[38,96]
+    id: Identifier[47,57] name="objectType"
+    returnType: TSTypeAnnotation[59,74]
+      typeAnnotation: TSTypeLiteral[61,74]
+        members: TSPropertySignature[63,72]
+          key: Identifier[63,64] name="a"
+          typeAnnotation: TSTypeAnnotation[64,72]
+            typeAnnotation: TSNumberKeyword[66,72]
+    body: BlockStatement[75,96]
+      body: ReturnStatement[78,94]
+        argument: ObjectExpression[85,93]
+          properties: Property[87,91] kind="init"
+            key: Identifier[87,88] name="a"
+            value: Literal[90,91] value=1 raw="1"
+  body[2]: FunctionDeclaration[97,153]
+    id: Identifier[106,111] name="union"
+    returnType: TSTypeAnnotation[113,137]
+      typeAnnotation: TSUnionType[115,137]
+        types[0]: TSStringKeyword[115,121]
+        types[1]: TSTypeLiteral[124,137]
+          members: TSPropertySignature[126,135]
+            key: Identifier[126,127] name="b"
+            typeAnnotation: TSTypeAnnotation[127,135]
+              typeAnnotation: TSStringKeyword[129,135]
+    body: BlockStatement[138,153]
+      body: ReturnStatement[141,151]
+        argument: Literal[148,150] raw="\"\""
+  body[3]: FunctionDeclaration[154,220]
+    id: Identifier[163,172] name="arrowType"
+    returnType: TSTypeAnnotation[174,190]
+      typeAnnotation: TSFunctionType[176,190]
+        returnType: TSTypeAnnotation[179,190]
+          typeAnnotation: TSTypeLiteral[182,190]
+            members: TSPropertySignature[184,188]
+              key: Identifier[184,185] name="c"
+              typeAnnotation: TSTypeAnnotation[185,188]
+                typeAnnotation: TSLiteralType[187,188]
+                  literal: Literal[187,188] value=1 raw="1"
+    body: BlockStatement[191,220]
+      body: ReturnStatement[194,218]
+        argument: ArrowFunctionExpression[201,217] expression
+          body: ObjectExpression[208,216]
+            properties: Property[210,214] kind="init"
+              key: Identifier[210,211] name="c"
+              value: Literal[213,214] value=1 raw="1"
+  body[4]: FunctionDeclaration[221,296]
+    id: Identifier[230,237] name="generic"
+    returnType: TSTypeAnnotation[239,263]
+      typeAnnotation: TSTypeReference[241,263]
+        typeName: Identifier[241,248] name="Promise"
+        typeArguments: TSTypeParameterInstantiation[248,263]
+          params: TSTypeReference[249,262]
+            typeName: Identifier[249,254] name="Array"
+            typeArguments: TSTypeParameterInstantiation[254,262]
+              params: TSNumberKeyword[255,261]
+    body: BlockStatement[264,296]
+      body: ReturnStatement[267,294]
+        argument: CallExpression[274,293]
+          callee: MemberExpression[274,289]
+            object: Identifier[274,281] name="Promise"
+            property: Identifier[282,289] name="resolve"
+          arguments: ArrayExpression[290,292]
+  body[5]: FunctionDeclaration[297,391]
+    id: Identifier[306,317] name="conditional"
+    typeParameters: TSTypeParameterDeclaration[317,320]
+      params: TSTypeParameter[318,319]
+        name: Identifier[318,319] name="T"
+    returnType: TSTypeAnnotation[322,359]
+      typeAnnotation: TSConditionalType[324,359]
+        checkType: TSTypeReference[324,325]
+          typeName: Identifier[324,325] name="T"
+        extendsType: TSStringKeyword[334,340]
+        trueType: TSTypeLiteral[343,351]
+          members: TSPropertySignature[345,349]
+            key: Identifier[345,346] name="d"
+            typeAnnotation: TSTypeAnnotation[346,349]
+              typeAnnotation: TSTypeReference[348,349]
+                typeName: Identifier[348,349] name="T"
+        falseType: TSNeverKeyword[354,359]
+    body: BlockStatement[360,391]
+      body: ReturnStatement[363,389]
+        argument: TSAsExpression[370,388]
+          expression: Identifier[370,379] name="undefined"
+          typeAnnotation: TSNeverKeyword[383,388]
+  body[6]: FunctionDeclaration[392,438]
+    id: Identifier[401,408] name="literal"
+    returnType: TSTypeAnnotation[410,418]
+      typeAnnotation: TSLiteralType[412,418]
+        literal: Literal[412,418] value="text" raw="\"text\""
+    body: BlockStatement[419,438]
+      body: ReturnStatement[422,436]
+        argument: Literal[429,435] value="text" raw="\"text\""
+  body[7]: FunctionDeclaration[439,510]
+    id: Identifier[448,457] name="predicate"
+    params: Identifier[458,472] name="value"
+      typeAnnotation: TSTypeAnnotation[463,472]
+        typeAnnotation: TSUnknownKeyword[465,472]
+    returnType: TSTypeAnnotation[473,492]
+      typeAnnotation: TSTypePredicate[475,492]
+        parameterName: Identifier[475,480] name="value"
+        typeAnnotation: TSTypeAnnotation[484,492]
+          typeAnnotation: TSTypeLiteral[484,492]
+            members: TSPropertySignature[486,490]
+              key: Identifier[486,487] name="e"
+              typeAnnotation: TSTypeAnnotation[487,490]
+                typeAnnotation: TSLiteralType[489,490]
+                  literal: Literal[489,490] value=1 raw="1"
+    body: BlockStatement[493,510]
+      body: ReturnStatement[496,508]
+        argument: Literal[503,507] value=true raw="true"
+  body[8]: FunctionDeclaration[511,567]
+    id: Identifier[520,529] name="multiline"
+    returnType: TSTypeAnnotation[531,552]
+      typeAnnotation: TSUnionType[534,552]
+        types[0]: TSNumberKeyword[536,542]
+        types[1]: TSStringKeyword[546,552]
+    body: BlockStatement[553,567]
+      body: ReturnStatement[556,565]
+        argument: Literal[563,564] value=1 raw="1"
+  body[9]: FunctionDeclaration[568,612]
+    id: Identifier[577,584] name="comment"
+    params: Identifier[593,602] name="a"
+      typeAnnotation: TSTypeAnnotation[594,602]
+        typeAnnotation: TSNumberKeyword[596,602]
+    returnType: TSTypeAnnotation[603,609]
+      typeAnnotation: TSVoidKeyword[605,609]
+    body: BlockStatement[610,612]
+  body[10]: TSDeclareFunction[613,660]
+    id: Identifier[622,643] name="overloadedNoSemicolon"
+    params: Identifier[644,653] name="a"
+      typeAnnotation: TSTypeAnnotation[645,653]
+        typeAnnotation: TSStringKeyword[647,653]
+    returnType: TSTypeAnnotation[654,660]
+      typeAnnotation: TSVoidKeyword[656,660]
+  body[11]: FunctionDeclaration[661,706]
+    id: Identifier[670,691] name="overloadedNoSemicolon"
+    params: Identifier[692,702] name="a"
+      typeAnnotation: TSTypeAnnotation[693,702]
+        typeAnnotation: TSUnknownKeyword[695,702]
+    body: BlockStatement[704,706]
+  body[12]: ExportNamedDeclaration[707,752] exportKind="value"
+    declaration: TSDeclareFunction[714,752]
+      id: Identifier[723,739] name="exportedOverload"
+      returnType: TSTypeAnnotation[741,751]
+        typeAnnotation: TSTypeLiteral[743,751]
+          members: TSPropertySignature[745,749]
+            key: Identifier[745,746] name="f"
+            typeAnnotation: TSTypeAnnotation[746,749]
+              typeAnnotation: TSLiteralType[748,749]
+                literal: Literal[748,749] value=1 raw="1"
+  body[13]: ExportNamedDeclaration[753,809] exportKind="value"
+    declaration: FunctionDeclaration[760,809]
+      id: Identifier[769,785] name="exportedOverload"
+      body: BlockStatement[788,809]
+        body: ReturnStatement[791,807]
+          argument: ObjectExpression[798,806]
+            properties: Property[800,804] kind="init"
+              key: Identifier[800,801] name="f"
+              value: Literal[803,804] value=1 raw="1"
+  body[14]: TSDeclareFunction[810,860] async
+    id: Identifier[825,838] name="asyncOverload"
+    returnType: TSTypeAnnotation[840,859]
+      typeAnnotation: TSTypeReference[842,859]
+        typeName: Identifier[842,849] name="Promise"
+        typeArguments: TSTypeParameterInstantiation[849,859]
+          params: TSTypeLiteral[850,858]
+            members: TSPropertySignature[852,856]
+              key: Identifier[852,853] name="g"
+              typeAnnotation: TSTypeAnnotation[853,856]
+                typeAnnotation: TSLiteralType[855,856]
+                  literal: Literal[855,856] value=1 raw="1"
+  body[15]: FunctionDeclaration[861,913] async
+    id: Identifier[876,889] name="asyncOverload"
+    body: BlockStatement[892,913]
+      body: ReturnStatement[895,911]
+        argument: ObjectExpression[902,910]
+          properties: Property[904,908] kind="init"
+            key: Identifier[904,905] name="g"
+            value: Literal[907,908] value=1 raw="1"
+  body[16]: ClassDeclaration[914,1078]
+    id: Identifier[920,927] name="Members"
+    body: ClassBody[928,1078]
+      body[0]: PropertyDefinition[931,941]
+        key: Identifier[931,936] name="field"
+        value: Literal[939,940] value=1 raw="1"
+      body[1]: PropertyDefinition[943,961]
+        key: Identifier[943,948] name="typed"
+        typeAnnotation: TSTypeAnnotation[948,956]
+          typeAnnotation: TSNumberKeyword[950,956]
+        value: Literal[959,960] value=2 raw="2"
+      body[2]: MethodDefinition[963,982] kind="method"
+        key: Identifier[963,969] name="method"
+        value: TSEmptyBodyFunctionExpression[969,982]
+          returnType: TSTypeAnnotation[971,981]
+            typeAnnotation: TSTypeLiteral[973,981]
+              members: TSPropertySignature[975,979]
+                key: Identifier[975,976] name="h"
+                typeAnnotation: TSTypeAnnotation[976,979]
+                  typeAnnotation: TSLiteralType[978,979]
+                    literal: Literal[978,979] value=1 raw="1"
+      body[3]: MethodDefinition[984,1016] kind="method"
+        key: Identifier[984,990] name="method"
+        value: FunctionExpression[990,1016]
+          body: BlockStatement[993,1016]
+            body: ReturnStatement[997,1013]
+              argument: ObjectExpression[1004,1012]
+                properties: Property[1006,1010] kind="init"
+                  key: Identifier[1006,1007] name="h"
+                  value: Literal[1009,1010] value=1 raw="1"
+      body[4]: MethodDefinition[1018,1035] kind="method"
+        key: Identifier[1018,1023] name="other"
+        value: FunctionExpression[1023,1035]
+          params: AssignmentPattern[1024,1031]
+            left: Identifier[1024,1025] name="a"
+            right: Literal[1028,1031] value=")" raw="\")\""
+          body: BlockStatement[1033,1035]
+      body[5]: MethodDefinition[1037,1055] optional kind="method"
+        key: Identifier[1037,1045] name="optional"
+        value: TSEmptyBodyFunctionExpression[1046,1055]
+          returnType: TSTypeAnnotation[1048,1054]
+            typeAnnotation: TSVoidKeyword[1050,1054]
+      body[6]: MethodDefinition[1057,1076] kind="method"
+        key: Literal[1057,1065] value="quoted" raw="\"quoted\""
+        value: FunctionExpression[1065,1076]
+          returnType: TSTypeAnnotation[1067,1073]
+            typeAnnotation: TSVoidKeyword[1069,1073]
+          body: BlockStatement[1074,1076]
+  body[17]: VariableDeclaration[1079,1115] kind="const"
+    declarations: VariableDeclarator[1085,1114]
+      id: Identifier[1085,1090] name="arrow"
+      init: ArrowFunctionExpression[1093,1114]
+        params: AssignmentPattern[1094,1101]
+          left: Identifier[1094,1095] name="a"
+          right: Literal[1098,1101] value=")" raw="\")\""
+        returnType: TSTypeAnnotation[1102,1108]
+          typeAnnotation: TSVoidKeyword[1104,1108]
+        body: BlockStatement[1112,1114]
+  body[18]: VariableDeclaration[1116,1166] kind="const"
+    declarations: VariableDeclarator[1122,1165]
+      id: Identifier[1122,1138] name="arrowWithComment"
+      init: ArrowFunctionExpression[1141,1165] expression
+        params: Identifier[1150,1159] name="b"
+          typeAnnotation: TSTypeAnnotation[1151,1159]
+            typeAnnotation: TSNumberKeyword[1153,1159]
+        body: Identifier[1164,1165] name="b"
+```

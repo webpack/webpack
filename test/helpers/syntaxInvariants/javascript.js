@@ -343,9 +343,10 @@ const SLICE_BUDGET_FACTOR = 4;
  * back.
  * @param {string} source a script or a module
  * @param {EstreeParseOptions} options what to parse it as
+ * @param {readonly (readonly [string, string])[]=} contexts what to try wrapping a node's bytes in
  * @returns {{ reports: import("./relations").Report[], read: number, skipped: number, capped: number, repeats: number } | null} what broke, how many answered and how many the budget cut, or null where the parser refuses the source
  */
-const jsSlices = (source, options) => {
+const jsSlices = (source, options, contexts = JS_SLICE_CONTEXTS) => {
 	/** @type {Program} */
 	let root;
 	try {
@@ -388,7 +389,7 @@ const jsSlices = (source, options) => {
 			reparse: () => {
 				/** @type {string | null} */
 				let disagreed = null;
-				for (const [prefix, suffix] of JS_SLICE_CONTEXTS) {
+				for (const [prefix, suffix] of contexts) {
 					/** @type {NodeRun[]} */
 					let again;
 					try {
@@ -2508,6 +2509,7 @@ module.exports = {
 	...invariants,
 	JS_CUTS,
 	JS_RESPELLINGS,
+	JS_SLICE_CONTEXTS,
 	PRESETS,
 	behaviorDifference,
 	behaviorOf,

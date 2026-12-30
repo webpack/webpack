@@ -94,3 +94,57 @@ let fifth = value
 ++counter;
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,178] sourceType="module"
+  body[0]: VariableDeclaration[0,25] kind="let"
+    declarations: VariableDeclarator[4,25]
+      id: Identifier[4,9] name="first"
+      init: TSAsExpression[12,25]
+        expression: Identifier[12,17] name="value"
+        typeAnnotation: TSTypeReference[21,25]
+          typeName: Identifier[21,25] name="Type"
+  body[1]: ExpressionStatement[26,30]
+    expression: Literal[27,28] value=1 raw="1"
+  body[2]: VariableDeclaration[31,64] kind="let"
+    declarations: VariableDeclarator[35,64]
+      id: Identifier[35,41] name="second"
+      init: TSSatisfiesExpression[44,64]
+        expression: Identifier[44,49] name="value"
+        typeAnnotation: TSTypeReference[60,64]
+          typeName: Identifier[60,64] name="Type"
+  body[3]: ExpressionStatement[65,69]
+    expression: ArrayExpression[65,68]
+      elements: Literal[66,67] value=1 raw="1"
+  body[4]: VariableDeclaration[70,99] kind="let"
+    declarations: VariableDeclarator[74,98]
+      id: Identifier[74,79] name="third"
+      init: BinaryExpression[82,98] operator="-"
+        left: TSAsExpression[82,95]
+          expression: Identifier[82,87] name="value"
+          typeAnnotation: TSTypeReference[91,95]
+            typeName: Identifier[91,95] name="Type"
+        right: Literal[97,98] value=1 raw="1"
+  body[5]: VariableDeclaration[100,126] kind="let"
+    declarations: VariableDeclarator[104,126]
+      id: Identifier[104,110] name="fourth"
+      init: TSAsExpression[113,126]
+        expression: Identifier[113,118] name="value"
+        typeAnnotation: TSTypeReference[122,126]
+          typeName: Identifier[122,126] name="Type"
+  body[6]: ExpressionStatement[127,133]
+    expression: TemplateLiteral[127,132]
+      quasis: TemplateElement[128,131] value={"raw":"tag","cooked":"tag"} tail
+  body[7]: VariableDeclaration[134,166] kind="let"
+    declarations: VariableDeclarator[138,166]
+      id: Identifier[138,143] name="fifth"
+      init: TSSatisfiesExpression[146,166]
+        expression: Identifier[146,151] name="value"
+        typeAnnotation: TSTypeReference[162,166]
+          typeName: Identifier[162,166] name="Type"
+  body[8]: ExpressionStatement[167,177]
+    expression: UpdateExpression[167,176] prefix operator="++"
+      argument: Identifier[169,176] name="counter"
+```

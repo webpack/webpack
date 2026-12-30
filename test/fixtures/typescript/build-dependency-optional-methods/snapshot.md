@@ -105,3 +105,86 @@ class C {
 new C();
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,312] sourceType="module"
+  body[0]: ClassDeclaration[0,302]
+    id: Identifier[6,7] name="C"
+    body: ClassBody[8,302]
+      body[0]: MethodDefinition[11,37] optional kind="method"
+        key: Identifier[11,12] name="m"
+        value: TSEmptyBodyFunctionExpression[13,37]
+          returnType: TSTypeAnnotation[15,36]
+            typeAnnotation: TSImportType[17,36]
+              source: Literal[24,33] value="./a1.ts" raw="\"./a1.ts\""
+              qualifier: Identifier[35,36] name="T"
+      body[1]: MethodDefinition[39,72] optional kind="method"
+        key: Identifier[39,40] name="n"
+        value: TSEmptyBodyFunctionExpression[41,72]
+          typeParameters: TSTypeParameterDeclaration[41,44]
+            params: TSTypeParameter[42,43]
+              name: Identifier[42,43] name="T"
+          params: Identifier[45,67] name="x"
+            typeAnnotation: TSTypeAnnotation[46,67]
+              typeAnnotation: TSImportType[48,67]
+                source: Literal[55,64] value="./a2.ts" raw="\"./a2.ts\""
+                qualifier: Identifier[66,67] name="T"
+          returnType: TSTypeAnnotation[68,71]
+            typeAnnotation: TSTypeReference[70,71]
+              typeName: Identifier[70,71] name="T"
+      body[2]: MethodDefinition[74,116] computed optional kind="method"
+        key: MemberExpression[75,90]
+          object: Identifier[75,81] name="Symbol"
+          property: Identifier[82,90] name="iterator"
+        value: TSEmptyBodyFunctionExpression[92,116]
+          returnType: TSTypeAnnotation[94,115]
+            typeAnnotation: TSImportType[96,115]
+              source: Literal[103,112] value="./a3.ts" raw="\"./a3.ts\""
+              qualifier: Identifier[114,115] name="T"
+      body[3]: PropertyDefinition[118,169]
+        key: Identifier[118,119] name="p"
+        value: ConditionalExpression[122,168]
+          test: BinaryExpression[122,139] operator="<"
+            left: CallExpression[122,135]
+              callee: MemberExpression[122,133]
+                object: Identifier[122,126] name="Math"
+                property: Identifier[127,133] name="random"
+            right: Literal[138,139] value=2 raw="2"
+          consequent: ImportExpression[143,160]
+            source: Literal[150,159] value="./v1.ts" raw="\"./v1.ts\""
+          alternate: Literal[164,168] raw="null"
+      body[4]: PropertyDefinition[171,176]
+        key: Identifier[171,172] name="q"
+        value: Literal[175,176] value=1 raw="1"
+      body[5]: MethodDefinition[178,204] optional kind="method"
+        key: Identifier[178,179] name="r"
+        value: TSEmptyBodyFunctionExpression[180,204]
+          returnType: TSTypeAnnotation[182,203]
+            typeAnnotation: TSImportType[184,203]
+              source: Literal[191,200] value="./a4.ts" raw="\"./a4.ts\""
+              qualifier: Identifier[202,203] name="T"
+      body[6]: PropertyDefinition[206,261]
+        key: Identifier[206,207] name="s"
+        value: ConditionalExpression[210,260]
+          test: BinaryExpression[210,227] operator="<"
+            left: CallExpression[210,223]
+              callee: MemberExpression[210,221]
+                object: Identifier[210,214] name="Math"
+                property: Identifier[215,221] name="random"
+            right: Literal[226,227] value=2 raw="2"
+          consequent: ImportExpression[233,250]
+            source: Literal[240,249] value="./v2.ts" raw="\"./v2.ts\""
+          alternate: Literal[256,260] raw="null"
+      body[7]: PropertyDefinition[263,300]
+        key: Identifier[263,264] name="t"
+        value: ConditionalExpression[267,299]
+          test: Literal[267,271] value=true raw="true"
+          consequent: ImportExpression[274,291]
+            source: Literal[281,290] value="./v3.ts" raw="\"./v3.ts\""
+          alternate: Literal[295,299] raw="null"
+  body[1]: ExpressionStatement[303,311]
+    expression: NewExpression[303,310]
+      callee: Identifier[307,308] name="C"
+```

@@ -4,6 +4,7 @@ const Chunk = require("../../lib/graph/Chunk");
 const ChunkGraph = require("../../lib/graph/ChunkGraph");
 const Entrypoint = require("../../lib/graph/Entrypoint");
 const Dependency = require("../../lib/graph/Dependency");
+const { UsageState } = require("../../lib/graph/ExportsInfo");
 const ModuleGraph = require("../../lib/graph/ModuleGraph");
 const ModuleGraphConnection = require("../../lib/graph/ModuleGraphConnection");
 const RawModule = require("../../lib/module/RawModule");
@@ -440,6 +441,188 @@ describe("ChunkGraph", () => {
 			previous.setModuleHashes(module, "main", "XXXXXX", "XXXX");
 			expect(current._copyModuleHashes(previous, module, "XXXXXX")).toBe(false);
 			expect(current.hasModuleHashes(module, "main")).toBeFalsy();
+		});
+	});
+
+	describe("keeping a module's graph hashes from the build before", () => {
+		/**
+		 * @typedef {object} GraphsOptions
+		 * @property {ModuleGraph=} sharedModuleGraph a module graph both builds use
+		 * @property {string[]=} previousSourceTypes source types the build before overwrote
+		 * @property {string[]=} currentSourceTypes source types this build overwrites
+		 * @property {string=} previousHashFunction the hash function of the build before
+		 * @property {boolean=} differentLaterUsage whether one fresh runtime has different usage
+		 * @property {boolean=} multipleRuntimes whether the previous map starts with two runtimes
+		 */
+
+		/**
+		 * @param {GraphsOptions=} options options
+		 * @returns {{ previous: ChunkGraph, current: ChunkGraph, module: RawModule, moduleGraph: ModuleGraph }} two builds of one module that hashed its graph in the first
+		 */
+		const createGraphs = (options = {}) => {
+			const { sharedModuleGraph } = options;
+			const module = new RawModule("", "kept");
+			const chunk = new Chunk("main", false);
+			chunk.runtime = "main";
+			const moduleGraph = sharedModuleGraph || new ModuleGraph();
+			const previous = new ChunkGraph(
+				sharedModuleGraph || new ModuleGraph(),
+				options.previousHashFunction || "xxhash64"
+			);
+			const current = new ChunkGraph(moduleGraph, "xxhash64");
+			for (const [
+				chunkGraph,
+				sourceTypes
+			] of /** @type {[ChunkGraph, string[] | undefined][]} */ ([
+				[previous, options.previousSourceTypes],
+				[current, options.currentSourceTypes]
+			])) {
+				chunkGraph.connectChunkAndModule(chunk, module);
+				chunkGraph.setModuleId(module, 1);
+				chunkGraph._recordModuleExportsTypes(module);
+				if (options.differentLaterUsage) {
+					const exportsInfo = chunkGraph.moduleGraph.getExportsInfo(module);
+					exportsInfo.setHasUseInfo();
+					const info = exportsInfo.getExportInfo("a");
+					info.provided = true;
+					info.setUsed(UsageState.Used, "main");
+					if (chunkGraph === current) {
+						info.setUsed(UsageState.Used, "later");
+					}
+				}
+				if (sourceTypes !== undefined) {
+					chunkGraph.setChunkModuleSourceTypes(
+						chunk,
+						module,
+						new Set(sourceTypes)
+					);
+				}
+			}
+			previous.getModuleGraphHash(module, "main");
+			if (options.multipleRuntimes) {
+				previous.getModuleGraphHash(module, "another");
+			}
+			return { previous, current, module, moduleGraph };
+		};
+
+		/**
+		 * @param {GraphsOptions=} options options
+		 * @returns {boolean} whether the build keeps the module's graph hashes, checked against a fresh hash when it does
+		 */
+		const keeps = (options) => {
+			const { previous, current, module } = createGraphs(options);
+			const kept = current._hasSameModuleGraphHashes(previous, module);
+			if (kept) {
+				expect(current.getModuleGraphHash(module, "main", false)).toBe(
+					previous.getModuleGraphHash(module, "main", false)
+				);
+			}
+			return kept;
+		};
+
+		it("keeps them when what they read is the same", () => {
+			expect(keeps()).toBe(true);
+		});
+
+		it.each([
+			[false, false],
+			[false, true],
+			[true, false],
+			[true, true]
+		])(
+			"isolates newly queried runtimes (multiple cached: %s, current first: %s)",
+			(multipleRuntimes, currentFirst) => {
+				const options = { differentLaterUsage: true, multipleRuntimes };
+				const fresh = createGraphs(options);
+				const { previous, current, module } = createGraphs(options);
+				const previousExpected = fresh.previous.getModuleGraphHash(
+					fresh.module,
+					"later",
+					false
+				);
+				const currentExpected = fresh.current.getModuleGraphHash(
+					fresh.module,
+					"later",
+					false
+				);
+				expect(previousExpected).not.toBe(currentExpected);
+				expect(current._hasSameModuleGraphHashes(previous, module)).toBe(true);
+				current._copyModuleGraphHashesWithoutConnections(previous, module);
+				const updateHash = jest.spyOn(
+					current.moduleGraph.getExportsInfo(module),
+					"updateHash"
+				);
+				expect(current.getModuleGraphHash(module, "main", false)).toBe(
+					previous.getModuleGraphHash(module, "main", false)
+				);
+				if (multipleRuntimes) {
+					expect(current.getModuleGraphHash(module, "another", false)).toBe(
+						previous.getModuleGraphHash(module, "another", false)
+					);
+				}
+				expect(updateHash).not.toHaveBeenCalled();
+				const first = currentFirst ? current : previous;
+				const second = currentFirst ? previous : current;
+				expect(first.getModuleGraphHash(module, "later", false)).toBe(
+					currentFirst ? currentExpected : previousExpected
+				);
+				expect(second.getModuleGraphHash(module, "later", false)).toBe(
+					currentFirst ? previousExpected : currentExpected
+				);
+				expect(current.getModuleGraphHash(module, "later", false)).toBe(
+					currentExpected
+				);
+				expect(updateHash).toHaveBeenCalledTimes(1);
+			}
+		);
+
+		it("keeps none when an export changed", () => {
+			const { previous, current, module, moduleGraph } = createGraphs();
+			moduleGraph.getExportsInfo(module).getExportInfo("a").provided = true;
+			expect(current._hasSameModuleGraphHashes(previous, module)).toBe(false);
+		});
+
+		it("keeps none for an exports info both builds share, which may have changed since", () => {
+			expect(keeps({ sharedModuleGraph: new ModuleGraph() })).toBe(false);
+		});
+
+		it("keeps none made with another hash function", () => {
+			expect(keeps({ previousHashFunction: "md4" })).toBe(false);
+		});
+
+		it("keeps none when the id changed", () => {
+			const { previous, current, module } = createGraphs();
+			current.setModuleId(module, 2);
+			expect(current._hasSameModuleGraphHashes(previous, module)).toBe(false);
+		});
+
+		it("keeps none when the module became async", () => {
+			const { previous, current, module, moduleGraph } = createGraphs();
+			moduleGraph.setAsync(module);
+			expect(current._hasSameModuleGraphHashes(previous, module)).toBe(false);
+		});
+
+		it("compares overwritten source types in order", () => {
+			expect(keeps({ currentSourceTypes: ["javascript"] })).toBe(false);
+			expect(keeps({ previousSourceTypes: ["javascript"] })).toBe(false);
+			expect(
+				keeps({
+					previousSourceTypes: ["javascript"],
+					currentSourceTypes: ["javascript"]
+				})
+			).toBe(true);
+			expect(
+				keeps({
+					previousSourceTypes: ["javascript", "css"],
+					currentSourceTypes: ["javascript"]
+				})
+			).toBe(false);
+			expect(
+				keeps({
+					previousSourceTypes: ["javascript", "css"],
+					currentSourceTypes: ["css", "javascript"]
+				})
+			).toBe(false);
 		});
 	});
 });

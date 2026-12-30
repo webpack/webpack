@@ -110,3 +110,68 @@ const g = maybe  == other;
 const h = maybe !== other;
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,200] sourceType="module"
+  body[0]: VariableDeclaration[0,17] kind="const"
+    declarations: VariableDeclarator[6,16]
+      id: Identifier[6,7] name="a"
+      init: TSNonNullExpression[10,16]
+        expression: Identifier[10,15] name="maybe"
+  body[1]: VariableDeclaration[18,44] kind="const"
+    declarations: VariableDeclarator[24,43]
+      id: Identifier[24,25] name="b"
+      init: MemberExpression[28,43]
+        object: TSNonNullExpression[28,34]
+          expression: Identifier[28,33] name="maybe"
+        property: Identifier[35,43] name="property"
+  body[2]: VariableDeclaration[45,65] kind="const"
+    declarations: VariableDeclarator[51,64]
+      id: Identifier[51,52] name="c"
+      init: MemberExpression[55,64] computed
+        object: TSNonNullExpression[55,61]
+          expression: Identifier[55,60] name="maybe"
+        property: Literal[62,63] value=0 raw="0"
+  body[3]: VariableDeclaration[66,84] kind="const"
+    declarations: VariableDeclarator[72,83]
+      id: Identifier[72,73] name="d"
+      init: TSNonNullExpression[76,83]
+        expression: TSNonNullExpression[76,82]
+          expression: Identifier[76,81] name="maybe"
+  body[4]: VariableDeclaration[85,111] kind="const"
+    declarations: VariableDeclarator[91,110]
+      id: Identifier[91,92] name="e"
+      init: TSNonNullExpression[95,110]
+        expression: MemberExpression[95,109]
+          object: TSNonNullExpression[95,102]
+            expression: CallExpression[95,101]
+              callee: Identifier[95,99] name="call"
+          property: Identifier[103,109] name="result"
+  body[5]: ExpressionStatement[112,123]
+    expression: AssignmentExpression[112,122] operator="="
+      left: TSNonNullExpression[112,118]
+        expression: Identifier[112,117] name="maybe"
+      right: Literal[121,122] value=1 raw="1"
+  body[6]: VariableDeclaration[124,145] kind="const"
+    declarations: VariableDeclarator[130,144]
+      id: Identifier[130,131] name="f"
+      init: CallExpression[134,144]
+        callee: TSNonNullExpression[134,140]
+          expression: Identifier[134,139] name="maybe"
+        arguments: Literal[142,143] value=1 raw="1"
+  body[7]: VariableDeclaration[146,172] kind="const"
+    declarations: VariableDeclarator[152,171]
+      id: Identifier[152,153] name="g"
+      init: BinaryExpression[156,171] operator="=="
+        left: TSNonNullExpression[156,162]
+          expression: Identifier[156,161] name="maybe"
+        right: Identifier[166,171] name="other"
+  body[8]: VariableDeclaration[173,199] kind="const"
+    declarations: VariableDeclarator[179,198]
+      id: Identifier[179,180] name="h"
+      init: BinaryExpression[183,198] operator="!=="
+        left: Identifier[183,188] name="maybe"
+        right: Identifier[193,198] name="other"
+```

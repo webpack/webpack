@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "node",
+		"contains": "refused (unsupported-typescript-syntax)",
+		"nodeBefore": 24,
+		"why": "Node.js before 24 blanks the assertion, which leaves an expression that groups otherwise"
+	}
+]

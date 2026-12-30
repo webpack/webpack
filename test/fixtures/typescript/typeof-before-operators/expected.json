@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js refuses it",
+		"nodeBefore": 26,
+		"why": "Node.js before 26 reads the `<` after a `typeof` type as type arguments"
+	}
+]

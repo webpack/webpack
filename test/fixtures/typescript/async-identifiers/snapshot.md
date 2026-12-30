@@ -81,3 +81,53 @@ async function asyncFunction   (value   )             {
 }
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,195] sourceType="module"
+  body[0]: VariableDeclaration[0,16] kind="const"
+    declarations: VariableDeclarator[6,15]
+      id: Identifier[6,11] name="async"
+      init: Literal[14,15] value=1 raw="1"
+  body[1]: VariableDeclaration[17,39] kind="const"
+    declarations: VariableDeclarator[23,38]
+      id: Identifier[23,27] name="call"
+      init: CallExpression[30,38]
+        callee: Identifier[30,35] name="async"
+        arguments: Literal[36,37] value=1 raw="1"
+  body[2]: VariableDeclaration[40,75] kind="const"
+    declarations: VariableDeclarator[46,74]
+      id: Identifier[46,55] name="typedCall"
+      init: CallExpression[58,74]
+        callee: Identifier[58,63] name="async"
+        typeArguments: TSTypeParameterInstantiation[63,71]
+          params: TSNumberKeyword[64,70]
+        arguments: Literal[72,73] value=1 raw="1"
+  body[3]: VariableDeclaration[76,121] kind="const"
+    declarations: VariableDeclarator[82,120]
+      id: Identifier[82,87] name="arrow"
+      init: ArrowFunctionExpression[90,120] expression async
+        params: Identifier[97,110] name="value"
+          typeAnnotation: TSTypeAnnotation[102,110]
+            typeAnnotation: TSNumberKeyword[104,110]
+        body: Identifier[115,120] name="value"
+  body[4]: FunctionDeclaration[122,194] async
+    id: Identifier[137,150] name="asyncFunction"
+    typeParameters: TSTypeParameterDeclaration[150,153]
+      params: TSTypeParameter[151,152]
+        name: Identifier[151,152] name="T"
+    params: Identifier[154,162] name="value"
+      typeAnnotation: TSTypeAnnotation[159,162]
+        typeAnnotation: TSTypeReference[161,162]
+          typeName: Identifier[161,162] name="T"
+    returnType: TSTypeAnnotation[163,175]
+      typeAnnotation: TSTypeReference[165,175]
+        typeName: Identifier[165,172] name="Promise"
+        typeArguments: TSTypeParameterInstantiation[172,175]
+          params: TSTypeReference[173,174]
+            typeName: Identifier[173,174] name="T"
+    body: BlockStatement[176,194]
+      body: ReturnStatement[179,192]
+        argument: Identifier[186,191] name="value"
+```

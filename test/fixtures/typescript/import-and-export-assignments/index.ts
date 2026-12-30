@@ -1,0 +1,18 @@
+import fs = require("fs");
+import type TypeOnly = require("types");
+import path = NodeJS.path;
+export import url = require("url");
+export import type kinds = require("kinds");
+import type Default from "a";
+import type { Named, Other as Renamed } from "a";
+import type * as Space from "a";
+import type from "a";
+import { type A, type B as C, type as, type as as D, value, type as as } from "a";
+import Main, { type E } from "a";
+export type { A, C as F };
+export type * from "a";
+export type * as types from "a";
+export { type D, value as type };
+export * from "a";
+export as namespace Global;
+export = fs;

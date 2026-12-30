@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "export{s as type}",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: a variable is not named after what it is exported as, and only a second pass finds `type` free"
+	}
+]

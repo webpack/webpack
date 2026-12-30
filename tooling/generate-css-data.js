@@ -7990,6 +7990,22 @@ const collectData = async () => {
 						name,
 						collectSupportedFrom([`css.types.${name}`])
 					])
+			),
+		// Keyed apart from a function read as a whole value: these stand in one.
+		...[
+			...mathFunctions,
+			"anchor",
+			"anchor-size",
+			"sibling-count",
+			"sibling-index"
+		]
+			.filter((name) => bcd.css.types[name] !== undefined)
+			.map(
+				(name) =>
+					/** @type {[string, [string, number][]]} */ ([
+						`call ${name}`,
+						collectSupportedFrom([`css.types.${name}`])
+					])
 			)
 	].sort((a, b) => (a[0] < b[0] ? -1 : 1));
 	const pooled = poolSupport([supportedFrom, selectorSupport, valueSupport]);
@@ -8983,6 +8999,8 @@ module.exports.UNIT_CONVERSION_TARGETS = UNIT_CONVERSION_TARGETS;
 module.exports.UNIT_GROUP_BASE = UNIT_GROUP_BASE;\nmodule.exports.UNSHARED_LONGHAND_KEYWORDS = UNSHARED_LONGHAND_KEYWORDS;\nmodule.exports.getValueSupportPacked = getValueSupportPacked;\nmodule.exports.X_AXIS_TRANSFORMS = X_AXIS_TRANSFORMS;
 module.exports.ZERO_ANGLE_FUNCTIONS = ZERO_ANGLE_FUNCTIONS;
 module.exports.ZERO_UNIT_KEEPING_PROPERTIES = ZERO_UNIT_KEEPING_PROPERTIES;\n// The arithmetic the printer's own evaluator needs. Sorted after the tables:\n// \`import/order\` orders exports by case, uppercase first.\nmodule.exports.foldAdd = foldAdd;\nmodule.exports.foldDivide = foldDivide;\nmodule.exports.foldMultiply = foldMultiply;
+module.exports.readAngle = readAngle;
+module.exports.readNumber = readNumber;
 `;
 
 	const summary = `${sourceVersions()}; ${

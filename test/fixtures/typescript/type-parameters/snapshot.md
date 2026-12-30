@@ -126,3 +126,121 @@ const anonymous = function    (x   ) {
 };
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,405] sourceType="module"
+  body[0]: FunctionDeclaration[0,52]
+    id: Identifier[9,17] name="identity"
+    typeParameters: TSTypeParameterDeclaration[17,20]
+      params: TSTypeParameter[18,19]
+        name: Identifier[18,19] name="T"
+    params: Identifier[21,29] name="value"
+      typeAnnotation: TSTypeAnnotation[26,29]
+        typeAnnotation: TSTypeReference[28,29]
+          typeName: Identifier[28,29] name="T"
+    returnType: TSTypeAnnotation[30,33]
+      typeAnnotation: TSTypeReference[32,33]
+        typeName: Identifier[32,33] name="T"
+    body: BlockStatement[34,52]
+      body: ReturnStatement[37,50]
+        argument: Identifier[44,49] name="value"
+  body[1]: FunctionDeclaration[53,164]
+    id: Identifier[62,73] name="constrained"
+    typeParameters: TSTypeParameterDeclaration[73,120]
+      params[0]: TSTypeParameter[74,90]
+        name: Identifier[74,75] name="T"
+        constraint: TSObjectKeyword[84,90]
+      params[1]: TSTypeParameter[92,119]
+        name: Identifier[92,93] name="K"
+        constraint: TSTypeOperator[102,109] operator="keyof"
+          typeAnnotation: TSTypeReference[108,109]
+            typeName: Identifier[108,109] name="T"
+        default: TSTypeOperator[112,119] operator="keyof"
+          typeAnnotation: TSTypeReference[118,119]
+            typeName: Identifier[118,119] name="T"
+    params[0]: Identifier[121,127] name="obj"
+      typeAnnotation: TSTypeAnnotation[124,127]
+        typeAnnotation: TSTypeReference[126,127]
+          typeName: Identifier[126,127] name="T"
+    params[1]: Identifier[129,135] name="key"
+      typeAnnotation: TSTypeAnnotation[132,135]
+        typeAnnotation: TSTypeReference[134,135]
+          typeName: Identifier[134,135] name="K"
+    returnType: TSTypeAnnotation[136,142]
+      typeAnnotation: TSIndexedAccessType[138,142]
+        objectType: TSTypeReference[138,139]
+          typeName: Identifier[138,139] name="T"
+        indexType: TSTypeReference[140,141]
+          typeName: Identifier[140,141] name="K"
+    body: BlockStatement[143,164]
+      body: ReturnStatement[146,162]
+        argument: MemberExpression[153,161] computed
+          object: Identifier[153,156] name="obj"
+          property: Identifier[157,160] name="key"
+  body[2]: FunctionDeclaration[165,256]
+    id: Identifier[174,188] name="constParameter"
+    typeParameters: TSTypeParameterDeclaration[188,224]
+      params: TSTypeParameter[189,223] const
+        name: Identifier[195,196] name="T"
+        constraint: TSTypeOperator[205,223] operator="readonly"
+          typeAnnotation: TSArrayType[214,223]
+            elementType: TSUnknownKeyword[214,221]
+    params: Identifier[225,233] name="items"
+      typeAnnotation: TSTypeAnnotation[230,233]
+        typeAnnotation: TSTypeReference[232,233]
+          typeName: Identifier[232,233] name="T"
+    returnType: TSTypeAnnotation[234,237]
+      typeAnnotation: TSTypeReference[236,237]
+        typeName: Identifier[236,237] name="T"
+    body: BlockStatement[238,256]
+      body: ReturnStatement[241,254]
+        argument: Identifier[248,253] name="items"
+  body[3]: ClassDeclaration[257,351]
+    id: Identifier[263,266] name="Box"
+    typeParameters: TSTypeParameterDeclaration[266,276]
+      params: TSTypeParameter[267,275] in out
+        name: Identifier[274,275] name="T"
+    body: ClassBody[277,351]
+      body: MethodDefinition[280,349] kind="method"
+        key: Identifier[280,285] name="value"
+        value: FunctionExpression[285,349]
+          typeParameters: TSTypeParameterDeclaration[285,288]
+            params: TSTypeParameter[286,287]
+              name: Identifier[286,287] name="U"
+          params: Identifier[289,312] name="mapper"
+            typeAnnotation: TSTypeAnnotation[295,312]
+              typeAnnotation: TSFunctionType[297,312]
+                params: Identifier[298,306] name="value"
+                  typeAnnotation: TSTypeAnnotation[303,306]
+                    typeAnnotation: TSTypeReference[305,306]
+                      typeName: Identifier[305,306] name="T"
+                returnType: TSTypeAnnotation[308,312]
+                  typeAnnotation: TSTypeReference[311,312]
+                    typeName: Identifier[311,312] name="U"
+          returnType: TSTypeAnnotation[313,316]
+            typeAnnotation: TSTypeReference[315,316]
+              typeName: Identifier[315,316] name="U"
+          body: BlockStatement[317,349]
+            body: ReturnStatement[321,346]
+              argument: CallExpression[328,345]
+                callee: Identifier[328,334] name="mapper"
+                arguments: MemberExpression[335,344]
+                  object: ThisExpression[335,339]
+                  property: Identifier[340,344] name="held"
+  body[4]: VariableDeclaration[352,404] kind="const"
+    declarations: VariableDeclarator[358,403]
+      id: Identifier[358,367] name="anonymous"
+      init: FunctionExpression[370,403]
+        typeParameters: TSTypeParameterDeclaration[379,382]
+          params: TSTypeParameter[380,381]
+            name: Identifier[380,381] name="T"
+        params: Identifier[383,387] name="x"
+          typeAnnotation: TSTypeAnnotation[384,387]
+            typeAnnotation: TSTypeReference[386,387]
+              typeName: Identifier[386,387] name="T"
+        body: BlockStatement[389,403]
+          body: ReturnStatement[392,401]
+            argument: Identifier[399,400] name="x"
+```

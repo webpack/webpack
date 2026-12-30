@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "{!class{static{c}}}",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: the one pass keeps an unused class for its static block, which only a second pass reads as statements"
+	}
+]

@@ -62,3 +62,38 @@ const Named = class Inner {
 };
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,140] sourceType="module"
+  body[0]: VariableDeclaration[0,84] kind="const"
+    declarations: VariableDeclarator[6,83]
+      id: Identifier[6,15] name="Anonymous"
+      init: ClassExpression[18,83]
+        typeParameters: TSTypeParameterDeclaration[23,26]
+          params: TSTypeParameter[24,25]
+            name: Identifier[24,25] name="T"
+        superClass: Identifier[35,39] name="Base"
+        superTypeArguments: TSTypeParameterInstantiation[39,42]
+          params: TSTypeReference[40,41]
+            typeName: Identifier[40,41] name="T"
+        implements: TSClassImplements[54,59]
+          expression: Identifier[54,59] name="Thing"
+        body: ClassBody[60,83]
+          body: PropertyDefinition[63,81] optional accessibility="private"
+            key: Identifier[71,76] name="value"
+            typeAnnotation: TSTypeAnnotation[77,80]
+              typeAnnotation: TSTypeReference[79,80]
+                typeName: Identifier[79,80] name="T"
+  body[1]: VariableDeclaration[85,139] kind="const"
+    declarations: VariableDeclarator[91,138]
+      id: Identifier[91,96] name="Named"
+      init: ClassExpression[99,138]
+        id: Identifier[105,110] name="Inner"
+        body: ClassBody[111,138]
+          body: PropertyDefinition[114,136] declare
+            key: Identifier[122,127] name="field"
+            typeAnnotation: TSTypeAnnotation[127,135]
+              typeAnnotation: TSStringKeyword[129,135]
+```

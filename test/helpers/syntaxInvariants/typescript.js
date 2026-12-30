@@ -7,7 +7,13 @@
 
 const { parser } = require("../../../lib/javascript/syntax");
 const { blankTypeScript } = require("../../../lib/typescript/blankTypeScript");
-const { JS_CUTS, jsPurityDigest, jsSlices, jsSpans } = require("./javascript");
+const {
+	JS_CUTS,
+	JS_SLICE_CONTEXTS,
+	jsPurityDigest,
+	jsSlices,
+	jsSpans
+} = require("./javascript");
 const { cutsAt } = require("./relations");
 
 /** @import { Report } from "./relations.js" */
@@ -18,8 +24,38 @@ const GOAL = Object.freeze({
 	ecmaVersion: /** @type {"latest"} */ ("latest"),
 	ranges: true,
 	allowHashBang: true,
-	typescript: true
+	typescript: /** @type {"strip"} */ ("strip")
 });
+
+/** What reads TypeScript's own nodes into the tree. */
+const FULL_GOAL = Object.freeze({
+	...GOAL,
+	typescript: /** @type {true} */ (true)
+});
+
+// Where a type, a type's member or a parameter stands alone.
+/** @type {[string, string][]} */
+const TS_SLICE_CONTEXTS = [
+	...JS_SLICE_CONTEXTS,
+	["type A = ", ";"],
+	["type A = { ", " }"],
+	["type A<", "> = B;"],
+	["type A", " = B;"],
+	["type A = typeof ", ";"],
+	["type A = [", "];"],
+	["let a", ";"],
+	["a", "();"],
+	["function a(", ") {}"],
+	["abstract class A { ", " }"],
+	["enum A { ", " }"],
+	["enum A ", ""],
+	["interface A ", ""],
+	["class A implements ", " {}"],
+	["interface A extends ", " {}"],
+	["import a = ", ";"],
+	["declare module 'a' ", ""],
+	["declare module 'a' { ", " }"]
+];
 
 // Where a cut lands inside a type, beside the constructs JavaScript has.
 /** @type {[string, RegExp][]} */
@@ -30,7 +66,9 @@ const TS_CUTS = [
 	["in an interface body", /\binterface\b[^{]*\{/g],
 	["in a type alias", /\btype\s+\w[^=\n]*=/g],
 	["in a union or intersection", /\s[|&]\s/g],
-	["after an assertion", /\b(?:as|satisfies)\s/g]
+	["after an assertion", /\b(?:as|satisfies)\s/g],
+	["in an enum", /\benum\b[^{]*\{/g],
+	["in a namespace", /\b(?:namespace|module|global)\b[^{\n]*\{/g]
 ];
 
 /**
@@ -149,4 +187,36 @@ const invariants = {
 	cuts: (source) => cutsAt(source, [...JS_CUTS, ...TS_CUTS])
 };
 
-module.exports = { ...invariants, GOAL, TS_CUTS, blank };
+/**
+ * What a full TypeScript tree answers: its types are nodes, held to all a
+ * JavaScript node is. Nothing prints one yet.
+ * @type {import("./index").SyntaxInvariants}
+ */
+const fullTree = {
+	printers: () => [],
+	lifecycle: () => [],
+	respellings: () => [],
+	spans: (source) => {
+		try {
+			return jsSpans(source, FULL_GOAL);
+		} catch (err) {
+			if (!(err instanceof SyntaxError)) throw err;
+			return null;
+		}
+	},
+	slices: (source) => {
+		const answered = jsSlices(source, FULL_GOAL, TS_SLICE_CONTEXTS);
+		return answered === null ? null : answered.reports;
+	},
+	digest: (source) => jsPurityDigest(source, FULL_GOAL, () => ""),
+	cuts: (source) => cutsAt(source, [...JS_CUTS, ...TS_CUTS])
+};
+
+module.exports = {
+	...invariants,
+	FULL_GOAL,
+	GOAL,
+	TS_CUTS,
+	blank,
+	fullTree
+};

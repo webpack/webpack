@@ -91,3 +91,35 @@ class A {
 }
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,107] sourceType="module"
+  body: ClassDeclaration[0,106]
+    id: Identifier[6,7] name="A"
+    body: ClassBody[8,106]
+      body[0]: PropertyDefinition[11,18]
+        key: Identifier[11,18] name="private"
+      body[1]: PropertyDefinition[20,26]
+        key: Identifier[20,21] name="x"
+        value: Literal[24,25] value=1 raw="1"
+      body[2]: PropertyDefinition[28,36]
+        key: Identifier[28,36] name="readonly"
+      body[3]: PropertyDefinition[38,40]
+        key: Identifier[38,39] name="y"
+      body[4]: PropertyDefinition[42,49]
+        key: Identifier[42,49] name="declare"
+      body[5]: PropertyDefinition[51,53]
+        key: Identifier[51,52] name="z"
+      body[6]: PropertyDefinition[55,66]
+        key: Identifier[55,61] name="public"
+        value: Literal[64,65] value=1 raw="1"
+      body[7]: MethodDefinition[68,82] kind="method"
+        key: Identifier[68,77] name="protected"
+        value: FunctionExpression[77,82]
+          body: BlockStatement[80,82]
+      body[8]: PropertyDefinition[84,104] static
+        key: Identifier[91,99] name="readonly"
+        value: Literal[102,103] value=2 raw="2"
+```

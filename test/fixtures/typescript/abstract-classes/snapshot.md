@@ -84,3 +84,47 @@ export default          class {}
 const after = 1;
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,244] sourceType="module"
+  body[0]: ClassDeclaration[0,159] abstract
+    id: Identifier[15,20] name="Shape"
+    body: ClassBody[21,159]
+      body[0]: TSAbstractMethodDefinition[24,48] kind="method"
+        key: Identifier[33,37] name="area"
+        value: TSEmptyBodyFunctionExpression[37,48]
+          returnType: TSTypeAnnotation[39,47]
+            typeAnnotation: TSNumberKeyword[41,47]
+      body[1]: TSAbstractPropertyDefinition[50,82] accessibility="protected"
+        key: Identifier[69,73] name="name"
+        typeAnnotation: TSTypeAnnotation[73,81]
+          typeAnnotation: TSStringKeyword[75,81]
+      body[2]: TSAbstractMethodDefinition[84,112] kind="get"
+        key: Identifier[97,101] name="size"
+        value: TSEmptyBodyFunctionExpression[101,112]
+          returnType: TSTypeAnnotation[103,111]
+            typeAnnotation: TSNumberKeyword[105,111]
+      body[3]: MethodDefinition[114,157] kind="method"
+        key: Identifier[114,122] name="describe"
+        value: FunctionExpression[122,157]
+          returnType: TSTypeAnnotation[124,132]
+            typeAnnotation: TSStringKeyword[126,132]
+          body: BlockStatement[133,157]
+            body: ReturnStatement[137,154]
+              argument: MemberExpression[144,153]
+                object: ThisExpression[144,148]
+                property: Identifier[149,153] name="name"
+  body[1]: ExportNamedDeclaration[160,193] exportKind="value"
+    declaration: ClassDeclaration[167,193] abstract
+      id: Identifier[182,190] name="Exported"
+      body: ClassBody[191,193]
+  body[2]: ExportDefaultDeclaration[194,226] exportKind="value"
+    declaration: ClassDeclaration[209,226] abstract
+      body: ClassBody[224,226]
+  body[3]: VariableDeclaration[227,243] kind="const"
+    declarations: VariableDeclarator[233,242]
+      id: Identifier[233,238] name="after"
+      init: Literal[241,242] value=1 raw="1"
+```
