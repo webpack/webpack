@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var a=/foo/;return\"3bar\"+a.source},function(){var o={get a()",
+		"contains": "var a=/foo/;return\"3bar\"+a.source},function(){var o={get a(){return\"ge",
 		"presets": [
 			"default"
 		],

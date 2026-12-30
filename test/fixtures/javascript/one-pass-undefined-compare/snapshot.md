@@ -219,7 +219,7 @@ var log=[];function f(v){log.push(v);return v}const leak=()=>{};function scan(){
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];console.log("PASS"),console.log(function(a){a();return[!0,!0,!0]}(function(){}).join()),console.log(!0),console.log(function(){var c=void 0;return c=1,c===void 0}()),console.log(void log.push(2)===void 0,log.join());
+var log=[];console.log("PASS"),console.log(function(a){a();return[!0,!0,!0]}(function(){}).join()),console.log(!0),console.log(!1),console.log(void log.push(2)===void 0,log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

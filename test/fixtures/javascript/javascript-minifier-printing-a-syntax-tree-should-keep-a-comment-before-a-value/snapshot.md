@@ -55,8 +55,8 @@ function h(c){if(c){return 1}else{return 2}}console.log(h(0),h(1));
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"}}: code
 
 ```
-function h(e){//c
-return e?1:2}console.log(h(0),h(1));
+function h(e){return!//c
+e+1}console.log(h(0),h(1));
 ```
 
 ## prints {"mode":"copy"}: code

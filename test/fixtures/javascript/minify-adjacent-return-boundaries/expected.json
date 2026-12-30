@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "JSON.stringify(",
+		"contains": "!0,s),o(!1,s),c(),c(),(s.method,!0),typeof s.method,u(!0,i)===u(!1,i))",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: merging identical named function branches exposes an unused parameter after argument analysis. Reparsing then removes that parameter and its call arguments."
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

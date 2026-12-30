@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var r=\"[object Array]\";!function(n){n&&h",
+		"contains": "var r=\"[object Array]\";!function(n){n&&h(2,2),n.t==r,new Map}(function",
 		"presets": [
 			"default"
 		],

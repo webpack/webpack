@@ -240,13 +240,13 @@ function wrapper(){var i,x=1;for(i=x;i<3;i++)console.log(i)}wrapper();var outsid
 ## prints {"mode":"minify","compress":{"inline":false},"mangle":false}: code
 
 ```
-function wrapper(){for(var i=1;i<3;i++)console.log(i)}wrapper();var outside=0;function sequence(){var i;for(i=1,outside=2;i<3;i++)console.log(i,outside)}sequence(),console.log(outside);function retained(){var i,other=7;for(i=1;i<3;i++)console.log(i,other++)}retained();function caught(){try{throw 9}catch(i){for(i=1;i<3;i++)console.log(i)}}console.log(caught());function shadowed(){{let i;for(i=1;i<3;i++)console.log(i)}}console.log(shadowed());
+function wrapper(){for(var i=1;i<3;i++)console.log(i)}wrapper();var outside=0;function sequence(){var i;for(i=1,outside=2;i<3;i++)console.log(i,outside)}sequence(),console.log(outside);function retained(){var i,other=7;for(i=1;i<3;i++)console.log(i,other++)}retained();function caught(){try{throw 9}catch(i){for(i=1;i<3;i++)console.log(i)}}console.log(caught());function shadowed(){{let i=1;for(;i<3;i++)console.log(i)}}console.log(shadowed());
 ```
 
 ## prints {"mode":"minify","compress":{"inline":false},"mangle":true}: code
 
 ```
-function wrapper(){for(var o=1;o<3;o++)console.log(o)}wrapper();var outside=0;function sequence(){var o;for(o=1,outside=2;o<3;o++)console.log(o,outside)}sequence(),console.log(outside);function retained(){var o,i=7;for(o=1;o<3;o++)console.log(o,i++)}retained();function caught(){try{throw 9}catch(o){for(o=1;o<3;o++)console.log(o)}}console.log(caught());function shadowed(){{let o;for(o=1;o<3;o++)console.log(o)}}console.log(shadowed());
+function wrapper(){for(var o=1;o<3;o++)console.log(o)}wrapper();var outside=0;function sequence(){var o;for(o=1,outside=2;o<3;o++)console.log(o,outside)}sequence(),console.log(outside);function retained(){var o,i=7;for(o=1;o<3;o++)console.log(o,i++)}retained();function caught(){try{throw 9}catch(o){for(o=1;o<3;o++)console.log(o)}}console.log(caught());function shadowed(){{let o=1;for(;o<3;o++)console.log(o)}}console.log(shadowed());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -125,13 +125,13 @@ var log=[];function twice(value){return typeof typeof value}function undeclared(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function twice(value){return"string"}function undeclared(){return"string"}function joined(value){return"string"}function called(){return typeof(String(log.push(1))+"")}function beforeLet(){try{return typeof typeof later}catch(error){return error.name}let later}console.log(twice(1),undeclared(),joined(2),called(),beforeLet(),log);
+var log=[];function twice(value){return"string"}function undeclared(){return"string"}function joined(value){return"string"}function called(){return typeof(String(log.push(1))+"")}function beforeLet(){try{return typeof typeof later}catch(error){return error.name}let later}console.log(twice(),undeclared(),joined(),called(),beforeLet(),log);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function twice(e){return"string"}function undeclared(){return"string"}function joined(e){return"string"}function called(){return typeof(String(log.push(1))+"")}function beforeLet(){try{return typeof typeof e}catch(e){return e.name}let e}console.log(twice(1),undeclared(),joined(2),called(),beforeLet(),log);
+var log=[];function twice(e){return"string"}function undeclared(){return"string"}function joined(e){return"string"}function called(){return typeof(String(log.push(1))+"")}function beforeLet(){try{return typeof typeof e}catch(e){return e.name}let e}console.log(twice(),undeclared(),joined(),called(),beforeLet(),log);
 ```
 
 ## prints {"mode":"copy"}: code

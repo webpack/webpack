@@ -1,14 +1,10 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "return;else/*! after */console.log(\"else\")",
-		"presets": ["default"],
-		"why": "A second pass drops the bare return beside the retained comment."
-	},
-	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "The stock character frequencies change after the first pass removes the scalar helper. A rename-only pass changes two remaining private function bindings; the binding structure, free globals and runtime behavior stay the same."
 	}
 ]

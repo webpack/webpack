@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";e.push(2,2);var h={},n=h.value=3;",
+		"contains": ";e.push(2,2);var h={},n=h.value=3;e.push(n,h.value),e.push(4),e.push(5",
 		"presets": [
 			"default"
 		],
-		"why": "The literal alias is gone. Joining the adjacent expression statements still waits for reparsing."
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

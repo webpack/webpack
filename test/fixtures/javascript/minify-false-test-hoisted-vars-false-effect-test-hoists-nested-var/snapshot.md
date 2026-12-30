@@ -87,13 +87,6 @@ console.log(1,`undefined`);
 console.log(1,`undefined`);
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-var count=0;if((count++,false)){if(count)var ignore=bad()}console.log(count,typeof ignore);
-
-```
-
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"programUpdates"}}: code
 
 ```
@@ -104,4 +97,11 @@ console.log(1,"undefined");
 
 ```
 undefined
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var count=0;if((count++,false)){if(count)var ignore=bad()}console.log(count,typeof ignore);
+
 ```

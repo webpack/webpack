@@ -1,10 +1,10 @@
 [
 	{
-		"relation": "second pass",
-		"contains": ".ref)!=null&&",
+		"relation": "idempotence",
+		"contains": "rename-only: t -> e",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: a moved function's `let` stays inside its call where names are mangled, since the mangler may name it before its caller and give it a name the caller binds; the second pass, compressing without mangling, places it"
+		"why": "Removing the wrapper changes identifier frequencies. Mangling the output again renames the temporary in the try block."
 	}
 ]

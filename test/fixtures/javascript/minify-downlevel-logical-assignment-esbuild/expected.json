@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "l,c,a,t,s;let n=[],x={get v(){return n.push(\"get",
+		"contains": ",_=()=>(n.push(\"of\"),x);for(let e of[null,0,1])",
 		"presets": [
 			"default"
 		],

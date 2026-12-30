@@ -9,10 +9,10 @@
   },
   {
     "relation": "second pass",
-    "contains": "!function",
+    "contains": "n={m(){console.log(\"call m()\")}},t.m()",
     "presets": [
       "default"
     ],
-    "why": "Collapsing the forwarding helper exposes a smaller call body that the next pass can inline under the default invariant preset."
+    "why": "The first pass removes the wrapper. A second pass removes the unread object assignment after the previous value was saved."
   }
 ]

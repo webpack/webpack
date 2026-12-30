@@ -13,6 +13,6 @@
 		"presets": [
 			"default"
 		],
-		"why": "After the loop body disappears, a later pass removes its unused initialized/uninitialized var declarations while retaining the relational test and its throwing conversion."
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var e=()=>\"PASS\";console.log(e()),console.log(1),console.log",
+		"contains": "(()=>\"PASS\")()),console.log(1),console.log({}.a),console.log(2),consol",
 		"presets": [
 			"default"
 		],

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var o={a:1,b:2};return{x:o.a,y:o.b}}())),console.log(JSON.st",
+		"contains": "function(){return 17}());",
 		"presets": [
 			"default"
 		],

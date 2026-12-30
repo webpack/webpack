@@ -128,7 +128,7 @@ function fn(){}var object={};var list=[];console.log(fn!=fn,object===object,list
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(!1,!0,!0,!1);var kept={};console.log(!0,kept);var later={};later=NaN,console.log(later===later);try{console.log(early===early)}catch(e){console.log("dead zone")}let early={};
+console.log(!1,!0,!0,!1),console.log(!0,{});var later={};later=NaN,console.log(later===later);try{console.log(early===early)}catch(e){console.log("dead zone")}let early={};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
