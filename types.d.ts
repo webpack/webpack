@@ -44923,6 +44923,7 @@ declare namespace exports {
 		): Promise<{ code: string; map?: SourceMap; extractedComments?: string[] }>;
 		export namespace jsMinify {
 			export let supportsWorkerThreads: () => boolean;
+			export let getMinPoolInputSize: (workers: number) => number;
 			export let getMinimizerVersion: () => string;
 			export let getTypes: () => string[];
 			export let filter: (name: string) => boolean;
@@ -45806,6 +45807,7 @@ declare namespace exports {
 		}>;
 		export namespace cssMinify {
 			export let supportsWorkerThreads: () => boolean;
+			export let getMinPoolInputSize: (workers: number) => number;
 			export let getBannerPosition: () => "end";
 			export let getTypes: () => string[];
 			export let getEmbeddedTypes: () => string[];
@@ -46069,6 +46071,7 @@ declare namespace exports {
 		}>;
 		export namespace htmlMinify {
 			export let supportsWorkerThreads: () => boolean;
+			export let getMinPoolInputSize: () => number;
 			export let getTypes: () => string[];
 			export let getEmbeddedTypes: () => string[];
 			export let filter: (name: string) => boolean;
