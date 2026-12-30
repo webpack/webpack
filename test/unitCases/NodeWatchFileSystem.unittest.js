@@ -277,12 +277,14 @@ describe("NodeWatchFileSystem", () => {
 		 * @param {string[]} watched the files
 		 * @param {import("../../lib/fs/fs").WatchOptions=} options watch options
 		 * @param {number=} startTime when the build started
+		 * @param {string[]=} directories the directories
 		 * @returns {{ watcher: Watchpack, handle: import("../../lib/fs/fs").Watcher, changed: Promise<string[]>, undelayed: string[] }} the watcher and what it reports
 		 */
 		const start = (
 			watched,
 			options = { aggregateTimeout: 5 },
-			startTime = Date.now()
+			startTime = Date.now(),
+			directories = []
 		) => {
 			/** @type {string[]} */
 			const undelayed = [];
@@ -294,7 +296,7 @@ describe("NodeWatchFileSystem", () => {
 			});
 			const handle = wfs.watch(
 				watched,
-				[],
+				directories,
 				[],
 				startTime,
 				options,
@@ -350,6 +352,20 @@ describe("NodeWatchFileSystem", () => {
 			// each call reports to its own callbacks
 			expect(first.undelayed).toEqual([a]);
 			expect(second.undelayed).toEqual([c]);
+		});
+
+		it("keeps the watcher after a change in a watched directory", async () => {
+			const [a, b] = files;
+			const first = start([], undefined, undefined, [directory]);
+			await ready(first.watcher);
+			fs.writeFileSync(a, "1");
+			expect(await first.changed).toEqual([directory]);
+			await wait(20);
+
+			const second = start([], undefined, undefined, [directory]);
+			expect(second.watcher).toBe(first.watcher);
+			fs.writeFileSync(b, "1");
+			expect(await second.changed).toEqual([directory]);
 		});
 
 		it("reports a file changed while the build ran", async () => {
