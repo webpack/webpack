@@ -120,13 +120,13 @@ var source={value:3,flag:""};function negated(value){return!(value=source.flag)}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var source={value:3,flag:""};function negated(value){return!source.flag}function signed(value,other){return-other}function voided(value){source.value}function typed(value){try{return typeof(value=notDeclaredAnywhere)}catch(error){return error.name}}console.log(negated(),signed(1,4),voided(),typed(1));
+var source={value:3,flag:""};function negated(value){return!source.flag}function signed(value,other){return-other}function voided(value){source.value}function typed(value){try{return typeof(value=notDeclaredAnywhere)}catch(error){return error.name}}console.log(negated(1),signed(1,4),voided(1),typed(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var source={value:3,flag:""};function negated(e){return!source.flag}function signed(e,r){return-r}function voided(e){source.value}function typed(e){try{return typeof(e=notDeclaredAnywhere)}catch(e){return e.name}}console.log(negated(),signed(1,4),voided(),typed(1));
+var source={value:3,flag:""};function negated(e){return!source.flag}function signed(e,r){return-r}function voided(e){source.value}function typed(e){try{return typeof(e=notDeclaredAnywhere)}catch(e){return e.name}}console.log(negated(1),signed(1,4),voided(1),typed(1));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -203,7 +203,7 @@ var x;while(x&&0)f();for(var a=1,b;a&&(b||a)&&0;++a){f();var moo}function f(){fo
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var x,a=1,b,moo;function f(){return[0,void 0]}function g(){return 1}function h(probe){probe.x}function k(c){var n=0,s;return[n,s]}console.log(x,a,b,moo,f(),g(),h({get x(){return console.log("read"),1}}),k());
+var x,a=1,b,moo;function f(){return[0,void 0]}function g(){return 1}function h(probe){probe.x}function k(c){var n=0,s;return[n,s]}console.log(x,a,b,moo,f(),g(),h({get x(){return console.log("read"),1}}),k(1));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code

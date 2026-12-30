@@ -93,13 +93,13 @@ var c=1;function run(k){for(;k;)if(++a)var a=0,b=(c=0,0);else break;while(k)if(g
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var c=1;function run(k){for(;k&&++a;){var a=0;c=0}for(;k&&g();){var a=h();c=2}}function g(){}function h(){}run(0),console.log(c);
+var c=1;function run(k){for(;k&&++a;){var a=0;c=0}for(;k&&g(a);){var a=h();c=2}}function g(){}function h(){}run(0),console.log(c);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var c=1;function run(a){for(;a&&++n;){var n=0;c=0}for(;a&&g();){var n=h();c=2}}function g(){}function h(){}run(0),console.log(c);
+var c=1;function run(a){for(;a&&++n;){var n=0;c=0}for(;a&&g(n);){var n=h();c=2}}function g(){}function h(){}run(0),console.log(c);
 ```
 
 ## prints {"mode":"copy"}: code

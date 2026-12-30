@@ -251,13 +251,13 @@ var log=[];function note(value){log.push(value);return value}function known(coun
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function note(n){return log.push(n),n}function known(n,o,t){n*=(o=5,note("known"),o),note(n)}function picked(n,o,t){n-=(note("picked"),o),note(n)}function chained(n,o){n*=(note("chained"),o),note(n)}function ran(n,o){n+=(note("ran"),o),note(n)}function alike(n,o){n*=(note(n),o),note(n)}function logical(n,o,t){n=n&&(note("logical"),o),note(n)}known(2,3),picked(9,3),chained(2,3),ran(2,3),alike(2,3),logical(2,3),console.log(log.join());
+var log=[];function note(n){return log.push(n),n}function known(n,o,t){n*=(o=5,note("known"),o),note(n)}function picked(n,o,t){n-=(note("picked"),o),note(n)}function chained(n,o){n*=(note("chained"),o),note(n)}function ran(n,o){n+=(note("ran"),o),note(n)}function alike(n,o){n*=(note(n),o),note(n)}function logical(n,o,t){n=n&&(note("logical"),o),note(n)}known(2,3,4),picked(9,3,4),chained(2,3),ran(2,3),alike(2,3),logical(2,3,4),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2022}: code
 
 ```
-var log=[];function note(value){return log.push(value),value}function known(count,held,other){count*=(held=5,note(`known`),held),note(count)}function picked(count,held,other){count-=(note(`picked`),held),note(count)}function chained(count,held){count*=(note(`chained`),held),note(count)}function ran(count,held){count+=(note(`ran`),held),note(count)}function alike(count,held){count*=(note(count),held),note(count)}function logical(count,held,other){count&&=(note(`logical`),held),note(count)}known(2,3),picked(9,3),chained(2,3),ran(2,3),alike(2,3),logical(2,3),console.log(log.join());
+var log=[];function note(value){return log.push(value),value}function known(count,held,other){count*=(held=5,note(`known`),held),note(count)}function picked(count,held,other){count-=(note(`picked`),held),note(count)}function chained(count,held){count*=(note(`chained`),held),note(count)}function ran(count,held){count+=(note(`ran`),held),note(count)}function alike(count,held){count*=(note(count),held),note(count)}function logical(count,held,other){count&&=(note(`logical`),held),note(count)}known(2,3,4),picked(9,3,4),chained(2,3),ran(2,3),alike(2,3),logical(2,3,4),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

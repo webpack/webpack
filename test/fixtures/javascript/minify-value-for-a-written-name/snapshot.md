@@ -229,7 +229,7 @@ const log=[];const step=2;const dead=value=>{var local;if(0){try{local=value;1}c
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],step=2,dead=value=>{if(0)try{local=value}catch(error){}return"undefined"};function passed(value){var parameter1,parameter2,local;parameter2=local,parameter2++;return"undefined"}function thrown(){try{throw"thrown"}catch(error){log.push(error)}}const reduced=()=>["undefined",5];thrown(),console.log(dead(1),passed(),reduced().join(),log.join());
+const log=[],step=2,dead=value=>{if(0)try{local=value}catch(error){}return"undefined"};function passed(value){var parameter1,parameter2,local;parameter2=local,parameter2++;return"undefined"}function thrown(){try{throw"thrown"}catch(error){log.push(error)}}const reduced=()=>["undefined",5];thrown(),console.log(dead(1),passed(1),reduced().join(),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -173,19 +173,19 @@ var log=[];function cases(first,second){switch(true){case second:log.push("secon
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function cases(first,second){log.push(second===!0?"second":"default")}function counted(first,second){return second===!0?arguments[0]:"default"}cases(0,!1),cases(0,!0),console.log(log.join(),counted("kept",!0),counted("other",!1));function ignored(first,second){log.push(second)}ignored(0,"void"),console.log(function(value){return value.x?"x":value}({x:1}),log.join());
+var log=[];function cases(first,second){log.push(second===!0?"second":"default")}function counted(first,second){return second===!0?arguments[0]:"default"}cases(!0,!1),cases(!1,!0),console.log(log.join(),counted("kept",!0),counted("other",!1));function ignored(first,second){log.push(second)}ignored(0,"void"),console.log(function(value){return value.x?"x":value}({x:1}),log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code
 
 ```
-var log=[];function cases(first,second){log.push(second===!0?"second":"default")}function counted(first,second){return second===!0?arguments[0]:"default"}cases(0,!1),cases(0,!0),console.log(log.join(),counted("kept",!0),counted("other",!1));function ignored(first,second){log.push(second)}ignored(0,"void"),console.log(function(value){return value.x?"x":value}({x:1}),log.join());
+var log=[];function cases(first,second){log.push(second===!0?"second":"default")}function counted(first,second){return second===!0?arguments[0]:"default"}cases(!0,!1),cases(!1,!0),console.log(log.join(),counted("kept",!0),counted("other",!1));function ignored(first,second){log.push(second)}ignored(void 0,"void"),console.log(function(value){return value.x?"x":value}({x:1}),log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"keepClassnames":true,"keepFnames":true},"mangle":false}: code
 
 ```
-var log=[];function cases(first,second){log.push(second===!0?"second":"default")}function counted(first,second){return second===!0?arguments[0]:"default"}cases(0,!1),cases(0,!0),console.log(log.join(),counted("kept",!0),counted("other",!1));function ignored(first,second){log.push(second)}ignored(0,"void"),console.log(function(value){return value.x?"x":value}({x:1}),log.join());
+var log=[];function cases(first,second){log.push(second===!0?"second":"default")}function counted(first,second){return second===!0?arguments[0]:"default"}cases(!0,!1),cases(!1,!0),console.log(log.join(),counted("kept",!0),counted("other",!1));function ignored(first,second){log.push(second)}ignored(0,"void"),console.log(function(value){return value.x?"x":value}({x:1}),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

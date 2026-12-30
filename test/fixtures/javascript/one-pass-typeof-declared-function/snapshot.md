@@ -140,5 +140,5 @@ var count=2;function down(){count--&&down()}start();function start(){down()}cons
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var count=2;function down(){count--&&down()}"function"==typeof start&&start();function start(){"function"==typeof down&&down()}console.log(count);function written(){return"number"}console.log(written());function shadows(value){return"function"}console.log(shadows());function labeled(){label:function named(){}return typeof named}console.log(labeled());function hoisted(){return"yes"}console.log(hoisted());
+var count=2;function down(){count--&&down()}"function"==typeof start&&start();function start(){"function"==typeof down&&down()}console.log(count);function written(){return"number"}console.log(written());function shadows(value){return"function"}console.log(shadows(1));function labeled(){label:function named(){}return typeof named}console.log(labeled());function hoisted(){return"yes"}console.log(hoisted());
 ```

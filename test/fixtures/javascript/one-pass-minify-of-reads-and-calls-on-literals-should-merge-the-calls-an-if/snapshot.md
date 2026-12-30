@@ -124,7 +124,7 @@ function f(a){return[a]}function r(x){if(x)return f(1);else return f(2)}function
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(a){return[a]}function r(x){return f(!x+1)}function t(x){throw f(!x+1)}function n(x){return new f(x?2:1)}function c(x,y){return x?0:f(!y+1)}g(r,t,n,c);
+function f(a){return[a]}function r(x){return f(!x+1)}function t(x){throw f(!x+1)}function n(x){return new f(x?2:1)}function c(x,y){return x?0:f(!y+1,y)}g(r,t,n,c);
 ```
 
 ## prints {"mode":"copy"}: code

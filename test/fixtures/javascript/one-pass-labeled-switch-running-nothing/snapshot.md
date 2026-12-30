@@ -358,7 +358,7 @@ var log=[];function a(x){A:switch(1){case 2:x();break A}log.push("a")}function b
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function a(x){log.push("a")}function b(x){log.push("b1"),log.push("b")}function c(x){log.push("cd"),log.push("c")}function d(x){log.push("d")}function e(x){log.push("e")}function f(x){g()===2&&x(),log.push("f")}function g(){return log.push("g"),1}function h(x){for(var i=0;i<2;i++)log.push("h"+i)}function k(x){log.push("undefined")}a(),b(),c(),d(),d(),e(),f(1),g(),h(),k(),console.log(log.join());
+var log=[];function a(x){log.push("a")}function b(x){log.push("b1"),log.push("b")}function c(x){log.push("cd"),log.push("c")}function d(x){log.push("d")}function e(x){log.push("e")}function f(x){g()===2&&x(),log.push("f")}function g(){return log.push("g"),1}function h(x){for(var i=0;i<2;i++)log.push("h"+i)}function k(x){log.push("undefined")}a(1),b(1),c(1),d(1),d(0),e(1),f(1),g(),h(1),k(1),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

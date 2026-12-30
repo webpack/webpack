@@ -206,7 +206,7 @@ let target,later={};({[say]:target}={[1]:1});while(given(0));let{[7 in later]:fi
 ## prints {"mode":"minify","sourceType":"script","compress":{"evaluate":false,"dead_code":false,"if_return":false},"mangle":true}: code
 
 ```
-let target,later={};for(({[say]:target}={1:1});given(0););let{[7 in later]:first}=say({false:1}),second=4;({[1>second]:target}={1:1});const{_,bar=1}=say({}),{...rest}=say({own:1});say(first,target,bar,rest);try{}catch(error){var error,{own}=given}function takes(){}function*takesCase(){switch(1){case 1:}}takes(),takesCase().next();function empty(){}switch(1){case empty():case 1:default:case 1:case 1:break;var unset}
+let target,later={};for(({[say]:target}={1:1});given(0););let{[7 in later]:first}=say({false:1}),second=4;({[1>second]:target}={1:1});const{_,bar=1}=say({}),{...rest}=say({own:1});say(first,target,bar,rest);try{}catch(error){var error,{own}=given}function takes(){}function*takesCase(){switch(1){case 1:}}takes(),takesCase().next();function empty(){}switch(1){case empty(2):case 1:default:case 1:case 1:break;var unset}
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2},"mangle":{"toplevel":true},"toplevel":true,"format":{"comments":"all"}}: code
@@ -227,7 +227,7 @@ say(a,e,s,r);{/* kept */}
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2,"ecma":2020},"ecma":2020,"mangle":true}: code
 
 ```
-let target,later={};for(({[say]:target}={1:1});given(0););let{[7 in later]:first}=say({false:1}),second=4;({[1>second]:target}={1:1});const{_,bar=1}=say({}),{...rest}=say({own:1});say(first,target,bar,rest);try{}catch(error){var error,{own}=given}function takes(){}function*takesCase(){}takes(),takesCase().next();function empty(){}switch(1){case empty():case 1:break;var unset}
+let target,later={};for(({[say]:target}={1:1});given(0););let{[7 in later]:first}=say({false:1}),second=4;({[1>second]:target}={1:1});const{_,bar=1}=say({}),{...rest}=say({own:1});say(first,target,bar,rest);try{}catch(error){var error,{own}=given}function takes(){}function*takesCase(){}takes(),takesCase().next();function empty(){}switch(1){case empty(2):case 1:break;var unset}
 ```
 
 ## prints {"mode":"copy"}: code

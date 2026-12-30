@@ -605,7 +605,7 @@ function push(target,value){if(null!=value){value=value.html;null!==value&&void 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-function push(target,value){value!=null&&(value=value.html)!=null&&target.push(""+value)}function isMissing(value){return(value=value.html)==null}function isPresent(value){return(value=value.html)!=null}function read(value){return value.html!=null}function readConditional(value,flag){return value.html!=null}function readCall(value){return value.html!=null}function readVoidName(value,other){return value.html!=null}function readVoidOne(value){return value.html!=null}var seen=[];function pushUnset(target,value){seen.push(void 0),(value=value.html)!=null&&target.push(""+value)}function readVoidRight(value,other){return value.html!=null}function pushVoidRight(target,value,other){(value=value.html)!=null&&target.push(""+value)}var reads=0,counted={get html(){reads++;return"x"}},target=[];push(target,{html:'{"data":123}'}),push(target,{html:null}),push(target,null),console.log(target.join("|")),console.log(isMissing({html:"x"}),isMissing({}),isMissing({html:null})),console.log(isPresent({html:"x"}),isPresent({}),isPresent({html:null})),console.log(read({html:"x"}),read({}),read({html:null})),console.log(readConditional({html:"x"}),readConditional({})),console.log(readCall({html:"x"}),readCall({html:null})),console.log(readVoidName(counted),readVoidOne(counted),reads),console.log(readVoidName({}),readVoidOne({html:null}));var unset=[];pushUnset(unset,{html:"{}"}),pushUnset(unset,{html:null}),pushVoidRight(unset,{html:"[]"}),pushVoidRight(unset,{html:null}),console.log(unset.join("|"),seen.length),console.log(readVoidRight(counted),readVoidRight({}),reads);
+function push(target,value){value!=null&&(value=value.html)!=null&&target.push(""+value)}function isMissing(value){return(value=value.html)==null}function isPresent(value){return(value=value.html)!=null}function read(value){return value.html!=null}function readConditional(value,flag){return value.html!=null}function readCall(value){return value.html!=null}function readVoidName(value,other){return value.html!=null}function readVoidOne(value){return value.html!=null}var seen=[];function pushUnset(target,value){seen.push(void 0),(value=value.html)!=null&&target.push(""+value)}function readVoidRight(value,other){return value.html!=null}function pushVoidRight(target,value,other){(value=value.html)!=null&&target.push(""+value)}var reads=0,counted={get html(){reads++;return"x"}},target=[];push(target,{html:'{"data":123}'}),push(target,{html:null}),push(target,null),console.log(target.join("|")),console.log(isMissing({html:"x"}),isMissing({}),isMissing({html:null})),console.log(isPresent({html:"x"}),isPresent({}),isPresent({html:null})),console.log(read({html:"x"}),read({}),read({html:null})),console.log(readConditional({html:"x"},!0),readConditional({},!1)),console.log(readCall({html:"x"}),readCall({html:null})),console.log(readVoidName(counted,1),readVoidOne(counted),reads),console.log(readVoidName({},1),readVoidOne({html:null}));var unset=[];pushUnset(unset,{html:"{}"}),pushUnset(unset,{html:null}),pushVoidRight(unset,{html:"[]"},1),pushVoidRight(unset,{html:null},1),console.log(unset.join("|"),seen.length),console.log(readVoidRight(counted,1),readVoidRight({},1),reads);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
@@ -617,7 +617,7 @@ function l(l,e){e!=null&&(e=e.html)!=null&&l.push(""+e)}function e(l){return(l=l
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-function push(target,value){value!=null&&(value=value.html)!=null&&target.push(""+value)}function isMissing(value){return(value=value.html)==null}function isPresent(value){return(value=value.html)!=null}function read(value){return value.html!=null}function readConditional(value,flag){var html=value.html;return(flag,void 0)!==html&&html!==null}function readCall(value){return value.html!=null}function readVoidName(value,other){return value.html!=null}function readVoidOne(value){return value.html!=null}var seen=[];function pushUnset(target,value){seen.push(void 0),(value=value.html)!=null&&target.push(""+value)}function readVoidRight(value,other){return value.html!=null}function pushVoidRight(target,value,other){(value=value.html)!=null&&target.push(""+value)}var reads=0,counted={get html(){reads++;return"x"}},target=[];push(target,{html:'{"data":123}'}),push(target,{html:null}),push(target,null),console.log(target.join("|")),console.log(isMissing({html:"x"}),isMissing({}),isMissing({html:null})),console.log(isPresent({html:"x"}),isPresent({}),isPresent({html:null})),console.log(read({html:"x"}),read({}),read({html:null})),console.log(readConditional({html:"x"},!0),readConditional({},!1)),console.log(readCall({html:"x"}),readCall({html:null})),console.log(readVoidName(counted),readVoidOne(counted),reads),console.log(readVoidName({}),readVoidOne({html:null}));var unset=[];pushUnset(unset,{html:"{}"}),pushUnset(unset,{html:null}),pushVoidRight(unset,{html:"[]"}),pushVoidRight(unset,{html:null}),console.log(unset.join("|"),seen.length),console.log(readVoidRight(counted),readVoidRight({}),reads);
+function push(target,value){value!=null&&(value=value.html)!=null&&target.push(""+value)}function isMissing(value){return(value=value.html)==null}function isPresent(value){return(value=value.html)!=null}function read(value){return value.html!=null}function readConditional(value,flag){var html=value.html;return(flag,void 0)!==html&&html!==null}function readCall(value){return value.html!=null}function readVoidName(value,other){return value.html!=null}function readVoidOne(value){return value.html!=null}var seen=[];function pushUnset(target,value){seen.push(void 0),(value=value.html)!=null&&target.push(""+value)}function readVoidRight(value,other){return value.html!=null}function pushVoidRight(target,value,other){(value=value.html)!=null&&target.push(""+value)}var reads=0,counted={get html(){reads++;return"x"}},target=[];push(target,{html:'{"data":123}'}),push(target,{html:null}),push(target,null),console.log(target.join("|")),console.log(isMissing({html:"x"}),isMissing({}),isMissing({html:null})),console.log(isPresent({html:"x"}),isPresent({}),isPresent({html:null})),console.log(read({html:"x"}),read({}),read({html:null})),console.log(readConditional({html:"x"},!0),readConditional({},!1)),console.log(readCall({html:"x"}),readCall({html:null})),console.log(readVoidName(counted,1),readVoidOne(counted),reads),console.log(readVoidName({},1),readVoidOne({html:null}));var unset=[];pushUnset(unset,{html:"{}"}),pushUnset(unset,{html:null}),pushVoidRight(unset,{html:"[]"},1),pushVoidRight(unset,{html:null},1),console.log(unset.join("|"),seen.length),console.log(readVoidRight(counted,1),readVoidRight({},1),reads);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
@@ -633,17 +633,17 @@ console.log(target.join("|"))
 console.log(isMissing({html:"x"}),isMissing({}),isMissing({html:null}))
 console.log(isPresent({html:"x"}),isPresent({}),isPresent({html:null}))
 console.log(read({html:"x"}),read({}),read({html:null}))
-console.log(readConditional({html:"x"}),readConditional({}))
+console.log(readConditional({html:"x"},!0),readConditional({},!1))
 console.log(readCall({html:"x"}),readCall({html:null}))
-console.log(readVoidName(counted),readVoidOne(counted),reads)
-console.log(readVoidName({}),readVoidOne({html:null}))
+console.log(readVoidName(counted,1),readVoidOne(counted),reads)
+console.log(readVoidName({},1),readVoidOne({html:null}))
 var unset=[]
 pushUnset(unset,{html:"{}"})
 pushUnset(unset,{html:null})
-pushVoidRight(unset,{html:"[]"})
-pushVoidRight(unset,{html:null})
+pushVoidRight(unset,{html:"[]"},1)
+pushVoidRight(unset,{html:null},1)
 console.log(unset.join("|"),seen.length)
-console.log(readVoidRight(counted),readVoidRight({}),reads)
+console.log(readVoidRight(counted,1),readVoidRight({},1),reads)
 
 ```
 

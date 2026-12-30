@@ -140,7 +140,7 @@ var log=[];function note(value){log.push(value)}function picked(){var made=()=>1
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function note(e){log.push(e)}function picked(){note("picked"),note("yes")}function joined(){note("joined"),note("and")}function tested(e){note("test")}picked(),joined(),tested(),console.log(log.join());
+var log=[];function note(e){log.push(e)}function picked(){note("picked"),note("yes")}function joined(){note("joined"),note("and")}function tested(e){note("test")}picked(),joined(),tested(1),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

@@ -404,7 +404,7 @@ var log=[];function g(value){log.push(value);return value}function first(a){if(a
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function g(value){return log.push(value),value}function first(a){a?(g(1),g(2)):g(3)}function last(a){a?(g(4),g(5),g(6)):g(7)}function nested(a){a?(g(8),g(9)):g(10)}function deep(a){a?(g(14),g(15),g(16),g(17)):g(18)}function leading(a){a?(g(19),g(20),g(21)):g(22)}function exits(a){return a?(g(23),g(24)):g(25)}function statement(a){if(a)g(11),g(12);g(13)}function returned(s){return function(){return g(14)}}function thrown(s){throw class{}}for(var a=0;a<2;a++){first(a),last(a),nested(a),statement(a),deep(a),leading(a),exits(a),returned()();try{thrown()}catch(e){g(typeof e)}}console.log(log.join());
+var log=[];function g(value){return log.push(value),value}function first(a){a?(g(1),g(2)):g(3)}function last(a){a?(g(4),g(5),g(6)):g(7)}function nested(a){a?(g(8),g(9)):g(10)}function deep(a){a?(g(14),g(15),g(16),g(17)):g(18)}function leading(a){a?(g(19),g(20),g(21)):g(22)}function exits(a){return a?(g(23),g(24)):g(25)}function statement(a){if(a)g(11),g(12);g(13)}function returned(s){return function(){return g(14)}}function thrown(s){throw class{}}for(var a=0;a<2;a++){first(a),last(a),nested(a),statement(a),deep(a),leading(a),exits(a),returned(a)();try{thrown(a)}catch(e){g(typeof e)}}console.log(log.join());
 ```
 
 ## prints {"mode":"beautify","compress":{},"mangle":false}: code
@@ -452,9 +452,9 @@ for (var a = 0; a < 2; a++) {
   deep(a),
   leading(a),
   exits(a),
-  returned()();
+  returned(a)();
   try {
-    thrown();
+    thrown(a);
   } catch (e) {
     g(typeof e);
   }

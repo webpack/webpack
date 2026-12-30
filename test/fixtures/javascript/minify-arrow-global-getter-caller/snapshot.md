@@ -86,7 +86,7 @@ Object.defineProperty(globalThis,"external",{configurable:true,get:function read
 ## prints {"mode":"minify","module":false,"sourceType":"script","compress":{"keep_fargs":true},"mangle":false}: code
 
 ```
-function observable(value){return(()=>external)(sideEffect())}Object.defineProperty(globalThis,"external",{configurable:!0,get:function read(){return read.caller===null?-1:read.caller.length}}),console.log(observable());
+function observable(value){return(()=>external)(sideEffect())}Object.defineProperty(globalThis,"external",{configurable:!0,get:function read(){return read.caller===null?-1:read.caller.length}}),console.log(observable(1));
 ```
 
 ## prints {"mode":"minify","module":false,"sourceType":"script","compress":false,"mangle":false}: code

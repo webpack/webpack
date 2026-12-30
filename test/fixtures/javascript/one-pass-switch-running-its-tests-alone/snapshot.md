@@ -317,7 +317,7 @@ var log=[];var first=1,second=2;function run(value){log.push(value)}function nam
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],first=1,second=2;function run(value){log.push(value)}function names(value){run("names")}function called(value){run("test"),run("called")}function calls(value){switch(value){case run("first"):case run("second"):}run("calls")}function labeled(value){run("labeled")}function branch(value,c){run(c?"branch":"other")}function unbound(value){switch(value){case run("matched"):case missing:}run("unbound")}unbound(void 0),names(),called(),calls(void 0),labeled(),branch(1,!0),branch(1,!1),console.log(log);
+var log=[],first=1,second=2;function run(value){log.push(value)}function names(value){run("names")}function called(value){run("test"),run("called")}function calls(value){switch(value){case run("first"):case run("second"):}run("calls")}function labeled(value){run("labeled")}function branch(value,c){run(c?"branch":"other")}function unbound(value){switch(value){case run("matched"):case missing:}run("unbound")}unbound(void 0),names(1),called(0),calls(void 0),labeled(2),branch(1,!0),branch(1,!1),console.log(log);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code

@@ -320,7 +320,7 @@ function f(){return console.log("f"),3}console.log("number"),console.log((f(),f(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(){return console.log("f"),3}function g(a){return"number"}console.log(g());function two(a,b){return"k"}console.log(two(f(),f()));var o={get x(){return console.log("get"),1}};function read(a){return 5}console.log(read(o.x)),console.log((f(),1),(f(),2),(f(),f(),3));function spread(a){return 0}console.log(spread());var a=42;console.log(a),console.log((console.log("argument"),7)),console.log(function(){return 9}.call(null)),function(b){var r=b();console.log(r)}(function(){return 5});
+function f(){return console.log("f"),3}function g(a){return"number"}console.log(g([]));function two(a,b){return"k"}console.log(two(f(),f()));var o={get x(){return console.log("get"),1}};function read(a){return 5}console.log(read(o.x)),console.log((f(),1),(f(),2),(f(),f(),3));function spread(a){return 0}console.log(spread(1,2));var a=42;console.log(a),console.log((console.log("argument"),7)),console.log(function(){return 9}.call(null)),function(b){var r=b();console.log(r)}(function(){return 5});
 ```
 
 ## prints {"mode":"copy"}: code

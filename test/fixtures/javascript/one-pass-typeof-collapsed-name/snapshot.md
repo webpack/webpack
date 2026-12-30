@@ -98,7 +98,7 @@ function declared(a,b){return typeof b}console.log(declared(0,"x"),declared());t
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function declared(a,b){return typeof b}function missing(){return typeof(0,notDeclaredAnywhere)}function removed(b){return!1}console.log(declared(0,"x"),declared());try{console.log(missing())}catch(e){console.log(e.name)}console.log(removed());
+function declared(a,b){return typeof b}function missing(){return typeof(0,notDeclaredAnywhere)}function removed(b){return!1}console.log(declared(0,"x"),declared(0));try{console.log(missing())}catch(e){console.log(e.name)}console.log(removed(1));
 ```
 
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code
