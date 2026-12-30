@@ -276,16 +276,30 @@ const instantiate = (
 	};
 
 	/**
+	 * @param {number} place an intrinsic
+	 * @param {string} name the global it comes with
+	 * @returns {bigint} its value; throws when the program was compiled without it
+	 */
+	const intrinsicOf = (place, name) => {
+		const value = run.intrinsic(place);
+		if (BigInt.asUintN(64, value) !== UNDEFINED) return value;
+		throw new TypeError(
+			`the program names no built-in that brings ${name}: compile it with ${name} among \`globals\``
+		);
+	};
+
+	/**
 	 * @param {ArrayBufferLike} buffer a buffer
 	 * @returns {bigint} a copy of it, the program's
 	 */
 	const writeBuffer = (buffer) => {
 		const isShared = !(buffer instanceof ArrayBuffer);
 		const made = run.newObject(
-			run.intrinsic(
+			intrinsicOf(
 				isShared
 					? INTRINSICS.SHARED_ARRAY_BUFFER_PROTOTYPE
-					: INTRINSICS.ARRAY_BUFFER_PROTOTYPE
+					: INTRINSICS.ARRAY_BUFFER_PROTOTYPE,
+				isShared ? "SharedArrayBuffer" : "ArrayBuffer"
 			),
 			isShared ? CLASS_SHARED_ARRAY_BUFFER : CLASS_ARRAY_BUFFER
 		);
@@ -310,10 +324,11 @@ const instantiate = (
 			VIEWS[place]
 		);
 		const made = run.newObject(
-			run.intrinsic(
+			intrinsicOf(
 				place === 0
 					? INTRINSICS.DATA_VIEW_PROTOTYPE
-					: INTRINSICS.INT8_ARRAY_PROTOTYPE + place - 1
+					: INTRINSICS.INT8_ARRAY_PROTOTYPE + place - 1,
+				/** @type {ViewClass & { name: string }} */ (VIEWS[place]).name
 			),
 			CLASS_DATA_VIEW + place
 		);

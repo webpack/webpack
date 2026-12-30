@@ -23,11 +23,14 @@ const { ProgramEmitter } = require("./emit");
 const { INTRINSICS } = require("./intrinsics");
 const { lowerProgram, namesEvaluation } = require("./lower");
 const { requestsOf } = require("./program");
+const { reach, takeApart, usesOf } = require("./reach");
+const { fillOnUse } = require("./segments");
 
 /** @typedef {import("binaryen").default.Module} BinaryenModule */
 /** @import { Boundary } from "./boundary.js" */
 /** @import { Binaryen, Kind, RuntimeLink, RuntimeSignature } from "./emit.js" */
 /** @import { LoweredProgram, Unit } from "./lower.js" */
+/** @import { LibraryParts, ProgramUses } from "./reach.js" */
 
 /**
  * @typedef {object} DynamicModule
@@ -41,6 +44,9 @@ const { requestsOf } = require("./program");
  * @property {boolean=} keepNames whether functions keep their names, for a profile
  * @property {boolean=} isSplit whether the program is a module of its own beside the library's, which compiles far faster and runs slower; false by default
  * @property {boolean=} keepSource whether `toString` of a function gives its source, which the program then holds; false by default
+ * @property {string[]=} globals the globals the program has beside those it reaches, such as those of what its host gives it; it has all of them beside the library's module
+ * @property {boolean=} assumesNames whether whatever the program asks of a built-in stands in its source by name, which a name it computes breaks; false by default
+ * @property {boolean=} isSmall whether the program's functions take less room, and run slower outside their loops; false by default
  * @property {boolean=} evaluates whether it is linked with what compiles and runs source text; by default when a file names the global `eval` or `Function`
  */
 
@@ -115,6 +121,14 @@ const HOST_FUNCTIONS = [
 	"unprotect",
 	"viewLength",
 	"viewOffset"
+];
+
+// What the host has the library do, by the intrinsic holding it.
+const HOOKS = [
+	["RUN_JOBS", "runJobs"],
+	["DESCRIBE", "describe"],
+	["RUN_TIMERS", "runTimers"],
+	["WATCH", "watch"]
 ];
 
 /** @type {Record<string, Kind>} */
@@ -546,14 +560,14 @@ const addCrossing = (module, binaryen) => {
  * @param {BinaryenModule} module the module
  * @param {Binaryen} binaryen Binaryen
  * @param {LoweredProgram} program the program
- * @param {{ units: Unit[], first: number, prefix: string, tableBase: number, signatures: Map<string, RuntimeSignature>, isSplit: boolean }} options its files, the place of the first one among all, what its names start with, where its functions go in the table, the runtime's signatures and whether that is another module
+ * @param {{ units: Unit[], first: number, prefix: string, tableBase: number, signatures: Map<string, RuntimeSignature>, isSplit: boolean, cold: number }} options its files, the place of the first one among all, what its names start with, where its functions go in the table, the runtime's signatures, whether that is another module and how many functions are cold
  * @returns {string} the function that starts it
  */
 const addProgram = (
 	module,
 	binaryen,
 	program,
-	{ units, first, prefix, tableBase, signatures, isSplit }
+	{ units, first, prefix, tableBase, signatures, isSplit, cold }
 ) => {
 	const { i32, i64, none } = binaryen;
 	const names = isSplit ? new Map() : exportedFunctions(module, binaryen);
@@ -597,7 +611,8 @@ const addProgram = (
 		tag: TAG,
 		memory: MEMORY,
 		tableBase,
-		isShared: hasInterpreter
+		isShared: hasInterpreter,
+		cold
 	});
 	const literals = emitter.emit();
 	module.addActiveElementSegment(
@@ -823,12 +838,39 @@ const addHook = (module, binaryen, hook, name) => {
 };
 
 /**
+ * Adds the library's functions to a module that has the runtime, and exports
+ * what starts it and what the host calls.
+ * @param {BinaryenModule} module the module
+ * @param {Binaryen} binaryen Binaryen
+ * @param {LoweredProgram} program the library
+ * @param {Unit[]} units its files
+ * @param {Map<string, RuntimeSignature>} signatures the runtime's signatures
+ * @returns {void}
+ */
+const addLibrary = (module, binaryen, program, units, signatures) => {
+	const start = addProgram(module, binaryen, program, {
+		units,
+		first: 0,
+		prefix: "library:",
+		tableBase: 0,
+		signatures,
+		isSplit: false,
+		// The evaluator's own files are a parser, which is all but cold.
+		cold: program.entries[units.filter((unit) => unit.isLibrary).length - 1] + 1
+	});
+	module.addFunctionExport(start, "startLibrary");
+	for (const [hook, name] of HOOKS) addHook(module, binaryen, hook, name);
+};
+
+/**
  * What the library is once compiled.
  * @typedef {object} Library
  * @property {Uint8Array} binary the runtime and the library, its functions named
  * @property {Map<string, RuntimeSignature>} signatures the runtime's functions
  * @property {number} functions how many functions of the table it takes
  * @property {number} units how many files it has
+ * @property {Uint8Array} runtime the runtime alone, for a program with only what it reaches of the library
+ * @property {LibraryParts=} parts what the library is made of, for that; none with the evaluator, which may ask for any of it
  */
 
 // Each library, by whether it has the evaluator.
@@ -901,12 +943,19 @@ const libraryUnits = (evaluates) => {
 };
 
 /**
- * Compiles the runtime and the library.
+ * What a library is added to.
+ * @typedef {object} Runtime
+ * @property {Uint8Array} runtime its module, its functions named
+ * @property {Map<string, RuntimeSignature>} signatures its functions
+ */
+
+/**
+ * Compiles the runtime.
  * @param {boolean} evaluates whether the evaluator is part of it
  * @param {Boundary=} boundary the strict files compiled with them
- * @returns {Promise<Library>} them
+ * @returns {Promise<Runtime>} them
  */
-const buildLibrary = async (evaluates, boundary) => {
+const buildRuntime = async (evaluates, boundary) => {
 	const binaryen = await loadBinaryen();
 	const { binary, exports } =
 		boundary === undefined
@@ -970,9 +1019,18 @@ const buildLibrary = async (evaluates, boundary) => {
 		returns: "value",
 		collects: true
 	});
-	const units = libraryUnits(evaluates);
-	const program = lowerProgram(units, KEYS);
-	const module = binaryen.readBinary(binary);
+	const module = withSettings(
+		binaryen,
+		{ debugInfo: true, optimize: 0 },
+		() => {
+			const read = binaryen.readBinary(binary);
+			try {
+				return binaryen.parseText(fillOnUse(read.emitText()));
+			} finally {
+				read.dispose();
+			}
+		}
+	);
 	try {
 		module.setFeatures(features(binaryen));
 		module.addTable(TABLE, TABLE_SIZE, TABLE_SIZE);
@@ -991,19 +1049,47 @@ const buildLibrary = async (evaluates, boundary) => {
 				signatures.set(name, signature);
 			}
 		}
-		const start = addProgram(module, binaryen, program, {
-			units,
-			first: 0,
-			prefix: "library:",
-			tableBase: 0,
-			signatures,
-			isSplit: false
-		});
-		module.addFunctionExport(start, "startLibrary");
-		addHook(module, binaryen, "RUN_JOBS", "runJobs");
-		addHook(module, binaryen, "DESCRIBE", "describe");
-		addHook(module, binaryen, "RUN_TIMERS", "runTimers");
-		addHook(module, binaryen, "WATCH", "watch");
+		return {
+			runtime: withSettings(binaryen, { debugInfo: true, optimize: 0 }, () =>
+				module.emitBinary()
+			),
+			signatures
+		};
+	} finally {
+		module.dispose();
+	}
+};
+
+/**
+ * Compiles the runtime and the library.
+ * @param {boolean} evaluates whether the evaluator is part of it
+ * @param {Boundary=} boundary the strict files compiled with them
+ * @returns {Promise<Library>} them
+ */
+const buildLibrary = async (evaluates, boundary) => {
+	const binaryen = await loadBinaryen();
+	const { runtime, signatures } = await buildRuntime(evaluates, boundary);
+	const units = libraryUnits(evaluates);
+	/** @type {LibraryParts | undefined} */
+	let parts;
+	const program = lowerProgram(
+		units,
+		KEYS,
+		false,
+		evaluates
+			? undefined
+			: (parsed, lowered) => {
+					parts = takeApart(
+						parsed,
+						units.map(({ file }) => path.basename(file)),
+						lowered
+					);
+				}
+	);
+	const module = binaryen.readBinary(runtime);
+	try {
+		module.setFeatures(features(binaryen));
+		addLibrary(module, binaryen, program, units, signatures);
 		module.addTableExport(TABLE, "table");
 		if (!module.validate()) {
 			throw new Error("the dynamic library is not valid WebAssembly");
@@ -1014,7 +1100,9 @@ const buildLibrary = async (evaluates, boundary) => {
 				binary: module.emitBinary(),
 				signatures,
 				functions: program.functions.length + (evaluates ? 2 : 0),
-				units: units.length
+				units: units.length,
+				runtime,
+				parts
 			};
 		});
 	} finally {
@@ -1122,6 +1210,38 @@ const loadMixedLibrary = (boundary, evaluates) => {
 	return mixed.library;
 };
 
+// The same of the runtime alone.
+/** @type {{ key: string, runtime: Promise<Runtime> } | undefined} */
+let mixedRuntime;
+
+/**
+ * @param {Boundary} boundary the strict files of a program
+ * @returns {Promise<Runtime>} the runtime compiled with them, kept until others are
+ */
+const loadMixedRuntime = (boundary) => {
+	const { key } = boundary;
+	if (mixedRuntime === undefined || mixedRuntime.key !== key) {
+		mixedRuntime = { key, runtime: buildRuntime(false, boundary) };
+	}
+	return mixedRuntime.runtime;
+};
+
+/**
+ * @param {Unit[]} units a program's files
+ * @param {Boundary | undefined} boundary the strict ones among them
+ * @returns {string[]} the intrinsics that what is around the program reads
+ */
+const placesOf = (units, boundary) => {
+	const places = ["DESCRIBE"];
+	if (units.some(({ goal }) => goal === "module")) places.push("RUN_MODULES");
+	if (boundary !== undefined) {
+		for (const name of Object.keys(INTRINSICS)) {
+			if (name.startsWith("STRICT_")) places.push(name);
+		}
+	}
+	return places;
+};
+
 /**
  * Takes a library another process compiled.
  * @param {Library} library what `loadLibrary` gave there
@@ -1145,6 +1265,9 @@ const compileDynamic = async (
 		isSplit = false,
 		keepNames = !optimize,
 		keepSource = false,
+		globals = [],
+		assumesNames = false,
+		isSmall = false,
 		evaluates
 	} = {}
 ) => {
@@ -1155,10 +1278,13 @@ const compileDynamic = async (
 	const units = boundary === undefined ? files : boundary.units;
 	const isEvaluating =
 		evaluates === undefined ? namesEvaluation(units) : evaluates;
-	const library = await (boundary === undefined
+	const isReduced = !isSplit && !isEvaluating;
+	let library = await (boundary === undefined || isReduced
 		? loadLibrary(isEvaluating)
 		: loadMixedLibrary(boundary, isEvaluating));
 	const first = library.units;
+	/** @type {ProgramUses | undefined} */
+	let uses;
 	const program = lowerProgram(
 		units.map((unit) => ({
 			...unit,
@@ -1167,11 +1293,32 @@ const compileDynamic = async (
 				new Map([...unit.requires].map(([name, i]) => [name, i + first]))
 		})),
 		[],
-		keepSource
+		keepSource,
+		isReduced
+			? (parsed) => {
+					uses = usesOf(parsed, globals, assumesNames);
+				}
+			: undefined
 	);
+	const reached =
+		uses === undefined
+			? null
+			: reach(
+					/** @type {LibraryParts} */ (library.parts),
+					program,
+					uses,
+					{ places: placesOf(units, boundary), calls: HOST_FUNCTIONS },
+					(own) => lowerProgram(own, KEYS)
+				);
+	if (boundary !== undefined && isReduced) {
+		library =
+			reached === null
+				? await loadMixedLibrary(boundary, false)
+				: { ...library, ...(await loadMixedRuntime(boundary)) };
+	}
 	const module = isSplit
 		? new binaryen.Module()
-		: binaryen.readBinary(library.binary);
+		: binaryen.readBinary(reached === null ? library.binary : library.runtime);
 	try {
 		module.setFeatures(features(binaryen));
 		if (isSplit) {
@@ -1185,13 +1332,24 @@ const compileDynamic = async (
 				binaryen.none
 			);
 		}
+		if (reached !== null) {
+			addLibrary(
+				module,
+				binaryen,
+				reached.program,
+				reached.units,
+				library.signatures
+			);
+		}
 		const start = addProgram(module, binaryen, program, {
 			units,
 			first,
 			prefix: "program:",
-			tableBase: library.functions,
+			tableBase:
+				reached === null ? library.functions : reached.program.functions.length,
 			signatures: library.signatures,
-			isSplit
+			isSplit,
+			cold: isSmall ? program.functions.length : 0
 		});
 		module.addFunctionExport(start, "startProgram");
 		const kept = new Set([

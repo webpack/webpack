@@ -719,6 +719,13 @@ const runCallback = (callback) => {
 	runtime.call(callback, undefined);
 };
 
+/**
+ * @param {Promise<unknown>} promise a pending promise only its maker settles
+ * @param {unknown} reason why it is rejected
+ * @returns {void}
+ */
+const rejectPromise = (promise, reason) => settle(promise, REJECTED, reason);
+
 module.exports = {
 	Promise: PromiseClass,
 	awaitValue,
@@ -728,12 +735,7 @@ module.exports = {
 	newPromise,
 	performThen,
 	promiseResolve,
-	/**
-	 * @param {Promise<unknown>} promise a pending promise only its maker settles
-	 * @param {unknown} reason why it is rejected
-	 * @returns {void}
-	 */
-	rejectPromise: (promise, reason) => settle(promise, REJECTED, reason),
+	rejectPromise,
 	resolvePromise,
 	runJobs
 };

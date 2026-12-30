@@ -37,7 +37,7 @@
  * @property {{ name: string, kind: number, index: number }[]} exports its exports
  * @property {number} startFunction the function it starts with, `-1` for none
  * @property {{ offset: number, functions: number[] }[]} elements what fills its table
- * @property {{ offset: number, bytes: Uint8Array }[]} data what fills its memory
+ * @property {{ offset: number, bytes: Uint8Array }[]} data what fills its memory, at `-1` once its code asks for it
  * @property {FunctionBody[]} bodies its functions' code
  */
 
@@ -301,8 +301,10 @@ const parse = (bytes) => {
 				break;
 			case 11:
 				parsed.data = reader.list(() => {
-					if (reader.unsigned() !== 0) throw new Error("only active data");
-					const offset = Number.parseInt(constantOf(reader), 10);
+					const isPassive = reader.unsigned() === 1;
+					const offset = isPassive
+						? -1
+						: Number.parseInt(constantOf(reader), 10);
 					const length = reader.unsigned();
 					const from = reader.at;
 					reader.at += length;
@@ -779,8 +781,16 @@ class FunctionTranslator {
 			reader.at += 8;
 		} else if (code === 0xfc) {
 			const inner = reader.unsigned();
-			if (inner === 10) reader.at += 2;
-			else if (inner === 11) reader.at += 1;
+			if (inner === 8) {
+				reader.unsigned();
+				reader.at++;
+			} else if (inner === 9) {
+				reader.unsigned();
+			} else if (inner === 10) {
+				reader.at += 2;
+			} else if (inner === 11) {
+				reader.at += 1;
+			}
 		} else if (code === 0xfd) {
 			const inner = reader.unsigned();
 			if (inner <= 11 || inner === 92 || inner === 93) {
@@ -1035,6 +1045,21 @@ class FunctionTranslator {
 		const operation = OPERATIONS.get(0xfc00 + code);
 		if (operation !== undefined) {
 			this.compute(operation);
+			return;
+		}
+		if (code === 8) {
+			const segment = this.reader.unsigned();
+			this.reader.at++;
+			const count = this.pop();
+			const from = this.pop();
+			this.lines.push(
+				`memory_init(${this.pop()}, data${segment}, sizeof(data${segment}), ${from}, ${count});`
+			);
+			return;
+		}
+		// `data.drop`: the bytes are the executable's own.
+		if (code === 9) {
+			this.reader.unsigned();
 			return;
 		}
 		if (code !== 10 && code !== 11) {
@@ -1308,21 +1333,22 @@ class ModuleTranslator {
 			} };`,
 			'#include "table.h"'
 		);
-		for (let i = 0; i < module.functions.length; i++) {
-			parts.push(new FunctionTranslator(this, i).translate());
-		}
 		for (const [i, { bytes }] of module.data.entries()) {
 			parts.push(
 				`static const unsigned char data${i}[] = { ${[...bytes].join(",")} };`
 			);
 		}
+		for (let i = 0; i < module.functions.length; i++) {
+			parts.push(new FunctionTranslator(this, i).translate());
+		}
 		parts.push(
 			"void module_start(void) {",
 			"\tmemory_start();",
 			...module.globals.map(({ value }, i) => `\tg${i} = ${value};`),
-			...module.data.map(
-				({ offset, bytes }, i) =>
-					`\tmemcpy(memory + ${offset}u, data${i}, ${bytes.length});`
+			...module.data.flatMap(({ offset, bytes }, i) =>
+				offset === -1
+					? []
+					: `\tmemcpy(memory + ${offset}u, data${i}, ${bytes.length});`
 			),
 			...(module.startFunction === -1
 				? []

@@ -57,6 +57,14 @@ static inline UNUSED void memory_copy(u32 to, u32 from, u32 count) {
 	memmove(memory + to, memory + from, count);
 }
 
+static inline UNUSED void memory_init(u32 to, const unsigned char *data,
+                                      u64 size, u32 from, u32 count) {
+	if (UNLIKELY((u64)to + count > (u64)memory_pages << 16 ||
+	             (u64)from + count > size))
+		trap("memory access out of bounds");
+	memcpy(memory + to, data + from, count);
+}
+
 static inline UNUSED void memory_fill(u32 to, u32 value, u32 count) {
 	if (UNLIKELY((u64)to + count > (u64)memory_pages << 16))
 		trap("memory access out of bounds");

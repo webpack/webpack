@@ -57,8 +57,9 @@ const makeSymbols = () => {
 };
 if (runtime.SYMBOL_ITERATOR() === undefined) makeSymbols();
 
-// `promises.js` puts the loop that runs the jobs here.
+// `promises.js` puts the loop that runs the jobs here, `timers.js` its own.
 runtime.RUN_JOBS(() => {});
+runtime.RUN_TIMERS(() => -1);
 
 const files = [];
 

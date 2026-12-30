@@ -246,151 +246,141 @@ defineValue(ErrorClass, "stackTraceLimit", 10, PLAIN);
 const hasHooks = (value) =>
 	runtime.isObject(value) && (runtime.objectFlags(value) & HAS_HOOKS) !== 0;
 
-// By the numbers of `FAIL_*` in the runtime's files.
-const FAILURES = {
-	1: (name, value) => [
-		TypeErrorClass,
-		`${name === "" || typeof name !== "string" ? show(value) : name} is not a function`
-	],
-	2: (value, key) => [
-		TypeErrorClass,
-		`Cannot read properties of ${value} (reading '${showKey(key)}')`
-	],
-	3: (value, key) => [
-		TypeErrorClass,
-		`Cannot set properties of ${value} (setting '${showKey(key)}')`
-	],
-	4: (key, value) => [
-		TypeErrorClass,
-		hasHooks(value)
-			? `'set' on proxy: trap returned falsish for property '${showKey(key)}'`
-			: runtime.isObject(value)
-				? `Cannot assign to read only property '${showKey(key)}' of object '${show(value)}'`
-				: `Cannot create property '${showKey(key)}' on ${typeof value} '${show(value)}'`
-	],
-	5: (key) => [
-		TypeErrorClass,
-		`Cannot add property ${showKey(key)}, object is not extensible`
-	],
-	6: (key, value) => [
-		TypeErrorClass,
-		`Cannot set property ${showKey(key)} of ${show(value)} which has only a getter`
-	],
-	7: (key, value) => [
-		TypeErrorClass,
-		hasHooks(value)
-			? `'deleteProperty' on proxy: trap returned falsish for property '${showKey(key)}'`
-			: `Cannot delete property '${showKey(key)}' of ${show(value)}`
-	],
-	8: (name) => [
-		ReferenceErrorClass,
-		`Cannot access '${name}' before initialization`
-	],
-	9: (name) => [ReferenceErrorClass, `${name} is not defined`],
-	10: () => [TypeErrorClass, "Assignment to constant variable."],
-	11: () => [TypeErrorClass, "Cannot convert a Symbol value to a string"],
-	12: () => [TypeErrorClass, "Cannot convert a Symbol value to a number"],
-	13: () => [TypeErrorClass, "Cannot convert object to primitive value"],
-	14: () => [RangeErrorClass, "Maximum call stack size exceeded"],
-	15: () => [RangeErrorClass, "Invalid string length"],
-	16: (value) => [
-		TypeErrorClass,
-		`${typeof value === "function" ? nameOf(value) || "(intermediate value)" : show(value)} is not a constructor`
-	],
-	17: (value) => [
-		TypeErrorClass,
-		nameOf(value) === ""
-			? "Class constructors cannot be invoked without 'new'"
-			: `Class constructor ${nameOf(value)} cannot be invoked without 'new'`
-	],
-	18: (key) => [TypeErrorClass, `Cannot redefine property: ${showKey(key)}`],
-	19: () => [RangeErrorClass, "Invalid array length"],
-	20: (key, value) => [
-		TypeErrorClass,
-		`Cannot use 'in' operator to search for '${showKey(key)}' in ${show(value)}`
-	],
-	21: (value) => [
-		TypeErrorClass,
-		`Right-hand side of 'instanceof' is not ${runtime.isObject(value) ? "callable" : "an object"}`
-	],
-	23: () => [
-		TypeErrorClass,
-		"Cannot mix BigInt and other types, use explicit conversions"
-	],
-	24: () => [TypeErrorClass, "Cannot convert a BigInt value to a number"],
-	25: (value) => [
-		TypeErrorClass,
-		`Function has non-object prototype '${show(value)}' in instanceof check`
-	],
-	26: (value) => [TypeErrorClass, `${show(value)} is not iterable`],
-	27: (value) => [
-		TypeErrorClass,
-		`Iterator result ${show(value)} is not an object`
-	],
-	29: () => [TypeErrorClass, "Cannot convert undefined or null to object"],
-	30: (value) => [
-		TypeErrorClass,
-		`Class extends value ${show(value)} is not a constructor or null`
-	],
-	31: (value) => [
-		TypeErrorClass,
-		`Class extends value does not have valid prototype property ${show(value)}`
-	],
-	32: (key) => [
-		TypeErrorClass,
-		`Cannot read private member ${runtime.symbolDescription(key)} from an object whose class did not declare it`
-	],
-	33: () => [
-		TypeErrorClass,
-		"Cannot initialize private methods of a class twice on the same object"
-	],
-	34: (key) => [
-		TypeErrorClass,
-		`Private method '${runtime.symbolDescription(key)}' is not writable`
-	],
-	35: () => [ReferenceErrorClass, "Super constructor may only be called once"],
-	36: () => [
-		ReferenceErrorClass,
-		"Must call super constructor in derived class before accessing 'this' or returning from derived constructor"
-	],
-	37: () => [
-		TypeErrorClass,
-		"Derived constructors may only return object or undefined"
-	],
-	38: (value) => [
-		TypeErrorClass,
-		`Cannot destructure '${show(value)}' as it is ${value}.`
-	],
-	39: () => [ReferenceErrorClass, "Invalid left-hand side in assignment"],
-	60: () => [RangeErrorClass, "Division by zero"],
-	61: () => [RangeErrorClass, "Maximum BigInt size exceeded"],
-	62: () => [RangeErrorClass, "Exponent must be non-negative"],
-	63: () => [
-		TypeErrorClass,
-		"BigInts have no unsigned right shift, use >> instead"
-	],
-	40: (what) => [
-		TypeErrorClass,
-		what === 0
-			? "Cannot perform 'IsArray' on a proxy that has been revoked"
-			: "Cannot perform 'get' on a proxy that has been revoked"
-	],
-	41: (key) => [
-		TypeErrorClass,
-		`Cannot define private member ${runtime.symbolDescription(key)}, object is not extensible`
-	],
-	90: (value) => [TypeErrorClass, `Cannot convert ${show(value)} to a BigInt`],
-	91: (text) => [SyntaxErrorClass, `Cannot convert ${text} to a BigInt`],
-	92: () => [
-		TypeErrorClass,
-		"Cannot perform %ArrayIteratorPrototype%.next on a detached ArrayBuffer"
-	]
+/**
+ * The messages by the numbers of `FAIL_*` in the runtime's files, each after
+ * the letter of its error's class. `$`, `@`, `#` and `%` put a value, a
+ * property's name, a private one's and a plain text there: the first value the
+ * error tells of with `0` after them, the second with `1`. An empty message is
+ * one of `describeFailure`.
+ */
+const MESSAGES = {
+	1: "",
+	2: "TCannot read properties of %0 (reading '@1')",
+	3: "TCannot set properties of %0 (setting '@1')",
+	4: "",
+	5: "TCannot add property @0, object is not extensible",
+	6: "TCannot set property @0 of $1 which has only a getter",
+	7: "",
+	8: "FCannot access '%0' before initialization",
+	9: "F%0 is not defined",
+	10: "TAssignment to constant variable.",
+	11: "TCannot convert a Symbol value to a string",
+	12: "TCannot convert a Symbol value to a number",
+	13: "TCannot convert object to primitive value",
+	14: "RMaximum call stack size exceeded",
+	15: "RInvalid string length",
+	16: "",
+	17: "",
+	18: "TCannot redefine property: @0",
+	19: "RInvalid array length",
+	20: "TCannot use 'in' operator to search for '@0' in $1",
+	21: "",
+	23: "TCannot mix BigInt and other types, use explicit conversions",
+	24: "TCannot convert a BigInt value to a number",
+	25: "TFunction has non-object prototype '$0' in instanceof check",
+	26: "T$0 is not iterable",
+	27: "TIterator result $0 is not an object",
+	29: "TCannot convert undefined or null to object",
+	30: "TClass extends value $0 is not a constructor or null",
+	31: "TClass extends value does not have valid prototype property $0",
+	32: "TCannot read private member #0 from an object whose class did not declare it",
+	33: "TCannot initialize private methods of a class twice on the same object",
+	34: "TPrivate method '#0' is not writable",
+	35: "FSuper constructor may only be called once",
+	36: "FMust call super constructor in derived class before accessing 'this' or returning from derived constructor",
+	37: "TDerived constructors may only return object or undefined",
+	38: "TCannot destructure '$0' as it is %0.",
+	39: "FInvalid left-hand side in assignment",
+	40: "",
+	41: "TCannot define private member #0, object is not extensible",
+	60: "RDivision by zero",
+	61: "RMaximum BigInt size exceeded",
+	62: "RExponent must be non-negative",
+	63: "TBigInts have no unsigned right shift, use >> instead",
+	90: "TCannot convert $0 to a BigInt",
+	91: "SCannot convert %0 to a BigInt",
+	92: "TCannot perform %ArrayIteratorPrototype%.next on a detached ArrayBuffer"
+};
+
+/**
+ * @param {string} message one of `MESSAGES`
+ * @param {unknown} first the first value it tells of
+ * @param {unknown} second the second
+ * @returns {string} its text
+ */
+const fillMessage = (message, first, second) => {
+	let text = "";
+	let from = 1;
+	for (let i = 1; i < message.length - 1; i++) {
+		const digit = message[i + 1];
+		if (digit !== "0" && digit !== "1") continue;
+		const value = digit === "0" ? first : second;
+		const mark = message[i];
+		text += `${runtime.sliceText(message, from, i)}${
+			mark === "$"
+				? show(value)
+				: mark === "@"
+					? showKey(value)
+					: mark === "#"
+						? runtime.symbolDescription(value)
+						: value
+		}`;
+		from = i + 2;
+	}
+	return text + runtime.sliceText(message, from, message.length);
+};
+
+/**
+ * The messages whose words depend on what the values are.
+ * @param {number} what the number of the failure
+ * @param {unknown} first the first value it tells of
+ * @param {unknown} second the second
+ * @returns {string} its text
+ */
+const describeFailure = (what, first, second) => {
+	switch (what) {
+		case 1:
+			return `${first === "" || typeof first !== "string" ? show(second) : first} is not a function`;
+		case 4:
+			if (hasHooks(second)) {
+				return `'set' on proxy: trap returned falsish for property '${showKey(first)}'`;
+			}
+			return runtime.isObject(second)
+				? `Cannot assign to read only property '${showKey(first)}' of object '${show(second)}'`
+				: `Cannot create property '${showKey(first)}' on ${typeof second} '${show(second)}'`;
+		case 7:
+			return hasHooks(second)
+				? `'deleteProperty' on proxy: trap returned falsish for property '${showKey(first)}'`
+				: `Cannot delete property '${showKey(first)}' of ${show(second)}`;
+		case 16:
+			return `${typeof first === "function" ? nameOf(first) || "(intermediate value)" : show(first)} is not a constructor`;
+		case 17:
+			return nameOf(first) === ""
+				? "Class constructors cannot be invoked without 'new'"
+				: `Class constructor ${nameOf(first)} cannot be invoked without 'new'`;
+		case 21:
+			return `Right-hand side of 'instanceof' is not ${runtime.isObject(first) ? "callable" : "an object"}`;
+		default:
+			return `Cannot perform '${first === 0 ? "IsArray" : "get"}' on a proxy that has been revoked`;
+	}
 };
 
 runtime.HOOK_FAIL((what, first, second) => {
-	// Read by index: an array may not iterate yet, or any more.
-	const failure = FAILURES[what](first, second);
-	return new failure[0](failure[1]);
+	const message = MESSAGES[what];
+	if (message === "") {
+		return new TypeErrorClass(describeFailure(what, first, second));
+	}
+	const text = fillMessage(message, first, second);
+	switch (message[0]) {
+		case "F":
+			return new ReferenceErrorClass(text);
+		case "R":
+			return new RangeErrorClass(text);
+		case "S":
+			return new SyntaxErrorClass(text);
+		default:
+			return new TypeErrorClass(text);
+	}
 });
 
 module.exports = {

@@ -37,25 +37,26 @@ const SymbolClass = defineConstructor(
 	prototype
 );
 
-for (const [name, symbol] of [
-	["asyncDispose", runtime.SYMBOL_ASYNC_DISPOSE()],
-	["asyncIterator", runtime.SYMBOL_ASYNC_ITERATOR()],
-	["dispose", runtime.SYMBOL_DISPOSE()],
-	["hasInstance", runtime.SYMBOL_HAS_INSTANCE()],
-	["isConcatSpreadable", runtime.SYMBOL_IS_CONCAT_SPREADABLE()],
-	["iterator", runtime.SYMBOL_ITERATOR()],
-	["match", runtime.SYMBOL_MATCH()],
-	["matchAll", runtime.SYMBOL_MATCH_ALL()],
-	["replace", runtime.SYMBOL_REPLACE()],
-	["search", runtime.SYMBOL_SEARCH()],
-	["species", runtime.SYMBOL_SPECIES()],
-	["split", runtime.SYMBOL_SPLIT()],
-	["toPrimitive", runtime.SYMBOL_TO_PRIMITIVE()],
-	["toStringTag", runtime.SYMBOL_TO_STRING_TAG()],
-	["unscopables", runtime.SYMBOL_UNSCOPABLES()]
-]) {
-	defineValue(SymbolClass, name, symbol, 0);
-}
+defineValue(SymbolClass, "asyncDispose", runtime.SYMBOL_ASYNC_DISPOSE(), 0);
+defineValue(SymbolClass, "asyncIterator", runtime.SYMBOL_ASYNC_ITERATOR(), 0);
+defineValue(SymbolClass, "dispose", runtime.SYMBOL_DISPOSE(), 0);
+defineValue(SymbolClass, "hasInstance", runtime.SYMBOL_HAS_INSTANCE(), 0);
+defineValue(
+	SymbolClass,
+	"isConcatSpreadable",
+	runtime.SYMBOL_IS_CONCAT_SPREADABLE(),
+	0
+);
+defineValue(SymbolClass, "iterator", runtime.SYMBOL_ITERATOR(), 0);
+defineValue(SymbolClass, "match", runtime.SYMBOL_MATCH(), 0);
+defineValue(SymbolClass, "matchAll", runtime.SYMBOL_MATCH_ALL(), 0);
+defineValue(SymbolClass, "replace", runtime.SYMBOL_REPLACE(), 0);
+defineValue(SymbolClass, "search", runtime.SYMBOL_SEARCH(), 0);
+defineValue(SymbolClass, "species", runtime.SYMBOL_SPECIES(), 0);
+defineValue(SymbolClass, "split", runtime.SYMBOL_SPLIT(), 0);
+defineValue(SymbolClass, "toPrimitive", runtime.SYMBOL_TO_PRIMITIVE(), 0);
+defineValue(SymbolClass, "toStringTag", runtime.SYMBOL_TO_STRING_TAG(), 0);
+defineValue(SymbolClass, "unscopables", runtime.SYMBOL_UNSCOPABLES(), 0);
 
 // The symbols of `Symbol.for`, by their keys.
 if (runtime.SYMBOL_REGISTRY() === undefined) {

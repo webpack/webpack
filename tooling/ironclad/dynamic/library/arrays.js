@@ -286,10 +286,10 @@ const joined = [];
 /**
  * @param {object} object what is joined
  * @param {string} separator what goes between two elements
- * @param {boolean} isLocale whether each one is asked for its `toLocaleString`
+ * @param {(item: unknown) => unknown=} convert what gives an element's text, itself without
  * @returns {string} the string
  */
-const joinSlowly = (object, separator, isLocale) => {
+const joinSlowly = (object, separator, convert = undefined) => {
 	const depth = joined.length;
 	for (let i = 0; i < depth; i++) if (joined[i] === object) return "";
 	const length = runtime.lengthOfObject(object);
@@ -301,7 +301,7 @@ const joinSlowly = (object, separator, isLocale) => {
 			if (i > 0) text += between;
 			const item = object[i];
 			if (item !== undefined && item !== null) {
-				text += isLocale ? `${item.toLocaleString()}` : `${item}`;
+				text += `${convert === undefined ? item : convert(item)}`;
 			}
 		}
 		return text;
@@ -640,7 +640,7 @@ defineMethods(prototype, {
 			);
 			if (!runtime.isHole(text)) return text;
 		}
-		return joinSlowly(toObject(this, "join"), separator, false);
+		return joinSlowly(toObject(this, "join"), separator);
 	},
 	keys() {
 		return newArrayIterator(toObject(this, "keys"), 0);
@@ -897,7 +897,9 @@ defineMethods(prototype, {
 		return target;
 	},
 	toLocaleString() {
-		return joinSlowly(toObject(this, "toLocaleString"), ",", true);
+		return joinSlowly(toObject(this, "toLocaleString"), ",", (item) =>
+			item.toLocaleString()
+		);
 	},
 	toReversed() {
 		const object = toObject(this, "toReversed");

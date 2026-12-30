@@ -15,6 +15,7 @@
 
 const { INTRINSICS } = require("./intrinsics");
 const { FAIL_NOT_DEFINED } = require("./lower");
+const { addPassiveData } = require("./segments");
 
 /** @typedef {import("binaryen").default.ExpressionRef} ExpressionRef */
 /** @typedef {import("binaryen").default.Module} BinaryenModule */
@@ -71,6 +72,8 @@ const IS_VIEW = 16384;
 
 const CACHE_BYTES = 16;
 const SMALLEST_FRAME = 64;
+// A cold function calls through another one, which takes the engine's stack too.
+const SMALLEST_COLD_FRAME = 128;
 
 const tagged = (/** @type {number} */ tag) => BigInt(tag) << BigInt(48);
 const INTERNAL = tagged(0x7ff1);
@@ -120,6 +123,7 @@ const COMPARISONS = new Map([
  * @property {string} memory the memory
  * @property {number} tableBase where its functions start in the table
  * @property {boolean} isShared whether other realms run it too, so that what it calls may be of another
+ * @property {number} cold how many of its functions, the first ones, are worth more code to run faster only in their loops
  */
 
 /**
@@ -148,6 +152,10 @@ class ProgramEmitter {
 		this.caches = 0;
 		/** @type {string} */
 		this.base = `${names.prefix}base`;
+		/** @type {boolean} */
+		this.hasColdCall = false;
+		/** @type {boolean} */
+		this.hasColdEnter = false;
 		/** @type {number} */
 		this.stringBytes = program.strings.length * 8;
 		/** @type {number} */
@@ -193,6 +201,130 @@ class ProgramEmitter {
 			new FunctionEmitter(this, lowered).emit();
 		}
 		return this.emitStart(names);
+	}
+
+	/**
+	 * @returns {string} the function that gives a cold function its frame, all zero, of a size that is a multiple of 16
+	 */
+	coldEnter() {
+		const { module, binaryen, names } = this;
+		const { i32, none } = binaryen;
+		const name = `${names.prefix}enter`;
+		if (this.hasColdEnter) return name;
+		this.hasColdEnter = true;
+		const int = (/** @type {number} */ value) => module.i32.const(value);
+		const top = () => module.local.get(1, i32);
+		const at = () => module.local.get(2, i32);
+		const frame = () => module.i32.load(0, 4, int(STACK_TOP));
+		module.addFunction(
+			name,
+			i32,
+			i32,
+			[i32, i32],
+			module.block(
+				null,
+				[
+					module.local.set(2, frame()),
+					module.local.set(1, module.i32.add(at(), module.local.get(0, i32))),
+					module.if(
+						module.i32.gt_u(top(), module.i32.load(0, 4, int(STACK_LIMIT))),
+						module.call(this.runtime.nameOf("failStack"), [], none)
+					),
+					module.loop(
+						"clear",
+						module.block(null, [
+							module.v128.store(
+								0,
+								8,
+								at(),
+								module.v128.const(Array.from({ length: 16 }, () => 0))
+							),
+							module.br_if(
+								"clear",
+								module.i32.lt_u(
+									module.local.tee(2, module.i32.add(at(), int(16)), i32),
+									top()
+								)
+							)
+						])
+					),
+					module.i32.store(0, 4, int(STACK_TOP), top()),
+					module.if(
+						module.i32.load(0, 4, int(COLLECT_DUE)),
+						module.call(this.runtime.nameOf("collect"), [], none)
+					),
+					module.i32.sub(top(), module.local.get(0, i32))
+				],
+				i32
+			)
+		);
+		return name;
+	}
+
+	/**
+	 * @returns {string} the function that calls a value where a call is cold, given how the source names that too
+	 */
+	coldCall() {
+		const { module, binaryen, names } = this;
+		const { i32, i64 } = binaryen;
+		const name = `${names.prefix}call`;
+		if (this.hasColdCall) return name;
+		this.hasColdCall = true;
+		const callee = () => module.local.get(0, i64);
+		const cell = () => module.i32.wrap(callee());
+		const place = module.i32.load(OBJECT_DATA, 4, cell());
+		module.addFunction(
+			name,
+			binaryen.createType([i64, i64, i64, i32, i32]),
+			i64,
+			[],
+			module.block(
+				null,
+				[
+					module.if(
+						module.i32.eqz(
+							module.if(
+								module.i64.eq(
+									module.i64.shr_u(callee(), this.word(BigInt(48))),
+									this.word(BigInt(0x7ff7))
+								),
+								module.i32.and(
+									module.i32.load16_u(FLAGS, 2, cell()),
+									module.i32.const(IS_CALLABLE)
+								),
+								module.i32.const(0)
+							)
+						),
+						module.call(
+							this.runtime.nameOf("failCall"),
+							[callee(), module.local.get(2, i64)],
+							binaryen.none
+						)
+					),
+					module.call_indirect(
+						names.table,
+						names.isShared
+							? module.if(
+									module.i32.load(0, 4, module.i32.const(IS_ABROAD)),
+									module.i32.load(0, 4, module.i32.const(CROSSING)),
+									place
+								)
+							: place,
+						[
+							cell(),
+							module.local.get(1, i64),
+							this.word(UNDEFINED),
+							module.local.get(3, i32),
+							module.local.get(4, i32)
+						],
+						this.signature,
+						i64
+					)
+				],
+				i64
+			)
+		);
+		return name;
 	}
 
 	/**
@@ -291,67 +423,17 @@ class ProgramEmitter {
 	 */
 	addData(bytes) {
 		const { module, names } = this;
-		// Words stored one by one: a module read back keeps no way to add a segment.
-		return (to) => {
-			const name = `${names.prefix}literals`;
-			const { binaryen } = this;
-			const view = new DataView(bytes.buffer);
-			/** @type {string[]} */
-			const parts = [];
-			const PART = 4096;
-			for (let from = 0; from < bytes.length; from += PART) {
-				/** @type {ExpressionRef[]} */
-				const stores = [];
-				let at = from;
-				const end = Math.min(from + PART, bytes.length);
-				for (; at + 8 <= end; at += 8) {
-					stores.push(
-						module.i64.store(
-							at,
-							4,
-							module.local.get(0, binaryen.i32),
-							this.word(view.getBigInt64(at, true))
-						)
-					);
-				}
-				for (; at < end; at += 4) {
-					stores.push(
-						module.i32.store(
-							at,
-							4,
-							module.local.get(0, binaryen.i32),
-							module.i32.const(view.getInt32(at, true))
-						)
-					);
-				}
-				const part = `${name}${from}`;
-				module.addFunction(
-					part,
-					binaryen.i32,
-					binaryen.none,
-					[],
-					module.block(null, stores)
-				);
-				parts.push(part);
-			}
-			module.addFunction(
+		const name = `${names.prefix}literals`;
+		if (bytes.length > 0) {
+			addPassiveData(module, this.binaryen, name, bytes);
+		}
+		return (to) =>
+			module.memory.init(
 				name,
-				binaryen.i32,
-				binaryen.none,
-				[],
-				module.block(
-					null,
-					parts.map((part) =>
-						module.call(
-							part,
-							[module.local.get(0, binaryen.i32)],
-							binaryen.none
-						)
-					)
-				)
+				to,
+				module.i32.const(0),
+				module.i32.const(bytes.length)
 			);
-			return module.call(name, [to], binaryen.none);
-		};
 	}
 }
 
@@ -580,6 +662,25 @@ class FunctionEmitter {
 		this.stopCount = 0;
 		/** @type {WeakMap<Code, boolean>} */
 		this.collecting = new WeakMap();
+		// Whether what is written now calls the runtime for all it does, as a file's
+		// own code, which runs once, and what makes an error do.
+		/** @type {boolean} */
+		this.isCold =
+			lowered.index < program.names.cold ||
+			program.program.entries.includes(lowered.index);
+	}
+
+	/**
+	 * @param {boolean} isCold whether some code is
+	 * @param {() => Emitted} write writes it
+	 * @returns {Emitted} it
+	 */
+	writeAs(isCold, write) {
+		const before = this.isCold;
+		this.isCold = isCold;
+		const emitted = write();
+		this.isCold = before;
+		return emitted;
 	}
 
 	/**
@@ -1368,10 +1469,12 @@ class FunctionEmitter {
 			case "block":
 				return none(module.block(name, [this.as(items[0], "none")]));
 			case "loop":
-				return none(
-					module.loop(
-						name,
-						module.block(null, [...this.poll(), this.as(items[0], "none")])
+				return this.writeAs(false, () =>
+					none(
+						module.loop(
+							name,
+							module.block(null, [...this.poll(), this.as(items[0], "none")])
+						)
 					)
 				);
 			case "break":
@@ -1381,8 +1484,8 @@ class FunctionEmitter {
 			case "return":
 				return none(this.writeReturn(this.as(items[0], "value")));
 			case "throw":
-				return none(
-					module.throw(program.names.tag, [this.as(items[0], "value")])
+				return this.writeAs(true, () =>
+					none(module.throw(program.names.tag, [this.as(items[0], "value")]))
 				);
 			case "yield":
 				return this.writeYield(code);
@@ -1790,6 +1893,7 @@ class FunctionEmitter {
 	 */
 	truthOf(value) {
 		const { module, program, binaryen } = this;
+		if (this.isCold) return this.call("toBoolean", [value]).expression;
 		const held = this.addLocal(binaryen.i64);
 		return module.if(
 			this.hasTag(module.local.tee(held, value, binaryen.i64), BOOLEAN),
@@ -1984,6 +2088,19 @@ class FunctionEmitter {
 			);
 		}
 		const { before, values } = this.operands(items, ["value", "value"]);
+		if (this.isCold) {
+			return this.after(
+				before,
+				comparison !== undefined
+					? this.call("compare", [this.int(comparison), ...values])
+					: operator === "+"
+						? this.call("add", values)
+						: this.call("arithmetic", [
+								this.int(/** @type {number} */ (ARITHMETIC.get(operator))),
+								...values
+							])
+			);
+		}
 		const left = this.addLocal(binaryen.i64);
 		const right = this.addLocal(binaryen.i64);
 		before.push(
@@ -2051,6 +2168,12 @@ class FunctionEmitter {
 				isStrict
 					? { expression: module.i64.eq(values[0], values[1]), kind: "bool" }
 					: this.call("isNullish", [other])
+			);
+		}
+		if (this.isCold) {
+			return this.after(
+				before,
+				this.call(isStrict ? "strictEquals" : "looseEquals", values)
 			);
 		}
 		const left = this.addLocal(binaryen.i64);
@@ -2208,10 +2331,32 @@ class FunctionEmitter {
 			const step = this.store(argsFrom + i, this.as(arg, "value"));
 			steps.push(hasStop ? this.guard(arg, step) : step);
 		}
-		const held = this.addLocal(binaryen.i64);
-		const cell = this.addLocal(binaryen.i32);
 		const load = (/** @type {number} */ slot) =>
 			module.i64.load(slot * 8, 8, module.local.get(this.frame, binaryen.i32));
+		if (this.isCold && source !== null) {
+			steps.push(
+				module.call(
+					program.coldCall(),
+					[
+						load(from),
+						load(from + 1),
+						this.as(
+							{ op: "string", index: this.stringIndex(source.name) },
+							"value"
+						),
+						this.int(args.length),
+						this.address(argsFrom)
+					],
+					binaryen.i64
+				)
+			);
+			return {
+				expression: module.block(null, steps, binaryen.i64),
+				kind: "value"
+			};
+		}
+		const held = this.addLocal(binaryen.i64);
+		const cell = this.addLocal(binaryen.i32);
 		steps.push(module.local.set(held, load(from)));
 		if (source !== null) {
 			steps.push(
@@ -2364,6 +2509,13 @@ class FunctionEmitter {
 				this.cache()
 			]);
 		}
+		if (this.isCold) {
+			return this.call("getCached", [
+				this.as(items[0], "value"),
+				this.as(items[1], "value"),
+				this.cache()
+			]);
+		}
 		const held = this.addLocal(binaryen.i64);
 		const cell = this.addLocal(binaryen.i32);
 		const cache = this.addLocal(binaryen.i32);
@@ -2502,6 +2654,10 @@ class FunctionEmitter {
 	writeGetIndex(items) {
 		const { module, binaryen } = this;
 		const { i32, i64 } = binaryen;
+		if (this.isCold) {
+			const { before, values } = this.operands(items, ["value", "value"]);
+			return this.after(before, this.call("getValue", values));
+		}
 		const kind = this.kindOf(items[1]) === "number" ? "number" : "value";
 		const { before, values } = this.operands(items, ["value", kind]);
 		const held = this.addLocal(i64);
@@ -2561,6 +2717,17 @@ class FunctionEmitter {
 	writeSetIndex({ items = [], isValue = false }) {
 		const { module, binaryen } = this;
 		const { i32, i64 } = binaryen;
+		if (this.isCold) {
+			const { before, values } = this.operands(items, [
+				"value",
+				"value",
+				"value"
+			]);
+			return this.after(
+				before,
+				this.call("setValue", [...values, this.int(isValue ? 1 : 0)])
+			);
+		}
 		const kind = this.kindOf(items[1]) === "number" ? "number" : "value";
 		const { before, values } = this.operands(items, ["value", kind, "value"]);
 		const held = this.addLocal(i64);
@@ -2622,6 +2789,16 @@ class FunctionEmitter {
 			"value",
 			"value"
 		]);
+		if (this.isCold) {
+			return this.after(
+				before,
+				this.call("setCached", [
+					...values,
+					this.int(isValue ? 1 : 0),
+					this.cache()
+				])
+			);
+		}
 		const held = this.addLocal(binaryen.i64);
 		const value = this.addLocal(binaryen.i64);
 		const cell = this.addLocal(binaryen.i32);
@@ -2707,7 +2884,10 @@ class FunctionEmitter {
 			return;
 		}
 		// At least this much, so the stack in memory ends before the engine's own.
-		const bytes = Math.max(this.slots * 8, SMALLEST_FRAME);
+		const bytes = Math.max(
+			this.isCold ? Math.ceil(this.slots / 2) * 16 : this.slots * 8,
+			this.isCold ? SMALLEST_COLD_FRAME : SMALLEST_FRAME
+		);
 		const steps = [
 			...(this.isFrameless ? [] : this.enter(bytes)),
 			body,
@@ -2731,6 +2911,15 @@ class FunctionEmitter {
 		const { i32, i64 } = binaryen;
 		const frame = () => module.local.get(this.frame, i32);
 		const { top } = this;
+		if (this.isCold && !lowered.isResumable) {
+			return [
+				module.local.set(
+					this.frame,
+					module.call(program.coldEnter(), [this.int(bytes)], i32)
+				),
+				module.local.set(top, module.i32.add(frame(), this.int(bytes)))
+			];
+		}
 		/** @type {ExpressionRef[]} */
 		const steps = [
 			module.local.set(this.frame, module.i32.load(0, 4, this.int(STACK_TOP))),

@@ -150,6 +150,50 @@ functions between, and `test/fixtures/ironclad-mixed/` compares such programs
 with Node.js. The strict files are compiled with the runtime, so a change to one
 compiles the library again.
 
+### What a dynamic program carries
+
+The built-ins are plain JavaScript in `dynamic/library/`. A program compiled to
+one module has only those it can reach; one beside the library's own module
+(`isSplit`, as test262 runs) has all of them. `dynamic/reach.js` takes the
+library apart into top-level statements and methods, then goes from what the
+program asks for to what that needs:
+
+| the program has                                 | it carries                                        |
+| ----------------------------------------------- | ------------------------------------------------- |
+| a global it does not declare: `Map`, `parseInt` | that global, the prototypes it makes objects from |
+| syntax: `async`, a regular expression, `for…of` | what runs it                                      |
+| a name, as `x.flat` or in a string: `"flat"`    | that method, of each prototype it carries         |
+| a name only running tells: `x[name]`            | every method of the prototypes it carries         |
+| `eval`, `new Function`                          | the whole library, and the compiler               |
+
+A key that is known to be a number, a literal or a symbol of `Symbol` is no name
+only running tells. `Reflect`, `getOwnPropertyNames`, `hasOwnProperty` and their
+like count as one, and so does the left side of `in`.
+
+The global object is an object too: once it goes somewhere (`globalThis` passed
+on, `this` of a function outside strict mode that is more than read from), any
+name in the source may be a global's; with a name only running tells, the
+program carries the whole library.
+
+What a program sees is the same with all of the library, but for the message of
+an error that shows an object made by `Object(1)` and its like, where the
+source does not ask for a `constructor`. A strict function called as a method of
+the global object, whose `this` then goes somewhere, is not looked for.
+
+Options of `compileDynamic`:
+
+- `globals: ["Uint8Array"]` adds what only the host asks for. A host that gives
+  a program a typed array which names none gets an error that says so.
+- `assumesNames: true` takes it that a name a program computes is never a
+  built-in's that its source does not have. Most programs only compute names of
+  their own objects, and are far smaller with it; one that breaks it reads
+  `undefined` where the method was, so it is off by default.
+- `isSmall: true` writes the program's own functions with less code, which runs
+  slower outside loops. The library is always written so.
+
+A statement of a new library file has to be one `reach.js` knows what brings:
+building the library fails with its first line otherwise.
+
 ### What still blocks a file
 
 ```sh

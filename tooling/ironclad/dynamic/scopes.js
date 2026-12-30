@@ -1497,4 +1497,5 @@ module.exports.isNameless = isNameless;
 module.exports.listOf = listOf;
 module.exports.namesOf = namesOf;
 module.exports.readScopes = readScopes;
+module.exports.targetsOf = targetsOf;
 module.exports.writeScopes = writeScopes;

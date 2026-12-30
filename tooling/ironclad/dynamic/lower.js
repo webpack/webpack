@@ -675,7 +675,10 @@ class FunctionLowering {
 			});
 		}
 		const value = this.readVariable(variable, this.scope);
-		return reference.checked && (variable.kind !== "import" || variable.isLate)
+		// The library's files run in an order that initializes each name first.
+		return reference.checked &&
+			!this.file.unit.isLibrary &&
+			(variable.kind !== "import" || variable.isLate)
 			? run("checkReady", value, this.program.string(name))
 			: value;
 	}
@@ -4369,9 +4372,15 @@ const lowerSources = (program, units, counts) => {
  * @param {Unit[]} units a program's files, in the order they run
  * @param {string[]=} strings the literals that come first
  * @param {boolean=} keepSource whether functions give their source as a text
+ * @param {((parsed: ParsedUnit[], program: LoweredProgram) => void) | null=} inspect is given the files that could be parsed too, before their trees go
  * @returns {LoweredProgram} the program
  */
-const lowerProgram = (units, strings = [], keepSource = false) => {
+const lowerProgram = (
+	units,
+	strings = [],
+	keepSource = false,
+	inspect = null
+) => {
 	const program = new ProgramLowering(strings);
 	program.string("");
 	/** @type {(ParsedUnit | null)[]} */
@@ -4424,7 +4433,8 @@ const lowerProgram = (units, strings = [], keepSource = false) => {
 			keepSource && program.functions.length > 0
 				? lowerSources(program, units, counts)
 				: -1;
-		return {
+		/** @type {LoweredProgram} */
+		const lowered = {
 			functions: program.functions,
 			entries,
 			strings: [...program.strings.keys()],
@@ -4432,6 +4442,13 @@ const lowerProgram = (units, strings = [], keepSource = false) => {
 			linker,
 			sources
 		};
+		if (inspect !== null) {
+			inspect(
+				parsed.filter((file) => file !== null),
+				lowered
+			);
+		}
+		return lowered;
 	} finally {
 		for (const file of parsed) if (file !== null) file.site.release();
 	}
@@ -4496,7 +4513,7 @@ const lowerFunctionSource = (text, site, root, node) => {
 
 /**
  * @param {Unit[]} units a program's files
- * @returns {boolean} whether one names `eval` or `Function` where nothing of its own has that name
+ * @returns {boolean} whether one names `eval`, or `Function` for more than to compare with it, where nothing of its own has that name
  */
 const namesEvaluation = (units) =>
 	units.some((unit) => {
@@ -4509,14 +4526,37 @@ const namesEvaluation = (units) =>
 			// Compiling the program says what is wrong with it.
 			return false;
 		}
-		const { site, analysis } = parsed;
-		site.release();
-		for (const { name, variable } of analysis.references.values()) {
-			if (variable === null && (name === "eval" || name === "Function")) {
-				return true;
+		const { site, analysis, root } = parsed;
+		// `Function.prototype` and `value instanceof Function` compile nothing.
+		/** @type {Set<number>} */
+		const passive = new Set();
+		site.findNode(root, (node) => {
+			if (site.type(node) === NodeType.MemberExpression) {
+				const property = fieldOf(site, Field.property, node);
+				if (
+					!site.flag(Flag.computed, node) &&
+					site.name(property) === "prototype"
+				) {
+					passive.add(fieldOf(site, Field.object, node));
+				}
+			} else if (
+				site.type(node) === NodeType.BinaryExpression &&
+				/^(?:[!=]==?|instanceof)$/.test(
+					String(site.textOf(Part.operator, node))
+				)
+			) {
+				passive.add(fieldOf(site, Field.left, node));
+				passive.add(fieldOf(site, Field.right, node));
 			}
-		}
-		return false;
+			return undefined;
+		});
+		const isNamed = [...analysis.references].some(
+			([node, { name, variable }]) =>
+				variable === null &&
+				(name === "eval" || (name === "Function" && !passive.has(node)))
+		);
+		site.release();
+		return isNamed;
 	});
 
 /**

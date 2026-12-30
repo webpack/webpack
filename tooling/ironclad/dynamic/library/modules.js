@@ -470,7 +470,7 @@ const agrees = (given, flags) =>
 		(given & ENUMERABLE) === (flags & ENUMERABLE)) &&
 	((given & HAS_CONFIGURABLE) === 0 || (given & CONFIGURABLE) === 0);
 
-defineExotic(CLASS_NAMESPACE, {
+const namespaceMethods = {
 	getOwn(namespace, name) {
 		if (isPlainName(namespace, name)) {
 			if (name !== runtime.SYMBOL_TO_STRING_TAG()) return undefined;
@@ -541,7 +541,8 @@ defineExotic(CLASS_NAMESPACE, {
 	preventExtensions() {
 		return true;
 	}
-});
+};
+defineExotic(CLASS_NAMESPACE, namespaceMethods);
 
 // Running and importing
 

@@ -460,10 +460,20 @@ defineValue(
 );
 runtime.GENERATOR_PROTOTYPE(generatorPrototype);
 runtime.ASYNC_GENERATOR_PROTOTYPE(asyncGeneratorPrototype);
-runtime.shapeCoroutines(
-	functionPrototype("GeneratorFunction", generatorPrototype),
-	functionPrototype("AsyncFunction", undefined),
-	functionPrototype("AsyncGeneratorFunction", asyncGeneratorPrototype)
+runtime.GENERATOR_SHAPE(
+	runtime.coroutineShape(
+		functionPrototype("GeneratorFunction", generatorPrototype),
+		true
+	)
+);
+runtime.ASYNC_SHAPE(
+	runtime.coroutineShape(functionPrototype("AsyncFunction", undefined), false)
+);
+runtime.ASYNC_GENERATOR_SHAPE(
+	runtime.coroutineShape(
+		functionPrototype("AsyncGeneratorFunction", asyncGeneratorPrototype),
+		true
+	)
 );
 
 module.exports = { advanceFunction, asyncIteratorPrototype };

@@ -765,18 +765,14 @@ defineMethods(prototype, {
 	}
 });
 // Their other parameters are optional: they do not count them.
-for (const method of [
-	prototype.concat,
-	prototype.endsWith,
-	prototype.includes,
-	prototype.indexOf,
-	prototype.lastIndexOf,
-	prototype.padEnd,
-	prototype.padStart,
-	prototype.startsWith
-]) {
-	defineValue(method, "length", 1, CONFIGURABLE);
-}
+defineValue(prototype.concat, "length", 1, CONFIGURABLE);
+defineValue(prototype.endsWith, "length", 1, CONFIGURABLE);
+defineValue(prototype.includes, "length", 1, CONFIGURABLE);
+defineValue(prototype.indexOf, "length", 1, CONFIGURABLE);
+defineValue(prototype.lastIndexOf, "length", 1, CONFIGURABLE);
+defineValue(prototype.padEnd, "length", 1, CONFIGURABLE);
+defineValue(prototype.padStart, "length", 1, CONFIGURABLE);
+defineValue(prototype.startsWith, "length", 1, CONFIGURABLE);
 defineValue(prototype, "trimLeft", prototype.trimStart, HIDDEN);
 defineValue(prototype, "trimRight", prototype.trimEnd, HIDDEN);
 

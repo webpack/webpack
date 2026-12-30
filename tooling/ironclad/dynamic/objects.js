@@ -642,19 +642,6 @@ function functionShape(flags) {
 }
 
 /**
- * Shapes the functions made from here on as the library's prototypes ask.
- * @param {i64} generator the prototype of generator functions
- * @param {i64} asynchronous that of async functions
- * @param {i64} both that of async generator functions
- * @returns {void}
- */
-function shapeCoroutines(generator, asynchronous, both) {
-	setIntrinsic(GENERATOR_SHAPE, coroutineShape(generator, true));
-	setIntrinsic(ASYNC_SHAPE, coroutineShape(asynchronous, false));
-	setIntrinsic(ASYNC_GENERATOR_SHAPE, coroutineShape(both, true));
-}
-
-/**
  * @param {i64} prototype the prototype of some functions
  * @param {boolean} hasPrototype whether each has a `prototype` of its own
  * @returns {i64} the shape they start with
@@ -2843,6 +2830,7 @@ module.exports = {
 	classPrototype,
 	construct,
 	copyCode,
+	coroutineShape,
 	createFrom,
 	dataOf,
 	define,
@@ -2921,7 +2909,6 @@ module.exports = {
 	setPrivate,
 	setPrototype,
 	setterOf,
-	shapeCoroutines,
 	startKeys,
 	startObjects,
 	toKey,
