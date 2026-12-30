@@ -531,6 +531,9 @@ describe("TypeScript fixtures", () => {
 		expect(processor.process(source, options).code).toBe(
 			"namespace N{const x=2}class A{constructor(private a=2){}}f((a<b),c>(d,e));"
 		);
+		expect(
+			processor.process(source, { ...options, mode: "beautify" }).code
+		).toContain("f((a < b), c > (d, e));");
 		const flagging = new SourceProcessor().use({
 			[NodeType.TSParameterProperty]: (path) => {
 				path.setFlag(Flag.readonly, true);
