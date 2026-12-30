@@ -5,12 +5,15 @@
 .d { -webkit-mask: none; mask: auto }
 .e { -webkit-column-count: 2; column-count: 1 2 }
 .f { -webkit-flex-direction: column; flex-direction: 1px !important }
+.o { -webkit-flex-grow: 2; flex-grow: "a b" }
 /* Read, so the copy goes. */
 .g { -webkit-flex-grow: 2; flex-grow: 3 }
 .h { -webkit-mask: none; mask: url(a.png) 0 0 / auto }
 .i { -webkit-column-rule-color: red; column-rule-color: rebeccapurple }
 .j { -webkit-animation-name: a; animation-name: b }
 .k { -webkit-flex-grow: 2; flex-grow: var(--grow) }
+/* A string is one component whatever it holds. */
+.n { -webkit-animation-name: "old name"; animation-name: "new, name" }
 /* A copy a merge steps over goes with it, and one equal to a dead write stays. */
 .l { margin-inline-start: 1px; -webkit-margin-end: 1px; margin-inline-end: 0; -webkit-margin-end: 0 }
 .m { padding-inline-start: 0; padding-inline-end: 2px; padding-inline-end: 1px; -webkit-padding-end: 2px }
