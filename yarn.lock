@@ -5686,9 +5686,9 @@ foreground-child@^3.1.0, foreground-child@^3.3.0:
     signal-exit "^4.0.1"
 
 fork-ts-checker-webpack-plugin@^10.0.0-alpha.1:
-  version "10.0.0-alpha.1"
-  resolved "https://registry.yarnpkg.com/fork-ts-checker-webpack-plugin/-/fork-ts-checker-webpack-plugin-10.0.0-alpha.1.tgz#c3299647efe255c1adaaddc0c742749b7ba029c9"
-  integrity sha512-gPH6UYTDSK7m4ELIKXABag/in3qRNLbzEIxVQQiHkaNbtbCyGlFjEjIRF8JsShuyICvo7V2ihKlgGQFdNCxU7w==
+  version "10.0.0-alpha.2"
+  resolved "https://registry.yarnpkg.com/fork-ts-checker-webpack-plugin/-/fork-ts-checker-webpack-plugin-10.0.0-alpha.2.tgz#9e3cc81b8c77cd0044812f51457920e206c3f092"
+  integrity sha512-SFAT5gNNvxY25SODGOgdzLHE9cGkBpEj7wsgarefUDQFNoquS50XLTTaKlLd8PXE9LbNUFnYPMJV1cga4na2iw==
   dependencies:
     "@babel/code-frame" "^8.0.6"
     chokidar "^6.0.0"
