@@ -52,3 +52,21 @@
 	}
 	log("caught", caught);
 })();
+(function () {
+	// A default reading a later parameter throws, though nothing reads the value.
+	function defaulted(
+		first = (function () {
+			var unread = [second];
+			log("defaulted", "body");
+		})(),
+		second = 2
+	) {
+		log("defaulted", first, second);
+	}
+	try {
+		defaulted();
+	} catch (error) {
+		log("defaulted", error.name);
+	}
+	defaulted(1);
+})();

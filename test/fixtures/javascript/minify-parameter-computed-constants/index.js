@@ -22,7 +22,7 @@ console.log(
 	(function (value) {
 		const unknown = value + 1;
 		return [unknown, unknown, value];
-	})(Number(process.argv.length > 0))
+	})(Number(Date.now() > 0))
 );
 // Read before it is set, it stays too.
 console.log(

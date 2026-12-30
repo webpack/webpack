@@ -872,3 +872,9 @@ Program[0,3049] sourceType="module"
 })();
 
 ```
+
+## prints {"mode":"minify","compress":false,"mangle":true}: code
+
+```
+(function(){const e={half:function(e){return e/2},twice(t){return e.half(t)*4},unread:function(){return"unread"},limit:10};log("helpers",e.twice(value(3)),e.half(e.limit));const t={first:()=>t.second,second:value(2)};log("calling",t.first(),t.second);var s={t:value(1),e:value(2)};var r=s.e;log("state",s.t+r,(()=>r*s.e)());const n=[];for(let e=0;e<2;e++){const t={e:e,t:value(e+1)};n.push(()=>t.e+t.t)}log("loop",n.map(e=>e()).join());const i="taken";const a=value("other");const l={e:value(i),t:value(2)};log("names",l.e,l.t,a);const o={size:value(3),read(){return this.size}};log("receiver",o.read(),o.size);const c={first:()=>1,second:value(2)};log("named",value(c.first).name,c.second);const d={first:value(1),second:value(2)};log("missing",d.first,typeof d.toString,d.third);const u={e:value(1),t:value(2)};u.e=value(3);[u.t]=[value(4)];log("written",u.e,u.t);const f={first:value(1),second:value(2)};log("deleted",delete f.first,f.first,f.second);log("early",attempt(m));var g={e:value(1),t:value(2)};function m(){return g.e+g.t}log("early",attempt(m));log("itself",attempt(()=>{const e={e:1,t:(()=>e.e)()};return e.t+e.e}));const p={__proto__:{third:value(3)},first:value(1)};log("inherited",p.third,p.first);const v={get first(){return value("got")},second:value(2)};log("accessor",v.first,v.second);const h=e=>e.callee;const y={first(){return"prototype"in arguments["callee"]}};const k={first(){return"prototype"in arguments[value("callee")]}};const w={first(){return"prototype"in h(arguments)}};const _={first(){return(()=>"prototype"in arguments.callee)()}};const b={first(){return arguments.length}};log("counted",b.first(1,2));log("arguments",y.first(),k.first(),w.first(),_.first())})();
+```

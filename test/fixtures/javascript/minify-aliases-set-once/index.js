@@ -72,3 +72,12 @@
 	live = source;
 	log("live", live, live);
 })(value(7));
+(function () {
+	// Mangled alone, a `var` read before its declarator is `undefined` too.
+	log("unset", attempt(() => above), below);
+	const source = value(8);
+	var above = source;
+	var below = source;
+	var after = source;
+	log("set", after);
+})();
