@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js refuses it",
+		"why": "Node.js reads `get?` as an accessor's start, where TypeScript reads an optional field"
+	}
+]
