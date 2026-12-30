@@ -142,6 +142,10 @@ describe("HtmlTokenizer — the state switch", () => {
 		const states = pairs(/^const (STATE_[A-Z_]+) = (\d+);$/gm, 1);
 		const labels = pairs(/^\t+case (\d+): \/[/*] (STATE_[A-Z_]+)\b/gm, 2);
 		expect(states).toHaveLength(80);
-		expect(labels).toEqual(states);
+		// Plain text never ends, so its scan is picked by name, with no label.
+		expect(source).toContain("state === STATE_PLAINTEXT");
+		expect(labels).toEqual(
+			states.filter((state) => !state.startsWith("STATE_PLAINTEXT "))
+		);
 	});
 });

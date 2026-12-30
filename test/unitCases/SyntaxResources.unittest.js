@@ -303,6 +303,18 @@ describe("a document that outgrows its columns", () => {
 		expect(small[0].attributes[0].value).toBe("c");
 	});
 
+	it("keeps every node of a document denser than its columns were sized for", () => {
+		const paragraphs = fixture(
+			"html",
+			"parse-html-grows-the-node-columns-past-what-a-dense-document-predicts"
+		);
+		const { code } = new SourceProcessor().process(paragraphs, {
+			mode: "minify"
+		});
+		// Compared as a boolean, as a diff of two such texts takes minutes.
+		expect(code === paragraphs).toBe(true);
+	});
+
 	it("clears the whole name memo once a document filled every slot", () => {
 		const name = (/** @type {string} */ suffix) =>
 			`parse-html-arcs-the-conformance-corpus-leaves-out-clears-the-whole-name-memo${suffix}`;

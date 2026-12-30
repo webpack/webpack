@@ -12,3 +12,7 @@
 
 /* A block naming another layer is left where it was written. */
 @layer other { .elsewhere { right: 0 } }
+
+/* A nested block that big opens on its selector before its rules are read. */
+.host > .inner,
+.guest { /* FILLER */ .end { top: 0 } }

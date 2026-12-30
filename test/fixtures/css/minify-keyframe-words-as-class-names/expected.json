@@ -1,0 +1,8 @@
+[
+  {
+    "relation": "meaning",
+    "presets": ["beautify"],
+    "contains": "[\"Ident To\"]",
+    "why": "known bug: a class named `To` or `From` inside `@keyframes`, which is no valid keyframe selector, is lowercased as the selector would be."
+  }
+]
