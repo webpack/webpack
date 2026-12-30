@@ -14,6 +14,7 @@ require("./statements");
 require("./functions");
 require("./objects");
 require("./reflect");
+require("./stacks");
 require("./proxies");
 require("./iterators");
 require("./arrays");

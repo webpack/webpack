@@ -15,33 +15,15 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
+const { headerOf, peek } = require("./headers");
 
 const CLASS_ARRAY = 1;
 const CLASS_ERROR = 3;
 const PLAIN = 7;
 // From a typed array's class to its prototype's place among the intrinsics.
 const VIEW_PROTOTYPES = 159;
-const ACCESSOR = 8;
 const HAS_HOOKS = 16;
-
-/**
- * @param {object} object an object
- * @param {string} name a property's name
- * @returns {unknown} the property's value, `undefined` when reading it would run code
- */
-const peek = (object, name) => {
-	const key = runtime.toKey(name);
-	let holder = object;
-	while (holder !== null && (runtime.objectFlags(holder) & HAS_HOOKS) === 0) {
-		if (runtime.getOwn(holder, key)) {
-			return (runtime.foundFlags() & ACCESSOR) === 0
-				? runtime.foundValue()
-				: undefined;
-		}
-		holder = runtime.getPrototype(holder);
-	}
-	return undefined;
-};
+const FAIL_STACK = 14;
 
 /**
  * @param {Function} value a function
@@ -108,22 +90,12 @@ const showType = (value) => {
 const showKey = (key) =>
 	typeof key === "symbol" || runtime.isObject(key) ? show(key) : key;
 
-/**
- * What an error's `stack` starts with; the frames below it are unknown.
- * @param {object} error an error
- * @returns {string} its name and message
- */
-const headerOf = (error) => {
-	const name = peek(error, "name");
-	const message = peek(error, "message");
-	const first = typeof name === "string" ? name : "Error";
-	if (typeof message !== "string" || message === "") return first;
-	return first === "" ? message : `${first}: ${message}`;
-};
-
 // The place among the intrinsics of the next class's prototype, from
 // `ERROR_PROTOTYPES` on.
 let nextPrototype = 310;
+
+// Whether the error being made says that a call found no room for its frame.
+let isOverflow = false;
 
 /**
  * @param {string} name an error class's name
@@ -154,6 +126,17 @@ const makeErrorClass = (name, parent, leading = 0, finish = undefined) => {
 			if (runtime.isObject(options) && "cause" in options) {
 				defineValue(error, "cause", options.cause, HIDDEN);
 			}
+		}
+		const trace = runtime.traceHook();
+		if (trace !== undefined) {
+			runtime.setExtra(
+				error,
+				trace(
+					ErrorClass,
+					new.target === undefined ? constructor : new.target,
+					isOverflow
+				)
+			);
 		}
 		if (finish !== undefined) finish(error, args);
 		return error;
@@ -205,6 +188,8 @@ defineMethods(ErrorClass.prototype, {
 				`Method get Error.prototype.stack called on incompatible receiver ${showPlain(this)}`
 			);
 		}
+		const read = runtime.stackHook();
+		if (read !== undefined) return read(this, undefined, ErrorClass);
 		return runtime.classOf(this) === CLASS_ERROR ? headerOf(this) : undefined;
 	},
 	set stack(value) {
@@ -229,18 +214,24 @@ defineMethods(ErrorClass.prototype, {
 });
 
 defineMethods(ErrorClass, {
-	captureStackTrace(object) {
+	captureStackTrace(object, until) {
 		if (!runtime.isObject(object)) {
 			throw new TypeErrorClass("Invalid object passed to captureStackTrace");
 		}
-		if (
-			!runtime.defineData(
-				object,
-				runtime.toKey("stack"),
-				headerOf(object),
-				HIDDEN
-			)
-		) {
+		const trace = runtime.traceHook();
+		let stack;
+		if (trace === undefined) {
+			stack = headerOf(object);
+		} else {
+			const frames = trace(
+				ErrorClass,
+				typeof until === "function" ? until : undefined,
+				false
+			);
+			const read = runtime.stackHook();
+			if (frames !== undefined) stack = read(object, frames, ErrorClass);
+		}
+		if (!runtime.defineData(object, runtime.toKey("stack"), stack, HIDDEN)) {
 			throw new TypeErrorClass(
 				"Cannot define property stack, object is not extensible"
 			);
@@ -322,6 +313,7 @@ const MESSAGES = {
 	42: "TCannot write private member #0 to an object whose class did not declare it",
 	43: "T'#0' was defined without a getter",
 	44: "T'#0' was defined without a setter",
+	45: "TCallSite method %0 expects CallSite as receiver",
 	60: "RDivision by zero",
 	61: "RMaximum BigInt size exceeded",
 	62: "RExponent must be non-negative",
@@ -419,8 +411,12 @@ runtime.HOOK_FAIL((what, first, second) => {
 	switch (message[0]) {
 		case "F":
 			return new ReferenceErrorClass(text);
-		case "R":
-			return new RangeErrorClass(text);
+		case "R": {
+			isOverflow = what === FAIL_STACK;
+			const error = new RangeErrorClass(text);
+			isOverflow = false;
+			return error;
+		}
 		case "S":
 			return new SyntaxErrorClass(text);
 		default:

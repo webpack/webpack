@@ -128,9 +128,11 @@ runtime.WATCH((promise) => {
  */
 const runReaction = (reaction, status, value) => {
 	const { activity, promise, capability } = reaction;
+	runtime.RUNNING(reaction);
 	if (activity !== undefined) {
 		const { advance } = activity;
 		advance(activity, status === FULFILLED ? 0 : 1, value);
+		runtime.RUNNING(undefined);
 		return;
 	}
 	const handler =
@@ -146,6 +148,7 @@ const runReaction = (reaction, status, value) => {
 			settled = REJECTED;
 		}
 	}
+	runtime.RUNNING(undefined);
 	if (promise !== undefined) {
 		if (settled === FULFILLED) resolvePromise(promise, result);
 		else settle(promise, REJECTED, result);

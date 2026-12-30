@@ -75,7 +75,8 @@ const compareDynamic = async (file, options, hostOptions) => {
 		for (const name of names) await run(exports, name);
 		const left = [liveCells(), liveBlocks()];
 		grown = [left[0] - kept[0], left[1] - kept[1]];
-		if (grown[0] === 0 && grown[1] === 0) return mismatches;
+		// What caches keep last may be one more or one less each time.
+		if (grown[0] <= 0 && grown[1] <= 0) return mismatches;
 		kept = left;
 	}
 	// What strict files own is no value: a block of the heap alone.

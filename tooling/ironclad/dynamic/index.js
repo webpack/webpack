@@ -25,13 +25,14 @@ const { ProgramEmitter } = require("./emit");
 const { inlineCalls } = require("./inline");
 const { INTRINSICS } = require("./intrinsics");
 const { globalsOf, lowerProgram } = require("./lower");
-const { reach, takeApart, usesOf } = require("./reach");
+const { asksForCalls, reach, takeApart, usesOf } = require("./reach");
 const { fillOnUse } = require("./segments");
+const { addSites } = require("./sites");
 
 /** @typedef {import("binaryen").default.Module} BinaryenModule */
 /** @import { Choice } from "./automatic.js" */
 /** @import { Boundary } from "./boundary.js" */
-/** @import { Binaryen, Kind, RuntimeLink, RuntimeSignature } from "./emit.js" */
+/** @import { Binaryen, Kind, RuntimeLink, RuntimeSignature, WrittenProgram } from "./emit.js" */
 /** @import { LoweredProgram, Unit } from "./lower.js" */
 /** @import { LibraryParts, ProgramUses } from "./reach.js" */
 
@@ -173,11 +174,12 @@ const kindOf = (type) => {
 };
 
 /**
- * Finds which functions of the runtime may call the program back, by what the
- * text of each one names.
- * @returns {Set<string>} their names
+ * Finds which functions of the runtime may call one of some others, by what
+ * the text of each one names.
+ * @param {string[]} from those others
+ * @returns {Set<string>} their names, those among them
  */
-const findCollecting = () => {
+const findCalling = (from) => {
 	/** @type {Map<string, string[]>} */
 	const calls = new Map();
 	for (const file of [
@@ -209,15 +211,13 @@ const findCollecting = () => {
 			);
 		}
 	}
-	const found = new Set(["callFunction"]);
+	const found = new Set(from);
 	for (let size = 0; size !== found.size;) {
 		size = found.size;
 		for (const [name, called] of calls) {
 			if (called.some((other) => found.has(other))) found.add(name);
 		}
 	}
-	found.add("collect");
-	found.add("collectAll");
 	return found;
 };
 
@@ -266,6 +266,32 @@ const withSettings = (binaryen, { debugInfo, optimize }, run) => {
 	}
 };
 
+// What makes one of calls that stand in two places, whose sites it leaves to
+// chance: of whole functions alike, and of the ends of branches alike.
+const MERGING = ["duplicate-function-elimination", "code-folding"];
+
+/**
+ * Optimizes a module so that each call that is left stands where it did.
+ * @param {BinaryenModule} module the module
+ * @param {Binaryen} binaryen Binaryen
+ * @param {Set<string>} thrown the functions of the runtime the program calls that may throw
+ * @returns {void}
+ */
+const optimizeApart = (module, binaryen, thrown) => {
+	// Put in the function that calls it, it would stand nowhere.
+	for (const name of thrown) {
+		binaryen.setPassArgument("no-inline", name);
+		module.runPasses(["no-inline"]);
+	}
+	binaryen.setPassArgument("no-inline", null);
+	for (const pass of MERGING) binaryen.addPassToSkip(pass);
+	try {
+		module.optimize();
+	} finally {
+		binaryen.clearPassesToSkip();
+	}
+};
+
 /**
  * Gives the runtime the two functions it leaves to the module it is part of.
  * @param {BinaryenModule} module the runtime's module
@@ -293,6 +319,12 @@ const linkRuntime = (module, binaryen, evaluates) => {
 		["takeAnswer", i32, none],
 		["give", binaryen.createType([f64, i32, i32, i32, i32]), f64],
 		["exit", f64, none],
+		// What `library/stacks.js` has of the stack: see `traces.js`.
+		["trace", f64, f64],
+		["traceAt", f64, f64],
+		["traceStop", binaryen.createType([f64, f64]), f64],
+		["traceNumber", binaryen.createType([f64, f64]), f64],
+		["traceText", binaryen.createType([f64, f64]), i64],
 		[
 			"zoneData",
 			binaryen.createType([binaryen.f64, i64, binaryen.f64]),
@@ -602,8 +634,8 @@ const addCrossing = (module, binaryen) => {
  * @param {BinaryenModule} module the module
  * @param {Binaryen} binaryen Binaryen
  * @param {LoweredProgram} program the program
- * @param {{ units: Unit[], first: number, prefix: string, tableBase: number, signatures: Map<string, RuntimeSignature>, isSplit: boolean, base: number | undefined, cold: number, isPlain?: boolean }} options its files, the place of the first one among all, what its names start with, where its functions go in the table, the runtime's signatures, whether that is another module, where its values are when that is fixed, how many functions are cold and whether it is not optimized
- * @returns {{ start: string, end: number }} the function that starts it, and where its values end
+ * @param {{ units: Unit[], first: number, prefix: string, tableBase: number, signatures: Map<string, RuntimeSignature>, isSplit: boolean, base: number | undefined, cold: number, isPlain?: boolean, hasSites?: boolean }} options its files, the place of the first one among all, what its names start with, where its functions go in the table, the runtime's signatures, whether that is another module, where its values are when that is fixed, how many functions are cold, whether it is not optimized and whether it notes where its calls stand
+ * @returns {{ start: string, end: number, emitter: WrittenProgram }} the function that starts it, where its values end, and what wrote it
  */
 const addProgram = (
 	module,
@@ -618,7 +650,8 @@ const addProgram = (
 		isSplit,
 		base,
 		cold,
-		isPlain = false
+		isPlain = false,
+		hasSites = false
 	}
 ) => {
 	const { i32, i64, none } = binaryen;
@@ -666,6 +699,7 @@ const addProgram = (
 		base,
 		isShared: hasInterpreter,
 		isPlain,
+		hasSites,
 		cold
 	});
 	const literals = emitter.emit();
@@ -876,7 +910,7 @@ const addProgram = (
 			)
 		);
 	}
-	return { start, end };
+	return { start, end, emitter };
 };
 
 /**
@@ -1107,7 +1141,10 @@ const buildRuntime = async (evaluates, boundary) => {
 					}
 				);
 	const { binary, exports } = compiled;
-	const collecting = findCollecting();
+	const collecting = findCalling(["callFunction"])
+		.add("collect")
+		.add("collectAll");
+	const throwing = findCalling(["callFunction", "throwValue"]);
 	/** @type {Map<string, RuntimeSignature>} */
 	const signatures = new Map();
 	for (const [name, { parameters, returns }] of Object.entries(exports)) {
@@ -1115,7 +1152,8 @@ const buildRuntime = async (evaluates, boundary) => {
 		signatures.set(name, {
 			parameters: parameters.map((type) => kindOf(String(type))),
 			returns: kindOf(String(returns)),
-			collects: collecting.has(name)
+			collects: collecting.has(name),
+			throws: throwing.has(name)
 		});
 	}
 	signatures.set("print", {
@@ -1144,7 +1182,12 @@ const buildRuntime = async (evaluates, boundary) => {
 		["ask", ["number", "int", "int"], "number"],
 		["takeAnswer", ["int"], "none"],
 		["give", ["number", "int", "int", "int", "int"], "number"],
-		["exit", ["number"], "none"]
+		["exit", ["number"], "none"],
+		["trace", ["number"], "number"],
+		["traceAt", ["number"], "number"],
+		["traceStop", ["number", "number"], "number"],
+		["traceNumber", ["number", "number"], "number"],
+		["traceText", ["number", "number"], "value"]
 	])) {
 		signatures.set(name, {
 			parameters: [...parameters],
@@ -1253,7 +1296,7 @@ const buildLibrary = async (linked, boundary) => {
 		return withSettings(binaryen, { debugInfo: true, optimize: 2 }, () => {
 			module.optimize();
 			return {
-				binary: module.emitBinary(),
+				binary: addSites(module.emitBinary(), "", null, true),
 				signatures,
 				functions: program.functions.length + (evaluates ? 2 : 0),
 				units: units.length,
@@ -1601,17 +1644,20 @@ const compileDynamic = async (
 				library.base
 			);
 		}
-		const { start, end } = addProgram(module, binaryen, program, {
+		const hasSites = isEvaluating || asksForCalls(program);
+		const tableBase =
+			reached === null ? library.functions : reached.program.functions.length;
+		const { start, end, emitter } = addProgram(module, binaryen, program, {
 			units,
 			first,
 			prefix: "program:",
-			tableBase:
-				reached === null ? library.functions : reached.program.functions.length,
+			tableBase,
 			signatures: library.signatures,
 			isSplit,
 			base,
 			cold: isSmall ? program.functions.length : 0,
-			isPlain: !optimize
+			isPlain: !optimize,
+			hasSites
 		});
 		if (!isSplit) {
 			// The program's values go after the library's: both are made room for first.
@@ -1659,8 +1705,20 @@ const compileDynamic = async (
 			binaryen,
 			{ debugInfo: keepNames, optimize: 3 },
 			() => {
-				if (optimize) module.optimize();
-				return module.emitBinary();
+				if (optimize && hasSites) {
+					optimizeApart(module, binaryen, emitter.throwing);
+				} else if (optimize) {
+					module.optimize();
+				}
+				if (!hasSites) return module.emitBinary();
+				binaryen.setDebugInfo(true);
+				const { binary: named, sourceMap } = module.emitBinary("sites");
+				return addSites(
+					named,
+					/** @type {string} */ (sourceMap),
+					{ emitter, units, tableBase },
+					keepNames
+				);
 			}
 		);
 		return {

@@ -185,7 +185,7 @@ const UNARY = new Map([
 /**
  * What a function's code is made of, for `newCode` of `interpreter.js`.
  * @typedef {object} AssembledFunction
- * @property {unknown[]} constants its constants, then room for its statics
+ * @property {unknown[]} constants its constants, then room for its statics, then where its instructions stand in the source
  * @property {number[]} words its handlers, then its instructions
  * @property {number[]} fields its registers, length, flags, starter, handlers, where its source starts and ends, and how many constants its frame holds
  */
@@ -193,6 +193,7 @@ const UNARY = new Map([
 /**
  * What the assembler is given to make values with.
  * @typedef {object} AssemblerHost
+ * @property {boolean} tellsPlaces whether the code says where in the source its instructions stand
  * @property {(assembled: AssembledFunction) => unknown} makeCode makes a function's code
  * @property {unknown} hole what a static holds before it is made
  * @property {Readonly<Record<string, number>>} intrinsics the places in the table of intrinsics
@@ -208,6 +209,21 @@ const writesEarly = ({ op, items = [], isValue }) =>
 	op === "if" ||
 	op === "static" ||
 	(op === "seq" && isValue === true && writesEarly(items[items.length - 1]));
+
+/**
+ * @param {Code} code an operation
+ * @returns {number} where it stands in the source, times four, and what it calls, as `emit.js` has them
+ */
+const positionOf = ({ op, at = 0, items = [], on, name }) => {
+	const place = (at < 0 ? 0 : at) * 4;
+	if (op === "construct" || (op === "run" && name === "constructArray")) {
+		return place + 2;
+	}
+	if (op !== "call" && (op !== "run" || name !== "callArray")) return place;
+	return on === undefined && items[1].op === "undefined"
+		? place + 1
+		: place + 3;
+};
 
 /**
  * Writes one function.
@@ -243,6 +259,25 @@ class FunctionAssembler {
 		this.labels = new Map();
 		/** @type {number} */
 		this.labelCount = 0;
+		// From which instruction on the code stands where in the source, in turns.
+		/** @type {number[]} */
+		this.rows = [0, 0];
+	}
+
+	/**
+	 * Has the instructions from here on be of an operation.
+	 * @param {number} position where it stands, and what it calls, as `positionOf` has them
+	 * @returns {number} what they were of before
+	 */
+	moveTo(position) {
+		if (!this.host.tellsPlaces) return 0;
+		const { rows, words } = this;
+		const last = rows.length - 1;
+		const before = rows[last];
+		if (position === before) return before;
+		if (rows[last - 1] === words.length) rows[last] = position;
+		else rows.push(words.length, position);
+		return before;
 	}
 
 	// Registers and constants
@@ -430,7 +465,9 @@ class FunctionAssembler {
 	 */
 	into(code, register) {
 		const { used } = this;
+		const before = this.moveTo(positionOf(code));
 		this.write(code, register);
+		this.moveTo(before);
 		this.used = used;
 	}
 
@@ -668,7 +705,9 @@ class FunctionAssembler {
 	 */
 	run(code) {
 		const { used } = this;
+		const before = this.moveTo(positionOf(code));
 		this.statement(code);
+		this.moveTo(before);
 		this.used = used;
 	}
 
@@ -796,7 +835,9 @@ class FunctionAssembler {
 	 */
 	jumpUnless(code, label) {
 		const { used } = this;
+		const before = this.moveTo(positionOf(code));
 		this.condition(code, label);
+		this.moveTo(before);
 		this.used = used;
 	}
 
@@ -871,7 +912,7 @@ class FunctionAssembler {
 	 * @returns {AssembledFunction} the function
 	 */
 	assemble() {
-		const { lowered, words, constants, host, handlers, statics } = this;
+		const { lowered, words, constants, host, handlers, statics, rows } = this;
 		this.run(lowered.code);
 		words.push(OPERATIONS.RETURN, this.constant(undefined));
 		const framed =
@@ -879,6 +920,19 @@ class FunctionAssembler {
 		const registers = this.most + framed;
 		const firstStatic = constants.length;
 		for (let i = 0; i < statics.size; i++) constants.push(host.hole);
+		let places = "";
+		for (let i = 0; i < rows.length && host.tellsPlaces; i += 2) {
+			let passed = i === 0 ? 0 : rows[i] - rows[i - 2];
+			const position = rows[i + 1];
+			// Too far for one unit.
+			for (; passed > 65535; passed -= 65535) {
+				const last = rows[i - 1];
+				places += String.fromCharCode(65535, last >>> 16, last & 65535);
+			}
+			places += String.fromCharCode(passed, position >>> 16, position & 65535);
+		}
+		// In a list, as a text among the constants is kept as a name.
+		constants.push(host.tellsPlaces ? [places] : undefined);
 		/** @type {number[]} */
 		const all = [];
 		for (const { from, to, start, register } of handlers) {

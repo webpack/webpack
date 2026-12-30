@@ -84,11 +84,13 @@ const {
 	newObject,
 	newPlain,
 	newPrivate,
+	protect,
 	push,
 	setExtra,
 	setPrivate,
 	toKey,
-	toObject
+	toObject,
+	unprotect
 } = require("./objects");
 const {
 	add,
@@ -153,6 +155,8 @@ const GLOBAL_OBJECT = 8;
 const GLOBAL_LEXICALS = 16;
 const FAIL_UNINITIALIZED = 8;
 const FAIL_NOT_DEFINED = 9;
+// An empty value on the stack that says a call only starts a coroutine.
+const STARTING = 9;
 
 // A function's code, a scope whose slots hold: its source, where its words
 // start and how many registers it has, its length and flags, what starts it as
@@ -295,6 +299,39 @@ function edgeOfCode(code, isEnd) {
 }
 
 /**
+ * @param {i64} code a function's code
+ * @param {i32} index which of its constants, from the last one on
+ * @returns {i64} that one
+ */
+function tailOfCode(code, index) {
+	const cell = low32(code);
+	return load64(cell + load32(cell + CODE_WORDS) - (index + 1) * 8);
+}
+
+/**
+ * @param {i32} frame a frame, or a copy of one
+ * @returns {i32} which word of its code it is at
+ */
+function placeInCode(frame) {
+	const code = load32(frame + FRAME_CODE);
+	return (
+		(load32(frame + FRAME_PLACE) -
+			code -
+			load32(code + CODE_WORDS) -
+			load32(code + CODE_HANDLERS) * HANDLER_SIZE) >>
+		2
+	);
+}
+
+/**
+ * @param {i64} state a coroutine of an interpreted function
+ * @returns {i32} which word of its code it stopped at
+ */
+function placeOfWait(state) {
+	return placeInCode(low32(state) + STATE_FRAME);
+}
+
+/**
  * @param {i32} code a function's code
  * @returns {i32} how many bytes its frame takes
  */
@@ -333,7 +370,7 @@ function findCall(callee, isCaller) {
 				caller = last;
 			}
 			last = next;
-			at += isInterpreted ? frameSize(low32(word)) : 32;
+			at += isInterpreted ? frameSize(low32(word)) : 40;
 		} else {
 			// Past a gap it is the runtime that calls.
 			if (tagOf(word) === TAG_EMPTY && low32(word) > GAP) {
@@ -348,6 +385,45 @@ function findCall(callee, isCaller) {
 	return isCallable(caller) && (flagsOf(low32(caller)) & IS_SLOPPY) !== 0
 		? caller
 		: nullValue();
+}
+
+/**
+ * Lists the calls that leave a record, the ones made first at the start: those
+ * of interpreted functions, and of a program that asks for them.
+ * @returns {i64} an array: for each its function, what that was called on and the instruction it is at; `undefined` instead for one that only starts a coroutine
+ */
+function callRecords() {
+	const top = load32(STACK_TOP);
+	let at = load32(STACK_BASE);
+	const list = newArray(0, 0);
+	const before = protect(list);
+	while (at < top) {
+		const word = load64(at);
+		const callee = load64(at + 8);
+		if (tagOf(word) === TAG_INTERNAL && interpretedCode(callee) === word) {
+			push(list, callee);
+			push(list, load64(at + FRAME_RECEIVER));
+			push(list, fromInt(placeInCode(at)));
+			at += frameSize(low32(word));
+		} else if (word === pack(TAG_EMPTY, CALL_RECORD)) {
+			push(list, callee);
+			push(list, load64(at + 32));
+			push(list, undefinedValue());
+			at += 40;
+		} else {
+			if (word === pack(TAG_EMPTY, STARTING)) {
+				push(list, undefinedValue());
+				push(list, undefinedValue());
+				push(list, undefinedValue());
+			}
+			at +=
+				tagOf(word) === TAG_EMPTY && low32(word) > GAP
+					? low32(word) - GAP + 8
+					: 8;
+		}
+	}
+	unprotect(before);
+	return list;
 }
 
 /**
@@ -440,7 +516,9 @@ function enterInterpreted(callee, receiver, newTarget, count, args) {
  */
 function startInterpreted(callee, receiver, count, args) {
 	const code = low32(load64(load32(callee + FUNCTION_SCOPE) + SCOPE_SLOTS));
-	return callHook(
+	// Its trampoline is on the engine's stack without a frame here.
+	const top = protect(pack(TAG_EMPTY, STARTING));
+	const started = callHook(
 		load32(code + CODE_STARTER),
 		1,
 		newCoroutine(
@@ -454,6 +532,8 @@ function startInterpreted(callee, receiver, count, args) {
 		undefinedValue(),
 		undefinedValue()
 	);
+	unprotect(top);
+	return started;
 }
 
 /**
@@ -1279,6 +1359,7 @@ function calculateOne(operator, value) {
 }
 
 module.exports = {
+	callRecords,
 	catchInterpreted,
 	edgeOfCode,
 	enterInterpreted,
@@ -1287,6 +1368,8 @@ module.exports = {
 	interpretedCode,
 	newCode,
 	newInterpreted,
+	placeOfWait,
 	sourceOfCode,
-	startInterpreted
+	startInterpreted,
+	tailOfCode
 };

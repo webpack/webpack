@@ -423,6 +423,36 @@ double host_host_give(double what, u32 name_place, u32 name_length, u32 at,
 	return error == 0 ? (double)length : -(double)error;
 }
 
+// The calls that have not returned, of which nothing here tells: an error's
+// `stack` is its name and message.
+double host_host_trace(double count) {
+	(void)count;
+	return -1;
+}
+
+double host_host_traceAt(double index) {
+	(void)index;
+	return 0;
+}
+
+double host_host_traceStop(double place, double stop) {
+	(void)place;
+	(void)stop;
+	return -1;
+}
+
+double host_host_traceNumber(double item, double what) {
+	(void)item;
+	(void)what;
+	return 0;
+}
+
+u64 host_host_traceText(double item, double what) {
+	(void)item;
+	(void)what;
+	return 0x7ff4000000000001ull;
+}
+
 void host_host_exit(double code) {
 	fflush(stdout);
 	exit((int)code);

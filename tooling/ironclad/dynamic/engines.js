@@ -33,6 +33,11 @@ const { EVALUATOR_PART } = require("./index");
 // How long a test may take on each side, and on both with all around it.
 const NODE_TIMEOUT = 10000;
 const TIMEOUT = 60000;
+// The lines of a stack that are of Node.js and of this file, below a test's own.
+const OWN_FRAMES = new RegExp(
+	`\\n +at .*(?:\\bnode:|${__dirname.replace(/[^\w/-]/g, "\\$&")}).*`,
+	"g"
+);
 // What the runner says of a test that does not count.
 const SKIPPED = "skipped: ";
 
@@ -284,7 +289,10 @@ const runTest = async (name) => {
 		return said === undefined ? `# ${title}: never ended` : said;
 	}
 	const textOf = (/** @type {Outcome} */ { printed }) =>
-		printed.filter((line) => !line.startsWith("# ")).join("\n");
+		printed
+			.filter((line) => !line.startsWith("# "))
+			.join("\n")
+			.replace(OWN_FRAMES, "");
 	const wanted = textOf(expected);
 	const printed = textOf(actual);
 	return printed === wanted

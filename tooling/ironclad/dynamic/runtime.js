@@ -165,6 +165,7 @@ const {
 	takeInstance
 } = require("./instances");
 const {
+	callRecords,
 	catchInterpreted,
 	edgeOfCode,
 	enterInterpreted,
@@ -173,8 +174,10 @@ const {
 	interpretedCode,
 	newCode,
 	newInterpreted,
+	placeOfWait,
 	sourceOfCode,
-	startInterpreted
+	startInterpreted,
+	tailOfCode
 } = require("./interpreter");
 const {
 	jsonFailure,
@@ -432,6 +435,8 @@ const VIEW_VALUES = 268;
 const SHARED_FIRST = 96;
 const SHARED_LAST = 111;
 const EVALUATOR_REALM = 303;
+const HOOK_TRACE = 44;
+const HOOK_STACK = 46;
 
 // The classes of `library/maps.js` whose first internal slot is a collection or a cursor.
 const CLASS_MAP = 52;
@@ -1389,6 +1394,36 @@ function calleeOf(state) {
 }
 
 /**
+ * @returns {i64} what notes the calls an error is made in, `undefined` in a program that asks no error for them
+ */
+function traceHook() {
+	return intrinsic(HOOK_TRACE);
+}
+
+/**
+ * @returns {i64} what makes the `stack` of an error, `undefined` in such a program
+ */
+function stackHook() {
+	return intrinsic(HOOK_STACK);
+}
+
+/**
+ * @param {i64} value a function
+ * @returns {i32} the place in the table of its code
+ */
+function tablePlace(value) {
+	return functionIndex(low32(value));
+}
+
+/**
+ * @param {i64} state a coroutine
+ * @returns {i32} which of its stops it is at, by its place among them
+ */
+function placeOfStop(state) {
+	return numberOf(load64(low32(state) + 16)) | 0;
+}
+
+/**
  * Takes a function's own `prototype` away, as a bound one has none.
  * @param {i64} value a function
  * @returns {void}
@@ -1427,6 +1462,7 @@ module.exports = {
 	callArray,
 	callHook,
 	callMethod,
+	callRecords,
 	calleeOf,
 	catchInterpreted,
 	cbrt,
@@ -1622,6 +1658,8 @@ module.exports = {
 	parseIntegerText,
 	parseJson,
 	patternPart,
+	placeOfStop,
+	placeOfWait,
 	pointAt,
 	popElement,
 	pow,
@@ -1713,6 +1751,7 @@ module.exports = {
 	splitText,
 	spread,
 	sqrt,
+	stackHook,
 	start,
 	startInterpreted,
 	startIterator,
@@ -1725,6 +1764,8 @@ module.exports = {
 	strictEquals,
 	superOf,
 	symbolDescription,
+	tablePlace,
+	tailOfCode,
 	takeInstance,
 	tan,
 	tanh,
@@ -1742,6 +1783,7 @@ module.exports = {
 	toPrimitive,
 	toPropertyKey,
 	toText,
+	traceHook,
 	trimText,
 	trunc,
 	typeOf,

@@ -14,6 +14,8 @@ const crypto = require("crypto");
 const fs = require("fs");
 const os = require("os");
 const { INTRINSICS } = require("./intrinsics");
+const { hasSites } = require("./sites");
+const { traceImports } = require("./traces");
 const { zoneData } = require("./zones");
 
 /** @import { DynamicModule } from "./index.js" */
@@ -242,6 +244,7 @@ const instantiate = (
 		exit = process.exit
 	} = {}
 ) => {
+	const program = moduleOf(binary);
 	const scratch = new DataView(new ArrayBuffer(8));
 	/** @type {Record<string, WasmFunction>} */
 	let run = {};
@@ -350,6 +353,17 @@ const instantiate = (
 			const error = new (ERRORS[name] || Error)(message);
 			if (error.name !== name) error.name = name;
 			seen.set(bits, error);
+			if (hasSites(program)) {
+				const top = run.protect(bits);
+				try {
+					const stack = read(run.get(bits, keyOf("stack")), seen);
+					if (typeof stack === "string") error.stack = stack;
+				} catch (_err) {
+					// What the program makes it by threw: the error itself counts.
+				} finally {
+					run.unprotect(top);
+				}
+			}
 			return error;
 		}
 		if (type === CLASS_PROMISE) {
@@ -591,7 +605,9 @@ const instantiate = (
 		}
 	};
 
-	const instance = new WebAssembly.Instance(moduleOf(library || binary), {
+	const linked = library === undefined ? undefined : moduleOf(library);
+	let isStarting = false;
+	const instance = new WebAssembly.Instance(linked || program, {
 		host: {
 			print: (/** @type {bigint} */ value) => print(String(read(value))),
 			now: () => Date.now(),
@@ -603,6 +619,10 @@ const instantiate = (
 				{ env, args, write: writeOut, exit },
 				() => memory.buffer
 			),
+			...traceImports(program, linked, {
+				isStarting: () => isStarting,
+				writeString
+			}),
 			zoneData: (
 				/** @type {number} */ what,
 				/** @type {bigint} */ name,
@@ -627,12 +647,14 @@ const instantiate = (
 			? run
 			: /** @type {{ startProgram: WasmFunction }} */ (
 					/** @type {unknown} */ (
-						new WebAssembly.Instance(new WebAssembly.Module(binary), {
+						new WebAssembly.Instance(program, {
 							library: exports
 						}).exports
 					)
 				);
+	isStarting = true;
 	guarded(() => startProgram());
+	isStarting = false;
 	guarded(() => run.runJobs(UNDEFINED));
 	schedule(FALSE);
 	const copied = read(run.intrinsic(INTRINSICS.PROGRAM_EXPORTS));

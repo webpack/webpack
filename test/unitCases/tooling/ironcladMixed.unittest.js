@@ -136,13 +136,15 @@ describeCompiled("ironclad's programs of strict and dynamic files", () => {
 				"TypeError: turn is given `by` twice, and writes one of the two copies it reads",
 				"point(5, 2) 15 kept origin"
 			]);
-			// Its caches keep the last values: every tenth run leaves as many of them.
+			// Its caches keep the last values, now and then one more, of three blocks:
+			// what a run left behind would add up over the twenty between.
 			const left = [];
 			for (let i = 1; i <= 40; i++) {
 				run();
 				if (i % 10 === 0) left.push([liveCells(), liveBlocks()]);
 			}
-			expect(left[3]).toEqual(left[1]);
+			expect(left[3][0] - left[1][0]).toBeLessThanOrEqual(1);
+			expect(left[3][1] - left[1][1]).toBeLessThanOrEqual(3);
 		}
 	}, 240000);
 

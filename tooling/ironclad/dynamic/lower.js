@@ -56,6 +56,17 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {boolean=} isMethod for a property read, whether it is called at once
  * @property {boolean=} isAdding for a property write, whether it likely adds the property
  * @property {unknown=} value the value itself, in evaluated code
+ * @property {number=} at where in the file what it is of stands, for `stacks.js`; `-1` for nowhere
+ * @property {PutIn=} by for code put in place of a call, that call
+ * @property {string=} on for a call of a method, the class of what it is called on, as far as the source tells
+ * @property {string=} method for a call of a method, its name
+ */
+
+/**
+ * Where code of another function was put: see `inline.js`.
+ * @typedef {object} PutIn
+ * @property {LoweredFunction} target the function it is of
+ * @property {Code} call the call it stands for
  */
 
 /**
@@ -73,6 +84,10 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {boolean=} isTyped whether its file says what its values are
  * @property {Scope | null=} around the nearest scope with a cell around it
  * @property {[number, number]} source where its source starts and ends in its file
+ * @property {string=} shown its name as `error.stack` has it, when that is another one
+ * @property {string=} home the class it is a method of, or `Object`
+ * @property {number=} place its file's place among the program's
+ * @property {boolean=} isStrict whether it is in strict mode
  */
 
 /**
@@ -184,17 +199,41 @@ const STOP_YIELD = 2;
 const STOP_AWAIT = 3;
 const STOP_DELEGATE = 4;
 
+// What a call site only tells where each call leaves a record.
+const ASKS_OF_CALLS = new Set(["getFunction", "getThis", "getTypeName"]);
+
 // A file that asks where it is: any other's name is left out of the program.
 const NAMES_FILE = /\b__(?:file|dir)name\b|\bmodule\.(?:filename|id|path)\b/;
 
 const EMPTY = Object.freeze({ op: "seq", items: [], isValue: false });
+
+// Where in its file what is being lowered stands, which each operation made
+// then keeps for `error.stack`.
+let position = -1;
+// Whether they do: evaluated code has no need to while nothing asks for it.
+let isPlaced = true;
 
 /**
  * @param {string} op an operation
  * @param {Partial<Code>=} rest its other parts
  * @returns {Code} it
  */
-const code = (op, rest) => ({ op, ...rest });
+const code = (op, rest) =>
+	isPlaced ? { op, at: position, ...rest } : { op, ...rest };
+
+/**
+ * @template T
+ * @param {number} place where in its file something stands
+ * @param {() => T} make lowers it
+ * @returns {T} what that gives
+ */
+const standing = (place, make) => {
+	const before = position;
+	position = place;
+	const made = make();
+	position = before;
+	return made;
+};
 
 const undefinedCode = () => code("undefined");
 const holeCode = () => code("hole");
@@ -459,6 +498,11 @@ class FileLowering {
 		const { program } = this.analysis;
 		const lowering = new FunctionLowering(this, program, null);
 		const statements = listOf(this.site, Field.body, root);
+		position = this.site.start(root);
+		const { goal, isBridge } = this.unit;
+		lowering.shown = this.evaluation !== null ? "eval" : "";
+		// What `require` runs is called on the module's `exports`.
+		if (goal === "commonjs" && !isBridge) lowering.home = "Object";
 		const body = lowering.lowerFile(statements, parameters);
 		({ hasAwait: this.hasAwait } = lowering);
 		return lowering.finish(this.unit.file, parameters.length, 0, body);
@@ -560,6 +604,17 @@ class FunctionLowering {
 		// Where its source starts and ends.
 		/** @type {[number, number]} */
 		this.source = [0, 0];
+		// The class whose elements are being lowered, or `Object`, and what a
+		// function without a name is given to: both for the next function alone.
+		/** @type {string} */
+		this.owner = "";
+		/** @type {string} */
+		this.inferred = "";
+		// The two of this one: see `LoweredFunction`.
+		/** @type {string | undefined} */
+		this.shown = undefined;
+		/** @type {string} */
+		this.home = "";
 	}
 
 	/**
@@ -600,7 +655,11 @@ class FunctionLowering {
 			locals: this.locals,
 			code: body,
 			source: this.source,
-			isEscaping: true
+			isEscaping: true,
+			home: this.home,
+			place: this.file.place,
+			isStrict: this.info.strict,
+			...(this.shown !== undefined && { shown: this.shown })
 		};
 		if (this.file.types !== null) {
 			lowered.isTyped = true;
@@ -1268,6 +1327,12 @@ class FunctionLowering {
 		);
 		const inner = new FunctionLowering(this.file, info, this);
 		inner.source = this.sourceOf(source);
+		if (name === "") inner.shown = this.inferred;
+		inner.home = this.owner;
+		this.owner = "";
+		this.inferred = "";
+		const outerPosition = position;
+		[position] = inner.source;
 		const params = listOf(site, Field.params, node);
 		const steps = inner.enter(info.scope);
 		inner.bindHidden(steps);
@@ -1358,7 +1423,7 @@ class FunctionLowering {
 			(info.kind === "function" || isClass) &&
 			!info.isGenerator &&
 			!info.isAsync;
-		return inner.finish(
+		const lowered = inner.finish(
 			name,
 			length,
 			(makes ? IS_CONSTRUCTOR : 0) |
@@ -1369,6 +1434,8 @@ class FunctionLowering {
 				(info.isAsync ? IS_ASYNC : 0),
 			seq(steps)
 		);
+		position = outerPosition;
+		return lowered;
 	}
 
 	/**
@@ -1401,7 +1468,8 @@ class FunctionLowering {
 		steps.push(
 			when(
 				same(code("newTarget"), undefinedCode()),
-				this.fail(FAIL_CLASS_CALL, code("callee"))
+				// It throws before the call has a frame.
+				standing(-1, () => this.fail(FAIL_CLASS_CALL, code("callee")))
 			)
 		);
 		if (this.info.kind === "constructor") {
@@ -1456,9 +1524,10 @@ class FunctionLowering {
 	 * @param {number} node an expression
 	 * @param {Code | null} name the name, when it has none itself
 	 * @param {string} text the name when known, for reports
+	 * @param {string=} owner what `home` of a function is
 	 * @returns {Code} its value
 	 */
-	lowerNamed(node, name, text) {
+	lowerNamed(node, name, text, owner = "") {
 		const { site } = this;
 		const type = site.type(node);
 		if (
@@ -1466,9 +1535,11 @@ class FunctionLowering {
 			type === NodeType.ArrowFunctionExpression ||
 			type === NodeType.FunctionDeclaration
 		) {
+			this.owner = owner;
 			const id = fieldOf(site, Field.id, node);
 			if (id !== 0) {
 				const own = site.name(id);
+				if (own !== text) this.owner = "";
 				const self = this.file.analysis.scopes.get(id);
 				if (self === undefined) {
 					return this.closure(
@@ -1534,6 +1605,8 @@ class FunctionLowering {
 		const parent = this.local();
 		const prototype = this.local();
 		const made = this.local();
+		// As `error.stack` has it: a class takes the name of what it is given to.
+		const own = text || (name.op === "string" ? String(name.name) : "");
 		for (const variable of scope.variables.values()) {
 			if (variable.name.startsWith("#")) {
 				steps.push(
@@ -1558,6 +1631,7 @@ class FunctionLowering {
 				site.type(element) === NodeType.MethodDefinition &&
 				site.textOf(Part.kind, element) === "constructor"
 		);
+		this.inferred = own;
 		steps.push(
 			setLocal(
 				made,
@@ -1613,19 +1687,20 @@ class FunctionLowering {
 			const value = fieldOf(site, Field.value, element);
 			const target = local(isStatic ? made : prototype);
 			if (site.type(key) === NodeType.PrivateIdentifier) {
-				const own = `#${site.name(key)}`;
+				const called = `#${site.name(key)}`;
 				const method = this.method(
 					element,
 					value,
 					this.program.string(
-						kind === "get" || kind === "set" ? `${kind} ${own}` : own
+						kind === "get" || kind === "set" ? `${kind} ${called}` : called
 					),
-					own,
-					target
+					called,
+					target,
+					own
 				);
 				if (isStatic) {
 					ownPrivates.push(
-						this.addPrivate(local(made), own, method, kind, elements)
+						this.addPrivate(local(made), called, method, kind, elements)
 					);
 				} else {
 					privateMethods.push(element);
@@ -1633,7 +1708,7 @@ class FunctionLowering {
 				}
 				continue;
 			}
-			this.defineMethod(element, kind, value, target, METHOD, steps);
+			this.defineMethod(element, kind, value, target, METHOD, steps, own);
 		}
 		const { variable: fields } = analysis.hidden("%fields", scope);
 		const instance = /** @type {FunctionInfo} */ (analysis.fields.get(body));
@@ -1648,7 +1723,8 @@ class FunctionLowering {
 							instanceFields,
 							privateMethods,
 							elements,
-							local(prototype)
+							local(prototype),
+							own
 						)
 			)
 		);
@@ -1663,11 +1739,19 @@ class FunctionLowering {
 		}
 		steps.push(...ownPrivates);
 		if (ownFields.length > 0) {
-			const own = /** @type {FunctionInfo} */ (analysis.statics.get(body));
+			const starter = /** @type {FunctionInfo} */ (analysis.statics.get(body));
 			steps.push(
 				drop(
 					this.call(
-						this.initializer(own, ownFields, [], elements, local(made)),
+						this.initializer(
+							starter,
+							ownFields,
+							[],
+							elements,
+							local(made),
+							own,
+							true
+						),
 						local(made),
 						[]
 					)
@@ -1696,6 +1780,8 @@ class FunctionLowering {
 		info.scope.parent = this.scope;
 		const inner = new FunctionLowering(this.file, info, this);
 		inner.source = this.sourceOf(node);
+		if (name === "" && this.inferred !== "") inner.shown = this.inferred;
+		this.inferred = "";
 		/** @type {Code[]} */
 		const steps = [];
 		inner.startConstructor(steps);
@@ -1741,14 +1827,17 @@ class FunctionLowering {
 	 * @param {Code} name its name
 	 * @param {string} text its name when known, for reports
 	 * @param {Code} home the object it is defined on
+	 * @param {string} owner the class it is of, or `Object`
 	 * @returns {Code} the method
 	 */
-	method(element, node, name, text, home) {
+	method(element, node, name, text, home, owner) {
+		this.owner = owner;
 		const lowered = this.lowerFunction(node, text, element);
 		const info = /** @type {FunctionInfo} */ (
 			this.file.analysis.functions.get(node)
 		);
 		const made = this.closure(lowered, name);
+		if (name.op === "string" && name.name !== text) lowered.shown = name.name;
 		if (!info.scope.variables.has("%callee")) return made;
 		const held = this.local();
 		return valueOf(
@@ -1766,9 +1855,10 @@ class FunctionLowering {
 	 * @param {Code} target the object it is defined on
 	 * @param {number} flags its attributes
 	 * @param {Code[]} steps where what defines it goes
+	 * @param {string=} owner the class it is of, an object's own by default
 	 * @returns {void}
 	 */
-	defineMethod(element, kind, value, target, flags, steps) {
+	defineMethod(element, kind, value, target, flags, steps, owner = "Object") {
 		const { site } = this;
 		const key = fieldOf(site, Field.key, element);
 		const prefix = kind === "get" || kind === "set" ? `${kind} ` : "";
@@ -1786,12 +1876,15 @@ class FunctionLowering {
 				local(held),
 				this.program.string(prefix)
 			);
+			const path = this.pathText(key);
+			// Any other name is only known once the program runs.
+			this.inferred = /^Symbol\.\w+$/.test(path) ? `${prefix}[${path}]` : "";
 		} else {
 			text = this.keyText(key);
 			where = this.key(text);
 			name = this.program.string(prefix + text);
 		}
-		const method = this.method(element, value, name, text, target);
+		const method = this.method(element, value, name, text, target, owner);
 		steps.push(
 			drop(
 				kind === "get" || kind === "set"
@@ -1859,11 +1952,17 @@ class FunctionLowering {
 	 * @param {number[]} methods the private methods, given first
 	 * @param {number[]} all every element of the class
 	 * @param {Code} home where its `super` starts from
+	 * @param {string} owner the class's name
+	 * @param {boolean=} isStatic whether they are the class's own
 	 * @returns {Code} the function
 	 */
-	initializer(info, elements, methods, all, home) {
+	initializer(info, elements, methods, all, home, owner, isStatic = false) {
 		const { site } = this;
 		const inner = new FunctionLowering(this.file, info, this);
+		inner.home = owner;
+		inner.shown = isStatic
+			? "<static_initializer>"
+			: "<instance_members_initializer>";
 		const steps = inner.enter(info.scope);
 		inner.bindHidden(steps);
 		const receiver = () => inner.hidden("this");
@@ -1899,7 +1998,7 @@ class FunctionLowering {
 						inner.hidden(name),
 						value === 0
 							? undefinedCode()
-							: inner.lowerNamed(value, this.program.string(name), name),
+							: inner.lowerNamed(value, this.program.string(name), name, owner),
 						int(1)
 					)
 				);
@@ -1922,7 +2021,8 @@ class FunctionLowering {
 								isComputed
 									? library("SET_FUNCTION_NAME", where, this.program.string(""))
 									: this.program.string(text),
-								text
+								text,
+								owner
 							)
 				)
 			);
@@ -1998,6 +2098,20 @@ class FunctionLowering {
 	 * @returns {Code} its value
 	 */
 	readMember(node, object) {
+		return standing(
+			this.site.flag(Flag.computed, node)
+				? this.after(fieldOf(this.site, Field.object, node))
+				: this.site.start(fieldOf(this.site, Field.property, node)),
+			() => this.readMemberHere(node, object)
+		);
+	}
+
+	/**
+	 * @param {number} node a member expression
+	 * @param {Code} object its object
+	 * @returns {Code} its value
+	 */
+	readMemberHere(node, object) {
 		const { site } = this;
 		const property = fieldOf(site, Field.property, node);
 		if (site.type(property) === NodeType.PrivateIdentifier) {
@@ -2017,6 +2131,12 @@ class FunctionLowering {
 				object,
 				this.program.string(site.name(property))
 			);
+		}
+		if (
+			!site.flag(Flag.computed, node) &&
+			ASKS_OF_CALLS.has(site.name(property))
+		) {
+			this.program.recordsCalls = true;
 		}
 		const type = this.file.typeOf(fieldOf(site, Field.object, node));
 		const read = site.flag(Flag.computed, node)
@@ -2517,6 +2637,21 @@ class FunctionLowering {
 	 * @returns {Code} what throws that it is `undefined` or `null`
 	 */
 	failToDestructure(items, held, source) {
+		const [first] = items;
+		return first === undefined
+			? this.failToTakeApart(items, held, source)
+			: standing(this.site.start(first), () =>
+					this.failToTakeApart(items, held, source)
+				);
+	}
+
+	/**
+	 * @param {number[]} items an object pattern's properties
+	 * @param {number} held the local with what is taken apart
+	 * @param {string | null} source how the source names that, `""` for what another pattern read
+	 * @returns {Code} what throws that it is `undefined` or `null`
+	 */
+	failToTakeApart(items, held, source) {
 		const { site } = this;
 		const [first] = items;
 		if (
@@ -3075,6 +3210,18 @@ class FunctionLowering {
 	 * @returns {void}
 	 */
 	lowerStatement(node, steps) {
+		const before = position;
+		position = this.site.start(node);
+		this.lowerStatementItself(node, steps);
+		position = before;
+	}
+
+	/**
+	 * @param {number} node a statement
+	 * @param {Code[]} steps where its code goes
+	 * @returns {void}
+	 */
+	lowerStatementItself(node, steps) {
 		const { site } = this;
 		const type = site.type(node);
 		const names = this.labels;
@@ -3599,16 +3746,26 @@ class FunctionLowering {
 		const iterator = this.local();
 		const value = this.local();
 		const again = this.program.label("again");
+		// The names bound, where each step stands.
+		let bound = fieldOf(site, Field.left, node);
+		if (site.type(bound) === NodeType.VariableDeclaration) {
+			const [declarator] = listOf(site, Field.declarations, bound);
+			bound = fieldOf(site, Field.id, declarator);
+		}
 		steps.push(
 			setLocal(
 				iterator,
-				isAsync
-					? library("START_ASYNC_ITERATOR", this.iterated(node))
-					: run("startIterator", this.iterated(node))
+				standing(site.start(fieldOf(site, Field.right, node)), () =>
+					isAsync
+						? library("START_ASYNC_ITERATOR", this.iterated(node))
+						: run("startIterator", this.iterated(node))
+				)
 			),
 			this.looping(names, (target, body) => {
 				/** @type {Code[]} */
 				const step = [];
+				const before = position;
+				position = site.start(bound);
 				if (isAsync) {
 					step.push(
 						setLocal(
@@ -3631,6 +3788,7 @@ class FunctionLowering {
 						when(same(local(value), holeCode()), jump(target.label))
 					);
 				}
+				position = before;
 				step.push(
 					this.closing(
 						iterator,
@@ -3828,6 +3986,19 @@ class FunctionLowering {
 	 * @returns {Code} its value
 	 */
 	lower(node) {
+		// Not `standing`: code made at run time is lowered here too, each node of it.
+		const before = position;
+		position = this.site.start(node);
+		const made = this.lowerExpression(node);
+		position = before;
+		return made;
+	}
+
+	/**
+	 * @param {number} node an expression
+	 * @returns {Code} its value
+	 */
+	lowerExpression(node) {
 		const { site } = this;
 		const type = site.type(node);
 		switch (type) {
@@ -4041,7 +4212,14 @@ class FunctionLowering {
 		/** @type {Code} */
 		let text = this.program.string(textAt(0));
 		for (const [i, expression] of expressions.entries()) {
-			const value = run("toText", this.lower(expression));
+			// V8 has no place of its own for a variable.
+			const place =
+				site.type(expression) === NodeType.Identifier
+					? position
+					: site.start(expression);
+			const value = standing(place, () =>
+				run("toText", this.lower(expression))
+			);
 			text = run("join", text, value);
 			if (textAt(i + 1) !== "") {
 				text = run("join", text, this.program.string(textAt(i + 1)));
@@ -4229,10 +4407,12 @@ class FunctionLowering {
 			this.linksOf(node, Field.left),
 			Field.left,
 			(link, value) =>
-				code("binary", {
-					name: /** @type {string} */ (site.textOf(Part.operator, link)),
-					items: [value, this.lower(fieldOf(site, Field.right, link))]
-				})
+				standing(this.after(fieldOf(site, Field.left, link)), () =>
+					code("binary", {
+						name: /** @type {string} */ (site.textOf(Part.operator, link)),
+						items: [value, this.lower(fieldOf(site, Field.right, link))]
+					})
+				)
 		);
 	}
 
@@ -4392,12 +4572,20 @@ class FunctionLowering {
 			type === NodeType.Identifier && site.start(node) === site.start(left)
 				? site.name(left)
 				: "";
-		const named = () =>
-			this.lowerNamed(
+		const named = () => {
+			if (
+				type === NodeType.MemberExpression &&
+				isFunction(site, right) &&
+				fieldOf(site, Field.id, right) === 0
+			) {
+				this.inferred = this.pathText(left);
+			}
+			return this.lowerNamed(
 				right,
 				name === "" ? null : this.program.string(name),
 				name
 			);
+		};
 		if (type === NodeType.ArrayPattern) {
 			const steps = this.bindTuple(left, right, false);
 			if (steps !== null) return valueOf(...steps);
@@ -4409,11 +4597,13 @@ class FunctionLowering {
 			return valueOf(...steps, local(held));
 		}
 		const place = this.place(left);
+		const write = () =>
+			standing(this.after(left), () => place.write(local(held)));
 		if (operator === "=") {
 			return valueOf(
 				...place.before,
 				setLocal(held, named()),
-				place.write(local(held)),
+				write(),
 				local(held)
 			);
 		}
@@ -4428,7 +4618,7 @@ class FunctionLowering {
 			return valueOf(
 				...place.before,
 				setLocal(held, read),
-				when(test, seq([setLocal(held, named()), place.write(local(held))])),
+				when(test, seq([setLocal(held, named()), write()])),
 				local(held)
 			);
 		}
@@ -4436,12 +4626,14 @@ class FunctionLowering {
 			...place.before,
 			setLocal(
 				held,
-				code("binary", {
-					name: operator.slice(0, -1),
-					items: [read, this.lower(right)]
-				})
+				standing(this.after(left), () =>
+					code("binary", {
+						name: operator.slice(0, -1),
+						items: [read, this.lower(right)]
+					})
+				)
 			),
-			place.write(local(held)),
+			write(),
 			local(held)
 		);
 	}
@@ -4467,11 +4659,10 @@ class FunctionLowering {
 			if (item === 0) {
 				steps.push(run("pushHole", local(array)));
 			} else if (site.type(item) === NodeType.SpreadElement) {
+				const spread = fieldOf(site, Field.argument, item);
 				steps.push(
-					run(
-						"spread",
-						local(array),
-						this.lower(fieldOf(site, Field.argument, item))
+					standing(site.start(spread), () =>
+						run("spread", local(array), this.lower(spread))
 					)
 				);
 			} else {
@@ -4513,7 +4704,8 @@ class FunctionLowering {
 				this.lowerNamed(
 					fieldOf(site, Field.value, item),
 					this.program.string(list[i]),
-					list[i]
+					list[i],
+					"Object"
 				)
 			)
 		});
@@ -4594,13 +4786,98 @@ class FunctionLowering {
 					items: [
 						local(object),
 						this.key(text),
-						this.lowerNamed(value, this.program.string(text), text)
+						this.lowerNamed(value, this.program.string(text), text, "Object")
 					]
 				})
 			);
 		}
 		steps.push(local(object));
 		return valueOf(...steps);
+	}
+
+	/**
+	 * @param {number} node what a function is given to
+	 * @returns {string} how `error.stack` names the function, without `prototype`
+	 */
+	pathText(node) {
+		const { site } = this;
+		if (site.type(node) === NodeType.Identifier) return site.name(node);
+		if (
+			site.type(node) !== NodeType.MemberExpression ||
+			site.flag(Flag.computed, node)
+		) {
+			return "";
+		}
+		const name = this.keyText(fieldOf(site, Field.property, node));
+		const object = this.pathText(fieldOf(site, Field.object, node));
+		if (name === "prototype") return object;
+		return object === "" ? name : `${object}.${name}`;
+	}
+
+	/**
+	 * @param {number} node an expression
+	 * @param {number=} depth how many variables it was found by
+	 * @returns {string} the class `error.stack` names for a call on it, `this` for the caller's own, `""` when the source does not tell
+	 */
+	classText(node, depth = 0) {
+		const { site } = this;
+		const type = site.type(node);
+		if (type === NodeType.ParenthesizedExpression) {
+			return this.classText(fieldOf(site, Field.expression, node), depth);
+		}
+		if (type === NodeType.NewExpression) {
+			const name = this.pathText(fieldOf(site, Field.callee, node));
+			return name.slice(name.lastIndexOf(".") + 1);
+		}
+		if (type === NodeType.ThisExpression) return "this";
+		if (type === NodeType.ObjectExpression) return "Object";
+		if (type === NodeType.ArrayExpression) return "Array";
+		if (type !== NodeType.Identifier || depth === 4) return "";
+		const { variable } = this.referenceOf(node);
+		if (variable === null || variable.isAssigned || variable.init === 0) {
+			return "";
+		}
+		const { init } = variable;
+		// What is called on a function or a class has that one's own name.
+		return isFunction(site, init) ||
+			site.type(init) === NodeType.ClassDeclaration ||
+			site.type(init) === NodeType.ClassExpression
+			? variable.name
+			: this.classText(init, depth + 1);
+	}
+
+	/**
+	 * @param {number} node an expression
+	 * @returns {number} where what follows it starts: an operator, or what opens arguments or a computed name
+	 */
+	after(node) {
+		// The tree has no parentheses around it.
+		const blank = /(?:[\s)]|\/\/.*|\/\*[^]*?\*\/)*/y;
+		blank.lastIndex = this.site.end(node);
+		blank.test(this.file.unit.code);
+		return blank.lastIndex;
+	}
+
+	/**
+	 * @param {number} callee what is called
+	 * @returns {number} where the call stands for `error.stack`: at the name called, or at the arguments
+	 */
+	callPosition(callee) {
+		const { site } = this;
+		const type = site.type(callee);
+		if (type === NodeType.Identifier) {
+			return site.start(callee);
+		}
+		if (
+			type === NodeType.MemberExpression &&
+			!site.flag(Flag.computed, callee)
+		) {
+			const property = fieldOf(site, Field.property, callee);
+			if (site.type(property) !== NodeType.PrivateIdentifier) {
+				return site.start(property);
+			}
+		}
+		return this.after(callee);
 	}
 
 	/**
@@ -4849,15 +5126,25 @@ class FunctionLowering {
 		const finish = (
 			/** @type {Code} */ target,
 			/** @type {Code} */ receiver
-		) =>
-			this.file.analysis.evals.has(node)
-				? this.directEval(node, target, receiver, items)
-				: makeArgs === null
-					? run("callArray", target, receiver, this.lowerArray(items))
-					: this.typedCall(
-							inner,
-							this.call(target, receiver, makeArgs(), this.calleeText(callee))
-						);
+		) => {
+			const made = standing(this.callPosition(callee), () =>
+				this.file.analysis.evals.has(node)
+					? this.directEval(node, target, receiver, items)
+					: makeArgs === null
+						? run("callArray", target, receiver, this.lowerArray(items))
+						: this.typedCall(
+								inner,
+								this.call(target, receiver, makeArgs(), this.calleeText(callee))
+							)
+			);
+			if (site.type(inner) === NodeType.MemberExpression) {
+				made.on = this.classText(fieldOf(site, Field.object, inner));
+				if (!site.flag(Flag.computed, inner)) {
+					made.method = this.keyText(fieldOf(site, Field.property, inner));
+				}
+			}
+			return made;
+		};
 		if (site.type(inner) === NodeType.MemberExpression) {
 			const object = fieldOf(site, Field.object, inner);
 			if (site.type(object) === NodeType.Super) {
@@ -5337,6 +5624,14 @@ const lowerProgram = (
 };
 
 /**
+ * @param {boolean} tellsPlaces whether the operations made from here on say where they stand
+ * @returns {void}
+ */
+const notePlaces = (tellsPlaces) => {
+	isPlaced = tellsPlaces;
+};
+
+/**
  * Lowers evaluated code.
  * @param {string} text its source
  * @param {{ root: number, site: SyntaxTree, goal: "eval" | "script", outer: OuterScopes | null }} parsed its tree, how its names are bound, and the scopes around a direct `eval`
@@ -5487,6 +5782,7 @@ module.exports = {
 	lowerEvaluated,
 	lowerFunctionSource,
 	lowerProgram,
+	notePlaces,
 	parseUnit,
 	readScopes
 };

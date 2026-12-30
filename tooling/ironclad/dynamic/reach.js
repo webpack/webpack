@@ -130,6 +130,8 @@ const OPTIONAL = new Set([
 	"HOOK_PREVENT_EXTENSIONS",
 	"HOOK_SET",
 	"HOOK_SET_PROTOTYPE",
+	"HOOK_STACK",
+	"HOOK_TRACE",
 	"ITERATOR_SELF",
 	"MAP_ENTRIES",
 	"MAP_ITERATOR_NEXT",
@@ -137,6 +139,7 @@ const OPTIONAL = new Set([
 	"REGEXP_METHODS",
 	"REGEXP_PROTOTYPE",
 	"REGEXP_SAMPLE",
+	"RUNNING",
 	"RUN_JOBS",
 	"RUN_TIMERS",
 	"SET_ITERATOR_NEXT",
@@ -161,6 +164,8 @@ const PLACE_GOES_WITH = {
 	HOOK_PREVENT_EXTENSIONS: "proxies.js:exotics",
 	HOOK_SET: "proxies.js:exotics",
 	HOOK_SET_PROTOTYPE: "proxies.js:exotics",
+	HOOK_STACK: "stacks.js:formatStack",
+	HOOK_TRACE: "stacks.js:takeStack",
 	REGEXP_METHODS: "regexps.js:prototype",
 	REGEXP_SAMPLE: "regexps.js:prototype",
 	WATCH: "promises.js:prototype"
@@ -202,7 +207,12 @@ const KINDS = {
 };
 const FUNCTIONS = "functions.js:prototype";
 // The files that say `constructor` for that alone, or for all they define.
-const CONSTRUCTOR_WRITERS = new Set(["define.js", "errors.js", "iterators.js"]);
+const CONSTRUCTOR_WRITERS = new Set([
+	"define.js",
+	"errors.js",
+	"iterators.js",
+	"stacks.js"
+]);
 // What gives or takes any name, so that a program's own are not all it asks for.
 const REFLECTION = new Set([
 	"Reflect",
@@ -215,6 +225,13 @@ const REFLECTION = new Set([
 	"hasOwn",
 	"hasOwnProperty",
 	"propertyIsEnumerable"
+]);
+// The names a program asks for the calls an error was made in by.
+const CALL_NAMES = new Set([
+	"captureStackTrace",
+	"prepareStackTrace",
+	"stack",
+	"stackTraceLimit"
 ]);
 const GLOBAL_NAMES = new Set(["global", "globalThis"]);
 
@@ -1553,6 +1570,13 @@ class Reaching {
 }
 
 /**
+ * @param {LoweredProgram} program a program
+ * @returns {boolean} whether it names what tells the calls an error was made in; one that only computes that name gets a `stack` without them
+ */
+const asksForCalls = ({ strings }) =>
+	strings.some((text) => CALL_NAMES.has(text));
+
+/**
  * Finds what of the library a program needs.
  * @param {LibraryParts} library the library's parts
  * @param {LoweredProgram} program the program
@@ -1573,6 +1597,10 @@ const reach = (library, program, uses, { places, calls }, lower) => {
 		if (uses.isGlobalShared) needs.globals.add(name);
 	}
 	for (const place of places) needs.places.add(place);
+	if (asksForCalls(program)) {
+		needs.places.add("HOOK_STACK");
+		needs.places.add("HOOK_TRACE");
+	}
 	for (const name of calls) reaching.addCall(name);
 	const addFunctions = (
 		/** @type {LoweredProgram["functions"]} */ functions
@@ -1705,4 +1733,4 @@ const keyOf = (files, from, name) => {
 	return key;
 };
 
-module.exports = { reach, takeApart, usesOf };
+module.exports = { asksForCalls, reach, takeApart, usesOf };

@@ -65,6 +65,132 @@ describeCompiled("ironclad's dynamic mode", () => {
 		}
 	}, 240000);
 
+	it("tells the calls of an error however the program is compiled", async () => {
+		const {
+			compareDynamic
+		} = require("../../../tooling/ironclad/dynamic/compare");
+
+		for (const name of [
+			"stacks.js",
+			"stacks-evaluated.js",
+			"stacks-sites.js"
+		]) {
+			expect(await compareDynamic(path.join(FIXTURES, name))).toEqual([]);
+			for (const collectsEvery of [1, 3, 17, 41]) {
+				expect(
+					await compareDynamic(
+						path.join(FIXTURES, name),
+						{ optimize: false, isSplit: true },
+						{ collectsEvery }
+					)
+				).toEqual([]);
+			}
+		}
+	}, 240000);
+
+	it("leaves out a call that may stand in two places", async () => {
+		const { compileDynamic } = require("../../../tooling/ironclad/dynamic");
+		const { instantiate } = require("../../../tooling/ironclad/dynamic/host");
+
+		// Binaryen writes branches alike as one, but no line may be another's.
+		const { exports } = instantiate(
+			await compileDynamic([
+				{
+					file: "a.js",
+					goal: "commonjs",
+					code: `const fail = (x) => { throw new Error(x); };
+function pick(a, x) {
+	if (a === 1) {
+		return fail(x);
+	}
+	if (a === 2) {
+		return fail(x);
+	}
+	return a === 3
+		? fail(x)
+		: fail(x);
+}
+exports.run = (a) => {
+	try {
+		pick(a, "text");
+	} catch (error) {
+		return error.stack;
+	}
+};`
+				}
+			])
+		);
+		const { run } = /** @type {{ run: (a: number) => string }} */ (exports);
+		const lines = [1, 2, 3, 4].map((a) =>
+			run(a)
+				.split("\n")
+				.filter((line) => line.includes("pick"))
+		);
+		expect(lines).toEqual([
+			["    at pick (a.js:4:10)"],
+			["    at pick (a.js:7:10)"],
+			[],
+			[]
+		]);
+	}, 240000);
+
+	it("carries the calls of no error that nothing asks for them", async () => {
+		const { compileDynamic } = require("../../../tooling/ironclad/dynamic");
+		const { hasSites } = require("../../../tooling/ironclad/dynamic/sites");
+
+		for (const [code, has] of /** @type {const} */ ([
+			['console.log("hi");', false],
+			["try { null.x; } catch (error) { console.log(error.stack); }", true]
+		])) {
+			const { binary } = await compileDynamic([
+				{ code, file: "a.js", goal: "commonjs" }
+			]);
+			expect(hasSites(new WebAssembly.Module(binary))).toBe(has);
+		}
+	}, 240000);
+
+	it("tells calls from when evaluated code first asks for them", async () => {
+		const { compileDynamic } = require("../../../tooling/ironclad/dynamic");
+		const { instantiate } = require("../../../tooling/ironclad/dynamic/host");
+
+		const { exports } = instantiate(
+			await compileDynamic(
+				[
+					{
+						file: "a.js",
+						goal: "commonjs",
+						code: `const early = (0, eval)("(function early() { null.x; })");
+const run = (from, read) => {
+	try {
+		from();
+	} catch (error) {
+		return read(error);
+	}
+};
+exports.run = (name) => {
+	const before = run(early, (error) => error[name]);
+	const read = (0, eval)("(function (error) { return error.stack; })");
+	const late = (0, eval)("(function late() { null.x; })");
+	return [before, run(early, read), run(late, read)];
+};`
+					}
+				],
+				{ optimize: false, isSplit: true }
+			)
+		);
+		const { run } = /** @type {{ run: (name: string) => string[] }} */ (
+			exports
+		);
+		const message =
+			"TypeError: Cannot read properties of null (reading 'x')\n    at ";
+		// What was compiled before says nothing of where it stands.
+		expect(run("stack")).toEqual([
+			message.slice(0, message.indexOf("\n")),
+			`${message}run (a.js:4:3)\n    at exports.run (a.js:13:18)`,
+			`${message}late (eval at exports.run (a.js:12:24), <anonymous>:1:25)\n    at run (a.js:4:3)\n    at exports.run (a.js:13:36)`
+		]);
+	}, 240000);
+
 	it("keeps the functions and exports Node.js is given", async () => {
 		const { compileDynamic } = require("../../../tooling/ironclad/dynamic");
 		const { instantiate } = require("../../../tooling/ironclad/dynamic/host");

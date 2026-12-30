@@ -216,9 +216,11 @@ class Inlining {
 		 * @param {Code[]} args its arguments
 		 * @param {Code} receiver what `this` is
 		 * @param {number} callee the local holding it, `-1` when nothing asks for it
+		 * @param {Code} call the call
 		 * @returns {Code} what it does
 		 */
-		const putIn = (target, args, receiver, callee) => {
+		const putIn = (target, args, receiver, callee, call) => {
+			const by = { target, call };
 			const body = /** @type {Code} */ (this.bodies.get(target));
 			const first = lowered.locals;
 			lowered.locals += target.locals;
@@ -233,7 +235,7 @@ class Inlining {
 					return args[/** @type {number} */ (code.index)] || UNDEFINED;
 				}
 				if (code.op === "receiver") return receiver;
-				const made = { ...code };
+				const made = { ...code, by };
 				if (code.items !== undefined) made.items = code.items.map(copy);
 				if (code.op === "local" || code.op === "setLocal") {
 					made.index = /** @type {number} */ (code.index) + first;
@@ -291,7 +293,11 @@ class Inlining {
 								op: "not",
 								items: [{ op: "same", items: [local(callee), UNDEFINED] }]
 							},
-							walk(putIn(target, [], local(object), callee), depth + 1, loops),
+							walk(
+								putIn(target, [], local(object), callee, code),
+								depth + 1,
+								loops
+							),
 							{ ...code, items: [local(object), items[1]], likely: undefined }
 						]
 					}
@@ -307,7 +313,7 @@ class Inlining {
 			];
 			const given = args.map((_arg, i) => local(first + 1 + i));
 			const body = walk(
-				putIn(target, given, local(first), callee),
+				putIn(target, given, local(first), callee, code),
 				depth + 1,
 				loops
 			);

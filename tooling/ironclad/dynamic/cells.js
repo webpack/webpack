@@ -282,8 +282,8 @@ const STACK_BYTES = 327680;
 // An empty value on the stack with this much and more stands for so many bytes
 // past it, which only say how much of the engine's stack the runtime takes.
 const GAP = 16;
-// One that says what a call is told of is past it: its function, `undefined` for
-// one in strict mode, where its arguments are and how many. See `findCall`.
+// One that says what a call is told of is past it: its function, where its
+// arguments are, how many, and what it was called on. See `findCall`.
 const CALL_RECORD = 8;
 // A large frame of `interpreter.js` takes no more of the engine's own, so what
 // it is past this comes from here instead.

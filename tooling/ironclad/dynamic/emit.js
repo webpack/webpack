@@ -38,12 +38,23 @@ const { addPassiveData } = require("./segments");
 
 /** @typedef {[number, number]} Range the least and the greatest integer something can be */
 
-/** @typedef {{ parameters: Kind[], returns: Kind, collects: boolean }} RuntimeSignature */
+/** @typedef {{ parameters: Kind[], returns: Kind, collects: boolean, throws?: boolean }} RuntimeSignature */
+
+/**
+ * Where a call stands in the source, for `error.stack`.
+ * @typedef {object} Site
+ * @property {number} function the place of the function it is in
+ * @property {number} at where in that one's file, `-1` where that is not known
+ * @property {number} kind what it calls, one of `SITE_*`
+ * @property {string} on for a method, the class of what it is called on, `""` when that is not known
+ * @property {string} method the name it is called by, `""` for none
+ * @property {number} parent the call that site was put in place of, `-1` for none
+ */
 
 /**
  * The runtime as a module sees it.
  * @typedef {object} RuntimeLink
- * @property {Map<string, RuntimeSignature>} signatures each function's types, and whether it may run the program or collect
+ * @property {Map<string, RuntimeSignature>} signatures each function's types, and whether it may run the program or collect, and throw
  * @property {(name: string) => string} nameOf a function's name in this module
  */
 
@@ -65,7 +76,6 @@ const FUNCTION_SCOPE = 44;
 const SCOPE_PARENT = 8;
 const SCOPE_SLOTS = 16;
 const IS_CALLABLE = 2;
-const IS_SLOPPY = 1024;
 // The place in the table of what functions of other realms are called through,
 // and whether one of those runs.
 const CROSSING = DYNAMIC_STATE + 276;
@@ -133,6 +143,16 @@ const PARAMETERS = 5;
 // Those of a function called by its name in the module: its cell, `this`, then
 // each argument.
 const DIRECT_PARAMETERS = 2;
+// What the call at a site is of: nothing the source calls, a function alone, a
+// class with `new`, or a method.
+const SITE_OTHER = 0;
+const SITE_PLAIN = 1;
+const SITE_NEW = 2;
+const SITE_METHOD = 3;
+// The line of the first site for Binaryen, which starts at line 1 and leaves
+// out what stands where it is already.
+const FIRST_LINE = 2;
+const MOST_COLUMNS = 1000;
 // The most arguments of a method called by its name in the module.
 const MOST_ARGUMENTS = 4;
 // How many methods of one name a call is tried on before the table is used.
@@ -275,6 +295,7 @@ const OPPOSITES = new Map([
  * @property {number=} base where its values are in memory, when that is fixed: see `reserve` of `cells.js`
  * @property {boolean} isShared whether other realms run it too, so that what it calls may be of another
  * @property {boolean} isPlain whether Binaryen leaves it as it is written
+ * @property {boolean=} hasSites whether it notes where each call stands in the source, as Binaryen's debug information
  */
 
 /**
@@ -319,6 +340,26 @@ class ProgramEmitter {
 		this.hasCodeReader = false;
 		/** @type {Set<LoweredFunction>} */
 		this.getterReaders = new Set();
+		// Where the calls stand, and the place of each among them.
+		/** @type {Site[]} */
+		this.sites = [];
+		/** @type {Map<string, number>} */
+		this.sitePlaces = new Map();
+		// The sites that call a function by its name in the module, by its place.
+		/** @type {Map<number, Set<number>>} */
+		this.callers = new Map();
+		// The functions it calls that may throw and are none of the source's own.
+		/** @type {Set<string>} */
+		this.throwing = new Set();
+		// Those of them that it adds, each with the calls in it and the sites it
+		// is called at.
+		/** @type {Map<string, { added: number, calls: ExpressionRef[], sites: Set<number> }>} */
+		this.helpers = new Map();
+		// Where each function stops, by its place: the sites of its stops in order.
+		/** @type {Map<number, number[]>} */
+		this.stops = new Map();
+		/** @type {number} */
+		this.siteFile = names.hasSites ? module.addDebugInfoFileName("") : -1;
 		/** @type {number} */
 		this.stringBytes = (program.strings.length + program.keys.length) * 8;
 		/** @type {number} */
@@ -381,6 +422,80 @@ class ProgramEmitter {
 	}
 
 	/**
+	 * @param {LoweredFunction} lowered a function
+	 * @param {Code} code an operation of it, or of one put in it
+	 * @returns {number} the site of that
+	 */
+	siteOf(lowered, code) {
+		const { op, at = -1, by, on = "", method = "", items = [] } = code;
+		const run = op === "run" ? code.name : "";
+		const parent = by === undefined ? -1 : this.siteOf(lowered, by.call);
+		const { index } = by === undefined ? lowered : by.target;
+		const isCall = op === "call" || run === "callArray";
+		const kind =
+			op === "construct" || run === "constructArray"
+				? SITE_NEW
+				: !isCall
+					? SITE_OTHER
+					: method === "" && on === "" && items[1].op === "undefined"
+						? SITE_PLAIN
+						: SITE_METHOD;
+		const key = `${index} ${at} ${kind} ${parent}`;
+		let place = this.sitePlaces.get(key);
+		if (place === undefined) {
+			place = this.sites.length;
+			this.sitePlaces.set(key, place);
+			this.sites.push({ function: index, at, kind, on, method, parent });
+		}
+		return place;
+	}
+
+	/**
+	 * Notes a function that does what an operation of the source does.
+	 * @param {string} name its name
+	 * @param {number} added it as Binaryen has it
+	 * @param {ExpressionRef[]} calls the calls in it that may throw
+	 * @returns {void}
+	 */
+	addHelper(name, added, calls) {
+		if (this.siteFile === -1) return;
+		this.helpers.set(name, { added, calls, sites: new Set() });
+		const { binaryen, names } = this;
+		for (const call of calls) {
+			const { target } = /** @type {import("binaryen").default.CallInfo} */ (
+				binaryen.getExpressionInfo(call)
+			);
+			if (typeof target === "string" && !target.startsWith(names.prefix)) {
+				this.throwing.add(target);
+			}
+		}
+	}
+
+	/**
+	 * Has each such function stay one where it is called, unless that is once:
+	 * put there, what it calls stands where it was called.
+	 * @returns {void}
+	 */
+	placeHelpers() {
+		for (const [name, { added, calls, sites }] of this.helpers) {
+			if (sites.size !== 1) {
+				this.throwing.add(name);
+				continue;
+			}
+			const [site] = sites;
+			for (const call of calls) {
+				this.module.setDebugLocation(
+					added,
+					call,
+					this.siteFile,
+					site + FIRST_LINE,
+					0
+				);
+			}
+		}
+	}
+
+	/**
 	 * Adds the program's functions, its literals and what starts it.
 	 * @returns {string} the function that runs it, given nothing
 	 */
@@ -399,6 +514,7 @@ class ProgramEmitter {
 				new FunctionEmitter(this, lowered).emit();
 			}
 		}
+		this.placeHelpers();
 		return this.emitStart(names);
 	}
 
@@ -657,7 +773,31 @@ class ProgramEmitter {
 		const callee = () => module.local.get(0, i64);
 		const cell = () => module.i32.wrap(callee());
 		const place = module.i32.load(OBJECT_DATA, 4, cell());
-		module.addFunction(
+		const refusal = module.call(
+			this.runtime.nameOf("failCall"),
+			[callee(), module.local.get(2, i64)],
+			binaryen.none
+		);
+		const call = module.call_indirect(
+			names.table,
+			names.isShared
+				? module.if(
+						module.i32.load(0, 4, module.i32.const(IS_ABROAD)),
+						module.i32.load(0, 4, module.i32.const(CROSSING)),
+						place
+					)
+				: place,
+			[
+				cell(),
+				module.local.get(1, i64),
+				this.word(UNDEFINED),
+				module.local.get(3, i32),
+				module.local.get(4, i32)
+			],
+			this.signature,
+			i64
+		);
+		const added = module.addFunction(
 			name,
 			binaryen.createType([i64, i64, i64, i32, i32]),
 			i64,
@@ -679,35 +819,14 @@ class ProgramEmitter {
 								module.i32.const(0)
 							)
 						),
-						module.call(
-							this.runtime.nameOf("failCall"),
-							[callee(), module.local.get(2, i64)],
-							binaryen.none
-						)
+						refusal
 					),
-					module.call_indirect(
-						names.table,
-						names.isShared
-							? module.if(
-									module.i32.load(0, 4, module.i32.const(IS_ABROAD)),
-									module.i32.load(0, 4, module.i32.const(CROSSING)),
-									place
-								)
-							: place,
-						[
-							cell(),
-							module.local.get(1, i64),
-							this.word(UNDEFINED),
-							module.local.get(3, i32),
-							module.local.get(4, i32)
-						],
-						this.signature,
-						i64
-					)
+					call
 				],
 				i64
 			)
 		);
+		this.addHelper(name, added, [refusal, call]);
 		return name;
 	}
 
@@ -733,7 +852,21 @@ class ProgramEmitter {
 			module.i64.shr_u(get(1), this.word(BigInt(48))),
 			this.word(STRING >> BigInt(48))
 		);
-		module.addFunction(
+		const call = module.call(
+			this.runtime.nameOf("callMethod"),
+			[
+				get(0),
+				get(1),
+				get(3),
+				module.i32.const(1),
+				get(2),
+				...Array.from({ length: MOST_ARGUMENTS - 1 }, () =>
+					this.word(UNDEFINED)
+				)
+			],
+			i64
+		);
+		const added = module.addFunction(
 			name,
 			binaryen.createType([i64, i64, i64, i64]),
 			i64,
@@ -758,22 +891,10 @@ class ProgramEmitter {
 				module.i64.reinterpret(
 					module.f64.convert_s.i32(module.local.get(4, i32))
 				),
-				module.call(
-					this.runtime.nameOf("callMethod"),
-					[
-						get(0),
-						get(1),
-						get(3),
-						module.i32.const(1),
-						get(2),
-						...Array.from({ length: MOST_ARGUMENTS - 1 }, () =>
-							this.word(UNDEFINED)
-						)
-					],
-					i64
-				)
+				call
 			)
 		);
+		this.addHelper(name, added, [call]);
 		return name;
 	}
 
@@ -857,7 +978,12 @@ class ProgramEmitter {
 					],
 					i64
 				);
-		module.addFunction(
+		const read = module.call(
+			this.runtime.nameOf("getCached"),
+			[object(), module.local.get(1, i64), module.i32.const(0)],
+			i64
+		);
+		const added = module.addFunction(
 			name,
 			binaryen.createType([i64, i64, i32]),
 			i64,
@@ -893,13 +1019,10 @@ class ProgramEmitter {
 					i32
 				),
 				made,
-				module.call(
-					this.runtime.nameOf("getCached"),
-					[object(), module.local.get(1, i64), module.i32.const(0)],
-					i64
-				)
+				read
 			)
 		);
+		this.addHelper(name, added, [called, read]);
 		return name;
 	}
 
@@ -1159,6 +1282,29 @@ const isCodeAt = ({ op, items = [], type }) =>
 	items.length === 3 &&
 	items[0].op === "getMember" &&
 	/** @type {Code[]} */ (items[0].items)[1].name === "charCodeAt";
+
+/**
+ * @param {Code} one an operation
+ * @param {Code} other another
+ * @returns {boolean} whether they are written alike, wherever they stand
+ */
+const isAlike = (one, other) => {
+	const { items = [] } = one;
+	const { items: others = [] } = other;
+	return (
+		one.op === other.op &&
+		one.name === other.name &&
+		one.index === other.index &&
+		one.slot === other.slot &&
+		one.from === other.from &&
+		one.hops === other.hops &&
+		one.target === other.target &&
+		items.length === others.length &&
+		// Of what the runtime does with one value only that has to differ.
+		(items.every((item, i) => isAlike(item, others[i])) ||
+			(one.op === "run" && items.length === 1))
+	);
+};
 
 /**
  * @param {Code} code an operation
@@ -1508,6 +1654,49 @@ class FunctionEmitter {
 		// What the one thing a local is given is, `null` for more than one.
 		/** @type {(Code | null)[]} */
 		this.origins = [];
+		// The operation being written, and the calls written, each with the one it is of.
+		/** @type {Code | null} */
+		this.writing = null;
+		/** @type {{ call: ExpressionRef, code: Code }[]} */
+		this.marks = [];
+		// The operations of branches Binaryen may make one of, which then stand
+		// in two places: better in none.
+		/** @type {Set<Code>} */
+		this.unsure = new Set();
+	}
+
+	/**
+	 * Notes that a call is of the operation being written.
+	 * @param {ExpressionRef} call a call, or what throws
+	 * @returns {ExpressionRef} it
+	 */
+	mark(call) {
+		const { program, writing, unsure } = this;
+		if (program.siteFile !== -1 && writing !== null) {
+			this.marks.push({
+				call,
+				code: unsure.has(writing) ? { ...writing, at: -1 } : writing
+			});
+		}
+		return call;
+	}
+
+	/**
+	 * @param {number} added the function as Binaryen has it, whose calls are given their sites
+	 * @returns {void}
+	 */
+	writeSites(added) {
+		const { program, lowered, module } = this;
+		for (const [i, { call, code }] of this.marks.entries()) {
+			// The column only tells one call from another that follows it at once.
+			module.setDebugLocation(
+				added,
+				call,
+				program.siteFile,
+				program.siteOf(lowered, code) + FIRST_LINE,
+				i % MOST_COLUMNS
+			);
+		}
 	}
 
 	/**
@@ -1695,14 +1884,17 @@ class FunctionEmitter {
 		if (signature === undefined) {
 			throw new Error(`the runtime has no \`${name}\``);
 		}
-		return {
-			expression: this.module.call(
-				this.program.runtime.nameOf(name),
-				args,
-				this.typeOf(signature.returns)
-			),
-			kind: signature.returns
-		};
+		const called = this.program.runtime.nameOf(name);
+		const expression = this.module.call(
+			called,
+			args,
+			this.typeOf(signature.returns)
+		);
+		if (signature.throws) {
+			this.mark(expression);
+			this.program.throwing.add(called);
+		}
+		return { expression, kind: signature.returns };
 	}
 
 	// Analysis
@@ -2657,7 +2849,11 @@ class FunctionEmitter {
 	 * @returns {Emitted} it as WebAssembly
 	 */
 	write(code) {
-		return this.scoped(() => this.writeOperation(code));
+		const before = this.writing;
+		if (code.at !== undefined) this.writing = code.at === -1 ? null : code;
+		const emitted = this.scoped(() => this.writeOperation(code));
+		this.writing = before;
+		return emitted;
 	}
 
 	/**
@@ -3160,6 +3356,12 @@ class FunctionEmitter {
 				kind: "none"
 			};
 		}
+		const { siteFile, names } = this.program;
+		if (siteFile !== -1 && !names.isPlain && isAlike(then, otherwise)) {
+			for (const branch of [then, otherwise]) {
+				visit(branch, (inner) => this.unsure.add(inner));
+			}
+		}
 		return {
 			expression: module.if(
 				condition,
@@ -3314,6 +3516,12 @@ class FunctionEmitter {
 		const [operand] = /** @type {Code[]} */ (code.items);
 		const [, to] = /** @type {[number, number]} */ (this.stops.get(code));
 		const id = to - 1;
+		if (this.program.siteFile !== -1) {
+			const { program, lowered } = this;
+			const stops = program.stops.get(lowered.index) || [];
+			stops[id] = program.siteOf(lowered, code);
+			program.stops.set(lowered.index, stops);
+		}
 		const held = this.addLocal(binaryen.i64);
 		const state = () => module.local.get(this.state, binaryen.i32);
 		return {
@@ -4282,7 +4490,7 @@ class FunctionEmitter {
 			module.i64.load(slot * 8, 8, module.local.get(this.frame, binaryen.i32));
 		if (this.isCold && source !== null) {
 			steps.push(
-				module.call(
+				this.callOf(
 					program.coldCall(),
 					[
 						load(from),
@@ -4333,18 +4541,20 @@ class FunctionEmitter {
 		}
 		steps.push(
 			module.local.set(cell, module.i32.wrap(this.get(held))),
-			module.call_indirect(
-				program.names.table,
-				this.placeOf(cell),
-				[
-					module.local.get(cell, binaryen.i32),
-					load(from + 1),
-					program.word(UNDEFINED),
-					this.int(args.length),
-					this.address(argsFrom)
-				],
-				program.signature,
-				binaryen.i64
+			this.mark(
+				module.call_indirect(
+					program.names.table,
+					this.placeOf(cell),
+					[
+						module.local.get(cell, binaryen.i32),
+						load(from + 1),
+						program.word(UNDEFINED),
+						this.int(args.length),
+						this.address(argsFrom)
+					],
+					program.signature,
+					binaryen.i64
+				)
 			)
 		);
 		return {
@@ -4382,8 +4592,16 @@ class FunctionEmitter {
 	 * @returns {Emitted} the call
 	 */
 	callDirect(index, shape, cell, receiver, argument) {
+		const { program, writing } = this;
+		if (program.siteFile !== -1 && writing !== null) {
+			const callers = program.callers.get(index) || new Set();
+			program.callers.set(
+				index,
+				callers.add(program.siteOf(this.lowered, writing))
+			);
+		}
 		return {
-			expression: this.module.call(
+			expression: this.callOf(
 				this.program.directName(index),
 				[
 					cell,
@@ -4394,6 +4612,21 @@ class FunctionEmitter {
 			),
 			kind: shape.returns
 		};
+	}
+
+	/**
+	 * @param {string} name a function of the module that may throw
+	 * @param {ExpressionRef[]} args its arguments
+	 * @param {Type} type what it returns
+	 * @returns {ExpressionRef} the call
+	 */
+	callOf(name, args, type) {
+		const { program, lowered, writing } = this;
+		const helper = program.helpers.get(name);
+		if (helper !== undefined && writing !== null) {
+			helper.sites.add(program.siteOf(lowered, writing));
+		}
+		return this.mark(this.module.call(name, args, type));
 	}
 
 	/**
@@ -4575,7 +4808,7 @@ class FunctionEmitter {
 	 * @returns {Emitted} the property's value
 	 */
 	writeReadGetter(code) {
-		const { module, program } = this;
+		const { program } = this;
 		const { target } = code;
 		if (target === undefined || !program.direct.has(target) || this.isCold) {
 			return this.writeGetMember(code);
@@ -4586,7 +4819,7 @@ class FunctionEmitter {
 			["value", "value"]
 		);
 		return this.after(before, {
-			expression: module.call(
+			expression: this.callOf(
 				program.getterReader(target),
 				[...values, this.cacheAt(this.newCache())],
 				this.binaryen.i64
@@ -4776,7 +5009,7 @@ class FunctionEmitter {
 		}
 		// A method the program put there may do anything.
 		const otherwise = this.forgetting({
-			expression: module.call(
+			expression: this.callOf(
 				program.codeReader(),
 				[
 					this.get(callee),
@@ -6028,7 +6261,7 @@ class FunctionEmitter {
 		this.firstLocal = this.parameters + this.types.length;
 		for (const kind of this.kinds) this.types.push(this.typeOf(kind));
 		const { recordsCalls } = program.program;
-		if (recordsCalls) for (let i = 0; i < 4; i++) this.slot();
+		if (recordsCalls) for (let i = 0; i < 5; i++) this.slot();
 		this.homes = this.findKept().map((isKept) => (isKept ? this.slot() : -1));
 		for (const [i, slot] of this.homes.entries()) {
 			if (slot !== -1) {
@@ -6059,25 +6292,29 @@ class FunctionEmitter {
 				: this.writeReturn({ op: "undefined" })
 		];
 		if (this.shape === undefined) {
-			module.addFunction(
-				program.functionName(lowered.index),
-				program.signature,
-				binaryen.i64,
-				this.types,
-				module.block(null, steps, binaryen.i64)
+			this.writeSites(
+				module.addFunction(
+					program.functionName(lowered.index),
+					program.signature,
+					binaryen.i64,
+					this.types,
+					module.block(null, steps, binaryen.i64)
+				)
 			);
 			return;
 		}
-		module.addFunction(
-			program.directName(lowered.index),
-			binaryen.createType([
-				binaryen.i32,
-				binaryen.i64,
-				...this.shape.parameters.map((kind) => this.typeOf(kind))
-			]),
-			this.typeOf(this.shape.returns),
-			this.types,
-			module.block(null, steps, this.typeOf(this.shape.returns))
+		this.writeSites(
+			module.addFunction(
+				program.directName(lowered.index),
+				binaryen.createType([
+					binaryen.i32,
+					binaryen.i64,
+					...this.shape.parameters.map((kind) => this.typeOf(kind))
+				]),
+				this.typeOf(this.shape.returns),
+				this.types,
+				module.block(null, steps, this.typeOf(this.shape.returns))
+			)
 		);
 	}
 
@@ -6103,7 +6340,7 @@ class FunctionEmitter {
 	 * @returns {ExpressionRef[]} what starts the frame with what `findCall` reads, where the program asks for it
 	 */
 	recordCall() {
-		const { module, binaryen, program, lowered } = this;
+		const { module, binaryen, program } = this;
 		if (!program.program.recordsCalls) return [];
 		const place = (/** @type {number} */ local) =>
 			module.i64.reinterpret(
@@ -6111,14 +6348,10 @@ class FunctionEmitter {
 			);
 		return [
 			this.store(0, program.word(CALL_RECORD)),
-			this.store(
-				1,
-				(lowered.flags & IS_SLOPPY) === 0
-					? program.word(UNDEFINED)
-					: this.as({ op: "callee" }, "value")
-			),
+			this.store(1, this.as({ op: "callee" }, "value")),
 			this.store(2, place(ARGS)),
-			this.store(3, place(COUNT))
+			this.store(3, place(COUNT)),
+			this.store(4, module.local.get(RECEIVER, binaryen.i64))
 		];
 	}
 
@@ -6262,5 +6495,7 @@ class FunctionEmitter {
 		return steps;
 	}
 }
+
+/** @typedef {ProgramEmitter} WrittenProgram what wrote a program, and knows where its calls stand */
 
 module.exports = { ProgramEmitter };

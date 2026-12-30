@@ -44,6 +44,11 @@ const INTRINSICS = {
 	HOOK_SET_PROTOTYPE: 41,
 	HOOK_IS_EXTENSIBLE: 42,
 	HOOK_PREVENT_EXTENSIONS: 43,
+	// What notes the calls an error is made in, and what a job goes on with.
+	HOOK_TRACE: 44,
+	RUNNING: 45,
+	// What makes an error's `stack` of those.
+	HOOK_STACK: 46,
 	WORD_UNDEFINED: 64,
 	WORD_NULL: 65,
 	WORD_TRUE: 66,

@@ -14,7 +14,12 @@
 const syntax = require("../../../lib/javascript/syntax");
 const { assemble } = require("./bytecode");
 const { INTRINSICS } = require("./intrinsics");
-const { lowerEvaluated, lowerFunctionSource, readScopes } = require("./lower");
+const {
+	lowerEvaluated,
+	lowerFunctionSource,
+	notePlaces,
+	readScopes
+} = require("./lower");
 const { describeParseError, parseSource } = require("./parse");
 const { fieldOf } = require("./scopes");
 
@@ -49,7 +54,7 @@ const parse = (text, strict) => {
  * @param {string} text the code
  * @param {string} after what comes after it
  * @param {boolean} strict whether it is in strict mode from its start
- * @returns {{ root: number, site: SyntaxTree, text: string }} the body's tree, and the text that is in
+ * @returns {{ root: number, site: SyntaxTree, text: string, ahead: number }} the body's tree, the text that is in, and how much of that comes before the code
  */
 const parseWithin = (before, text, after, strict) => {
 	const whole = `${before}${text}\n${after}`;
@@ -69,7 +74,7 @@ const parseWithin = (before, text, after, strict) => {
 		site.release();
 		throw new SyntaxError("Unexpected token '}'");
 	}
-	return { root: body, site, text: whole };
+	return { root: body, site, text: whole, ahead: before.length };
 };
 
 /**
@@ -77,11 +82,11 @@ const parseWithin = (before, text, after, strict) => {
  * it has: `new.target`, `super` and a class's private names.
  * @param {string} text the code
  * @param {OuterScopes} outer the scopes around it
- * @returns {{ root: number, site: SyntaxTree, text: string }} its tree, and the text that is in
+ * @returns {{ root: number, site: SyntaxTree, text: string, ahead: number }} its tree, the text that is in, and how much of that comes before the code
  */
 const parseDirect = (text, outer) => {
 	try {
-		return { ...parse(text, outer.strict), text };
+		return { ...parse(text, outer.strict), text, ahead: 0 };
 	} catch (err) {
 		const { kind } = outer.scope.owner.receiver;
 		if (kind === "program" || !/\bnew\b|\bsuper\b|#/.test(text)) throw err;
@@ -115,14 +120,17 @@ const parseDirect = (text, outer) => {
 /**
  * What only the runtime makes.
  * @typedef {object} Maker
- * @property {(source: string, constants: unknown[], words: number[], fields: number[]) => unknown} newCode makes a function's code
+ * @property {(source: string, constants: unknown[], words: number[], fields: number[], ahead: number) => unknown} newCode makes a function's code, given how much was put before the source
  * @property {unknown} hole what a variable not yet initialized holds
+ * @property {boolean} tellsPlaces whether the code says where in the source its instructions stand
  */
 
 /** @type {Maker} */
 let maker;
 // The text of what is being compiled.
 let source = "";
+// How much of that comes before what was given.
+let ahead = 0;
 
 /**
  * @param {Maker} given what makes code from here on
@@ -130,6 +138,7 @@ let source = "";
  */
 const useMaker = (given) => {
 	maker = given;
+	notePlaces(given.tellsPlaces);
 };
 
 /**
@@ -139,8 +148,9 @@ const useMaker = (given) => {
 const makeCode = (lowered) =>
 	assemble(lowered, {
 		makeCode: ({ constants, words, fields }) =>
-			maker.newCode(source, constants, words, fields),
+			maker.newCode(source, constants, words, fields, ahead),
 		hole: maker.hole,
+		tellsPlaces: maker.tellsPlaces,
 		intrinsics: INTRINSICS
 	});
 
@@ -161,6 +171,7 @@ const guarded = (make) => {
 		throw err;
 	} finally {
 		source = "";
+		ahead = 0;
 		parsing = "";
 	}
 };
@@ -195,10 +206,10 @@ const compileCode = (text, isScript, scopes, base, namespaces) =>
 		}
 		const parsed =
 			outer === null
-				? { ...parse(text, false), text }
+				? { ...parse(text, false), text, ahead: 0 }
 				: parseDirect(text, outer);
 		try {
-			({ text: source } = parsed);
+			({ text: source, ahead } = parsed);
 			return makeCode(
 				lowerEvaluated(source, {
 					...parsed,

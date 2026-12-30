@@ -354,6 +354,17 @@ of both are generated: `generate-intl-data.js --write` and
 host's: `Intl.DateTimeFormat` of Node.js (`dynamic/zones.js`), the system's
 time zone database in a native program (`native/zones.c`; on Windows only `UTC`).
 
+`error.stack` lists the calls as V8 does, with `Error.stackTraceLimit`,
+`Error.captureStackTrace` and `Error.prepareStackTrace`. Running code pays
+nothing for that: an error asks V8 for WebAssembly's own stack, and a section at
+the end of the binary (`dynamic/sites.js`) says where in the source each call
+stands. A program has that section only when it names `stack`, one of those three
+or `eval`; any other gets the name and message alone. A call Binaryen may have
+written once for two places is left out, as are the functions of strict files.
+Which class a method was called on is known only to a program that names
+`getThis`, `getFunction` or `getTypeName`, where each call leaves a record and
+costs up to twice as much; elsewhere the source has to tell.
+
 Options of `compileDynamic`:
 
 - `parts: ["temporal", "intl"]` links these parts and no others. A name only

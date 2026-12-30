@@ -37,6 +37,11 @@ const COMPILE_SOURCE = 304;
  * @returns {unknown} the code, or what is wrong with the source
  */
 const compile = (name, args) => {
+	// Where that is asked for, for the calls of the code: see `stacks.js`.
+	const trace = runtime.traceHook();
+	const frames =
+		trace === undefined ? undefined : trace(undefined, args, false);
+	const origin = frames === undefined ? undefined : { frames, ahead: 0 };
 	if (!runtime.canEvaluate()) {
 		throw new EvalError(
 			"Code generation from strings needs a program compiled with `evaluates`"
@@ -49,19 +54,33 @@ const compile = (name, args) => {
 	}
 	return runtime.callWithin(realm, runtime.intrinsicOf(realm, COMPILE_SOURCE), [
 		name,
-		args
+		args,
+		origin
 	]);
 };
+
+// What evaluates the code being compiled.
+let evaluating;
 const maker = {
-	newCode: (source, constants, words, fields) =>
-		runtime.newCode(source, constants, words, fields),
-	hole: runtime.hole()
+	newCode: (source, constants, words, fields, ahead) => {
+		if (evaluating !== undefined) evaluating.ahead = ahead;
+		runtime.push(constants, evaluating);
+		return runtime.newCode(source, constants, words, fields);
+	},
+	hole: runtime.hole(),
+	tellsPlaces: false
 };
-runtime.COMPILE_SOURCE((name, args) => {
+runtime.COMPILE_SOURCE((name, args, origin) => {
 	const evaluator = require("../evaluator");
 
+	maker.tellsPlaces = origin !== undefined;
 	evaluator.useMaker(maker);
-	return runtime.callArray(evaluator[name], undefined, args);
+	evaluating = origin;
+	try {
+		return runtime.callArray(evaluator[name], undefined, args);
+	} finally {
+		evaluating = undefined;
+	}
 });
 
 /**
