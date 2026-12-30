@@ -75,9 +75,9 @@
 (function () {
 	// Mangled alone, a `var` read before its declarator is `undefined` too.
 	log("unset", attempt(() => above), below);
-	const source = value(8);
-	var above = source;
-	var below = source;
-	var after = source;
+	const from = value(8);
+	var above = from;
+	var below = from;
+	var after = from;
 	log("set", after);
 })();
