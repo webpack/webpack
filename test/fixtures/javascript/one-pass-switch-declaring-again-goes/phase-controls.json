@@ -91,11 +91,11 @@
       "compress": {},
       "mangle": false
     },
-    "first": "console.log(1,2),console.log(1+1,2+1);",
+    "first": "console.log(1,2),console.log(2,3);",
     "next": "console.log(1,2),console.log(2,3);",
-    "plain": "console.log(1,2),console.log(1+1,2+1);",
-    "renamed": "console.log(1,2),console.log(1+1,2+1);",
-    "renamePlain": "console.log(1,2),console.log(1+1,2+1);"
+    "plain": "console.log(1,2),console.log(2,3);",
+    "renamed": "console.log(1,2),console.log(2,3);",
+    "renamePlain": "console.log(1,2),console.log(2,3);"
   },
   {
     "name": "other-initializer",

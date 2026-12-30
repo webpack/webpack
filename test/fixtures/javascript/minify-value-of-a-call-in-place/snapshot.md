@@ -700,7 +700,7 @@ var local=!value;note(`undefined`)}commented(1),commented(0);function opens(){vo
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020,"module":true},"ecma":2020,"module":true,"sourceType":"module","mangle":true}: code
 
 ```
-var n=[];function t(t){return n.push(t),t}t(1+1),t(5+1),t(1),t(2),t((t(`passed`),3)),t(t(`local`)),t(function(){return typeof this>`u`?1:arguments.length+2}(1,2)),t(typeof function n(t){return t?n:1}(1));function r(n){n?(t(`zero`),t(`one`),t(`two`)):t(`none`)}r(1),r(0);function u(){t(`before`);var n=1;o.push(function(){return n++}),t(`counted`),t(`after`)}var o=[];u();u();t([o[0](),o[0](),o[1]()].join());function e(n){try{n(),t(`none`)}catch(n){t(n.name)}}e(function(){}),e(function(){`x`in 1});{t(`after a class`)}var i={run:function(n){if(!n)return this;t(`on`);var r=t(`item`);return t(r),t(r),this}};t(i.run(0)===i&&i.run(1)===i);function f(n){t(`undefined`)}f(1),f(0);function c(n){
+var n=[];function t(t){return n.push(t),t}t(2),t(6),t(1),t(2),t((t(`passed`),3)),t(t(`local`)),t(function(){return typeof this>`u`?1:arguments.length+2}(1,2)),t(typeof function n(t){return t?n:1}(1));function r(n){n?(t(`zero`),t(`one`),t(`two`)):t(`none`)}r(1),r(0);function u(){t(`before`);var n=1;o.push(function(){return n++}),t(`counted`),t(`after`)}var o=[];u();u();t([o[0](),o[0](),o[1]()].join());function e(n){try{n(),t(`none`)}catch(n){t(n.name)}}e(function(){}),e(function(){`x`in 1});{t(`after a class`)}var i={run:function(n){if(!n)return this;t(`on`);var r=t(`item`);return t(r),t(r),this}};t(i.run(0)===i&&i.run(1)===i);function f(n){t(`undefined`)}f(1),f(0);function c(n){
 /*! kept */
 var r=!n;t(`undefined`)}c(1),c(0);function a(){void t(`called`)?t(`wrong`):t(`right`)}a();a();t(i===i),console.log(n.join(`|`));
 ```

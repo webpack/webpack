@@ -70,10 +70,12 @@ it("should join the tests of an `if` holding an `if` with a branch alike", () =>
 it("should preserve a conditional test when selecting call arguments", () => {
 	/** @type {number[]} */
 	var seen = [];
+	// Read off a list, it stays a function.
+	var [run] = [conditionalCalls].slice();
 	for (var a of [false, true]) {
 		for (var b of [false, true]) {
 			for (var c of [false, true]) {
-				conditionalCalls(value => seen.push(value), a, b, c);
+				run(value => seen.push(value), a, b, c);
 				expect(seen.pop()).toBe((a ? b : c) ? 1 : 2);
 			}
 		}

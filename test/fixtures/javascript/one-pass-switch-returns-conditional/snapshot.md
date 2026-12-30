@@ -138,7 +138,7 @@ function name(kind){switch(kind){case"bar":return"PASS";default:return"FAIL"}}co
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function called(kind){return kind===1?String(kind):function(){return kind}}console.log("PASS","FAIL"),console.log(1+1,1-1),console.log(called(1),typeof called(2));
+function called(kind){return kind===1?String(kind):function(){return kind}}console.log("PASS","FAIL"),console.log(2,0),console.log(called(1),typeof called(2));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

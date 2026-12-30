@@ -103,4 +103,15 @@ const log = [];
 	add(2);
 	log.push(shared.list.join("+"));
 })();
+// The constants a copy holds fold with what stands beside them.
+(function () {
+	const label = "text";
+	function wrap(text) {
+		return "[" + text + "]";
+	}
+	function sum(a, b) {
+		return a * 2 + b;
+	}
+	log.push(wrap(label) + log.length, wrap("other"), sum(3, 1) + log.length, sum(4, 1));
+})();
 console.log(log.join());
