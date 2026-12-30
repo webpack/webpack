@@ -119,7 +119,7 @@ Stylesheet[0,372]
 ## prints {"mode":"minify"}: code
 
 ```
-@custom-selector :--icon i[class^="icon-"],i[class*=" icon-"];@import url(foo.css);@import "bar.css" screen;@unknown ("keep"){}@import url("one.css","two.css");@import url(var(--url));@import layer("opaque");
+@custom-selector :--icon i[class^="icon-"],i[class*=" icon-"];@import url(foo.css);@import "bar.css" screen;@supports(content:one "two" three "four"){}@supports(content:var(--text,"keep")){}@container style(--text:'keep'){}@unknown ("keep"){}@import url("one.css","two.css");@import url(var(--url));@import layer("opaque");@supports(--custom:"raw"){}
 ```
 
 ## prints {"mode":"beautify","printWidth":40,"source":"input.css"}: code
@@ -179,7 +179,7 @@ Stylesheet[0,372]
 ## prints {"mode":"minify","source":"input.css"}: code
 
 ```
-@custom-selector :--icon i[class^="icon-"],i[class*=" icon-"];@import url(foo.css);@import "bar.css" screen;@unknown ("keep"){}@import url("one.css","two.css");@import url(var(--url));@import layer("opaque");
+@custom-selector :--icon i[class^="icon-"],i[class*=" icon-"];@import url(foo.css);@import "bar.css" screen;@supports(content:one "two" three "four"){}@supports(content:var(--text,"keep")){}@container style(--text:'keep'){}@unknown ("keep"){}@import url("one.css","two.css");@import url(var(--url));@import layer("opaque");@supports(--custom:"raw"){}
 ```
 
 ## prints {"mode":"copy"}: code

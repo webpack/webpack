@@ -29,7 +29,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{place-content:1px 2px}
+a{place-content:1px;justify-content:2px}
 ```
 
 ## prints {"environment":{"browsers":["chrome 40"]},"mode":"minify"}: code

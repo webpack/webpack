@@ -37,7 +37,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{text-decoration:underline solid color-mix(in oklch,red,blue)}
+a{text-decoration:underline color-mix(in oklch,red,blue)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
