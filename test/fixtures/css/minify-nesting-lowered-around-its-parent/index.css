@@ -1,0 +1,7 @@
+.a { .t { color: black; .dark & { color: white; } } }
+.b { .i { margin: 1px; & + & { margin: 0; } > .x { color: red; } &:hover { color: tan; } } }
+.c { .d .e { color: red; .f { color: tan; } } }
+.g { .h { color: red; :not(&) { top: 0; } } }
+.j { @media (min-width: 100px) { .k { .l & { color: red; } } } }
+@media (min-width: 100px) { .m { .n & { color: red; } } }
+.o { .p:fullscreen { color: red; .q & { color: tan; } } }
