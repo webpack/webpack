@@ -3,7 +3,7 @@
 	Author Alexander Akait @alexander-akait
 */
 
-/* The module's memory, included once by the C of `wasm-to-c.js`. */
+/* The module's memory, included by the C of `wasm-to-c.js`. */
 
 /* The whole range an address and an offset can reach is reserved, so an access
    out of bounds stops the program without a test before each one. */
@@ -11,9 +11,12 @@ extern unsigned char *memory;
 extern unsigned char *reserve_memory(void);
 extern int commit_memory(unsigned char *start, u64 bytes);
 
-static u32 memory_pages;
+extern u32 memory_pages;
+/* Whether the last time it was to grow there was no room: what stops next is
+   the program itself, for want of it. */
+extern int memory_is_full;
 
-static void memory_start(void) {
+static UNUSED void memory_start(void) {
 	memory = reserve_memory();
 	if (!commit_memory(memory, (u64)MEMORY_MINIMUM << 16)) trap("out of memory");
 	memory_pages = MEMORY_MINIMUM;
@@ -21,9 +24,10 @@ static void memory_start(void) {
 
 static UNUSED u32 memory_grow(u32 pages) {
 	u32 before = memory_pages;
-	if ((u64)before + pages > MEMORY_MAXIMUM) return (u32)-1;
-	if (!commit_memory(memory + ((u64)before << 16), (u64)pages << 16))
-		return (u32)-1;
+	memory_is_full =
+		(u64)before + pages > MEMORY_MAXIMUM ||
+		!commit_memory(memory + ((u64)before << 16), (u64)pages << 16);
+	if (memory_is_full) return (u32)-1;
 	memory_pages += pages;
 	return before;
 }

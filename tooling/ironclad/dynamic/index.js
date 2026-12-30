@@ -54,6 +54,7 @@ const { addSites } = require("./sites");
  * @property {boolean=} assumesNames whether whatever the program asks of a built-in stands in its source by name, which a name it computes breaks; false by default
  * @property {boolean=} isSmall whether the program's functions take less room, and run slower outside their loops; false by default
  * @property {boolean=} evaluates whether it is linked with what compiles and runs source text; by default when a file names the global `eval` or `Function`
+ * @property {boolean=} tellsCalls whether what it did not catch and what stopped it tell where in its source; false by default
  * @property {string[]=} parts the other parts of the library it is linked with, of `PARTS`; by default those a file names
  */
 
@@ -1575,6 +1576,7 @@ const compileDynamic = async (
 		assumesNames = false,
 		isSmall = false,
 		evaluates,
+		tellsCalls = false,
 		parts
 	} = {}
 ) => {
@@ -1608,7 +1610,8 @@ const compileDynamic = async (
 				unit.requires &&
 				new Map([...unit.requires].map(([name, i]) => [name, i + first]))
 		})),
-		[],
+		// As in a program that names it.
+		tellsCalls ? ["stack"] : [],
 		keepSource,
 		isReduced
 			? (parsed) => {

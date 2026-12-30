@@ -298,9 +298,12 @@ of `crypto` and `process.stdin`.
 
 What only the system knows is asked of the host by the numbers of
 `library/node/system.js`: of `dynamic/systems.js` on Node.js, and of
-`native/host.c` in a native program, which has files, directories and the names
-of its machine, but no processes, sockets or watchers yet. What goes on by itself
-is a handle there; `library/node/handles.js` runs what waits for its events.
+`native/system.c` in a native program. What goes on by itself is a handle there;
+`library/node/handles.js` runs what waits for its events. A native program waits
+for them all in one loop over `poll` (`native/events.c`): processes, sockets,
+servers, names, watchers and the input. It has no TLS, so connecting with `tls`
+or `https` throws an error that says so; on Windows none of these is there, nor what changes a file or reads a part of it.
+On macOS a watched directory tells that it changed, not what of it did.
 
 An error that a timer, a job or an event throws ends the program, and so does a
 promise rejected with nothing that takes the reason (`library/unhandled.js`),
@@ -389,6 +392,10 @@ the end of the binary (`dynamic/sites.js`) says where in the source each call
 stands. A program has that section only when it names `stack`, one of those three
 or `eval`; any other gets the name and message alone. A call Binaryen may have
 written once for two places is left out, as are the functions of strict files.
+A native program with that section keeps the calls in a list of its own
+(`native/calls.c`), and names them too when nothing catches an error or when it
+runs out of memory. `node tooling/ironclad/native program.js -g -o program` gives
+the section to any program, and the lines of the JavaScript to a debugger.
 Which class a method was called on is known only to a program that names
 `getThis`, `getFunction` or `getTypeName`, where each call leaves a record and
 costs up to twice as much; elsewhere the source has to tell.

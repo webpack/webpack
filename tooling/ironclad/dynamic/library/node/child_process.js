@@ -212,7 +212,8 @@ const startOf = (file, args, rest) => {
 const childStream = (place, id, onClose) => {
 	const stream = new (place === 0 ? Writable : place < 3 ? Readable : Duplex)({
 		// As a socket has it.
-		decodeStrings: true
+		decodeStrings: true,
+		allowHalfOpen: false
 	});
 	const own = streamOf(stream, id);
 	Object.assign(stream, {

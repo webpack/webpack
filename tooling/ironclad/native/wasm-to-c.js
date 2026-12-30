@@ -12,7 +12,17 @@
  * test of it, so no C compiler or target needs exceptions or `setjmp`.
  */
 
-// cspell:ignore andnot copysign copysignf nearbyint popcnt rotr shru
+// cspell:ignore andnot copysign copysignf nearbyint popcnt rotr shru Wunused
+
+const { INTERPRETED, lastUpTo, readSites } = require("../dynamic/sites");
+
+/** @import { Sites } from "../dynamic/sites.js" */
+
+/**
+ * @typedef {object} TranslateOptions
+ * @property {string[]=} exports the exports the C that runs it calls, all by default
+ * @property {boolean=} hasLines whether the C compiler is told the lines of the source, for a debugger
+ */
 
 /** @typedef {"i32" | "i64" | "f32" | "f64" | "v128"} ValueType */
 
@@ -40,6 +50,9 @@
  * @property {{ offset: number, bytes: Uint8Array }[]} data what fills its memory, at `-1` once its code asks for it
  * @property {FunctionBody[]} bodies its functions' code
  */
+
+// How many bytes of code go in one file.
+const MOST_CODE = 4000000;
 
 /** @type {Record<number, ValueType>} */
 const VALUE_TYPES = {
@@ -166,6 +179,21 @@ const doubleOf = (bits) =>
  * @returns {string} it in C
  */
 const wordOf = (value) => `${value >>> 0}u`;
+
+/**
+ * @param {string} text a text
+ * @returns {string} it in C as UTF-8, each byte that is no plain letter as three octal digits
+ */
+const textOf = (text) => {
+	let result = '"';
+	for (const byte of Buffer.from(text)) {
+		result +=
+			byte < 32 || byte > 126 || byte === 34 || byte === 63 || byte === 92
+				? `\\${byte.toString(8).padStart(3, "0")}`
+				: String.fromCharCode(byte);
+	}
+	return `${result}"`;
+};
 
 /**
  * @param {Reader} reader a reader at a constant expression
@@ -557,6 +585,12 @@ class FunctionTranslator {
 		// How deep in code that cannot run, `0` in code that can.
 		/** @type {number} */
 		this.skipped = 0;
+		// What notes a call of the function where nothing tells of the call.
+		/** @type {number | undefined} */
+		this.noted = owner.noteOf(index);
+		// Whether it puts the number of calls back where it catches something.
+		/** @type {boolean} */
+		this.isCatching = false;
 	}
 
 	/**
@@ -631,9 +665,11 @@ class FunctionTranslator {
 	jump(depth) {
 		const frame = this.frames[this.frames.length - 1 - depth];
 		if (frame.kind === "function") {
-			return frame.result === null
-				? "return;"
-				: `return ${this.variable(this.stack.length - 1, frame.result)};`;
+			return this.leave(
+				frame.result === null
+					? "return;"
+					: `return ${this.variable(this.stack.length - 1, frame.result)};`
+			);
 		}
 		frame.isUsed = true;
 		if (frame.kind === "loop" || frame.result === null) {
@@ -644,6 +680,14 @@ class FunctionTranslator {
 		return from === to
 			? `goto L${frame.label};`
 			: `{ ${to} = ${from}; goto L${frame.label}; }`;
+	}
+
+	/**
+	 * @param {string} code what returns
+	 * @returns {string} it, the call noted no longer
+	 */
+	leave(code) {
+		return this.noted === undefined ? code : `{ call_depth = depth; ${code} }`;
 	}
 
 	/**
@@ -693,14 +737,46 @@ class FunctionTranslator {
 	 * @param {string} callee what is called, in C
 	 * @param {FunctionType} type its type
 	 * @param {boolean} throws whether it may throw
+	 * @param {number} at where its instruction starts
 	 * @returns {void}
 	 */
-	call(callee, type, throws) {
+	call(callee, type, throws, at) {
 		const args = type.parameters.map(() => this.pop()).reverse();
 		const call = `${callee}(${args.join(", ")})`;
+		// What a function of the library calls, all of it does.
+		if (this.noted !== undefined && this.noted >= 0) this.note(at);
 		if (type.results.length === 0) this.lines.push(`${call};`);
 		else this.push(type.results[0], call);
 		if (throws) this.lines.push(`if (UNLIKELY(thrown)) ${this.unwind()}`);
+	}
+
+	/**
+	 * Notes where the next call stands, for `calls.c` while it has not returned.
+	 * @param {number} at where its instruction starts
+	 * @returns {void}
+	 */
+	note(at) {
+		const { sites, hasLines } = this.owner;
+		const {
+			offsets,
+			siteAt,
+			sites: all,
+			functions,
+			names
+		} = /** @type {Sites} */ (sites);
+		const call = lastUpTo(offsets, at);
+		let noted = this.noted;
+		if (call !== -1 && offsets[call] === at) {
+			noted = siteAt[call] + 1;
+			const { line, function: place } = all[siteAt[call]];
+			const { file } =
+				/** @type {import("../dynamic/sites").SiteFunction} */
+				(functions.get(place));
+			if (hasLines && line !== -1 && names[file] !== "") {
+				this.lines.push(`#line ${line + 1} ${textOf(names[file])}`);
+			}
+		}
+		this.lines.push(`calls[depth] = ${noted};`);
 	}
 
 	/**
@@ -721,7 +797,12 @@ class FunctionTranslator {
 			`${this.owner.signature(this.index + this.module.imports.length)} {`,
 			...locals,
 			...variables,
-			...this.lines.map((line) => `\t${line}`),
+			...(this.noted === undefined
+				? this.isCatching && this.owner.sites !== null
+					? ["\tu32 depth = call_depth;"]
+					: []
+				: [`\tu32 depth = enter_call(${this.noted});`]),
+			...this.lines.map((line) => (line[0] === "#" ? line : `\t${line}`)),
 			"}"
 		].join("\n");
 	}
@@ -810,6 +891,7 @@ class FunctionTranslator {
 	 */
 	instruction() {
 		const { reader, module, lines } = this;
+		const at = reader.at;
 		const code = reader.byte();
 		if (this.skipped > 0 && this.skip(code)) return;
 		const simple = OPERATIONS.get(code);
@@ -912,7 +994,8 @@ class FunctionTranslator {
 				this.call(
 					this.owner.nameOf(index),
 					this.owner.typeOf(index),
-					this.owner.throwing.has(index)
+					this.owner.throwing.has(index),
+					at
 				);
 				return;
 			}
@@ -923,7 +1006,8 @@ class FunctionTranslator {
 				this.call(
 					`((${this.owner.pointerType(type)})callee(${target}, ${type}))`,
 					module.types[type],
-					true
+					true,
+					at
 				);
 				return;
 			}
@@ -1053,7 +1137,7 @@ class FunctionTranslator {
 			const count = this.pop();
 			const from = this.pop();
 			this.lines.push(
-				`memory_init(${this.pop()}, data${segment}, sizeof(data${segment}), ${from}, ${count});`
+				`memory_init(${this.pop()}, data${segment}, ${this.module.data[segment].bytes.length}u, ${from}, ${count});`
 			);
 			return;
 		}
@@ -1134,6 +1218,12 @@ class FunctionTranslator {
 			"u32 caught_tag = thrown; u64 caught_value = thrown_value; thrown = 0;",
 			"(void)caught_tag; (void)caught_value;"
 		);
+		this.isCatching = true;
+		if (this.owner.sites !== null) {
+			this.lines.push(
+				`call_depth = depth${this.noted === undefined ? "" : " + 1"};`
+			);
+		}
 		frame.isDead = false;
 		this.stack.length = frame.height;
 		if (tag !== -1) {
@@ -1158,8 +1248,14 @@ class FunctionTranslator {
 		const { lines } = this;
 		this.settle(frame);
 		if (frame.kind === "function") {
-			if (!frame.isDead && frame.result !== null) {
-				lines.push(`return ${this.variable(0, frame.result)};`);
+			if (!frame.isDead) {
+				lines.push(
+					this.leave(
+						frame.result === null
+							? "return;"
+							: `return ${this.variable(0, frame.result)};`
+					)
+				);
 			} else if (frame.isDead && frame.result !== null) {
 				lines.push("__builtin_unreachable();");
 			}
@@ -1195,14 +1291,102 @@ class FunctionTranslator {
 class ModuleTranslator {
 	/**
 	 * @param {Uint8Array} bytes the module
+	 * @param {TranslateOptions} options how
 	 */
-	constructor(bytes) {
+	constructor(bytes, { exports, hasLines = false }) {
 		/** @type {Uint8Array} */
 		this.bytes = bytes;
 		/** @type {ParsedModule} */
 		this.module = parse(bytes);
+		// Those of the module's own functions that call another one.
+		/** @type {Set<number>} */
+		this.calling = new Set();
 		/** @type {Set<number>} */
 		this.throwing = this.findThrowing();
+		// Where the calls stand in the source, when the module says so.
+		/** @type {Sites | null} */
+		this.sites = readSites(
+			new WebAssembly.Module(/** @type {Uint8Array<ArrayBuffer>} */ (bytes))
+		);
+		/** @type {string[] | undefined} */
+		this.exports = exports;
+		/** @type {boolean} */
+		this.hasLines = hasLines;
+	}
+
+	/**
+	 * @param {number} index a function among the module's own
+	 * @returns {number | undefined} what a call of it is noted as where no site is known: `0` for one of the program, below it one of the library or an interpreted one; `undefined` when it is not noted, as when it calls nothing
+	 */
+	noteOf(index) {
+		const { sites } = this;
+		if (sites === null || !this.calling.has(index)) return undefined;
+		const { start } = this.module.bodies[index];
+		const at = lastUpTo(sites.starts, start);
+		if (at === -1 || start >= sites.ends[at]) return undefined;
+		const place = sites.places[at];
+		if (place === INTERPRETED) return -1;
+		if (place < sites.programStart) return -2 - place;
+		// One without a site, as those of the modules of Node.js, shows nowhere.
+		const call = lastUpTo(sites.offsets, sites.ends[at] - 1);
+		return call !== -1 && sites.offsets[call] >= start ? 0 : undefined;
+	}
+
+	/**
+	 * @returns {string[]} the tables `calls.c` looks the calls up in
+	 */
+	translateSites() {
+		const { sites } = this;
+		if (sites === null) return ["const struct source_map source_map;"];
+		const { names, functions, sites: all, stops } = sites;
+		const places = [...functions.keys()];
+		const indexes = new Map(places.map((place, i) => [place, i]));
+		/** @type {number[]} */
+		const stopSites = [];
+		/** @type {string[]} */
+		const stopRows = [];
+		for (const [place, found] of stops) {
+			stopRows.push(`{ ${place}, ${stopSites.length}, ${found.length} }`);
+			stopSites.push(...found);
+		}
+		const table = (
+			/** @type {string} */ type,
+			/** @type {string} */ name,
+			/** @type {(string | number)[]} */ rows,
+			/** @type {string} */ none
+		) =>
+			`static const ${type} ${name}[] = { ${(rows.length === 0 ? [none] : rows).join(",\n\t")} };`;
+		return [
+			table(
+				"struct source_name",
+				"source_names",
+				names.map((name) => `{ ${textOf(name)}, ${Buffer.byteLength(name)} }`),
+				"{ 0, 0 }"
+			),
+			table(
+				"struct source_function",
+				"source_functions",
+				places.map((place) => {
+					const { file, name, home, flags } =
+						/** @type {import("../dynamic/sites").SiteFunction} */
+						(functions.get(place));
+					return `{ ${place}, ${file}, ${name}, ${home}, ${flags} }`;
+				}),
+				"{ 0, 0, 0, 0, 0 }"
+			),
+			table(
+				"struct source_site",
+				"source_sites",
+				all.map(
+					({ function: place, line, column, kind, on, method, parent }) =>
+						`{ ${indexes.get(place)}, ${line + 1}, ${column + 1}, ${kind}, ${on}, ${method}, ${parent} }`
+				),
+				"{ 0, 0, 0, 0, 0, 0, 0 }"
+			),
+			table("struct source_stops", "source_stops", stopRows, "{ 0, 0, 0 }"),
+			table("s32", "source_stop_sites", stopSites, "0"),
+			`const struct source_map source_map = { 1, ${sites.programStart}, ${Number(sites.recordsCalls)}, ${Number(sites.isAsked)}, ${stopRows.length}, source_names, source_functions, source_sites, source_stops, source_stop_sites };`
+		];
 	}
 
 	/**
@@ -1236,7 +1420,7 @@ class ModuleTranslator {
 	signature(index) {
 		const { parameters, results } = this.typeOf(index);
 		const isOwn = index >= this.module.imports.length;
-		return `${isOwn ? "static " : ""}${
+		return `${isOwn ? "OWN " : ""}${
 			results.length === 0 ? "void" : C_TYPES[results[0]]
 		} ${this.nameOf(index)}(${
 			parameters.length === 0
@@ -1277,6 +1461,7 @@ class ModuleTranslator {
 			while (reader.at < end) {
 				const code = reader.byte();
 				if (code === 0x08 || code === 0x09 || code === 0x11) found.add(index);
+				if (code === 0x10 || code === 0x11) this.calling.add(i);
 				if (code === 0x10) {
 					const callee = reader.unsigned();
 					const known = callers.get(callee);
@@ -1296,24 +1481,52 @@ class ModuleTranslator {
 	}
 
 	/**
-	 * @returns {string} the module in C, what it needs of `runtime.h` included
+	 * Shares the functions among files, as a C compiler may find no room for a
+	 * large one.
+	 * @returns {number[]} the place of the first function of each file, then their count
+	 */
+	split() {
+		const { bodies } = this.module;
+		const firsts = [0];
+		let size = 0;
+		for (const [i, { start, end }] of bodies.entries()) {
+			size += end - start;
+			if (size <= MOST_CODE) continue;
+			firsts.push(i);
+			size = end - start;
+		}
+		return [...firsts, bodies.length];
+	}
+
+	/**
+	 * @returns {string[]} the module in C, what it needs of `runtime.h` included: one file, or those of a large one
 	 */
 	translate() {
-		const { module } = this;
+		const { module, sites, exports } = this;
+		const firsts = this.split();
+		const isShared = firsts.length > 2;
 		const own = module.imports.length;
+		const isTraced =
+			sites !== null || module.imports.some(({ name }) => name === "trace");
 		/** @type {string[]} */
-		const parts = [
+		const head = [
+			// What the module does not read is dropped by the compiler.
+			...["parameter", "variable", "but-set-parameter", "but-set-variable"].map(
+				(name) => `#pragma GCC diagnostic ignored "-Wunused-${name}"`
+			),
 			'#include "runtime.h"',
 			`#define MEMORY_MINIMUM ${module.memory.minimum}u`,
 			`#define MEMORY_MAXIMUM ${module.memory.maximum}u`,
-			'#include "memory.h"'
+			'#include "memory.h"',
+			`#define OWN${isShared ? "" : " static UNUSED"}`,
+			...(isTraced ? ['#include "calls.h"'] : [])
 		];
-		for (let i = 0; i < own; i++) parts.push(`extern ${this.signature(i)};`);
+		for (let i = 0; i < own; i++) head.push(`extern ${this.signature(i)};`);
 		for (let i = 0; i < module.functions.length; i++) {
-			parts.push(`${this.signature(own + i)};`);
+			head.push(`${this.signature(own + i)};`);
 		}
 		for (const [i, { type }] of module.globals.entries()) {
-			parts.push(`static ${C_TYPES[type]} g${i};`);
+			head.push(`${isShared ? "extern" : "static"} ${C_TYPES[type]} g${i};`);
 		}
 		/** @type {(string | undefined)[]} */
 		const table = [];
@@ -1324,26 +1537,49 @@ class ModuleTranslator {
 					`{ (void (*)(void))${this.nameOf(index)}, ${this.typeIndex(index)} }`;
 			}
 		}
-		parts.push(
-			`#define TABLE_SIZE ${Math.max(table.length, 1)}u`,
-			`static const struct entry table[] = { ${
+		const count = Math.max(table.length, 1);
+		head.push(
+			`#define TABLE_SIZE ${count}u`,
+			`${isShared ? "extern" : "static"} const struct entry table[${count}];`,
+			'#include "table.h"'
+		);
+		if (isShared) {
+			for (const [i, { bytes }] of module.data.entries()) {
+				head.push(
+					`extern const unsigned char data${i}[${Math.max(bytes.length, 1)}];`
+				);
+			}
+		}
+		const keyword = isShared ? "" : "static ";
+		const parts = [
+			...head,
+			...(isTraced ? this.translateSites() : []),
+			...(isShared
+				? module.globals.map(({ type }, i) => `${C_TYPES[type]} g${i};`)
+				: []),
+			`${keyword}const struct entry table[${count}] = { ${
 				table.length === 0
 					? "{ 0, 0 }"
 					: Array.from(table, (entry) => entry || "{ 0, 0 }").join(",\n\t")
 			} };`,
-			'#include "table.h"'
-		);
-		for (const [i, { bytes }] of module.data.entries()) {
-			parts.push(
-				`static const unsigned char data${i}[] = { ${[...bytes].join(",")} };`
-			);
-		}
-		for (let i = 0; i < module.functions.length; i++) {
-			parts.push(new FunctionTranslator(this, i).translate());
-		}
+			...module.data.map(
+				({ bytes }, i) =>
+					`${keyword}const unsigned char data${i}[${Math.max(bytes.length, 1)}] = { ${[...bytes].join(",") || 0} };`
+			)
+		];
+		const functionsOf = (/** @type {number} */ file) => {
+			/** @type {string[]} */
+			const code = [];
+			for (let i = firsts[file]; i < firsts[file + 1]; i++) {
+				code.push(new FunctionTranslator(this, i).translate());
+			}
+			return code;
+		};
+		for (const code of functionsOf(0)) parts.push(code);
 		parts.push(
 			"void module_start(void) {",
 			"\tmemory_start();",
+			...(sites === null ? [] : ["\tcalls_start();"]),
 			...module.globals.map(({ value }, i) => `\tg${i} = ${value};`),
 			...module.data.flatMap(({ offset, bytes }, i) =>
 				offset === -1
@@ -1357,18 +1593,23 @@ class ModuleTranslator {
 		);
 		for (const { name, kind, index } of module.exports) {
 			if (kind !== 0) continue;
+			if (exports !== undefined && !exports.includes(name)) continue;
 			const { parameters, results } = this.typeOf(index);
 			const args = parameters.map((_type, i) => `l${i}`).join(", ");
 			parts.push(
 				`${this.signature(index)
-					.replace(/^static /, "")
+					.replace(/^OWN /, "")
 					.replace(
 						`${this.nameOf(index)}(`,
 						`${exportName(name)}(`
 					)} { ${results.length === 0 ? "" : "return "}${this.nameOf(index)}(${args}); }`
 			);
 		}
-		return `${parts.join("\n")}\n`;
+		const files = [`${parts.join("\n")}\n`];
+		for (let file = 1; file < firsts.length - 1; file++) {
+			files.push(`${[...head, ...functionsOf(file)].join("\n")}\n`);
+		}
+		return files;
 	}
 
 	/**
@@ -1391,8 +1632,21 @@ const exportName = (name) => `wasm_${name.replace(/\W/g, "_")}`;
 
 /**
  * @param {Uint8Array} bytes a WebAssembly module
+ * @param {TranslateOptions=} options how
+ * @returns {string[]} it in C: one file, or several of a large one
+ */
+const translateFiles = (bytes, options = {}) =>
+	new ModuleTranslator(bytes, options).translate();
+
+/**
+ * @param {Uint8Array} bytes a WebAssembly module, not a large one
+ * @param {TranslateOptions=} options how
  * @returns {string} it in C
  */
-const translate = (bytes) => new ModuleTranslator(bytes).translate();
+const translate = (bytes, options) => {
+	const [code, ...others] = translateFiles(bytes, options);
+	if (others.length > 0) throw new Error("a large module is several files");
+	return code;
+};
 
-module.exports = { exportName, translate };
+module.exports = { exportName, translate, translateFiles };

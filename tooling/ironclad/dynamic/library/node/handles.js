@@ -113,6 +113,7 @@ const errorFrom = ({ message, ...rest }) => {
  */
 const streamOf = (stream, id) => {
 	let isPaused = false;
+	let isClosed = false;
 	/** @type {((error?: Error) => void) | undefined} */
 	let written;
 	/** @type {((error?: Error) => void) | undefined} */
@@ -149,8 +150,11 @@ const streamOf = (stream, id) => {
 				} else {
 					settle(error);
 				}
-			} else if (kind === "close" && (written || ended)) {
-				settle(stream.destroyed ? abortError() : undefined);
+			} else if (kind === "close") {
+				isClosed = true;
+				if (written || ended) {
+					settle(stream.destroyed ? abortError() : undefined);
+				}
 			}
 		},
 		read() {
@@ -170,8 +174,7 @@ const streamOf = (stream, id) => {
 		},
 		end(callback) {
 			ended = callback;
-			const answer = control(id, "end");
-			if (typeof answer !== "number") return;
+			if (!isClosed && typeof control(id, "end") !== "number") return;
 			ended = undefined;
 			callback();
 		}

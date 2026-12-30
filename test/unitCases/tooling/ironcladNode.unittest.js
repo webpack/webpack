@@ -2,6 +2,7 @@
 
 const childProcess = require("child_process");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 const [major] = process.versions.node.split(".").map(Number);
@@ -23,6 +24,11 @@ const { programUnits } = require(${JSON.stringify(path.join(DYNAMIC, "program"))
 	const units = await programUnits(process.argv[1]);
 	instantiate(await compileDynamic(units, { optimize: false, isSplit: true }));
 })();`;
+
+const compiler = ["clang", "gcc"].find(
+	(name) => childProcess.spawnSync(name, ["--version"]).status === 0
+);
+const itNative = compiler !== undefined ? it : it.skip;
 
 describeCompiled("ironclad's modules of Node.js", () => {
 	// Each program needs the library, built once from its sources.
@@ -48,6 +54,57 @@ describeCompiled("ironclad's modules of Node.js", () => {
 		}, 240000);
 	}
 
+	/**
+	 * @param {string} name a fixture whose exports are functions taking nothing
+	 * @returns {string} it as a program that writes what each returns
+	 */
+	const programOf = (name) =>
+		`${fs.readFileSync(path.join(FIXTURES, name), "utf8")}
+(async () => {
+	for (const [name, run] of Object.entries(module.exports)) {
+		console.log(name, JSON.stringify(await run()));
+	}
+})();`;
+
+	for (const name of [
+		"native-processes.js",
+		"native-sockets.js",
+		"programs/uncaught.js"
+	]) {
+		itNative(
+			`builds a native program of ${name} that writes what Node.js does`,
+			async () => {
+				const { buildProgram } = require("../../../tooling/ironclad/native");
+
+				const directory = fs.mkdtempSync(
+					path.join(os.tmpdir(), "ironclad-test-")
+				);
+				try {
+					const source = path.join(directory, "program.js");
+					const output = path.join(directory, "program");
+					fs.writeFileSync(
+						source,
+						name.startsWith("programs/")
+							? fs.readFileSync(path.join(FIXTURES, name), "utf8")
+							: programOf(name)
+					);
+					// Not optimized: the C compiler takes most of the time.
+					await buildProgram(source, output, { compiler, level: "-O0" });
+					const native = childProcess.spawnSync(output, { encoding: "utf8" });
+					const node = childProcess.spawnSync(process.execPath, [source], {
+						encoding: "utf8"
+					});
+					expect(native.stdout).toBe(node.stdout);
+					expect(node.stdout).not.toBe("");
+					expect(native.status).toBe(node.status);
+				} finally {
+					fs.rmSync(directory, { recursive: true });
+				}
+			},
+			240000
+		);
+	}
+
 	for (const name of fs.readdirSync(path.join(FIXTURES, "programs"))) {
 		it(`ends as Node.js does when it runs programs/${name}`, () => {
 			const file = path.join(FIXTURES, "programs", name);
@@ -55,7 +112,7 @@ describeCompiled("ironclad's modules of Node.js", () => {
 				childProcess.spawnSync(process.execPath, args, { encoding: "utf8" })
 			);
 			expect(compiled.stdout).toBe(node.stdout);
-			expect(node.stdout).toContain("exit");
+			expect(node.stdout).not.toBe("");
 			expect(compiled.status).toBe(node.status);
 		}, 240000);
 	}

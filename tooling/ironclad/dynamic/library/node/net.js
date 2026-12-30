@@ -213,8 +213,13 @@ const attach = (socket, id) => {
 		} else if (kind === "error" && !socket.destroyed) {
 			socket.connecting = false;
 		} else if (kind === "close") {
-			if (socket.destroyed) socket.emit("close", socket._hadError);
-			else socket.destroy();
+			if (socket.destroyed) {
+				socket.emit("close", socket._hadError);
+				return;
+			}
+			socket[ID] = "";
+			// What came before may still wait to be read: the end of that destroys it.
+			if (socket.readableEnded) socket.destroy();
 			return;
 		} else if (kind === "secureConnect") {
 			socket._secure(about);
@@ -458,7 +463,7 @@ const start = (socket, options) => {
 		open(
 			CONNECT,
 			{ isSecure: !!socket._isSecure, options: plainOptions(options) },
-			"net.connect",
+			socket._isSecure ? "tls.connect" : "net.connect",
 			() => {}
 		)
 	);

@@ -7,7 +7,7 @@
 
 /**
  * What the modules here ask of the system, through the host: `systems.js` on
- * Node.js, `native/host.c` in a native program. Names and lists cross as
+ * Node.js, `native/system.c` in a native program. Names and lists cross as
  * UTF-8, each item of a list ended by a zero.
  */
 
@@ -99,14 +99,15 @@ const askList = (what, name) => {
  * @param {number} what one of those that answer with JSON
  * @param {unknown} about what it is about
  * @param {string} name what fails when the host has none of it
+ * @param {string=} target what it is about, as the message says it
  * @returns {EXPECTED_ANY} the answer; an error of the system is thrown
  */
-const askValue = (what, about, name) => {
+const askValue = (what, about, name, target = "") => {
 	const answer = ask(
 		what,
 		typeof about === "string" ? about : JSON.stringify(about)
 	);
-	if (typeof answer === "number") throw systemError(answer, name);
+	if (typeof answer === "number") throw systemError(answer, name, target);
 	return answer.length === 0
 		? undefined
 		: JSON.parse(runtime.readUtf8(answer, 0, answer.length, false));

@@ -6,11 +6,13 @@
 /* cspell:ignore strncasecmp TZDIR tzset */
 
 /* The time zones a native program of the dynamic mode knows by name: those of
-   the system's time zone database. Windows has none, so there only `UTC` is. */
+   the system's time zone database. Windows has none, so there only `UTC` is.
+   And what the clocks here show, with the name of that. */
 
 #include "runtime.h"
 
 #include <ctype.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -25,7 +27,89 @@ enum { ZONE_OFFSET, ZONE_NAME, ZONE_PRIMARY, ZONE_LOCAL, ZONE_LIST };
 extern u32 wasm_textOf(u64 value);
 extern unsigned char *memory;
 
+/* What each zone is called, as Node.js calls it: written by `zone-names.js`. */
+extern const char zone_names[];
+
+/* What the clocks here show at a time in milliseconds; `0` when unknown. */
+static int local_at(double time, struct tm *local, time_t *seconds) {
+	*seconds = (time_t)floor(time / 1000.0);
 #ifdef _WIN32
+	return localtime_s(local, seconds) == 0;
+#else
+	return localtime_r(seconds, local) != 0;
+#endif
+}
+
+/* How many days after 1970 started a date is, its month counted from 0. */
+static long long days_until(long long year, int month, int day) {
+	/* In years starting in March, whose last day is a leap one. */
+	year -= month < 2;
+	long long era = (year >= 0 ? year : year - 399) / 400;
+	long long of_era = year - era * 400;
+	long long of_year = (153 * ((month + 10) % 12) + 2) / 5 + day - 1;
+	return era * 146097 + of_era * 365 + of_era / 4 - of_era / 100 + of_year -
+	       719468;
+}
+
+/* How many minutes local time is ahead of UTC then. */
+double host_host_zoneOffset(double time) {
+	struct tm local;
+	time_t seconds;
+	if (!(time - time == 0) || !local_at(time, &local, &seconds)) return 0;
+	long long days =
+		days_until((long long)local.tm_year + 1900, local.tm_mon, local.tm_mday);
+	long long shown = days * 86400 + local.tm_hour * 3600LL +
+	                  local.tm_min * 60LL + local.tm_sec;
+	return (double)(shown - (long long)seconds) / 60.0;
+}
+
+/* A unit of a UTF-8 text by its number, `0` past the end. */
+static double unit_at(const char *text, double index) {
+	const unsigned char *at = (const unsigned char *)text;
+	for (double left = index;; left--) {
+		u32 first = *at++;
+		if (first >= 0xc0 && first < 0xf0) {
+			int is_three = first >= 0xe0;
+			first &= is_three ? 15 : 31;
+			for (int i = 0; i <= is_three; i++) first = first << 6 | (*at++ & 63);
+		}
+		if (first == 0 || left <= 0) return first;
+	}
+}
+
+/* What a zone is called, or how far it is from UTC in minutes. */
+static void name_zone(const char *zone, double offset, int is_summer,
+                      char *name, size_t room) {
+	char wanted[MOST_UNITS + 2];
+	snprintf(wanted, sizeof wanted, " %s ", zone);
+	const char *found = strstr(zone_names, wanted);
+	if (found != 0) {
+		/* An entry has both names before a `=`. */
+		while (found > zone_names && *found != '|') found--;
+		found++;
+		if (is_summer) found += strcspn(found, "/") + 1;
+		snprintf(name, room, "%.*s", (int)strcspn(found, "/="), found);
+		if (*name != 0) return;
+	}
+	double size = offset < 0 ? -offset : offset;
+	int minutes = (int)size;
+	int seconds = (int)((size - minutes) * 60 + 0.5);
+	int count = snprintf(name, room, offset == 0 ? "GMT" : "GMT%c%02d:%02d",
+	                     offset < 0 ? '-' : '+', minutes / 60, minutes % 60);
+	if (seconds > 0 && count > 0 && (size_t)count < room) {
+		snprintf(name + count, room - (size_t)count, ":%02d", seconds);
+	}
+}
+
+#ifdef _WIN32
+
+double host_host_zoneUnit(double time, double index) {
+	char name[MOST_UNITS];
+	if (!(time - time == 0)) return 0;
+	double offset = host_host_zoneOffset(time);
+	name_zone(offset == 0 ? "UTC" : "", offset, 0, name, sizeof name);
+	return unit_at(name, index);
+}
 
 double host_host_zoneData(double what, u64 name, double at) {
 	(void)name;
@@ -210,6 +294,44 @@ static double offset_at(const char *name, double seconds) {
 	else setenv("TZ", before, 1);
 	tzset();
 	return offset;
+}
+
+/* The time V8 names the zone at for one before 1970 or after 2038: the same day
+   of a year near 2008 that starts on the same day of the week. */
+static double usual_time(double time) {
+	struct tm date;
+	time_t seconds = (time_t)floor(time / 1000.0);
+	if ((time >= 0 && time <= 2147483647000.0) || gmtime_r(&seconds, &date) == 0) {
+		return time;
+	}
+	long long year = (long long)date.tm_year + 1900;
+	int is_leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+	int week_day = (int)(((days_until(year, 0, 1) + 4) % 7 + 7) % 7);
+	int recent = (is_leap ? 1956 : 1967) + week_day * 12 % 28;
+	long long days = days_until(2008 + (recent + 3 * 28 - 2008) % 28,
+	                            date.tm_mon, date.tm_mday);
+	return (double)days * 86400000.0 + (time - floor(time / 86400000.0) * 86400000.0);
+}
+
+/* A unit of what the zone clocks here show is called then, `0` past its end. */
+double host_host_zoneUnit(double time, double index) {
+	static char name[MOST_UNITS];
+	if (!(time - time == 0)) return 0;
+	if (index == 0) {
+		char local[MOST_UNITS];
+		find_local(local);
+		const struct zone *zone = find_zone(local);
+		time = usual_time(time);
+		double offset = host_host_zoneOffset(time);
+		struct tm shown;
+		time_t seconds;
+		int is_summer = local_at(time, &shown, &seconds) && shown.tm_isdst > 0;
+		const char *own = zone->is_known ? zone->primary : local;
+		/* Whose winter is the exception, for some databases. */
+		if (strcmp(own, "Europe/Dublin") == 0) is_summer = offset > 0;
+		name_zone(own, offset, is_summer, name, sizeof name);
+	}
+	return unit_at(name, index);
 }
 
 /* An offset in seconds, or a unit of a text, `0` past its end. */

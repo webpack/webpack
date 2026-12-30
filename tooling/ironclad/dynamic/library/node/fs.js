@@ -1193,17 +1193,18 @@ class FSWatcher extends EventEmitter {
 	 */
 	constructor(name, options) {
 		super();
-		Object.defineProperty(this, "handle", {
-			value: {
-				id: askValue(
-					WATCH,
-					{ name, options: { recursive: !!options.recursive } },
-					"watch"
-				)
-			},
-			enumerable: false
-		});
-		const { id } = this.handle;
+		let id;
+		try {
+			id = askValue(
+				WATCH,
+				{ name, options: { recursive: !!options.recursive } },
+				"watch",
+				` '${name}'`
+			);
+		} catch (error) {
+			throw Object.assign(error, { path: name, filename: name });
+		}
+		Object.defineProperty(this, "handle", { value: { id }, enumerable: false });
 		follow(id, (kind, about) => {
 			if (kind === "change") {
 				const [event, file] = about;

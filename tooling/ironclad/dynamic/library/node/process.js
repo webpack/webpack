@@ -164,7 +164,12 @@ const process = Object.assign(Object.create(EventEmitter.prototype), {
 			CHANGE,
 			`kill\0${target}\0${signal === undefined ? "SIGTERM" : signal}`
 		);
-		if (typeof answer === "number") throw systemError(answer, "kill");
+		if (typeof answer === "number") {
+			const error = systemError(answer, "kill");
+			// Without what the code means, as Node.js has it.
+			error.message = `kill ${error.code}`;
+			throw error;
+		}
 		return true;
 	},
 	nextTick(/** @type {unknown} */ callback, /** @type {unknown[]} */ ...args) {

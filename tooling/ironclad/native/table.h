@@ -3,7 +3,7 @@
 	Author Alexander Akait @alexander-akait
 */
 
-/* Calls through the module's table, included once after it is written. */
+/* Calls through the module's table, included after it is declared. */
 
 static inline UNUSED void (*callee(u32 index, u32 type))(void) {
 	if (UNLIKELY(index >= TABLE_SIZE)) trap("table index is out of bounds");
