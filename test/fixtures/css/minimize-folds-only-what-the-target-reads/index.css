@@ -1,0 +1,10 @@
+/* A shorthand is dropped whole where a longhand alone would go alone. */
+.flex-void { flex: span 2; flex-basis: 3px }
+.border-void-color { border-block-end-width: 2px; border-block-end-style: solid; border-block-end-color: color(--my 1 2 3) }
+.border-void-channel { border-top-width: 1px; border-top-style: solid; border-top-color: rgb(1 2) }
+.substitution-stray-bracket { border-bottom-width: 1px; border-bottom-width: var(--name, ()]) }
+.later-unread { margin: 1px; margin-top: 2px; margin-top: foo(1) }
+.trailing-dot { opacity: 1; opacity: 1. }
+.background-size { background-size: cov\000065r auto }
+.stray-parenthesis { contain-intrinsic-size: none) 0; color: red; top: 1px }
+.stray-parenthesis { left: 2px }

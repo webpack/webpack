@@ -1,0 +1,19 @@
+/* What a join leaves is settled as if it had been written in one block. */
+.inset { inset-inline: 1px }
+.inset { inset-inline-end: 2px }
+.overflow { overflow-x: hidden }
+.overflow { overflow-y: auto }
+.decoration { text-decoration: none solid; text-decoration-line: none; text-decoration-color: purple; text-decoration-thickness: from-font }
+.lone-value { stroke-dashoffset: calc(-1px); font-stretch: initial }
+.math-pair { inset-inline: calc(1px - 2px) calc(1px - 2px); inset-inline-end: 2px; inset-inline-start: 1px }
+.box-pack { -moz-box-pack: center }
+.box-pack { justify-content: center }
+.lowered { inset: 10px; top: 10px; right: 20px; bottom: 30px; left: 40px }
+.stack { font-family: system-ui, serif }
+.emphasis { text-emphasis: sesame; text-emphasis-color: #abc }
+.emphasis { text-emphasis: dot }
+.nested { overflow-y: scroll; &:hover { overflow-y: hidden } }
+.nested { overflow-y: visible; &:hover { overflow-y: visible } }
+@media print { .seam { top: 1px } }
+@media print { .seam { top: 2px } }
+.line-again { text-decoration: underline 2px dotted red; text-decoration-line: none }

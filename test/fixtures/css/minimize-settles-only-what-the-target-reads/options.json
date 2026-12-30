@@ -1,0 +1,8 @@
+[
+	{ "mode": "minify", "environment": { "browsers": ["chrome 80"] } },
+	{ "mode": "minify", "environment": { "browsers": ["edge 17"] } },
+	{
+		"mode": "minify",
+		"environment": { "browsers": ["chrome 60", "firefox 45"] }
+	}
+]

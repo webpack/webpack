@@ -1,0 +1,11 @@
+/* A name spelled like a color, an easing or a gradient is still a name. */
+.container-transparent { container-name: transparent }
+.container-color { container-name: rebeccapurple }
+.view-transition-color { view-transition-name: fuchsia }
+.grid-names { grid-row-start: Foo; grid-row-end: Bar }
+.grid-area-names { grid-area: Main; grid-column-end: Side }
+.list-style-name { list-style: transparent }
+.list-style-color { list-style: color(display-p3 1 0 0) }
+.list-style-scheme { list-style: light-dark(red, blue) }
+.easing-elsewhere { container-name: cubic-bezier(0, 0, 1, 1) }
+.scheme-elsewhere { width: light-dark(1px, 2px) }

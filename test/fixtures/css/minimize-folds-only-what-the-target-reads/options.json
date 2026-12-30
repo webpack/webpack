@@ -1,0 +1,5 @@
+[
+	{ "mode": "minify", "dropOverriddenDeclarations": true },
+	{ "mode": "minify", "transforms": { "rewriteEscapes": false } },
+	{ "mode": "minify", "environment": { "browsers": ["chrome 80"] } }
+]

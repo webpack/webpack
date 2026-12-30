@@ -41,7 +41,7 @@ a{inset:10px;inset:10px 20px 30px 40px}
 ## prints {"mode":"minify","environment":{"browsers":["chrome 80"]}}: code
 
 ```
-a{top:10px;right:10px;bottom:10px;left:10px;top:10px;right:20px;bottom:30px;left:40px}
+a{top:10px;right:20px;bottom:30px;left:40px}
 ```
 
 ## prints {"mode":"copy"}: code

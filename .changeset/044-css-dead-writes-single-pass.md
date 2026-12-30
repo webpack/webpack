@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Drop overridden CSS declarations in one pass and keep what each target reads.
+Minify CSS in one pass and keep names and what each target reads.
