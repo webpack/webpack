@@ -460,36 +460,6 @@ const MINIFIED_FAILURES = [
 	},
 	{
 		reason:
-			"an unused `new` of a built-in collection or buffer is dropped, though a replaced `set` or `add` or a refused option throws",
-		tests: [
-			"built-ins/ArrayBuffer/options-maxbytelength-allocation-limit.js (sloppy)",
-			"built-ins/ArrayBuffer/options-maxbytelength-allocation-limit.js (strict)",
-			"built-ins/ArrayBuffer/options-maxbytelength-diminuitive.js (sloppy)",
-			"built-ins/ArrayBuffer/options-maxbytelength-diminuitive.js (strict)",
-			"built-ins/ArrayBuffer/options-maxbytelength-excessive.js (sloppy)",
-			"built-ins/ArrayBuffer/options-maxbytelength-excessive.js (strict)",
-			"built-ins/ArrayBuffer/options-maxbytelength-negative.js (sloppy)",
-			"built-ins/ArrayBuffer/options-maxbytelength-negative.js (strict)",
-			"built-ins/Map/get-set-method-failure.js (sloppy)",
-			"built-ins/Map/get-set-method-failure.js (strict)",
-			"built-ins/Map/map-iterable-throws-when-set-is-not-callable.js (sloppy)",
-			"built-ins/Map/map-iterable-throws-when-set-is-not-callable.js (strict)",
-			"built-ins/Set/set-get-add-method-failure.js (sloppy)",
-			"built-ins/Set/set-get-add-method-failure.js (strict)",
-			"built-ins/Set/set-iterable-throws-when-add-is-not-callable.js (sloppy)",
-			"built-ins/Set/set-iterable-throws-when-add-is-not-callable.js (strict)",
-			"built-ins/WeakMap/get-set-method-failure.js (sloppy)",
-			"built-ins/WeakMap/get-set-method-failure.js (strict)",
-			"built-ins/WeakMap/set-not-callable-throws.js (sloppy)",
-			"built-ins/WeakMap/set-not-callable-throws.js (strict)",
-			"built-ins/WeakSet/add-not-callable-throws.js (sloppy)",
-			"built-ins/WeakSet/add-not-callable-throws.js (strict)",
-			"built-ins/WeakSet/get-add-method-failure.js (sloppy)",
-			"built-ins/WeakSet/get-add-method-failure.js (strict)"
-		]
-	},
-	{
-		reason:
 			"an unused computed key is dropped, though converting it to a property key throws",
 		tests: [
 			"staging/sm/expressions/computed-property-side-effects.js (sloppy)",
