@@ -18,7 +18,7 @@ const { Field, NodeType, Part } =
 const { addExports } = require("./commonjs-exports");
 
 /** @import { Hook, HookInterceptor, HookMap } from "tapable" */
-/** @import { Compiler, Compilation, Configuration, ExternalModule, Module, NormalModule, javascript } from "../../../" */
+/** @import { AsyncDependenciesBlock, Compiler, Compilation, Configuration, Dependency, ExternalModule, Module, NormalModule, javascript } from "../../../" */
 /** @import { CommonJsExports } from "./commonjs-exports.js" */
 /** @import { JavascriptNodeReader } from "../../../lib/javascript/JavascriptParser.js" */
 
@@ -413,6 +413,17 @@ const kindOf = (module) => {
 };
 
 /**
+ * The connections of webpack's graph stand in the order their modules were
+ * found in, another at each build.
+ * @param {Module | AsyncDependenciesBlock} block a module, or a block of one
+ * @returns {Dependency[]} what it asks for, in the order of its source, then what its blocks do
+ */
+const dependenciesOf = ({ dependencies, blocks }) => [
+	...dependencies,
+	...blocks.flatMap(dependenciesOf)
+];
+
+/**
  * Turns webpack's graph into the files of a program.
  */
 class ProgramGraph {
@@ -496,15 +507,12 @@ class ProgramGraph {
 	 * @returns {void}
 	 */
 	addRequests(module, made) {
-		for (const connection of this.compilation.moduleGraph.getOutgoingConnections(
-			module
-		)) {
-			const { dependency } = connection;
-			if (!dependency || !("request" in dependency)) continue;
+		for (const dependency of dependenciesOf(module)) {
+			const asked = this.compilation.moduleGraph.getModule(dependency);
+			if (asked === null || !("request" in dependency)) continue;
 			if (dependency.type === "require.resolve") {
 				const { request } = /** @type {{ request: string }} */ (dependency);
-				const { module: found } = connection;
-				const file = found && found.nameForCondition();
+				const file = asked.nameForCondition();
 				made.resolves.set(request, file ? file.replace(/\0/g, "") : request);
 				continue;
 			}
@@ -516,7 +524,7 @@ class ProgramGraph {
 			) {
 				continue;
 			}
-			const target = this.fileOf(connection.module);
+			const target = this.fileOf(asked);
 			if (target === null) continue;
 			const { request, optional, attributes } =
 				/** @type {{ request: string, optional?: boolean, attributes?: Record<string, string> }} */

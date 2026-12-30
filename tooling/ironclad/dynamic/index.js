@@ -19,13 +19,13 @@ const { compile } = require("../compile");
 const { HEAP_START } = require("../heap");
 const { splitAutomatic } = require("./automatic");
 const { planBoundary } = require("./boundary");
-const { threadBranches } = require("./branches");
 const { linkBoundary } = require("./crossings");
 const { ProgramTypes } = require("./declared");
 const { ProgramEmitter } = require("./emit");
 const { inlineCalls } = require("./inline");
 const { INTRINSICS } = require("./intrinsics");
 const { globalsOf, lowerProgram } = require("./lower");
+const { optimizeModule, shapesOf } = require("./optimize");
 const { asksForCalls, reach, takeApart, usesOf } = require("./reach");
 const { fillOnUse } = require("./segments");
 const { addSites } = require("./sites");
@@ -264,47 +264,6 @@ const withSettings = (binaryen, { debugInfo, optimize }, run) => {
 		binaryen.setOptimizeLevel(level);
 		binaryen.setShrinkLevel(shrink);
 		binaryen.setOneCallerInlineMaxSize(oneCaller);
-	}
-};
-
-// What makes one of calls that stand in two places, whose sites it leaves to
-// chance: of whole functions alike, and of the ends of branches alike.
-const MERGING = ["duplicate-function-elimination", "code-folding"];
-
-/**
- * Has what a function seldom goes to as it starts stay out of it: see
- * `emitAgain` and `otherName` of `emit.js`.
- * @param {BinaryenModule} module the module
- * @param {Binaryen} binaryen Binaryen
- * @returns {void}
- */
-const keepApart = (module, binaryen) => {
-	for (const pattern of ["*+", "*?"]) {
-		binaryen.setPassArgument("no-inline", pattern);
-		module.runPasses(["no-inline"]);
-	}
-	binaryen.setPassArgument("no-inline", null);
-};
-
-/**
- * Optimizes a module so that each call that is left stands where it did.
- * @param {BinaryenModule} module the module
- * @param {Binaryen} binaryen Binaryen
- * @param {Set<string>} thrown the functions of the runtime the program calls that may throw
- * @returns {void}
- */
-const optimizeApart = (module, binaryen, thrown) => {
-	// Put in the function that calls it, it would stand nowhere.
-	for (const name of thrown) {
-		binaryen.setPassArgument("no-inline", name);
-		module.runPasses(["no-inline"]);
-	}
-	binaryen.setPassArgument("no-inline", null);
-	for (const pass of MERGING) binaryen.addPassToSkip(pass);
-	try {
-		module.optimize();
-	} finally {
-		binaryen.clearPassesToSkip();
 	}
 };
 
@@ -1005,6 +964,13 @@ const addLibrary = (module, binaryen, program, units, signatures, base) => {
  * @property {LibraryParts=} parts what the library is made of, for that; none with the evaluator, which may ask for any of it
  */
 
+/**
+ * @typedef {Pick<Library, "units" | "parts">} LibraryMakeup
+ */
+
+// For a program that has only what it reaches of the library.
+const NO_LIBRARY = { binary: new Uint8Array(), functions: 0, statics: 0 };
+
 // Each library, by the parts it has.
 /** @type {Map<string, Promise<Library>>} */
 const building = new Map();
@@ -1275,15 +1241,10 @@ const buildRuntime = async (evaluates, boundary) => {
 };
 
 /**
- * Compiles the runtime and the library.
  * @param {string[]} linked the parts of the library it has
- * @param {Boundary=} boundary the strict files compiled with them
- * @returns {Promise<Library>} them
+ * @returns {Promise<{ units: Unit[], program: LoweredProgram, parts: LibraryParts | undefined }>} the library's files, lowered, and what they are made of
  */
-const buildLibrary = async (linked, boundary) => {
-	const evaluates = linked.includes(EVALUATOR_PART);
-	const binaryen = await loadBinaryen();
-	const { runtime, signatures, base } = await buildRuntime(evaluates, boundary);
+const lowerLibrary = async (linked) => {
 	const units = await libraryUnits(linked);
 	/** @type {LibraryParts | undefined} */
 	let parts;
@@ -1291,7 +1252,7 @@ const buildLibrary = async (linked, boundary) => {
 		units,
 		KEYS,
 		false,
-		evaluates
+		linked.includes(EVALUATOR_PART)
 			? undefined
 			: (parsed, lowered) => {
 					parts = takeApart(
@@ -1301,6 +1262,20 @@ const buildLibrary = async (linked, boundary) => {
 					);
 				}
 	);
+	return { units, program, parts };
+};
+
+/**
+ * Compiles the runtime and the library.
+ * @param {string[]} linked the parts of the library it has
+ * @param {Boundary=} boundary the strict files compiled with them
+ * @returns {Promise<Library>} them
+ */
+const buildLibrary = async (linked, boundary) => {
+	const evaluates = linked.includes(EVALUATOR_PART);
+	const binaryen = await loadBinaryen();
+	const { runtime, signatures, base } = await buildRuntime(evaluates, boundary);
+	const { units, program, parts } = await lowerLibrary(linked);
 	const module = binaryen.readBinary(runtime);
 	try {
 		module.setFeatures(features(binaryen, boundary));
@@ -1309,9 +1284,8 @@ const buildLibrary = async (linked, boundary) => {
 		if (!module.validate()) {
 			throw new Error("the dynamic library is not valid WebAssembly");
 		}
-		return withSettings(binaryen, { debugInfo: true, optimize: 2 }, () => {
-			keepApart(module, binaryen);
-			module.optimize();
+		return withSettings(binaryen, { debugInfo: true, optimize: 3 }, () => {
+			optimizeModule(module, binaryen, { isLibrary: true });
 			return {
 				binary: addSites(module.emitBinary(), "", null, true),
 				signatures,
@@ -1426,6 +1400,27 @@ const loadLibrary = (parts = []) => {
 		building.set(key, library);
 	}
 	return library;
+};
+
+// What each library is made of, by the parts it has.
+/** @type {Map<string, Promise<LibraryMakeup>>} */
+const makeups = new Map();
+
+/**
+ * @param {string[]} parts the parts of the library it has
+ * @returns {Promise<LibraryMakeup>} what a library is made of, for a program that is compiled with a runtime of its own
+ */
+const loadMakeup = (parts) => {
+	const key = parts.join("+");
+	let makeup = makeups.get(key);
+	if (makeup === undefined) {
+		makeup = readOrBuild(builtCache("makeup", parts), async () => {
+			const { units, parts: made } = await lowerLibrary(parts);
+			return { units: units.length, parts: made };
+		});
+		makeups.set(key, makeup);
+	}
+	return makeup;
 };
 
 // The last library with strict files of a program's own, by what decided it.
@@ -1595,10 +1590,12 @@ const compileDynamic = async (
 		evaluates === undefined ? namesEvaluation(units) : evaluates;
 	if (isEvaluating) linked.unshift(EVALUATOR_PART);
 	const isReduced = !isSplit && !isEvaluating;
-	let library = await (boundary === undefined || isReduced
+	// Without its binary where another follows: what the program reaches decides which.
+	const { units: first, parts: made } = await (boundary === undefined
 		? loadLibrary(linked)
-		: loadMixedLibrary(boundary, linked));
-	const first = library.units;
+		: isReduced
+			? loadMakeup(linked)
+			: loadMixedLibrary(boundary, linked));
 	/** @type {ProgramUses | undefined} */
 	let uses;
 	const program = lowerProgram(
@@ -1621,25 +1618,33 @@ const compileDynamic = async (
 		uses === undefined
 			? null
 			: reach(
-					/** @type {LibraryParts} */ (library.parts),
+					/** @type {LibraryParts} */ (made),
 					program,
 					uses,
 					{ places: placesOf(units, boundary), calls: HOST_FUNCTIONS },
 					(own) => lowerProgram(own, KEYS)
 				);
 	inlineCalls(program, isSmall ? program.functions.length : 0);
-	if (boundary !== undefined && isReduced) {
-		library =
-			reached === null
+	/** @type {Library | undefined} */
+	const library =
+		boundary === undefined
+			? await loadLibrary(linked)
+			: reached === null
 				? await loadMixedLibrary(boundary, linked)
-				: { ...library, ...(await loadMixedRuntime(boundary)) };
-	}
-	let base = isSplit ? undefined : library.statics;
+				: undefined;
+	const {
+		runtime,
+		signatures,
+		base: heap
+	} = library || (await loadMixedRuntime(/** @type {Boundary} */ (boundary)));
+	const { binary: whole, functions, statics } = library || NO_LIBRARY;
+	let base = isSplit ? undefined : statics;
 	const module = isSplit
 		? new binaryen.Module()
-		: binaryen.readBinary(reached === null ? library.binary : library.runtime);
+		: binaryen.readBinary(reached === null ? whole : runtime);
 	try {
 		module.setFeatures(features(binaryen, boundary));
+		const optimized = shapesOf(module, binaryen);
 		if (isSplit) {
 			module.addMemoryImport(MEMORY, "library", MEMORY);
 			module.addTableImport(TABLE, "library", "table");
@@ -1657,19 +1662,19 @@ const compileDynamic = async (
 				binaryen,
 				reached.program,
 				reached.units,
-				library.signatures,
-				library.base
+				signatures,
+				heap
 			);
 		}
 		const hasSites = isEvaluating || asksForCalls(program);
 		const tableBase =
-			reached === null ? library.functions : reached.program.functions.length;
+			reached === null ? functions : reached.program.functions.length;
 		const { start, end, emitter } = addProgram(module, binaryen, program, {
 			units,
 			first,
 			prefix: "program:",
 			tableBase,
-			signatures: library.signatures,
+			signatures,
 			isSplit,
 			base,
 			cold: isSmall ? program.functions.length : 0,
@@ -1687,7 +1692,7 @@ const compileDynamic = async (
 				module.block(null, [
 					module.call(
 						/** @type {string} */ (names.get("reserve")),
-						[module.i32.const(library.base), module.i32.const(end)],
+						[module.i32.const(heap), module.i32.const(end)],
 						binaryen.none
 					),
 					module.call(
@@ -1722,13 +1727,12 @@ const compileDynamic = async (
 			binaryen,
 			{ debugInfo: keepNames, optimize: 3 },
 			() => {
-				if (optimize) keepApart(module, binaryen);
-				if (optimize && hasSites) {
-					optimizeApart(module, binaryen, emitter.throwing);
-				} else if (optimize) {
-					module.optimize();
+				if (optimize) {
+					optimizeModule(module, binaryen, {
+						optimized,
+						thrown: hasSites ? emitter.throwing : undefined
+					});
 				}
-				if (optimize) threadBranches(module, binaryen);
 				if (!hasSites) return module.emitBinary();
 				binaryen.setDebugInfo(true);
 				const { binary: named, sourceMap } = module.emitBinary("sites");
@@ -1744,7 +1748,7 @@ const compileDynamic = async (
 			binary: /** @type {Uint8Array<ArrayBuffer>} */ (binary),
 			...(choices !== undefined && { choices }),
 			...(isSplit && {
-				library: /** @type {Uint8Array<ArrayBuffer>} */ (library.binary)
+				library: /** @type {Uint8Array<ArrayBuffer>} */ (whole)
 			})
 		};
 	} finally {
