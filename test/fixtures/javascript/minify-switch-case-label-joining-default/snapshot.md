@@ -105,24 +105,24 @@ Program[0,567] sourceType="module"
 function kind(name, event) {
   switch (name) {
     case "paste":
-    return null;
+      return null;
     case "keypress":
-    if (event.char) return event.char;
-    return null;
+      if (event.char) return event.char;
+      return null;
     case "compositionend":
-    return event.data;
+      return event.data;
     default:
-    return null;
+      return null;
   }
 }
 function unknown(name, other) {
   switch (name) {
     case "paste":
-    return null;
+      return null;
     case other:
-    return 1;
+      return 1;
     default:
-    return null;
+      return null;
   }
 }
 console.log(

@@ -69,7 +69,7 @@ const object = {
     return 1;
   },
   set value(next) {},
-  async* generator() {},
+  async *generator() {},
   arrow: (x) => x,
 };
 ```
@@ -171,7 +171,7 @@ const object = {
     return 1;
   },
   set value(next: number) {},
-  async* generator<T>(): AsyncGenerator<T> {},
+  async *generator<T>(): AsyncGenerator<T> {},
   arrow: (x: number): number => x,
 };
 ```

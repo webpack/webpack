@@ -165,21 +165,21 @@ function expected() {
 function sum(value) {
   switch (value + 1) {
     case expected():
-    console.log("sum matched");
+      console.log("sum matched");
   }
 }
 function folded(value) {
   var label = "Bar" + value / 4;
   switch (label) {
     case "Bar1":
-    console.log("folded matched", value);
+      console.log("folded matched", value);
   }
 }
 function either(a, b) {
   var picked = a || b;
   switch (picked) {
     case 0:
-    console.log("either zero");
+      console.log("either zero");
   }
 }
 sum(loud);
@@ -191,7 +191,7 @@ either(0, 3);
 function masked(value) {
   switch (value & 4) {
     case 0:
-    console.log("masked zero", value);
+      console.log("masked zero", value);
   }
 }
 masked(1);

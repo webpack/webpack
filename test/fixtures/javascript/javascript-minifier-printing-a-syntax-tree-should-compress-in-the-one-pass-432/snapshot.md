@@ -33,8 +33,8 @@ Program[0,50] sourceType="module"
 function f() {
   switch (foo()) {
     case g():
-    let x = 1;
-    h(x);
+      let x = 1;
+      h(x);
   }
 }
 ```

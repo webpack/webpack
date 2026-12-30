@@ -83,21 +83,21 @@ function run(x) {
   var log = [];
   switch (x) {
     case -4:
-    break;
+      break;
     case -4:
-    break;
+      break;
     case 0:
   }
   switch (x) {
     case 1:
-    log.push("a");
-    break;
+      log.push("a");
+      break;
     case 2:
-    log.push("b");
-    break;
+      log.push("b");
+      break;
     case 1:
-    log.push("a");
-    break;
+      log.push("a");
+      break;
   }
   return log;
 }

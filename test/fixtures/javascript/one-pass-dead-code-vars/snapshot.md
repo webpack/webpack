@@ -197,7 +197,7 @@ console.log(g());
 function k(n) {
   switch (n) {
     case 1:
-    throw new Error("x");
+      throw new Error("x");
   }
   label: {
     if (n) break label;

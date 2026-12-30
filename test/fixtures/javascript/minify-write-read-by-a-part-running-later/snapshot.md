@@ -259,10 +259,10 @@ function hit(value) {
 function tests(value) {
   switch (value) {
     case value = 0:
-    hit(value);
-    break;
+      hit(value);
+      break;
     case value = "text":
-    hit(value);
+      hit(value);
   }
 }
 function declares(value) {

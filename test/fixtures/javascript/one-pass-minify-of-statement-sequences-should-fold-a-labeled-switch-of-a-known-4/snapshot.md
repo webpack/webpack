@@ -42,10 +42,10 @@ Program[0,72] sourceType="module"
 function s(x, y) {
   A: switch (1) {
     case 1:
-    x();
-    if (y()) break;
-    if (x()) break A;
-    y();
+      x();
+      if (y()) break;
+      if (x()) break A;
+      y();
   }
 }
 ```

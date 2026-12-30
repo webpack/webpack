@@ -21,7 +21,7 @@ Program[0,39] sourceType="module"
 ```
 switch (1) {
   default:
-  ;
+    ;
 }
 switch (1) {}
 ```

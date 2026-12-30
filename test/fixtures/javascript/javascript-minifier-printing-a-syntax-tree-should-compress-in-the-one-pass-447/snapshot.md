@@ -28,7 +28,7 @@ Program[0,43] sourceType="module"
 function f() {
   switch (-x) {
     case typeof y:
-    g();
+      g();
   }
 }
 ```

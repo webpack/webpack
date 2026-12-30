@@ -112,9 +112,9 @@ function t(v) {
 var a = 0, b = 1;
 switch (0) {
   default:
-  b = 2;
+    b = 2;
   case a:
-  a = 3;
+    a = 3;
   case 0:
 }
 console.log(a, b);
@@ -124,11 +124,11 @@ switch (t(1)) {
 }
 switch (2) {
   case t(6) || 2:
-  log.push("or");
+    log.push("or");
 }
 switch (3) {
   case t(7), 3:
-  log.push("sequence");
+    log.push("sequence");
 }
 console.log(log.join());
 ```

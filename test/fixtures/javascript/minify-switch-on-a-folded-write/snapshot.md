@@ -78,10 +78,10 @@ function pick(value) {
   }
   switch (next()) {
     case 2:
-    log.push("two", value);
-    break;
+      log.push("two", value);
+      break;
     default:
-    log.push("other", value);
+      log.push("other", value);
   }
 }
 pick(1);

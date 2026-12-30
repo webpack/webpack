@@ -96,7 +96,7 @@ function shadow() {
   try {
     switch (key) {
       case key:
-      let key;
+        let key;
     }
   } catch (error) {
     console.log(error.name);

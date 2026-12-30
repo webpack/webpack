@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js refuses it (ERR_INVALID_TYPESCRIPT_SYNTAX)",
+		"nodeBefore": 26,
+		"why": "Node.js before 26 reads `async satisfies` as an arrow function's start, where TypeScript reads a name and an operator"
+	}
+]

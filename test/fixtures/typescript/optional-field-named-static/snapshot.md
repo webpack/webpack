@@ -79,7 +79,7 @@ class Fields {
   static;
   a() {}
   static;
-  * b() {}
+  *b() {}
   static static;
   c() {}
 }
@@ -112,7 +112,7 @@ class Fields {
   static?;
   a() {}
   static?;
-  * b() {}
+  *b() {}
   static static?;
   c() {}
 }

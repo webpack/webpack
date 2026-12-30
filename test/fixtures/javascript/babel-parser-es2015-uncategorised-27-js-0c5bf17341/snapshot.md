@@ -24,8 +24,8 @@ Program[0,47] sourceType="module"
 ```
 switch (answer) {
   case 42:
-  let t = 42;
-  break;
+    let t = 42;
+    break;
 }
 ```
 

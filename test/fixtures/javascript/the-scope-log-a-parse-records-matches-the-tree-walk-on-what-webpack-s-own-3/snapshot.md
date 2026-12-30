@@ -30,9 +30,9 @@ Program[0,55] sourceType="module"
 ```
 switch (x) {
   case 1:
-  let y = 1;
-  y;
-  function z() {}
+    let y = 1;
+    y;
+    function z() {}
 }
 z;
 ```

@@ -99,7 +99,7 @@ Program[0,226] sourceType="module"
 label: if (a) b(); else c();
 switch (a) {
   case 1:
-  var s = 1;
+    var s = 1;
 }
 try {
   t();

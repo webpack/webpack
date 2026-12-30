@@ -159,10 +159,10 @@ globalThis.joined = [Infinity, "" + globalThis.value].join("");
 
 switch (1 / 0) {
   case 1 / 0:
-  globalThis.matched = true;
-  break;
+    globalThis.matched = true;
+    break;
   default:
-  globalThis.matched = false;
+    globalThis.matched = false;
 }
 ```
 

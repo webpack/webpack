@@ -22,7 +22,7 @@ Program[0,50] sourceType="module"
 ```
 switch (answer) {
   case 42:
-  bingo();
+    bingo();
 }
 ```
 

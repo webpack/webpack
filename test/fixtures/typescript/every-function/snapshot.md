@@ -2747,7 +2747,7 @@ new Foo((a) => d);
   {
     a(b) {},
     async e(f) {},
-    * g() {},
+    *g() {},
     get i() {
       return 1;
     },
@@ -2756,7 +2756,7 @@ new Foo((a) => d);
 );
 ({ a() {}, [b]() {}, c() {}, 1() {} });
 ({ get: 1, set: 2, async: 3, type: 4, get() {}, set() {}, async() {} });
-({ async* a() {} });
+({ async *a() {} });
 async(a);
 async(a, b);
 async(a);
@@ -3329,7 +3329,7 @@ new Foo((a: b): c => d);
   {
     a(b: c): d {},
     async e<T>(f: T): Promise<T> {},
-    * g(): h {},
+    *g(): h {},
     get i(): j {
       return 1;
     },
@@ -3340,7 +3340,7 @@ new Foo((a: b): c => d);
 (
   { get: 1, set: 2, async: 3, type: 4, get<T>() {}, set<T>() {}, async<T>() {} }
 );
-({ async* a<T>(): b {} });
+({ async *a<T>(): b {} });
 async(a);
 async(a, b);
 async<T>(a);

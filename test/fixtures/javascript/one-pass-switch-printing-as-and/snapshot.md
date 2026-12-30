@@ -90,17 +90,17 @@ function t(v) {
 }
 switch (t(1)) {
   case 1:
-  log.push("one");
+    log.push("one");
 }
 log.push("between");
 switch (2) {
   case t(6) || 2:
-  log.push("or");
+    log.push("or");
 }
 switch (t(3)) {
   case 3:
-  log.push("three");
-  break;
+    log.push("three");
+    break;
 }
 console.log(log.join());
 ```

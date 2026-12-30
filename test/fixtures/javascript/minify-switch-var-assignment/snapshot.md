@@ -103,13 +103,13 @@ function pick(key) {
   var value;
   switch (key) {
     case 1:
-    value = key + 10;
-    break;
+      value = key + 10;
+      break;
     case 2:
-    value = key + 20;
-    break;
+      value = key + 20;
+      break;
     default:
-    value = key + 30;
+      value = key + 30;
   }
   return value;
 }
@@ -117,11 +117,11 @@ function shadow(key) {
   var value;
   switch (key) {
     case 1:
-    value = key;
-    break;
+      value = key;
+      break;
     default:
-    let value = key;
-    return value;
+      let value = key;
+      return value;
   }
   return value;
 }

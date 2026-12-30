@@ -29,11 +29,11 @@ Program[0,55] sourceType="module"
 ```
 switch (a) {
   case b:
-  let c = 1;
-  c;
-  break;
+    let c = 1;
+    c;
+    break;
   default:
-  d;
+    d;
 }
 ```
 

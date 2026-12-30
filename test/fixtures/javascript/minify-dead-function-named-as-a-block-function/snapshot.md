@@ -156,8 +156,7 @@ function before() {
 }
 function after(kind) {
   switch (kind) {
-    case 1:
-    {
+    case 1: {
       note(typeof later);
       break;
       if (note) {

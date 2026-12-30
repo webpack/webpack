@@ -100,24 +100,24 @@ function g(x) {
   if (x) switch ("bar") {
     default:
     case 0:
-    break;
+      break;
     case 1:
-    break;
-    {
-      var q = f();
-    }
+      break;
+      {
+        var q = f();
+      }
   }
   return q = 0;
 }
 function h(x) {
   switch (x) {
     case 0:
-    seen.push(2);
-    break;
+      seen.push(2);
+      break;
     case 1:
-    break;
-    var r;
-    f();
+      break;
+      var r;
+      f();
   }
   return r;
 }

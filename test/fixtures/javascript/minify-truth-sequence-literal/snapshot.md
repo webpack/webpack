@@ -307,8 +307,8 @@ function nestedTargets() {
   do {
     switch (1) {
       case 1:
-      events.push("switch");
-      break;
+        events.push("switch");
+        break;
     }
     for (var i = 0; i < 2; i++) {
       events.push("inner" + i);
@@ -321,8 +321,8 @@ function nestedTargets() {
   do {
     switch (1) {
       case 1:
-      events.push("switch continue");
-      continue;
+        events.push("switch continue");
+        continue;
     }
     events.push("unreachable");
   } while (false);

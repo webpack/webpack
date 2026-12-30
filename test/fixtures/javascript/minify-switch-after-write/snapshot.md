@@ -71,11 +71,11 @@ function update(item) {
     item.ready = true;
     switch (item.kind) {
       case 0:
-      return "none";
+        return "none";
       case 1:
-      return "one";
+        return "one";
       default:
-      return "many";
+        return "many";
     }
   }
 }

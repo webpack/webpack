@@ -71,18 +71,18 @@ function n() {
 }
 switch (m()) {
   case 1:
-  x();
+    x();
   case 2:
-  y();
+    y();
   case 3:
-  z();
+    z();
 }
 switch (n()) {
   case 1:
-  w();
-  break;
+    w();
+    break;
   case 1:
-  q();
+    q();
 }
 ```
 

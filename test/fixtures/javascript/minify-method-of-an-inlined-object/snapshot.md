@@ -155,7 +155,7 @@ Program[0,489] sourceType="module"
       log(value) {
         console.log(value);
       },
-      * steps() {
+      *steps() {
         yield 2;
       },
       async later() {

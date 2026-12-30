@@ -47,7 +47,7 @@ const k =
       let x = 1;
       switch (x) {
         case x:
-        async function x() {}
+          async function x() {}
       }
       return x;
     }

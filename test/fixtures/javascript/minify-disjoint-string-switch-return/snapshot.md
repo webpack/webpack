@@ -95,7 +95,7 @@ function f1() {
   var y = x / 4, z = "Bar" + y;
   switch (z) {
     case 0:
-    return g9;
+      return g9;
   }
 }
 function f2() {
@@ -104,14 +104,14 @@ function f2() {
   var z = "Bar" + y;
   switch (z) {
     case 0:
-    return g9;
+      return g9;
   }
 }
 function f3(x) {
   switch (x) {
     case 1:
-    var a = 3 - x;
-    return a;
+      var a = 3 - x;
+      return a;
   }
 }
 ```

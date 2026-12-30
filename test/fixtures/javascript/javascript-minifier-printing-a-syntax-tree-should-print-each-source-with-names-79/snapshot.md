@@ -116,7 +116,7 @@ class A extends B {
   static #x=1;
   get #y() {}
   set #y(v) {}
-  static async* [k]() {}
+  static async *[k]() {}
   a=1;
   static b;
   [k]=1;

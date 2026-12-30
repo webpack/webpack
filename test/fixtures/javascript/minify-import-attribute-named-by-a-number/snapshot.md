@@ -44,11 +44,8 @@ Program[0,241] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import data from "./data.json"with{ "0": "a", type: "json" };
-export * from "./other.json"with{
-  "1": "b",
-  type: "json"
-};
+import data from "./data.json" with { "0": "a", type: "json" };
+export * from "./other.json" with { "1": "b", type: "json" };
 console.log(data, { 0: 1, type: 2 });
 ```
 

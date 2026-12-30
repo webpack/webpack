@@ -404,8 +404,8 @@ r(1);
 p: {
   switch (1) {
     case 1:
-    if (i) console.log("sw"); else break p;
-    console.log("sw2");
+      if (i) console.log("sw"); else break p;
+      console.log("sw2");
   }
   console.log("after");
 }

@@ -131,32 +131,32 @@ function f(v) {
 function a(t) {
   switch (true) {
     case t:
-    f(1);
-    break;
+      f(1);
+      break;
     case false:
-    f(2);
-    break;
+      f(2);
+      break;
   }
 }
 function b(t) {
   switch (1) {
     case 2:
-    f(3);
+      f(3);
     case t:
-    f(4);
-    break;
+      f(4);
+      break;
     case 3:
-    f(5);
+      f(5);
     default:
-    f(6);
+      f(6);
   }
 }
 function c(t) {
   switch (1) {
     case 2:
-    var v = 1;
+      var v = 1;
     case t:
-    f(v);
+      f(v);
   }
 }
 a(true);

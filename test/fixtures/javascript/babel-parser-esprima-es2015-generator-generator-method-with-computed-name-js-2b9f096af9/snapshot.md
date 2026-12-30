@@ -25,7 +25,7 @@ Program[0,52] sourceType="module"
 ```
 (
   function* () {
-    return { * [yield iter]() {} };
+    return { *[yield iter]() {} };
   }
 );
 ```

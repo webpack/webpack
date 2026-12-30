@@ -536,7 +536,7 @@ class Counter {
 
 function counted(log) {
   return {
-    * [Symbol.iterator]() {
+    *[Symbol.iterator]() {
       log.push("next");
       yield 1;
     },

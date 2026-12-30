@@ -27,9 +27,9 @@ Program[0,101] sourceType="module"
 ```
 switch (1) {
   case bar:
-  bar();
+    bar();
   case 1:
-  other();
+    other();
 }
 ```
 

@@ -118,7 +118,7 @@ function returned(value) {
   switch (value) {
     case 1:
     default:
-    call("after return");
+      call("after return");
   }
 }
 function broken(value) {
@@ -128,7 +128,7 @@ function broken(value) {
     switch (value) {
       case 1:
       default:
-      call("after break");
+        call("after break");
     }
   }
 }
@@ -137,7 +137,7 @@ function thrown(value) {
   switch (value) {
     case 1:
     default:
-    call("after throw");
+      call("after throw");
   }
 }
 returned(1);

@@ -173,11 +173,11 @@ function pick(x) {
   var log = [];
   switch (x) {
     case 1:
-    log.push("one");
-    break;
-    log.push("dead");
+      log.push("one");
+      break;
+      log.push("dead");
     default:
-    log.push("other");
+      log.push("other");
   }
   return log.join();
 }
@@ -185,10 +185,10 @@ function only(x) {
   var out = "";
   switch (x) {
     case "bar":
-    break;
-    out += "dead";
+      break;
+      out += "dead";
     default:
-    out += "other";
+      out += "other";
   }
   return out;
 }
@@ -196,11 +196,11 @@ function hoists(x) {
   var out = "";
   switch (x) {
     case 1:
-    out += "a";
-    break;
-    var later = 1;
+      out += "a";
+      break;
+      var later = 1;
     default:
-    out += later;
+      out += later;
   }
   return out;
 }
@@ -208,12 +208,12 @@ function last(x) {
   var out = "";
   switch (x) {
     case 1:
-    out += "a";
-    break;
+      out += "a";
+      break;
     case 2:
-    out += "b";
-    break;
-    out += "dead";
+      out += "b";
+      break;
+      out += "dead";
   }
   return out;
 }

@@ -28,8 +28,8 @@ Program[0,50] sourceType="module"
 function f() {
   switch (a) {
     case 1:
-    b();
-    break;
+      b();
+      break;
     default:
   }
 }

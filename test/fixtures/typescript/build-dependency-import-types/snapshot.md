@@ -286,7 +286,7 @@ const t3 = typeof import("./v3.ts");
 label4: import("./v4.ts");
 switch (1) {
   case 1:
-  import("./v5.ts");
+    import("./v5.ts");
 }
 const p6 = import("./v6.ts");
 const a7 = [1].map(() => import("./v7.ts"));
@@ -759,7 +759,7 @@ const t3 = typeof import("./v3.ts");
 label4: import("./v4.ts");
 switch (1) {
   case 1:
-  import("./v5.ts");
+    import("./v5.ts");
 }
 const p6 = import("./v6.ts") as Promise<unknown>;
 const a7 = [1].map((): Promise<unknown> => import("./v7.ts"));

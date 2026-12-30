@@ -153,7 +153,7 @@ function walk(count) {
     type = parse(i);
     switch (type) {
       case 1:
-      log.push("odd");
+        log.push("odd");
     }
     i--;
   }
@@ -161,7 +161,7 @@ function walk(count) {
     type = parse(i);
     switch (type) {
       case 0:
-      log.push("even");
+        log.push("even");
     }
     i++;
   }
@@ -173,7 +173,7 @@ function kept(count) {
     type = parse(i);
     switch (type) {
       case 1:
-      log.push("odd");
+        log.push("odd");
     }
     i--;
   }

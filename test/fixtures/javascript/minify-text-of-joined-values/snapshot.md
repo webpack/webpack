@@ -346,7 +346,7 @@ say([["a"].concat(1).join(), 1]);
 say((() => "a\nb")().length);
 switch (1) {
   case say("a"), given(1):
-  say("case runs");
+    say("case runs");
 }
 say(String("abc".length));
 say("😀😀".replaceAll(1, 1, ...[1, 2]));
@@ -377,7 +377,7 @@ say(Math.sin(...[1, 2]) < 1);
 Math.sin(...[1, 2]);
 switch (1) {
   case say, given:
-  say("never");
+    say("never");
 }
 String("abc".length);
 say(0) || [[say(1)].concat(1).join(), 2];

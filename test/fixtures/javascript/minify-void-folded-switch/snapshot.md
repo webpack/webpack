@@ -47,10 +47,10 @@ const result =
   function () {
     switch (-0) {
       case 0:
-      console.log("hit");
-      break;
+        console.log("hit");
+        break;
       default:
-      throw 0;
+        throw 0;
     }
   }();
 console.log(result);

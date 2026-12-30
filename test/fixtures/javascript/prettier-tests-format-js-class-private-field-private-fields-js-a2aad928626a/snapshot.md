@@ -260,8 +260,8 @@ class E {
   #b() {}
   get #c() {}
   set #c(bar) {}
-  * #d() {}
-  async* #e() {}
+  *#d() {}
+  async *#e() {}
   get #f() {}
   set #f(taz) {}
 }

@@ -199,10 +199,10 @@ function inSwitch(kind) {
     let held = 4;
     switch (kind) {
       case 1:
-      function held() {
-        return 7;
-      }
-      note(held());
+        function held() {
+          return 7;
+        }
+        note(held());
     }
   }
   note(held);
@@ -237,10 +237,10 @@ function inCatch(kind) {
   } catch ({ held }) {
     switch (kind) {
       case 1:
-      function held() {
-        return 6;
-      }
-      note(held());
+        function held() {
+          return 6;
+        }
+        note(held());
     }
   }
   note(held);

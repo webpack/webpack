@@ -195,8 +195,8 @@ function dead(x) {
 function last(x) {
   out: switch (x) {
     case 1:
-    log.push("last", x);
-    break out;
+      log.push("last", x);
+      break out;
   }
 }
 function prefixed(x) {

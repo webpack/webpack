@@ -124,9 +124,9 @@ export function k(r) {
   a = r();
   switch (r) {
     case 1:
-    var c;
-    c = r();
-    r(c, c);
+      var c;
+      c = r();
+      r(c, c);
   }
   return [a, a];
 }

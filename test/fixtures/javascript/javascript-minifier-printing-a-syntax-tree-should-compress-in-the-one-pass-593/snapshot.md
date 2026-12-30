@@ -127,7 +127,7 @@ do {} while (0);
 do {
   switch (a) {
     case 1:
-    b();
+      b();
   }
 } while (0);
 do {

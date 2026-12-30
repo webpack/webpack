@@ -18,7 +18,7 @@ Program[0,37] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import "foo"assert{ type: "json" };
+import "foo" assert { type: "json" };
 ```
 
 ## prints {"mode":"minify"}: code

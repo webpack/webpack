@@ -121,10 +121,10 @@ function chosen(node) {
   var kind;
   switch (node.tag) {
     case 5:
-    kind = "five";
-    break;
+      kind = "five";
+      break;
     default:
-    kind = "other";
+      kind = "other";
   }
   return kind;
 }
@@ -132,11 +132,11 @@ function chosenLet(node) {
   let kind;
   switch (node.tag) {
     case 5:
-    kind = "five";
-    break;
+      kind = "five";
+      break;
     default:
-    kind = "other";
-    break;
+      kind = "other";
+      break;
   }
   return kind;
 }
@@ -144,9 +144,9 @@ function fallsThrough(node) {
   var kind;
   switch (node.tag) {
     case 5:
-    kind = "five";
+      kind = "five";
     default:
-    kind = "other";
+      kind = "other";
   }
   return kind;
 }

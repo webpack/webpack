@@ -280,9 +280,9 @@ class Annotated {
 }
 class Generators {
   get;
-  * a() {}
+  *a() {}
   static;
-  * b() {}
+  *b() {}
 }
 class Statics {
   static static;
@@ -373,9 +373,9 @@ class Annotated {
 }
 class Generators {
   get: string;
-  * a() {}
+  *a() {}
   static?: string;
-  * b() {}
+  *b() {}
 }
 class Statics {
   static static?: string;

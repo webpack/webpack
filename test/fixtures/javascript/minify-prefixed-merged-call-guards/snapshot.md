@@ -725,7 +725,7 @@ Program[0,2084] sourceType="module"
     function f(a, b) {
       let w;
       const xs = {
-        * [Symbol.iterator]() {
+        *[Symbol.iterator]() {
           seen.push("spread");
           w = (x) => ["last", x];
           yield b;

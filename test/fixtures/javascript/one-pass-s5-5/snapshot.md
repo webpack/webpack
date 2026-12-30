@@ -112,20 +112,20 @@ var result;
 function runs(kind) {
   switch (kind) {
     case 1:
-    one();
-    break;
+      one();
+      break;
     default:
-    other();
+      other();
   }
   console.log("after");
 }
 function sets(kind) {
   switch (kind) {
     case 1:
-    result = "one";
-    break;
+      result = "one";
+      break;
     default:
-    result = "other";
+      result = "other";
   }
 }
 runs(1);

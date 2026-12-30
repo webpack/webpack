@@ -133,9 +133,8 @@ const seen = {};
 function block(kind, ends) {
   switch (kind) {
     case 1:
-    break;
-    default:
-    {
+      break;
+    default: {
       if (!ends) seen.block = kind; else return "ends";
     }
   }
@@ -144,12 +143,12 @@ function nested(kind, ends) {
   const known = 2;
   switch (kind) {
     case 1:
-    break;
+      break;
     default:
-    switch (known) {
-      case 2:
-      if (!ends) seen.nested = kind; else return "ends";
-    }
+      switch (known) {
+        case 2:
+          if (!ends) seen.nested = kind; else return "ends";
+      }
   }
 }
 console.log(

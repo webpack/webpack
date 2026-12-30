@@ -30,7 +30,7 @@ Program[0,132] sourceType="module"
 ```
 if (debug) switch (level) {
   case 1:
-  warn();
+    warn();
 } else console.log("off");
 ```
 

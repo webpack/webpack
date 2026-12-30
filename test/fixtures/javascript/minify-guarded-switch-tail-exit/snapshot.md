@@ -99,7 +99,7 @@ function exits(value) {
     switch (value()) {
       case 1:
       default:
-      return;
+        return;
     }
   } else ;
 }
@@ -107,9 +107,9 @@ function runs(value) {
   if (push("tested"), 1) {
     switch (value) {
       case 1:
-      push("one");
+        push("one");
       default:
-      return;
+        return;
     }
   } else ;
 }

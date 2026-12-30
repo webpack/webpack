@@ -942,13 +942,13 @@ const shapes = [
     L: do {
       switch (n) {
         case 1:
-        log("one");
-        continue L;
-        default:
-        for (;;) {
-          log("d");
+          log("one");
           continue L;
-        }
+        default:
+          for (;;) {
+            log("d");
+            continue L;
+          }
       }
       log("mid");
     } while (false);

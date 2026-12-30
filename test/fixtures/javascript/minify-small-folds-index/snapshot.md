@@ -1500,30 +1500,30 @@ function switches(log, done) {
     log.push("before");
     switch (1) {
       case 1:
-      log.push("one");
-      if (done) break found;
-      log.push("two");
+        log.push("one");
+        if (done) break found;
+        log.push("two");
     }
   }
   if (done) switch (1) {
     case 1:
-    log.push("bare");
-    if (log.length) log.push("again");
+      log.push("bare");
+      if (log.length) log.push("again");
   }
   try {
     switch (1) {
       case 1:
-      log.push("try");
-      if (done) return log;
-      log.push("after");
+        log.push("try");
+        if (done) return log;
+        log.push("after");
     }
   } finally {}
   if (log.length) {
     switch (1) {
       case 1:
-      log.push("body");
-      if (done) return log;
-      log.push("end");
+        log.push("body");
+        if (done) return log;
+        log.push("end");
     }
   }
   return log;

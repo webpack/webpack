@@ -329,9 +329,9 @@ function inBlocks(a) {
     {
       K: switch (a) {
         case 1:
-        n("one");
+          n("one");
         default:
-        n("rest");
+          n("rest");
       }
     }
   }
@@ -340,11 +340,11 @@ function pastContinue(a) {
   do {
     switch (1) {
       case 1:
-      continue;
+        continue;
     }
     M: switch (a) {
       case 1:
-      n("never");
+        n("never");
       default:
     }
   } while (false);

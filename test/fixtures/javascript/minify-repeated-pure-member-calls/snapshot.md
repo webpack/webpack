@@ -137,7 +137,7 @@ globalThis.runRealCall = function (values) {
   return read;
 };
 const values = {
-  * [Symbol.iterator]() {
+  *[Symbol.iterator]() {
     console.log("spread");
     yield 7;
   },

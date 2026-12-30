@@ -24,7 +24,7 @@ Program[0,29] sourceType="module"
 ```
 if (c) switch (q()) {
   default:
-  g();
+    g();
 }
 ```
 

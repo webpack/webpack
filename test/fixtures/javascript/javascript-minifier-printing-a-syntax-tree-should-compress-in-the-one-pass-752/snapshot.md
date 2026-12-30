@@ -90,33 +90,33 @@ Program[0,346] sourceType="module"
 function a(x) {
   switch (x) {
     case 0:
-    return g();
+      return g();
     case 1:
-    return g();
+      return g();
   }
 }
 function b(x) {
   switch (x) {
     case 0:
-    return g();
+      return g();
     case 1:
-    return g();
+      return g();
   }
 }
 function c(x) {
   switch (x) {
     case 0:
-    return tag`x`;
+      return tag`x`;
     case 1:
-    return tag`x`;
+      return tag`x`;
   }
 }
 function d(x) {
   switch (x) {
     case 0:
-    return () => tag`x`;
+      return () => tag`x`;
     case 1:
-    return () => tag`x`;
+      return () => tag`x`;
   }
 }
 ```

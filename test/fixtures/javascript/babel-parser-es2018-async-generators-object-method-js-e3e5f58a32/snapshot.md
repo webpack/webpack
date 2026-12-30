@@ -37,7 +37,7 @@ Program[0,134] sourceType="module"
 
 ```
 const query = {
-  async* queryAll(ids) {
+  async *queryAll(ids) {
     for (const id of ids) {
       yield await this.query(id);
     }

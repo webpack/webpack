@@ -127,17 +127,17 @@ function tested(x, y) {
 function cased(a) {
   switch (a) {
     case 3:
-    use("three");
+      use("three");
     case 2:
     case 1:
-    break;
+      break;
     default:
   }
   switch (a) {
     case 4:
-    use("four");
+      use("four");
     case 5:
-    use("five");
+      use("five");
   }
 }
 tested(0, 1);

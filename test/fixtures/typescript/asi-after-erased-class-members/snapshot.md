@@ -56,7 +56,7 @@ class B {
   [1]() {}
 }
 class C {
-  * n() {}
+  *n() {}
 }
 ```
 
@@ -132,7 +132,7 @@ class B {
 }
 class C {
   declare x;
-  * n() {}
+  *n() {}
 }
 ```
 

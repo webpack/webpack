@@ -174,7 +174,7 @@ function first() {
   var divided = sum / 4, key = "Bar" + divided;
   switch (key) {
     case 0:
-    return missing;
+      return missing;
   }
   return "first";
 }
@@ -183,7 +183,7 @@ function second() {
   var divided = sum / 4, key = "Bar" + divided;
   switch (key) {
     case 0:
-    return missing;
+      return missing;
   }
   return "second";
 }

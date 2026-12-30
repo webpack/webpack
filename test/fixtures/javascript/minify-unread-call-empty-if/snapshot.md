@@ -148,10 +148,10 @@ Program[0,602] sourceType="module"
     function check(type, props, kind) {
       switch (kind) {
         case 13:
-        warnOnly(type, props);
-        break;
+          warnOnly(type, props);
+          break;
         case 1:
-        log.push("one");
+          log.push("one");
       }
       warnThenRun(props);
       exitThenWarn(props);

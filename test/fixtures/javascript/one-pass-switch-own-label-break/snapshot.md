@@ -163,38 +163,38 @@ Program[0,872] sourceType="module"
 function single(value) {
   pick: switch (value) {
     case 1:
-    console.log("single");
-    break pick;
+      console.log("single");
+      break pick;
   }
 }
 function idle(value) {
   outer: inner: switch (value) {
     case 2:
-    break inner;
+      break inner;
     case 1:
-    break outer;
+      break outer;
   }
   return "idle";
 }
 function looped(value, list) {
   pick: switch (value) {
     case 1:
-    for (const item of list) {
-      if (item) break pick;
-      console.log("item", item);
-    }
+      for (const item of list) {
+        if (item) break pick;
+        console.log("item", item);
+      }
     case 2:
-    console.log("fell", value);
+      console.log("fell", value);
   }
 }
 function partial(value, flag) {
   pick: switch (value) {
     case 1:
-    if (flag) break pick;
-    console.log("partial");
-    break;
+      if (flag) break pick;
+      console.log("partial");
+      break;
     default:
-    console.log("default");
+      console.log("default");
   }
 }
 single(1);

@@ -143,7 +143,7 @@ function plain(x) {
   first();
   if (x) switch (1) {
     case 2:
-    x();
+      x();
   }
   log.push("plain", x);
 }
@@ -151,7 +151,7 @@ function labeled(x) {
   first();
   if (x) A: switch (1) {
     case 2:
-    x();
+      x();
   }
   log.push("labeled", x);
 }

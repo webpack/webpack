@@ -125,7 +125,7 @@ class Point extends Base {
     return 0;
   }
   set length(value) {}
-  async* items(value) {}
+  async *items(value) {}
   optional() {}
   static {
     Point.count = 1;
@@ -335,7 +335,7 @@ class Point<T> extends Base<T> implements Comparable<Point<T>>, Serializable {
     return 0;
   }
   protected set length(value: number) {}
-  private async* items<U>(this: Point<T>, value: U): AsyncGenerator<U> {}
+  private async *items<U>(this: Point<T>, value: U): AsyncGenerator<U> {}
   optional?(): void {}
   static {
     Point.count = 1;

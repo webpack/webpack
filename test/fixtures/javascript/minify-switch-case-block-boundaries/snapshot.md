@@ -159,14 +159,12 @@ Program[0,727] sourceType="module"
 "use strict";
 function lexical(value) {
   switch (value) {
-    case 1:
-    {
+    case 1: {
       let local = "inner";
       console.log(local);
       break;
     }
-    default:
-    {
+    default: {
       console.log("outer");
       break;
     }
@@ -174,15 +172,13 @@ function lexical(value) {
 }
 function nested(value) {
   switch (value) {
-    default:
-    {
+    default: {
       {
         console.log("nested default");
         break;
       }
     }
-    case 1:
-    {
+    case 1: {
       {
         console.log("nested one");
         break;
@@ -192,8 +188,7 @@ function nested(value) {
 }
 function target(value) {
   switch (value) {
-    case 1:
-    {
+    case 1: {
       for (var i = 0; i < 2; i++) {
         console.log(i);
         break;
@@ -201,8 +196,7 @@ function target(value) {
       console.log("after loop");
       break;
     }
-    default:
-    {
+    default: {
       console.log("target default");
       break;
     }

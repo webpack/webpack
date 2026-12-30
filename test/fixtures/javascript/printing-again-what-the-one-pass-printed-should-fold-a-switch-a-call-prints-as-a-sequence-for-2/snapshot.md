@@ -54,15 +54,15 @@ function m() {
 }
 switch (m()) {
   case 1:
-  x();
-  break;
+    x();
+    break;
   default:
-  q();
+    q();
   case 2:
-  y();
-  break;
+    y();
+    break;
   case 3:
-  w();
+    w();
 }
 k();
 ```

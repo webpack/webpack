@@ -417,7 +417,7 @@ class Shape extends Base.Inner {
   constructor(x) {
     super();
   }
-  async* h(x) {}
+  async *h(x) {}
   static i() {}
   #j(x) {}
   readonly;
@@ -493,7 +493,7 @@ abstract class Shape<T> extends Base.Inner<T> implements A, B.C<T> {
   constructor(x?: T) {
     super();
   }
-  async* h<U>(x: U): AsyncGenerator<U> {}
+  async *h<U>(x: U): AsyncGenerator<U> {}
   static override i(this: T): void;
   static override i(): void {}
   #j(): void;

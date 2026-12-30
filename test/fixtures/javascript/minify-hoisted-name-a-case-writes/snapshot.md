@@ -93,10 +93,10 @@ var held = "outer";
   function (kind, value) {
     switch (kind) {
       case 1:
-      held = value;
-      break;
+        held = value;
+        break;
       case 2:
-      var held = kind;
+        var held = kind;
     }
   }
 )(1, "inner");
@@ -104,10 +104,10 @@ var held = "outer";
   function (kind, value) {
     switch (kind) {
       case 1:
-      held = value;
-      break;
+        held = value;
+        break;
       default:
-      var held = kind;
+        var held = kind;
     }
   }
 )(1, "default");

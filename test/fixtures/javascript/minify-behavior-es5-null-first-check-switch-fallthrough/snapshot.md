@@ -211,15 +211,16 @@ function update(tag, payload, state, flags) {
   var next = state;
   a: switch (tag) {
     case 3:
-    flags.value = flags.value & -65537 | 128;
+      flags.value = flags.value & -65537 | 128;
     case 0:
-    flags = payload;
-    next = "function" === typeof flags ? flags.call(null, state, next) : flags;
-    if (null === next || void 0 === next) break a;
-    state = Object.assign({}, state, next);
-    break a;
+      flags = payload;
+      next =
+        "function" === typeof flags ? flags.call(null, state, next) : flags;
+      if (null === next || void 0 === next) break a;
+      state = Object.assign({}, state, next);
+      break a;
     case 2:
-    state = null;
+      state = null;
   }
   return state;
 }

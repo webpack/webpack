@@ -154,7 +154,7 @@ export function branches(a, run) {
   if (a) {
     switch (1) {
       case 1:
-      run(1);
+        run(1);
     }
   } else ;
   if (a) {

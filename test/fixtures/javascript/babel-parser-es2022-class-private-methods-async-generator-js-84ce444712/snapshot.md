@@ -51,7 +51,7 @@ Program[0,213] sourceType="module"
 
 ```
 class Foo {
-  async* #readLines(path) {
+  async *#readLines(path) {
     let file = await fileOpen(path);
 
     try {

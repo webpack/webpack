@@ -260,7 +260,7 @@ function cased(n) {
   var a;
   switch (n) {
     case 1:
-    a = [n], console.log(a);
+      a = [n], console.log(a);
   }
 }
 cased(1);

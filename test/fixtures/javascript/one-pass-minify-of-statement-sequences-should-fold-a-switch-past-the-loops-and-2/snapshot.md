@@ -31,9 +31,9 @@ Program[0,52] sourceType="module"
 function s(x) {
   switch (1) {
     case 1:
-    return x;
+      return x;
     case 2:
-    y();
+      y();
   }
 }
 ```

@@ -30,8 +30,8 @@ Program[0,106] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import j from "./a.json"assert{ type: "json" };
-export { k } from "./b.json"assert{ type: "json" };
+import j from "./a.json" assert { type: "json" };
+export { k } from "./b.json" assert { type: "json" };
 j;
 ```
 

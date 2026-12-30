@@ -55,9 +55,9 @@ Program[0,146] sourceType="module"
 function f() {
   switch (test) {
     case 1:
-    throw test;
+      throw test;
     default:
-    g();
+      g();
   }
   throw test;
 }

@@ -81,10 +81,10 @@ function test() {
 try {
   switch (true) {
     case test():
-    events.push("bad");
-    break;
+      events.push("bad");
+      break;
     case i == 1:
-    events.push("bad2");
+      events.push("bad2");
   }
 } catch (e) {
   console.log(e.message, events.join("|"));

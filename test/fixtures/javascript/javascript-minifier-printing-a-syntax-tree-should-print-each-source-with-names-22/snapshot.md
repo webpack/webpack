@@ -57,7 +57,7 @@ x = {
   b: b,
   d: d,
   async e() {},
-  * f() {},
+  *f() {},
   get h() {},
   set h(v) {},
   __proto__: p,

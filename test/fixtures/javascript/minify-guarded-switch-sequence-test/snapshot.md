@@ -43,11 +43,11 @@ Program[0,184] sourceType="module"
 ```
 if (a) switch (b(), c) {
   case d():
-  run();
+    run();
 }
 if (a) if (e) switch (b(), c) {
   case d():
-  run();
+    run();
 }
 ```
 

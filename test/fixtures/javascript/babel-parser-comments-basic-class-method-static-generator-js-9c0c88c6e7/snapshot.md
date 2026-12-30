@@ -22,7 +22,7 @@ Program[0,112] sourceType="module"
 ```
 (
   class {
-    static * f() {}
+    static *f() {}
   }
 );
 ```

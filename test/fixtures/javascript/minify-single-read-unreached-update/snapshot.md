@@ -237,17 +237,17 @@ function _() {}
       try {
         switch (b) {
           case 2:
-          [
-            class {
-              r() {
-                if (_) r;
+            [
+              class {
+                r() {
+                  if (_) r;
+                }
+                a() {
+                  if (_) [""];
+                }
+                8() {}
               }
-              a() {
-                if (_) [""];
-              }
-              8() {}
-            }
-          ];
+            ];
         }
         for (
           o in {

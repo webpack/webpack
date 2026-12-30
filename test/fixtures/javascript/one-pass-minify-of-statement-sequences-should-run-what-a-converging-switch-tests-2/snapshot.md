@@ -24,7 +24,7 @@ Program[0,30] sourceType="module"
 ```
 switch (x(), a) {
   default:
-  y();
+    y();
 }
 ```
 

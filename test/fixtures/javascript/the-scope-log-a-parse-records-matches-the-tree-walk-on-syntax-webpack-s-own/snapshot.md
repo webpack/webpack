@@ -66,7 +66,7 @@ class C {
 }
 switch (e) {
   case 1:
-  let h = i;
+    let h = i;
 }
 let a;
 export { a };

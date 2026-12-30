@@ -123,9 +123,9 @@ function k() {
   if (x) return;
   switch (d) {
     case 1:
-    a();
+      a();
     default:
-    b();
+      b();
   }
 }
 function m() {
@@ -134,9 +134,9 @@ function m() {
     g();
     switch (d) {
       case 1:
-      a();
+        a();
       default:
-      b();
+        b();
     }
   }
 }
@@ -150,9 +150,9 @@ function n() {
 l: for (let i = 0; i < 1; i++) {
   switch (i) {
     case 0:
-    continue l;
+      continue l;
     default:
-    break l;
+      break l;
   }
 }
 for (;;) {

@@ -33,7 +33,7 @@ function f() {
   if (c) {
     switch (d) {
       case 1:
-      b();
+        b();
     }
   } else e();
 }

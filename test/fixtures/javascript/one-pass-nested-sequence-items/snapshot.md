@@ -783,10 +783,10 @@ function g(h, b, d) {
   console.log((d = h(), [d.length]), (d = h(), { n: d }).n);
   switch (d = h(), d) {
     case b = h(), f(b):
-    console.log("never");
-    break;
+      console.log("never");
+      break;
     case b = h(), b:
-    console.log("case", `${d = h(), d}`);
+      console.log("case", `${d = h(), d}`);
   }
   console.log(x || (b = h(), b), (d = h(), [...d]));
 }

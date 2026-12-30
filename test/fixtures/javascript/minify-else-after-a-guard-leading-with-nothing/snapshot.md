@@ -206,14 +206,14 @@ function listed(list, kind) {
     if (item) continue;
     switch (kind) {
       case 1:
-      return 1;
-      break;
+        return 1;
+        break;
       default:
-      if (1) {
-        1;
-        holder.value;
-      }
-      return 2;
+        if (1) {
+          1;
+          holder.value;
+        }
+        return 2;
     }
   }
 }

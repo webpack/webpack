@@ -175,7 +175,7 @@ class P {
     #x in o ? 1 : 2;
     (#x in o)`t`;
   }
-  * g() {
+  *g() {
     #x in (yield);
   }
 }

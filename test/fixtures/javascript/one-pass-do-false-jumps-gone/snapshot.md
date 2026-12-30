@@ -110,7 +110,7 @@ function jumps(a) {
   do {
     switch (seen(a)) {
       case 1:
-      continue;
+        continue;
     }
   } while (false);
   console.log("after", a);
@@ -123,7 +123,7 @@ function nested(a) {
     do {
       switch (seen(a)) {
         case 1:
-        break;
+          break;
       }
     } while (0);
     console.log("loop", i);

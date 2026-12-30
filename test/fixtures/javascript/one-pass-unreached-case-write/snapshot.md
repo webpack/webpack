@@ -139,7 +139,7 @@ var c = "PASS";
     switch (0) {
       case 0:
       case b = 1:
-      b && (c = "FAIL");
+        b && (c = "FAIL");
     }
   }
 )();
@@ -147,31 +147,31 @@ console.log(c);
 function before(b) {
   switch (1) {
     case 0:
-    b = 2;
-    break;
+      b = 2;
+      break;
     case 1:
-    console.log(b);
+      console.log(b);
   }
   return b;
 }
 function fallback(b) {
   switch (3) {
     case 1:
-    b = 2;
+      b = 2;
     default:
-    console.log(b);
+      console.log(b);
     case 4:
-    b = 9;
+      b = 9;
   }
   return b;
 }
 function unknownTest(b, k) {
   switch (2) {
     case k:
-    b = 1;
-    break;
+      b = 1;
+      break;
     case 2:
-    b = 3;
+      b = 3;
   }
   return b;
 }

@@ -235,67 +235,67 @@ function run(value) {
 function names(value) {
   switch (value) {
     case first:
-    run("names");
-    break;
+      run("names");
+      break;
     case second:
-    run("names");
-    break;
+      run("names");
+      break;
     default:
-    run("names");
+      run("names");
   }
 }
 function called(value) {
   switch (value) {
     case run("test"):
-    run("called");
-    break;
+      run("called");
+      break;
     case second:
-    run("called");
-    break;
+      run("called");
+      break;
     default:
-    run("called");
+      run("called");
   }
 }
 function calls(value) {
   switch (value) {
     case run("first"):
-    run("calls");
-    break;
+      run("calls");
+      break;
     case run("second"):
-    run("calls");
-    break;
+      run("calls");
+      break;
     default:
-    run("calls");
+      run("calls");
   }
 }
 function labeled(value) {
   out: switch (value) {
     case first:
-    run("labeled");
-    break out;
+      run("labeled");
+      break out;
     default:
-    run("labeled");
+      run("labeled");
   }
 }
 function branch(value, c) {
   if (c) switch (value) {
     case first:
-    run("branch");
-    break;
+      run("branch");
+      break;
     default:
-    run("branch");
+      run("branch");
   } else run("other");
 }
 function unbound(value) {
   switch (value) {
     case run("matched"):
-    run("unbound");
-    break;
+      run("unbound");
+      break;
     case missing:
-    run("unbound");
-    break;
+      run("unbound");
+      break;
     default:
-    run("unbound");
+      run("unbound");
   }
 }
 unbound(void 0);

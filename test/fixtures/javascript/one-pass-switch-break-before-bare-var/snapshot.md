@@ -203,14 +203,14 @@ Program[0,718] sourceType="module"
 var a = 100, b = 10;
 switch (b) {
   case a--:
-  break;
+    break;
   case b:
-  var c;
-  break;
+    var c;
+    break;
   case a:
-  break;
+    break;
   case a--:
-  break;
+    break;
 }
 console.log(a, b, c);
 
@@ -218,15 +218,15 @@ function pick(x) {
   var log = [];
   switch (x) {
     case 1:
-    log.push("one");
-    break;
+      log.push("one");
+      break;
     case log.push("test"), 2:
-    var d, e;
+      var d, e;
     case 3:
-    var f;
-    break;
+      var f;
+      break;
     case 4:
-    log.push("four");
+      log.push("four");
   }
   console.log(x, log.join(), d, e, f);
 }
@@ -239,10 +239,10 @@ function kept(x) {
   var log = [];
   switch (x) {
     case 1:
-    log.push("one");
-    break;
+      log.push("one");
+      break;
     case 2:
-    var g = 1;
+      var g = 1;
   }
   console.log(x, log.join(), g);
 }
@@ -252,10 +252,10 @@ kept(2);
 for (var i = 0; i < 3; i++) {
   switch (i) {
     case 0:
-    console.log("zero");
-    break;
+      console.log("zero");
+      break;
     case 1:
-    var v;
+      var v;
   }
   console.log(i, v);
 }

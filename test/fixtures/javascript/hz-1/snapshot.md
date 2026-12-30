@@ -42,10 +42,10 @@ Program[0,135] sourceType="module"
   function () {
     switch (1) {
       case 0:
-      var a = true;
-      break;
+        var a = true;
+        break;
       default:
-      if (typeof a === "undefined") console.log(1);
+        if (typeof a === "undefined") console.log(1);
     }
   }
 )();

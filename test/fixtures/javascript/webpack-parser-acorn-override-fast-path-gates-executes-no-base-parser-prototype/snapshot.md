@@ -173,7 +173,7 @@ export default class Widget extends ns.Base {
   get label() {
     return this.#label;
   }
-  async* walk([x = 1, ...rest] = []) {
+  async *walk([x = 1, ...rest] = []) {
     lab: for (const item of rest) {
       if (item ?? x) {
         yield (await item) ** 2;

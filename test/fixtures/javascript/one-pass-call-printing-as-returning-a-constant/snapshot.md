@@ -160,9 +160,9 @@ function b() {
 function pick(foo) {
   switch (foo) {
     case "bar":
-    return "PASS";
+      return "PASS";
     default:
-    return "FAIL";
+      return "FAIL";
   }
 }
 console.log(pick("bar"));

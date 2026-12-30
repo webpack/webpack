@@ -81,10 +81,10 @@ Program[0,384] sourceType="module"
 var a = 1, b = 2;
 switch (a) {
   case a:
-  var b;
-  break;
+    var b;
+    break;
   case b:
-  break;
+    break;
 }
 console.log(a, b);
 function inner(x) {
@@ -92,7 +92,7 @@ function inner(x) {
   log();
   switch (x) {
     case 1:
-    var y;
+      var y;
   }
   return y;
 }
