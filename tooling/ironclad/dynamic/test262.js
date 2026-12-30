@@ -15,12 +15,10 @@
  * is compiled and interpreted by the program itself, as `$262.evalScript` does.
  */
 
-const childProcess = require("child_process");
 const fs = require("fs");
-const os = require("os");
 const path = require("path");
+const { runAll, serve, summarize } = require("./workers");
 
-/** @import { Library } from "./index.js" */
 /** @import { Unit } from "./lower.js" */
 
 const ROOT = path.join(__dirname, "../../../test/external/test262-cases");
@@ -335,66 +333,6 @@ const testsIn = (from, into = []) => {
 };
 
 /**
- * Runs tests in processes of their own, as one that never ends must be killed.
- * @param {string[]} tests the tests
- * @returns {Promise<Map<string, string>>} each one's failure, `""` for none
- */
-const runAll = async (tests) => {
-	const { loadLibrary } = require("./index");
-
-	const libraries = [await loadLibrary(false), await loadLibrary(true)];
-	/** @type {Map<string, string>} */
-	const results = new Map();
-	let next = 0;
-	const work = () =>
-		/** @type {Promise<void>} */ (
-			new Promise((resolve) => {
-				/** @type {string | null} */
-				let current = null;
-				/** @type {NodeJS.Timeout | undefined} */
-				let timer;
-				const child = childProcess.fork(__filename, ["--worker"], {
-					serialization: "advanced",
-					stdio: ["ignore", "ignore", "ignore", "ipc"]
-				});
-				child.send(libraries);
-				const give = () => {
-					clearTimeout(timer);
-					if (next === tests.length) {
-						current = null;
-						child.disconnect();
-						return;
-					}
-					current = tests[next++];
-					timer = setTimeout(() => child.kill("SIGKILL"), TIMEOUT);
-					child.send(current);
-				};
-				child.on("message", (/** @type {string} */ failure) => {
-					if (current !== null) results.set(current, failure);
-					give();
-				});
-				child.on("exit", () => {
-					clearTimeout(timer);
-					if (current === null) {
-						resolve();
-						return;
-					}
-					results.set(current, "crashed or never ended");
-					work().then(resolve);
-				});
-				give();
-			})
-		);
-	await Promise.all(
-		Array.from(
-			{ length: Math.min(os.availableParallelism(), tests.length) },
-			work
-		)
-	);
-	return results;
-};
-
-/**
  * @param {string[]} args the command line after the script
  * @returns {Promise<void>} once every test has run
  */
@@ -408,62 +346,11 @@ const main = async (args) => {
 	const tests = (args.length === 0 ? ["language", "built-ins"] : args).flatMap(
 		(from) => testsIn(from)
 	);
-	const results = await runAll(tests);
-	/** @type {Map<string, { passed: number, count: number }>} */
-	const totals = new Map();
-	for (const test of tests) {
-		const passes = results.get(test) === "";
-		const parts = test.split(path.sep);
-		for (const name of ["all", parts[0], parts.slice(0, 2).join("/")]) {
-			const total = totals.get(name) || { passed: 0, count: 0 };
-			total.count++;
-			if (passes) total.passed++;
-			totals.set(name, total);
-		}
-	}
-	for (const [name, { passed, count }] of [...totals].sort(([a], [b]) =>
-		a < b ? -1 : 1
-	)) {
-		console.log(
-			`${name.padEnd(44)} ${String(passed).padStart(6)} / ${String(count).padStart(6)}  ${((passed / count) * 100).toFixed(1)}%`
-		);
-	}
-	const sorted = Object.fromEntries(
-		tests.map((test) => [test, results.get(test)])
-	);
-	if (out !== undefined) {
-		fs.writeFileSync(out, JSON.stringify(sorted, undefined, "\t"));
-	}
-	if (base !== undefined) {
-		/** @type {Record<string, string>} */
-		const before = JSON.parse(fs.readFileSync(base, "utf8"));
-		for (const test of tests) {
-			const was = before[test];
-			const is = results.get(test);
-			if (was !== undefined && (was === "") !== (is === "")) {
-				console.log(`${is === "" ? "fixed " : "BROKEN"} ${test} ${is}`);
-			}
-		}
-	}
+	summarize(tests, await runAll(__filename, tests, TIMEOUT), { out, base });
 };
 
 if (process.argv[2] === "--worker") {
-	process.on("message", (/** @type {string | Library[]} */ test) => {
-		if (typeof test !== "string") {
-			for (const [i, library] of test.entries()) {
-				require("./index").useLibrary(library, i === 1);
-			}
-			return;
-		}
-		runTest(test).then(
-			(failure) =>
-				/** @type {NonNullable<typeof process.send>} */ (process.send)(failure),
-			(err) =>
-				/** @type {NonNullable<typeof process.send>} */ (process.send)(
-					`runner: ${err}`
-				)
-		);
-	});
+	serve(runTest);
 } else {
 	main(process.argv.slice(2)).catch((err) => {
 		console.error(err);

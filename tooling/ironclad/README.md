@@ -152,6 +152,20 @@ compiles the library again.
 
 ### What a dynamic program carries
 
+Two runners measure it. `dynamic/test262.js` runs test262, and
+`dynamic/engines.js` the tests V8, QuickJS and core-js have of their own, from a
+checkout of each. Those also test one engine's options and versions, so a test
+counts only when Node.js passes it. Both print the rate of each directory, and
+`--out` with `--base` lists what changed since an earlier run:
+
+```sh
+node tooling/ironclad/dynamic/test262.js built-ins/Array --out after.json --base before.json
+node tooling/ironclad/dynamic/engines.js v8 ../v8 es6 harmony
+node tooling/ironclad/dynamic/engines.js core-js ../core-js
+```
+
+`JOBS=2` keeps to two processes, and `STRESS=1` collects garbage at every chance.
+
 The built-ins are plain JavaScript in `dynamic/library/`. A program compiled to
 one module has only those it can reach; one beside the library's own module
 (`isSplit`, as test262 runs) has all of them. `dynamic/reach.js` takes the
