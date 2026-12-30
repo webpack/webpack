@@ -5669,3 +5669,120 @@ describe("statement joins after unread return removal", () => {
 		}
 	);
 });
+
+describe("nested literal-return calls", () => {
+	it("folds retained local call arguments in one pass", () => {
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		const first = minify(
+			js(
+				"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-8"
+			),
+			options
+		);
+		expect(first).toBe(minify(first, { ...options, mangle: false }));
+	});
+
+	it("restores the processor after a name counter throws", () => {
+		const source = js(
+			"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-8"
+		);
+		const processor = new JavascriptMinifier();
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		expect(() =>
+			minify(
+				source,
+				{
+					...options,
+					mangle: {
+						nthIdentifier: {
+							get() {
+								throw new Error("local call counter failure");
+							},
+							reset() {},
+							consider() {},
+							sort() {}
+						}
+					}
+				},
+				processor
+			)
+		).toThrow("local call counter failure");
+		expect(minify(source, options, processor)).toBe(minify(source, options));
+	});
+
+	it.each(["different-bindings", "same-binding"])(
+		"preserves values from a call shared across %s",
+		(kind) => {
+			const source = fs.readFileSync(
+				path.join(
+					__dirname,
+					"../fixtures/javascript/folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-8",
+					`shared-${kind}.mjs`
+				),
+				"utf8"
+			);
+			/** @type {JavascriptPlugin} */
+			const shared = {
+				option: "compress",
+				stage: -1,
+				/** @param {{ tree: Tree, program: number }} parsed the original tree */
+				apply(parsed) {
+					const { tree, program } = parsed;
+					/** @param {number} statement a function invocation statement */
+					const bodyOf = (statement) => {
+						const call = tree.field(0, Field.expression, statement);
+						const grouped = tree.field(0, Field.callee, call);
+						const fn = tree.field(0, Field.expression, grouped);
+						return tree.field(0, Field.body, fn);
+					};
+					const left = bodyOf(tree.field(1, Field.body, program));
+					const right =
+						kind === "different-bindings"
+							? bodyOf(tree.field(3, Field.body, program))
+							: bodyOf(tree.field(3, Field.body, left));
+					const first = tree.field(
+						0,
+						Field.expression,
+						tree.field(2, Field.body, left)
+					);
+					const second = tree.field(
+						0,
+						Field.expression,
+						tree.field(kind === "different-bindings" ? 2 : 0, Field.body, right)
+					);
+					const count = tree.fieldCount(Field.arguments, second);
+					const args = Array.from({ length: count }, (_, i) =>
+						tree.field(i, Field.arguments, second)
+					);
+					const donor = tree.field(1, Field.arguments, first);
+					expect(args[1]).not.toBe(donor);
+					args[1] = donor;
+					tree.set(second, "arguments", args);
+					expect(tree.field(1, Field.arguments, second)).toBe(donor);
+				}
+			};
+			const processor = new javascript.syntax.SourceProcessor()
+				.use(shared)
+				.use(javascript.syntax.compressionPlugin)
+				.use(javascript.syntax.manglePlugin);
+			const result = processor.process(source, {
+				mode: "minify",
+				sourceType: "module",
+				module: true,
+				compress: {},
+				mangle: false
+			});
+			expect(result.code).toMatchSnapshot();
+		}
+	);
+});
