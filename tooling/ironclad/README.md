@@ -111,11 +111,10 @@ each other. A file says which it is before its first statement:
 | -------------------------- | ----------------- | --------------------------- |
 | `/** @ironclad strict */`  | strict            | strict                      |
 | `/** @ironclad dynamic */` | dynamic           | dynamic                     |
-| neither                    | strict            | dynamic                     |
+| neither                    | strict            | each function by itself     |
 
-A file that would pass `checkSubset` is still dynamic under `--dynamic` until
-it says otherwise: strict code stops the program where JavaScript reads
-`undefined`, past an array's end, so the switch is one to ask for.
+A marker decides for all of a file: strict code stops the program where
+JavaScript reads `undefined`, past an array's end, so that is one to ask for.
 
 **A dynamic file calls a strict one** as any other. Each argument is checked
 against the parameter's type, and one that does not fit throws, such as
@@ -183,6 +182,51 @@ functions and the classes dynamic files see, `dynamic/crossings.js` those
 between, `dynamic/instances.js` keeps the handles, and `test/fixtures/ironclad-mixed/` compares such programs
 with Node.js. The strict files are compiled with the runtime, so a change to one
 compiles the library again.
+
+### Files that ask for no mode
+
+Under `--dynamic`, `dynamic/automatic.js` compiles a function of such a file
+strict where no caller can tell, and `--report` prints what became of each, with
+the first thing that keeps it dynamic:
+
+```sh
+node tooling/ironclad/compile.js --dynamic --report <file> -o <module.wasm>
+```
+
+A function goes strict when
+
+- it is declared at the top of its file, and nothing gives its name another value;
+- each parameter and its result is typed as a number, a string or a boolean, by
+  TypeScript's types or ironclad's (`number`, `i32`);
+- it reads and writes nothing of its module but `const`s of a number, a string or a
+  boolean, and calls only functions that go strict too and built-ins the strict
+  compiler has, none of them back to itself;
+- it has a loop or calls a built-in. Any other costs as much as entering it.
+
+The dynamic file stays whole. A chosen function starts with a call of its strict
+twin, which **gives up** where it would not do as Node.js: the function's own body
+then runs, as if nothing had been tried, since the twin wrote nothing outside
+itself.
+
+| the twin gives up on                                                       | in a file marked strict  |
+| -------------------------------------------------------------------------- | ------------------------ |
+| an argument its type does not take: `1.5` or `-0` as an `i32`, `undefined` | throws a `TypeError`     |
+| an integer that grows past its type, or would be `-0` or `NaN`             | wraps, or stops          |
+| `charCodeAt` past the end, a fraction where an integer goes                | gives `0`, or stops      |
+| a `throw`                                                                  | throws                   |
+| a built-in the program has replaced: `Math.floor = …`                      | calls the language's own |
+
+So a type that is wrong costs time and changes nothing: `number` means a double,
+and `i32` that the integers of 32 bits are the fast ones. To have a wrong type
+throw, mark the file strict. A twin that gave up in the middle 100 times is
+entered no more.
+
+Arrays stay dynamic, as each side has its own copy: summing 1,000 items takes
+10 µs across the boundary and 3 µs without. So do classes, as a handle can be told
+from an object: it cannot be frozen, or extended by a dynamic class.
+
+A program one of whose functions goes strict compiles its runtime again, as one
+that mixes files does.
 
 ### Which files a program is made of
 

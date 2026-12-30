@@ -683,7 +683,8 @@ function getValue(value, name) {
 		return isNumber(key) ? get(value, key) : getCached(value, key, 0);
 	}
 	if (isNumber(name) || isNullish(value)) {
-		return get(value, isNullish(value) && isObject(name) ? name : toKey(name));
+		if (isNumber(name)) return get(value, toKey(name));
+		return get(value, isObject(name) ? name : toPropertyKey(name));
 	}
 	const top = protect(value);
 	const key = toPropertyKey(name);

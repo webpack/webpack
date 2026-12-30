@@ -88,6 +88,7 @@ const { functionOf } = require("../typecheck");
  * @property {string=} adapter the function written for it, which the compiler may refuse
  * @property {boolean=} isCallback whether a dynamic function is its first argument, a place on the stack
  * @property {boolean=} isInvoker whether it calls a strict function value, its first two arguments
+ * @property {number[]=} watched for one that leaves the call to a dynamic function where it cannot do as Node.js, the numbers of the built-ins it calls
  */
 
 /**

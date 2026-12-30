@@ -375,6 +375,7 @@ class ProgramUnits {
 			imports,
 			isLibrary,
 			isStrict,
+			isAutomatic: !isLibrary && mode === "" && this.isDynamic,
 			...(goal === "module" && {
 				meta: path.isAbsolute(file.file)
 					? {

@@ -45,7 +45,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 /** @import { JavascriptPath } from "../../../lib/javascript/syntax-parser.js" */
 /** @import { Facts, Signature } from "../typecheck.js" */
 /** @import { Exposure } from "../compile.js" */
-/** @import { Unit } from "./lower.js" */
+/** @import { CarefulFunction, Unit } from "./lower.js" */
 /** @import { ClassPlan, Crosser, Crossing, Declared, FieldPlan, StrictFile } from "./surface.js" */
 
 /**
@@ -60,6 +60,8 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {FieldPlan[]} fields their fields, by number
  * @property {Exposure} exposure what the strict compiler is told of them
  * @property {string[]} adapters the functions written for this, which the compiler may refuse
+ * @property {Set<string>} careful the strict parts of files that ask for no mode, by path
+ * @property {number} watched how many built-ins those call
  * @property {string} key what decides all of it
  */
 
@@ -69,6 +71,14 @@ const NUMBERS_FILE = path.join(__dirname, "../numbers");
 const ADAPTERS_FILE = path.join(__dirname, "adapters.js");
 const CELLS_FILE = path.join(__dirname, "cells.js");
 const INSTANCES_FILE = path.join(__dirname, "instances.js");
+// What `automatic.js` names an object that has built-ins by, as the library has it.
+/** @type {Map<string, string>} */
+const WATCHED_OWNERS = new Map([
+	["", "runtime.GLOBAL_OBJECT()"],
+	["Number.prototype", "runtime.NUMBER_PROTOTYPE()"],
+	["String.prototype", "runtime.STRING_PROTOTYPE()"]
+]);
+
 /**
  * @param {string} name an export
  * @param {Set<string> | null} used what may be read of a file's exports, `null` for all
@@ -952,6 +962,51 @@ const planBoundary = (units) => {
 		steps[place].push(...given);
 	};
 
+	// What functions chosen by themselves call of the language, by its number.
+	/** @type {Map<string, number>} */
+	const watched = new Map();
+	// By a file's place, its functions that call a strict one first.
+	/** @type {Map<number, Map<number, number>>} */
+	const guards = new Map();
+	/**
+	 * Gives the functions of a dynamic file their strict twins.
+	 * @param {number} place the place of the file's strict part
+	 * @param {CarefulFunction[]} functions them
+	 * @returns {void}
+	 */
+	const giveTwins = (place, functions) => {
+		const unit = units[place];
+		const file = /** @type {StrictFile} */ (strict.get(unit.file));
+		const { signatures } = factsOf(unit);
+		for (const { name, of, start, builtins } of functions) {
+			const declared = /** @type {Declared} */ (file.functions.get(name));
+			const signature = /** @type {Signature} */ (signatures.get(name));
+			const shape = surface.shapeOf(signature, declared, place);
+			// Such as an `undefined` that is also a `null`: the function stays as it is.
+			if (typeof shape === "string") continue;
+			for (const [i, crossing] of shape.parameters.entries()) {
+				// Left out, it may read as `false` or as nothing: the dynamic one is called.
+				if (!/ \| undefined$/.test(String(signature.parameters[i]))) {
+					crossing.takesUndefined = false;
+				}
+			}
+			const number = surface.addFunction(
+				place,
+				name,
+				shape,
+				declared.parameters
+			);
+			surface.exported[number].watched = builtins.map((builtin) => {
+				const known = watched.get(builtin);
+				if (known !== undefined) return known;
+				watched.set(builtin, watched.size);
+				return watched.size - 1;
+			});
+			const own = guards.get(of) || new Map();
+			guards.set(of, own.set(start, number));
+		}
+	};
+
 	// What may be read of each strict file's exports, `null` for all of them.
 	/** @type {(Set<string> | null)[]} */
 	const used = units.map(() => new Set());
@@ -987,25 +1042,45 @@ const planBoundary = (units) => {
 	}
 	for (const [place, unit] of units.entries()) {
 		if (!unit.isStrict) continue;
-		giveExports(place, used[place]);
+		if (unit.functions === undefined) giveExports(place, used[place]);
+		else giveTwins(place, unit.functions);
 	}
 	const classes = surface.writeClasses(factsOf, refuse);
 	if (refused.length > 0) throw new Error(refused.join("\n"));
 
-	return finishBoundary({ units, surface, redirects, steps, sources }, [
-		...surface.steps,
-		...classes
-	]);
+	return finishBoundary(
+		{
+			units: units.map((unit, place) => ({
+				...unit,
+				guards: guards.get(place)
+			})),
+			surface,
+			redirects,
+			steps,
+			sources,
+			watched: watched.size
+		},
+		[
+			...surface.steps,
+			...classes,
+			...[...watched].map(([builtin, number]) => {
+				const [owner, name] = builtin.split(" ", 2);
+				return `runtime.watchBuiltin(${number}, ${
+					WATCHED_OWNERS.get(owner) || owner
+				}, runtime.toKey(${JSON.stringify(name)}));`;
+			})
+		]
+	);
 };
 
 /**
  * Writes the files the strict compiler is given beside a program's own.
- * @param {{ units: Unit[], surface: InstanceType<typeof Surface>, redirects: Map<string, string>, steps: string[][], sources: string[] }} planned what crosses
+ * @param {{ units: Unit[], surface: InstanceType<typeof Surface>, redirects: Map<string, string>, steps: string[][], sources: string[], watched: number }} planned what crosses
  * @param {string[]} shared what the dynamic side does before any file of the program runs
  * @returns {Boundary} it, for `linkBoundary` too
  */
 const finishBoundary = (
-	{ units, surface, redirects, steps, sources },
+	{ units, surface, redirects, steps, sources, watched },
 	shared
 ) => {
 	const directory = path.dirname(units[0].file);
@@ -1158,6 +1233,12 @@ module.exports = { ${[
 			keeper: INSTANCES_FILE
 		},
 		adapters: exported.flatMap(({ adapter }) => adapter || []),
+		careful: new Set(
+			units.flatMap(({ functions, file }) =>
+				functions === undefined ? [] : file
+			)
+		),
+		watched,
 		units: [
 			...units.map((unit, place) =>
 				unit.isStrict
@@ -1175,10 +1256,16 @@ module.exports = { ${[
 				file: filename,
 				goal: "commonjs",
 				isLibrary: true,
+				// A dynamic file requires no strict part of itself.
+				isEager: watched > 0,
 				requires: new Map()
 			}
 		],
-		key: [code, ...sources].join("\0")
+		key: [
+			code,
+			...sources,
+			JSON.stringify(exported.map((crosser) => crosser.watched))
+		].join("\0")
 	};
 };
 

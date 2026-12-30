@@ -91,6 +91,18 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {boolean=} isBridge whether it is a module that requires a CommonJS file for others to import
  * @property {boolean=} isStrict whether it is in ironclad's typed subset, compiled by the strict compiler
  * @property {boolean=} isImported whether it is a module that runs only once another file imports it
+ * @property {boolean=} isAutomatic whether each of its functions is compiled strict where that changes nothing: see `automatic.js`
+ * @property {CarefulFunction[]=} functions of the strict part of such a file, those the file starts with a call of
+ * @property {Map<number, number>=} guards of such a file, by where a function starts, the number of the strict one it calls first
+ */
+
+/**
+ * A function compiled strict beside its dynamic self.
+ * @typedef {object} CarefulFunction
+ * @property {string} name its name
+ * @property {number} of its file's place
+ * @property {number} start where it starts there
+ * @property {string[]} builtins what of the language it calls, `owner name` each: once a program has replaced one, it is not entered
  */
 
 /**
@@ -1219,6 +1231,35 @@ class FunctionLowering {
 		if (info.isGenerator) {
 			steps.push(
 				drop(code("yield", { index: STOP_INITIAL, items: [undefinedCode()] }))
+			);
+		}
+		const { guards } = this.file.unit;
+		const guard = guards && guards.get(site.start(node));
+		if (guard !== undefined) {
+			// The strict one gives the hole where it leaves the call to the body.
+			const given = inner.local();
+			steps.push(
+				setLocal(
+					given,
+					code("intrinsicCall", {
+						name: `strict${guard}`,
+						items: params.map((param) => {
+							const name =
+								site.type(param) === NodeType.AssignmentPattern
+									? fieldOf(site, Field.left, param)
+									: param;
+							const { variable } = inner.referenceOf(name);
+							return inner.readVariable(
+								/** @type {Variable} */ (variable),
+								inner.scope
+							);
+						})
+					})
+				),
+				when(
+					not(same(local(given), holeCode())),
+					code("return", { items: [local(given)] })
+				)
 			);
 		}
 		const body = fieldOf(site, Field.body, node);
@@ -5029,5 +5070,6 @@ module.exports = {
 	lowerEvaluated,
 	lowerFunctionSource,
 	lowerProgram,
+	parseUnit,
 	readScopes
 };

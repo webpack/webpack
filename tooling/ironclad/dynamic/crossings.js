@@ -74,6 +74,19 @@ const UNDEFINED = BigInt("0x7ff4000000000001");
 const NULL = BigInt("0x7ff4000000000002");
 const FALSE = BigInt("0x7ff3000000000000");
 const NOT_A_NUMBER = BigInt("0x7ff8000000000000");
+// What a strict function leaves the call to the dynamic one with, and what no
+// property holds.
+const HOLE = BigInt("0x7ff4000000000003");
+const NOTHING_KNOWN = BigInt("0x7ff4000000000006");
+// How often a function may give up midway before it is entered no more: each
+// time costs what it did until then, and an exception.
+const GIVING_UP_LIMIT = 100;
+// Where `getOwn` leaves what it found, and an object its slots: see `cells.js`.
+const SCRATCH = 428;
+const FOUND_FLAGS = 8;
+const FOUND_PLACE = 12;
+const OBJECT_SLOTS = 12;
+const IS_ACCESSOR = 8;
 // What a field that does not cross, or is moved out for now, is read as.
 const UNREADABLE = BigInt("0x7ff4000000000005");
 // How many strict functions dynamic code called are running, and where a
@@ -142,6 +155,9 @@ class CrossingWriter {
 		this.locals = [];
 		/** @type {number} */
 		this.parameterCount = 0;
+		// Whether `-0` is no integer.
+		/** @type {boolean} */
+		this.isExact = false;
 	}
 
 	/**
@@ -264,14 +280,14 @@ class CrossingWriter {
 			const isSigned = least < 0;
 			const whole = this.addLocal(i32);
 			const held = () => module.local.get(whole, i32);
+			const back = isSigned
+				? module.f64.convert_s.i32(held())
+				: module.f64.convert_u.i32(held());
 			/** @type {ExpressionRef[]} */
 			const misfits = [
-				module.f64.ne(
-					isSigned
-						? module.f64.convert_s.i32(held())
-						: module.f64.convert_u.i32(held()),
-					double()
-				)
+				this.isExact
+					? module.i64.ne(module.i64.reinterpret(back), given())
+					: module.f64.ne(back, double())
 			];
 			if (greatest - least !== FULL_WIDTH) {
 				misfits.push(
@@ -852,6 +868,189 @@ class CrossingWriter {
 			parameters: taken.map(() => "value"),
 			returns: "value",
 			// What does not fit is thrown by the library, which may collect too.
+			collects: true
+		};
+	}
+
+	/**
+	 * Adds what a dynamic function calls its strict twin by: it gives the hole
+	 * where that cannot do as Node.js does, and the dynamic one goes on.
+	 * @param {Crosser} crosser the function
+	 * @param {number} number its number
+	 * @returns {RuntimeSignature} what `emit.js` takes it as
+	 */
+	addTwin({ name, parameters, returns, watched = [] }, number) {
+		const { module, binaryen, strictTag } = this;
+		const { i32, i64, none } = binaryen;
+		const own = `strict${number}`;
+		const count = `strict$givenUp:${number}`;
+		module.addGlobal(count, i32, true, this.int(0));
+		this.isExact = true;
+		this.addFunction(
+			own,
+			parameters.map(() => i64),
+			i64,
+			() => {
+				const leaves = () => module.return(this.word(HOLE));
+				const held = parameters.map((crossing) =>
+					this.addLocal(this.typeOf(crossing))
+				);
+				/** @type {ExpressionRef[]} */
+				const steps = watched.map((at) =>
+					module.if(
+						module.i64.ne(
+							module.i64.load(
+								0,
+								8,
+								module.i32.add(
+									module.i32.load(
+										OBJECT_SLOTS,
+										4,
+										module.global.get(`strict$holder:${at}`, i32)
+									),
+									module.global.get(`strict$offset:${at}`, i32)
+								)
+							),
+							module.global.get(`strict$known:${at}`, i64)
+						),
+						leaves()
+					)
+				);
+				steps.push(
+					...parameters.map((crossing, i) =>
+						this.enter(crossing, i, held[i], leaves())
+					)
+				);
+				const type = this.typeOf(returns);
+				const result = this.addLocal(type);
+				const run = module.local.set(
+					result,
+					this.call(
+						name,
+						held.map((local, i) =>
+							module.local.get(local, this.typeOf(parameters[i]))
+						),
+						type
+					)
+				);
+				if (strictTag === null) {
+					steps.push(run);
+				} else {
+					const error = this.addLocal(i32);
+					steps.push(
+						module.if(
+							module.i32.gt_u(
+								module.global.get(count, i32),
+								this.int(GIVING_UP_LIMIT)
+							),
+							leaves()
+						),
+						module.try(
+							"",
+							run,
+							[strictTag],
+							[
+								module.block(null, [
+									module.local.set(error, module.i32.pop()),
+									// One of its own is thrown again by the dynamic function.
+									module.if(
+										module.local.get(error, i32),
+										this.call(
+											"ironclad.error.release",
+											[module.local.get(error, i32)],
+											none
+										)
+									),
+									module.global.set(
+										count,
+										module.i32.add(module.global.get(count, i32), this.int(1))
+									),
+									leaves()
+								])
+							]
+						)
+					);
+				}
+				steps.push(this.leave(returns, result));
+				return steps;
+			}
+		);
+		this.isExact = false;
+		module.addFunctionExport(own, own);
+		return {
+			parameters: parameters.map(() => "value"),
+			returns: "value",
+			collects: false
+		};
+	}
+
+	/**
+	 * Adds what remembers the built-ins that twins call, each a property's value.
+	 * @returns {RuntimeSignature} what `emit.js` takes it as
+	 */
+	addWatch() {
+		const { module, binaryen, boundary } = this;
+		const { i32, i64, none } = binaryen;
+		const own = "strict$watch";
+		const numbers = Array.from({ length: boundary.watched }, (_, i) => i);
+		for (const at of numbers) {
+			module.addGlobal(`strict$holder:${at}`, i32, true, this.int(0));
+			module.addGlobal(`strict$offset:${at}`, i32, true, this.int(0));
+			module.addGlobal(`strict$known:${at}`, i64, true, this.word(BigInt(0)));
+		}
+		this.addFunction(own, [i32, i64, i64], none, () => {
+			const holder = () => module.i32.wrap(module.local.get(1, i64));
+			const found = (/** @type {number} */ part) =>
+				module.i32.load(part, 4, module.i32.load(0, 4, this.int(SCRATCH)));
+			const slots = () => module.i32.load(OBJECT_SLOTS, 4, holder());
+			const offset = this.addLocal(i32);
+			const known = this.addLocal(i64);
+			return [
+				module.local.set(known, this.word(NOTHING_KNOWN)),
+				module.if(
+					this.call(
+						"getOwn",
+						[module.local.get(1, i64), module.local.get(2, i64)],
+						i32
+					),
+					module.if(
+						module.i32.and(
+							module.i32.ne(found(FOUND_PLACE), this.int(0)),
+							module.i32.eqz(
+								module.i32.and(found(FOUND_FLAGS), this.int(IS_ACCESSOR))
+							)
+						),
+						module.block(null, [
+							module.local.set(
+								offset,
+								module.i32.sub(found(FOUND_PLACE), slots())
+							),
+							module.local.set(known, module.i64.load(0, 8, found(FOUND_PLACE)))
+						])
+					)
+				),
+				...numbers.map((at) =>
+					module.if(
+						module.i32.eq(module.local.get(0, i32), this.int(at)),
+						module.block(null, [
+							module.global.set(`strict$holder:${at}`, holder()),
+							module.global.set(
+								`strict$offset:${at}`,
+								module.local.get(offset, i32)
+							),
+							module.global.set(
+								`strict$known:${at}`,
+								module.local.get(known, i64)
+							)
+						])
+					)
+				)
+			];
+		});
+		module.addFunctionExport(own, "watchBuiltin");
+		return {
+			parameters: ["int", "value", "value"],
+			returns: "none",
 			collects: true
 		};
 	}
@@ -1532,12 +1731,20 @@ const linkBoundary = (module, binaryen, boundary, tag, compiled) => {
 			"a strict file's top-level code calls a dynamic file or the host, or throws: only its functions may, in a program with dynamic files"
 		);
 	}
-	return new Map(
-		boundary.exported.map((crosser, i) => [
+	/** @type {Map<string, RuntimeSignature>} */
+	const signatures = new Map();
+	if (boundary.careful.size > 0) {
+		signatures.set("watchBuiltin", writer.addWatch());
+	}
+	for (const [i, crosser] of boundary.exported.entries()) {
+		signatures.set(
 			`strict${i}`,
-			writer.addExported(crosser, i)
-		])
-	);
+			crosser.watched === undefined
+				? writer.addExported(crosser, i)
+				: writer.addTwin(crosser, i)
+		);
+	}
+	return signatures;
 };
 
 module.exports = { linkBoundary };

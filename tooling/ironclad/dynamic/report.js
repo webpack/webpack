@@ -18,6 +18,7 @@ const syntax = require("../../../lib/javascript/syntax");
 const LocConverter = require("../../../lib/util/LocConverter");
 const { compile } = require("../compile");
 const { checkSubset, emptyFacts } = require("../typecheck");
+const { NEEDS_TYPES, causeOf } = require("./automatic");
 const { readStrict, takeDynamic } = require("./boundary");
 const { lowerProgram } = require("./lower");
 
@@ -28,6 +29,7 @@ const { Field, NodeType } = syntax.parser;
 
 /** @import { JavascriptPath } from "../../../lib/javascript/syntax-parser.js" */
 /** @import { FileTrial } from "../compile.js" */
+/** @import { Choice } from "./automatic.js" */
 /** @import { Unit } from "./lower.js" */
 
 /**
@@ -81,9 +83,10 @@ const ENTRY = "ironclad report.js";
 
 /**
  * @param {string} code a file's source
+ * @param {"script" | "module"=} sourceType what it is
  * @returns {{ functions: Place[], classes: Place[] }} its top-level functions and methods, and its classes
  */
-const placesOf = (code) => {
+const placesOf = (code, sourceType = "script") => {
 	/** @type {Place[]} */
 	const functions = [];
 	/** @type {Place[]} */
@@ -130,17 +133,25 @@ const placesOf = (code) => {
 	new syntax.SourceProcessor()
 		.use({
 			[NodeType.Program]: (site) => {
-				for (const statement of listOf(site, Field.body, site.node)) {
+				for (const outer of listOf(site, Field.body, site.node)) {
+					const exported =
+						site.type(outer) === NodeType.ExportNamedDeclaration ||
+						site.type(outer) === NodeType.ExportDefaultDeclaration
+							? fieldOf(site, Field.declaration, outer)
+							: 0;
+					const statement = exported === 0 ? outer : exported;
 					switch (site.type(statement)) {
 						case NodeType.FunctionDeclaration:
-						case NodeType.ClassDeclaration:
+						case NodeType.ClassDeclaration: {
+							const id = fieldOf(site, Field.id, statement);
 							add(
 								site,
 								statement,
-								site.name(fieldOf(site, Field.id, statement)),
+								id === 0 ? "default" : site.name(id),
 								statement
 							);
 							break;
+						}
 						case NodeType.VariableDeclaration:
 							for (const item of listOf(site, Field.declarations, statement)) {
 								const id = fieldOf(site, Field.id, item);
@@ -170,7 +181,7 @@ const placesOf = (code) => {
 				}
 			}
 		})
-		.process(code, { sourceType: "script" });
+		.process(code, { sourceType });
 	return { functions, classes };
 };
 
@@ -607,6 +618,73 @@ const formatReport = ({ files, totals, causes }, isSummary) => {
 };
 
 /**
+ * Reports a program as it was compiled: what became of each function of a file
+ * that asks for no mode.
+ * @param {Map<Unit, Choice[]>} choices what `splitAutomatic` of `automatic.js` chose
+ * @returns {string} it as text
+ */
+const formatChoices = (choices) => {
+	/** @type {string[]} */
+	const lines = [];
+	/** @type {Map<string, number>} */
+	const causes = new Map();
+	let functionCount = 0;
+	let strictCount = 0;
+	for (const [unit, chosen] of choices) {
+		const { code, file, goal } = unit;
+		const byStart = new Map(chosen.map((choice) => [choice.start, choice]));
+		const { functions } = placesOf(
+			code,
+			goal === "module" ? "module" : "script"
+		);
+		const strict = chosen.filter(({ mode }) => mode === "strict").length;
+		functionCount += functions.length;
+		strictCount += strict;
+		lines.push(
+			`${path.relative(process.cwd(), file)}: ${strict} of ${functions.length} functions strict`
+		);
+		for (const { name, start } of functions) {
+			const known =
+				byStart.get(start) || chosen.find((choice) => choice.name === name);
+			const choice = known || {
+				name,
+				start,
+				mode: "dynamic",
+				reason: {
+					start,
+					message:
+						/[.]/.test(name) || chosen.length > 0
+							? "only functions declared at the top of a file go strict by themselves"
+							: NEEDS_TYPES
+				}
+			};
+			const cause = causeOf(unit, choice);
+			if (cause === null) {
+				lines.push(`  ${name}: strict`);
+				continue;
+			}
+			const { line, column, message, source } = cause;
+			lines.push(
+				`  ${name}: dynamic: ${line}:${column}: ${message}: ${source}`
+			);
+			const kind = message.replace(/`[^`]*`/g, "`…`");
+			causes.set(kind, (causes.get(kind) || 0) + 1);
+		}
+	}
+	lines.push(
+		"",
+		`${strictCount} of ${functionCount} functions are strict, ${functionCount - strictCount} dynamic.`
+	);
+	if (causes.size > 0) {
+		lines.push("What keeps the others dynamic:");
+		for (const [kind, count] of [...causes].sort((a, b) => b[1] - a[1])) {
+			lines.push(`${String(count).padStart(6)}  ${kind}`);
+		}
+	}
+	return lines.join("\n");
+};
+
+/**
  * @param {string[]} args the command line after the script
  * @returns {Promise<void>} once the report is written
  */
@@ -623,7 +701,7 @@ const main = async (args) => {
 	);
 };
 
-module.exports = { formatReport, report };
+module.exports = { formatChoices, formatReport, report };
 
 if (require.main === module) {
 	main(process.argv.slice(2)).catch((err) => {

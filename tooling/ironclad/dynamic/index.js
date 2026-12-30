@@ -17,6 +17,7 @@ const path = require("path");
 const v8 = require("v8");
 const { compile } = require("../compile");
 const { HEAP_START } = require("../heap");
+const { splitAutomatic } = require("./automatic");
 const { planBoundary } = require("./boundary");
 const { linkBoundary } = require("./crossings");
 const { ProgramEmitter } = require("./emit");
@@ -26,6 +27,7 @@ const { reach, takeApart, usesOf } = require("./reach");
 const { fillOnUse } = require("./segments");
 
 /** @typedef {import("binaryen").default.Module} BinaryenModule */
+/** @import { Choice } from "./automatic.js" */
 /** @import { Boundary } from "./boundary.js" */
 /** @import { Binaryen, Kind, RuntimeLink, RuntimeSignature } from "./emit.js" */
 /** @import { LoweredProgram, Unit } from "./lower.js" */
@@ -35,6 +37,7 @@ const { fillOnUse } = require("./segments");
  * @typedef {object} DynamicModule
  * @property {Uint8Array<ArrayBuffer>} binary the WebAssembly
  * @property {Uint8Array<ArrayBuffer>=} library the runtime and the library, when the program is a module of its own
+ * @property {Map<Unit, Choice[]>=} choices for each file that asks for no mode, what became of its functions
  */
 
 /**
@@ -227,6 +230,11 @@ const loadBinaryen = () => {
 	return loading;
 };
 
+// How large a function with one caller may be to go into it. Without a limit
+// every function goes into the one its value calls, and Binaryen then takes
+// minutes over a large program, as it optimizes each again.
+const ONE_CALLER_SIZE = 200;
+
 /**
  * Runs something with Binaryen's settings changed, then puts them back.
  * @template T
@@ -239,15 +247,18 @@ const withSettings = (binaryen, { debugInfo, optimize }, run) => {
 	const before = binaryen.getDebugInfo();
 	const level = binaryen.getOptimizeLevel();
 	const shrink = binaryen.getShrinkLevel();
+	const oneCaller = binaryen.getOneCallerInlineMaxSize();
 	binaryen.setDebugInfo(debugInfo);
 	binaryen.setOptimizeLevel(optimize);
 	binaryen.setShrinkLevel(0);
+	binaryen.setOneCallerInlineMaxSize(ONE_CALLER_SIZE);
 	try {
 		return run();
 	} finally {
 		binaryen.setDebugInfo(before);
 		binaryen.setOptimizeLevel(level);
 		binaryen.setShrinkLevel(shrink);
+		binaryen.setOneCallerInlineMaxSize(oneCaller);
 	}
 };
 
@@ -759,13 +770,7 @@ const addProgram = (
 					entry(program.entries[i]),
 					...(isLibrary || name === -1
 						? []
-						: [
-								module.i64.load(
-									name * 8,
-									8,
-									module.global.get(`${prefix}base`, i32)
-								)
-							])
+						: [module.i64.load(name * 8, 8, emitter.baseAt())])
 				])
 			)
 		);
@@ -1082,7 +1087,8 @@ const buildRuntime = async (evaluates, boundary) => {
 						keepNames: true,
 						redirects: boundary.redirects,
 						exposure: boundary.exposure,
-						stubs: boundary.adapters
+						stubs: boundary.adapters,
+						...(boundary.careful.size > 0 && { careful: boundary.careful })
 					}
 				);
 	const { binary, exports } = compiled;
@@ -1457,12 +1463,12 @@ const usedParts = (units) => {
 
 /**
  * Compiles a program of plain JavaScript.
- * @param {Unit[]} files its files, the first `commonjs` one required once the others can be; any may be strict
+ * @param {Unit[]} written its files, the first `commonjs` one required once the others can be; any may be strict
  * @param {DynamicOptions=} options how
  * @returns {Promise<DynamicModule>} the module, for `instantiate` of `host.js`
  */
 const compileDynamic = async (
-	files,
+	written,
 	{
 		optimize = true,
 		isSplit = false,
@@ -1476,6 +1482,11 @@ const compileDynamic = async (
 	} = {}
 ) => {
 	const binaryen = await loadBinaryen();
+	const { units: files, choices } = written.some(
+		({ isAutomatic }) => isAutomatic
+	)
+		? await splitAutomatic(written)
+		: { units: written, choices: undefined };
 	const boundary = files.some(({ isStrict }) => isStrict)
 		? planBoundary(files)
 		: undefined;
@@ -1612,6 +1623,7 @@ const compileDynamic = async (
 		);
 		return {
 			binary: /** @type {Uint8Array<ArrayBuffer>} */ (binary),
+			...(choices !== undefined && { choices }),
 			...(isSplit && {
 				library: /** @type {Uint8Array<ArrayBuffer>} */ (library.binary)
 			})

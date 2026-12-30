@@ -93,6 +93,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {Map<string, string>=} redirects by `redirectKey` of `externals.js`, the file declaring what a strict file takes of a dynamic one
  * @property {Trial=} trial set to only find what is refused, and build no module
  * @property {Exposure=} exposure what of the program's classes a dynamic file reaches
+ * @property {Set<string>=} careful the files, by path, whose functions compute what Node.js does or give up, with an error whose payload is `0`
  */
 
 /**
@@ -233,6 +234,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {boolean} literal whether it is a number literal, which takes the other operand's type
  * @property {number | bigint=} value a literal's value, where known
  * @property {(as: string) => ExpressionRef} emit its code, converted to a type
+ * @property {number=} node where it is written, for an expression
  */
 
 /** @type {Map<number, string>} */
@@ -296,6 +298,10 @@ const ARRAYS_FILE = path.join(__dirname, "arrays.js");
 const ARRAYS_PREFIX = "ironclad.arrays.";
 // An absent function value: its table index, the high word, is never all ones.
 const ABSENT_FUNCTION = -1;
+// What a careful function repeats a string to at most, in units, and the most
+// digits a number is written with: past the latter, Node.js throws.
+const LONGEST_REPEATED = BigInt(2 ** 26);
+const MOST_DIGITS = 100;
 // The table index of a function or an array that holds the array, which no function has.
 const ARRAY_VARIANT = BigInt("0xfffffffe00000000");
 // The global standing for V8's `Error.stackTraceLimit`.
@@ -2008,6 +2014,18 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			return known;
 		};
 
+		// Whether the file being lowered gives up where its result would differ from Node.js.
+		let isCareful = false;
+
+		/**
+		 * @returns {ExpressionRef} what ends the call where the program stops: a careful function gives up
+		 */
+		const stop = () => {
+			if (!isCareful) return module.unreachable();
+			usesErrors = true;
+			return module.throw(ERROR_TAG, [module.i32.const(0)]);
+		};
+
 		let stackTraceLimitAdded = false;
 
 		/**
@@ -2517,6 +2535,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		 */
 		const lowerFile = (code, file, filename, prefix, runtime) => {
 			events = [];
+			isCareful =
+				options.careful !== undefined && options.careful.has(filename);
 			const locations = new LocConverter(code, "javascript");
 			/**
 			 * @param {number} start where a node starts
@@ -3123,6 +3143,23 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				if (type === "f32") return module.f32.const(Number(value));
 				if (type === "f64") return module.f64.const(Number(value));
 				return module.i32.const(Number(value) | 0);
+			};
+
+			/**
+			 * @param {string} type a number type
+			 * @param {number | bigint} value a literal's value
+			 * @returns {ExpressionRef} the constant; a careful function gives up on one the type does not hold
+			 */
+			const literalConstant = (type, value) => {
+				const made = constant(type, value);
+				if (!isCareful || !SMALL_INTEGER_BITS.has(type)) return made;
+				const [low, high] = integerRange(type);
+				return Number.isInteger(value) &&
+					!Object.is(value, -0) &&
+					value >= low &&
+					value <= high
+					? made
+					: module.block(null, [stop(), made], binaryen.i32);
 			};
 
 			/**
@@ -4807,13 +4844,44 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 */
 				const indexOf = (text, search, from) => {
 					const literal = literalOf(search);
-					return literal !== undefined && literal.length === 1
-						? stringCall("stringIndexOfUnit", [
-								text,
-								module.i32.const(literal.charCodeAt(0)),
-								from
+					if (literal !== undefined && literal.length === 1) {
+						return stringCall("stringIndexOfUnit", [
+							text,
+							module.i32.const(literal.charCodeAt(0)),
+							from
+						]);
+					}
+					if (
+						(literal !== undefined && literal !== "") ||
+						binaryen.getExpressionId(from) === binaryen.ConstId
+					) {
+						return stringCall("stringIndexOf", [text, search, from]);
+					}
+					// An empty string is found at the end from any place past it.
+					const held = addLocal(binaryen.i32);
+					const start = addLocal(binaryen.i32);
+					const sought = addLocal(binaryen.i32);
+					const get = (/** @type {number} */ local) =>
+						module.local.get(local, binaryen.i32);
+					const length = () => stringCall("stringLength", [get(held)]);
+					return module.block(
+						null,
+						[
+							module.local.set(held, text),
+							module.local.set(sought, search),
+							module.local.set(start, from),
+							stringCall("stringIndexOf", [
+								get(held),
+								get(sought),
+								module.select(
+									module.i32.gt_s(get(start), length()),
+									length(),
+									get(start)
+								)
 							])
-						: stringCall("stringIndexOf", [text, search, from]);
+						],
+						binaryen.i32
+					);
 				};
 
 				/**
@@ -5223,6 +5291,137 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						: -literalValue(site.field(0, Field.argument, node));
 
 				/**
+				 * Calls a function of the runtime; a careful function gives up first
+				 * where Node.js would throw or give what the type does not hold.
+				 * @param {(first: ExpressionRef, second: ExpressionRef) => ExpressionRef} call the call
+				 * @param {[ExpressionRef, ExpressionRef]} args its arguments
+				 * @param {(first: () => ExpressionRef, second: () => ExpressionRef) => ExpressionRef} differs whether it would
+				 * @returns {ExpressionRef} what the call gives
+				 */
+				const checkedCall = (call, args, differs) => {
+					if (!isCareful) return call(...args);
+					/** @type {ExpressionRef[]} */
+					const code = [];
+					const [first, second] = args.map((value) => {
+						const type = binaryen.getExpressionType(value);
+						const held = addLocal(type);
+						code.push(module.local.set(held, value));
+						return () => module.local.get(held, type);
+					});
+					return module.block(
+						null,
+						[
+							...code,
+							module.if(differs(first, second), stop()),
+							call(first(), second())
+						],
+						binaryen.i32
+					);
+				};
+
+				/**
+				 * An integer's `+`, `-`, `*` or `%` in a careful function, computed in
+				 * 64 bits: it gives up on what the type does not hold, `-0` among them.
+				 * @param {string} operator the operator
+				 * @param {ExpressionRef} left its left operand
+				 * @param {ExpressionRef} right its right operand
+				 * @param {string} type the type both have
+				 * @returns {ExpressionRef} the result
+				 */
+				const carefulInteger = (operator, left, right, type) => {
+					const { i32, i64 } = binaryen;
+					const x = addLocal(i64);
+					const y = addLocal(i64);
+					const made = addLocal(i64);
+					const get = (/** @type {number} */ index) =>
+						module.local.get(index, i64);
+					const zero = () => module.i64.const(BigInt(0));
+					const extend = UNSIGNED.has(type)
+						? module.i64.extend_u
+						: module.i64.extend_s;
+					const [low, high] = integerRange(type);
+					const code = [
+						module.local.set(x, extend(left)),
+						module.local.set(y, extend(right))
+					];
+					if (operator === "%") {
+						code.push(module.if(module.i64.eqz(get(y)), stop()));
+					}
+					/** @type {Record<string, (a: ExpressionRef, b: ExpressionRef) => ExpressionRef>} */
+					const operations = {
+						"+": module.i64.add,
+						"-": module.i64.sub,
+						"*": module.i64.mul,
+						"%": module.i64.rem_s
+					};
+					code.push(
+						module.local.set(made, operations[operator](get(x), get(y)))
+					);
+					// `0 * -1` and `-4 % 2` are `-0`.
+					if (operator === "*" || operator === "%") {
+						code.push(
+							module.if(
+								module.i64.eqz(get(made)),
+								module.if(
+									module.i64.lt_s(
+										operator === "*" ? module.i64.or(get(x), get(y)) : get(x),
+										zero()
+									),
+									stop()
+								)
+							)
+						);
+					}
+					return module.block(
+						null,
+						[
+							...code,
+							module.if(
+								module.i64.gt_u(
+									module.i64.sub(get(made), module.i64.const(BigInt(low))),
+									module.i64.const(BigInt(high - low))
+								),
+								stop()
+							),
+							module.i32.wrap(get(made))
+						],
+						i32
+					);
+				};
+
+				/**
+				 * Computes the arithmetic that a bitwise operator of a careful function
+				 * takes in doubles, as JavaScript does: `(hash * 31 + unit) | 0`.
+				 * @param {number} node an expression
+				 * @returns {ExpressionRef | null} its double, `null` for one that is no arithmetic of integers
+				 */
+				const wideOf = (node) => {
+					if (site.type(node) === NodeType.ParenthesizedExpression) {
+						return wideOf(site.field(0, Field.expression, node));
+					}
+					if (
+						site.type(node) !== NodeType.BinaryExpression ||
+						!SMALL_INTEGER_BITS.has(typeAt(node))
+					) {
+						return null;
+					}
+					const operator = site.textOf(Part.operator, node);
+					if (operator !== "+" && operator !== "-" && operator !== "*") {
+						return null;
+					}
+					const [left, right] = [Field.left, Field.right].map((field) => {
+						const side = site.field(0, field, node);
+						const wide = wideOf(side);
+						return wide === null ? valueAs(side, "f64") : wide;
+					});
+					return operator === "+"
+						? module.f64.add(left, right)
+						: operator === "-"
+							? module.f64.sub(left, right)
+							: module.f64.mul(left, right);
+				};
+
+				/**
 				 * @param {number} node an expression
 				 * @returns {boolean} whether it is a number literal, negated or not
 				 */
@@ -5269,7 +5468,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									module.i64.lt_s(get(), module.i64.const(BigInt(low))),
 									module.i64.gt_s(get(), module.i64.const(BigInt(high)))
 								),
-								module.unreachable()
+								stop()
 							),
 							module.local.get(value, binaryen.i32)
 						],
@@ -5534,6 +5733,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						const integer = addLocal(binaryen.i32);
 						const get = () => module.local.get(double, binaryen.f64);
 						const unsignedTarget = UNSIGNED.has(to);
+						const back = () => {
+							const held = module.local.get(integer, binaryen.i32);
+							return unsignedTarget
+								? module.f64.convert_u.i32(held)
+								: module.f64.convert_s.i32(held);
+						};
 						return module.block(
 							null,
 							[
@@ -5548,17 +5753,14 @@ const buildModule = (binaryen, code, file, filename, options) => {
 										: module.i32.trunc_s_sat.f64(get())
 								),
 								module.if(
-									module.f64.ne(
-										unsignedTarget
-											? module.f64.convert_u.i32(
-													module.local.get(integer, binaryen.i32)
-												)
-											: module.f64.convert_s.i32(
-													module.local.get(integer, binaryen.i32)
-												),
-										get()
-									),
-									module.unreachable()
+									isCareful
+										? // `-0` is no integer: the bits tell.
+											module.i64.ne(
+												module.i64.reinterpret(back()),
+												module.i64.reinterpret(get())
+											)
+										: module.f64.ne(back(), get()),
+									stop()
 								),
 								module.local.get(integer, binaryen.i32)
 							],
@@ -5659,7 +5861,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						null,
 						[
 							module.local.set(held, value),
-							module.if(isAbsent(get(), type), module.unreachable()),
+							module.if(isAbsent(get(), type), stop()),
 							OPTIONAL_INTEGERS.has(base)
 								? module.i32.wrap(get())
 								: base === "f32"
@@ -5955,11 +6157,11 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							const base = optionalBase(type);
 							if (base !== null) {
 								return {
-									expression: boxValue(constant(base, value), base),
+									expression: boxValue(literalConstant(base, value), base),
 									type
 								};
 							}
-							return { expression: constant(type, value), type };
+							return { expression: literalConstant(type, value), type };
 						}
 						case NodeType.Identifier: {
 							// The global `NaN` and `Infinity`, which no local hides.
@@ -7153,7 +7355,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							: typeAt(node),
 					literal: isLiteral(node),
 					value: isLiteral(node) ? literalValue(node) : undefined,
-					emit: (as) => valueAs(node, as)
+					emit: (as) => valueAs(node, as),
+					node
 				});
 
 				/**
@@ -7220,7 +7423,15 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 */
 				const toInt32 = (operand, node) => {
 					// A literal is converted here, as JavaScript would: `constant` applies `| 0`.
-					if (operand.literal) return operand.emit("i32");
+					if (operand.literal) {
+						return isCareful && operand.value !== undefined
+							? constant("i32", operand.value)
+							: operand.emit("i32");
+					}
+					if (isCareful && operand.node !== undefined) {
+						const wide = wideOf(operand.node);
+						if (wide !== null) return callToInt32(wide);
+					}
 					if (SMALL_INTEGER_BITS.has(operand.type) || operand.type === "bool") {
 						return operand.emit(operand.type);
 					}
@@ -7532,6 +7743,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							site.start(node)
 						);
 					}
+					if (isCareful && !big && "+-*%".includes(operator)) {
+						return { expression: carefulInteger(operator, x, y, type), type };
+					}
 					return { expression: integerOps[operator](x, y), type };
 				};
 
@@ -7553,7 +7767,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								const value = site.value(argument);
 								const type = hint || typeAt(node);
 								return {
-									expression: constant(
+									expression: literalConstant(
 										type,
 										typeof value === "bigint" ? -value : -Number(value)
 									),
@@ -7570,6 +7784,19 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							}
 							const integer =
 								type === "i64" || type === "u64" ? module.i64 : module.i32;
+							if (isCareful && integer === module.i32) {
+								if (UNSIGNED.has(type)) throw notSupported(node);
+								// `-0` is what `0 * -1` gives.
+								return {
+									expression: carefulInteger(
+										"*",
+										value,
+										module.i32.const(-1),
+										type
+									),
+									type
+								};
+							}
 							return {
 								expression: integer.sub(constant(type, 0), value),
 								type
@@ -10241,14 +10468,27 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						) =>
 							i < count ? valueAs(args[i], type) : module.i32.const(fallback);
 						switch (property) {
-							case "charCodeAt":
+							case "charCodeAt": {
+								const read = (
+									/** @type {ExpressionRef} */ from,
+									/** @type {ExpressionRef} */ at
+								) => stringCall("stringCharCodeAt", [from, at]);
 								return {
-									expression: stringCall("stringCharCodeAt", [
-										text,
-										argument(0, "i32", 0)
-									]),
+									expression: isCareful
+										? checkedCall(
+												read,
+												[text, argument(0, "i32", 0)],
+												// Past either end it is `NaN`, no integer.
+												(from, at) =>
+													module.i32.ge_u(
+														at(),
+														stringCall("stringLength", [from()])
+													)
+											)
+										: read(text, argument(0, "i32", 0)),
 									type: "i32"
 								};
+							}
 							case "slice":
 								return {
 									expression: stringCall("stringSlice", [
@@ -10352,10 +10592,24 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								};
 							case "repeat":
 								return {
-									expression: stringCall("stringRepeat", [
-										text,
-										argument(0, "i32", 0)
-									]),
+									expression: checkedCall(
+										(from, times) => stringCall("stringRepeat", [from, times]),
+										[text, argument(0, "i32", 0)],
+										// Negative or too long, it throws on Node.js.
+										(from, times) =>
+											module.i64.gt_u(
+												module.i64.mul(
+													module.i64.extend_u(times()),
+													module.i64.extend_u(
+														module.i32.add(
+															stringCall("stringLength", [from()]),
+															module.i32.const(1)
+														)
+													)
+												),
+												module.i64.const(LONGEST_REPEATED)
+											)
+									),
 									type: "string",
 									fresh: true
 								};
@@ -10530,13 +10784,24 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							receiver === "f64")
 					) {
 						usesNumerals = true;
+						const least = property === "toFixed" ? 0 : 1;
 						return {
-							expression: module.call(
-								`${NUMERALS_PREFIX}${
-									property === "toFixed" ? "stringFixed" : "stringPrecision"
-								}`,
+							expression: checkedCall(
+								(value, digits) =>
+									module.call(
+										`${NUMERALS_PREFIX}${
+											property === "toFixed" ? "stringFixed" : "stringPrecision"
+										}`,
+										[value, digits],
+										binaryen.i32
+									),
 								[valueAs(object, "f64"), valueAs(args[0], "i32")],
-								binaryen.i32
+								// Out of range, it throws on Node.js.
+								(_value, digits) =>
+									module.i32.gt_u(
+										module.i32.sub(digits(), module.i32.const(least)),
+										module.i32.const(MOST_DIGITS - least)
+									)
 							),
 							type: "string",
 							fresh: true
@@ -11455,10 +11720,16 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							targets.set(block, indexes);
 						}
 						targets.delete(fallback);
+						// The new strings it read are released before any case runs.
+						const tested = addLocal(binaryen.i32);
+						current.code.push(
+							module.local.set(tested, valueAs(discriminant, type))
+						);
+						flushTemps();
 						current.terminator = {
 							kind: "switch",
 							index: module.i32.sub(
-								valueAs(discriminant, type),
+								module.local.get(tested, binaryen.i32),
 								module.i32.const(low)
 							),
 							targets,
@@ -11475,6 +11746,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									: valueAs(discriminant, type)
 							)
 						);
+						// One that may be `undefined` is itself among them.
+						if (type === "string" || !isText(type)) flushTemps();
 						// A string is held by the switch's scope, released on every way out.
 						if (type === "string") held = temporary;
 						/** @type {Operand} */
@@ -18605,6 +18878,13 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							lowerSwitch(node);
 							break;
 						case NodeType.ThrowStatement: {
+							if (isCareful) {
+								// Whoever gave way to this function throws the error itself.
+								current.code.push(stop());
+								current.terminator = { kind: "unreachable" };
+								current = newBlock();
+								break;
+							}
 							const argument = site.field(0, Field.argument, node);
 							// The error is made before the strings it read are released.
 							const thrown = addLocal(binaryen.i32);
@@ -18806,7 +19086,11 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					// A string parameter the body assigns takes a reference of its own, as a
 					// string local holds one: the caller's is only lent.
 					for (let i = 0; i < site.fieldCount(Field.params, fn); i++) {
-						const parameter = site.field(i, Field.params, fn);
+						const declared = site.field(i, Field.params, fn);
+						const parameter =
+							site.type(declared) === NodeType.AssignmentPattern
+								? site.field(0, Field.left, declared)
+								: declared;
 						if (site.type(parameter) !== NodeType.Identifier) continue;
 						const parameterName = site.name(parameter);
 						const binding = scopes[0].get(parameterName);
@@ -19666,7 +19950,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		};
 
 		const files = programFiles(code, filename, options.trial !== undefined);
-		programThrows = files.some((file) => THROWS.test(file.code));
+		programThrows =
+			options.careful !== undefined ||
+			files.some((file) => THROWS.test(file.code));
 		programMutating = mutatingMethods(
 			files.map((file) => ({ code: file.code }))
 		);
@@ -20236,12 +20522,16 @@ const notSupportedAt = (site, node) =>
 const main = async (args) => {
 	const flag = args.indexOf("--dynamic");
 	if (flag !== -1) args.splice(flag, 1);
+	const reporting = args.indexOf("--report");
+	if (reporting !== -1) args.splice(reporting, 1);
 	const outputIndex = args.indexOf("-o");
 	const input = args.find(
 		(arg, index) => index !== outputIndex + 1 && arg !== "-o"
 	);
 	if (!input || outputIndex === -1 || !args[outputIndex + 1]) {
-		throw new Error("usage: compile.js [--dynamic] <file> -o <module.wasm>");
+		throw new Error(
+			"usage: compile.js [--dynamic [--report]] <file> -o <module.wasm>"
+		);
 	}
 	const file = path.resolve(input);
 	const code = fs.readFileSync(file, "utf8");
@@ -20249,9 +20539,15 @@ const main = async (args) => {
 	const { programUnits } = require("./dynamic/program");
 
 	const units = await programUnits(file, flag !== -1);
-	const { binary } = units.some(({ isStrict }) => isStrict === false)
+	/** @type {{ binary: Uint8Array, choices?: import("./dynamic/index.js").DynamicModule["choices"] }} */
+	const { binary, choices } = units.some(({ isStrict }) => isStrict === false)
 		? await require("./dynamic").compileDynamic(units)
 		: await compile(code, input, file);
+	if (reporting !== -1 && choices !== undefined) {
+		const { formatChoices } = require("./dynamic/report");
+
+		process.stdout.write(`${formatChoices(choices)}\n`);
+	}
 	fs.writeFileSync(path.resolve(args[outputIndex + 1]), binary);
 };
 
