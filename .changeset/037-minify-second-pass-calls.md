@@ -2,4 +2,9 @@
 "webpack": patch
 ---
 
-Fix minified redeclared functions and `?.` and `??` compiled to temporaries, and complete numeric method, NaN array, nullable call, unread arm, function type and statement compression in one pass.
+Fix minified redeclared functions and `?.` and `??` compiled to temporaries, and fold late values, calls, constants, unread writes, function types and statements in one pass.
+
+<!-- cspell:ignore aryanraj -->
+
+author: @alexander-akait
+author: @aryanraj45

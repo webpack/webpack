@@ -2,13 +2,17 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "Known gap: compression changes the source character frequencies used for mangled names."
 	},
 	{
 		"relation": "second pass",
-		"contains": "u(0,1)",
-		"presets": ["default"],
-		"why": "Late IIFE reduction exposes the boolean comparison in lessInline; another compressing pass evaluates its call with 0 and 1."
+		"contains": "typeof l<\"u\"?l:\"missing\"",
+		"presets": [
+			"default"
+		],
+		"why": "Known gap: the one pass settles some calls of these `typeof` helpers only after counting what reads them, so another compressing pass folds further."
 	}
 ]
