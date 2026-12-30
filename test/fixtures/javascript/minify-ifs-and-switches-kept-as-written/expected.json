@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "1,1),labelHoldsNothing(1,1),scopedCase(1),readsUnset(),branchOfStateme",
+		"contains": "-> for(let e of s)if(s)break}",
 		"presets": [
 			"default"
 		],

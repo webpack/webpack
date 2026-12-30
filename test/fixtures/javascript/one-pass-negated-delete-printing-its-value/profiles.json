@@ -1317,7 +1317,7 @@
     "sourceHash": "8db0ed854d2aa46d1ba21a36ee2578b5c4ad6db483006fe59479f6449e6953aa",
     "control": {
       "first": "function run(e){e=3,console.log(e)}run(1);",
-      "next": "function run(e){console.log(3)}run();",
+      "next": "function run(e){console.log(3)}run(1);",
       "plain": "function run(e){e=3,console.log(e)}run(1);",
       "renamed": "function run(n){n=3,console.log(n)}run(1);",
       "renamePlain": "function run(n){n=3,console.log(n)}run(1);"
@@ -1785,7 +1785,7 @@
     "sourceHash": "ee7f7ca5e41690c6e8865455df3f227b6175b3312544724d639a82b64676e9ba",
     "control": {
       "first": "function run(e){e=4,e+=1,console.log(e)}run(1);",
-      "next": "function run(e){console.log(5)}run();",
+      "next": "function run(e){console.log(5)}run(1);",
       "plain": "function run(e){e=4,e+=1,console.log(e)}run(1);",
       "renamed": "function run(e){e=4,e+=1,console.log(e)}run(1);",
       "renamePlain": "function run(e){e=4,e+=1,console.log(e)}run(1);"
