@@ -77,10 +77,10 @@ readItems(3);
 "use strict";export function readItems(count){function readValue(value){console.log("read",value);return value+1}for(var index=0;index<count;index++){console.log(readValue(index))}}readItems(3);
 ```
 
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
+## prints {"mode":"minify","sourceType":"module","compress":{"defaults":true,"toplevel":true,"inline":2,"passes":10},"mangle":false}: code
 
 ```
-function e(e){return console.log("read",e),e.getAttribute("title")}for(var t=0;t<3;t++)console.log(e({getAttribute:e=>e+t}));
+export function readItems(count){for(var index=0;index<count;index++)console.log((console.log("read",index),index+1))}readItems(3);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -98,10 +98,4 @@ export function readItems(count) {
 }
 readItems(3);
 
-```
-
-## prints {"mode":"minify","sourceType":"module","compress":{"defaults":true,"toplevel":true,"inline":2,"passes":10},"mangle":false}: code
-
-```
-export function readItems(count){for(var index=0;index<count;index++)console.log(function(value){return console.log("read",value),value+1}(index))}readItems(3);
 ```

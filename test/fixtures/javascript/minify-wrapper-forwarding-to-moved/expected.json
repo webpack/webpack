@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";function e(e){if(e)throw Error(arguments.length);return e}Buffer.read",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

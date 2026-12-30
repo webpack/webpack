@@ -112,7 +112,7 @@ let left=2;function next(){return left-- >0}(function(){while(next());function r
 ## prints {"mode":"minify","compress":true,"mangle":false,"module":false}: code
 
 ```
-let left=2;function next(){return left-- >0}for(;next(););!function(){for(console.log("two");run(););function run(){console.log("run")}}(),console.log(left);
+let left=2;function next(){return left-- >0}for(;next(););for(console.log("two");void console.log("run"););console.log(left);
 ```
 
 ## prints {"mode":"copy"}: code

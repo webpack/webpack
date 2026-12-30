@@ -1,15 +1,15 @@
 [
 	{
+		"relation": "acorn",
+		"contains": "acorn:",
+		"why": "acorn 8 bug: it reads the `/` after this operand as the start of a regular expression, where V8 and the grammar read a division"
+	},
+	{
 		"relation": "idempotence",
 		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-	},
-	{
-		"relation": "acorn",
-		"contains": "acorn:",
-		"why": "acorn 8 bug: it reads the `/` after this operand as the start of a regular expression, where V8 and the grammar read a division"
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	}
 ]

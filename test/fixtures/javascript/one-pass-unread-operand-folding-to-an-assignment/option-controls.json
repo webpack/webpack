@@ -148,7 +148,9 @@
       "module": false,
       "mangle": true,
       "compress": {
-        "pureFuncs": ["noop"]
+        "pureFuncs": [
+          "noop"
+        ]
       }
     },
     "first": "var f=0;f=1,console.log(f);"
@@ -317,7 +319,9 @@
       "module": false,
       "mangle": true,
       "compress": {
-        "pureFuncs": ["noop"]
+        "pureFuncs": [
+          "noop"
+        ]
       }
     },
     "first": "var b=0;b=1,b=2,b=3,console.log(b);"

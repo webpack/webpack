@@ -2,13 +2,17 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	},
 	{
 		"relation": "second pass",
-		"contains": "var n;t||a(9)",
-		"presets": ["default"],
+		"contains": "n);var n;t||a(9)},function(t){for(let r=0;r<2;r++){a(n);var n;t||a(r)}",
+		"presets": [
+			"default"
+		],
 		"why": "known bug: a dead loop's own write of a `var` it declares keeps the name, which the print, holding no write of it, reads as `void 0`"
 	}
 ]

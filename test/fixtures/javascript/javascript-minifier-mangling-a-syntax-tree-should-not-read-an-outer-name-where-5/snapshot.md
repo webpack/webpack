@@ -64,7 +64,7 @@ function k(e){const f=function(){return e};try{throw 2}catch(e){return f()+e}}re
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-function k(t){let e=function(){return t};try{throw 2}catch(t){return e()+t}}result=k(1);
+function k(t){try{throw 2}catch(t){return t+t}}result=k(1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -140,7 +140,7 @@ function install(target,values,extra){if(values)target.push(values[0]);if(extra)
 ## prints {"mode":"minify","compress":{"toplevel":true},"ecma":2020,"mangle":false}: code
 
 ```
-let target=[];!function(target,values){target.push(values[0])}(target,[console.log(`first`)||7]),console.log(target.join()),function(values){if(values=console.log(`reassigned`))console.log(values[0])}([1]),function(values){arguments[0]=null,values&&console.log(values[0])}([2]);
+let target=[];var values=[console.log(`first`)||7];target.push(values[0]),console.log(target.join()),function(values){if(values=console.log(`reassigned`))console.log(values[0])}([1]),function(values){arguments[0]=null,values&&console.log(values[0])}([2]);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"ecma":2020}: code

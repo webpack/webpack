@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "o=>(e=>o)(n(e)).name)(e)},console.log(globalThis.folded({name:\"folded\"",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

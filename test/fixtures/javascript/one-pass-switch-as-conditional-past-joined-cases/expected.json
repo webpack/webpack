@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n=e>1,e===n?console.log(\"same\"):console.log(\"differs\",e)}fun",
+		"contains": "(n=e>1)?console.log(\"same\"):console.log(\"differs\",e)}function runsNoth",
 		"presets": [
 			"default"
 		],

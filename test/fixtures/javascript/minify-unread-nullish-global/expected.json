@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var c=4;(l=c)!=null||e(),(l=c=null)!=nul",
+		"contains": "var c=4;(l=c)!=null||e(),(l=c=null)!=null||e(),console.log(JSON.string",
 		"presets": [
 			"default"
 		],

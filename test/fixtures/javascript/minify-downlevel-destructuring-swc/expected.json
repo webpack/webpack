@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "String(\"k1\")}();return i(e)===\"symbol\"?e:String(",
+		"contains": "_=[],u,l=(u={get a(){_.push(\"a\")},b:{c:[1,null,3]}},t(u,\"k1\",5),t(u,\"z",
 		"presets": [
 			"default"
 		],

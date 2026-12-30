@@ -64,7 +64,7 @@ Program[0,105] sourceType="module"
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-{let read;read=()=>2,console.log(read(),typeof value)}
+console.log(2,typeof value);
 ```
 
 ## prints {"mode":"copy"}: code

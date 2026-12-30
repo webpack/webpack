@@ -38,8 +38,7 @@ function bare(c) {
 }
 
 it("should print an `if` assigning opposite booleans as the test negated", () => {
-	expect(booleans(2)).toBe(true);
-	expect(booleans(0)).toBe(false);
+	expect([2, 0].map(booleans)).toEqual([true, false]);
 });
 
 it("should drop a function expression's name its body declares again", () => {

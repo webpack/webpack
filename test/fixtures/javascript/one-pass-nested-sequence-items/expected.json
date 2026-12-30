@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(r=o())[0]),console.log([(a=o()).length],(a=o(),{n:a}).n);switch",
+		"contains": "(a=n()).length]),(r=n())===\"ab\"&&console.log(\"same\"),console.log(typeo",
 		"presets": [
 			"default"
 		],

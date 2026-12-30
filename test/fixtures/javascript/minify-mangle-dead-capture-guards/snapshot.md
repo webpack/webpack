@@ -249,7 +249,7 @@ function record(value){return{live:function(arg){return value+arg},dead:function
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-function record(n){return{live:function(r){return n+r},dead:function(n){return n}}}var result=record(`R`);console.log(result.live(`L`),result.dead(`D`));function nested(n){return function(n){return function(r){return n+r}}}console.log(nested(99)(1)(2));function structural(n){var e=n;return function(){return 7+e}}console.log(structural(3)());function caught(n){try{throw 4}catch(e){var r=e;return function(){return r+n}}}console.log(caught(6)());function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(pinned(5)(6));
+function record(n){return{live:function(r){return n+r},dead:function(n){return n}}}var result=record(`R`);console.log(result.live(`L`),result.dead(`D`));function nested(n){return function(n){return function(r){return n+r}}}console.log(nested(99)(1)(2));function structural(n){var r=n;return function(){return 7+r}}console.log(structural(3)());function caught(n){try{throw 4}catch(e){var r=e;return function(){return r+n}}}console.log(caught(6)());function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(pinned(5)(6));
 ```
 
 ## prints {"compress":false,"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
@@ -267,7 +267,7 @@ function record(value){return{live:function(arg){return value+arg},dead:function
 ## prints {"mode":"minify","compress":true,"mangle":true,"ecma":2020}: code
 
 ```
-function record(n){return{live:function(r){return n+r},dead:function(n){return n}}}var result=record(`R`);console.log(result.live(`L`),result.dead(`D`));function nested(n){return function(n){return function(r){return n+r}}}console.log(nested(99)(1)(2));function structural(n){var e=n;return function(){return 7+e}}console.log(structural(3)());function caught(n){try{throw 4}catch(e){var r=e;return function(){return r+n}}}console.log(caught(6)());function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(pinned(5)(6));
+function record(n){return{live:function(r){return n+r},dead:function(n){return n}}}var result=record(`R`);console.log(result.live(`L`),result.dead(`D`));function nested(n){return function(n){return function(r){return n+r}}}console.log(nested(99)(1)(2));function structural(n){var r=n;return function(){return 7+r}}console.log(structural(3)());function caught(n){try{throw 4}catch(e){var r=e;return function(){return r+n}}}console.log(caught(6)());function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(pinned(5)(6));
 ```
 
 ## prints {"mode":"copy"}: code

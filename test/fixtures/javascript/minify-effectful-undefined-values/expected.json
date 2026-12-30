@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";var t=1;globalThis[console.log(t)]=void 0;",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

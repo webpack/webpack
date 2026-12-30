@@ -253,7 +253,7 @@ function square(a){var b=Math.abs(a);return Math.pow(b,2)}function larger(a,g){v
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var twice=function(v){return v*2};console.log(function(a){return Math.pow(Math.abs(a),2)}(-3),Math.max(twice(5),2),String.fromCharCode(twice(33)),(twice(1),"local")),console.log(function(g){var b=g(4);return Math.unknown?Math.unknown(b):b}(twice)),console.log(function(){var b=Math.abs({valueOf:function(){return Math.round=function(){return"replaced"},2}});return Math.round(b)}());
+var b4,b5,twice=function(v){return v*2};console.log(function(a){return Math.pow(Math.abs(a),2)}(-3),Math.max(twice(5),2),String.fromCharCode(twice(33)),(twice(1),"local")),console.log((b4=twice(4),Math.unknown?Math.unknown(b4):b4)),console.log((b5=Math.abs({valueOf:function(){return Math.round=function(){return"replaced"},2}}),Math.round(b5)));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

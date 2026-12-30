@@ -166,13 +166,13 @@ let first;let privateValue;export function privateTarget(){privateValue=first}le
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-let e,t;export function privateTarget(){t=e}export let initializedValue;export function withInitializer(){initializedValue=void 0}let i;export let changedValue;export function assign(e){i=e}export function withWrite(){changedValue=i}let n;export let one,two;export function firstSite(){one=n}export function secondSite(){two=n}privateTarget(),withInitializer(),assign(3),withWrite(),firstSite(),secondSite(),console.log(t,initializedValue,changedValue,one,two);
+let e,t,i,n;export function privateTarget(){t=e}export let initializedValue;export function withInitializer(){initializedValue=void 0}export let changedValue;export function assign(e){i=e}export function withWrite(){changedValue=i}export let one,two;export function firstSite(){one=n}export function secondSite(){two=n}privateTarget(),withInitializer(),assign(3),withWrite(),firstSite(),secondSite(),console.log(t,initializedValue,changedValue,one,two);
 ```
 
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":false,"module":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-let first,privateValue;export function privateTarget(){privateValue=first}export let initializedValue;export function withInitializer(){initializedValue=void 0}let changed;export let changedValue;export function assign(next){changed=next}export function withWrite(){changedValue=changed}let multiple;export let one,two;export function firstSite(){one=multiple}export function secondSite(){two=multiple}privateTarget(),withInitializer(),assign(3),withWrite(),firstSite(),secondSite(),console.log(privateValue,initializedValue,changedValue,one,two);
+let first,privateValue,changed,multiple;export function privateTarget(){privateValue=first}export let initializedValue;export function withInitializer(){initializedValue=void 0}export let changedValue;export function assign(next){changed=next}export function withWrite(){changedValue=changed}export let one,two;export function firstSite(){one=multiple}export function secondSite(){two=multiple}privateTarget(),withInitializer(),assign(3),withWrite(),firstSite(),secondSite(),console.log(privateValue,initializedValue,changedValue,one,two);
 ```
 
 ## prints {"mode":"copy"}: code

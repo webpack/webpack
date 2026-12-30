@@ -261,7 +261,7 @@ var log=[];function f(n){log.push(n);return n}function thrown(){var x="FAIL";try
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[],NaN;function f(n){return log.push(n),n}function thrown(){var x="FAIL";try{f(1),f(thrown.missing())}catch(e){x="PASS"}return x}function assigned(){var x="FAIL",y=0;return x="PASS",y++,x+y}function nested(n){return log.push(n)}try{class C{[NaN=1](){}}}catch(e){console.log(e.name)}console.log(NaN),console.log(thrown(),assigned(),function(){class X{static a=undeclaredName=1;static b=function(){return this}.call()}return typeof undeclaredName}(),nested(1),log.join()),console.log(thrown(),assigned(),nested(2),log.join());
+var log=[],NaN;function f(n){return log.push(n),n}function thrown(){var x="FAIL";try{f(1),f(thrown.missing())}catch(e){x="PASS"}return x}function assigned(){var x="FAIL",y=0;return x="PASS",y++,x+y}try{class C{[NaN=1](){}}}catch(e){console.log(e.name)}console.log(NaN),console.log(thrown(),assigned(),function(){class X{static a=undeclaredName=1;static b=function(){return this}.call()}return typeof undeclaredName}(),log.push(1),log.join()),console.log(thrown(),assigned(),log.push(2),log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

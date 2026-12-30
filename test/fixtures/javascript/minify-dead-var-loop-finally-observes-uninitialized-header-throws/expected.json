@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function e(){for(var e=[],a=0;a<argument",
+		"contains": "function a(){for(var e=[],a=0;a<arguments.length;a++){var o=arguments[",
 		"presets": [
 			"default"
 		],
-		"why": "Eliminating the loop leaves the event-recording helper available for a later pass to move into its remaining call in the finally path; header throws remain observed."
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

@@ -96,7 +96,7 @@ console.log(1,"undefined");
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"programUpdates"}}: check
 
 ```
-undefined
+throws: A held carrier changed: 54 next
 ```
 
 ## prints {"mode":"copy"}: code

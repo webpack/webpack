@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "r=e.member,r||e}console.log(l({get member(){a=l.arguments;re",
+		"contains": "function e(e){return e.member||e}let r=0,t={get member(){r++;return\"hi",
 		"presets": [
 			"default"
 		],

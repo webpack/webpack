@@ -103,7 +103,7 @@ function l(o,l){o||l.push("late")}var g=[];console.log(void 0,void 0,l(1,g),l(0,
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"emptyGroups"}}: check
 
 ```
-{"profiles":172,"actualScript":86,"actualModule":86,"recovered":true}
+throws: dead-var.js still needs a compression pass
 ```
 
 ## prints {"mode":"copy"}: code

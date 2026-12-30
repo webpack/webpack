@@ -177,7 +177,7 @@ var log=[];function f(n){log.push(n);return n}function conditional(x){var b=x?f(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function f(n){return log.push(n),n}function conditional(x){x&&f(1),f(2)}function logical(x){x||f(3),x&&f(4),f(5)}function sequence(x){return f(6),x&&f(7),x}function kept(x){return x?f(8):0}conditional(0),conditional(1),logical(0),logical(1),console.log(sequence(0),sequence(1),kept(0),kept(1),log.join());
+var log=[];function f(n){return log.push(n),n}function conditional(x){x&&f(1),f(2)}function logical(x){x||f(3),x&&f(4),f(5)}function sequence(x){return f(6),x&&f(7),x}conditional(0),conditional(1),logical(0),logical(1),console.log(sequence(0),sequence(1),0,f(8),log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

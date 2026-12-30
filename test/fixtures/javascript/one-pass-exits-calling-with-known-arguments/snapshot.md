@@ -124,7 +124,7 @@ function pick(x){if(x){return less(1);var never=missing(1)}else{return less(2)}f
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function pick(x){return x?6:5}function same(x){return 4}console.log(pick(0),pick(1),same(),same());
+function same(x){return 4}console.log(5,6,same(),same());
 ```
 
 ## prints {"mode":"copy"}: code

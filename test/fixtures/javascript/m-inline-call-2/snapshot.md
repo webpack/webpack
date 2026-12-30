@@ -197,7 +197,7 @@ function a(){var f=function(){return x()};for(;;)f()}function b(){function f(){r
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(){for(;;)x()}function b(){while(y)h(x())}function c(){for(;;)h(q)}function d(){for(;;)!function(){x()}(y)}function e(){for(;;)!function(n){x(n)}()}function g(){for(var f=function(){return this.x};;)h(f())}function i(){for(var f=function(){return arguments};;)h(f())}function j(){for(;;)x()}
+function a(){for(;;)x()}function b(){while(y)h(x())}function c(){for(;;)h(q)}function d(){for(;;)y,x()}function e(){for(;;)x(void 0)}function g(){for(;;)h(function(){return this.x}())}function i(){for(var f=function(){return arguments};;)h(f())}function j(){for(;;)x()}
 ```
 
 ## prints {"mode":"copy"}: code

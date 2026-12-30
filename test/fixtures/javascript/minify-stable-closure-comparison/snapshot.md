@@ -65,7 +65,7 @@ function compare(){const value=()=>null;const read=()=>value;console.log(read()=
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true}: code
 
 ```
-function compare(){console.log(!0,!1)}compare();compare();
+console.log(!0,!1);console.log(!0,!1);
 ```
 
 ## prints {"mode":"copy"}: code

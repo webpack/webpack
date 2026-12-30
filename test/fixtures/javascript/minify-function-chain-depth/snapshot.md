@@ -66,10 +66,10 @@ e){log.push(value)}function ping(value){leaf(value);if(value<3)pong(value+1)}fun
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-length 1493, sha256 eee5ef60ab6085c5
-!function(){var log=[];function step2(value){log.push(value),function(value){log.push(value),function(value){log.push(value)}(value+1)}(value+1)}!function(value){log.push(value),function(value){log.pu
+length 1484, sha256 be892b207027aa8b
+!function(){var log=[];function step2(value){log.push(value),function(value){log.push(value),function(value){log.push(value)}(value+1)}(value+1)}var value=log.length;log.push(value),function(value){lo
 …
-(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(log.length),console.log(log.join())}();
+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1)}(value+1),console.log(log.join())}();
 ```
 
 ## prints {"mode":"copy"}: code

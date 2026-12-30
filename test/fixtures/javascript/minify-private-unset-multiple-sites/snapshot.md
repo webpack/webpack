@@ -217,7 +217,7 @@ let transform;globalThis.process=value=>transform?transform(value)+":UNREACHABLE
 ## prints {"compress":{"defaults":true,"toplevel":true,"reduce_vars":true,"unused":true,"passes":10},"mangle":false,"mode":"minify"}: code
 
 ```
-globalThis.process=value=>value;let installed;export function install(next){installed=next}globalThis.run=value=>installed?installed(value):value,globalThis.fnScoped=function(value){return()=>value};let counter;globalThis.count=()=>++counter;export function sites(value){console.log("no hook"),console.log(value),console.log(!0,!1),console.log(value,value,void 0),console.log(void 0)}export function read(value){return value===void 0}
+globalThis.process=value=>value;let installed,counter;export function install(next){installed=next}globalThis.run=value=>installed?installed(value):value,globalThis.fnScoped=function(value){return()=>value},globalThis.count=()=>++counter;export function sites(value){console.log("no hook"),console.log(value),console.log(!0,!1),console.log(value,value,void 0),console.log(void 0)}export function read(value){return value===void 0}
 ```
 
 ## prints {"mode":"copy"}: code

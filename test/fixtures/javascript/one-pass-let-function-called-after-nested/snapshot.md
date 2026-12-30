@@ -117,5 +117,5 @@ console.log(1),console.log(function(){let read=()=>2;function call(){return read
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var yield="name";function nested(){return 1}console.log(nested());function written(){let read=()=>2;function call(){return read()}return console.log(call()),call=null}console.log(written());function named(){return(()=>yield)()}console.log(named());
+var yield="name";function nested(){return 1}console.log(nested());function written(){let read=()=>2;function call(){return read()}return console.log(call()),call=null}console.log(written());function named(){return yield}console.log(named());
 ```

@@ -73,7 +73,7 @@ var space;(function(record){record.x=1;console.log(record.x)})(space||(space={})
 ## prints {"mode":"minify","compress":{"toplevel":true,"module":true},"mangle":false}: code
 
 ```
-var space;!function(record){record.x=1,console.log(record.x)}(space||(space={})),(space||(space={})).y=console.log("second");
+var space,record=space||(space={});record.x=1,console.log(record.x),(space||(space={})).y=console.log("second");
 ```
 
 ## prints {"mode":"copy"}: code

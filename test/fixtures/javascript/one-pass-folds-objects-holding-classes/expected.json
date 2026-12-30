@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "={Box:class{constructor(e){this.n=e}},size:2,name:\"box\"};console.log(n",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

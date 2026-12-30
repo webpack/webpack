@@ -151,7 +151,9 @@
     "options": {
       "sourceType": "module",
       "compress": {
-        "pureFuncs": ["absent"]
+        "pureFuncs": [
+          "absent"
+        ]
       },
       "mangle": true,
       "module": false

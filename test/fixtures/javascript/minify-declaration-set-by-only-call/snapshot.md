@@ -359,25 +359,25 @@ let top;function setTop(){top="123";console.log(top)}setTop();console.log(top+=1
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-let top;function setTop(){top="123",console.log(top)}setTop(),console.log(top+=1,top+=2),function(){var once;once=1,console.log(once),console.log(once)}(),function(){let twice;function setTwice(){twice=1,console.log(twice)}setTwice(),twice=2,setTwice(),console.log(twice)}(),function(){let shown;function setShown(){shown=1}setShown(),console.log(shown,"function")}();{let read;console.log(read),read=1,console.log(read)}console.log(1),console.log(void 0);{let computed;computed=(console.log(computed),2),console.log(computed)}{let observed;!function(value=console.log(observed)){observed=1,console.log(value,observed)}()}
+let top;function setTop(){top="123",console.log(top)}setTop(),console.log(top+=1,top+=2),function(){var once=1;console.log(once),console.log(once)}(),function(){let twice;function setTwice(){twice=1,console.log(twice)}setTwice(),twice=2,setTwice(),console.log(twice)}(),function(){let shown;function setShown(){shown=1}setShown(),console.log(shown,"function")}();{let read;console.log(read),read=1,console.log(read)}console.log(1),console.log(void 0);{let computed;computed=(console.log(computed),2),console.log(computed)}{let observed;!function(value=console.log(observed)){observed=1,console.log(value,observed)}()}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-let top;function setTop(){top="123",console.log(top)}setTop(),console.log(top+=1,top+=2),function(){var o;o=1,console.log(o),console.log(o)}(),function(){let o;function e(){o=1,console.log(o)}e(),o=2,e(),console.log(o)}(),function(){let o;function e(){o=1}e(),console.log(o,typeof e)}();{let o;console.log(o),o=1,console.log(o)}console.log(1),console.log(void 0);{let o;o=(console.log(o),2),console.log(o)}{let o;!function(e=console.log(o)){o=1,console.log(e,o)}()}
+let top;function setTop(){top="123",console.log(top)}setTop(),console.log(top+=1,top+=2),function(){var o=1;console.log(o),console.log(o)}(),function(){let o;function e(){o=1,console.log(o)}e(),o=2,e(),console.log(o)}(),function(){let o;function e(){o=1}e(),console.log(o,typeof e)}();{let o;console.log(o),o=1,console.log(o)}console.log(1),console.log(void 0);{let o;o=(console.log(o),2),console.log(o)}{let o;!function(e=console.log(o)){o=1,console.log(e,o)}()}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let top="123";console.log(top),console.log(top+=1,top+=2);var once;once=1,console.log(once),console.log(once),function(){let twice;function setTwice(){twice=1,console.log(twice)}setTwice(),twice=2,setTwice(),console.log(twice)}(),function(){let shown;function setShown(){shown=1}setShown(),console.log(shown,"function")}();{let read;console.log(read),read=1,console.log(read)}console.log(1),console.log(void 0);{let computed;computed=(console.log(computed),2),console.log(computed)}{let observed;!function(value=console.log(observed)){observed=1,console.log(value,observed)}()}
+let top="123";console.log(top),console.log(top+=1,top+=2);var once=1;console.log(once),console.log(once),function(){let twice;function setTwice(){twice=1,console.log(twice)}setTwice(),twice=2,setTwice(),console.log(twice)}(),function(){let shown;function setShown(){shown=1}setShown(),console.log(shown,"function")}();{let read;console.log(read),read=1,console.log(read)}console.log(1),console.log(void 0);{let computed;computed=(console.log(computed),2),console.log(computed)}{let observed;!function(value=console.log(observed)){observed=1,console.log(value,observed)}()}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let o="123";console.log(o),console.log(o+=1,o+=2);var e;e=1,console.log(e),console.log(e),function(){let o;function e(){o=1,console.log(o)}e(),o=2,e(),console.log(o)}(),function(){let o;function e(){o=1}e(),console.log(o,typeof e)}();{let o;console.log(o),o=1,console.log(o)}console.log(1),console.log(void 0);{let o;o=(console.log(o),2),console.log(o)}{let o;!function(e=console.log(o)){o=1,console.log(e,o)}()}
+let o="123";console.log(o),console.log(o+=1,o+=2);var e=1;console.log(e),console.log(e),function(){let o;function e(){o=1,console.log(o)}e(),o=2,e(),console.log(o)}(),function(){let o;function e(){o=1}e(),console.log(o,typeof e)}();{let o;console.log(o),o=1,console.log(o)}console.log(1),console.log(void 0);{let o;o=(console.log(o),2),console.log(o)}{let o;!function(e=console.log(o)){o=1,console.log(e,o)}()}
 ```
 
 ## prints {"mode":"copy"}: code

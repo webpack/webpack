@@ -501,13 +501,19 @@ Program[0,1937] sourceType="module"
 ## prints {"mode":"minify","mangle":true}: code
 
 ```
-!function(){let e={size:value(2),step:value(3)};var r=e,a,t,c;log("declared",r.size+r.step,r.size),value(0),log("late",e.size*e.step,e.step),value(0),a={size:value(4)},value(0),log("chained",a.size,a.size,a.size+a.size);function l(){return t&&t.size}log("early",l()),t=e,log("early",l(),t.step);let o={size:value(5)};var i=o;if(value(!0))o={size:value(6)};log("written",i.size,o.size,i.size+o.size);var s={size:value(7)};log("twice",s.size),s=e,log("twice",s.size,s.step);for(var u=0;u<2;u++)log("looped",c&&c.size),c=e;log("shadowed",value(8)+r.size),function(e){var r=e;arguments[0]=value(9),log("arguments",r,e)}(value(1))}(),function(e){try{r=e;let r;log("dead",r)}catch(e){log("dead",e.name)}log("live",e,e)}(value(7)),function(){log("unset",attempt(()=>r),a);let e=value(8);var r=e,a=e;log("set",e)}();
+!function(){let e={size:value(2),step:value(3)};var r=e,a,t,l;log("declared",r.size+r.step,r.size),value(0),log("late",e.size*e.step,e.step),value(0),a={size:value(4)},value(0),log("chained",a.size,a.size,a.size+a.size),log("early",t&&t.size),t=e,log("early",t&&t.size,t.step);let o={size:value(5)};var i=o;if(value(!0))o={size:value(6)};log("written",i.size,o.size,i.size+o.size);var s={size:value(7)};log("twice",s.size),s=e,log("twice",s.size,s.step);for(var c=0;c<2;c++)log("looped",l&&l.size),l=e;log("shadowed",value(8)+r.size),function(e){var r=e;arguments[0]=value(9),log("arguments",r,e)}(value(1))}(),function(e){try{r=e;let r;log("dead",r)}catch(e){log("dead",e.name)}log("live",e,e)}(value(7)),function(){log("unset",attempt(()=>r),a);let e=value(8);var r=e,a=e;log("set",e)}();
 ```
 
 ## prints {"mode":"minify","mangle":{"keep_fnames":true}}: code
 
 ```
 !function(){let e={size:value(2),step:value(3)};var r=e,a,t,s;log("declared",r.size+r.step,r.size),value(0),log("late",e.size*e.step,e.step),value(0),a={size:value(4)},value(0),log("chained",a.size,a.size,a.size+a.size);function readEarly(){return t&&t.size}log("early",readEarly()),t=e,log("early",readEarly(),t.step);let l={size:value(5)};var o=l;if(value(!0))l={size:value(6)};log("written",o.size,l.size,o.size+l.size);var i={size:value(7)};log("twice",i.size),i=e,log("twice",i.size,i.step);for(var c=0;c<2;c++)log("looped",s&&s.size),s=e;log("shadowed",value(8)+r.size),function(e){var r=e;arguments[0]=value(9),log("arguments",r,e)}(value(1))}(),function(e){try{r=e;let r;log("dead",r)}catch(e){log("dead",e.name)}log("live",e,e)}(value(7)),function(){log("unset",attempt(()=>r),a);let e=value(8);var r=e,a=e;log("set",e)}();
+```
+
+## prints {"mode":"minify","compress":false,"mangle":true}: code
+
+```
+(function(){const e={size:value(2),step:value(3)};var r=e;log("declared",r.size+r.step,(()=>r.size)());var a;value(0);a=e;var t=function(){return a.size*a.step};log("late",t(),a.step);var l,o;value(0);l={size:value(4)};value(0);o=l;log("chained",o.size,l.size,(()=>o.size+l.size)());var i;function s(){return i&&i.size}log("early",s());i=e;log("early",s(),i.step);let c={size:value(5)};var u=c;if(value(true))c={size:value(6)};log("written",u.size,c.size,(()=>u.size+c.size)());var d={size:value(7)};log("twice",d.size);d=e;log("twice",d.size,(()=>d.step)());var n;for(var v=0;v<2;v++){log("looped",n&&n.size);n=e}log("shadowed",function(e){return e+r.size}(value(8)));(function(e){var r=e;arguments[0]=value(9);log("arguments",r,e)})(value(1))})();(function(e){try{(function(){r=e;let r;log("dead",r)})()}catch(e){log("dead",e.name)}let r;r=e;log("live",r,r)})(value(7));(function(){log("unset",attempt(()=>r),a);const e=value(8);var r=e;var a=e;var t=e;log("set",e)})();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -597,10 +603,4 @@ Program[0,1937] sourceType="module"
 	log("set", after);
 })();
 
-```
-
-## prints {"mode":"minify","compress":false,"mangle":true}: code
-
-```
-(function(){const e={size:value(2),step:value(3)};var r=e;log("declared",r.size+r.step,(()=>r.size)());var a;value(0);a=e;var t=function(){return a.size*a.step};log("late",t(),a.step);var l,o;value(0);l={size:value(4)};value(0);o=l;log("chained",o.size,l.size,(()=>o.size+l.size)());var i;function s(){return i&&i.size}log("early",s());i=e;log("early",s(),i.step);let c={size:value(5)};var u=c;if(value(true))c={size:value(6)};log("written",u.size,c.size,(()=>u.size+c.size)());var d={size:value(7)};log("twice",d.size);d=e;log("twice",d.size,(()=>d.step)());var n;for(var v=0;v<2;v++){log("looped",n&&n.size);n=e}log("shadowed",function(e){return e+r.size}(value(8)));(function(e){var r=e;arguments[0]=value(9);log("arguments",r,e)})(value(1))})();(function(e){try{(function(){r=e;let r;log("dead",r)})()}catch(e){log("dead",e.name)}let r;r=e;log("live",r,r)})(value(7));(function(){log("unset",attempt(()=>r),a);const e=value(8);var r=e;var a=e;var t=e;log("set",e)})();
 ```

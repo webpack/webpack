@@ -17,6 +17,6 @@ module.exports = {
 		expect(code).toContain("store||(store={count:0})");
 		expect(code).toContain("held||(held={})");
 		expect(code).toContain("flag||(flag={})");
-		expect(code).toContain("Early||{}");
+		expect(code).toContain("(Early=2)||{}");
 	}
 };

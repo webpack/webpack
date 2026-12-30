@@ -87,7 +87,7 @@ Program[0,337] sourceType="module"
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-!function(){var n,o={};function c(n){return function(){console.log(n)}}for(n in{a:1,b:2,c:3})o[n]=c(n);for(n in o)o[n]()}();
+!function(){var n,o={};for(n in{a:1,b:2,c:3})o[n]=function(n){return function(){console.log(n)}}(n);for(n in o)o[n]()}();
 ```
 
 ## prints {"mode":"copy"}: code

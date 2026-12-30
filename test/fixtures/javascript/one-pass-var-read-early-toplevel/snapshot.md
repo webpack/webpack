@@ -56,15 +56,15 @@ f();
 function f(){console.log(a)}function g(){f()}while(g());var a=1;f();
 ```
 
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
+
+```
+for(;void console.log(a););var a=1;console.log(a);
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 function f(){console.log(a)}function g(){f()}while(g());var a=1;f();
 
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
-
-```
-function f(){console.log(a)}function g(){f()}for(;g(););var a=1;f();
 ```

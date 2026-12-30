@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var e=[].slice.call(arguments);return c(this,e)}",
+		"contains": "r=0;r<e.length;r++){var o=e[r];o.enumerable=o.enumerable||!1,o.configu",
 		"presets": [
 			"default"
 		],

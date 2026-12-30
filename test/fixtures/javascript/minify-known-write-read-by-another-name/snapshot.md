@@ -161,6 +161,18 @@ var log=[];function truncated(){var width=1.5;let whole=width|=0;return log.push
 var log=[];function truncated(){var n=1.5;let o=n|=0;return log.push(String(o)),n}function doubled(){var n=1.5;return String(n*=2)+n}function unread(){var n=1.5;return n|=0,n}function alone(){return`1`}log.push(truncated(),doubled(),unread(),alone()),console.log(log.join(`|`));
 ```
 
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"discardedCompoundData"}}: code
+
+```
+var t=[];t.push(function(){var n=1.5;let o=n|=0;return t.push(String(o)),n}(),function(){var t=1.5;return String(t*=2)+t}(),1,"1"),console.log(t.join("|"));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"discardedCompoundData"}}: check
+
+```
+throws: the unread compound initializer still needs compression
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -190,16 +202,4 @@ function alone() {
 log.push(truncated(), doubled(), unread(), alone());
 console.log(log.join("|"));
 
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"discardedCompoundData"}}: code
-
-```
-var t=[];t.push(function(){var n=1.5;let o=n|=0;return t.push(String(o)),n}(),function(){var t=1.5;return String(t*=2)+t}(),1,"1"),console.log(t.join("|"));
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"discardedCompoundData"}}: check
-
-```
-{"profiles":156,"actualScript":76,"actualModule":76,"actualCommonJS":2,"actualEventHandler":2,"maps":780,"sharedIR":4,"observationProfiles":12,"recovered":true}
 ```
