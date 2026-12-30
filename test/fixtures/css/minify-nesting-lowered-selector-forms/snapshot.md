@@ -671,6 +671,8 @@ a + a {
 .a .b [data-x="&"] {
   top: 0;
 }
+.a {
+}
 :not(:not(.a .b:unknown-thing, .a .c)) .d {
   top: 0;
 }

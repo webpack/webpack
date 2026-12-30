@@ -565,6 +565,8 @@ Stylesheet[0,905]
 .v .y {
   top: 0;
 }
+. {
+}
 @scope (.bb) {
   > .cc {
     color: red;
