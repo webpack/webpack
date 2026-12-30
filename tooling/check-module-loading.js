@@ -19,8 +19,10 @@ const os = require("os");
 const path = require("path");
 const { fileURLToPath, pathToFileURL } = require("url");
 
-/** @import lib from "../lib/index.js" */
+/** @import lib, { Configuration } from "../lib/index.js" */
 /** @import Stats from "../lib/stats/Stats.js" */
+/** @import Compiler from "../lib/Compiler.js" */
+/** @import DevServer from "webpack-dev-server" */
 
 /** @typedef {{ requester: string, file: string, reached: number, reachesIndex: boolean }} OutsideLoad */
 /** @typedef {{ webpack: string[], packages: string[], outsideLoads: OutsideLoad[] }} ScenarioResult */
@@ -116,6 +118,101 @@ const build = (mode, watch) => async () => {
 };
 
 /**
+ * @param {boolean} cli whether `webpack-cli` runs the build, started by webpack's
+ * executable as a `package.json` script does
+ * @param {boolean} serve whether `webpack-dev-server` serves the build
+ * @returns {() => Promise<void>} a scenario doing one development build that way
+ */
+const buildWith = (cli, serve) => async () => {
+	const context = fs.mkdtempSync(path.join(os.tmpdir(), "webpack-loading-"));
+	writeProject(context);
+	fs.writeFileSync(
+		path.join(context, "webpack.config.js"),
+		"module.exports = globalThis.configuration;"
+	);
+	const cwd = process.cwd();
+	// `webpack-cli` looks here for the configuration and for a copy of itself to
+	// run instead, which must not be the other checkout's.
+	process.chdir(context);
+
+	try {
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve, reject) => {
+				/** @type {Compiler | undefined} */
+				let built;
+				/** @type {DevServer | undefined} */
+				let listening;
+				const stop = () => {
+					if (!built || !listening) return;
+					const compiler = built;
+					listening.stop().then(() => {
+						compiler.close((err) => (err ? reject(err) : resolve()));
+					}, reject);
+				};
+				/** @type {Configuration} */
+				const configuration = {
+					mode: "development",
+					context,
+					entry: "./index.html",
+					output: { path: path.join(context, "dist") },
+					experiments: { css: true, html: true },
+					stats: "none",
+					infrastructureLogging: { level: "error" },
+					plugins: [
+						(compiler) => {
+							compiler.hooks.afterDone.tap("ModuleLoading", (stats) => {
+								if (stats.hasErrors()) {
+									return reject(new Error(stats.toString("errors-only")));
+								}
+								built = compiler;
+								stop();
+							});
+							// `webpack-cli` closes the compiler once a build ends.
+							if (!serve) compiler.hooks.shutdown.tap("ModuleLoading", resolve);
+						}
+					]
+				};
+				const devServer = {
+					host: "127.0.0.1",
+					port: 0,
+					/**
+					 * @param {DevServer} server the server, now listening
+					 * @returns {void}
+					 */
+					onListening: (server) => {
+						listening = server;
+						stop();
+					}
+				};
+
+				if (cli) {
+					const bin = path.join(ROOT, "bin/webpack.js");
+					Reflect.set(
+						globalThis,
+						"configuration",
+						serve ? { ...configuration, devServer } : configuration
+					);
+					// By path, so it needs no `node_modules/webpack` to exist.
+					process.env.WEBPACK_PACKAGE = INDEX;
+					process.argv = [process.execPath, bin, serve ? "serve" : "build"];
+					require(bin);
+				} else {
+					/** @type {typeof DevServer} */
+					const Server = require(path.join(ROOT, "node_modules/webpack-dev-server")).default;
+
+					new Server(devServer, require(INDEX)(configuration))
+						.start()
+						.catch(reject);
+				}
+			})
+		);
+	} finally {
+		process.chdir(cwd);
+		fs.rmSync(context, { recursive: true, force: true });
+	}
+};
+
+/**
  * @returns {typeof lib} webpack, loaded through its public entry
  */
 const webpack = () => require(INDEX);
@@ -129,17 +226,6 @@ const LANGUAGE_SCENARIOS = {
 			"function add(a, b) { return a + b; }",
 			{ mode: "beautify" }
 		);
-	},
-	"JavaScript syntax, minified without compression": async () => {
-		const { SourceProcessor, compressionPlugin, manglePlugin } =
-			webpack().javascript.syntax;
-		new SourceProcessor()
-			.use([compressionPlugin, manglePlugin])
-			.process("function add(first, second) { return first + second; }", {
-				mode: "minify",
-				compress: false,
-				mangle: { toplevel: true }
-			});
 	},
 	"CSS syntax": async () => {
 		new (webpack().css.syntax.SourceProcessor)().process("a { color: red; }", {
@@ -205,7 +291,13 @@ const SCENARIOS = {
 	...LANGUAGE_SCENARIOS,
 	"development build": build("development", false),
 	"production build": build("production", false),
-	"watch with HMR, one rebuild": build("development", true)
+	"watch with HMR, one rebuild": build("development", true),
+	"development build, `webpack-cli`": buildWith(true, false),
+	"development build, `webpack-dev-server`": buildWith(false, true),
+	"development build, `webpack-cli` and `webpack-dev-server`": buildWith(
+		true,
+		true
+	)
 };
 
 /**
@@ -250,10 +342,14 @@ const runScenario = async (name) => {
 
 	/**
 	 * @param {string} url a loaded module
-	 * @returns {string | undefined} its real path, for a file
+	 * @returns {string | undefined} its real path, for a file that still exists:
+	 * a scenario deletes the project it built, `webpack.config.js` included
 	 */
-	const toFile = (url) =>
-		url.startsWith("file:") ? fs.realpathSync(fileURLToPath(url)) : undefined;
+	const toFile = (url) => {
+		if (!url.startsWith("file:")) return undefined;
+		const file = fileURLToPath(url);
+		return fs.existsSync(file) ? fs.realpathSync(file) : undefined;
+	};
 	/**
 	 * @param {string | undefined} file a real path
 	 * @returns {boolean} whether it is webpack's own, not this script
@@ -409,7 +505,7 @@ const main = async () => {
 		) {
 			compilerLoads.push(name);
 		}
-		if (name.startsWith("JavaScript syntax") || name === "development build") {
+		if (name === "JavaScript syntax" || name === "development build") {
 			for (const file of COMPRESSION) {
 				if (head.webpack.includes(file)) compressionLoads.push([name, file]);
 			}
@@ -430,7 +526,7 @@ const main = async () => {
 	const report = [
 		"## Module loading",
 		"",
-		`How many files a fresh Node.js process loads (\`require\` or \`import\`) to do each thing below${baseRoot ? "; a change from the pull request's base is marked 🔴 when it grew and 🟢 when it shrank" : ""}. Every file is startup time, so fewer is better. **webpack files** are this package's own (\`lib/\`, \`hot/\`); **\`node_modules\` files** are its dependencies'.`,
+		`How many files a fresh Node.js process loads (\`require\` or \`import\`) to do each thing below${baseRoot ? "; a change from the pull request's base is marked 🔴 when it grew and 🟢 when it shrank" : ""}. Every file is startup time, so fewer is better. **webpack files** are this package's own (\`lib/\`, \`hot/\`, \`bin/\`); **\`node_modules\` files** are its dependencies'.`,
 		"",
 		"| What the process does | webpack files | `node_modules` files |",
 		"| :-- | --: | --: |",
