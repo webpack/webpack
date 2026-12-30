@@ -7,7 +7,7 @@ error[130,131]:unsupported-typescript-syntax
 ## writes TypeScript's nodes: tree
 
 ```
-Program[0,857] sourceType="module"
+Program[0,1190] sourceType="module"
   body[0]: ExpressionStatement[73,80]
     expression: AssignmentExpression[73,79] operator="="
       left: TSNonNullExpression[73,75]
@@ -305,6 +305,141 @@ Program[0,857] sourceType="module"
           tag: Identifier[847,848] name="f"
           quasi: TemplateLiteral[848,854]
             quasis: TemplateElement[849,853] value={"raw":"\\x61","cooked":"a"} tail
+  body[40]: ExpressionStatement[857,885]
+    expression: CallExpression[857,884]
+      callee: Identifier[857,858] name="f"
+      arguments[0]: LogicalExpression[859,871] operator="||"
+        left: Identifier[859,860] name="x"
+        right: BinaryExpression[865,870] operator="<"
+          left: Identifier[865,866] name="e"
+          right: Identifier[869,870] name="f"
+      arguments[1]: BinaryExpression[873,883] operator=">"
+        left: Identifier[873,874] name="g"
+        right: SequenceExpression[878,882]
+          expressions[0]: Identifier[878,879] name="h"
+          expressions[1]: Identifier[881,882] name="i"
+  body[41]: ExpressionStatement[886,914]
+    expression: CallExpression[886,913]
+      callee: Identifier[886,887] name="f"
+      arguments[0]: BinaryExpression[888,900] operator="=="
+        left: Identifier[888,889] name="x"
+        right: BinaryExpression[894,899] operator="<"
+          left: Identifier[894,895] name="e"
+          right: Identifier[898,899] name="f"
+      arguments[1]: BinaryExpression[902,912] operator=">"
+        left: Identifier[902,903] name="g"
+        right: SequenceExpression[907,911]
+          expressions[0]: Identifier[907,908] name="h"
+          expressions[1]: Identifier[910,911] name="i"
+  body[42]: ExpressionStatement[915,946]
+    expression: CallExpression[915,945]
+      callee: Identifier[915,916] name="f"
+      arguments[0]: ConditionalExpression[917,932]
+        test: Identifier[917,918] name="x"
+        consequent: Identifier[921,922] name="y"
+        alternate: BinaryExpression[926,931] operator="<"
+          left: Identifier[926,927] name="e"
+          right: Identifier[930,931] name="f"
+      arguments[1]: BinaryExpression[934,944] operator=">"
+        left: Identifier[934,935] name="g"
+        right: SequenceExpression[939,943]
+          expressions[0]: Identifier[939,940] name="h"
+          expressions[1]: Identifier[942,943] name="i"
+  body[43]: ExpressionStatement[947,973]
+    expression: CallExpression[947,972]
+      callee: Identifier[947,948] name="f"
+      arguments[0]: SpreadElement[949,959]
+        argument: BinaryExpression[953,958] operator="<"
+          left: Identifier[953,954] name="e"
+          right: Identifier[957,958] name="f"
+      arguments[1]: BinaryExpression[961,971] operator=">"
+        left: Identifier[961,962] name="g"
+        right: SequenceExpression[966,970]
+          expressions[0]: Identifier[966,967] name="h"
+          expressions[1]: Identifier[969,970] name="i"
+  body[44]: ExpressionStatement[974,999]
+    expression: ArrayExpression[974,998]
+      elements[0]: ArrowFunctionExpression[975,988] expression
+        body: BinaryExpression[982,987] operator="<"
+          left: Identifier[982,983] name="e"
+          right: Identifier[986,987] name="f"
+      elements[1]: BinaryExpression[990,997] operator=">"
+        left: Identifier[990,991] name="g"
+        right: Identifier[995,996] name="h"
+  body[45]: ExpressionStatement[1000,1029]
+    expression: CallExpression[1000,1028]
+      callee: Identifier[1000,1001] name="f"
+      arguments[0]: AssignmentExpression[1003,1014] operator="="
+        left: Identifier[1003,1004] name="x"
+        right: BinaryExpression[1008,1013] operator="<"
+          left: Identifier[1008,1009] name="e"
+          right: Identifier[1012,1013] name="f"
+      arguments[1]: BinaryExpression[1017,1027] operator=">"
+        left: Identifier[1017,1018] name="g"
+        right: SequenceExpression[1022,1026]
+          expressions[0]: Identifier[1022,1023] name="h"
+          expressions[1]: Identifier[1025,1026] name="i"
+  body[46]: ExpressionStatement[1030,1057]
+    expression: CallExpression[1030,1056]
+      callee: Identifier[1030,1031] name="f"
+      arguments[0]: BinaryExpression[1033,1044] operator="<"
+        left: BinaryExpression[1034,1039] operator="<"
+          left: Identifier[1034,1035] name="e"
+          right: Identifier[1038,1039] name="f"
+        right: Identifier[1043,1044] name="g"
+      arguments[1]: BinaryExpression[1047,1055] operator=">>"
+        left: Identifier[1047,1048] name="h"
+        right: Identifier[1053,1054] name="i"
+  body[47]: ExpressionStatement[1058,1085]
+    expression: BinaryExpression[1058,1084] operator="&"
+      left: BinaryExpression[1059,1071] operator="=="
+        left: Identifier[1059,1060] name="x"
+        right: BinaryExpression[1065,1070] operator="<"
+          left: Identifier[1065,1066] name="e"
+          right: Identifier[1069,1070] name="f"
+      right: BinaryExpression[1076,1083] operator=">"
+        left: Identifier[1076,1077] name="g"
+        right: Identifier[1081,1082] name="h"
+  body[48]: ExpressionStatement[1086,1111]
+    expression: ImportExpression[1086,1110]
+      source: BinaryExpression[1094,1099] operator="<"
+        left: Identifier[1094,1095] name="e"
+        right: Identifier[1098,1099] name="f"
+      options: BinaryExpression[1102,1109] operator=">"
+        left: Identifier[1102,1103] name="g"
+        right: Identifier[1107,1108] name="h"
+  body[49]: ExpressionStatement[1112,1128]
+    expression: ImportExpression[1112,1127]
+      source: BinaryExpression[1120,1125] operator="<"
+        left: Identifier[1120,1121] name="e"
+        right: Identifier[1124,1125] name="f"
+  body[50]: ExpressionStatement[1129,1148]
+    expression: CallExpression[1129,1147]
+      callee: Identifier[1129,1130] name="f"
+      arguments[0]: LogicalExpression[1131,1143] operator="||"
+        left: Identifier[1131,1132] name="x"
+        right: BinaryExpression[1137,1142] operator="<"
+          left: Identifier[1137,1138] name="e"
+          right: Identifier[1141,1142] name="f"
+      arguments[1]: Identifier[1145,1146] name="g"
+  body[51]: ExpressionStatement[1149,1168]
+    expression: BinaryExpression[1149,1167] operator="<"
+      left: BinaryExpression[1150,1155] operator="<"
+        left: Identifier[1150,1151] name="e"
+        right: Identifier[1154,1155] name="f"
+      right: BinaryExpression[1159,1167] operator=">>"
+        left: Identifier[1159,1160] name="g"
+        right: Identifier[1165,1166] name="h"
+  body[52]: ExpressionStatement[1169,1189]
+    expression: SequenceExpression[1169,1188]
+      expressions[0]: SequenceExpression[1170,1178]
+        expressions[0]: Identifier[1170,1171] name="x"
+        expressions[1]: BinaryExpression[1173,1178] operator="<"
+          left: Identifier[1173,1174] name="e"
+          right: Identifier[1177,1178] name="f"
+      expressions[1]: BinaryExpression[1181,1188] operator=">"
+        left: Identifier[1181,1182] name="g"
+        right: Identifier[1186,1187] name="h"
 ```
 
 ## prints {"typescript":true,"mode":"beautify"}: code
@@ -360,10 +495,23 @@ x as 1e999;
 enum Tagged {
   a = f`\x61`,
 }
+f(x || (e < f), g > (h, i));
+f(x == (e < f), g > (h, i));
+f(x ? y : (e < f), g > (h, i));
+f(...(e < f), g > (h, i));
+[() => (e < f), g > h];
+f(x = (e < f), g > (h, i));
+f((e < f < g), h >> i);
+x == (e < f) & g > h;
+import((e < f), g > h);
+import(e < f);
+f(x || e < f, g);
+(e < f) < g >> h;
+x, (e < f), g > h;
 ```
 
 ## prints {"typescript":true,"mode":"minify"}: code
 
 ```
-a! =b;a! ==b;[c! =1]=d;class A{b!:T}x< <T>y;x<<y;const generic=< <T>()=>T>x;enum Computed{["a"]=1,[`b`]=2}enum Lines{"a\n\n\n\nb"=1,c="x\n\n\n\n\n\ny"}type Text="x\n\n\n\n\n\ny";type Module=import("x\n\n\n\n\n\ny").Z;(x as T)`a`;(x satisfies T)`a`;x!`a`;(<T>x)`a`;(f<T>)`a`;(<T>x)**2;2**<number>x;[(e<f),g>h];[e<f,,g];f((e<f),g>(h,i));f(g>(h,i),e<f);(e<f),g>h;(e<f)&g;(await x)!;await x!;await(x as T);(yield_ as T)++;(x,y)as T;(()=>x)as T;new(x as any);new x!;new x.y!.z;(x?.y)!.z;x?.y!.z;(a?b:c)!;type Keys=(keyof T)[]|(typeof x)[]|(new()=>T)[]|(A|B)["c"];type Infinite=1e999|-1e999;x as 1e999;enum Tagged{a=f`\x61`}
+a! =b;a! ==b;[c! =1]=d;class A{b!:T}x< <T>y;x<<y;const generic=< <T>()=>T>x;enum Computed{["a"]=1,[`b`]=2}enum Lines{"a\n\n\n\nb"=1,c="x\n\n\n\n\n\ny"}type Text="x\n\n\n\n\n\ny";type Module=import("x\n\n\n\n\n\ny").Z;(x as T)`a`;(x satisfies T)`a`;x!`a`;(<T>x)`a`;(f<T>)`a`;(<T>x)**2;2**<number>x;[(e<f),g>h];[e<f,,g];f((e<f),g>(h,i));f(g>(h,i),e<f);(e<f),g>h;(e<f)&g;(await x)!;await x!;await(x as T);(yield_ as T)++;(x,y)as T;(()=>x)as T;new(x as any);new x!;new x.y!.z;(x?.y)!.z;x?.y!.z;(a?b:c)!;type Keys=(keyof T)[]|(typeof x)[]|(new()=>T)[]|(A|B)["c"];type Infinite=1e999|-1e999;x as 1e999;enum Tagged{a=f`\x61`}f(x||(e<f),g>(h,i));f(x==(e<f),g>(h,i));f(x?y:(e<f),g>(h,i));f(...(e<f),g>(h,i));[()=>(e<f),g>h];f(x=(e<f),g>(h,i));f((e<f<g),h>>i);x==(e<f)&g>h;import((e<f),g>h);import(e<f);f(x||e<f,g);(e<f)<g>>h;x,(e<f),g>h;
 ```

@@ -7,7 +7,7 @@ error[0,9]:unsupported-typescript-syntax
 ## writes TypeScript's nodes: tree
 
 ```
-Program[0,95] sourceType="module"
+Program[0,120] sourceType="module"
   body[0]: TSModuleDeclaration[0,30] kind="namespace"
     id: Identifier[10,11] name="N"
     body: TSModuleBlock[12,30]
@@ -33,6 +33,15 @@ Program[0,95] sourceType="module"
         left: Identifier[78,79] name="a"
         right: Identifier[82,83] name="b"
       arguments[1]: Identifier[86,92] name="edited"
+  body[3]: ExpressionStatement[95,119]
+    expression: CallExpression[95,118]
+      callee: Identifier[95,96] name="f"
+      arguments[0]: LogicalExpression[97,109] operator="||"
+        left: Identifier[97,98] name="x"
+        right: BinaryExpression[103,108] operator="<"
+          left: Identifier[103,104] name="a"
+          right: Identifier[107,108] name="b"
+      arguments[1]: Identifier[111,117] name="edited"
 ```
 
 ## prints {"typescript":true,"mode":"beautify"}: code
@@ -45,10 +54,11 @@ class A {
   constructor(private a = 1) {}
 }
 f(a < b, edited);
+f(x || a < b, edited);
 ```
 
 ## prints {"typescript":true,"mode":"minify"}: code
 
 ```
-namespace N{const x=1}class A{constructor(private a=1){}}f(a<b,edited);
+namespace N{const x=1}class A{constructor(private a=1){}}f(a<b,edited);f(x||a<b,edited);
 ```

@@ -41,3 +41,16 @@ type Keys = (keyof T)[] | (typeof x)[] | (new () => T)[] | (A | B)["c"];
 type Infinite = 1e999 | -1e999;
 x as 1e999;
 enum Tagged { a = f`\x61` }
+f(x || (e < f), g > (h, i));
+f(x == (e < f), g > (h, i));
+f(x ? y : (e < f), g > (h, i));
+f(...(e < f), g > (h, i));
+[() => (e < f), g > (h)];
+f((x = (e < f)), g > (h, i));
+f(((e < f) < g), h >> (i));
+(x == (e < f)) & (g > (h));
+import((e < f), g > (h));
+import((e < f));
+f(x || (e < f), g);
+(e < f) < g >> (h);
+(x, e < f), g > (h);

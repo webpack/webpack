@@ -216,8 +216,19 @@ const onlyStatement = ({ body }) => {
 };
 
 /**
+ * @param {JsonValue} value an item of a sequence
+ * @returns {JsonValue[]} it, or what it holds where it is a sequence too
+ */
+const sequenceItems = (value) =>
+	isObject(value) &&
+	value.type === "SequenceExpression" &&
+	Array.isArray(value.expressions)
+		? value.expressions.flatMap(sequenceItems)
+		: [value];
+
+/**
  * A tree with what every print of it keeps: `() => { return a }` is `() => a`,
- * a quoted name is that name, and an empty statement is nothing.
+ * `(a, b), c` is `a, b, c`, a quoted name is that name, an empty statement nothing.
  * @param {JsonValue} value a plain tree
  * @returns {JsonValue} it, as each print says it
  */
@@ -241,6 +252,9 @@ const printedTree = (value) => {
 		) {
 			body = only.argument;
 		}
+	}
+	if (type === "SequenceExpression") {
+		return { type, expressions: sequenceItems(value).map(printedTree) };
 	}
 	/** @type {JsonObject} */
 	const printed = {};
