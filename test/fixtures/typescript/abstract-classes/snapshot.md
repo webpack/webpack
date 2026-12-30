@@ -128,3 +128,25 @@ Program[0,244] sourceType="module"
       id: Identifier[233,238] name="after"
       init: Literal[241,242] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+abstract class Shape {
+  abstract area(): number;
+  protected abstract name: string;
+  abstract get size(): number;
+  describe(): string {
+    return this.name;
+  }
+}
+export abstract class Exported {}
+export default abstract class {}
+const after = 1;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+abstract class Shape{abstract area():number;protected abstract name:string;abstract get size():number;describe():string{return this.name}}export abstract class Exported{}export default abstract class{}const after=1;
+```

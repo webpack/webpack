@@ -148,3 +148,23 @@ Program[0,178] sourceType="module"
     expression: UpdateExpression[167,176] prefix operator="++"
       argument: Identifier[169,176] name="counter"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let first = value as Type;
+1;
+let second = value satisfies Type;
+[1];
+let third = (value as Type) - 1;
+let fourth = value as Type;
+`tag`;
+let fifth = value satisfies Type;
+++counter;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let first=value as Type;1;let second=value satisfies Type;[1];let third=(value as Type)-1;let fourth=value as Type;`tag`;let fifth=value satisfies Type;++counter;
+```

@@ -5,8 +5,9 @@
 
 "use strict";
 
-const { parser } = require("../../../lib/javascript/syntax");
+const { SourceProcessor, parser } = require("../../../lib/javascript/syntax");
 const { blankTypeScript } = require("../../../lib/typescript/blankTypeScript");
+const { plain } = require("../javascriptParse");
 const {
 	JS_CUTS,
 	JS_SLICE_CONTEXTS,
@@ -15,7 +16,9 @@ const {
 	jsSpans
 } = require("./javascript");
 const { cutsAt } = require("./relations");
+const { mapReports } = require("./sourceMaps");
 
+/** @import { JsonObject, JsonValue } from "../../../lib/fs/fs.js" */
 /** @import { Report } from "./relations.js" */
 
 /** What a build reads TypeScript as, its ranges kept for the relations. */
@@ -187,13 +190,199 @@ const invariants = {
 	cuts: (source) => cutsAt(source, [...JS_CUTS, ...TS_CUTS])
 };
 
+// What a print may spell another way: where a node stands, a literal's and a
+// template's source text, and what the parse derives from others.
+const RESPELLED = new Set(["start", "end", "raw", "shorthand", "directive"]);
+
+/**
+ * @param {JsonValue | undefined} value a field
+ * @returns {value is JsonObject} whether it is a node or another object
+ */
+const isObject = (value) =>
+	value !== null && typeof value === "object" && !Array.isArray(value);
+
+/**
+ * @param {JsonObject} node a node with a block for a body
+ * @returns {JsonObject | undefined} the block's one statement
+ */
+const onlyStatement = ({ body }) => {
+	if (!isObject(body) || body.type !== "BlockStatement") return undefined;
+	const statements = body.body;
+	return Array.isArray(statements) &&
+		statements.length === 1 &&
+		isObject(statements[0])
+		? statements[0]
+		: undefined;
+};
+
+/**
+ * A tree with what every print of it keeps: `() => { return a }` is `() => a`,
+ * a quoted name is that name, and an empty statement is nothing.
+ * @param {JsonValue} value a plain tree
+ * @returns {JsonValue} it, as each print says it
+ */
+const printedTree = (value) => {
+	if (Array.isArray(value)) {
+		return value
+			.filter((item) => !isObject(item) || item.type !== "EmptyStatement")
+			.map(printedTree);
+	}
+	if (!isObject(value)) return value;
+	const { type } = value;
+	let { body } = value;
+	const only = onlyStatement(value);
+	if (only !== undefined) {
+		if (type === "DoWhileStatement") {
+			body = only;
+		} else if (
+			type === "ArrowFunctionExpression" &&
+			only.type === "ReturnStatement" &&
+			only.argument !== null
+		) {
+			body = only.argument;
+		}
+	}
+	/** @type {JsonObject} */
+	const printed = {};
+	for (const key of Object.keys(value)) {
+		if (RESPELLED.has(key)) continue;
+		const field = key === "body" ? body : value[key];
+		// Whether an arrow's body is an expression, which `body` says.
+		if (key === "expression" && typeof field === "boolean") continue;
+		if (
+			(key === "key" || (key === "id" && type === "TSEnumMember")) &&
+			value.computed !== true &&
+			isObject(field) &&
+			field.type !== "PrivateIdentifier"
+		) {
+			printed[key] = String(
+				field.type === "Identifier"
+					? field.name
+					: // a bigint names what its digits do
+						field.bigint || field.value
+			);
+		} else {
+			printed[key] = printedTree(/** @type {JsonValue} */ (field));
+		}
+	}
+	return printed;
+};
+
+/**
+ * @param {string} source a TypeScript module
+ * @returns {string} what its full tree says, as one line
+ */
+const fullTreeText = (source) =>
+	JSON.stringify(
+		printedTree(
+			/** @type {JsonObject} */ (
+				plain(
+					parser.toEstreeObject(
+						parser.parseProgram(source, 0, { typescript: true })
+					)
+				)
+			)
+		)
+	);
+
+/**
+ * @param {string} source a TypeScript module
+ * @param {"beautify" | "minify"} mode the print mode
+ * @returns {string} its full tree's print
+ */
+const printFullTree = (source, mode) =>
+	new SourceProcessor().process(source, { mode, typescript: true }).code;
+
+/**
+ * @param {string} source a TypeScript module
+ * @returns {string | null} the JavaScript a build prints of it, null where it runs more than its JavaScript
+ */
+const printStripped = (source) => {
+	try {
+		return /** @type {{ code: string }} */ (
+			new SourceProcessor().process(source, {
+				mode: "minify",
+				typescript: "strip"
+			})
+		).code;
+	} catch (err) {
+		if (!(err instanceof SyntaxError)) throw err;
+		return null;
+	}
+};
+
+/** What a full tree's print is held to, beside the relations of every print. */
+const FULL_PRINT_RELATION = "full print";
+
+/**
+ * @param {string} what what differs
+ * @param {string} expected what the source says
+ * @param {string} actual what its print says
+ * @returns {Report[]} where the two part, none where they are the same
+ */
+const difference = (what, expected, actual) => {
+	if (expected === actual) return [];
+	let at = 0;
+	while (expected[at] === actual[at]) at++;
+	const from = Math.max(0, at - 60);
+	return [
+		{
+			relation: FULL_PRINT_RELATION,
+			what,
+			repro: `    ${expected.slice(from, at + 60)}\n    ${actual.slice(from, at + 60)}`
+		}
+	];
+};
+
 /**
  * What a full TypeScript tree answers: its types are nodes, held to all a
- * JavaScript node is. Nothing prints one yet.
+ * JavaScript node is, and its prints say what it says, types and all.
  * @type {import("./index").SyntaxInvariants}
  */
 const fullTree = {
-	printers: () => [],
+	printers: (source) => {
+		try {
+			parser.parseProgram(source, 0, FULL_GOAL);
+		} catch (err) {
+			if (!(err instanceof SyntaxError)) throw err;
+			return [];
+		}
+		return /** @type {("beautify" | "minify")[]} */ ([
+			"minify",
+			"beautify"
+		]).map((mode) => ({
+			name: mode,
+			minify: (text) => printFullTree(text, mode),
+			says: fullTreeText,
+			keeps: (text, printed) => {
+				const stripped = printStripped(text);
+				const { code, map } = new SourceProcessor().process(text, {
+					mode,
+					typescript: true,
+					source: "index.ts"
+				});
+				return [
+					...difference("the print with a map differs", printed, code),
+					...mapReports(code, map, text, { names: true }).map((report) => ({
+						...report,
+						relation: FULL_PRINT_RELATION
+					})),
+					...difference(
+						"the print reads as another tree",
+						fullTreeText(text),
+						fullTreeText(printed)
+					),
+					...(stripped === null
+						? []
+						: difference(
+								"the print strips to other JavaScript",
+								stripped,
+								String(printStripped(printed))
+							))
+				];
+			}
+		}));
+	},
 	lifecycle: () => [],
 	respellings: () => [],
 	spans: (source) => {
@@ -215,8 +404,10 @@ const fullTree = {
 module.exports = {
 	...invariants,
 	FULL_GOAL,
+	FULL_PRINT_RELATION,
 	GOAL,
 	TS_CUTS,
 	blank,
-	fullTree
+	fullTree,
+	printFullTree
 };

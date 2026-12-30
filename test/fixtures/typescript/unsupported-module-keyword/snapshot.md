@@ -12,3 +12,15 @@ Program[0,17] sourceType="module"
     id: Identifier[7,13] name="Legacy"
     body: TSModuleBlock[14,16]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+module Legacy {}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+module Legacy{}
+```

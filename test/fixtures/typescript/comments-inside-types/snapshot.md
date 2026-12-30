@@ -89,3 +89,17 @@ Program[0,162] sourceType="module"
               label: Identifier[150,151] name="a"
               elementType: TSStringKeyword[153,159]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let named: [first: string, second?: number];
+let lines: [label: string];
+let unterminated: [a: string];
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let named:[first:string,second?:number];let lines:[label:string];let unterminated:[a:string];
+```

@@ -170,3 +170,25 @@ Program[0,209] sourceType="module"
             types: TSLiteralType[201,204]
               literal: Literal[201,204] value="b" raw="\"b\""
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let single: "a";
+let double: "b";
+let negative: -1;
+let big: 100n;
+let truthy: true;
+let falsy: false;
+let empty: null;
+let missing: undefined;
+let nothing: void;
+let thisType: this;
+let template: `a${"b"}c`;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let single:"a";let double:"b";let negative:-1;let big:100n;let truthy:true;let falsy:false;let empty:null;let missing:undefined;let nothing:void;let thisType:this;let template:`a${"b"}c`;
+```

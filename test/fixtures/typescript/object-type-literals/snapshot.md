@@ -173,3 +173,30 @@ Program[0,335] sourceType="module"
           typeAnnotation: TSTypeLiteral[326,328]
       init: ObjectExpression[331,333]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let shape: {
+  readonly id: string;
+  name?: string;
+  method(): void;
+  optional?<T>(value: T): T;
+  [key: string]: unknown;
+  (call: number): string;
+  new (value: string): object;
+  get size(): number;
+  set size(value: number);
+  quoted: 1;
+  42: number;
+  [computed]: string;
+} = {};
+let mapped: { [K in "a" | "b"]: K };
+let empty: {} = {};
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let shape:{readonly id:string;name?:string;method():void;optional?<T>(value:T):T;[key:string]:unknown;(call:number):string;new(value:string):object;get size():number;set size(value:number);quoted:1;42:number;[computed]:string}={};let mapped:{[K in"a"|"b"]:K};let empty:{}={};
+```

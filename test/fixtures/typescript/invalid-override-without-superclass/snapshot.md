@@ -15,3 +15,17 @@ Program[0,42] sourceType="module"
         key: Identifier[24,28] name="name"
         value: Literal[31,38] value="shape" raw="\"shape\""
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+class Shape {
+  override name = "shape";
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+class Shape{override name="shape"}
+```

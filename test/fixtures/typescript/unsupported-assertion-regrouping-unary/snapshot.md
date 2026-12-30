@@ -17,3 +17,15 @@ Program[0,14] sourceType="module"
           typeName: Identifier[6,7] name="B"
       right: Identifier[11,12] name="c"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+(-a as B) ** c;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+(-a as B)**c;
+```

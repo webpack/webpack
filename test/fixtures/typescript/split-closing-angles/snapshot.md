@@ -119,3 +119,18 @@ Program[0,115] sourceType="module"
                 typeName: Identifier[109,110] name="B"
       init: Literal[112,113] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let a: Array<Array<number>> = [];
+let b: X<Y<Z<W>>> = w;
+let c: Map<string, Set<number>> = new Map();
+let d: A<B> = 1;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let a:Array<Array<number>>=[];let b:X<Y<Z<W>>>=w;let c:Map<string,Set<number>>=new Map;let d:A<B>=1;
+```

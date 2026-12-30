@@ -18,3 +18,17 @@ Program[0,44] sourceType="module"
             parameter: Identifier[36,37] name="x"
           body: BlockStatement[39,41]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+class Point {
+  constructor(readonly x) {}
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+class Point{constructor(readonly x){}}
+```

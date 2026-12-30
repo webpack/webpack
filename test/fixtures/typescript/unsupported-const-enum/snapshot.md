@@ -15,3 +15,17 @@ Program[0,27] sourceType="module"
         id: Identifier[19,20] name="A"
         initializer: Literal[23,24] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const enum Flag {
+  A = 1,
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const enum Flag{A=1}
+```

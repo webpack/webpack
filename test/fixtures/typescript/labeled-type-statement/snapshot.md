@@ -49,3 +49,15 @@ Program[0,26] sourceType="module"
       id: Identifier[17,22] name="Shape"
       body: TSInterfaceBody[23,25]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+label: interface Shape {}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+label:interface Shape{}
+```

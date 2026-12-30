@@ -104,3 +104,20 @@ Program[0,101] sourceType="module"
           typeAnnotation: TSAnyKeyword[93,96]
       body: BlockStatement[98,100]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+try {
+  risky();
+} catch (error: unknown) {
+  console.log(error);
+}
+try {} catch ({ message }: any) {}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+try{risky()}catch(error:unknown){console.log(error)}try{}catch({message}:any){}
+```

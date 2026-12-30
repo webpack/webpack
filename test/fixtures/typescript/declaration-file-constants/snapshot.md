@@ -34,3 +34,16 @@ Program[0,74] sourceType="module"
               typeAnnotation: TSTypeAnnotation[62,70]
                 typeAnnotation: TSStringKeyword[64,70]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+export const annotated: string;
+const { a, b }: { a: string; b: string };
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+export const annotated:string;const{a,b}:{a:string;b:string};
+```

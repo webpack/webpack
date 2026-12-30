@@ -104,3 +104,22 @@ class Accessors {
 }
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+class Accessors {
+  get?;
+  next() {}
+  static get?;
+  other() {}
+  private set?;
+  private last() {}
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+class Accessors{get?;next(){}static get?;other(){}private set?;private last(){}}
+```

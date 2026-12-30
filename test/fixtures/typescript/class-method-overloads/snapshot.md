@@ -190,3 +190,30 @@ Program[0,336] sourceType="module"
                     object: Identifier[311,317] name="Symbol"
                     property: Identifier[318,326] name="iterator"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+class Parser {
+  constructor();
+  constructor(input: string);
+  constructor(input?: string) {}
+  parse(value: string): number;
+  parse(value: number): number;
+  parse(value: unknown): number {
+    return 0;
+  }
+  quoted(): void;
+  quoted() {}
+  [Symbol.iterator](): Iterator<number>;
+  [Symbol.iterator]() {
+    return [][Symbol.iterator]();
+  }
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+class Parser{constructor();constructor(input:string);constructor(input?:string){}parse(value:string):number;parse(value:number):number;parse(value:unknown):number{return 0}quoted():void;quoted(){}[Symbol.iterator]():Iterator<number>;[Symbol.iterator](){return[][Symbol.iterator]()}}
+```

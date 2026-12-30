@@ -1,9 +1,13 @@
 "use strict";
 
 const nodeModule = require("module");
-const { parser, scopes } = require("../../../lib/javascript/syntax");
+const {
+	SourceProcessor,
+	compressionPlugin,
+	parser,
+	scopes
+} = require("../../../lib/javascript/syntax");
 const { blankTypeScript } = require("../../../lib/typescript/blankTypeScript");
-const { PrintContext } = require("../../../lib/util/SourceProcessor");
 const {
 	fixture,
 	fixtures,
@@ -52,7 +56,8 @@ const REFUSED = [
 	"invalid-pattern-without-initializer: refused by webpack",
 	"invalid-return-type-closes-angle: refused by both",
 	"invalid-return-type-closes-early: refused by both",
-	"invalid-type: refused by both"
+	"invalid-type: refused by both",
+	"printed-with-care: refused by typescript-eslint"
 ];
 
 /**
@@ -271,11 +276,25 @@ describe("TypeScript fixtures", () => {
 				]);
 			});
 
+			for (const mode of /** @type {("beautify" | "minify")[]} */ ([
+				"beautify",
+				"minify"
+			])) {
+				it(`prints ${JSON.stringify({ typescript: true, mode })}`, () => {
+					if (typescript.fullTree.spans(source) === null) return;
+					snapshotEntries(dir, [
+						["code", snapshotText(typescript.printFullTree(source, mode))]
+					]);
+				});
+			}
+
 			it("holds the invariants of a full tree", () => {
 				expect(
 					unexplained(
 						invariantFindings(typescript.fullTree, [[name, source]]),
-						[],
+						allowed.filter(
+							({ relation }) => relation === typescript.FULL_PRINT_RELATION
+						),
 						source
 					)
 				).toEqual([]);
@@ -383,7 +402,7 @@ describe("TypeScript fixtures", () => {
 		60000
 	);
 
-	it("walks a full tree as any other, and refuses to print it", () => {
+	it("walks a full tree as any other", () => {
 		const { Field, NodeType } = parser;
 		const source = fixture("typescript", "enums-and-namespaces");
 		const program = parser.parseProgram(source, 0, { typescript: true });
@@ -404,17 +423,6 @@ describe("TypeScript fixtures", () => {
 			exit: []
 		};
 		parser.walkSyntaxTree(tree, program, source, visitors);
-		expect(() =>
-			parser.walkSyntaxTree(
-				tree,
-				program,
-				source,
-				[],
-				/** @type {import("../../../lib/javascript/syntax-parser").JavascriptPrintContext} */ (
-					new PrintContext({ mode: "minify" }, () => "")
-				)
-			)
-		).toThrow(/no print writes a full TypeScript tree/);
 		tree.release();
 		expect(names).toEqual([
 			"Up",
@@ -426,6 +434,105 @@ describe("TypeScript fixtures", () => {
 			"A",
 			"A"
 		]);
+	});
+
+	(supportsTypescriptEstree() ? it : it.skip)(
+		"prints what typescript-eslint reads as webpack does",
+		() => {
+			const read = typescriptEstree(ENTRIES.map(({ source }) => source));
+			const accepted = ENTRIES.filter(
+				({ source }, index) =>
+					read[index] !== null && typescript.fullTree.spans(source) !== null
+			);
+			for (const mode of /** @type {("beautify" | "minify")[]} */ ([
+				"beautify",
+				"minify"
+			])) {
+				const printed = accepted.map(({ source }) =>
+					typescript.printFullTree(source, mode)
+				);
+				for (const [index, tree] of typescriptEstree(printed).entries()) {
+					const { name } = accepted[index];
+					const program = parser.parseProgram(printed[index], 0, {
+						typescript: true
+					});
+					const own = /** @type {JsonObject} */ (
+						plain(parser.toEstreeObject(program))
+					);
+					expect({
+						name,
+						body: normalizeTree(tree === null ? null : tree.body)
+					}).toEqual({ name, body: normalizeTree(own.body) });
+				}
+			}
+		},
+		60000
+	);
+
+	it("prints a kept full tree", () => {
+		const source = fixture("typescript", "enums-and-namespaces");
+		const { tree } = new SourceProcessor().process(source, {
+			typescript: true,
+			tree: true
+		});
+		expect(new SourceProcessor().process(tree, { mode: "beautify" }).code).toBe(
+			typescript.printFullTree(source, "beautify")
+		);
+	});
+
+	it("prints a full tree whose JavaScript a visitor edits", () => {
+		const { NodeType } = parser;
+		const source = fixture("typescript", "edited-by-a-visitor");
+		const processor = new SourceProcessor().use({
+			[NodeType.TSAsExpression]: (path) => {
+				path.replaceWith("g! + i<j>()");
+			}
+		});
+		const options = /** @type {const} */ ({ mode: "minify", typescript: true });
+		expect(processor.process(source, options).code).toBe(
+			"const a:string=f(g!+i<j>(),<d>e);"
+		);
+		// Node.js versions differ on reading these from a source.
+		let edited = false;
+		const asserting = new SourceProcessor().use({
+			[NodeType.VariableDeclaration]: (path) => {
+				if (edited) return;
+				edited = true;
+				path.replaceWith("let a! = 1; class A { b! = 2 }");
+			}
+		});
+		expect(asserting.process(source, options).code).toBe(
+			"let a! =1;class A{b! =2}"
+		);
+		// No table says yet what a type's own fields take.
+		const retyping = new SourceProcessor().use({
+			[NodeType.TSStringKeyword]: (path) => {
+				path.replaceWith("number");
+			}
+		});
+		expect(() => retyping.process(source, options)).toThrow(
+			/a TSTypeAnnotation takes no edit yet/
+		);
+	});
+
+	it("refuses a minify option or plugin with TypeScript", () => {
+		const source = fixture("typescript", "edited-by-a-visitor");
+		const message = /prints with no minify option or plugin yet/;
+		for (const typescript of /** @type {(true | "strip")[]} */ ([
+			true,
+			"strip"
+		])) {
+			const options = /** @type {const} */ ({ mode: "minify", typescript });
+			const compressing = new SourceProcessor().use(compressionPlugin);
+			expect(() => compressing.process(source, options)).toThrow(message);
+			const commented = /** @type {const} */ ({
+				...options,
+				format: { comments: "all" }
+			});
+			expect(() => new SourceProcessor().process(source, commented)).toThrow(
+				message
+			);
+		}
 	});
 
 	it("reads no scopes of a full tree", () => {
@@ -502,7 +609,9 @@ for (const entry of ENTRIES) {
 		written: entry.source,
 		reading: { typescript: "strip" },
 		expected: entry.expected.filter(
-			({ relation }) => relation !== NODE_RELATION
+			({ relation }) =>
+				relation !== NODE_RELATION &&
+				relation !== typescript.FULL_PRINT_RELATION
 		)
 	});
 }

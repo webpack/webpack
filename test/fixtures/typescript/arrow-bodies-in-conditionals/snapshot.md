@@ -148,3 +148,18 @@ Program[0,163] sourceType="module"
           body: Identifier[155,156] name="v"
         alternate: Identifier[160,161] name="w"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const a = test ? (b): c => d : e;
+const f = test ? (g): h => i ? j : k : l;
+const m = test ? (n): o => [p, q] : r;
+const s = test ? (t): u => v : w;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const a=test?(b):c=>d:e;const f=test?(g):h=>i?j:k:l;const m=test?(n):o=>[p,q]:r;const s=test?(t):u=>v:w;
+```

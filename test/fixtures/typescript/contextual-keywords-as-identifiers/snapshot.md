@@ -171,3 +171,27 @@ Program[0,217] sourceType="module"
         expression: Identifier[206,208] name="as"
         typeAnnotation: TSAnyKeyword[212,215]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const type = 1;
+const declare = 2;
+const namespace = 3;
+const abstract = 4;
+const as = 5;
+const satisfies = 6;
+const module = 7;
+type;
+declare;
+namespace;
+abstract;
+type = declare + namespace;
+let result = as as any;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const type=1;const declare=2;const namespace=3;const abstract=4;const as=5;const satisfies=6;const module=7;type;declare;namespace;abstract;type=declare+namespace;let result=as as any;
+```

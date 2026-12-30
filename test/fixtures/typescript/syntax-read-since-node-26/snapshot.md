@@ -77,3 +77,18 @@ declare
 function f() {}
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+export { type "a" as b } from "a";
+import type { Q } from "a"with{ type: "json" };
+declare;
+function f() {}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+export{type"a"as b}from"a";import type{Q}from"a"with{type:"json"};declare;function f(){}
+```

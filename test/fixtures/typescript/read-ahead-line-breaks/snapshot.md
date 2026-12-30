@@ -152,3 +152,24 @@ Program[0,202] sourceType="module"
         argument: NewExpression[189,198]
           callee: Identifier[193,196] name="Map"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const abstract = 1, async = 2, type = 3;
+abstract;
+class Later {}
+async;
+function after() {}
+export { type };
+export const exported = 1;
+function generic(): Map<string, number> {
+  return new Map();
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const abstract=1,async=2,type=3;abstract;class Later{}async;function after(){}export{type};export const exported=1;function generic():Map<string,number>{return new Map}
+```

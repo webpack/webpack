@@ -543,3 +543,33 @@ a ? ()    => c : d;
 a ? b ? (async (c) => c) : (c) => d : e;
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+a ? b ? { m() {} } : (c) => d : e;
+a ? b ? {
+  get m() {
+    return 1;
+  },
+} : (c) => d : e;
+a ? b ? { [m]() {} } : (c) => d : e;
+a ? b ? { ...f, m() {} } : (c) => d : e;
+a ? b ? { x: { m() {} } } : (c) => d : e;
+a ? b ? (x, { m() {} }) : (c) => d : e;
+a ? b ? [{ m() {} }, ...f] : (c) => d : e;
+a ? b ? (x, 1) : (c) => d : e;
+a ? ({ b }): c => d : e;
+a ? ({ b: { c }, d: f = 1, [g]: h, ...i }): j => k : l;
+a ? ([b = 1, , [c], ...d]): e => f : g;
+a ? (b = 1, c: d = [1, 2], e?: f, ...g: h[]): i => b : j;
+a ? (b = /[)]/): c => d : e;
+a ? (): b => c : d;
+a ? b ? async (c) => c : (c) => d : e;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+a?b?{m(){}}:(c)=>d:e;a?b?{get m(){return 1}}:(c)=>d:e;a?b?{[m](){}}:(c)=>d:e;a?b?{...f,m(){}}:(c)=>d:e;a?b?{x:{m(){}}}:(c)=>d:e;a?b?(x,{m(){}}):(c)=>d:e;a?b?[{m(){}},...f]:(c)=>d:e;a?b?(x,1):(c)=>d:e;a?({b}):c=>d:e;a?({b:{c},d:f=1,[g]:h,...i}):j=>k:l;a?([b=1,,[c],...d]):e=>f:g;a?(b=1,c:d=[1,2],e?:f,...g:h[]):i=>b:j;a?(b=/[)]/):c=>d:e;a?():b=>c:d;a?b?async(c)=>c:(c)=>d:e;
+```

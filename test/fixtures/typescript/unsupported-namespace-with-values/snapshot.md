@@ -17,3 +17,17 @@ Program[0,46] sourceType="module"
             id: Identifier[33,38] name="value"
             init: Literal[41,42] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+namespace Values {
+  export const value = 1;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+namespace Values{export const value=1}
+```

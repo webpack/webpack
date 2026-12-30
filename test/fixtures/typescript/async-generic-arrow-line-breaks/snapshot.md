@@ -119,3 +119,17 @@ Program[0,140] sourceType="module"
               typeName: Identifier[131,132] name="T"
         body: Identifier[137,138] name="x"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const id = async <T extends unknown>(x: T) => x;
+const first = async <T, U>(x: T, y: U) => x;
+const flat = async <T>(x: T) => x;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const id=async<T extends unknown>(x:T)=>x;const first=async<T,U>(x:T,y:U)=>x;const flat=async<T>(x:T)=>x;
+```

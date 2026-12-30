@@ -1069,3 +1069,110 @@ Program[0,2445] sourceType="module"
 ;                                                                         
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+type A = {};
+type A = { a };
+type A = { a: b };
+type A = { a: b; c: d };
+type A = { a: b; c: d };
+type A = { a: b; c: d };
+type A = { a?: b };
+type A = { readonly a: b };
+type A = { readonly a?: b };
+type A = { readonly: a };
+type A = { readonly?: a };
+type A = { readonly };
+type A = { readonly(): a };
+type A = { readonly<T>(): a };
+type A = { "a-b": c; 1: d; [e]: f; [Symbol.iterator](): g };
+type A = { a?: b; 1?(): c; [d]?: e };
+type A = { [a: string]: b };
+type A = { readonly [a: string]: b };
+type A = { [a: string]: b; [c: number]: d };
+type A = { [a: `x-${string}`]: b };
+type A = { a(): b };
+type A = { a?(): b };
+type A = { a<T>(b: T): c };
+type A = { a() };
+type A = { (): a };
+type A = { <T>(b: T): a };
+type A = { new (): a };
+type A = { new <T>(b: T): a };
+type A = { new: a };
+type A = { new?: a };
+type A = { new?(): a };
+type A = { "new"(): a };
+type A = { get a(): b };
+type A = { set a(b: c) };
+type A = { get a(): b; set a(c: d) };
+type A = { get: a; set: b };
+type A = { get(): a; set(b): c };
+type A = { get?(): a; set?: b };
+type A = { get<T>(): a };
+type A = { get a(): b; get 1(): c; get [d](): e };
+type A = { get get(): a; set set(b) };
+type A = { get; set };
+type A = {
+  static: a;
+  public: b;
+  private: c;
+  abstract: d;
+  declare: e;
+  async: f;
+  override: g;
+};
+type A = { if: a; class: b; default: c; delete(): d; in?: e };
+type A = { a: { b: { c: d } } };
+type A = { a: b }[];
+type A = { a: b }["a"];
+type A = { [K in B]: C };
+type A = { [K in keyof B]: B[K] };
+type A = { readonly [K in B]: C };
+type A = { +readonly [K in B]: C };
+type A = { -readonly [K in B]: C };
+type A = { [K in B]?: C };
+type A = { [K in B]+?: C };
+type A = { [K in B]-?: C };
+type A = { -readonly [K in B]-?: C };
+type A = { [K in B]: C };
+type A = { [K in B] };
+type A = { [K in B as C]: D };
+type A = { [K in B as `get${K}`]: D };
+type A = { [K in B as Exclude<K, "a">]?: D };
+type A = { [K in "a" | "b"]: K extends "a" ? 1 : 2 };
+type A = { [key in key]: key };
+type A = { [a.b]: c };
+type A = { [a.b](): c };
+type A = { ["a"]: c };
+type A = { [1]: c; [-1]: d };
+type A = { a: b };
+type A = {
+  a: string;
+  b(): void;
+};
+type A = { a: () => b; c: d };
+type A = { a: b | c; d: e & f };
+type A = { a?; b?() };
+interface A {
+  a: b;
+}
+interface A {
+  readonly a: b;
+  [c: string]: d;
+  (): e;
+  new (): f;
+  g(): h;
+  get i(): j;
+  set i(k);
+}
+type A = { type: a; of: b; as: c; is: d; asserts: e; infer: f; keyof: g };
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+type A={};type A={a};type A={a:b};type A={a:b;c:d};type A={a:b;c:d};type A={a:b;c:d};type A={a?:b};type A={readonly a:b};type A={readonly a?:b};type A={readonly:a};type A={readonly?:a};type A={readonly};type A={readonly():a};type A={readonly<T>():a};type A={"a-b":c;1:d;[e]:f;[Symbol.iterator]():g};type A={a?:b;1?():c;[d]?:e};type A={[a:string]:b};type A={readonly[a:string]:b};type A={[a:string]:b;[c:number]:d};type A={[a:`x-${string}`]:b};type A={a():b};type A={a?():b};type A={a<T>(b:T):c};type A={a()};type A={():a};type A={<T>(b:T):a};type A={new():a};type A={new<T>(b:T):a};type A={new:a};type A={new?:a};type A={new?():a};type A={"new"():a};type A={get a():b};type A={set a(b:c)};type A={get a():b;set a(c:d)};type A={get:a;set:b};type A={get():a;set(b):c};type A={get?():a;set?:b};type A={get<T>():a};type A={get a():b;get 1():c;get[d]():e};type A={get get():a;set set(b)};type A={get;set};type A={static:a;public:b;private:c;abstract:d;declare:e;async:f;override:g};type A={if:a;class:b;default:c;delete():d;in?:e};type A={a:{b:{c:d}}};type A={a:b}[];type A={a:b}["a"];type A={[K in B]:C};type A={[K in keyof B]:B[K]};type A={readonly[K in B]:C};type A={+readonly[K in B]:C};type A={-readonly[K in B]:C};type A={[K in B]?:C};type A={[K in B]+?:C};type A={[K in B]-?:C};type A={-readonly[K in B]-?:C};type A={[K in B]:C};type A={[K in B]};type A={[K in B as C]:D};type A={[K in B as`get${K}`]:D};type A={[K in B as Exclude<K,"a">]?:D};type A={[K in"a"|"b"]:K extends"a"?1:2};type A={[key in key]:key};type A={[a.b]:c};type A={[a.b]():c};type A={["a"]:c};type A={[1]:c;[-1]:d};type A={a:b};type A={a:string;b():void};type A={a:()=>b;c:d};type A={a:b|c;d:e&f};type A={a?;b?()};interface A{a:b}interface A{readonly a:b;[c:string]:d;():e;new():f;g():h;get i():j;set i(k)}type A={type:a;of:b;as:c;is:d;asserts:e;infer:f;keyof:g};
+```
