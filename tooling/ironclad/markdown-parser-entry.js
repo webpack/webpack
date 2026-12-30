@@ -10,7 +10,7 @@
  * point, and its tree and state lent to JavaScript, whose path reads them in place.
  */
 
-/** @import { i32 } from "./numbers.d.ts" */
+/** @import { i32 } from "./ironclad.d.ts" */
 /** @import { MarkdownParseOptions, Parser as SyntaxParser, SyntaxTree } from "../../lib/markdown/syntax-parser.js" */
 
 const { S, T } = require("../../lib/markdown/syntax-core");

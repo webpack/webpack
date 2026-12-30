@@ -3,7 +3,7 @@
 // Tuples, Rust's `(A, B)`: array literals typed `[A, B]`, read by index and
 // taken apart in a `for…of`, over a list made for the loop too.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 /**
  * @param {i32} n a number
  * @returns {i32} what tuples give

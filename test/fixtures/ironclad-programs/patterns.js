@@ -3,7 +3,7 @@
 // Declarations taking a record, a tuple or an array apart, as the HTML parser's
 // `const { memo, noted } = table` and `const [parent, beforeNode] = fosterPlace()`.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @typedef {{ memo: string[], noted: Int32Array, size: i32, name: string, pending: i32[] }} Table */
 /** @typedef {[i32, i32]} Pair */

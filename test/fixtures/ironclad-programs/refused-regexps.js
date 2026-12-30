@@ -2,7 +2,7 @@
 
 // Regular expressions `regexps.js` does not run yet, each refused where it is.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const BEHIND = /(?<=a)b/u;
 const UNICODE = /\p{L}/iu;

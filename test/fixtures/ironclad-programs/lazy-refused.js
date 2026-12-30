@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 // Top-level code the compiler refuses: a `let` of an object.
 let state = { count: 1 };

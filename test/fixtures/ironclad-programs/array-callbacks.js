@@ -3,7 +3,7 @@
 // An array's methods taking a callback written in place, which may read
 // and write the variables around it, as a closure does.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {i32} n how many numbers

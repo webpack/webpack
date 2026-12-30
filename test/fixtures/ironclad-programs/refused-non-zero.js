@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { NonZeroI32 } from "../../../tooling/ironclad/numbers" */
+/** @import { NonZeroI32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @returns {NonZeroI32} a `0`, which it never is

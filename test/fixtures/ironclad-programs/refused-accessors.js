@@ -2,7 +2,7 @@
 
 // Accessors and `@this` functions the compiler refuses, each with why.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Gauge {
 	constructor() {

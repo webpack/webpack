@@ -2,7 +2,7 @@
 
 // Array callbacks the compiler refuses yet, each with why.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Chunk {
 	/**

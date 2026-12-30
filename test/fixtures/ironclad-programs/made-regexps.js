@@ -4,7 +4,7 @@
 // constants, a function and an import, all known when the program compiles;
 // and lookbehind, `\p{…}` under `u`, and a backreference under `i`.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const { KEYWORDS } = require("./made-regexps-words");
 

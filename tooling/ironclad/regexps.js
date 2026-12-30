@@ -12,7 +12,7 @@
  * backreferences). Written in the subset, it runs on Node.js and compiled.
  */
 
-/** @import { i32 } from "./numbers.d.ts" */
+/** @import { i32 } from "./ironclad.d.ts" */
 
 const { load32, trap } = require("./memory");
 

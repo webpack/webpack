@@ -3,7 +3,7 @@
 // The HTML tokenizer's shape: a base class scans and hands each token to an
 // `on*` method, which a subclass overrides.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const STATE_DATA = 0;
 const STATE_TAG = 1;

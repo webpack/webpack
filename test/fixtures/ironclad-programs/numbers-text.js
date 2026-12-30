@@ -2,7 +2,7 @@
 
 // Numbers written and read as text, `Math`, and rest parameters.
 
-/** @import { f64, i32, i64, u8, u32 } from "../../../tooling/ironclad/numbers" */
+/** @import { f64, i32, i64, u8, u32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {i32} value a number

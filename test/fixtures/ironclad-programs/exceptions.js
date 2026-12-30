@@ -3,7 +3,7 @@
 // Errors thrown and caught: the prelude's classes and one extending them,
 // `finally` on the way out, and what was live released as an error passes.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class ParseError extends SyntaxError {
 	/**

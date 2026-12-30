@@ -13,7 +13,7 @@
  * uses, so the collector finds every value it holds.
  */
 
-/** @import { i32, i64 } from "../numbers.d.ts" */
+/** @import { i32, i64 } from "../ironclad.d.ts" */
 
 const {
 	callFunction,

@@ -2,7 +2,7 @@
 
 "use strict";
 
-/** @import { f64, i32 } from "../../../../tooling/ironclad/numbers" */
+/** @import { f64, i32 } from "../../../../tooling/ironclad/ironclad" */
 /** @import { Borrowed, Mutable, MutablyBorrowed } from "../../../../tooling/ironclad/markers" */
 
 const { sumOf } = require("./functions");

@@ -3,7 +3,7 @@
 // What `linked.js` requires: a function, a class, a constant, an enum and a
 // table filled by this file's own top-level code.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const LIMIT = 40;
 

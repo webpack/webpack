@@ -11,7 +11,7 @@
  * kept alive (`protect`) only while another one calls the program back.
  */
 
-/** @import { f64, i32, i64 } from "../numbers.d.ts" */
+/** @import { f64, i32, i64 } from "../ironclad.d.ts" */
 
 const { f64Bits, f64FromBits, load64, low32, store64 } = require("../memory");
 const { stringToNumber } = require("../numerals");

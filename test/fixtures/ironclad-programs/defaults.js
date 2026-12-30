@@ -4,7 +4,7 @@
 // makes, `= undefined`, and an optional callback called once tested, as the
 // CSS tokenizer's constructor and its parser's `onRule` sink take them.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Label {
 	/**

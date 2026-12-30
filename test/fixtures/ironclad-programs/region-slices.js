@@ -3,7 +3,7 @@
 // Slices longer than 12 units come from the heap's region: chunks of blocks
 // given back once none is live, whichever order their strings are released in.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {i32} count how many names

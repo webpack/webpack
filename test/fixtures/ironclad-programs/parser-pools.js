@@ -5,7 +5,7 @@
 // of a generic typedef set aside and put back, a getter caching in a symbol
 // slot, `Pick`, a record keyed by numbers and `x === true` of `bool | "never"`.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 /** @import { Settings, Words } from "./parser-pools-words.js" */
 
 const {

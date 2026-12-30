@@ -2,7 +2,7 @@
 
 "use strict";
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 // The program's own file may be the strict one.
 

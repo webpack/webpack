@@ -3,7 +3,7 @@
 // Fields left out of an instance JavaScript reads: a number or a boolean that
 // is absent keeps a value its type never holds, which reads as `undefined`.
 
-/** @import { i32, u8 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32, u8 } from "../../../tooling/ironclad/ironclad" */
 
 class Holder {
 	constructor() {

@@ -5,7 +5,7 @@
 
 "use strict";
 
-/** @import { i32 } from "./numbers.d.ts" */
+/** @import { i32 } from "./ironclad.d.ts" */
 
 // The error classes a program throws, and the global functions JavaScript
 // gives that throw them, linked into every file that names one, as Rust's

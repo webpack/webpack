@@ -4,7 +4,7 @@
 // number, a string, a record or nothing, held as one NaN-boxed double, as an
 // engine holds a JavaScript value, and told apart by `typeof`.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @typedef {{ pattern: string, flags: string }} Pattern */
 

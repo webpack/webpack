@@ -2,7 +2,7 @@
 
 // A file whose whole export is one function, required as `const twice = require(…)`.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const { add } = require("./linked-parts");
 

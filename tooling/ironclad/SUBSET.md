@@ -15,8 +15,8 @@ the compiler does not handle yet (a class, `for…of`, a closure) is not a rule:
 | `typed-parameter` | Every function parameter has a `@param` type                                          | `fn f(a: i32)` needs the type   |
 | `typed-return`    | A function returning a value has a `@returns` type; one returning none returns `void` | `-> i32`, or `()` left implicit |
 
-Number types come from `numbers.d.ts`; a plain `number` is an `f64`. The
-repository's `declarations.d.ts` declares each one globally for TypeScript, so
+Number types come from `ironclad.d.ts`; a plain `number` is an `f64`. The
+repository's `declarations.d.ts` makes each one global for TypeScript, so
 `lib/` writes `@param {i32} pos` with no import: `i32` to the checker and
 `number` to TypeScript, so `types.d.ts` does not change. A file may also declare
 one itself, `/** @typedef {number} i32 */`. A local variable may leave its type
@@ -52,7 +52,7 @@ of integers of one type keep that type, as the least or greatest is one of
 them.
 
 ```js
-/** @import { i32 } from "../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../tooling/ironclad/ironclad" */
 
 /**
  * @param {i32} a first
@@ -672,7 +672,7 @@ fn sum_of_squares(count: i32) -> i32 {
 
 ## Ownership
 
-Arrays and instances follow Rust's rules, written as types `declarations.d.ts`
+Arrays and instances follow Rust's rules, written as types `ironclad.d.ts`
 declares, and the compiler checks them on every path of each function's
 control-flow graph, with rustc's codes:
 
@@ -705,7 +705,7 @@ mut span }`, its value keeping the type its initializer gives; a cast's wrapper
 marks the binding it initializes, `const err = /** @type {Mutable<E>} */ (new
 SyntaxError(m))`, and `@satisfies {Mutable<T>}` one whose literal keeps its
 own type. `CompiledAs<T, U>` is `T` to TypeScript and `U` to ironclad.
-`declarations.d.ts` declares them for TypeScript, `Borrowed<T>` read-only all
+`ironclad.d.ts` declares them for TypeScript, `Borrowed<T>` read-only all
 the way down, as Rust's `&` is (`ReadonlyArray`, `ReadonlyMap` and
 `ReadonlySet` inside), so `tsc` refuses a write through a borrow too, nested or
 not, but to a field typed `Cell<T>` or `RefCell<T>`; a primitive, function,

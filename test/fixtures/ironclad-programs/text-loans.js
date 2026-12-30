@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { i32, MutablyBorrowed } from "../../../tooling/ironclad/numbers" */
+/** @import { i32, MutablyBorrowed } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {string} text some text

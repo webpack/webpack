@@ -11,7 +11,7 @@
  * `emit.js` and `library/` call by name.
  */
 
-/** @import { i32, i64 } from "../numbers.d.ts" */
+/** @import { i32, i64 } from "../ironclad.d.ts" */
 
 const { allocatePermanent, release } = require("../heap");
 const {

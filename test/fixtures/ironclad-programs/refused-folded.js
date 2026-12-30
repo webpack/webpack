@@ -2,7 +2,7 @@
 
 // Tables built from other tables that folding when the program compiles cannot give.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const NAMES = ["a", "b"];
 

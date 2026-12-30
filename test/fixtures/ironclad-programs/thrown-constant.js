@@ -3,7 +3,7 @@
 // A module's constant error, thrown again and again: each catch holds the
 // same error, so `===` tells it from one made anew.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const NOT_A_TYPE = new Error("not a type");
 

@@ -3,7 +3,7 @@
 // The CSS tokenizer compiled whole: a stylesheet read token by token inside
 // WebAssembly, each token's type and range written out.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const {
 	TT_EOF,

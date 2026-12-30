@@ -3,7 +3,7 @@
 // JavaScript drops what `using` declares at the end of its scope, whatever
 // holds it then: moving it out, or dropping it early, is refused (E0505).
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @implements {Disposable} */
 class Guard {

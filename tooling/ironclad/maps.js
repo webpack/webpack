@@ -12,7 +12,7 @@
  * compiler's, by their type.
  */
 
-/** @import { i32 } from "./numbers.d.ts" */
+/** @import { i32 } from "./ironclad.d.ts" */
 
 const { allocate, release } = require("./heap");
 const { load32, store32, trap } = require("./memory");

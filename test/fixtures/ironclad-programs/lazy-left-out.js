@@ -3,7 +3,7 @@
 // A file only a function requires, whose top-level code refuses, is left out:
 // the function requiring it refuses, which matters only where it is reached.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @returns {i32} what the file left out gives, never asked for

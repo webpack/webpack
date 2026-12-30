@@ -3,7 +3,7 @@
 // Module state that starts as a constant `null`, allocated on first use, as
 // the JavaScript parser's word caches are.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const NO_CACHE = /** @type {never} */ (null);
 

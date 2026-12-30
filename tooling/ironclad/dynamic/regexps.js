@@ -15,7 +15,7 @@
  * lists of words that the next pattern uses again.
  */
 
-/** @import { i32, i64 } from "../numbers.d.ts" */
+/** @import { i32, i64 } from "../ironclad.d.ts" */
 
 const { allocate, release } = require("../heap");
 const {

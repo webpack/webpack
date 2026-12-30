@@ -2,7 +2,7 @@
 
 "use strict";
 
-/** @import { i32, i64, u64 } from "../../../../tooling/ironclad/numbers" */
+/** @import { i32, i64, u64 } from "../../../../tooling/ironclad/ironclad" */
 /** @import { Borrowed, Mutable, MutablyBorrowed } from "../../../../tooling/ironclad/markers" */
 
 const { inspect, keep, make, scale, watch } =

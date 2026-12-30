@@ -281,12 +281,12 @@ proves it is done; a phase ends with a milestone that runs.
 
 ### Phase 0: groundwork
 
-| #   | Size | Step                                                                                                                                 | Done when                                                                                |
-| --- | ---- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| 0.1 | S    | Done: `tooling/ironclad/compile.js`, named ironclad, `node tooling/ironclad/compile.js <file> -o <module.wasm>`, Binaryen 132        | an empty module builds and runs on Node.js                                               |
-| 0.2 | S    | Done: `tooling/ironclad/numbers.d.ts`, read by `tsc` and by `typecheck.js` through `@typedef` and `@import`; `number` reads as `f64` | a typed file checks clean in `tsc`, and our checker reads each declaration's number type |
-| 0.3 | S    | Done: `tooling/ironclad/compare.js`; results and thrown errors compared, printed output waits for a host import                      | a failing comparison prints both sides                                                   |
-| 0.4 | S    | Done: `tooling/ironclad/SUBSET.md`, 12 rules, each reported by `checkSubset` in `typecheck.js`                                       | each rule has an example and, where it applies, a rustc twin                             |
+| #   | Size | Step                                                                                                                                  | Done when                                                                                |
+| --- | ---- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 0.1 | S    | Done: `tooling/ironclad/compile.js`, named ironclad, `node tooling/ironclad/compile.js <file> -o <module.wasm>`, Binaryen 132         | an empty module builds and runs on Node.js                                               |
+| 0.2 | S    | Done: `tooling/ironclad/ironclad.d.ts`, read by `tsc` and by `typecheck.js` through `@typedef` and `@import`; `number` reads as `f64` | a typed file checks clean in `tsc`, and our checker reads each declaration's number type |
+| 0.3 | S    | Done: `tooling/ironclad/compare.js`; results and thrown errors compared, printed output waits for a host import                       | a failing comparison prints both sides                                                   |
+| 0.4 | S    | Done: `tooling/ironclad/SUBSET.md`, 12 rules, each reported by `checkSubset` in `typecheck.js`                                        | each rule has an example and, where it applies, a rustc twin                             |
 
 ### Phase 1: numbers and functions
 

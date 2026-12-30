@@ -2,7 +2,7 @@
 
 // What `@overload` copies and owners given a new value refuse.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @overload

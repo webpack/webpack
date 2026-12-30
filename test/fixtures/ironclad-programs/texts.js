@@ -2,7 +2,7 @@
 
 // Reads string constants another file declares.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const { CSS, KINDS, MARKUP, measured, weight } = require("./texts-constants");
 

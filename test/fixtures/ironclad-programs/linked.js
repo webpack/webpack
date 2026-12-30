@@ -3,7 +3,7 @@
 // A program of four files linked into one module: what each `require` names
 // is called or read where the other file declares it.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const {
 	Color,

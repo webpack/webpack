@@ -2,7 +2,7 @@
 
 "use strict";
 
-/** @import { i32 } from "../../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../../tooling/ironclad/ironclad" */
 
 const { garbage } = /** @type {{ garbage: (count: i32) => i32 }} */ (
 	require("../files/plain")

@@ -4,7 +4,7 @@
 // groups, quantifiers, lookahead, backreferences, case folding, and the
 // `lastIndex` a global or sticky one keeps.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const NUMBER = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:e[+-]?\d+)?$/i;
 const KEYWORD = /\b(?:let|const|var)\b(?!\s*=)/;

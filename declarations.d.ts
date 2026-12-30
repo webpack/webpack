@@ -5,93 +5,54 @@ type EXPECTED_OBJECT = object;
 // `unknown` is its real type and the coverage report leaves it out.
 type ThrownValue = unknown;
 
-// Ironclad's number types (tooling/ironclad/SUBSET.md): each is what it holds on
-// Node.js to TypeScript, and the width the compiler gives it.
-type i8 = number;
-type i16 = number;
-type i32 = number;
-type i64 = bigint;
-// An `i32` that is never `0`, Rust's `NonZero`.
-type NonZeroI32 = number;
-type u8 = number;
-type u16 = number;
-type u32 = number;
-type u64 = bigint;
-type isize = number;
-type usize = number;
-type f32 = number;
-type f64 = number;
-
-// Ironclad's ownership, Rust's references and smart pointers, in types: what
-// TypeScript checks of each, and what the compiler reads it as.
-// Rust's `Cell` and `RefCell`: a field or `static` written through a borrow,
-// which `Borrowed<T>` leaves writable. `Cell` holds a value replaced whole, a
-// string, number or boolean, as Rust's `Cell::get` needs `Copy`.
-declare const interiorMutableBrand: unique symbol;
+// Ironclad's types, global here so `lib/` needs no import: what each is, and Rust's
+// name for it, is in `tooling/ironclad/ironclad.d.ts`.
+type i8 = import("./tooling/ironclad/ironclad").i8;
+type i16 = import("./tooling/ironclad/ironclad").i16;
+type i32 = import("./tooling/ironclad/ironclad").i32;
+type i64 = import("./tooling/ironclad/ironclad").i64;
+type NonZeroI32 = import("./tooling/ironclad/ironclad").NonZeroI32;
+type u8 = import("./tooling/ironclad/ironclad").u8;
+type u16 = import("./tooling/ironclad/ironclad").u16;
+type u32 = import("./tooling/ironclad/ironclad").u32;
+type u64 = import("./tooling/ironclad/ironclad").u64;
+type isize = import("./tooling/ironclad/ironclad").isize;
+type usize = import("./tooling/ironclad/ironclad").usize;
+type f32 = import("./tooling/ironclad/ironclad").f32;
+type f64 = import("./tooling/ironclad/ironclad").f64;
 type Cell<
 	T extends string | number | bigint | boolean | symbol | null | undefined,
 	_Lifetime extends string = never
-> = T & {
-	readonly [interiorMutableBrand]?: true;
-};
-type RefCell<T, _Lifetime extends string = never> = T & {
-	readonly [interiorMutableBrand]?: true;
-};
-type InteriorMutableKeys<T> = {
-	[K in keyof T]-?: NonNullable<T[K]> extends {
-		readonly [interiorMutableBrand]?: true;
-	}
-		? K
-		: never;
-}[keyof T];
-// Deep, as Rust's `&` is: nothing reached through a borrow is written but a
-// cell. A primitive, branded `number & { … }` too, a function, typed array
-// or `RegExp` is kept: none has a read-only form, nor tells what writes.
-// `Lifetime` names Rust's `'a`, `Borrowed<T, "a">` as `&'a T`, for ironclad alone.
-type Borrowed<T, _Lifetime extends string = never> = T extends
-	| string
-	| number
-	| bigint
-	| boolean
-	| symbol
-	| null
-	| undefined
-	| ((...args: EXPECTED_ANY[]) => EXPECTED_ANY)
-	| ArrayBufferView
-	| ArrayBuffer
-	| RegExp
-	? T
-	: T extends Map<infer K, infer V>
-		? ReadonlyMap<K, Borrowed<V>>
-		: T extends Set<infer E>
-			? ReadonlySet<Borrowed<E>>
-			: T extends readonly (infer E)[]
-				? ReadonlyArray<Borrowed<E>>
-				: T extends object
-					? [InteriorMutableKeys<T>] extends [never]
-						? { readonly [K in keyof T]: Borrowed<T[K]> }
-						: {
-								readonly [
-									K in keyof T as K extends InteriorMutableKeys<T> ? never : K
-								]: Borrowed<T[K]>;
-							} & Pick<T, InteriorMutableKeys<T>>
-					: T;
-type MutablyBorrowed<T, _Lifetime extends string = never> = T;
-type Mutable<T, _Lifetime extends string = never> = T;
-type Owned<T, _Lifetime extends string = never> = T;
-type ReferenceCounted<T> = T;
-type WeakReference<T> = T;
-// Rust's `*mut T`: what another owns, never freed or checked through it.
-type RawPointer<T> = T;
-// Rust's `FnOnce`: a callback called at most once.
-type Once<F> = F;
-// Rust's `move ||`: a closure that owns what it captures, written on its cast.
-type Move<F> = F;
-// Rust's `Rc`: a class every holder shares, `@implements {Shared}`.
-interface Shared {}
-// What Ironclad compiles a type as, `T` to TypeScript: a tree node is its id,
-// `CompiledAs<Node, number>`, and a function's result a constant, `CompiledAs<boolean, false>`.
-type CompiledAs<T, _Compiled> = T;
+> = import("./tooling/ironclad/ironclad").Cell<T, _Lifetime>;
+type RefCell<
+	T,
+	_Lifetime extends string = never
+> = import("./tooling/ironclad/ironclad").RefCell<T, _Lifetime>;
+type Borrowed<
+	T,
+	_Lifetime extends string = never
+> = import("./tooling/ironclad/ironclad").Borrowed<T, _Lifetime>;
+type MutablyBorrowed<
+	T,
+	_Lifetime extends string = never
+> = import("./tooling/ironclad/ironclad").MutablyBorrowed<T, _Lifetime>;
+type Mutable<
+	T,
+	_Lifetime extends string = never
+> = import("./tooling/ironclad/ironclad").Mutable<T, _Lifetime>;
+type Owned<
+	T,
+	_Lifetime extends string = never
+> = import("./tooling/ironclad/ironclad").Owned<T, _Lifetime>;
+type ReferenceCounted<T> =
+	import("./tooling/ironclad/ironclad").ReferenceCounted<T>;
+type WeakReference<T> = import("./tooling/ironclad/ironclad").WeakReference<T>;
+type RawPointer<T> = import("./tooling/ironclad/ironclad").RawPointer<T>;
+type Once<F> = import("./tooling/ironclad/ironclad").Once<F>;
+type Move<F> = import("./tooling/ironclad/ironclad").Move<F>;
+type Shared = import("./tooling/ironclad/ironclad").Shared;
+type CompiledAs<T, _Compiled> =
+	import("./tooling/ironclad/ironclad").CompiledAs<T, _Compiled>;
 
 /**
  * What a loader keeps between its pitch and normal phase, by key. webpack keeps

@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 // Filled when the program loads: the compiler runs this once and keeps the result.
 const TABLE = new Int32Array(3);

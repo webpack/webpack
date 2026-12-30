@@ -2,7 +2,7 @@
 
 // What `exec`, `match`, `search`, `replace` and `split` give, compiled.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const NUMERIC = /^(-?\d+(?:\.\d+)?)([a-z%]*)$/i;
 const PAIR = /(\w+)=(\w*)(;)?/g;

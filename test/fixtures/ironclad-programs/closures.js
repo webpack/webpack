@@ -3,7 +3,7 @@
 // Closures a function defines and calls by name: reading, writing and
 // nesting what they capture, recursing, as Rust's closures borrow.
 
-/** @import { f32, f64, i32, i64 } from "../../../tooling/ironclad/numbers" */
+/** @import { f32, f64, i32, i64 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {i32} limit how far to count

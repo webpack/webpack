@@ -13,7 +13,7 @@
  * dtoa, computes them. Strings are `i32` pointers, as in `strings.js`.
  */
 
-/** @import { f64, i32, i64 } from "./numbers.d.ts" */
+/** @import { f64, i32, i64 } from "./ironclad.d.ts" */
 
 const { f64Bits, f64FromBits } = require("./memory");
 const {

@@ -10,7 +10,7 @@
  * unit. The library has already brought every place within its view.
  */
 
-/** @import { f64, i32, i64 } from "../numbers.d.ts" */
+/** @import { f64, i32, i64 } from "../ironclad.d.ts" */
 
 const { copyBytes, load16, load8, store16, store8 } = require("../memory");
 const { stringNew } = require("../strings");

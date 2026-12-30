@@ -3,7 +3,7 @@
 // Records kept in pools across uses, one `@overload` copy of `acquire` per
 // kind, each lending the pool's record back, as the parser's node records are.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Base {
 	/**

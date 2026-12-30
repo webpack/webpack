@@ -3,7 +3,7 @@
 // A union of object types, compiled as one layout of every member's fields,
 // as the HTML parser's tokens: one reused object stands for any member.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const WORD = 1;
 const MARK = 2;

@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 // `ParserPosition` and `DestructuringErrors` as `lib/javascript/syntax-parser.js`
 // declares them, unchanged.

@@ -3,7 +3,7 @@
 // Options a host passes in, taken apart with defaults, and records derived
 // from a typedef by `Omit`, `Partial` and `& { … }`, as the parsers' options are.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @typedef {object} ReadOptions

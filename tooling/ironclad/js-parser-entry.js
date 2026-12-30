@@ -10,7 +10,7 @@
  * point, and the tree it builds lent to JavaScript, whose path reads it in place.
  */
 
-/** @import { i32 } from "./numbers.d.ts" */
+/** @import { i32 } from "./ironclad.d.ts" */
 /** @import { JavascriptParseOptions, SyntaxTree, TemplateElement } from "../../lib/javascript/syntax-parser.js" */
 
 const { A, parseProgram } = require("../../lib/javascript/syntax-parser");

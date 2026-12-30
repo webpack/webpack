@@ -3,7 +3,7 @@
 // Strings copied, compared and hashed a word at a time, and arrays moved as
 // one block, at every short length, both string widths and both item sizes.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {string} text a text

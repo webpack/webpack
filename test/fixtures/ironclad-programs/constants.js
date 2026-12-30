@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { f32, i32, i64, u32 } from "../../../tooling/ironclad/numbers" */
+/** @import { f32, i32, i64, u32 } from "../../../tooling/ironclad/ironclad" */
 
 const BASE = 6;
 const SHIFT = 2;

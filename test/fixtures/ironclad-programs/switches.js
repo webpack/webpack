@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { i32, i64, u8 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32, i64, u8 } from "../../../tooling/ironclad/ironclad" */
 
 /** @type {u8} */
 const BACKSLASH = 92;

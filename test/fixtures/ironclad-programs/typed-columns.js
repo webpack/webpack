@@ -3,7 +3,7 @@
 // A column grown as the syntax tree grows its own: `@overload`s, one copy per
 // typed array, each making another of its own type by `new (array.constructor)(n)`.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @overload

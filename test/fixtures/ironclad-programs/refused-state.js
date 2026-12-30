@@ -2,7 +2,7 @@
 
 // The parser-state shapes the compiler refuses.
 
-/** @import { i32, i64 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32, i64 } from "../../../tooling/ironclad/ironclad" */
 
 /** @typedef {{ start: i32, count: i32 }} Run */
 

@@ -2,7 +2,7 @@
 
 // Declares a class that a file it requires declares too.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const { add } = require("./linked-parts");
 

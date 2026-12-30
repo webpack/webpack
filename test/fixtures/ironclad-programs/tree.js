@@ -3,7 +3,7 @@
 // A syntax tree's shape: columns of typed arrays, a string table and a
 // nested instance, returned to JavaScript, which walks it as it is.
 
-/** @import { f32, i8, i16, i32, i64, u8, u16, u32, u64 } from "../../../tooling/ironclad/numbers" */
+/** @import { f32, i8, i16, i32, i64, u8, u16, u32, u64 } from "../../../tooling/ironclad/ironclad" */
 
 const WORD = 1;
 const NUMBER = 2;

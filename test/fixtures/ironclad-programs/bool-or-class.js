@@ -4,7 +4,7 @@
 // parser's `scopes`: one pointer with spare values for `true`, `false` and
 // `undefined`, as Rust packs `Option<Box<T>>`; the log shared by its holders.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * What a run saw, kept by the caller, the module and a tree alike.

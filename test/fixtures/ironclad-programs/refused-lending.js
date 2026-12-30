@@ -2,7 +2,7 @@
 
 // What a lent `this` or field refuses: a change while the binding is used.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Marks {
 	constructor() {

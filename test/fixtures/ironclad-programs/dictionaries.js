@@ -3,7 +3,7 @@
 // A `Record<string, V>` as a dictionary, Rust's `HashMap`: made by
 // `Object.create(null)`, written and read by key, its keys listed.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 /**
  * @param {string[]} names names
  * @returns {Record<string, string>} each lowercased name, to the name

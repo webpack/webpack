@@ -3,7 +3,7 @@
 // A class whose instances several holders keep, `Shared`: Rust's `Rc<T>`, as
 // the CSS parser's `LocConverter` is kept by a tokenizer, its state and a tree.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * A text's lines, counted on each read.

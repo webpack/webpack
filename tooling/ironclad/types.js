@@ -40,7 +40,7 @@ const cache = new Map();
 const MAX_DEPTH = 16;
 
 // Where the compiler's number types (`i32`, `u8`, `f64`, …) are declared.
-const NUMBERS_FILE = path.join(__dirname, "numbers.d.ts");
+const DECLARATIONS_FILE = path.join(__dirname, "ironclad.d.ts");
 
 /**
  * @param {string} text text holding a `{` at `start`
@@ -281,10 +281,10 @@ const compiledAs = (name, filename) => {
 /**
  * @param {string} from the importing file's absolute path
  * @param {string} request what it imports, as written
- * @returns {string | null} the imported file's absolute path, for a relative request
+ * @returns {string | null} the imported file's absolute path, for a request that is a path
  */
 const resolveRequest = (from, request) => {
-	if (!request.startsWith(".")) return null;
+	if (!request.startsWith(".") && !path.isAbsolute(request)) return null;
 	const base = path.resolve(path.dirname(from), request);
 	for (const candidate of [
 		base,
@@ -475,10 +475,11 @@ const numberType = (type, filename, depth = 0) => {
 	if (types === null) return null;
 	const alias = types.aliases.get(written);
 	if (alias !== undefined) {
-		// A file's own `@typedef {number} i32` is `i32`, as `numbers.d.ts` declares
+		// A file's own `@typedef {number} i32` is `i32`, as `ironclad.d.ts` declares
 		// it, so code outside `tooling/` needs no import from there.
-		const numbers = filename === NUMBERS_FILE ? null : fileTypes(NUMBERS_FILE);
-		return filename === NUMBERS_FILE ||
+		const numbers =
+			filename === DECLARATIONS_FILE ? null : fileTypes(DECLARATIONS_FILE);
+		return filename === DECLARATIONS_FILE ||
 			(numbers !== null && numbers.aliases.get(written) === alias.trim())
 			? written
 			: numberType(alias, filename, depth + 1);
@@ -486,8 +487,8 @@ const numberType = (type, filename, depth = 0) => {
 	const imported = types.imports.get(written);
 	if (imported === undefined) {
 		// Neither declared nor imported: a global, as the repository's
-		// `declarations.d.ts` declares each of `numbers.d.ts` for TypeScript.
-		const numbers = fileTypes(NUMBERS_FILE);
+		// `declarations.d.ts` declares each of `ironclad.d.ts` for TypeScript.
+		const numbers = fileTypes(DECLARATIONS_FILE);
 		return numbers !== null && numbers.aliases.has(written) ? written : null;
 	}
 	const target = resolveRequest(filename, imported.request);

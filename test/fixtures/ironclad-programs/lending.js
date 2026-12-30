@@ -3,7 +3,7 @@
 // A method lending `this` back, as Rust's `&Self`, and a field read into a
 // binding, lent as `&self.field`: each lent while its binding is used.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Cursor {
 	constructor() {

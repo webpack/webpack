@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { i32, i64, u8, f32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32, i64, u8, f32 } from "../../../tooling/ironclad/ironclad" */
 /** @typedef {i32} Index */
 
 /**

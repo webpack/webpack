@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { i32, i64, u8, u32, f32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32, i64, u8, u32, f32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {i32} count a count

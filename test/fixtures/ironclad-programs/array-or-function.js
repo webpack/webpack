@@ -4,7 +4,7 @@
 // one 64-bit value, as a function value is, the array a table index no
 // function has; `Array.isArray` tells them apart.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @typedef {object} SinkOptions

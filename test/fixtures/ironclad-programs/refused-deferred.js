@@ -2,7 +2,7 @@
 
 // Reads of `let x;` some path reaches before an assignment: Rust's E0381.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @returns {i32} rejected: a closure made before the assignment reads it

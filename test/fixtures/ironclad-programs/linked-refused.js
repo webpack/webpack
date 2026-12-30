@@ -3,7 +3,7 @@
 // Requires a file that reads one of this file's constants back at its top
 // level, before Node.js has run this file's: refused.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const { BACK } = require("./linked-refused-back");
 

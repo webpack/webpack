@@ -1,4 +1,4 @@
-/** @import { i32, i64, u64, f32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32, i64, u64, f32 } from "../../../tooling/ironclad/ironclad" */
 /**
  * @param {i32} n a count
  * @param {i64} big a large count

@@ -3,7 +3,7 @@
 // The CSS parser compiled whole: a stylesheet parsed inside WebAssembly, its
 // tree read back as one string through the parser's own path.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const { A, parseAStylesheet } = require("../../../lib/css/syntax-parser");
 

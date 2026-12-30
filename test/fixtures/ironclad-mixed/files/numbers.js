@@ -2,7 +2,7 @@
 
 "use strict";
 
-/** @import { NonZeroI32, f64, i32, u8 } from "../../../../tooling/ironclad/numbers" */
+/** @import { NonZeroI32, f64, i32, u8 } from "../../../../tooling/ironclad/ironclad" */
 
 const LIMIT = 100;
 const Kind = { NONE: 0, WORD: 1, DIGIT: 2 };

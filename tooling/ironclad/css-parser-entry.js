@@ -10,7 +10,7 @@
  * and its state lent to JavaScript, whose path reads it in place.
  */
 
-/** @import { i32 } from "./numbers.d.ts" */
+/** @import { i32 } from "./ironclad.d.ts" */
 /** @import { CssParseOptions, Parser as SyntaxParser } from "../../lib/css/syntax-parser.js" */
 /** @typedef {SyntaxParser["_tree"]} SyntaxTree */
 

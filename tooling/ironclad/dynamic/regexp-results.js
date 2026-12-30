@@ -10,7 +10,7 @@
  * texts with parts replaced, for those whose steps the program cannot see.
  */
 
-/** @import { f64, i32, i64 } from "../numbers.d.ts" */
+/** @import { f64, i32, i64 } from "../ironclad.d.ts" */
 
 const {
 	load16,

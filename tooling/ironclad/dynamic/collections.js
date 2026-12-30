@@ -12,7 +12,7 @@
  * it saw, so entries may come and go while one runs.
  */
 
-/** @import { i32, i64 } from "../numbers.d.ts" */
+/** @import { i32, i64 } from "../ironclad.d.ts" */
 
 const { release } = require("../heap");
 const {

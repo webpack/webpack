@@ -5,7 +5,7 @@
 // `boolean | string` held boxed, `instanceof` and `throw` of a value that
 // may be absent, and a lazily built static returned as `(S = value)`.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {number} n which

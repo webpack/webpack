@@ -3,7 +3,7 @@
 // Twins of ironclad's move and borrow cases in the compiled subset, each named
 // after its case in `test/ironcladCases/`; `main.rs` is their Rust twin.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Chunk {
 	/**

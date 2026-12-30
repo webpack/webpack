@@ -11,7 +11,7 @@
  * WebAssembly instruction it stands for, so both run the same program.
  */
 
-/** @import { f64, i32, i64 } from "./numbers.d.ts" */
+/** @import { f64, i32, i64 } from "./ironclad.d.ts" */
 
 // Pages of 64 KiB; the most an `i32` address reaches, as the compiler's memory.
 const MAXIMUM_PAGES = 32767;

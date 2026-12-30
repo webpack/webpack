@@ -3,7 +3,7 @@
 // Functions passed as values: closures, callbacks written in place and
 // top-level functions, called through a parameter typed as a function.
 
-/** @import { f64, i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { f64, i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {i32} count how many times

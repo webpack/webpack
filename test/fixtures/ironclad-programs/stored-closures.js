@@ -6,7 +6,7 @@
 // a function whose `@returns` is `CompiledAs<T, null>`; `f || null`; and a callback taking a base
 // class where its subclass is passed.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Reader {
 	constructor() {

@@ -2,7 +2,7 @@
 
 "use strict";
 
-/** @import { i32 } from "../../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../../tooling/ironclad/ironclad" */
 
 const { listen } =
 	/** @type {{ listen: (run: (value: i32) => i32) => void }} */ (

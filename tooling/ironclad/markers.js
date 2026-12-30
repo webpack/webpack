@@ -87,7 +87,7 @@ const removedMarkers = (text) =>
 	}));
 
 // Ownership written as a type, `@param {Borrowed<T>} p`, as Rust writes `&T`:
-// each wrapper `declarations.d.ts` declares, and the marker it stands for.
+// each wrapper `ironclad.d.ts` declares, and the marker it stands for.
 const OWNERSHIP_TYPES = new Map([
 	["Borrowed", "borrow"],
 	["MutablyBorrowed", "borrowMut"],

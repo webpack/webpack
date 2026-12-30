@@ -20,7 +20,7 @@
  * its lower word; the other short names are those of the formulas there.
  */
 
-/** @import { f64, i32 } from "../numbers.d.ts" */
+/** @import { f64, i32 } from "../ironclad.d.ts" */
 
 const {
 	f64Bits,

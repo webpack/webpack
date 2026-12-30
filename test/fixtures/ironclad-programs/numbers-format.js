@@ -3,7 +3,7 @@
 // Doubles written as text, `String`, `toFixed` and `toPrecision`, digit for
 // digit as V8 writes them; and text read as doubles, as V8 reads it.
 
-/** @import { f64, i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { f64, i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {f64} value a number

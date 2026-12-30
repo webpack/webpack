@@ -3,7 +3,7 @@
 // Function values the checker refuses: a closure of the wrong type, and a
 // callback passed where no function goes.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {() => i32} make what gives a number

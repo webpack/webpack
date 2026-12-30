@@ -4,7 +4,7 @@
 // a regular expression another file declares, an instance found in an array
 // by its address, a call's new array read in place and a popped item let go.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const { lineBreak } = require("./parser-pools-words");
 

@@ -4,7 +4,7 @@
 // `typeRanges` and `comments` its caller passes: pushed to, cut and kept a
 // while in module state, then written back when the call ends.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @typedef {object} CollectOptions

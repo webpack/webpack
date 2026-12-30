@@ -4,7 +4,7 @@
 // call may leave out, a namespace of shared instances, and context hooks called
 // with `this`.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @typedef {{ keyword?: string, beforeExpr?: boolean, binop?: number }} KindOptions what a kind allows */
 

@@ -3,7 +3,7 @@
 // `NonZeroI32`, Rust's `NonZero`: an id that is never `0`, so that one that may
 // be missing keeps `0` for it and a list of either is laid out alike.
 
-/** @import { NonZeroI32, i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { NonZeroI32, i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @typedef {{ id: NonZeroI32, parent: NonZeroI32 | null, last?: NonZeroI32 }} Entry */
 

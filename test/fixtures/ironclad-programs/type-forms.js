@@ -3,7 +3,7 @@
 // Type forms the HTML parser writes: `ReturnType`, a `@typedef` naming another
 // type, `NonNullable` of a property, sized arrays and `Error.stackTraceLimit`.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @typedef {object} Options

@@ -4271,7 +4271,7 @@ describe("ironclad/compiled programs", () => {
 		);
 		const source = [
 			'"use strict";',
-			'/** @import { i32 } from "../../../tooling/ironclad/numbers" */',
+			'/** @import { i32 } from "../../../tooling/ironclad/ironclad" */',
 			"/**",
 			" * @overload",
 			" * @param {i32 | undefined} value a value",
@@ -5323,7 +5323,7 @@ describe("ironclad/number types", () => {
 			expect(types.numberType("Unknown", file)).toBeNull();
 			expect(types.numberType("Loop", file)).toBeNull();
 			expect(types.numberType("i32 | u8", file)).toBeNull();
-			// A local alias holding what `numbers.d.ts` gives the name is that number type.
+			// A local alias holding what `ironclad.d.ts` gives the name is that number type.
 			expect(types.numberType("i32", file)).toBe("i32");
 			// Any other alias of `number` is an `f64`, even one named like another number type.
 			expect(types.numberType("Offset", file)).toBe("f64");
@@ -5338,7 +5338,7 @@ describe("ironclad/number types", () => {
 		const file = FIXTURE;
 		const read = declarationTypes(
 			[
-				'/** @import { u8 } from "../../../tooling/ironclad/numbers" */',
+				'/** @import { u8 } from "../../../tooling/ironclad/ironclad" */',
 				"/**",
 				" * @param {u8} [first] the first",
 				" * @param {...u8} rest the rest",
@@ -5632,7 +5632,7 @@ describe("ironclad/subset", () => {
 	});
 });
 
-describe("ironclad/numbers", () => {
+describe("ironclad/ironclad", () => {
 	const fs = require("fs");
 	const path = require("path");
 	const { checkNumbers } = require("../../../tooling/ironclad/typecheck");
@@ -5666,7 +5666,7 @@ describe("ironclad/numbers", () => {
 		expect(
 			check(
 				[
-					'/** @import { i32 } from "../../../tooling/ironclad/numbers" */',
+					'/** @import { i32 } from "../../../tooling/ironclad/ironclad" */',
 					'const { converted, mixed: renamed } = require("./index");',
 					'const { missing } = require("./missing-file");',
 					"const { dynamic } = require(name);",
@@ -5690,7 +5690,7 @@ describe("ironclad/numbers", () => {
 		expect(
 			check(
 				[
-					'/** @import { i32, u8 } from "../../../tooling/ironclad/numbers" */',
+					'/** @import { i32, u8 } from "../../../tooling/ironclad/ironclad" */',
 					"/**",
 					" * @param {Int32Array} column a column",
 					" * @param {u8} byte a byte",
@@ -5716,7 +5716,7 @@ describe("ironclad/numbers", () => {
 		expect(
 			check(
 				[
-					'/** @import { i32 } from "../../../tooling/ironclad/numbers" */',
+					'/** @import { i32 } from "../../../tooling/ironclad/ironclad" */',
 					"class Shape {",
 					"	constructor() {",
 					"		this.kind = UNKNOWN_KIND;",
@@ -5756,7 +5756,7 @@ describe("ironclad/numbers", () => {
 		expect(
 			check(
 				[
-					'/** @import { i32, u8 } from "../../../tooling/ironclad/numbers" */',
+					'/** @import { i32, u8 } from "../../../tooling/ironclad/ironclad" */',
 					"class Point {",
 					"	/**",
 					"	 * @param {i32} x across",
@@ -5799,7 +5799,7 @@ describe("ironclad/numbers", () => {
 		expect(
 			check(
 				[
-					'/** @import { i32 } from "../../../tooling/ironclad/numbers" */',
+					'/** @import { i32 } from "../../../tooling/ironclad/ironclad" */',
 					"/**",
 					" * @param {string} text a string",
 					" * @returns {i32} rejected twice",
@@ -5824,7 +5824,7 @@ describe("ironclad/numbers", () => {
 		expect(
 			check(
 				[
-					'/** @import { u8 } from "../../../tooling/ironclad/numbers" */',
+					'/** @import { u8 } from "../../../tooling/ironclad/ironclad" */',
 					"/** @type {u8} */",
 					"const TOO_BIG = 300;",
 					"/** @type {u8} */",
@@ -5850,7 +5850,7 @@ describe("ironclad/numbers", () => {
 		expect(
 			check(
 				[
-					'/** @import { i32 } from "../../../tooling/ironclad/numbers" */',
+					'/** @import { i32 } from "../../../tooling/ironclad/ironclad" */',
 					'/** @type {Map<string, i32>} */ const KINDS = new Map([["a", "x"], [1, 2]]);',
 					'const MIXED = [1, "a"];',
 					"const CALLED = [Math.random()];",

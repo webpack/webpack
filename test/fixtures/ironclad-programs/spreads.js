@@ -3,7 +3,7 @@
 // `[...items]`: an array's or a set's items appended, from a binding, a
 // module-level set or a set made for the spread and released after.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const WORDS = new Set(["a", "b", "a"]);
 

@@ -3,7 +3,7 @@
 // `let x;` takes its first assignment's type, as Rust's does: an `i32` here,
 // which `Infinity` never is, so every run would stop; it is refused instead.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {i32} code a unit

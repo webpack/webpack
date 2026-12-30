@@ -3,7 +3,7 @@
 // Integers and doubles meeting as JavaScript's numbers do, and a double
 // stored where an integer goes, checked when it runs.
 
-/** @import { f32, f64, i32, u8, u32 } from "../../../tooling/ironclad/numbers" */
+/** @import { f32, f64, i32, u8, u32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {i32} count an integer

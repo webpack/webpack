@@ -3,7 +3,7 @@
 // Requires a name the other file does not export, and a class under another
 // name: both refused.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const { missing, Counter: Tally } = require("./linked-parts");
 

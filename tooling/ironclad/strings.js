@@ -11,7 +11,7 @@
  * width (1 byte per character when every one fits, else 2), then its characters.
  */
 
-/** @import { i32 } from "./numbers.d.ts" */
+/** @import { i32 } from "./ironclad.d.ts" */
 
 const {
 	allocate,

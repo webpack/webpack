@@ -11,7 +11,7 @@
  * the program back except `fail`, so a new cell needs no root.
  */
 
-/** @import { f64, i32, i64, u32 } from "../numbers.d.ts" */
+/** @import { f64, i32, i64, u32 } from "../ironclad.d.ts" */
 
 const {
 	copyBytes,

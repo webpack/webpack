@@ -3,7 +3,7 @@
 // A fast path only Node.js takes: its functions' `@returns {CompiledAs<T, V>}`
 // compile them as returning `V`, so compiled code takes the fallback.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const memo = new Function("return Object.create(null)")();
 

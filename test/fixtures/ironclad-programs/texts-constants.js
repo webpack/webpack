@@ -3,7 +3,7 @@
 // String constants, typed as `Readonly` literals, and a constant no program
 // reads, refused only where it is read.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @type {Readonly<"css">} */
 const CSS = "css";

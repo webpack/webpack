@@ -2,7 +2,7 @@
 
 "use strict";
 
-/** @import { f64, i32, u8 } from "../../../../tooling/ironclad/numbers" */
+/** @import { f64, i32, u8 } from "../../../../tooling/ironclad/ironclad" */
 
 class Tally {
 	/**

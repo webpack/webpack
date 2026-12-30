@@ -4,7 +4,7 @@
 // parser's `decodeEntities` and `inTableScope` are: what a copy's constants
 // decide is decided when the program compiles, as Rust's generics are.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @typedef {{ text: string, map: number[] | undefined }} Shouted */
 

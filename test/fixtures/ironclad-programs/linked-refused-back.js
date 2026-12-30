@@ -2,7 +2,7 @@
 
 // Required by `linked-refused.js`, reading its constant back.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const { FRONT } = require("./linked-refused");
 

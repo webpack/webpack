@@ -3,7 +3,7 @@
 // Tables built from other tables, as the HTML parser's `TEMPLATE_START_TAG_MODES`:
 // folded when the program compiles, as Rust's `build.rs` writes a table.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const NAMES = Object.assign(Object.create(null), {
 	caption: "IN_TABLE",

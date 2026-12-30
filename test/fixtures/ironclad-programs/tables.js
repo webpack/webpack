@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { f32, i32, i64 } from "../../../tooling/ironclad/numbers" */
+/** @import { f32, i32, i64 } from "../../../tooling/ironclad/ironclad" */
 
 // Modifiers TypeScript wants before `static`, as the parser keeps them.
 const ACCESSIBILITY = new Set(["private", "protected", "public"]);

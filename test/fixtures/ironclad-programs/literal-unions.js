@@ -3,7 +3,7 @@
 // Numbers and one string, `3 | 5 | 2015 | "latest"`: an `f64` whose string
 // is a NaN of its own, as the JavaScript parser's `ecmaVersion` is.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @typedef {3 | 5 | 6 | 2015 | 2016 | "latest"} Edition */
 

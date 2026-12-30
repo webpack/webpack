@@ -12,7 +12,7 @@
  * element is a few loads away; the views' own properties are in `objects.js`.
  */
 
-/** @import { f64, i32, i64 } from "../numbers.d.ts" */
+/** @import { f64, i32, i64 } from "../ironclad.d.ts" */
 
 const { allocate, release } = require("../heap");
 const {

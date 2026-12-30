@@ -3,7 +3,7 @@
 // Writes into nested fields: Rust's `&` is deep, so each through a shared
 // borrow or an owner not declared mutable is refused, as `nested.rs` is.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Inner {
 	constructor() {

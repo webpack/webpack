@@ -3,7 +3,7 @@
 // What an `@overload` copy decides when the program compiles: each rule of
 // the folding, a branch it never takes left out of the copy.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @typedef {{ size: i32 }} Box */
 

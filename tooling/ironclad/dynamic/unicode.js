@@ -11,7 +11,7 @@
  * points, one a word, a mark's rank in the bits above them.
  */
 
-/** @import { i32, i64 } from "../numbers.d.ts" */
+/** @import { i32, i64 } from "../ironclad.d.ts" */
 
 const { allocate, allocatePermanent, release } = require("../heap");
 const {

@@ -16,7 +16,7 @@
  * program back.
  */
 
-/** @import { f64, i32, i64 } from "../numbers.d.ts" */
+/** @import { f64, i32, i64 } from "../ironclad.d.ts" */
 
 const { allocate, allocatePermanent, release } = require("../heap");
 const {

@@ -3,7 +3,7 @@
 // A function the compiler refuses, reached only when asked for: with the
 // `stubs` option it stays a trap, as the HTML parser's visitors do for now.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @returns {i32} what an unsupported pattern gives

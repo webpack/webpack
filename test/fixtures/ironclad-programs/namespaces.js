@@ -3,7 +3,7 @@
 // A namespace of functions, `steps.double = (value) => …` on a
 // `Record<string, F>`, each called by its name; and a map of records.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @type {Record<string, (value: i32) => i32>} */
 const steps = {};

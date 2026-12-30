@@ -2,7 +2,7 @@
 
 // The arrays' and strings' library the HTML parser reaches for.
 
-/** @import { f64, i32, i64 } from "../../../tooling/ironclad/numbers" */
+/** @import { f64, i32, i64 } from "../../../tooling/ironclad/ironclad" */
 
 /** @typedef {{ name: string, size: i32 }} Entry */
 

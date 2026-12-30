@@ -4,7 +4,7 @@
 // Rust would drop it there; JavaScript runs it only by a call or `using`, so
 // the compiler asks for one, which keeps the compiled program equal to it.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Watcher {
 	/**

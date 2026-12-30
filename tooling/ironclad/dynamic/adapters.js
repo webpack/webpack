@@ -11,7 +11,7 @@
  * `boundary.js` puts functions `crossings.js` writes in their place.
  */
 
-/** @import { i32, i64 } from "../numbers.d.ts" */
+/** @import { i32, i64 } from "../ironclad.d.ts" */
 
 const { trap } = require("../memory");
 

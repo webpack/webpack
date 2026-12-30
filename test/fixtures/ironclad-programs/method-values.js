@@ -3,7 +3,7 @@
 // A method passed as a value, `this.scan(this.readWord)`, then called on an
 // instance by `read.call(this, …)`, as the parser's TypeScript readers are.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Scanner {
 	/**

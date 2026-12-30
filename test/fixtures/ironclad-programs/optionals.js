@@ -3,7 +3,7 @@
 // Strings, booleans and numbers that may be `undefined` or `null`, and
 // `find`, which gives one.
 
-/** @import { f32, f64, i32, u32 } from "../../../tooling/ironclad/numbers" */
+/** @import { f32, f64, i32, u32 } from "../../../tooling/ironclad/ironclad" */
 
 class Entry {
 	/**

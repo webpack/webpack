@@ -3,7 +3,7 @@
 // Bindings declared with no value, `let x;`, assigned on every path before a
 // read, as Rust's `let x: T;` under E0381.
 
-/** @import { f64, i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { f64, i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * The shape of the HTML printer's escaping loop: a `switch` picks the text.

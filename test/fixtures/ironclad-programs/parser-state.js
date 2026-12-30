@@ -4,7 +4,7 @@
 // as raw pointers, a `mem::swap` of a module instance's fields, borrows chosen
 // by `?:`, and optionals of one or two kinds of nothing.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @typedef {{ start: i32, count: i32 }} Run */
 

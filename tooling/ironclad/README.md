@@ -86,9 +86,9 @@ code builds none of are built there, as on Node.js.
 node tooling/ironclad/compile.js <file> -o <module.wasm>
 ```
 
-Number types come from `numbers.d.ts`: `i8`, `i16`, `i32`, `i64`, `u8`, `u16`,
+Number types come from `ironclad.d.ts`: `i8`, `i16`, `i32`, `i64`, `u8`, `u16`,
 `u32`, `u64`, `isize`, `usize`, `f32`, `f64` and `NonZeroI32`, brought in with
-`/** @import { i32 } from ".../tooling/ironclad/numbers" */`. TypeScript reads
+`/** @import { i32 } from ".../tooling/ironclad/ironclad" */`. TypeScript reads
 each as `number` (`bigint` for the 64-bit integers); `typecheck.js` reads the
 name each declaration is written with, through `@typedef` and `@import`, and
 reads a plain `number` as `f64`.
@@ -472,7 +472,7 @@ how many objects it made and how many are alive after `run()` and `dispose()`.
 ## Rules
 
 Rust puts ownership on values and borrows in signatures, and so does ironclad,
-as types `declarations.d.ts` declares; [`SUBSET.md`](./SUBSET.md#ownership)
+as types `ironclad.d.ts` declares; [`SUBSET.md`](./SUBSET.md#ownership)
 lists them. Only `@unsafe` is still a tag; `Drop` is a `[Symbol.dispose]()`
 method, and any other ownership tag, such as `@borrow`, `@mut` or `@drop`, is
 refused with what to write instead.

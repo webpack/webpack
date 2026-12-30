@@ -5,7 +5,7 @@
 // field that may be absent, a class passed as a value, `Partial` of a
 // record, and an `@overload` whose `return undefined` is never reached.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {i32} at where it went wrong

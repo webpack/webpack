@@ -2,7 +2,7 @@
 
 // Numbers as text and parameters the compiler refuses, each with why.
 
-/** @import { i32, u64 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32, u64 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {u64} value a 64-bit unsigned number

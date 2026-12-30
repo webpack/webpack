@@ -3,7 +3,7 @@
 // The JavaScript parser compiled whole: a program parsed inside WebAssembly,
 // its tree read back as one string through the parser's own path.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 /** @import { JavascriptParseOptions } from "../../../lib/javascript/syntax-parser" */
 
 const { A, parseProgram } = require("../../../lib/javascript/syntax-parser");

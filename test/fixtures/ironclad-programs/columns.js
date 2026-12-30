@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { i32, u8, u32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32, u8, u32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {Borrowed<Int32Array>} column numbers to add, borrowed

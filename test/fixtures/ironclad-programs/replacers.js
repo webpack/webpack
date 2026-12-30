@@ -2,7 +2,7 @@
 
 // `replace` with a function, and closures of methods passed as values.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const LETTER = /[a-z]/g;
 

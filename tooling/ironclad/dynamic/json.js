@@ -12,7 +12,7 @@
  * arrays, and leaves whatever would run the program to the library.
  */
 
-/** @import { f64, i32, i64 } from "../numbers.d.ts" */
+/** @import { f64, i32, i64 } from "../ironclad.d.ts" */
 
 const { release } = require("../heap");
 const {

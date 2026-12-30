@@ -4,7 +4,7 @@
 // of its block on every exit, the last declared first. Each drop writes its
 // digit to a shared log, so the order compares with Node.js.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * The digits the drops wrote, in order.

@@ -3,7 +3,7 @@
 // Required by `linked.js`, and requiring it back inside a function: a cycle
 // Node.js allows, as the call runs after both files' top-level code.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {i32} value a number

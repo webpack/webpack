@@ -5,7 +5,7 @@
 // does, the tokenizer reporting to that harness's own callbacks, and an XML
 // document in the canonical form `test/specCases/xmlconf.spectest.js` writes.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 /** @import { HtmlParseOptions } from "../../../lib/html/syntax-parser" */
 /** @import { HtmlTokenCallbacks } from "../../../lib/html/syntax-tokenizer" */
 

@@ -21,7 +21,7 @@
  * instance in a way that does not go with it, or may, as strict code owns it.
  */
 
-/** @import { i32, i64 } from "../numbers.d.ts" */
+/** @import { i32, i64 } from "../ironclad.d.ts" */
 
 const { release } = require("../heap");
 const {

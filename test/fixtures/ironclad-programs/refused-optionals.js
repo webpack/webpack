@@ -2,7 +2,7 @@
 
 // Optional values the compiler refuses yet, each with why.
 
-/** @import { f64, i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { f64, i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Point {
 	/**

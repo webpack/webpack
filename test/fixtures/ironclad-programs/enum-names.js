@@ -4,7 +4,7 @@
 // starts absent, and a class extending another by an alias, as the
 // JavaScript parser's start code and `WebpackParser` have them.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const Kind = { Alpha: 1, Beta: 2, Gamma: 3 };
 

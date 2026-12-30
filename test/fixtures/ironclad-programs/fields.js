@@ -3,7 +3,7 @@
 // The HTML tokenizer's field shapes: strings a class holds, and a table
 // made on first use, `undefined` until then.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Reader {
 	constructor() {

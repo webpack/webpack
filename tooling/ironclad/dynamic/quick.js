@@ -11,7 +11,7 @@
  * the hole, having changed nothing, and never calls the program back.
  */
 
-/** @import { f64, i32, i64 } from "../numbers.d.ts" */
+/** @import { f64, i32, i64 } from "../ironclad.d.ts" */
 
 const {
 	load16,

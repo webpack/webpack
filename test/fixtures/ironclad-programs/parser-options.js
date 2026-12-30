@@ -5,7 +5,7 @@
 // fields a caller gave, `CompiledAs<void, undefined>`, a callback a constructor
 // keeps, and `super` calls.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @typedef {3 | 5 | "latest"} Edition */
 

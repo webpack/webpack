@@ -3,7 +3,7 @@
 // Functions the program never reaches compile to stubs, so what they refuse
 // stops nothing: a method, one breaking a rule of the subset, one refused.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Box {
 	constructor() {

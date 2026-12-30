@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { i32, i64, u8, u32, u64, f32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32, i64, u8, u32, u64, f32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {number} value any number

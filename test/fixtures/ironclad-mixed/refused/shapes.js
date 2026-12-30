@@ -2,7 +2,7 @@
 
 "use strict";
 
-/** @import { i32 } from "../../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../../tooling/ironclad/ironclad" */
 /** @import { Borrowed, Mutable, MutablyBorrowed } from "../../../../tooling/ironclad/markers" */
 
 class Point {

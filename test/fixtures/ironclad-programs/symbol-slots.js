@@ -4,7 +4,7 @@
 // parser's `LazyComment` sets its text, and a `CompiledAs` typedef
 // read as the class its values are.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 const kSource = Symbol("source");
 /** @satisfies {CompiledAs<symbol, string | undefined>} */

@@ -3,7 +3,7 @@
 // Functions typed by one `@type` function type instead of `@param` and
 // `@returns` tags.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @type {(a: i32, b: i32) => i32} */
 const add = (a, b) => a + b;

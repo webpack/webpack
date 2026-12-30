@@ -11,7 +11,7 @@
  * and the reads and writes of any array-like object.
  */
 
-/** @import { f64, i32, i64 } from "../numbers.d.ts" */
+/** @import { f64, i32, i64 } from "../ironclad.d.ts" */
 
 const {
 	copyBytes,

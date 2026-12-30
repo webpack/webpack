@@ -2,7 +2,7 @@
 
 // For the migration report: a function of each kind, and what it needs.
 
-/** @import { i32 } from "../../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {i32} value a number

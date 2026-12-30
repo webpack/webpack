@@ -3,7 +3,7 @@
 // A class's getters and setters, read and written as its properties are,
 // overridden as methods are, and a function taking `this` called by `call`.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 class Range {
 	/**

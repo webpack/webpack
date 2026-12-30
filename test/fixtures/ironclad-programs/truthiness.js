@@ -3,7 +3,7 @@
 // Conditions read as JavaScript reads them: `undefined`, `null`, `0`, `NaN`
 // and `""` are false, anything else true.
 
-/** @import { f32, f64, i32, u8 } from "../../../tooling/ironclad/numbers" */
+/** @import { f32, f64, i32, u8 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * @param {i32} count an integer

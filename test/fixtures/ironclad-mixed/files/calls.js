@@ -2,7 +2,7 @@
 
 "use strict";
 
-/** @import { i32 } from "../../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../../tooling/ironclad/ironclad" */
 
 const { fail, format, garbage, halved, isLong, lookup, recall, remember } =
 	/**

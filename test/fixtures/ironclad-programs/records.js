@@ -3,7 +3,7 @@
 // Object literals as records, Rust's structs: written in place, named by a
 // `@typedef`, holding strings and arrays they release, nested and lent.
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /** @typedef {{ x: i32, y: i32 }} Point */
 

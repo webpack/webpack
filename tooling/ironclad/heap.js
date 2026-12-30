@@ -12,7 +12,7 @@
  * 64 KiB are cut to size, and merge with their free neighbors when given back.
  */
 
-/** @import { i32 } from "./numbers.d.ts" */
+/** @import { i32 } from "./ironclad.d.ts" */
 
 const { growMemory, load32, memoryPages, store32, trap } = require("./memory");
 

@@ -6,7 +6,7 @@
 
 const { kindsOf } = require("./sparse-kinds");
 
-/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 /** @import { Spans } from "./sparse-kinds.js" */
 
 /** @typedef {{ start: i32, offsets?: i32[] }} Piece */

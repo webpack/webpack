@@ -67,7 +67,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 
 const RUNTIME_FILE = path.join(__dirname, "runtime.js");
 const STRINGS_FILE = path.join(__dirname, "../strings.js");
-const NUMBERS_FILE = path.join(__dirname, "../numbers");
+const DECLARATIONS_FILE = path.join(__dirname, "../ironclad");
 const ADAPTERS_FILE = path.join(__dirname, "adapters.js");
 const CELLS_FILE = path.join(__dirname, "cells.js");
 const INSTANCES_FILE = path.join(__dirname, "instances.js");
@@ -708,7 +708,7 @@ const takeDynamic = (
 		}
 		const code = `"use strict";\n\n/** @import { ${NUMBER_TYPES.join(", ")} } from "${requestFor(
 			other.file,
-			NUMBERS_FILE
+			DECLARATIONS_FILE
 		)}" */\n${surface.requiresOf(other.file, declarations, "", true)}\n${declarations}\nmodule.exports = { ${[...functions.keys()].join(", ")} };\n`;
 		const hash = crypto.createHash("sha256").update(code).digest("hex");
 		const made = `${other.file} ${hash.slice(0, 16)}.js`;
@@ -1144,7 +1144,7 @@ const finishBoundary = (
 			"adapters",
 			fs
 				.readFileSync(ADAPTERS_FILE, "utf8")
-				.replace("../numbers.d.ts", requestFor(filename, NUMBERS_FILE))
+				.replace("../ironclad.d.ts", requestFor(filename, DECLARATIONS_FILE))
 				.replace(/^const \{ trap \}.*$/m, "")
 				.replace(/^\ttrap\(\);$/gm, '\tthrow new Error("");'),
 			true
@@ -1196,7 +1196,7 @@ const finishBoundary = (
 			: ["strict$throw", "strict$isCrossed", "strict$retain"];
 	const code = `"use strict";
 
-/** @import { i32 } from "${requestFor(filename, NUMBERS_FILE)}" */
+/** @import { i32 } from "${requestFor(filename, DECLARATIONS_FILE)}" */
 /** @import { Borrowed } from "${requestFor(filename, path.join(__dirname, "../markers"))}" */
 
 const { stringRetain } = require("${requestFor(filename, STRINGS_FILE)}");
