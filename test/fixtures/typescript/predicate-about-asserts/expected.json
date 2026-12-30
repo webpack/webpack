@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js refuses it",
+		"why": "TypeScript tries `asserts is T` as a predicate about a parameter named `asserts` first; Node.js does not"
+	}
+]

@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js writes no JavaScript",
+		"why": "Node.js leaves the type arguments after an optional chain, which no JavaScript parser reads"
+	}
+]

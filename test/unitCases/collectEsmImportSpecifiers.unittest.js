@@ -46,7 +46,7 @@ const withParser = (source, typescript = false) => {
 	};
 	const program = parseProgram(source, 0, {
 		sourceType: "module",
-		typescript
+		typescript: typescript ? "strip" : false
 	});
 	A.findNode(program, (node) => {
 		const type = A.type(node);

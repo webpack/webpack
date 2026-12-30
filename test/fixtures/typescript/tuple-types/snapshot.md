@@ -69,3 +69,62 @@ let empty     = [];
 let readonlyTuple                           ;
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,220] sourceType="module"
+  body[0]: VariableDeclaration[0,28] kind="let"
+    declarations: VariableDeclarator[4,27]
+      id: Identifier[4,27] name="plain"
+        typeAnnotation: TSTypeAnnotation[9,27]
+          typeAnnotation: TSTupleType[11,27]
+            elementTypes[0]: TSStringKeyword[12,18]
+            elementTypes[1]: TSNumberKeyword[20,26]
+  body[1]: VariableDeclaration[29,93] kind="let"
+    declarations: VariableDeclarator[33,92]
+      id: Identifier[33,92] name="named"
+        typeAnnotation: TSTypeAnnotation[38,92]
+          typeAnnotation: TSTupleType[40,92]
+            elementTypes[0]: TSNamedTupleMember[41,54]
+              label: Identifier[41,46] name="first"
+              elementType: TSStringKeyword[48,54]
+            elementTypes[1]: TSNamedTupleMember[56,71] optional
+              label: Identifier[56,62] name="second"
+              elementType: TSNumberKeyword[65,71]
+            elementTypes[2]: TSRestType[73,91]
+              typeAnnotation: TSNamedTupleMember[76,91]
+                label: Identifier[76,80] name="rest"
+                elementType: TSArrayType[82,91]
+                  elementType: TSBooleanKeyword[82,89]
+  body[2]: VariableDeclaration[94,118] kind="let"
+    declarations: VariableDeclarator[98,117]
+      id: Identifier[98,117] name="optional"
+        typeAnnotation: TSTypeAnnotation[106,117]
+          typeAnnotation: TSTupleType[108,117]
+            elementTypes: TSOptionalType[109,116]
+              typeAnnotation: TSStringKeyword[109,115]
+  body[3]: VariableDeclaration[119,153] kind="let"
+    declarations: VariableDeclarator[123,152]
+      id: Identifier[123,152] name="spread"
+        typeAnnotation: TSTypeAnnotation[129,152]
+          typeAnnotation: TSTupleType[131,152]
+            elementTypes[0]: TSRestType[132,143]
+              typeAnnotation: TSArrayType[135,143]
+                elementType: TSStringKeyword[135,141]
+            elementTypes[1]: TSNumberKeyword[145,151]
+  body[4]: VariableDeclaration[154,173] kind="let"
+    declarations: VariableDeclarator[158,172]
+      id: Identifier[158,167] name="empty"
+        typeAnnotation: TSTypeAnnotation[163,167]
+          typeAnnotation: TSTupleType[165,167]
+      init: ArrayExpression[170,172]
+  body[5]: VariableDeclaration[174,219] kind="let"
+    declarations: VariableDeclarator[178,218]
+      id: Identifier[178,218] name="readonlyTuple"
+        typeAnnotation: TSTypeAnnotation[191,218]
+          typeAnnotation: TSTypeOperator[193,218] operator="readonly"
+            typeAnnotation: TSTupleType[202,218]
+              elementTypes[0]: TSNumberKeyword[203,209]
+              elementTypes[1]: TSNumberKeyword[211,217]
+```

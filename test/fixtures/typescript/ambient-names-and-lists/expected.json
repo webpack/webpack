@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js refuses it (ERR_INVALID_TYPESCRIPT_SYNTAX)",
+		"nodeBefore": 26,
+		"why": "Node.js before 26 refuses the comma after a rest parameter, which TypeScript allows in an ambient declaration"
+	}
+]

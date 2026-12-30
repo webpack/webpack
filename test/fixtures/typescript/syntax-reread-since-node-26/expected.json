@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "node",
+		"contains": "the trees differ",
+		"nodeBefore": 26,
+		"why": "Node.js before 26 blanks only the word `type` of `type as as as`, and a `declare` whose declaration stands on the next line"
+	}
+]

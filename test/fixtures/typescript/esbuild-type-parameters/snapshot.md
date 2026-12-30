@@ -78,3 +78,9 @@ class Alternate                 {}
 class Last                 {}
 
 ```
+
+## writes TypeScript's nodes: errors
+
+```
+error[14,15]:unexpected-token
+```

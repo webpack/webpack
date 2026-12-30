@@ -78,3 +78,52 @@ for (let i         = 0; i < 10; i++) {}
 for (let i = 0          ; i < 10; i++) {}
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,162] sourceType="module"
+  body[0]: ForOfStatement[0,40]
+    left: VariableDeclaration[5,15] kind="const"
+      declarations: VariableDeclarator[11,15]
+        id: Identifier[11,15] name="item"
+    right: TSAsExpression[19,36]
+      expression: Identifier[19,24] name="items"
+      typeAnnotation: TSArrayType[28,36]
+        elementType: TSStringKeyword[28,34]
+    body: BlockStatement[38,40]
+  body[1]: ForInStatement[41,79]
+    left: VariableDeclaration[46,55] kind="const"
+      declarations: VariableDeclarator[52,55]
+        id: Identifier[52,55] name="key"
+    right: TSAsExpression[59,75]
+      expression: Identifier[59,65] name="object"
+      typeAnnotation: TSObjectKeyword[69,75]
+    body: BlockStatement[77,79]
+  body[2]: ForStatement[80,119]
+    init: VariableDeclaration[85,102] kind="let"
+      declarations: VariableDeclarator[89,102]
+        id: Identifier[89,98] name="i"
+          typeAnnotation: TSTypeAnnotation[90,98]
+            typeAnnotation: TSNumberKeyword[92,98]
+        init: Literal[101,102] value=0 raw="0"
+    test: BinaryExpression[104,110] operator="<"
+      left: Identifier[104,105] name="i"
+      right: Literal[108,110] value=10 raw="10"
+    update: UpdateExpression[112,115] operator="++"
+      argument: Identifier[112,113] name="i"
+    body: BlockStatement[117,119]
+  body[3]: ForStatement[120,161]
+    init: VariableDeclaration[125,144] kind="let"
+      declarations: VariableDeclarator[129,144]
+        id: Identifier[129,130] name="i"
+        init: TSAsExpression[133,144]
+          expression: Literal[133,134] value=0 raw="0"
+          typeAnnotation: TSNumberKeyword[138,144]
+    test: BinaryExpression[146,152] operator="<"
+      left: Identifier[146,147] name="i"
+      right: Literal[150,152] value=10 raw="10"
+    update: UpdateExpression[154,157] operator="++"
+      argument: Identifier[154,155] name="i"
+    body: BlockStatement[159,161]
+```

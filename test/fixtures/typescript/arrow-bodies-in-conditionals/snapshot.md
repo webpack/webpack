@@ -87,3 +87,64 @@ const m = test ? (n)    => [p, q] : r;
 const s = test ? (t)    => (v) : w;
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,163] sourceType="module"
+  body[0]: VariableDeclaration[0,45] kind="const"
+    declarations: VariableDeclarator[6,44]
+      id: Identifier[6,7] name="a"
+      init: ConditionalExpression[10,44]
+        test: Identifier[10,14] name="test"
+        consequent: ArrowFunctionExpression[17,40]
+          params: Identifier[18,19] name="b"
+          returnType: TSTypeAnnotation[20,23]
+            typeAnnotation: TSTypeReference[22,23]
+              typeName: Identifier[22,23] name="c"
+          body: BlockStatement[27,40]
+            body: ReturnStatement[29,38]
+              argument: Identifier[36,37] name="d"
+        alternate: Identifier[43,44] name="e"
+  body[1]: VariableDeclaration[46,87] kind="const"
+    declarations: VariableDeclarator[52,86]
+      id: Identifier[52,53] name="f"
+      init: ConditionalExpression[56,86]
+        test: Identifier[56,60] name="test"
+        consequent: ArrowFunctionExpression[63,82] expression
+          params: Identifier[64,65] name="g"
+          returnType: TSTypeAnnotation[66,69]
+            typeAnnotation: TSTypeReference[68,69]
+              typeName: Identifier[68,69] name="h"
+          body: ConditionalExpression[73,82]
+            test: Identifier[73,74] name="i"
+            consequent: Identifier[77,78] name="j"
+            alternate: Identifier[81,82] name="k"
+        alternate: Identifier[85,86] name="l"
+  body[2]: VariableDeclaration[88,126] kind="const"
+    declarations: VariableDeclarator[94,125]
+      id: Identifier[94,95] name="m"
+      init: ConditionalExpression[98,125]
+        test: Identifier[98,102] name="test"
+        consequent: ArrowFunctionExpression[105,121] expression
+          params: Identifier[106,107] name="n"
+          returnType: TSTypeAnnotation[108,111]
+            typeAnnotation: TSTypeReference[110,111]
+              typeName: Identifier[110,111] name="o"
+          body: ArrayExpression[115,121]
+            elements[0]: Identifier[116,117] name="p"
+            elements[1]: Identifier[119,120] name="q"
+        alternate: Identifier[124,125] name="r"
+  body[3]: VariableDeclaration[127,162] kind="const"
+    declarations: VariableDeclarator[133,161]
+      id: Identifier[133,134] name="s"
+      init: ConditionalExpression[137,161]
+        test: Identifier[137,141] name="test"
+        consequent: ArrowFunctionExpression[144,157] expression
+          params: Identifier[145,146] name="t"
+          returnType: TSTypeAnnotation[147,150]
+            typeAnnotation: TSTypeReference[149,150]
+              typeName: Identifier[149,150] name="u"
+          body: Identifier[155,156] name="v"
+        alternate: Identifier[160,161] name="w"
+```

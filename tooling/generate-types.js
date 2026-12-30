@@ -177,6 +177,13 @@ const ROOT_PATH = path.resolve(root);
 // Where the hand-written option types that are not a plugin's own live.
 const DECLARATIONS_DIRECTORY = path.resolve(root, declarations);
 
+// These recursive layouts are already generated from the parser's node table.
+// Copy their declarations once rather than expanding each child union.
+const TYPESCRIPT_ESTREE_DECLARATIONS = path.join(
+	DECLARATIONS_DIRECTORY,
+	"TypeScriptEstree.ts"
+);
+
 // A class's name qualified by its `lib/` directory (`css` + `Tokenizer` is
 // `CssTokenizer`), the one `findName` tries first when the bare name clashes.
 /** @type {WeakMap<string[], string>} */
@@ -1895,6 +1902,21 @@ const collectTypes = ({ program, checker, options }) => {
 		const aliasSymbol = getAliasSymbol(type);
 		const aliasTypeArguments = getAliasTypeArguments(type);
 		const symbol = aliasSymbol || type.getSymbol();
+
+		if (
+			symbol &&
+			(symbol.name.startsWith("TypeScriptEstree") ||
+				symbol.name === "TypeScriptProgramHandle")
+		) {
+			const declaration = getDeclaration(symbol);
+			if (
+				declaration &&
+				path.resolve(declaration.getSourceFile().fileName) ===
+					TYPESCRIPT_ESTREE_DECLARATIONS
+			) {
+				return { type: "primitive", name: symbol.name };
+			}
+		}
 
 		if (isInternalTypeParameter(checker, type)) {
 			return parseType(eraseTypeParameter(checker, type));
@@ -4016,6 +4038,10 @@ const api = new API({ cwd: ROOT_PATH });
 		...[...importDeclarations].sort(),
 		"",
 		...sortedDeclarations,
+		"",
+		fs
+			.readFileSync(TYPESCRIPT_ESTREE_DECLARATIONS, "utf8")
+			.replace(/^export (?=interface |type )/gm, ""),
 		"",
 		...exports
 	].join("\n");

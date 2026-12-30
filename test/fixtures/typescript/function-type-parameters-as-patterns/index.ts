@@ -1,0 +1,17 @@
+type A = ({ a, b: { c }, "d": e, [f]: g = 1, 2: h, ...i }: J) => K;
+type B = ([a, , [b], { c }, d = 1 + 2, ...e]: F) => G;
+type C = ({ a }) => B;
+type D = ({ a: string });
+type E = ({ a: string } | F);
+type G = ([a, b]);
+type H = ([]);
+type I = ({}) => J;
+type K = (this: L) => M;
+type N = (this);
+type O = (string) => void;
+type P = (null);
+type Q = (a?) => R;
+type S = (a, b) => T;
+type U = ({ readonly a: string });
+type V = ({ "a"; b: c });
+type W = ({ a: { b } } & C);

@@ -130,3 +130,116 @@ const equal = a == b           ;
 call(a       , b         );
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,459] sourceType="module"
+  body[0]: VariableDeclaration[0,25] kind="const"
+    declarations: VariableDeclarator[6,24]
+      id: Identifier[6,9] name="any"
+      init: TSAsExpression[12,24]
+        expression: Identifier[12,17] name="value"
+        typeAnnotation: TSAnyKeyword[21,24]
+  body[1]: VariableDeclaration[26,69] kind="const"
+    declarations: VariableDeclarator[32,68]
+      id: Identifier[32,37] name="twice"
+      init: TSAsExpression[40,68]
+        expression: TSAsExpression[40,56]
+          expression: Identifier[40,45] name="value"
+          typeAnnotation: TSUnknownKeyword[49,56]
+        typeAnnotation: TSArrayType[60,68]
+          elementType: TSStringKeyword[60,66]
+  body[2]: VariableDeclaration[70,130] kind="const"
+    declarations: VariableDeclarator[76,129]
+      id: Identifier[76,85] name="satisfied"
+      init: TSSatisfiesExpression[88,129]
+        expression: ObjectExpression[88,96]
+          properties: Property[90,94] kind="init"
+            key: Identifier[90,91] name="a"
+            value: Literal[93,94] value=1 raw="1"
+        typeAnnotation: TSTypeReference[107,129]
+          typeName: Identifier[107,113] name="Record"
+          typeArguments: TSTypeParameterInstantiation[113,129]
+            params[0]: TSStringKeyword[114,120]
+            params[1]: TSNumberKeyword[122,128]
+  body[3]: VariableDeclaration[131,164] kind="const"
+    declarations: VariableDeclarator[137,163]
+      id: Identifier[137,145] name="constant"
+      init: TSAsExpression[148,163]
+        expression: ArrayExpression[148,154]
+          elements[0]: Literal[149,150] value=1 raw="1"
+          elements[1]: Literal[152,153] value=2 raw="2"
+        typeAnnotation: TSTypeReference[158,163]
+          typeName: Identifier[158,163] name="const"
+  body[4]: VariableDeclaration[165,238] kind="const"
+    declarations: VariableDeclarator[171,237]
+      id: Identifier[171,178] name="chained"
+      init: TSSatisfiesExpression[181,237]
+        expression: TSAsExpression[181,209]
+          expression: TSAsExpression[181,197]
+            expression: Identifier[181,186] name="value"
+            typeAnnotation: TSUnknownKeyword[190,197]
+          typeAnnotation: TSArrayType[201,209]
+            elementType: TSStringKeyword[201,207]
+        typeAnnotation: TSTypeOperator[220,237] operator="readonly"
+          typeAnnotation: TSArrayType[229,237]
+            elementType: TSStringKeyword[229,235]
+  body[5]: ExpressionStatement[239,259]
+    expression: AssignmentExpression[239,258] operator="="
+      left: TSAsExpression[240,253]
+        expression: Identifier[240,246] name="target"
+        typeAnnotation: TSAnyKeyword[250,253]
+      right: Literal[257,258] value=1 raw="1"
+  body[6]: ExpressionStatement[260,278]
+    expression: AssignmentExpression[260,277] operator="="
+      left: TSAsExpression[260,273]
+        expression: Identifier[260,266] name="target"
+        typeAnnotation: TSAnyKeyword[270,273]
+      right: Literal[276,277] value=2 raw="2"
+  body[7]: ForInStatement[279,334]
+    left: VariableDeclaration[284,293] kind="const"
+      declarations: VariableDeclarator[290,293]
+        id: Identifier[290,293] name="key"
+    right: TSAsExpression[297,330]
+      expression: Identifier[297,303] name="object"
+      typeAnnotation: TSTypeReference[307,330]
+        typeName: Identifier[307,313] name="Record"
+        typeArguments: TSTypeParameterInstantiation[313,330]
+          params[0]: TSStringKeyword[314,320]
+          params[1]: TSUnknownKeyword[322,329]
+    body: BlockStatement[332,334]
+  body[8]: VariableDeclaration[335,363] kind="const"
+    declarations: VariableDeclarator[341,362]
+      id: Identifier[341,344] name="sum"
+      init: TSAsExpression[347,362]
+        expression: BinaryExpression[347,352] operator="+"
+          left: Identifier[347,348] name="a"
+          right: Identifier[351,352] name="b"
+        typeAnnotation: TSNumberKeyword[356,362]
+  body[9]: VariableDeclaration[364,397] kind="const"
+    declarations: VariableDeclarator[370,396]
+      id: Identifier[370,377] name="compare"
+      init: TSAsExpression[380,396]
+        expression: BinaryExpression[380,385] operator="<"
+          left: Identifier[380,381] name="a"
+          right: Identifier[384,385] name="b"
+        typeAnnotation: TSBooleanKeyword[389,396]
+  body[10]: VariableDeclaration[398,430] kind="const"
+    declarations: VariableDeclarator[404,429]
+      id: Identifier[404,409] name="equal"
+      init: BinaryExpression[412,429] operator="=="
+        left: Identifier[412,413] name="a"
+        right: TSAsExpression[417,429]
+          expression: Identifier[417,418] name="b"
+          typeAnnotation: TSBooleanKeyword[422,429]
+  body[11]: ExpressionStatement[431,458]
+    expression: CallExpression[431,457]
+      callee: Identifier[431,435] name="call"
+      arguments[0]: TSAsExpression[436,444]
+        expression: Identifier[436,437] name="a"
+        typeAnnotation: TSAnyKeyword[441,444]
+      arguments[1]: TSAsExpression[446,456]
+        expression: Identifier[446,447] name="b"
+        typeAnnotation: TSNeverKeyword[451,456]
+```

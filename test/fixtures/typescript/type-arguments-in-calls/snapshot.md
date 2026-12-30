@@ -160,3 +160,127 @@ const lineBreak = f
 (1);
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,475] sourceType="module"
+  body[0]: VariableDeclaration[0,35] kind="const"
+    declarations: VariableDeclarator[6,34]
+      id: Identifier[6,11] name="state"
+      init: CallExpression[14,34]
+        callee: Identifier[14,22] name="useState"
+        typeArguments: TSTypeParameterInstantiation[22,30]
+          params: TSStringKeyword[23,29]
+        arguments: Literal[31,33] raw="\"\""
+  body[1]: VariableDeclaration[36,76] kind="const"
+    declarations: VariableDeclarator[42,75]
+      id: Identifier[42,45] name="map"
+      init: NewExpression[48,75]
+        callee: Identifier[52,55] name="Map"
+        typeArguments: TSTypeParameterInstantiation[55,73]
+          params[0]: TSStringKeyword[56,62]
+          params[1]: TSArrayType[64,72]
+            elementType: TSNumberKeyword[64,70]
+  body[2]: VariableDeclaration[77,105] kind="const"
+    declarations: VariableDeclarator[83,104]
+      id: Identifier[83,86] name="set"
+      init: NewExpression[89,104]
+        callee: Identifier[93,96] name="Set"
+        typeArguments: TSTypeParameterInstantiation[96,104]
+          params: TSNumberKeyword[97,103]
+  body[3]: VariableDeclaration[106,139] kind="const"
+    declarations: VariableDeclarator[112,138]
+      id: Identifier[112,118] name="tagged"
+      init: TaggedTemplateExpression[121,138]
+        tag: Identifier[121,124] name="tag"
+        typeArguments: TSTypeParameterInstantiation[124,132]
+          params: TSStringKeyword[125,131]
+        quasi: TemplateLiteral[132,138]
+          quasis: TemplateElement[133,137] value={"raw":"text","cooked":"text"} tail
+  body[4]: VariableDeclaration[140,177] kind="const"
+    declarations: VariableDeclarator[146,176]
+      id: Identifier[146,158] name="instantiated"
+      init: TSInstantiationExpression[161,176]
+        expression: Identifier[161,168] name="generic"
+        typeArguments: TSTypeParameterInstantiation[168,176]
+          params: TSNumberKeyword[169,175]
+  body[5]: VariableDeclaration[178,223] kind="const"
+    declarations: VariableDeclarator[184,222]
+      id: Identifier[184,196] name="optionalCall"
+      init: ChainExpression[199,222]
+        expression: CallExpression[199,222]
+          callee: MemberExpression[199,212] optional
+            object: Identifier[199,204] name="maybe"
+            property: Identifier[206,212] name="method"
+          typeArguments: TSTypeParameterInstantiation[212,220]
+            params: TSStringKeyword[213,219]
+  body[6]: VariableDeclaration[224,265] kind="const"
+    declarations: VariableDeclarator[230,264]
+      id: Identifier[230,244] name="optionalDirect"
+      init: ChainExpression[247,264]
+        expression: CallExpression[247,264] optional
+          callee: Identifier[247,252] name="maybe"
+          typeArguments: TSTypeParameterInstantiation[254,262]
+            params: TSNumberKeyword[255,261]
+  body[7]: VariableDeclaration[266,311] kind="const"
+    declarations: VariableDeclarator[272,310]
+      id: Identifier[272,278] name="nested"
+      init: CallExpression[281,310]
+        callee: Identifier[281,286] name="outer"
+        typeArguments: TSTypeParameterInstantiation[286,308]
+          params: TSTypeReference[287,307]
+            typeName: Identifier[287,292] name="Array"
+            typeArguments: TSTypeParameterInstantiation[292,307]
+              params: TSTypeReference[293,306]
+                typeName: Identifier[293,298] name="Array"
+                typeArguments: TSTypeParameterInstantiation[298,306]
+                  params: TSNumberKeyword[299,305]
+  body[8]: VariableDeclaration[312,341] kind="const"
+    declarations: VariableDeclarator[318,340]
+      id: Identifier[318,328] name="comparison"
+      init: BinaryExpression[331,340] operator=">"
+        left: BinaryExpression[331,336] operator="<"
+          left: Identifier[331,332] name="a"
+          right: Identifier[335,336] name="b"
+        right: Identifier[339,340] name="c"
+  body[9]: VariableDeclaration[342,380] kind="const"
+    declarations: VariableDeclarator[348,379]
+      id: Identifier[348,362] name="lessAndGreater"
+      init: LogicalExpression[365,379] operator="||"
+        left: BinaryExpression[365,370] operator="<"
+          left: Identifier[365,366] name="a"
+          right: Identifier[369,370] name="b"
+        right: BinaryExpression[374,379] operator=">"
+          left: Identifier[374,375] name="c"
+          right: Identifier[378,379] name="d"
+  body[10]: VariableDeclaration[381,413] kind="const"
+    declarations: VariableDeclarator[387,412]
+      id: Identifier[387,398] name="compareCall"
+      init: BinaryExpression[401,412] operator="<"
+        left: CallExpression[401,408]
+          callee: Identifier[401,402] name="f"
+          typeArguments: TSTypeParameterInstantiation[402,405]
+            params: TSTypeReference[403,404]
+              typeName: Identifier[403,404] name="T"
+          arguments: Identifier[406,407] name="x"
+        right: Literal[411,412] value=1 raw="1"
+  body[11]: VariableDeclaration[414,446] kind="const"
+    declarations: VariableDeclarator[420,445]
+      id: Identifier[420,436] name="notTypeArguments"
+      init: BinaryExpression[439,445] operator=">"
+        left: BinaryExpression[439,442] operator="<"
+          left: Identifier[439,440] name="b"
+          right: Identifier[441,442] name="c"
+        right: UnaryExpression[443,445] prefix operator="-"
+          argument: Identifier[444,445] name="d"
+  body[12]: VariableDeclaration[447,474] kind="const"
+    declarations: VariableDeclarator[453,473]
+      id: Identifier[453,462] name="lineBreak"
+      init: CallExpression[465,473]
+        callee: Identifier[465,466] name="f"
+        typeArguments: TSTypeParameterInstantiation[466,469]
+          params: TSTypeReference[467,468]
+            typeName: Identifier[467,468] name="T"
+        arguments: Literal[471,472] value=1 raw="1"
+```

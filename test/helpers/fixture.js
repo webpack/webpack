@@ -294,6 +294,7 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {string} contains text the finding's repro holds
  * @property {string[]=} presets the option sets it shows under, every one where absent, as the comparison scripts' `Expected` narrows one
  * @property {("node" | "bun" | "deno")[]=} runtimes the JavaScript engines it applies to, every one where absent
+ * @property {number=} nodeBefore for TypeScript's `node` relation, the major version of Node.js that no longer shows it
  * @property {string} why the reason, read by whoever meets the entry later
  */
 

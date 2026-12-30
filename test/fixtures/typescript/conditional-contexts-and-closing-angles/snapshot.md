@@ -190,3 +190,167 @@ module instanceof Object;
 let defined          ;
 
 ```
+
+## writes TypeScript's nodes: tree
+
+```
+Program[0,612] sourceType="module"
+  body[0]: VariableDeclaration[0,40] kind="const"
+    declarations: VariableDeclarator[6,39]
+      id: Identifier[6,7] name="a"
+      init: ConditionalExpression[10,39]
+        test: Identifier[10,14] name="flag"
+        consequent: ArrowFunctionExpression[17,26] expression
+          body: Identifier[24,25] name="x"
+        alternate: ArrowFunctionExpression[29,39] expression
+          params: Identifier[29,30] name="T"
+          body: Identifier[34,39] name="value"
+  body[1]: VariableDeclaration[41,98] kind="const"
+    declarations: VariableDeclarator[47,97]
+      id: Identifier[47,48] name="b"
+      init: ConditionalExpression[51,97]
+        test: Identifier[51,55] name="flag"
+        consequent: ObjectExpression[58,90]
+          properties: Property[60,88] kind="init"
+            key: Identifier[60,62] name="id"
+            value: ArrowFunctionExpression[64,88] expression
+              params: Identifier[65,74] name="x"
+                typeAnnotation: TSTypeAnnotation[66,74]
+                  typeAnnotation: TSNumberKeyword[68,74]
+              returnType: TSTypeAnnotation[75,83]
+                typeAnnotation: TSNumberKeyword[77,83]
+              body: Identifier[87,88] name="x"
+        alternate: Literal[93,97] raw="null"
+  body[2]: VariableDeclaration[99,150] kind="const"
+    declarations: VariableDeclarator[105,149]
+      id: Identifier[105,106] name="c"
+      init: ConditionalExpression[109,149]
+        test: Identifier[109,113] name="flag"
+        consequent: ArrayExpression[116,142]
+          elements: ArrowFunctionExpression[117,141] expression
+            params: Identifier[118,127] name="x"
+              typeAnnotation: TSTypeAnnotation[119,127]
+                typeAnnotation: TSNumberKeyword[121,127]
+            returnType: TSTypeAnnotation[128,136]
+              typeAnnotation: TSNumberKeyword[130,136]
+            body: Identifier[140,141] name="x"
+        alternate: Literal[145,149] raw="null"
+  body[3]: VariableDeclaration[151,205] kind="const"
+    declarations: VariableDeclarator[157,204]
+      id: Identifier[157,158] name="d"
+      init: ConditionalExpression[161,204]
+        test: Identifier[161,165] name="flag"
+        consequent: TemplateLiteral[168,197]
+          quasis[0]: TemplateElement[169,169] value={"raw":"","cooked":""}
+          quasis[1]: TemplateElement[196,196] value={"raw":"","cooked":""} tail
+          expressions: ArrowFunctionExpression[171,195] expression
+            params: Identifier[172,181] name="x"
+              typeAnnotation: TSTypeAnnotation[173,181]
+                typeAnnotation: TSNumberKeyword[175,181]
+            returnType: TSTypeAnnotation[182,190]
+              typeAnnotation: TSNumberKeyword[184,190]
+            body: Identifier[194,195] name="x"
+        alternate: Literal[200,204] raw="null"
+  body[4]: VariableDeclaration[206,257] kind="const"
+    declarations: VariableDeclarator[212,256]
+      id: Identifier[212,213] name="e"
+      init: ConditionalExpression[216,256]
+        test: Identifier[216,220] name="flag"
+        consequent: ArrowFunctionExpression[224,248] expression
+          params: Identifier[225,234] name="x"
+            typeAnnotation: TSTypeAnnotation[226,234]
+              typeAnnotation: TSNumberKeyword[228,234]
+          returnType: TSTypeAnnotation[235,243]
+            typeAnnotation: TSNumberKeyword[237,243]
+          body: Identifier[247,248] name="x"
+        alternate: Literal[252,256] raw="null"
+  body[5]: VariableDeclaration[258,331] kind="const"
+    declarations: VariableDeclarator[264,330]
+      id: Identifier[264,265] name="f"
+      init: ConditionalExpression[268,330]
+        test: Identifier[268,272] name="flag"
+        consequent: FunctionExpression[275,323]
+          body: BlockStatement[287,323]
+            body: ReturnStatement[289,321]
+              argument: ArrowFunctionExpression[296,320] expression
+                params: Identifier[297,306] name="x"
+                  typeAnnotation: TSTypeAnnotation[298,306]
+                    typeAnnotation: TSNumberKeyword[300,306]
+                returnType: TSTypeAnnotation[307,315]
+                  typeAnnotation: TSNumberKeyword[309,315]
+                body: Identifier[319,320] name="x"
+        alternate: Literal[326,330] raw="null"
+  body[6]: TSDeclareFunction[332,373]
+    id: Identifier[341,345] name="make"
+    returnType: TSTypeAnnotation[347,372]
+      typeAnnotation: TSFunctionType[349,372]
+        returnType: TSTypeAnnotation[352,372]
+          typeAnnotation: TSTypeLiteral[355,372]
+            members: TSPropertySignature[357,370]
+              key: Identifier[357,362] name="value"
+              typeAnnotation: TSTypeAnnotation[362,370]
+                typeAnnotation: TSNumberKeyword[364,370]
+  body[7]: FunctionDeclaration[374,422]
+    id: Identifier[383,387] name="make"
+    body: BlockStatement[390,422]
+      body: ReturnStatement[392,420]
+        argument: ArrowFunctionExpression[399,419] expression
+          body: ObjectExpression[406,418]
+            properties: Property[408,416] kind="init"
+              key: Identifier[408,413] name="value"
+              value: Literal[415,416] value=1 raw="1"
+  body[8]: VariableDeclaration[423,433] kind="let"
+    declarations: VariableDeclarator[427,432]
+      id: Identifier[427,428] name="n"
+      init: Literal[431,432] value=3 raw="3"
+  body[9]: VariableDeclaration[434,460] kind="const"
+    declarations: VariableDeclarator[440,459]
+      id: Identifier[440,446] name="result"
+      init: BinaryExpression[449,459] operator=">="
+        left: BinaryExpression[449,454] operator="<"
+          left: Identifier[449,450] name="n"
+          right: Literal[453,454] value=2 raw="2"
+        right: Literal[458,459] value=1 raw="1"
+  body[10]: VariableDeclaration[461,482] kind="const"
+    declarations: VariableDeclarator[467,481]
+      id: Identifier[467,468] name="g"
+      init: CallExpression[471,481]
+        callee: Identifier[471,472] name="f"
+        typeArguments: TSTypeParameterInstantiation[472,478]
+          params: TSTypeReference[473,477]
+            typeName: Identifier[473,474] name="A"
+            typeArguments: TSTypeParameterInstantiation[474,477]
+              params: TSTypeReference[475,476]
+                typeName: Identifier[475,476] name="B"
+        arguments: Identifier[479,480] name="x"
+  body[11]: VariableDeclaration[483,531] kind="const"
+    declarations: VariableDeclarator[489,530]
+      id: Identifier[489,491] name="id"
+      init: ArrowFunctionExpression[494,530] expression async
+        typeParameters: TSTypeParameterDeclaration[500,519]
+          params: TSTypeParameter[501,518]
+            name: Identifier[501,502] name="T"
+            constraint: TSUnknownKeyword[511,518]
+        params: Identifier[520,524] name="x"
+          typeAnnotation: TSTypeAnnotation[521,524]
+            typeAnnotation: TSTypeReference[523,524]
+              typeName: Identifier[523,524] name="T"
+        body: Identifier[529,530] name="x"
+  body[12]: VariableDeclaration[532,562] kind="const"
+    declarations: VariableDeclarator[538,561]
+      id: Identifier[538,542] name="call"
+      init: CallExpression[545,561]
+        callee: Identifier[545,550] name="async"
+        typeArguments: TSTypeParameterInstantiation[550,558]
+          params: TSNumberKeyword[551,557]
+        arguments: Literal[559,560] value=1 raw="1"
+  body[13]: ExpressionStatement[563,588]
+    expression: BinaryExpression[563,587] operator="instanceof"
+      left: Identifier[563,569] name="module"
+      right: Identifier[581,587] name="Object"
+  body[14]: VariableDeclaration[589,611] kind="let"
+    declarations: VariableDeclarator[593,610] definite
+      id: Identifier[593,610] name="defined"
+        typeAnnotation: TSTypeAnnotation[601,610]
+          typeAnnotation: TSBooleanKeyword[603,610]
+```
