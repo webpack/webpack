@@ -1,13 +1,13 @@
 ## tokenizes: tokens
 
 ```
-at-keyword[0,10|1,10] whitespace[10,11] ident[11,12] whitespace[12,13] url[13,19|17,18] semicolon[19,20] whitespace[20,21] ident[21,22] whitespace[22,23] left-curly-bracket[23,24] whitespace[24,25] delim[25,26] delim[26,27] whitespace[27,28] left-curly-bracket[28,29] whitespace[29,30] ident[30,35] colon[35,36] whitespace[36,37] ident[37,40] semicolon[40,41] whitespace[41,42] right-curly-bracket[42,43] whitespace[43,44] ident[44,47] delim[47,48] whitespace[48,49] left-curly-bracket[49,50] whitespace[50,51] ident[51,54] colon[54,55] whitespace[55,56] number[56,57]integer semicolon[57,58] whitespace[58,59] right-curly-bracket[59,60] whitespace[60,61] delim[61,62] whitespace[62,63] ident[63,64] whitespace[64,65] left-curly-bracket[65,66] whitespace[66,67] ident[67,70] colon[70,71] whitespace[71,72] dimension[72,75|72,73|73,75]integer semicolon[75,76] whitespace[76,77] right-curly-bracket[77,78] whitespace[78,79] delim[79,80] whitespace[80,81] delim[81,82] whitespace[82,83] left-curly-bracket[83,84] whitespace[84,85] ident[85,89] colon[89,90] whitespace[90,91] number[91,92]integer semicolon[92,93] whitespace[93,94] right-curly-bracket[94,95] whitespace[95,96] right-curly-bracket[96,97] whitespace[97,98] ident[98,99] delim[99,100] ident[100,101] whitespace[101,102] left-curly-bracket[102,103] whitespace[103,104] delim[104,105] delim[105,106] whitespace[106,107] left-curly-bracket[107,108] whitespace[108,109] ident[109,114] colon[114,115] whitespace[115,116] ident[116,119] semicolon[119,120] whitespace[120,121] right-curly-bracket[121,122] whitespace[122,123] right-curly-bracket[123,124] whitespace[124,125] delim[125,126] ident[126,127] whitespace[127,128] left-curly-bracket[128,129] whitespace[129,130] delim[130,131] delim[131,132] ident[132,133] whitespace[133,134] left-curly-bracket[134,135] whitespace[135,136] ident[136,141] colon[141,142] whitespace[142,143] ident[143,146] semicolon[146,147] whitespace[147,148] right-curly-bracket[148,149] whitespace[149,150] delim[150,151] hash[151,153|152,153]# whitespace[153,154] left-curly-bracket[154,155] whitespace[155,156] ident[156,161] colon[161,162] whitespace[162,163] ident[163,166] semicolon[166,167] whitespace[167,168] right-curly-bracket[168,169] whitespace[169,170] delim[170,171] delim[171,172] ident[172,173] comma[173,174] whitespace[174,175] delim[175,176] whitespace[176,177] delim[177,178] ident[178,179] whitespace[179,180] left-curly-bracket[180,181] whitespace[181,182] ident[182,187] colon[187,188] whitespace[188,189] ident[189,192] semicolon[192,193] whitespace[193,194] right-curly-bracket[194,195] whitespace[195,196] delim[196,197] colon[197,198] function[198,202|198,201] delim[202,203] whitespace[203,204] delim[204,205] right-parenthesis[205,206] whitespace[206,207] left-curly-bracket[207,208] whitespace[208,209] ident[209,212] colon[212,213] whitespace[213,214] number[214,215]integer semicolon[215,216] whitespace[216,217] right-curly-bracket[217,218] whitespace[218,219] right-curly-bracket[219,220] whitespace[220,221] delim[221,222] ident[222,223] whitespace[223,224] delim[224,225] ident[225,226] whitespace[226,227] left-curly-bracket[227,228] whitespace[228,229] delim[229,230] delim[230,231] ident[231,232] comma[232,233] whitespace[233,234] delim[234,235] ident[235,236] whitespace[236,237] left-curly-bracket[237,238] whitespace[238,239] ident[239,242] colon[242,243] whitespace[243,244] number[244,245]integer semicolon[245,246] whitespace[246,247] right-curly-bracket[247,248] whitespace[248,249] left-square-bracket[249,250] ident[250,256] delim[256,257] string[257,260|258,259] right-square-bracket[260,261] whitespace[261,262] left-curly-bracket[262,263] whitespace[263,264] ident[264,267] colon[267,268] whitespace[268,269] number[269,270]integer semicolon[270,271] whitespace[271,272] right-curly-bracket[272,273] whitespace[273,274] right-curly-bracket[274,275] whitespace[275,276] delim[276,277] ident[277,278] whitespace[278,279] left-curly-bracket[279,280] whitespace[280,281] delim[281,282] comma[282,283] whitespace[283,284] delim[284,285] ident[285,286] whitespace[286,287] left-curly-bracket[287,288] whitespace[288,289] ident[289,292] colon[292,293] whitespace[293,294] number[294,295]integer semicolon[295,296] whitespace[296,297] right-curly-bracket[297,298] whitespace[298,299] hash[299,301|300,301] whitespace[301,302] left-curly-bracket[302,303] whitespace[303,304] ident[304,307] colon[307,308] whitespace[308,309] number[309,310]integer semicolon[310,311] whitespace[311,312] right-curly-bracket[312,313] whitespace[313,314] delim[314,315] ident[315,316] whitespace[316,317] delim[317,318] whitespace[318,319] left-curly-bracket[319,320] whitespace[320,321] ident[321,324] colon[324,325] whitespace[325,326] number[326,327]integer semicolon[327,328] whitespace[328,329] right-curly-bracket[329,330] whitespace[330,331] dimension[331,334|331,332|332,334]integer whitespace[334,335] left-curly-bracket[335,336] whitespace[336,337] ident[337,340] colon[340,341] whitespace[341,342] number[342,343]integer semicolon[343,344] whitespace[344,345] right-curly-bracket[345,346] whitespace[346,347] left-square-bracket[347,348] number[348,349]integer right-square-bracket[349,350] whitespace[350,351] left-curly-bracket[351,352] whitespace[352,353] ident[353,356] colon[356,357] whitespace[357,358] number[358,359]integer semicolon[359,360] whitespace[360,361] right-curly-bracket[361,362] whitespace[362,363] right-curly-bracket[363,364] whitespace[364,365] delim[365,366] ident[366,367] whitespace[367,368] left-curly-bracket[368,369] whitespace[369,370] delim[370,371] ident[371,372] colon[372,373] ident[373,386] comma[386,387] whitespace[387,388] delim[388,389] ident[389,390] whitespace[390,391] left-curly-bracket[391,392] whitespace[392,393] delim[393,394] ident[394,395] whitespace[395,396] left-curly-bracket[396,397] whitespace[397,398] ident[398,401] colon[401,402] whitespace[402,403] number[403,404]integer semicolon[404,405] whitespace[405,406] right-curly-bracket[406,407] whitespace[407,408] right-curly-bracket[408,409] whitespace[409,410] right-curly-bracket[410,411] whitespace[411,412] delim[412,413] ident[413,414] whitespace[414,415] left-curly-bracket[415,416] whitespace[416,417] delim[417,418] ident[418,419] colon[419,420] colon[420,421] ident[421,427] comma[427,428] whitespace[428,429] delim[429,430] ident[430,431] whitespace[431,432] left-curly-bracket[432,433] whitespace[433,434] delim[434,435] ident[435,436] whitespace[436,437] left-curly-bracket[437,438] whitespace[438,439] ident[439,442] colon[442,443] whitespace[443,444] number[444,445]integer semicolon[445,446] whitespace[446,447] right-curly-bracket[447,448] whitespace[448,449] right-curly-bracket[449,450] whitespace[450,451] right-curly-bracket[451,452] whitespace[452,453] delim[453,454] ident[454,455] colon[455,456] ident[456,460] whitespace[460,461] left-curly-bracket[461,462] whitespace[462,463] delim[463,464] ident[464,465] whitespace[465,466] delim[466,467] whitespace[467,468] left-curly-bracket[468,469] whitespace[469,470] ident[470,473] colon[473,474] whitespace[474,475] number[475,476]integer semicolon[476,477] whitespace[477,478] right-curly-bracket[478,479] whitespace[479,480] right-curly-bracket[480,481] whitespace[481,482] colon[482,483] function[483,486|483,485] delim[486,487] ident[487,488] comma[488,489] whitespace[489,490] hash[490,492|491,492]# right-parenthesis[492,493] whitespace[493,494] left-curly-bracket[494,495] whitespace[495,496] delim[496,497] ident[497,498] whitespace[498,499] delim[499,500] whitespace[500,501] left-curly-bracket[501,502] whitespace[502,503] ident[503,506] colon[506,507] whitespace[507,508] number[508,509]integer semicolon[509,510] whitespace[510,511] right-curly-bracket[511,512] whitespace[512,513] right-curly-bracket[513,514] whitespace[514,515] delim[515,516] ident[516,517] comma[517,518] whitespace[518,519] hash[519,521|520,521]# whitespace[521,522] left-curly-bracket[522,523] whitespace[523,524] delim[524,525] ident[525,526] whitespace[526,527] left-curly-bracket[527,528] whitespace[528,529] ident[529,532] colon[532,533] whitespace[533,534] number[534,535]integer semicolon[535,536] whitespace[536,537] delim[537,538] ident[538,539] whitespace[539,540] delim[540,541] whitespace[541,542] left-curly-bracket[542,543] whitespace[543,544] ident[544,548] colon[548,549] whitespace[549,550] number[550,551]integer semicolon[551,552] whitespace[552,553] right-curly-bracket[553,554] whitespace[554,555] right-curly-bracket[555,556] whitespace[556,557] right-curly-bracket[557,558] whitespace[558,559] delim[559,560] ident[560,561] whitespace[561,562] left-curly-bracket[562,563] whitespace[563,564] delim[564,565] ident[565,566] colon[566,567] ident[567,572] whitespace[572,573] delim[573,574] whitespace[574,575] delim[575,576] ident[576,577] whitespace[577,578] left-curly-bracket[578,579] whitespace[579,580] ident[580,583] colon[583,584] whitespace[584,585] number[585,586]integer semicolon[586,587] whitespace[587,588] right-curly-bracket[588,589] whitespace[589,590] delim[590,591] ident[591,592] whitespace[592,593] left-curly-bracket[593,594] whitespace[594,595] delim[595,596] colon[596,597] colon[597,598] ident[598,603] whitespace[603,604] left-curly-bracket[604,605] whitespace[605,606] ident[606,609] colon[609,610] whitespace[610,611] number[611,612]integer semicolon[612,613] whitespace[613,614] right-curly-bracket[614,615] whitespace[615,616] right-curly-bracket[616,617] whitespace[617,618] right-curly-bracket[618,619] whitespace[619,620] delim[620,621] ident[621,622] whitespace[622,623] left-curly-bracket[623,624] whitespace[624,625] delim[625,626] ident[626,627] whitespace[627,628] left-curly-bracket[628,629] whitespace[629,630] ident[630,634] colon[634,635] whitespace[635,636] number[636,637]integer semicolon[637,638] whitespace[638,639] right-curly-bracket[639,640] whitespace[640,641] left-square-bracket[641,642] ident[642,643] delim[643,644] whitespace[644,645] string[645,648|646,647] whitespace[648,649] ident[649,650] right-square-bracket[650,651] whitespace[651,652] left-curly-bracket[652,653] whitespace[653,654] ident[654,658] colon[658,659] whitespace[659,660] number[660,661]integer semicolon[661,662] whitespace[662,663] right-curly-bracket[663,664] whitespace[664,665] left-square-bracket[665,666] ident[666,667] whitespace[667,668] ident[668,669] right-square-bracket[669,670] whitespace[670,671] left-curly-bracket[671,672] whitespace[672,673] ident[673,677] colon[677,678] whitespace[678,679] number[679,680]integer semicolon[680,681] whitespace[681,682] right-curly-bracket[682,683] whitespace[683,684] delim[684,685] whitespace[685,686] left-curly-bracket[686,687] whitespace[687,688] ident[688,692] colon[692,693] whitespace[693,694] number[694,695]integer semicolon[695,696] whitespace[696,697] right-curly-bracket[697,698] whitespace[698,699] hash[699,701|700,701] whitespace[701,702] left-curly-bracket[702,703] whitespace[703,704] ident[704,708] colon[708,709] whitespace[709,710] number[710,711]integer semicolon[711,712] whitespace[712,713] right-curly-bracket[713,714] whitespace[714,715] right-curly-bracket[715,716] whitespace[716,717] delim[717,718] ident[718,719] whitespace[719,720] left-curly-bracket[720,721] whitespace[721,722] delim[722,723] colon[723,724] ident[724,729] whitespace[729,730] delim[730,731] whitespace[731,732] left-curly-bracket[732,733] whitespace[733,734] ident[734,738] colon[738,739] whitespace[739,740] number[740,741]integer semicolon[741,742] whitespace[742,743] right-curly-bracket[743,744] whitespace[744,745] delim[745,746] whitespace[746,747] delim[747,748] whitespace[748,749] left-curly-bracket[749,750] whitespace[750,751] ident[751,754] colon[754,755] whitespace[755,756] number[756,757]integer semicolon[757,758] whitespace[758,759] right-curly-bracket[759,760] whitespace[760,761] delim[761,762] delim[762,763] whitespace[763,764] left-curly-bracket[764,765] whitespace[765,766] ident[766,771] colon[771,772] whitespace[772,773] number[773,774]integer semicolon[774,775] whitespace[775,776] right-curly-bracket[776,777] whitespace[777,778] right-curly-bracket[778,779] whitespace[779,780] end=780
+at-keyword[0,10|1,10] whitespace[10,11] ident[11,12] whitespace[12,13] url[13,19|17,18] semicolon[19,20] whitespace[20,21] ident[21,22] whitespace[22,23] left-curly-bracket[23,24] whitespace[24,25] delim[25,26] delim[26,27] whitespace[27,28] left-curly-bracket[28,29] whitespace[29,30] ident[30,35] colon[35,36] whitespace[36,37] ident[37,40] semicolon[40,41] whitespace[41,42] right-curly-bracket[42,43] whitespace[43,44] ident[44,47] delim[47,48] whitespace[48,49] left-curly-bracket[49,50] whitespace[50,51] ident[51,54] colon[54,55] whitespace[55,56] number[56,57]integer semicolon[57,58] whitespace[58,59] right-curly-bracket[59,60] whitespace[60,61] delim[61,62] whitespace[62,63] ident[63,64] whitespace[64,65] left-curly-bracket[65,66] whitespace[66,67] ident[67,70] colon[70,71] whitespace[71,72] dimension[72,75|72,73|73,75]integer semicolon[75,76] whitespace[76,77] right-curly-bracket[77,78] whitespace[78,79] delim[79,80] whitespace[80,81] delim[81,82] whitespace[82,83] left-curly-bracket[83,84] whitespace[84,85] ident[85,89] colon[89,90] whitespace[90,91] number[91,92]integer semicolon[92,93] whitespace[93,94] right-curly-bracket[94,95] whitespace[95,96] right-curly-bracket[96,97] whitespace[97,98] ident[98,99] delim[99,100] ident[100,101] whitespace[101,102] left-curly-bracket[102,103] whitespace[103,104] delim[104,105] delim[105,106] whitespace[106,107] left-curly-bracket[107,108] whitespace[108,109] ident[109,114] colon[114,115] whitespace[115,116] ident[116,119] semicolon[119,120] whitespace[120,121] right-curly-bracket[121,122] whitespace[122,123] right-curly-bracket[123,124] whitespace[124,125] delim[125,126] ident[126,127] whitespace[127,128] left-curly-bracket[128,129] whitespace[129,130] delim[130,131] delim[131,132] ident[132,133] whitespace[133,134] left-curly-bracket[134,135] whitespace[135,136] ident[136,141] colon[141,142] whitespace[142,143] ident[143,146] semicolon[146,147] whitespace[147,148] right-curly-bracket[148,149] whitespace[149,150] delim[150,151] hash[151,153|152,153]# whitespace[153,154] left-curly-bracket[154,155] whitespace[155,156] ident[156,161] colon[161,162] whitespace[162,163] ident[163,166] semicolon[166,167] whitespace[167,168] right-curly-bracket[168,169] whitespace[169,170] delim[170,171] delim[171,172] ident[172,173] comma[173,174] whitespace[174,175] delim[175,176] whitespace[176,177] delim[177,178] ident[178,179] whitespace[179,180] left-curly-bracket[180,181] whitespace[181,182] ident[182,187] colon[187,188] whitespace[188,189] ident[189,192] semicolon[192,193] whitespace[193,194] right-curly-bracket[194,195] whitespace[195,196] delim[196,197] colon[197,198] function[198,202|198,201] delim[202,203] whitespace[203,204] delim[204,205] right-parenthesis[205,206] whitespace[206,207] left-curly-bracket[207,208] whitespace[208,209] ident[209,212] colon[212,213] whitespace[213,214] number[214,215]integer semicolon[215,216] whitespace[216,217] right-curly-bracket[217,218] whitespace[218,219] right-curly-bracket[219,220] whitespace[220,221] delim[221,222] ident[222,223] whitespace[223,224] delim[224,225] ident[225,226] whitespace[226,227] left-curly-bracket[227,228] whitespace[228,229] delim[229,230] delim[230,231] ident[231,232] comma[232,233] whitespace[233,234] delim[234,235] ident[235,236] whitespace[236,237] left-curly-bracket[237,238] whitespace[238,239] ident[239,242] colon[242,243] whitespace[243,244] number[244,245]integer semicolon[245,246] whitespace[246,247] right-curly-bracket[247,248] whitespace[248,249] left-square-bracket[249,250] ident[250,256] delim[256,257] string[257,260|258,259] right-square-bracket[260,261] whitespace[261,262] left-curly-bracket[262,263] whitespace[263,264] ident[264,267] colon[267,268] whitespace[268,269] number[269,270]integer semicolon[270,271] whitespace[271,272] right-curly-bracket[272,273] whitespace[273,274] right-curly-bracket[274,275] whitespace[275,276] delim[276,277] ident[277,278] whitespace[278,279] left-curly-bracket[279,280] whitespace[280,281] delim[281,282] comma[282,283] whitespace[283,284] delim[284,285] ident[285,286] whitespace[286,287] left-curly-bracket[287,288] whitespace[288,289] ident[289,292] colon[292,293] whitespace[293,294] number[294,295]integer semicolon[295,296] whitespace[296,297] right-curly-bracket[297,298] whitespace[298,299] hash[299,301|300,301] whitespace[301,302] left-curly-bracket[302,303] whitespace[303,304] ident[304,307] colon[307,308] whitespace[308,309] number[309,310]integer semicolon[310,311] whitespace[311,312] right-curly-bracket[312,313] whitespace[313,314] delim[314,315] ident[315,316] whitespace[316,317] delim[317,318] whitespace[318,319] left-curly-bracket[319,320] whitespace[320,321] ident[321,324] colon[324,325] whitespace[325,326] number[326,327]integer semicolon[327,328] whitespace[328,329] right-curly-bracket[329,330] whitespace[330,331] dimension[331,334|331,332|332,334]integer whitespace[334,335] left-curly-bracket[335,336] whitespace[336,337] ident[337,340] colon[340,341] whitespace[341,342] number[342,343]integer semicolon[343,344] whitespace[344,345] right-curly-bracket[345,346] whitespace[346,347] left-square-bracket[347,348] number[348,349]integer right-square-bracket[349,350] whitespace[350,351] left-curly-bracket[351,352] whitespace[352,353] ident[353,356] colon[356,357] whitespace[357,358] number[358,359]integer semicolon[359,360] whitespace[360,361] right-curly-bracket[361,362] whitespace[362,363] right-curly-bracket[363,364] whitespace[364,365] delim[365,366] ident[366,367] whitespace[367,368] left-curly-bracket[368,369] whitespace[369,370] delim[370,371] ident[371,372] colon[372,373] ident[373,386] comma[386,387] whitespace[387,388] delim[388,389] ident[389,390] whitespace[390,391] left-curly-bracket[391,392] whitespace[392,393] delim[393,394] ident[394,395] whitespace[395,396] left-curly-bracket[396,397] whitespace[397,398] ident[398,401] colon[401,402] whitespace[402,403] number[403,404]integer semicolon[404,405] whitespace[405,406] right-curly-bracket[406,407] whitespace[407,408] right-curly-bracket[408,409] whitespace[409,410] right-curly-bracket[410,411] whitespace[411,412] delim[412,413] ident[413,414] whitespace[414,415] left-curly-bracket[415,416] whitespace[416,417] delim[417,418] ident[418,419] colon[419,420] colon[420,421] ident[421,427] comma[427,428] whitespace[428,429] delim[429,430] ident[430,431] whitespace[431,432] left-curly-bracket[432,433] whitespace[433,434] delim[434,435] ident[435,436] whitespace[436,437] left-curly-bracket[437,438] whitespace[438,439] ident[439,442] colon[442,443] whitespace[443,444] number[444,445]integer semicolon[445,446] whitespace[446,447] right-curly-bracket[447,448] whitespace[448,449] right-curly-bracket[449,450] whitespace[450,451] right-curly-bracket[451,452] whitespace[452,453] delim[453,454] ident[454,455] colon[455,456] ident[456,460] whitespace[460,461] left-curly-bracket[461,462] whitespace[462,463] delim[463,464] ident[464,465] whitespace[465,466] delim[466,467] whitespace[467,468] left-curly-bracket[468,469] whitespace[469,470] ident[470,473] colon[473,474] whitespace[474,475] number[475,476]integer semicolon[476,477] whitespace[477,478] right-curly-bracket[478,479] whitespace[479,480] right-curly-bracket[480,481] whitespace[481,482] colon[482,483] function[483,486|483,485] delim[486,487] ident[487,488] comma[488,489] whitespace[489,490] hash[490,492|491,492]# right-parenthesis[492,493] whitespace[493,494] left-curly-bracket[494,495] whitespace[495,496] delim[496,497] ident[497,498] whitespace[498,499] delim[499,500] whitespace[500,501] left-curly-bracket[501,502] whitespace[502,503] ident[503,506] colon[506,507] whitespace[507,508] number[508,509]integer semicolon[509,510] whitespace[510,511] right-curly-bracket[511,512] whitespace[512,513] right-curly-bracket[513,514] whitespace[514,515] delim[515,516] ident[516,517] comma[517,518] whitespace[518,519] hash[519,521|520,521]# whitespace[521,522] left-curly-bracket[522,523] whitespace[523,524] delim[524,525] ident[525,526] whitespace[526,527] left-curly-bracket[527,528] whitespace[528,529] ident[529,532] colon[532,533] whitespace[533,534] number[534,535]integer semicolon[535,536] whitespace[536,537] delim[537,538] ident[538,539] whitespace[539,540] delim[540,541] whitespace[541,542] left-curly-bracket[542,543] whitespace[543,544] ident[544,548] colon[548,549] whitespace[549,550] number[550,551]integer semicolon[551,552] whitespace[552,553] right-curly-bracket[553,554] whitespace[554,555] right-curly-bracket[555,556] whitespace[556,557] right-curly-bracket[557,558] whitespace[558,559] delim[559,560] ident[560,561] whitespace[561,562] left-curly-bracket[562,563] whitespace[563,564] delim[564,565] ident[565,566] colon[566,567] ident[567,572] whitespace[572,573] delim[573,574] whitespace[574,575] delim[575,576] ident[576,577] whitespace[577,578] left-curly-bracket[578,579] whitespace[579,580] ident[580,583] colon[583,584] whitespace[584,585] number[585,586]integer semicolon[586,587] whitespace[587,588] right-curly-bracket[588,589] whitespace[589,590] delim[590,591] ident[591,592] whitespace[592,593] left-curly-bracket[593,594] whitespace[594,595] delim[595,596] colon[596,597] colon[597,598] ident[598,603] whitespace[603,604] left-curly-bracket[604,605] whitespace[605,606] ident[606,609] colon[609,610] whitespace[610,611] number[611,612]integer semicolon[612,613] whitespace[613,614] right-curly-bracket[614,615] whitespace[615,616] right-curly-bracket[616,617] whitespace[617,618] right-curly-bracket[618,619] whitespace[619,620] delim[620,621] ident[621,622] whitespace[622,623] left-curly-bracket[623,624] whitespace[624,625] delim[625,626] ident[626,627] whitespace[627,628] left-curly-bracket[628,629] whitespace[629,630] ident[630,634] colon[634,635] whitespace[635,636] number[636,637]integer semicolon[637,638] whitespace[638,639] right-curly-bracket[639,640] whitespace[640,641] left-square-bracket[641,642] ident[642,643] delim[643,644] whitespace[644,645] string[645,648|646,647] whitespace[648,649] ident[649,650] right-square-bracket[650,651] whitespace[651,652] left-curly-bracket[652,653] whitespace[653,654] ident[654,658] colon[658,659] whitespace[659,660] number[660,661]integer semicolon[661,662] whitespace[662,663] right-curly-bracket[663,664] whitespace[664,665] left-square-bracket[665,666] ident[666,667] whitespace[667,668] ident[668,669] right-square-bracket[669,670] whitespace[670,671] left-curly-bracket[671,672] whitespace[672,673] ident[673,677] colon[677,678] whitespace[678,679] number[679,680]integer semicolon[680,681] whitespace[681,682] right-curly-bracket[682,683] whitespace[683,684] delim[684,685] whitespace[685,686] left-curly-bracket[686,687] whitespace[687,688] ident[688,692] colon[692,693] whitespace[693,694] number[694,695]integer semicolon[695,696] whitespace[696,697] right-curly-bracket[697,698] whitespace[698,699] hash[699,701|700,701] whitespace[701,702] left-curly-bracket[702,703] whitespace[703,704] ident[704,708] colon[708,709] whitespace[709,710] number[710,711]integer semicolon[711,712] whitespace[712,713] right-curly-bracket[713,714] whitespace[714,715] right-curly-bracket[715,716] whitespace[716,717] delim[717,718] ident[718,719] whitespace[719,720] left-curly-bracket[720,721] whitespace[721,722] delim[722,723] colon[723,724] ident[724,729] whitespace[729,730] delim[730,731] whitespace[731,732] left-curly-bracket[732,733] whitespace[733,734] ident[734,738] colon[738,739] whitespace[739,740] number[740,741]integer semicolon[741,742] whitespace[742,743] right-curly-bracket[743,744] whitespace[744,745] delim[745,746] whitespace[746,747] delim[747,748] whitespace[748,749] left-curly-bracket[749,750] whitespace[750,751] ident[751,754] colon[754,755] whitespace[755,756] number[756,757]integer semicolon[757,758] whitespace[758,759] right-curly-bracket[759,760] whitespace[760,761] delim[761,762] delim[762,763] whitespace[763,764] left-curly-bracket[764,765] whitespace[765,766] ident[766,771] colon[771,772] whitespace[772,773] number[773,774]integer semicolon[774,775] whitespace[775,776] right-curly-bracket[776,777] whitespace[777,778] right-curly-bracket[778,779] whitespace[779,780] delim[780,781] ident[781,782] colon[782,783] colon[783,784] ident[784,790] whitespace[790,791] left-curly-bracket[791,792] whitespace[792,793] delim[793,794] whitespace[794,795] left-curly-bracket[795,796] whitespace[796,797] ident[797,802] colon[802,803] whitespace[803,804] ident[804,807] semicolon[807,808] whitespace[808,809] right-curly-bracket[809,810] whitespace[810,811] ident[811,818] colon[818,819] whitespace[819,820] string[820,823|821,822] semicolon[823,824] whitespace[824,825] delim[825,826] colon[826,827] ident[827,832] whitespace[832,833] left-curly-bracket[833,834] whitespace[834,835] ident[835,838] colon[838,839] whitespace[839,840] number[840,841]integer semicolon[841,842] whitespace[842,843] right-curly-bracket[843,844] whitespace[844,845] right-curly-bracket[845,846] whitespace[846,847] delim[847,848] ident[848,849] whitespace[849,850] left-curly-bracket[850,851] whitespace[851,852] delim[852,853] ident[853,854] colon[854,855] ident[855,860] whitespace[860,861] left-curly-bracket[861,862] whitespace[862,863] delim[863,864] whitespace[864,865] left-curly-bracket[865,866] whitespace[866,867] ident[867,870] colon[870,871] whitespace[871,872] number[872,873]integer semicolon[873,874] whitespace[874,875] right-curly-bracket[875,876] whitespace[876,877] right-curly-bracket[877,878] whitespace[878,879] right-curly-bracket[879,880] whitespace[880,881] delim[881,882] ident[882,883] comma[883,884] whitespace[884,885] delim[885,886] whitespace[886,887] left-curly-bracket[887,888] whitespace[888,889] delim[889,890] ident[890,891] whitespace[891,892] left-curly-bracket[892,893] whitespace[893,894] ident[894,897] colon[897,898] whitespace[898,899] number[899,900]integer semicolon[900,901] whitespace[901,902] right-curly-bracket[902,903] whitespace[903,904] ident[904,908] colon[908,909] whitespace[909,910] number[910,911]integer semicolon[911,912] whitespace[912,913] right-curly-bracket[913,914] whitespace[914,915] delim[915,916] ident[916,917] whitespace[917,918] delim[918,919] whitespace[919,920] delim[920,921] whitespace[921,922] delim[922,923] ident[923,924] comma[924,925] whitespace[925,926] delim[926,927] ident[927,928] whitespace[928,929] left-curly-bracket[929,930] whitespace[930,931] delim[931,932] ident[932,933] whitespace[933,934] left-curly-bracket[934,935] whitespace[935,936] ident[936,939] colon[939,940] whitespace[940,941] number[941,942]integer semicolon[942,943] whitespace[943,944] right-curly-bracket[944,945] whitespace[945,946] ident[946,950] colon[950,951] whitespace[951,952] number[952,953]integer semicolon[953,954] whitespace[954,955] right-curly-bracket[955,956] whitespace[956,957] delim[957,958] ident[958,959] whitespace[959,960] left-curly-bracket[960,961] whitespace[961,962] delim[962,963] whitespace[963,964] delim[964,965] whitespace[965,966] delim[966,967] ident[967,968] whitespace[968,969] left-curly-bracket[969,970] whitespace[970,971] ident[971,974] colon[974,975] whitespace[975,976] number[976,977]integer semicolon[977,978] whitespace[978,979] right-curly-bracket[979,980] whitespace[980,981] delim[981,982] whitespace[982,983] delim[983,984] ident[984,985] whitespace[985,986] left-curly-bracket[986,987] whitespace[987,988] ident[988,991] colon[991,992] whitespace[992,993] number[993,994]integer semicolon[994,995] whitespace[995,996] right-curly-bracket[996,997] whitespace[997,998] ident[998,1002] colon[1002,1003] whitespace[1003,1004] number[1004,1005]integer semicolon[1005,1006] whitespace[1006,1007] right-curly-bracket[1007,1008] whitespace[1008,1009] end=1009
 ```
 
 ## parses: tree
 
 ```
-Stylesheet[0,780]
+Stylesheet[0,1009]
   rules[0]: AtRule[0,19] name="namespace" name[1,10]
     prelude[0]: Whitespace[10,11] value=" "
     prelude[1]: Ident[11,12] value="s"
@@ -343,6 +343,104 @@ Stylesheet[0,780]
       prelude[2]: Whitespace[763,764] value=" "
       declarations: Declaration[766,774] name="right" name[766,771] value[773,774]
         value: Number[773,774] value=0 integer value[773,774]
+  rules[14]: QualifiedRule[780,846] block[791,846]
+    prelude[0]: Delim[780,781] value="."
+    prelude[1]: Ident[781,782] value="t"
+    prelude[2]: Colon[782,783] value=":"
+    prelude[3]: Colon[783,784] value=":"
+    prelude[4]: Ident[784,790] value="before"
+    prelude[5]: Whitespace[790,791] value=" "
+    rules[0]: QualifiedRule[793,810] block[795,810]
+      prelude[0]: Delim[793,794] value="&"
+      prelude[1]: Whitespace[794,795] value=" "
+      declarations: Declaration[797,807] name="color" name[797,802] value[804,807]
+        value: Ident[804,807] value="red"
+    rules[1]: QualifiedRule[825,844] block[833,844]
+      prelude[0]: Delim[825,826] value="&"
+      prelude[1]: Colon[826,827] value=":"
+      prelude[2]: Ident[827,832] value="hover"
+      prelude[3]: Whitespace[832,833] value=" "
+      declarations: Declaration[835,841] name="top" name[835,838] value[840,841]
+        value: Number[840,841] value=0 integer value[840,841]
+    declarations: Declaration[811,823] name="content" name[811,818] value[820,823]
+      value: String[820,823] value="x" value[821,822]
+  rules[15]: QualifiedRule[847,880] block[850,880]
+    prelude[0]: Delim[847,848] value="."
+    prelude[1]: Ident[848,849] value="u"
+    prelude[2]: Whitespace[849,850] value=" "
+    rules: QualifiedRule[852,878] block[861,878]
+      prelude[0]: Delim[852,853] value="."
+      prelude[1]: Ident[853,854] value="v"
+      prelude[2]: Colon[854,855] value=":"
+      prelude[3]: Ident[855,860] value="After"
+      prelude[4]: Whitespace[860,861] value=" "
+      rules: QualifiedRule[863,876] block[865,876]
+        prelude[0]: Delim[863,864] value="&"
+        prelude[1]: Whitespace[864,865] value=" "
+        declarations: Declaration[867,873] name="top" name[867,870] value[872,873]
+          value: Number[872,873] value=0 integer value[872,873]
+  rules[16]: QualifiedRule[881,914] block[887,914]
+    prelude[0]: Delim[881,882] value="."
+    prelude[1]: Ident[882,883] value="w"
+    prelude[2]: Comma[883,884] value=","
+    prelude[3]: Whitespace[884,885] value=" "
+    prelude[4]: Delim[885,886] value="!"
+    prelude[5]: Whitespace[886,887] value=" "
+    rules: QualifiedRule[889,903] block[892,903]
+      prelude[0]: Delim[889,890] value="."
+      prelude[1]: Ident[890,891] value="x"
+      prelude[2]: Whitespace[891,892] value=" "
+      declarations: Declaration[894,900] name="top" name[894,897] value[899,900]
+        value: Number[899,900] value=0 integer value[899,900]
+    declarations: Declaration[904,911] name="left" name[904,908] value[910,911]
+      value: Number[910,911] value=0 integer value[910,911]
+  rules[17]: QualifiedRule[915,956] block[929,956]
+    prelude[0]: Delim[915,916] value="."
+    prelude[1]: Ident[916,917] value="y"
+    prelude[2]: Whitespace[917,918] value=" "
+    prelude[3]: Delim[918,919] value=">"
+    prelude[4]: Whitespace[919,920] value=" "
+    prelude[5]: Delim[920,921] value=">"
+    prelude[6]: Whitespace[921,922] value=" "
+    prelude[7]: Delim[922,923] value="."
+    prelude[8]: Ident[923,924] value="z"
+    prelude[9]: Comma[924,925] value=","
+    prelude[10]: Whitespace[925,926] value=" "
+    prelude[11]: Delim[926,927] value="."
+    prelude[12]: Ident[927,928] value="y"
+    prelude[13]: Whitespace[928,929] value=" "
+    rules: QualifiedRule[931,945] block[934,945]
+      prelude[0]: Delim[931,932] value="."
+      prelude[1]: Ident[932,933] value="x"
+      prelude[2]: Whitespace[933,934] value=" "
+      declarations: Declaration[936,942] name="top" name[936,939] value[941,942]
+        value: Number[941,942] value=0 integer value[941,942]
+    declarations: Declaration[946,953] name="left" name[946,950] value[952,953]
+      value: Number[952,953] value=0 integer value[952,953]
+  rules[18]: QualifiedRule[957,1008] block[960,1008]
+    prelude[0]: Delim[957,958] value="."
+    prelude[1]: Ident[958,959] value="w"
+    prelude[2]: Whitespace[959,960] value=" "
+    rules[0]: QualifiedRule[962,980] block[969,980]
+      prelude[0]: Delim[962,963] value=">"
+      prelude[1]: Whitespace[963,964] value=" "
+      prelude[2]: Delim[964,965] value=">"
+      prelude[3]: Whitespace[965,966] value=" "
+      prelude[4]: Delim[966,967] value="."
+      prelude[5]: Ident[967,968] value="x"
+      prelude[6]: Whitespace[968,969] value=" "
+      declarations: Declaration[971,977] name="top" name[971,974] value[976,977]
+        value: Number[976,977] value=0 integer value[976,977]
+    rules[1]: QualifiedRule[981,997] block[986,997]
+      prelude[0]: Delim[981,982] value="/"
+      prelude[1]: Whitespace[982,983] value=" "
+      prelude[2]: Delim[983,984] value="."
+      prelude[3]: Ident[984,985] value="x"
+      prelude[4]: Whitespace[985,986] value=" "
+      declarations: Declaration[988,994] name="top" name[988,991] value[993,994]
+        value: Number[993,994] value=0 integer value[993,994]
+    declarations: Declaration[998,1005] name="left" name[998,1002] value[1004,1005]
+      value: Number[1004,1005] value=0 integer value[1004,1005]
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -483,19 +581,58 @@ s|a {
     right: 0;
   }
 }
+.t::before {
+  & {
+    color: red;
+  }
+  content: "x";
+  &:hover {
+    top: 0;
+  }
+}
+.u {
+  .v:after {
+    & {
+      top: 0;
+    }
+  }
+}
+.w,
+! {
+  .x {
+    top: 0;
+  }
+  left: 0;
+}
+.y > > .z,
+.y {
+  .x {
+    top: 0;
+  }
+  left: 0;
+}
+.w {
+  > > .x {
+    top: 0;
+  }
+  / .x {
+    top: 0;
+  }
+  left: 0;
+}
 
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-@namespace s url(x);a{*&{color:red}div&{top:0}>b{top:1px}+&{left:0}}s|a{*&{color:red}}.a{&|b{color:red}& .e,&#c,&.d{color:red}&:not(& &){top:0}}.a .b{&.c,.d,[data-x="&"]{top:0}}.a{.b,>{top:0}#1{top:0}.b>{top:0}5px,[0]{top:0}}.a{.b:unknown-thing,.c{.d{top:0}}}.a{.b:before,.c{.d{top:0}}}.a:host{.b &{top:0}}:is(.x,#y){.z &{top:0}}#b,.a{.c{top:0;.d &{left:0}}}.p{.q:hover>.r{top:0}.s{&:after{top:0}}}.e{.f,[x=y i]{left:0}[x y]{left:0}#{left:0}#1{left:0}}.g{&:hover &{left:0}& &{top:0}&&{right:0}}
+@namespace s url(x);a{*&{color:red}div&{top:0}>b{top:1px}+&{left:0}}s|a{*&{color:red}}.a{&|b{color:red}& .e,&#c,&.d{color:red}&:not(& &){top:0}}.a .b{&.c,.d,[data-x="&"]{top:0}}.a{.b,>{top:0}#1{top:0}.b>{top:0}5px,[0]{top:0}}.a{.b:unknown-thing,.c{.d{top:0}}}.a{.b:before,.c{.d{top:0}}}.a:host{.b &{top:0}}:is(.x,#y){.z &{top:0}}#b,.a{.c{top:0;.d &{left:0}}}.p{.q:hover>.r{top:0}.s{&:after{top:0}}}.e{.f,[x=y i]{left:0}[x y]{left:0}#{left:0}#1{left:0}}.g{&:hover &{left:0}& &{top:0}&&{right:0}}.t:before{&{color:red}content:"x";&:hover{top:0}}.u{.v:after{&{top:0}}}!,.w{.x{top:0}left:0}.y,.y>>.z{.x{top:0}left:0}.w{>>.x{top:0}/ .x{top:0}left:0}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","safari 15.4"]}}: code
 
 ```
-@namespace s url(x);a{color:red}div:is(a){top:0}a>b{top:1px}a+a{left:0}:is(s|a){color:red}.a .e,.a#c,.a.d{color:red}.a:not(.a .a){top:0}.a .b .d,.a .b [data-x="&"],.a .b.c{top:0}:not(:not(.a .b:unknown-thing,.a .c)) .d{top:0}.a :is(.b:before,.c) .d{top:0}.b .a:host{top:0}.z :is(.x,#y){top:0}:is(.a,#b) .c{top:0}.d :is(:is(.a,#b) .c){left:0}.p .q:hover>.r,.p .s:after{top:0}.e .f,.e [x=y i],.g:hover .g{left:0}.g .g{top:0}.g.g{right:0}
+@namespace s url(x);a{color:red}div:is(a){top:0}a>b{top:1px}a+a{left:0}:is(s|a){color:red}.a .e,.a#c,.a.d{color:red}.a:not(.a .a){top:0}.a .b .d,.a .b [data-x="&"],.a .b.c{top:0}:not(:not(.a .b:unknown-thing,.a .c)) .d{top:0}.a :is(.b:before,.c) .d{top:0}.b .a:host{top:0}.z :is(.x,#y){top:0}:is(.a,#b) .c{top:0}.d :is(:is(.a,#b) .c){left:0}.p .q:hover>.r,.p .s:after{top:0}.e .f,.e [x=y i],.g:hover .g{left:0}.g .g{top:0}.g.g{right:0}:is(.t:before){color:red}.t:before{content:"x"}:is(.t:before):hover{top:0}:is(.u .v:after){top:0}!,.w{left:0}.y,.y>>.z{left:0}.w{left:0}
 ```
 
 ## prints {"mode":"beautify","environment":{"browsers":["chrome 100","safari 15.4"]}}: code
@@ -573,6 +710,29 @@ a + a {
 .g.g {
   right: 0;
 }
+:is(.t::before) {
+  color: red;
+}
+.t::before {
+  content: "x";
+}
+:is(.t::before):hover {
+  top: 0;
+}
+:is(.u .v:after) {
+  top: 0;
+}
+.w,
+! {
+  left: 0;
+}
+.y > > .z,
+.y {
+  left: 0;
+}
+.w {
+  left: 0;
+}
 
 ```
 
@@ -593,5 +753,10 @@ s|a { *& { color: red; } }
 .p { .q:hover > .r { top: 0; } .s { &::after { top: 0; } } }
 .e { .f { left: 0; } [x= "y" i] { left: 0; } [x y] { left: 0; } # { left: 0; } #1 { left: 0; } }
 .g { &:hover & { left: 0; } & & { top: 0; } && { right: 0; } }
+.t::before { & { color: red; } content: "x"; &:hover { top: 0; } }
+.u { .v:After { & { top: 0; } } }
+.w, ! { .x { top: 0; } left: 0; }
+.y > > .z, .y { .x { top: 0; } left: 0; }
+.w { > > .x { top: 0; } / .x { top: 0; } left: 0; }
 
 ```

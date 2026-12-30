@@ -183,7 +183,7 @@ Stylesheet[0,289]
 ## prints {"mode":"minify","environment":{"browsers":["safari 16"]}}: code
 
 ```
-.a .b:-webkit-full-screen{color:red}.a .b:fullscreen{color:red}.c :is(.a .b:-webkit-full-screen){top:0}.c :is(.a .b:fullscreen){top:0}:is(.d,.e:-webkit-full-screen) .f{top:0}:is(.d,.e:fullscreen) .f{top:0}:is(.d,.e:-webkit-full-screen) .g{left:0}:is(.d,.e:fullscreen) .g{left:0}.h :is(:is(.d,.e:-webkit-full-screen) .g){right:0}.h :is(:is(.d,.e:fullscreen) .g){right:0}.j .i:-webkit-full-screen{top:0}.j .i:fullscreen{top:0}.l .k::placeholder{top:0}.n .m:-webkit-full-screen:hover{top:0}.n .m:fullscreen:hover{top:0}.q :is(.o:-webkit-full-screen,.p:any-link){top:0}.q :is(.o:fullscreen,.p:any-link){top:0}
+.a .b:-webkit-full-screen{color:red}.a .b:fullscreen{color:red}.c :is(.a .b:-webkit-full-screen){top:0}.c :is(.a .b:fullscreen){top:0}:is(.d,.e:-webkit-full-screen) .f{top:0}:is(.d,.e:fullscreen) .f{top:0}:is(.d,.e:-webkit-full-screen) .g{left:0}:is(.d,.e:fullscreen) .g{left:0}.h :is(:is(.d,.e:-webkit-full-screen) .g){right:0}.h :is(:is(.d,.e:fullscreen) .g){right:0}.j .i:-webkit-full-screen{top:0}.j .i:fullscreen{top:0}.l :is(.k::placeholder){top:0}.n .m:-webkit-full-screen:hover{top:0}.n .m:fullscreen:hover{top:0}.q :is(.o:-webkit-full-screen,.p:any-link){top:0}.q :is(.o:fullscreen,.p:any-link){top:0}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["safari 16","firefox 60","chrome 100"]}}: code

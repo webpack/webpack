@@ -12,3 +12,8 @@ s|a { *& { color: red; } }
 .p { .q:hover > .r { top: 0; } .s { &::after { top: 0; } } }
 .e { .f { left: 0; } [x= "y" i] { left: 0; } [x y] { left: 0; } # { left: 0; } #1 { left: 0; } }
 .g { &:hover & { left: 0; } & & { top: 0; } && { right: 0; } }
+.t::before { & { color: red; } content: "x"; &:hover { top: 0; } }
+.u { .v:After { & { top: 0; } } }
+.w, ! { .x { top: 0; } left: 0; }
+.y > > .z, .y { .x { top: 0; } left: 0; }
+.w { > > .x { top: 0; } / .x { top: 0; } left: 0; }

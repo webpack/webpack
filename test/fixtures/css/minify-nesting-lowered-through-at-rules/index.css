@@ -11,3 +11,4 @@
 .t::-ms-clear { .u { top: 0; } }
 .v { .w::-ms-clear { .x { top: 0; } } .y { top: 0; } }
 . { @media print { top: 0; } .aa { top: 0; } }
+@scope (.bb) { > .cc { color: red; .dd { top: 0; } left: 0; } @media print { > .cc { .dd { top: 0; } left: 0; } } .ee { .dd { top: 0; } } }

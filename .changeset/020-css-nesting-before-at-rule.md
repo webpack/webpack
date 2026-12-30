@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Lower every nested CSS rule for older browsers, keeping its order and whole parent.
+Lower nested CSS rules browsers cannot read, keeping order and whole parent.
