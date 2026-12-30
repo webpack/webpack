@@ -59,6 +59,21 @@ class Variable {
 		this.scope = scope;
 		/** @type {number} */
 		this.ready = ready;
+		// The offset past which a closure written finds it initialized once it runs.
+		/** @type {number} */
+		this.kept = ready;
+		// What it is initialized with, `0` when that is not known.
+		/** @type {number} */
+		this.init = 0;
+		// Whether it is always `undefined`, as `%fields` of a class without any.
+		/** @type {boolean} */
+		this.isEmpty = false;
+		// Whether the code of a direct `eval` may name it.
+		/** @type {boolean} */
+		this.isOpen = false;
+		// Whether anything but its declaration may give it a value.
+		/** @type {boolean} */
+		this.isAssigned = false;
 		// Whether a closure keeps it, so that it lives in the heap.
 		/** @type {boolean} */
 		this.captured = false;
@@ -140,6 +155,7 @@ class Scope {
 		const known = this.variables.get(name);
 		if (known !== undefined) {
 			if (kind === "function" && known.kind === "var") known.kind = kind;
+			known.isAssigned = true;
 			return known;
 		}
 		const variable = new Variable(name, kind, this, ready);
@@ -162,6 +178,9 @@ class FunctionInfo {
 	constructor(node, kind, parent, strict) {
 		/** @type {number} */
 		this.node = node;
+		// Where it is written.
+		/** @type {number} */
+		this.start = 0;
 		/** @type {FunctionKind} */
 		this.kind = kind;
 		/** @type {FunctionInfo | null} */
@@ -219,6 +238,7 @@ class FunctionInfo {
  * @property {Scope} scope the scope it is in
  * @property {Variable | null} variable its binding, `null` for a global
  * @property {boolean} checked whether it may be read before that is initialized
+ * @property {boolean} isInitial whether it is where a declaration initializes it
  * @property {Variable[]} objects the objects of the `with`s around it, the nearest first
  */
 
@@ -231,6 +251,7 @@ class FunctionInfo {
  * @property {Map<number, FunctionInfo>} statics a class's static ones, by its body's node
  * @property {Map<number, Scope>} scopes each block's scope, by its node
  * @property {Map<number, Reference>} references each name, by its node
+ * @property {Set<number>} bound the nodes of the functions only a variable of the file is given
  * @property {(name: string, scope: Scope) => Reference} hidden a reference to a binding the language keeps
  * @property {Map<number, EvalSite>} evals each direct `eval`, by its node
  * @property {Map<string, "var" | "function">} outerNames what evaluated code outside strict mode declares around it
@@ -533,6 +554,49 @@ const clashesAround = (name, outer) => {
 };
 
 /**
+ * @param {SyntaxTree} site the tree
+ * @param {number} node an expression or a class
+ * @returns {boolean} whether evaluating it calls none of the functions it makes
+ */
+const isInert = (site, node) => {
+	switch (site.type(node)) {
+		case NodeType.Literal:
+		case NodeType.Identifier:
+		case NodeType.FunctionExpression:
+		case NodeType.ArrowFunctionExpression:
+			return true;
+		case NodeType.ArrayExpression:
+			return listOf(site, Field.elements, node).every(
+				(item) => item === 0 || isInert(site, item)
+			);
+		case NodeType.ObjectExpression:
+			return listOf(site, Field.properties, node).every(
+				(item) =>
+					site.type(item) === NodeType.Property &&
+					!site.flag(Flag.computed, item) &&
+					isInert(site, fieldOf(site, Field.value, item))
+			);
+		case NodeType.ClassDeclaration:
+		case NodeType.ClassExpression: {
+			const parent = fieldOf(site, Field.superClass, node);
+			return (
+				(parent === 0 || site.type(parent) === NodeType.Identifier) &&
+				listOf(site, Field.body, fieldOf(site, Field.body, node)).every(
+					(element) =>
+						site.type(element) !== NodeType.StaticBlock &&
+						!site.flag(Flag.computed, element) &&
+						!(
+							site.flag(Flag.static, element) &&
+							site.type(element) === NodeType.PropertyDefinition
+						)
+				)
+			);
+		}
+	}
+	return false;
+};
+
+/**
  * @param {SyntaxTree} site the tree of the program
  * @param {number} root the program's node
  * @param {{ goal: Goal, parameters: string[], shared?: Set<string>, outer?: OuterScopes | null }} options its goal, the names a `commonjs` file's function takes, those a module exports, and what is around code of a direct `eval`
@@ -571,6 +635,9 @@ const analyze = (
 	const references = new Map();
 	/** @type {Reference[]} */
 	const all = [];
+	// The names something is assigned to.
+	/** @type {Set<number>} */
+	const written = new Set();
 
 	/**
 	 * @param {string} name a name
@@ -586,6 +653,7 @@ const analyze = (
 			scope,
 			variable: null,
 			checked: false,
+			isInitial: false,
 			objects: []
 		};
 		all.push(reference);
@@ -659,17 +727,32 @@ const analyze = (
 				const kind = site.textOf(Part.kind, statement);
 				if (kind === "var") continue;
 				for (const declarator of listOf(site, Field.declarations, statement)) {
+					const id = fieldOf(site, Field.id, declarator);
 					declarePattern(
-						fieldOf(site, Field.id, declarator),
+						id,
 						kind === "let" ? "let" : "const",
 						scope,
 						site.end(declarator)
 					);
+					const init = fieldOf(site, Field.init, declarator);
+					if (init !== 0 && site.type(id) === NodeType.Identifier) {
+						const variable = /** @type {Variable} */ (
+							scope.variables.get(site.name(id))
+						);
+						variable.init = init;
+						if (isInert(site, init)) variable.kept = site.start(init);
+					}
 				}
 			} else if (type === NodeType.ClassDeclaration) {
 				const id = fieldOf(site, Field.id, statement);
 				if (id !== 0) {
-					scope.declare(site.name(id), "class", site.end(statement));
+					const variable = scope.declare(
+						site.name(id),
+						"class",
+						site.end(statement)
+					);
+					variable.init = statement;
+					if (isInert(site, statement)) variable.kept = site.start(statement);
 				}
 			} else if (type === NodeType.FunctionDeclaration) {
 				const id = fieldOf(site, Field.id, statement);
@@ -679,11 +762,11 @@ const analyze = (
 					if (isOpen && scope === program.scope) {
 						outerNames.set(name, "function");
 					} else {
-						scope.declare(name, "function");
+						scope.declare(name, "function").init = statement;
 					}
 					continue;
 				}
-				scope.declare(name, "function");
+				scope.declare(name, "function").init = statement;
 				// Annex B: outside strict mode a block's function is a `var` too,
 				// unless that would clash with a name in between.
 				if (
@@ -714,6 +797,7 @@ const analyze = (
 			scope.owner,
 			scope.owner.strict || asksStrict(site, body)
 		);
+		info.start = site.start(node);
 		info.isGenerator = site.flag(Flag.generator, node);
 		info.isAsync = site.flag(Flag.async, node);
 		functions.set(node, info);
@@ -722,7 +806,7 @@ const analyze = (
 		if (id !== 0 && site.type(node) === NodeType.FunctionExpression) {
 			// Its own name, in a scope around it.
 			const self = new Scope("block", scope, scope.owner);
-			self.declare(site.name(id), "self");
+			self.declare(site.name(id), "self").init = node;
 			scopes.set(id, self);
 			info.scope.parent = self;
 		}
@@ -764,7 +848,11 @@ const analyze = (
 		const wasStrict = outer.owner.strict;
 		outer.owner.strict = true;
 		const id = fieldOf(site, Field.id, node);
-		if (id !== 0) scope.declare(site.name(id), "const", site.end(node));
+		if (id !== 0) {
+			const variable = scope.declare(site.name(id), "const", site.end(node));
+			variable.init = node;
+			if (isInert(site, node)) variable.kept = site.start(node);
+		}
 		const superClass = fieldOf(site, Field.superClass, node);
 		if (superClass !== 0) walk(superClass, scope);
 		const body = fieldOf(site, Field.body, node);
@@ -776,14 +864,25 @@ const analyze = (
 			}
 		}
 		// The function its constructor runs to set a new object's fields.
-		scope.declare("%fields", "hidden");
+		scope.declare("%fields", "hidden").isEmpty = elements.every((element) => {
+			const type = site.type(element);
+			return (
+				site.flag(Flag.static, element) ||
+				type === NodeType.StaticBlock ||
+				(type === NodeType.MethodDefinition &&
+					site.type(fieldOf(site, Field.key, element)) !==
+						NodeType.PrivateIdentifier)
+			);
+		});
 		const instance = new FunctionInfo(0, "fields", outer.owner, true);
 		instance.scope.parent = scope;
+		instance.start = site.start(node);
 		fields.set(body, instance);
 		// A constructor reads it, one the class leaves out too.
 		refer("%fields", 0, instance.scope);
 		const own = new FunctionInfo(0, "static", outer.owner, true);
 		own.scope.parent = scope;
+		own.start = site.start(node);
 		statics.set(body, own);
 		for (const element of elements) {
 			const type = site.type(element);
@@ -939,7 +1038,9 @@ const analyze = (
 			case NodeType.FunctionDeclaration: {
 				const id = fieldOf(site, Field.id, node);
 				if (id !== 0) {
-					references.set(id, refer(site.name(id), site.start(id), scope));
+					const own = refer(site.name(id), site.start(id), scope);
+					own.isInitial = true;
+					references.set(id, own);
 				}
 				walkFunction(node, "function", scope);
 				return;
@@ -965,8 +1066,12 @@ const analyze = (
 					const id = fieldOf(site, Field.id, declarator);
 					if (kind === "var") {
 						declarePattern(id, "var", bodyOf(scope), -1);
+						targetsOf(site, id, written);
 					}
 					walkPattern(id, scope);
+					for (const name of namesOf(site, id)) {
+						/** @type {Reference} */ (references.get(name)).isInitial = true;
+					}
 					walk(fieldOf(site, Field.init, declarator), scope);
 				}
 				return;
@@ -1006,9 +1111,18 @@ const analyze = (
 				walkBody(fieldOf(site, Field.body, node), loop);
 				return;
 			}
+			case NodeType.AssignmentExpression:
+				targetsOf(site, fieldOf(site, Field.left, node), written);
+				break;
+			case NodeType.UpdateExpression:
+				targetsOf(site, fieldOf(site, Field.argument, node), written);
+				break;
 			case NodeType.ForInStatement:
 			case NodeType.ForOfStatement: {
 				const left = fieldOf(site, Field.left, node);
+				if (site.type(left) !== NodeType.VariableDeclaration) {
+					targetsOf(site, left, written);
+				}
 				const loop = new Scope("block", scope, scope.owner);
 				scopes.set(node, loop);
 				const right = fieldOf(site, Field.right, node);
@@ -1023,9 +1137,11 @@ const analyze = (
 					declareStatements([left], before, false);
 					for (const variable of before.variables.values()) {
 						variable.ready = site.end(node);
+						variable.kept = Infinity;
 					}
 					for (const variable of loop.variables.values()) {
 						variable.ready = site.end(left);
+						variable.kept = variable.ready;
 					}
 					walk(right, before);
 				} else {
@@ -1226,10 +1342,41 @@ const analyze = (
 		}
 	}
 	for (const reference of all) bind(reference, goal);
+	for (const node of written) {
+		const reference = references.get(node);
+		if (reference !== undefined && reference.variable !== null) {
+			reference.variable.isAssigned = true;
+		}
+	}
+	for (const { scope } of evals.values()) {
+		/** @type {Scope | null} */
+		let at = scope;
+		while (at !== null && !at.owner.isOuter) {
+			for (const variable of at.variables.values()) {
+				variable.isOpen = true;
+				if (variable.kind !== "const") variable.isAssigned = true;
+			}
+			at = at.parent;
+		}
+	}
+	checkReferences(site, all, shared);
 	for (const variable of program.scope.variables.values()) {
 		if (variable.kind === "import" || shared.has(variable.name)) {
 			variable.isShared = true;
 			variable.captured = false;
+		}
+	}
+	/** @type {Set<number>} */
+	const bound = new Set();
+	for (const { variable } of all) {
+		if (
+			variable !== null &&
+			variable.kind !== "self" &&
+			variable.init !== 0 &&
+			!variable.isOpen &&
+			!variable.isShared
+		) {
+			bound.add(variable.init);
 		}
 	}
 	/** @type {Set<Scope>} */
@@ -1273,6 +1420,7 @@ const analyze = (
 		statics,
 		scopes,
 		references,
+		bound,
 		evals,
 		outerNames,
 		hidden: (name, scope) => {
@@ -1283,6 +1431,7 @@ const analyze = (
 				scope,
 				variable: null,
 				checked: false,
+				isInitial: false,
 				objects: []
 			};
 			bind(reference, goal);
@@ -1411,6 +1560,98 @@ const readScopes = (text, base) => {
 	};
 };
 
+/**
+ * Finds which reads and writes of lexical names may come before the name is
+ * initialized. A closure written after that cannot run before it, nor a
+ * function declared in the same scope that nothing mentions before it.
+ * @param {SyntaxTree} site the tree
+ * @param {Reference[]} all every name, bound
+ * @param {Set<string>} shared the names a module exports
+ * @returns {void}
+ */
+const checkReferences = (site, all, shared) => {
+	/** @type {Map<Variable, Reference[]>} */
+	const uses = new Map();
+	for (const reference of all) {
+		const { variable } = reference;
+		if (variable === null || variable.kind !== "function") continue;
+		const known = uses.get(variable);
+		if (known === undefined) uses.set(variable, [reference]);
+		else known.push(reference);
+	}
+	/** @type {Map<Variable, number>} */
+	const firsts = new Map();
+
+	/**
+	 * @param {FunctionInfo} from the function some code is in
+	 * @param {Scope} at a scope of a function around that one
+	 * @returns {number | Variable} the offset before which that code cannot run, as one of the scope's, or the function declared in it that holds the code
+	 */
+	const holderOf = (from, at) => {
+		let info = from;
+		while (info.parent !== null && info.parent !== at.owner) {
+			info = info.parent;
+		}
+		if (
+			info.node === 0 ||
+			info.scope.parent !== at ||
+			site.type(info.node) !== NodeType.FunctionDeclaration
+		) {
+			return info.start;
+		}
+		const id = fieldOf(site, Field.id, info.node);
+		const variable = id === 0 ? undefined : at.variables.get(site.name(id));
+		return variable === undefined ||
+			variable.isOpen ||
+			(at.kind === "program" && shared.has(variable.name))
+			? 0
+			: variable;
+	};
+
+	/**
+	 * @param {Variable} declared a function declared in a scope
+	 * @returns {number} the offset before which nothing can call it
+	 */
+	const firstUse = (declared) => {
+		const known = firsts.get(declared);
+		if (known !== undefined) return known;
+		let first = Infinity;
+		// It, and those of the scope that mention it.
+		const callers = new Set([declared]);
+		for (const variable of callers) {
+			for (const { scope, start, isInitial } of uses.get(variable) || []) {
+				if (isInitial) continue;
+				const holder =
+					scope.owner === variable.scope.owner
+						? start
+						: holderOf(scope.owner, variable.scope);
+				if (typeof holder === "number") first = Math.min(first, holder);
+				else callers.add(holder);
+			}
+		}
+		firsts.set(declared, first);
+		return first;
+	};
+
+	for (const reference of all) {
+		const { variable, scope, start, isInitial } = reference;
+		if (variable === null || !variable.isLexical || isInitial) continue;
+		const { scope: at, ready, kept } = variable;
+		// Evaluated code was told of those around it.
+		if (at.owner.isOuter) continue;
+		if (at.kind === "switch" || (variable.isOpen && at.owner !== scope.owner)) {
+			reference.checked = true;
+		} else if (at.owner === scope.owner) {
+			reference.checked = start < ready;
+		} else {
+			const holder = holderOf(scope.owner, at);
+			reference.checked =
+				(typeof holder === "number" ? holder : firstUse(holder)) < kept;
+		}
+		if (reference.checked) variable.checked = true;
+	}
+};
+
 /** @type {WeakSet<Variable>} */
 const copies = new WeakSet();
 
@@ -1459,13 +1700,6 @@ const bind = (reference, goal) => {
 					(at.owner.isOuter && variable.checked)
 				) {
 					reference.checked = true;
-				}
-				if (variable.isLexical) {
-					reference.checked =
-						at.owner !== scope.owner ||
-						start < variable.ready ||
-						at.kind === "switch";
-					if (reference.checked) variable.checked = true;
 				}
 				return;
 			}

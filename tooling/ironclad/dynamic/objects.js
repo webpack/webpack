@@ -27,7 +27,6 @@ const {
 	throwValue,
 	trap
 } = require("../memory");
-const { stringFromNumber } = require("../numerals");
 const { stringCharCodeAt } = require("../strings");
 const {
 	countView,
@@ -54,6 +53,7 @@ const {
 	KIND_OBJECT,
 	KIND_SHAPE,
 	KIND_TABLE,
+	LOOKUPS,
 	OBJECT_CLASS,
 	OBJECT_DATA,
 	OBJECT_ELEMENTS,
@@ -65,6 +65,7 @@ const {
 	OBJECT_SIZE,
 	OBJECT_SLOTS,
 	OBJECT_SLOT_CAPACITY,
+	PLAIN_EPOCH,
 	SCOPE_SLOTS,
 	SCRATCH,
 	SHAPE_CHILD,
@@ -93,7 +94,6 @@ const {
 	flagsOf,
 	fromInt,
 	fromNumber,
-	fromText,
 	fromUnit,
 	holeValue,
 	intern,
@@ -114,6 +114,7 @@ const {
 	sameBigInt,
 	tagOf,
 	textOf,
+	textOfNumber,
 	undefinedValue
 } = require("./cells");
 const { failField, readField, writeField } = require("./instances");
@@ -210,6 +211,8 @@ const KEY_PROTOTYPE = 14;
 const KEY_CONSTRUCTOR = 15;
 const GLOBAL_LEXICALS = 16;
 const CLASS_SHAPE = 17;
+// `undefined`, where a property nothing has is found.
+const NOTHING = 290;
 const GENERATOR_SHAPE = 210;
 const ASYNC_SHAPE = 211;
 const ASYNC_GENERATOR_SHAPE = 212;
@@ -281,6 +284,30 @@ function protect(value) {
 	const top = load32(STACK_TOP);
 	store64(top, value);
 	store32(STACK_TOP, top + 8);
+	return top;
+}
+
+/**
+ * @param {i64} first a value
+ * @param {i64} second another
+ * @returns {i32} what `unprotect` takes once they are done with
+ */
+function protectTwo(first, second) {
+	const top = protect(first);
+	protect(second);
+	return top;
+}
+
+/**
+ * @param {i64} first a value
+ * @param {i64} second another
+ * @param {i64} third a third
+ * @param {i64} fourth a fourth
+ * @returns {i32} what `unprotect` takes once they are done with
+ */
+function protectFour(first, second, third, fourth) {
+	const top = protectTwo(first, second);
+	protectTwo(third, fourth);
 	return top;
 }
 
@@ -439,6 +466,59 @@ function construct(callee, newTarget, count, args) {
 	const result = invoke(callee, made, newTarget, count, args);
 	unprotect(top);
 	return isObject(result) ? result : made;
+}
+
+/**
+ * The object a class's constructor is called on. A class keeps its `prototype`,
+ * so the cache of the place in the program keeps its instances' first shape.
+ * @param {i64} callee a class without a parent
+ * @param {i32} cache the place's cache
+ * @returns {i64} the object
+ */
+function createInstance(callee, cache) {
+	if (load32(cache) === low32(callee)) {
+		return pack(TAG_OBJECT, newObjectOf(load32(cache + 4), CLASS_OBJECT));
+	}
+	const made = createFrom(callee, OBJECT_PROTOTYPE, CLASS_OBJECT);
+	store32(cache, low32(callee));
+	store32(cache + 4, load32(low32(made) + OBJECT_SHAPE));
+	return made;
+}
+
+/**
+ * An object literal whose properties are names and values, all known. The
+ * cache of the place in the program keeps its shape and the realm it is of.
+ * @param {i32} count how many properties it has, one at least
+ * @param {i32} from where their values are, on the stack
+ * @param {i32} keys where their names are
+ * @param {i32} cache the place's cache
+ * @returns {i64} the object
+ */
+function newLiteral(count, from, keys, cache) {
+	const known = load32(cache);
+	if (known !== 0 && load32(cache + 4) === load32(INTRINSICS)) {
+		const object = newObjectOf(known, CLASS_OBJECT);
+		let slots = object + OBJECT_SIZE;
+		if (count > INLINE_SLOTS) {
+			slots = newBlock(count * 8);
+			store32(object + OBJECT_SLOTS, slots);
+			store32(object + OBJECT_SLOT_CAPACITY, count);
+		}
+		for (let at = 0; at < count * 8; at += 8) {
+			store64(slots + at, load64(from + at));
+		}
+		return pack(TAG_OBJECT, object);
+	}
+	const made = newPlain();
+	for (let i = 0; i < count; i++) {
+		defineData(made, load64(keys + i * 8), load64(from + i * 8), PLAIN);
+	}
+	const shape = load32(low32(made) + OBJECT_SHAPE);
+	if ((flagsOf(shape) & IS_DICTIONARY) === 0) {
+		store32(cache, shape);
+		store32(cache + 4, load32(INTRINSICS));
+	}
+	return made;
 }
 
 /**
@@ -1235,7 +1315,7 @@ function setterOf(accessor) {
  * @returns {i64} it as the program sees it, an array index as a string
  */
 function keyValue(key) {
-	return isNumber(key) ? fromText(stringFromNumber(numberOf(key))) : key;
+	return isNumber(key) ? textOfNumber(numberOf(key)) : key;
 }
 
 /**
@@ -1249,7 +1329,7 @@ function toKey(value) {
 			// `-0` names `"0"`.
 			return fromNumber(number + 0);
 		}
-		return intern(fromText(stringFromNumber(number)));
+		return intern(textOfNumber(number));
 	}
 	if (isSymbol(value)) return value;
 	const atom = intern(value);
@@ -1452,15 +1532,41 @@ function get(value, key) {
 }
 
 /**
- * `get` of a name written in the program, whose cache keeps where it was: the
- * shape, the slot's offset, then for a property of a prototype that object and
- * the epoch.
+ * @param {i32} shape a shape, or what stands for a string's
+ * @param {i64} key an atom
+ * @returns {i32} the place that remembers where the property was found
+ */
+function lookupAt(shape, key) {
+	const mixed = Math.imul(
+		shape ^ Math.imul(low32(key), 0x297a2d39),
+		0x2c1b3c6d
+	);
+	return load32(LOOKUPS) + (mixed >>> 22) * 16;
+}
+
+/**
+ * `get` of a name, remembered by the shape it was read of. A cache of the
+ * place in the program keeps the shape of an object with the property itself
+ * and the slot's offset, then the shape of one whose prototype has it, the
+ * epoch and where the value is.
  * @param {i64} value any value
  * @param {i64} key an atom
- * @param {i32} cache the place's cache
+ * @param {i32} cache the place's cache, `0` for none
  * @returns {i64} its property's value
  */
 function getCached(value, key, cache) {
+	return getSeen(value, key, value, cache);
+}
+
+/**
+ * `getCached`, for a getter called on another value than what is read.
+ * @param {i64} value any value
+ * @param {i64} key an atom
+ * @param {i64} receiver what a getter is called on
+ * @param {i32} cache the place's cache, `0` for none
+ * @returns {i64} its property's value
+ */
+function getSeen(value, key, receiver, cache) {
 	const tag = tagOf(value);
 	// A string's methods are looked up as if its shape were its realm's.
 	const shape =
@@ -1469,86 +1575,122 @@ function getCached(value, key, cache) {
 			: tag === TAG_STRING
 				? load32(INTRINSICS) + 1
 				: 0;
-	if (shape !== 0 && load32(cache) === shape) {
-		const holder = load32(cache + 8);
-		if (holder !== 0 && load32(cache + 12) === load32(EPOCH)) {
-			return load64(load32(holder + OBJECT_SLOTS) + load32(cache + 4));
+	if (shape === 0) return getFrom(holderOf(value, key), key, receiver);
+	const known = lookupAt(shape, key);
+	if (load32(known) === shape && load32(known + 4) === low32(key)) {
+		const epoch = load32(known + 8);
+		const at = load32(known + 12);
+		if (epoch === 0) {
+			if (cache !== 0) {
+				store32(cache, shape);
+				store32(cache + 4, at);
+			}
+			return load64(load32(low32(value) + OBJECT_SLOTS) + at);
+		}
+		if (epoch === load32(EPOCH)) {
+			if (cache !== 0) {
+				store32(cache + 8, shape);
+				store32(cache + 12, epoch);
+				store32(cache + 16, at);
+			}
+			return load64(at);
 		}
 	}
-	if (tag === TAG_STRING && key === intrinsic(KEY_LENGTH)) {
-		return fromInt(lengthOf(value));
-	}
+	return findCached(value, key, receiver, shape, known);
+}
+
+/**
+ * Finds a property and remembers where it was.
+ * @param {i64} value a string or an object
+ * @param {i64} key an atom
+ * @param {i64} receiver what a getter is called on
+ * @param {i32} shape its shape, or what stands for a string's
+ * @param {i32} known the place that remembers it
+ * @returns {i64} its property's value
+ */
+function findCached(value, key, receiver, shape, known) {
+	const isText = isString(value);
+	const isLength = key === intrinsic(KEY_LENGTH);
+	if (isText && isLength) return fromInt(lengthOf(value));
 	const start = holderOf(value, key);
+	// A shape that changes in place cannot tell what it lacks.
+	const isStable = isText || (flagsOf(shape) & IS_DICTIONARY) === 0;
 	let holder = start;
 	while (isObject(holder)) {
 		const object = low32(holder);
 		if ((flagsOf(object) & IS_EXOTIC) !== 0) {
-			if ((flagsOf(object) & HAS_HOOKS) !== 0) break;
 			const index = indexOfKey(key);
-			if (index === index) break;
+			if ((flagsOf(object) & HAS_HOOKS) !== 0 || index === index) {
+				return getFrom(holder, key, receiver);
+			}
 		}
 		if (getOwn(holder, key)) {
+			if ((foundFlags() & ACCESSOR) !== 0) {
+				return getFrom(holder, key, receiver);
+			}
 			const place = foundPlace();
-			if ((foundFlags() & ACCESSOR) !== 0) break;
-			const held = foundValue();
 			// A function's `prototype` is made once read, so no slot tells what it holds.
-			if (place === 0 || shape === 0 || key === intrinsic(KEY_PROTOTYPE)) {
-				return held;
+			if (place !== 0 && isStable && key !== intrinsic(KEY_PROTOTYPE)) {
+				const isOwn = !isText && holder === start;
+				store32(known, shape);
+				store32(known + 4, low32(key));
+				store32(known + 8, isOwn ? 0 : load32(EPOCH));
+				store32(
+					known + 12,
+					isOwn ? place - load32(object + OBJECT_SLOTS) : place
+				);
+				if (isText) addFlags(object, IS_PROTOTYPE);
 			}
-			const own = tag === TAG_OBJECT && holder === start;
-			if (own && (flagsOf(shape) & IS_DICTIONARY) !== 0) return held;
-			// A shape that changes in place cannot tell that it still lacks the property.
-			if (
-				!own &&
-				tag === TAG_OBJECT &&
-				(flagsOf(shape) & IS_DICTIONARY) !== 0
-			) {
-				return held;
-			}
-			store32(cache, shape);
-			store32(cache + 4, place - load32(object + OBJECT_SLOTS));
-			store32(cache + 8, own ? 0 : object);
-			store32(cache + 12, load32(EPOCH));
-			return held;
+			return foundValue();
 		}
+		if (isText) addFlags(object, IS_PROTOTYPE);
 		holder = getPrototype(holder);
 	}
-	return getFrom(start, key, value);
+	// An array's length is no property of its shape, nor a typed array's elements.
+	const index = indexOfKey(key);
+	if (isStable && !isLength && index !== index) {
+		store32(known, shape);
+		store32(known + 4, low32(key));
+		store32(known + 8, load32(EPOCH));
+		store32(known + 12, load32(INTRINSICS) + NOTHING * 8);
+	}
+	return undefinedValue();
 }
 
 /**
- * Reads a global variable, whose cache is that of a property of a prototype.
+ * Reads a global variable. Its cache is that of a property of a prototype,
+ * whose shape is the realm's table of intrinsics.
  * @param {i64} key its name
  * @param {i32} cache the place's cache
  * @returns {i64} its value, the hole for none
  */
 function getGlobal(key, cache) {
+	if (
+		load32(cache + 8) === load32(INTRINSICS) &&
+		load32(cache + 12) === load32(EPOCH)
+	) {
+		return load64(load32(cache + 16));
+	}
 	const global = intrinsic(GLOBAL_OBJECT);
-	const object = low32(global);
 	const lexicals = intrinsic(GLOBAL_LEXICALS);
-	if (isObject(lexicals) && getOwn(lexicals, key)) {
-		if (foundValue() === holeValue()) {
-			fail(FAIL_UNINITIALIZED, key, undefinedValue());
+	const isLexical = isObject(lexicals) && getOwn(lexicals, key);
+	if (!isLexical) {
+		if (!has(global, key)) return holeValue();
+		if (!getOwn(global, key) || (foundFlags() & ACCESSOR) !== 0) {
+			return getFrom(global, key, global);
 		}
-		return foundValue();
+	} else if (foundValue() === holeValue()) {
+		fail(FAIL_UNINITIALIZED, key, undefinedValue());
 	}
-	if (load32(cache) === object && load32(cache + 12) === load32(EPOCH)) {
-		return load64(load32(object + OBJECT_SLOTS) + load32(cache + 4));
+	// What either gains or loses from now on ends the epoch.
+	if (isObject(lexicals)) addFlags(low32(lexicals), IS_PROTOTYPE);
+	addFlags(low32(global), IS_PROTOTYPE);
+	if (foundPlace() !== 0) {
+		store32(cache + 8, load32(INTRINSICS));
+		store32(cache + 12, load32(EPOCH));
+		store32(cache + 16, foundPlace());
 	}
-	if (getOwn(global, key)) {
-		const held = foundValue();
-		const place = foundPlace();
-		if ((foundFlags() & ACCESSOR) === 0) {
-			addFlags(object, IS_PROTOTYPE);
-			store32(cache, object);
-			store32(cache + 4, place - load32(object + OBJECT_SLOTS));
-			store32(cache + 12, load32(EPOCH));
-			return held;
-		}
-	} else if (!has(global, key)) {
-		return holeValue();
-	}
-	return getFrom(global, key, global);
+	return foundValue();
 }
 
 /**
@@ -1886,6 +2028,16 @@ function sameValue(first, second) {
  * @returns {boolean} whether it could be defined
  */
 function defineData(value, key, held, flags) {
+	const object = low32(value);
+	if (
+		!isNumber(key) &&
+		(flagsOf(object) & (IS_EXOTIC | NOT_EXTENSIBLE)) === 0 &&
+		key !== intrinsic(KEY_LENGTH) &&
+		findEntry(load32(object + OBJECT_SHAPE), key) === -1
+	) {
+		addProperty(object, key, flags & PLAIN, held);
+		return true;
+	}
 	return define(value, key, flags | HAS_ALL, held, undefinedValue());
 }
 
@@ -2014,7 +2166,8 @@ function failToSet(value, key) {
 
 /**
  * `set` of a name written in the program. Its cache keeps the shape and the
- * slot's offset, then for a property added the shape with it and the epoch.
+ * slot's offset, then for a property added the shape without it, the epoch,
+ * the slot's offset and the shape with it.
  * @param {i64} value any value
  * @param {i64} key an atom
  * @param {i64} held the property's new value
@@ -2030,14 +2183,16 @@ function setCached(value, key, held, strict, cache) {
 	const object = low32(value);
 	const shape = load32(object + OBJECT_SHAPE);
 	if (load32(cache) === shape) {
-		const grown = load32(cache + 8);
-		if (grown !== 0 && load32(cache + 12) === load32(EPOCH)) {
-			const offset = load32(cache + 4);
-			reserveSlot(object, offset >> 3);
-			store64(load32(object + OBJECT_SLOTS) + offset, held);
-			store32(object + OBJECT_SHAPE, grown);
-			return;
-		}
+		store64(load32(object + OBJECT_SLOTS) + load32(cache + 4), held);
+		return;
+	}
+	if (
+		load32(cache + 8) === shape &&
+		load32(cache + 12) === load32(EPOCH) &&
+		(flagsOf(object) & IS_PROTOTYPE) === 0
+	) {
+		grow(object, load32(cache + 16), load32(cache + 20), held);
+		return;
 	}
 	set(value, key, held, strict);
 	const after = load32(object + OBJECT_SHAPE);
@@ -2062,10 +2217,31 @@ function setCached(value, key, held, strict, cache) {
 	) {
 		return;
 	}
-	store32(cache, shape);
-	store32(cache + 4, index * 8);
-	store32(cache + 8, after === shape ? 0 : after);
+	if (after === shape) {
+		store32(cache, shape);
+		store32(cache + 4, index * 8);
+		return;
+	}
+	store32(cache + 8, shape);
 	store32(cache + 12, load32(EPOCH));
+	store32(cache + 16, index * 8);
+	store32(cache + 20, after);
+}
+
+/**
+ * Gives an object one more property, whose slot and new shape are known.
+ * @param {i32} object the object
+ * @param {i32} offset where the slot is among its slots
+ * @param {i32} shape the shape with the property
+ * @param {i64} held the property's value
+ * @returns {void}
+ */
+function grow(object, offset, shape, held) {
+	if (offset >> 3 >= load32(object + OBJECT_SLOT_CAPACITY)) {
+		reserveSlot(object, offset >> 3);
+	}
+	store64(load32(object + OBJECT_SLOTS) + offset, held);
+	store32(object + OBJECT_SHAPE, shape);
 }
 
 /**
@@ -2081,10 +2257,7 @@ function defineCached(value, key, held, cache) {
 	const object = low32(value);
 	const shape = load32(object + OBJECT_SHAPE);
 	if (load32(cache) === shape) {
-		const offset = load32(cache + 4);
-		reserveSlot(object, offset >> 3);
-		store64(load32(object + OBJECT_SLOTS) + offset, held);
-		store32(object + OBJECT_SHAPE, load32(cache + 8));
+		grow(object, load32(cache + 4), load32(cache + 8), held);
 		return;
 	}
 	defineData(value, key, held, PLAIN);
@@ -2170,9 +2343,10 @@ function elementPlace(value, name) {
 	if (!isObject(value) || !isNumber(name)) return 0;
 	const object = low32(value);
 	const index = numberOf(name);
-	if (!(index >= 0 && index < load32(object + OBJECT_ELEMENT_COUNT))) return 0;
 	const at = index | 0;
-	if (at !== index || (flagsOf(object) & HAS_HOOKS) !== 0) return 0;
+	if (at !== index || at < 0) return 0;
+	if (at >= load32(object + OBJECT_ELEMENT_COUNT)) return 0;
+	if ((flagsOf(object) & HAS_HOOKS) !== 0) return 0;
 	const place = load32(object + OBJECT_ELEMENTS) + at * 8;
 	const held = load64(place);
 	if (tagOf(held) !== TAG_EMPTY) return place;
@@ -2204,6 +2378,10 @@ function isFast(value) {
  */
 function hasNoElementsAbove(object) {
 	let above = load32(load32(object + OBJECT_SHAPE) + SHAPE_PROTOTYPE);
+	// What is remembered is the first realm's.
+	const isUsual =
+		load32(IS_ABROAD) === 0 && above === low32(intrinsic(ARRAY_PROTOTYPE));
+	if (isUsual && load32(PLAIN_EPOCH) === load32(EPOCH)) return true;
 	while (above !== 0) {
 		if (
 			load32(above + OBJECT_ELEMENT_COUNT) !== 0 ||
@@ -2214,6 +2392,7 @@ function hasNoElementsAbove(object) {
 		}
 		above = load32(load32(above + OBJECT_SHAPE) + SHAPE_PROTOTYPE);
 	}
+	if (isUsual) store32(PLAIN_EPOCH, load32(EPOCH));
 	return true;
 }
 
@@ -2322,6 +2501,115 @@ function push(array, value) {
 	store64(load32(object + OBJECT_ELEMENTS) + count * 8, value);
 	store32(object + OBJECT_ELEMENT_COUNT, count + 1);
 	store64(object + OBJECT_DATA, fromInt(count + 1));
+}
+
+/**
+ * The names `Object.keys` lists, for an object whose elements are a vector.
+ * @param {i64} value an object
+ * @returns {i64} an array of them, `undefined` when it takes asking for each one
+ */
+function enumerableNames(value) {
+	const object = low32(value);
+	const flags = flagsOf(object);
+	const kind = load32(object + OBJECT_CLASS);
+	if ((flags & (IS_EXOTIC | SLOW_ELEMENTS)) !== 0 || kind === CLASS_STRING) {
+		return undefinedValue();
+	}
+	const names = newArray(0, 0);
+	const list = low32(names);
+	const shape = load32(object + OBJECT_SHAPE);
+	const used = load32(shape + SHAPE_COUNT);
+	const elements = load32(object + OBJECT_ELEMENTS);
+	const count = load32(object + OBJECT_ELEMENT_COUNT);
+	reserveElements(list, count + used);
+	for (let i = 0; i < count; i++) {
+		if (load64(elements + i * 8) !== holeValue()) {
+			push(names, keyValue(fromInt(i)));
+		}
+	}
+	for (let i = 0; i < used; i++) {
+		const entry = entryAt(shape, i);
+		if ((load32(entry + 8) & ENUMERABLE) !== 0 && isString(load64(entry))) {
+			push(names, load64(entry));
+		}
+	}
+	return names;
+}
+
+/**
+ * Copies the properties of an object into a new one, as a spread does.
+ * @param {i64} target `{}`, with no property but those a spread before gave it
+ * @param {i64} source an object
+ * @param {i64} excluded an array of the keys left out, or `undefined`
+ * @returns {boolean} whether it could, as reading each one runs nothing
+ */
+function copyPlain(target, source, excluded) {
+	const from = low32(source);
+	const shape = load32(from + OBJECT_SHAPE);
+	const count = load32(shape + SHAPE_COUNT);
+	if (
+		load32(from + OBJECT_CLASS) !== CLASS_OBJECT ||
+		(flagsOf(from) & (HAS_HOOKS | SLOW_ELEMENTS)) !== 0 ||
+		load32(from + OBJECT_ELEMENT_COUNT) !== 0 ||
+		(flagsOf(shape) & IS_DICTIONARY) !== 0
+	) {
+		return false;
+	}
+	let isWhole = !isObject(excluded);
+	for (let i = 0; i < count; i++) {
+		const entry = entryAt(shape, i);
+		const flags = load32(entry + 8);
+		if ((flags & ACCESSOR) !== 0) return false;
+		if (flags !== PLAIN || !isString(load64(entry))) isWhole = false;
+	}
+	const to = low32(target);
+	const slots = load32(from + OBJECT_SLOTS);
+	const empty = load32(to + OBJECT_SHAPE);
+	if (
+		isWhole &&
+		load32(empty + SHAPE_COUNT) === 0 &&
+		load32(empty + SHAPE_PROTOTYPE) === load32(shape + SHAPE_PROTOTYPE)
+	) {
+		if (count > INLINE_SLOTS) {
+			store32(to + OBJECT_SLOTS, newBlock(count * 8));
+			store32(to + OBJECT_SLOT_CAPACITY, count);
+		}
+		copyBytes(load32(to + OBJECT_SLOTS), slots, count * 8);
+		store32(to + OBJECT_SHAPE, shape);
+		return true;
+	}
+	// Names first, then symbols; a private name's key has a flag of its own.
+	for (let round = 0; round < 2; round++) {
+		for (let i = 0; i < count; i++) {
+			const entry = entryAt(shape, i);
+			const key = load64(entry);
+			if (
+				isString(key) === (round === 0) &&
+				(round === 0 || flagsOf(low32(key)) === 0) &&
+				(load32(entry + 8) & ENUMERABLE) !== 0 &&
+				!isListed(excluded, key)
+			) {
+				defineData(target, key, load64(slots + i * 8), PLAIN);
+			}
+		}
+	}
+	return true;
+}
+
+/**
+ * @param {i64} keys an array of keys, or `undefined` for none
+ * @param {i64} key a key
+ * @returns {boolean} whether it is one of them
+ */
+function isListed(keys, key) {
+	if (!isObject(keys)) return false;
+	const list = low32(keys);
+	const elements = load32(list + OBJECT_ELEMENTS);
+	const count = load32(list + OBJECT_ELEMENT_COUNT);
+	for (let i = 0; i < count; i++) {
+		if (load64(elements + i * 8) === key) return true;
+	}
+	return false;
 }
 
 /**
@@ -2720,7 +3008,15 @@ function objectFlags(value) {
  * @returns {void}
  */
 function setObjectFlags(value, flags) {
-	store16(low32(value) + FLAGS, flags);
+	const object = low32(value);
+	if (
+		(flags & HAS_HOOKS) !== 0 &&
+		load32(load32(object + OBJECT_SHAPE) + SHAPE_PROTOTYPE) === 0
+	) {
+		// So that no cached access to an object without a prototype fits it.
+		ownShape(object);
+	}
+	store16(object + FLAGS, flags);
 }
 
 /**
@@ -2880,6 +3176,7 @@ module.exports = {
 	CLASS_ARRAY,
 	CLASS_FUNCTION,
 	HAS_HOOKS,
+	IS_PROTOTYPE,
 	addPrivate,
 	addProperty,
 	arrayLength,
@@ -2890,8 +3187,10 @@ module.exports = {
 	classPrototype,
 	construct,
 	copyCode,
+	copyPlain,
 	coroutineShape,
 	createFrom,
+	createInstance,
 	dataOf,
 	define,
 	defineCached,
@@ -2900,6 +3199,7 @@ module.exports = {
 	elementPlace,
 	enterRealm,
 	entryAt,
+	enumerableNames,
 	extraOf,
 	fail,
 	failStack,
@@ -2918,6 +3218,7 @@ module.exports = {
 	getOwn,
 	getPrivate,
 	getPrototype,
+	getSeen,
 	getterOf,
 	has,
 	hasPrivate,
@@ -2929,6 +3230,7 @@ module.exports = {
 	isConstructor,
 	isExtensible,
 	isFast,
+	isListed,
 	isTrue,
 	keyValue,
 	linkClass,
@@ -2938,6 +3240,7 @@ module.exports = {
 	newAccessor,
 	newArray,
 	newFunction,
+	newLiteral,
 	newObject,
 	newObjectOf,
 	newPlain,
@@ -2947,6 +3250,8 @@ module.exports = {
 	ownKeys,
 	preventExtensions,
 	protect,
+	protectFour,
+	protectTwo,
 	proxyHandler,
 	proxyTarget,
 	push,

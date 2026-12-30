@@ -279,3 +279,8 @@ defineValue(math, "SQRT1_2", 0.7071067811865476, 0);
 defineValue(math, "SQRT2", 1.4142135623730951, 0);
 defineValue(math, runtime.SYMBOL_TO_STRING_TAG(), "Math", CONFIGURABLE);
 defineGlobal("Math", math);
+runtime.MATH_FLOOR(math.floor);
+runtime.MATH_ABS(math.abs);
+runtime.MATH_SQRT(math.sqrt);
+runtime.MATH_MIN(math.min);
+runtime.MATH_MAX(math.max);

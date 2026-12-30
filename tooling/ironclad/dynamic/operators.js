@@ -14,7 +14,7 @@
 /** @import { f64, i32, i64 } from "../numbers.d.ts" */
 
 const { f64Bits, f64FromBits, load64, low32, store64 } = require("../memory");
-const { stringFromNumber, stringToNumber } = require("../numerals");
+const { stringToNumber } = require("../numerals");
 const { stringCompare } = require("../strings");
 const {
 	bigIntArithmetic,
@@ -31,7 +31,6 @@ const {
 	flagsOf,
 	fromBoolean,
 	fromNumber,
-	fromText,
 	intern,
 	isNullish,
 	isNumber,
@@ -42,8 +41,10 @@ const {
 	nullValue,
 	numberOf,
 	pack,
+	sameText,
 	tagOf,
 	textOf,
+	textOfNumber,
 	undefinedValue
 } = require("./cells");
 const { pow } = require("./math");
@@ -54,6 +55,7 @@ const {
 	extraOf,
 	fail,
 	get,
+	getCached,
 	getPrototype,
 	has,
 	intrinsic,
@@ -62,7 +64,6 @@ const {
 	isTrue,
 	protect,
 	push,
-	sameValue,
 	set,
 	toKey,
 	unprotect
@@ -85,6 +86,8 @@ const WORD_VALUE_OF = 76;
 const WORD_TO_STRING = 77;
 const WORD_VALUE = 80;
 const KEY_PROTOTYPE = 14;
+// Whether a string is the one that names properties: see `cells.js`.
+const IS_ATOM = 1;
 // A function's flag, beside those of `objects.js`: it is what `bind` returned,
 // whose second internal slot is what it calls.
 const IS_BOUND = 512;
@@ -235,7 +238,7 @@ function ordinaryToPrimitive(value, hint) {
  */
 function primitiveText(value) {
 	if (isString(value)) return value;
-	if (isNumber(value)) return fromText(stringFromNumber(numberOf(value)));
+	if (isNumber(value)) return textOfNumber(numberOf(value));
 	if (tagOf(value) === TAG_BOOLEAN) {
 		return intrinsic(isTrue(value) ? WORD_TRUE : WORD_FALSE);
 	}
@@ -482,13 +485,35 @@ function unary(operator, value) {
  * @returns {boolean} whether they are equal
  */
 function strictEquals(left, right) {
-	if (isNumber(left)) {
-		return isNumber(right) && numberOf(left) === numberOf(right);
-	}
-	if (isBigInt(left) && isBigInt(right)) {
-		return compareBigInt(left, right) === 0;
-	}
-	return sameValue(left, right);
+	if (isNumber(left)) return numberOf(left) === numberOf(right);
+	if (left === right) return true;
+	if (isString(left)) return isString(right) && hasText(left, right);
+	return isBigInt(left) && isBigInt(right) && compareBigInt(left, right) === 0;
+}
+
+/**
+ * @param {i64} first a string
+ * @param {i64} second another
+ * @returns {boolean} whether they have the same units
+ */
+function hasText(first, second) {
+	return (
+		lengthOf(first) === lengthOf(second) &&
+		sameText(textOf(first), textOf(second))
+	);
+}
+
+/**
+ * @param {i64} value any value
+ * @param {i64} text an atom
+ * @returns {boolean} whether they are the same string
+ */
+function isAtom(value, text) {
+	return (
+		isString(value) &&
+		(flagsOf(low32(value)) & IS_ATOM) === 0 &&
+		hasText(value, text)
+	);
 }
 
 /**
@@ -653,7 +678,11 @@ function getValue(value, name) {
 	if (isNumber(name) && isView(value)) return viewAt(value, numberOf(name));
 	const place = elementPlace(value, name);
 	if (place !== 0) return load64(place);
-	if (isNumber(name) || isNullish(value) || isString(name)) {
+	if (isString(name) && !isNullish(value)) {
+		const key = toKey(name);
+		return isNumber(key) ? get(value, key) : getCached(value, key, 0);
+	}
+	if (isNumber(name) || isNullish(value)) {
 		return get(value, isNullish(value) && isObject(name) ? name : toKey(name));
 	}
 	const top = protect(value);
@@ -743,6 +772,7 @@ module.exports = {
 	getValue,
 	instanceOf,
 	internal,
+	isAtom,
 	isBigInt,
 	isIn,
 	join,

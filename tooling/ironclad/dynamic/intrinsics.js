@@ -183,6 +183,18 @@ const INTRINSICS = {
 	STRICT_IMPORT: 284,
 	STRICT_IMPORTS: 285,
 	STRICT_CROSSED: 286,
+	// `undefined`, always: where a property nothing has is found.
+	NOTHING: 290,
+	// The methods `quick.js` and `emit.js` know the common case of.
+	STRING_CODE_AT: 291,
+	STRING_SLICE: 292,
+	ARRAY_PUSH: 293,
+	ARRAY_POP: 294,
+	MATH_FLOOR: 295,
+	MATH_ABS: 296,
+	MATH_SQRT: 297,
+	MATH_MIN: 298,
+	MATH_MAX: 299,
 	STRICT_TEMPLATES: 390,
 	STRICT_WRITERS: 391,
 	STRICT_UNREADABLE: 392,

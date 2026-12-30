@@ -43,8 +43,10 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {number=} from the local holding a scope, `-1` for the function's own
  * @property {number=} hops how many scopes above that one
  * @property {number=} slot the variable's place there
- * @property {LoweredFunction=} target the function made
+ * @property {LoweredFunction=} target the function made, or for a call the one known to be called
  * @property {boolean=} isValue whether the last item is what it gives
+ * @property {boolean=} isMethod for a property read, whether it is called at once
+ * @property {boolean=} isAdding for a property write, whether it likely adds the property
  * @property {unknown=} value the value itself, in evaluated code
  */
 
@@ -58,6 +60,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {boolean} isResumable whether it stops and goes on: a generator or an async function
  * @property {string | null} starter the library function a call of a resumable one goes to
  * @property {number} locals how many locals it has
+ * @property {boolean} isEscaping whether something but a call that knows it may call it
  * @property {Code} code what it does
  * @property {[number, number]} source where its source starts and ends in its file
  */
@@ -68,6 +71,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {LoweredFunction[]} functions its functions
  * @property {number[]} entries each file's own function
  * @property {string[]} strings its string literals
+ * @property {string[]} keys the names of its object literals, those of one side by side
  * @property {number} statics how many values are kept once made, a template's objects
  * @property {number} linker the function that names the modules to the library, `-1` without any
  * @property {number} sources the function that tells it each function's source, `-1` unless they are kept
@@ -216,6 +220,20 @@ const loop = (/** @type {string} */ name, /** @type {Code} */ body) =>
 const jump = (/** @type {string} */ name) => code("break", { name });
 
 /**
+ * @param {SyntaxTree} site a tree
+ * @param {number} node a node
+ * @returns {boolean} whether it is a function, no class
+ */
+const isFunction = (site, node) => {
+	const type = site.type(node);
+	return (
+		type === NodeType.FunctionDeclaration ||
+		type === NodeType.FunctionExpression ||
+		type === NodeType.ArrowFunctionExpression
+	);
+};
+
+/**
  * What the files of one program share: its functions, literals and statics.
  */
 class ProgramLowering {
@@ -227,6 +245,11 @@ class ProgramLowering {
 		this.functions = [];
 		/** @type {Map<string, number>} */
 		this.strings = new Map(strings.map((text, i) => [text, i]));
+		// The names of object literals, and where those of each one start.
+		/** @type {string[]} */
+		this.keys = [];
+		/** @type {Map<string, number>} */
+		this.keyLists = new Map();
 		/** @type {number} */
 		this.statics = 0;
 		/** @type {number} */
@@ -275,6 +298,21 @@ class ProgramLowering {
 	}
 
 	/**
+	 * @param {string[]} names the names of an object literal
+	 * @returns {number} where they are among those of all
+	 */
+	keyList(names) {
+		const text = names.map((name) => `${name.length}:${name}`).join("");
+		let from = this.keyLists.get(text);
+		if (from === undefined) {
+			from = this.keys.length;
+			this.keyLists.set(text, from);
+			this.keys.push(...names);
+		}
+		return from;
+	}
+
+	/**
 	 * @param {string} name what the label is for
 	 * @returns {string} a label nothing else has
 	 */
@@ -309,6 +347,9 @@ class FileLowering {
 		// Whether it has an `import()`, so that the library must know what it may import.
 		/** @type {boolean} */
 		this.isImporting = false;
+		// Each function named by a call, by its node, filled in once it is lowered.
+		/** @type {Map<number, LoweredFunction>} */
+		this.known = new Map();
 		// Whether its own statements await.
 		/** @type {boolean} */
 		this.hasAwait = false;
@@ -339,6 +380,30 @@ class FileLowering {
 		const body = lowering.lowerFile(statements, parameters);
 		({ hasAwait: this.hasAwait } = lowering);
 		return lowering.finish(this.unit.file, parameters.length, 0, body);
+	}
+
+	/**
+	 * @param {number} node a function's node
+	 * @returns {LoweredFunction} the function, lowered already or later
+	 */
+	knownFunction(node) {
+		let target = this.known.get(node);
+		if (target === undefined) {
+			target = {
+				name: "",
+				index: -1,
+				length: 0,
+				flags: 0,
+				isResumable: false,
+				starter: null,
+				locals: 0,
+				code: EMPTY,
+				source: [0, 0],
+				isEscaping: !this.analysis.bound.has(node)
+			};
+			this.known.set(node, target);
+		}
+		return target;
 	}
 
 	/**
@@ -449,8 +514,18 @@ class FunctionLowering {
 						: null,
 			locals: this.locals,
 			code: body,
-			source: this.source
+			source: this.source,
+			isEscaping: true
 		};
+		if (this.info.node !== 0) {
+			const known = this.file.knownFunction(this.info.node);
+			if (known.index === -1) {
+				const { isEscaping } = known;
+				Object.assign(known, lowered, { isEscaping });
+				this.program.functions.push(known);
+				return known;
+			}
+		}
 		this.program.functions.push(lowered);
 		return lowered;
 	}
@@ -685,6 +760,11 @@ class FunctionLowering {
 				isValue: true
 			});
 		}
+		this.escape(variable);
+		if (!reference.checked && !variable.isAssigned && variable.init !== 0) {
+			const constant = this.constant(variable.init);
+			if (constant !== null) return constant;
+		}
 		const value = this.readVariable(variable, this.scope);
 		// The library's files run in an order that initializes each name first.
 		return reference.checked &&
@@ -692,6 +772,61 @@ class FunctionLowering {
 			(variable.kind !== "import" || variable.isLate)
 			? run("checkReady", value, this.program.string(name))
 			: value;
+	}
+
+	/**
+	 * @param {Variable} variable a variable whose value goes somewhere
+	 * @returns {void}
+	 */
+	escape(variable) {
+		if (variable.init !== 0 && isFunction(this.site, variable.init)) {
+			this.file.knownFunction(variable.init).isEscaping = true;
+		}
+	}
+
+	/**
+	 * @param {number} callee what is called
+	 * @returns {{ value: Code, target: LoweredFunction } | null} its value and the function it is known to be, `null` for any other
+	 */
+	knownCallee(callee) {
+		const { site } = this;
+		if (site.type(callee) !== NodeType.Identifier) return null;
+		const { variable, checked, objects } = this.referenceOf(callee);
+		if (
+			variable === null ||
+			checked ||
+			objects.length > 0 ||
+			variable.isAssigned ||
+			variable.init === 0 ||
+			!isFunction(site, variable.init)
+		) {
+			return null;
+		}
+		return {
+			value: this.readVariable(variable, this.scope),
+			target: this.file.knownFunction(variable.init)
+		};
+	}
+
+	/**
+	 * @param {number} node an expression
+	 * @returns {Code | null} its value when it is a number, a string or the like as written
+	 */
+	constant(node) {
+		const { site } = this;
+		if (site.type(node) === NodeType.UnaryExpression) {
+			const operand = fieldOf(site, Field.argument, node);
+			return site.textOf(Part.operator, node) === "-" &&
+				site.type(operand) === NodeType.Literal &&
+				typeof site.value(operand) === "number"
+				? number(-(/** @type {number} */ (site.value(operand))))
+				: null;
+		}
+		return site.type(node) === NodeType.Literal &&
+			(site.textOf(Part.raw, node) === "null" ||
+				["boolean", "number", "string"].includes(typeof site.value(node)))
+			? this.lowerLiteral(node)
+			: null;
 	}
 
 	/**
@@ -1160,7 +1295,7 @@ class FunctionLowering {
 	 */
 	setFields(object) {
 		const { variable } = this.file.analysis.hidden("%fields", this.scope);
-		if (variable === null) return EMPTY;
+		if (variable === null || variable.isEmpty) return EMPTY;
 		const fields = this.readVariable(variable, this.scope);
 		return when(
 			not(same(fields, undefinedCode())),
@@ -1449,12 +1584,23 @@ class FunctionLowering {
 			steps.push(
 				setLocal(
 					made,
-					run(
-						"constructArray",
-						run("getPrototype", code("callee")),
-						code("newTarget"),
-						code("rest", { index: 0 })
-					)
+					this.program.isEvaluated
+						? run(
+								"constructArray",
+								run("getPrototype", code("callee")),
+								code("newTarget"),
+								code("rest", { index: 0 })
+							)
+						: run(
+								"construct",
+								run("getPrototype", code("callee")),
+								code("newTarget"),
+								code("intrinsicCall", { name: "argumentCount", items: [] }),
+								code("intrinsicCall", {
+									name: "argumentsFrom",
+									items: [int(0)]
+								})
+							)
 				),
 				inner.setFields(local(made)),
 				code("return", { items: [local(made)] })
@@ -1837,10 +1983,17 @@ class FunctionLowering {
 		}
 		if (!isComputed) {
 			const name = site.name(property);
+			const { kind } = this.info;
+			const isBuilding =
+				site.type(object) === NodeType.ThisExpression &&
+				(kind === "constructor" || kind === "derived");
 			return {
 				before,
 				read: () => this.member(local(held), name),
-				write: (value) => this.setMember(local(held), name, value)
+				write: (value) => ({
+					...this.setMember(local(held), name, value),
+					isAdding: isBuilding
+				})
 			};
 		}
 		const key = this.local();
@@ -1921,6 +2074,58 @@ class FunctionLowering {
 		}
 		const place = this.place(pattern);
 		steps.push(...place.before, place.write(value));
+	}
+
+	/**
+	 * Gives the names of `[a, b]` the values of `[b, a]` without an array, as
+	 * long as the program left alone how arrays iterate.
+	 * @param {number} pattern the pattern
+	 * @param {number} value the expression its value is
+	 * @param {boolean} isBinding whether it declares its names
+	 * @returns {Code[] | null} what does it, then the array; `null` for a pattern with more than names or a value with more than elements
+	 */
+	bindTuple(pattern, value, isBinding) {
+		const { site } = this;
+		if (
+			this.program.isEvaluated ||
+			site.type(pattern) !== NodeType.ArrayPattern ||
+			site.type(value) !== NodeType.ArrayExpression
+		) {
+			return null;
+		}
+		const targets = listOf(site, Field.elements, pattern);
+		const items = listOf(site, Field.elements, value);
+		if (
+			targets.length > 8 ||
+			items.length < targets.length ||
+			items.length > 8 ||
+			targets.some(
+				(target) =>
+					target === 0 ||
+					site.type(target) !== NodeType.Identifier ||
+					this.referenceOf(target).objects.length > 0
+			) ||
+			items.some(
+				(item) => item === 0 || site.type(item) === NodeType.SpreadElement
+			)
+		) {
+			return null;
+		}
+		const held = items.map(() => this.local());
+		const array = () => code("array", { items: held.map(local) });
+		/** @type {Code[]} */
+		const plain = [];
+		for (const [i, target] of targets.entries()) {
+			this.bindPattern(target, local(held[i]), isBinding, plain);
+		}
+		/** @type {Code[]} */
+		const slow = [];
+		this.bindArray(pattern, array(), isBinding, slow);
+		return [
+			...items.map((item, i) => setLocal(held[i], this.lower(item))),
+			when(run("iterateUnchanged"), seq(plain), seq(slow)),
+			array()
+		];
 	}
 
 	/**
@@ -2750,6 +2955,7 @@ class FunctionLowering {
 					const owner = variable.scope.owner.body;
 					while (body !== owner && body.parent !== null) body = body.parent;
 					const outerVariable = body.variables.get(variable.name);
+					this.escape(variable);
 					const value = this.readVariable(variable, this.scope);
 					steps.push(
 						this.isDeclaredAround(body)
@@ -2972,9 +3178,15 @@ class FunctionLowering {
 				);
 				continue;
 			}
-			const made = this.lower(init);
-			this.patternSource = this.calleeText(init);
-			this.bindPattern(id, made, kind !== "var", steps);
+			const isBinding = kind !== "var";
+			const tuple = isUsing ? null : this.bindTuple(id, init, isBinding);
+			if (tuple === null) {
+				const made = this.lower(init);
+				this.patternSource = this.calleeText(init);
+				this.bindPattern(id, made, isBinding, steps);
+			} else {
+				steps.push(...tuple.slice(0, -1));
+			}
 		}
 	}
 
@@ -3781,6 +3993,10 @@ class FunctionLowering {
 				name === "" ? null : this.program.string(name),
 				name
 			);
+		if (type === NodeType.ArrayPattern) {
+			const steps = this.bindTuple(left, right, false);
+			if (steps !== null) return valueOf(...steps);
+		}
 		if (type === NodeType.ArrayPattern || type === NodeType.ObjectPattern) {
 			const steps = [setLocal(held, this.lower(right))];
 			this.patternSource = this.calleeText(fieldOf(site, Field.right, node));
@@ -3863,10 +4079,50 @@ class FunctionLowering {
 
 	/**
 	 * @param {number} node an object literal
+	 * @returns {Code | null} the object made at once, `null` unless each property is a name written once and a value
+	 */
+	lowerPlainObject(node) {
+		const { site } = this;
+		const properties = listOf(site, Field.properties, node);
+		if (properties.length === 0 || properties.length > 64) return null;
+		/** @type {Set<string>} */
+		const names = new Set();
+		for (const item of properties) {
+			if (
+				site.type(item) === NodeType.SpreadElement ||
+				site.flag(Flag.computed, item) ||
+				site.flag(Flag.method, item) ||
+				site.textOf(Part.kind, item) !== "init"
+			) {
+				return null;
+			}
+			const name = this.keyText(fieldOf(site, Field.key, item));
+			if (name === "__proto__" || this.key(name).op === "number") return null;
+			names.add(name);
+		}
+		if (names.size !== properties.length) return null;
+		const list = [...names];
+		return code("object", {
+			index: this.program.keyList(list),
+			items: properties.map((item, i) =>
+				this.lowerNamed(
+					fieldOf(site, Field.value, item),
+					this.program.string(list[i]),
+					list[i]
+				)
+			)
+		});
+	}
+
+	/**
+	 * @param {number} node an object literal
 	 * @returns {Code} the object
 	 */
 	lowerObject(node) {
 		const { site } = this;
+		// Code evaluated at run time is made of fewer operations.
+		const plain = this.program.isEvaluated ? null : this.lowerPlainObject(node);
+		if (plain !== null) return plain;
 		const object = this.local();
 		/** @type {Code[]} */
 		const steps = [setLocal(object, run("newPlain"))];
@@ -4006,6 +4262,7 @@ class FunctionLowering {
 		const callee = fieldOf(site, Field.callee, node);
 		if (type === NodeType.NewExpression) {
 			const held = this.local();
+			const target = this.knownClass(callee);
 			return valueOf(
 				setLocal(held, this.lower(callee)),
 				hasSpread
@@ -4021,7 +4278,8 @@ class FunctionLowering {
 								local(held),
 								...items.map((item) => this.lower(item))
 							],
-							name: this.calleeText(callee)
+							name: this.calleeText(callee),
+							target
 						})
 			);
 		}
@@ -4059,6 +4317,41 @@ class FunctionLowering {
 			),
 			local(meta)
 		);
+	}
+
+	/**
+	 * @param {number} callee what `new` is given
+	 * @returns {LoweredFunction | undefined} the constructor it is known to be, of a class without a parent
+	 */
+	knownClass(callee) {
+		const { site } = this;
+		if (site.type(callee) !== NodeType.Identifier) return undefined;
+		const { variable, checked, objects } = this.referenceOf(callee);
+		if (
+			variable === null ||
+			checked ||
+			objects.length > 0 ||
+			variable.isAssigned ||
+			variable.init === 0
+		) {
+			return undefined;
+		}
+		const type = site.type(variable.init);
+		if (
+			(type !== NodeType.ClassDeclaration &&
+				type !== NodeType.ClassExpression) ||
+			fieldOf(site, Field.superClass, variable.init) !== 0
+		) {
+			return undefined;
+		}
+		const constructor = listOf(
+			site,
+			Field.body,
+			fieldOf(site, Field.body, variable.init)
+		).find((element) => site.textOf(Part.kind, element) === "constructor");
+		return constructor === undefined
+			? undefined
+			: this.file.knownFunction(fieldOf(site, Field.value, constructor));
 	}
 
 	/**
@@ -4158,10 +4451,13 @@ class FunctionLowering {
 				);
 			}
 			const receiver = this.local();
+			const from = this.optional(inner, this.lower(object));
+			const read = this.readMember(inner, local(receiver));
 			return valueOf(
-				setLocal(receiver, this.optional(inner, this.lower(object))),
+				setLocal(receiver, from),
 				finish(
-					this.optional(node, this.readMember(inner, local(receiver))),
+					// A global object like `Math` has its methods itself.
+					this.optional(node, { ...read, isMethod: from.op !== "global" }),
 					local(receiver)
 				)
 			);
@@ -4214,6 +4510,13 @@ class FunctionLowering {
 					...steps,
 					finish(this.optional(node, local(held)), local(target))
 				);
+			}
+		}
+		if (makeArgs !== null) {
+			const known = this.knownCallee(inner);
+			if (known !== null) {
+				const { value, target } = known;
+				return { ...finish(value, undefinedCode()), target };
 			}
 		}
 		return finish(this.optional(node, this.lower(callee)), undefinedCode());
@@ -4271,6 +4574,7 @@ class FunctionLowering {
 	 * @returns {Code} the new `this`
 	 */
 	lowerSuper(items) {
+		const { site } = this;
 		const parent = this.local();
 		const made = this.local();
 		const { variable } = this.file.analysis.hidden("this", this.scope);
@@ -4278,12 +4582,20 @@ class FunctionLowering {
 			setLocal(parent, run("getPrototype", this.hidden("%callee"))),
 			setLocal(
 				made,
-				run(
-					"constructArray",
-					local(parent),
-					this.hidden("new.target"),
-					this.lowerArray(items)
-				)
+				items.some((item) => site.type(item) === NodeType.SpreadElement)
+					? run(
+							"constructArray",
+							local(parent),
+							this.hidden("new.target"),
+							this.lowerArray(items)
+						)
+					: code("construct", {
+							items: [
+								local(parent),
+								this.hidden("new.target"),
+								...items.map((item) => this.lower(item))
+							]
+						})
 			),
 			when(
 				not(
@@ -4423,7 +4735,8 @@ const lowerLinker = (program, linked, files, entries) => {
 		starter: null,
 		locals: 0,
 		code: seq(steps),
-		source: [0, 0]
+		source: [0, 0],
+		isEscaping: true
 	});
 	return program.functions.length - 1;
 };
@@ -4464,7 +4777,8 @@ const lowerSources = (program, units, counts) => {
 				program.string(places.join(" "))
 			)
 		),
-		source: [0, 0]
+		source: [0, 0],
+		isEscaping: true
 	});
 	return functions.length - 1;
 };
@@ -4547,6 +4861,7 @@ const lowerProgram = (
 			functions: program.functions,
 			entries,
 			strings: [...program.strings.keys()],
+			keys: program.keys,
 			statics: program.statics,
 			linker,
 			sources
@@ -4706,6 +5021,7 @@ const shareVariables = (program, parsed, linked) => {
 
 module.exports = {
 	ACCESSOR,
+	FAIL_CLASS_CALL,
 	FAIL_NOT_DEFINED,
 	FAIL_NO_SUPER,
 	FAIL_UNINITIALIZED,

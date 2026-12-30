@@ -1018,6 +1018,8 @@ defineMethods(prototype, {
 
 const objectToString = runtime.OBJECT_PROTOTYPE().toString;
 runtime.ARRAY_VALUES(prototype.values);
+runtime.ARRAY_PUSH(prototype.push);
+runtime.ARRAY_POP(prototype.pop);
 defineValue(
 	prototype,
 	runtime.SYMBOL_ITERATOR(),

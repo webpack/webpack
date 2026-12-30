@@ -16,6 +16,7 @@ const fs = require("fs");
 const path = require("path");
 const v8 = require("v8");
 const { compile } = require("../compile");
+const { HEAP_START } = require("../heap");
 const { planBoundary } = require("./boundary");
 const { linkBoundary } = require("./crossings");
 const { ProgramEmitter } = require("./emit");
@@ -53,6 +54,8 @@ const RUNTIME_FILE = path.join(__dirname, "runtime.js");
 const LIBRARY = path.join(__dirname, "library");
 const PARSER = path.join(__dirname, "../../../lib");
 // What compiles source text at run time: the first file, then those of the
+// A block's header: see `heap.js`.
+const HEADER = 8;
 // parser and the lowering that it reaches. The others they name are never loaded.
 const EVALUATOR = fs.realpathSync(path.join(__dirname, "evaluator.js"));
 const EVALUATOR_FILES = new Set(
@@ -186,6 +189,7 @@ const findCollecting = () => {
 		"json.js",
 		"objects.js",
 		"operators.js",
+		"quick.js",
 		"runtime.js",
 		"texts.js",
 		"unicode.js"
@@ -583,14 +587,14 @@ const addCrossing = (module, binaryen) => {
  * @param {BinaryenModule} module the module
  * @param {Binaryen} binaryen Binaryen
  * @param {LoweredProgram} program the program
- * @param {{ units: Unit[], first: number, prefix: string, tableBase: number, signatures: Map<string, RuntimeSignature>, isSplit: boolean, cold: number }} options its files, the place of the first one among all, what its names start with, where its functions go in the table, the runtime's signatures, whether that is another module and how many functions are cold
- * @returns {string} the function that starts it
+ * @param {{ units: Unit[], first: number, prefix: string, tableBase: number, signatures: Map<string, RuntimeSignature>, isSplit: boolean, base: number | undefined, cold: number }} options its files, the place of the first one among all, what its names start with, where its functions go in the table, the runtime's signatures, whether that is another module, where its values are when that is fixed and how many functions are cold
+ * @returns {{ start: string, end: number }} the function that starts it, and where its values end
  */
 const addProgram = (
 	module,
 	binaryen,
 	program,
-	{ units, first, prefix, tableBase, signatures, isSplit, cold }
+	{ units, first, prefix, tableBase, signatures, isSplit, base, cold }
 ) => {
 	const { i32, i64, none } = binaryen;
 	const names = isSplit ? new Map() : exportedFunctions(module, binaryen);
@@ -634,6 +638,7 @@ const addProgram = (
 		tag: TAG,
 		memory: MEMORY,
 		tableBase,
+		base,
 		isShared: hasInterpreter,
 		cold
 	});
@@ -668,7 +673,17 @@ const addProgram = (
 	const isLibrary = first === 0;
 	/** @type {number[]} */
 	const steps = [];
-	if (isLibrary) steps.push(call("start", [], none));
+	const end = base === undefined ? 0 : (base + emitter.size() + 15) & -16;
+	if (isLibrary) {
+		steps.push(
+			call(
+				"reserve",
+				[module.i32.const(base || 0), module.i32.const(end)],
+				none
+			),
+			call("start", [], none)
+		);
+	}
 	if (hasInterpreter) {
 		for (const [i, address] of [INTERPRETER_PLACE, CROSSING_PLACE].entries()) {
 			steps.push(
@@ -686,9 +701,7 @@ const addProgram = (
 	/** @type {number[]} */
 	const fill = [];
 	if (isLibrary) {
-		fill.push(
-			call("startKeys", [module.global.get(`${prefix}base`, i32)], none)
-		);
+		fill.push(call("startKeys", [module.i32.const(base || 0)], none));
 	}
 	const run = (/** @type {number} */ index) =>
 		module.drop(
@@ -843,7 +856,7 @@ const addProgram = (
 			)
 		);
 	}
-	return start;
+	return { start, end };
 };
 
 /**
@@ -889,21 +902,24 @@ const addHook = (module, binaryen, hook, name) => {
  * @param {LoweredProgram} program the library
  * @param {Unit[]} units its files
  * @param {Map<string, RuntimeSignature>} signatures the runtime's signatures
- * @returns {void}
+ * @param {number} base where its values in memory start
+ * @returns {number} where they end
  */
-const addLibrary = (module, binaryen, program, units, signatures) => {
-	const start = addProgram(module, binaryen, program, {
+const addLibrary = (module, binaryen, program, units, signatures, base) => {
+	const { start, end } = addProgram(module, binaryen, program, {
 		units,
 		first: 0,
 		prefix: "library:",
 		tableBase: 0,
 		signatures,
 		isSplit: false,
+		base,
 		// The evaluator's own files are a parser, which is all but cold.
 		cold: program.entries[units.filter((unit) => unit.isLibrary).length - 1] + 1
 	});
 	module.addFunctionExport(start, "startLibrary");
 	for (const [hook, name] of HOOKS) addHook(module, binaryen, hook, name);
+	return end;
 };
 
 /**
@@ -913,6 +929,8 @@ const addLibrary = (module, binaryen, program, units, signatures) => {
  * @property {Map<string, RuntimeSignature>} signatures the runtime's functions
  * @property {number} functions how many functions of the table it takes
  * @property {number} units how many files it has
+ * @property {number} base where its values in memory start, with the whole library or a part
+ * @property {number} statics where those of the whole library end
  * @property {Uint8Array} runtime the runtime alone, for a program with only what it reaches of the library
  * @property {LibraryParts=} parts what the library is made of, for that; none with the evaluator, which may ask for any of it
  */
@@ -1014,10 +1032,30 @@ const libraryUnits = async (parts) => {
 };
 
 /**
+ * @param {Uint8Array} binary the runtime
+ * @returns {number} where its heap starts, past what it lays out itself: the first word of its memory, `0` when it lays out nothing
+ */
+const heapStart = (binary) => {
+	const module = new WebAssembly.Module(
+		/** @type {Uint8Array<ArrayBuffer>} */ (binary)
+	);
+	/** @type {WebAssembly.Imports} */
+	const imports = {};
+	for (const { module: from, name } of WebAssembly.Module.imports(module)) {
+		if (imports[from] === undefined) imports[from] = {};
+		imports[from][name] = () => 0;
+	}
+	const { memory } = new WebAssembly.Instance(module, imports).exports;
+	const { buffer } = /** @type {WebAssembly.Memory} */ (memory);
+	return new DataView(buffer).getInt32(0, true) || HEAP_START;
+};
+
+/**
  * What a library is added to.
  * @typedef {object} Runtime
  * @property {Uint8Array} runtime its module, its functions named
  * @property {Map<string, RuntimeSignature>} signatures its functions
+ * @property {number} base where the library's values in memory start
  */
 
 /**
@@ -1148,7 +1186,8 @@ const buildRuntime = async (evaluates, boundary) => {
 			runtime: withSettings(binaryen, { debugInfo: true, optimize: 0 }, () =>
 				module.emitBinary()
 			),
-			signatures
+			signatures,
+			base: heapStart(binary) + HEADER
 		};
 	} finally {
 		module.dispose();
@@ -1164,7 +1203,7 @@ const buildRuntime = async (evaluates, boundary) => {
 const buildLibrary = async (linked, boundary) => {
 	const evaluates = linked.includes(EVALUATOR_PART);
 	const binaryen = await loadBinaryen();
-	const { runtime, signatures } = await buildRuntime(evaluates, boundary);
+	const { runtime, signatures, base } = await buildRuntime(evaluates, boundary);
 	const units = await libraryUnits(linked);
 	/** @type {LibraryParts | undefined} */
 	let parts;
@@ -1185,7 +1224,7 @@ const buildLibrary = async (linked, boundary) => {
 	const module = binaryen.readBinary(runtime);
 	try {
 		module.setFeatures(features(binaryen, boundary));
-		addLibrary(module, binaryen, program, units, signatures);
+		const end = addLibrary(module, binaryen, program, units, signatures, base);
 		module.addTableExport(TABLE, "table");
 		if (!module.validate()) {
 			throw new Error("the dynamic library is not valid WebAssembly");
@@ -1198,7 +1237,9 @@ const buildLibrary = async (linked, boundary) => {
 				functions: program.functions.length + (evaluates ? 2 : 0),
 				units: units.length,
 				runtime,
-				parts
+				parts,
+				base,
+				statics: end
 			};
 		});
 	} finally {
@@ -1481,6 +1522,7 @@ const compileDynamic = async (
 				? await loadMixedLibrary(boundary, linked)
 				: { ...library, ...(await loadMixedRuntime(boundary)) };
 	}
+	let base = isSplit ? undefined : library.statics;
 	const module = isSplit
 		? new binaryen.Module()
 		: binaryen.readBinary(reached === null ? library.binary : library.runtime);
@@ -1498,15 +1540,16 @@ const compileDynamic = async (
 			);
 		}
 		if (reached !== null) {
-			addLibrary(
+			base = addLibrary(
 				module,
 				binaryen,
 				reached.program,
 				reached.units,
-				library.signatures
+				library.signatures,
+				library.base
 			);
 		}
-		const start = addProgram(module, binaryen, program, {
+		const { start, end } = addProgram(module, binaryen, program, {
 			units,
 			first,
 			prefix: "program:",
@@ -1514,8 +1557,33 @@ const compileDynamic = async (
 				reached === null ? library.functions : reached.program.functions.length,
 			signatures: library.signatures,
 			isSplit,
+			base,
 			cold: isSmall ? program.functions.length : 0
 		});
+		if (!isSplit) {
+			// The program's values go after the library's: both are made room for first.
+			const names = exportedFunctions(module, binaryen);
+			module.addFunction(
+				"program:startLibrary",
+				binaryen.none,
+				binaryen.none,
+				[],
+				module.block(null, [
+					module.call(
+						/** @type {string} */ (names.get("reserve")),
+						[module.i32.const(library.base), module.i32.const(end)],
+						binaryen.none
+					),
+					module.call(
+						/** @type {string} */ (names.get("startLibrary")),
+						[],
+						binaryen.none
+					)
+				])
+			);
+			module.removeExport("startLibrary");
+			module.addFunctionExport("program:startLibrary", "startLibrary");
+		}
 		module.addFunctionExport(start, "startProgram");
 		const kept = new Set([
 			...HOST_FUNCTIONS,

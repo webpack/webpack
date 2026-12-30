@@ -87,11 +87,18 @@ const {
 	writeBytes
 } = require("./buffers");
 const {
+	EPOCH,
 	HOME_REALM,
 	INTRINSICS,
 	IS_ABROAD,
+	ITERATION_EPOCH,
+	ITERATION_METHOD,
+	ITERATION_NEXT,
+	OBJECT_ELEMENTS,
+	OBJECT_ELEMENT_COUNT,
 	TAG_INTERNAL,
 	addCaches,
+	addFlags,
 	addRoots,
 	collect,
 	collectionsRun,
@@ -102,6 +109,7 @@ const {
 	holeValue,
 	isNullish,
 	isObject,
+	isString,
 	isSymbol,
 	liveCells,
 	makeLiterals,
@@ -205,6 +213,7 @@ const {
 } = require("./math");
 const {
 	CLASS_ARRAY,
+	IS_PROTOTYPE,
 	addPrivate,
 	call,
 	callHook,
@@ -213,8 +222,10 @@ const {
 	classPrototype,
 	construct,
 	copyCode,
+	copyPlain,
 	coroutineShape,
 	createFrom,
+	createInstance,
 	dataOf,
 	define,
 	defineCached,
@@ -222,11 +233,13 @@ const {
 	deleteProperty,
 	elementPlace,
 	enterRealm,
+	enumerableNames,
 	extraOf,
 	fail,
 	failStack,
 	fillAccessor,
 	foundFlags,
+	foundPlace,
 	foundValue,
 	functionIndex,
 	functionPlace,
@@ -238,6 +251,7 @@ const {
 	getOwn,
 	getPrivate,
 	getPrototype,
+	getSeen,
 	getterOf,
 	has,
 	hasPrivate,
@@ -248,6 +262,7 @@ const {
 	isConstructor,
 	isExtensible,
 	isFast,
+	isListed,
 	keyValue,
 	linkClass,
 	listsAlone,
@@ -256,6 +271,7 @@ const {
 	newAccessor,
 	newArray,
 	newFunction,
+	newLiteral,
 	newObject,
 	newPlain,
 	newPrivate,
@@ -264,6 +280,8 @@ const {
 	ownKeys,
 	preventExtensions,
 	protect,
+	protectFour,
+	protectTwo,
 	proxyHandler,
 	proxyTarget,
 	push,
@@ -296,6 +314,7 @@ const {
 	compare,
 	getValue,
 	instanceOf,
+	isAtom,
 	isBigInt,
 	isIn,
 	join,
@@ -317,6 +336,7 @@ const {
 	typeOf,
 	unary
 } = require("./operators");
+const { quickCodeAt, quickPop, quickPush, quickSlice } = require("./quick");
 const {
 	findMatch,
 	matchEdge,
@@ -394,6 +414,9 @@ const CLASS_SET = 53;
 const CLASS_MAP_ITERATOR = 54;
 const CLASS_SET_ITERATOR = 55;
 
+// A block's header: see `heap.js`.
+const HEADER = 8;
+
 const FAIL_NOT_ITERABLE = 26;
 const FAIL_NOT_AN_OBJECT = 27;
 const FAIL_NOT_FUNCTION = 1;
@@ -465,12 +488,54 @@ function isPlainlyIterable(value) {
 	) {
 		return false;
 	}
-	return iteratesWith(
+	if (isUnchanged()) return !getOwn(value, intrinsic(SYMBOL_ITERATOR));
+	const does = iteratesWith(
 		value,
 		ARRAY_VALUES,
 		ARRAY_ITERATOR_PROTOTYPE,
 		ARRAY_ITERATOR_NEXT
 	);
+	if (does && !getOwn(value, intrinsic(SYMBOL_ITERATOR))) seeIteration();
+	return does;
+}
+
+/**
+ * @returns {boolean} whether arrays were seen to iterate as they do unless a program changes that, and still do
+ */
+function isUnchanged() {
+	return (
+		load32(ITERATION_EPOCH) === load32(EPOCH) &&
+		load64(load32(ITERATION_METHOD)) === intrinsic(ARRAY_VALUES) &&
+		load64(load32(ITERATION_NEXT)) === intrinsic(ARRAY_ITERATOR_NEXT)
+	);
+}
+
+/**
+ * @returns {boolean} whether an array literal iterates as arrays do unless a program changes that
+ */
+function iterateUnchanged() {
+	return isUnchanged() || isPlainlyIterable(newArray(0, 0));
+}
+
+/**
+ * Remembers that arrays iterate as they do unless a program changes that, and
+ * where it could, until an object all of them read gains or loses a property.
+ * @returns {void}
+ */
+function seeIteration() {
+	const array = intrinsic(ARRAY_PROTOTYPE);
+	if (!getOwn(array, intrinsic(SYMBOL_ITERATOR))) return;
+	store32(ITERATION_METHOD, foundPlace());
+	const iterator = intrinsic(ARRAY_ITERATOR_PROTOTYPE);
+	if (!getOwn(iterator, intrinsic(WORD_NEXT))) return;
+	store32(ITERATION_NEXT, foundPlace());
+	let above = iterator;
+	while (isObject(above)) {
+		addFlags(low32(above), IS_PROTOTYPE);
+		above = getPrototype(above);
+	}
+	addFlags(low32(array), IS_PROTOTYPE);
+	store32(ITERATION_EPOCH, load32(EPOCH));
 }
 
 /**
@@ -613,6 +678,17 @@ function stepIterator(iterator) {
 	const record = low32(iterator);
 	if (load64(record + ENDED) !== undefinedValue()) return holeValue();
 	const items = load64(record + ITEMS);
+	if (isObject(items)) {
+		const index = numberOf(load64(record + INDEX));
+		const object = low32(items);
+		if (index < load32(object + OBJECT_ELEMENT_COUNT)) {
+			const held = load64(load32(object + OBJECT_ELEMENTS) + (index | 0) * 8);
+			if (held !== holeValue()) {
+				store64(record + INDEX, fromNumber(index + 1));
+				return held;
+			}
+		}
+	}
 	if (tagOf(items) === TAG_INTERNAL) {
 		const item = stepCursor(items, load64(record + INDEX));
 		if (item === holeValue()) store64(record + ENDED, fromInt(1));
@@ -762,6 +838,7 @@ function spread(array, value) {
 function copyProperties(target, source, excluded) {
 	if (isNullish(source)) return;
 	const from = toObject(source);
+	if (copyPlain(target, from, excluded)) return;
 	const top = protect(target);
 	protect(from);
 	protect(excluded);
@@ -770,24 +847,11 @@ function copyProperties(target, source, excluded) {
 	const count = numberOf(dataOf(keys));
 	for (let i = 0; i < count; i++) {
 		const key = toKey(get(keys, fromInt(i)));
-		if (isObject(excluded) && includes(excluded, key)) continue;
+		if (isListed(excluded, key)) continue;
 		if (!getOwn(from, key) || (foundFlags() & 2) === 0) continue;
 		defineData(target, key, get(from, key), 7);
 	}
 	unprotect(top);
-}
-
-/**
- * @param {i64} keys an array of keys
- * @param {i64} key a key
- * @returns {boolean} whether it is one of them
- */
-function includes(keys, key) {
-	const count = numberOf(dataOf(keys));
-	for (let i = 0; i < count; i++) {
-		if (toKey(get(keys, fromInt(i))) === key) return true;
-	}
-	return false;
 }
 
 /**
@@ -800,6 +864,31 @@ function restArray(count, args, from) {
 	return count > from
 		? newArray(count - from, args + from * 8)
 		: newArray(0, 0);
+}
+
+/**
+ * @param {i64} callee what is called
+ * @param {i64} receiver what `this` is
+ * @param {i64} name how the source names the callee
+ * @param {i32} count how many of the arguments below it takes
+ * @param {i64} first an argument
+ * @param {i64} second another
+ * @param {i64} third a third
+ * @param {i64} fourth a fourth
+ * @returns {i64} what it returned
+ */
+function callMethod(
+	callee,
+	receiver,
+	name,
+	count,
+	first,
+	second,
+	third,
+	fourth
+) {
+	if (!isCallable(callee)) failCall(callee, name);
+	return callWith(callee, receiver, count, first, second, third, fourth);
 }
 
 /**
@@ -1021,7 +1110,9 @@ function returnOf(iterator) {
  */
 function getSuper(home, key, receiver) {
 	if (!isObject(home)) fail(FAIL_GET_OF_NULLISH, home, keyValue(key));
-	return getFrom(home, key, receiver);
+	return isString(key)
+		? getSeen(home, key, receiver, 0)
+		: getFrom(home, key, receiver);
 }
 
 /**
@@ -1176,21 +1267,40 @@ function failCall(value, name) {
 }
 
 /**
- * What a program keeps outside its functions: its literals and other values
- * made once, then its inline caches.
- * @param {i32} count how many values
- * @param {i32} bytes how many bytes the caches take
- * @returns {i32} where they are
+ * @param {i32} bytes how many a program's literals, statics and caches take
+ * @returns {i32} where they go
  */
-function newStatics(count, bytes) {
-	const base = allocatePermanent(count * 8 + bytes + 8);
+function newStatics(bytes) {
+	const base = allocatePermanent(bytes + 8);
 	if (base === 0) trap();
+	return base;
+}
+
+/**
+ * Makes room at the start of the heap, before anything else is there, for what
+ * the compiler gave fixed addresses.
+ * @param {i32} base where that starts, the heap's first block
+ * @param {i32} end where it ends
+ * @returns {void}
+ */
+function reserve(base, end) {
+	// A program has made room for more already.
+	if (load32(0) !== base - HEADER) return;
+	if (allocatePermanent(end - base) !== base) trap();
+}
+
+/**
+ * @param {i32} base where a program's literals and statics are, then its caches
+ * @param {i32} count how many values the first two are
+ * @param {i32} bytes how many bytes the last ones take
+ * @returns {void}
+ */
+function startStatics(base, count, bytes) {
 	for (let i = 0; i < count; i++) store64(base + i * 8, holeValue());
 	const caches = base + count * 8;
 	for (let at = 0; at < bytes; at += 8) store64(caches + at, BigInt(0));
 	addRoots(base, count);
 	addCaches(caches, bytes);
-	return base;
 }
 
 /**
@@ -1263,6 +1373,7 @@ module.exports = {
 	call,
 	callArray,
 	callHook,
+	callMethod,
 	calleeOf,
 	catchInterpreted,
 	cbrt,
@@ -1292,6 +1403,7 @@ module.exports = {
 	cosh,
 	countHeld,
 	createFrom,
+	createInstance,
 	cursorKey,
 	cursorValue,
 	dataOf,
@@ -1309,6 +1421,7 @@ module.exports = {
 	elementAt,
 	enterInterpreted,
 	enterRealm,
+	enumerableNames,
 	escapePattern,
 	exp,
 	expm1,
@@ -1361,6 +1474,7 @@ module.exports = {
 	intrinsic,
 	intrinsicOf,
 	isArray,
+	isAtom,
 	isBigInt,
 	isBigIntTrue,
 	isCallable,
@@ -1382,6 +1496,7 @@ module.exports = {
 	isTextBefore,
 	isTracking,
 	isView,
+	iterateUnchanged,
 	iteratorMethod,
 	iteratorOf,
 	iteratorTarget,
@@ -1424,6 +1539,7 @@ module.exports = {
 	newCursor,
 	newFunction,
 	newInterpreted,
+	newLiteral,
 	newMatch,
 	newObject,
 	newPlain,
@@ -1454,11 +1570,17 @@ module.exports = {
 	precisionText,
 	preventExtensions,
 	protect,
+	protectFour,
+	protectTwo,
 	proxyHandler,
 	proxyTarget,
 	push,
 	pushAll,
 	pushHole,
+	quickCodeAt,
+	quickPop,
+	quickPush,
+	quickSlice,
 	quoteText,
 	radixText,
 	readBytes,
@@ -1475,6 +1597,7 @@ module.exports = {
 	repeatText,
 	replaceByText,
 	replaceElements,
+	reserve,
 	resizeBytes,
 	restArray,
 	restOf,
@@ -1525,6 +1648,7 @@ module.exports = {
 	startIterator,
 	startKeys,
 	startSlowIterator,
+	startStatics,
 	stepIterator,
 	stopOf,
 	stress,

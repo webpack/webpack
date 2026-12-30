@@ -223,6 +223,10 @@ const namesOf = (value, areSymbols) => {
  */
 const enumerableOf = (value, kind) => {
 	const object = runtime.toObject(value);
+	if (kind === 0) {
+		const listed = runtime.enumerableNames(object);
+		if (listed !== undefined) return listed;
+	}
 	const names = runtime.ownKeys(object);
 	const kept = [];
 	for (let i = 0; i < names.length; i++) {

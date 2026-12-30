@@ -132,6 +132,10 @@ runtime.ENUMERATE((value) => {
 	if (value === undefined || value === null) return names;
 	let object = runtime.toObject(value);
 	const isAlone = runtime.listsAlone(object);
+	if (isAlone) {
+		const listed = runtime.enumerableNames(object);
+		if (listed !== undefined) return listed;
+	}
 	let seen;
 	while (object !== null) {
 		const own = runtime.ownKeys(object);

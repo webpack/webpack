@@ -766,6 +766,8 @@ defineMethods(prototype, {
 		return newStringIterator(textOfThis(this, "[Symbol.iterator]"));
 	}
 });
+runtime.STRING_CODE_AT(prototype.charCodeAt);
+runtime.STRING_SLICE(prototype.slice);
 // Their other parameters are optional: they do not count them.
 defineValue(prototype.concat, "length", 1, CONFIGURABLE);
 defineValue(prototype.endsWith, "length", 1, CONFIGURABLE);

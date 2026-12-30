@@ -21,17 +21,20 @@ const {
 	copyBytes,
 	f64Bits,
 	f64FromBits,
+	growMemory,
 	load16,
 	load32,
 	load64,
 	load8,
 	low32,
+	memoryPages,
 	store16,
 	store32,
 	store64,
 	store8,
 	trap
 } = require("../memory");
+const { stringFromNumber } = require("../numerals");
 const {
 	stringHash,
 	stringLength,
@@ -174,9 +177,11 @@ const STACK_LIMIT = DYNAMIC_STATE + 8;
 const STACK_BASE = DYNAMIC_STATE + 12;
 const CELLS = DYNAMIC_STATE + 16;
 const SHAPES = DYNAMIC_STATE + 20;
-const ALLOCATED_BYTES = DYNAMIC_STATE + 24;
+// The bytes allocated less the threshold, so that a collection is due past zero.
+const BYTES_PAST = DYNAMIC_STATE + 24;
 const THRESHOLD = DYNAMIC_STATE + 28;
-const LIVE_CELLS = DYNAMIC_STATE + 32;
+// How many cells the last sweep freed.
+const FREED_CELLS = DYNAMIC_STATE + 32;
 const ROOTS = DYNAMIC_STATE + 36;
 const CACHES = DYNAMIC_STATE + 40;
 const ATOMS = DYNAMIC_STATE + 44;
@@ -197,6 +202,17 @@ const IS_STRESSED = DYNAMIC_STATE + 84;
 // The weak collections a collection has reached, and how many have run.
 const WEAK_COLLECTIONS = DYNAMIC_STATE + 128;
 const COLLECTIONS_RUN = DYNAMIC_STATE + 132;
+// Where a property of a shape was found, whatever the place that read it: see `objects.js`.
+const LOOKUPS = DYNAMIC_STATE + 208;
+// The epoch in which no prototype of an array was seen to have an element.
+const PLAIN_EPOCH = DYNAMIC_STATE + 212;
+// The epoch in which arrays were seen to iterate as they do unless a program
+// changes that, then where the two functions that could change are.
+const ITERATION_EPOCH = DYNAMIC_STATE + 216;
+const ITERATION_METHOD = DYNAMIC_STATE + 220;
+const ITERATION_NEXT = DYNAMIC_STATE + 224;
+// The strings of small integers.
+const NUMBERS = DYNAMIC_STATE + 228;
 
 // The handles of strict classes' instances, by the instance's address: the
 // buckets, how many there are, how many records are in them.
@@ -245,7 +261,13 @@ const STACK_BYTES = 327680;
 const STACK_RESERVE = 65536;
 // 64 bytes of `objects.js`, the 85 doubles of `math.js`, 24 bytes of `unicode.js`.
 const SCRATCH_BYTES = 768;
-const FIRST_THRESHOLD = 4194304;
+const FIRST_THRESHOLD = 2097152;
+// 1024 places of 16 bytes.
+const LOOKUP_BYTES = 16384;
+const NUMBER_COUNT = 1024;
+// The heap's first word, where it ends, and a page of memory: see `heap.js`.
+const HEAP_END = 0;
+const PAGE = 65536;
 
 /**
  * @param {i32} tag a tag
@@ -367,7 +389,9 @@ function startCells() {
 	const atoms = allocatePermanent(1024 * 4);
 	const units = allocatePermanent(256 * 8);
 	const scratch = allocatePermanent(SCRATCH_BYTES);
-	if (scratch === 0) trap();
+	const lookups = allocatePermanent(LOOKUP_BYTES);
+	const numbers = allocatePermanent(NUMBER_COUNT * 8);
+	if (numbers === 0) trap();
 	store32(STACK_BASE, stack);
 	store32(STACK_TOP, stack);
 	store32(STACK_LIMIT, stack + STACK_BYTES);
@@ -378,9 +402,17 @@ function startCells() {
 	store32(UNITS, units);
 	clearWords(scratch, SCRATCH_BYTES);
 	store32(SCRATCH, scratch);
+	clearWords(lookups, LOOKUP_BYTES);
+	store32(LOOKUPS, lookups);
+	addCaches(lookups, LOOKUP_BYTES);
 	store32(THRESHOLD, FIRST_THRESHOLD);
+	store32(BYTES_PAST, -FIRST_THRESHOLD);
 	store32(EPOCH, 1);
+	makeRoom(FIRST_THRESHOLD);
 	addRoots(units, 256);
+	clearWords(numbers, NUMBER_COUNT * 8);
+	store32(NUMBERS, numbers);
+	addRoots(numbers, NUMBER_COUNT);
 	newIntrinsics();
 	store32(HOME_REALM, load32(INTRINSICS));
 	store32(CROSSING, -1);
@@ -463,9 +495,9 @@ function clearWords(block, bytes) {
  * @returns {void}
  */
 function countBytes(bytes) {
-	const total = load32(ALLOCATED_BYTES) + bytes;
-	store32(ALLOCATED_BYTES, total);
-	if (total > load32(THRESHOLD)) store32(COLLECT_DUE, 1);
+	const past = load32(BYTES_PAST) + bytes;
+	store32(BYTES_PAST, past);
+	if (past > 0) store32(COLLECT_DUE, 1);
 }
 
 /**
@@ -489,12 +521,19 @@ function newCell(kind, size) {
 	const cell = allocate(size);
 	if (cell === 0) trap();
 	countBytes(size + 8);
-	clearWords(cell, size);
+	let at = cell;
+	const end = cell + size;
+	for (; at + 32 <= end; at += 32) {
+		store64(at, BigInt(0));
+		store64(at + 8, BigInt(0));
+		store64(at + 16, BigInt(0));
+		store64(at + 24, BigInt(0));
+	}
+	for (; at < end; at += 8) store64(at, BigInt(0));
 	store32(cell, kind);
 	const list = kind === KIND_SHAPE ? SHAPES : CELLS;
 	store32(cell + NEXT, load32(list));
 	store32(list, cell);
-	store32(LIVE_CELLS, load32(LIVE_CELLS) + 1);
 	return cell;
 }
 
@@ -593,6 +632,40 @@ function fromUnit(unit) {
 	const text = stringNew(1, 2);
 	store16(text + CHARACTERS, unit);
 	return fromText(text);
+}
+
+/**
+ * @param {i32} value an integer, not negative
+ * @returns {i64} it written in base ten, made once for a small one
+ */
+function fromWhole(value) {
+	if (value < 10) return fromUnit(48 + value);
+	const known = load32(NUMBERS) + value * 8;
+	if (value < NUMBER_COUNT && load64(known) !== BigInt(0)) return load64(known);
+	let length = 2;
+	for (let least = 100; length < 10 && value >= least; least *= 10) length++;
+	const text = stringNew(length, 1);
+	let rest = value;
+	for (let at = length - 1; at >= 0; at--) {
+		// A tenth of it, as the reciprocal of ten times 2^35 gives.
+		const next = low32((BigInt(rest) * BigInt(3435973837)) >> BigInt(35));
+		store8(text + CHARACTERS + at, 48 + rest - next * 10);
+		rest = next;
+	}
+	const made = fromText(text);
+	if (value < NUMBER_COUNT) store64(known, made);
+	return made;
+}
+
+/**
+ * @param {f64} value a number
+ * @returns {i64} it as `ToString` writes it
+ */
+function textOfNumber(value) {
+	const whole = value | 0;
+	return whole === value && whole >= 0
+		? fromWhole(whole)
+		: fromText(stringFromNumber(value));
 }
 
 /**
@@ -1096,7 +1169,6 @@ function freeCell(cell) {
 	// Under stress, what still points here must not find what was.
 	if (load32(IS_STRESSED) !== 0) store64(cell, BigInt(-1));
 	release(cell);
-	store32(LIVE_CELLS, load32(LIVE_CELLS) - 1);
 }
 
 /**
@@ -1115,22 +1187,28 @@ function forgetAtom(cell, text) {
 /**
  * Frees the cells of a list that carry no mark, and clears the others' marks.
  * @param {i32} list where the list starts
- * @returns {void}
+ * @returns {i32} how many stay
  */
 function sweep(list) {
 	let link = list;
 	let cell = load32(link);
+	let kept = 0;
+	let freed = 0;
 	while (cell !== 0) {
 		const next = load32(cell + NEXT);
 		if (load8(cell + MARK) === 0) {
 			store32(link, next);
 			freeCell(cell);
+			freed++;
 		} else {
 			store8(cell + MARK, 0);
 			link = cell + NEXT;
+			kept++;
 		}
 		cell = next;
 	}
+	store32(FREED_CELLS, load32(FREED_CELLS) + freed);
+	return kept;
 }
 
 /**
@@ -1269,6 +1347,18 @@ function forgetInstances() {
 }
 
 /**
+ * Grows the memory at once for what is allocated up to the next collection:
+ * the heap itself would grow it by a page at a time.
+ * @param {i32} bytes how many
+ * @returns {void}
+ */
+function makeRoom(bytes) {
+	const room = memoryPages() * PAGE - load32(HEAP_END);
+	// Without so much memory, the heap still finds what is left.
+	if (room < bytes) growMemory((bytes - room + PAGE - 1) >> 16);
+}
+
+/**
  * Frees every cell that no root reaches. Called between two operations of
  * compiled code, whose frames hold all it still needs.
  * @returns {void}
@@ -1299,10 +1389,9 @@ function collect() {
 		clearWords(load32(range), load32(range + 4));
 		range = load32(range + 8);
 	}
-	const before = load32(ALLOCATED_BYTES);
-	const cells = load32(LIVE_CELLS);
-	sweep(CELLS);
-	sweep(SHAPES);
+	const before = load32(BYTES_PAST) + load32(THRESHOLD);
+	store32(FREED_CELLS, 0);
+	const kept = sweep(CELLS) + sweep(SHAPES);
 	// One dropped may own others, whose handles then own those.
 	while (dropped !== 0) {
 		const record = dropped;
@@ -1311,17 +1400,18 @@ function collect() {
 		release(record);
 	}
 	// The bytes that stay, estimated from the cells that did.
-	const live = cells === 0 ? 0 : (before / cells) * load32(LIVE_CELLS);
+	const live = (before / (kept + load32(FREED_CELLS) + 1)) * kept;
 	const next = live * 2;
-	store32(ALLOCATED_BYTES, live < 1073741824 ? live | 0 : 1073741824);
-	store32(
-		THRESHOLD,
+	const threshold =
 		next < FIRST_THRESHOLD
 			? FIRST_THRESHOLD
 			: next < 2000000000
 				? next | 0
-				: 2000000000
-	);
+				: 2000000000;
+	store32(THRESHOLD, threshold);
+	const past = (live < 1073741824 ? live | 0 : 1073741824) - threshold;
+	store32(BYTES_PAST, past);
+	makeRoom(-past);
 	store32(COLLECT_DUE, load32(IS_STRESSED));
 }
 
@@ -1352,7 +1442,21 @@ function collectionsRun() {
  * @returns {i32} how many cells are live
  */
 function liveCells() {
-	return load32(LIVE_CELLS);
+	return countCells(CELLS) + countCells(SHAPES);
+}
+
+/**
+ * @param {i32} list where a list of cells starts
+ * @returns {i32} how many it has
+ */
+function countCells(list) {
+	let count = 0;
+	let cell = load32(list);
+	while (cell !== 0) {
+		count++;
+		cell = load32(cell + NEXT);
+	}
+	return count;
 }
 
 /**
@@ -1411,6 +1515,9 @@ module.exports = {
 	INTRINSICS,
 	IS_ABROAD,
 	IS_CALLABLE,
+	ITERATION_EPOCH,
+	ITERATION_METHOD,
+	ITERATION_NEXT,
 	JSON_STATE,
 	KIND_ACCESSOR,
 	KIND_BIGINT,
@@ -1420,6 +1527,7 @@ module.exports = {
 	KIND_PROGRAM,
 	KIND_SHAPE,
 	KIND_TABLE,
+	LOOKUPS,
 	LOOSE_COUNT,
 	OBJECT_CLASS,
 	OBJECT_DATA,
@@ -1432,6 +1540,7 @@ module.exports = {
 	OBJECT_SIZE,
 	OBJECT_SLOTS,
 	OBJECT_SLOT_CAPACITY,
+	PLAIN_EPOCH,
 	RECORD_ADDRESS,
 	RECORD_HANDLE,
 	RECORD_HELD,
@@ -1522,6 +1631,7 @@ module.exports = {
 	symbolDescription,
 	tagOf,
 	textOf,
+	textOfNumber,
 	undefinedValue,
 	writeText
 };
