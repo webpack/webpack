@@ -13,6 +13,6 @@
 		"presets": [
 			"default"
 		],
-		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+		"why": "known bug: what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

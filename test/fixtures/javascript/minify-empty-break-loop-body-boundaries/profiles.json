@@ -674,11 +674,11 @@
     "sourceEquivalent": false,
     "requiresStable": false,
     "control": {
-      "first": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());",
+      "first": "console.log(\"positive\",0),console.log(\"captured\",2);",
       "next": "console.log(\"positive\",0),console.log(\"captured\",2);",
-      "plain": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());",
-      "renamed": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());",
-      "renamePlain": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());"
+      "plain": "console.log(\"positive\",0),console.log(\"captured\",2);",
+      "renamed": "console.log(\"positive\",0),console.log(\"captured\",2);",
+      "renamePlain": "console.log(\"positive\",0),console.log(\"captured\",2);"
     }
   },
   {
@@ -696,11 +696,11 @@
     "sourceEquivalent": false,
     "requiresStable": false,
     "control": {
-      "first": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());",
+      "first": "console.log(\"positive\",0),console.log(\"captured\",2);",
       "next": "console.log(\"positive\",0),console.log(\"captured\",2);",
-      "plain": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());",
-      "renamed": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());",
-      "renamePlain": "console.log(\"positive\",function(n){return n<3,n}(0)),console.log(\"captured\",function(){return 2}());"
+      "plain": "console.log(\"positive\",0),console.log(\"captured\",2);",
+      "renamed": "console.log(\"positive\",0),console.log(\"captured\",2);",
+      "renamePlain": "console.log(\"positive\",0),console.log(\"captured\",2);"
     }
   },
   {

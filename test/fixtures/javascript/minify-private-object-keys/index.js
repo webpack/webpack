@@ -42,3 +42,11 @@
 	const seen = { first: value(1), second: value(2) };
 	log("pinned", seen.first, eval("seen.second"));
 })();
+(function () {
+	// What nothing calls reads no key: the object still escapes twice.
+	const escaped = { longer: value(1) };
+	function unused() {
+		return [escaped.longer, escaped.longer];
+	}
+	log("escaped", Object.keys(value(escaped)), Object.keys(value(escaped)));
+})();

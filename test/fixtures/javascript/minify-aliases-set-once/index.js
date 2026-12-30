@@ -57,3 +57,18 @@
 		log("arguments", kept, first);
 	})(value(1));
 })();
+(function (source) {
+	// Set above its `let`, the alias throws.
+	try {
+		(function () {
+			dead = source;
+			let dead;
+			log("dead", dead);
+		})();
+	} catch (error) {
+		log("dead", error.name);
+	}
+	let live;
+	live = source;
+	log("live", live, live);
+})(value(7));

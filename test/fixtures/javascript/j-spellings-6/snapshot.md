@@ -133,19 +133,19 @@ function log2(v){var r=(v>65535)<<4,shift;return v>>>=r,v>>>=shift=(v>255)<<3,r|
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
 
 ```
-console.log(function(r){var v=(r>65535)<<4,t;return r>>>=v,r>>>=t=(r>255)<<3,v|=t,v|r>>1}(65536),function(){var v=2;return[v,v,1,1]}());
+console.log(function(r){var v=(r>65535)<<4,t;return r>>>=v,r>>>=t=(r>255)<<3,v|=t,v|r>>1}(65536),[2,2,1,1]);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"ownedArrayReturns"}}: code
 
 ```
-console.log(function(r){var v=(r>65535)<<4,t;return r>>>=v,r>>>=t=(r>255)<<3,v|=t,v|r>>1}(65536),function(){var v=2;return[v,v,1,1]}());
+console.log(function(r){var v=(r>65535)<<4,t;return r>>>=v,r>>>=t=(r>255)<<3,v|=t,v|r>>1}(65536),[2,2,1,1]);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"ownedArrayReturns"}}: check
 
 ```
-throws: index.js still needs a compression pass
+{"profiles":120,"actualScript":60,"actualModule":60,"recovered":true}
 ```
 
 ## prints {"mode":"copy"}: code
