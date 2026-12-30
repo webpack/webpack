@@ -84,7 +84,8 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
   again, as an entry that didn't resolve or a plugin's in `finishModules`.
   Errors of modules and of their imports don't count, nor what plugins report
   from `seal` on, as type checkers and linters do: each build reports those
-  again. Without a cache that restores modules, plugins' later errors count too.
+  again. One reporting from what a module factory hook saw doesn't, as kept
+  modules skip the factory. Without a cache that restores modules, plugins' later errors count too.
 - The previous build executed modules while building (`importModule`), did not
   finish sealing, or a plugin changed module connections after `make`.
 - The previous build was superseded before its files were watched:
