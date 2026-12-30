@@ -24,7 +24,7 @@ Touching `schemas/**`, `lib/config/**` or anything `yarn fix:special` generates 
 
 A local failure is yours only if it doesn't reproduce on `main`: check in a worktree (`git worktree add <dir> origin/main`) first. Sandboxes routinely fail `Cli createColors`, `profiling-plugin` and the `many-replacements` cases for environment reasons, and the generated-declaration check flags files CI accepts.
 
-**Hard rule: no broad local sweeps.** Never run the spec-conformance suites (`test:test262` alone takes tens of minutes, `test:html5lib`, `test:css-parsing`) or the full `test:integration` matrix as routine local verification: CI runs them on every push, and on a busy machine they manufacture timeouts that look like regressions. Locally, run the `configCases/` relevant to your change, narrowed until a run takes seconds, and:
+**Hard rule: no broad local sweeps.** Never run the spec-conformance suites (`test:test262` and `test:test262-library` take tens of minutes each, `test:html5lib`, `test:css-parsing`) or the full `test:integration` matrix as routine local verification: CI runs them on every push, and on a busy machine they manufacture timeouts that look like regressions. Locally, run the `configCases/` relevant to your change, narrowed until a run takes seconds, and:
 
 - **Never read pass/fail through a pipe** — `yarn test:base … | grep …` discards jest's exit code. Check the exit status or read the `Tests:` line.
 - **Never attribute a failure without a base run** — re-run that exact case on unmodified files first; most surprises are pre-existing or contention flakes.

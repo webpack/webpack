@@ -27,6 +27,17 @@ const next = (value: number)
 
 if (first) type InBranch = 1;
 
+declare class Mixed extends mixins({})[0]({ a: 1 }) {}
+namespace Types {
+	declare namespace Inner {
+		type Id = string;
+	}
+	declare global {
+		interface Hidden {}
+	}
+	export interface Shown {}
+}
+
 it("runs the code the types were skipped from", () => {
 	expect([first, second, third]).toEqual(["first", "second", "third"]);
 	expect(log).toEqual(["call", "1", "2", "after as"]);

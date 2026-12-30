@@ -37,7 +37,7 @@ const ENTRIES = fixtures("typescript");
 
 // The fixtures either parser refuses: typescript-eslint checks more of
 // TypeScript's grammar than its syntax, and TypeScript reads past a line break
-// before an arrow.
+// before an arrow and `interface` as a module's name.
 const REFUSED = [
 	"as-and-satisfies: refused by typescript-eslint",
 	"conditional-contexts-and-closing-angles: refused by typescript-eslint",
@@ -52,7 +52,8 @@ const REFUSED = [
 	"invalid-pattern-without-initializer: refused by webpack",
 	"invalid-return-type-closes-angle: refused by both",
 	"invalid-return-type-closes-early: refused by both",
-	"invalid-type: refused by both"
+	"invalid-type: refused by both",
+	"unsupported-namespace-with-parted-interface: refused by webpack"
 ];
 
 /**

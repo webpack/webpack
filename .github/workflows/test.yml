@@ -539,6 +539,56 @@ jobs:
   # costs tens of runner-minutes, and a tree that fails `lint`, `basic`, `unit`,
   # `spec`, `test262` or `invariants` is not going to land on what they say.
 
+  # Every test262 case outside `test/language`, which `test262` above runs. No
+  # coverage: the cases test the engine's library through the same code paths.
+  test262-library:
+    needs: [lint, basic, unit, spec, test262, invariants]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # This job runs repository-controlled scripts, and the corpus is public.
+          persist-credentials: false
+
+      - name: Check out the test262 corpus
+        run: node tooling/retry.js git submodule update --init --depth 1 test/external/test262-cases
+
+      # Dependabot updates the runtime versions in this manifest.
+      - name: Read the pinned Node.js version
+        id: node-version
+        run: |
+          version="$(sed -n 's/^FROM [^:]*:\([^@ ]*\)[^ ]* AS node$/\1/p' .github/runtimes/Dockerfile)"
+          if [ -z "$version" ]; then
+            echo "No node stage in .github/runtimes/Dockerfile" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Use Node.js ${{ steps.node-version.outputs.version }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ steps.node-version.outputs.version }}
+          cache: yarn
+
+      - run: node tooling/retry.js yarn --frozen-lockfile
+
+      - run: yarn link --frozen-lockfile || true
+
+      - run: yarn link webpack --frozen-lockfile
+
+      - name: Cache jest result
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .jest-cache
+          key: jest-test262-library-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-${{ github.sha }}
+          restore-keys: |
+            jest-test262-library-${{ runner.os }}-${{ hashFiles('yarn.lock', 'jest.config.js') }}-
+            jest-test262-library-${{ runner.os }}-
+
+      # The flags and the parts are those of `test262`, for the same reasons.
+      - run: yarn test:test262-library --parts=auto --maxWorkers=100% --ci --cacheDirectory .jest-cache
+
   # One job per engine, the way `runtimes` is one per runtime: a rewrite only
   # one engine reads differently is invisible to a suite that asks one, and
   # several of the defects filed today are ones only Gecko sees.
