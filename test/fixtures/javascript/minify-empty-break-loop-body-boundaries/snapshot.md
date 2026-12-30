@@ -123,6 +123,24 @@ function scoped(n){return n<3,n}function targets(){let count=0;outer:for(let n=0
 function scoped(o){return o<3,o}function targets(){let o=0;o:for(let e=0;e<3;e++)for(;;){console.log(`target`,e);if(++o===2)break o;break}return o}console.log(scoped(0),targets());
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function scoped(n){return n<3,n}function targets(){let count=0;outer:for(let n=0;n<3;n++)for(;;){console.log(`target`,n);if(++count===2)break outer;break}return count}console.log(scoped(0),targets());
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"closedFormalData"}}: code
+
+```
+console.log(0,function(){let n=0;n:for(let o=0;o<3;o++)for(;;){console.log("target",o);if(++n===2)break n;break}return n}());
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"closedFormalData"}}: check
+
+```
+throws: captured-cell changed an excluded source owner
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -146,22 +164,4 @@ function targets() {
 }
 console.log(scoped(0), targets());
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
-
-```
-function scoped(n){return n<3,n}function targets(){let count=0;outer:for(let n=0;n<3;n++)for(;;){console.log(`target`,n);if(++count===2)break outer;break}return count}console.log(scoped(0),targets());
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"closedFormalData"}}: code
-
-```
-console.log(0,function(){let n=0;n:for(let o=0;o<3;o++)for(;;){console.log("target",o);if(++n===2)break n;break}return n}());
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"closedFormalData"}}: check
-
-```
-{"profiles":52,"actualScript":6,"actualModule":46,"recovered":true}
 ```

@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "The next pass ranks names from the already compressed source, changing only local spellings."
+	},
+	{
+		"relation": "second pass",
+		"contains": "switch(e){case 1:n(\"function\")}n(typeof later)}n(3),n(typeof same),o(1",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

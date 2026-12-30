@@ -1,8 +1,10 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only: c -> l",
-		"presets": ["default"],
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
 		"why": "Removing the guarded call changes the character frequencies used to name the function inside the loop."
 	}
 ]

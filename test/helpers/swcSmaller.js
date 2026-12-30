@@ -14,7 +14,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
 			"swc minifier: fixture/next/octokit/static/chunks/357-72bd409f1472b1b8/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
-			"swc minifier: fixture/issues/quagga2/1.4.2/1/input.js",
 			"swc minifier: fixture/issues/moment/1/input.js"
 		]
 	],
@@ -38,7 +37,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what terser's `collapse_vars` tests cover",
-		[]
+		["terser compress: collapse_vars/collapse_vars_throw"]
 	],
 	[
 		"swc goes further than webpack on what swc's `fixture/next` tests cover",
@@ -46,9 +45,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"real-world code where most of the gap is swc's `t&&(…)` for `if(t)…` and `,` for `;`; webpack keeps the `if`, as `t&&e` for an `if` without `else` measured larger once gzipped, and prints this chunk 731 B gzip smaller than oxc",
-		[
-			"swc minifier: fixture/next/33265/static/chunks/d6e1aeb5-38a8d7ae57119c23/input.js"
-		]
+		[]
 	],
 	["swc goes further than webpack on what terser's `evaluate` tests cover", []],
 	[

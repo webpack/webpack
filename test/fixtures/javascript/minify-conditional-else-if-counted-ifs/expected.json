@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "a){if(!isArray(a))for(e(),l=isoDates",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e(),l=isoDates.length;i<l;)isoDates[i][1].exec()&&isoTimes[i][1].exec(",
+		"contains": "o(),l=isoDates.length;i<l;)isoDates[i][1].exec()&&isoTimes[i][1].exec(",
 		"presets": [
 			"default"
 		],

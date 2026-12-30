@@ -1,10 +1,18 @@
 [
-  {
-    "relation": "idempotence",
-    "contains": "rename-only",
-    "presets": [
-      "default"
-    ],
-    "why": "Removing the unread calls changes the character counts used to name the remaining object binding."
-  }
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "Removing the unread calls changes the character counts used to name the remaining object binding."
+	},
+	{
+		"relation": "second pass",
+		"contains": "let l=function(){};[...a],[...a]},globalThis.runRealCall=function(a){r",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
 ]

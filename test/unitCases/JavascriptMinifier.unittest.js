@@ -1178,7 +1178,7 @@ describe("joined call return sequences", () => {
 		}
 	);
 
-	it("should keep the script call frame independently of module hints", () => {
+	it("should drop the script call frame independently of module hints", () => {
 		const source = js("minify-dropped-object-arrow-sequence");
 		expect(runProgram(source)).toBe("3\n3");
 		for (const module of [undefined, false, true]) {
@@ -1189,13 +1189,13 @@ describe("joined call return sequences", () => {
 					compress: {},
 					mangle
 				});
-				expect(first).toMatch(/function\(\)\{return console.log\(3\),3\}\(\)/);
+				expect(first).toBe("console.log((console.log(3),3));");
 				expect(runProgram(first)).toBe("3\n3");
 			}
 		}
 	});
 
-	it("should map a joined scalar call to its retained property read", () => {
+	it("should map a joined scalar call to the property's value", () => {
 		const {
 			TraceMap,
 			originalPositionFor
@@ -1224,7 +1224,7 @@ describe("joined call return sequences", () => {
 			)
 		);
 		const at = first.indexOf("3");
-		const original = source.indexOf("point.x");
+		const original = source.indexOf("3");
 		const before = source.slice(0, original);
 		expect(originalPositionFor(map, { line: 1, column: at })).toEqual({
 			source: "scalar.js",

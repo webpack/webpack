@@ -52,7 +52,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"mangled-name choice: the same program with other mangled names, or one name given to other bindings",
-		[]
+		["swc minifier: mangle/issue-6345/1/input.js"]
 	],
 	[
 		"oxc goes further than webpack on what terser's `drop-unused` tests cover",

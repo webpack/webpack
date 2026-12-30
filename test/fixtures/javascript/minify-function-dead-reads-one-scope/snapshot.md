@@ -235,7 +235,7 @@ var log=[];function use(value){return log.push(value),value}function run(param){
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function use(a){return log.push(a),a}function run(a){use("var"),use("set");function r(){return"read"}var n=r;if(a)n=null;use(n===r);function u(){return"param"}a=u,use("param"),use("called"),use("called"),use(typeof t);var t=function(){return"late"};return use(t()),a===u}log.push(run(0)),console.log(log.join(","));
+var log=[];function use(a){return log.push(a),a}function run(a){use("var"),use("set");function r(){return"read"}var n=r;if(a)n=null;use(n===r);function t(){return"param"}a=t,use("param"),use("called"),use("called"),use(typeof i);var i=function(){return"late"};return use(i()),a===t}log.push(run(0)),console.log(log.join(","));
 ```
 
 ## prints {"mode":"copy"}: code

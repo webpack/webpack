@@ -163,13 +163,13 @@ var log=[];function make(){const logger={info:()=>{},quiet:function(){},log:valu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function make(){log.push("argument"),console.log("logged")}make();function kept(){let handlers={run:()=>{log.push("run")},bind:({name})=>{}};handlers.run();try{handlers.bind(null)}catch(error){log.push(error.name)}}kept(),console.log(log);
+var log=[];function make(){log.push("argument"),console.log("logged")}make();function kept(){log.push("run");try{(({name})=>{})(null)}catch(error){log.push(error.name)}}kept(),console.log(log);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var log=[];log.push("argument"),console.log("logged");{let o={run:()=>{log.push("run")},bind:({name:o})=>{}};o.run();try{o.bind(null)}catch(o){log.push(o.name)}}console.log(log);
+var log=[];log.push("argument"),console.log("logged"),log.push("run");try{(({name:o})=>{})(null)}catch(o){log.push(o.name)}console.log(log);
 ```
 
 ## prints {"mode":"copy"}: code

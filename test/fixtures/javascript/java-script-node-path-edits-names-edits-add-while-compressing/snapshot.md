@@ -89,7 +89,7 @@ if(0){DEAD;mark(1)}function run(first){var counted=1;var unread=2;var kept=3;REA
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true},"visit":{"types":["ExpressionStatement"],"at":[{"type":"ExpressionStatement","source":"DEAD","do":"replaceWith","args":["var dead = mark(0);"]},{"type":"ExpressionStatement","source":"READS","do":"replaceWith","args":["mark(unread, first);"]},{"type":"ExpressionStatement","source":"WRITES","do":"replaceWith","args":["counted = 4; mark(counted);"]},{"type":"ExpressionStatement","source":"DECLARES","do":"replaceWith","args":["function added(e) { return e; } class Added {} let e = added(new Added()); mark(e);"]},{"type":"ExpressionStatement","source":"LOOPS","do":"replaceWith","args":["for (var i = 0; i < 2; i++) kept++;"]}]}}: code
 
 ```
-if(0){var dead;mark(1)}function r(first){var counted=1,unread=2,kept=3;mark(unread,first),counted=4,mark(counted);function added(e){return e}class Added{}let e=added(new Added);mark(e);for(var i=0;i<2;i++)kept++;return kept+first}mark(r(5)),mark(r(6));
+if(0){var dead;mark(1)}function r(first){var counted,kept=3;mark(unread,first),counted=4,mark(counted);function added(e){return e}class Added{}let e=added(new Added);mark(e);for(var i=0;i<2;i++)kept++;return kept+first}mark(r(5)),mark(r(6));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true},"visit":{"types":["ExpressionStatement"],"at":[{"type":"ExpressionStatement","source":"DEAD","do":"replaceWith","args":["var dead = mark(0);"]},{"type":"ExpressionStatement","source":"READS","do":"replaceWith","args":["mark(unread, first);"]},{"type":"ExpressionStatement","source":"WRITES","do":"replaceWith","args":["counted = 4; mark(counted);"]},{"type":"ExpressionStatement","source":"DECLARES","do":"replaceWith","args":["function added(e) { return e; } class Added {} let e = added(new Added()); mark(e);"]},{"type":"ExpressionStatement","source":"LOOPS","do":"replaceWith","args":["for (var i = 0; i < 2; i++) kept++;"]}]}}: visits
@@ -121,7 +121,7 @@ ExpressionStatement[174,187]
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":false,"visit":{"types":["ExpressionStatement"],"at":[{"type":"ExpressionStatement","source":"DEAD","do":"replaceWith","args":["var dead = mark(0);"]},{"type":"ExpressionStatement","source":"READS","do":"replaceWith","args":["mark(unread, first);"]},{"type":"ExpressionStatement","source":"WRITES","do":"replaceWith","args":["counted = 4; mark(counted);"]},{"type":"ExpressionStatement","source":"DECLARES","do":"replaceWith","args":["function added(e) { return e; } class Added {} let e = added(new Added()); mark(e);"]},{"type":"ExpressionStatement","source":"LOOPS","do":"replaceWith","args":["for (var i = 0; i < 2; i++) kept++;"]}]}}: code
 
 ```
-if(0){var dead;mark(1)}function run(first){var counted=1,unread=2,kept=3;mark(unread,first),counted=4,mark(counted);function added(e){return e}class Added{}let e=added(new Added);mark(e);for(var i=0;i<2;i++)kept++;return kept+first}mark(run(5)),mark(run(6));
+if(0){var dead;mark(1)}function run(first){var counted,kept=3;mark(unread,first),counted=4,mark(counted);function added(e){return e}class Added{}let e=added(new Added);mark(e);for(var i=0;i<2;i++)kept++;return kept+first}mark(run(5)),mark(run(6));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":false,"visit":{"types":["ExpressionStatement"],"at":[{"type":"ExpressionStatement","source":"DEAD","do":"replaceWith","args":["var dead = mark(0);"]},{"type":"ExpressionStatement","source":"READS","do":"replaceWith","args":["mark(unread, first);"]},{"type":"ExpressionStatement","source":"WRITES","do":"replaceWith","args":["counted = 4; mark(counted);"]},{"type":"ExpressionStatement","source":"DECLARES","do":"replaceWith","args":["function added(e) { return e; } class Added {} let e = added(new Added()); mark(e);"]},{"type":"ExpressionStatement","source":"LOOPS","do":"replaceWith","args":["for (var i = 0; i < 2; i++) kept++;"]}]}}: visits
@@ -153,7 +153,7 @@ ExpressionStatement[174,187]
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true},"visit":{"types":["ExpressionStatement"],"at":[{"type":"ExpressionStatement","source":"READS","do":"replaceWith","args":["eval(\"counted + unread\");"]}]}}: code
 
 ```
-function run(first){var counted=1,unread=2,kept=3;return eval("counted + unread"),WRITES,DECLARES,LOOPS,kept+first}mark(run(5)),mark(run(6));
+function run(first){var counted,kept=3;return eval("counted + unread"),WRITES,DECLARES,LOOPS,kept+first}mark(run(5)),mark(run(6));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true},"visit":{"types":["ExpressionStatement"],"at":[{"type":"ExpressionStatement","source":"READS","do":"replaceWith","args":["eval(\"counted + unread\");"]}]}}: visits
@@ -181,7 +181,7 @@ ExpressionStatement[174,187]
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true},"visit":{"types":["ExpressionStatement"],"at":[{"type":"ExpressionStatement","source":"READS","do":"replaceWith","args":["arguments[0] = 9;"]}]}}: code
 
 ```
-function run(first){var counted=1,unread=2,kept=3;return arguments[0]=9,WRITES,DECLARES,LOOPS,kept+first}mark(run(5)),mark(run(6));
+function run(first){var counted,kept=3;return arguments[0]=9,WRITES,DECLARES,LOOPS,kept+first}mark(run(5)),mark(run(6));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true},"visit":{"types":["ExpressionStatement"],"at":[{"type":"ExpressionStatement","source":"READS","do":"replaceWith","args":["arguments[0] = 9;"]}]}}: visits

@@ -179,7 +179,7 @@ Program[0,579] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log("unit","review","Revenue");{let written={unit:"items"};written.unit="hours";let copy={unit:written.unit};console.log(copy.unit,copy.unit)}{let handed={unit:"items"};globalThis.handed=handed;let copy={unit:handed.unit};console.log(copy.unit,copy.unit)}
+console.log("unit","review","Revenue");{let written={unit:"items"};written.unit="hours";let copy_unit=written.unit;console.log(copy_unit,copy_unit)}{let handed={unit:"items"};globalThis.handed=handed;let copy_unit_=handed.unit;console.log(copy_unit_,copy_unit_)}
 ```
 
 ## prints {"mode":"copy"}: code
