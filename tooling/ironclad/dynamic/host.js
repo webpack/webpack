@@ -10,6 +10,9 @@
  * the boundary, plain data copied and functions wrapped.
  */
 
+const crypto = require("crypto");
+const fs = require("fs");
+const os = require("os");
 const { INTRINSICS } = require("./intrinsics");
 
 /** @import { DynamicModule } from "./index.js" */
@@ -20,6 +23,10 @@ const { INTRINSICS } = require("./intrinsics");
  * @typedef {object} HostOptions
  * @property {boolean=} isStressed whether the collector runs at every chance, which finds a value nothing kept alive
  * @property {((text: string) => void)=} print where `print` and `console.log` write
+ * @property {((descriptor: number, bytes: Uint8Array) => void)=} write where `process.stdout` (`1`) and `process.stderr` (`2`) write
+ * @property {Record<string, string | undefined>=} env the program's `process.env`
+ * @property {string[]=} args the program's `process.argv`
+ * @property {((code: number) => void)=} exit what `process.exit` does
  */
 
 /**
@@ -108,6 +115,100 @@ const zoneName = (time) => {
 	return name === null ? "" : name[1];
 };
 
+/**
+ * What a program that requires `process` or `fs` asks of the system, by the
+ * numbers of `library/node/system.js`. An answer is bytes, a list's items
+ * ended by a zero; what fails throws an error with a `code`.
+ * @param {Required<Pick<HostOptions, "env" | "args" | "write" | "exit">>} options what the host gives the program
+ * @param {() => ArrayBuffer} memoryOf its memory
+ * @returns {Record<string, (...args: number[]) => number | void>} the functions it imports
+ */
+const systemImports = ({ env, args, write, exit }, memoryOf) => {
+	/** @type {Uint8Array} */
+	let answer = Buffer.alloc(0);
+	const list = (/** @type {string[]} */ items) =>
+		Buffer.from(items.map((item) => `${item}\0`).join(""));
+	/** @type {((name: string) => Uint8Array)[]} */
+	const questions = [
+		(name) => fs.readFileSync(name),
+		(name) => list(fs.readdirSync(name)),
+		(name) => {
+			const stat = fs.statSync(name);
+			return list(
+				[
+					stat.mode,
+					stat.size,
+					stat.mtimeMs,
+					stat.atimeMs,
+					stat.ctimeMs,
+					stat.birthtimeMs
+				].map(String)
+			);
+		},
+		() =>
+			list(
+				Object.entries(env).map(([name, value]) => `${name}=${String(value)}`)
+			),
+		() => list(args),
+		() => list([process.cwd()]),
+		() => list([process.platform, process.arch, String(process.pid)]),
+		(descriptor) =>
+			list([
+				String(
+					Number(
+						Boolean(
+							(descriptor === "1" ? process.stdout : process.stderr).isTTY
+						)
+					)
+				)
+			]),
+		(count) => crypto.randomBytes(Number(count)),
+		(name) => list([fs.realpathSync(name)])
+	];
+	/**
+	 * @param {() => number} run asks the system
+	 * @returns {number} what it returned, below `0` the number of the error it threw
+	 */
+	const attempt = (run) => {
+		try {
+			return run();
+		} catch (err) {
+			const { code } = /** @type {NodeJS.ErrnoException} */ (err);
+			const number = Object.entries(os.constants.errno).find(
+				([name]) => name === code
+			);
+			return number === undefined ? -os.constants.errno.EIO : -number[1];
+		}
+	};
+	const bytesAt = (/** @type {number} */ at, /** @type {number} */ length) =>
+		Buffer.from(memoryOf(), at, length);
+	return {
+		ask: (what, at, length) =>
+			attempt(() => {
+				answer = questions[what](bytesAt(at, length).toString());
+				return answer.length;
+			}),
+		takeAnswer: (at) => {
+			new Uint8Array(memoryOf()).set(answer, at);
+			answer = Buffer.alloc(0);
+		},
+		give: (what, nameAt, nameLength, at, length) =>
+			attempt(() => {
+				// A copy: the memory may move before the bytes are written.
+				const bytes = Buffer.from(bytesAt(at, length));
+				if (what < 3) {
+					write(what, bytes);
+				} else {
+					const name = bytesAt(nameAt, nameLength).toString();
+					if (what === 3) fs.writeFileSync(name, bytes);
+					else fs.appendFileSync(name, bytes);
+				}
+				return length;
+			}),
+		exit
+	};
+};
+
 /** @type {WeakMap<Uint8Array, WebAssembly.Module>} */
 const modules = new WeakMap();
 
@@ -131,7 +232,14 @@ const moduleOf = (binary) => {
  */
 const instantiate = (
 	{ binary, library },
-	{ print = console.log, isStressed = false } = {}
+	{
+		print = console.log,
+		isStressed = false,
+		write: writeOut = fs.writeSync,
+		env = process.env,
+		args = process.argv,
+		exit = process.exit
+	} = {}
 ) => {
 	const scratch = new DataView(new ArrayBuffer(8));
 	/** @type {Record<string, WasmFunction>} */
@@ -267,10 +375,18 @@ const instantiate = (
 			const key = run.get(keys, keyOf(String(i)));
 			if (Number(BigInt.asUintN(64, key) >> SHIFT) !== STRING_TAG) continue;
 			const name = readString(key);
-			/** @type {Record<string, unknown>} */ (copy)[name] = read(
-				run.get(bits, run.toKey(key)),
-				seen
-			);
+			const item = read(run.get(bits, run.toKey(key)), seen);
+			// Defined, or it would change what the copy inherits.
+			if (name === "__proto__") {
+				Object.defineProperty(copy, name, {
+					value: item,
+					configurable: true,
+					enumerable: true,
+					writable: true
+				});
+			} else {
+				/** @type {Record<string, unknown>} */ (copy)[name] = item;
+			}
 		}
 		return copy;
 	};
@@ -458,7 +574,11 @@ const instantiate = (
 			random: () => Math.random(),
 			zoneOffset,
 			zoneUnit: (/** @type {number} */ time, /** @type {number} */ index) =>
-				index < zoneName(time).length ? zoneName(time).charCodeAt(index) : 0
+				index < zoneName(time).length ? zoneName(time).charCodeAt(index) : 0,
+			...systemImports(
+				{ env, args, write: writeOut, exit },
+				() => memory.buffer
+			)
 		}
 	});
 	const { exports } = instance;

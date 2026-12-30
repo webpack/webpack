@@ -82,12 +82,16 @@ function bumpPast(block, bytes) {
 	const end = block + HEADER + bytes;
 	// An `end` past 2^31 wraps below `block`: no memory is that large.
 	if (end < block) return false;
-	const available = memoryPages() * PAGE;
-	if (
-		end + VECTOR > available &&
-		growMemory((end + VECTOR - available + PAGE - 1) >> 16) < 0
-	) {
-		return false;
+	const pages = memoryPages();
+	const available = pages * PAGE;
+	if (end + VECTOR > available) {
+		const needed = (end + VECTOR - available + PAGE - 1) >> 16;
+		// An engine takes long for each growth, however small: an eighth at once
+		// makes them few, and only what is needed when there is no more.
+		const more = pages >> 3;
+		if ((more <= needed || growMemory(more) < 0) && growMemory(needed) < 0) {
+			return false;
+		}
 	}
 	store32(BUMP, end);
 	if (end > load32(UNTOUCHED)) store32(UNTOUCHED, end);

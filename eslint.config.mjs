@@ -443,7 +443,7 @@ export default defineConfig([
 	{
 		// The built-ins of ironclad's dynamic mode, which `runtime` is the way
 		// out of: they are what other code calls, so they call none of it.
-		files: ["tooling/ironclad/dynamic/library/*.js"],
+		files: ["tooling/ironclad/dynamic/library/**/*.js"],
 		languageOptions: {
 			globals: { runtime: "readonly" },
 			// Without types, as the programs this mode compiles.
@@ -465,6 +465,8 @@ export default defineConfig([
 			"unicorn/no-constant-zero-expression": "off",
 			"unicorn/no-subtraction-comparison": "off",
 			"unicorn/no-thenable": "off",
+			// The WHATWG names, which a program reads: `new TextDecoder().encoding`.
+			"unicorn/text-encoding-identifier-case": "off",
 			"unicorn/prefer-minimal-ternary": "off"
 		}
 	},

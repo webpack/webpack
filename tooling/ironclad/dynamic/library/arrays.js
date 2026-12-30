@@ -18,7 +18,7 @@ const {
 	defineMethods,
 	defineValue
 } = require("./define");
-const { RangeError, TypeError, show } = require("./errors");
+const { RangeError, TypeError, show, showPlain } = require("./errors");
 const {
 	checkCallable,
 	closeQuietly,
@@ -30,6 +30,9 @@ const ARRAY_PROTOTYPE = 2;
 const MAXIMUM_LENGTH = 4294967295;
 const MAXIMUM_INTEGER = 9007199254740991;
 
+const NAMED_METHODS =
+	" concat every filter find findIndex findLast findLastIndex forEach indexOf map reduce reduceRight some ";
+
 const prototype = runtime.ARRAY_PROTOTYPE();
 
 /**
@@ -39,7 +42,12 @@ const prototype = runtime.ARRAY_PROTOTYPE();
  */
 const toObject = (value, name) => {
 	if (value === undefined || value === null) {
-		throw new TypeError(`Array.prototype.${name} called on null or undefined`);
+		// V8 names only the methods it has for more than arrays.
+		throw new TypeError(
+			runtime.findText(NAMED_METHODS, ` ${name} `, 0) === -1
+				? "Cannot convert undefined or null to object"
+				: `Array.prototype.${name} called on null or undefined`
+		);
 	}
 	return runtime.toObject(value);
 };
@@ -192,9 +200,23 @@ const collectAsync = async (constructor, items, mapper, receiver) => {
 		return target;
 	}
 	checkCallable(method);
+	const iterator = runtime.call(method, items);
+	if (!runtime.isObject(iterator)) {
+		throw new TypeError(`Iterator result ${show(iterator)} is not an object`);
+	}
+	// Read before the constructor runs, which might change it.
+	const { next } = iterator;
 	const target = constructWith(constructor, -1);
 	const source = runtime.newObject(null, 0);
-	source[symbol] = () => runtime.call(method, items);
+	source[symbol] = () => ({
+		next: () => runtime.call(next, iterator),
+		get return() {
+			const close = iterator.return;
+			return close === undefined || close === null
+				? undefined
+				: () => runtime.call(close, iterator);
+		}
+	});
 	let index = 0;
 	for await (const item of source) {
 		runtime.defineElement(
@@ -217,7 +239,9 @@ defineMethods(ArrayClass, {
 	from(items, mapper = undefined, receiver = undefined) {
 		if (mapper !== undefined) checkCallable(mapper);
 		if (items === undefined || items === null) {
-			throw new TypeError(`${items} is not iterable`);
+			throw new TypeError(
+				`${items === null ? "object null" : items} is not iterable (cannot read property Symbol(Symbol.iterator))`
+			);
 		}
 		const method = items[runtime.SYMBOL_ITERATOR()];
 		if (method !== undefined && method !== null) {
@@ -394,7 +418,7 @@ const sortList = (list, comparator) => {
 const checkComparator = (comparator) => {
 	if (comparator !== undefined && !runtime.isCallable(comparator)) {
 		throw new TypeError(
-			`The comparison function must be either a function or undefined: ${show(comparator)}`
+			`The comparison function must be either a function or undefined: ${showPlain(comparator)}`
 		);
 	}
 };
@@ -573,9 +597,7 @@ defineMethods(prototype, {
 	flatMap(callback, receiver = undefined) {
 		const object = toObject(this, "flatMap");
 		const length = runtime.lengthOfObject(object);
-		if (!runtime.isCallable(callback)) {
-			throw new TypeError("flatMap mapper function is not callable");
-		}
+		checkCallable(callback);
 		const target = newSpecies(object, 0);
 		let at = 0;
 		for (let i = 0; i < length; i++) {
@@ -831,6 +853,7 @@ defineMethods(prototype, {
 		checkComparator(comparator);
 		const object = toObject(this, "sort");
 		const length = runtime.lengthOfObject(object);
+		if (length < 2) return object;
 		const list = [];
 		for (let i = 0; i < length; i++) {
 			const item = runtime.elementAt(object, i);
@@ -857,7 +880,8 @@ defineMethods(prototype, {
 			if (removed < 0) removed = 0;
 			if (removed > length - from) removed = length - from;
 		}
-		checkSafe(length + added - removed);
+		// In this order: the sum first would be past what a number holds exactly.
+		checkSafe(length - removed + added);
 		if (
 			runtime.isFast(object) &&
 			object.length === length &&
@@ -931,7 +955,7 @@ defineMethods(prototype, {
 			if (removed < 0) removed = 0;
 			if (removed > length - from) removed = length - from;
 		}
-		const total = length + items.length - removed;
+		const total = length - removed + items.length;
 		checkSafe(total);
 		const target = newArray(total);
 		let at = 0;

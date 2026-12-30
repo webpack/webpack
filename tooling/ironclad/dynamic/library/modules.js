@@ -11,7 +11,8 @@
  */
 
 const { advanceFunction } = require("./async");
-const { SyntaxError, TypeError, show } = require("./errors");
+const { Error: ErrorClass, SyntaxError, TypeError, show } = require("./errors");
+const { defineTag } = require("./iterators");
 const {
 	enqueue,
 	newPromise,
@@ -60,6 +61,7 @@ const PHASE_SOURCE = 2;
  * @property {ModuleRecord[]} parents the modules that wait for it
  * @property {Promise<undefined> | undefined} promise the promise of its evaluation
  * @property {object | undefined} namespace its namespace object
+ * @property {object | undefined} marked what `require` gives for one with a default export
  * @property {object | undefined} deferred the one that evaluates it once read
  */
 
@@ -94,6 +96,7 @@ runtime.ADD_MODULE(
 			parents: [],
 			promise: undefined,
 			namespace: undefined,
+			marked: undefined,
 			deferred: undefined
 		});
 	}
@@ -569,6 +572,91 @@ runtime.RUN_MODULES((place) => {
 });
 
 /**
+ * `require` of a module: evaluates it at once.
+ * @param {number} place the module's place
+ * @returns {unknown} its namespace, or what it exports as `"module.exports"`
+ */
+const requireModule = (place) => {
+	const module = modules[place];
+	if (module.failure !== undefined) throw failureOf(module);
+	link(module);
+	if (module.status === EVALUATING) {
+		throw withCode(
+			new ErrorClass("Cannot require() ES Module in a cycle."),
+			"ERR_REQUIRE_CYCLE_MODULE"
+		);
+	}
+	if (!isReady(module, [])) {
+		throw withCode(
+			new ErrorClass(
+				"require() cannot be used on an ESM graph with top-level await. Use import() instead."
+			),
+			"ERR_REQUIRE_ASYNC_MODULE"
+		);
+	}
+	const promise = evaluate(module);
+	// Rejected.
+	if (runtime.extraOf(promise) === 2) throw runtime.dataOf(promise);
+	if ("module.exports" in module.places) {
+		return exportOf(module, "module.exports");
+	}
+	const namespace = namespaceOf(module, false);
+	if (!("default" in module.places) || "__esModule" in module.places) {
+		return namespace;
+	}
+	// Marked, as compiled modules are, for what reads a default export off one.
+	if (module.marked === undefined) {
+		const marked = runtime.newObject(null, 0);
+		defineTag(marked, "Module");
+		const { names } = module;
+		let isMarked = false;
+		const mark = () => {
+			isMarked = true;
+			runtime.defineData(marked, runtime.toKey("__esModule"), true, ENUMERABLE);
+		};
+		for (let i = 0; i < names.length; i++) {
+			// In the order of a namespace's names.
+			if (!isMarked && names[i] > "__esModule") mark();
+			runtime.define(
+				marked,
+				runtime.toKey(names[i]),
+				HAS_ACCESSOR | ENUMERABLE,
+				() => exportOf(module, names[i]),
+				undefined
+			);
+		}
+		if (!isMarked) mark();
+		module.marked = marked;
+	}
+	return module.marked;
+};
+
+/**
+ * @param {Error} error an error
+ * @param {string} code its code
+ * @returns {Error} it with that
+ */
+const withCode = (error, code) => {
+	error.code = code;
+	return error;
+};
+
+/**
+ * @param {ModuleRecord} module a module that cannot run
+ * @returns {Error} why, the same each time
+ */
+const failureOf = (module) => {
+	if (module.error === undefined) {
+		const { failure } = module;
+		module.error =
+			module.failureName === "TypeError"
+				? new TypeError(failure)
+				: new SyntaxError(failure);
+	}
+	return module.error;
+};
+
+/**
  * @param {unknown} error an error
  * @returns {void}
  */
@@ -632,16 +720,7 @@ const load = ({ promise, specifier, phase }, module) => {
 		if (module === undefined) {
 			throw new TypeError(`Cannot find module '${specifier}'`);
 		}
-		if (module.failure !== undefined) {
-			if (module.error === undefined) {
-				const { failure } = module;
-				module.error =
-					module.failureName === "TypeError"
-						? new TypeError(failure)
-						: new SyntaxError(failure);
-			}
-			throw module.error;
-		}
+		if (module.failure !== undefined) throw failureOf(module);
 		if (phase === PHASE_SOURCE) {
 			throw new SyntaxError(
 				`Source phase import object is not defined for module '${specifier}'`
@@ -698,4 +777,9 @@ runtime.IMPORT((specifier, options, referrer, phase) => {
 		rejectPromise(promise, error);
 	}
 	return promise;
+});
+
+runtime.REGISTER_MODULE((place, module) => {
+	const register = runtime.REGISTER();
+	register(place, () => requireModule(module), null);
 });

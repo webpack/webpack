@@ -242,7 +242,7 @@ const withSettings = (binaryen, { debugInfo, optimize }, run) => {
  * @returns {void}
  */
 const linkRuntime = (module, binaryen, evaluates) => {
-	const { i32, i64, none } = binaryen;
+	const { f64, i32, i64, none } = binaryen;
 	module.addTag(TAG, i64, none);
 	module.addTagExport(TAG, "thrown");
 	// What only the host knows; a library calls each as `runtime.name(…)`.
@@ -255,7 +255,12 @@ const linkRuntime = (module, binaryen, evaluates) => {
 			"zoneUnit",
 			binaryen.createType([binaryen.f64, binaryen.f64]),
 			binaryen.f64
-		]
+		],
+		// What `library/node/` has of the system: see `host.js`.
+		["ask", binaryen.createType([f64, i32, i32]), f64],
+		["takeAnswer", i32, none],
+		["give", binaryen.createType([f64, i32, i32, i32, i32]), f64],
+		["exit", f64, none]
 	])) {
 		module.addFunctionImport(`host.${name}`, "host", name, parameters, results);
 		module.addFunctionExport(`host.${name}`, name);
@@ -695,18 +700,19 @@ const addProgram = (
 		module.i64.reinterpret(module.f64.const(first + i));
 	/** @type {number[]} */
 	const requires = [];
+	/** @type {number[]} */
+	const globals = [];
 	if (program.sources !== -1) fill.push(run(program.sources));
 	// Whatever runs first may import any of the modules.
 	if (program.linker !== -1) fill.push(run(program.linker));
 	for (const [i, unit] of units.entries()) {
 		if (unit.goal === "module") {
+			const own = module.i64.reinterpret(module.f64.const(i));
 			if (!unit.isImported) {
-				fill.push(
-					module.drop(
-						hook("RUN_MODULES", [module.i64.reinterpret(module.f64.const(i))])
-					)
-				);
+				requires.push(module.drop(hook("RUN_MODULES", [own])));
 			}
+			// For a file that requires it.
+			fill.push(module.drop(hook("REGISTER_MODULE", [place(i), own])));
 			continue;
 		}
 		// The library's first file makes what the others are registered with.
@@ -714,16 +720,36 @@ const addProgram = (
 			fill.push(run(program.entries[i]));
 			continue;
 		}
+		const name = program.strings.indexOf(unit.file);
 		fill.push(
-			module.drop(hook("REGISTER", [place(i), entry(program.entries[i])]))
+			module.drop(
+				hook("REGISTER", [
+					place(i),
+					entry(program.entries[i]),
+					...(isLibrary || name === -1
+						? []
+						: [
+								module.i64.load(
+									name * 8,
+									8,
+									module.global.get(`${prefix}base`, i32)
+								)
+							])
+				])
+			)
 		);
-		if (requires.length === 0) {
+		if (unit.isEager) {
+			globals.push(module.drop(hook("REQUIRE", [place(i)])));
+		} else if (requires.length === 0) {
 			requires.push(
 				call(
 					"setIntrinsic",
 					[
 						module.i32.const(INTRINSICS.PROGRAM_EXPORTS),
-						hook("REQUIRE", [place(i)])
+						hook("REQUIRE", [
+							place(i),
+							emitter.word(BigInt("0x7ff3000000000001"))
+						])
 					],
 					none
 				)
@@ -737,7 +763,7 @@ const addProgram = (
 		none,
 		none,
 		[],
-		module.block(null, [...fill, ...requires])
+		module.block(null, [...fill, ...globals, ...requires])
 	);
 	module.addFunction(
 		start,
@@ -912,19 +938,26 @@ const evaluatorUnits = (first) => {
 };
 
 /**
- * @param {boolean} evaluates whether the evaluator is among them
- * @returns {Unit[]} the library's files: `start.js`, then `index.js`, then the others
+ * @returns {string[]} the names of the library's files, in the order of its units
  */
-const libraryUnits = (evaluates) => {
+const libraryNames = () => {
 	const files = fs
 		.readdirSync(LIBRARY)
 		.filter((name) => name.endsWith(".js"))
 		.sort();
-	const ordered = [
+	return [
 		"start.js",
 		"index.js",
 		...files.filter((name) => name !== "start.js" && name !== "index.js")
 	];
+};
+
+/**
+ * @param {boolean} evaluates whether the evaluator is among them
+ * @returns {Unit[]} the library's files: `start.js`, then `index.js`, then the others
+ */
+const libraryUnits = (evaluates) => {
+	const ordered = libraryNames();
 	/** @type {Map<string, number>} */
 	const requires = new Map(
 		ordered.map((name, i) => [`./${name.slice(0, -3)}`, i])
@@ -1004,6 +1037,18 @@ const buildRuntime = async (evaluates, boundary) => {
 		returns: "number",
 		collects: false
 	});
+	for (const [name, parameters, returns] of /** @type {const} */ ([
+		["ask", ["number", "int", "int"], "number"],
+		["takeAnswer", ["int"], "none"],
+		["give", ["number", "int", "int", "int", "int"], "number"],
+		["exit", ["number"], "none"]
+	])) {
+		signatures.set(name, {
+			parameters: [...parameters],
+			returns,
+			collects: false
+		});
+	}
 	signatures.set("makeRealm", {
 		parameters: ["int"],
 		returns: "int",
@@ -1233,7 +1278,9 @@ const loadMixedRuntime = (boundary) => {
  */
 const placesOf = (units, boundary) => {
 	const places = ["DESCRIBE"];
-	if (units.some(({ goal }) => goal === "module")) places.push("RUN_MODULES");
+	if (units.some(({ goal }) => goal === "module")) {
+		places.push("REGISTER_MODULE", "RUN_MODULES");
+	}
 	if (boundary !== undefined) {
 		for (const name of Object.keys(INTRINSICS)) {
 			if (name.startsWith("STRICT_")) places.push(name);

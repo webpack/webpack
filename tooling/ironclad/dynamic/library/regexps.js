@@ -852,6 +852,14 @@ defineMethods(RegExpClass, {
 				(unit >= 65 && unit <= 90) ||
 				(unit >= 97 && unit <= 122);
 			escaped += i === 0 && isWord ? hexEscape(unit) : escapeUnit(string, i);
+			// The other half of a pair, which alone would be escaped.
+			if (
+				unit >= 55296 &&
+				unit <= 56319 &&
+				runtime.findLoneSurrogate(string, i) !== i
+			) {
+				escaped += runtime.unitTextAt(string, ++i);
+			}
 		}
 		return escaped;
 	}

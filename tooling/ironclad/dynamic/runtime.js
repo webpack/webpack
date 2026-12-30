@@ -131,6 +131,14 @@ const {
 	setHeld
 } = require("./collections");
 const {
+	readUnits,
+	readUtf8,
+	utf8Length,
+	viewBytes,
+	writeUnits,
+	writeUtf8
+} = require("./encodings");
+const {
 	catchInterpreted,
 	edgeOfCode,
 	enterInterpreted,
@@ -1435,6 +1443,8 @@ module.exports = {
 	radixText,
 	readBytes,
 	readHexadecimal,
+	readUnits,
+	readUtf8,
 	realmOf,
 	remainder,
 	remove,
@@ -1523,12 +1533,16 @@ module.exports = {
 	unitTextAt,
 	unprotect,
 	upperText,
+	utf8Length,
 	viewAt,
+	viewBytes,
 	viewGet,
 	viewLength,
 	viewOffset,
 	viewSet,
 	wrapBigInt,
 	writeBytes,
-	writeJson
+	writeJson,
+	writeUnits,
+	writeUtf8
 };

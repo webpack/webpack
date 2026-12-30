@@ -244,6 +244,7 @@ const FAIL_PRIVATE_TWICE = 33;
 const FAIL_PRIVATE_READONLY = 34;
 const FAIL_REVOKED = 40;
 const FAIL_PRIVATE_FROZEN = 41;
+const FAIL_NO_PRIVATE_TO_SET = 42;
 
 /**
  * @param {i32} index a place in the table of intrinsics
@@ -2573,6 +2574,7 @@ function getPrivate(value, key) {
  * @returns {void}
  */
 function setPrivate(value, key, held) {
+	if (!hasPrivate(value, key)) fail(FAIL_NO_PRIVATE_TO_SET, key, value);
 	const index = privateEntry(value, key);
 	const object = low32(value);
 	const place = load32(object + OBJECT_SLOTS) + index * 8;

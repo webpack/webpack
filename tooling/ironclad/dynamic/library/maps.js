@@ -441,7 +441,8 @@ defineMethods(setPrototype, {
 		const other = recordOf(value, "difference");
 		if (runtime.countHeld(held) <= other.size) {
 			const result = copyOf(held);
-			const cursor = runtime.newCursor(held);
+			// Of the copy, as asking the other one may change this set.
+			const cursor = runtime.newCursor(result);
 			while (runtime.moveCursor(cursor)) {
 				const key = runtime.cursorKey(cursor);
 				if (isIn(other, key)) runtime.deleteHeld(result, key);

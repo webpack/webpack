@@ -467,7 +467,7 @@ const reduce = (view, name, callback, hasInitial, initial, isBackward) => {
 const checkComparator = (comparator) => {
 	if (comparator !== undefined && !runtime.isCallable(comparator)) {
 		throw new TypeError(
-			`The comparison function must be either a function or undefined: ${show(comparator)}`
+			`The comparison function must be either a function or undefined: ${showPlain(comparator)}`
 		);
 	}
 };

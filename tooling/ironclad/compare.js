@@ -88,7 +88,8 @@ const loadFresh = (file, cache = new Map()) => {
 		if (cached !== undefined) return cached.exports;
 		const isJson = filename.endsWith(".json");
 		const module = {
-			exports: isJson ? JSON.parse(fs.readFileSync(filename, "utf8")) : {}
+			exports: isJson ? JSON.parse(fs.readFileSync(filename, "utf8")) : {},
+			filename
 		};
 		cache.set(filename, module);
 		if (isJson) return module.exports;
@@ -100,13 +101,26 @@ const loadFresh = (file, cache = new Map()) => {
 		const requireFrom = (request) => {
 			if (!request.startsWith(".")) return require(request);
 			const base = path.resolve(path.dirname(filename), request);
+			if (base.endsWith(".mjs")) return require(base);
 			return load(fs.existsSync(`${base}.js`) ? `${base}.js` : base);
 		};
-		vm.compileFunction(
+		const run = vm.compileFunction(
 			fs.readFileSync(filename, "utf8"),
-			["module", "exports", "require"],
+			["module", "exports", "require", "__filename", "__dirname"],
 			{ filename }
-		)(module, module.exports, requireFrom);
+		);
+		try {
+			run(
+				module,
+				module.exports,
+				requireFrom,
+				filename,
+				path.dirname(filename)
+			);
+		} catch (err) {
+			cache.delete(filename);
+			throw err;
+		}
 		return module.exports;
 	};
 	return load(file);

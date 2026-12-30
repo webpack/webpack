@@ -148,7 +148,8 @@ const makeErrorClass = (name, parent, leading = 0, finish = undefined) => {
 		if (args.length > leading && args[leading] !== undefined) {
 			defineValue(error, "message", `${args[leading]}`, HIDDEN);
 		}
-		if (args.length > leading + 1) {
+		// `SuppressedError` takes none.
+		if (leading < 2 && args.length > leading + 1) {
 			const options = args[leading + 1];
 			if (runtime.isObject(options) && "cause" in options) {
 				defineValue(error, "cause", options.cause, HIDDEN);
@@ -247,6 +248,18 @@ const hasHooks = (value) =>
 	runtime.isObject(value) && (runtime.objectFlags(value) & HAS_HOOKS) !== 0;
 
 /**
+ * @param {unknown} value a primitive value
+ * @param {string | symbol} key a property's name
+ * @returns {boolean} whether it is a string that has that property itself
+ */
+const hasOwnText = (value, key) => {
+	if (typeof value !== "string") return false;
+	if (key === "length") return true;
+	const index = typeof key === "symbol" ? -1 : runtime.toNumber(key);
+	return index >= 0 && index < value.length && index % 1 === 0;
+};
+
+/**
  * The messages by the numbers of `FAIL_*` in the runtime's files, each after
  * the letter of its error's class. `$`, `@`, `#` and `%` put a value, a
  * property's name, a private one's and a plain text there: the first value the
@@ -273,7 +286,7 @@ const MESSAGES = {
 	17: "",
 	18: "TCannot redefine property: @0",
 	19: "RInvalid array length",
-	20: "TCannot use 'in' operator to search for '@0' in $1",
+	20: "",
 	21: "",
 	23: "TCannot mix BigInt and other types, use explicit conversions",
 	24: "TCannot convert a BigInt value to a number",
@@ -289,10 +302,11 @@ const MESSAGES = {
 	35: "FSuper constructor may only be called once",
 	36: "FMust call super constructor in derived class before accessing 'this' or returning from derived constructor",
 	37: "TDerived constructors may only return object or undefined",
-	38: "TCannot destructure '$0' as it is %0.",
+	38: "",
 	39: "FInvalid left-hand side in assignment",
 	40: "",
 	41: "TCannot define private member #0, object is not extensible",
+	42: "TCannot write private member #0 to an object whose class did not declare it",
 	60: "RDivision by zero",
 	61: "RMaximum BigInt size exceeded",
 	62: "RExponent must be non-negative",
@@ -345,9 +359,12 @@ const describeFailure = (what, first, second) => {
 			if (hasHooks(second)) {
 				return `'set' on proxy: trap returned falsish for property '${showKey(first)}'`;
 			}
-			return runtime.isObject(second)
-				? `Cannot assign to read only property '${showKey(first)}' of object '${show(second)}'`
-				: `Cannot create property '${showKey(first)}' on ${typeof second} '${show(second)}'`;
+			if (runtime.isObject(second)) {
+				return `Cannot assign to read only property '${showKey(first)}' of object '${show(second)}'`;
+			}
+			return hasOwnText(second, first)
+				? `Cannot assign to read only property '${showKey(first)}' of string '${second}'`
+				: `Cannot create property '${showKey(first)}' on ${typeof second} '${showPlain(second)}'`;
 		case 7:
 			return hasHooks(second)
 				? `'deleteProperty' on proxy: trap returned falsish for property '${showKey(first)}'`
@@ -358,8 +375,17 @@ const describeFailure = (what, first, second) => {
 			return nameOf(first) === ""
 				? "Class constructors cannot be invoked without 'new'"
 				: `Class constructor ${nameOf(first)} cannot be invoked without 'new'`;
+		case 20:
+			return `Cannot use 'in' operator to search for '${showKey(first)}' in ${showPlain(second)}`;
 		case 21:
 			return `Right-hand side of 'instanceof' is not ${runtime.isObject(first) ? "callable" : "an object"}`;
+		case 38: {
+			// What is said of it ends with a space when its value belongs there.
+			const text = second === undefined ? "" : second;
+			const isNamed =
+				text !== "" && !runtime.isTextBefore(text, " ", text.length);
+			return `Cannot destructure ${text}${isNamed ? "" : `'${first}'`} as it is ${first}.`;
+		}
 		default:
 			return `Cannot perform '${first === 0 ? "IsArray" : "get"}' on a proxy that has been revoked`;
 	}

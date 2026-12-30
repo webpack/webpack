@@ -622,7 +622,9 @@ defineMethods(prototype, {
 			const { flags } = searchValue;
 			check(flags, "replaceAll");
 			if (runtime.findText(runtime.toText(flags), "g", 0) === -1) {
-				throw new TypeError("replaceAll must be called with a global RegExp");
+				throw new TypeError(
+					"String.prototype.replaceAll called with a non-global RegExp argument"
+				);
 			}
 		}
 		const replacer = methodOf(searchValue, runtime.SYMBOL_REPLACE());

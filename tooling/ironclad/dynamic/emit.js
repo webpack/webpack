@@ -160,6 +160,9 @@ class ProgramEmitter {
 		this.stringBytes = program.strings.length * 8;
 		/** @type {number} */
 		this.staticBytes = program.statics * 8;
+		// The place of each literal, by its text.
+		/** @type {Map<string, number>} */
+		this.literals = new Map(program.strings.map((text, i) => [text, i]));
 		/** @type {Type} */
 		this.signature = binaryen.createType([
 			binaryen.i32,
@@ -662,6 +665,9 @@ class FunctionEmitter {
 		this.stopCount = 0;
 		/** @type {WeakMap<Code, boolean>} */
 		this.collecting = new WeakMap();
+		// What each arithmetic operation gives, until a local is found to hold more.
+		/** @type {Map<Code, Kind>} */
+		this.sums = new Map();
 		// Whether what is written now calls the runtime for all it does, as a file's
 		// own code, which runs once, and what makes an error do.
 		/** @type {boolean} */
@@ -894,9 +900,14 @@ class FunctionEmitter {
 					: "value";
 			case "binary": {
 				if (COMPARISONS.has(name) || /^[=!]=|^in/.test(name)) return "bool";
-				return items.every((item) => this.kindOf(item) === "number")
-					? "number"
-					: "value";
+				let kind = this.sums.get(code);
+				if (kind === undefined) {
+					kind = items.every((item) => this.kindOf(item) === "number")
+						? "number"
+						: "value";
+					this.sums.set(code, kind);
+				}
+				return kind;
 			}
 			case "run": {
 				const signature = this.program.runtime.signatures.get(name);
@@ -952,6 +963,7 @@ class FunctionEmitter {
 					given[i].some((code) => this.kindOf(code) !== "number")
 				) {
 					kinds[i] = "value";
+					this.sums.clear();
 					isDone = false;
 				}
 			}
@@ -1036,6 +1048,24 @@ class FunctionEmitter {
 			),
 			this.int(to - from)
 		);
+	}
+
+	/**
+	 * Makes a block jumps may leave. Binaryen looks through one made with its
+	 * name for those, all of it each time when a `switch` nests one a clause.
+	 * @param {string} name its label
+	 * @param {ExpressionRef} body what is in it, giving nothing
+	 * @returns {ExpressionRef} the block
+	 */
+	target(name, body) {
+		const { Block, Expression, none } =
+			/** @type {Binaryen & { Block: { setName: (block: ExpressionRef, name: string) => void }, Expression: { setType: (expression: ExpressionRef, type: Type) => void } }} */ (
+				this.binaryen
+			);
+		const block = this.module.block(null, [body]);
+		Block.setName(block, name);
+		Expression.setType(block, none);
+		return block;
 	}
 
 	/**
@@ -1467,7 +1497,7 @@ class FunctionEmitter {
 			case "logical":
 				return this.writeLogical(code);
 			case "block":
-				return none(module.block(name, [this.as(items[0], "none")]));
+				return none(this.target(name, this.as(items[0], "none")));
 			case "loop":
 				return this.writeAs(false, () =>
 					none(
@@ -2431,9 +2461,8 @@ class FunctionEmitter {
 	 * @returns {number} its place among them
 	 */
 	stringIndex(text) {
-		const { strings } = this.program.program;
-		const index = strings.indexOf(text);
-		if (index === -1) throw new Error(`no literal for ${text}`);
+		const index = this.program.literals.get(text);
+		if (index === undefined) throw new Error(`no literal for ${text}`);
 		return index;
 	}
 

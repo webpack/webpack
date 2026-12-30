@@ -62,34 +62,106 @@ runtime.RUN_JOBS(() => {});
 runtime.RUN_TIMERS(() => -1);
 
 const files = [];
+// The places of the modules of Node.js the program is linked with, by name.
+let nodePlaces;
+
+// What Node.js has and the dynamic mode has not, for the message.
+const MISSING =
+	" async_hooks child_process cluster dgram dns domain http http2 https inspector module net punycode querystring readline repl sea sqlite stream test tls trace_events v8 vm wasi worker_threads zlib ";
 
 /**
- * `require` of a name the compiler did not know, or could not find.
+ * `require` as a value: of a module of Node.js, or of a name the compiler did
+ * not know, or could not find, which throws.
  * @param {string} name the name
- * @returns {void}
+ * @returns {unknown} what the module exports
  */
 const requireUnknown = (name) => {
-	throw new (require("./errors").Error)(`Cannot find module '${name}'`);
+	const text = `${name}`;
+	const bare =
+		text.length > 5 && runtime.isTextAt(text, "node:", 0)
+			? runtime.sliceText(text, 5, text.length)
+			: text;
+	if (nodePlaces !== undefined) {
+		const key = runtime.toKey(bare);
+		if (runtime.getOwn(nodePlaces, key)) return requireFile(nodePlaces[key]);
+	}
+	const error = new (require("./errors").Error)(
+		runtime.findText(MISSING, ` ${bare} `, 0) === -1
+			? `Cannot find module '${text}'`
+			: `Cannot find module '${text}': the dynamic mode does not have this module of Node.js`
+	);
+	error.code = "MODULE_NOT_FOUND";
+	throw error;
+};
+requireUnknown.resolve = requireUnknown;
+requireUnknown.main = undefined;
+requireUnknown.cache = {};
+
+/**
+ * @param {string} file a file's absolute path
+ * @returns {string} the directory it is in
+ */
+const directoryOf = (file) => {
+	let end = file.length;
+	while (end > 0) {
+		const unit = runtime.unitAt(file, --end);
+		if (unit === 47 || unit === 92) break;
+	}
+	return runtime.sliceText(file, 0, end === 0 ? 1 : end);
 };
 
-runtime.REGISTER((place, run) => {
-	files[place] = { run, module: undefined };
+runtime.REGISTER((place, run, name) => {
+	if (typeof name === "string" && runtime.isTextAt(name, "node:", 0)) {
+		if (nodePlaces === undefined) nodePlaces = runtime.newObject(null, 0);
+		nodePlaces[runtime.sliceText(name, 5, name.length)] = place;
+	}
+	files[place] = {
+		run,
+		name: name === undefined ? "" : name,
+		module: undefined
+	};
 });
 
-runtime.REQUIRE((place) => {
+/**
+ * @param {number} place a file's place
+ * @param {boolean=} isMain whether it is the program's first
+ * @returns {unknown} what it exports, once it has run
+ */
+const requireFile = (place, isMain = false) => {
 	const file = files[place];
+	// An ES module, which keeps what it exports itself.
+	if (file.name === null) return runtime.call(file.run, undefined);
 	if (file.module === undefined) {
-		const module = { exports: {} };
+		const { name } = file;
+		const directory = name === "" ? "" : directoryOf(name);
+		const module = {
+			id: isMain ? "." : name,
+			path: directory,
+			exports: {},
+			filename: name,
+			loaded: false,
+			children: [],
+			paths: []
+		};
 		file.module = module;
-		runtime.call(
-			file.run,
-			module.exports,
-			module.exports,
-			requireUnknown,
-			module,
-			"",
-			""
-		);
+		if (isMain) requireUnknown.main = module;
+		try {
+			runtime.call(
+				file.run,
+				module.exports,
+				module.exports,
+				requireUnknown,
+				module,
+				name,
+				directory
+			);
+		} catch (error) {
+			// The next one to require it runs it again.
+			file.module = undefined;
+			throw error;
+		}
+		module.loaded = true;
 	}
 	return file.module.exports;
-});
+};
+runtime.REQUIRE(requireFile);

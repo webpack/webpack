@@ -11,7 +11,6 @@
 
 const { defineGlobal } = require("./define");
 const { TypeError, show } = require("./errors");
-const { runJobs } = require("./promises");
 
 /**
  * @typedef {object} Timer
@@ -126,7 +125,9 @@ runtime.RUN_TIMERS((isDue) => {
 				insert(timer);
 			}
 			running = 0;
-			runJobs();
+			// The intrinsic: others may have put theirs before it.
+			const runJobs = runtime.RUN_JOBS();
+			runJobs(undefined);
 		}
 	}
 	if (first === undefined) return -1;

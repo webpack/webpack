@@ -3,22 +3,37 @@
 	Author Alexander Akait @alexander-akait
 */
 
-/* cspell:ignore xorshift */
+/* cspell:ignore DATAA xorshift errno dirent isatty getcwd environ urandom */
 
 /* What a native program needs of its machine: memory, a clock, the output,
    and a way to stop. Linked with the C of `wasm-to-c.js`. */
 
+#ifdef _WIN32
+#define _CRT_RAND_S
+#endif
+
 #include "runtime.h"
 
+#include <errno.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/stat.h>
 #include <time.h>
 
 #ifdef _WIN32
+#include <direct.h>
+#include <io.h>
 #include <windows.h>
+#define getcwd _getcwd
+#define getpid _getpid
+#define isatty _isatty
+#define environ _environ
 #else
+#include <dirent.h>
 #include <sys/mman.h>
+#include <unistd.h>
+extern char **environ;
 #endif
 
 u32 thrown = 0;
@@ -164,4 +179,251 @@ void write_text(FILE *file, u32 text) {
 			putc((int)(0x80 | (unit & 63)), file);
 		}
 	}
+}
+
+/* What `process` and `fs` ask, by the numbers of `library/node/system.js`: the
+   answer is kept until it is taken, a list's items each ended by a zero. */
+
+enum {
+	READ_FILE,
+	READ_DIRECTORY,
+	STAT,
+	ENVIRONMENT,
+	ARGUMENTS,
+	WORKING_DIRECTORY,
+	PLATFORM,
+	IS_TERMINAL,
+	RANDOM_BYTES,
+	REAL_PATH
+};
+enum { STANDARD_OUTPUT = 1, STANDARD_ERROR, WRITE_FILE, APPEND_FILE };
+
+int host_argument_count;
+char **host_arguments;
+
+static char *answer;
+static size_t answer_length;
+static size_t answer_room;
+
+/* Adds bytes to the answer; `0` when memory has no room. */
+static int add_bytes(const void *bytes, size_t count) {
+	if (answer_length + count > answer_room) {
+		size_t room = answer_room * 2 + count + 256;
+		char *larger = realloc(answer, room);
+		if (larger == 0) return 0;
+		answer = larger;
+		answer_room = room;
+	}
+	memcpy(answer + answer_length, bytes, count);
+	answer_length += count;
+	return 1;
+}
+
+static int add_item(const char *text) {
+	return add_bytes(text, strlen(text) + 1);
+}
+
+static int add_number(double number) {
+	char text[40];
+	snprintf(text, sizeof text, "%.17g", number);
+	return add_item(text);
+}
+
+/* A name of the program's memory as C has it, to be freed. */
+static char *name_at(u32 at, u32 length) {
+	char *name = malloc((size_t)length + 1);
+	if (name == 0) trap("out of memory");
+	memcpy(name, memory + at, length);
+	name[length] = 0;
+	return name;
+}
+
+/* Reads a whole file, or some of one that never ends. */
+static int add_file(const char *name, size_t most) {
+	char part[65536];
+	FILE *file = fopen(name, "rb");
+	if (file == 0) return errno;
+	errno = 0;
+	while (most > 0) {
+		size_t wanted = most < sizeof part ? most : sizeof part;
+		size_t count = fread(part, 1, wanted, file);
+		if (count == 0) break;
+		if (!add_bytes(part, count)) errno = ENOMEM;
+		if (errno != 0) break;
+		most -= count;
+	}
+	int error = ferror(file) && errno == 0 ? EIO : errno;
+	fclose(file);
+	return error;
+}
+
+static int add_directory(const char *name) {
+#ifdef _WIN32
+	char pattern[MAX_PATH + 3];
+	WIN32_FIND_DATAA found;
+	snprintf(pattern, sizeof pattern, "%s\\*", name);
+	HANDLE search = FindFirstFileA(pattern, &found);
+	if (search == INVALID_HANDLE_VALUE) {
+		return GetLastError() == ERROR_DIRECTORY ? ENOTDIR : ENOENT;
+	}
+	do {
+		if (strcmp(found.cFileName, ".") != 0 &&
+		    strcmp(found.cFileName, "..") != 0) {
+			add_item(found.cFileName);
+		}
+	} while (FindNextFileA(search, &found));
+	FindClose(search);
+	return 0;
+#else
+	struct dirent **items;
+	int count = scandir(name, &items, 0, alphasort);
+	if (count < 0) return errno;
+	for (int i = 0; i < count; i++) {
+		const char *item = items[i]->d_name;
+		if (strcmp(item, ".") != 0 && strcmp(item, "..") != 0) add_item(item);
+		free(items[i]);
+	}
+	free(items);
+	return 0;
+#endif
+}
+
+static int add_stat(const char *name) {
+	struct stat found;
+	if (stat(name, &found) != 0) return errno;
+	add_number(found.st_mode);
+	add_number((double)found.st_size);
+	add_number((double)found.st_mtime * 1000.0);
+	add_number((double)found.st_atime * 1000.0);
+	add_number((double)found.st_ctime * 1000.0);
+	add_number((double)found.st_ctime * 1000.0);
+	return 0;
+}
+
+static int add_platform(void) {
+#if defined(_WIN32)
+	add_item("win32");
+#elif defined(__APPLE__)
+	add_item("darwin");
+#elif defined(__linux__)
+	add_item("linux");
+#else
+	add_item("unknown");
+#endif
+#if defined(__x86_64__) || defined(_M_X64)
+	add_item("x64");
+#elif defined(__aarch64__) || defined(_M_ARM64)
+	add_item("arm64");
+#else
+	add_item("unknown");
+#endif
+	add_number(getpid());
+	return 0;
+}
+
+static int add_random(size_t count) {
+#ifdef _WIN32
+	for (size_t i = 0; i < count; i++) {
+		unsigned int number;
+		if (rand_s(&number) != 0) return EIO;
+		add_bytes(&number, 1);
+	}
+	return 0;
+#else
+	return add_file("/dev/urandom", count);
+#endif
+}
+
+static int add_real_path(const char *name) {
+#ifdef _WIN32
+	char *found = _fullpath(0, name, 0);
+#else
+	char *found = realpath(name, 0);
+#endif
+	if (found == 0) return errno;
+	add_item(found);
+	free(found);
+	return 0;
+}
+
+static int add_answer(int what, const char *name) {
+	char here[4096];
+	switch (what) {
+		case READ_FILE: {
+			struct stat found;
+			if (stat(name, &found) == 0 && (found.st_mode & S_IFMT) == S_IFDIR) {
+				return EISDIR;
+			}
+			return add_file(name, (size_t)-1);
+		}
+		case READ_DIRECTORY:
+			return add_directory(name);
+		case STAT:
+			return add_stat(name);
+		case ENVIRONMENT:
+			for (char **item = environ; *item != 0; item++) add_item(*item);
+			return 0;
+		case ARGUMENTS:
+			/* The program is what Node.js runs and the file it runs. */
+			add_item(host_arguments[0]);
+			for (int i = 0; i < host_argument_count; i++) add_item(host_arguments[i]);
+			return 0;
+		case WORKING_DIRECTORY:
+			if (getcwd(here, sizeof here) == 0) return errno;
+			add_item(here);
+			return 0;
+		case PLATFORM:
+			return add_platform();
+		case IS_TERMINAL:
+			add_item(isatty(atoi(name)) ? "1" : "0");
+			return 0;
+		case RANDOM_BYTES:
+			return add_random(strtoul(name, 0, 10));
+		case REAL_PATH:
+			return add_real_path(name);
+	}
+	return EINVAL;
+}
+
+double host_host_ask(double what, u32 at, u32 length) {
+	char *name = name_at(at, length);
+	answer_length = 0;
+	int error = add_answer((int)what, name);
+	free(name);
+	return error == 0 ? (double)answer_length : -(double)error;
+}
+
+void host_host_takeAnswer(u32 at) {
+	if (answer_length > 0) memcpy(memory + at, answer, answer_length);
+	free(answer);
+	answer = 0;
+	answer_length = 0;
+	answer_room = 0;
+}
+
+double host_host_give(double what, u32 name_place, u32 name_length, u32 at,
+                      u32 length) {
+	int kind = (int)what;
+	const void *bytes = memory + at;
+	if (kind == STANDARD_OUTPUT || kind == STANDARD_ERROR) {
+		/* What was printed before goes first. */
+		fflush(stdout);
+		FILE *output = kind == STANDARD_OUTPUT ? stdout : stderr;
+		if (fwrite(bytes, 1, length, output) != length) return -(double)EIO;
+		fflush(output);
+		return length;
+	}
+	char *name = name_at(name_place, name_length);
+	FILE *file = fopen(name, kind == APPEND_FILE ? "ab" : "wb");
+	int error = file == 0 ? errno : 0;
+	free(name);
+	if (file == 0) return -(double)error;
+	if (fwrite(bytes, 1, length, file) != length) error = EIO;
+	if (fclose(file) != 0 && error == 0) error = errno;
+	return error == 0 ? (double)length : -(double)error;
+}
+
+void host_host_exit(double code) {
+	fflush(stdout);
+	exit((int)code);
 }

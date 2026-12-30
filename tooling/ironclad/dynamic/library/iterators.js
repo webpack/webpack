@@ -134,7 +134,9 @@ const generatorPrototype = runtime.newObject(iteratorPrototype, 0);
  */
 const run = (generator, mode, value) => {
 	if (runtime.classOf(generator) !== CLASS_GENERATOR) {
-		throw new TypeError("next method called on incompatible receiver");
+		throw new TypeError(
+			`Method [Generator].prototype.${["next", "throw", "return"][mode]} called on incompatible receiver ${showPlain(generator)}`
+		);
 	}
 	const status = runtime.extraOf(generator);
 	if (status === 2) throw new TypeError("Generator is already running");

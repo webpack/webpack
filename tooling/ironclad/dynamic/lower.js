@@ -82,6 +82,9 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {boolean=} isLibrary whether it may call the runtime
  * @property {Map<string, number>=} requires the place of each file it requires, by what it writes
  * @property {Map<string, number>=} imports the place of each module it may import, by what it writes
+ * @property {Record<string, string>=} meta what its `import.meta` has
+ * @property {boolean=} isEager whether it runs before the program's first file, as what makes a global does
+ * @property {boolean=} isBridge whether it is a module that requires a CommonJS file for others to import
  * @property {boolean=} isStrict whether it is in ironclad's typed subset, compiled by the strict compiler
  * @property {boolean=} isImported whether it is a module that runs only once another file imports it
  */
@@ -129,6 +132,7 @@ const CONFIGURABLE = 4;
 const ACCESSOR = 8;
 
 // What the runtime is told went wrong: see `library/errors.js`.
+const FAIL_READ = 2;
 const FAIL_UNINITIALIZED = 8;
 const FAIL_NOT_DEFINED = 9;
 const FAIL_CONSTANT = 10;
@@ -150,6 +154,9 @@ const STOP_INITIAL = 1;
 const STOP_YIELD = 2;
 const STOP_AWAIT = 3;
 const STOP_DELEGATE = 4;
+
+// A file that asks where it is: any other's name is left out of the program.
+const NAMES_FILE = /\b__(?:file|dir)name\b|\bmodule\.(?:filename|id|path)\b/;
 
 const EMPTY = Object.freeze({ op: "seq", items: [], isValue: false });
 
@@ -384,6 +391,10 @@ class FunctionLowering {
 		this.chain = null;
 		/** @type {string} */
 		this.name = "";
+		// How the source names what the next pattern takes apart, for an error:
+		// `""` for a property another pattern reads, `null` when it does not.
+		/** @type {string | null} */
+		this.patternSource = null;
 		// Where a derived class's constructor checks what it returns.
 		/** @type {{ label: string, result: number } | null} */
 		this.exit = null;
@@ -1860,7 +1871,8 @@ class FunctionLowering {
 	 * @returns {void}
 	 */
 	bindPattern(pattern, value, isBinding, steps) {
-		const { site } = this;
+		const { site, patternSource: source } = this;
+		this.patternSource = null;
 		const type = site.type(pattern);
 		if (type === NodeType.AssignmentPattern) {
 			const left = fieldOf(site, Field.left, pattern);
@@ -1887,8 +1899,12 @@ class FunctionLowering {
 					)
 				)
 			);
-			if (place !== null) steps.push(place.write(local(held)));
-			else this.bindPattern(left, local(held), isBinding, steps);
+			if (place !== null) {
+				steps.push(place.write(local(held)));
+			} else {
+				this.patternSource = source;
+				this.bindPattern(left, local(held), isBinding, steps);
+			}
 			return;
 		}
 		if (type === NodeType.ArrayPattern) {
@@ -1896,7 +1912,7 @@ class FunctionLowering {
 			return;
 		}
 		if (type === NodeType.ObjectPattern) {
-			this.bindObject(pattern, value, isBinding, steps);
+			this.bindObject(pattern, value, isBinding, steps, source);
 			return;
 		}
 		if (isBinding) {
@@ -2040,9 +2056,10 @@ class FunctionLowering {
 	 * @param {Code} value what it takes apart
 	 * @param {boolean} isBinding whether it binds new names
 	 * @param {Code[]} steps where what does it goes
+	 * @param {string | null} source how the source names the value: see `patternSource`
 	 * @returns {void}
 	 */
-	bindObject(pattern, value, isBinding, steps) {
+	bindObject(pattern, value, isBinding, steps, source) {
 		const { site } = this;
 		const held = this.local();
 		const items = listOf(site, Field.properties, pattern);
@@ -2054,7 +2071,7 @@ class FunctionLowering {
 			setLocal(held, value),
 			when(
 				run("isNullish", local(held)),
-				this.fail(FAIL_DESTRUCTURE, local(held))
+				this.failToDestructure(items, held, source)
 			)
 		);
 		if (hasRest) {
@@ -2113,8 +2130,41 @@ class FunctionLowering {
 				steps.push(place.write(local(got)));
 				continue;
 			}
+			// What it reads next is a property, whose name an error says.
+			this.patternSource = "";
 			this.bindPattern(target, read, isBinding, steps);
 		}
+	}
+
+	/**
+	 * @param {number[]} items an object pattern's properties
+	 * @param {number} held the local with what is taken apart
+	 * @param {string | null} source how the source names that, `""` for what another pattern read
+	 * @returns {Code} what throws that it is `undefined` or `null`
+	 */
+	failToDestructure(items, held, source) {
+		const { site } = this;
+		const [first] = items;
+		if (
+			first === undefined ||
+			site.type(first) === NodeType.RestElement ||
+			site.flag(Flag.computed, first)
+		) {
+			return this.fail(FAIL_DESTRUCTURE, local(held));
+		}
+		const name = this.keyText(fieldOf(site, Field.key, first));
+		if (source === "") {
+			return this.fail(FAIL_READ, local(held), this.program.string(name));
+		}
+		return this.fail(
+			FAIL_DESTRUCTURE,
+			local(held),
+			this.program.string(
+				source === null || source.startsWith("(intermediate")
+					? `property '${name}' of `
+					: `property '${name}' of '${source}'`
+			)
+		);
 	}
 
 	// Leaving
@@ -2922,7 +2972,9 @@ class FunctionLowering {
 				);
 				continue;
 			}
-			this.bindPattern(id, this.lower(init), kind !== "var", steps);
+			const made = this.lower(init);
+			this.patternSource = this.calleeText(init);
+			this.bindPattern(id, made, kind !== "var", steps);
 		}
 	}
 
@@ -3405,7 +3457,7 @@ class FunctionLowering {
 				}
 				return code("static", {
 					index: this.file.meta(),
-					items: [run("newObject", nullCode(), int(0))]
+					items: [this.lowerMeta()]
 				});
 			case NodeType.ImportExpression: {
 				this.file.isImporting = true;
@@ -3731,6 +3783,7 @@ class FunctionLowering {
 			);
 		if (type === NodeType.ArrayPattern || type === NodeType.ObjectPattern) {
 			const steps = [setLocal(held, this.lower(right))];
+			this.patternSource = this.calleeText(fieldOf(site, Field.right, node));
 			this.bindPattern(left, local(held), false, steps);
 			return valueOf(...steps, local(held));
 		}
@@ -3908,9 +3961,23 @@ class FunctionLowering {
 			case NodeType.MemberExpression: {
 				const object = this.calleeText(fieldOf(site, Field.object, node));
 				const property = fieldOf(site, Field.property, node);
-				return site.flag(Flag.computed, node)
-					? `${object}[...]`
-					: `${object}.${this.keyText(property)}`;
+				if (!site.flag(Flag.computed, node)) {
+					return `${object}.${this.keyText(property)}`;
+				}
+				return site.type(property) === NodeType.Literal &&
+					typeof site.value(property) === "string"
+					? `${object}.${String(site.value(property))}`
+					: `${object}[${this.calleeText(property)}]`;
+			}
+			case NodeType.CallExpression:
+				return `${this.calleeText(fieldOf(site, Field.callee, node))}(...)`;
+			case NodeType.Literal: {
+				const value = site.value(node);
+				return typeof value === "string"
+					? `"${value}"`
+					: typeof value === "object" && value !== null
+						? "(intermediate value)"
+						: String(value);
 			}
 		}
 		return "(intermediate value)";
@@ -3974,16 +4041,35 @@ class FunctionLowering {
 	}
 
 	/**
+	 * @returns {Code} a new `import.meta`: where the module's file is, when that is known
+	 */
+	lowerMeta() {
+		const { meta: known } = this.file.unit;
+		const made = run("newObject", nullCode(), int(0));
+		if (known === undefined) return made;
+		const meta = this.local();
+		return valueOf(
+			setLocal(meta, made),
+			...Object.keys(known).map((name) =>
+				code("defineMember", {
+					items: [local(meta), this.key(name), this.program.string(known[name])]
+				})
+			),
+			local(meta)
+		);
+	}
+
+	/**
 	 * @param {number} callee what is called
 	 * @param {number[]} items its arguments
 	 * @returns {number} the place of the file it requires, `-1` when it requires none known
 	 */
 	requiredFile(callee, items) {
 		const { site } = this;
-		const { requires, goal } = this.file.unit;
+		const { requires, goal, isBridge } = this.file.unit;
 		if (
 			requires === undefined ||
-			goal !== "commonjs" ||
+			(goal !== "commonjs" && !isBridge) ||
 			items.length !== 1 ||
 			site.type(callee) !== NodeType.Identifier ||
 			site.name(callee) !== "require" ||
@@ -3993,8 +4079,9 @@ class FunctionLowering {
 		}
 		const { variable } = this.referenceOf(callee);
 		const place = requires.get(String(site.value(items[0])));
-		return variable !== null &&
-			variable.scope === this.file.analysis.program.scope &&
+		return (isBridge ||
+			(variable !== null &&
+				variable.scope === this.file.analysis.program.scope)) &&
 			place !== undefined
 			? place
 			: -1;
@@ -4383,6 +4470,14 @@ const lowerProgram = (
 ) => {
 	const program = new ProgramLowering(strings);
 	program.string("");
+	for (const { code: text, file, goal, isLibrary } of units) {
+		if (
+			goal === "commonjs" &&
+			(isLibrary ? file.startsWith("node:") : NAMES_FILE.test(text))
+		) {
+			program.string(file);
+		}
+	}
 	/** @type {(ParsedUnit | null)[]} */
 	const parsed = [];
 	try {
