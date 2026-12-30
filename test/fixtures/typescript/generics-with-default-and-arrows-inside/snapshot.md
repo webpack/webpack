@@ -126,3 +126,18 @@ Program[0,215] sourceType="module"
                       returnType: TSTypeAnnotation[200,207]
                         typeAnnotation: TSVoidKeyword[203,207]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const handler = useCallback<(event: Event) => void>((event) => {}, []);
+const reducer =
+  useReducer<(state: number, action: { type: string }) => number>((s) => s, 0);
+const nested = make<{ a: Array<() => void> }>();
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const handler=useCallback<(event:Event)=>void>(event=>{},[]);const reducer=useReducer<(state:number,action:{type:string})=>number>(s=>s,0);const nested=make<{a:Array<()=>void>}>();
+```

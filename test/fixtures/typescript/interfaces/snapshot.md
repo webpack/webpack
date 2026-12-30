@@ -199,3 +199,37 @@ Program[0,464] sourceType="module"
       id: Identifier[453,458] name="after"
       init: Literal[461,462] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+interface Point {
+  x: number;
+  y: number;
+}
+interface Shape extends Point, Named<string> {
+  readonly id: string;
+  name?: string;
+  area(): number;
+  move?(dx: number, dy: number): void;
+  [key: string]: unknown;
+  (call: number): string;
+  new (value: string): Shape;
+  get size(): number;
+  set size(value: number);
+  generic<T>(value: T): T;
+}
+interface Empty {}
+export interface Exported<T> {
+  value: T;
+  other: T;
+}
+export default interface Default {}
+const after = 1;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+interface Point{x:number;y:number}interface Shape extends Point,Named<string>{readonly id:string;name?:string;area():number;move?(dx:number,dy:number):void;[key:string]:unknown;(call:number):string;new(value:string):Shape;get size():number;set size(value:number);generic<T>(value:T):T}interface Empty{}export interface Exported<T>{value:T;other:T}export default interface Default{}const after=1;
+```

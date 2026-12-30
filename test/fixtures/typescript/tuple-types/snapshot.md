@@ -128,3 +128,20 @@ Program[0,220] sourceType="module"
               elementTypes[0]: TSNumberKeyword[203,209]
               elementTypes[1]: TSNumberKeyword[211,217]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let plain: [string, number];
+let named: [first: string, second?: number, ...rest: boolean[]];
+let optional: [string?];
+let spread: [...string[], number];
+let empty: [] = [];
+let readonlyTuple: readonly [number, number];
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let plain:[string,number];let named:[first:string,second?:number,...rest:boolean[]];let optional:[string?];let spread:[...string[],number];let empty:[]=[];let readonlyTuple:readonly[number,number];
+```

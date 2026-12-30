@@ -130,3 +130,23 @@ Program[0,176] sourceType="module"
               body: ReturnStatement[160,169]
                 argument: Identifier[167,168] name="x"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+function handler(this: HTMLElement, event: Event): void {
+  this.focus();
+}
+function only(this: Window) {}
+const method = {
+  click(this: Element, x: number) {
+    return x;
+  },
+};
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+function handler(this:HTMLElement,event:Event):void{this.focus()}function only(this:Window){}const method={click(this:Element,x:number){return x}};
+```

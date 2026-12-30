@@ -101,3 +101,17 @@ Program[0,131] sourceType="module"
         quasis[1]: TemplateElement[128,128] value={"raw":"","cooked":""} tail
         expressions: Literal[126,127] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const value = `outer ${inner as string} text`;
+const typed = tag<`a${string}`>`template`;
+let annotated: `x-${number}` = `x-${1}`;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const value=`outer ${inner as string} text`;const typed=tag<`a${string}`>`template`;let annotated:`x-${number}`=`x-${1}`;
+```

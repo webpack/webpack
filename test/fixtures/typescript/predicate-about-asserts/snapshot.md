@@ -129,3 +129,21 @@ class D {
 }
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+type A = (asserts: string) => asserts is string;
+declare function a(asserts: string): asserts is string;
+function b(asserts): asserts is string {}
+const c = (asserts): asserts is string => d;
+class D {
+  e(asserts): asserts is string {}
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+type A=(asserts:string)=>asserts is string;declare function a(asserts:string):asserts is string;function b(asserts):asserts is string{}const c=(asserts):asserts is string=>d;class D{e(asserts):asserts is string{}}
+```

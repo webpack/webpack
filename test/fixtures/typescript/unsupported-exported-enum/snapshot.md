@@ -15,3 +15,17 @@ Program[0,30] sourceType="module"
         members: TSEnumMember[25,27]
           id: Identifier[25,27] name="Up"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+export enum Direction {
+  Up,
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+export enum Direction{Up}
+```

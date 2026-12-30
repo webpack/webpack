@@ -128,3 +128,58 @@ Program[0,563] sourceType="module"
       body[1]: PropertyDefinition[559,560]
         key: Identifier[559,560] name="a"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+type A = { 1: a; 1: b };
+const f = ([a]?: B) => c;
+(a < b) > {};
+class A {
+  public static a;
+  public static b;
+}
+class A {
+  declare readonly a: b;
+  declare public c;
+  declare public d;
+  declare static e;
+  declare static f;
+}
+class A {
+  override a;
+  public override b;
+  override readonly c;
+  static override d;
+}
+abstract class A {
+  abstract override a(): b;
+  abstract async;
+}
+class A {
+  override a() {}
+  public override async b() {}
+}
+class A {
+  private get a() {
+    return 1;
+  }
+  override get b() {
+    return 1;
+  }
+}
+class A {
+  declare static readonly a: b;
+}
+type in a;
+class A {
+  abstract;
+  a;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+type A={1:a;1:b};const f=([a]?:B)=>c;(a<b)>{};class A{public static a;public static b}class A{declare readonly a:b;declare public c;declare public d;declare static e;declare static f}class A{override a;public override b;override readonly c;static override d}abstract class A{abstract override a():b;abstract async}class A{override a(){}public override async b(){}}class A{private get a(){return 1}override get b(){return 1}}class A{declare static readonly a:b}type in a;class A{abstract;a}
+```

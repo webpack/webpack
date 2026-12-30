@@ -66,3 +66,20 @@ Program[0,190] sourceType="module"
 ;                                                 
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+declare function rest(...values: string[]): void;
+declare function eval(code: string): any;
+declare function named(static: string): void;
+declare class Signatures {
+  static #open(): void;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+declare function rest(...values:string[]):void;declare function eval(code:string):any;declare function named(static:string):void;declare class Signatures{static#open():void}
+```

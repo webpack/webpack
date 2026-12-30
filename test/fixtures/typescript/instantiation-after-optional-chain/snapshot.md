@@ -111,3 +111,18 @@ a?.b.c   ;
 a?.b   ();
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+a?.b<C>;
+a?.b.c<D>;
+a?.b<C>;
+a?.b<C>();
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+a?.b<C>;a?.b.c<D>;a?.b<C>;a?.b<C>();
+```

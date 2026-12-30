@@ -18,3 +18,17 @@ Program[0,46] sourceType="module"
               typeAnnotation: TSLiteralType[41,42]
                 literal: Literal[41,42] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+namespace Values {
+  declare const value: 1;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+namespace Values{declare const value:1}
+```

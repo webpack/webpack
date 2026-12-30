@@ -521,3 +521,60 @@ Program[0,1169] sourceType="module"
         id: Identifier[1158,1163] name="value"
         init: Literal[1166,1167] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+function defined<T extends { id: string }>(value: T): T {
+  return value;
+}
+function overloaded<T = () => void>(value: T): T;
+function overloaded(value: unknown) {
+  return value;
+}
+function constrained<
+  T extends "a" | "b",
+  U extends Record<string, (x: number) => void>,
+>(value: T, map: U): T {
+  return value;
+}
+function members<T extends { a: 1; b: 2 }>(value: T): T {
+  return value;
+}
+function described(label: string = "a)b", count: number): {
+  label: string;
+  count: number;
+} {
+  return { label: label, count: count };
+}
+function literal(): "on" {
+  return "on";
+}
+function escaped(label = "it's"): string {
+  return label;
+}
+function templated(label = `x`): string {
+  return label;
+}
+function patterned(pattern = /\)/): RegExp {
+  return pattern;
+}
+const arrow = (a: string = ")"): string => a;
+function lined(a: number, b: number): number {
+  return a + b;
+}
+function ab(): void {}
+export default async function exported<T>(value: T): Promise<T> {
+  return value;
+}
+export async function loaded(): Promise<void> {}
+export async function waited(): Promise<void>;
+export async function waited() {}
+export const value = 1;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+function defined<T extends{id:string}>(value:T):T{return value}function overloaded<T=()=>void>(value:T):T;function overloaded(value:unknown){return value}function constrained<T extends"a"|"b",U extends Record<string,(x:number)=>void>>(value:T,map:U):T{return value}function members<T extends{a:1;b:2}>(value:T):T{return value}function described(label:string="a)b",count:number):{label:string;count:number}{return{label:label,count:count}}function literal():"on"{return"on"}function escaped(label="it's"):string{return label}function templated(label=`x`):string{return label}function patterned(pattern=/\)/):RegExp{return pattern}const arrow=(a:string=")"):string=>a;function lined(a:number,b:number):number{return a+b}function ab():void{}export default async function exported<T>(value:T):Promise<T>{return value}export async function loaded():Promise<void>{}export async function waited():Promise<void>;export async function waited(){}export const value=1;
+```

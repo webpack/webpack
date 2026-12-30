@@ -15,3 +15,17 @@ Program[0,43] sourceType="module"
         key: Identifier[30,35] name="count"
         value: Literal[38,39] value=0 raw="0"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+class Shape {
+  private static count = 0;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+class Shape{private static count=0}
+```

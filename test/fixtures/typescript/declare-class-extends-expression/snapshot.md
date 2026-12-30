@@ -150,6 +150,34 @@ Program[0,534] sourceType="module"
       init: Literal[531,532] value=1 raw="1"
 ```
 
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+declare class A extends B.extend({}) {}
+declare class C<T extends {}> extends mix<T>({ a: /}/, b: "{" })({}) {
+  c: T;
+}
+declare abstract class D extends class {} implements E<{}> {
+  abstract d: 1;
+}
+export declare class F extends mixins[{ a: 1 }.a]<{}> {}
+declare class G extends (new mixins.new({})) {}
+declare class H extends class Base {} {}
+declare class I extends (mix`a${{ a: "}" }.a}b`) {}
+declare class J extends ({}) {}
+declare class K extends (mixins?.K!) implements E<{}>, mixins.L {}
+declare class L {
+  l: 1;
+}
+const after = 1;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+declare class A extends B.extend({}){}declare class C<T extends{}>extends mix<T>({a:/}/,b:"{"})({}){c:T}declare abstract class D extends class{}implements E<{}>{abstract d:1}export declare class F extends mixins[{a:1}.a]<{}>{}declare class G extends(new mixins.new({})){}declare class H extends class Base{}{}declare class I extends(mix`a${{a:"}"}.a}b`){}declare class J extends({}){}declare class K extends(mixins?.K!)implements E<{}>,mixins.L{}declare class L{l:1}const after=1;
+```
+
 ## tokenizes: tokens
 
 ```

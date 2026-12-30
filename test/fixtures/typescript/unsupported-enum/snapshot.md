@@ -16,3 +16,18 @@ Program[0,28] sourceType="module"
       members[1]: TSEnumMember[20,25]
         id: Identifier[20,25] name="Green"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+enum Color {
+  Red,
+  Green,
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+enum Color{Red,Green}
+```

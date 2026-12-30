@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "full print",
+		"contains": "private static count\" -> \"static\"",
+		"why": "the parser reads modifiers TypeScript refuses in this order, the print writes them in its own, and a member's print starts where its first one did"
+	}
+]

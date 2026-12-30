@@ -17,3 +17,17 @@ Program[0,42] sourceType="module"
           returnType: TSTypeAnnotation[30,38]
             typeAnnotation: TSNumberKeyword[32,38]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+class Shape {
+  abstract area(): number;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+class Shape{abstract area():number}
+```

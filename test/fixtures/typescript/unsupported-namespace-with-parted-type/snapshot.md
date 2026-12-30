@@ -18,3 +18,18 @@ Program[0,41] sourceType="module"
           left: Identifier[26,28] name="Id"
           right: Identifier[31,37] name="string"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+namespace Values {
+  type;
+  Id = string;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+namespace Values{type;Id=string}
+```

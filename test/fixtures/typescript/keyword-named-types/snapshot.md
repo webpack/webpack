@@ -89,3 +89,17 @@ Program[0,138] sourceType="module"
                 right: Identifier[127,134] name="default"
               right: Identifier[135,136] name="B"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let a: typeof import("./module", { with: { "resolution-mode": "import" } });
+let b: import("./module").Thing<string>;
+let c: A.default.B;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let a:typeof import("./module",{with:{"resolution-mode":"import"}});let b:import("./module").Thing<string>;let c:A.default.B;
+```

@@ -342,3 +342,32 @@ a < b      === d;
 (a < b)             + d;
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+(a as B) ** c;
+(a satisfies B) ** c;
+(a as B) ** (c ** d);
+(a as B) ** c + d;
+((a as B) ** c) as D;
+(a as B as C) ** d;
+(a++ as B) ** c;
+((a + b) as C) ** d;
+(-a as B) ** c;
+a && (b as C) ** d;
+a! ** b;
+((a + b) as C) + d;
+((a * b) as C) + d;
+((a ** b) as C) * d;
+((a + b) as C) === d;
+((a < b) as C) === d;
+((a + b) as C) * d;
+((a < b) satisfies C) + d;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+(a as B)**c;(a satisfies B)**c;(a as B)**(c**d);(a as B)**c+d;((a as B)**c)as D;(a as B as C)**d;(a++as B)**c;((a+b)as C)**d;(-a as B)**c;a&&(b as C)**d;a!**b;((a+b)as C)+d;((a*b)as C)+d;((a**b)as C)*d;((a+b)as C)===d;((a<b)as C)===d;((a+b)as C)*d;((a<b)satisfies C)+d;
+```

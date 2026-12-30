@@ -159,3 +159,25 @@ Program[0,213] sourceType="module"
               typeAnnotation: TSNumberKeyword[198,204]
             body: Identifier[208,209] name="x"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const object = {
+  method<T>(value: T): T {
+    return value;
+  },
+  get value(): number {
+    return 1;
+  },
+  set value(next: number) {},
+  async* generator<T>(): AsyncGenerator<T> {},
+  arrow: (x: number): number => x,
+};
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const object={method<T>(value:T):T{return value},get value():number{return 1},set value(next:number){},async*generator<T>():AsyncGenerator<T>{},arrow:(x:number):number=>x};
+```

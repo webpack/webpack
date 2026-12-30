@@ -104,3 +104,22 @@ class Fields {
 }
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+class Fields {
+  static?;
+  a() {}
+  static?;
+  * b() {}
+  static static?;
+  c() {}
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+class Fields{static?;a(){}static?;*b(){}static static?;c(){}}
+```

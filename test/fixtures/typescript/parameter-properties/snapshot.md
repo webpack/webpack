@@ -59,3 +59,32 @@ Program[0,260] sourceType="module"
                 callee: Super[246,251]
                 arguments: Identifier[252,253] name="x"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+class Point {
+  constructor(
+    public x: number,
+    private readonly y = 1,
+    protected z?: string,
+    readonly w: Array<number> = [],
+  ) {}
+}
+class Derived extends Point {
+  constructor(
+    override x: number,
+    public override readonly y: number,
+    plain,
+    readonly,
+  ) {
+    super(x);
+  }
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+class Point{constructor(public x:number,private readonly y=1,protected z?:string,readonly w:Array<number>=[]){}}class Derived extends Point{constructor(override x:number,public override readonly y:number,plain,readonly){super(x)}}
+```

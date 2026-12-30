@@ -322,3 +322,32 @@ a < b > -c;
 a       / d;
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+(f<T>) <= x;
+(f<T>) << x;
+(f<T>) / x;
+(f<T>) / x / 2;
+(f<T>) * x;
+(f<T>) % x;
+(f<T>) ** x;
+(f<T>) & x;
+(f<T>) == x;
+(f<T>) !== x;
+f<T> && x;
+f<T> ?? x;
+(f<T>) in x;
+(f<T>) instanceof x;
+f<T> ? x : y;
+(a < b) > +c;
+(a < b) > -c;
+(a<b, c>) / d;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+(f<T>)<=x;(f<T>)<<x;(f<T>)/x;(f<T>)/x/2;(f<T>)*x;(f<T>)%x;(f<T>)**x;(f<T>)&x;(f<T>)==x;(f<T>)!==x;f<T>&&x;f<T>??x;(f<T>)in x;(f<T>)instanceof x;f<T>?x:y;(a<b)>+c;(a<b)>-c;(a<b,c>)/d;
+```

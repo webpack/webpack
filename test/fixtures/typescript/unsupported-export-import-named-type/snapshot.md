@@ -14,3 +14,15 @@ Program[0,35] sourceType="module"
       moduleReference: TSExternalModuleReference[21,33]
         expression: Literal[29,32] value="a" raw="\"a\""
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+export import type = require("a");
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+export import type=require("a");
+```
