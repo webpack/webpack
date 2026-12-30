@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep nested CSS rules before a following at-rule when lowering nesting.
+Keep the order and the whole parent of nested CSS rules when lowering nesting.
