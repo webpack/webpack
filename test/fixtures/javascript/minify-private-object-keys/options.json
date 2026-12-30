@@ -1,0 +1,4 @@
+[
+	{ "mode": "minify", "mangle": true, "behavior": true },
+	{ "mode": "minify", "mangle": { "keep_fnames": true }, "behavior": true }
+]

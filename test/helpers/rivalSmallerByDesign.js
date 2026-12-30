@@ -10,6 +10,13 @@
 /** @type {["OXC_SMALLER" | "SWC_SMALLER", string, string[]][]} */
 const BY_DESIGN = [
 	[
+		"SWC_SMALLER",
+		"swc splits a constant object into variables where its members are called: `React.createElement(x)` hands an imported function the object as `this`, which the split takes away.",
+		[
+			"swc minifier: fixture/projects/wmr/archive-1/chunks/.compat.2f7d9500/input.js"
+		]
+	],
+	[
 		"OXC_SMALLER",
 		'A value such as document.all has typeof "undefined" without being strictly undefined. Unknown arguments, call results, members and script globals can hold that value.',
 		[
