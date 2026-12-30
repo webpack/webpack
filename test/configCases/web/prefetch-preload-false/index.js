@@ -18,11 +18,17 @@ it("should not prefetch or preload when the options are false", () => {
 		expect(link.href).not.toContain("off");
 	}
 });
-it("should not preload when preload is false", () => {
+it("should not preload when preload is false", async () => {
 	const before = document.head._children.length;
-	import("./parent");
+	const promise = import(/* webpackChunkName: "parent" */ "./parent");
 	const added = document.head._children.slice(before);
 	const preloads = added.filter((link) => link.rel === "preload");
+	const script = added.find((node) => node._type === "script");
+	expect(script).toBeDefined();
+	__non_webpack_require__("./parent.js");
+	script.onload();
+	await promise;
+
 	expect(preloads.length).toBeGreaterThan(0);
 	for (const link of preloads) {
 		expect(link.href).not.toContain("preload-off");
