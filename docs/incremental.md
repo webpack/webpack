@@ -97,7 +97,9 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 - A module isn't a normal, external, raw, context, DLL or delegated module (a
   `false` in `resolve.fallback` or `resolve.alias` makes a raw one;
   `require.context` and an `import()` with an expression make a context one;
-  `DllPlugin` makes DLL ones, `DllReferencePlugin` delegated ones) or isn't cacheable, a changed module is side-effect-free (a lazy barrel), or a
+  `DllPlugin` makes DLL ones, `DllReferencePlugin` delegated ones), nor one of a
+  plugin's own class while a cache restores modules, as mini-css-extract-plugin's,
+  or isn't cacheable, a changed module is side-effect-free (a lazy barrel), or a
   description file of a module changed. A context module builds again when its
   directory changes, as in a fresh build.
 - `optimization.concatenateModules`, `module.unsafeCache: true`, a custom
