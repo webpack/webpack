@@ -426,7 +426,7 @@ const loadMarkdownReference = async () => {
 		 * @param {string} source Markdown
 		 * @param {MdastNode} actual native semantic tree
 		 * @param {MarkdownParseOptions} options fixture options
-		 * @returns {boolean} whether commonmark.js reads it so too, or, for GFM syntax it cannot judge, micromark does but for a code span's continuation indent and an email after an open `[`
+		 * @returns {boolean} whether commonmark.js reads it so too, or, for GFM syntax it cannot judge, micromark does but for a code span's continuation indent, an email after an open `[` and a shortcut reference before a `[` that opens no label
 		 */
 		confirms: (source, actual, options) => {
 			if (
@@ -443,8 +443,16 @@ const loadMarkdownReference = async () => {
 			// an email after an open `[` as text, which cmark-gfm links.
 			const tree = parse(source, options);
 			const linked = parse(source, options, true);
+			// A label holds no `[` (§6.3), so `[foo][ref[]` is a shortcut reference and
+			// text, as in cmark-gfm; an escape there has micromark read it so.
+			const parted = source.replace(/\](?=\[(?:[^\\[\]]|\\[\s\S])*\[)/g, "]\\");
 			return (
 				mdastFirstDiff(actual, withoutCodeIndent(tree, source)) === null ||
+				(parted !== source &&
+					mdastFirstDiff(
+						actual,
+						withoutCodeIndent(parse(parted, options), parted)
+					) === null) ||
 				(addsBracketEmailsOnly(source, linkUrls(tree), linkUrls(linked)) &&
 					mdastFirstDiff(actual, withoutCodeIndent(linked, source)) === null)
 			);

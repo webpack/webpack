@@ -1427,6 +1427,8 @@ const cssMeaning = (css) => {
 						: nodePath.name(nodePath.parent).toLowerCase();
 				const components =
 					(kind === NodeType.Declaration ||
+						// No substitution happens in a prelude, so nothing there is a sign.
+						kind === NodeType.AtRule ||
 						(kind === NodeType.Function &&
 							nodePath.within(NodeType.Declaration))) &&
 					!authoredNames &&

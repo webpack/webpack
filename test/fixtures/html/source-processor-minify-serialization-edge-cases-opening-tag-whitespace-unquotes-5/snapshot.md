@@ -12,7 +12,7 @@ Document[0,21]
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[0,21] name="p" name[1,2] content[16,17] startTag[0,16] endTag[17,21]
-        attributes: Attribute[3,15] name="data-x" value="a\rb" name[3,9] value[11,14]
+        attributes: Attribute[3,15] name="data-x" value="a\nb" name[3,9] value[11,14]
         childNodes: Text[16,17] value="t"
 ```
 
