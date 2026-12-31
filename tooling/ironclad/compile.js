@@ -89,7 +89,8 @@ const {
 	mapTypes,
 	preludeOf,
 	recordShape,
-	setElement
+	setElement,
+	withoutCells
 } = require("./typecheck");
 
 const { Field, Flag, NodeType, Part } = syntax.parser;
@@ -1416,16 +1417,14 @@ const requiredFiles = (source, at) => {
 };
 
 /**
- * Each function whose JSDoc says `@ironclad <value>` compiles as returning that
+ * Each function whose JSDoc says `@returns {CompiledAs<T, value>}` compiles as returning that
  * value, as Rust's `#[cfg]` picks code per target: Node.js runs the body as
  * written, which may use what no WebAssembly holds. Offsets and lines stay.
  * @param {string} written a file's source
  * @returns {string} it with those bodies replaced
  */
 const withCompiledBodies = (written) => {
-	if (!written.includes("@ironclad ") && !written.includes("CompiledAs<")) {
-		return written;
-	}
+	if (!written.includes("CompiledAs<")) return written;
 	// `/** @type {Slots} */ (/** @type {Class} */ (this))[kText]`, a cast only
 	// TypeScript needs to see a slot, reads `this[kText]`: blanked, lines kept.
 	let source = written.replace(
@@ -1449,17 +1448,6 @@ const withCompiledBodies = (written) => {
 	// Where each tagged function's declaration starts, and what it returns there.
 	/** @type {Map<number, string>} */
 	const tagged = new Map();
-	const doc =
-		/\/\*\*(?:[^*]|\*(?!\/))*?@ironclad\s+([^\s*]+)(?:[^*]|\*(?!\/))*\*\//g;
-	for (let found = doc.exec(source); found !== null; found = doc.exec(source)) {
-		// A typedef's tag retypes it, which the checker reads.
-		if (found[0].includes("@typedef")) continue;
-		const after = /\S/g;
-		after.lastIndex = doc.lastIndex;
-		const next = after.exec(source);
-		if (next !== null) tagged.set(next.index, found[1]);
-	}
-	// `@returns {CompiledAs<boolean, false>}` says the same as `@ironclad false`.
 	for (const { value, end } of compiledValues(source)) {
 		const after = /\S/g;
 		after.lastIndex = end;
@@ -1477,7 +1465,7 @@ const withCompiledBodies = (written) => {
 		const tag = tagged.get(owner);
 		if (tag === undefined) return;
 		// `CompiledAs<T, typeof f>`: `f` called with the function's own arguments.
-		const called = /^typeof\s+([A-Za-z_$][\w$]*)$/.exec(tag);
+		const called = /^typeof\s+([\w$.]+)$/.exec(tag);
 		/** @type {string[]} */
 		const names = [];
 		for (let i = 0; i < site.fieldCount(Field.params, fn); i++) {
@@ -1535,7 +1523,7 @@ const withCompiledBodies = (written) => {
 			const line = rest.indexOf("\n");
 			if ((line === -1 ? rest.length : line) < value.length + 2) {
 				throw new Error(
-					`\`@ironclad ${value}\` needs a longer body to stand in for`
+					`\`CompiledAs<T, ${value}>\` needs a longer body to stand in for`
 				);
 			}
 			out = `${out.slice(0, start)}(${value})${rest.slice(value.length + 2)}${out.slice(end)}`;
@@ -1557,7 +1545,7 @@ const withCompiledBodies = (written) => {
 		}
 		if (longest < inner.length + 2) {
 			throw new Error(
-				`\`@ironclad ${value}\` needs a longer body to stand in for`
+				`\`CompiledAs<T, ${value}>\` needs a longer body to stand in for`
 			);
 		}
 		out = `${out.slice(0, start + 1)}${blank.slice(0, at + 1)}${inner}${blank.slice(
@@ -4971,7 +4959,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								(_, i) => i
 							);
 				const parameterCount = places.length;
-				// The conditions the copy decides, by range, or a `@ironclad null` result does.
+				// The conditions the copy decides, by range, or a `CompiledAs<T, null>` result does.
 				const folded = copy === undefined ? facts.cfgFolded : copy.folded;
 				// Each parameter written as a pattern, with its hidden binding's name.
 				/** @type {[number, string][]} */
@@ -5576,7 +5564,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 * @returns {boolean} whether a local or parameter has it, hiding any global
 				 */
 				const lookupLocal = (name) => scopes.some((scope) => scope.has(name));
-				// Each `const` holding a `@ironclad null` result: never built, it reads as `null`.
+				// Each `const` holding a `CompiledAs<T, null>` result: never built, it reads as `null`.
 				/** @type {Set<string>} */
 				const nullLocals = new Set();
 
@@ -6143,8 +6131,13 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							binaryen.i32
 						);
 					}
-					// Down a family only where `instanceof` narrowed it, as the checker reads it.
-					if (extendsClass(from, to) || extendsClass(to, from)) {
+					// Down a family only where `instanceof` narrowed it, as the checker reads it;
+					// a record and the one of its shape with a `Cell` are laid out alike.
+					if (
+						extendsClass(from, to) ||
+						extendsClass(to, from) ||
+						withoutCells(from) === withoutCells(to)
+					) {
 						return expression;
 					}
 					// Checked where it is made: a `0` stops the program.
@@ -11778,7 +11771,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								}
 							}
 						}
-						// A `@ironclad null` function's result is never built.
+						// A `CompiledAs<T, null>` function's result is never built.
 						if (
 							site.type(statement) === NodeType.VariableDeclaration &&
 							facts.cfgNull.has(
@@ -19038,7 +19031,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									bindImports(imported, site.start(declarator));
 									continue;
 								}
-								// A `@ironclad null` function's result: never built, read only where it decides.
+								// A `CompiledAs<T, null>` function's result: never built, read only where it decides.
 								if (facts.cfgNull.has(rangeKey(site, declarator))) {
 									nullLocals.add(
 										site.name(site.field(0, Field.id, declarator))

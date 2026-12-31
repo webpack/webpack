@@ -3,7 +3,7 @@
 // A class and an overload no compiled code has: `Doubling`, which ironclad would
 // refuse for an override with another signature, runs on Node.js alone.
 
-/** @import { i32 } from "../../../tooling/ironclad/ironclad" */
+/** @import { CompiledAs, i32, NodeOnly } from "../../../tooling/ironclad/ironclad" */
 
 /** What a compiled program counts with. */
 class Counter {
@@ -23,7 +23,7 @@ class Counter {
 
 /**
  * A counter only Node.js makes.
- * @ironclad never
+ * @implements {NodeOnly}
  */
 class Doubling extends Counter {
 	/**
@@ -36,10 +36,9 @@ class Doubling extends Counter {
 }
 
 /**
- * @ironclad never
  * @overload
  * @param {string} by a number's text
- * @returns {i32} the count
+ * @returns {CompiledAs<i32, never>} the count
  */
 /**
  * @overload

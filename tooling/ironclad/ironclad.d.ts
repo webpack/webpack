@@ -95,6 +95,8 @@ export type Once<F> = F;
 export type Move<F> = F;
 /** A class whose every instance is counted as `ReferenceCounted<T>` is: `implements Shared`. */
 export interface Shared {}
+/** A class only Node.js runs, left out of compiled code as Rust's `#[cfg]` does: `implements NodeOnly`. */
+export interface NodeOnly {}
 /**
  * `T` to TypeScript and another type to Ironclad: a tree node is its id,
  * `CompiledAs<Node, number>`, a function's result a constant, `CompiledAs<boolean, false>`.

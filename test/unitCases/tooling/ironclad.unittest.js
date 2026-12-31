@@ -2770,7 +2770,14 @@ describe("ironclad/compiled programs", () => {
 		expect(trapped).toEqual(["unsupported"]);
 	});
 
-	it("leaves out a class and an overload tagged `@ironclad never`", async () => {
+	it("lets a borrow write a `Cell` field, and no other type's field of the same name and shape", async () => {
+		expect(await differences("cell-field", [["run", []]])).toEqual([]);
+		await expect(
+			differences("cell-field-refused", [["run", []]])
+		).rejects.toThrow(/error\[E0594\]: cannot assign to `token\.reads`/);
+	});
+
+	it("leaves out a class and an overload only Node.js has", async () => {
 		expect(await differences("left-out", [["run", [2]]])).toEqual([]);
 	});
 
@@ -4197,7 +4204,7 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
-	it("matches Node.js on a fast path only Node.js takes, compiled by `@ironclad <value>` as its fallback", async () => {
+	it("matches Node.js on a fast path only Node.js takes, compiled by `CompiledAs<T, value>` as its fallback", async () => {
 		expect(
 			await differences("compiled-bodies", [
 				...callsOf("squared", [[3], [3], [-4]])
@@ -5611,6 +5618,20 @@ describe("ironclad/subset", () => {
 		).toEqual([
 			"2:4 removed-marker `@borrow` is gone: type it `Borrowed<T>`",
 			"7:5 removed-marker `@cell` is gone: type it `Cell<T>` for a string, number or boolean, else `RefCell<T>`"
+		]);
+	});
+
+	it("refuses `@ironclad` followed by anything but a file's mode", () => {
+		expect(
+			checkSubset(
+				"/** @ironclad strict */\n/** @ironclad never */\nclass Loud {}\n/**\n * @ironclad false\n * @returns {boolean} no\n */\nconst no = () => false;\n",
+				FIXTURE
+			).map(({ line, column, rule, message }) =>
+				[`${line}:${column}`, rule, message].join(" ")
+			)
+		).toEqual([
+			"2:5 removed-marker `@ironclad never` is gone: write `@implements {NodeOnly}` on the class, or `@returns {CompiledAs<T, never>}` on the overload",
+			"5:4 removed-marker `@ironclad false` is gone: type it `CompiledAs<T, U>`, what it is to ironclad second"
 		]);
 	});
 

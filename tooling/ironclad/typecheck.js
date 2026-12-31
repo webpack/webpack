@@ -22,10 +22,10 @@ const {
 } = require("./externals");
 const {
 	DROP_METHOD,
-	LEFT_OUT_REGEXP,
 	implementedClass,
 	withDropMethods,
-	withImplBlocks
+	withImplBlocks,
+	withoutNodeOnlyDocs
 } = require("./impls");
 const {
 	RAW_FIELD_REGEXP,
@@ -590,7 +590,7 @@ const derivesIn = (name, filename) => {
 	/** @type {string} */
 	let text;
 	try {
-		text = readSource(filename).replace(LEFT_OUT_REGEXP, "");
+		text = withoutNodeOnlyDocs(readSource(filename));
 	} catch (_err) {
 		text = "";
 	}
@@ -916,6 +916,37 @@ const recordName = (fields) => {
 		name = `record#${RECORDS.size + 1}`;
 		RECORDS.set(shape, name);
 		RECORD_SHAPES.set(name, `{ ${shape} }`);
+	}
+	return name;
+};
+
+// Each record holding a `Cell`, by its class: the one of its shape without.
+/** @type {Map<string, string>} */
+const CELL_TWINS = new Map();
+
+/**
+ * @param {string | null} type a type
+ * @returns {string | null} it with each record as the one of its shape without a `Cell`: both are laid out alike
+ */
+const withoutCells = (type) =>
+	type === null || CELL_TWINS.size === 0
+		? type
+		: type.replace(/record#\d+/g, (name) => CELL_TWINS.get(name) || name);
+
+/**
+ * @param {string} record a class told by its shape
+ * @param {string[]} cells its fields written through a shared borrow
+ * @returns {string} the class of that shape with those cells
+ */
+const cellRecordName = (record, cells) => {
+	const shape = `${RECORD_SHAPES.get(record)} ${[...cells].sort().join(" ")}`;
+	let name = RECORDS.get(shape);
+	if (name === undefined) {
+		name = `record#${RECORDS.size + 1}`;
+		RECORDS.set(shape, name);
+		RECORD_SHAPES.set(name, /** @type {string} */ (RECORD_SHAPES.get(record)));
+		CELL_TWINS.set(name, withoutCells(record) || record);
+		for (const cell of cells) CELL_FIELDS.add(`${name}.${cell}`);
 	}
 	return name;
 };
@@ -1462,9 +1493,9 @@ const moduleFactsOf = (filename) => {
  * @property {Map<string, string>} named each class only a type here names, `@import { C }`, whose fields are not read yet, with the file declaring it
  * @property {Set<string>} implemented each class another file declares that an impl block here, `class C$impl`, adds methods to
  * @property {Set<string>} rawCasts each cast of a number that may be absent to a number, or of an `i32` to a `NonZeroI32 | null`, by its `start:end` range: read as it is
- * @property {Map<string, boolean>} cfgFolded each condition a `@ironclad null` function decides, `x !== null` of its result, by its `start:end` range
+ * @property {Map<string, boolean>} cfgFolded each condition a `CompiledAs<T, null>` function decides, `x !== null` of its result, by its `start:end` range
  * @property {Set<string>} rawFields each field tagged `@unsafe`, `Class.field`: a raw pointer to what another owns, Rust's `*mut T`
- * @property {Set<string>} cfgNull each `const` holding a `@ironclad null` function's result, by its `start:end` range: never built
+ * @property {Set<string>} cfgNull each `const` holding a `CompiledAs<T, null>` function's result, by its `start:end` range: never built
  */
 
 /**
@@ -1848,18 +1879,11 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 	// Each `@typedef {object}`'s properties as written, which `Omit` and `Partial` read.
 	/** @type {Map<string, Map<string, string>>} */
 	const typedefProperties = new Map();
-	// Each `@typedef` tagged `@ironclad T`: compiled as `T`, the type its values are.
+	// Each `@typedef {CompiledAs<T, U>}`: compiled as `U`, the type its values are.
 	/** @type {Map<string, string>} */
 	const compiledTypedefs = new Map();
 	for (const comment of comments) {
 		const text = code.slice(comment.start, comment.end);
-		// A union on the rest of the tag's line too, `@ironclad Set<string> | null`.
-		const retyped =
-			/@typedef\s*\{[^]*?\}\s*([A-Za-z_$][\w$]*)[^]*?@ironclad\s+([A-Za-z_$][^\n]*?)\s*(?:\*\/)?\s*(?:\n|$)/.exec(
-				text
-			);
-		if (retyped !== null) compiledTypedefs.set(retyped[1], retyped[2]);
-		// `@typedef {CompiledAs<T, U>} Name`, the same as a type.
 		const typedef = /@typedef\s*\{/.exec(text);
 		if (typedef !== null) {
 			let depth = 1;
@@ -1921,14 +1945,9 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			templateBounds.delete(name);
 		}
 	}
-	// Each function tagged `@ironclad null`, whose result compiled code never has.
+	// Each function giving `CompiledAs<T, null>`, whose result compiled code never has.
 	/** @type {Set<string>} */
 	const cfgNullFunctions = new Set();
-	for (const [, name] of code.matchAll(
-		/@ironclad\s+null\b[^]*?\*\/\s*(?:const\s+|function\s+)([A-Za-z_$][\w$]*)/g
-	)) {
-		cfgNullFunctions.add(name);
-	}
 	for (const { value, end } of compiledValues(code)) {
 		const name = /^\s*(?:const\s+|function\s+)([A-Za-z_$][\w$]*)/.exec(
 			code.slice(end)
@@ -2239,7 +2258,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			if (signature !== undefined) {
 				for (const type of signature.parameters) recordsOf(type);
 				recordsOf(signature.returns);
-				// A class it takes or gives comes with it, as `@ironclad C` names one.
+				// A class it takes or gives comes with it, as `CompiledAs<T, C>` names one.
 				if (
 					[...signature.parameters, signature.returns].some(
 						(type) =>
@@ -2694,7 +2713,12 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					typeIn(field[3] === "?" ? `(${field[4]}) | undefined` : field[4])
 				);
 			}
-			markCells(own, types.cellFields(recursive.name, recursive.filename));
+			for (const cell of valueCells(
+				own,
+				types.cellFields(recursive.name, recursive.filename)
+			)) {
+				CELL_FIELDS.add(`${own}.${cell}`);
+			}
 			return own;
 		}
 		// `Pick<T, "a" | "b">` of a class or record: a record of those fields alone.
@@ -2751,7 +2775,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		if (branded !== null) return typeIn(branded[1]);
 		// A generic alias of one, `TreeOf<Program>`, or of a conditional giving one.
 		const aliasCall = /^([A-Za-z_$][\w$]*)<([^]*)>$/.exec(trimmed);
-		// A generic typedef tagged `@ironclad T`, `TreeChild<Expression>`: `T`.
+		// A generic typedef of `CompiledAs<T, U>`, `TreeChild<Expression>`: `U`.
 		const compiledCall =
 			aliasCall === null ? null : types.compiledAs(aliasCall[1], filename);
 		if (compiledCall !== null) {
@@ -3339,10 +3363,9 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			const made = typeIn(
 				declared === null ? record : qualifyFrom(record, declared.filename, 0)
 			);
-			if (made !== null) {
-				markCells(made, types.cellFields(trimmed, filename));
-			}
-			return made;
+			return made === null
+				? null
+				: withCells(made, types.cellFields(trimmed, filename));
 		} finally {
 			resolving.delete(trimmed);
 		}
@@ -3350,19 +3373,32 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 
 	/**
 	 * @param {string} record a record's class
-	 * @param {Set<string>} cells the fields a `@typedef` marks `RefCell<T>`
+	 * @param {Set<string>} cells the fields a `@typedef` marks `Cell<T>`
+	 * @returns {string[]} those holding a copied value: a `Cell` of something owned would lend it out
 	 */
-	const markCells = (record, cells) => {
+	const valueCells = (record, cells) => {
 		const fields = /** @type {Map<string, string | null>} */ (
 			classes.get(record)
 		);
-		for (const cell of cells) {
+		return [...cells].filter((cell) => {
 			const type = fields.get(cell);
-			// Only a copied value: a `Cell` of something owned would lend it out.
-			if (type !== undefined && type !== null && isValueType(type)) {
-				CELL_FIELDS.add(`${record}.${cell}`);
-			}
-		}
+			return type !== undefined && type !== null && isValueType(type);
+		});
+	};
+	/**
+	 * @param {string} record a class told by its shape
+	 * @param {Set<string>} cells the fields a `@typedef` marks `Cell<T>`
+	 * @returns {string} the class of that shape with those cells: another type, as one without them refuses the write
+	 */
+	const withCells = (record, cells) => {
+		const marked = valueCells(record, cells);
+		if (marked.length === 0) return record;
+		const own = cellRecordName(record, marked);
+		const fields = /** @type {Map<string, string | null>} */ (
+			classes.get(record)
+		);
+		if (!classes.has(own)) classes.set(own, new Map(fields));
+		return own;
 	};
 	// Each `@typedef` being read as a record: one naming itself is no record.
 	/** @type {Set<string>} */
@@ -3399,11 +3435,11 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				}
 			}
 		}
-		const layout = addRecord([...fields]);
+		const layout = withCells(
+			addRecord([...fields]),
+			new Set(members.flatMap((member) => [...types.cellFields(member, where)]))
+		);
 		LAYOUTS.add(layout);
-		for (const member of members) {
-			markCells(layout, types.cellFields(member, where));
-		}
 		return layout;
 	};
 
@@ -4005,15 +4041,15 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		}
 	};
 
-	// Each symbol-keyed slot, `/** @ironclad T */ const kText = Symbol("text")`,
+	// Each symbol-keyed slot, `/** @satisfies {CompiledAs<symbol, T>} */ const kText = Symbol("text")`,
 	// which compiling reads as the field `$kText`: its type, absent at first.
 	/** @type {Map<string, string>} */
 	const slotTypes = new Map();
 	for (const slot of code.matchAll(
-		/\/\*\*\s*(?:@ironclad\s+([^*]+?)|@satisfies\s*\{\s*CompiledAs<\s*symbol\s*,\s*([^*]+?)>\s*\})\s*\*\/\s*const\s+([A-Za-z_$][\w$]*)\s*=\s*Symbol\(/g
+		/\/\*\*\s*@satisfies\s*\{\s*CompiledAs<\s*symbol\s*,\s*([^*]+?)>\s*\}\s*\*\/\s*const\s+([A-Za-z_$][\w$]*)\s*=\s*Symbol\(/g
 	)) {
 		// `@satisfies {CompiledAs<symbol, T>}`: a slot TypeScript keeps a unique symbol.
-		slotTypes.set(`$${slot[3]}`, slot[1] || slot[2]);
+		slotTypes.set(`$${slot[2]}`, slot[1]);
 	}
 
 	// A method that writes `this` takes it as `&mut self`, inferred from its body.
@@ -4944,7 +4980,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			return count <= copy.written.length;
 		};
 
-		// Each `const` holding a `@ironclad null` function's result in this body.
+		// Each `const` holding a `CompiledAs<T, null>` function's result in this body.
 		/** @type {Set<string>} */
 		const knownNull = new Set();
 		/**
@@ -5340,6 +5376,8 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			) {
 				return;
 			}
+			// A record goes where the one of its shape with a `Cell` goes, as in TypeScript.
+			if (withoutCells(target) === withoutCells(value.type)) return;
 			// One form of a record family goes where another goes: one layout.
 			if (
 				familyOf(target) !== null &&
@@ -8421,5 +8459,6 @@ module.exports = {
 	mapTypes,
 	preludeOf,
 	recordShape,
-	setElement
+	setElement,
+	withoutCells
 };

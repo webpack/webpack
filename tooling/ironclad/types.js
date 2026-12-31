@@ -38,7 +38,7 @@ const { compiledAsOf, withoutOwnership } = require("./markers");
  * @property {Map<string, { request: string, name: string }>} required each name a top-level `require` brings in, by its local name
  * @property {Set<string>} classes each class it declares at its top level, by name
  * @property {string | null} exported the one binding it exports whole, `module.exports = Module`
- * @property {Map<string, string>} compiled each `@typedef` tagged `@ironclad C`, with the class `C` its values compile as, by name
+ * @property {Map<string, string>} compiled each `@typedef {CompiledAs<T, C>}`, with the class `C` its values compile as, by name
  */
 
 // A class at the top of a file, and the one binding a file exports whole.
@@ -250,7 +250,7 @@ const fileTypes = (filename) => {
 		if (found === null) continue;
 		const name = /^\s*([A-Za-z_$][\w$]*)/.exec(comment.slice(found[1]));
 		if (name === null) continue;
-		// `CompiledAs<T, U>`: TypeScript's `T`, compiled as `U`, as `@ironclad U` says.
+		// `CompiledAs<T, U>`: TypeScript's `T`, compiled as `U`.
 		const compiledAs = compiledAsOf(found[0]);
 		types.aliases.set(
 			name[1],
@@ -273,10 +273,6 @@ const fileTypes = (filename) => {
 					].map((cell) => cell[1])
 				];
 		if (cells.length > 0) types.cells.set(name[1], new Set(cells));
-		// `@ironclad T`, or a union of them on the rest of its line, `Set<string> | null`.
-		const retyped =
-			/@ironclad\s+([A-Za-z_$][^\n]*?)\s*(?:\*\/)?\s*(?:\n|$)/.exec(comment);
-		if (retyped !== null) types.compiled.set(name[1], retyped[1]);
 		const templates = templateNames(comment);
 		if (templates.length > 0) types.templates.set(name[1], templates);
 		/** @type {Map<string, Property>} */
@@ -334,7 +330,7 @@ const templatesOf = (name, filename) => {
 /**
  * @param {string} name a type name, perhaps imported
  * @param {string} filename the file it is written in
- * @returns {{ className: string, filename: string } | null} the class its values compile as, when the `@typedef` declaring it is tagged `@ironclad C`, and the file declaring the typedef
+ * @returns {{ className: string, filename: string } | null} the class its values compile as, when the `@typedef` declaring it is `CompiledAs<T, C>`, and the file declaring the typedef
  */
 const compiledAs = (name, filename) => {
 	const types = fileTypes(filename);
@@ -750,13 +746,21 @@ const propertyType = (owner, key, filename) => {
 };
 
 /**
- * @param {string} name a type name
+ * @param {string} name a type name, perhaps imported
  * @param {string} filename the file it is written in
  * @returns {Set<string>} the fields its `@typedef` types `Cell<T>` or `RefCell<T>`
  */
 const cellFields = (name, filename) => {
 	const types = fileTypes(filename);
-	return (types !== null && types.cells.get(name)) || new Set();
+	if (types === null) return new Set();
+	const own = types.cells.get(name);
+	if (own !== undefined) return own;
+	const imported = types.aliases.has(name)
+		? undefined
+		: types.imports.get(name);
+	if (imported === undefined) return new Set();
+	const target = resolveRequest(filename, imported.request);
+	return target === null ? new Set() : cellFields(imported.name, target);
 };
 
 // Each file's object types that a union of them in the same file holds, with that union.

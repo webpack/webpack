@@ -51,6 +51,7 @@ type RawPointer<T> = import("./tooling/ironclad/ironclad").RawPointer<T>;
 type Once<F> = import("./tooling/ironclad/ironclad").Once<F>;
 type Move<F> = import("./tooling/ironclad/ironclad").Move<F>;
 type Shared = import("./tooling/ironclad/ironclad").Shared;
+type NodeOnly = import("./tooling/ironclad/ironclad").NodeOnly;
 type CompiledAs<T, _Compiled> =
 	import("./tooling/ironclad/ironclad").CompiledAs<T, _Compiled>;
 

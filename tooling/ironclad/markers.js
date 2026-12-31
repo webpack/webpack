@@ -40,8 +40,8 @@ const REMOVED_MARKERS = new Map([
 	]
 ]);
 
-// Tags the compiler reads that are no ownership marker: `@ironclad <value>`,
-// a function compiled as returning that value.
+// Tags the compiler reads that are no ownership marker: `@ironclad strict` and
+// `@ironclad dynamic`, the mode of a whole file.
 const COMPILER_TAGS = ["ironclad"];
 
 // A JSDoc tag, so `@unsafe` counts and `docs@unsafe` does not.
@@ -54,6 +54,10 @@ const REMOVED_MARKER_REGEXP = new RegExp(
 		.join("|")})\\b`,
 	"g"
 );
+
+// `@ironclad` followed by anything but a mode, once what a value compiled as.
+const COMPILED_TAG_REGEXP =
+	/(?:^|[\s*])@ironclad[ \t]+(?!(?:strict|dynamic)\b)([^\s*]+)/g;
 
 // Rust's `'static`: a borrow that outlives the program, so nothing local may
 // satisfy it.
@@ -79,12 +83,21 @@ const OBJECT_SITE_TYPES = new Set([
  * @param {string} text a JSDoc comment's text
  * @returns {{ tag: string, at: number, hint: string }[]} each tag as written, where its `@` is, and the type to write instead
  */
-const removedMarkers = (text) =>
-	Array.from(text.matchAll(REMOVED_MARKER_REGEXP), (match) => ({
+const removedMarkers = (text) => [
+	...Array.from(text.matchAll(REMOVED_MARKER_REGEXP), (match) => ({
 		tag: `@${match[1]}`,
 		at: match.index + match[0].indexOf("@"),
 		hint: /** @type {string} */ (REMOVED_MARKERS.get(match[1]))
-	}));
+	})),
+	...Array.from(text.matchAll(COMPILED_TAG_REGEXP), (match) => ({
+		tag: `@ironclad ${match[1]}`,
+		at: match.index + match[0].indexOf("@"),
+		hint:
+			match[1] === "never"
+				? "write `@implements {NodeOnly}` on the class, or `@returns {CompiledAs<T, never>}` on the overload"
+				: "type it `CompiledAs<T, U>`, what it is to ironclad second"
+	}))
+];
 
 // Ownership written as a type, `@param {Borrowed<T>} p`, as Rust writes `&T`:
 // each wrapper `ironclad.d.ts` declares, and the marker it stands for.
@@ -149,6 +162,24 @@ const ownershipOf = (type) => {
 // A class that is Rust's `Rc`: `@implements {Shared}`, as TypeScript reads it.
 const SHARED_CLASS_REGEXP = /(?:^|[\s*])@implements\s*\{\s*Shared\s*\}/;
 
+// A class only Node.js runs, which compiled code leaves out: `@implements {NodeOnly}`.
+const NODE_ONLY_CLASS_REGEXP = /(?:^|[\s*])@implements\s*\{\s*NodeOnly\s*\}/;
+
+/**
+ * @param {string} text a JSDoc comment's text
+ * @returns {boolean} whether it is an `@overload` no compiled code calls, `@returns {CompiledAs<T, never>}`
+ */
+const isNodeOnlyOverload = (text) => {
+	if (!text.includes("@overload")) return false;
+	const returns = /@returns?\s*(?=\{)/.exec(text);
+	if (returns === null) return false;
+	const open = returns.index + returns[0].length;
+	const end = braceEnd(text, open);
+	const compiledAs =
+		end === -1 ? null : compiledAsOf(text.slice(open + 1, end - 1));
+	return compiledAs !== null && compiledAs.compiled === "never";
+};
+
 // A field that is a raw pointer, Rust's `*mut T`: `@unsafe`, or typed `RawPointer<T>`.
 const RAW_FIELD_REGEXP = /(?:^|[\s*])(?:@unsafe\b|@type\s*\{\s*RawPointer\s*<)/;
 
@@ -186,8 +217,8 @@ const compiledAsOf = (type) => {
 };
 
 /**
- * Each JSDoc block whose `@returns {CompiledAs<T, V>}` names a constant `V`,
- * or `typeof f`: compiled, the function returns it, or `f` of its own arguments.
+ * Each JSDoc block whose `@returns {CompiledAs<T, V>}` names a constant `V`, an
+ * empty array `[]` or `typeof f`: compiled, the function returns it, or `f` of its own arguments.
  * @param {string} code a source
  * @returns {{ value: string, end: number }[]} each constant, and where its block ends
  */
@@ -204,7 +235,7 @@ const compiledValues = (code) => {
 		const compiledAs = compiledAsOf(block[0].slice(open + 1, end - 1));
 		if (
 			compiledAs !== null &&
-			/^(?:null|undefined|true|false|-?\d+(?:\.\d+)?|typeof\s+[A-Za-z_$][\w$]*)$/.test(
+			/^(?:null|undefined|true|false|-?\d+(?:\.\d+)?|\[\]|typeof\s+[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)$/.test(
 				compiledAs.compiled
 			)
 		) {
@@ -391,6 +422,7 @@ module.exports = {
 	LIFETIME_REGEXP,
 	MARKERS,
 	MARKER_REGEXP,
+	NODE_ONLY_CLASS_REGEXP,
 	OBJECT_SITE_TYPES,
 	RAW_FIELD_REGEXP,
 	SHARED_CLASS_REGEXP,
@@ -398,6 +430,7 @@ module.exports = {
 	compiledAsOf,
 	compiledValues,
 	fieldMarker,
+	isNodeOnlyOverload,
 	lifetimeOf,
 	namedMarkers,
 	removedMarkers,

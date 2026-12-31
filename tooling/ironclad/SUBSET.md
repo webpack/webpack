@@ -203,22 +203,19 @@ A module `let` may hold an array, a map, an instance or a function, given at its
 declaration or when code runs, and be given another. What it held is not freed
 then, as a borrow of it may be left: Rust's `Box::leak`.
 
-A function tagged `@ironclad <value>` compiles as returning that value, as
+A function giving `@returns {CompiledAs<T, value>}` compiles as returning that value, as
 Rust's `#[cfg]` picks code per target: Node.js runs its body, a fast path
-WebAssembly has no way to write, and compiled code takes the fallback. A
-constant is written in its type instead, `@returns {CompiledAs<boolean,
-false>}`: `CompiledAs<T, U>` is `T` to TypeScript and `U` to ironclad, so
-`@typedef {CompiledAs<RegExp, WordList>} WordsRegExp` says what
-`@ironclad WordList` on the typedef does, and `@satisfies {CompiledAs<symbol,
-T>}` what `@ironclad T` on a slot's `Symbol` does. `CompiledAs<T, typeof f>`
-calls `f` with the function's own arguments, as `wordsRegexp` gives
-`wordList(words)`; `@ironclad <expression>` says any other expression. A
+WebAssembly has no way to write, and compiled code takes the fallback.
+`CompiledAs<T, U>` is `T` to TypeScript and `U` to ironclad: a constant,
+`CompiledAs<boolean, false>`, or an empty array, `CompiledAs<T[], []>`.
+`CompiledAs<T, typeof f>` calls `f` with the function's own arguments, as
+`wordsRegexp` gives `wordList(words)`; `typeof S.reset` names a method. A
 module `let` of an object may start as a constant `null`, `NO_CACHE`, and is
 allocated on first use.
 
-A class whose JSDoc says `@ironclad never` is left out of the program, as
-Rust's `#[cfg]` leaves out an item, and so is an `@overload` that says it before
-its own tag: code Node.js alone runs, such as the JavaScript parser's
+A class that is `@implements {NodeOnly}` is left out of the program, as Rust's
+`#[cfg]` leaves out an item, and so is an `@overload` giving
+`CompiledAs<T, never>`: code Node.js alone runs, such as the JavaScript parser's
 `TypeScriptParser`. A function naming such a class is refused.
 
 Numbers and one string, `3 | 5 | 2015 | "latest"`, are an `f64` whose string
@@ -237,19 +234,19 @@ Vec<T>`: copied in on its first read, the same copy each read after, held as
 owned while its drop does nothing, and written back to the host's when the
 call returns or throws. Its items are numbers, booleans or strings.
 
-A `@typedef` tagged `@ironclad C` is read as the class `C` its values are, as
+A `@typedef {CompiledAs<T, C>}` is read as the class `C` its values are, as
 `CollectedComment` is the parser's `LazyComment`. `obj[kText]` of a module's
 `const kText = Symbol("text")` is the field `$kText`; one tagged
-`/** @ironclad T */` is a slot of that type that every class touching it
+`/** @satisfies {CompiledAs<symbol, T>} */` is a slot of that type that every class touching it
 holds, `undefined` at first and set through `&self` as Rust's `Cell`, or
 `OnceCell` for an array or instance, as a getter caching what it reads does;
-a getter of `&self` lends a field it returns shared, `&T`. A `@typedef` tagged
-`@ironclad C` in another file reads as `C` too, its class coming with a
+a getter of `&self` lends a field it returns shared, `&T`. A
+`@typedef {CompiledAs<T, C>}` in another file reads as `C` too, its class coming with a
 function that takes or gives one, as `wordsRegexp`'s `RegExp` compiles as an
 interned word set; one a file it does not require declares is named there, as
-Rust's `use` names another module's type. A typedef tagged `@ironclad number`
+Rust's `use` names another module's type. A typedef of `CompiledAs<T, number>`
 is a number, as the parser's `Statement` and `Expression` are its tree ids in
-compiled code; a generic one, `TreeChild<N>`, too. `@ironclad undefined`
+compiled code; a generic one, `TreeChild<N>`, too. `CompiledAs<void, undefined>`
 compiles a function returning nothing as one doing nothing, as the parser's
 warning compiled code has no console to print. A host's array of a class's instances is
 lent empty and written back as plain objects: each field but the slots, and
@@ -333,7 +330,7 @@ once the closure is made E0506, as the closure would not see it. A
 field tagged `@unsafe` is a raw pointer to what another owns, Rust's `*mut
 T`: writes copy the pointer and let nothing go, reads lend it unchecked, and
 its class's drop skips it, as the parser's fields of the caller's arrays are.
-A `const x = f()` of an `f` tagged `@ironclad null` is never built, and `x
+A `const x = f()` of an `f` giving `CompiledAs<T, null>` is never built, and `x
 !== null` decides its branch, never built either. `f || null` of a function
 or instance that may be absent is the one `None` of both; a callback taking
 a base class goes where one taking its subclass is called; and a host's
@@ -997,8 +994,8 @@ x === null` of a number that may be absent is true. A `{(T | null)=}`
 parameter, or `{R=}` of a record or class, may be left out or given
 `undefined`, and `T | undefined` goes where `T | null |
 undefined` does; a function value's trailing parameters that may be
-`undefined` may be left out too. `@ironclad` takes a union, `@ironclad
-Set<string> | null`, and `@ironclad C & Fields` adds a typedef's fields to `C`,
+`undefined` may be left out too. `CompiledAs` takes a union,
+`CompiledAs<T, Set<string> | null>`, and `CompiledAs<T, C & Fields>` adds a typedef's fields to `C`,
 absent until set, as an intersection written in place does. A method's new
 value passed where one is lent, `f(this.startNode())`, is a temporary. A
 function returning `const cached = stack[i]` of a `stack` bound to a field, or
