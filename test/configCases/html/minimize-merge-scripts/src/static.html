@@ -14,3 +14,6 @@
 <p>Function redefinition</p>
 <script>function sameFunction() { return 1; } results.push(sameFunction());</script>
 <script>function sameFunction() { return 2; } results.push(sameFunction());</script>
+<p>Global property before a block's function</p>
+<script>results.push("blockFunction" in this);</script>
+<script>if (results) { function blockFunction() { return 3; } } results.push(blockFunction());</script>

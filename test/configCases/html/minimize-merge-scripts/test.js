@@ -75,6 +75,6 @@ it("merges the scripts a page carries itself, except where names clash", () => {
 	const results = [];
 	const context = vm.createContext({ results });
 	for (const body of merged.slice(3)) vm.runInContext(body, context);
-	expect(results).toEqual(["undefined", 7, false, 7, 1, 2]);
-	expect(merged).toHaveLength(9);
+	expect(results).toEqual(["undefined", 7, false, 7, 1, 2, false, 3]);
+	expect(merged).toHaveLength(11);
 });
