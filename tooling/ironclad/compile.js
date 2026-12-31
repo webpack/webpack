@@ -62,7 +62,7 @@ const {
 } = require("./module-state");
 const { MUTATORS, mutatingMethods } = require("./mutability");
 const { foldConstants, regexpProgram } = require("./regexp-program");
-const { loadTimeClasses } = require("./statics");
+const { jsdocBefore, loadTimeClasses, onceStatics } = require("./statics");
 const {
 	LINKED_READ,
 	linkedReadFiles,
@@ -134,6 +134,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
 /** @import { JavascriptPath } from "../../lib/javascript/syntax-parser.js" */
 /** @import { CompiledModule, HostImport, ParameterDefault, SharedClass } from "./instantiate.js" */
 /** @import { StateFill, StateLoan, StateReturns } from "./module-state.js" */
+/** @import { OnceStatics } from "./statics.js" */
 /** @import { Facts, ParameterMode, Problem, Signature, Specialization } from "./typecheck.js" */
 /** @typedef {typeof import("binaryen").default} Binaryen */
 /** @typedef {import("binaryen").default.Module} BinaryenModule */
@@ -232,6 +233,8 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {LiftedClosure=} closure the closure it names, called by it and never read
  * @property {boolean=} raw whether it copies a raw pointer of module state, whose borrows go unchecked as in `unsafe`
  * @property {string[]=} cells the `RefCell<T>` a pattern named, Rust's `&RefCell<T>`: each use borrows what it holds anew
+ * @property {Signature=} names for a `const` given a function by its name, that function's signature, with the lifetimes its type leaves out
+ * @property {string=} aliasOf for a `const` given a function lending back a field or a parameter, that function's name: a call of it calls that
  * @property {number=} once for a function value or closure typed `Once<F>`, Rust's `FnOnce`, how deep the function declaring it is: a call moves it
  * @property {boolean=} using whether `using` declares it: its `[Symbol.dispose]()` runs at its scope's end, so it never moves out
  */
@@ -243,9 +246,19 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {number} level its definer's depth: `0` for a top-level function
  * @property {Set<Binding>} reads the declared variables it, or a closure it calls, may read
  * @property {number} node the function
+ * @property {boolean} isCallback whether no name declares it, so only a function value calls it
  * @property {LiftedClosure[]} closures the closures around it that it names
  * @property {Map<string, Binding>} writes each place it writes of the functions around it, `list` or `scope.items`, with what that starts from
  * @property {Set<Binding>} consumes the `Once<F>` functions around it that it calls or hands on: it may then run once itself
+ * @property {Map<string, Binding | null>} lends each place of the functions around it that what it returns keeps borrowed, with what that starts from, `null` for `this`
+ */
+
+/**
+ * What a new instance, or one a call returns, keeps borrowed.
+ * @typedef {object} Lending
+ * @property {number} arg what is lent
+ * @property {string | null} place the place it is, `null` for a new value
+ * @property {boolean} isMutable whether it is kept as a `MutablyBorrowed<T, "a">`
  */
 
 /**
@@ -3943,6 +3956,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		// Each program file's functions lending what they return, by path.
 		/** @type {Map<string, Set<string>>} */
 		const lendersByFile = new Map();
+		// Which parameters one of those lends back, `file\0name`, where it lends nothing else.
+		/** @type {Map<string, Set<number>>} */
+		const lentParameters = new Map();
 		// Each function called before its file is lowered, not known to lend, `file\0name`.
 		/** @type {Set<string>} */
 		const calledAhead = new Set();
@@ -4909,6 +4925,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			// The top-level statements the start function runs, tables' declarations among them.
 			/** @type {Set<number>} */
 			const topLevel = new Set();
+			// The module-level `Once<F>` functions, and where top-level code moves one.
+			/** @type {OnceStatics} */
+			let onceUses = { names: new Map(), uses: [], unwrapped: [] };
+			/** @type {Set<number>} */
+			const movedStatics = new Set();
 			// Each module-level enum, by name.
 			/** @type {Set<string>} */
 			const enums = new Set();
@@ -6294,6 +6315,16 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				return undefined;
 			};
 
+			/**
+			 * @param {Signature} called a function's signature
+			 * @param {number} i one of its parameters
+			 * @returns {boolean} whether it may lend that back shared: a `Borrowed<T, "a">` of the lifetime its result names
+			 */
+			const lendsParameter = ({ modes, outlives, returnsLifetime }, i) =>
+				modes[i] === "borrow" &&
+				returnsLifetime !== undefined &&
+				outlives !== undefined &&
+				outlives[i] === returnsLifetime;
 			// Each file's functions returning only a static's field, by their map of functions.
 			/** @type {WeakMap<Map<string, number>, Set<string>>} */
 			const staticReturnersByFile = new WeakMap();
@@ -6415,7 +6446,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						const parameter = site.field(i, Field.params, fn);
 						if (site.type(parameter) !== NodeType.Identifier) continue;
 						// A `MutablyBorrowed<T>` parameter is lent back as Rust's `&'a mut T` is, unchecked.
-						if (returnsOwned && written.modes[i] === "borrowMut") {
+						// A `Borrowed<T, "a">` one is where the result names its lifetime too.
+						if (
+							returnsOwned &&
+							(written.modes[i] === "borrowMut" || lendsParameter(written, i))
+						) {
 							aliases.add(site.name(parameter));
 						} else {
 							shadowed.add(site.name(parameter));
@@ -6600,6 +6635,37 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						}
 					}
 				}
+				for (const name of found) {
+					const lender = candidates.get(name);
+					const fn = functions.get(name);
+					if (lender === undefined || fn === undefined) continue;
+					/** @type {string[]} */
+					const parameters = [];
+					for (let i = 0; i < site.fieldCount(Field.params, fn); i++) {
+						const parameter = site.field(i, Field.params, fn);
+						parameters.push(
+							site.type(parameter) === NodeType.Identifier
+								? site.name(parameter)
+								: "()"
+						);
+					}
+					// One returning another's call, or a local, may lend any it is lent.
+					const roots = lender.returned.map((node) => {
+						let given = node;
+						while (site.type(given) === NodeType.ParenthesizedExpression) {
+							given = site.field(0, Field.expression, given);
+						}
+						const root = rootOf(given);
+						return site.type(root) === NodeType.Identifier
+							? site.name(root)
+							: "";
+					});
+					if (roots.some((root) => !parameters.includes(root))) continue;
+					lentParameters.set(
+						`${filename}\0${name}`,
+						new Set(roots.map((root) => parameters.indexOf(root)))
+					);
+				}
 				return found;
 			};
 
@@ -6673,6 +6739,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				// The `try` blocks lowered around the code being lowered, the innermost last.
 				/** @type {TryRegion[]} */
 				const tries = [];
+				// The `const` whose `new` is being lowered, which may borrow what it is given.
+				/** @type {{ init: number, named: string, start: number, declared: number } | null} */
+				let borrower = null;
 				// Where each local owning what it holds is declared: none of it is lent.
 				/** @type {Set<number>} */
 				const ownedStarts = new Set();
@@ -6685,6 +6754,16 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 * @param {Binding} binding what it binds
 				 */
 				const declare = (scope, bindingName, binding) => {
+					if (
+						borrower !== null &&
+						borrower.start === binding.start &&
+						isFunctionType(binding.type)
+					) {
+						const named = signatureNamed(borrower.init);
+						if (named !== undefined) binding.names = named;
+						const lender = lenderNamed(borrower.init);
+						if (lender !== undefined) binding.aliasOf = lender;
+					}
 					scope.set(bindingName, binding);
 					if (binding.owned && !isBorrowing(binding.type)) {
 						ownedStarts.add(binding.start);
@@ -6883,6 +6962,30 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				// A copy of an `@overload`ed function lends as the function does.
 				const lendsStatic = staticReturners.has(name.replace(/#\d+$/, ""));
 				/**
+				 * @param {string} written a top-level function, or another name for one
+				 * @returns {boolean} whether it lends back a static's field or a parameter, as another file's does there
+				 */
+				const lendsBack = (written) => {
+					const named = facts.aliases.get(written) || written;
+					const origin = facts.origins.get(named);
+					return (
+						staticReturners.has(named) ||
+						(origin !== undefined && lendsThere(origin.filename, origin.name))
+					);
+				};
+				/**
+				 * @param {number} given an expression
+				 * @returns {string | undefined} the function lending back a field or a parameter it names, itself or through a `const`
+				 */
+				const lenderNamed = (given) => {
+					if (site.type(given) !== NodeType.Identifier) return undefined;
+					const named = site.name(given);
+					if (lookupLocal(named)) return lookup(named, given).aliasOf;
+					return lendsBack(named)
+						? facts.aliases.get(named) || named
+						: undefined;
+				};
+				/**
 				 * @param {number} node an expression
 				 * @returns {boolean} whether it calls a function lending a static's field back
 				 */
@@ -6890,12 +6993,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					if (site.type(node) !== NodeType.CallExpression) return false;
 					const callee = site.field(0, Field.callee, node);
 					if (site.type(callee) === NodeType.Identifier) {
-						if (staticReturners.has(site.name(callee))) return true;
-						// Another file's function lends as it does there.
-						const origin = facts.origins.get(site.name(callee));
-						return (
-							origin !== undefined && lendsThere(origin.filename, origin.name)
-						);
+						const named = site.name(callee);
+						return lookupLocal(named)
+							? lookup(named, callee).aliasOf !== undefined
+							: lendsBack(named);
 					}
 					if (
 						site.type(callee) !== NodeType.MemberExpression ||
@@ -9703,6 +9804,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						(lookupLocal(site.name(node))
 							? lookup(site.name(node), node).closure !== undefined
 							: functions.has(site.name(node)) ||
+								facts.aliases.has(site.name(node)) ||
 								(runtimeImports.has(site.name(node)) &&
 									facts.signatures.has(site.name(node))))
 					) {
@@ -9714,6 +9816,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					if (named !== 0) {
 						const binding = lookup(site.name(named), named);
 						consumeOnce(binding, named);
+						if (binding.names !== undefined) lendsOnly(binding.names, node);
 						if (binding.once !== undefined && !calledOnce.has(named)) {
 							runsOnce(named);
 						}
@@ -11756,109 +11859,208 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					if (keptMutably.length > 0) visit(site.field(0, Field.body, fn));
 				};
 
-				// The `const` whose `new` is being lowered, which may borrow what it is given.
-				/** @type {{ init: number, named: string, start: number, declared: number } | null} */
-				let borrower = null;
 				// What each such `const` borrows, by where it is declared.
-				/** @type {Map<number, number[]>} */
+				/** @type {Map<number, Lending[]>} */
 				const borrowedBy = new Map();
 				// Each value this function returns that keeps a `Borrowed<T, "a">` of its parameters.
 				/** @type {Set<number>} */
 				const returnedBorrowers = new Set();
 				/**
-				 * Refuses returning what borrows `arg` but where the function's own types
-				 * name the lifetime of both, as Rust's `fn f<'a>(x: &'a T) -> Parser<'a>`.
-				 * @param {number} arg what is borrowed
+				 * @param {number} arg what is lent
+				 * @returns {string | null} the place it is, `null` for a new value or a counted one read for the statement alone
 				 */
-				const checkReturned = (arg) => {
+				const lentPlaceOf = (arg) =>
+					(site.type(arg) === NodeType.Identifier ||
+						site.type(arg) === NodeType.MemberExpression ||
+						site.type(arg) === NodeType.ThisExpression) &&
+					!isWeakRead(arg)
+						? placeName(arg)
+						: null;
+				/**
+				 * @param {number} node an expression
+				 * @returns {boolean} whether it is a name or `this`, or a field or an array's item either owns however deep, not one a map, a weak or a raw pointer leads to
+				 */
+				const isOwnPath = (node) => {
+					if (site.type(node) !== NodeType.MemberExpression) {
+						return (
+							site.type(node) === NodeType.Identifier ||
+							site.type(node) === NodeType.ThisExpression
+						);
+					}
+					const object = site.field(0, Field.object, node);
+					const holder = facts.types.get(rangeKey(site, object)) || null;
+					if (holder === null) return false;
+					if (site.flag(Flag.computed, node)) {
+						return listElement(unwrapped(holder)) !== null && isOwnPath(object);
+					}
+					return (
+						!isWeakRead(node) &&
+						!isRawField(
+							unwrapped(holder) || holder,
+							site.name(site.field(0, Field.property, node))
+						) &&
+						isOwnPath(object)
+					);
+				};
+				// A callback's result borrows what a call of its value lends: each argument.
+				const isElided = closure !== null && closure.lifted.isCallback;
+				/**
+				 * Refuses returning what borrows a place but where the function's own types
+				 * name the lifetime of both, as Rust's `fn f<'a>(x: &'a T) -> Parser<'a>`.
+				 * @param {Lending} lending what is borrowed
+				 */
+				const checkReturned = ({ arg, place, isMutable }) => {
 					if (isUndefined(arg)) return;
-					const named =
-						site.type(arg) === NodeType.Identifier ? site.name(arg) : "";
+					const root = place === null ? "" : startOf(place);
+					const isField = site.type(arg) === NodeType.MemberExpression;
 					if (
-						named !== "" &&
-						!lookupLocal(named) &&
-						statics.has(named) &&
-						!mutableStatics.has(named) &&
-						!cellGlobals.has(named) &&
-						!rawGlobals.has(named)
+						root !== "" &&
+						root !== "this" &&
+						!isField &&
+						!lookupLocal(root) &&
+						statics.has(root) &&
+						!mutableStatics.has(root) &&
+						!cellGlobals.has(root) &&
+						!rawGlobals.has(root)
 					) {
+						return;
+					}
+					const scope = scopeOf(root);
+					// Each `finally` still to run finds it borrowed by what is returned.
+					if (place !== null && !isMutable && finalizers.length > 0) {
+						returnedLoans.push({
+							place,
+							named: "",
+							scope: scopes[0],
+							from: scope,
+							mutable: false,
+							lentAt: () => true
+						});
+					}
+					const binding = scope === null ? undefined : scope.get(root);
+					const captured =
+						closure === null ? undefined : closure.captures.get(root);
+					// A closure's caller lends what it captures, as the closure itself borrows it.
+					if (
+						place !== null &&
+						closure !== null &&
+						(!isField || isOwnPath(arg)) &&
+						(root === "this" ||
+							(binding !== undefined &&
+								captured !== undefined &&
+								originOf(binding) === originOf(captured)))
+					) {
+						if (isMutable) {
+							throw new Refusal(
+								`captured variable cannot escape \`FnMut\` closure body: give the closure \`${root}\` as a \`MutablyBorrowed<T, "a">\` parameter`,
+								site.start(arg)
+							);
+						}
+						closure.lifted.lends.set(
+							place,
+							captured === undefined ? null : originOf(captured)
+						);
 						return;
 					}
 					const at = signature.parameters.findIndex((_, i) => {
 						const parameter = site.field(i, Field.params, fn);
 						return (
-							named !== "" &&
-							scopeOf(named) === scopes[0] &&
+							binding !== undefined &&
+							scope === scopes[0] &&
 							site.type(parameter) === NodeType.Identifier &&
-							site.name(parameter) === named
+							site.name(parameter) === root
 						);
 					});
-					if (at === -1 || !signature.modes[at].startsWith("borrow")) {
+					const lifetime = String(signature.returnsLifetime).slice(1);
+					const isThis = root === "this" && thisType !== null;
+					if (
+						(at === -1 || !signature.modes[at].startsWith("borrow")) &&
+						!isThis
+					) {
 						borrowError(
 							"E0515",
-							`cannot return a value referencing \`${placeName(arg) || "a temporary value"}\`, which is no parameter lent for \`"${String(signature.returnsLifetime).slice(1)}"\``,
+							`cannot return a value referencing \`${place || "a temporary value"}\`, which is no parameter lent for \`"${lifetime}"\``,
+							arg
+						);
+					} else if (isField && !isOwnPath(arg)) {
+						borrowError(
+							"E0515",
+							`cannot return a value referencing \`${place}\`, reached through a map, a weak or a raw pointer: return one of what holds it`,
 							arg
 						);
 					} else if (
-						signature.outlives === undefined ||
-						signature.outlives[at] !== signature.returnsLifetime ||
-						assignsTo(fn, named)
+						isThis
+							? lifetime !== "this"
+							: isElided
+								? assignsTo(fn, root)
+								: signature.outlives === undefined ||
+									signature.outlives[at] !== signature.returnsLifetime ||
+									assignsTo(fn, root)
 					) {
 						borrowError(
 							"E0621",
-							`explicit lifetime \`"${String(signature.returnsLifetime).slice(1)}"\` required in the type of \`${named}\``,
+							isThis
+								? 'lifetime may not live long enough: what borrows `this` is returned as `Owned<T, "this">`'
+								: `explicit lifetime \`"${lifetime}"\` required in the type of \`${root}\``,
 							arg
 						);
 					}
+					if (isMutable) {
+						checkExclusive(arg, root, unwrapped(returns) || returns);
+						checkFinalizers(root);
+					}
 				};
 				/**
-				 * Lends a `const` what the function called for it says it keeps:
-				 * each parameter of the lifetime its result names.
+				 * Refuses a `finally` still to run that reads what a returned value keeps
+				 * as a `MutablyBorrowed<T, "a">`, itself or through a name lent before.
+				 * @param {string} root the name that starts from
+				 */
+				const checkFinalizers = (root) => {
+					/**
+					 * @param {number} node a node of a `finally`
+					 * @returns {boolean} whether it may read it
+					 */
+					const reads = (node) => {
+						if (site.type(node) === NodeType.ThisExpression) {
+							return root === "this";
+						}
+						if (site.type(node) !== NodeType.Identifier) return false;
+						const name = site.name(node);
+						if (name === root) return true;
+						const scope = scopeOf(name);
+						if (scope === null) return false;
+						const binding = /** @type {Binding} */ (scope.get(name));
+						if (binding.closure !== undefined) return true;
+						return (
+							!binding.owned && scope !== scopes[0] && mayBorrow(binding.type)
+						);
+					};
+					/**
+					 * @param {number} node a node of a `finally`
+					 */
+					const visit = (node) => {
+						if (reads(node)) {
+							borrowError(
+								"E0502",
+								`cannot borrow \`${root}\` as immutable because it is also borrowed as mutable by what is returned`,
+								node
+							);
+							return;
+						}
+						for (const child of site.children(node)) visit(child);
+					};
+					for (const { node } of finalizers) visit(node);
+				};
+				/**
+				 * @param {Signature | undefined} called what is called, a constructor or a function
 				 * @param {number} node the call
-				 * @param {string} type what it returns
+				 * @returns {Lending[]} each argument what it makes or returns keeps borrowed
 				 */
-				const lendReturned = (node, type) => {
-					const callee = site.field(0, Field.callee, node);
-					const named =
-						site.type(callee) === NodeType.Identifier &&
-						!lookupLocal(site.name(callee))
-							? facts.signatures.get(site.name(callee))
-							: undefined;
-					if (named !== undefined && named.returnsLifetime !== undefined) {
-						lendBorrower(node, type, named);
-					} else if (
-						named === undefined &&
-						site.type(callee) !== NodeType.MemberExpression
-					) {
-						throw new Refusal(
-							`a function value returning a \`${type}\`, which keeps a \`Borrowed<T, "a">\`, names no lifetime: call the function itself`,
-							site.start(node)
-						);
-					}
-				};
-				/**
-				 * Lends a new instance what its constructor keeps, for as long as the
-				 * `const` it is made for is used, as Rust's `Parser<'a>`.
-				 * @param {number} node the `new`, or the call returning one
-				 * @param {string} made its class
-				 * @param {Signature | undefined} constructor its constructor, or the function called
-				 */
-				const lendBorrower = (node, made, constructor) => {
-					if (!isBorrowing(made)) return;
-					const isReturned = returnedBorrowers.has(node);
-					if (!isReturned && (borrower === null || borrower.init !== node)) {
-						throw new Refusal(
-							`a \`${made}\` keeps a \`Borrowed<T, "a">\`: make it as the value of a \`const\`, whose uses tell how long that is borrowed`,
-							site.start(node)
-						);
-					}
-					const outlives = (constructor && constructor.outlives) || [];
-					const returned = constructor && constructor.returnsLifetime;
-					/** @type {number[]} */
-					const kept = [];
-					if (borrower !== null && borrower.init === node) {
-						borrowedBy.set(borrower.start, kept);
-					}
+				const lentBy = (called, node) => {
+					const outlives = (called && called.outlives) || [];
+					const returned = called && called.returnsLifetime;
+					/** @type {Lending[]} */
+					const lent = [];
 					for (const [i, lifetime] of outlives.entries()) {
 						if (
 							lifetime === null ||
@@ -11868,17 +12070,197 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							continue;
 						}
 						const arg = liveOf(site.field(i, Field.arguments, node));
-						if (isReturned) checkReturned(arg);
-						if (isReturned || borrower === null) continue;
-						kept.push(arg);
-						if (isUndefined(arg)) continue;
-						const place =
-							(site.type(arg) === NodeType.Identifier ||
-								site.type(arg) === NodeType.MemberExpression ||
-								site.type(arg) === NodeType.ThisExpression) &&
-							!isWeakRead(arg)
-								? placeName(arg)
-								: null;
+						const isMutable =
+							/** @type {Signature} */ (called).modes[i] === "borrowMut";
+						// `new Parser(hooksOf(box))` borrows what that call lends from.
+						const callee = isStaticCall(arg)
+							? site.field(0, Field.callee, arg)
+							: 0;
+						const lender = callee === 0 ? undefined : signatureNamed(callee);
+						if (site.type(callee) === NodeType.MemberExpression) {
+							const object = site.field(0, Field.object, callee);
+							for (const from of [object, ...lentArguments(arg)]) {
+								lent.push({ arg: from, place: lentPlaceOf(from), isMutable });
+							}
+						} else if (lender !== undefined && lender.returnsLifetime) {
+							for (const from of lentBy(lender, arg)) {
+								lent.push({ ...from, isMutable });
+							}
+						} else {
+							lent.push({ arg, place: lentPlaceOf(arg), isMutable });
+						}
+					}
+					return lent;
+				};
+				/**
+				 * @param {number} given an expression
+				 * @returns {Signature | undefined} the signature of the function it names, `undefined` for any other
+				 */
+				const signatureNamed = (given) => {
+					const node = liveOf(given);
+					if (site.type(node) !== NodeType.Identifier) return undefined;
+					const named = site.name(node);
+					if (lookupLocal(named)) {
+						const binding = lookup(named, node);
+						return binding.closure === undefined
+							? binding.names
+							: binding.closure.signature;
+					}
+					return facts.signatures.get(facts.aliases.get(named) || named);
+				};
+				/**
+				 * @param {number} node a call
+				 * @returns {Lending[] | null} what the value it returns keeps borrowed: what its types say, or each argument of a function value, whose type names no lifetime; `null` where what it calls is not the program's
+				 */
+				const lentByCall = (node) => {
+					const callee = site.field(0, Field.callee, node);
+					if (site.type(callee) === NodeType.Super) return [];
+					const chosen = facts.calls.get(
+						`${copy === undefined ? "" : `${copy.name}@`}${rangeKey(site, node)}`
+					);
+					const called =
+						chosen === undefined
+							? signatureNamed(callee)
+							: facts.signatures.get(chosen);
+					if (called !== undefined) return lentBy(called, node);
+					if (
+						site.type(callee) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, callee)
+					) {
+						const object = site.field(0, Field.object, callee);
+						const method = site.name(site.field(0, Field.property, callee));
+						const namespaced =
+							site.type(object) === NodeType.Identifier &&
+							!lookupLocal(site.name(object))
+								? facts.signatures.get(`${site.name(object)}.${method}`)
+								: undefined;
+						if (namespaced !== undefined) return lentBy(namespaced, node);
+						const holder =
+							site.type(object) === NodeType.Super
+								? programParents.get(String(thisType))
+								: facts.types.get(rangeKey(site, object));
+						/** @type {Set<string>} */
+						const methods = new Set();
+						for (const member of holder
+							? familyOf(unwrapped(holder) || holder)
+							: []) {
+							const own = methodOf(member, method);
+							if (own !== null) methods.add(own);
+						}
+						if (methods.size > 0) {
+							/** @type {Lending[]} */
+							const lent = [];
+							for (const own of methods) {
+								const run = /** @type {Signature} */ (programMethods.get(own));
+								lent.push(...lentBy(run, node));
+								if (run.returnsLifetime === "'this") {
+									lent.push({
+										arg: object,
+										place:
+											site.type(object) === NodeType.Super
+												? "this"
+												: lentPlaceOf(object),
+										isMutable: run.mutatesThis
+									});
+								}
+							}
+							return lent;
+						}
+					}
+					const type = facts.types.get(rangeKey(site, callee)) || null;
+					const isLocal =
+						site.type(callee) === NodeType.Identifier &&
+						lookupLocal(site.name(callee));
+					if (
+						functionOf(
+							unwrapped(isLocal ? lookup(site.name(callee), callee).type : type)
+						) === null
+					) {
+						return null;
+					}
+					/** @type {Lending[]} */
+					const lent = [];
+					for (let i = 0; i < site.fieldCount(Field.arguments, node); i++) {
+						const arg = liveOf(site.field(i, Field.arguments, node));
+						const given = facts.types.get(rangeKey(site, arg)) || null;
+						if (given !== null && !isText(given) && !mayBorrow(given)) continue;
+						if (isFunctionType(given)) continue;
+						lent.push({ arg, place: lentPlaceOf(arg), isMutable: false });
+					}
+					return lent;
+				};
+				/**
+				 * Lends a `const` what the function called for it says it keeps:
+				 * each parameter of the lifetime its result names.
+				 * @param {number} node the call
+				 * @param {string} type what it returns
+				 */
+				const lendReturned = (node, type) => {
+					const lent = lentByCall(node);
+					if (lent === null) {
+						throw new Refusal(
+							`what is called returns a \`${type}\`, which keeps a \`Borrowed<T, "a">\`, and names no lifetime: call the function by its name`,
+							site.start(node)
+						);
+					}
+					const callee = site.field(0, Field.callee, node);
+					const called =
+						site.type(callee) === NodeType.Identifier &&
+						lookupLocal(site.name(callee))
+							? lookup(site.name(callee), callee).closure
+							: undefined;
+					for (const [place, origin] of called === undefined
+						? []
+						: called.lends) {
+						const scope = scopeOf(startOf(place));
+						const binding =
+							scope === null ? undefined : scope.get(startOf(place));
+						const isKnown =
+							origin === null ||
+							(binding !== undefined && originOf(binding) === origin);
+						// Returned by a closure that does not name it, it is what that lends too.
+						if (
+							closure !== null &&
+							returnedBorrowers.has(node) &&
+							(!isKnown || origin === null) &&
+							(closure.lifted.lends.get(place) || origin) === origin
+						) {
+							closure.lifted.lends.set(place, origin);
+							continue;
+						}
+						if (!isKnown) {
+							throw new Refusal(
+								`\`${site.name(callee)}\` returns what borrows \`${startOf(place)}\`, which is not known by that name here: call it where that is declared`,
+								site.start(node)
+							);
+						}
+						lent.push({ arg: callee, place, isMutable: false });
+					}
+					lendBorrower(node, type, lent);
+				};
+				/**
+				 * Lends a new instance what its constructor keeps, for as long as the
+				 * `const` it is made for is used, as Rust's `Parser<'a>`.
+				 * @param {number} node the `new`, or the call returning one
+				 * @param {string} made its class
+				 * @param {Lending[]} lent what it keeps
+				 */
+				const lendBorrower = (node, made, lent) => {
+					if (!isBorrowing(made)) return;
+					const isReturned = returnedBorrowers.has(node);
+					if (!isReturned && (borrower === null || borrower.init !== node)) {
+						throw new Refusal(
+							`a \`${made}\` keeps a \`Borrowed<T, "a">\`: make it as the value of a \`const\`, whose uses tell how long that is borrowed`,
+							site.start(node)
+						);
+					}
+					if (borrower !== null && borrower.init === node) {
+						borrowedBy.set(borrower.start, lent);
+					}
+					for (const lending of lent) {
+						const { arg, place, isMutable } = lending;
+						if (isReturned) checkReturned(lending);
+						if (isReturned || borrower === null || isUndefined(arg)) continue;
 						if (place === null) {
 							borrowError(
 								"E0716",
@@ -11888,8 +12270,6 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							continue;
 						}
 						const root = startOf(place);
-						const isMutable =
-							constructor !== undefined && constructor.modes[i] === "borrowMut";
 						if (isMutable) checkExclusive(arg, root, made);
 						if (root === "this" || scopeOf(root) !== null) {
 							lendTo(place, borrower.named, borrower.declared, isMutable);
@@ -12837,6 +13217,15 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						(written.mode === "borrow" || written.mode === "borrowMut") &&
 						isStaticCall(right)
 					) {
+						refuseTemporary(right);
+						lendNamed(right, written.name, site.end(node));
+						if (written.mode === "borrowMut" && isLentShared(right)) {
+							borrowError(
+								"E0308",
+								`mismatched types: \`${written.name}\` is lent mutably, and this is a \`Borrowed<T>\``,
+								right
+							);
+						}
 						return {
 							expression: module.local.set(
 								written.index,
@@ -13568,16 +13957,26 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				const lowerCall = (node) => {
 					const worked = selfReceiver(node);
 					if (worked !== 0) return lowerSelfCall(node, worked);
-					for (let i = 0; i < site.fieldCount(Field.arguments, node); i++) {
+					for (
+						let i = 0;
+						borrowingClasses.size > 0 &&
+						i < site.fieldCount(Field.arguments, node);
+						i++
+					) {
 						const given = liveOf(site.field(i, Field.arguments, node));
 						const named =
-							site.type(given) === NodeType.Identifier &&
-							!lookupLocal(site.name(given))
-								? facts.signatures.get(site.name(given))
-								: undefined;
-						if (named !== undefined && named.returnsLifetime !== undefined) {
+							signatureNamed(given) ||
+							facts.signatures.get(`${CLOSURE}${rangeKey(site, given)}`) ||
+							functionOf(
+								unwrapped(facts.types.get(rangeKey(site, given)) || null)
+							);
+						if (
+							named !== null &&
+							isBorrowing(named.returns) &&
+							lentByCall(node) === null
+						) {
 							throw new Refusal(
-								`\`${site.name(given)}\` returns what keeps a \`Borrowed<T, "a">\` it is given, which a call of it alone shows: do not pass it on`,
+								'what this returns keeps a `Borrowed<T, "a">` it is given, which only a call by the program shows: do not pass it on, call it in a loop',
 								site.start(given)
 							);
 						}
@@ -14293,6 +14692,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						namespaced === "Number.parseFloat"
 							? namespaced.slice(7)
 							: null;
+					consumeStatic(callee);
 					// An `@overload` copy the checker chose: its constants are not passed.
 					const chosen = facts.calls.get(
 						`${copy === undefined ? "" : `${copy.name}@`}${rangeKey(site, node)}`
@@ -14339,14 +14739,17 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							global !== null
 								? global
 								: namespaced === null
-									? site.name(callee)
+									? lenderNamed(callee) || site.name(callee)
 									: namespaced;
+						const isAlias =
+							namespaced === null && written !== site.name(callee);
 						// `decode(…)` of `const decode = decodeEntities` calls that function.
 						const name =
 							facts.aliases.has(written) && !lookupLocal(written)
 								? /** @type {string} */ (facts.aliases.get(written))
 								: written;
-						const named = lookupLocal(name) ? lookup(name, callee) : null;
+						const named =
+							!isAlias && lookupLocal(name) ? lookup(name, callee) : null;
 						if (named !== null && named.closure !== undefined) {
 							consumeOnce(named, node);
 							return lowerClosureCall(named, args, node);
@@ -16817,6 +17220,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				// around its `try`, and the region an error in that leaves by.
 				/** @type {{ node: number, loops: number, depth: number, region: TryRegion | null }[]} */
 				const finalizers = [];
+				// What the value being returned borrows, while each of those still runs.
+				/** @type {typeof loans} */
+				const returnedLoans = [];
 
 				// What each enclosing `for…of` lends while its body runs, and each value
 				// `map.get` lent while its binding is used, as places: `list`, `this.items`.
@@ -17210,9 +17616,23 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					 * @param {(child: number) => boolean} test what is looked for
 					 * @returns {boolean} whether it is there
 					 */
-					const some = (node, test) =>
-						test(node) ||
-						[...site.children(node)].some((child) => some(child, test));
+					const some = (node, test) => {
+						if (test(node)) return true;
+						// `box.hooks` and `{ hooks: 1 }` name a property, not a local.
+						const type = site.type(node);
+						const isKeyed =
+							(type === NodeType.MemberExpression ||
+								type === NodeType.Property) &&
+							!site.flag(Flag.computed, node);
+						const part =
+							type === NodeType.Property ? Field.key : Field.property;
+						const key = isKeyed ? site.field(0, part, node) : 0;
+						const value =
+							type === NodeType.Property ? site.field(0, Field.value, node) : 0;
+						return [...site.children(node)].some(
+							(child) => (child !== key || child === value) && some(child, test)
+						);
+					};
 					/**
 					 * @param {number} node a node
 					 * @returns {boolean} whether it is a function
@@ -17957,7 +18377,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							: tableReceiver(node);
 					if (isStaticCall(node)) {
 						const lentBack = staticValue(node, type);
-						if (kind === "borrowMut") changesCell(node, false);
+						if (kind === "borrowMut") {
+							changesCell(node, false);
+							if (isLentShared(node)) refuseShared(node);
+						}
 						const callee = site.field(0, Field.callee, node);
 						if (site.type(callee) === NodeType.MemberExpression) {
 							const lender = site.field(0, Field.object, callee);
@@ -17983,6 +18406,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					) {
 						root = site.field(0, Field.object, root);
 					}
+					if (kind === "borrowMut" && isLentShared(root)) refuseShared(node);
 					const binding = bindingOf(root);
 					// A new array or object lent, `[…].includes(x)`, or one a function
 					// returns: Rust's temporary, released when the statement ends.
@@ -18726,6 +19150,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						}
 						root = holder;
 					}
+					if (isLentShared(root)) {
+						borrowError(
+							"E0594",
+							"cannot assign to what a call lends back behind a `&` reference",
+							target
+						);
+					}
 					const binding = bindingOf(root);
 					if (binding === null) return;
 					const holderPlace =
@@ -19403,6 +19834,208 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						) !== null);
 
 				/**
+				 * @param {number} node a method's call
+				 * @returns {Signature[]} each method that may run, its overrides too; none where that is not known
+				 */
+				const methodsOf = (node) => {
+					const callee = site.field(0, Field.callee, node);
+					if (site.type(callee) !== NodeType.MemberExpression) return [];
+					const object = site.field(0, Field.object, callee);
+					const method = site.name(site.field(0, Field.property, callee));
+					const holder = facts.types.get(rangeKey(site, object));
+					return (holder ? familyOf(unwrapped(holder) || holder) : []).flatMap(
+						(member) => {
+							const own = methodOf(member, method);
+							const run = own === null ? undefined : programMethods.get(own);
+							return run === undefined ? [] : [run];
+						}
+					);
+				};
+				/**
+				 * @param {number} node a method's call
+				 * @returns {number[]} each argument whose lifetime its result names, or each where which method runs is not known
+				 */
+				const lentArguments = (node) => {
+					const methods = methodsOf(node);
+					/** @type {number[]} */
+					const lent = [];
+					for (let i = 0; i < site.fieldCount(Field.arguments, node); i++) {
+						if (
+							methods.length === 0 ||
+							methods.some(
+								({ outlives, returnsLifetime }) =>
+									returnsLifetime !== undefined &&
+									outlives !== undefined &&
+									outlives[i] === returnsLifetime
+							)
+						) {
+							lent.push(site.field(i, Field.arguments, node));
+						}
+					}
+					return lent;
+				};
+				/**
+				 * @param {number} given what is kept: a call lending back a field or a parameter, or what one gave
+				 * @returns {{ node: number, binding: Binding | null }[]} what that may point into: each local owning it, and each new value, which the statement lets go
+				 */
+				const lentFrom = (given) => {
+					const node = bareOf(given);
+					const type = site.type(node);
+					if (type === NodeType.ConditionalExpression) {
+						return [
+							...lentFrom(site.field(0, Field.consequent, node)),
+							...lentFrom(site.field(0, Field.alternate, node))
+						];
+					}
+					if (isStaticCall(node)) {
+						const callee = site.field(0, Field.callee, node);
+						if (site.type(callee) === NodeType.MemberExpression) {
+							return [
+								site.field(0, Field.object, callee),
+								...lentArguments(node)
+							].flatMap(lentFrom);
+						}
+						const called = signatureNamed(callee);
+						if (called === undefined) return [];
+						const { modes, outlives, returnsLifetime } = called;
+						const named = lenderNamed(callee) || site.name(callee);
+						const origin = facts.origins.get(named) || {
+							filename,
+							name: named
+						};
+						const lent = lentParameters.get(
+							`${origin.filename}\0${origin.name}`
+						);
+						return modes.flatMap((mode, i) =>
+							(lent === undefined || lent.has(i)) &&
+							mode.startsWith("borrow") &&
+							isOwned(called.parameters[i]) &&
+							i < site.fieldCount(Field.arguments, node) &&
+							(returnsLifetime === undefined ||
+								(outlives !== undefined && outlives[i] === returnsLifetime))
+								? lentFrom(site.field(i, Field.arguments, node))
+								: []
+						);
+					}
+					const holder = tableReceiver(node);
+					if (holder !== node) return lentFrom(holder);
+					if (type === NodeType.MemberExpression) {
+						return lentFrom(site.field(0, Field.object, node));
+					}
+					if (
+						type === NodeType.NewExpression ||
+						type === NodeType.CallExpression ||
+						type === NodeType.ArrayExpression ||
+						type === NodeType.ObjectExpression
+					) {
+						return [{ node, binding: null }];
+					}
+					if (type !== NodeType.Identifier || !lookupLocal(site.name(node))) {
+						return [];
+					}
+					const binding = lookup(site.name(node), node);
+					if (binding.owned) return [{ node, binding }];
+					const states = heldStates
+						.filter((held) => held.binding === binding)
+						.map(({ loan }) => String(loan.state));
+					return scopes
+						.flatMap((scope) => [...scope.values()])
+						.filter(
+							(owner) => owner.owned && states.includes(localState(owner))
+						)
+						.map((owner) => ({ node, binding: owner }));
+				};
+				/**
+				 * @param {number} given an expression
+				 * @returns {boolean} whether it calls a function lending back a `Borrowed<T, "a">` parameter, read only
+				 */
+				const isLentShared = (given) => {
+					const node = bareOf(given);
+					if (!isStaticCall(node)) return false;
+					const called = signatureNamed(site.field(0, Field.callee, node));
+					return (called === undefined ? methodsOf(node) : [called]).some(
+						(signature) =>
+							signature.modes.some((_, i) => lendsParameter(signature, i))
+					);
+				};
+				/**
+				 * Refuses lending mutably what a call lends back shared.
+				 * @param {number} node what is lent
+				 */
+				const refuseShared = (node) => {
+					borrowError(
+						"E0596",
+						"cannot borrow as mutable what a call lends back behind a `&` reference",
+						node
+					);
+				};
+				/**
+				 * Lends a local each argument the call it is given names the lifetime of.
+				 * @param {number} given what it is given
+				 * @param {string} named the local
+				 * @param {number} declared where that ends
+				 */
+				const lendNamed = (given, named, declared) => {
+					const node = bareOf(given);
+					if (!isStaticCall(node)) return;
+					const called = signatureNamed(site.field(0, Field.callee, node));
+					if (called === undefined || called.returnsLifetime === undefined) {
+						return;
+					}
+					for (const { place, isMutable } of lentBy(called, node)) {
+						// `node = next(node)` borrows on from what `node` borrowed.
+						if (place === null || startOf(place) === named) continue;
+						lendTo(place, named, declared, isMutable);
+						if (isMutable) exclusives.push({ place, named, declared });
+					}
+				};
+				/**
+				 * Refuses keeping what a call lends back of a value the statement lets go.
+				 * @param {number} given what is kept
+				 */
+				const refuseTemporary = (given) => {
+					if (!isStaticCall(bareOf(given))) return;
+					for (const { node, binding } of lentFrom(given)) {
+						if (binding !== null) continue;
+						borrowError(
+							"E0716",
+							"temporary value dropped while borrowed: keep what is lent from in a `const` first",
+							node
+						);
+					}
+				};
+				/**
+				 * Keeps each field a pattern takes of what a call lends back borrowed
+				 * while its name is used.
+				 * @param {number} pattern the pattern
+				 * @param {number} init the call
+				 */
+				const lendFields = (pattern, init) => {
+					refuseTemporary(init);
+					for (const property of site.children(pattern)) {
+						if (site.type(property) !== NodeType.Property) {
+							throw notSupported(property);
+						}
+						let id = site.field(0, Field.value, property);
+						if (site.type(id) === NodeType.AssignmentPattern) {
+							id = site.field(0, Field.left, id);
+						}
+						if (site.type(id) !== NodeType.Identifier) {
+							throw notSupported(property);
+						}
+						lendNamed(init, site.name(id), site.end(init));
+						const binding = lookup(site.name(id), id);
+						if (binding.owned) continue;
+						for (const place of placesIn(
+							typeAt(init),
+							site.name(site.field(0, Field.key, property))
+						)) {
+							openState(place, null, site.start(id));
+						}
+						bindStates(binding, site.start(id));
+					}
+				};
+				/**
 				 * @param {number} node a static's field, or a call lending one back
 				 * @param {string} type its type
 				 * @returns {ExpressionRef} its address, lent with no loan, as Rust leaves a `static mut` unchecked
@@ -19445,10 +20078,15 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					while (site.type(root) === NodeType.MemberExpression) {
 						root = tableReceiver(site.field(0, Field.object, root));
 					}
-					// A field of `&self` is lent back shared, Rust's `&T` from `fn f(&self)`.
+					// A field of `&self` is lent back shared, Rust's `&T` from `fn f(&self)`,
+					// and one of a `Borrowed<T, "a">` parameter.
 					const shared =
-						site.type(root) === NodeType.ThisExpression &&
-						!signature.mutatesThis;
+						site.type(root) === NodeType.ThisExpression
+							? !signature.mutatesThis
+							: site.type(root) === NodeType.Identifier &&
+								lookupLocal(site.name(root)) &&
+								signature.returnsLifetime !== undefined &&
+								lookup(site.name(root), root).mode === "borrow";
 					// What a `RefCell<T>` holds is lent back shared too.
 					return lendValue(
 						node,
@@ -21912,7 +22550,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					const parameters =
 						constructor === undefined ? [] : constructor.parameters;
 					if (count > parameters.length) throw notSupported(node);
-					lendBorrower(node, made, constructor);
+					lendBorrower(node, made, lentBy(constructor, node));
 					const layout = /** @type {{ size: number }} */ (layouts.get(made));
 					const instance = addLocal(binaryen.i32);
 					const get = () => module.local.get(instance, binaryen.i32);
@@ -22717,9 +23355,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						level,
 						reads,
 						node: fn,
+						isCallback: id === 0,
 						closures,
 						writes: new Map(),
-						consumes: new Set()
+						consumes: new Set(),
+						lends: new Map()
 					};
 					if (id !== 0) {
 						/** @type {Binding} */
@@ -22810,13 +23450,29 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 * @param {number} node a declaration, or what it gives
 				 * @returns {string} the JSDoc right before it, past a cast's `(`, or `""`
 				 */
-				const docOf = (node) => {
-					const from = code.lastIndexOf("/**", site.start(node));
-					const doc =
-						from === -1
-							? ""
-							: code.slice(from, site.start(node)).replace(/[\s(]+$/, "");
-					return doc.indexOf("*/") === doc.length - 2 ? doc : "";
+				const docOf = (node) => jsdocBefore(code, site.start(node));
+
+				/**
+				 * Moves a module-level `Once<F>` the top-level code names, once as
+				 * Rust's `main` does: a use on any path after that is E0382.
+				 * @param {number} node an expression, perhaps that name
+				 */
+				const consumeStatic = (node) => {
+					const start = site.start(node);
+					const used = startup
+						? onceUses.uses.find((use) => use.start === start && !use.isInside)
+						: undefined;
+					if (used === undefined || site.type(node) !== NodeType.Identifier) {
+						return;
+					}
+					movedStatics.add(start);
+					const given = /** @type {number} */ (onceUses.names.get(used.name));
+					current.events.push({
+						kind: "move",
+						index: -2 - site.start(given),
+						name: used.name,
+						start
+					});
 				};
 
 				/**
@@ -23022,10 +23678,46 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					);
 
 				/**
+				 * Refuses handing on a function whose result borrows what its type does not
+				 * say: a call of the value lends each argument, as an elided lifetime does.
+				 * @param {Signature} passed its signature
+				 * @param {number} node where it is passed
+				 */
+				const refuseCarrying = (passed, node) => {
+					const { parameters, modes, returnsLifetime, mutatesThis } = passed;
+					if (
+						parameters.every((type, i) =>
+							isOwned(type) ? modes[i] === "borrow" : !isText(type)
+						) &&
+						(returnsLifetime !== "'this" || !mutatesThis)
+					) {
+						return;
+					}
+					throw new Refusal(
+						`a function value returning a \`${passed.returns}\`, which keeps a \`Borrowed<T, "a">\`, takes only what it borrows, as \`Borrowed<T>\`, and numbers: call this one by its name`,
+						site.start(node)
+					);
+				};
+				/**
 				 * @param {Signature} passed a closure's or function's signature
 				 * @param {number} node where it is passed
 				 */
 				const lendsOnly = (passed, node) => {
+					if (
+						lenderNamed(node) !== undefined &&
+						(borrower === null || borrower.init !== node)
+					) {
+						throw new Refusal(
+							`a function value owns what it returns: \`${site.name(node)}\` lends that back, so call it by its name`,
+							site.start(node)
+						);
+					}
+					if (
+						isBorrowing(passed.returns) &&
+						(borrower === null || borrower.init !== node)
+					) {
+						refuseCarrying(passed, node);
+					}
 					if (passed.parameters.some((_, i) => keepsParameter(passed, i))) {
 						throw new Refusal(
 							"a function value lends what it takes: this one keeps a function it is given",
@@ -23293,7 +23985,15 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					) {
 						lifted = lowerClosure(0, node);
 					} else if (site.type(node) === NodeType.Identifier) {
-						const valueName = site.name(node);
+						const written = site.name(node);
+						const valueName =
+							(!lookupLocal(written) && facts.aliases.get(written)) || written;
+						if (onceUses.names.has(written)) {
+							consumeStatic(node);
+							if (repeated && movedStatics.has(site.start(node))) {
+								runsOnce(node);
+							}
+						}
 						const binding = lookupLocal(valueName)
 							? lookup(valueName, node)
 							: null;
@@ -23304,6 +24004,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						if (binding !== null && binding.closure !== undefined) {
 							lifted = binding.closure;
 						} else if (binding !== null && functionOf(binding.type) !== null) {
+							if (binding.names !== undefined) lendsOnly(binding.names, node);
 							return module.local.get(binding.index, binaryen.i64);
 						} else if (
 							binding === null &&
@@ -23364,6 +24065,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							thisType: receiver
 						};
 						lendsOnly(passed, node);
+						if (staticReturners.has(method)) {
+							throw new Refusal(
+								`a function value owns what it returns: \`${method}\` lends that back, so call it by its name`,
+								site.start(node)
+							);
+						}
 						const taken =
 							wanted === undefined ? null : functionOf(unwrapped(wanted));
 						return packFunction(
@@ -23403,6 +24110,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						);
 					}
 					lendsOnly(lifted.signature, node);
+					if (lifted.lends.size > 0) {
+						throw new Refusal(
+							`this closure returns what borrows \`${[...lifted.lends.keys()].join("`, `")}\`, which it captures: call it by its name, or give it that as a \`Borrowed<T, "a">\` parameter`,
+							site.start(node)
+						);
+					}
 					if (repeated && lifted.consumes.size > 0) runsOnce(node);
 					useReads(lifted, node);
 					if (!moved) {
@@ -25192,14 +25905,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 */
 				const lowerReturn = (given) => {
 					const argument = given === 0 ? 0 : liveOf(given);
-					// A `finally` could write what the value returned borrows.
 					const returnsBorrower =
 						argument !== 0 &&
-						signature.returnsLifetime !== undefined &&
-						isBorrowing(returns) &&
-						closure === null &&
-						thisType === null &&
-						finalizers.length === 0;
+						(signature.returnsLifetime !== undefined || isElided) &&
+						isBorrowing(returns);
 					if (returnsBorrower) {
 						/**
 						 * @param {number} node what is returned, or a side of it
@@ -25258,6 +25967,17 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						signature.lendsThis === true;
 					// A static's field lent back, as Rust's `&'static mut T`: nothing moves.
 					const lendsField = argument !== 0 && lendsStatic;
+					for (const { node, binding } of lendsField
+						? lentFrom(argument)
+						: []) {
+						borrowError(
+							"E0515",
+							binding === null
+								? "cannot return a value referencing a temporary value"
+								: `cannot return a value referencing local variable \`${binding.name}\``,
+							node
+						);
+					}
 					const named =
 						!lendsField &&
 						argument !== 0 &&
@@ -25282,7 +26002,22 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							? borrowedBy.get(moved.start)
 							: undefined;
 						if (borrowed === undefined) refuseBorrower(moved.type, argument);
-						else for (const arg of borrowed) checkReturned(arg);
+						else for (const lending of borrowed) checkReturned(lending);
+						// What it borrows stays so for each `finally` still to run, and the caller.
+						for (const { loan, binding } of borrowed === undefined
+							? []
+							: [...heldStates]) {
+							if (binding !== moved) continue;
+							const { state, lender, mutable, items } = loan;
+							openState(
+								state,
+								lender,
+								site.start(argument),
+								mutable,
+								-1,
+								items
+							);
+						}
 						if (moved.using === true) usingMoved(moved, argument);
 						current.events.push({
 							kind: "move",
@@ -25322,7 +26057,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						argument !== 0 &&
 						mayBorrow(returns) &&
 						!isBoxed(returns) &&
-						(lendsField || !isOwned(returns))
+						(lendsField || !isOwned(returns) || returnsBorrower)
 					) {
 						for (const place of placesOf(argument)) {
 							lentStates.states.add(place);
@@ -25371,6 +26106,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					const enclosing = finalizers.splice(0);
 					const inside = [...scopes];
 					const protecting = [...tries];
+					const lent = returnedLoans.splice(0);
 					finallyDepth++;
 					for (const { node: finalizer, depth, region } of [
 						...enclosing
@@ -25385,7 +26121,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								module.local.set(handlerIndex(), module.i32.const(region.outer))
 							);
 						}
+						loans.push(...lent);
 						lowerStatement(finalizer);
+						for (const loan of lent) loans.splice(loans.indexOf(loan), 1);
 						flushTemps();
 					}
 					finallyDepth--;
@@ -25515,6 +26253,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 										undefined,
 										docOf(node)
 									);
+									if (isStaticCall(init)) lendFields(id, init);
 									continue;
 								}
 								if (site.type(id) !== NodeType.Identifier) {
@@ -25664,6 +26403,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									continue;
 								}
 								if (owned && isStaticCall(init)) {
+									const isShared = isLentShared(init);
+									refuseTemporary(init);
+									lendNamed(init, site.name(id), site.end(declarator));
 									const local = addLocal(binaryen.i32);
 									current.code.push(
 										module.local.set(local, staticValue(init, type))
@@ -25673,8 +26415,8 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 										type,
 										global: null,
 										owned: false,
-										mode: "borrowMut",
-										mutable: true,
+										mode: isShared ? "borrow" : "borrowMut",
+										mutable: !isShared,
 										raw: true,
 										name: site.name(id),
 										start: site.start(id)
@@ -25768,6 +26510,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									const chosen = truthOf(choice[0]);
 									for (const branch of choice.slice(1)) {
 										const open = openStates.length;
+										refuseTemporary(branch);
 										sides.push(
 											isStaticCall(branch) || lendsEntry(branch)
 												? staticValue(branch, type)
@@ -26325,6 +27068,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				if (startup) {
 					// The tables are owned and writable while top-level code runs, then kept for good.
 					for (const statement of statementsOf(site)) {
+						if (site.type(statement) === NodeType.VariableDeclaration) {
+							// `const again = once;` moves it to another name.
+							for (const each of site.children(statement)) {
+								const given = site.field(0, Field.init, each);
+								if (given !== 0) consumeStatic(given);
+							}
+						}
 						if (!topLevel.has(statement)) continue;
 						const declarator =
 							site.type(statement) === NodeType.VariableDeclaration
@@ -26995,9 +27745,27 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								refused.push(err);
 							}
 						}
+						// A module-level `Once<F>` is a `static` to every function: none moves out of it.
+						onceUses = onceStatics(site, code);
+						for (const { name, start, isInside } of onceUses.uses) {
+							if (!isInside) continue;
+							const { line, column } = locations.get(start);
+							located.push({
+								start,
+								text: `${file}:${line}:${column + 1}: error[E0507]: cannot move out of static item \`${name}\`: a function may run again, so only top-level code calls it`
+							});
+						}
+						for (const { name, start } of onceUses.unwrapped) {
+							refused.push(
+								new Refusal(
+									`error[E0525]: expected a closure that implements the \`Fn\` trait, but this closure only implements \`FnOnce\`: type what \`${name}\` is given to \`Once<F>\``,
+									start
+								)
+							);
+						}
 						// The tables and the code between declarations, run once when the program starts;
 						// lowered first, so a function reading a table left out refuses.
-						if (topLevel.size > 0) {
+						if (topLevel.size > 0 || onceUses.uses.length > 0) {
 							try {
 								lowerFunction(
 									site,
@@ -27011,6 +27779,18 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								if (!(err instanceof Refusal)) throw err;
 								refused.push(err);
 							}
+						}
+						for (const { name, start, isInside } of onceUses.uses) {
+							if (isInside || movedStatics.has(start)) continue;
+							if (onceUses.unwrapped.some((given) => given.start === start)) {
+								continue;
+							}
+							refused.push(
+								new Refusal(
+									`error[E0507]: cannot move out of static item \`${name}\`: top-level code calls it, or hands it on to a \`Once<F>\`, and nothing else keeps or exports it`,
+									start
+								)
+							);
 						}
 						// Where each function's declaration starts: `const f = () => …` at `f`.
 						/** @type {Map<string, number>} */

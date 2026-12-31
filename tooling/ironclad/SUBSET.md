@@ -776,7 +776,11 @@ are Rust's `static`. `Once<F>` is Rust's `FnOnce`: calling it or handing it
 on moves it, so a second call on any path is E0382, and one inside an array's
 callback E0507; passing it where a plain function goes is E0525. A local typed
 `Once<F>`, or cast to it, is checked so whether it is given a closure, a named
-function or a parameter; giving it another makes it callable again. A closure cast
+function or a parameter; giving it another makes it callable again. A module's own
+is a `static`, and its top-level code Rust's `main`: that calls it or hands it on
+once on each path, a second time is E0382, and a function that names it is E0507,
+as it may run again, whether or not the top-level code calls it. Exporting it is
+E0507 too. A closure cast
 `/** @type {Move<F>} */ (() => …)` is Rust's `move ||`. Wrappers nest,
 `Mutable<ReferenceCounted<T>>` as Rust's `let mut x: Rc<T>`. A field typed
 `RawPointer<T>` is Rust's `*mut T`, and one typed `Cell<T>` (a string, number
@@ -859,9 +863,25 @@ instance that borrows only its own parameters typed `Borrowed<T, "a">` or
 `MutablyBorrowed<T, "a">`, by whole (`new Parser(hooks)`, a `const` of one, or
 such a function's call), and a caller's `const parser = parserOf(hooks)` keeps
 `hooks` borrowed as `new Parser(hooks)` does. Returning one that borrows a local
-is E0515, a parameter of no or another lifetime E0621. A method, a closure and a
-`return` in a `try` with a `finally` carry none on, and such a function is only
-called, neither passed on nor given to JavaScript.
+is E0515, a parameter of no or another lifetime E0621. A method says
+`@returns {Owned<Parser, "this">}` where the instance borrows `this`, or what a
+parameter typed `Borrowed<T, "this">` is given, and names a parameter's lifetime as
+a function does; an override lends what the method it overrides may. A closure
+lends its parameters and what it captures, by elision where no lifetime is named,
+but it gives no writer of what it captures. A function value, `const make =
+parserOf` or a parameter typed so, lends all it is given; one taking a
+`MutablyBorrowed<T, "a">` is only called, by its name or such a `const`. In a
+`try` with a `finally`, what is returned stays borrowed until the `finally` ends:
+a write there is E0506, a read of what is lent mutably E0502. Such a function is
+not given to JavaScript, whose garbage collector knows no borrow: it could let go
+of `hooks` first. An array's callback returning one is refused too.
+
+**`@returns {Borrowed<T, "a">}`** of a parameter typed `Borrowed<T, "a">`, `const
+hooksOf = (box) => box.hooks`, is Rust's `fn(&'a Box) -> &'a Hooks`. The result is
+only read (E0594, E0596), and what it was called on stays borrowed until the last
+use of the name it is given, or of a pattern's names. A new value lent from so is
+E0716 where the result is kept, and one lent from a local E0515 where it is
+returned. A function lending so is only called, by its name or a `const` of it.
 
 A name borrows for the names lent from it, `const { items } = box; const first =
 items[0];`, and for the closures that read it, and a closure that writes a
