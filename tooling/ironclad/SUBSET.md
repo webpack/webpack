@@ -1243,13 +1243,36 @@ typedef, `Entry<T>` or `Compare<T>`, is what it stands for with its types in
 place. An `Iterable<T>` parameter takes a `Set<T>` too, and an `ArrayLike<T>`
 one a typed array or a string, each a copy of its own.
 
+**Methods.** A method with `@template` of its own has a copy in its class for each
+set of types its calls give, on top of the class's own:
+
+```js
+/** @template T */
+class List {
+	/**
+	 * @template R
+	 * @param {(item: T) => R} fn what gives another item
+	 * @returns {List<R>} a list of those
+	 */
+	map(fn) {}
+}
+
+numbers.map((item) => `<${item}>`); // `List<f64>.map<string>`
+```
+
+A call through a base class runs the override of the instance's class, so every
+override below has the same copies, checked whether or not one runs. An override
+is generic when the method it overrides is, over as many templates, under names
+of its own; any other is E0195. So is a call where one class of the family has
+the method without templates.
+
 **In a copy**, `typeof value === "string"` is decided by its type, and the
 branch never taken is neither checked nor compiled. A copy may use a class of
 the file that calls it, which its own file does not know.
 
-| Rule            | What holds                                                                       | Rust                |
-| --------------- | -------------------------------------------------------------------------------- | ------------------- |
-| `generic-types` | Each template has a type its bound allows, and no copy leads to more without end | E0282, E0277, E0107 |
+| Rule            | What holds                                                                       | Rust                       |
+| --------------- | -------------------------------------------------------------------------------- | -------------------------- |
+| `generic-types` | Each template has a type its bound allows, and no copy leads to more without end | E0282, E0277, E0107, E0195 |
 
 **How it works.** `generics.js` writes each copy into its file's source beside
 its generic, named `first$of$f64`, and each call then names its copy; the names
@@ -1258,7 +1281,7 @@ until none is new. Messages say `Stack<f64>` and the place in the generic as
 written. A generic that calls itself with a deeper type each time never ends:
 past 64 types in one another it is refused, rustc's recursion limit.
 
-**Left out:** a method with templates of its own, and a generic function inside
+**Left out:** a static method, generic or not, called; a generic function inside
 another; the types a TypeScript call writes, `first<number>(x)`, which only its
 arguments tell (`new Stack<number>()` does say them); a bound of `keyof T`. A
 generic nothing calls with types is not compiled, and an exported one is listed

@@ -17,7 +17,8 @@ const {
 	hasTypes,
 	isTypeScript,
 	readSource,
-	resolveSource
+	resolveSource,
+	wantTypes
 } = require("./externals");
 const { compiledAsOf, withoutOwnership } = require("./markers");
 
@@ -350,10 +351,13 @@ const resolved = new Map();
 
 /**
  * @param {string | null} filename a file's absolute path
- * @returns {string | null} it, when its types can be read
+ * @returns {string | null} it, when its types can be read; else it is wanted, and they can be later
  */
-const readable = (filename) =>
-	filename !== null && hasTypes(filename) ? filename : null;
+const readable = (filename) => {
+	if (filename === null || hasTypes(filename)) return filename;
+	wantTypes(filename);
+	return null;
+};
 
 /**
  * @param {string} from the importing file's absolute path
@@ -397,6 +401,10 @@ const classOf = (name, filename) => {
 	return target === null ? null : classOf(imported.name, target);
 };
 
+// What each file names a type another declares, by that file and its name there.
+/** @type {WeakMap<Map<string, { request: string, name: string }>, Map<string, string>>} */
+let importedNames = new WeakMap();
+
 /**
  * Names in one file what another declares, as an `@import` of it would:
  * `import("./file").Name`, and a name a type another file writes holds.
@@ -409,17 +417,22 @@ const importedAs = (name, request, filename) => {
 	const types = fileTypes(filename);
 	const target = resolveRequest(filename, request);
 	if (types === null || target === null) return name;
-	for (const [local, imported] of types.imports) {
-		if (
-			imported.name === name &&
-			(imported.request === request ||
-				resolveRequest(filename, imported.request) === target)
-		) {
-			return local;
+	let known = importedNames.get(types.imports);
+	if (known === undefined) {
+		known = new Map();
+		for (const [local, imported] of types.imports) {
+			const from = resolveRequest(filename, imported.request);
+			const place = `${from}\0${imported.name}`;
+			if (!known.has(place)) known.set(place, local);
 		}
+		importedNames.set(types.imports, known);
 	}
+	const place = `${target}\0${name}`;
+	const found = known.get(place);
+	if (found !== undefined) return found;
 	const local = `$import$${types.imports.size}$${name}`;
 	types.imports.set(local, { request, name });
+	known.set(place, local);
 	return local;
 };
 
@@ -550,6 +563,16 @@ const literalUnion = (type, filename) => {
 
 /** @type {Map<string, boolean>} */
 const integerConstants = new Map();
+
+/**
+ * Forgets what was found of types while one of a file not read yet was missing.
+ * @returns {void}
+ */
+const forgetFound = () => {
+	recursiveRecords.clear();
+	integerConstants.clear();
+	importedNames = new WeakMap();
+};
 
 /**
  * @param {string} name a constant
@@ -794,6 +817,7 @@ module.exports = {
 	classOf,
 	compiledAs,
 	declarationOf,
+	forgetFound,
 	importedAs,
 	isIntegerConstant,
 	layoutOwner,

@@ -100,22 +100,6 @@ const ageOf = (animal) => animal.age;
  */
 const same = (one, other) => one === other;
 
-class Counter {
-	constructor() {
-		/** @type {number} */
-		this.count = 0;
-	}
-
-	/**
-	 * @template T
-	 * @param {T} value a value
-	 * @returns {T} it
-	 */
-	pass(value) {
-		return value;
-	}
-}
-
 /** @returns {number} a list used after it moved into a copy */
 const moved = () => {
 	const list = [1, 2];
@@ -158,12 +142,6 @@ const unbound = () =>
 /** @returns {boolean} two types for one template */
 const unlike = () => same(1, "a"); // refused: `1` does not fit in `string`
 
-/** @returns {number} a method with a template of its own */
-const called = () => {
-	const counter = new Counter();
-	return counter.pass(2); // refused: is a generic method
-};
-
 /** @returns {number} a generic function inside another */
 const inner = () => {
 	/**
@@ -184,7 +162,6 @@ const main = () =>
 	nested(1, 3);
 
 module.exports = {
-	called,
 	inner,
 	main,
 	mixed,

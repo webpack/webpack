@@ -8,7 +8,7 @@
 const crypto = require("crypto");
 const syntax = require("../../lib/javascript/syntax");
 
-const { Field, NodeType, parseProgram } = syntax.parser;
+const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
 
 /** @import { CollectedComment as Comment, JavascriptPath } from "../../lib/javascript/syntax-parser.js" */
 /** @import { HostMember } from "./typecheck.js" */
@@ -35,8 +35,10 @@ const { Field, NodeType, parseProgram } = syntax.parser;
 /**
  * A function or class with templates.
  * @typedef {object} Generic
- * @property {"function" | "class"} kind what it is
- * @property {string} name its name in its file
+ * @property {"function" | "class" | "method"} kind what it is
+ * @property {string} name its name in its file, `Class.method` for a method
+ * @property {string} owner a method's class as it is compiled, a copy of a generic one too; `""` for any other
+ * @property {string} segment the copy of a class a method is in, `""` for none
  * @property {string} filename the file declaring it
  * @property {Template[]} templates its templates, in order
  * @property {boolean} isBounded whether a bound is a type for each of them, which it is compiled for as it is written
@@ -68,7 +70,9 @@ const { Field, NodeType, parseProgram } = syntax.parser;
  * @property {Generic} generic what it is a copy of
  * @property {string[]} types the type each template stands for
  * @property {string[]} aliases the name each is written by
+ * @property {Given[]} given those types, as every file reads them
  * @property {[string, string][]} containers each parameter written `Iterable<T>` or `ArrayLike<T>` a call gives something else than an array, with the name of its type
+ * @property {[string, Given][]} held those types, as every file reads them
  */
 
 /**
@@ -76,11 +80,13 @@ const { Field, NodeType, parseProgram } = syntax.parser;
  * @typedef {object} GenericFile
  * @property {string} source its source
  * @property {Map<string, Generic>} generics those it declares, by name
- * @property {Map<string, Copy>} copies the copies of them, by name
+ * @property {Map<string, Map<string, Generic>>} methods the generic methods of each class it declares, by its name and theirs
+ * @property {Map<string, Copy>} copies the copies of them, by name, a method's as `Class.method`
  * @property {Map<string, string>} sites each name replaced by a copy's: by the copy it is in and its place in the source
  * @property {Map<string, { name: string, from: string }>} imports each copy it takes of another file, by its name here, with its own and that file
  * @property {Set<string>} exported each copy another file takes
  * @property {Set<string>} kept each generic something names as it is written
+ * @property {Set<string>} overriding each generic method that overrides one that is no generic, which stays for a call of that to find
  * @property {Written | null} written the source with what earlier rounds asked for, `null` when it is to be made
  * @property {boolean} isStale whether this round asked for more
  */
@@ -221,12 +227,14 @@ const readParameters = (site, fn, doc) => {
 /**
  * @param {string} source a file's source
  * @param {string} filename its absolute path
- * @returns {Map<string, Generic>} each generic function and class it declares, by name
+ * @returns {{ generics: Map<string, Generic>, methods: Map<string, Map<string, Generic>> }} each generic function and class it declares, by name, and each class's generic methods
  */
 const readGenerics = (source, filename) => {
 	/** @type {Map<string, Generic>} */
 	const generics = new Map();
-	if (!source.includes("@template")) return generics;
+	/** @type {Map<string, Map<string, Generic>>} */
+	const methods = new Map();
+	if (!source.includes("@template")) return { generics, methods };
 
 	const {
 		docBefore,
@@ -239,13 +247,14 @@ const readGenerics = (source, filename) => {
 	parseProgram(source, 0, { sourceType: "script", comments });
 	/**
 	 * @param {JavascriptPath} site the path
-	 * @param {number} statement a top-level statement
-	 * @param {"function" | "class"} kind what it declares
+	 * @param {number} statement a top-level statement, or a method
+	 * @param {"function" | "class" | "method"} kind what it declares
 	 * @param {string} name its name
 	 * @param {number} fn the function, a class's constructor, `0` for none
 	 * @param {[number, number, string]} heading what names a copy
+	 * @param {Map<string, Generic>=} into where it goes, by default with the file's own
 	 */
-	const add = (site, statement, kind, name, fn, heading) => {
+	const add = (site, statement, kind, name, fn, heading, into = generics) => {
 		const start = site.start(statement);
 		const doc = docBefore(source, comments, start);
 		// One with `@overload`s is copied for each of those instead.
@@ -264,7 +273,7 @@ const readGenerics = (source, filename) => {
 			.map((template) => template.name);
 		const isBounded =
 			open.length === 0 &&
-			kind === "function" &&
+			kind !== "class" &&
 			templates.length > 0 &&
 			templates.every(({ fallback }) => fallback === null);
 		if (isBounded) open = templates.map((template) => template.name);
@@ -288,19 +297,22 @@ const readGenerics = (source, filename) => {
 		) {
 			return;
 		}
-		generics.set(name, {
+		const dot = name.indexOf(".");
+		into.set(kind === "method" ? name.slice(dot + 1) : name, {
 			kind,
 			name,
+			owner: kind === "method" ? name.slice(0, dot) : "",
+			segment: "",
 			filename,
 			templates,
 			isBounded,
 			doc:
-				kind === "function"
+				kind !== "class"
 					? doc
 					: fn === 0
 						? ""
 						: docBefore(source, comments, fn),
-			...(kind === "function"
+			...(kind !== "class"
 				? readParameters(site, fn, doc)
 				: fn === 0
 					? { parameters: [], hasRest: false }
@@ -338,6 +350,39 @@ const readGenerics = (source, filename) => {
 		}
 		return { parameters: [], hasRest: false, start: 0 };
 	};
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @param {number} node a class
+	 * @param {string} className its name
+	 */
+	const addMethods = (site, node, className) => {
+		/** @type {Map<string, Generic>} */
+		const own = new Map();
+		const body = site.field(0, Field.body, node);
+		for (let i = 0; i < site.fieldCount(Field.body, body); i++) {
+			const member = site.field(i, Field.body, body);
+			const key = site.field(0, Field.key, member);
+			if (
+				site.type(member) !== NodeType.MethodDefinition ||
+				site.textOf(Part.kind, member) !== "method" ||
+				site.flag(Flag.static, member) ||
+				site.flag(Flag.computed, member) ||
+				site.type(key) !== NodeType.Identifier
+			) {
+				continue;
+			}
+			add(
+				site,
+				member,
+				"method",
+				`${className}.${site.name(key)}`,
+				site.field(0, Field.value, member),
+				[site.start(key), site.end(key), ""],
+				own
+			);
+		}
+		if (own.size > 0) methods.set(className, own);
+	};
 	new syntax.SourceProcessor()
 		.use({
 			[NodeType.Program]: (site) => {
@@ -358,6 +403,7 @@ const readGenerics = (source, filename) => {
 							isClass ? constructorOf(site, statement).start : statement,
 							[site.start(id), site.end(id), ""]
 						);
+						if (isClass) addMethods(site, statement, site.name(id));
 						continue;
 					}
 					if (
@@ -404,7 +450,7 @@ const readGenerics = (source, filename) => {
 			}
 		})
 		.process(source, { sourceType: "script" });
-	return generics;
+	return { generics, methods };
 };
 
 /**
@@ -526,9 +572,21 @@ class Generics {
 		// Which copy a class named so is, whichever file declares it.
 		/** @type {Map<string, Copy>} */
 		this.classes = new Map();
+		// Each class a file read declares that extends one, by name.
+		/** @type {Map<string, { parent: string, filename: string }>} */
+		this.parents = new Map();
+		// Each method of a class's copy, by its class and name: read with that's types.
+		/** @type {Map<string, Generic>} */
+		this.copiedMethods = new Map();
+		// The name of each generic method of the files read.
+		/** @type {Set<string>} */
+		this.methodNames = new Set();
 		// Each file that asked, since the last round, for what no source holds yet.
 		/** @type {Set<string>} */
 		this.askers = new Set();
+		// Each file with a copy given a type of which more is known now.
+		/** @type {Set<string>} */
+		this.retyped = new Set();
 		// Each name a template's default stands for, by file, till a round asks for nothing else.
 		/** @type {Map<string, Map<string, { offset: number, copy: Copy }>>} */
 		this.defaults = new Map();
@@ -552,14 +610,19 @@ class Generics {
 			return source;
 		}
 		if (file === undefined || file.source !== source) {
+			const read = readGenerics(source, filename);
+			for (const own of read.methods.values()) {
+				for (const name of own.keys()) this.methodNames.add(name);
+			}
 			file = {
 				source,
-				generics: readGenerics(source, filename),
+				...read,
 				copies: new Map(),
 				sites: new Map(),
 				imports: new Map(),
 				exported: new Set(),
 				kept: new Set(),
+				overriding: new Set(),
 				written: null,
 				isStale: false
 			};
@@ -593,6 +656,7 @@ class Generics {
 		 * @param {Edit[]} edits what changes in it but the names of copies
 		 */
 		const add = (from, to, owner, edits) => {
+			const own = edits.filter(({ start, end }) => start >= from && end <= to);
 			for (const [key, name] of sites) {
 				const mark = key.lastIndexOf("@");
 				const at = Number(key.slice(mark + 1));
@@ -600,11 +664,11 @@ class Generics {
 				const [replaced] = /** @type {RegExpExecArray} */ (
 					/^[\w$]+/.exec(source.slice(at))
 				);
-				edits.push({ start: at, end: at + replaced.length, pieces: [name] });
+				own.push({ start: at, end: at + replaced.length, pieces: [name] });
 			}
 			const edited = new EditedSource(
 				source.slice(from, to),
-				edits.map(({ start, end, pieces }) => ({
+				own.map(({ start, end, pieces }) => ({
 					start: start - from,
 					end: end - from,
 					pieces
@@ -615,8 +679,92 @@ class Generics {
 		};
 		let at = 0;
 		const used = new Map(
-			[...copies.values()].map(({ generic }) => [generic.start, generic])
+			[...copies.values()].flatMap(({ generic }) =>
+				generic.kind === "method" ? [] : [[generic.start, generic]]
+			)
 		);
+		const inOrder = [...copies.values()].sort((a, b) =>
+			a.name < b.name ? -1 : 1
+		);
+		/**
+		 * @param {Copy} copy a copy
+		 * @param {Copy=} inside the copy of a class it is in
+		 * @returns {Edit[]} what makes it of the text of its generic
+		 */
+		const editsOf = ({ name, generic, aliases, containers }, inside) => {
+			const { start, heading, comments, templates } = generic;
+			/** @type {Edit[]} */
+			const edits = [
+				{
+					start: heading[0],
+					end: heading[1],
+					pieces: [heading[2] + name]
+				}
+			];
+			for (const [from, to] of comments) {
+				const doc = source.slice(from, to);
+				const isOwn = from === start;
+				const read =
+					inside === undefined
+						? doc
+						: copiedDoc(
+								doc,
+								false,
+								inside.generic.templates.map((template) => template.name),
+								inside.aliases
+							);
+				const copied = copiedDoc(
+					isOwn ? withContainers(read, containers) : read,
+					isOwn,
+					templates.map((template) => template.name),
+					aliases
+				);
+				if (copied !== doc) {
+					edits.push({ start: from, end: to, pieces: [copied] });
+				}
+			}
+			return edits;
+		};
+		/**
+		 * Writes a range with the copies of the methods in it, each in its class.
+		 * @param {number} from where it starts in the source
+		 * @param {number} to where it ends
+		 * @param {Edit[]} edits what changes in it
+		 * @param {Copy=} inside the copy of a class it is
+		 */
+		const addWithMethods = (from, to, edits, inside) => {
+			const segment = inside === undefined ? "" : inside.name;
+			/** @type {Map<number, Generic>} */
+			const own = new Map();
+			for (const { generic } of inOrder) {
+				if (
+					generic.kind === "method" &&
+					generic.segment === segment &&
+					generic.start >= from &&
+					generic.end <= to
+				) {
+					own.set(generic.start, generic);
+				}
+			}
+			let at = from;
+			for (const generic of [...own.values()].sort(
+				(a, b) => a.start - b.start
+			)) {
+				add(at, generic.start, segment, edits);
+				at = file.kept.has(generic.name) ? generic.start : generic.end;
+				for (const copy of inOrder) {
+					if (copy.generic !== generic) continue;
+					add(
+						generic.start,
+						generic.end,
+						`${generic.owner}.${copy.name}`,
+						editsOf(copy, inside)
+					);
+					code += "\n\n\t";
+				}
+			}
+			add(at, to, segment, edits);
+		};
 		/**
 		 * @param {number} from where the file's own code starts
 		 * @param {number} to where it ends, the other names of what is gone from it left out
@@ -629,42 +777,17 @@ class Generics {
 					if (start >= from && end <= to) gone.push({ start, end, pieces: [] });
 				}
 			}
-			add(from, to, "", gone);
+			addWithMethods(from, to, gone);
 		};
-		const inOrder = [...copies.values()].sort((a, b) =>
-			a.name < b.name ? -1 : 1
-		);
 		for (const generic of [...used.values()].sort(
 			(a, b) => a.start - b.start
 		)) {
-			const { start, end, heading, comments, templates } = generic;
+			const { start, end } = generic;
 			addOwn(at, start);
 			at = file.kept.has(generic.name) ? start : end;
-			const names = templates.map(({ name }) => name);
 			for (const copy of inOrder) {
 				if (copy.generic !== generic) continue;
-				/** @type {Edit[]} */
-				const edits = [
-					{
-						start: heading[0],
-						end: heading[1],
-						pieces: [heading[2] + copy.name]
-					}
-				];
-				for (const [from, to] of comments) {
-					const doc = source.slice(from, to);
-					const isOwn = from === start;
-					const copied = copiedDoc(
-						isOwn ? withContainers(doc, copy.containers) : doc,
-						isOwn,
-						names,
-						copy.aliases
-					);
-					if (copied !== doc) {
-						edits.push({ start: from, end: to, pieces: [copied] });
-					}
-				}
-				add(start, end, copy.name, edits);
+				addWithMethods(start, end, editsOf(copy), copy);
 				code += "\n\n";
 			}
 		}
@@ -703,6 +826,37 @@ class Generics {
 	}
 
 	/**
+	 * @param {Iterable<string>} names names a file gives generics
+	 * @param {string} text some of its source
+	 * @returns {boolean} whether a call, a type or a value there may name one: not an import, an export or a declaration alone
+	 */
+	isNamedIn(names, text) {
+		const escaped = (/** @type {string} */ name) => name.replace(/\$/g, "\\$");
+		const known = [...names].map(escaped);
+		const methods = [...this.methodNames].map(escaped);
+		if (
+			methods.length > 0 &&
+			new RegExp(`\\.\\s*(?:${methods.join("|")})\\s*\\(`).test(text)
+		) {
+			return true;
+		}
+		return (
+			known.length > 0 &&
+			new RegExp(
+				`(?<![\\w$.])(?:${known.join("|")})(?:\\s*[(<)\\]]|(?<=\\b(?:extends|instanceof)\\s+[\\w$]+)(?![\\w$]))`
+			).test(text)
+		);
+	}
+
+	/**
+	 * @param {string} filename a file
+	 * @returns {string} its source, without copies
+	 */
+	unexpanded(filename) {
+		return /** @type {GenericFile} */ (this.files.get(filename)).source;
+	}
+
+	/**
 	 * @param {string} filename a file
 	 * @returns {string | null} its source, where it is compiled with copies in it, else `null`
 	 */
@@ -724,12 +878,100 @@ class Generics {
 		const { at, owner } = this.originOf(filename, offset);
 		const file = this.files.get(filename);
 		return (
-			owner === "" &&
 			file !== undefined &&
 			[...file.copies.values()].some(
-				({ generic }) => generic.start <= at && at < generic.end
+				({ generic }) =>
+					generic.segment === owner && generic.start <= at && at < generic.end
 			)
 		);
+	}
+
+	/**
+	 * @param {string} filename the file declaring a class
+	 * @param {string} className the class, a copy of a generic one too
+	 * @param {string} method a name
+	 * @returns {Generic | undefined} the generic method it declares by that name
+	 */
+	methodOf(filename, className, method) {
+		const file = this.files.get(filename);
+		if (file === undefined) return undefined;
+		const inside = this.classes.get(className);
+		const own = file.methods.get(
+			inside === undefined ? className : inside.generic.name
+		);
+		const written = own === undefined ? undefined : own.get(method);
+		// In a generic class, one of a type only its copies know.
+		if (written === undefined || inside === undefined) {
+			return file.generics.has(className) ? undefined : written;
+		}
+		const name = `${className}.${method}`;
+		let read = this.copiedMethods.get(name);
+		if (read === undefined) {
+			read = {
+				...written,
+				name,
+				owner: className,
+				segment: className,
+				doc: copiedDoc(
+					written.doc,
+					false,
+					inside.generic.templates.map((template) => template.name),
+					inside.aliases
+				)
+			};
+			this.copiedMethods.set(name, read);
+		}
+		return read;
+	}
+
+	/**
+	 * @param {string} className a class
+	 * @param {string} parent the one it extends
+	 * @param {string} filename the file declaring it
+	 * @returns {void}
+	 */
+	noteParent(className, parent, filename) {
+		this.parents.set(className, { parent, filename });
+	}
+
+	/**
+	 * Asks for a copy of each method overriding one that has a copy: a call of
+	 * that may run any of them, as an entry of Rust's vtable does.
+	 * @returns {void}
+	 */
+	copyOverrides() {
+		for (const { copies } of this.files.values()) {
+			// A copy asked for here is met as the walk goes on.
+			for (const { generic, given, held } of copies.values()) {
+				if (generic.kind !== "method") continue;
+				const method = generic.name.slice(generic.name.indexOf(".") + 1);
+				for (const [className, { filename }] of this.parents) {
+					let above = this.parents.get(className);
+					while (above !== undefined && above.parent !== generic.owner) {
+						above = this.parents.get(above.parent);
+					}
+					const own =
+						above === undefined
+							? undefined
+							: this.methodOf(filename, className, method);
+					if (
+						own === undefined ||
+						own.templates.length !== generic.templates.length
+					) {
+						continue;
+					}
+					this.copyFor(
+						own,
+						given,
+						held.map(([name, type]) => [
+							own.parameters[generic.parameters.indexOf(name)],
+							type
+						]),
+						filename
+					);
+				}
+			}
+		}
 	}
 
 	/**
@@ -772,7 +1014,7 @@ class Generics {
 		const names = new Map();
 		for (const { copies } of this.files.values()) {
 			for (const { name, generic, types } of copies.values()) {
-				const own = generic.name.replace(/^exports\$/, "");
+				const own = generic.name.replace(/^exports\$|^.*\./, "");
 				names.set(name, `${own}<${types.join(", ")}>`);
 			}
 		}
@@ -800,6 +1042,16 @@ class Generics {
 		const kept = this.kept.get(filename) || new Set();
 		kept.add(generic);
 		this.kept.set(filename, kept);
+	}
+
+	/**
+	 * Notes that a generic method overrides one that is no generic.
+	 * @param {Generic} generic the method
+	 * @returns {void}
+	 */
+	noteOverriding({ filename, name }) {
+		const file = /** @type {GenericFile} */ (this.files.get(filename));
+		file.overriding.add(name);
 	}
 
 	/**
@@ -858,6 +1110,7 @@ class Generics {
 					)
 				) {
 					this.askers.add(filename);
+					this.retyped.add(filename);
 				}
 			}
 		}
@@ -879,16 +1132,17 @@ class Generics {
 		/** @type {[string, string][]} */
 		const held = containers.map(([name, type]) => [name, this.nameType(type)]);
 		const plain = [
-			generic.name.replace(/^exports\$/, ""),
+			generic.name.replace(/^exports\$|^.*\./, ""),
 			...aliases,
 			...held.map(([parameter, alias]) => `${parameter}$${alias}`)
 		].join("$");
+		const around = generic.owner === "" ? "" : `${generic.owner}.`;
 		let name = plain;
-		let copy = file.copies.get(name);
+		let copy = file.copies.get(around + name);
 		// `exports.first = …` and `const first = …` are two of one name.
 		for (let i = 2; copy !== undefined && copy.generic !== generic; i++) {
 			name = `${plain}$${i}`;
-			copy = file.copies.get(name);
+			copy = file.copies.get(around + name);
 		}
 		if (copy === undefined) {
 			copy = {
@@ -896,10 +1150,12 @@ class Generics {
 				generic,
 				types: given.map(({ type }) => type),
 				aliases,
-				containers: held
+				given,
+				containers: held,
+				held: containers
 			};
 			if (asker === null) return copy;
-			file.copies.set(name, copy);
+			file.copies.set(around + name, copy);
 			if (generic.kind === "class") this.classes.set(name, copy);
 			file.isStale = true;
 			this.askers.add(asker);
@@ -919,14 +1175,31 @@ class Generics {
 		const key = `${owner}@${at}`;
 		const defaults = this.defaults.get(filename);
 		if (defaults !== undefined) defaults.delete(String(offset));
-		let local = name;
+		// A method is found by its instance's class, whichever file that is in.
+		if (generic.kind === "method") {
+			if (file.sites.get(key) === name) return;
+			file.sites.set(key, name);
+			file.isStale = true;
+			return;
+		}
+
+		const { LINKED_READ } = require("./steps");
+
+		// What a function requires as it runs is linked by a name that says so.
+		const [replaced] = /** @type {RegExpExecArray} */ (
+			/^[\w$]+/.exec(file.source.slice(at))
+		);
+		const linked = replaced.indexOf(LINKED_READ);
+		const named =
+			linked === -1 ? name : replaced.slice(0, linked) + LINKED_READ + name;
+		let local = named;
 		// Two files may each have a generic of one name.
 		for (
 			let i = 2, taken = file.imports.get(local);
 			taken !== undefined && taken.from !== generic.filename;
 			i++
 		) {
-			local = `${name}$${i}`;
+			local = `${named}$${i}`;
 			taken = file.imports.get(local);
 		}
 		if (file.sites.get(key) === local) return;
@@ -943,8 +1216,17 @@ class Generics {
 	}
 
 	/**
+	 * @param {string} filename a file
+	 * @returns {boolean} whether its source changes when the round ends, or what it reads does
+	 */
+	isChanging(filename) {
+		const file = this.files.get(filename);
+		return this.askers.has(filename) || (file !== undefined && file.isStale);
+	}
+
+	/**
 	 * Ends a round: the next one reads the sources with what this one asked for.
-	 * @returns {Set<string>} the files that read otherwise then; none when it asked for nothing new
+	 * @returns {{ files: Set<string>, retyped: Set<string> }} the files that read otherwise then, none when it asked for nothing new, and those of them whose declared types may too
 	 */
 	endRound() {
 		/** @type {Map<string, Set<string>>} */
@@ -955,10 +1237,15 @@ class Generics {
 				kept.set(filename, names.add(name));
 			}
 		}
-		const changed = this.askers;
+		this.copyOverrides();
+		const { askers: changed, retyped } = this;
 		this.askers = new Set();
+		this.retyped = new Set();
 		for (const [filename, file] of this.files) {
-			const names = kept.get(filename) || new Set();
+			const names = new Set([
+				...(kept.get(filename) || []),
+				...file.overriding
+			]);
 			if ([...file.kept].sort().join(",") !== [...names].sort().join(",")) {
 				file.kept = names;
 				if (file.copies.size > 0) file.isStale = true;
@@ -968,7 +1255,9 @@ class Generics {
 			file.written = null;
 			changed.add(filename);
 		}
-		if (changed.size > 0 || this.defaults.size === 0) return changed;
+		if (changed.size > 0 || this.defaults.size === 0) {
+			return { files: changed, retyped };
+		}
 		for (const [filename, uses] of this.defaults) {
 			for (const { offset, copy } of uses.values()) {
 				this.use(filename, offset, copy);

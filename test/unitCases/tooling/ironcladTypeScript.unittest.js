@@ -45,7 +45,14 @@ describeCompiled("ironclad's TypeScript", () => {
 		return /** @type {Record<string, () => unknown>} */ (exports);
 	};
 
-	for (const name of ["forms", "generics", "modules", "numbers", "shapes"]) {
+	for (const name of [
+		"forms",
+		"generic-methods",
+		"generics",
+		"modules",
+		"numbers",
+		"shapes"
+	]) {
 		it(`compiles ${name}.ts to the bytes of ${name}.js`, async () => {
 			const { instantiate } = require("../../../tooling/ironclad/instantiate");
 

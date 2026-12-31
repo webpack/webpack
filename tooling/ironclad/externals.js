@@ -115,12 +115,59 @@ const converted = new Set();
 const hasTypes = (filename) =>
 	!isTypeScript(filename) || converted.has(filename);
 
-// What a JSDoc takes types from; one written `.js` is a TypeScript file's only if the program has that.
+// Each TypeScript file a type was asked of before it was read, during a walk.
+/** @type {Set<string>} */
+const wantedTypes = new Set();
+/** @type {Set<string>} */
+const withoutTypes = new Set();
+let wantedCount = 0;
+
+/**
+ * Notes that a type of a TypeScript file is wanted where that cannot be read.
+ * @param {string} filename its absolute path
+ * @returns {void}
+ */
+const wantTypes = (filename) => {
+	if (withoutTypes.has(filename)) return;
+	wantedTypes.add(filename);
+	wantedCount++;
+};
+
+/**
+ * @returns {number} how often a type was wanted of a file not read so far
+ */
+const wantedSoFar = () => wantedCount;
+
+/**
+ * Reads each TypeScript file a type was wanted of, once no walk is on.
+ * @param {number} before how often one was wanted before what is done again now
+ * @returns {void}
+ */
+const readWantedTypes = (before) => {
+	wantedCount = before;
+	for (const filename of wantedTypes) {
+		if (hasTypes(filename)) continue;
+		try {
+			readSource(filename);
+		} catch (_err) {
+			// One that does not parse gives no types.
+			withoutTypes.add(filename);
+		}
+	}
+	wantedTypes.clear();
+};
+
+// What a JSDoc takes types from.
 const TYPE_REQUEST =
 	/(?:@import\s[^"']*?\sfrom\s+|\bimport\(\s*)["'](\.[^"']+)["']/g;
 
+// Each file a script's JSDoc takes types from, by the path it asks for.
+/** @type {Map<string, string | null>} */
+const typeFiles = new Map();
+
 /**
- * Reads the TypeScript files a JavaScript file takes types from.
+ * Reads the TypeScript files a JavaScript file takes types from: `./a.js` is
+ * `./a.ts` where no such script is there.
  * @param {string} code its source
  * @param {string} filename its absolute path
  * @returns {void}
@@ -128,8 +175,12 @@ const TYPE_REQUEST =
 const readImportedTypes = (code, filename) => {
 	if (isTypeScript(filename)) return;
 	for (const [, request] of code.matchAll(TYPE_REQUEST)) {
-		if (/\.[cm]?js$/.test(request)) continue;
-		const target = resolvePath(filename, request);
+		const asked = path.resolve(path.dirname(filename), request);
+		let target = typeFiles.get(asked);
+		if (target === undefined) {
+			target = resolvePath(filename, request);
+			typeFiles.set(asked, target);
+		}
 		if (target !== null && !hasTypes(target)) readSource(target);
 	}
 };
@@ -218,9 +269,12 @@ module.exports = {
 	locationsOf,
 	readImportedTypes,
 	readSource,
+	readWantedTypes,
 	redirectKey,
 	redirectOf,
 	resolvePath,
 	resolveSource,
+	wantTypes,
+	wantedSoFar,
 	withRedirects
 };

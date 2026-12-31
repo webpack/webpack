@@ -25,7 +25,12 @@ const {
 	readSource,
 	withRedirects
 } = require("./externals");
-const { programGenerics, withCopies, withGenerics } = require("./generics");
+const {
+	GIVEN_MARK,
+	programGenerics,
+	withCopies,
+	withGenerics
+} = require("./generics");
 const { HEAP_START, UNTOUCHED } = require("./heap");
 const { DROP_METHOD, implementedClass, withImplBlocks } = require("./impls");
 const { instantiate } = require("./instantiate");
@@ -681,6 +686,8 @@ class RefusedTables extends Error {
 		this.tables = tables;
 	}
 }
+
+/** @typedef {Map<string, { code: string, problems: Problem[], facts: Facts }>} Checks what the checker found of each file, by its path, with the source it read */
 
 /**
  * Functions lending what they return, called by code compiled before them,
@@ -2104,9 +2111,10 @@ const programFiles = (code, filename, isTrial, linksReads) => {
  * @param {string} file its name, for messages
  * @param {string} filename its absolute path, to follow `@import` from
  * @param {CompileOptions} options how to build it
+ * @param {Checks} checks the program's files checked so far, added to
  * @returns {CompiledModule} the WebAssembly module and its exports
  */
-const buildModule = (binaryen, code, file, filename, options) => {
+const buildModule = (binaryen, code, file, filename, options, checks) => {
 	const module = new binaryen.Module();
 	module.setFeatures(
 		binaryen.Features.MVP |
@@ -3019,9 +3027,6 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			}
 		};
 
-		// The program's files checked, by path: each once, before any is lowered.
-		/** @type {Map<string, { problems: Problem[], facts: Facts }>} */
-		const checks = new Map();
 		/**
 		 * @param {string} code a file's source
 		 * @param {string} filename its absolute path
@@ -3029,12 +3034,11 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		 * @returns {{ problems: Problem[], facts: Facts }} its check, made once per compile
 		 */
 		const checked = (code, filename, runtime) => {
-			let known = checks.get(filename);
-			if (known === undefined) {
-				known = checkFile(code, filename, runtime);
-				checks.set(filename, known);
-			}
-			return known;
+			const known = checks.get(filename);
+			if (known !== undefined && known.code === code) return known;
+			const made = { code, ...checkFile(code, filename, runtime) };
+			checks.set(filename, made);
+			return made;
 		};
 
 		// Whether the file being lowered gives up where its result would differ from Node.js.
@@ -5620,6 +5624,20 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					/** @type {number} */ start
 				) => {
 					const own = /** @type {string} */ (methodOf(className, method));
+					// A generic one's copy runs where no class below has another of its name.
+					const mark = method.indexOf(GIVEN_MARK);
+					for (const member of mark === -1 ? [] : familyOf(className)) {
+						const written = `${member}.${method.slice(0, mark - 1)}`;
+						if (
+							programMethods.has(written) &&
+							!programMethods.has(`${member}.${method}`)
+						) {
+							throw new Refusal(
+								`error[E0195]: \`${written}\` overrides a generic method without its templates: a call of that has no copy of it to run`,
+								start
+							);
+						}
+					}
 					const runs = familyOf(className).map(
 						(member) => /** @type {string} */ (methodOf(member, method))
 					);
@@ -25909,14 +25927,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			return exports;
 		};
 
-		const readProgram = () =>
-			programFiles(
-				code,
-				filename,
-				options.trial !== undefined,
-				options.trial !== undefined || options.linksReads === true
-			);
-		let files = readProgram();
+		const files = programFiles(
+			code,
+			filename,
+			options.trial !== undefined,
+			options.trial !== undefined || options.linksReads === true
+		);
 		// The files a report is about before what they require, which may be left out.
 		const { trial } = options;
 		const asked = trial === undefined ? undefined : trial.files;
@@ -25933,10 +25949,19 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			for (const file of inOrder()) {
 				checked(file.code, file.filename, false);
 			}
-			const changed = generics === null ? null : generics.endRound();
-			if (changed === null || changed.size === 0) break;
-			for (const filename of rereadFiles(changed)) checks.delete(filename);
-			files = readProgram();
+			if (generics === null) break;
+			const changed = generics.endRound();
+			if (changed.files.size === 0) break;
+			for (const filename of rereadFiles(changed.files, changed.retyped)) {
+				checks.delete(filename);
+			}
+			// Copies come from files the program holds: it reads no other.
+			for (const program of files) {
+				if (!changed.files.has(program.filename)) continue;
+				program.code = withCompiledBodies(
+					withCopies(generics.unexpanded(program.filename), program.filename)
+				);
+			}
 		}
 		programThrows =
 			options.careful !== undefined ||
@@ -26477,9 +26502,12 @@ const compile = async (
 		forgetGenerics();
 		const build = (/** @type {string} */ source) => {
 			let given = options;
+			// Built again, the program is the same: each file is checked once.
+			/** @type {Checks} */
+			const checks = new Map();
 			for (;;) {
 				try {
-					return buildModule(binaryen, source, file, filename, given);
+					return buildModule(binaryen, source, file, filename, given, checks);
 				} catch (err) {
 					if (err instanceof RefusedTables) {
 						given = {

@@ -152,7 +152,8 @@ A JSDoc in a TypeScript file types nothing, as for TypeScript: only `@ironclad`
 and `@unsafe` are read from it. An import that nothing reads as a value is left
 out. `./a`, `./a.js` and `./a.ts` find `a.ts`: first for a TypeScript file, as
 TypeScript does, and after `a.js` for a JavaScript file, as Node.js runs that one.
-A JavaScript file that takes only types from `a.ts` names it `./a` or `./a.ts`.
+A JavaScript file that takes only types from `a.ts` names it `./a`, `./a.ts` or,
+where no such script exists, `./a.js`.
 Strict code takes a function of a dynamic TypeScript file with the type it has
 there, when that is made of numbers, strings and booleans.
 

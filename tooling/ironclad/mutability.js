@@ -335,14 +335,23 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
 		.process(code, { sourceType: "script" });
 };
 
-// What each source read declares, which many programs share, by its text.
-/** @type {Map<string, { comments: Comment[], declarations: Declarations } | null>} */
+/**
+ * A source as read, which many programs share.
+ * @typedef {object} ReadSource
+ * @property {Comment[]} comments its comments
+ * @property {Declarations} declarations what it declares
+ * @property {Set<string>} words each name in it
+ * @property {Map<string, MethodFacts[]>} walks what its methods' bodies were found to do, by what of the program's declarations they name
+ */
+
+// What each source read declares, by its text.
+/** @type {Map<string, ReadSource | null>} */
 const declarationsBySource = new Map();
 const SOURCES_KEPT = 1024;
 
 /**
  * @param {string} code a source
- * @returns {{ comments: Comment[], declarations: Declarations } | null} its comments and what it declares, `null` when it does not parse
+ * @returns {ReadSource | null} what it declares, `null` when it does not parse
  */
 const declarationsOf = (code) => {
 	let found = declarationsBySource.get(code);
@@ -353,7 +362,12 @@ const declarationsOf = (code) => {
 		try {
 			parseProgram(code, 0, { sourceType: "script", comments });
 			readDeclarations(code, comments, declarations, null);
-			found = { comments, declarations };
+			found = {
+				comments,
+				declarations,
+				words: new Set(code.match(/[A-Za-z_$][\w$]*/g)),
+				walks: new Map()
+			};
 		} catch (_err) {
 			// A source that does not parse declares nothing: its checker says why.
 			found = null;
@@ -390,13 +404,13 @@ const mutatingMethods = (sources) => {
 	/** @type {Set<string>} */
 	const sharedFields = new Set();
 	// The files with methods, whose bodies are walked once every declaration is known.
-	/** @type {{ code: string, comments: Comment[] }[]} */
+	/** @type {{ code: string, read: ReadSource }[]} */
 	const walked = [];
 	for (const { code } of sources) {
 		const read = declarationsOf(code);
 		if (read === null) continue;
-		const { comments, declarations: own } = read;
-		if (own.methods.size > 0) walked.push({ code, comments });
+		const { declarations: own } = read;
+		if (own.methods.size > 0) walked.push({ code, read });
 		for (const [name, facts] of own.methods) methods.set(name, facts);
 		for (const [name, parent] of own.parents) parents.set(name, parent);
 		for (const [name, places] of own.lentMutably) {
@@ -566,8 +580,31 @@ const mutatingMethods = (sources) => {
 	};
 	// Two files may name one alias or class: the last to declare it stays.
 	const known = { ...program, aliases: new Map(), parents: new Map() };
-	for (const { code, comments } of walked) {
-		readDeclarations(code, comments, known, visitBody);
+	for (const { code, read } of walked) {
+		// What the bodies do depends only on the names in them.
+		const key = JSON.stringify([
+			...[interiorFields, rawFields, sharedFields].map((fields) =>
+				[...fields].filter((name) => read.words.has(name)).sort()
+			),
+			[...lentMutably]
+				.filter(([name]) => read.words.has(name))
+				.map(([name, places]) => `${name} ${[...places].sort()}`)
+				.sort()
+		]);
+		let found = read.walks.get(key);
+		if (found === undefined) {
+			/** @type {Map<string, MethodFacts>} */
+			const own = new Map();
+			readDeclarations(
+				code,
+				read.comments,
+				{ ...known, methods: own },
+				visitBody
+			);
+			found = [...own.values()];
+			read.walks.set(key, found);
+		}
+		for (const facts of found) methods.set(facts.name, { ...facts });
 	}
 
 	/**
