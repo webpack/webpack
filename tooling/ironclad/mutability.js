@@ -38,6 +38,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {boolean} mutable whether it writes `this` itself, or says `&mut self`
  * @property {Set<string>} calls the methods it calls through `this`, by bare name
  * @property {Set<string>} reached the methods it calls through a field of `this`, as `field.method`, by bare name both
+ * @property {boolean} lendsMutably whether it returns a `MutablyBorrowed<T>`, of `this` as Rust's `&mut self` alone may
  * @property {boolean} getter whether it is a getter, whose writes to `this` fill caches
  */
 
@@ -78,6 +79,28 @@ const fieldName = (site, node) =>
 		? site.name(site.field(0, Field.property, node))
 		: "";
 
+// Holders whose own type says nothing of the class they hold.
+const HOLDER_REGEXP =
+	/^(?:Borrowed|MutablyBorrowed|Mutable|Owned|RefCell|ReferenceCounted|WeakReference|RawPointer)<\s*(.*?)\s*(?:,\s*"\w+"\s*)?>$/;
+
+/**
+ * @param {string} doc a field's JSDoc
+ * @returns {string} the class it holds, `C[]` for an array of them, `""` for anything else
+ */
+const heldType = (doc) => {
+	const said = /@type\s*\{([^{}]*)\}/.exec(doc);
+	if (said === null) return "";
+	let type = said[1].trim();
+	for (let before = ""; before !== type;) {
+		before = type;
+		type = type
+			.replace(/\s*\|\s*(?:null|undefined)$/, "")
+			.replace(/^\(\s*(.*?)\s*\)$/, "$1")
+			.replace(HOLDER_REGEXP, "$1");
+	}
+	return /^[A-Za-z_$][\w$]*(?:\[\])*$/.test(type) ? type : "";
+};
+
 /**
  * @param {string} code source
  * @param {Comment[]} comments its comments, in source order
@@ -110,7 +133,16 @@ const docBefore = (code, comments, position, cast = false) => {
  * @property {Set<string>} sharedClasses the `Shared` ones
  * @property {Set<string>} interiorFields fields a holder writes through `&self`: `RefCell<T>` and `RawPointer<T>` ones
  * @property {Set<string>} rawFields `RawPointer<T>` ones alone: a raw pointer, whose `&mut` calls still want `&mut self`
+ * @property {Map<string, Map<string, ClassField>>} classFields each class's own fields
  * @property {{ field: string, type: string }[]} typedFields each field with the class its type names, `""` for none
+ */
+
+/**
+ * A field as its class declares it.
+ * @typedef {object} ClassField
+ * @property {boolean} interior whether a holder writes it through `&self`
+ * @property {boolean} raw whether it is a raw pointer
+ * @property {string} type the class it holds, `C[]` for an array of them, `""` where that is not said
  */
 
 /** @typedef {(facts: MethodFacts, site: JavascriptPath, body: number, docAt: (position: number) => string) => void} BodyVisitor */
@@ -126,6 +158,7 @@ const noDeclarations = () => ({
 	sharedClasses: new Set(),
 	interiorFields: new Set(),
 	rawFields: new Set(),
+	classFields: new Map(),
 	typedFields: []
 });
 
@@ -146,6 +179,7 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
 		sharedClasses,
 		interiorFields,
 		rawFields,
+		classFields,
 		typedFields
 	} = declarations;
 
@@ -227,6 +261,7 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
 			mutable: said || kind === "set",
 			calls: new Set(),
 			reached: new Set(),
+			lendsMutably: /@returns?\s*\{\s*\(?\s*MutablyBorrowed\s*</.test(doc),
 			getter: kind === "get"
 		};
 		if (visitBody !== null) {
@@ -236,6 +271,8 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
 		}
 		methods.set(name, facts);
 	};
+	// The class last entered, whose constructor declares its fields.
+	let within = { name: "", end: -1 };
 	new JavascriptSourceProcessor()
 		.use({
 			[NodeType.ClassDeclaration]: (site) => {
@@ -243,6 +280,7 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
 				if (id === 0) return;
 				const implemented = implementedClass(site.name(id));
 				const className = implemented || site.name(id);
+				within = { name: className, end: site.end(site.node) };
 				const superClass = site.field(0, Field.superClass, site.node);
 				// An impl block leaves its class's parent to the class's declaration.
 				if (implemented === null) {
@@ -338,10 +376,31 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
 				}
 				const field = site.name(site.field(0, Field.property, left));
 				const doc = docBefore(code, comments, site.start());
-				if (RAW_FIELD_REGEXP.test(doc) || CELL_FIELD_REGEXP.test(doc)) {
-					interiorFields.add(field);
+				const raw = RAW_FIELD_REGEXP.test(doc);
+				const interior = raw || CELL_FIELD_REGEXP.test(doc);
+				if (interior) interiorFields.add(field);
+				if (raw) rawFields.add(field);
+				if (site.start() < within.end) {
+					let fields = classFields.get(within.name);
+					if (fields === undefined) {
+						classFields.set(within.name, (fields = new Map()));
+					}
+					const right = site.field(0, Field.right, expression);
+					const made =
+						site.type(right) === NodeType.NewExpression
+							? site.field(0, Field.callee, right)
+							: 0;
+					const held =
+						heldType(doc) ||
+						(doc === "" && made !== 0 && site.type(made) === NodeType.Identifier
+							? site.name(made)
+							: "");
+					// Its declaration says what it is; a later write of it says nothing.
+					const known = fields.get(field);
+					if (known === undefined || (known.type === "" && !known.interior)) {
+						fields.set(field, { interior, raw, type: held });
+					}
 				}
-				if (RAW_FIELD_REGEXP.test(doc)) rawFields.add(field);
 				const type = /@type\s*\{\s*([A-Za-z_$][\w$]*)/.exec(doc);
 				typedFields.push({ field, type: type === null ? "" : type[1] });
 			}
@@ -411,6 +470,7 @@ const mutatingMethods = (sources) => {
 		sharedClasses,
 		interiorFields,
 		rawFields,
+		classFields,
 		typedFields
 	} = program;
 	// Fields of a `Shared` class: `Rc<T>`, whose data no write reaches, but
@@ -437,6 +497,12 @@ const mutatingMethods = (sources) => {
 		for (const name of own.sharedClasses) sharedClasses.add(name);
 		for (const name of own.interiorFields) interiorFields.add(name);
 		for (const name of own.rawFields) rawFields.add(name);
+		for (const [name, fields] of own.classFields) {
+			classFields.set(
+				name,
+				new Map([...(classFields.get(name) || []), ...fields])
+			);
+		}
 		typedFields.push(...own.typedFields);
 	}
 	// Fields only ever typed a built-in collection: no method of a class runs on one.
@@ -451,47 +517,143 @@ const mutatingMethods = (sources) => {
 	}
 
 	/**
+	 * @param {string} name a class
+	 * @returns {string | null} the class it extends, past `const Base = Parser`, or null
+	 */
+	const parentOf = (name) => {
+		const parent = parents.get(name);
+		if (parent === undefined || parent === null) return null;
+		return aliases.get(parent) || parent;
+	};
+
+	/**
+	 * @param {string | null} owner a class
+	 * @param {string} name a field's name
+	 * @returns {ClassField | undefined} the field as it or a class it extends declares it
+	 */
+	const fieldOf = (owner, name) => {
+		/** @type {Set<string>} */
+		const seen = new Set();
+		for (let at = owner; at !== null && !seen.has(at); at = parentOf(at)) {
+			seen.add(at);
+			const fields = classFields.get(at);
+			const found = fields === undefined ? undefined : fields.get(name);
+			if (found !== undefined) return found;
+		}
+		return undefined;
+	};
+
+	/**
+	 * What a field is where its holder's class is known; elsewhere what any
+	 * field of that name is.
+	 * @param {string} holder the holder's class, `""` when it is not known
+	 * @param {string} name the field's name
+	 * @returns {ClassField & { shared: boolean }} the field
+	 */
+	const fieldFacts = (holder, name) => {
+		const known = holder === "" ? undefined : fieldOf(holder, name);
+		return known === undefined
+			? {
+					interior: interiorFields.has(name),
+					raw: rawFields.has(name),
+					shared: sharedFields.has(name),
+					type: ""
+				}
+			: {
+					...known,
+					shared:
+						known.type === ""
+							? sharedFields.has(name)
+							: sharedClasses.has(known.type)
+				};
+	};
+
+	/**
+	 * @param {MethodFacts} facts the method's facts
 	 * @param {JavascriptPath} site the path
 	 * @param {number} node an expression
 	 * @param {boolean} written whether it is written, else lent `&mut` or called with it
 	 * @param {Map<string, string>} names each name a pattern gave a field of `this`, with that field
+	 * @param {Map<string, string>} types what each of those names holds
+	 * @returns {{ isUnder: boolean, type: string }} whether it is `this` or a place under it that needs `&mut self` so, and the class it holds
+	 */
+	const placeUnder = (facts, site, node, written, names, types) => {
+		const type = site.type(node);
+		if (type === NodeType.ThisExpression) {
+			return { isUnder: true, type: facts.owner || "" };
+		}
+		// `const { stack } = this`: a name for that field.
+		if (type === NodeType.Identifier) {
+			const name = site.name(node);
+			return { isUnder: names.has(name), type: types.get(name) || "" };
+		}
+		if (type === NodeType.ChainExpression) {
+			const inner = site.field(0, Field.expression, node);
+			return placeUnder(facts, site, inner, written, names, types);
+		}
+		if (type !== NodeType.MemberExpression) return { isUnder: false, type: "" };
+		const object = site.field(0, Field.object, node);
+		const holder = placeUnder(facts, site, object, written, names, types);
+		if (site.flag(Flag.computed, node)) {
+			return {
+				isUnder: holder.isUnder,
+				type: holder.type.endsWith("[]") ? holder.type.slice(0, -2) : ""
+			};
+		}
+		const field = fieldFacts(
+			holder.type,
+			site.name(site.field(0, Field.property, node))
+		);
+		return {
+			// A cell further down too, `this.log.lines`: what holds it is only read.
+			isUnder: holder.isUnder && !(field.interior && (written || !field.raw)),
+			type: field.type
+		};
+	};
+
+	/**
+	 * @param {MethodFacts} facts the method's facts
+	 * @param {JavascriptPath} site the path
+	 * @param {number} node an expression
+	 * @param {boolean} written whether it is written, else lent `&mut` or called with it
+	 * @param {Map<string, string>} names each name a pattern gave a field of `this`, with that field
+	 * @param {Map<string, string>} types what each of those names holds
 	 * @returns {boolean} whether it is `this` or a place under it that needs `&mut self` so
 	 */
-	const underThis = (site, node, written, names) => {
-		let interior = false;
-		let current = node;
-		for (;;) {
-			const type = site.type(current);
-			if (type === NodeType.ThisExpression) return !interior;
-			// `const { stack } = this`: a name for that field, itself never written so.
-			if (type === NodeType.Identifier) {
-				return (
-					!interior &&
-					!(written && current === node) &&
-					names.has(site.name(current))
+	const underThis = (facts, site, node, written, names, types) => {
+		// A name is given another value, not the field it named.
+		if (written && site.type(node) === NodeType.Identifier) return false;
+		if (written) {
+			// What a `Shared` field of `this` holds is written through any holder.
+			let inner = node;
+			let field = 0;
+			while (
+				site.type(inner) === NodeType.MemberExpression ||
+				site.type(inner) === NodeType.ChainExpression
+			) {
+				field = inner;
+				inner = site.field(
+					0,
+					site.type(inner) === NodeType.ChainExpression
+						? Field.expression
+						: Field.object,
+					inner
 				);
 			}
-			if (type === NodeType.ChainExpression) {
-				current = site.field(0, Field.expression, current);
-				continue;
+			if (
+				field !== 0 &&
+				field !== node &&
+				site.type(inner) === NodeType.ThisExpression &&
+				!site.flag(Flag.computed, field) &&
+				fieldFacts(
+					facts.owner || "",
+					site.name(site.field(0, Field.property, field))
+				).shared
+			) {
+				return false;
 			}
-			if (type !== NodeType.MemberExpression) return false;
-			const object = site.field(0, Field.object, current);
-			if (!site.flag(Flag.computed, current)) {
-				const field = site.name(site.field(0, Field.property, current));
-				// A cell further down too, `this.log.lines`: what holds it is only read.
-				if (
-					(interiorFields.has(field) && (written || !rawFields.has(field))) ||
-					(written &&
-						sharedFields.has(field) &&
-						current !== node &&
-						site.type(object) === NodeType.ThisExpression)
-				) {
-					interior = true;
-				}
-			}
-			current = object;
 		}
+		return placeUnder(facts, site, node, written, names, types).isUnder;
 	};
 
 	/**
@@ -500,17 +662,19 @@ const mutatingMethods = (sources) => {
 	 * @param {JavascriptPath} site the path, live
 	 * @param {number} declarator a declaration's `pattern = value`
 	 * @param {Map<string, string>} names where each name goes, with its field
+	 * @param {Map<string, string>} types where what each name holds goes
 	 */
-	const nameFields = (facts, site, declarator, names) => {
+	const nameFields = (facts, site, declarator, names, types) => {
 		const id = site.field(0, Field.id, declarator);
 		const init = site.field(0, Field.init, declarator);
 		if (
 			init === 0 ||
 			site.type(id) !== NodeType.ObjectPattern ||
-			!underThis(site, init, false, names)
+			!underThis(facts, site, init, false, names, types)
 		) {
 			return;
 		}
+		const holder = placeUnder(facts, site, init, false, names, types).type;
 		for (let i = 0; i < site.fieldCount(Field.properties, id); i++) {
 			const property = site.field(i, Field.properties, id);
 			if (
@@ -525,8 +689,10 @@ const mutatingMethods = (sources) => {
 			if (site.type(init) === NodeType.ThisExpression) {
 				facts.calls.add(`get:${field}`);
 			}
-			if (!interiorFields.has(field) && !sharedFields.has(field)) {
+			const { interior, shared, type } = fieldFacts(holder, field);
+			if (!interior && !shared) {
 				names.set(site.name(value), field);
+				types.set(site.name(value), type);
 			}
 		}
 	};
@@ -540,6 +706,8 @@ const mutatingMethods = (sources) => {
 	const visitBody = (facts, site, body, docAt) => {
 		/** @type {Map<string, string>} */
 		const names = new Map();
+		/** @type {Map<string, string>} */
+		const types = new Map();
 		/**
 		 * @param {number} node a node of the body
 		 */
@@ -569,7 +737,7 @@ const mutatingMethods = (sources) => {
 					if (
 						init !== 0 &&
 						(declared || typeMarker(docAt(site.start(init))) === "borrowMut") &&
-						underThis(site, init, false, names)
+						underThis(facts, site, init, false, names, types)
 					) {
 						facts.mutable = true;
 						return;
@@ -578,13 +746,32 @@ const mutatingMethods = (sources) => {
 						facts,
 						site,
 						site.field(i, Field.declarations, node),
-						names
+						names,
+						types
 					);
+				}
+			} else if (type === NodeType.ReturnStatement) {
+				const lent = site.field(0, Field.argument, node);
+				if (
+					facts.lendsMutably &&
+					lent !== 0 &&
+					site.type(lent) !== NodeType.ThisExpression &&
+					underThis(facts, site, lent, false, names, types)
+				) {
+					facts.mutable = true;
+					return;
 				}
 			} else if (type === NodeType.AssignmentExpression) {
 				if (
 					!facts.getter &&
-					underThis(site, site.field(0, Field.left, node), true, names)
+					underThis(
+						facts,
+						site,
+						site.field(0, Field.left, node),
+						true,
+						names,
+						types
+					)
 				) {
 					facts.mutable = true;
 					return;
@@ -592,7 +779,14 @@ const mutatingMethods = (sources) => {
 			} else if (type === NodeType.UpdateExpression) {
 				if (
 					!facts.getter &&
-					underThis(site, site.field(0, Field.argument, node), true, names)
+					underThis(
+						facts,
+						site,
+						site.field(0, Field.argument, node),
+						true,
+						names,
+						types
+					)
 				) {
 					facts.mutable = true;
 					return;
@@ -631,7 +825,7 @@ const mutatingMethods = (sources) => {
 						site.type(object) === NodeType.Super
 					) {
 						facts.calls.add(calleeName);
-					} else if (underThis(site, object, false, names)) {
+					} else if (underThis(facts, site, object, false, names, types)) {
 						if (MUTATORS.has(calleeName)) {
 							facts.mutable = true;
 							return;
@@ -650,10 +844,12 @@ const mutatingMethods = (sources) => {
 						if (
 							lent.has(i) &&
 							underThis(
+								facts,
 								site,
 								site.field(i, Field.arguments, node),
 								false,
-								names
+								names,
+								types
 							)
 						) {
 							facts.mutable = true;
@@ -668,6 +864,25 @@ const mutatingMethods = (sources) => {
 	};
 	// Two files may name one alias or class: the last to declare it stays.
 	const known = { ...program, aliases: new Map(), parents: new Map() };
+	// What each class's fields are, its parents' too, by the field's name.
+	/** @type {[string, string][]} */
+	const fieldLines = [];
+	for (const owner of new Set([...classFields.keys(), ...parents.keys()])) {
+		/** @type {Set<string>} */
+		const names = new Set();
+		for (let at = owner; at !== null && !names.has(`${at}.`);) {
+			names.add(`${at}.`);
+			for (const name of (classFields.get(at) || new Map()).keys()) {
+				names.add(name);
+			}
+			at = /** @type {string} */ (parentOf(at));
+		}
+		for (const name of names) {
+			if (name.endsWith(".")) continue;
+			const { interior, raw, shared, type } = fieldFacts(owner, name);
+			fieldLines.push([name, `${owner} ${interior} ${raw} ${shared} ${type}`]);
+		}
+	}
 	for (const { code, read } of walked) {
 		// What the bodies do depends only on the names in them.
 		const key = JSON.stringify([
@@ -677,7 +892,8 @@ const mutatingMethods = (sources) => {
 			[...lentMutably]
 				.filter(([name]) => read.words.has(name))
 				.map(([name, places]) => `${name} ${[...places].sort()}`)
-				.sort()
+				.sort(),
+			fieldLines.filter(([name]) => read.words.has(name))
 		]);
 		let found = read.walks.get(key);
 		if (found === undefined) {
@@ -694,16 +910,6 @@ const mutatingMethods = (sources) => {
 		}
 		for (const facts of found) methods.set(facts.name, { ...facts });
 	}
-
-	/**
-	 * @param {string} name a class
-	 * @returns {string | null} the class it extends, past `const Base = Parser`, or null
-	 */
-	const parentOf = (name) => {
-		const parent = parents.get(name);
-		if (parent === undefined || parent === null) return null;
-		return aliases.get(parent) || parent;
-	};
 
 	/**
 	 * @param {string | null} owner a class

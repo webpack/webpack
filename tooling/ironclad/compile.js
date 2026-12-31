@@ -210,7 +210,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
 
 /**
  * @typedef {object} OwnershipEvent
- * @property {"use" | "move" | "init" | "release"} kind whether the binding is read or lent, moved out, given a new value, or let go at its scope's end
+ * @property {"use" | "move" | "capture" | "init" | "release"} kind whether the binding is read or lent, moved out, taken by a `Move<F>` closure that ends with its function, given a new value, or let go at its scope's end
  * @property {number} index its local
  * @property {string} name its name, for messages
  * @property {number} start where
@@ -250,6 +250,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {LiftedClosure[]} closures the closures around it that it names
  * @property {Map<string, Binding>} writes each place it writes of the functions around it, `list` or `scope.items`, with what that starts from
  * @property {Set<Binding>} consumes the `Once<F>` functions around it that it calls or hands on: it may then run once itself
+ * @property {Set<Binding>} taken the owners it takes over, being a `Move<F>`: what it reads of them is its own
  * @property {Map<string, Binding | null>} lends each place of the functions around it that what it returns keeps borrowed, with what that starts from, `null` for `this`
  */
 
@@ -1641,7 +1642,7 @@ const movedUses = (blocks, protectedSpans, isEither) => {
 			) {
 				found.push(event);
 			}
-			if (event.kind === "move") {
+			if (event.kind === "move" || event.kind === "capture") {
 				state.add(event.index);
 				here.set(event.index, [...(moves || []), event.start]);
 			}
@@ -1661,7 +1662,9 @@ const movedUses = (blocks, protectedSpans, isEither) => {
 			null
 		);
 		for (const event of events.slice(from, to)) {
-			if (event.kind === "move") moved.add(event.index);
+			if (event.kind === "move" || event.kind === "capture") {
+				moved.add(event.index);
+			}
 		}
 		return moved;
 	};
@@ -11902,6 +11905,43 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						isOwnPath(object)
 					);
 				};
+				// Each `const` naming another's name or, by a pattern, its field: what it was taken from.
+				/** @type {Map<number, { from: number, key: string }>} */
+				const patternFields = new Map();
+				/**
+				 * What a borrow is of past the names of this function's own `const`s:
+				 * `hooks.list` of `const { hooks } = box` is `box.hooks.list`.
+				 * @param {string | null} place the place borrowed
+				 * @returns {string | null} the same place, by the name it is first reached from
+				 */
+				const throughNames = (place) => {
+					let reached = place;
+					while (reached !== null) {
+						const root = startOf(reached);
+						const scope = scopeOf(root);
+						const binding = scope === null ? undefined : scope.get(root);
+						const captured =
+							closure === null ? undefined : closure.captures.get(root);
+						if (
+							binding === undefined ||
+							binding.owned ||
+							(captured !== undefined &&
+								originOf(captured) === originOf(binding))
+						) {
+							break;
+						}
+						const taken = patternFields.get(binding.start);
+						const from =
+							taken === undefined ? aliases.get(binding.start) : taken.from;
+						if (from === undefined || !isOwnPath(from)) break;
+						const lender = placeName(from);
+						if (lender === null || startOf(lender) === root) break;
+						reached = `${lender}${
+							taken === undefined || taken.key === "" ? "" : `.${taken.key}`
+						}${reached.slice(root.length)}`;
+					}
+					return reached;
+				};
 				// A callback's result borrows what a call of its value lends: each argument.
 				const isElided = closure !== null && closure.lifted.isCallback;
 				/**
@@ -11909,14 +11949,20 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 * name the lifetime of both, as Rust's `fn f<'a>(x: &'a T) -> Parser<'a>`.
 				 * @param {Lending} lending what is borrowed
 				 */
-				const checkReturned = ({ arg, place, isMutable }) => {
+				const checkReturned = (lending) => {
+					const { arg, isMutable } = lending;
+					const place =
+						site.type(arg) !== NodeType.MemberExpression || isOwnPath(arg)
+							? throughNames(lending.place)
+							: lending.place;
 					if (isUndefined(arg)) return;
 					const root = place === null ? "" : startOf(place);
-					const isField = site.type(arg) === NodeType.MemberExpression;
+					const isField =
+						site.type(arg) === NodeType.MemberExpression || place !== root;
 					if (
 						root !== "" &&
 						root !== "this" &&
-						!isField &&
+						(!isField || (isOwnPath(arg) && !cellOf(arg).granted)) &&
 						!lookupLocal(root) &&
 						statics.has(root) &&
 						!mutableStatics.has(root) &&
@@ -13940,13 +13986,14 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
-				 * @param {number} callee a field holding a function
+				 * @param {number} callee a field or an item holding a function, or a call giving one
 				 * @param {string} type its type
 				 * @returns {ExpressionRef} the function
 				 */
 				const calledValue = (callee, type) => {
-					// A kept closure holds itself while it runs.
-					tested.add(liveOf(callee));
+					// A kept closure holds itself while it runs; one just returned is held by its call.
+					const read = liveOf(callee);
+					if (site.type(read) !== NodeType.CallExpression) tested.add(read);
 					return valueAs(callee, type);
 				};
 
@@ -14634,10 +14681,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							type: "void"
 						};
 					}
-					// A field holding a function value, `S._parseError(…)`: through the table.
+					// A field, an item or a call's result holding a function value,
+					// `S._parseError(…)`, `all[i](…)` or `get()(…)`: through the table.
 					const calleeType =
-						site.type(callee) === NodeType.MemberExpression &&
-						!site.flag(Flag.computed, callee)
+						site.type(callee) === NodeType.MemberExpression ||
+						site.type(callee) === NodeType.CallExpression
 							? facts.types.get(rangeKey(site, callee))
 							: undefined;
 					if (
@@ -14648,7 +14696,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						const held = calleeType;
 						const value = addLocal(binaryen.i64);
 						const call = callValue(
-							site.name(site.field(0, Field.property, callee)),
+							site.type(callee) === NodeType.MemberExpression &&
+								!site.flag(Flag.computed, callee)
+								? site.name(site.field(0, Field.property, callee))
+								: "this function",
 							/** @type {string} */ (unwrapped(held)),
 							() => module.local.get(value, binaryen.i64),
 							args,
@@ -19947,7 +19998,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 				/**
 				 * @param {number} given an expression
-				 * @returns {boolean} whether it calls a function lending back a `Borrowed<T, "a">` parameter, read only
+				 * @returns {boolean} whether it calls a function or method lending back a `Borrowed<T>`, read only
 				 */
 				const isLentShared = (given) => {
 					const node = bareOf(given);
@@ -19955,6 +20006,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					const called = signatureNamed(site.field(0, Field.callee, node));
 					return (called === undefined ? methodsOf(node) : [called]).some(
 						(signature) =>
+							signature.lendsShared === true ||
 							signature.modes.some((_, i) => lendsParameter(signature, i))
 					);
 				};
@@ -21755,6 +21807,14 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								fields === undefined ? place : `${place}.${key}`;
 							const isMutable = changed.has(name);
 							lendTo(lentPlace, site.name(name), declared, isMutable);
+							const holderType = unwrapped(type) || type;
+							if (
+								fields !== undefined &&
+								!isRawField(holderType, key) &&
+								!isWeakField(holderType, key)
+							) {
+								patternFields.set(site.start(name), { from: init, key });
+							}
 							// An array's names all lend the one array, so they share it.
 							if (isMutable && lentPlace !== null && fields !== undefined) {
 								exclusives.push({
@@ -23295,13 +23355,24 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 
 				/**
 				 * @param {number} node a node
-				 * @param {Set<string>} names every name it mentions, filled
+				 * @param {Set<string>} names every variable it mentions, filled
 				 */
 				const namesIn = (node, names) => {
 					if (site.type(node) === NodeType.Identifier) {
 						names.add(site.name(node));
 					}
-					for (const child of site.children(node)) namesIn(child, names);
+					// `inner.list` and `{ list: 1 }` name a field, no variable.
+					const label =
+						site.type(node) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, node)
+							? site.field(0, Field.property, node)
+							: site.type(node) === NodeType.Property &&
+								  !site.flag(Flag.computed, node)
+								? site.field(0, Field.key, node)
+								: 0;
+					for (const child of site.children(node)) {
+						if (child !== label) namesIn(child, names);
+					}
 				};
 
 				/**
@@ -23359,6 +23430,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						closures,
 						writes: new Map(),
 						consumes: new Set(),
+						taken: new Set(),
 						lends: new Map()
 					};
 					if (id !== 0) {
@@ -23385,7 +23457,68 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						captures,
 						mutatesThis
 					});
+					if (isMoveCast(fn) && !escapes(fn)) takeCaptures(lifted, fn);
 					return lifted;
+				};
+
+				/**
+				 * @param {number} fn a closure
+				 * @returns {boolean} whether it is cast to `Move<F>`, Rust's `move ||`
+				 */
+				const isMoveCast = (fn) =>
+					/Move<[^]*\*\/\s*\(\s*$/.test(
+						code
+							.slice(0, site.start(fn))
+							.slice(code.lastIndexOf("/**", site.start(fn)))
+					);
+
+				/**
+				 * Refuses taking over what is still borrowed, as rustc does.
+				 * @param {Binding} read the owner a `Move<F>` closure takes
+				 * @param {number} fn the closure
+				 */
+				const takeOwner = (read, fn) => {
+					refuseBorrower(unwrapped(read.type) || read.type, fn);
+					if (read.using === true) usingMoved(read, fn);
+					if (isLent(read.name, site.start(fn))) {
+						borrowError(
+							"E0505",
+							`cannot move out of \`${read.name}\` because it is borrowed`,
+							fn
+						);
+					}
+					localGone(MOVES, read);
+				};
+
+				/**
+				 * Takes what a `Move<F>` closure that ends with its function captures:
+				 * the frame keeps it, and nothing else reads it from here on.
+				 * @param {LiftedClosure} lifted the closure
+				 * @param {number} fn its function
+				 */
+				const takeCaptures = (lifted, fn) => {
+					for (const read of lifted.reads) {
+						const home = /** @type {Home} */ (tree.homes.get(read));
+						const type = unwrapped(read.type) || read.type;
+						if (
+							home.level !== level ||
+							read.mode !== "own" ||
+							!read.owned ||
+							isText(type) ||
+							isShared(type) ||
+							isBoxed(type)
+						) {
+							continue;
+						}
+						takeOwner(read, fn);
+						lifted.taken.add(read);
+						current.events.push({
+							kind: "capture",
+							index: read.index,
+							name: read.name,
+							start: site.start(fn)
+						});
+					}
 				};
 
 				/**
@@ -23567,7 +23700,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					for (const read of called.reads) {
 						if (closure !== null) closure.lifted.reads.add(read);
 						const home = /** @type {Home} */ (tree.homes.get(read));
-						if (home.level === level && read.mode === "own") {
+						if (
+							home.level === level &&
+							read.mode === "own" &&
+							!called.taken.has(read)
+						) {
 							current.events.push({
 								kind: "use",
 								index: read.index,
@@ -23859,11 +23996,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					const texts = [];
 					/** @type {[number, string][]} */
 					const owns = [];
-					const isMoved = /Move<[^]*\*\/\s*\(\s*$/.test(
-						code
-							.slice(0, site.start(node))
-							.slice(code.lastIndexOf("/**", site.start(node)))
-					);
+					const isMoved = isMoveCast(node);
 					if (thisType !== null && readsThis(lifted)) {
 						keptTypes.add(thisType);
 					}
@@ -23939,7 +24072,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								site.start(node)
 							);
 						} else if (isMoved) {
-							refuseBorrower(type, node);
+							takeOwner(read, node);
 							current.events.push({
 								kind: "move",
 								index: read.index,
@@ -26300,6 +26433,14 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									site.textOf(Part.kind, node) === "const"
 								) {
 									aliases.set(site.start(id), init);
+								}
+								if (
+									init !== 0 &&
+									isOwned(type) &&
+									site.type(init) === NodeType.Identifier &&
+									site.textOf(Part.kind, node) === "const"
+								) {
+									patternFields.set(site.start(id), { from: init, key: "" });
 								}
 								// `let x;`: E0381 holds each read until a write, so its start is unread.
 								if (init === 0) {

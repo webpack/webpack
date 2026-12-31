@@ -781,7 +781,8 @@ is a `static`, and its top-level code Rust's `main`: that calls it or hands it o
 once on each path, a second time is E0382, and a function that names it is E0507,
 as it may run again, whether or not the top-level code calls it. Exporting it is
 E0507 too. A closure cast
-`/** @type {Move<F>} */ (() => …)` is Rust's `move ||`. Wrappers nest,
+`/** @type {Move<F>} */ (() => …)` is Rust's `move ||`, kept or not: what it takes
+over is not borrowed then (E0505) and not used after (E0382). Wrappers nest,
 `Mutable<ReferenceCounted<T>>` as Rust's `let mut x: Rc<T>`. A field typed
 `RawPointer<T>` is Rust's `*mut T`, and one typed `Cell<T>` (a string, number
 or boolean, replaced whole) or `RefCell<T>` (anything else), in a class or a
@@ -881,7 +882,14 @@ hooksOf = (box) => box.hooks`, is Rust's `fn(&'a Box) -> &'a Hooks`. The result 
 only read (E0594, E0596), and what it was called on stays borrowed until the last
 use of the name it is given, or of a pattern's names. A new value lent from so is
 E0716 where the result is kept, and one lent from a local E0515 where it is
-returned. A function lending so is only called, by its name or a `const` of it.
+returned. A function lending so is only called, by its name or a `const` of it. A
+method's `@returns {Borrowed<T>}` is only read too, and one returning a
+`MutablyBorrowed<T>` of its own field takes `&mut self`.
+
+A borrower may be made of a name for what a parameter holds, `const { hooks } =
+box;`, and one of a constant static or its field is returned as `Owned<Parser,
+"static">`. A function value is called wherever it is read, `all[i](x)` or
+`get()(x)` too.
 
 A name borrows for the names lent from it, `const { items } = box; const first =
 items[0];`, and for the closures that read it, and a closure that writes a

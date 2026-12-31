@@ -459,6 +459,7 @@ const isPropertyName = (site) => {
  * @property {boolean=} diverges whether it never returns, written `@returns {never}`: Rust's `!`
  * @property {(boolean | KeptBy[] | undefined)[]=} keeps each function it takes that outlives the call: stored, returned, or passed to what may keep it
  * @property {(string | null)[]=} outlives the lifetime each borrowed parameter names, `Borrowed<T, "a">` as `'a`: a constructor may keep that one
+ * @property {boolean=} lendsShared whether what it returns is only read, `@returns {Borrowed<T>}` as Rust's `&T`
  * @property {string=} returnsLifetime the lifetime what it returns keeps, `@returns {Owned<Parser, "a">}` as Rust's `Parser<'a>`
  * @property {boolean[]=} once each parameter typed `Once<F>`, Rust's `FnOnce`: called or handed on at most once
  * @property {(number | boolean | undefined)[]=} defaults each parameter's default written as a number or boolean literal, passed when a call leaves it out
@@ -4237,15 +4238,17 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		}
 		const diverges = String(types.tagType(doc, "returns")).trim() === "never";
 		const returned = /@returns?\s*(?=\{)/.exec(doc);
-		const returnsLifetime =
+		const returnedType =
 			returned === null
 				? null
-				: lifetimeOf(
-						doc.slice(
-							returned.index + returned[0].length + 1,
-							types.tagEnd(doc, returned[0].trim().slice(1)) - 1
-						)
+				: doc.slice(
+						returned.index + returned[0].length + 1,
+						types.tagEnd(doc, returned[0].trim().slice(1)) - 1
 					);
+		const returnsLifetime =
+			returnedType === null ? null : lifetimeOf(returnedType);
+		const lendsShared =
+			returnedType !== null && /^\s*\(?\s*Borrowed\s*</.test(returnedType);
 		const keeps = parameters.map((type, i) =>
 			names[i] !== "" && type !== null && functionOf(unwrapped(type)) !== null
 				? keptUses(site, fn, names[i], className)
@@ -4263,11 +4266,15 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				...(rest && { rest }),
 				...(made.length > 0 && { made }),
 				...(lendsThis && { lendsThis }),
+				...(lendsShared && { lendsShared }),
 				...(lifetimes.size > 0 && {
 					outlives: names.map((_, i) => lifetimes.get(tagged[i]) || null)
 				}),
 				...(returnsLifetime !== null &&
-					returnsLifetime !== STATIC_LIFETIME && { returnsLifetime }),
+					(returnsLifetime !== STATIC_LIFETIME ||
+						/^\s*\(?\s*Owned\s*</.test(String(returnedType))) && {
+						returnsLifetime
+					}),
 				...(names.some((_, i) => marked.get(tagged[i]) === "once") && {
 					once: names.map((_, i) => marked.get(tagged[i]) === "once")
 				}),
@@ -7535,14 +7542,16 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				storeArguments(node, args, called);
 				return of(called.returns);
 			}
-			// A field holding a function value, `S._parseError(…)`, not a method.
+			// A field, an item or a call's result holding a function value,
+			// `S._parseError(…)`, `all[i](…)` or `get()(…)`, not a method.
 			const held =
-				site.type(callee) === NodeType.MemberExpression &&
-				!site.flag(Flag.computed, callee) &&
-				methodOf(
-					unwrapped(typeOf(site.field(0, Field.object, callee)).type),
-					site.name(site.field(0, Field.property, callee))
-				) === undefined
+				site.type(callee) === NodeType.CallExpression ||
+				(site.type(callee) === NodeType.MemberExpression &&
+					(site.flag(Flag.computed, callee) ||
+						methodOf(
+							unwrapped(typeOf(site.field(0, Field.object, callee)).type),
+							site.name(site.field(0, Field.property, callee))
+						) === undefined))
 					? unwrapped(typeOf(callee).type)
 					: null;
 			if (functionOf(held) !== null) {
