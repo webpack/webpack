@@ -45,6 +45,7 @@ const {
 const { MAXIMUM_PAGES } = require("./memory");
 const {
 	BORROWS,
+	CELL_ITSELF,
 	CHANGES,
 	CHANGES_LENT,
 	FILLS,
@@ -59,7 +60,7 @@ const {
 	checkModuleState,
 	filledStates
 } = require("./module-state");
-const { mutatingMethods } = require("./mutability");
+const { MUTATORS, mutatingMethods } = require("./mutability");
 const { foldConstants, regexpProgram } = require("./regexp-program");
 const { loadTimeClasses } = require("./statics");
 const {
@@ -230,6 +231,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {number} start where it is declared, where a missed drop is reported
  * @property {LiftedClosure=} closure the closure it names, called by it and never read
  * @property {boolean=} raw whether it copies a raw pointer of module state, whose borrows go unchecked as in `unsafe`
+ * @property {string[]=} cells the `RefCell<T>` a pattern named, Rust's `&RefCell<T>`: each use borrows what it holds anew
  * @property {number=} once for a function value or closure typed `Once<F>`, Rust's `FnOnce`, how deep the function declaring it is: a call moves it
  * @property {boolean=} using whether `using` declares it: its `[Symbol.dispose]()` runs at its scope's end, so it never moves out
  */
@@ -2651,7 +2653,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				) {
 					// A record is told by its shape, so its field alone is named.
 					const cell = state.replace(
-						/^(?:in |of )?(?:record#[^.]*\.|.*:)?|(?:\[\])+$/g,
+						/^(?:in |of )?(?:record#[^.]*\.|.*:)?|(?:\[\])+$| itself$/g,
 						""
 					);
 					const kept = event === -1;
@@ -7413,6 +7415,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						) || []) {
 							openState(state, lender, site.start(node), mutable, -1, items);
 						}
+						for (const cell of binding.cells || []) {
+							openCell(cell, site.start(node));
+						}
 						return binding;
 					}
 					const type = globals.get(name);
@@ -7443,6 +7448,18 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						`\`${name}\` is not a local of a number type`,
 						site.start(node)
 					);
+				};
+
+				/**
+				 * @param {string} name a binding's name
+				 * @returns {Binding | undefined} the innermost local or parameter of it
+				 */
+				const localOf = (name) => {
+					for (let i = scopes.length - 1; i >= 0; i--) {
+						const binding = scopes[i].get(name);
+						if (binding !== undefined) return binding;
+					}
+					return undefined;
 				};
 
 				/**
@@ -17207,24 +17224,84 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					 * Each name given a value made of what is looked for, which may borrow it.
 					 * @param {(node: number) => boolean} names whether a node is what is looked for
 					 * @param {number} left the declarator left out
+					 * @param {string | null=} lent the place looked for, `null` for a name
 					 * @returns {Map<string, number>} each, and the last assignment giving it one, `0` for none
 					 */
-					const heldBy = (names, left) => {
+					const heldBy = (names, left, lent = null) => {
 						/** @type {Map<string, number>} */
 						const held = new Map();
 						/** @type {Set<string>} */
 						const closures = new Set();
-						const isHeld = (/** @type {number} */ node) =>
-							names(node) ||
-							(site.type(node) === NodeType.Identifier &&
-								held.has(site.name(node)));
+						/**
+						 * @param {number} node a node
+						 * @returns {boolean} whether it is a name already found
+						 */
+						const isNamed = (node) =>
+							site.type(node) === NodeType.Identifier &&
+							held.has(site.name(node));
+						/**
+						 * @param {number} node a node
+						 * @returns {boolean} whether it is what is looked for, or a name already found
+						 */
+						const isHeld = (node) => names(node) || isNamed(node);
+						/**
+						 * Whether an expression reaches what is looked for: `x.a` is that field
+						 * alone, though `x` holds others too.
+						 * @param {number} node an expression
+						 * @returns {boolean} whether it does
+						 */
+						const reaches = (node) => {
+							if (isHeld(node)) return true;
+							if (
+								site.type(node) === NodeType.MemberExpression &&
+								!site.flag(Flag.computed, node) &&
+								placeName(node) !== null
+							) {
+								const object = site.field(0, Field.object, node);
+								const shape = layouts.get(
+									unwrapped(facts.types.get(rangeKey(site, object)) || "") || ""
+								);
+								if (
+									shape !== undefined &&
+									shape.fields.has(
+										site.name(site.field(0, Field.property, node))
+									)
+								) {
+									return some(object, isNamed);
+								}
+							}
+							return [...site.children(node)].some(reaches);
+						};
 						/**
 						 * @param {number} pattern a name or a pattern
 						 * @param {number} given what it is given
 						 * @param {number} assignment the assignment, `0` for a declaration
 						 */
 						const bind = (pattern, given, assignment) => {
-							if (given === 0 || !some(given, isHeld)) return;
+							if (given === 0 || !reaches(given)) return;
+							const place = placeName(given);
+							const shape = layouts.get(
+								unwrapped(facts.types.get(rangeKey(site, given)) || "") || ""
+							);
+							// `const { a, b } = x` holds of `x` the fields it names, each its own.
+							if (
+								lent !== null &&
+								site.type(pattern) === NodeType.ObjectPattern &&
+								place !== null &&
+								shape !== undefined &&
+								!some(given, isNamed)
+							) {
+								const count = site.fieldCount(Field.properties, pattern);
+								for (let i = 0; i < count; i++) {
+									const property = site.field(i, Field.properties, pattern);
+									const name = site.field(0, Field.value, property);
+									const key = site.name(site.field(0, Field.key, property));
+									if (!isPlain(name) && overlaps(`${place}.${key}`, lent)) {
+										held.set(site.name(name), held.get(site.name(name)) || 0);
+									}
+								}
+								return;
+							}
 							const isClosure = some(
 								given,
 								(node) =>
@@ -17308,10 +17385,19 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								site.start(assignment)
 							);
 						}
-						const lenders = heldBy((node) => {
-							const read = placeName(node);
-							return read !== null && overlaps(read, place);
-						}, declarator);
+						// Refused where it is made, it refuses no use of what it met.
+						const [from, to] = [site.start(declarator), site.end(declarator)];
+						if (refused.some(({ start }) => from <= start && start < to)) {
+							continue;
+						}
+						const lenders = heldBy(
+							(node) => {
+								const read = placeName(node);
+								return read !== null && overlaps(read, place);
+							},
+							declarator,
+							place
+						);
 						// Another instance keeping it is refused where it is made.
 						for (const { named: other } of exclusives) lenders.delete(other);
 						/** @type {[number, number][]} */
@@ -17407,6 +17493,40 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							}
 						};
 						/**
+						 * Whether `const { a } = x` names only fields apart from the place.
+						 * @param {number} declarator a declaration's `pattern = value`
+						 * @param {number} init its value
+						 * @returns {boolean} whether it does
+						 */
+						const namesOthers = (declarator, init) => {
+							const id = site.field(0, Field.id, declarator);
+							const taken = placeName(init);
+							const type = facts.types.get(rangeKey(site, init)) || "";
+							if (
+								site.type(id) !== NodeType.ObjectPattern ||
+								taken === null ||
+								lenders.has(startOf(taken)) ||
+								!layouts.has(unwrapped(type) || type)
+							) {
+								return false;
+							}
+							const count = site.fieldCount(Field.properties, id);
+							for (let i = 0; i < count; i++) {
+								const property = site.field(i, Field.properties, id);
+								if (
+									site.type(property) !== NodeType.Property ||
+									site.flag(Flag.computed, property) ||
+									overlaps(
+										`${taken}.${site.name(site.field(0, Field.key, property))}`,
+										place
+									)
+								) {
+									return false;
+								}
+							}
+							return true;
+						};
+						/**
 						 * @param {number} node a node
 						 * @param {number} at where the outermost call or function around it starts, `-1` outside one
 						 */
@@ -17436,7 +17556,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								visit(site.field(0, Field.object, node), from);
 							} else if (type === NodeType.VariableDeclarator) {
 								const init = site.field(0, Field.init, node);
-								if (init !== 0) visit(init, from);
+								if (init !== 0 && !namesOthers(node, init)) visit(init, from);
 							} else {
 								for (const child of site.children(node)) visit(child, from);
 							}
@@ -18351,11 +18471,15 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							node = receiver;
 							continue;
 						}
+						const named =
+							site.type(node) === NodeType.Identifier ? site.name(node) : "";
+						const local = named === "" ? undefined : localOf(named);
+						const own = local === undefined ? undefined : local.cells;
 						const granted =
-							site.type(node) === NodeType.Identifier &&
-							!lookupLocal(site.name(node)) &&
-							cellGlobals.has(site.name(node));
-						if (granted) cells.push(globalName(site.name(node)));
+							own !== undefined ||
+							(named !== "" && local === undefined && cellGlobals.has(named));
+						if (own !== undefined) cells.push(...own);
+						else if (granted) cells.push(globalName(named));
 						return {
 							cells,
 							granted,
@@ -18468,6 +18592,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						events.push(event);
 						placeEvent();
 					};
+					// Replaced whole, a name of the cell itself would read the old value on.
+					if (whole && assigned && cells.length > 0) {
+						note(REPLACES + cells[0] + CELL_ITSELF, () => false);
+					}
 					for (const cell of cells) {
 						cellStates.add(cell);
 						note(
@@ -20718,6 +20846,121 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
+				 * Whether the function writes through a name a pattern binds, which is then
+				 * a `&mut`, as Rust's patterns take their mode from what they take apart.
+				 * @param {string} name the name
+				 * @returns {boolean} whether one of its uses needs `&mut`
+				 */
+				const writesThrough = (name) => {
+					/**
+					 * @param {number} given an expression
+					 * @returns {boolean} whether it is the name or a place under it no cell or counted value is on the way to
+					 */
+					const isUnder = (given) => {
+						let node = liveOf(given);
+						while (site.type(node) === NodeType.MemberExpression) {
+							const object = site.field(0, Field.object, node);
+							if (
+								isShared(facts.types.get(rangeKey(site, node)) || null) ||
+								(!site.flag(Flag.computed, node) &&
+									isCellField(
+										facts.types.get(rangeKey(site, object)) || null,
+										site.name(site.field(0, Field.property, node))
+									))
+							) {
+								return false;
+							}
+							node = liveOf(object);
+						}
+						return (
+							site.type(node) === NodeType.Identifier &&
+							site.name(node) === name
+						);
+					};
+					/**
+					 * @param {number} target what is assigned
+					 * @returns {boolean} whether that writes under the name, not the name itself
+					 */
+					const writes = (target) =>
+						site.type(target) === NodeType.MemberExpression && isUnder(target);
+					/**
+					 * @param {number} node a call or `new`
+					 * @returns {boolean} whether it takes the name, or a place under it, as `&mut`
+					 */
+					const lends = (node) => {
+						const callee = site.field(0, Field.callee, node);
+						/** @type {Signature | undefined} */
+						let called;
+						if (site.type(callee) === NodeType.Identifier) {
+							called = facts.signatures.get(
+								site.type(node) === NodeType.NewExpression
+									? `${site.name(callee)}.constructor`
+									: site.name(callee)
+							);
+						} else if (
+							site.type(callee) === NodeType.MemberExpression &&
+							!site.flag(Flag.computed, callee)
+						) {
+							const object = site.field(0, Field.object, callee);
+							const method = site.name(site.field(0, Field.property, callee));
+							const written = facts.types.get(rangeKey(site, object)) || "";
+							const type = unwrapped(written) || written;
+							const target = layouts.has(type) ? methodOf(type, method) : null;
+							if (target !== null) called = programMethods.get(target);
+							if (
+								isUnder(object) &&
+								(called === undefined
+									? !layouts.has(type) && MUTATORS.has(method)
+									: called.mutatesThis)
+							) {
+								return true;
+							}
+						}
+						if (called === undefined) return false;
+						const { modes } = called;
+						return modes.some(
+							(mode, i) =>
+								mode === "borrowMut" &&
+								i < site.fieldCount(Field.arguments, node) &&
+								isUnder(site.field(i, Field.arguments, node))
+						);
+					};
+					/**
+					 * @param {number} node a node
+					 * @returns {boolean} whether the name is written through in it
+					 */
+					const visit = (node) => {
+						switch (site.type(node)) {
+							case NodeType.AssignmentExpression:
+								if (writes(site.field(0, Field.left, node))) return true;
+								break;
+							case NodeType.UpdateExpression:
+								if (writes(site.field(0, Field.argument, node))) return true;
+								break;
+							case NodeType.CallExpression:
+							case NodeType.NewExpression:
+								if (lends(node)) return true;
+								break;
+							case NodeType.VariableDeclarator: {
+								const init = site.field(0, Field.init, node);
+								if (
+									init !== 0 &&
+									facts.lentMutably.has(
+										rangeKey(site, site.field(0, Field.id, node))
+									) &&
+									isUnder(init)
+								) {
+									return true;
+								}
+								break;
+							}
+						}
+						return [...site.children(node)].some(visit);
+					};
+					return visit(fn);
+				};
+
+				/**
 				 * `const [a, b] = f()` or `const { a, b: c } = record`: Rust's
 				 * `let (a, b) = f();` or `let R { a, b: c, .. } = &record;`. What is taken
 				 * apart is held once, owned when new, else lent; each name binds a field
@@ -20794,11 +21037,34 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							names.push([name, site.name(site.field(0, Field.key, property))]);
 						}
 					}
-					const lent = names.some(([name]) =>
-						facts.lentMutably.has(rangeKey(site, name))
-					)
-						? "borrowMut"
-						: "borrow";
+					// Taken from a `&`, each name is one too: its write is what is refused.
+					let source = init === 0 ? 0 : liveOf(init);
+					while (site.type(source) === NodeType.MemberExpression) {
+						source = site.field(0, Field.object, source);
+					}
+					const holding =
+						given || (source === 0 ? null : bindingOf(source)) || null;
+					const isWritable =
+						holding === null ||
+						(holding.mode !== "borrow" && holding.mutable) ||
+						(source !== 0 && cellOf(init).granted);
+					/** @type {Map<number, string[]>} */
+					const named = new Map();
+					/** @type {Set<number>} */
+					const changed = new Set();
+					for (const [name, key] of names) {
+						const bound = facts.types.get(rangeKey(site, name));
+						if (!isOwned(bound || "")) continue;
+						if (facts.lentMutably.has(rangeKey(site, name))) {
+							changed.add(name);
+						} else if (shape !== undefined && isCellField(type, key)) {
+							// Its value held elsewhere is a borrow of that, not of the cell alone.
+							if (!isShared(bound || null)) named.set(name, cellsOf(type, key));
+						} else if (isWritable && writesThrough(site.name(name))) {
+							changed.add(name);
+						}
+					}
+					const lent = changed.size > 0 ? "borrowMut" : "borrow";
 					const holder = addLocal(binaryen.i32);
 					const fresh =
 						given === undefined &&
@@ -20841,16 +21107,24 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							)
 						);
 						const place = placeName(init);
-						for (const [name, key] of place === null ? [] : names) {
+						for (const [name, key] of names) {
+							if (place === null) break;
 							// A value of several types is held once more by its name.
 							if (isBoxed(facts.types.get(rangeKey(site, name)) || null)) {
 								continue;
 							}
-							lendTo(
-								fields === undefined ? place : `${place}.${key}`,
-								site.name(name),
-								declared
-							);
+							const lentPlace =
+								fields === undefined ? place : `${place}.${key}`;
+							const isMutable = changed.has(name);
+							lendTo(lentPlace, site.name(name), declared, isMutable);
+							// An array's names all lend the one array, so they share it.
+							if (isMutable && lentPlace !== null && fields !== undefined) {
+								exclusives.push({
+									place: lentPlace,
+									named: site.name(name),
+									declared
+								});
+							}
 						}
 					}
 					refuseWeak(init, type, true);
@@ -20924,11 +21198,18 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							);
 						}
 						const owned = isOwned(bound);
-						for (const cell of mayBorrow(bound) && field !== undefined
+						const mode = changed.has(name) ? "borrowMut" : "borrow";
+						const cells = named.get(name);
+						for (const cell of cells || []) {
+							openCell(cell + CELL_ITSELF, site.start(name));
+						}
+						for (const cell of cells === undefined &&
+						mayBorrow(bound) &&
+						field !== undefined
 							? cellsOf(type, key)
 							: []) {
 							openCell(cell, site.start(name));
-							if (!owned || lent !== "borrowMut") continue;
+							if (!owned || mode !== "borrowMut") continue;
 							const loan = openStates[openStates.length - 1];
 							loan.mutable = true;
 							loan.skipped.push(events.length);
@@ -20940,8 +21221,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							type: bound,
 							global: null,
 							owned: isText(bound) || isCounted(bound) || isBoxed(bound),
-							mode: owned ? lent : "value",
-							mutable: owned ? lent === "borrowMut" : isLet,
+							mode: owned ? mode : "value",
+							mutable: owned ? mode === "borrowMut" : isLet,
+							cells,
 							name: site.name(name),
 							start: site.start(name)
 						});

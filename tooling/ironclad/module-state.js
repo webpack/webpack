@@ -25,6 +25,8 @@ const FILLS = "fills ";
 
 /** What they name writing what a `RefCell<T>` holds as, before `Class.field` or its global. */
 const CHANGES = "changes ";
+/** What follows a `RefCell<T>` borrowed as itself, `&RefCell<T>`, which only replacing it whole disturbs. */
+const CELL_ITSELF = " itself";
 /** What they name writing what a function lends back as, before its name. */
 const CHANGES_LENT = "changes what is lent by ";
 /** What they name borrowing what a `RefCell<T>` holds as. */
@@ -504,6 +506,7 @@ const filledStates = (site, fn, isState) => {
 
 module.exports = {
 	BORROWS,
+	CELL_ITSELF,
 	CHANGES,
 	CHANGES_LENT,
 	FILLS,

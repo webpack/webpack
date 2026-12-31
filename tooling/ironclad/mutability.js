@@ -454,14 +454,23 @@ const mutatingMethods = (sources) => {
 	 * @param {JavascriptPath} site the path
 	 * @param {number} node an expression
 	 * @param {boolean} written whether it is written, else lent `&mut` or called with it
+	 * @param {Map<string, string>} names each name a pattern gave a field of `this`, with that field
 	 * @returns {boolean} whether it is `this` or a place under it that needs `&mut self` so
 	 */
-	const underThis = (site, node, written) => {
+	const underThis = (site, node, written, names) => {
 		let interior = false;
 		let current = node;
 		for (;;) {
 			const type = site.type(current);
 			if (type === NodeType.ThisExpression) return !interior;
+			// `const { stack } = this`: a name for that field, itself never written so.
+			if (type === NodeType.Identifier) {
+				return (
+					!interior &&
+					!(written && current === node) &&
+					names.has(site.name(current))
+				);
+			}
 			if (type === NodeType.ChainExpression) {
 				current = site.field(0, Field.expression, current);
 				continue;
@@ -486,12 +495,51 @@ const mutatingMethods = (sources) => {
 	};
 
 	/**
+	 * Notes what `const { stack } = this` names: each field no cell holds.
+	 * @param {MethodFacts} facts the method's facts, filled in
+	 * @param {JavascriptPath} site the path, live
+	 * @param {number} declarator a declaration's `pattern = value`
+	 * @param {Map<string, string>} names where each name goes, with its field
+	 */
+	const nameFields = (facts, site, declarator, names) => {
+		const id = site.field(0, Field.id, declarator);
+		const init = site.field(0, Field.init, declarator);
+		if (
+			init === 0 ||
+			site.type(id) !== NodeType.ObjectPattern ||
+			!underThis(site, init, false, names)
+		) {
+			return;
+		}
+		for (let i = 0; i < site.fieldCount(Field.properties, id); i++) {
+			const property = site.field(i, Field.properties, id);
+			if (
+				site.type(property) !== NodeType.Property ||
+				site.flag(Flag.computed, property)
+			) {
+				continue;
+			}
+			const field = site.name(site.field(0, Field.key, property));
+			const value = site.field(0, Field.value, property);
+			if (site.type(value) !== NodeType.Identifier) continue;
+			if (site.type(init) === NodeType.ThisExpression) {
+				facts.calls.add(`get:${field}`);
+			}
+			if (!interiorFields.has(field) && !sharedFields.has(field)) {
+				names.set(site.name(value), field);
+			}
+		}
+	};
+
+	/**
 	 * @param {MethodFacts} facts the method's facts, filled in
 	 * @param {JavascriptPath} site the path, live
 	 * @param {number} body its body
 	 * @param {(position: number) => string} docAt the JSDoc right before a position
 	 */
 	const visitBody = (facts, site, body, docAt) => {
+		/** @type {Map<string, string>} */
+		const names = new Map();
 		/**
 		 * @param {number} node a node of the body
 		 */
@@ -521,16 +569,22 @@ const mutatingMethods = (sources) => {
 					if (
 						init !== 0 &&
 						(declared || typeMarker(docAt(site.start(init))) === "borrowMut") &&
-						underThis(site, init, false)
+						underThis(site, init, false, names)
 					) {
 						facts.mutable = true;
 						return;
 					}
+					nameFields(
+						facts,
+						site,
+						site.field(i, Field.declarations, node),
+						names
+					);
 				}
 			} else if (type === NodeType.AssignmentExpression) {
 				if (
 					!facts.getter &&
-					underThis(site, site.field(0, Field.left, node), true)
+					underThis(site, site.field(0, Field.left, node), true, names)
 				) {
 					facts.mutable = true;
 					return;
@@ -538,7 +592,7 @@ const mutatingMethods = (sources) => {
 			} else if (type === NodeType.UpdateExpression) {
 				if (
 					!facts.getter &&
-					underThis(site, site.field(0, Field.argument, node), true)
+					underThis(site, site.field(0, Field.argument, node), true, names)
 				) {
 					facts.mutable = true;
 					return;
@@ -577,12 +631,16 @@ const mutatingMethods = (sources) => {
 						site.type(object) === NodeType.Super
 					) {
 						facts.calls.add(calleeName);
-					} else if (underThis(site, object, false)) {
+					} else if (underThis(site, object, false, names)) {
 						if (MUTATORS.has(calleeName)) {
 							facts.mutable = true;
 							return;
 						}
-						facts.reached.add(`${fieldName(site, object)}.${calleeName}`);
+						const field =
+							site.type(object) === NodeType.Identifier
+								? names.get(site.name(object))
+								: fieldName(site, object);
+						facts.reached.add(`${field}.${calleeName}`);
 					}
 				}
 				const lent =
@@ -591,7 +649,12 @@ const mutatingMethods = (sources) => {
 					for (let i = 0; i < site.fieldCount(Field.arguments, node); i++) {
 						if (
 							lent.has(i) &&
-							underThis(site, site.field(i, Field.arguments, node), false)
+							underThis(
+								site,
+								site.field(i, Field.arguments, node),
+								false,
+								names
+							)
 						) {
 							facts.mutable = true;
 							return;
@@ -785,4 +848,4 @@ const mutatingMethodsOf = (code, filename) => {
 	return mutating;
 };
 
-module.exports = { mutatingMethods, mutatingMethodsOf };
+module.exports = { MUTATORS, mutatingMethods, mutatingMethodsOf };

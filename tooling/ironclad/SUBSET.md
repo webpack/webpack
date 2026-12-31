@@ -816,6 +816,9 @@ to add and add it after. Reading a number or a length borrows nothing on.
 `/** @type {MutablyBorrowed<T>} */ const seen = scope.seen` is
 `borrow_mut()` held by a name, and nothing else reads the cell until its last
 use.
+A pattern names the cell itself, Rust's `&RefCell<T>`: after
+`const { log } = this;`, each `log.push(x)` borrows anew, so `log` is no borrow of
+what it holds between uses, and only replacing `this.log` meanwhile is E0506.
 
 **`ReferenceCounted<C>`** and **`WeakReference<C>`** make each instance of the
 class `C`, its bases and its subclasses count its holders, wherever they are
@@ -1052,7 +1055,9 @@ held until the scope ends, another is lent, and each name binds a field or an
 item, an owned one lent (mutably under `MutablyBorrowed<T>`), a string with a reference of
 its own; a callback's parameter, `([tag, name]) => …`, takes its item apart
 alike; an object pattern lends only the fields it names, as Rust splits a
-borrow by field. Defaults, rest elements and nested patterns are refused. A
+borrow by field. Each name takes its mode as in Rust: `&mut` where the function
+writes through it, `const { stack } = this; stack.push(x);`, which makes the
+method `&mut self`, and `&` where it only reads. Defaults, rest elements and nested patterns are refused. A
 string field or item takes `+=`. A function
 whose every `return` gives a static's field, `S.place`, or what such a
 function returns, lends it back as Rust's `&'static mut T`: its result is
