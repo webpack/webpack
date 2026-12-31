@@ -218,7 +218,7 @@ var x=0,y,b,c,q;x<3,console.log(x,y);var a=0;a<3,console.log(a,b,c),console.log(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var x=0,y,b,c,q;x<3,console.log(x,y);var a=0;a<3,console.log(a,b,c);function inner(){"use strict";var i=1,j;return i<3,[i,j]}console.log(inner());var p=0;test();function test(){return console.log("test"),1}console.log(p,q);for(var r=7,s=0;s<3;s++){break;var r}console.log(r,s);
+var x=0,y,b,c,q;x<3,console.log(x,y);var a=0;a<3;function inner(){"use strict";var i=1,j;return i<3,[i,j]}console.log(a,b,c),console.log(inner());var p=0;test();function test(){return console.log("test"),1}console.log(p,q);for(var r=7,s=0;s<3;s++){break;var r}console.log(r,s);
 ```
 
 ## prints {"mode":"copy"}: code

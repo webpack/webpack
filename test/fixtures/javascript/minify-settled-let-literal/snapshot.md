@@ -262,13 +262,13 @@ function wrapper(){let foo;const bar=(()=>{foo={}})();foo.bar=bar;return foo}con
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function wrapper(){let foo={};return foo.bar=void 0,foo}console.log(wrapper());function initializedRead(){let foo;return[foo=foo,void 0]}console.log(initializedRead());function throwing(){let foo;try{return[foo=missingValue,void 0]}catch(error){return[foo,error.name]}}console.log(throwing());function prefixed(){return console.log("before"),[{},void 0]}console.log(prefixed());function readResult(){return[{},3]}console.log(readResult());
+function wrapper(){let foo={};return foo.bar=void 0,foo}function initializedRead(){let foo;return[foo=foo,void 0]}function throwing(){let foo;try{return[foo=missingValue,void 0]}catch(error){return[foo,error.name]}}function prefixed(){return console.log("before"),[{},void 0]}function readResult(){return[{},3]}console.log(wrapper()),console.log(initializedRead()),console.log(throwing()),console.log(prefixed()),console.log(readResult());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function wrapper(){let o={};return o.bar=void 0,o}console.log(wrapper());function initializedRead(){let o;return[o=o,void 0]}console.log(initializedRead());function throwing(){let o;try{return[o=missingValue,void 0]}catch(r){return[o,r.name]}}console.log(throwing());function prefixed(){return console.log("before"),[{},void 0]}console.log(prefixed());function readResult(){return[{},3]}console.log(readResult());
+function wrapper(){let o={};return o.bar=void 0,o}function initializedRead(){let o;return[o=o,void 0]}function throwing(){let o;try{return[o=missingValue,void 0]}catch(r){return[o,r.name]}}function prefixed(){return console.log("before"),[{},void 0]}function readResult(){return[{},3]}console.log(wrapper()),console.log(initializedRead()),console.log(throwing()),console.log(prefixed()),console.log(readResult());
 ```
 
 ## prints {"mode":"copy"}: code

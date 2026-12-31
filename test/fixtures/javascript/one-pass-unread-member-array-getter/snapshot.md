@@ -79,19 +79,19 @@ Object.defineProperty(Array.prototype,"answer",{get(){console.log("array getter"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-Object.defineProperty(Array.prototype,"answer",{get:()=>(console.log("array getter"),1)});function key(){return console.log("key"),"answer"}[1,2][key()];
+function key(){return console.log("key"),"answer"}Object.defineProperty(Array.prototype,"answer",{get:()=>(console.log("array getter"),1)}),[1,2][key()];
 ```
 
 ## prints {"mode":"minify","compress":{"pureGetters":false},"mangle":false}: code
 
 ```
-Object.defineProperty(Array.prototype,"answer",{get:()=>(console.log("array getter"),1)});function key(){return console.log("key"),"answer"}[1,2][key()];
+function key(){return console.log("key"),"answer"}Object.defineProperty(Array.prototype,"answer",{get:()=>(console.log("array getter"),1)}),[1,2][key()];
 ```
 
 ## prints {"mode":"minify","compress":{"pristineGlobals":false},"mangle":false}: code
 
 ```
-Object.defineProperty(Array.prototype,"answer",{get:()=>(console.log("array getter"),1)});function key(){return console.log("key"),"answer"}[1,2][key()];
+function key(){return console.log("key"),"answer"}Object.defineProperty(Array.prototype,"answer",{get:()=>(console.log("array getter"),1)}),[1,2][key()];
 ```
 
 ## prints {"mode":"copy"}: code

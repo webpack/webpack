@@ -146,13 +146,13 @@ function computed(){let key="p";key;var o={p:function(){return 1}};return o[key]
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code
 
 ```
-function computed(){return"p",1}console.log(computed());function commented(){return 2}console.log(commented());function computedKey(){let key="p";return key,{[key]:function(){return 3}}.p()}console.log(computedKey());
+function computed(){return"p",1}function commented(){return 2}function computedKey(){let key="p";return key,{[key]:function(){return 3}}.p()}console.log(computed()),console.log(commented()),console.log(computedKey());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function computed(){return 1}console.log(computed());function commented(){return 2}console.log(commented());function computedKey(){return{["p"]:function(){return 3}}.p()}console.log(computedKey());
+function computed(){return 1}function commented(){return 2}function computedKey(){return{["p"]:function(){return 3}}.p()}console.log(computed()),console.log(commented()),console.log(computedKey());
 ```
 
 ## prints {"mode":"copy"}: code

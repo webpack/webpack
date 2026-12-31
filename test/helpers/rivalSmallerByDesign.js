@@ -217,7 +217,6 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/7412/input.js",
 			"swc minifier: fixture/projects/backbone/7/input.js",
 			"terser compress: reduce_vars/issue_3140_1",
-			"swc minifier: fixture/issues/do-while-false-terminal-jump/completion/guard-after-expression/input.js",
 			"terser compress: reduce_vars/conditional_nested_3"
 		]
 	],

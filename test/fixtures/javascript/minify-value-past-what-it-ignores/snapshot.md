@@ -275,13 +275,13 @@ const log=[];const note=value=>(log.push(value),value);const folded=()=>{const v
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],note=value=>(log.push(value),value),folded=()=>note(1);log.push(folded());const given={x:3};log.push((note(4),note(5),given.x)),note(6);const late=ask=>{let first=ask(),second;if(log.push(first),first)second=7;return second};log.push(late(()=>1),late(()=>0));const turns=list=>{let kept=[];for(let item of list)kept.push((value=>{let rest=value%3;if(rest<0)rest+=3;return rest})(item));return kept.join()};log.push(turns([-1,4,5]));function strict(){"use strict";return function(){return arguments.length}(1,2)}log.push(strict()),console.log(log.join());
+const log=[],note=value=>(log.push(value),value),folded=()=>note(1);log.push(folded());const given={x:3};log.push((note(4),note(5),given.x)),note(6);const late=ask=>{let first=ask(),second;if(log.push(first),first)second=7;return second};log.push(late(()=>1),late(()=>0));const turns=list=>{let kept=[];for(let item of list)kept.push((value=>{let rest=value%3;if(rest<0)rest+=3;return rest})(item));return kept.join()};function strict(){"use strict";return function(){return arguments.length}(1,2)}log.push(turns([-1,4,5])),log.push(strict()),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"passes":2},"mangle":true}: code
 
 ```
-const log=[],note=t=>(log.push(t),t),folded=()=>note(1);log.push(folded());const given={x:3};log.push((note(4),note(5),given.x)),note(6);const late=t=>{let n=t(),o;if(log.push(n),n)o=7;return o};log.push(late(()=>1),late(()=>0));const turns=t=>{let n=[];for(let o of t)n.push((t=>{let o=t%3;if(o<0)o+=3;return o})(o));return n.join()};log.push(turns([-1,4,5]));function strict(){"use strict";return function(){return arguments.length}(1,2)}log.push(strict()),console.log(log.join());
+const log=[],note=t=>(log.push(t),t),folded=()=>note(1);log.push(folded());const given={x:3};log.push((note(4),note(5),given.x)),note(6);const late=t=>{let n=t(),o;if(log.push(n),n)o=7;return o};log.push(late(()=>1),late(()=>0));const turns=t=>{let n=[];for(let o of t)n.push((t=>{let o=t%3;if(o<0)o+=3;return o})(o));return n.join()};function strict(){"use strict";return function(){return arguments.length}(1,2)}log.push(turns([-1,4,5])),log.push(strict()),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"toplevel":true}: code

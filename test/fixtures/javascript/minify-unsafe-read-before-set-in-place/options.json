@@ -1,0 +1,1 @@
+[{"mode":"minify","compress":{"unsafe":true},"mangle":true,"behavior":true},{"mode":"minify","compress":{},"mangle":true,"behavior":true}]

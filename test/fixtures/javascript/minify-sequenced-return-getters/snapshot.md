@@ -240,19 +240,19 @@ const events=[];let truthy=true;let reads=0;Object.defineProperty(globalThis,"a"
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"ecma":2020}: code
 
 ```
-const events=[];let truthy=!0,reads=0;Object.defineProperty(globalThis,"a",{configurable:!0,get(){return events.push("read a"),truthy?++reads:0},set(value){events.push("set a "+value)}}),Object.defineProperty(globalThis,"b",{configurable:!0,get(){return events.push("read b"),3}}),Object.defineProperty(globalThis,"c",{configurable:!0,get(){return events.push("read c"),7},set(value){events.push("set c "+value)}});function read(){return a=b,a?a:(b?c=b:0,c)}console.log(read(),events.join(",")),truthy=!1,events.length=0,console.log(read(),events.join(","));
+const events=[];let truthy=!0,reads=0;function read(){return a=b,a?a:(b?c=b:0,c)}Object.defineProperty(globalThis,"a",{configurable:!0,get(){return events.push("read a"),truthy?++reads:0},set(value){events.push("set a "+value)}}),Object.defineProperty(globalThis,"b",{configurable:!0,get(){return events.push("read b"),3}}),Object.defineProperty(globalThis,"c",{configurable:!0,get(){return events.push("read c"),7},set(value){events.push("set c "+value)}}),console.log(read(),events.join(",")),truthy=!1,events.length=0,console.log(read(),events.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{"conditionals":false},"mangle":false,"module":false,"ecma":2020}: code
 
 ```
-const events=[];let truthy=!0,reads=0;Object.defineProperty(globalThis,"a",{configurable:!0,get(){return events.push("read a"),truthy?++reads:0},set(value){events.push("set a "+value)}}),Object.defineProperty(globalThis,"b",{configurable:!0,get(){return events.push("read b"),3}}),Object.defineProperty(globalThis,"c",{configurable:!0,get(){return events.push("read c"),7},set(value){events.push("set c "+value)}});function read(){if(a=b,a)return a;return b&&(c=b),c}console.log(read(),events.join(",")),truthy=!1,events.length=0,console.log(read(),events.join(","));
+const events=[];let truthy=!0,reads=0;function read(){if(a=b,a)return a;return b&&(c=b),c}Object.defineProperty(globalThis,"a",{configurable:!0,get(){return events.push("read a"),truthy?++reads:0},set(value){events.push("set a "+value)}}),Object.defineProperty(globalThis,"b",{configurable:!0,get(){return events.push("read b"),3}}),Object.defineProperty(globalThis,"c",{configurable:!0,get(){return events.push("read c"),7},set(value){events.push("set c "+value)}}),console.log(read(),events.join(",")),truthy=!1,events.length=0,console.log(read(),events.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{"if_return":false},"mangle":false,"module":false,"ecma":2020}: code
 
 ```
-const events=[];let truthy=!0,reads=0;Object.defineProperty(globalThis,"a",{configurable:!0,get(){return events.push("read a"),truthy?++reads:0},set(value){events.push("set a "+value)}}),Object.defineProperty(globalThis,"b",{configurable:!0,get(){return events.push("read b"),3}}),Object.defineProperty(globalThis,"c",{configurable:!0,get(){return events.push("read c"),7},set(value){events.push("set c "+value)}});function read(){return(a=b,a)?a:(b&&(c=b),c)}console.log(read(),events.join(",")),truthy=!1,events.length=0,console.log(read(),events.join(","));
+const events=[];let truthy=!0,reads=0;function read(){return(a=b,a)?a:(b&&(c=b),c)}Object.defineProperty(globalThis,"a",{configurable:!0,get(){return events.push("read a"),truthy?++reads:0},set(value){events.push("set a "+value)}}),Object.defineProperty(globalThis,"b",{configurable:!0,get(){return events.push("read b"),3}}),Object.defineProperty(globalThis,"c",{configurable:!0,get(){return events.push("read c"),7},set(value){events.push("set c "+value)}}),console.log(read(),events.join(",")),truthy=!1,events.length=0,console.log(read(),events.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{"sequences":false},"mangle":false,"module":false,"ecma":2020}: code

@@ -64,10 +64,7 @@ function f(){var p,i=0,h=function(){};do{var c=h;console.log(p===c);p=c;if(++i>1
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-length 65728, sha256 8edb0a4ccea5afca
-function f(){var p,i=0,h=function(){};do{var c=h;if(console.log(p===c),p=c,++i>1)break}while(/()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()
-…
-()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()/)}function g(){var p,i=0;do{var c=function(){};if(console.log(p===c),p=c,++i>1)break}while(null)}
+function f(){for(var p,i=0,h=function(){};;){var c=h;if(console.log(p===c),p=c,++i>1)break}}function g(){var p,i=0;do{var c=function(){};if(console.log(p===c),p=c,++i>1)break}while(null)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(n--,(n>0?1:2)===1)?\"ran\":\"skipped\"}console.log(function(n){return(n--",
+		"contains": "(n--,(n>0?1:2)===1)?\"ran\":\"skipped\"}function t(n){return(n&10)==2?\"mat",
 		"presets": [
 			"default"
 		],
