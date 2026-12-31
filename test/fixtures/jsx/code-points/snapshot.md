@@ -1,0 +1,25 @@
+## parses: tree
+
+```
+Program[0,101] sourceType="module"
+  body[0]: VariableDeclaration[0,75] kind="const"
+    declarations: VariableDeclarator[6,74]
+      id: Identifier[6,10] name="text"
+      init: JSXElement[13,74]
+        openingElement: JSXOpeningElement[13,30]
+          name: JSXIdentifier[14,15] name="a"
+          attributes: JSXAttribute[16,29]
+            name: JSXIdentifier[16,17] name="b"
+            value: Literal[18,29] value="😀" raw="\"&#x1F600;\""
+        children: JSXText[30,70] value="😀􏿿&#1114112;&__proto__;" raw="&#128512;&#1114111;&#1114112;&__proto__;"
+        closingElement: JSXClosingElement[70,74]
+          name: JSXIdentifier[72,73] name="a"
+  body[1]: VariableDeclaration[76,100] kind="const"
+    declarations: VariableDeclarator[82,99]
+      id: Identifier[82,86] name="name"
+      init: JSXElement[89,99]
+        openingElement: JSXOpeningElement[89,99] selfClosing
+          name: JSXIdentifier[90,93] name="𠮷a"
+          attributes: JSXAttribute[94,96]
+            name: JSXIdentifier[94,96] name="𠮷"
+```

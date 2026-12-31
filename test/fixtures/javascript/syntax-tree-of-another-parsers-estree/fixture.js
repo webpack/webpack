@@ -79,14 +79,14 @@ const roundTrip = (values, { source }) => {
 			statement.expression.type === "CallExpression"
 	).expression;
 	// A node of a type no tree holds, as a plugin's parser may add.
-	call.arguments.push({ type: "JSXText", start: 0, end: 0 });
+	call.arguments.push({ type: "DoExpression", start: 0, end: 0 });
 	// Nested past the depth the writer recurses to, the rest is written in order.
 	const deep = estreeOf(`!f(1, "s", [, d], { p: d }, null, e);`).body[0];
 	const deepArguments = deep.expression.argument.arguments;
 	// An end with no `range` to read it from is 0.
 	delete deepArguments[5].end;
 	delete deepArguments[5].range;
-	deepArguments.push({ type: "JSXText", start: 0, end: 0 });
+	deepArguments.push({ type: "DoExpression", start: 0, end: 0 });
 	deep.expression = negations(deep.expression, 1100);
 	program.body.push(deep);
 	eachNode(program, loosen);
@@ -166,14 +166,14 @@ const roundTrip = (values, { source }) => {
 	summary.readAfterRelease = tree.estree(ids[0]).type;
 	summary.unknownRoot = "written";
 	try {
-		parser.syntaxTreeOfEstree({ type: "JSXText", start: 0, end: 0 }, "");
+		parser.syntaxTreeOfEstree({ type: "DoExpression", start: 0, end: 0 }, "");
 	} catch (_err) {
 		summary.unknownRoot = "throws";
 	}
 	summary.unknownDeep = "written";
 	try {
 		parser.fromEstreeObject(
-			{ type: "Program", body: [{ type: "ExpressionStatement", expression: negations({ type: "JSXText", start: 0, end: 0 }, 1100), start: 0, end: 0 }], sourceType: "script", start: 0, end: 0 },
+			{ type: "Program", body: [{ type: "ExpressionStatement", expression: negations({ type: "DoExpression", start: 0, end: 0 }, 1100), start: 0, end: 0 }], sourceType: "script", start: 0, end: 0 },
 			""
 		);
 	} catch (_err) {

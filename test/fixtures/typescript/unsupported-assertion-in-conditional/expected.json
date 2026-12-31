@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js as ERR_INVALID_TYPESCRIPT_SYNTAX",
+		"why": "Node.js's parser takes `<T>(b) : c => d` for an arrow function before it knows the conditional's `:`; TypeScript reads an assertion there."
+	}
+]

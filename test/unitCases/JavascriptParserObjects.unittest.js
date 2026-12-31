@@ -270,7 +270,7 @@ describe("JavascriptParser object API", () => {
 					{
 						type: "ExpressionStatement",
 						...range,
-						expression: { type: "JSXElement", ...range }
+						expression: { type: "DoExpression", ...range }
 					}
 				],
 				comments: []

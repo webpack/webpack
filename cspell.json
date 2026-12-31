@@ -723,6 +723,7 @@
     "test/cases/json/weird-properties/globals.json",
     "test/unitCases/JavascriptParser.unittest.js",
     "lib/javascript/data.js",
+    "lib/javascript/jsx-data.js",
     "lib/javascript/syntax-printer-data.js",
     "lib/javascript/parse-error-codes.js",
     "tooling/html-entities.json",

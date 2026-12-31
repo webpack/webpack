@@ -1249,10 +1249,10 @@ describe("SyntaxTree", () => {
 			const statement = { type: "ExpressionStatement", start: 0, end: 3 };
 			const unknown = {
 				...statement,
-				expression: { type: "JSXElement", start: 0, end: 3 }
+				expression: { type: "DoExpression", start: 0, end: 3 }
 			};
 			expect(() => new SyntaxTree().addEstree(unknown, "<a>")).toThrow(
-				/Unknown node type JSXElement/
+				/Unknown node type DoExpression/
 			);
 			expectSameWrite(unknown, "<a>", true);
 			expectSameWrite({ type: "Literal", start: 0, end: 2, value: 12 }, "12");
@@ -1673,7 +1673,7 @@ describe("fromEstreeObject", () => {
 
 		it("skips a node type it has no layout for in a deep subtree", () => {
 			const expression = nested(
-				{ type: "JSXElement", range: [0, 1] },
+				{ type: "DoExpression", range: [0, 1] },
 				(argument) => ({
 					type: "UnaryExpression",
 					operator: "!",
@@ -1691,7 +1691,7 @@ describe("fromEstreeObject", () => {
 			tree.release();
 			// without skipping, the type the tree lacks is an error
 			expect(() => new SyntaxTree().addEstree(expression, "", false)).toThrow(
-				"Unknown node type JSXElement"
+				"Unknown node type DoExpression"
 			);
 		});
 	});
