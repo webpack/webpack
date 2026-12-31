@@ -40,8 +40,8 @@ const NODE_MAJOR = Number.parseInt(process.versions.node, 10);
 const ENTRIES = fixtures("typescript");
 
 // The fixtures either parser refuses: typescript-eslint checks more of
-// TypeScript's grammar than its syntax, and TypeScript reads past a line break
-// before an arrow and `interface` as a module's name.
+// TypeScript's grammar than its syntax, and leaves errors to TypeScript's
+// checker, such as a line break before an arrow or `await` in an enum.
 const REFUSED = [
 	"as-and-satisfies: refused by typescript-eslint",
 	"conditional-contexts-and-closing-angles: refused by typescript-eslint",
@@ -52,10 +52,15 @@ const REFUSED = [
 	"invalid-abstract-property-initializer: refused by both",
 	"invalid-as-before-regexp: refused by both",
 	"invalid-async-line-break-before-arrow: refused by webpack",
+	"invalid-await-and-yield-as-names-in-module: refused by webpack",
+	"invalid-await-in-enum: refused by webpack",
 	"invalid-call-of-generic-async-arrow: refused by both",
+	"invalid-declare-abstract-line-break: refused by webpack",
 	"invalid-declare-class-without-body: refused by both",
 	"invalid-declare-class-without-body-or-heritage: refused by both",
 	"invalid-declare-enum-without-body: refused by both",
+	"invalid-declare-without-declaration: refused by webpack",
+	"invalid-directive-after-parameter-property-default: refused by webpack",
 	"invalid-line-break-before-arrow: refused by webpack",
 	"invalid-member-of-generic-async-arrow: refused by both",
 	"invalid-object-method-optional: refused by both",

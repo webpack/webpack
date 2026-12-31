@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js as ERR_INVALID_TYPESCRIPT_SYNTAX",
+		"why": "Node.js's parser refuses an enum member read by the name `await` in an async function before it refuses the enum"
+	}
+]
