@@ -48,6 +48,10 @@ module.exports = {
 				const child = compilation.createChildCompiler(PLUGIN_NAME, {
 					filename: "child.js"
 				});
+				child.options.module = {
+					...child.options.module,
+					rules: [...compiler.options.module.rules]
+				};
 				new EntryPlugin(compiler.context, "./child-entry.js", {
 					name: "child"
 				}).apply(child);

@@ -24,7 +24,7 @@ module.exports = {
 	module: {
 		rules: [
 			{
-				test: /[/\\](?:lost\.js|data\.json|page\.html)$/,
+				test: /[/\\](?:lost\.js|data\.json|page\.html|page-imported(?:-deep)?\.css)$/,
 				use: path.resolve(__dirname, "losing-loader.js")
 			},
 			{

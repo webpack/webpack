@@ -18,6 +18,6 @@ module.exports = [
 	[/^webpack rule recommendations/, /module\.rules\[0\]\.test .* only matches/],
 	[
 		/^webpack rule recommendations/,
-		/never applied to a module: module\.rules\[1\]\.oneOf\[0\], module\.rules\[2\] \(test/
+		/never applied to a module: module\.rules\[1\]\.oneOf\[0\], module\.rules\[2\]\.oneOf\[1\], module\.rules\[3\] \(test/
 	]
 ];

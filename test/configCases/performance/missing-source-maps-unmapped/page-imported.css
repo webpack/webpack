@@ -1,0 +1,4 @@
+@import "./page-imported-deep.css";
+b {
+	order: __REPLACED__;
+}

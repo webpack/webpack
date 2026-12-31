@@ -45,7 +45,7 @@ class ChildCompilationPlugin {
 			child.options.module = {
 				...child.options.module,
 				rules: [
-					...rules.slice(0, 2),
+					...rules.slice(0, 3),
 					{ test: /entry\.js$/, type: "javascript/auto" }
 				]
 			};
@@ -88,6 +88,13 @@ module.exports = {
 				test: /\.nested$/,
 				type: "javascript/auto",
 				oneOf: [{ resourceQuery: /unused/ }, { test: /\.nested$/ }]
+			},
+			// Every file stops at the first one, so the whole group is unused.
+			{
+				oneOf: [
+					{ test: /./ },
+					{ rules: [{ test: /\.grouped$/, type: "javascript/auto" }] }
+				]
 			},
 			// The child compilation has another rule at this index.
 			{ test: /\.replaced$/, type: "javascript/auto" }
