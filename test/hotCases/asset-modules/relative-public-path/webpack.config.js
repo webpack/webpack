@@ -1,0 +1,38 @@
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+
+/** @import { Compiler, Configuration } from "../../../../" */
+
+// The host serves the bundle at the root and everything else under `assets/`. The
+// default output resolves urls against the bundle, whichever update runs them.
+
+/** @type {Configuration} */
+module.exports = {
+	mode: "development",
+	devtool: false,
+	optimization: { chunkIds: "named" },
+	module: { rules: [{ test: /\.txt$/, type: "asset/resource" }] },
+	output: {
+		chunkFilename: "[name].[fullhash].js",
+		assetModuleFilename: "[name][ext]",
+		publicPath: "assets/"
+	},
+	plugins: [
+		/**
+		 * @param {Compiler} compiler the compiler
+		 * @returns {void}
+		 */
+		(compiler) => {
+			compiler.hooks.afterEmit.tap("ServeUnderPublicPath", (compilation) => {
+				const { outputPath } = compiler;
+				const served = path.join(outputPath, "assets");
+				fs.mkdirSync(served, { recursive: true });
+				for (const name of Object.keys(compilation.assets)) {
+					fs.copyFileSync(path.join(outputPath, name), path.join(served, name));
+				}
+			});
+		}
+	]
+};
