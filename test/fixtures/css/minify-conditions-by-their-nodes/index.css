@@ -1,0 +1,17 @@
+@supports (((display: grid))) and ((color: red)) { .nested { top: 0 } }
+@supports ((a: b) or (c: d)) { .outer { top: 0 } }
+@supports ((a: b) and (c: d) or (e: f)) { .mixed { top: 0 } }
+@supports (a: b) and/**/(a: b) { .comment { top: 0 } }
+@supports (--x: ((a))) { .value { top: 0 } }
+@supports (--x: .a .b) and (--x: .a.b) { .gap { top: 0 } }
+@supports (--x: a b) and (--x:a  b) { .same-gap { top: 0 } }
+@supports selector(a .b) and (a: b) and (a: b) { .function { top: 0 } }
+@supports (not (a: b)) or (NOT (a: b)) { .not { top: 0 } }
+@supports (width: calc(1px + 2%)) and (width: calc(1px + 2%)) { .calc { top: 0 } }
+@supports (position: -webkit-sticky) or (position: sticky) { .keyword { top: 0 } }
+@supports (position: sticky) or (position: -webkit-sticky) or (x: y) { .keyword-last { top: 0 } }
+@supports (-webkit-mask-image: none) or (mask-image: none) or (-webkit-foo) { .property { top: 0 } }
+@supports ("a": b) or (c d) { .no-declaration { top: 0 } }
+@media (Width: 1px) and (width: 1px) { .case { top: 0 } }
+@media (width>=1px) and (width >= 1px) { .comparison { top: 0 } }
+@container (--Name) and (--name) { .custom { top: 0 } }

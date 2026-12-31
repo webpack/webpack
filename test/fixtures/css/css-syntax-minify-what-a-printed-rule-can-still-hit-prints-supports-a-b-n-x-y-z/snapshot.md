@@ -43,8 +43,8 @@ warning[16,17]:newline-in-string
 ## prints {"mode":"minify"}: code
 
 ```
-@supports((a:"b
-)){x{y:z}}
+@supports(a:"b
+){x{y:z}}
 ```
 
 ## prints {"mode":"copy"}: code
