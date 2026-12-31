@@ -2,7 +2,7 @@
 "webpack": patch
 ---
 
-Fix minified redeclared functions and `?.` and `??` compiled to temporaries, preserve script-global call arguments, and fold small functions, late values, alias reads, strict helper calls, constants, unread writes, function types and statements in one pass.
+Fix minified redeclared functions and `?.` and `??` compiled to temporaries, and fold late values, calls, constants, unread writes, function types and statements in one pass.
 
 <!-- cspell:ignore aryanraj -->
 
