@@ -350,7 +350,7 @@ function stores is typed as kept, by itself. An array, map
 or instance it captured is E0373 unless it is cast `Move<F>`, Rust's `move ||`,
 which takes it over; one only lent is E0521, and assigning to a captured `let`
 once the closure is made E0506, as the closure would not see it. A
-field tagged `@unsafe` is a raw pointer to what another owns, Rust's `*mut
+field typed `RawPointer<T>` is a raw pointer to what another owns, Rust's `*mut
 T`: writes copy the pointer and let nothing go, reads lend it unchecked, and
 its class's drop skips it, as the parser's fields of the caller's arrays are.
 A `const x = f()` of an `f` giving `CompiledAs<T, null>` is never built, and `x
@@ -869,11 +869,13 @@ for the statement. A cast to a type without its record, `/** @type {string |
 number} */ (this.value)`, stops the program at one. What a `WeakReference<T>`'s instance
 holds is kept past the statement only once the instance has a name (E0716).
 
-One tag has no type yet and stays a tag: `@unsafe`, Rust's `unsafe`, on a
-function or a field. `Drop` is a `[Symbol.dispose]()` method (see
+`@returns {Unsafe<T>}` is Rust's `unsafe { … }` around a function's whole body.
+The compiler reads it as `T`; the checker of `README.md`, which refuses changing
+a `static mut` elsewhere, lets that function. `Drop` is a `[Symbol.dispose]()` method (see
 [Drops](#drops)). Every tag a type or that method replaced, `@borrow` and `@b`,
 `@borrowMut` and `@bm`, `@mut`, `@move` and `@m`, `@once` and `@o`, `@cell`,
-`@shared`, `@outlives` and `@drop`, is refused wherever it is written, with
+`@shared`, `@outlives`, `@drop` and `@unsafe`, and a lifetime outside a type,
+`/** 'static */`, is refused wherever it is written, with
 what to write instead:
 
 | Id               | Rule                                  | Rust          |
@@ -881,7 +883,7 @@ what to write instead:
 | `removed-marker` | Ownership is a type, never an old tag | the type says |
 
 A method takes `this` as `&mut self` when it writes a field short of a
-`Cell<T>`, `RefCell<T>`, `RawPointer<T>`, `@unsafe` or `Shared` one, calls a built-in mutator on one
+`Cell<T>`, `RefCell<T>`, `RawPointer<T>` or `Shared` one, calls a built-in mutator on one
 (`push`, `set`), lends one where `&mut` is wanted, or calls such a method,
 inherited or reached through a field; a setter always does, and a getter's
 own writes fill caches. An override and the method it overrides take `this`
@@ -892,7 +894,7 @@ through is `&mut self` too.
 
 A write through a holder is one to its root, `b.inner.size = 1` as `b`'s,
 as Rust's `&` is deep: a field reached through a `Cell<T>`, `RefCell<T>`,
-`RawPointer<T>`, `@unsafe` or `Shared` one is the exception. `nested.js` beside `nested.rs` holds the cases.
+`RawPointer<T>` or `Shared` one is the exception. `nested.js` beside `nested.rs` holds the cases.
 
 | Code  | Found when                                                                                                                           |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -905,9 +907,7 @@ as Rust's `&` is deep: a field reached through a `Cell<T>`, `RefCell<T>`,
 | E0507 | moving out of a borrow                                                                                                               |
 
 A value moved on one path only is released at its scope's end by a drop flag,
-as Rust does: the moved-from local is set to `0`. A lifetime may sit in its own comment beside
-the declaration's JSDoc, `/** 'static */ /** @type {T[]} */ const x = [];`, but
-TypeScript then reads only the closer block. `test/fixtures/ironclad-borrows/`
+as Rust does: the moved-from local is set to `0`. `test/fixtures/ironclad-borrows/`
 holds twins of ironclad's cases with a `main.rs` rustc rejects with the same 15
 errors, in the same order. A move inside one arm of `?:`, `&&` or `||` counts
 as made on every path, so it can be reported where Rust would not.

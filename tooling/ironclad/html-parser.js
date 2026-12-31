@@ -136,6 +136,8 @@ const loadHtmlParser = async (compiled) => {
 	const settle = (input) => {
 		copyScalars(lentState, state);
 		state._input = input;
+		// `loc` makes its own on first use, over this source.
+		state._locConverter = undefined;
 		// What the path decoded and kept read the tree that is gone.
 		state._xmlAttributeValues.length = 0;
 		// Every cursor the path kept reads a tree that is gone.

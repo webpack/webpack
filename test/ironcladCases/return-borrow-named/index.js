@@ -5,7 +5,7 @@
 /**
  * @param {Borrowed<{ id: number }, "a">} left one item
  * @param {Borrowed<{ id: number }>} right another
- * @returns {{ id: number }} 'a `left`, when `right` agrees
+ * @returns {Borrowed<{ id: number }, "a">} `left`, when `right` agrees
  */
 const checked = (left, right) => {
 	void right.id;

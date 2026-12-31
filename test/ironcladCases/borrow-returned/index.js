@@ -7,7 +7,7 @@ const picked = [];
 
 /**
  * @param {Borrowed<{ id: number }[], "a">} items lent for the call
- * @returns {{ id: number }} 'a the first of them
+ * @returns {Borrowed<{ id: number }, "a">} the first of them
  */
 const first = (items) => items[0];
 

@@ -94,8 +94,8 @@ const docBefore = (code, comments, position, cast = false) => {
  * @property {Map<string, Set<number>>} lentMutably each function's and method's parameters lent as `&mut`, by bare name: a call names the callee, never its class
  * @property {Map<string, string>} aliases each class by another name
  * @property {Set<string>} sharedClasses the `Shared` ones
- * @property {Set<string>} interiorFields fields a holder writes through `&self`: `RefCell<T>` and `@unsafe` ones
- * @property {Set<string>} rawFields `@unsafe` ones alone: a raw pointer, whose `&mut` calls still want `&mut self`
+ * @property {Set<string>} interiorFields fields a holder writes through `&self`: `RefCell<T>` and `RawPointer<T>` ones
+ * @property {Set<string>} rawFields `RawPointer<T>` ones alone: a raw pointer, whose `&mut` calls still want `&mut self`
  * @property {{ field: string, type: string }[]} typedFields each field with the class its type names
  */
 
@@ -309,7 +309,7 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
 					parameterNames(site, init)
 				);
 			},
-			// `/** @unsafe @type {T} */ this.f = …`: a field written through `&self`.
+			// `/** @type {RefCell<T>} */ this.f = …`: a field written through `&self`.
 			[NodeType.ExpressionStatement]: (site) => {
 				const expression = site.field(0, Field.expression, site.node);
 				if (site.type(expression) !== NodeType.AssignmentExpression) return;

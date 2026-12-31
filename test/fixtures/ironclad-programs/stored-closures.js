@@ -2,7 +2,7 @@
 
 // What the JavaScript parser's constructor does: a closure kept in a field
 // past its function, as Rust's `move` closure; a field pointing at the
-// caller's array, `@unsafe`; a fast path compiled code never takes, behind
+// caller's array, `RawPointer<T>`; a fast path compiled code never takes, behind
 // a function whose `@returns` is `CompiledAs<T, null>`; `f || null`; and a callback taking a base
 // class where its subclass is passed.
 

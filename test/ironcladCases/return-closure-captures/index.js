@@ -12,7 +12,7 @@ const reader = (item) =>
 
 /**
  * @param {Borrowed<{ id: number }, "a">} item an item
- * @returns {() => number} 'a reads its id
+ * @returns {Borrowed<() => number, "a">} reads its id
  */
 const namedReader = (item) =>
 	/** @type {Move<() => number>} */ (() => item.id);

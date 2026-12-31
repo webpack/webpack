@@ -93,6 +93,8 @@ export type RawPointer<T> = T;
 export type Once<F> = F;
 /** Rust's `move ||`: a closure that owns what it captures, written on its cast. */
 export type Move<F> = F;
+/** Rust's `unsafe { … }` around a whole body: what a function that changes a `static mut` gives, `@returns {Unsafe<void>}`. */
+export type Unsafe<T> = T;
 /** A class whose every instance is counted as `ReferenceCounted<T>` is: `implements Shared`. */
 export interface Shared {}
 /** A class only Node.js runs, left out of compiled code as Rust's `#[cfg]` does: `implements NodeOnly`. */

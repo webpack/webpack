@@ -30,14 +30,13 @@ function getSharedConfig(name) {
 	return sharedConfig;
 }
 
-// The JSDoc tags `eslint-config-webpack` defines, and ironclad's markers
-// (`@drop`, `@unsafe`) and tags, which `tooling/ironclad` reads off the same comments.
+// The JSDoc tags `eslint-config-webpack` defines, and ironclad's
+// `@ironclad`, a file's mode, which `tooling/ironclad` reads off the same comments.
 const definedTags = [
 	...config
 		.flat(Infinity)
 		.filter((entry) => entry.rules && entry.rules["jsdoc/check-tag-names"])
 		.flatMap((entry) => entry.rules["jsdoc/check-tag-names"][1].definedTags),
-	...ironcladMarkers.MARKERS,
 	...ironcladMarkers.COMPILER_TAGS
 ];
 

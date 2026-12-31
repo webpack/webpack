@@ -6,7 +6,7 @@
 /**
  * @param {Borrowed<{ id: number }, "a">} first one value
  * @param {Borrowed<{ id: number }>} second another
- * @returns {{ id: number }} 'a whichever has the larger id
+ * @returns {Borrowed<{ id: number }, "a">} whichever has the larger id
  */
 const larger = (first, second) => (first.id > second.id ? first : second);
 

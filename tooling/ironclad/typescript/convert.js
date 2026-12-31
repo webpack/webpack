@@ -65,7 +65,7 @@ const BUILT_IN_GENERICS = new Set([
 // The types `ironclad.d.ts` declares are known by name in every file.
 const DECLARATIONS = /(?:^|\/)ironclad(?:\.d\.ts)?$/;
 // What the compiler reads of a JSDoc in a TypeScript file: no types.
-const KEPT_TAG = /@(?:ironclad\s+[^\n*]+|unsafe\b)/g;
+const KEPT_TAG = /@ironclad\s+[^\n*]+/g;
 const MODIFIERS_KEPT = new Set(["async", "get", "set", "static"]);
 const WORD = /[\w$]/;
 

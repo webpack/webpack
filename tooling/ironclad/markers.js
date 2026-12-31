@@ -10,10 +10,6 @@
  * reads markers shares one definition of what each spelling means.
  */
 
-// The ownership tag that has no type yet: `@unsafe`, Rust's `unsafe`. Every
-// other marker is written as a type, and `Drop` as `[Symbol.dispose]()`.
-const MARKERS = ["unsafe"];
-
 // Each tag that ownership was once written with, and what replaced it.
 const REMOVED_MARKERS = new Map([
 	["b", "type it `Borrowed<T>`"],
@@ -37,17 +33,18 @@ const REMOVED_MARKERS = new Map([
 	[
 		"shared",
 		"write `@implements {Shared}` on the class, or type it `ReferenceCounted<T>`"
+	],
+	[
+		"unsafe",
+		"type a field `RawPointer<T>`, and what a function gives `@returns {Unsafe<T>}`"
 	]
 ]);
 
-// Tags the compiler reads that are no ownership marker: `@ironclad strict` and
-// `@ironclad dynamic`, the mode of a whole file.
+// The tags the compiler reads: `@ironclad strict` and `@ironclad dynamic`, the
+// mode of a whole file. Everything else it reads is a type.
 const COMPILER_TAGS = ["ironclad"];
 
-// A JSDoc tag, so `@unsafe` counts and `docs@unsafe` does not.
-const MARKER_REGEXP = new RegExp(`(?:^|[\\s*])@(${MARKERS.join("|")})\\b`);
-
-// Longest first, so `borrowMut` is never read as `borrow` followed by `Mut`.
+// A JSDoc tag, so `@mut` counts and `docs@mut` does not; longest first, so `borrowMut` is never read as `borrow` followed by `Mut`.
 const REMOVED_MARKER_REGEXP = new RegExp(
 	`(?:^|[\\s*])@(${[...REMOVED_MARKERS.keys()]
 		.sort((a, b) => b.length - a.length)
@@ -63,8 +60,8 @@ const COMPILED_TAG_REGEXP =
 // satisfy it.
 const STATIC_LIFETIME = "'static";
 
-// A lifetime written on its own before a declaration: `/** 'static */`.
-const LIFETIME_REGEXP = /(?:^|[\s*])('static)(?![\w$])/;
+// A lifetime once written on its own before a declaration: `/** 'static */`.
+const BARE_LIFETIME_REGEXP = /(?:^|[\s*])'static(?![\w$'])/g;
 
 // Expressions whose value is always an object, so a `FinalizationRegistry` can
 // hold them. Everything else is either a primitive — `register` throws on one —
@@ -96,6 +93,11 @@ const removedMarkers = (text) => [
 			match[1] === "never"
 				? "write `@implements {NodeOnly}` on the class, or `@returns {CompiledAs<T, never>}` on the overload"
 				: "type it `CompiledAs<T, U>`, what it is to ironclad second"
+	})),
+	...Array.from(text.matchAll(BARE_LIFETIME_REGEXP), (match) => ({
+		tag: STATIC_LIFETIME,
+		at: match.index + match[0].indexOf("'"),
+		hint: 'name it as its type\'s second argument, `RefCell<T, "static">`'
 	}))
 ];
 
@@ -112,7 +114,8 @@ const OWNERSHIP_TYPES = new Map([
 	["RefCell", "cell"],
 	["RawPointer", "unsafe"],
 	["Once", "once"],
-	["Move", "move"]
+	["Move", "move"],
+	["Unsafe", null]
 ]);
 
 const OWNERSHIP_TYPE_REGEXP = new RegExp(
@@ -180,8 +183,11 @@ const isNodeOnlyOverload = (text) => {
 	return compiledAs !== null && compiledAs.compiled === "never";
 };
 
-// A field that is a raw pointer, Rust's `*mut T`: `@unsafe`, or typed `RawPointer<T>`.
-const RAW_FIELD_REGEXP = /(?:^|[\s*])(?:@unsafe\b|@type\s*\{\s*RawPointer\s*<)/;
+// A field that is a raw pointer, Rust's `*mut T`: typed `RawPointer<T>`.
+const RAW_FIELD_REGEXP = /(?:^|[\s*])@type\s*\{\s*RawPointer\s*</;
+
+// A function whose body is Rust's `unsafe`: what it gives is typed `Unsafe<T>`.
+const UNSAFE_FUNCTION_REGEXP = /(?:^|[\s*])@returns?\s*\{\s*Unsafe\s*</;
 
 // A field written through a shared borrow, Rust's `Cell`: typed `Cell<T>` or
 // `RefCell<T>`.
@@ -478,14 +484,12 @@ const typeFieldMarker = (written, key) => {
 module.exports = {
 	CELL_FIELD_REGEXP,
 	COMPILER_TAGS,
-	LIFETIME_REGEXP,
-	MARKERS,
-	MARKER_REGEXP,
 	NODE_ONLY_CLASS_REGEXP,
 	OBJECT_SITE_TYPES,
 	RAW_FIELD_REGEXP,
 	SHARED_CLASS_REGEXP,
 	STATIC_LIFETIME,
+	UNSAFE_FUNCTION_REGEXP,
 	WEAK_FIELD_REGEXP,
 	compiledAsOf,
 	compiledValues,

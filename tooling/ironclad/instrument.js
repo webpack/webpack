@@ -24,10 +24,9 @@ const LocConverter = require("../../lib/util/LocConverter");
 const coverage = require("./coverage");
 const { isDisposeSymbol } = require("./impls");
 const {
-	LIFETIME_REGEXP,
-	MARKER_REGEXP,
 	OBJECT_SITE_TYPES,
 	STATIC_LIFETIME,
+	UNSAFE_FUNCTION_REGEXP,
 	fieldMarker,
 	lifetimeOf,
 	namedMarkers,
@@ -127,9 +126,6 @@ const isMethodBody = (site) => {
 /** @typedef {{ declared: string | null, lifetime: string | null, mutable: boolean }} Annotation */
 /** @typedef {{ name: string, mutable: Set<string>, borrowed: Set<string>, borrowedMut: Set<string>, mutableSelf: boolean }} FunctionContract what a function's JSDoc says about its parameters and `this` */
 
-// Every marker tag in a comment, however many it writes.
-const ALL_MARKERS_REGEXP = new RegExp(MARKER_REGEXP.source, "g");
-
 /**
  * @param {string} code source
  * @param {Comment[]} comments its comments, in source order
@@ -172,7 +168,7 @@ const jsdocType = (text, tag, name) => {
  * @returns {Annotation | null} marker and lifetime written immediately before it
  */
 const annotationAt = (code, comments, position, field) => {
-	// Every comment run up against the site counts: `/** 'static */ /** @type {T} */`.
+	// Every comment run up against the site counts, not the closest alone.
 	let text = "";
 	let edge = position;
 	for (let index = comments.length - 1; index >= 0; index--) {
@@ -193,22 +189,14 @@ const annotationAt = (code, comments, position, field) => {
 					mutable: own === "mut"
 				};
 	}
-	const markers = allMatches(ALL_MARKERS_REGEXP, text)
-		// `@unsafe p` names a parameter of the function the comment documents.
-		.filter(
-			(match) =>
-				!/^[ \t]+[A-Za-z_$]/.test(text.slice(match.index + match[0].length))
-		)
-		.map((match) => match[1]);
 	// `/** @type {Mutable<T>} */`: the marker its type's wrapper stands for.
-	markers.push(...typeMarkers(text));
-	const lifetime = LIFETIME_REGEXP.exec(text);
+	const markers = typeMarkers(text);
 	// `/** @type {RefCell<T, "static">} */`: the lifetime its type names.
-	const typedLifetime = lifetime ? lifetime[1] : typeLifetime(text);
-	if (markers.length === 0 && typedLifetime === null) return null;
+	const lifetime = typeLifetime(text);
+	if (markers.length === 0 && lifetime === null) return null;
 	return {
 		declared: markers.find((name) => name !== "mut") || null,
-		lifetime: typedLifetime,
+		lifetime,
 		mutable: markers.includes("mut")
 	};
 };
@@ -218,18 +206,6 @@ const annotationAt = (code, comments, position, field) => {
  * @returns {boolean} whether it types the function itself `Move<F>`, Rust's `move ||`
  */
 const hasMoveMarker = (text) => typeMarker(text) === "move";
-
-/**
- * @param {string} text a JSDoc comment's text
- * @param {string} kind a marker, as the tools spell it
- * @returns {boolean} whether it says that marker of the function itself, naming no parameter
- */
-const hasMarker = (text, kind) =>
-	allMatches(ALL_MARKERS_REGEXP, text).some(
-		(match) =>
-			match[1] === kind &&
-			!/^[ \t]+[A-Za-z_$]/.test(text.slice(match.index + match[0].length))
-	);
 
 // The drop method's key as written, Rust's `impl Drop`.
 const DISPOSE_KEY = "[Symbol.dispose]";
@@ -335,9 +311,7 @@ const FUNCTION_HOLDERS = new Set([
 	NodeType.VariableDeclaration,
 	NodeType.VariableDeclarator
 ]);
-// Lifetimes named on `@returns`, with its `{type}` dropped so `{'a' | 'b'}` reads as types.
 const RETURNS_REGEXP = /@returns?\b([^\n]*)/g;
-const RETURN_LIFETIME_REGEXP = /'[A-Za-z_$][\w$]*/g;
 
 /**
  * @param {RegExp} regexp a global regexp
@@ -386,8 +360,7 @@ const docOf = (code, comments, site) => {
 };
 
 /**
- * The marker a value's cast gives its binding: only the wrapper of its type,
- * as a bare marker on a value is misplaced.
+ * The marker a value's cast gives its binding: the wrapper of its type.
  * @param {string} code source
  * @param {Comment[]} comments its comments, in source order
  * @param {number} position where the value starts
@@ -724,7 +697,7 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Map<number, string>} callbacks each function passed straight to a built-in callback method, to that call's range
  * @property {Set<number>} moveClosures where each function marked `Move<F>`, Rust's `move ||`, starts
  * @property {Map<number, string>} dropMethods each class with a `[Symbol.dispose]()` method, by where the class starts, to that method's key
- * @property {Set<number>} unsafeFunctions where each function marked `@unsafe` starts
+ * @property {Set<number>} unsafeFunctions where each function giving `Unsafe<T>` starts
  * @property {Set<number>} unassigned where each `let` declared without a value starts, Rust's `let x;`
  * @property {Set<number>} compoundWrites where each identifier `x += …` or `x++` both reads and writes starts
  * @property {Map<number, ClassMembers>} classMembers each class declaring a `_` member or a `RefCell<T>` field, by where it starts
@@ -1658,124 +1631,28 @@ const overlaps = (borrowed, used) =>
 	borrowed.startsWith(`${used}.`) ||
 	used.startsWith(`${borrowed}.`);
 
-// What a declaration may say of its binding or value.
-const DECLARATION_MARKERS = new Set(["'static"]);
-
-// Where each marker belongs, for the report on one written anywhere else.
-const MARKER_HOMES = new Map([
-	[
-		"'static",
-		"a lifetime goes before the declaration of what keeps the value, as Rust's `static CACHE`, or as its type's second argument, `RefCell<T, \"static\">`"
-	],
-	[
-		"unsafe",
-		"Rust's `unsafe` covers code: write it in the JSDoc of the function whose body breaks the rules on purpose"
-	]
-]);
-
 /**
- * Reports each marker written where no rule reads it, or behind a `@type` block
- * TypeScript then no longer sees, and each ownership tag a type has replaced.
+ * Reports each ownership tag, and bare lifetime, a type has replaced.
  * @param {string} code source
  * @param {Comment[]} comments all of its comments
- * @param {Map<number, "declaration" | "function" | "name" | "field">} anchors what may carry a marker, by where it starts
  * @param {string} file name to report under
  */
-const reportMisplacedMarkers = (code, comments, anchors, file) => {
+const reportRemovedMarkers = (code, comments, file) => {
 	/** @type {LocConverter | undefined} */
 	let locations;
-	/** @type {Map<number, Comment>} */
-	const commentAt = new Map(
-		comments.map((comment) => [comment.start, comment])
-	);
-	for (const [index, comment] of comments.entries()) {
+	for (const comment of comments) {
 		if (!code.startsWith("/**", comment.start)) continue;
-		const text = comment.value;
-		/** @type {{ marker: string, kind: string, named: boolean, at: number, gone: string | null }[]} */
-		const found = removedMarkers(text).map(({ tag, at, hint }) => ({
-			marker: tag,
-			kind: tag,
-			named: false,
-			at,
-			gone: hint
-		}));
-		for (const match of allMatches(ALL_MARKERS_REGEXP, text)) {
-			const named = /^[ \t]+[A-Za-z_$]/.test(
-				text.slice(match.index + match[0].length)
-			);
-			found.push({
-				marker: `@${match[1]}`,
-				kind: match[1],
-				named,
-				at: match.index + match[0].indexOf("@"),
-				gone: null
-			});
-		}
-		const lifetime = LIFETIME_REGEXP.exec(text);
-		// After a parameter's name it is that parameter's, read with its marker.
-		if (lifetime && found.every((entry) => !entry.named)) {
-			found.push({
-				marker: "'static",
-				kind: "'static",
-				named: false,
-				at: lifetime.index + lifetime[0].indexOf("'"),
-				gone: null
-			});
-		}
-		if (found.length === 0) continue;
-		// What the comment stands before: past other comments and grouping parens.
-		let position = comment.end;
-		for (;;) {
-			while (/\s/.test(code[position] || "")) position++;
-			if (anchors.has(position)) break;
-			const next = commentAt.get(position);
-			if (next !== undefined) {
-				position = next.end;
-			} else if (code[position] === "(") {
-				position++;
-			} else {
-				break;
-			}
-		}
-		const home = anchors.get(position);
-		const previous = index > 0 ? comments[index - 1] : undefined;
-		const hidesType =
-			home === "declaration" &&
-			previous !== undefined &&
-			/^\s*$/.test(code.slice(previous.end, comment.start)) &&
-			/(?:^|[\s*])@type\b/.test(previous.value);
-		for (const entry of found) {
-			/** @type {string | null} */
-			let hint = null;
-			if (entry.gone !== null) {
-				hint = entry.gone;
-			} else if (hidesType) {
-				hint =
-					"TypeScript reads only the JSDoc block closest to the declaration, so this one hides the `@type` above it; write the marker in that block, or before it";
-			} else if (home === "function") {
-				// A function's JSDoc reads every marker.
-			} else if (entry.named) {
-				hint = "a marker naming a parameter belongs in that function's JSDoc";
-			} else if (
-				home === "declaration" &&
-				DECLARATION_MARKERS.has(entry.kind)
-			) {
-				// `'static` belongs here.
-			} else {
-				hint = /** @type {string} */ (MARKER_HOMES.get(entry.kind));
-			}
-			if (hint === null) continue;
+		for (const { tag, at, hint } of removedMarkers(comment.value)) {
 			if (locations === undefined) {
 				locations = new LocConverter(code, "javascript");
 			}
-			const location = locations.get(comment.start + 2 + entry.at);
-			runtime.defineMisplaced({
+			const location = locations.get(comment.start + 2 + at);
+			runtime.defineRemoved({
 				column: location.column + 1,
 				file,
 				hint,
 				line: location.line,
-				marker: entry.marker,
-				removed: entry.gone !== null
+				marker: tag
 			});
 		}
 	}
@@ -1913,9 +1790,6 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	};
 	/** @type {ScopeAnalysis | undefined} */
 	let analysis;
-	// What may carry a marker, by where it starts: what a comment before it means.
-	/** @type {Map<number, "declaration" | "function" | "name" | "field">} */
-	const anchors = new Map();
 	/**
 	 * @param {JavascriptPath} site the path
 	 * @param {number} source the expression a value is moved out of
@@ -2029,30 +1903,13 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			}
 		}
 		if (doc && hasMoveMarker(doc.value)) facts.moveClosures.add(start);
-		if (doc && hasMarker(doc.value, "unsafe")) facts.unsafeFunctions.add(start);
+		if (doc && UNSAFE_FUNCTION_REGEXP.test(doc.value)) {
+			facts.unsafeFunctions.add(start);
+		}
 		// `[Symbol.dispose]() {…}` is the class's `impl Drop`.
 		const holder = classOfMethod(site);
 		if (holder !== null && holder.method === DISPOSE_KEY) {
 			facts.dropMethods.set(holder.start, holder.method);
-		}
-		anchors.set(start, "function");
-		// Its JSDoc may sit on what holds it: a method, a declaration or an assignment.
-		const parent = site.parent;
-		if (parent !== null) {
-			const parentType = site.type(parent);
-			if (
-				parentType === NodeType.MethodDefinition ||
-				parentType === NodeType.Property ||
-				parentType === NodeType.PropertyDefinition
-			) {
-				anchors.set(site.start(parent), "function");
-			} else if (
-				parentType === NodeType.VariableDeclarator ||
-				parentType === NodeType.AssignmentExpression
-			) {
-				const holder = site.ancestor(1);
-				if (holder) anchors.set(site.start(holder), "function");
-			}
 		}
 		for (const parameter of listOf(site, site.node, Field.params)) {
 			for (const name of patternNames(site, parameter)) {
@@ -2060,7 +1917,6 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 					kind: "parameter",
 					function: start
 				});
-				anchors.set(site.start(name), "name");
 			}
 		}
 	};
@@ -2276,7 +2132,6 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		) {
 			return;
 		}
-		anchors.set(site.start(statement), "field");
 		const annotation = annotationAt(code, comments, site.start(statement));
 		if (annotation && annotation.declared === "cell") {
 			const name = site.name(child(site, left, Field.property));
@@ -2384,11 +2239,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 					const id = child(site, declarator, Field.id);
 					const init = child(site, declarator, Field.init);
 					const destructured = site.type(id) !== NodeType.Identifier;
-					if (anchors.get(site.start(declaration)) !== "function") {
-						anchors.set(site.start(declaration), "declaration");
-					}
 					for (const name of patternNames(site, id)) {
-						if (destructured) anchors.set(site.start(name), "name");
 						facts.declared.set(site.start(name), {
 							kind: "variable",
 							declaration: site.start(declaration),
@@ -2556,7 +2407,6 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 				},
 				[NodeType.PropertyDefinition]: (site) => {
 					const key = child(site, site.node, Field.key);
-					anchors.set(site.start(), "field");
 					const owner = site.ancestor(1);
 					if (owner && !site.flag(Flag.computed)) {
 						recordPrivate(
@@ -2642,7 +2492,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	} catch (err) {
 		throw instrumentationError(file, err);
 	}
-	reportMisplacedMarkers(code, comments, anchors, file);
+	reportRemovedMarkers(code, comments, file);
 	const { contracts } = facts;
 	/** @type {Map<number, number>} */
 	let bindingOf;
@@ -2879,7 +2729,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	const record = (site) => {
 		const node = site.node;
 		const location = locationOf(site);
-		// Only a declaration says what its value is: `/** 'static */ const cache`,
+		// Only a declaration says what its value is: `/** @type {RefCell<T, "static">} */ const cache`,
 		// Rust's `static CACHE`. A move is the callee's to say, in its signature.
 		const declaration = statementStart(site);
 		const written =
@@ -2972,10 +2822,6 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 				const typed = /^\s*\{(.*)\}/.exec(returns[1]);
 				const named = typed === null ? null : lifetimeOf(typed[1]);
 				if (named !== null) returnLifetimes.add(named);
-				const text = returns[1].replace(/\{[^}]*\}/g, "");
-				for (const lifetime of allMatches(RETURN_LIFETIME_REGEXP, text)) {
-					returnLifetimes.add(lifetime[0]);
-				}
 			}
 			// `@param {Borrowed<T, "a: b">} p`: Rust's `<'a: 'b>`, the bound where `'a` is.
 			for (const { lifetime, outlives } of namedMarkers(doc.value)) {
@@ -3174,7 +3020,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			frameBodies.set(site.start(), site.start(child(site, node, Field.body)));
 		}
 		const frameName = `${RUNTIME_GLOBAL}Frame${site.start()}`;
-		// An `@unsafe` function is listed with how often it ran.
+		// An `Unsafe<T>` function is listed with how often it ran.
 		if (facts.unsafeFunctions.has(site.start())) {
 			const location = locationOf(site);
 			const id = runtime.defineUnsafe({
@@ -3337,9 +3183,9 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	};
 
 	/**
-	 * Rust's `unsafe` is lexical: a closure inside an `@unsafe` function is too.
+	 * Rust's `unsafe` is lexical: a closure inside an `Unsafe<T>` function is too.
 	 * @param {JavascriptPath} site the path
-	 * @returns {boolean} whether it sits in a function marked `@unsafe`
+	 * @returns {boolean} whether it sits in a function giving `Unsafe<T>`
 	 */
 	const insideUnsafe = (site) => {
 		for (let level = 0; ; level++) {

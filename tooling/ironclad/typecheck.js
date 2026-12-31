@@ -1710,7 +1710,7 @@ const moduleFactsOf = (filename) => {
  * @property {Set<string>} borrowFields each field a constructor keeps a `Borrowed<T, "a">` in, `Class.field`: Rust's `&'a T`
  * @property {Set<string>} weakFields each field typed `WeakReference<C>`, `Class.field`: Rust's `Weak<C>`
  * @property {(CountedClass & { line: number, column: number })[]} counted each class it types `ReferenceCounted<C>` or `WeakReference<C>`
- * @property {Set<string>} rawFields each field tagged `@unsafe`, `Class.field`: a raw pointer to what another owns, Rust's `*mut T`
+ * @property {Set<string>} rawFields each field typed `RawPointer<T>`, `Class.field`: a raw pointer to what another owns, Rust's `*mut T`
  * @property {Set<string>} cfgNull each `const` holding a `CompiledAs<T, null>` function's result, by its `start:end` range: never built
  */
 
@@ -4632,7 +4632,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			const field = site.name(site.field(0, Field.property, left));
 			if (fields.has(field)) continue;
 			const fieldDoc = docBefore(code, comments, site.start(statement));
-			// `@unsafe`: a raw pointer to what another owns, never freed by this one.
+			// `RawPointer<T>`: a raw pointer to what another owns, never freed by this one.
 			if (facts && RAW_FIELD_REGEXP.test(fieldDoc)) {
 				facts.rawFields.add(`${className}.${field}`);
 			}

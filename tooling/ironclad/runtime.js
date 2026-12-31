@@ -140,7 +140,7 @@
 
 /** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381" | "E0616" | "E0624" | "E0053" | "E0004"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced marker" | "removed marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared" | "override signature" | "unused result" | "unused mut" | "non-exhaustive switch"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "removed marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared" | "override signature" | "unused result" | "unused mut" | "non-exhaustive switch"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -157,7 +157,7 @@
  * @property {(Iteration | null)=} iteration loop whose collection changed while it ran
  * @property {(Borrow | null)=} borrow `Borrowed<T>` binding whose owner was written while it lived
  * @property {(ReturnSite | null)=} returnSite function handing back a borrow it may not
- * @property {(Misplaced | null)=} misplaced marker written where it means nothing
+ * @property {(RemovedMarker | null)=} removed ownership tag a type replaced
  * @property {(Closure | null)=} closure closure called after the function it borrows from returned
  * @property {(Drop | null)=} drop class whose `[Symbol.dispose]()` was missed, repeated or followed by a use
  * @property {(DropUse | null)=} dropUse where it was repeated or followed by a use
@@ -165,7 +165,7 @@
  * @property {(IgnoredError | null)=} ignoredError callback's error parameter never read
  * @property {(Mutable | null)=} mutable binding declared `Mutable<T>` that nothing wrote
  * @property {(NonExhaustive | null)=} nonExhaustive `switch` missing a member of its union
- * @property {(Unsafe | null)=} unsafe function marked `@unsafe` that ran
+ * @property {(Unsafe | null)=} unsafe function giving `Unsafe<T>` that ran
  * @property {(Unassigned | null)=} unassigned `let` read before it was assigned
  * @property {(PrivateAccess | null)=} privateAccess `x._y` reached from outside the file its class is declared in
  * @property {Rule} rule the Rust rule broken
@@ -199,7 +199,7 @@
  * @property {number[]} dropsRun per site, instances whose drop ran
  * @property {number[]} usesAfterDrop per use, methods called after the drop
  * @property {number[]} dropsRepeated per use, drops run again
- * @property {number[]} unsafeRuns per `@unsafe` function, how often it ran
+ * @property {number[]} unsafeRuns per `Unsafe<T>` function, how often it ran
  * @property {number[]} unassignedReads per `let x;`, reads before it was assigned
  * @property {number[]} privateReaches per `x._y`, reaches from outside its class's file
  * @property {number[]} heldStrings strings each module-level container holds
@@ -375,24 +375,23 @@ const defineLoan = (descriptor) => {
 };
 
 /**
- * @typedef {object} Misplaced
+ * @typedef {object} RemovedMarker
  * @property {string} file file the comment is written in
  * @property {number} line 1-based line of the marker
  * @property {number} column 1-based column of the marker
  * @property {string} marker the marker as written
- * @property {string} hint where it belongs, or the type that replaced it
- * @property {boolean} removed whether it is an ownership tag a type replaced, refused wherever it is written
+ * @property {string} hint the type that replaced it
  */
 
-/** @type {Misplaced[]} */
-const misplacedMarkers = [];
+/** @type {RemovedMarker[]} */
+const removedMarkers = [];
 
 /**
- * A marker written where no rule reads it, found while instrumenting.
- * @param {Misplaced} descriptor where it is and where it belongs
+ * An ownership tag a type replaced, found while instrumenting.
+ * @param {RemovedMarker} descriptor where it is and what replaced it
  */
-const defineMisplaced = (descriptor) => {
-	misplacedMarkers.push(descriptor);
+const defineRemoved = (descriptor) => {
+	removedMarkers.push(descriptor);
 };
 
 /**
@@ -419,7 +418,7 @@ const track = (value, id) => {
 			loading.push(object);
 		}
 	}
-	// What a module makes while it loads is `'static`; `/** 'static */` says so on purpose.
+	// What a module makes while it loads is `'static`; `RefCell<T, "static">` says so on purpose.
 	if (evaluating > 0 || site.lifetime === STATIC_LIFETIME) {
 		staticObjects.add(object);
 		if (site.lifetime === STATIC_LIFETIME) acknowledgedObjects.add(object);
@@ -513,7 +512,7 @@ const createSharedHandler = (site) => {
 	);
 };
 
-// The `'static` objects held on purpose: declared `/** 'static */`, or stored into one.
+// The `'static` objects held on purpose: declared `RefCell<T, "static">`, or stored into one.
 /** @type {WeakSet<EXPECTED_OBJECT>} */
 const acknowledgedObjects = new WeakSet();
 
@@ -2136,7 +2135,7 @@ const callerLocation = (entry) => {
 };
 
 /**
- * A function marked `@unsafe`, Rust's `unsafe`: where the rules Rust lifts there
+ * A function giving `Unsafe<T>`, Rust's `unsafe`: where the rules Rust lifts there
  * are not checked.
  * @typedef {object} Unsafe
  * @property {string} file file it is written in
@@ -2159,7 +2158,7 @@ const defineUnsafe = (descriptor) => {
 };
 
 /**
- * On entry to an `@unsafe` function.
+ * On entry to an `Unsafe<T>` function.
  * @param {number} id the function
  */
 const unsafeRan = (id) => {
@@ -3321,13 +3320,13 @@ const violations = (baseline, stage) => {
 			}
 		}
 		// Where it is written is known before anything runs.
-		for (const marker of misplacedMarkers) {
+		for (const marker of removedMarkers) {
 			found.push({
 				site: null,
 				binding: null,
 				loan: null,
-				misplaced: marker,
-				rule: marker.removed ? "removed marker" : "misplaced marker",
+				removed: marker,
+				rule: "removed marker",
 				objects: 1
 			});
 		}
@@ -3625,7 +3624,7 @@ const violations = (baseline, stage) => {
 	return found;
 };
 
-/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | Misplaced | Closure | Drop | Unsafe | Unassigned | PrivateAccess | DropUse | Override | IgnoredError | Mutable | NonExhaustive} Entry */
+/** @typedef {Site | Loan | Binding | Movable | FieldMove | Iteration | Borrow | ReturnSite | RemovedMarker | Closure | Drop | Unsafe | Unassigned | PrivateAccess | DropUse | Override | IgnoredError | Mutable | NonExhaustive} Entry */
 
 /**
  * @param {Violation} violation what broke
@@ -3640,7 +3639,7 @@ const entryOf = (violation) =>
 	violation.iteration ||
 	violation.borrow ||
 	violation.returnSite ||
-	violation.misplaced ||
+	violation.removed ||
 	violation.closure ||
 	violation.nonExhaustive ||
 	violation.mutable ||
@@ -3788,7 +3787,7 @@ const formatAudit = (result) => {
 							? "borrow"
 							: violation.returnSite
 								? "function"
-								: violation.misplaced
+								: violation.removed
 									? "comment"
 									: violation.closure
 										? "closure"
@@ -3833,7 +3832,7 @@ const formatAudit = (result) => {
 			total.objects,
 			rule === "strings held by static"
 				? "string"
-				: rule === "misplaced marker" || rule === "removed marker"
+				: rule === "removed marker"
 					? "marker"
 					: "object"
 		);
@@ -4058,19 +4057,19 @@ const MARKER_TYPES = new Map([
 	["borrowMut", "MutablyBorrowed"],
 	["cell", "RefCell"],
 	["move", "Owned"],
+	["mut", "Mutable"],
 	["once", "Once"],
-	["shared", "ReferenceCounted"]
+	["shared", "ReferenceCounted"],
+	["unsafe", "RawPointer"]
 ]);
 
 /**
  * @param {string | null} kind a marker, as the tools spell it
  * @param {string | null} lifetime the lifetime written with it
- * @returns {string} the type it is written as and its lifetime, `Borrowed 'a`; a tag still written as one, `@unsafe`
+ * @returns {string} the type it is written as and its lifetime, `Borrowed 'a`
  */
 const markerLabel = (kind, lifetime) =>
-	[kind && (MARKER_TYPES.get(kind) || `@${kind}`), lifetime]
-		.filter(Boolean)
-		.join(" ");
+	[kind && MARKER_TYPES.get(kind), lifetime].filter(Boolean).join(" ");
 
 /**
  * @param {number} count how many
@@ -4092,7 +4091,7 @@ const describeViolation = ({
 	dropUse,
 	privateAccess,
 	unassigned: unassignedBinding,
-	misplaced,
+	removed,
 	closure,
 	drop,
 	unsafe,
@@ -4108,11 +4107,7 @@ const describeViolation = ({
 	objects,
 	characters = 0
 }) => {
-	if (misplaced) {
-		return misplaced.removed
-			? `\`${misplaced.marker}\` is gone: ${misplaced.hint}`
-			: `\`${misplaced.marker}\` is misplaced: ${misplaced.hint}`;
-	}
+	if (removed) return `\`${removed.marker}\` is gone: ${removed.hint}`;
 	if (switchStatement) {
 		const missing = switchStatement.missing
 			.map((member) => `\`"${member}"\``)
@@ -4161,7 +4156,7 @@ const describeViolation = ({
 		)} before anything was assigned to it, but Rust reads a \`let\` only once every path has assigned it; assign it first, or declare \`let ${name} = undefined\` when it may stay unset, Rust's \`Option\``;
 	}
 	if (unsafe) {
-		return `\`${unsafe.name}\` is \`@unsafe\` and ran ${plural(
+		return `\`${unsafe.name}\` gives \`Unsafe<T>\` and ran ${plural(
 			objects,
 			"time"
 		)}: a \`static mut\` it changes is not checked there, as in Rust's \`unsafe\``;
@@ -4606,11 +4601,11 @@ module.exports = {
 	defineIgnoredError,
 	defineIteration,
 	defineLoan,
-	defineMisplaced,
 	defineMovable,
 	defineMutable,
 	defineNonExhaustive,
 	definePrivateAccess,
+	defineRemoved,
 	defineReturn,
 	defineSite,
 	defineSource,

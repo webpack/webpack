@@ -3387,14 +3387,14 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			return false;
 		};
 
-		// Each field tagged `@unsafe`, `Class.field`: a raw pointer to what another owns.
+		// Each field typed `RawPointer<T>`, `Class.field`: a raw pointer to what another owns.
 		/** @type {Set<string>} */
 		const rawFields = new Set();
 
 		/**
 		 * @param {string} className a class
 		 * @param {string} field one of its fields
-		 * @returns {boolean} whether the field is `@unsafe`, its class's or a base's: a raw pointer
+		 * @returns {boolean} whether the field is a `RawPointer<T>`, its class's or a base's: a raw pointer
 		 */
 		const isRawField = (className, field) => {
 			for (
@@ -11758,7 +11758,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					const { address } = placeOf(target, true);
 					const holder = typeAt(site.field(0, Field.object, target));
 					const field = site.name(site.field(0, Field.property, target));
-					// An `@unsafe` field takes the pointer as it is: nothing moves, nothing is let go.
+					// A `RawPointer<T>` field takes the pointer as it is: nothing moves, nothing is let go.
 					if (isRawField(/** @type {string} */ (unwrapped(holder)), field)) {
 						const value = isUndefined(right)
 							? module.i32.const(0)
@@ -17730,7 +17730,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					}
 					// `b.inner.size = 1` writes through every holder to the binding at
 					// its root, as Rust's `&` is deep; a field reached through a `RefCell<T>`,
-					// `@unsafe` or `Shared` one is interior mutable, and stops it.
+					// `RawPointer<T>` or `Shared` one is interior mutable, and stops it.
 					let root = object;
 					while (site.type(root) === NodeType.MemberExpression) {
 						const holder = site.field(0, Field.object, root);
@@ -24402,7 +24402,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									});
 									continue;
 								}
-								// An `@unsafe` field's pointer is lent as it is, mutably, unchecked.
+								// A `RawPointer<T>` field's pointer is lent as it is, mutably, unchecked.
 								const raw =
 									owned &&
 									field &&

@@ -284,30 +284,28 @@ describe("ironclad/instrument", () => {
 			const site = ironcladRuntime.sites[ironcladRuntime.sites.length - 1];
 			return [site.declared, site.lifetime];
 		};
-		expect(annotation("/** 'static */\nconst a = new Map();")).toEqual([
-			null,
-			"'static"
-		]);
-		expect(
-			annotation('/** @type {Mutable<number[], "static">} */\nconst b = [];')
-		).toEqual([null, "'static"]);
-		// One JSDoc block with the type, which TypeScript reads as well.
 		expect(
 			annotation(
-				"/**\n * 'static\n * @type {Map<string, number>}\n */\nconst c = new Map();"
+				'/** @type {RefCell<Map<string, number>, "static">} */\nconst a = new Map();'
 			)
 		).toEqual([null, "'static"]);
 		expect(
+			annotation('/** @type {Mutable<number[], "static">} */\nconst b = [];')
+		).toEqual([null, "'static"]);
+		// A lifetime outside a type says nothing.
+		expect(annotation("/** 'static */\nconst c = new Map();")).toEqual([
+			null,
+			null
+		]);
+		expect(
 			annotation("/** @type {Once<() => void>} */\nconst d = () => {};")
 		).toEqual(["once", null]);
-		// On the value, a lifetime means nothing; a tag a type replaced, nothing anywhere.
-		expect(annotation("const e = /** 'static */ {};")).toEqual([null, null]);
+		// A tag a type replaced means nothing anywhere.
 		expect(annotation("/** @once */\nconst f = () => {};")).toEqual([
 			null,
 			null
 		]);
 		expect(annotation("list.push(/** @move */ {});")).toEqual([null, null]);
-		expect(annotation("const g = /** 'staticky */ {};")).toEqual([null, null]);
 	});
 
 	it("lends each parameter a function's JSDoc borrows", () => {
@@ -430,7 +428,7 @@ describe("ironclad/instrument", () => {
 				'\t * @param {Borrowed<object, "a">} value lent',
 				'\t * @param {Borrowed<object, "b">} other lent',
 				'\t * @param {MutablyBorrowed<object, "static">} kept kept',
-				"\t * @returns {'b' | object} 'a",
+				'\t * @returns {Borrowed<object, "a">} \'b in its text names none',
 				"\t */",
 				"\tpick(value, other, kept) { return value; }",
 				"};"
@@ -3082,7 +3080,7 @@ describe("ironclad/compiled programs", () => {
 				child !== 0;
 				child = A.child(++i, node)
 			) {
-				let line = `${A.type(child)} ${A.name(child)} ${A.value(child)} ${A.textOf(Part.publicId, child)}`;
+				let line = `${A.type(child)} ${A.loc(child)} ${A.name(child)} ${A.value(child)} ${A.textOf(Part.publicId, child)}`;
 				for (let k = 0; k < A.fieldCount(Field.attributes, child); k++) {
 					const attribute = A.field(k, Field.attributes, child);
 					line += ` ${A.name(attribute)}=${A.value(attribute)}`;
@@ -3805,7 +3803,7 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
-	it("matches Node.js on a closure kept in a field past its function, an `@unsafe` field and a fast path never compiled", async () => {
+	it("matches Node.js on a closure kept in a field past its function, a `RawPointer<T>` field and a fast path never compiled", async () => {
 		const fs = require("fs");
 		const {
 			compile,
@@ -5658,14 +5656,16 @@ describe("ironclad/subset", () => {
 	it("refuses an ownership tag a type replaced, naming the type", () => {
 		expect(
 			checkSubset(
-				"/**\n * @borrow input\n * @param {number[]} input read\n * @returns {number} its length\n */\nconst size = (input) => input.length;\n/** @cell */\nlet count = size([]);\n",
+				"/**\n * @borrow input\n * @param {number[]} input read\n * @returns {number} its length\n */\nconst size = (input) => input.length;\n/** @cell */\nlet count = size([]);\n/** @unsafe */\nlet raw = 1;\n/** 'static */\nlet kept = 2;\n/** @type {'static'} no lifetime */\n",
 				FIXTURE
 			).map(({ line, column, rule, message }) =>
 				[`${line}:${column}`, rule, message].join(" ")
 			)
 		).toEqual([
 			"2:4 removed-marker `@borrow` is gone: type it `Borrowed<T>`",
-			"7:5 removed-marker `@cell` is gone: type it `Cell<T>` for a string, number or boolean, else `RefCell<T>`"
+			"7:5 removed-marker `@cell` is gone: type it `Cell<T>` for a string, number or boolean, else `RefCell<T>`",
+			"9:5 removed-marker `@unsafe` is gone: type a field `RawPointer<T>`, and what a function gives `@returns {Unsafe<T>}`",
+			"11:5 removed-marker `'static` is gone: name it as its type's second argument, `RefCell<T, \"static\">`"
 		]);
 	});
 
@@ -6271,6 +6271,7 @@ describe("ironclad/ownership types", () => {
 			compiled: "number"
 		});
 		expect(markers.compiledAsOf("Borrowed<Node>")).toBeNull();
+		expect(markers.withoutOwnership("Unsafe<number[]>")).toBe("number[]");
 		expect(markers.withoutOwnership("CompiledAs<RegExp | null, null>")).toBe(
 			"RegExp | null"
 		);

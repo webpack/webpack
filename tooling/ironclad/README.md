@@ -149,7 +149,7 @@ TypeScript loads none of it.
 | decorators, JSX                                                                               | refused (`typescript-syntax`)                                                              | refused (`typescript-syntax`)                    |
 
 A JSDoc in a TypeScript file types nothing, as for TypeScript: only `@ironclad`
-and `@unsafe` are read from it. An import that nothing reads as a value is left
+is read from it. An import that nothing reads as a value is left
 out. `./a`, `./a.js` and `./a.ts` find `a.ts`: first for a TypeScript file, as
 TypeScript does, and after `a.js` for a JavaScript file, as Node.js runs that one.
 A JavaScript file that takes only types from `a.ts` names it `./a`, `./a.ts` or,
@@ -492,7 +492,7 @@ is any:
 compiler.js
   13:27  error[E0594]  `normalizeOptions` wrote through `options` in 3 calls, but `Borrowed<T>` is read-only; type it `MutablyBorrowed<T>` or stop writing  mutated-borrow
   24:18  error[E0521]  `measure` kept 3 objects it only borrowed as `module`; a borrow ends with the call — take it as `Owned<T>` or let go of it   kept-borrow
-  65:18  warning       3 objects of 3 allocated here outlived the run, held by a closure; release them, declare what keeps them `/** 'static */`, …  leak
+  65:18  warning       3 objects of 3 allocated here outlived the run, held by a closure; release them, type what keeps them `Owned<T, "static">`, …  leak
 
 ✖ 3 problems (2 errors, 1 warning)
 ```
@@ -527,7 +527,7 @@ writes it; a leak has none, since safe Rust may leak:
 | … — a `&mut self` method called (`push`, `set`, `sort`) | E0596                                                                                                                      |
 | mutable call on immutable, mutable borrow of immutable  | E0596                                                                                                                      |
 | freed static                                            | E0597                                                                                                                      |
-| misplaced marker                                        | none: a marker Rust could not even place there, or one that hides a `@type` from TypeScript                                |
+| removed marker                                          | none: a tag a type replaced                                                                                                |
 
 `--details` adds the counts behind them: per annotated parameter how often it
 was passed, written through, in conflict and still alive, and per allocation site
@@ -537,9 +537,9 @@ how many objects it made and how many are alive after `run()` and `dispose()`.
 
 Rust puts ownership on values and borrows in signatures, and so does ironclad,
 as types `ironclad.d.ts` declares; [`SUBSET.md`](./SUBSET.md#ownership)
-lists them. Only `@unsafe` is still a tag; `Drop` is a `[Symbol.dispose]()`
-method, and any other ownership tag, such as `@borrow`, `@mut` or `@drop`, is
-refused with what to write instead.
+lists them. `Drop` is a `[Symbol.dispose]()` method. No comment tag says
+anything of ownership: one such as `@borrow`, `@mut` or `@unsafe`, or a lifetime
+outside a type, is refused with what to write instead.
 
 **Defaults**, when nothing is written, are Rust's:
 
@@ -552,8 +552,7 @@ refused with what to write instead.
 binding, `static` on the item — as its `@type`, or as a cast of its
 initializer, `const err = /** @type {Mutable<E>} */ (new SyntaxError(m))`. A
 comment between `@type` and the declaration hides the type from TypeScript,
-which reads only the closest block, so a lifetime written there, `/** 'static
-*/`, is reported as a misplaced marker.
+which reads only the closest block.
 
 ```js
 /** @type {RefCell<Map<string, number>, "static">} */
@@ -612,7 +611,7 @@ scope while `b` is still used. What outlives a run is never an error, since safe
 Rust rejects no leak: a module-level container's contents are `held by static` —
 the strings it gains counted, as no registry can watch a string (what it holds
 at the end against what it held before the run, literals excluded) — and
-`/** 'static */` on the container says it is held on purpose, as Rust's
+`Owned<T, "static">` on the container says it is held on purpose, as Rust's
 `static CACHE` does. Numbers, strings
 and functions are `Copy`.
 Ownership is judged per value, so a function called again starts afresh. Each name a pattern binds is a binding of its own —
@@ -707,9 +706,9 @@ new owner.
 while the module loads is its initializer, and changing it afterwards needs
 `RefCell<T>` on its declaration — a `static` behind a `Mutex`. `Mutable<T>` on
 it is `static mut`, which Rust lets code change only in `unsafe`: E0133.
-`/** @unsafe */` in a function's JSDoc is Rust's `fn f() { unsafe { … } }`:
+`@returns {Unsafe<T>}` on a function is Rust's `fn f() { unsafe { … } }`:
 inside it, and in the closures it holds, a `static mut` may be changed. Every
-other rule still applies, and each `@unsafe` function that ran is listed as a
+other rule still applies, and each such function that ran is listed as a
 warning, so code nothing checked is never silent.
 
 | type of a module's binding | Rust                 | changed after load |
