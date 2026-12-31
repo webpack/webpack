@@ -19,7 +19,7 @@ const { instantiate } = require("./instantiate");
 
 /** @import { CompiledModule, FieldCopier } from "./instantiate.js" */
 /** @typedef {typeof import("../../lib/javascript/syntax-parser")} JavascriptParserExports */
-/** @import { CollectedComment, ReportedComment, SyntaxTree, TreeValue } from "../../lib/javascript/syntax-parser.js" */
+/** @import { CollectedComment, ReportedComment, SyntaxTree, Token, TokenType, TreeValue } from "../../lib/javascript/syntax-parser.js" */
 
 const ENTRY = path.join(__dirname, "js-parser-entry.js");
 const PARSER = path.join(__dirname, "../../lib/javascript/syntax-parser.js");
@@ -198,6 +198,43 @@ const loadJsParser = async (compiled) => {
 				return null;
 		}
 	};
+	// Each token type of the library by its label, which the compiled one's says too.
+	/** @type {Map<string, TokenType>} */
+	const typesByLabel = new Map(
+		Object.values(javascript.tokTypes).map((type) => [type.label, type])
+	);
+	/**
+	 * A token the compiled parse gave, as `onToken` receives one on Node.js. The
+	 * `bigint` and `RegExp` compiled code builds none of are built here.
+	 * @param {Token} given it, its fields read or copied out of WebAssembly
+	 * @returns {Token} the token
+	 */
+	const tokenOf = ({ type, value, start, end, loc, range }) => {
+		/** @type {Token} */
+		const token = Object.create(javascript.Token.prototype);
+		const { label } = type;
+		token.type = /** @type {TokenType} */ (typesByLabel.get(label));
+		token.value = value === undefined ? undefined : value;
+		if (label === "num" && typeof value === "string") {
+			token.value = BigInt(value);
+		} else if (label === "regexp") {
+			const { pattern, flags } =
+				/** @type {{ pattern: string, flags: string }} */ (value);
+			/** @type {RegExp | null} */
+			let built = null;
+			try {
+				built = new RegExp(pattern, flags);
+			} catch (_err) {
+				// V8 builds none: the token holds `null`, as on Node.js.
+			}
+			token.value = { pattern, flags, value: built };
+		}
+		token.start = start;
+		token.end = end;
+		if (loc !== undefined) token.loc = loc;
+		if (range !== undefined) token.range = range;
+		return token;
+	};
 	/**
 	 * Each value is read out of WebAssembly when first asked for: copying them
 	 * all cost more than the parse. Node.js clears a tree's values when the
@@ -327,28 +364,49 @@ const loadJsParser = async (compiled) => {
 						: undefined;
 					/** @type {ReportedComment[]} */
 					const lentReported = [];
+					const { onToken } = options;
+					/** @type {Token[]} */
+					const lentTokens = [];
 					parses++;
-					const program = located(
-						input,
-						() =>
-							/** @type {number} */ (
-								wasm.parse(
-									input,
-									pos,
-									collected === undefined && reported === undefined
-										? options
-										: {
-												...options,
-												...(collected !== undefined && {
-													comments: lentComments
-												}),
-												...(reported !== undefined && {
-													onComment: lentReported
-												})
-											}
+					/** @type {number} */
+					let program;
+					try {
+						program = located(
+							input,
+							() =>
+								/** @type {number} */ (
+									wasm.parse(
+										input,
+										pos,
+										collected === undefined &&
+											reported === undefined &&
+											!onToken
+											? options
+											: {
+													...options,
+													...(collected !== undefined && {
+														comments: lentComments
+													}),
+													...(reported !== undefined && {
+														onComment: lentReported
+													}),
+													...(onToken && {
+														onToken: Array.isArray(onToken)
+															? lentTokens
+															: (/** @type {Token} */ token) => {
+																	onToken(tokenOf(token));
+																}
+													})
+												}
+									)
 								)
-							)
-					);
+						);
+					} finally {
+						// Those before an error are given too, as on Node.js.
+						if (Array.isArray(onToken)) {
+							for (const token of lentTokens) onToken.push(tokenOf(token));
+						}
+					}
 					// Copied back in a record's field order; pushed again in acorn's.
 					if (reported !== undefined) {
 						for (const {

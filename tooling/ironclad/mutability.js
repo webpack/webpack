@@ -24,7 +24,7 @@ const {
 	namedMarkers,
 	typeMarker
 } = require("./markers");
-const { withLinkedSteps } = require("./steps");
+const { LINKED_READ, withLinkedSteps } = require("./steps");
 
 const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
 const JavascriptSourceProcessor = syntax.SourceProcessor;
@@ -540,7 +540,11 @@ const mutatingMethods = (sources) => {
 				/** @type {string | null} */
 				let calleeName = null;
 				if (site.type(callee) === NodeType.Identifier) {
-					calleeName = site.name(callee);
+					// `getEdits().adopt(this)`, its file required on first use, is linked as
+					// `getEdits$_$adopt(this)`: `adopt` is what that file declares.
+					calleeName = /** @type {string} */ (
+						site.name(callee).split(LINKED_READ).pop()
+					);
 				} else if (
 					site.type(callee) === NodeType.MemberExpression &&
 					!site.flag(Flag.computed, callee)

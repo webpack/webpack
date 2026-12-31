@@ -257,8 +257,9 @@ is a number, as the parser's `Statement` and `Expression` are its tree ids in
 compiled code; a generic one, `TreeChild<N>`, too. `CompiledAs<void, undefined>`
 compiles a function returning nothing as one doing nothing, as the parser's
 warning compiled code has no console to print. A host's array of a class's instances is
-lent empty and written back as plain objects: each field but the slots, and
-each getter of a string, number or boolean.
+lent empty and written back as plain objects: each field but the slots and
+functions, what a field holds copied too, and each getter of a string, number or
+boolean.
 
 A number, a string and at most one record or class, `string | number | bigint
 | R | null`, is one NaN-boxed double, as an engine holds a JavaScript value:
@@ -266,9 +267,15 @@ a number is itself, a string or record a pointer in a NaN of its own, a
 bigint its digits. `typeof x === "string"`, `"number"` and `"object"` tell
 them apart and narrow `x`, and of `string | number` the side where one
 fails, an `else` or `?:`, reads the other; `x === word` compares the string
-it holds. A
-boxed field holds its string once more and owns its record, letting go of
-the old value when written; `null` and `undefined` are one value there.
+it holds, and two such values compare as JavaScript's do. `string | R` of a
+record, with no number, is held so too. Its string, record or class is counted,
+as Rust's `Rc`: each field, item, entry and local holding the value is one
+holder more, `this.last = this.value`, and the last to let go frees it. A
+function returning one gives the caller a holder, and an argument is lent. The
+record keeps its count beside its fields, wherever else it is used. A class
+with a `[Symbol.dispose]()` method, or keeping a `Borrowed<T, "a">`, cannot be
+counted, so a second holder of such a value is refused. `null` and `undefined`
+are one value there.
 
 A union of classes, `Variable | Label | null`, is one pointer to an instance of
 any, as Rust's `enum` of a `Box` each: every class it holds starts with a word
@@ -856,11 +863,10 @@ use what is lent first. What frees nothing is let be:
 - a call the host makes back, for a class whose instances no module object,
   kept closure or export parameter reaches: it only makes its own.
 
-A boxed value, `string | number | Mark`, borrows for its record alone: its
-string is counted, and comparing it reads no record. A cast to a type without
-that record, `/** @type {string | number} */ (this.value)`, stops the program at
-one. One hole is left there: a record in a boxed value stored in a second place,
-`this.last = this.value`, is freed by both. What a `WeakReference<T>`'s instance
+A value of several types, `string | number | Mark`, is held by the local it is
+given, so its field may be written meanwhile; what reads it in place borrows it
+for the statement. A cast to a type without its record, `/** @type {string |
+number} */ (this.value)`, stops the program at one. What a `WeakReference<T>`'s instance
 holds is kept past the statement only once the instance has a name (E0716).
 
 One tag has no type yet and stays a tag: `@unsafe`, Rust's `unsafe`, on a
@@ -1038,7 +1044,7 @@ absent one stops the program; with `= []` in place of `null`, it is Rust's
 `mem::take`, a new empty array left behind; with a call making one of its
 type, or a local of it, it is `mem::replace`. A field's string or boxed value passed
 to a call is held once more until the statement ends, so the callee may write
-the field, and a local record passed where a boxed value goes moves in.
+the field.
 `String(x)` of a boxed value writes its string, number or boolean.
 **`null` differs there:** a boxed `null` is its `undefined`, so `String`
 writes `"undefined"` where Node.js writes `"null"`. A cast of a boxed value to

@@ -73,6 +73,7 @@ const {
 	ABSENT_FLOAT_BITS,
 	ABSENT_INTEGER,
 	BOXED_BOOL,
+	BOXED_POINTER,
 	BOXED_STRING,
 	EMPTY_HANDLE,
 	HOST_MATH,
@@ -80,6 +81,7 @@ const {
 	arrayOrFunctionOf,
 	boolClassOf,
 	boxedOf,
+	boxedPointersIn,
 	floatLiteralOf,
 	isBitsAcross,
 	isBoolLiteral,
@@ -226,7 +228,6 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {number} start where it is declared, where a missed drop is reported
  * @property {LiftedClosure=} closure the closure it names, called by it and never read
  * @property {boolean=} raw whether it copies a raw pointer of module state, whose borrows go unchecked as in `unsafe`
- * @property {number=} keeper for a boxed value, the local owning the new string last written into it
  * @property {number=} once for a function value or closure typed `Once<F>`, Rust's `FnOnce`, how deep the function declaring it is: a call moves it
  * @property {boolean=} using whether `using` declares it: its `[Symbol.dispose]()` runs at its scope's end, so it never moves out
  */
@@ -892,7 +893,12 @@ const wasmType = (type, binaryen) => {
 // The table of functions passed as values.
 const TABLE = "ironclad.table";
 
-const BOXED_POINTER = 0x7ff7;
+/**
+ * @param {string | null} type a type
+ * @returns {boolean} whether a value of it is held as one of several types, perhaps absent
+ */
+const isBoxed = (type) =>
+	type !== null && boxedOf(unwrapped(type) || type) !== null;
 // Deeper than any list in a list: a borrow of all a place holds.
 const DEEPEST = 64;
 
@@ -3435,8 +3441,62 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		const isBorrowing = (type) =>
 			type !== null && borrowingClasses.has(unwrapped(type) || type);
 
+		// Each record or class a value of several types may hold, `string | R`.
+		/** @type {Set<string>} */
+		const boxedTypes = new Set();
+		// Each of those whose holders cannot be counted, and why.
+		/** @type {Map<string, string>} */
+		const singleHeld = new Map();
+		/**
+		 * Counts the holders of each record and class a value of several types may
+		 * hold, as its strings are: a copy of one is one holder more, Rust's `Rc`.
+		 */
+		const countBoxed = () => {
+			for (const name of boxedTypes) {
+				if (!programClasses.has(name)) continue;
+				/** @type {Set<string>} */
+				const members = new Set();
+				if (name.startsWith("record#")) {
+					const family = programForms.get(name) || name;
+					members.add(family);
+					for (const [form, base] of programForms) {
+						if (base === family) members.add(form);
+					}
+				} else {
+					for (const member of UNION_CLASSES.get(name) || [name]) {
+						members.add(member);
+					}
+					// Its family with it, and each class a union holds with one of those.
+					for (const member of members) {
+						const parent = programParents.get(member);
+						if (parent !== undefined) members.add(parent);
+						for (const other of familyOf(member)) members.add(other);
+						for (const [union, held] of UNION_CLASSES) {
+							if (!programClasses.has(union) || !held.includes(member)) {
+								continue;
+							}
+							for (const other of held) members.add(other);
+						}
+					}
+				}
+				const reason = [...members].some((member) =>
+					programMethods.has(`${member}.${DROP_METHOD}`)
+				)
+					? "has a `[Symbol.dispose]()` method"
+					: [...members].some((member) => borrowingClasses.has(member))
+						? 'keeps a `Borrowed<T, "a">`'
+						: null;
+				if (reason !== null) {
+					singleHeld.set(name, reason);
+					continue;
+				}
+				for (const member of members) programShared.add(member);
+			}
+		};
+
 		// Once every program file's classes are recorded: ids, layouts and `[Symbol.dispose]()` methods.
 		const layOutClasses = () => {
+			countBoxed();
 			for (const className of borrowingClasses) {
 				for (const member of familyOf(className)) borrowingClasses.add(member);
 			}
@@ -3655,6 +3715,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				share(element);
 				return;
 			}
+			const box = boxedOf(named);
+			if (box !== null) {
+				if (box.pointer !== null) share(box.pointer);
+				return;
+			}
 			if (!programClasses.has(named) || named in sharedClasses) return;
 			const layout =
 				/** @type {{ fields: Map<string, { offset: number, type: string | null }> }} */ (
@@ -3664,6 +3729,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			sharedClasses[named] = {
 				drop,
 				getters: [],
+				...(programStatic.has(named) && { isStatic: true }),
 				...(named.startsWith("record#") && { leftOut: droppedOf(named) }),
 				fields: Array.from(layout.fields, ([name, field]) => ({
 					name,
@@ -3683,7 +3749,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			}
 			// A class's fields are typed: `addClass` refuses one that is not.
 			for (const field of layout.fields.values()) {
-				share(/** @type {string} */ (field.type));
+				if (field.type !== null) share(field.type);
 			}
 		};
 
@@ -4212,6 +4278,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				if (type === MATCH) usesMatches = true;
 				// The value may come from a call, `release(list.pop())`: it still runs.
 				if (programStatic.has(type)) return module.drop(value);
+				if (boxedOf(type) !== null) {
+					return module.call(boxedGlue(type), [value], binaryen.none);
+				}
 				return module.call(
 					type === "string"
 						? `${STRINGS_PREFIX}stringRelease`
@@ -4268,6 +4337,60 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									)
 						)
 					])
+				);
+				return name;
+			});
+
+			/**
+			 * A boxed value held once more: its string or record counted.
+			 * @param {string} type a boxed type, perhaps `| undefined`
+			 * @returns {string} the function's name, the function added the first time
+			 */
+			const boxedHold = separately((/** @type {string} */ type) => {
+				const { pointer } = /** @type {{ pointer: string | null }} */ (
+					boxedOf(optionalBase(type) || type)
+				);
+				const name = `ironclad.hold.boxed:${pointer || "string"}`;
+				if (module.getFunction(name) !== 0) return name;
+				usesStrings = true;
+				const bits = () =>
+					module.i64.reinterpret(module.local.get(0, binaryen.f64));
+				const tagIs = (/** @type {number} */ tag) =>
+					module.i32.eq(
+						module.i32.wrap(
+							module.i64.shr_u(bits(), module.i64.const(BigInt(48)))
+						),
+						module.i32.const(tag)
+					);
+				const at = pointer === null ? 0 : holdersAt(pointer);
+				const held = () => module.i32.wrap(bits());
+				module.addFunction(
+					name,
+					binaryen.f64,
+					binaryen.none,
+					[],
+					module.if(
+						tagIs(BOXED_STRING),
+						module.call(
+							`${STRINGS_PREFIX}stringRetain`,
+							[held()],
+							binaryen.none
+						),
+						pointer === null || programStatic.has(pointer)
+							? undefined
+							: module.if(
+									tagIs(BOXED_POINTER),
+									module.i32.store(
+										at,
+										4,
+										held(),
+										module.i32.add(
+											module.i32.load(at, 4, held()),
+											module.i32.const(1)
+										)
+									)
+								)
+					)
 				);
 				return name;
 			});
@@ -4372,6 +4495,17 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			});
 
 			/**
+			 * @param {string} type a type owning something
+			 * @param {number} offset where one is
+			 * @param {ExpressionRef} pointer from there
+			 * @returns {ExpressionRef} it, read
+			 */
+			const loadOwned = (type, offset, pointer) =>
+				isBoxed(type)
+					? module.f64.load(offset, 8, pointer)
+					: module.i32.load(offset, 4, pointer);
+
+			/**
 			 * A table type's function releasing each live entry's key and value, by their types.
 			 * @param {string} type a map or set type
 			 * @returns {string | null} its name, the function added the first time; `null` when they own nothing
@@ -4382,7 +4516,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				/** @type {[number, string][]} */
 				const owned = [];
 				if (isOwned(key) || isText(key)) owned.push([LOW, key]);
-				if (value !== null && (isOwned(value) || isText(value))) {
+				if (
+					value !== null &&
+					(isOwned(value) || isText(value) || isBoxed(value))
+				) {
 					owned.push([VALUE, value]);
 				}
 				if (owned.length === 0) return null;
@@ -4416,7 +4553,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								module.block(
 									null,
 									owned.map(([offset, owner]) =>
-										releaseValue(owner, module.i32.load(offset, 4, entry()))
+										releaseValue(owner, loadOwned(owner, offset, entry()))
 									)
 								)
 							),
@@ -6485,12 +6622,6 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					if (passed.length === 0) return;
 					const origin = originOf(binding);
 					const last = lastUseOf(binding.name, binding.start);
-					const boxed = boxedOf(unwrapped(binding.type) || binding.type);
-					// Only a record in a boxed value is borrowed; its string is held apart.
-					const lastRecord =
-						boxed === null || boxed.pointer === null
-							? last
-							: lastUseOf(binding.name, binding.start, readsRecord);
 					boundStates.set(origin, [
 						...(boundStates.get(origin) || []),
 						...passed.map((loan) => ({ ...loan }))
@@ -6507,11 +6638,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						if (loop !== undefined) loan.from = loop.from;
 						heldStates.push({
 							loan,
-							last: tree.homes.has(binding)
-								? Infinity
-								: state !== null && state.startsWith(PLACE)
-									? lastRecord
-									: last,
+							last: tree.homes.has(binding) ? Infinity : last,
 							binding
 						});
 					}
@@ -8304,7 +8431,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					borrowsField(liveOf(given), cast || lowered.type);
 					borrowsItems(liveOf(given), open);
 					// A number, boolean or string read of it borrows nothing on.
-					if (!mayBorrow(lowered.type)) closeStates(lowering.at, open);
+					// Nor does a value of several types a call gives, held for the caller.
+					if (
+						!mayBorrow(lowered.type) ||
+						(lowered.fresh && isBoxed(lowered.type))
+					) {
+						closeStates(lowering.at, open);
+					}
 					lowering.at = at;
 					return lowered;
 				};
@@ -8666,6 +8799,64 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									type: "bool"
 								};
 							}
+							// Two of several types: one string's units, the same number, or one record.
+							if (
+								(operator === "===" || operator === "!==") &&
+								isBoxed(typeAt(left)) &&
+								isBoxed(typeAt(right))
+							) {
+								const type = typeAt(left);
+								const first = addLocal(binaryen.f64);
+								const second = addLocal(binaryen.f64);
+								const get = (/** @type {number} */ local) =>
+									module.local.get(local, binaryen.f64);
+								const bits = (/** @type {number} */ local) =>
+									module.i64.reinterpret(get(local));
+								const same = module.block(
+									null,
+									[
+										module.local.set(
+											first,
+											readsOnly(right)
+												? valueAs(left, type)
+												: heldValue(valueAs(left, type), type)
+										),
+										module.local.set(second, valueAs(right, typeAt(right))),
+										module.if(
+											module.i64.eq(bits(first), bits(second)),
+											// A number that is none equals nothing, itself neither.
+											module.i32.or(
+												module.f64.eq(get(first), get(second)),
+												module.i64.lt_u(
+													module.i64.sub(
+														bits(first),
+														module.i64.const(BigInt(BOXED_BOOL) << BigInt(48))
+													),
+													module.i64.const(
+														BigInt(BOXED_POINTER + 1 - BOXED_BOOL) << BigInt(48)
+													)
+												)
+											),
+											module.if(
+												module.i32.and(
+													boxedIs(get(first), BOXED_STRING),
+													boxedIs(get(second), BOXED_STRING)
+												),
+												equalTexts(
+													module.i32.wrap(bits(first)),
+													module.i32.wrap(bits(second))
+												),
+												module.f64.eq(get(first), get(second))
+											)
+										)
+									],
+									binaryen.i32
+								);
+								return {
+									expression: operator === "===" ? same : module.i32.eqz(same),
+									type: "bool"
+								};
+							}
 							// `value === word` of a boxed value: a string it holds, equal; a
 							// number, the same double.
 							for (const [box, held] of [
@@ -8688,7 +8879,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 										? module.block(
 												null,
 												[
-													module.local.set(boxLocal, valueAs(box, boxType)),
+													module.local.set(
+														boxLocal,
+														readsOnly(held)
+															? valueAs(box, boxType)
+															: heldValue(valueAs(box, boxType), boxType)
+													),
 													module.if(
 														boxedIs(get(), BOXED_STRING),
 														equalTexts(
@@ -9098,36 +9294,6 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
-				 * The local owning the new string a boxed binding last took, released
-				 * with the binding's scope, as an owned string binding is.
-				 * @param {Binding} binding a boxed local
-				 * @returns {number} its keeper's local, `0` until a string is kept
-				 */
-				const keeperOf = (binding) => {
-					if (binding.keeper !== undefined) return binding.keeper;
-					const keeper = addLocal(binaryen.i32);
-					binding.keeper = keeper;
-					let scope = scopes[scopes.length - 1];
-					for (let i = scopes.length - 1; i >= 0; i--) {
-						if (scopes[i].get(binding.name) === binding) {
-							scope = scopes[i];
-							break;
-						}
-					}
-					declare(scope, `#kept:${binding.name}`, {
-						index: keeper,
-						type: "string",
-						global: null,
-						owned: true,
-						mode: "value",
-						mutable: true,
-						name: "",
-						start: binding.start
-					});
-					return keeper;
-				};
-
-				/**
 				 * @param {number} index a local holding a function value
 				 * @returns {ExpressionRef[]} it let go, then none, which a release skips
 				 */
@@ -9287,6 +9453,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 * @returns {ExpressionRef} its code; a new one is released when the statement ends
 				 */
 				const kept = (lowered) => {
+					if (lowered.fresh && isBoxed(lowered.type)) {
+						return heldNew(lowered.expression, lowered.type);
+					}
 					if (!lowered.fresh) return lowered.expression;
 					const temporary = addLocal(binaryen.i32);
 					pendingTemps.push(temporary);
@@ -9297,7 +9466,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				/**
 				 * @param {number} node an expression
 				 * @param {string} type the type wanted
-				 * @param {((temporary: number) => void)=} keep takes a new string's local, kept past the statement
+				 * @param {((temporary: number, none: ExpressionRef) => void)=} keep takes a new value's local and what empties it, kept past the statement
 				 * @returns {ExpressionRef} its code, converted to that type
 				 */
 				const valueAs = (node, type, keep) => {
@@ -9306,9 +9475,14 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					if (
 						boxed !== null &&
 						boxed.pointer !== null &&
-						site.type(liveOf(node)) === NodeType.ObjectExpression
+						(site.type(liveOf(node)) === NodeType.ObjectExpression ||
+							site.type(liveOf(node)) === NodeType.NewExpression)
 					) {
-						return boxPointer(ownedValue(node, boxed.pointer), BOXED_POINTER);
+						return heldNew(
+							boxPointer(ownedValue(node, boxed.pointer), BOXED_POINTER),
+							type,
+							keep
+						);
 					}
 					const kept = keptLiteralOf(node, type);
 					if (kept !== null) {
@@ -9353,10 +9527,18 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						return convert(lowered.expression, typeAt(node), type, node);
 					}
 					// A new string only read here is released when its statement ends.
+					if (lowered.fresh && isBoxed(lowered.type)) {
+						return convert(
+							heldNew(lowered.expression, lowered.type, keep),
+							lowered.type,
+							type,
+							node
+						);
+					}
 					if (lowered.fresh) {
 						const temporary = addLocal(binaryen.i32);
 						if (keep === undefined) pendingTemps.push(temporary);
-						else keep(temporary);
+						else keep(temporary, module.i32.const(0));
 						unwound(temporary, "string");
 						return convert(
 							keep === undefined
@@ -9368,6 +9550,20 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						);
 					}
 					return convert(lowered.expression, lowered.type, type, node);
+				};
+
+				/**
+				 * @param {ExpressionRef} value a new value of several types
+				 * @param {string} type its type
+				 * @param {((temporary: number, none: ExpressionRef) => void)=} keep takes its local and what empties it, kept past the statement
+				 * @returns {ExpressionRef} it, let go of when its statement ends where nothing keeps it
+				 */
+				const heldNew = (value, type, keep) => {
+					const temporary = addLocal(binaryen.f64);
+					if (keep === undefined) pendingOwned.push([temporary, type]);
+					else keep(temporary, module.f64.const(0));
+					unwound(temporary, type);
+					return module.local.tee(temporary, value, binaryen.f64);
 				};
 
 				/**
@@ -9621,7 +9817,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 * @returns {Lowered} it, a string its user owns until `borrowResult` says otherwise
 				 */
 				const calledFor = (target, call, type) => {
-					if (!isText(type)) return { expression: call, type };
+					if (!isText(type)) {
+						return { expression: call, type, fresh: isBoxed(type) };
+					}
 					lentCalls.set(target, (lentCalls.get(target) || 0) + 1);
 					const text = addLocal(binaryen.i32);
 					/** @type {TextLoan} */
@@ -9705,46 +9903,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
-				 * @param {number} use where a boxed local is read
-				 * @param {number} around what reads it
-				 * @returns {boolean} whether its record may be read there, not only what kind it holds or its string or number
-				 */
-				const readsRecord = (use, around) => {
-					const type = site.type(around);
-					if (
-						type === NodeType.TemplateLiteral ||
-						(type === NodeType.UnaryExpression &&
-							site.textOf(Part.operator, around) === "typeof") ||
-						(type === NodeType.BinaryExpression &&
-							/^[!=]==$/.test(String(site.textOf(Part.operator, around))) &&
-							[Field.left, Field.right].some((side) => {
-								const other = site.field(0, side, around);
-								return (
-									site.type(other) === NodeType.Literal || isUndefined(other)
-								);
-							}))
-					) {
-						return false;
-					}
-					const read =
-						facts.types.get(
-							rangeKey(
-								site,
-								type === NodeType.ParenthesizedExpression ? around : use
-							)
-						) || null;
-					return read === null || isFreed(read);
-				};
-
-				/**
 				 * Where a `const` is used last: a use in a loop begun after it lasts to the
 				 * loop's end, and one of a `for`'s own to the end of that.
 				 * @param {string} bound the `const`
 				 * @param {number} declared where its declaration ends
-				 * @param {((use: number, around: number) => boolean)=} counts whether a use counts, given what it is part of
 				 * @returns {number} the position
 				 */
-				const lastUseOf = (bound, declared, counts) => {
+				const lastUseOf = (bound, declared) => {
 					let last = declared;
 					// Past its block another may have its name.
 					let limit = site.end(fn);
@@ -9809,8 +9974,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								type === NodeType.Identifier &&
 								site.start(child) < limit &&
 								!names &&
-								site.name(child) === bound &&
-								(counts === undefined || counts(child, node))
+								site.name(child) === bound
 							) {
 								last = Math.max(last, end, site.end(child));
 							}
@@ -9905,6 +10069,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					for (const [temporary, type] of pendingOwned) {
 						if (isCounted(type)) {
 							current.code.push(...releaseFunction(temporary));
+							continue;
+						}
+						if (isBoxed(type)) {
+							current.code.push(
+								releaseBoxed(temporary, type),
+								module.local.set(temporary, module.f64.const(0))
+							);
 							continue;
 						}
 						current.code.push(
@@ -10472,7 +10643,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							wasmType(returnType, binaryen)
 						),
 						type: returnType,
-						fresh: isText(returnType)
+						fresh: isText(returnType) || isBoxed(returnType)
 					};
 				};
 
@@ -12160,13 +12331,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						return {
 							expression: module.block(null, [
 								module.local.set(where, address),
-								module.local.set(next, valueAs(right, type)),
-								module.if(
-									boxedIs(get(), BOXED_STRING),
-									stringCall("stringRetain", [
-										module.i32.wrap(module.i64.reinterpret(get()))
-									])
-								),
+								module.local.set(next, ownedBoxed(right, type)),
 								module.local.set(
 									held,
 									module.f64.load(0, 8, module.local.get(where, binaryen.i32))
@@ -12429,39 +12594,17 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					}
 					/** @type {ExpressionRef} */
 					let value;
-					// A boxed value borrows its string: a new one is owned by a keeper the
-					// binding's scope releases, the one it replaces let go.
-					if (
-						operator === "=" &&
-						written.global === null &&
-						boxedOf(unwrapped(type) || type) !== null
-					) {
-						/** @type {number | undefined} */
-						let held;
-						const boxedValue = valueAs(right, type, (temporary) => {
-							held = temporary;
-						});
-						if (held === undefined) {
-							return {
-								expression: teeBinding(written, boxedValue, wasm),
-								type
-							};
-						}
-						const keeper = keeperOf(written);
+					// A value of several types is held by its local, the old one let go.
+					if (operator === "=" && isBoxed(type)) {
 						const next = addLocal(wasm);
+						const old = addLocal(wasm);
 						return {
 							expression: module.block(
 								null,
 								[
-									module.local.set(next, boxedValue),
-									stringCall("stringRelease", [
-										module.local.get(keeper, binaryen.i32)
-									]),
-									module.local.set(
-										keeper,
-										module.local.get(held, binaryen.i32)
-									),
-									module.local.set(held, module.i32.const(0)),
+									module.local.set(next, ownedBoxed(right, type)),
+									module.local.set(old, readBinding(written, wasm)),
+									releaseBoxed(old, type),
 									writeBinding(written, module.local.get(next, wasm)),
 									module.local.get(next, wasm)
 								],
@@ -13725,7 +13868,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								wasmType(returnType, binaryen)
 							),
 							type: returnType,
-							fresh: isText(returnType)
+							fresh: isText(returnType) || isBoxed(returnType)
 						};
 					}
 					if (
@@ -14045,7 +14188,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								wasmType(returnType, binaryen)
 							),
 							type: returnType,
-							fresh: isText(returnType)
+							fresh: isText(returnType) || isBoxed(returnType)
 						};
 					}
 					if (owner === "Array" && property === "from" && count === 2) {
@@ -14194,7 +14337,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									wasmType(listed, binaryen)
 								),
 								type: listed,
-								fresh: isText(listed)
+								fresh: isText(listed) || isBoxed(listed)
 							};
 						}
 						throw notSupported(node);
@@ -14530,7 +14673,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									wasm
 								),
 								type: returnType,
-								fresh: isText(returnType)
+								fresh: isText(returnType) || isBoxed(returnType)
 							};
 						}
 						const call = module.call(
@@ -16671,6 +16814,23 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
+				 * @param {string} type a record
+				 * @param {ExpressionRef} record a new one
+				 * @returns {ExpressionRef[]} what gives it its one holder, where those are counted
+				 */
+				const firstHolder = (type, record) =>
+					isShared(type)
+						? [
+								module.i32.store(
+									holdersAt(type),
+									4,
+									record,
+									module.i32.const(1)
+								)
+							]
+						: [];
+
+				/**
 				 * A `Shared` instance read where it is held, one more holder counted.
 				 * @param {number} node a name or a field holding one, perhaps `null`
 				 * @returns {ExpressionRef} the instance, held once more
@@ -16682,10 +16842,14 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					const held = addLocal(binaryen.i32);
 					const get = () => module.local.get(held, binaryen.i32);
 					const at = holdersAt(typeAt(node));
+					const read = lower(node);
 					return module.block(
 						null,
 						[
-							module.local.set(held, lower(node).expression),
+							module.local.set(
+								held,
+								convert(read.expression, read.type, typeAt(node), node)
+							),
 							module.if(
 								get(),
 								module.i32.store(
@@ -17104,17 +17268,6 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							closeStates(0, open);
 							return heldValue(value, type);
 						}
-						const boxedParameter = boxedOf(unwrapped(type) || type);
-						if (
-							boxedParameter !== null &&
-							boxedParameter.pointer !== null &&
-							site.type(arg) === NodeType.Identifier &&
-							lookupLocal(site.name(arg)) &&
-							(unwrapped(lookup(site.name(arg), arg).type) ||
-								lookup(site.name(arg), arg).type) === boxedParameter.pointer
-						) {
-							return boxPointer(moveValue(arg, lent), BOXED_POINTER);
-						}
 						// A default stands in for a number that is `undefined` when passed.
 						const defaulted =
 							called.defaults !== undefined &&
@@ -17231,11 +17384,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 * @returns {ExpressionRef} it, its string held once more until the statement ends
 				 */
 				const heldValue = (value, type, text = addLocal(binaryen.i32)) => {
-					if (!pendingTemps.includes(text)) {
-						pendingTemps.push(text);
-						unwound(text, "string");
-					}
 					if (isText(type)) {
+						if (!pendingTemps.includes(text)) {
+							pendingTemps.push(text);
+							unwound(text, "string");
+						}
 						return module.block(
 							null,
 							[
@@ -17250,24 +17403,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					}
 					const held = addLocal(binaryen.f64);
 					const get = () => module.local.get(held, binaryen.f64);
+					pendingOwned.push([held, type]);
+					unwound(held, type);
 					return module.block(
 						null,
-						[
-							module.local.set(held, value),
-							module.if(
-								boxedIs(get(), BOXED_STRING),
-								module.block(null, [
-									module.local.set(
-										text,
-										module.i32.wrap(module.i64.reinterpret(get()))
-									),
-									stringCall("stringRetain", [
-										module.local.get(text, binaryen.i32)
-									])
-								])
-							),
-							get()
-						],
+						[module.local.set(held, value), holdBoxed(held, type), get()],
 						binaryen.f64
 					);
 				};
@@ -17809,9 +17949,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					if (isOwned(keyType) || isText(keyType)) {
 						existing.push(releaseValue(keyType, key.value()));
 					}
-					if (valueType !== null && (isOwned(valueType) || isText(valueType))) {
+					if (
+						valueType !== null &&
+						(isOwned(valueType) || isText(valueType) || isBoxed(valueType))
+					) {
 						existing.push(
-							releaseValue(valueType, module.i32.load(VALUE, 4, at()))
+							releaseValue(valueType, loadOwned(valueType, VALUE, at()))
 						);
 					}
 					code.push(
@@ -18022,9 +18165,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							[LOW, keyType],
 							[VALUE, valueType]
 						])) {
-							if (owner !== null && (isOwned(owner) || isText(owner))) {
+							if (
+								owner !== null &&
+								(isOwned(owner) || isText(owner) || isBoxed(owner))
+							) {
 								released.push(
-									releaseValue(owner, module.i32.load(offset, 4, at()))
+									releaseValue(owner, loadOwned(owner, offset, at()))
 								);
 							}
 						}
@@ -18044,6 +18190,69 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						};
 					}
 					throw notSupported(node);
+				};
+
+				/**
+				 * @param {number} local the local holding a boxed value
+				 * @param {string} type its type
+				 * @returns {ExpressionRef} what holds it once more
+				 */
+				const holdBoxed = (local, type) => {
+					const { pointer } = /** @type {{ pointer: string | null }} */ (
+						boxedOf(unwrapped(type) || type)
+					);
+					const reason = pointer === null ? undefined : singleHeld.get(pointer);
+					if (reason !== undefined) {
+						throw new Refusal(
+							`a value of several types that holds a \`${pointer}\` cannot have a second holder: that class ${reason}, so its holders are not counted`,
+							lowering.at
+						);
+					}
+					const get = () => module.local.get(local, binaryen.f64);
+					return module.if(
+						module.i64.ge_u(
+							module.i64.reinterpret(get()),
+							module.i64.const(BigInt(BOXED_STRING) << BigInt(48))
+						),
+						module.call(boxedHold(type), [get()], binaryen.none)
+					);
+				};
+
+				/**
+				 * @param {number} node a value of several types something keeps
+				 * @param {string} type its type
+				 * @returns {ExpressionRef} it, its string or record held for that: a new one as it is
+				 */
+				const ownedBoxed = (node, type) => {
+					/** @type {ExpressionRef | undefined} */
+					let emptied;
+					const value = valueAs(node, type, (temporary, none) => {
+						emptied = module.local.set(temporary, none);
+					});
+					const bare = bareOf(node);
+					const given = facts.types.get(rangeKey(site, node)) || "";
+					// A number, a boolean or nothing has no holder to count.
+					if (
+						emptied === undefined &&
+						(isUndefined(bare) ||
+							isLiteral(bare) ||
+							/^(?:[fiu]\d+|bool|NonZeroI32)$/.test(given))
+					) {
+						return value;
+					}
+					const held = addLocal(binaryen.f64);
+					return module.block(
+						null,
+						[
+							module.local.set(held, value),
+							// What a new one was held in lets go of nothing.
+							emptied === undefined
+								? holdBoxed(held, isText(given) ? "f64 | string" : type)
+								: emptied,
+							module.local.get(held, binaryen.f64)
+						],
+						binaryen.f64
+					);
 				};
 
 				/**
@@ -18072,25 +18281,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						);
 					}
 					if (isOwned(type)) return ownedValue(node, type);
-					// A boxed value's string is held once more, as a boxed field's is.
-					if (boxedOf(unwrapped(type) || type) !== null) {
-						const held = addLocal(binaryen.f64);
-						const get = () => module.local.get(held, binaryen.f64);
-						return module.block(
-							null,
-							[
-								module.local.set(held, valueAs(node, type)),
-								module.if(
-									boxedIs(get(), BOXED_STRING),
-									stringCall("stringRetain", [
-										module.i32.wrap(module.i64.reinterpret(get()))
-									])
-								),
-								get()
-							],
-							binaryen.f64
-						);
-					}
+					if (isBoxed(type)) return ownedBoxed(node, type);
 					return valueAs(node, type);
 				};
 
@@ -18628,19 +18819,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 														module.f64.load(0, 8, address())
 													),
 													releaseBoxed(replaced, element),
-													module.if(
-														boxedIs(
-															module.local.get(value, wasm),
-															BOXED_STRING
-														),
-														stringCall("stringRetain", [
-															module.i32.wrap(
-																module.i64.reinterpret(
-																	module.local.get(value, wasm)
-																)
-															)
-														])
-													)
+													holdBoxed(value, element)
 												]
 											: []),
 									storeAt(element, address(), module.local.get(value, wasm)),
@@ -18856,7 +19035,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									wasm
 								),
 								type: listed,
-								fresh: isText(listed)
+								fresh: isText(listed) || isBoxed(listed)
 							};
 						}
 						default: {
@@ -19458,6 +19637,35 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							module.local.get(source, binaryen.i32),
 							module.i32.const(offset)
 						);
+					// A value of several types, or a record counted, is held once more.
+					if (isBoxed(type) || isShared(type)) {
+						const wasm = wasmType(type, binaryen);
+						const value = addLocal(wasm);
+						const count = holdersAt(type);
+						const get = () => module.local.get(value, wasm);
+						return module.block(null, [
+							module.local.set(value, loadAt(type, at())),
+							isBoxed(type)
+								? holdBoxed(value, type)
+								: module.if(
+										get(),
+										module.i32.store(
+											count,
+											4,
+											get(),
+											module.i32.add(
+												module.i32.load(count, 4, get()),
+												module.i32.const(1)
+											)
+										)
+									),
+							storeAt(
+								type,
+								module.i32.add(record, module.i32.const(offset)),
+								get()
+							)
+						]);
+					}
 					if (isOwned(type)) {
 						const base = optionalBase(type) || type;
 						const item = listElement(base);
@@ -19784,6 +19992,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						);
 						const place = placeName(init);
 						for (const [name, key] of place === null ? [] : names) {
+							// A value of several types is held once more by its name.
+							if (isBoxed(facts.types.get(rangeKey(site, name)) || null)) {
+								continue;
+							}
 							lendTo(
 								fields === undefined ? place : `${place}.${key}`,
 								site.name(name),
@@ -19851,6 +20063,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								)
 							);
 						}
+						if (isBoxed(bound)) current.code.push(holdBoxed(local, bound));
 						if (isCounted(bound)) {
 							current.code.push(
 								module.call(
@@ -19876,7 +20089,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							index: local,
 							type: bound,
 							global: null,
-							owned: isText(bound) || isCounted(bound),
+							owned: isText(bound) || isCounted(bound) || isBoxed(bound),
 							mode: owned ? lent : "value",
 							mutable: owned ? lent === "borrowMut" : isLet,
 							name: site.name(name),
@@ -19920,7 +20133,8 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						globals.has(site.name(node)) &&
 						!mutableStatics.has(site.name(node)) &&
 						type.startsWith("record#") &&
-						layouts.has(type)
+						layouts.has(type) &&
+						!isShared(type)
 					) {
 						const { size, fields } =
 							/** @type {{ size: number, fields: Map<string, { offset: number, type: string | null }> }} */ (
@@ -20067,7 +20281,8 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									binaryen.i32
 								)
 							),
-							module.if(module.i32.eqz(get()), module.unreachable())
+							module.if(module.i32.eqz(get()), module.unreachable()),
+							...firstHolder(type, get())
 						];
 						for (const [name, { offset, type: field }] of fields) {
 							const item = written.get(name);
@@ -21583,7 +21798,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							wasmType(returnType, binaryen)
 						),
 						type: returnType,
-						fresh: isText(returnType)
+						fresh: isText(returnType) || isBoxed(returnType)
 					};
 				};
 
@@ -21621,7 +21836,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					return {
 						expression: module.block(null, code, wasm),
 						type: returnType,
-						fresh: isText(returnType)
+						fresh: isText(returnType) || isBoxed(returnType)
 					};
 				};
 
@@ -23169,6 +23384,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 */
 				const releaseBinding = (binding) => {
 					if (isCounted(binding.type)) return releaseFunction(binding.index);
+					if (isBoxed(binding.type)) {
+						return [
+							releaseBoxed(binding.index, binding.type),
+							module.local.set(binding.index, module.f64.const(0))
+						];
+					}
 					const value = () => module.local.get(binding.index, binaryen.i32);
 					/** @type {ExpressionRef[]} */
 					const dropped = [];
@@ -23862,10 +24083,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 													? returnedText(argument)
 													: isCounted(returns)
 														? heldOnce(valueAs(argument, returns))
-														: valueAs(argument, returns);
+														: isBoxed(returns)
+															? ownedBoxed(argument, returns)
+															: valueAs(argument, returns);
 					if (
 						argument !== 0 &&
 						mayBorrow(returns) &&
+						!isBoxed(returns) &&
 						(lendsField || !isOwned(returns))
 					) {
 						for (const place of placesOf(argument)) {
@@ -24105,7 +24329,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 										index,
 										type,
 										global: null,
-										owned: isText(type) || isCounted(type),
+										owned: isText(type) || isCounted(type) || isBoxed(type),
 										mode: "value",
 										mutable: true,
 										name: site.name(id),
@@ -24486,9 +24710,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 										isBrieflyRead(site.name(id), site.end(declarator))
 									);
 								if (isCounted(type) && !isHeld) tested.add(init);
-								// A boxed one borrows its string: a new one goes to its keeper.
-								/** @type {number | undefined} */
-								let held;
+								const several = isBoxed(type);
 								current.code.push(
 									module.local.set(
 										index,
@@ -24496,20 +24718,18 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 											? ownedValue(init, type)
 											: counted
 												? ownedString(init, type, called)
-												: boxedOf(unwrapped(type) || type) === null
-													? isHeld
+												: several
+													? ownedBoxed(init, type)
+													: isHeld
 														? heldOnce(valueAs(init, type))
 														: valueAs(init, type)
-													: valueAs(init, type, (temporary) => {
-															held = temporary;
-														})
 									)
 								);
 								declare(scopes[scopes.length - 1], site.name(id), {
 									index,
 									type,
 									global: null,
-									owned: owned || counted || isHeld,
+									owned: owned || counted || isHeld || several,
 									mode: owned ? "own" : "value",
 									mutable: facts.mutable.has(rangeKey(site, id)),
 									name: site.name(id),
@@ -24521,20 +24741,6 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 										/** @type {Binding} */ (
 											scopes[scopes.length - 1].get(site.name(id))
 										)
-									);
-								}
-								if (held !== undefined) {
-									const keeper = keeperOf(
-										/** @type {Binding} */ (
-											scopes[scopes.length - 1].get(site.name(id))
-										)
-									);
-									current.code.push(
-										module.local.set(
-											keeper,
-											module.local.get(held, binaryen.i32)
-										),
-										module.local.set(held, module.i32.const(0))
 									);
 								}
 								if (owned) {
@@ -25016,21 +25222,25 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							binding.owned ||
 							binding.mode !== "value" ||
 							binding.index < 0 ||
-							(!isText(binding.type) && !isCounted(binding.type)) ||
+							(!isText(binding.type) &&
+								!isCounted(binding.type) &&
+								!isBoxed(binding.type)) ||
 							!assignsTo(fn, parameterName)
 						) {
 							continue;
 						}
 						current.code.push(
-							isCounted(binding.type)
-								? module.call(
-										FUNCTION_RETAIN,
-										[module.local.get(binding.index, binaryen.i64)],
-										binaryen.none
-									)
-								: stringCall("stringRetain", [
-										module.local.get(binding.index, binaryen.i32)
-									])
+							isBoxed(binding.type)
+								? holdBoxed(binding.index, binding.type)
+								: isCounted(binding.type)
+									? module.call(
+											FUNCTION_RETAIN,
+											[module.local.get(binding.index, binaryen.i64)],
+											binaryen.none
+										)
+									: stringCall("stringRetain", [
+											module.local.get(binding.index, binaryen.i32)
+										])
 						);
 						binding.owned = true;
 						ownedLocals.push(binding);
@@ -26015,6 +26225,22 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		}
 		for (const { code: source } of files) {
 			for (const field of selfFieldsOf(source)) selfFields.add(field);
+		}
+		for (const program of files) {
+			if (leftOutFiles.has(program.filename)) continue;
+			const { facts } = checked(program.code, program.filename, false);
+			const written = new Set(facts.types.values());
+			for (const { parameters, returns } of facts.signatures.values()) {
+				for (const type of [returns, ...parameters]) written.add(type);
+			}
+			for (const fields of facts.classes.values()) {
+				for (const type of fields.values()) written.add(type);
+			}
+			for (const type of written) {
+				for (const held of type === null ? [] : boxedPointersIn(type)) {
+					boxedTypes.add(held);
+				}
+			}
 		}
 		layOutClasses();
 		for (const className of exposedClasses) {

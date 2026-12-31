@@ -3406,8 +3406,10 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				];
 				if (
 					!read.includes(null) &&
-					// `boolean | string` too, as acorn's `forInit` is.
+					// `boolean | string` too, as acorn's `forInit` is, and `string | R`.
 					(bool !== "" ||
+						(pointers.length === 1 &&
+							String(pointers[0]).startsWith("record#")) ||
 						read.some((type) =>
 							NUMBER_TYPES.has(/** @type {string} */ (type))
 						)) &&

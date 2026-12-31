@@ -3615,6 +3615,63 @@ describe("ironclad/compiled programs", () => {
 			return JSON.stringify(comments);
 		};
 		expect(reported(facade)).toBe(reported(real));
+		// Acorn's options, which the parser's own type leaves out.
+		const located = {
+			sourceType: /** @type {const} */ ("module"),
+			locations: true,
+			ranges: true
+		};
+		/**
+		 * @param {typeof real} parser the parser
+		 * @param {string} source a program
+		 * @param {boolean} isArray whether they are pushed onto an array, not given to a callback
+		 * @returns {string[]} each token it gives, the `Token` acorn's shape has
+		 */
+		const tokensOf = (parser, source, isArray) => {
+			/** @type {import("../../../lib/javascript/syntax-parser").Token[]} */
+			const tokens = [];
+			try {
+				parser.parseProgram(source, 0, {
+					...located,
+					onToken: isArray
+						? tokens
+						: (token) => {
+								tokens.push(token);
+							}
+				});
+			} catch (_err) {
+				// Those before the error are given too.
+			}
+			return tokens.map((token) =>
+				[
+					token instanceof parser.Token,
+					Object.entries(parser.tokTypes).findIndex(
+						([, type]) => type === token.type
+					),
+					Object.keys(token).join(),
+					JSON.stringify(token, (key, value) =>
+						key === "type"
+							? undefined
+							: typeof value === "bigint" || value instanceof RegExp
+								? String(value)
+								: value
+					)
+				].join(" ")
+			);
+		};
+		for (const name of [
+			"webpack-parser-acorn-override-fast-path-gates-executes-no-base-parser-prototype",
+			// One V8 builds no `RegExp` of, and an error past some tokens.
+			"minify-null-check-against-an-unbuilt-regexp",
+			"javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-19"
+		]) {
+			const source = fixture("javascript", name);
+			for (const isArray of [true, false]) {
+				expect(tokensOf(facade, source, isArray)).toEqual(
+					tokensOf(real, source, isArray)
+				);
+			}
+		}
 		// The parse-error callback is told of each error; one that stops the parse gives no program.
 		/**
 		 * @param {typeof real} parser the parser
@@ -4380,6 +4437,21 @@ describe("ironclad/compiled programs", () => {
 				["forget", []]
 			])
 		).toEqual([]);
+	});
+
+	it("takes `this` as `&mut self` where a file required on first use wants it so", () => {
+		const { mutatingMethods } = require("../../../tooling/ironclad/mutability");
+		const code = `class Tree {
+	adopt() { getEdits$_$adopt(this); }
+	read() { return getEdits$_$read(this); }
+}`;
+		const edits = `/** @param {MutablyBorrowed<Tree>} tree the tree */
+const adopt = (tree) => { tree.count = 1; };
+/** @param {Tree} tree the tree */
+const read = (tree) => tree.count;`;
+		expect([...mutatingMethods([{ code }, { code: edits }])]).toEqual([
+			"Tree.adopt"
+		]);
 	});
 
 	it("leaves out a file only a function requires whose top-level code refuses, and copies a map's string entry", async () => {

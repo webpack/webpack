@@ -31,6 +31,8 @@ const BOXED_BOOL = 0x7ff3;
 
 const BOXED_STRING = 0x7ff6;
 
+const BOXED_POINTER = 0x7ff7;
+
 const ABSENT_BOOL = 2;
 
 // What `Math` computes that WebAssembly has no instruction for, imported from the host's.
@@ -102,6 +104,18 @@ const boxedOf = (type) => {
 	}
 	return { bool: found[1] !== undefined, pointer: found[2] || null };
 };
+
+/**
+ * @param {string} type a type
+ * @returns {string[]} the record or class of each value of several types in it, `Array<f64 | string | R>`
+ */
+const boxedPointersIn = (type) =>
+	Array.from(
+		type.matchAll(/f64 \| string(?: \| bool)? \| ([\w$#.]+)/g),
+		([, held]) => held
+	).filter(
+		(held) => held !== "bool" && held !== "undefined" && held !== "null"
+	);
 
 /**
  * @param {string | null} type a type
@@ -232,6 +246,7 @@ const slotOf = (element) => {
 	}
 	// A function value, an `i64`, takes eight too, as a function or an array does.
 	return element.endsWith("64") ||
+		(element !== "f32" && isFloatHeld(element)) ||
 		element.startsWith("(") ||
 		arrayOrFunctionOf(element) !== null
 		? 8
@@ -287,6 +302,7 @@ module.exports = {
 	ABSENT_FLOAT_BITS,
 	ABSENT_INTEGER,
 	BOXED_BOOL,
+	BOXED_POINTER,
 	BOXED_STRING,
 	EMPTY_HANDLE,
 	HOST_MATH,
@@ -294,6 +310,7 @@ module.exports = {
 	arrayOrFunctionOf,
 	boolClassOf,
 	boxedOf,
+	boxedPointersIn,
 	floatLiteralOf,
 	isBitsAcross,
 	isBoolLiteral,

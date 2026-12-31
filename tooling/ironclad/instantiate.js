@@ -18,6 +18,7 @@ const {
 	ABSENT_FLOAT_BITS,
 	ABSENT_INTEGER,
 	BOXED_BOOL,
+	BOXED_POINTER,
 	BOXED_STRING,
 	EMPTY_HANDLE,
 	HOST_MATH,
@@ -57,6 +58,7 @@ const {
  * @typedef {object} SharedClass
  * @property {string} drop the export freeing an instance and what its fields own
  * @property {{ name: string, offset: number, type: string }[]} fields each field, its offset and type
+ * @property {boolean=} isStatic whether only the program's loading makes one, which lasts as long as the program
  * @property {Set<string>=} leftOut the fields the program gave a value it does not hold, having no type for it
  * @property {{ name: string, exported: string, returns: string }[]} getters each getter a copy for JavaScript reads, of a class a host's lent array holds
  */
@@ -438,18 +440,79 @@ const instantiate = (compiled) => {
 		return address;
 	};
 	/**
+	 * @param {string} type a value's type
+	 * @param {number} at where the value is
+	 * @param {Map<number, unknown>} copies each instance copied already, by its address
+	 * @returns {unknown} a plain copy of it, an instance's fields and an array's items copied too, which outlives it
+	 */
+	const copyAt = (type, at, copies) => {
+		const memory = memoryView();
+		const base = optionalBase(type) || type;
+		const box = boxedOf(base);
+		const held =
+			box !== null &&
+			box.pointer !== null &&
+			memory.getUint16(at + 6, true) === BOXED_POINTER
+				? box.pointer
+				: base;
+		const shape = compiled.classes[held];
+		const element = listElement(held);
+		const address = memory.getInt32(at, true);
+		// One made as the program loads is never freed: read where it is.
+		if (
+			address === 0 ||
+			(shape === undefined && element === null) ||
+			(shape !== undefined && shape.isStatic === true)
+		) {
+			return readAt(type, at, { live: true });
+		}
+		if (shape === undefined) {
+			const item = /** @type {string} */ (element);
+			return Array.from(
+				{ length: memory.getInt32(address, true) },
+				(_, index) =>
+					copyAt(
+						item,
+						memoryView().getInt32(address + 12, true) + index * slotOf(item),
+						copies
+					)
+			);
+		}
+		const known = copies.get(address);
+		if (known !== undefined) return known;
+		// A tuple is a record of `0`, `1`, ….
+		const copy = /** @type {Record<string, unknown>} */ (
+			shape.fields.length > 0 &&
+			shape.fields.every(({ name }, i) => name === `${i}`)
+				? []
+				: {}
+		);
+		copies.set(address, copy);
+		for (const { name, offset, type: field } of shape.fields) {
+			// One of no type the compiler reads is not held, and a function stays there.
+			if (
+				field !== null &&
+				!field.includes("=>") &&
+				!(shape.leftOut && shape.leftOut.has(name))
+			) {
+				copy[name] = copyAt(field, address + offset, copies);
+			}
+		}
+		return copy;
+	};
+	/**
 	 * @param {SharedClass} shape a class's layout
 	 * @param {number} address an instance the program made
-	 * @returns {Record<string, unknown>} a plain copy of its fields and getters, the instance freed
+	 * @param {Map<number, unknown>} copies each instance copied already, by its address
+	 * @returns {Record<string, unknown>} a plain copy of its fields and getters
 	 */
-	const copyOut = (shape, address) => {
+	const copyOut = (shape, address, copies) => {
 		/** @type {Record<string, unknown>} */
 		const copy = {};
-		const root = { live: true };
 		for (const { name, offset, type } of shape.fields) {
 			// A symbol's slot, `$kText`, stays out, as the symbol keeps it out of JavaScript's keys.
 			if (!name.startsWith("$")) {
-				copy[name] = readAt(type, address + offset, root);
+				copy[name] = copyAt(type, address + offset, copies);
 			}
 		}
 		for (const { name, exported, returns } of shape.getters) {
@@ -464,7 +527,6 @@ const instantiate = (compiled) => {
 				copy[name] = fromWasm(returns, value);
 			}
 		}
-		/** @type {(address: number) => void} */ (raw[shape.drop])(address);
 		return copy;
 	};
 	/**
@@ -477,14 +539,24 @@ const instantiate = (compiled) => {
 			const slot = slotOf(element);
 			array.length = length;
 			const shape = compiled.classes[element];
+			/** @type {Map<number, unknown>} */
+			const copies = new Map();
 			for (let i = 0; i < length; i++) {
 				if (shape !== undefined) {
 					// A getter copied out may grow the memory, which ends every view of it.
 					const item = memoryView().getInt32(data + i * slot, true);
-					array[i] = copyOut(shape, item);
+					array[i] = copyOut(shape, item, copies);
 					continue;
 				}
 				array[i] = readItem(element, memoryView(), data + i * slot);
+			}
+			// Freed once all are copied: two may hold one instance.
+			if (shape !== undefined) {
+				for (let i = 0; i < length; i++) {
+					/** @type {(address: number) => void} */ (raw[shape.drop])(
+						memoryView().getInt32(data + i * slot, true)
+					);
+				}
 			}
 			if (element === "string") {
 				for (let i = 0; i < length; i++) {
@@ -676,8 +748,11 @@ const instantiate = (compiled) => {
 		}
 		// A boxed number, string or boolean: the double itself, or a NaN tagged with its kind.
 		const box = boxedOf(type);
-		if (box !== null && box.pointer === null) {
-			return (at) => {
+		if (box !== null) {
+			// Its record's address is the lower word.
+			const held =
+				box.pointer === null ? null : presentReader(box.pointer, undefined);
+			return (at, root) => {
 				const memory = memoryBytes();
 				const bits = memory.readBigUInt64LE(at);
 				if (bits === ABSENT_FLOAT_BITS) return undefined;
@@ -685,6 +760,7 @@ const instantiate = (compiled) => {
 				const low = Number(bits & BigInt(0xffffffff));
 				if (tag === BOXED_STRING) return read(low);
 				if (tag === BOXED_BOOL) return low !== 0;
+				if (tag === BOXED_POINTER && held !== null) return held(at, root);
 				return memory.readDoubleLE(at);
 			};
 		}

@@ -93,31 +93,6 @@ class Box {
  * @typedef {object} Hooks
  * @property {(id: i32) => void} seen called with an id, by the host
  */
-/** @typedef {{ id: i32, size: i32 }} Mark */
-
-class Reader {
-	constructor() {
-		/** @type {string | number | Mark | null} */
-		this.value = { id: 3, size: 4 };
-	}
-
-	/**
-	 * @returns {void}
-	 */
-	next() {
-		this.value = 1;
-	}
-
-	/**
-	 * @returns {i32} an id
-	 */
-	readsOn() {
-		const value = this.value;
-		this.next(); // refused: E0502
-		return typeof value === "object" && value !== null ? value.id : 0;
-	}
-}
-
 /** @implements {Shared} */
 class Pool {
 	constructor() {
@@ -381,15 +356,6 @@ const inHost = (hooks) => {
 /**
  * @returns {i32} a number
  */
-const boxed = () => {
-	/** @type {Mutable<Reader>} */
-	const reader = new Reader();
-	return reader.readsOn();
-};
-
-/**
- * @returns {i32} a number
- */
 const clearsItself = () => {
 	/** @type {Mutable<Box>} */
 	const box = new Box();
@@ -397,7 +363,6 @@ const clearsItself = () => {
 };
 
 module.exports = {
-	boxed,
 	byAnotherHolder,
 	clearsItself,
 	inCallee,
