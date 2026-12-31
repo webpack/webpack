@@ -1,6 +1,4 @@
-import { useLoaderData, useLocalSearchParams } from "expo-router";
-import type { LoaderFunction } from "expo-server";
-import { Text, View } from "react-native";
+import { Link, Text, View } from "../../../components/ui";
 import { getPost } from "../../../lib/database";
 
 /** One HTML file is written at build time for each entry. */
@@ -13,18 +11,19 @@ export function generateMetadata(_request: unknown, { id }: { id: string }) {
 	return { title: `Post ${id}` };
 }
 
-export const loader: LoaderFunction<{ title: string }> = async (_request, { id }) => {
+/** A server component gets the parameters as props. They come from the browser, so check them. */
+export default async function PostPage({ id }: { id: string }) {
 	const post = await getPost(String(id));
-	return { title: post ? post.title : "Unknown post" };
-};
-
-export default function PostPage() {
-	const { id } = useLocalSearchParams<"/posts/[id]">();
-	const { title } = useLoaderData<typeof loader>();
 	return (
-		<View testID="post">
-			<Text role="heading">{title}</Text>
+		<View testID={`post-${id}`}>
+			<Text role="heading">{post ? post.title : "Unknown post"}</Text>
 			<Text>Post id: {id}</Text>
+			<Link
+				testID="next-post"
+				href={{ pathname: "/posts/[id]", params: { id: String(Number(id) + 1) } }}
+			>
+				Next post
+			</Link>
 		</View>
 	);
 }

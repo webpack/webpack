@@ -73,6 +73,7 @@ const babel = (caller, exclude = /node_modules/) => ({
 		options: {
 			babelrc: false,
 			configFile: false,
+			plugins: [require.resolve("./scripts/server-component-routes")],
 			// presets run last to first
 			presets: [
 				() => ({

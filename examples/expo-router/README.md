@@ -24,7 +24,7 @@ It needs Node.js 22 or later, and `npx playwright install chromium` before the f
 | ----------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
 | File-based routes, layouts, tabs, groups, dynamic routes    | `app/`                             | `require.context` in Expo's own code                                                              |
 | Async routes, one chunk for each route                      | `/_expo/static/js`                 | `runtime/routes.js`: `require.context` in `"lazy"` mode, and in `"weak"` mode for the routes a page has already loaded, so that hydration keeps its HTML |
-| React Server Components                                     | `actions/render-feed.tsx`, `/feed` | the `rsc` build with the `react-server` condition; the client build lists the chunk of every `"use client"` file |
+| Pages that are server components | `app/(tabs)/feed.tsx`, `app/(tabs)/posts/[id].tsx` | `export default async` makes a page one; `scripts/server-component-routes.js` keeps the page in the `rsc` build and puts a wrapper in the others |
 | Server components in the HTML, hydrated without a request | `components/server-component.web.tsx` | `runtime/server-reference.js` runs the server function in the same process while the page renders |
 | Fast Refresh | `npm run dev` | `react-refresh` and `webpack-hot-middleware`; `runtime/hot.js` requests server components again when only they changed |
 | `"use client"` and `"use server"` files in any folder | `components/`, `actions/` | `scripts/directive-loader.js` finds them by their content |
@@ -49,7 +49,9 @@ It needs Node.js 22 or later, and `npx playwright install chromium` before the f
 
 ## Limits
 
-- **Server components are returned from server functions**, Expo's `reactServerFunctions` mode. It works with `Stack`, `Tabs` and static pages; in the other mode, where routes themselves are server components, Expo Router has no `Stack` or `Tabs` yet.
-- iOS and Android are built by Metro (`npm run build:native`), because webpack doesn't produce bundles for their JavaScript engine. A native app also needs the server that Metro exports: the one in `dist/server` only knows the client components of the web build.
+- **A page can be a server component, a layout can't**: `Stack` and `Tabs` need the state of the browser. This is a convention of this example. Expo's own mode for it, `reactServerComponentRoutes`, replaces the router with one that has no `Stack` or `Tabs` yet; pages get their parameters as props in both.
+- A server component page is requested with parameters from the browser, so it has to check them like an API route.
+- A static build has no content for parameters that `generateStaticParams` doesn't list; the browser requests it.
+- iOS and Android are built by Metro (`npm run build:native`), with the same server component pages through `babel.config.js`. A native app also needs the server that Metro exports: the one in `dist/server` only knows the client components of the web build.
 - A server component changes with Fast Refresh and keeps the state of the page; a changed loader reloads the page.
 - Expo doesn't support webpack for Expo Router, and this example uses internal files of its packages, so their versions are pinned. Run `npm test` after you update them.

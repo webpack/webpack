@@ -54,5 +54,8 @@ export const readPayloads = () =>
 
 export const getPayload = (id: string) => payloads.get(id);
 
+export const findPayloadId = (prefix: string) =>
+	[...payloads.keys()].find((id) => id.startsWith(prefix));
+
 /** Showing the component again asks the server. */
 export const deletePayload = (id: string) => void payloads.delete(id);

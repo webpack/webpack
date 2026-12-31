@@ -105,8 +105,26 @@ for (const mode of ["static", "ssr", "development"]) {
 			assert.equal(fs.existsSync(file), mode === "static");
 		});
 
+		it("runs server component pages with the route parameters", async () => {
+			for (const id of ["1", "2"]) {
+				assert.match((await get(`/posts/${id}`)).text, new RegExp(`data-testid="post-${id}"`));
+			}
+			// a static build has one file for all other posts, without content
+			const pattern = mode === "static" ? /<div id="root">(?:(?!post-).)*$/s : /data-testid="post-7"/;
+			assert.match((await get("/posts/7")).text, pattern);
+			await page.goto(`${base}/posts/7`);
+			await page.getByText("Post id: 7").waitFor();
+			const action = await callAction("./app/(tabs)/posts/[id].tsx/default", '[{"id":"2"}]');
+			assert.equal(action.status, 200);
+			assert.match(action.text, /Rendered by Expo/);
+			for (const name of ["generateMetadata", "generateStaticParams"]) {
+				const { status } = await callAction(`./app/(tabs)/posts/[id].tsx/${name}`, "[]");
+				assert.ok(status >= 400, name);
+			}
+		});
+
 		it("answers loaders, API routes and middleware", async () => {
-			assert.equal((await get("/_expo/loaders/posts/2")).text, '{"title":"Rendered by Expo"}');
+			assert.match((await get("/_expo/loaders/posts/index")).text, /"title":"Rendered by Expo"/);
 			const api = await get("/api/posts/2");
 			assert.equal(JSON.parse(api.text).title, "Rendered by Expo");
 			assert.equal(api.headers.get("x-powered-by"), "webpack");
@@ -141,7 +159,7 @@ for (const mode of ["static", "ssr", "development"]) {
 			const files = fs.readdirSync(directory, { recursive: true, withFileTypes: true });
 			for (const file of files.filter((entry) => entry.isFile())) {
 				const content = fs.readFileSync(path.join(file.parentPath || file.path, file.name), "utf8");
-				assert.ok(!content.includes("Rendered on Node.js"), file.name);
+				assert.doesNotMatch(content, /Rendered on Node\.js|SECRET_ROW/, file.name);
 			}
 		});
 
@@ -172,7 +190,7 @@ for (const mode of ["static", "ssr", "development"]) {
 		});
 
 		it("keeps the HTML of the server when it hydrates", async () => {
-			for (const url of ["/", "/feed", "/posts/1", "/settings/account"]) {
+			for (const url of ["/", "/feed", "/posts/1", "/posts/2", "/settings/account"]) {
 				// holds the scripts back until the elements are marked
 				let release;
 				const marked = new Promise((resolve) => {
@@ -197,12 +215,25 @@ for (const mode of ["static", "ssr", "development"]) {
 			}
 		});
 
+		it("asks for a server component page again when its parameters change", async () => {
+			await page.goto(`${base}/posts/1`);
+			await page.getByTestId("post-1").waitFor();
+			requests.length = 0;
+			await click(page, "next-post");
+			await page.getByTestId("post-2").getByRole("heading", { name: "Rendered by Expo" }).waitFor();
+			assert.ok(requests.some((request) => request.includes("/_flight/")), requests.join("\n"));
+			assert.ok(!requests.includes("GET /posts/2"));
+			await page.goto(`${base}/posts/1?from=mail`);
+			await click(page, "next-post");
+			await page.getByText("Post id: 2").waitFor();
+		});
+
 		it("requests server components on client navigation", async () => {
 			await page.goto(`${base}/`);
 			requests.length = 0;
 			await page.locator('a[href="/feed"]').first().click();
 			await page.getByTestId("feed-1").waitFor();
-			assert.ok(requests.some((request) => request.includes("renderFeed")), requests.join("\n"));
+			assert.ok(requests.some((request) => request.includes("feed.tsx/default")), requests.join("\n"));
 			assert.ok(!requests.includes("GET /feed"));
 		});
 
@@ -220,7 +251,7 @@ for (const mode of ["static", "ssr", "development"]) {
 				await click(page, "like-2");
 				const liked = page.getByTestId("like-2").getByText(/Likes: [1-9]/);
 				await liked.waitFor();
-				edit("actions/render-feed.tsx", "Rendered on", "Updated on");
+				edit("app/(tabs)/feed.tsx", "Rendered on", "Updated on");
 				await page.getByText("Updated on Node.js").waitFor();
 				await liked.waitFor();
 			});

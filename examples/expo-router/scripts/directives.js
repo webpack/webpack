@@ -22,9 +22,20 @@ const getSourceDirectories = (root) =>
 		.map((entry) => path.join(root, entry.name));
 
 /**
+ * An async component only works on the server, so that makes a page a server component.
+ * @param {string} key the file: `./app/feed.tsx`
+ * @param {string} source its content
+ * @returns {boolean} true for a page or layout with `export default async`
+ */
+const isServerComponentRoute = (key, source) =>
+	/^\.\/app\/.*\.[jt]sx?$/.test(key) &&
+	!/\+(?:api|html|middleware|native-intent)\.[^/]+$/.test(key) &&
+	/^export default async\b/m.test(source);
+
+/**
  * Finds the files with a directive, keyed the way Expo's Babel preset names them.
  * @param {string} root the project directory
- * @param {"use client" | "use server"} directive the directive
+ * @param {"use client" | "use server"} directive the directive; server component pages count as "use server"
  * @returns {Map<string, string>} `./components/ui.tsx` -> absolute path
  */
 const findDirectiveFiles = (root, directive) => {
@@ -42,11 +53,17 @@ const findDirectiveFiles = (root, directive) => {
 		)) {
 			const file = path.join(directory, name);
 			if (!/\.[jt]sx?$/.test(file) || /\.d\.ts$/.test(file)) continue;
-			if (!pattern.test(fs.readFileSync(file, "utf8"))) continue;
-			files.set(`./${path.relative(root, file).split(path.sep).join("/")}`, file);
+			const key = `./${path.relative(root, file).split(path.sep).join("/")}`;
+			const source = fs.readFileSync(file, "utf8");
+			if (
+				pattern.test(source) ||
+				(directive === "use server" && isServerComponentRoute(key, source))
+			) {
+				files.set(key, file);
+			}
 		}
 	}
 	return files;
 };
 
-module.exports = { findDirectiveFiles, getSourceDirectories };
+module.exports = { findDirectiveFiles, getSourceDirectories, isServerComponentRoute };
