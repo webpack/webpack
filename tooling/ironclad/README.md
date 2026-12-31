@@ -884,6 +884,7 @@ How a file becomes WebAssembly, or a native program:
 | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `typecheck.js`                                                          | checks the types                                                                                           |
 | `mutability.js`                                                         | infers which methods write `this`                                                                          |
+| `generics.js`                                                           | writes a copy of each generic for each set of types the program uses it with                               |
 | `compile.js`                                                            | checks moves and borrows, and writes the WebAssembly; the command line of both modes                       |
 | `memory.js`, `heap.js`                                                  | linear memory and the allocator                                                                            |
 | `strings.js`, `arrays.js`, `maps.js`, `numerals.js`, `errors.js`        | the runtime, of which a program has what it reaches                                                        |

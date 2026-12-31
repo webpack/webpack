@@ -25,6 +25,7 @@ const {
 	readSource,
 	withRedirects
 } = require("./externals");
+const { programGenerics, withCopies, withGenerics } = require("./generics");
 const { HEAP_START, UNTOUCHED } = require("./heap");
 const { DROP_METHOD, implementedClass, withImplBlocks } = require("./impls");
 const { instantiate } = require("./instantiate");
@@ -98,6 +99,7 @@ const {
 	exportedFunction,
 	exportsOf,
 	foldedTableType,
+	forgetGenerics,
 	functionOf,
 	importOf,
 	isStackTraceLimit,
@@ -105,6 +107,7 @@ const {
 	mapTypes,
 	preludeOf,
 	recordShape,
+	rereadFiles,
 	setElement,
 	withoutCells
 } = require("./typecheck");
@@ -127,6 +130,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {boolean=} keepNames whether the module names its functions, for a profile or to link more code to it
  * @property {Map<string, string>=} redirects by `redirectKey` of `externals.js`, the file declaring what a strict file takes of a dynamic one
  * @property {boolean=} linksReads whether what code reads of a file a function requires, `getEditor().settle`, is linked in: set where the program is found to need it
+ * @property {Set<string>=} lenders each function lending what it returns that a file compiled before its own calls, `file\0name`
  * @property {Set<string>=} leftOutTables each module-level table a refused function makes, `file\0name`: left out, as one its own code refuses is
  * @property {string[]=} counts the types of function whose values are counted, as a closure of one that the program keeps owns what it captured; a missing one is found, at the cost of building twice
  * @property {Trial=} trial set to only find what is refused, and build no module
@@ -669,6 +673,21 @@ class RefusedTables extends Error {
 		super("a table is made by a function that is refused");
 		/** @type {string[]} */
 		this.tables = tables;
+	}
+}
+
+/**
+ * Functions lending what they return, called by code compiled before them,
+ * which took each result for its own.
+ */
+class LendsLater extends Error {
+	/**
+	 * @param {string[]} lenders each, `file\0name`
+	 */
+	constructor(lenders) {
+		super("a function is called before it is known to lend what it returns");
+		/** @type {string[]} */
+		this.lenders = lenders;
 	}
 }
 
@@ -1767,6 +1786,28 @@ const isCompileTimeOnly = (site, statement, compileTimeOnly) => {
 };
 
 /**
+ * @param {Problem[]} problems what the checker finds of a file
+ * @param {string} code its source as it is compiled, copies of its generics in it
+ * @param {{ get: (offset: number) => { line: number, column: number } }} locations where each place in that is written
+ * @param {(offset: number) => boolean} isMoot whether what is found at a place is left out
+ * @returns {Problem[]} them, each where it is written
+ */
+const placedProblems = (problems, code, locations, isMoot) => {
+	const lines = code.split("\n");
+	/** @type {number[]} */
+	const starts = [0];
+	for (const line of lines) {
+		starts.push(starts[starts.length - 1] + line.length + 1);
+	}
+	return problems.flatMap((problem) => {
+		const at = starts[problem.line - 1] + problem.column - 1;
+		if (isMoot(at)) return [];
+		const { line, column } = locations.get(at);
+		return { ...problem, line, column: column + 1 };
+	});
+};
+
+/**
  * @param {string} source a file's source
  * @param {string} at its absolute path
  * @returns {{ filename: string, lazy: boolean }[]} each program file it requires, in order, and whether only from inside a function: runtime files and `memory.js` left out
@@ -2016,7 +2057,7 @@ const programFiles = (code, filename, isTrial, linksReads) => {
 		const read = readSource(required);
 		readImportedTypes(read, required);
 		const text = withCompiledBodies(
-			withLinkedSteps(withImplBlocks(read), required)
+			withCopies(withLinkedSteps(withImplBlocks(read), required), required)
 		);
 		visit(text, required);
 		files.push({
@@ -2028,7 +2069,7 @@ const programFiles = (code, filename, isTrial, linksReads) => {
 		});
 	};
 	const entry = withCompiledBodies(
-		withLinkedSteps(withImplBlocks(code), filename)
+		withCopies(withLinkedSteps(withImplBlocks(code), filename), filename)
 	);
 	visit(entry, filename);
 	while (installers.length > 0) {
@@ -3566,6 +3607,24 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		// Each program file's functions lending what they return, by path.
 		/** @type {Map<string, Set<string>>} */
 		const lendersByFile = new Map();
+		// Each function called before its file is lowered, not known to lend, `file\0name`.
+		/** @type {Set<string>} */
+		const calledAhead = new Set();
+		/**
+		 * @param {string} filename the file declaring a function
+		 * @param {string} name the function, a method as `Class.method`
+		 * @returns {boolean} whether it lends what it returns
+		 */
+		const lendsThere = (filename, name) => {
+			const theirs = lendersByFile.get(filename);
+			if (theirs !== undefined) return theirs.has(name);
+			const key = `${filename}\0${name}`;
+			if (options.lenders !== undefined && options.lenders.has(key)) {
+				return true;
+			}
+			calledAhead.add(key);
+			return false;
+		};
 		/**
 		 * @returns {Record<string, ExposedReceiver>} how each exposed method takes its receiver, by the export's name
 		 */
@@ -3669,7 +3728,26 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			events = [];
 			isCareful =
 				options.careful !== undefined && options.careful.has(filename);
-			const locations = locationsOf(code, filename);
+			// A copy's places are its generic's, as written.
+			const generics = programGenerics();
+			const written = generics === null ? null : generics.sourceOf(filename);
+			const placed = locationsOf(written === null ? code : written, filename);
+			/**
+			 * @param {number} at a place in the code
+			 * @returns {number} that place in the file, before copies of its generics were made
+			 */
+			const originOf = (at) =>
+				generics === null ? at : generics.originOf(filename, at).at;
+			/**
+			 * @param {number} at a place in the code
+			 * @returns {boolean} whether a report leaves out what is refused there, as copies are compiled in its place
+			 */
+			const isMoot = (at) =>
+				generics !== null && generics.isBesideCopies(filename, at);
+			const locations =
+				written === null
+					? placed
+					: { get: (/** @type {number} */ at) => placed.get(originOf(at)) };
 			placesOf.set(filename, (at) => {
 				const { line, column } = locations.get(at);
 				return `${file}:${line}:${column + 1}`;
@@ -3689,6 +3767,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					? { problems, refused: [], classes: new Map(), lowered: [] }
 					: undefined;
 			if (tried !== undefined) {
+				if (written !== null) {
+					tried.problems = placedProblems(problems, code, locations, isMoot);
+				}
 				/** @type {Trial} */ (trial).found.set(filename, tried);
 			}
 			const leftOutBefore = leftOutClasses.size;
@@ -3742,7 +3823,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			const located = problems.map((problem) => {
 				const start = lineStarts[problem.line - 1] + problem.column - 1;
 				let { line, column } = problem.written || problem;
-				if (isTypeScript(filename) && problem.written === undefined) {
+				if (
+					(isTypeScript(filename) || written !== null) &&
+					problem.written === undefined
+				) {
 					({ line, column } = locations.get(start));
 					column++;
 				}
@@ -4392,6 +4476,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					// A class is named by its own name, its methods behind its file's prefix.
 					if (programClasses.has(local)) continue;
 					const origin = facts.origins.get(local);
+					// A generic is only its copies, each taken by its own name.
+					if (origin === undefined && facts.generics.has(local)) continue;
 					// One read as code runs, `getEditor().settle`, is refused where it is read.
 					if (
 						local.includes(LINKED_READ) &&
@@ -6255,9 +6341,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						if (staticReturners.has(site.name(callee))) return true;
 						// Another file's function lends as it does there.
 						const origin = facts.origins.get(site.name(callee));
-						if (origin === undefined) return false;
-						const theirs = lendersByFile.get(origin.filename);
-						return theirs !== undefined && theirs.has(origin.name);
+						return (
+							origin !== undefined && lendsThere(origin.filename, origin.name)
+						);
 					}
 					if (
 						site.type(callee) !== NodeType.MemberExpression ||
@@ -6281,11 +6367,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						owner = programParents.get(owner)
 					) {
 						const origin = facts.origins.get(owner);
-						const theirs =
+						const called = `${owner}.${method}`;
+						if (
 							origin === undefined
-								? staticReturners
-								: lendersByFile.get(origin.filename);
-						if (theirs !== undefined && theirs.has(`${owner}.${method}`)) {
+								? staticReturners.has(called)
+								: lendsThere(origin.filename, called)
+						) {
 							return true;
 						}
 					}
@@ -12656,7 +12743,14 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									module.local.get(0, binaryen.i32),
 									// One it leaves out is passed as a call leaving it out passes it.
 									...(args.length < constructor.parameters.length ||
-									constructor.parameters.some(isFunctionType)
+									constructor.parameters.some(
+										(type, i) =>
+											isFunctionType(type) ||
+											// What the base keeps moves out of what is passed.
+											(isOwned(type) &&
+												(constructor.modes[i] === "move" ||
+													constructor.modes[i] === "moveMut"))
+									)
 										? argumentsOf(args, constructor, [])
 										: args.map((arg, i) =>
 												valueAs(
@@ -24463,7 +24557,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								);
 								continue;
 							}
-							if (tried !== undefined) tried.lowered.push(site.start(fn));
+							if (tried !== undefined) {
+								tried.lowered.push(originOf(site.start(fn)));
+							}
 							const thisType = thisTypes.get(written) || boundThis(written);
 							const found = located.filter(({ start }) =>
 								within(written, fn, start)
@@ -24572,6 +24668,20 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									name: exportName,
 									reason:
 										"a whole-module export is not shared with JavaScript yet"
+								});
+								continue;
+							}
+							const own = facts.signatures.get(functionName);
+							if (
+								facts.generics.has(functionName) &&
+								(own === undefined ||
+									own.returns === null ||
+									own.parameters.includes(null))
+							) {
+								unexported.push({
+									name: exportName,
+									reason:
+										"a generic is compiled as the copies the program uses, none of which is the whole of it"
 								});
 								continue;
 							}
@@ -24742,6 +24852,11 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					...stubbed,
 					...[...unsigned.values()].flat()
 				);
+				if (written !== null) {
+					tried.refused = tried.refused
+						.filter(({ start }) => !isMoot(start))
+						.map(({ start, text }) => ({ start: originOf(start), text }));
+				}
 				for (const [name, why] of [...leftOutClasses].slice(leftOutBefore)) {
 					tried.classes.set(name, why);
 				}
@@ -24778,27 +24893,42 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			return exports;
 		};
 
-		const files = programFiles(
-			code,
-			filename,
-			options.trial !== undefined,
-			options.trial !== undefined || options.linksReads === true
-		);
+		const readProgram = () =>
+			programFiles(
+				code,
+				filename,
+				options.trial !== undefined,
+				options.trial !== undefined || options.linksReads === true
+			);
+		let files = readProgram();
+		// The files a report is about before what they require, which may be left out.
+		const { trial } = options;
+		const asked = trial === undefined ? undefined : trial.files;
+		const inOrder = () =>
+			asked === undefined
+				? files
+				: [...files].sort(
+						(a, b) =>
+							Number(asked.has(b.filename)) - Number(asked.has(a.filename))
+					);
+		// Each round checks the program with the copies the ones before asked for.
+		const generics = programGenerics();
+		for (;;) {
+			for (const file of inOrder()) {
+				checked(file.code, file.filename, false);
+			}
+			const changed = generics === null ? null : generics.endRound();
+			if (changed === null || changed.size === 0) break;
+			for (const filename of rereadFiles(changed)) checks.delete(filename);
+			files = readProgram();
+		}
 		programThrows =
 			options.careful !== undefined ||
 			files.some((file) => THROWS.test(file.code));
 		programMutating = mutatingMethods(
 			files.map((file) => ({ code: file.code }))
 		);
-		// The files a report is about before what they require, which may be left out.
-		const { trial } = options;
-		const asked = trial === undefined ? undefined : trial.files;
-		for (const program of asked === undefined
-			? files
-			: [...files].sort(
-					(a, b) =>
-						Number(asked.has(b.filename)) - Number(asked.has(a.filename))
-				)) {
+		for (const program of inOrder()) {
 			const name =
 				program.filename === filename
 					? file
@@ -24893,10 +25023,21 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			}
 			if (program.prefix === "") exports = lowered;
 		}
+		// What one lends was taken as given: compiled once more, knowing it.
+		const lentLater = [...calledAhead].filter((key) => {
+			const [where, name] = key.split("\0", 2);
+			const theirs = lendersByFile.get(where);
+			return theirs !== undefined && theirs.has(name);
+		});
+		if (lentLater.length > 0) throw new LendsLater(lentLater);
 		if (options.trial !== undefined) {
 			for (const { file: where, at, text } of checkStates(() => true).found) {
 				const tried = options.trial.found.get(where);
-				if (tried !== undefined) tried.refused.push({ start: at, text });
+				if (tried === undefined) continue;
+				tried.refused.push({
+					start: generics === null ? at : generics.originOf(where, at).at,
+					text
+				});
 			}
 			return {
 				binary: new Uint8Array(),
@@ -25310,6 +25451,7 @@ const compile = async (
 ) => {
 	const { default: binaryen } = await import("binaryen");
 	return withRedirects(options.redirects || new Map(), () => {
+		forgetGenerics();
 		const build = (/** @type {string} */ source) => {
 			let given = options;
 			for (;;) {
@@ -25323,6 +25465,13 @@ const compile = async (
 								...(given.leftOutTables || []),
 								...err.tables
 							])
+						};
+						continue;
+					}
+					if (err instanceof LendsLater) {
+						given = {
+							...given,
+							lenders: new Set([...(given.lenders || []), ...err.lenders])
 						};
 						continue;
 					}
@@ -25348,10 +25497,10 @@ const compile = async (
 		};
 		if (!isTypeScript(filename)) {
 			readImportedTypes(code, filename);
-			return build(code);
+			return withGenerics(() => build(code));
 		}
 		try {
-			return build(convert(code, filename, true).code);
+			return withGenerics(() => build(convert(code, filename, true).code));
 		} catch (err) {
 			throw require("./typescript").namedFrom(err, file, filename);
 		}

@@ -1094,7 +1094,7 @@ function returning `const cached = stack[i]` of a `stack` bound to a field, or
 lends from each copy so; a loan ends at a `return` written alone. `return
 f()` of a call that never returns, TypeScript's `never`, stands for any type,
 Rust's `!`, as does such a call on one side of `?:`. A template with only a bound, `@template {Node | null} T`, is its
-bound. A `||` or `&&` whose left side its type decides, `typeof x ===
+[bound](#generics). A `||` or `&&` whose left side its type decides, `typeof x ===
 "number" || …` of a number, leaves the right side unread.
 
 A module-level `new Map(…)` or `new Set(…)` built from what is not a list
@@ -1112,8 +1112,8 @@ string or object a statement holds is released when an error leaves it, as
 Rust drops a temporary while unwinding. A function another program file
 declares lends, moves and returns as its signature says.
 
-A function written with `@overload`s is compiled as a copy for each, as Rust's
-generics are monomorphized: a call takes the first copy its arguments fit. In
+A function written with `@overload`s is compiled as a copy for each, as a
+[generic](#generics) is for each type: a call takes the first copy its arguments fit. In
 a copy, a parameter the overload types as a literal (`{true}`) or leaves out is
 a constant, not a parameter, and what the copy's constants and parameter types
 decide is decided when the program compiles: `typeof x === "string"`, a
@@ -1174,6 +1174,74 @@ The parser's `ParserPosition` and `DestructuringErrors` compile unchanged.
 **Out of bounds differs:** an index past the end reads `undefined` on
 Node.js; compiled, it stops the program, as Rust panics. A stopped program
 releases nothing, as Rust's `panic=abort`.
+
+## Generics
+
+A function, class or typedef with `@template T`, TypeScript's `<T>`, is
+compiled as Rust compiles one: a copy for each set of types the program uses it
+with, each checked and owning as if it were written with those types. A number
+is copied where an array moves, so `[value, value]` is fine in the copy for
+`f64` and E0382 in the one for `number[]`:
+
+```js
+/**
+ * @template T
+ * @param {Borrowed<T[]>} list a list
+ * @returns {T | undefined} its first item
+ */
+const first = (list) => (list.length > 0 ? list[0] : undefined);
+
+first([1.5, 2]); // the copy `first<f64>`
+first(["a"]); // the copy `first<string>`
+
+/** @type {Mutable<Stack<number>>} */
+const stack = new Stack(); // `Stack<f64>`
+```
+
+**What says the types.** The arguments first, then where the result goes: a
+`@type`, a cast, a parameter, a field, a `return`. Two arguments for one `T`
+meet: an `i32` and an `f64` as an `f64`, a `T` and a `T | undefined` as the
+latter, a class and one extending it as the first. A number written in place is
+an `f64`, as `number` is, unless another argument says otherwise. A callback
+takes the types the other arguments give, and what it returns gives the rest:
+`mapped([1, 2], (n) => String(n))` is `mapped<f64, string>`. A generic passed by
+name, `list.map(identity)`, is the copy for what it is called with. A default,
+`[T=string]`, stands where nothing says. Where nothing does, it is E0282: write
+the type where the value goes.
+
+**Bounds.** `@template {{ length: number }} T` is copied for each type that has
+those fields and methods, `{object} T` for each that is no number, string or
+boolean; any other is E0277. A bound that is one type, `{Animal} T` or
+`{Node | null} T`, needs no copies: the function is compiled for the bound. One
+returning its `T` gets a copy for a class extending the bound, so
+`older(dog, other).name` is a `Dog`'s.
+
+**Classes.** `Stack<number>` in a type names the copy; so do `new Stack()`,
+`@extends {Stack<T>}` and `value instanceof Stack`, by what they meet. A generic
+typedef, `Entry<T>` or `Compare<T>`, is what it stands for with its types in
+place. An `Iterable<T>` parameter takes a `Set<T>` too, and an `ArrayLike<T>`
+one a typed array or a string, each a copy of its own.
+
+**In a copy**, `typeof value === "string"` is decided by its type, and the
+branch never taken is neither checked nor compiled. A copy may use a class of
+the file that calls it, which its own file does not know.
+
+| Rule            | What holds                                                                       | Rust                |
+| --------------- | -------------------------------------------------------------------------------- | ------------------- |
+| `generic-types` | Each template has a type its bound allows, and no copy leads to more without end | E0282, E0277, E0107 |
+
+**How it works.** `generics.js` writes each copy into its file's source beside
+its generic, named `first$of$f64`, and each call then names its copy; the names
+are the same in every run. The checker finds which there are, round by round,
+until none is new. Messages say `Stack<f64>` and the place in the generic as
+written. A generic that calls itself with a deeper type each time never ends:
+past 64 types in one another it is refused, rustc's recursion limit.
+
+**Left out:** a method with templates of its own, and a generic function inside
+another; the types a TypeScript call writes, `first<number>(x)`, which only its
+arguments tell (`new Stack<number>()` does say them); a bound of `keyof T`. A
+generic nothing calls with types is not compiled, and an exported one is listed
+in `unexported`: JavaScript calls functions that use it.
 
 ## Instances shared with JavaScript
 

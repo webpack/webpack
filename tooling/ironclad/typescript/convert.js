@@ -52,6 +52,16 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 
 /** @typedef {{ edits: Edit[], problems: TypeScriptProblem[], requests: Set<string> }} Converted what to change, what the mode has no way to say, and the files it imports */
 
+// The language's own generics, whose types the checker reads where they go.
+const BUILT_IN_GENERICS = new Set([
+	"Array",
+	"Map",
+	"Promise",
+	"Set",
+	"WeakMap",
+	"WeakSet"
+]);
+
 // The types `ironclad.d.ts` declares are known by name in every file.
 const DECLARATIONS = /(?:^|\/)ironclad(?:\.d\.ts)?$/;
 // What the compiler reads of a JSDoc in a TypeScript file: no types.
@@ -750,7 +760,7 @@ class Converter {
 			case NodeType.NewExpression:
 			case NodeType.TaggedTemplateExpression:
 			case NodeType.TSInstantiationExpression:
-				this.erase(this.at(Field.typeArguments, node));
+				this.visitTypeArguments(node);
 				for (const field of [
 					Field.callee,
 					Field.tag,
@@ -1037,6 +1047,37 @@ class Converter {
 			: undefined;
 		if (imported !== undefined) this.valueNames.add(site.name(value));
 		else this.visit(value);
+	}
+
+	/**
+	 * What a call is given in `<…>` goes; strict code casts `new Stack<number>()`
+	 * to that `Stack<number>`, as no argument may tell which it is.
+	 * @param {number} node a call, a `new` or a tagged template
+	 * @returns {void}
+	 */
+	visitTypeArguments(node) {
+		const { site } = this;
+		const given = this.at(Field.typeArguments, node);
+		if (given === 0) return;
+		const callee =
+			site.type(node) === NodeType.NewExpression
+				? this.at(Field.callee, node)
+				: 0;
+		if (
+			this.isStrict &&
+			callee !== 0 &&
+			site.type(callee) === NodeType.Identifier &&
+			!BUILT_IN_GENERICS.has(site.name(callee))
+		) {
+			const type = `${site.name(callee)}${this.printer.args(node)}`;
+			this.replace(
+				site.start(node),
+				site.start(node),
+				`${this.doc([`@type {${type}}`], true)}(`
+			);
+			this.replace(site.end(node), site.end(node), ")");
+		}
+		this.erase(given);
 	}
 
 	/**

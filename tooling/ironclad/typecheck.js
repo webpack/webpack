@@ -21,6 +21,14 @@ const {
 	resolveSource
 } = require("./externals");
 const {
+	GIVEN_MARK,
+	isOpenBound,
+	namesRegExp,
+	programGenerics,
+	readTemplates,
+	withCopies
+} = require("./generics");
+const {
 	DROP_METHOD,
 	implementedClass,
 	withDropMethods,
@@ -66,6 +74,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
 
 /** @import { CollectedComment as Comment, JavascriptPath } from "../../lib/javascript/syntax-parser.js" */
 /** @import { CountedClass } from "./markers.js" */
+/** @import { Copy, Generic, Given, Template } from "./generics.js" */
 
 /**
  * @typedef {object} Declaration
@@ -398,6 +407,8 @@ const RULES = {
 		"a value assigned, passed or returned needs its target's type",
 	"literal-out-of-range": "a literal needs to fit in its type",
 	"condition-not-bool": "a condition needs a value; `void` has no truth",
+	"generic-types":
+		"a generic is compiled as one copy for each set of types the program gives it",
 	"removed-marker": "an ownership tag a type replaced is refused"
 };
 
@@ -439,6 +450,7 @@ const isPropertyName = (site) => {
  * @property {string=} thisType the class a function declared `@this {C}` takes as `this`, first, as `call` passes it
  * @property {boolean=} rest whether its last parameter is a rest parameter, an `Array<T>` of what is passed from there on
  * @property {boolean[]=} made each parameter whose default the callee makes, as `count = list.length`: `T | undefined` to a call, a `T` in the body
+ * @property {boolean=} isGeneric whether it is a method with templates of its own, no copies of which are made
  * @property {boolean=} lendsThis whether a method returns only `this`, lent back to the caller as Rust's `&Self`
  * @property {boolean=} diverges whether it never returns, written `@returns {never}`: Rust's `!`
  * @property {(boolean | KeptBy[] | undefined)[]=} keeps each function it takes that outlives the call: stored, returned, or passed to what may keep it
@@ -585,6 +597,10 @@ const substituteTemplates = (written, templates, given) =>
 			return /^[\w$.]+$/.test(type) ? type : `(${type})`;
 		}
 	);
+
+// Before a parameter's name, where the types a call gives a generic hold what it
+// passes as an `Iterable<T>` or `ArrayLike<T>`.
+const CONTAINER = "=";
 
 // The most types reading one leads to; those of the parsers lead to some 6,000.
 const TYPES_READ_LIMIT = 20000;
@@ -1043,6 +1059,37 @@ const recordShape = (type) =>
 		);
 
 /**
+ * @param {string} name a method
+ * @returns {string} why it is refused where it is generic
+ */
+const genericMethodReason = (name) =>
+	`\`${name}\` is a generic method, which no copies are made of yet: write it as a function that takes the instance`;
+
+/**
+ * @param {string} type a type
+ * @returns {string} it written the same whatever was read before: no number a record or union was given is in it
+ */
+const stableShape = (type) => {
+	/** @type {Set<string>} */
+	const seen = new Set();
+	/**
+	 * @param {string} part a type
+	 * @returns {string} it
+	 */
+	const written = (part) =>
+		part.replace(/(?:union|record)#[\w$]+/g, (name) => {
+			const shape = UNION_CLASSES.has(name) || RECORD_SHAPES.has(name);
+			// One that holds itself is its typedef's name.
+			if (!shape || seen.has(name)) return name.replace(/#\d*/, "");
+			seen.add(name);
+			const own = written(recordShape(name));
+			seen.delete(name);
+			return own;
+		});
+	return written(type);
+};
+
+/**
  * @param {string} type a type
  * @returns {boolean} whether it is a record no form is derived of: told by its shape, or one that holds itself
  */
@@ -1422,7 +1469,9 @@ const emptyFacts = () => ({
 	rawCasts: new Set(),
 	diverging: new Set(),
 	implemented: new Set(),
-	named: new Map()
+	named: new Map(),
+	generics: new Map(),
+	givenClasses: new Set()
 });
 
 /**
@@ -1445,6 +1494,77 @@ const readFiles = new Map();
 const readHalfway = new Map();
 let readsFrom = Infinity;
 
+// Each file others read, with those that do.
+/** @type {Map<string, Set<string>>} */
+const readers = new Map();
+
+/**
+ * @param {ModuleFacts} read what a file declares and exports
+ * @returns {string} what others see of that, but the copies of generics: only what asked for one names it
+ */
+const seenOf = ({ facts, exports }) => {
+	/** @type {string[]} */
+	const seen = [];
+	for (const [name, signature] of facts.signatures) {
+		if (name.includes(GIVEN_MARK)) continue;
+		const { parameters, returns, modes, mutatesThis } = signature;
+		seen.push(
+			`${name}(${parameters.join(",")})${returns}${modes.join(",")}${mutatesThis}`
+		);
+	}
+	for (const [name, fields] of facts.classes) {
+		if (!name.includes(GIVEN_MARK)) {
+			seen.push(`${name}{${[...fields].join(";")}}`);
+		}
+	}
+	for (const [name, type] of [...facts.constants, ...exports]) {
+		if (!name.includes(GIVEN_MARK)) seen.push(`${name}:${type}`);
+	}
+	return seen.join("\n");
+};
+
+/**
+ * Reads files again whose sources have copies of generics they had not, and
+ * those reading one that then declares something else.
+ * @param {Set<string>} changed the files
+ * @returns {Set<string>} each file read again, or checked otherwise for it
+ */
+const rereadFiles = (changed) => {
+	const reread = new Set(changed);
+	readHalfway.clear();
+	/** @type {Map<string, string>} */
+	const before = new Map();
+	const forget = (/** @type {string} */ filename) => {
+		const known = readFiles.get(filename);
+		if (known === undefined) return;
+		before.set(filename, seenOf(known.read));
+		readFiles.delete(filename);
+	};
+	for (const filename of reread) forget(filename);
+	for (const filename of reread) {
+		const seen = before.get(filename);
+		const read = seen === undefined ? null : moduleFactsOf(filename);
+		if (read === null || seenOf(read) === seen) continue;
+		for (const reader of readers.get(filename) || []) {
+			if (reread.has(reader)) continue;
+			forget(reader);
+			reread.add(reader);
+		}
+	}
+	return reread;
+};
+
+/**
+ * Forgets each file that names a generic, as another program makes other copies.
+ * @returns {void}
+ */
+const forgetGenerics = () => {
+	for (const [filename, { read }] of readFiles) {
+		if (read.facts.generics.size > 0) readFiles.delete(filename);
+	}
+	readHalfway.clear();
+};
+
 /**
  * @param {string} filename a JavaScript file's absolute path
  * @returns {ModuleFacts | null} what it declares and exports, `null` when it cannot be read
@@ -1452,6 +1572,11 @@ let readsFrom = Infinity;
 const moduleFactsOf = (filename) => {
 	// Data declares no function and no type.
 	if (filename.endsWith(".json")) return null;
+	const reader = [...reading.keys()].pop();
+	if (reader !== undefined) {
+		const known = readers.get(filename) || new Set();
+		readers.set(filename, known.add(reader));
+	}
 	const inCycle = reading.get(filename);
 	if (inCycle !== undefined) {
 		readsFrom = Math.min(readsFrom, [...reading.keys()].indexOf(filename));
@@ -1465,7 +1590,10 @@ const moduleFactsOf = (filename) => {
 	/** @type {string} */
 	let code;
 	try {
-		code = withLinkedSteps(withImplBlocks(readSource(filename)), filename);
+		code = withCopies(
+			withLinkedSteps(withImplBlocks(readSource(filename)), filename),
+			filename
+		);
 	} catch (_err) {
 		return null;
 	}
@@ -1486,6 +1614,15 @@ const moduleFactsOf = (filename) => {
 			}
 		})
 		.process(code, { sourceType: "script" });
+	// `module.exports.first = …` of a generic is gone from the source its copies are in.
+	const written = programGenerics();
+	for (const name of written === null
+		? []
+		: written.declaredBy(filename).keys()) {
+		if (name.startsWith("exports$") && !read.exports.has(name.slice(8))) {
+			read.exports.set(name.slice(8), name);
+		}
+	}
 	const depth = reading.size;
 	const outer = readsFrom;
 	readsFrom = Infinity;
@@ -1526,6 +1663,8 @@ const moduleFactsOf = (filename) => {
  * @property {Map<string, string>} families each named form of a record family, `record#DraftOptions`, with the family's record it is laid out as
  * @property {Set<string>} diverging each `return f()` of a call that never returns, by the call's `start:end` range
  * @property {Map<string, string>} named each class only a type here names, `@import { C }`, whose fields are not read yet, with the file declaring it
+ * @property {Set<string>} givenClasses each class only the types given to a copy of a generic name here
+ * @property {Map<string, Generic>} generics each generic function and class it may name, by its name here: a copy of one is a function or class of its own
  * @property {Set<string>} implemented each class another file declares that an impl block here, `class C$impl`, adds methods to
  * @property {Set<string>} rawCasts each cast of a number that may be absent to a number, or of an `i32` to a `NonZeroI32 | null`, by its `start:end` range: read as it is
  * @property {Map<string, boolean>} cfgFolded each condition a `CompiledAs<T, null>` function decides, `x !== null` of its result, by its `start:end` range
@@ -2194,6 +2333,16 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		if (classes.has(named)) parents.set(child, named);
 	}
 
+	// Each generic a name here may stand for, this file's own and those it takes.
+	/** @type {Map<string, Generic>} */
+	const generics = facts ? facts.generics : new Map();
+	const copies = programGenerics();
+	for (const [name, generic] of copies === null
+		? []
+		: copies.declaredBy(filename)) {
+		generics.set(name, generic);
+	}
+
 	// What other files give, before any JSDoc type is read: one may name an imported class.
 	/** @type {Import[]} */
 	const imports = [];
@@ -2255,6 +2404,8 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		const copyClasses = () => {
 			for (const [className, fields] of theirs.facts.classes) {
 				if (classes.has(className)) continue;
+				// One only a copy there is given: who asked for the copy names it.
+				if (theirs.facts.givenClasses.has(className)) continue;
 				classes.set(className, new Map(fields));
 				// A record or a union of classes is every file's that writes it.
 				if (/^(?:record|union)#/.test(className)) continue;
@@ -2291,6 +2442,8 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			if (written === undefined) continue;
 			// Another name the file gives one of its functions names that function.
 			const name = theirs.facts.aliases.get(written) || written;
+			const generic = theirs.facts.generics.get(name);
+			if (generic !== undefined) generics.set(local, generic);
 			if (theirs.facts.classes.has(name)) {
 				// A class keeps its name: types name it, and class names are unique in `lib/`.
 				if (local !== name) continue;
@@ -2661,6 +2814,159 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 	};
 
 	/**
+	 * @param {string} type a type
+	 * @returns {Given} it, as every file of the program can read it
+	 */
+	const givenOf = (type) => {
+		/** @type {Map<string, string>} */
+		const held = new Map();
+		/** @type {Map<string, [string, string | null][]>} */
+		const records = new Map();
+		/** @type {Map<string, string>} */
+		const forms = new Map();
+		/** @type {Map<string, Map<string, HostMember>>} */
+		const hostsHeld = new Map();
+		let depth = 0;
+		/**
+		 * @param {string | null} part a type it is made of
+		 * @param {number} around how many others it is in
+		 */
+		const visit = (part, around) => {
+			if (part === null) return;
+			let open = around;
+			for (const [token] of part.matchAll(/[<({]|[>)}]|[\w$#]+/g)) {
+				if ("<({".includes(token)) {
+					depth = Math.max(depth, ++open);
+				} else if (">)}".includes(token)) {
+					open--;
+				} else if (token.startsWith("record#")) {
+					const family = families.get(token);
+					if (family !== undefined && !forms.has(token)) {
+						forms.set(token, family);
+						visit(family, open);
+					}
+					const fields = classes.get(token);
+					if (records.has(token) || fields === undefined) continue;
+					records.set(token, [...fields]);
+					depth = Math.max(depth, open + 1);
+					for (const field of fields.values()) visit(field, open + 1);
+				} else if (UNION_CLASSES.has(token)) {
+					visit(
+						/** @type {string[]} */ (UNION_CLASSES.get(token)).join(" "),
+						open
+					);
+				} else if (classes.has(token)) {
+					const origin = origins.get(token);
+					held.set(token, origin === undefined ? filename : origin.filename);
+					const copy = copies === null ? undefined : copies.classes.get(token);
+					if (copy !== undefined) {
+						for (const own of copy.types) visit(own, open + 1);
+						depth = Math.max(depth, open + 1);
+					}
+				} else if (hosts.has(token)) {
+					hostsHeld.set(
+						token,
+						/** @type {Map<string, HostMember>} */ (hosts.get(token))
+					);
+				}
+			}
+		};
+		visit(type, 0);
+		return {
+			type,
+			classes: [...held],
+			records: [...records],
+			families: [...forms],
+			hosts: [...hostsHeld],
+			shape: stableShape(type),
+			depth
+		};
+	};
+
+	/**
+	 * @param {Given} given what a template stands for in a copy
+	 * @returns {string | null} its type, each class and record it holds named here, `null` where one is another here
+	 */
+	const readGiven = (given) => {
+		for (const [name, fields] of given.records) {
+			if (!classes.has(name)) classes.set(name, new Map(fields));
+		}
+		for (const [form, family] of given.families) {
+			if (!families.has(form)) families.set(form, family);
+		}
+		for (const [name, members] of given.hosts) {
+			if (!hosts.has(name)) hosts.set(name, members);
+		}
+		for (const [union] of given.type.matchAll(/union#\d+/g)) {
+			if (!classes.has(union)) classes.set(union, new Map());
+		}
+		for (const [name, declared] of given.classes) {
+			const isNew = !classes.has(name);
+			if (nameClass({ name, filename: declared }) === null) return null;
+			if (isNew && facts) facts.givenClasses.add(name);
+		}
+		return given.type;
+	};
+
+	/**
+	 * @param {string} name a name in a type
+	 * @returns {Generic | undefined} the generic class it is
+	 */
+	const genericClassNamed = (name) => {
+		const known = generics.get(name);
+		if (known !== undefined || copies === null) {
+			return known !== undefined && known.kind === "class" ? known : undefined;
+		}
+		// One only a type names, `@import { Stack }`.
+		const declared = types.classOf(name, filename);
+		const generic =
+			declared === null
+				? undefined
+				: copies.genericOf(declared.filename, declared.name);
+		return generic !== undefined && generic.kind === "class"
+			? generic
+			: undefined;
+	};
+
+	/**
+	 * @param {string} written a type
+	 * @returns {string | null | undefined} the copy it names of a generic class, `Stack<f64>`, `null` where it is not known yet or nests too deep; `undefined` when it names no such class, or gives a type that is none
+	 */
+	const genericClass = (written) => {
+		const called = /^([A-Za-z_$][\w$]*)(?:<([^]*)>)?$/.exec(written);
+		const generic = called === null ? undefined : genericClassNamed(called[1]);
+		if (called === null || generic === undefined || copies === null) {
+			return undefined;
+		}
+		const given =
+			called[2] === undefined ? [] : typeArguments(called[2]).map(typeIn);
+		for (const { fallback } of generic.templates.slice(given.length)) {
+			given.push(
+				fallback === null
+					? null
+					: typeIn(qualifyFrom(fallback, generic.filename, 0))
+			);
+		}
+		// Its methods whose types no template is in are compiled as they are written.
+		if (given.includes(null)) {
+			if (!isDeclared) copies.keep(generic, filename);
+			return undefined;
+		}
+		const copy = copies.copyFor(
+			generic,
+			/** @type {string[]} */ (given).map(givenOf),
+			[],
+			isDeclared ? null : filename
+		);
+		if (copy === null) return null;
+		// This file's own, which the next round finds written in it.
+		if (generic.filename === filename && !classes.has(copy.name)) {
+			classes.set(copy.name, new Map());
+		}
+		return nameClass({ name: copy.name, filename: generic.filename });
+	};
+
+	/**
 	 * @param {string | null} written a JSDoc type
 	 * @returns {string | null} what `typeIn` gives for it
 	 */
@@ -2672,6 +2978,22 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		formName = null;
 		if (written === null) return null;
 		const trimmed = written.trim();
+		if (copies !== null) {
+			// What a template stands for in a copy.
+			const given = copies.given.get(trimmed);
+			if (given !== undefined) return readGiven(given);
+			const made = genericClass(trimmed);
+			if (made !== undefined) return made;
+			// `Some<string> | None`: a union of the copies' names.
+			const members = trimmed.includes("<") ? unionMembers(trimmed) : [];
+			const named = members.map((member) => genericClass(member) || member);
+			if (
+				members.length > 1 &&
+				named.some((member, i) => member !== members[i])
+			) {
+				return typeIn(named.join(" | "));
+			}
+		}
 		// What is only read: an owner lends it, as Rust's `&T` does.
 		const readonly = /^Readonly(Set|Map|Array)?<(.+)>$/.exec(trimmed);
 		if (readonly !== null) {
@@ -2858,6 +3180,43 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			resolving.add(trimmed);
 			try {
 				return typeIn(substituteTemplates(genericRecord, templates, given));
+			} finally {
+				resolving.delete(trimmed);
+			}
+		}
+		// Any other generic typedef, `Compare<T>` of `(a: T, b: T) => number`.
+		const called = aliasCall || [];
+		const genericType =
+			templates.length === 0 || isResolving(trimmed)
+				? null
+				: types.aliasOf(
+						/** @type {RegExpExecArray} */ (aliasCall)[1],
+						filename
+					);
+		if (
+			genericType !== null &&
+			genericType.type !== "object" &&
+			genericRecord === null &&
+			!BRANDED.test(genericType.type) &&
+			!/\bextends\b/.test(genericType.type) &&
+			// One that holds itself is no type of a size known.
+			!new RegExp(
+				`(?<![\\w$])${called[1].replace(/\$/g, "\\$")}(?![\\w$])`
+			).test(genericType.type)
+		) {
+			const given = typeArguments(
+				/** @type {RegExpExecArray} */ (aliasCall)[2]
+			);
+			if (given.length !== templates.length) return null;
+			resolving.add(trimmed);
+			try {
+				return typeIn(
+					substituteTemplates(
+						qualifyFrom(genericType.type, genericType.filename, 0),
+						templates,
+						given
+					)
+				);
 			} finally {
 				resolving.delete(trimmed);
 			}
@@ -3281,6 +3640,13 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			const base = typeIn(optional[1]);
 			// `bool | C` holds `undefined` already, as no pointer.
 			if (boolClassOf(base) !== null) return base;
+			// A template that stands for `U | undefined` gives `T | undefined` nothing more.
+			if (
+				optionalBase(base) !== null &&
+				String(base).endsWith(` | ${optional[2]}`)
+			) {
+				return base;
+			}
 			// `T | null | undefined`: one value holding both kinds of nothing alike.
 			if (
 				base !== null &&
@@ -4329,6 +4695,13 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			signature.returns = "void";
 			signature.mutatesThis = true;
 		}
+		if (
+			thisType !== null &&
+			/@template\b/.test(doc) &&
+			(signature.returns === null || signature.parameters.includes(null))
+		) {
+			signature.isGeneric = true;
+		}
 		signatures.set(name, signature);
 	});
 
@@ -5056,6 +5429,270 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 	for (const className of classes.keys()) fieldsOf(className);
 
 	/**
+	 * @param {Generic} generic a generic
+	 * @param {string} written a type its file writes
+	 * @param {Map<string, string>} found the type of each template known
+	 * @returns {string} it with each of those replaced
+	 */
+	const templatesIn = (generic, written, found) => {
+		if (copies === null || found.size === 0) return written;
+		const names = [...found.keys()].filter(
+			(name) => !name.startsWith(CONTAINER)
+		);
+		if (names.length === 0) return written;
+		return written.replace(namesRegExp(names), (name) =>
+			copies.nameType(givenOf(/** @type {string} */ (found.get(name))))
+		);
+	};
+
+	/**
+	 * @param {Generic} generic a generic
+	 * @param {string} written a type its file writes
+	 * @returns {string | null} the type it is here, `null` where it is none, or names a template
+	 */
+	const typeInGeneric = (generic, written) => {
+		const names = generic.templates.map(({ name }) => name);
+		return namesRegExp(names).test(written)
+			? null
+			: written.trim() === "void"
+				? "void"
+				: typeIn(qualifyFrom(written, generic.filename, 0));
+	};
+
+	/**
+	 * @param {Generic} generic a generic
+	 * @returns {boolean} whether its types read whatever its templates are, as those of a bound do: it needs no copies
+	 */
+	const isTyped = ({ kind, name }) => {
+		const own = signatures.get(kind === "class" ? `${name}.constructor` : name);
+		if (
+			own !== undefined &&
+			(own.parameters.includes(null) || own.returns === null)
+		) {
+			return false;
+		}
+		if (kind === "function") return own !== undefined;
+		const fields = classes.get(name);
+		return fields !== undefined && ![...fields.values()].includes(null);
+	};
+
+	/**
+	 * @param {Generic} generic a generic
+	 * @param {string} bound what one of its templates extends
+	 * @param {string} type the type given for it
+	 * @returns {string | null} why the type does not extend that, `null` when it does
+	 */
+	const unmetBound = (generic, bound, type) => {
+		if (!isOpenBound(bound)) {
+			const wanted = typeInGeneric(generic, bound);
+			return wanted === null ||
+				extendsClass(unwrapped(type), String(unwrapped(wanted))) ||
+				fits(wanted, { type, literal: null, float: false }) ||
+				(DOUBLES.has(type) && wanted === "f64")
+				? null
+				: `it extends \`${recordShape(wanted)}\``;
+		}
+		if (!bound.trimStart().startsWith("{")) {
+			return bound.trim() === "object" &&
+				(NUMBER_TYPES.has(type) || type === "string" || type === "bool")
+				? "it is no object"
+				: null;
+		}
+		const fields = classes.get(type);
+		if (namedClasses.has(type)) wantedClasses.add(type);
+		for (const member of recordMembers(
+			bound
+				.trim()
+				.slice(1, -1)
+				.replace(/\n\s*\*/g, "\n")
+		)) {
+			const field = RECORD_FIELD_REGEXP.exec(member);
+			if (field === null) continue;
+			const name = field[1] === undefined ? field[2] : field[1];
+			const isLength =
+				name === "length" &&
+				(type === "string" ||
+					listElement(type) !== null ||
+					ARRAY_ELEMENTS.has(type));
+			const own = isLength ? "i32" : fields && fields.get(name);
+			const method = methodOf(type, name);
+			if (own === undefined && method === undefined) {
+				if (field[3] === "?") continue;
+				return `it has no \`${name}\``;
+			}
+			const wanted = typeInGeneric(generic, field[4]);
+			if (
+				typeof own === "string" &&
+				wanted !== null &&
+				own !== wanted &&
+				!(DOUBLES.has(own) && DOUBLES.has(wanted)) &&
+				!extendsClass(own, wanted)
+			) {
+				return `its \`${name}\` is \`${recordShape(own)}\`, not \`${recordShape(wanted)}\``;
+			}
+		}
+		return null;
+	};
+
+	/**
+	 * @param {Generic} generic a generic
+	 * @param {string} written a type its file writes
+	 * @returns {string | null} what it is written as where it is a generic typedef, `Compare<T>`, its arguments in place; `null` for any other, or one that holds itself
+	 */
+	const expandedTypedef = (generic, written) => {
+		const called = /^([A-Za-z_$][\w$]*)<([^]*)>$/.exec(written);
+		if (called === null) return null;
+		const [, name, inner] = called;
+		const args = typeArguments(inner);
+		const own = types.templatesOf(name, generic.filename);
+		if (own.length === 0 || own.length !== args.length) return null;
+		const record = types.recordType(name, generic.filename);
+		const alias =
+			record === null ? types.aliasOf(name, generic.filename) : null;
+		const type = record === null ? alias && alias.type : record;
+		if (type === null || namesRegExp([name]).test(type)) return null;
+		return substituteTemplates(type, own, args);
+	};
+
+	/**
+	 * Finds what each template stands for where a type written with them is a
+	 * type a call gives, as Rust unifies the two.
+	 * @param {Generic} generic the generic
+	 * @param {string} written a type it writes
+	 * @param {string} type the type given
+	 * @param {Map<string, string>} found the type of each template known, added to
+	 * @param {boolean=} isWeak whether it is only a literal's, which takes the type another argument gives
+	 */
+	const bindTemplates = (generic, written, type, found, isWeak = false) => {
+		const text = withoutOwnership(
+			written.trim().replace(/^readonly\s+/, "")
+		).trim();
+		const names = generic.templates.map(({ name }) => name);
+		const bind = (
+			/** @type {string} */ part,
+			/** @type {string | null} */ is
+		) => {
+			if (is !== null) bindTemplates(generic, part, is, found, isWeak);
+		};
+		if (names.includes(text)) {
+			const known = found.get(text);
+			if (known === undefined) {
+				found.set(text, type);
+			} else if (known !== type) {
+				const met = isWeak ? known : metTypes(known, type);
+				if (met !== null) {
+					found.set(text, met);
+				} else if (optionalBase(type) === known || extendsClass(known, type)) {
+					found.set(text, type);
+				}
+			}
+			return;
+		}
+		if (!namesRegExp(names).test(text)) return;
+		if (wrapped(text)) {
+			bind(text.slice(1, -1), type);
+			return;
+		}
+		const members = unionMembers(text);
+		if (members.length > 1) {
+			const open = members.filter((member) => namesRegExp(names).test(member));
+			const base = /** @type {string} */ (unwrapped(type));
+			const isOther = members.some(
+				(member) =>
+					!open.includes(member) &&
+					member !== "null" &&
+					member !== "undefined" &&
+					typeInGeneric(generic, member) === base
+			);
+			if (open.length === 1 && !isOther) bind(open[0], base);
+			return;
+		}
+		const fn = functionType(text);
+		if (fn !== null) {
+			const given = functionOf(unwrapped(type));
+			if (given === null) return;
+			for (const [i, parameter] of fn.parameters.entries()) {
+				if (i < given.parameters.length) bind(parameter, given.parameters[i]);
+			}
+			bind(fn.returns, given.returns);
+			return;
+		}
+		const held = /** @type {string} */ (unwrapped(type));
+		if (isTuple(text)) {
+			const fields = classes.get(held);
+			for (const [i, item] of recordMembers(text.slice(1, -1)).entries()) {
+				bind(item, (fields && fields.get(String(i))) || null);
+			}
+			return;
+		}
+		if (text.endsWith("[]")) {
+			bind(text.slice(0, -2), listElement(held));
+			return;
+		}
+		if (text.startsWith("{") && text.endsWith("}")) {
+			const fields = classes.get(held);
+			for (const member of recordMembers(text.slice(1, -1))) {
+				const field = RECORD_FIELD_REGEXP.exec(member);
+				if (field === null) continue;
+				const own =
+					fields && fields.get(field[1] === undefined ? field[2] : field[1]);
+				bind(
+					field[4],
+					own === undefined ? null : field[3] === "?" ? unwrapped(own) : own
+				);
+			}
+			return;
+		}
+		const called = /^([A-Za-z_$][\w$]*)<([^]*)>$/.exec(text);
+		if (called === null) return;
+		const args = typeArguments(called[2]);
+		const mapped = mapTypes(held);
+		switch (called[1].replace(/^Readonly(?=Array|Set|Map)/, "")) {
+			case "Array":
+				bind(args[0], listElement(held));
+				return;
+			case "ArrayLike":
+			case "Iterable":
+				bind(
+					args[0],
+					listElement(held) ||
+						setElement(held) ||
+						ARRAY_ELEMENTS.get(held) ||
+						(held === "string" ? held : null)
+				);
+				return;
+			case "Set":
+				bind(args[0], setElement(held));
+				return;
+			case "Map":
+				if (mapped === null) return;
+				bind(args[0], mapped.key);
+				bind(args[1], mapped.value);
+				return;
+			case "Record":
+				if (mapped !== null) bind(args[1], mapped.value);
+				return;
+			case "Readonly":
+				bind(args[0], type);
+				return;
+		}
+		const copy = copies === null ? undefined : copies.classes.get(held);
+		if (copy !== undefined) {
+			const declared = types.classOf(called[1], generic.filename);
+			if (
+				declared !== null &&
+				declared.name === copy.generic.name &&
+				declared.filename === copy.generic.filename
+			) {
+				for (const [i, item] of args.entries()) bind(item, copy.types[i]);
+				return;
+			}
+		}
+		const expanded = expandedTypedef(generic, text);
+		if (expanded !== null) bind(expanded, type);
+	};
+
+	/**
 	 * Checks a function's body, or the module's top-level code as a function of nothing.
 	 * @param {JavascriptPath} site the path
 	 * @param {number} fn a function, or the program
@@ -5188,6 +5825,22 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 						: DOUBLES.has(type)
 							? "number"
 							: "object";
+		// Whether the body is one of a generic's copies, whose types decide what it asks.
+		const isInCopy =
+			copies !== null && copies.originOf(filename, site.start(fn)).owner !== "";
+		/**
+		 * @param {string} type what a template of the copy stands for, or holds
+		 * @returns {string | null} what `typeof` says of it, `null` when it may say more than one
+		 */
+		const typeofGiven = (type) =>
+			type === "bool" ||
+			classes.has(type) ||
+			ARRAY_ELEMENTS.has(type) ||
+			listElement(type) !== null ||
+			mapTypes(type) !== null ||
+			setElement(type) !== null
+				? typeofOf(type)
+				: null;
 		/**
 		 * Rust's monomorphized `if`: in a copy, a condition its constants decide.
 		 * @param {number} node a condition
@@ -5412,10 +6065,19 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					typeof site.value(right) === "string"
 						? typeOf(site.field(0, Field.argument, left)).type
 						: null;
-				if (asked !== null && (DOUBLES.has(asked) || asked === "string")) {
+				const said =
+					asked === null
+						? null
+						: DOUBLES.has(asked)
+							? "number"
+							: asked === "string"
+								? "string"
+								: isInCopy
+									? typeofGiven(asked)
+									: null;
+				if (said !== null) {
 					const truth =
-						(site.value(right) ===
-							(asked === "string" ? "string" : "number")) ===
+						(site.value(right) === said) ===
 						(site.textOf(Part.operator, test) === "===");
 					if (facts) {
 						(copy === undefined ? facts.cfgFolded : copy.folded).set(
@@ -5562,6 +6224,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			isAbsentLiteral(node) ||
 			objectItems.has(node) ||
 			arrayItems.has(node) ||
+			waiting.has(node) ||
 			(site.type(node) === NodeType.ConditionalExpression &&
 				decidedTruth(site.field(0, Field.test, node)) === undefined &&
 				isShapedLater(site.field(0, Field.consequent, node)) &&
@@ -5634,6 +6297,19 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				return;
 			}
 			if (target === null || target === "void") return;
+			if (settle(node, target)) return;
+			// A generic where a function goes: the copy that takes what that is given.
+			const passed = genericAt(node);
+			if (passed !== undefined && functionOf(unwrapped(target)) !== null) {
+				passCopy(
+					node,
+					passed,
+					/** @type {{ parameters: string[], returns: string }} */ (
+						functionOf(unwrapped(target))
+					)
+				);
+				return;
+			}
 			// A closure written where a function goes, in a record, a `return` or one
 			// side of a choice: checked as the function type it goes in as.
 			if (isFunctionNodeAt(site, node)) {
@@ -6077,6 +6753,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					}
 					continue;
 				}
+				const before = problems.length;
 				// Where the callee makes a default, `null` is no left-out argument.
 				const isMade =
 					signature.made !== undefined &&
@@ -6091,6 +6768,35 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					args[i],
 					site.field(i, Field.arguments, node)
 				);
+				if (problems.length > before) namesBound(node, i, args[i], before);
+			}
+		};
+
+		/**
+		 * Says of an argument that is not what a template extends which bound that is.
+		 * @param {number} node a call
+		 * @param {number} i the argument's place
+		 * @param {Typed} value its type
+		 * @param {number} from the first problem found of it
+		 */
+		const namesBound = (node, i, value, from) => {
+			const generic =
+				site.type(node) === NodeType.CallExpression
+					? genericAt(site.field(0, Field.callee, node))
+					: undefined;
+			if (generic === undefined || !generic.isBounded) return;
+			const written = writtenParameterType(
+				generic.doc,
+				generic.parameters[i] || ""
+			);
+			const template = generic.templates.find(
+				({ name }) =>
+					written !== null &&
+					withoutOwnership(written.replace(/[=]$/, "")).trim() === name
+			);
+			if (template === undefined || value.type === null) return;
+			for (const problem of problems.slice(from)) {
+				problem.message = `error[E0277]: the trait bound \`${recordShape(value.type)}: ${template.bound}\` is not satisfied`;
 			}
 		};
 
@@ -6231,11 +6937,382 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			return element === null ? null : [element];
 		};
 
+		// Each call or `new` of a generic whose types its arguments do not tell, by
+		// its node: what is known of them, till it is stored where a type is written.
+		/** @type {Map<number, { named: number, generic: Generic, found: Map<string, string>, isTold: boolean, isFixed: boolean }>} */
+		const waiting = new Map();
+
+		/**
+		 * @param {number} named a name
+		 * @returns {Generic | undefined} the generic it is, no local hiding it
+		 */
+		const genericAt = (named) =>
+			copies !== null &&
+			site.type(named) === NodeType.Identifier &&
+			// What that gives is another name of the function it is given.
+			site.name(named) !== "makeCacheable" &&
+			lookup(site.name(named)) === null
+				? generics.get(site.name(named))
+				: undefined;
+
+		/**
+		 * @param {Typed} value what a call passes
+		 * @param {number} node the argument
+		 * @returns {string | null} its type where nothing says which it takes: a number written in place is JavaScript's, a double
+		 */
+		const givenType = (value, node) => {
+			if (value.literal !== null) {
+				return typeof value.literal === "bigint" ? value.type : "f64";
+			}
+			const items = arrayItems.get(node);
+			if (items !== undefined && items.length > 0) {
+				const [first, ...rest] = items.map(([item, typed]) =>
+					givenType(typed, item)
+				);
+				const element = rest.reduce(
+					(met, type) =>
+						met === null || type === null ? null : metTypes(met, type),
+					first
+				);
+				return element === null ? null : `Array<${element}>`;
+			}
+			const fields = objectItems.get(node);
+			if (fields !== undefined) {
+				const types = fields.map(([, item, typed]) => givenType(typed, item));
+				return types.includes(null)
+					? null
+					: addRecord(
+							fields.map(([name], i) => [
+								name,
+								/** @type {string} */ (types[i])
+							])
+						);
+			}
+			return value.type !== null && value.type.startsWith(CLOSURE)
+				? functionTypeOf(/** @type {Signature} */ (signatures.get(value.type)))
+				: value.type;
+		};
+
+		/**
+		 * Finds the types a call gives a generic: from its arguments, those with a
+		 * type of their own first, then literals, then callbacks written in place,
+		 * whose parameters the others type.
+		 * @param {Generic} generic what is called
+		 * @param {number} node the call or `new`
+		 * @returns {{ found: Map<string, string>, isWhole: boolean }} the type of each template known, and whether each argument that tells one has a type
+		 */
+		const inferGiven = (generic, node) => {
+			/** @type {Map<string, string>} */
+			const found = new Map();
+			let isWhole = true;
+			const names = generic.templates.map(({ name }) => name);
+			const last = generic.parameters.length - 1;
+			/**
+			 * @param {string} parameter what an argument is given to
+			 * @param {string} written its type as written
+			 * @param {string} type the argument's
+			 * @param {boolean} isWeak whether it is a literal's
+			 */
+			const bindArgument = (parameter, written, type, isWeak) => {
+				// `Iterable<T>` is what a call gives: a set, not only an array.
+				const container = /^(Iterable|ArrayLike)</.exec(
+					withoutOwnership(written).trim()
+				);
+				const held = /** @type {string} */ (unwrapped(type));
+				if (
+					container !== null &&
+					(container[1] === "ArrayLike" || setElement(held) !== null)
+				) {
+					found.set(CONTAINER + parameter, held);
+				}
+				bindTemplates(generic, written, type, found, isWeak);
+			};
+			/** @type {[number, Typed, string, string][]} */
+			const literals = [];
+			/** @type {[number, string][]} */
+			const callbacks = [];
+			for (let i = 0; i < site.fieldCount(Field.arguments, node); i++) {
+				const argument = site.field(i, Field.arguments, node);
+				const isRest = generic.hasRest && i >= last;
+				const parameter = generic.parameters[isRest ? last : i] || "";
+				const tag = writtenParameterType(generic.doc, parameter);
+				const passed = genericAt(argument);
+				if (
+					isFunctionNodeAt(site, argument) ||
+					(passed !== undefined &&
+						passed.kind === "function" &&
+						!isTyped(passed))
+				) {
+					if (tag !== null) callbacks.push([argument, tag]);
+					continue;
+				}
+				const value = typeOf(argument);
+				if (tag === null || !namesRegExp(names).test(tag)) continue;
+				const written = tag.replace(/^\.\.\./, "").replace(/[=]$/, "");
+				if (isAbsentLiteral(argument)) continue;
+				if (
+					value.literal !== null ||
+					arrayItems.has(argument) ||
+					objectItems.has(argument)
+				) {
+					literals.push([argument, value, written, parameter]);
+				} else if (value.type === null || value.type === "Function") {
+					isWhole = false;
+				} else {
+					bindArgument(
+						parameter,
+						written,
+						/** @type {string} */ (givenType(value, argument)),
+						false
+					);
+				}
+			}
+			for (const [argument, value, written, parameter] of literals) {
+				const type = givenType(value, argument);
+				if (type !== null) bindArgument(parameter, written, type, true);
+				else if ((arrayItems.get(argument) || [0]).length > 0) isWhole = false;
+			}
+			for (const [argument, written] of callbacks) {
+				if (!namesRegExp(names).test(written)) continue;
+				const known = withoutOwnership(
+					templatesIn(generic, written, found)
+				).trim();
+				const fn = functionType(expandedTypedef(generic, known) || known);
+				if (fn === null) continue;
+				const passed = genericAt(argument);
+				const taken = fn.parameters
+					.slice(
+						0,
+						passed === undefined
+							? site.fieldCount(Field.params, argument)
+							: passed.parameters.length
+					)
+					.map((type) => typeInGeneric(generic, type));
+				if (taken.includes(null)) {
+					isWhole = false;
+					continue;
+				}
+				const returns = typeInGeneric(generic, fn.returns);
+				const parameters = /** @type {string[]} */ (taken);
+				const returned =
+					passed === undefined
+						? checkCallback(argument, parameters, returns)
+						: passCopy(argument, passed, { parameters, returns });
+				if (returns !== null) continue;
+				if (returned === null) isWhole = false;
+				else bindTemplates(generic, fn.returns, returned, found);
+			}
+			return { found, isWhole };
+		};
+
+		/**
+		 * @param {number} named where a generic is named
+		 * @param {Generic} generic the generic
+		 * @param {Map<string, string>} found the type of each template known
+		 * @returns {Typed | null} what a call of the copy for them gives, `null` when one is not known
+		 */
+		const useCopy = (named, generic, found) => {
+			if (copies === null) return null;
+			/** @type {string[]} */
+			const given = [];
+			const isTold = generic.templates.every(({ name }) => found.has(name));
+			for (const { name, bound, fallback } of generic.templates) {
+				const type =
+					found.get(name) ||
+					(fallback === null ? null : typeInGeneric(generic, fallback));
+				if (type === null) return null;
+				const unmet = bound === null ? null : unmetBound(generic, bound, type);
+				if (unmet !== null) {
+					report(
+						"generic-types",
+						site.start(named),
+						`error[E0277]: the trait bound \`${recordShape(type)}: ${bound}\` is not satisfied: ${unmet}`
+					);
+					return UNKNOWN;
+				}
+				given.push(type);
+			}
+			const copy = copies.copyFor(
+				generic,
+				given.map(givenOf),
+				generic.parameters.flatMap((name) => {
+					const type = found.get(CONTAINER + name);
+					return type === undefined ? [] : [[name, givenOf(type)]];
+				}),
+				filename
+			);
+			if (copy === null) {
+				report(
+					"generic-types",
+					site.start(named),
+					`reached the recursion limit while instantiating \`${generic.name}\`: each copy calls one of a deeper type`
+				);
+				return UNKNOWN;
+			}
+			copies[isTold ? "use" : "useDefault"](filename, site.start(named), copy);
+			if (generic.kind === "class") return of(copy.name);
+			const returns =
+				types.tagType(generic.doc, "returns") ||
+				types.tagType(generic.doc, "return");
+			return of(
+				returns === null
+					? "void"
+					: typeInGeneric(generic, templatesIn(generic, returns, found))
+			);
+		};
+
+		/**
+		 * @param {number} node where a generic function is named as a value
+		 * @param {Generic} generic the function
+		 * @param {{ parameters: string[], returns: string | null }} given what it is called with, and returns, `null` for anything
+		 * @returns {string | null} what its copy returns
+		 */
+		const passCopy = (node, generic, { parameters, returns }) => {
+			/** @type {Map<string, string>} */
+			const found = new Map();
+			for (const [i, name] of generic.parameters.entries()) {
+				const written = writtenParameterType(generic.doc, name);
+				if (written !== null && i < parameters.length) {
+					bindTemplates(generic, written, parameters[i], found);
+				}
+			}
+			const written = types.tagType(generic.doc, "returns");
+			if (written !== null && returns !== null) {
+				bindTemplates(generic, written, returns, found);
+			}
+			const made = useCopy(node, generic, found);
+			if (made === null) refuseUntyped(node, generic);
+			return made === null ? null : made.type;
+		};
+
+		/**
+		 * @param {number} node where a generic is named
+		 * @param {Generic} generic the generic
+		 */
+		const refuseUntyped = (node, generic) => {
+			const names = generic.templates.map(({ name }) => `\`${name}\``);
+			report(
+				"generic-types",
+				site.start(node),
+				`error[E0282]: type annotations needed: nothing here says what ${names.join(
+					" and "
+				)} of \`${generic.name.replace(/^exports\$/, "")}\` ${names.length === 1 ? "is" : "are"}; ${
+					generic.kind === "class"
+						? `write \`@type {${generic.name}<…>}\` where it goes`
+						: "give its arguments or where its result goes a type"
+				}`
+			);
+		};
+
+		/**
+		 * A function whose templates have bounds is compiled for those; one that
+		 * returns what it is given is copied for a class extending its bound.
+		 * @param {number} node a call
+		 * @param {Generic} generic what it calls
+		 * @returns {Typed | null} what it gives, `null` where it is called as it is written
+		 */
+		const typeOfBounded = (node, generic) => {
+			if (copies === null) return null;
+			const returns = types.tagType(generic.doc, "returns");
+			const names = generic.templates.map(({ name }) => name);
+			if (returns !== null && namesRegExp(names).test(returns)) {
+				const { found, isWhole } = inferGiven(generic, node);
+				/**
+				 * @param {Template} template a template
+				 * @returns {boolean} whether what is given for it extends its bound
+				 */
+				const isNarrower = ({ name, bound }) => {
+					const type = found.get(name) || null;
+					const wanted = typeInGeneric(generic, String(bound));
+					return (
+						type !== null &&
+						wanted !== null &&
+						classes.has(type) &&
+						type !== unwrapped(wanted) &&
+						!UNION_CLASSES.has(type) &&
+						extendsClass(type, String(unwrapped(wanted)))
+					);
+				};
+				if (
+					isWhole &&
+					names.every((name) => found.has(name)) &&
+					generic.templates.some(isNarrower)
+				) {
+					return useCopy(site.field(0, Field.callee, node), generic, found);
+				}
+			}
+			copies.keep(generic, filename);
+			return null;
+		};
+
+		/**
+		 * @param {number} node a call or `new`
+		 * @returns {Typed | null} what it gives where what it calls is a generic, `null` for any other
+		 */
+		const typeOfGeneric = (node) => {
+			const named = site.field(0, Field.callee, node);
+			const generic = genericAt(named);
+			if (generic === undefined || copies === null) return null;
+			if (generic.isBounded) return typeOfBounded(node, generic);
+			// Its types do not depend on the templates: called as it is written.
+			const isFixed = isTyped(generic) && copies.isWritten(generic);
+			if (isFixed && generic.kind === "function") {
+				copies.keep(generic, filename);
+				return null;
+			}
+			const { found, isWhole } = inferGiven(generic, node);
+			const made = isWhole ? useCopy(named, generic, found) : null;
+			if (
+				made !== null &&
+				generic.templates.every(({ name }) => found.has(name))
+			) {
+				return made;
+			}
+			// A template's default stands till where it goes says otherwise.
+			waiting.set(node, {
+				named,
+				generic,
+				found,
+				isTold: made !== null,
+				isFixed: made === null && isFixed
+			});
+			const cast = castOf(node);
+			if (cast !== null) {
+				settle(node, cast);
+				return of(cast);
+			}
+			if (made !== null || !isFixed) return made === null ? UNKNOWN : made;
+			return of(generic.name);
+		};
+
+		/**
+		 * Gives a generic's call the types where it goes writes, as Rust infers
+		 * `let stack: Stack<f64> = Stack::new()`.
+		 * @param {number} node a call or `new`
+		 * @param {string} target the type it is stored as
+		 * @returns {boolean} whether it is one that waited for it
+		 */
+		const settle = (node, target) => {
+			const known = waiting.get(node);
+			if (known === undefined) return false;
+			const { named, generic, found } = known;
+			const written =
+				generic.kind === "class"
+					? `${generic.name}<${generic.templates.map(({ name }) => name).join(", ")}>`
+					: types.tagType(generic.doc, "returns") ||
+						types.tagType(generic.doc, "return");
+			if (written !== null) bindTemplates(generic, written, target, found);
+			if (useCopy(named, generic, found) !== null) waiting.delete(node);
+			return true;
+		};
+
 		/**
 		 * @param {number} node a call
 		 * @returns {Typed} what it returns
 		 */
 		const typeOfCall = (node) => {
+			const generic = typeOfGeneric(node);
+			if (generic !== null) return generic;
 			const callee = site.field(0, Field.callee, node);
 			const count = site.fieldCount(Field.arguments, node);
 			const called = typeOfCallback(node, callee, count);
@@ -6701,6 +7778,13 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			}
 			if (receiver !== null && classes.has(receiver)) {
 				const method = methodOf(receiver, property);
+				if (method !== undefined && method.isGeneric === true) {
+					report(
+						"generic-types",
+						site.start(callee),
+						genericMethodReason(property)
+					);
+				}
 				if (method === undefined) return UNKNOWN;
 				storeArguments(node, args, method);
 				return of(method.returns);
@@ -7091,7 +8175,27 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					);
 					// `value instanceof Class`: a class's instance tested against one of its family.
 					if (operator === "instanceof") {
-						typeOf(site.field(0, Field.left, node));
+						const tested = unwrapped(
+							typeOf(site.field(0, Field.left, node)).type
+						);
+						const right = site.field(0, Field.right, node);
+						const generic = genericAt(right);
+						if (generic !== undefined && copies !== null && tested !== null) {
+							// A generic class is the copy of it the value may be.
+							const held = (UNION_CLASSES.get(tested) || [tested]).filter(
+								(name) => {
+									const made = copies.classes.get(name);
+									return made !== undefined && made.generic === generic;
+								}
+							);
+							if (held.length === 1) {
+								copies.use(
+									filename,
+									site.start(right),
+									/** @type {Copy} */ (copies.classes.get(held[0]))
+								);
+							}
+						}
 						return of("bool");
 					}
 					const left = typeOf(site.field(0, Field.left, node));
@@ -7282,6 +8386,8 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					return of(target);
 				}
 				case NodeType.NewExpression: {
+					const made = typeOfGeneric(node);
+					if (made !== null) return made;
 					let callee = site.field(0, Field.callee, node);
 					while (site.type(callee) === NodeType.ParenthesizedExpression) {
 						callee = site.field(0, Field.expression, callee);
@@ -8103,19 +9209,28 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			const listed = listElement(receiver);
 			if (listed === null) return null;
 			const sorting = property === "sort";
+			const generic = genericAt(fn);
+			const wanted = /** @type {string | null} */ (
+				CALLBACK_METHODS.get(property)
+			);
 			const returns =
-				named === undefined
-					? checkCallback(
-							fn,
-							[listed, sorting ? listed : "i32"],
-							/** @type {string | null} */ (CALLBACK_METHODS.get(property))
-						)
-					: checkNamedCallback(
-							fn,
-							named,
-							[listed, sorting ? listed : "i32"],
-							/** @type {string | null} */ (CALLBACK_METHODS.get(property))
-						);
+				generic !== undefined && !isTyped(generic)
+					? passCopy(fn, generic, {
+							parameters: [listed, sorting ? listed : "i32"],
+							returns: wanted
+						})
+					: named === undefined
+						? checkCallback(
+								fn,
+								[listed, sorting ? listed : "i32"],
+								/** @type {string | null} */ (CALLBACK_METHODS.get(property))
+							)
+						: checkNamedCallback(
+								fn,
+								named,
+								[listed, sorting ? listed : "i32"],
+								/** @type {string | null} */ (CALLBACK_METHODS.get(property))
+							);
 			if (property === "map") {
 				return of(returns === null ? null : `Array<${returns}>`);
 			}
@@ -8281,6 +9396,13 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			);
 			const key = `${CLOSURE}${rangeKey(site, fn)}`;
 			signatures.set(key, closure);
+			if (copies !== null && hasOwnTemplates(closureDoc, key)) {
+				report(
+					"generic-types",
+					site.start(fn),
+					`\`${site.name(id)}\` is generic inside another function, where no copies are made of it yet: declare it at the top of the file`
+				);
+			}
 			scopes[scopes.length - 1].set(site.name(id), key);
 			if (facts) facts.types.set(rangeKey(site, id), key);
 			const outer = signature;
@@ -8724,6 +9846,17 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		};
 
 		/**
+		 * Refuses each generic's call no type was found for.
+		 */
+		const refuseWaiting = () => {
+			for (const { named, generic, isTold, isFixed } of waiting.values()) {
+				if (isFixed && copies !== null) copies.keep(generic, filename);
+				else if (!isTold) refuseUntyped(named, generic);
+			}
+			waiting.clear();
+		};
+
+		/**
 		 * @param {number} node an array literal
 		 * @returns {boolean} whether an item, or one of an array in it, is computed, `216 / 24389`
 		 */
@@ -8764,6 +9897,8 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 							site.type(id) === NodeType.Identifier &&
 							init !== 0 &&
 							(site.type(init) === NodeType.CallExpression ||
+								(site.type(init) === NodeType.NewExpression &&
+									genericAt(site.field(0, Field.callee, init)) !== undefined) ||
 								site.type(init) === NodeType.ObjectExpression ||
 								(site.type(init) === NodeType.ArrayExpression &&
 									(classes.has(
@@ -8789,6 +9924,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					check(statement);
 				}
 			}
+			refuseWaiting();
 			return;
 		}
 		readParameters(
@@ -8802,20 +9938,91 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		} else {
 			store(signature.returns, typeOf(body), body);
 		}
+		refuseWaiting();
+	};
+	/**
+	 * Names the copy each class extends of a generic one, `@extends {Stack<f64>}`.
+	 */
+	const useBaseCopies = () => {
+		if (copies === null || generics.size === 0) return;
+		new JavascriptSourceProcessor()
+			.use({
+				[NodeType.ClassDeclaration]: (site) => {
+					const parent = site.field(0, Field.superClass, site.node);
+					const generic =
+						parent !== 0 && site.type(parent) === NodeType.Identifier
+							? generics.get(site.name(parent))
+							: undefined;
+					if (generic === undefined) return;
+					const doc = docBefore(code, comments, site.start(site.node));
+					const own = generics.get(
+						site.name(site.field(0, Field.id, site.node))
+					);
+					// A template of its own is known in its copies alone.
+					if (own !== undefined) return;
+					const type = typeIn(
+						types.tagType(doc, "extends") || types.tagType(doc, "augments")
+					);
+					const copy = type === null ? undefined : copies.classes.get(type);
+					if (copy !== undefined && copy.generic === generic) {
+						copies.use(filename, site.start(parent), copy);
+					} else if (isTyped(generic)) {
+						copies.keep(generic, filename);
+					} else {
+						report(
+							"generic-types",
+							site.start(parent),
+							`error[E0107]: missing generics for \`${generic.name}\`: write \`@extends {${generic.name}<…>}\``
+						);
+					}
+				}
+			})
+			.process(code, { sourceType: "script" });
 	};
 	// What it declares is all another file asks of it.
 	if (isDeclared) return problems;
 	isDeclarationRead = true;
+	if (copies !== null) copies.startCheck(filename);
 	const declaredProblems = problems.length;
+	/**
+	 * @param {string} doc a function's JSDoc
+	 * @param {string} key what its signature is recorded by
+	 * @returns {boolean} whether it has templates of its own that leave a type of it unknown
+	 */
+	const hasOwnTemplates = (doc, key) => {
+		if (!/@template\b/.test(doc) || readTemplates(doc).length === 0) {
+			return false;
+		}
+		const own = signatures.get(key);
+		return (
+			own !== undefined &&
+			(own.returns === null || own.parameters.includes(null))
+		);
+	};
 	const checkBodies = () => {
 		eachFunction((site, fn, name, doc, thisType) => {
-			const copies = specializations.get(name);
-			if (copies === undefined) {
+			const written = specializations.get(name);
+			if (written === undefined) {
+				const generic = thisType === null ? generics.get(name) : undefined;
+				const own = signatures.get(name);
+				if (copies !== null && own !== undefined && own.isGeneric === true) {
+					report("generic-types", site.start(fn), genericMethodReason(name));
+					return;
+				}
+				if (generic !== undefined && !isTyped(generic)) {
+					// Rust compiles nothing of a generic no one calls.
+					report(
+						"generic-types",
+						site.start(fn),
+						`\`${name.replace(/^exports\$/, "")}\` is generic, and nothing calls it with types it could be compiled for`
+					);
+					return;
+				}
 				checkBody(site, fn, name, thisType);
 				return;
 			}
 			// Each copy, its types its own: the same code reads differently in each.
-			for (const copy of copies) {
+			for (const copy of written) {
 				if (!facts) {
 					checkBody(site, fn, name, thisType, copy);
 					continue;
@@ -8835,6 +10042,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			})
 			.process(code, { sourceType: "script" });
 	};
+	useBaseCopies();
 	const typed = [...namedClasses.keys()];
 	for (const name of typed) completeClass(name);
 	checkBodies();
@@ -9010,17 +10218,22 @@ module.exports = {
 	checkNumbers,
 	checkSubset,
 	declarationTypes,
+	docBefore,
 	emptyFacts,
 	exportedFunction,
 	exportsOf,
 	foldedTableType,
+	forgetGenerics,
 	functionOf,
 	importOf,
 	isStackTraceLimit,
 	keepsParameter,
 	mapTypes,
+	overloadsBefore,
 	preludeOf,
 	recordShape,
+	rereadFiles,
 	setElement,
+	taggedNames,
 	withoutCells
 };

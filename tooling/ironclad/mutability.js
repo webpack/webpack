@@ -14,6 +14,7 @@ const {
 	redirectOf,
 	resolveSource
 } = require("./externals");
+const { withCopies } = require("./generics");
 const { implementedClass, withImplBlocks } = require("./impls");
 const {
 	CELL_FIELD_REGEXP,
@@ -654,10 +655,12 @@ const linkedSourceOf = (filename) => {
 		? readSource(filename)
 		: fs.readFileSync(filename, "utf8");
 	const cached = linkedSources.get(filename);
-	if (cached !== undefined && cached.written === written) return cached.source;
+	if (cached !== undefined && cached.written === written) {
+		return withCopies(cached.source, filename);
+	}
 	const source = withLinkedSteps(withImplBlocks(written), filename);
 	linkedSources.set(filename, { written, source });
-	return source;
+	return withCopies(source, filename);
 };
 
 // Each file's result while the sources it reads stay the same.

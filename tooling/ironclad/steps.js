@@ -321,5 +321,6 @@ module.exports = {
 	LINKED_READ,
 	linkedReadFiles,
 	linkedStepFiles,
+	requestOf,
 	withLinkedSteps
 };
