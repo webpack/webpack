@@ -730,7 +730,9 @@ control-flow graph, with rustc's codes:
 A second argument names a lifetime, `Borrowed<T, "a">` as `&'a T`, and a
 bound, `Borrowed<T, "a: b">` as Rust's `<'a: 'b>`, on a parameter, what
 `@returns` gives or a binding; `RefCell<T, "static">` and `Owned<T, "static">`
-are Rust's `static`. `Once<F>` is Rust's `FnOnce`, and a closure cast
+are Rust's `static`. `Once<F>` is Rust's `FnOnce`: calling it or handing it
+on moves it, so a second call on any path is E0382, and one inside an array's
+callback E0507; passing it where a plain function goes is E0525. A closure cast
 `/** @type {Move<F>} */ (() => …)` is Rust's `move ||`. Wrappers nest,
 `Mutable<ReferenceCounted<T>>` as Rust's `let mut x: Rc<T>`. A field typed
 `RawPointer<T>` is Rust's `*mut T`, and one typed `Cell<T>` (a string, number

@@ -29,7 +29,7 @@ const { HEAP_START, UNTOUCHED } = require("./heap");
 const { DROP_METHOD, implementedClass, withImplBlocks } = require("./impls");
 const { instantiate } = require("./instantiate");
 const { BITS, LOW, STRING, VALUE } = require("./maps");
-const { compiledValues } = require("./markers");
+const { compiledValues, typeMarkers } = require("./markers");
 const { MAXIMUM_PAGES } = require("./memory");
 const { mutatingMethods } = require("./mutability");
 const { foldConstants, regexpProgram } = require("./regexp-program");
@@ -194,6 +194,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {LiftedClosure=} closure the closure it names, called by it and never read
  * @property {boolean=} raw whether it copies a raw pointer of module state, whose borrows go unchecked as in `unsafe`
  * @property {number=} keeper for a boxed value, the local owning the new string last written into it
+ * @property {number=} once for a function value or closure typed `Once<F>`, Rust's `FnOnce`, how deep the function declaring it is: a call moves it
  * @property {boolean=} using whether `using` declares it: its `[Symbol.dispose]()` runs at its scope's end, so it never moves out
  */
 
@@ -203,6 +204,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {Signature} signature its signature
  * @property {number} level its definer's depth: `0` for a top-level function
  * @property {Set<Binding>} reads the declared variables it, or a closure it calls, may read
+ * @property {Set<Binding>} consumes the `Once<F>` functions around it that it calls or hands on: it may then run once itself
  */
 
 /**
@@ -5015,7 +5017,11 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								: "own",
 						mutable: mode === "moveMut" || mode === "borrowMut",
 						name: parameterName,
-						start: site.start(parameter)
+						start: site.start(parameter),
+						...(signature.once !== undefined &&
+							signature.once[i] && {
+								once: closure === null ? 0 : closure.lifted.level + 1
+							})
 					});
 					parameterTypes.push(wasmType(type, binaryen));
 				}
@@ -10558,13 +10564,16 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								: written;
 						const named = lookupLocal(name) ? lookup(name, callee) : null;
 						if (named !== null && named.closure !== undefined) {
+							consumeOnce(named, node);
 							return lowerClosureCall(named, args, node);
 						}
 						if (named !== null && functionOf(named.type) !== null) {
+							consumeOnce(named, node);
 							return lowerValueCall(named, args, node);
 						}
 						// `(F) | undefined`, tested first: absent, it stops the program, as JavaScript throws.
 						if (named !== null && functionOf(unwrapped(named.type)) !== null) {
+							consumeOnce(named, node);
 							const read = () => module.local.get(named.index, binaryen.i64);
 							const call = callValue(
 								named.name,
@@ -10804,6 +10813,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						valueBinding !== null &&
 						functionOf(unwrapped(valueBinding.type)) !== null
 					) {
+						consumeOnce(valueBinding, node);
 						const read = () =>
 							module.local.get(valueBinding.index, binaryen.i64);
 						const call = callValue(
@@ -13345,7 +13355,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									site.type(arg) === NodeType.FunctionExpression ||
 									isMethodValue(arg)))
 						) {
-							return lowerFunctionValue(arg, type);
+							return lowerFunctionValue(
+								arg,
+								type,
+								false,
+								called.once === undefined || !called.once[i]
+							);
 						}
 						// `null` is no left-out one: where the callee makes a default it stops
 						// the program, as a `T | null` does wherever a `T` goes.
@@ -16969,7 +16984,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						name: `${name}~${id === 0 ? "callback" : site.name(id)}@${site.start(fn)}`,
 						signature: /** @type {Signature} */ (facts.signatures.get(key)),
 						level,
-						reads
+						reads,
+						consumes: new Set()
 					};
 					if (id !== 0) {
 						/** @type {Binding} */
@@ -17037,12 +17053,82 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					);
 
 				/**
+				 * A `Once<F>` called or handed on, which moves it, as Rust's `FnOnce`
+				 * takes itself by value: a use on any path after that is E0382.
+				 * @param {Binding} binding what is called or handed on
+				 * @param {number} node where
+				 */
+				const consumeOnce = (binding, node) => {
+					if (binding.once === undefined) return;
+					if (binding.once !== level && closure !== null) {
+						closure.lifted.consumes.add(binding);
+					}
+					current.events.push({
+						kind: "move",
+						// No local's: what a closure calls is another function's binding.
+						index: -2 - binding.start,
+						name: binding.name,
+						start: site.start(node)
+					});
+				};
+
+				/**
+				 * Types a function value or closure just declared `Once<F>`, where its JSDoc does.
+				 * @param {string} declared its name
+				 * @param {number} node its declaration
+				 */
+				const markOnce = (declared, node) => {
+					if (!code.includes("Once<")) return;
+					const from = code.lastIndexOf("/**", site.start(node));
+					const doc = from === -1 ? "" : code.slice(from, site.start(node));
+					if (doc.trimEnd().indexOf("*/") !== doc.trimEnd().length - 2) return;
+					if (!typeMarkers(doc).includes("once")) return;
+					const binding = /** @type {Binding} */ (
+						scopes[scopes.length - 1].get(declared)
+					);
+					binding.once = level;
+					current.events.push({
+						kind: "init",
+						index: -2 - binding.start,
+						name: binding.name,
+						start: binding.start
+					});
+				};
+
+				/**
+				 * @param {number} node a function that may run once, passed where it may be called again
+				 * @returns {void}
+				 */
+				const runsOnce = (node) =>
+					borrowError(
+						"E0525",
+						"expected a closure that implements the `Fn` trait, but this closure only implements `FnOnce`: type the parameter `Once<F>`",
+						node
+					);
+
+				/**
+				 * Refuses a callback run once an item that calls a `Once<F>` around it.
+				 * @param {LiftedClosure} lifted the callback
+				 * @param {number} node where it is written
+				 */
+				const refuseConsuming = (lifted, node) => {
+					for (const { name } of lifted.consumes) {
+						borrowError(
+							"E0507",
+							`cannot move out of \`${name}\`, a captured variable in an \`FnMut\` closure`,
+							node
+						);
+					}
+				};
+
+				/**
 				 * Records that a closure, once called, reads this function's owners
 				 * it captures: they are used there, so not moved before.
 				 * @param {LiftedClosure} called the closure
 				 * @param {number} node where it is called or passed
 				 */
 				const useReads = (called, node) => {
+					for (const consumed of called.consumes) consumeOnce(consumed, node);
 					for (const read of called.reads) {
 						if (closure !== null) closure.lifted.reads.add(read);
 						const home = /** @type {Home} */ (tree.homes.get(read));
@@ -17362,9 +17448,15 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 * @param {number} node what is passed
 				 * @param {string=} wanted the function type it goes where, perhaps `| undefined`
 				 * @param {boolean=} moved whether it outlives its function, stored in a field or module state
+				 * @param {boolean=} repeated whether the parameter it goes to is no `Once<F>`, so may call it again
 				 * @returns {ExpressionRef} the function value
 				 */
-				const lowerFunctionValue = (node, wanted, moved = false) => {
+				const lowerFunctionValue = (
+					node,
+					wanted,
+					moved = false,
+					repeated = false
+				) => {
 					/** @type {LiftedClosure | null} */
 					let lifted = null;
 					if (
@@ -17377,6 +17469,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						const binding = lookupLocal(valueName)
 							? lookup(valueName, node)
 							: null;
+						if (binding !== null) {
+							consumeOnce(binding, node);
+							if (repeated && binding.once !== undefined) runsOnce(node);
+						}
 						if (binding !== null && binding.closure !== undefined) {
 							lifted = binding.closure;
 						} else if (binding !== null && functionOf(binding.type) !== null) {
@@ -17467,6 +17563,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						);
 					}
 					lendsOnly(lifted.signature, node);
+					if (repeated && lifted.consumes.size > 0) runsOnce(node);
 					useReads(lifted, node);
 					if (!moved) {
 						return packFunction(
@@ -17642,7 +17739,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							site.start(fn)
 						);
 					}
-					if (lifted !== null) useReads(lifted, fn);
+					if (lifted !== null) {
+						refuseConsuming(lifted, fn);
+						useReads(lifted, fn);
+					}
 					const adapter = `${prefix}${lifted === null ? functionName : lifted.name}~replace`;
 					const frame =
 						lifted === null ? module.i32.const(0) : framePointer(lifted.level);
@@ -18020,6 +18120,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							? /** @type {Signature} */ (facts.signatures.get(site.name(fn)))
 							: null;
 					const lifted = named === null ? lowerClosure(0, fn) : null;
+					if (lifted !== null) refuseConsuming(lifted, fn);
 					const { parameters } =
 						named === null
 							? /** @type {LiftedClosure} */ (lifted).signature
@@ -19069,6 +19170,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									site.type(init) === NodeType.FunctionExpression
 								) {
 									lowerClosure(id, init);
+									markOnce(site.name(id), node);
 									continue;
 								}
 								if (type === undefined || type === null) {

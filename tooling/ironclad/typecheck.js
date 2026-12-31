@@ -434,6 +434,7 @@ const isPropertyName = (site) => {
  * @property {boolean[]=} made each parameter whose default the callee makes, as `count = list.length`: `T | undefined` to a call, a `T` in the body
  * @property {boolean=} lendsThis whether a method returns only `this`, lent back to the caller as Rust's `&Self`
  * @property {boolean=} diverges whether it never returns, written `@returns {never}`: Rust's `!`
+ * @property {boolean[]=} once each parameter typed `Once<F>`, Rust's `FnOnce`: called or handed on at most once
  * @property {(number | boolean | undefined)[]=} defaults each parameter's default written as a number or boolean literal, passed when a call leaves it out
  */
 
@@ -3751,6 +3752,9 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				...(rest && { rest }),
 				...(made.length > 0 && { made }),
 				...(lendsThis && { lendsThis }),
+				...(names.some((_, i) => marked.get(tagged[i]) === "once") && {
+					once: names.map((_, i) => marked.get(tagged[i]) === "once")
+				}),
 				...(diverges && { diverges }),
 				...(defaults.some((value) => value !== undefined) && { defaults })
 			}
