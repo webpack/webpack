@@ -30,6 +30,7 @@ const createLazyTestEnv = require("../helpers/createLazyTestEnv");
 const deprecationTracking = require("../helpers/deprecationTracking");
 const minimizeInline = require("../helpers/minimizeInline");
 const minimizesCase = require("../helpers/minimizesCase");
+const skipsWatCase = require("../helpers/skipsWatCase");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
 const testTimeout = require("../helpers/testTimeout");
@@ -70,7 +71,10 @@ const describeCases = (config) => {
 				for (const testName of category.tests) {
 					const testDirectory = path.join(casesPath, category.name, testName);
 					const filterPath = path.join(testDirectory, "test.filter.js");
-					if (fs.existsSync(filterPath) && !require(filterPath)(config)) {
+					if (
+						(fs.existsSync(filterPath) && !require(filterPath)(config)) ||
+						skipsWatCase(testDirectory)
+					) {
 						// eslint-disable-next-line jest/no-disabled-tests
 						describe.skip(testName, () => {
 							it("filtered", () => {});

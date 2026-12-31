@@ -55,6 +55,7 @@ const filterInfraStructureErrors = require("../helpers/infrastructureLogErrors")
 const minimizeInline = require("../helpers/minimizeInline");
 const minimizesCase = require("../helpers/minimizesCase");
 const prepareOptions = require("../helpers/prepareOptions");
+const skipsWatCase = require("../helpers/skipsWatCase");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
 const { isInPart } = require("../helpers/testParts");
@@ -146,7 +147,10 @@ const describeCases = (config) => {
 					describe(testName, () => {
 						const testDirectory = path.join(casesPath, category.name, testName);
 						const filterPath = path.join(testDirectory, "test.filter.js");
-						if (fs.existsSync(filterPath) && !require(filterPath)(config)) {
+						if (
+							(fs.existsSync(filterPath) && !require(filterPath)(config)) ||
+							skipsWatCase(testDirectory)
+						) {
 							// eslint-disable-next-line jest/no-disabled-tests
 							describe.skip(testName, () => {
 								it("filtered", () => {});
