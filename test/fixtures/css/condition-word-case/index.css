@@ -1,0 +1,9 @@
+@media (MIN-WIDTH: 1px) and (COLOR) { a { color: red } }
+@media (Unknown Words) { a { color: red } }
+@media (NOT (HOVER)) { a { color: red } }
+@media (1px < WIDTH <= 9px) { a { color: red } }
+@supports (color RED) { a { color: red } }
+@supports (COLOR: RED) { a { color: red } }
+@container name (WIDTH > 1px) { a { color: red } }
+@container (Unknown Words) { a { color: red } }
+@container ((a) Foo(b)) { a { color: red } }

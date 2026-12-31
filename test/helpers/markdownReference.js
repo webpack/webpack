@@ -371,6 +371,21 @@ const loadMarkdownReference = async () => {
 		return urls;
 	};
 	/**
+	 * @param {MdastNode} node a tree
+	 * @returns {string[]} the text of every code span, code block and HTML node in it
+	 */
+	const literalValues = (node) => {
+		/** @type {string[]} */
+		const values = [];
+		if (/^(?:code|html|inlineCode)$/.test(node.type)) {
+			values.push(String(node.value));
+		}
+		if ("children" in node && node.children !== undefined) {
+			for (const child of node.children) values.push(...literalValues(child));
+		}
+		return values;
+	};
+	/**
 	 * @param {string} source Markdown
 	 * @param {string[]} urls link targets without mdast's second pass
 	 * @param {string[]} linked link targets with it
@@ -426,7 +441,7 @@ const loadMarkdownReference = async () => {
 		 * @param {string} source Markdown
 		 * @param {MdastNode} actual native semantic tree
 		 * @param {MarkdownParseOptions} options fixture options
-		 * @returns {boolean} whether commonmark.js reads it so too, or, for GFM syntax it cannot judge, micromark does but for a code span's continuation indent and an email after an open `[`
+		 * @returns {boolean} whether commonmark.js reads it so too, or, for GFM syntax it cannot judge, micromark does but for a code span's continuation indent, an email after an open `[` and a shortcut reference before a `[` that opens no label
 		 */
 		confirms: (source, actual, options) => {
 			if (
@@ -443,8 +458,18 @@ const loadMarkdownReference = async () => {
 			// an email after an open `[` as text, which cmark-gfm links.
 			const tree = parse(source, options);
 			const linked = parse(source, options, true);
+			// A label holds no `[` (§6.3), so `[foo][ref[]` is a shortcut reference and
+			// text, as in cmark-gfm; an escape there has micromark read it so.
+			const parted = source.replace(/\](?=\[(?:[^\\[\]]|\\[\s\S])*\[)/g, "]\\");
+			const partedTree = parse(parted, options);
 			return (
 				mdastFirstDiff(actual, withoutCodeIndent(tree, source)) === null ||
+				(parted !== source &&
+					// Code and HTML hold the escape as written, so there it changes them.
+					literalValues(partedTree).join("\0") ===
+						literalValues(tree).join("\0") &&
+					mdastFirstDiff(actual, withoutCodeIndent(partedTree, parted)) ===
+						null) ||
 				(addsBracketEmailsOnly(source, linkUrls(tree), linkUrls(linked)) &&
 					mdastFirstDiff(actual, withoutCodeIndent(linked, source)) === null)
 			);

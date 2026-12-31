@@ -1,0 +1,5 @@
+.keyword { color: light-dark(r\65 d, blue) }
+.hash { color: light-dark(#\66 ff, blue) }
+.image { background-image: light-dark(n\6fne, url(x.png)) }
+.no-hash { color: light-dark(\#fff, blue) }
+.no-color { color: light-dark(\61, blue) }

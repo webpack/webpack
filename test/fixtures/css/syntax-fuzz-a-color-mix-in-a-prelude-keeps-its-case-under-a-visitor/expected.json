@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "agreement",
+		"contains": "css-tree unparsed @, tool nothing",
+		"why": "a lone `@` is no at-rule and starts no declaration, so the spec drops it as a bad declaration (§5.5.4); css-tree keeps it as raw text"
+	}
+]
