@@ -1,10 +1,10 @@
 [
-  {
-    "relation": "idempotence",
-    "contains": "rename-only: t -> c",
-    "presets": [
-      "default"
-    ],
-    "why": "Removing the unused switch-local let changes the surviving character frequencies. Mangling again renames only the unread switch-local function from t to c. Its binding has no references, free x and z remain unchanged, and the paired native getter/caller checks preserve behavior."
-  }
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	}
 ]

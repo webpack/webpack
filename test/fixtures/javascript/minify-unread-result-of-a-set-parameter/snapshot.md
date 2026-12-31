@@ -74,7 +74,7 @@ console.log(held, kept);
 ## prints {"mode":"minify","compress":{"module":true,"passes":2},"mangle":false,"module":true,"sourceType":"module"}: code
 
 ```
-var kept=1,held=kept;!function(value){value=kept,kept=5}(2),console.log(held,kept);
+var kept=1,held=kept,value=2;value=kept,kept=5,console.log(held,kept);
 ```
 
 ## prints {"mode":"copy"}: code

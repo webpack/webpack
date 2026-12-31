@@ -76,13 +76,6 @@ var events=[];if(events.push("test"),false){if(unknown()){var{a,b:c}=bad()}}cons
 var events=[],a,c;events.push(`test`);console.log(typeof a,typeof c,events.join(`|`));
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-var events=[];if((events.push("test"),false)){if(unknown()){var{a,b:c}=bad()}}console.log(typeof a,typeof c,events.join("|"));
-
-```
-
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
 
 ```
@@ -93,4 +86,11 @@ var events=[],a,c;events.push("test"),console.log(typeof a,typeof c,events.join(
 
 ```
 var e=[],n,o;e.push("test"),console.log(typeof n,typeof o,e.join("|"));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var events=[];if((events.push("test"),false)){if(unknown()){var{a,b:c}=bad()}}console.log(typeof a,typeof c,events.join("|"));
+
 ```

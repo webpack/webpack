@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{a:arguments.length}.a}(1)),console.log(\"async\"),console.log(async fun",
+		"contains": "function(){return{a:1}}(console.log(\"argument\")).a),console.log(\"argum",
 		"presets": [
 			"default"
 		],

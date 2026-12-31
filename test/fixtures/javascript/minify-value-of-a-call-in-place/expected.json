@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";{t(\"after a class\")}var i={run:function(n){if(!n)return this;t(\"on\");",
+		"contains": ";{t(\"after a class\")}var a={run:function(n){if(!n)return this;t(\"on\");",
 		"presets": [
 			"default"
 		],

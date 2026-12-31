@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var n=function(n){return n*2};console.log(Math.pow(Math.abs(-3),2),Mat",
+		"contains": "n=function(n){return n*2};console.log(Math.pow(Math.abs(-3),2),Math.ma",
 		"presets": [
 			"default"
 		],

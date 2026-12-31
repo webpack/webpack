@@ -137,7 +137,7 @@ function regexp(a){if(/foo/)console.log("regexp",a);else console.log("never")}fu
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function regexp(a){console.log("regexp",a)}function fn(a){console.log("function",a)}regexp(1),regexp(2),fn(3),fn(4),console.log("array5","object6","array7","object8");
+console.log("regexp",1),console.log("regexp",2),console.log("function",3),console.log("function",4),console.log("array5","object6","array7","object8");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

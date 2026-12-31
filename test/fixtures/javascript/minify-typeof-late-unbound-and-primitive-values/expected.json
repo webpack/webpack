@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only:",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "The first pass ranks identifier characters from the original source before printing; compression changes emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	}
 ]

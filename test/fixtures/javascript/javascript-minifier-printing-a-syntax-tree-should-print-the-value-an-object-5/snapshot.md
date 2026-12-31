@@ -77,12 +77,6 @@ Program[0,101] sourceType="module"
 console.log(function(){var v=1;return v+v}());
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-(function(){var k="a";console.log(f());function f(){var v={a:1}[k];g(v);return v+v}function g(){}})()
-```
-
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
 
 ```
@@ -99,4 +93,10 @@ console.log(2);
 
 ```
 {"profiles":112,"actualScript":56,"actualModule":56,"recovered":true}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var k="a";console.log(f());function f(){var v={a:1}[k];g(v);return v+v}function g(){}})()
 ```

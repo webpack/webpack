@@ -160,7 +160,7 @@ console.log(two(4), two("4"));
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("GOOD!!"),console.log(5),console.log("Y!");function two(n){return n+1}console.log(two(4),two("4"));
+console.log("GOOD!!"),console.log(5),console.log("Y!"),console.log(5,"41");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

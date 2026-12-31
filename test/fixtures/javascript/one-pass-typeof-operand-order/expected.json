@@ -2,7 +2,9 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
-		"why": "known gap: frequency ranking still counts text before compression and fixed spellings, so printing can change the next name order; only binding names change"
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	}
 ]

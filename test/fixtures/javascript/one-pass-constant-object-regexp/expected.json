@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){var o={p:3};return o.q=/foo/,o.r=\"bar\"}()),consol",
+		"contains": "console.log(function(){var o={p:3};return o.q=/foo/,o.r=\"bar\"}()),cons",
 		"presets": [
 			"default"
 		],

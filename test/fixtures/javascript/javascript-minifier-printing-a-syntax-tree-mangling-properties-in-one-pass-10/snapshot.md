@@ -161,12 +161,6 @@ var k="zDyn",o={["zLit"]:1,[k]:2,["zAzB"]:3};o.zLit2=o.zLit;function pick(z){ret
 var k="zDyn",o={["zLit"]:1,[k]:2,["L"]:3};o.o=o.zLit;function pick(z){return o[z?"zLit":"zLit2"]}console.log(o.i,o.o,o.L,o.L,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-var k = "zDyn"; var o = { ["zLit"]: 1, [k]: 2, ["zA" + "zB"]: 3 }; o.zLit2 = o["zLit"]; function pick(c) { return o[c ? "zLit" : "zLit2"]; } console.log(o.zLit, o.zLit2, o.zAzB, o["zA" + "zB"], pick(true), pick(false), o?.["zLit"], globalThis.zGlobal);
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{}}}}: code
 
 ```
@@ -213,4 +207,10 @@ var k="zDyn",o={["_$zLit$S_"]:1,[k]:2,["_$zAzB$S_"]:3};o._$zLit2$S_=o._$zLit$S_;
 
 ```
 var k="zDyn",o={["o"]:1,[k]:2,["L"]:3};o.i=o.o;function pick(z){return o[z?"o":"i"]}console.log(o.o,o.i,o.L,o.L,pick(!0),pick(!1),o?.o,globalThis.u);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var k = "zDyn"; var o = { ["zLit"]: 1, [k]: 2, ["zA" + "zB"]: 3 }; o.zLit2 = o["zLit"]; function pick(c) { return o[c ? "zLit" : "zLit2"]; } console.log(o.zLit, o.zLit2, o.zAzB, o["zA" + "zB"], pick(true), pick(false), o?.["zLit"], globalThis.zGlobal);
 ```

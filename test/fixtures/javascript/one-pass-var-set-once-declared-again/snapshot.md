@@ -148,7 +148,7 @@ function each(list){var a;for(var key in list){var a=key;console.log(a)}}functio
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function each(list){for(var key in list)console.log(key)}function after(x){return x+1}function twice(list){var a=1;for(var key in list)a=key,console.log(a);return a}each({p:1,q:2}),each({r:3}),console.log(after(1),after(2),twice({s:4}),twice({}));
+function each(list){for(var key in list)console.log(key)}function twice(list){var a=1;for(var key in list)a=key,console.log(a);return a}each({p:1,q:2}),each({r:3}),console.log(2,3,twice({s:4}),twice({}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

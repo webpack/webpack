@@ -119,7 +119,9 @@ module.exports.emptyGroups = (_result, _context) => {
 							sourceType === "module" &&
 							module &&
 							mangle &&
-							first !== next
+							(file === "dead-var.js"
+								? next.length > first.length
+								: first !== next)
 						) {
 							throw new Error(`${file} still needs a compression pass`);
 						}

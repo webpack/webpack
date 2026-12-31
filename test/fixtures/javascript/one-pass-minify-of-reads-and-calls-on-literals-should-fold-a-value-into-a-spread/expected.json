@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "r=[];console.log({...{get b(){return r.push(\"getter\"),1}}}.b,[0,r.push",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

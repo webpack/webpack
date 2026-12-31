@@ -1,10 +1,18 @@
 [
-  {
-    "relation": "idempotence",
-    "contains": "rename-only",
-    "presets": [
-      "default"
-    ],
-    "why": "Removing the wrapper and replacing settled reads changes source-character frequencies, so the next mangle chooses different names for the retained bindings and catch parameters."
-  }
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "Removing the wrapper and replacing settled reads changes source-character frequencies, so the next mangle chooses different names for the retained bindings and catch parameters."
+	},
+	{
+		"relation": "second pass",
+		"contains": ";console.log(e),console.log(e);try{console.log(o)}catch(e){console.log",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
 ]

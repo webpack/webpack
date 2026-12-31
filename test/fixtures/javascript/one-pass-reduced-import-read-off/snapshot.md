@@ -155,13 +155,13 @@ const load=name=>import("./"+name);const chained=name=>import("./"+name);const m
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true}: code
 
 ```
-!function(run,done){if(run)import("./a").then(done),import("./b")?.then(done),new(import("./c")),import("./d")`e`,import("./f",{with:{type:"json"}}).then(done);console.log("loaded")}(Math.random()<0,console.log);
+var run=Math.random()<0,done=console.log;if(run)import("./a").then(done),import("./b")?.then(done),new(import("./c")),import("./d")`e`,import("./f",{with:{type:"json"}}).then(done);console.log("loaded");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-!function(run,done){if(run)import("./a").then(done),import("./b")?.then(done),new(import("./c")),import("./d")`e`,import("./f",{with:{type:"json"}}).then(done);console.log("loaded")}(Math.random()<0,console.log);
+var run=Math.random()<0,done=console.log;if(run)import("./a").then(done),import("./b")?.then(done),new(import("./c")),import("./d")`e`,import("./f",{with:{type:"json"}}).then(done);console.log("loaded");
 ```
 
 ## prints {"mode":"copy"}: code

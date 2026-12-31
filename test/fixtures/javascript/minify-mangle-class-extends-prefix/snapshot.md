@@ -43,7 +43,7 @@ var X=class X{static prop="X";static Y=class Y extends X{}};
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-var X=class e{static prop=`X`;static Y=class extends e{}};
+var X=class s{static prop=`X`;static Y=class extends s{}};
 ```
 
 ## prints {"mode":"copy"}: code

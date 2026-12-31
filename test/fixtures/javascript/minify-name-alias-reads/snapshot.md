@@ -358,7 +358,7 @@ var log=[];!function(){var styled=make(`styled`);styled.ready=!0,log.push(styled
 ## prints {"mode":"minify","compress":{"pure_getters":false,"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-var log=[],styled=make("styled");styled.ready=!0,log.push(styled.name,styled.ready,styled.name);function base(){}base.kind="function",log.push(base.kind,"function",base.kind),function(param){log.push(param.name,param===param,param.name)}(make("param")),function(once){log.push(once.name,once.name.length)}(make("once")),log.push(typeof early);var early=later,later=make("later");log.push(early,later.name);var target=make("hoisted");target.seen=1,log.push(typeof alias);var alias=target;log.push(alias.name,target.seen),function(){var target=make("block");target.seen=1;var alias=target;log.push(alias.name,2),log.push(target.seen,alias.seen)}();function make(name){return{name:name}}console.log(log.join(","));
+var log=[],styled=make("styled");styled.ready=!0,log.push(styled.name,styled.ready,styled.name);function base(){}base.kind="function",log.push(base.kind,"function",base.kind);var param=make("param");log.push(param.name,param===param,param.name);var once=make("once");log.push(once.name,once.name.length),log.push(typeof early);var early=later,later=make("later");log.push(early,later.name);var target=make("hoisted");target.seen=1,log.push(typeof alias);var alias=target;log.push(alias.name,target.seen),function(){var target=make("block");target.seen=1;var alias=target;log.push(alias.name,2),log.push(target.seen,alias.seen)}();function make(name){return{name:name}}console.log(log.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code

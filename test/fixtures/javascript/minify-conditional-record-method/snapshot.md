@@ -152,6 +152,12 @@ function run(values){return function(a,b,c){return[a,c]}(...values,3)}const even
 function run(e){return function(e,n,t){return[e,t]}(...e,3)}const events=[],values={[Symbol.iterator](){events.push(`iterator`);let e=0;return{next(){return events.push(`next:${e}`),e<2?{value:++e,done:!1}:{done:!0}}}}},result=run(values);console.log(events.join(`,`),JSON.stringify(result));
 ```
 
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020,"unsafe_arrows":true},"mangle":true,"module":false,"ecma":2020}: code
+
+```
+function run(e){return((e,n,t)=>[e,t])(...e,3)}const events=[],values={[Symbol.iterator](){events.push(`iterator`);let e=0;return{next:()=>(events.push(`next:${e}`),e<2?{value:++e,done:!1}:{done:!0})}}},result=run(values);console.log(events.join(`,`),JSON.stringify(result));
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -184,10 +190,4 @@ const values = {
 const result = run(values);
 console.log(events.join(","), JSON.stringify(result));
 
-```
-
-## prints {"mode":"minify","compress":{"passes":2,"ecma":2020,"unsafe_arrows":true},"mangle":true,"module":false,"ecma":2020}: code
-
-```
-function run(e){return((e,n,t)=>[e,t])(...e,3)}const events=[],values={[Symbol.iterator](){events.push(`iterator`);let e=0;return{next:()=>(events.push(`next:${e}`),e<2?{value:++e,done:!1}:{done:!0})}}},result=run(values);console.log(events.join(`,`),JSON.stringify(result));
 ```

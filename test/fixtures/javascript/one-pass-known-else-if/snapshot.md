@@ -368,7 +368,7 @@ function a(x){if(x){console.log("a1")}else if(false){console.log("a2")}else{cons
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-function o(o){console.log(o?"a1":"a3")}function e(o){o?console.log("b1"):(console.log("b2"),console.log("b3"))}function l(o,e){return console.log(o?"c1":e?"c3":"c4"),1}function n(o){o&&console.log("d1")}function c(o){console.log(o?"e1":"e2")}function s(o){console.log(o?"f1":"fundefined")}o(0),o(1),e(0),e(1),l(0,0),l(0,1),l(1,0),n(0),n(1),c(0),c(1),s(0),s(1);function f(o,e,l){return"object"==typeof o?o.type?e=o:console.log("unsupported"):l=o,[e,l]}console.log(f({type:1}),f({}),f(2));
+function o(o){console.log(o?"a1":"a3")}function e(o){o?console.log("b1"):(console.log("b2"),console.log("b3"))}function l(o,e){return console.log(o?"c1":e?"c3":"c4"),1}function n(o){console.log(o?"e1":"e2")}function c(o){console.log(o?"f1":"fundefined")}o(0),o(1),e(0),e(1),l(0,0),l(0,1),l(1,0),console.log("d1"),n(0),n(1),c(0),c(1);function s(o,e,l){return"object"==typeof o?o.type?e=o:console.log("unsupported"):l=o,[e,l]}console.log(s({type:1}),s({}),s(2));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

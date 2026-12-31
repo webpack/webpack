@@ -203,7 +203,7 @@ function load(o,e){o.exports=function(){for(var o=e.base,r=0;r<2;r++)console.log
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var first={};!function(module,require){module.exports=function(){for(var base=require.base,i=0;i<2;i++)console.log(base+i);return base}()}(first,{base:1}),console.log(first.exports);var second={};!function(module){!function(){module.exports=function(){for(var i=0;i<2;i++)console.log(2+i);return 2}()}(function(){console.log("read")}())}(second),console.log(second.exports);
+var first={};!function(module,require){module.exports=function(){for(var base=require.base,i=0;i<2;i++)console.log(base+i);return base}()}(first,{base:1}),console.log(first.exports);var second={};!function(module){var global=function(){console.log("read")}();module.exports=function(){for(var i=0;i<2;i++)console.log(2+i);return 2}()}(second),console.log(second.exports);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

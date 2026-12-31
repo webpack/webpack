@@ -207,7 +207,7 @@ function visit(items){var entry,record;for(let index=0;index<items.length;index+
 ## prints {"mode":"minify","compress":{"passes":2},"module":true,"mangle":false}: code
 
 ```
-!function(items){var entry,record;for(let index=0;index<items.length;index++){if(entry=items[index],record={log:[]},"string"==typeof entry)record.name=entry;else{if(!entry.name)continue;record.log.push("object"),record.name=entry.name}record.type||(record.name.startsWith("a")?record.type="starts":(record.log.push("other"),record.type="ends")),console.log(record.name,record.type,record.log.join(","))}}(["abc","bbb",{},{get name(){console.log("read");return"xyz"}}]);
+var items=["abc","bbb",{},{get name(){console.log("read");return"xyz"}}],entry,record;for(let index=0;index<items.length;index++){if(entry=items[index],record={log:[]},"string"==typeof entry)record.name=entry;else{if(!entry.name)continue;record.log.push("object"),record.name=entry.name}record.type||(record.name.startsWith("a")?record.type="starts":(record.log.push("other"),record.type="ends")),console.log(record.name,record.type,record.log.join(","))}
 ```
 
 ## prints {"mode":"copy"}: code

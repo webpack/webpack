@@ -122,7 +122,7 @@ var v=1;function g(a,b){console.log(JSON.stringify(a),b)}function h(){return 2}(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function g(a,b){console.log(JSON.stringify(a),b)}g({large:1},2),g(2,2),g(1,2);
+function g(a,b){console.log(JSON.stringify(a),b)}g({large:1},2);var a=2,c=2;g(a,c),g(1,2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

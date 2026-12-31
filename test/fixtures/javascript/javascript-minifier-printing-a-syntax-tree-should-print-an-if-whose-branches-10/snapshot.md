@@ -48,7 +48,7 @@ function f(y){var n;if(n=y)g();else g();return n}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(y){var n;return n=y,g(),n}
+function f(y){var n=y;return g(),n}
 ```
 
 ## prints {"mode":"copy"}: code

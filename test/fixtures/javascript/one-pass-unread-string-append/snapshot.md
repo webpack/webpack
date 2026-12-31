@@ -196,7 +196,7 @@ function repeat(count){var text="";console.log("repeat",count);for(var i=0;i<cou
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("repeat",3);for(var i=0;i<3;i++);console.log("y1"),function(value){var text=value;text+="z",console.log("converted")}({toString:function(){console.log("toString");return""}}),console.log(function(){var text="";return text+="w",function(){return text}}()()),console.log("global");
+console.log("repeat",3);for(var i=0;i<3;i++);console.log("y1");var value={toString:function(){console.log("toString");return""}},text=value;text+="z",console.log("converted"),console.log(function(){var text="";return text+="w",function(){return text}}()()),console.log("global");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

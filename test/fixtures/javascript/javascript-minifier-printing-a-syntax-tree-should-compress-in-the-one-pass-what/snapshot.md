@@ -97,15 +97,6 @@ function f(p){var o=[p];g();g();g();g();g();g();g();g();g();g();g();g();g();g();
 ();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();h(o)}
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-length 12029, sha256 bc3c1b35e407f4d9
-function f(p){var o=[p];g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();
-…
-();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();h(o)}
-```
-
 ## prints {"mode":"minify","compress":false,"mangle":true}: code
 
 ```
@@ -122,4 +113,13 @@ length 12029, sha256 4f040d9c250cbf47
 function f(p){var o=[p];g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),
 …
 (),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),g(),h(o)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 12029, sha256 bc3c1b35e407f4d9
+function f(p){var o=[p];g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();
+…
+();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();g();h(o)}
 ```

@@ -5,7 +5,7 @@
 		"presets": [
 			"default"
 		],
-		"why": "known gap: a value folded into this place keeps the parentheses its declarator needed, which a second pass drops"
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	},
 	{
 		"relation": "second pass",

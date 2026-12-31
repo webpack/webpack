@@ -141,6 +141,12 @@ var values=[3,"4",{valueOf:function(){return 5}},null,undefined];for(var i=0;i<v
 for(var values=[3,"4",{valueOf:function(){return 5}},null,void 0],i=0;i<values.length;i++){var x=values[i];console.log(x*2,2-x*1,x/1%3,x*1+2,(x*1)**2)}try{var big=2n;console.log(big*2)}catch(error){console.log(error.constructor.name)}
 ```
 
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
+
+```
+for(var r=[3,"4",{valueOf:function(){return 5}},null,void 0],o=0;o<r.length;o++){var e=r[o];console.log(e*2,2-e*1,e/1%3,e*1+2,(e*1)**2)}try{console.log(2n*2)}catch(r){console.log(r.constructor.name)}
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -156,10 +162,4 @@ try {
 	console.log(error.constructor.name);
 }
 
-```
-
-## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
-
-```
-for(var r=[3,"4",{valueOf:function(){return 5}},null,void 0],o=0;o<r.length;o++){var e=r[o];console.log(e*2,2-e*1,e/1%3,e*1+2,(e*1)**2)}try{console.log(2n*2)}catch(r){console.log(r.constructor.name)}
 ```

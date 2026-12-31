@@ -263,7 +263,7 @@ function member(x){let seen;return seen=x.y,seen}console.log(member({y:1}),membe
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function member(x){return x.y}console.log(member({y:1}),member({y:2}));var accessor={get p(){return console.log("get"),3},m:function(){}};function getter(o){return o.p}console.log(getter(accessor),getter(accessor));function method(o){return o.m}console.log(typeof method(accessor),typeof method(accessor));function closure(x){var seen;return[seen=x.y,seen]}console.log(closure({y:4}),closure({y:5}));function finished(x){var seen;try{return seen=x.y}finally{console.log("finally",seen)}}console.log(finished({y:6}),finished({y:7}));
+function member(x){return x.y}console.log(member({y:1}),member({y:2}));var accessor={get p(){return console.log("get"),3},m:function(){}};console.log(accessor.p,accessor.p),console.log(typeof accessor.m,typeof accessor.m);function closure(x){var seen;return[seen=x.y,seen]}console.log(closure({y:4}),closure({y:5}));function finished(x){var seen;try{return seen=x.y}finally{console.log("finally",seen)}}console.log(finished({y:6}),finished({y:7}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

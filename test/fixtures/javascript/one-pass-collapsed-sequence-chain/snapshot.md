@@ -148,7 +148,7 @@ var store={a:1,b:{c:2}};function make(){return store}function first(skip){consol
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var store={a:1,b:{c:2}};function make(){return store}console.log(make().a),console.log(store.b),console.log(make().b.c+1);
+var store={a:1,b:{c:2}};console.log(store.a),console.log(store.b),console.log(store.b.c+1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -356,7 +356,7 @@ var log=[];function hit(u){log.push("hit"+String(u));return!0}function clamp(u){
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var u=[];function e(e){u.push("hit"+String(e));return!0}function a(u){return u-10}[1,7,12,20].forEach(function(l){u.push(String(function(u){(u=a(u))<0&&(u=5+u)<0&&(u=0);let{constructor:e}=Object(u);return e.name+u}(l))),u.push(String(function(u){(u=a(u))<0&&(u=5+u)<0&&(u=0);if(u)for(var l=0;l<2;l++)e(u);return u}(l))),u.push(String(function(u){(u=a(u))<0&&(u=5+u)<0&&(u=0);for(var l=0;l<2;l++)e(u)}(l))),u.push(String(function(u){switch(typeof u){case"number":(u=a(u))<0&&(u=5+u)<0&&(u=0);case"string":for(var l=0;l<2;l++)e(u)}}(l)))}),console.log(u.join());
+var u=[];function e(e){u.push("hit"+String(e));return!0}[1,7,12,20].forEach(function(a){u.push(String(function(u){(u-=10)<0&&(u=5+u)<0&&(u=0);let{constructor:e}=Object(u);return e.name+u}(a))),u.push(String(function(u){(u-=10)<0&&(u=5+u)<0&&(u=0);if(u)for(var a=0;a<2;a++)e(u);return u}(a))),u.push(String(function(u){(u-=10)<0&&(u=5+u)<0&&(u=0);for(var a=0;a<2;a++)e(u)}(a))),u.push(String(function(u){switch(typeof u){case"number":(u-=10)<0&&(u=5+u)<0&&(u=0);case"string":for(var a=0;a<2;a++)e(u)}}(a)))}),console.log(u.join());
 ```
 
 ## prints {"mode":"copy"}: code

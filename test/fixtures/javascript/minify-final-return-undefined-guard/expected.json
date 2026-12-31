@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n(e,n){if(e)return n}function l(e,n)",
+		"contains": "return void class{static[n](){}}}(r),function(n){return void class{[n]",
 		"presets": [
 			"default"
 		],

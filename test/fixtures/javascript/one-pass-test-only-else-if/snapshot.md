@@ -156,7 +156,7 @@ var log=[];function note(value){log.push(value);return value}function pick(flag,
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function note(value){return log.push(value),value}function pick(flag,other){note(flag)?note("yes"):note(other)}function nested(flag,other){note(flag)?note(other):note("no")}pick(0,1),pick(1,0),note(0)?note("yes"):(note(2),note("again")),nested(1,3),nested(0,4),console.log(log.join());
+var log=[];function note(value){return log.push(value),value}note(0)?note("yes"):note(1),note(1)?note("yes"):note(0),note(0)?note("yes"):(note(2),note("again")),note(1)?note(3):note("no"),note(0)?note(4):note("no"),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

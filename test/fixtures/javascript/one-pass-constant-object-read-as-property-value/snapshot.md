@@ -259,7 +259,7 @@ function read(){var o={a:1,b:2};return{x:o.a,y:o.b}}console.log(JSON.stringify(r
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(JSON.stringify({x:1,y:2})),console.log(JSON.stringify({k:1})),console.log(function(){var o={a:1,b:2},r_x=o.a;return({y:o.a}={y:5}),r_x+o.a}()),console.log(function(){var o={a:1};return({x:{y:o.a}}={x:{y:7}}),o.a}()),console.log(function(list){var o={a:1};for({x:o.a}of list);return o.a}([{x:3},{x:4}]));
+var o1,r_x,o2;console.log(JSON.stringify({x:1,y:2})),console.log(JSON.stringify({k:1})),console.log((r_x=(o1={a:1,b:2}).a,({y:o1.a}={y:5}),r_x+o1.a)),console.log((o2={a:1},({x:{y:o2.a}}={x:{y:7}}),o2.a)),console.log(function(list){var o={a:1};for({x:o.a}of list);return o.a}([{x:3},{x:4}]));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -206,7 +206,7 @@ const mark=(n,c)=>{n.value=c};{let n={};mark(n,1),console.log(n.value)}!function
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
 
 ```
-let n=(n,c)=>{n.value=c};{let c={};n(c,1),console.log(c.value)}var c={};n(c,1),n(c,2),console.log(c.value);{let c=[];n(c,3),n(c,4),console.log(c.value,c.length)}console.log({value:5});
+{let n={};n.value=1,console.log(n.value)}var n={};n.value=1,n.value=2,console.log(n.value);{let n=[];n.value=3,n.value=4,console.log(n.value,n.length)}console.log({value:5});
 ```
 
 ## prints {"mode":"copy"}: code
