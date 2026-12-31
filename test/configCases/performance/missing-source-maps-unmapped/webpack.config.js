@@ -21,8 +21,14 @@ module.exports = {
 				use: path.resolve(__dirname, "losing-loader.js")
 			},
 			{
-				test: /\.svg$/,
+				test: /image\.svg$/,
 				type: "asset/resource",
+				use: path.resolve(__dirname, "losing-loader.js")
+			},
+			{
+				test: /inline\.svg$/,
+				type: "asset/inline",
+				generator: { binary: false },
 				use: path.resolve(__dirname, "losing-loader.js")
 			},
 			{
