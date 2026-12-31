@@ -13354,6 +13354,11 @@ declare class Generator<TModule extends NormalModule = NormalModule> {
 	getSize(module: TModule, type?: string): number;
 
 	/**
+	 * Whether the code generated for a source type can map back to the module's source.
+	 */
+	canMapSource(module: TModule, type: string): boolean;
+
+	/**
 	 * Generates generated code for this runtime module.
 	 * Returns the code, or a promise of it when generation is asynchronous.
 	 */
@@ -35373,9 +35378,14 @@ declare interface RuleSet {
 	exec: (effectData: EffectData) => Effect[];
 
 	/**
-	 * the rules that never matched, outermost first
+	 * the rules that never matched, outermost first, without those another rule set used
 	 */
-	unusedRules: () => CompiledRule[];
+	unusedRules: (usedElsewhere?: Set<RuleSetRule>) => CompiledRule[];
+
+	/**
+	 * adds the raw rules that matched
+	 */
+	collectUsedRules: (result: Set<RuleSetRule>) => void;
 }
 type RuleSetCondition =
 	| string
