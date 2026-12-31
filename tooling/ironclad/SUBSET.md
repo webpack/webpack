@@ -199,6 +199,10 @@ outside every function, or in a top-level function only called outside every
 function. Its instances live as long as the program, as Rust's `&'static`
 values do, so copies and drops of them compile to nothing (`statics.js`).
 
+A module `let` may hold an array, a map, an instance or a function, given at its
+declaration or when code runs, and be given another. What it held is not freed
+then, as a borrow of it may be left: Rust's `Box::leak`.
+
 A function tagged `@ironclad <value>` compiles as returning that value, as
 Rust's `#[cfg]` picks code per target: Node.js runs its body, a fast path
 WebAssembly has no way to write, and compiled code takes the fallback. A
@@ -221,6 +225,10 @@ Numbers and one string, `3 | 5 | 2015 | "latest"`, are an `f64` whose string
 is a NaN of its own, as `undefined` of `f64 | undefined` is: `=== "latest"`
 tests for it, and arithmetic reads the union as its number, stopping the
 program on the string as `unwrap` does. A host's value crosses as its bits.
+A function type's `| undefined` belongs to what it returns, as TypeScript reads
+it: `(node: number) => boolean | undefined` may return nothing, `((node:
+number) => boolean) | undefined` may be left out. `test ? true : undefined` and
+`test || undefined` are a `bool | undefined`.
 A boolean and one string, `boolean | "never"`, is a `bool` whose string is 3
 and `undefined` 2; the string is true in a condition, as JavaScript reads it.
 
@@ -256,6 +264,20 @@ fails, an `else` or `?:`, reads the other; `x === word` compares the string
 it holds. A
 boxed field holds its string once more and owns its record, letting go of
 the old value when written; `null` and `undefined` are one value there.
+
+A union of classes, `Variable | Label | null`, is one pointer to an instance of
+any, as Rust's `enum` of a `Box` each: every class it holds starts with a word
+telling which it is. `instanceof` and a field one class alone has narrow it, a
+field or method every class has is read through it, and a cast to one of its
+classes is checked when it runs, as `let Definition::Variable(v) = x else {
+panic!() }`. Moving one out of a borrow is E0507, as for one class.
+
+A typedef whose fields lead back to it, `RuleEntry` holding `RuleEntry[] | null`,
+is a record known by its name, as Rust's `struct Node { children: Vec<Node> }`.
+A field of a type the compiler does not read is left out of any record: a
+literal may give it `undefined` or a value that runs no code, and code reading
+it is refused. A pattern takes apart a record that may be absent as what it
+holds, Rust's `unwrap()`.
 
 `boolean | C` of a class is one pointer whose spare values are `undefined`
 (0), `true` (1) and `false` (2), as Rust packs `Option<Box<T>>`: `instanceof
@@ -302,9 +324,12 @@ from one form to another as it is. `for (const k of Object.keys(D)) if
 unrolled over `D`'s fields when the program compiles, as Rust's struct
 update: a field `S` leaves `undefined` is not written.
 
-A closure stored in a field or module state outlives its function, as
-Rust's `move` closure: it takes a copy of its function's frame, what it
-captured copied in, kept for good until function values have a drop. A
+A closure stored in a field or module state outlives its function: it takes a
+copy of its function's frame, its numbers copied and its strings given a
+reference more, kept for good until function values have a drop. An array, map
+or instance it captured is E0373 unless it is cast `Move<F>`, Rust's `move ||`,
+which takes it over; one only lent is E0521, and assigning to a captured `let`
+once the closure is made E0506, as the closure would not see it. A
 field tagged `@unsafe` is a raw pointer to what another owns, Rust's `*mut
 T`: writes copy the pointer and let nothing go, reads lend it unchecked, and
 its class's drop skips it, as the parser's fields of the caller's arrays are.
@@ -391,7 +416,13 @@ is read the same way: a string arrives as a new string, and a boolean the host
 leaves out reads as `false`, so compare it (`=== true`) as JavaScript would.
 A string property the host may leave out reads as `string | undefined`; a
 number property it may leave out is refused: no number type holds
-`undefined`. A parameter of one defaulting to `= {}` is an empty object when
+`undefined`. A value of several types, `boolean | string`, arrives boxed, and
+an object the host's object holds as a handle of its own: both are lent until
+the exported call ends, and a string kept past it gets a reference of its own.
+An array given to a host's function is a frozen copy. A record, a table or a
+typed array has no form on the other side: a property that always holds one is
+refused, and passing one where it may be left out stops the program with a
+`TypeError`, as does a list of several types. A parameter of one defaulting to `= {}` is an empty object when
 left out. A string handed to a callback reaches it as the host's own string
 when it is one the host passed in, so a callback taking the whole input costs
 no copy.
@@ -462,8 +493,14 @@ after the files it requires. A cycle is allowed when the files call each
 other: reading a constant of a file whose top-level code has not run yet is
 refused, as Node.js would read `undefined`. A class keeps its name in every
 file, and two files of a program may not declare classes of the same name;
-`require("./file").name` and a `require` memoized in a `let` are not linked
-yet.
+one whose name is taken is refused. The half of a facade, `require("./syntax").parser`
+of a file exporting getters alone, is the file that getter requires. What a
+function reads of a file it requires as it first runs, `getEditor().settle` of
+`const getEditor = () => editor || (editor = require("./editor"))`, is linked by
+its name (`steps.js`) where a function the program reaches needs it; that file's
+top-level code then runs at start. `module.exports.f = (a) => …` declares `f`.
+A class named only in types, by `@import` or `import("./file").C`, is known by
+its fields and methods, and its file is linked for a method called.
 
 A file of plain JavaScript, compiled in dynamic mode, is required with a type
 for each function taken, `const { f } = /** @type {{ f: (a: i32) => string }} */
@@ -1124,6 +1161,10 @@ function sum(...values) {
 	return total;
 }
 ```
+
+A parameter's default may be any expression over the parameters before it,
+`count = text.length`: the callee makes it where a call leaves the argument
+out or passes `undefined`, Rust's `count.unwrap_or_else(|| text.len())`.
 
 ## Left out
 

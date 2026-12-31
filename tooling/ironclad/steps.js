@@ -14,7 +14,12 @@ const path = require("path");
  * core never requires the parser. Compiled, as Rust links a function by name:
  * the installing file exports each step as `parseSteps$mkEl`, a file reading
  * `parseSteps.mkEl` requires that export instead, and the install is blanked.
- * Each rewrite keeps every offset and line: what it adds goes after the code.
+ *
+ * What a file reaches of another only as it runs is linked the same way: a
+ * facade's half, `require("./syntax").parser`, is the file its getter requires,
+ * and `getEditor().settle`, of a `getEditor` that requires its file once, is that
+ * file's `settle`. Each rewrite keeps every offset and line: what it adds goes
+ * after the code.
  */
 
 // A syntax core's object its parser installs the parse steps into: printing,
@@ -127,13 +132,122 @@ const withoutStaticAliases = (code) => {
 	);
 };
 
+// Between a function requiring a file and what is read of it, `getEditor$_$settle`:
+// as long as the `().` it stands for.
+const LINKED_READ = "$_$";
+
+// A half of a facade, `require("./syntax").parser`, perhaps on lines of its own.
+const HALF_REGEXP = /require\("(\.{1,2}\/[^"]+)"\)\s*\.([A-Za-z_$][\w$]*)/g;
+
+// A file required as a function first runs, `const getEditor = memoize(() =>
+// require("./editor"))` or `() => editor || (editor = require("./editor"))`,
+// perhaps one binding it exports.
+const LAZY_REGEXP =
+	/^const ([A-Za-z_$][\w$]*) = (?:memoize\(\s*)?\(\) =>\s*(?:([A-Za-z_$][\w$]*) \|\| \(\2 = )?require\("(\.{1,2}\/[^"]+)"\)(?:\.([A-Za-z_$][\w$]*))?\s*\)?;$/gm;
+
+/**
+ * @param {string} from the requiring file's absolute path
+ * @param {string} request what it requires
+ * @returns {string} the required file's absolute path
+ */
+const resolvedFrom = (from, request) => {
+	const base = path.resolve(path.dirname(from), request);
+	return base.endsWith(".js") ? base : `${base}.js`;
+};
+
+/** @type {Map<string, string | null>} each half asked for, `file\0name`, with the file it is */
+const halves = new Map();
+
+/**
+ * @param {string} facade a file exporting getters alone, `get parser() { return parser(); }`
+ * @param {string} name one of them
+ * @returns {string | null} the file it gives, all that exports, `null` where it gives anything else
+ */
+const halfOf = (facade, name) => {
+	const key = `${facade}\0${name}`;
+	const known = halves.get(key);
+	if (known !== undefined) return known;
+	const text = textOf(facade);
+	const getter = new RegExp(
+		`^\\tget ${name.replace(/\$/g, "\\$")}\\(\\) \\{\\s*return ([^;]+);\\s*\\}`,
+		"m"
+	).exec(text);
+	let given = getter === null ? "" : getter[1];
+	// `return parser();` of `const parser = () => _parser || (_parser = require("./parser"))`.
+	const called = /^([A-Za-z_$][\w$]*)\(\)$/.exec(given);
+	for (const [, local, , request, member] of text.matchAll(LAZY_REGEXP)) {
+		if (called !== null && local === called[1] && member === undefined) {
+			given = `require("${request}")`;
+		}
+	}
+	const required = /^require\("(\.{1,2}\/[^"]+)"\)$/.exec(given);
+	const half = required === null ? null : resolvedFrom(facade, required[1]);
+	halves.set(key, half);
+	return half;
+};
+
 /**
  * @param {string} code a file's source
  * @param {string} filename its absolute path
- * @returns {string} it with the steps it installs exported, and those it reads linked
+ * @returns {string} it with each facade's half it requires at once the file that half is
  */
-const withLinkedSteps = (code, filename) => {
-	code = withoutStaticAliases(code);
+const withLinkedHalves = (code, filename) =>
+	code.replace(HALF_REGEXP, (written, request, name) => {
+		const half = halfOf(resolvedFrom(filename, request), name);
+		if (half === null) return written;
+		const linked = `require("${requestOf(filename, half)}")`;
+		return linked.length > written.length
+			? written
+			: linked + written.slice(linked.length).replace(/[^\n]/g, " ");
+	});
+
+/**
+ * @param {string} code a file's source
+ * @param {string} filename its absolute path
+ * @returns {string} it with each read of what a lazily required file exports linked, `getEditor().settle` as `getEditor$_$settle`
+ */
+const withLinkedReads = (code, filename) => {
+	/** @type {Map<string, string>} */
+	const added = new Map();
+	let out = code;
+	for (const [, local, , request, member] of code.matchAll(LAZY_REGEXP)) {
+		let required = resolvedFrom(filename, request);
+		if (member !== undefined) {
+			const half = halfOf(required, member);
+			if (half === null) continue;
+			required = half;
+		}
+		if (required === filename || textOf(required) === "") continue;
+		out = out.replace(
+			new RegExp(
+				`(?<![\\w$.])${local.replace(/\$/g, "\\$")}\\(\\)\\.([A-Za-z_$][\\w$]*)`,
+				"g"
+			),
+			(_read, name) => {
+				added.set(
+					`${local}${LINKED_READ}${name}`,
+					`\nconst { ${name}: ${local}${LINKED_READ}${name} } = require("${requestOf(
+						filename,
+						required
+					)}");`
+				);
+				return `${local}${LINKED_READ}${name}`;
+			}
+		);
+	}
+	return added.size === 0 ? out : `${out}${[...added.values()].join("")}\n`;
+};
+
+/**
+ * @param {string} written a file's source
+ * @param {string} filename its absolute path
+ * @returns {string} it with the steps it installs exported, and what it reads of other files linked
+ */
+const withLinkedSteps = (written, filename) => {
+	const code = withLinkedReads(
+		withLinkedHalves(withoutStaticAliases(written), filename),
+		filename
+	);
 	const required = requiredBy(code, filename);
 	// The files whose step objects this one may read or install into: itself, and those it requires.
 	/** @type {Map<string, string>} each step object it can name, by name, to its declaring file */
@@ -187,4 +301,25 @@ const linkedStepFiles = (code, filename) => {
 	return found;
 };
 
-module.exports = { linkedStepFiles, withLinkedSteps };
+/**
+ * @param {string} code a file's source, its reads linked
+ * @param {string} filename its absolute path
+ * @returns {Set<string>} the files only its functions require, for what they read of them
+ */
+const linkedReadFiles = (code, filename) => {
+	/** @type {Set<string>} */
+	const found = new Set();
+	for (const [, local, request] of code.matchAll(
+		/^const \{ [\w$]+: ([\w$]+) \} = require\("(\.{1,2}\/[^"]+)"\);$/gm
+	)) {
+		if (local.includes(LINKED_READ)) found.add(resolvedFrom(filename, request));
+	}
+	return found;
+};
+
+module.exports = {
+	LINKED_READ,
+	linkedReadFiles,
+	linkedStepFiles,
+	withLinkedSteps
+};

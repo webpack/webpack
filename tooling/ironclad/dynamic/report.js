@@ -264,6 +264,11 @@ const tryStrict = async (files) => {
 			redirects: redirectsOf(files)
 		});
 		for (const [file, tried] of trial.found) found.set(file, tried);
+		// Files no one program holds, as two declare a class of one name: the rest apart.
+		const left = files.filter((file) => !found.has(file));
+		if (left.length > 0 && left.length < files.length) {
+			for (const [file, tried] of await tryStrict(left)) found.set(file, tried);
+		}
 	} catch (err) {
 		// What stops a program may be in one file only: the others are tried alone.
 		if (files.length === 1) {

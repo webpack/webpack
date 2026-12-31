@@ -138,11 +138,43 @@ const boolClassOf = (type) => {
 };
 
 /**
+ * @param {string} type a type
+ * @returns {boolean} whether it is a function type, whose `| undefined` belongs to what it returns, as TypeScript reads it
+ */
+const isFunctionText = (type) => {
+	if (type[0] !== "(") return false;
+	let depth = 0;
+	for (let i = 0; i < type.length; i++) {
+		if (type[i] === "(") {
+			depth++;
+		} else if (type[i] === ")" && --depth === 0) {
+			return type.startsWith(" =>", i + 1);
+		}
+	}
+	return false;
+};
+
+/**
+ * @param {string} type a type
+ * @param {string=} absent what it may be too, written after it
+ * @returns {string} it, or absent: a function type goes in parentheses
+ */
+const optionalOf = (type, absent = " | undefined") =>
+	isFunctionText(type) ? `(${type})${absent}` : `${type}${absent}`;
+
+/**
+ * @param {string} type an array's item type
+ * @returns {boolean} whether an array of it is copied to and from a host's
+ */
+const isLentItem = (type) =>
+	/^(?:NonZeroI32|bool|f64|i16|i32|i8|string|u16|u32|u8)$/.test(type);
+
+/**
  * @param {string | null} type a type
  * @returns {string | null} what it holds when it is `T | undefined` or `T | null`, else `null`
  */
 const optionalBase = (type) =>
-	type === null
+	type === null || isFunctionText(type)
 		? null
 		: unionLiteralOf(type) !== null
 			? /** @type {RegExpExecArray} */ (LITERAL_UNION.exec(type))[1]
@@ -235,8 +267,11 @@ const isFloatHeld = (type) =>
  * @param {string} type a type a host gives
  * @returns {boolean} whether it crosses as an `f64`'s bits: a NaN of its own may not survive JavaScript
  */
-const isBitsAcross = (type) =>
-	isFloatHeld(type) && type !== "f64" && type !== "f32";
+const isBitsAcross = (type) => {
+	if (type === "f64" || type === "f32") return false;
+	const base = optionalBase(type);
+	return isFloatHeld(type) || base === "f64" || base === "f32";
+};
 
 /**
  * @param {string} type a type
@@ -263,9 +298,11 @@ module.exports = {
 	isBitsAcross,
 	isBoolLiteral,
 	isFloatHeld,
+	isLentItem,
 	listElement,
 	literalFloatBits,
 	optionalBase,
+	optionalOf,
 	slotOf,
 	unionLiteralOf,
 	unwrapped,

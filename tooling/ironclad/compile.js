@@ -34,7 +34,12 @@ const { MAXIMUM_PAGES } = require("./memory");
 const { mutatingMethods } = require("./mutability");
 const { foldConstants, regexpProgram } = require("./regexp-program");
 const { loadTimeClasses } = require("./statics");
-const { linkedStepFiles, withLinkedSteps } = require("./steps");
+const {
+	LINKED_READ,
+	linkedReadFiles,
+	linkedStepFiles,
+	withLinkedSteps
+} = require("./steps");
 const { CHARACTERS, LITERAL, TO_END } = require("./strings");
 const {
 	ABSENT_BOOL,
@@ -55,6 +60,7 @@ const {
 	listElement,
 	literalFloatBits,
 	optionalBase,
+	optionalOf,
 	slotOf,
 	unionLiteralOf,
 	unwrapped
@@ -69,9 +75,12 @@ const {
 	GLOBAL_CONSTANTS,
 	MATCH,
 	MODULE_EXPORT,
+	NUMBER_TYPES,
+	UNION_CLASSES,
 	charCodeLiteral,
 	checkSubset,
 	emptyFacts,
+	exportedFunction,
 	exportsOf,
 	foldedTableType,
 	functionOf,
@@ -99,6 +108,8 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {boolean=} sourceMap whether to map the module's code back to each statement's line, for a profiler
  * @property {boolean=} keepNames whether the module names its functions, for a profile or to link more code to it
  * @property {Map<string, string>=} redirects by `redirectKey` of `externals.js`, the file declaring what a strict file takes of a dynamic one
+ * @property {boolean=} linksReads whether what code reads of a file a function requires, `getEditor().settle`, is linked in: set where the program is found to need it
+ * @property {Set<string>=} leftOutTables each module-level table a refused function makes, `file\0name`: left out, as one its own code refuses is
  * @property {Trial=} trial set to only find what is refused, and build no module
  * @property {Exposure=} exposure what of the program's classes a dynamic file reaches
  * @property {Set<string>=} careful the files, by path, whose functions compute what Node.js does or give up, with an error whose payload is `0`
@@ -377,6 +388,10 @@ const RUNTIME_FILES = new Map([
 
 // The helpers a typed array compiles to: allocating one, and an element's address.
 const NEW_ARRAY = "ironclad.newArray";
+// Why what code reads of a file a function requires is refused.
+const UNLINKED_READ =
+	"what a function reads of a file it requires is a function, a class or a constant of one that compiles before it";
+
 // Before a field's name in a function's effects, the string it held let go: as
 // its object is freed, as a constructor writes a new object's, or as one is written.
 const FREES = "frees ";
@@ -531,6 +546,20 @@ const oneClassOf = (regexp) => {
 };
 
 /**
+ * Tables a program makes as it starts by functions that are refused.
+ */
+class RefusedTables extends Error {
+	/**
+	 * @param {string[]} tables each, `file\0name`
+	 */
+	constructor(tables) {
+		super("a table is made by a function that is refused");
+		/** @type {string[]} */
+		this.tables = tables;
+	}
+}
+
+/**
  * A construct the compiler refuses, with where it is.
  */
 class Refusal extends Error {
@@ -633,9 +662,10 @@ const foldBigints = (operator, left, right) => {
  * @param {JavascriptPath} site the path
  * @param {number} fn a function
  * @param {Refusal[]} refused where a default the boundary cannot give goes
+ * @param {Signature} signature its signature
  * @returns {ParameterDefault[]} each parameter's default
  */
-const defaultsOf = (site, fn, refused) => {
+const defaultsOf = (site, fn, refused, { made, parameters }) => {
 	/** @type {ParameterDefault[]} */
 	const found = [];
 	const count = site.fieldCount(Field.params, fn);
@@ -656,6 +686,13 @@ const defaultsOf = (site, fn, refused) => {
 			typeof site.value(value) === "number"
 		) {
 			found.push(/** @type {number} */ (site.value(value)));
+		} else if (
+			made !== undefined &&
+			made[i] === true &&
+			parameters[i] === "string | undefined"
+		) {
+			// A string's default the function makes itself where it is given `undefined`.
+			found.push(null);
 		} else {
 			found.push(null);
 			refused.push(
@@ -1355,7 +1392,9 @@ const requiredFiles = (source, at) => {
 					if (
 						imported !== null &&
 						imported.filename !== MEMORY_FILE &&
-						!RUNTIME_FILES.has(imported.filename)
+						!RUNTIME_FILES.has(imported.filename) &&
+						// What `steps.js` links of a file a function requires is found by it.
+						imported.names.some(([, local]) => !local.includes(LINKED_READ))
 					) {
 						const start = site.start(site.node);
 						required.push({
@@ -1532,9 +1571,10 @@ const withCompiledBodies = (written) => {
  * @param {string} code the entry file's source
  * @param {string} filename its absolute path
  * @param {boolean} isTrial whether a file that is no JavaScript is passed over
+ * @param {boolean} linksReads whether to take in each file only a function requires, for what it reads of it
  * @returns {ProgramFile[]} every file it requires, at any depth, each after what it requires, as Node.js runs them; the entry last
  */
-const programFiles = (code, filename, isTrial) => {
+const programFiles = (code, filename, isTrial, linksReads) => {
 	/** @type {ProgramFile[]} */
 	const files = [];
 	const seen = new Set([filename]);
@@ -1568,6 +1608,7 @@ const programFiles = (code, filename, isTrial) => {
 			}
 			add(required);
 		}
+		if (linksReads) installers.push(...linkedReadFiles(source, at));
 	};
 	/**
 	 * @param {string} required a file of the program, not yet read
@@ -2074,18 +2115,34 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		// The prefix of the file declaring each class: its methods and glue are named behind it.
 		/** @type {Map<string, string>} */
 		const classPrefixes = new Map();
+		// The file declaring each class, by its name.
+		/** @type {Map<string, string>} */
+		const classFiles = new Map();
+		// Each class only types name, of a file the program does not hold: nothing
+		// makes an instance of it, so what takes one compiles and never runs.
+		/** @type {Set<string>} */
+		const typeOnlyClasses = new Set();
+		// Each file's names for a class the program has another of by that name.
+		/** @type {Map<string, Set<string>>} */
+		const otherClasses = new Map();
 
 		/**
 		 * Records the classes a program file declares, before any file is lowered.
 		 * @param {Facts} facts the file's facts
 		 * @param {string} prefix its prefix
 		 * @param {string} file its name, for messages
+		 * @param {string} filename its absolute path
 		 */
-		const addProgramClasses = (facts, prefix, file) => {
+		const addProgramClasses = (facts, prefix, file, filename) => {
 			for (const [form, family] of facts.families) {
 				programForms.set(form, family);
 			}
 			for (const [className, fields] of facts.classes) {
+				// A union of classes is one, whichever file writes it: it has no field.
+				if (UNION_CLASSES.has(className)) {
+					programClasses.set(className, new Map());
+					continue;
+				}
 				// A family, `record#Options`, holds every field any file gives it.
 				const family =
 					className.startsWith("record#") && !/^record#\d+$/.test(className);
@@ -2100,17 +2157,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					}
 					continue;
 				}
-				if (facts.origins.has(className)) {
-					// Fields an intersection here adds to a class another file declares.
-					const declared = programClasses.get(className);
-					const added = facts.widened.get(className);
-					if (declared !== undefined && added !== undefined) {
-						for (const [field, type] of added) {
-							if (!declared.has(field)) declared.set(field, type);
-						}
-					}
-					continue;
-				}
+				if (facts.origins.has(className)) continue;
 				// A record's shape is one class, whichever file writes it.
 				if (className.startsWith("record#") && classPrefixes.has(className)) {
 					continue;
@@ -2122,6 +2169,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				}
 				programClasses.set(className, fields);
 				classPrefixes.set(className, prefix);
+				classFiles.set(className, filename);
 				if (facts.shared.has(className)) programShared.add(className);
 				for (const raw of facts.rawFields) {
 					if (raw.startsWith(`${className}.`)) rawFields.add(raw);
@@ -2139,6 +2187,123 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				) {
 					programMethods.set(name, signature);
 				}
+			}
+		};
+
+		/**
+		 * Records the classes a program file's types alone name, once every file's own
+		 * are: one of a file the program does not hold, or none where another class has
+		 * its name.
+		 * @param {Facts} facts the file's facts
+		 * @param {string} filename its absolute path
+		 */
+		const addTypeOnlyClasses = (facts, filename) => {
+			// Fields an intersection here adds to a class another file declares.
+			for (const [className, added] of facts.widened) {
+				const declared = programClasses.get(className);
+				for (const [field, type] of declared === undefined ? [] : added) {
+					if (
+						!(/** @type {Map<string, string | null>} */ (declared).has(field))
+					) {
+						/** @type {Map<string, string | null>} */
+						(declared).set(field, type);
+					}
+				}
+			}
+			/**
+			 * @param {string} className a class the file names
+			 * @returns {boolean} whether the program has another class of that name, or one it extends does
+			 */
+			const isOther = (className) => {
+				const origin = facts.origins.get(className);
+				const declared = classFiles.get(className);
+				const parent = facts.parents.get(className);
+				return (
+					(origin !== undefined &&
+						declared !== undefined &&
+						declared !== origin.filename) ||
+					(parent !== undefined && isOther(parent))
+				);
+			};
+			for (const [className, fields] of facts.classes) {
+				const origin = facts.origins.get(className);
+				if (origin === undefined || /^(?:record|union)#/.test(className)) {
+					continue;
+				}
+				const declared = classFiles.get(className);
+				if (isOther(className)) {
+					let named = otherClasses.get(filename);
+					if (named === undefined) {
+						named = new Set();
+						otherClasses.set(filename, named);
+					}
+					named.add(className);
+					continue;
+				}
+				if (declared === undefined) {
+					classFiles.set(className, origin.filename);
+					classPrefixes.set(className, `${origin.filename}:`);
+					typeOnlyClasses.add(className);
+					programClasses.set(className, new Map());
+				}
+				if (!typeOnlyClasses.has(className) || facts.named.has(className)) {
+					continue;
+				}
+				// A file whose code reads nothing of it knows its name alone.
+				const known = /** @type {Map<string, string | null>} */ (
+					programClasses.get(className)
+				);
+				for (const [field, type] of fields) {
+					if (!known.has(field)) known.set(field, type);
+				}
+				if (facts.shared.has(className)) programShared.add(className);
+				const parent = facts.parents.get(className);
+				if (parent !== undefined) programParents.set(className, parent);
+				for (const [name, signature] of facts.signatures) {
+					if (name.startsWith(`${className}.`) && !programMethods.has(name)) {
+						programMethods.set(name, signature);
+					}
+				}
+			}
+		};
+
+		/**
+		 * Gives each method and the drop glue of a class only types name a body that
+		 * stops the program: with no instance, no call reaches one.
+		 */
+		const addTypeOnlyBodies = () => {
+			for (const [name, signature] of programMethods) {
+				const className = name.slice(0, name.indexOf("."));
+				const { parameters, returns } = signature;
+				if (
+					!typeOnlyClasses.has(className) ||
+					returns === null ||
+					parameters.includes(null) ||
+					module.getFunction(methodName(name)) !== 0
+				) {
+					continue;
+				}
+				module.addFunction(
+					methodName(name),
+					binaryen.createType([
+						binaryen.i32,
+						...parameters.map((type) =>
+							wasmType(/** @type {string} */ (type), binaryen)
+						)
+					]),
+					wasmType(returns, binaryen),
+					[],
+					module.unreachable()
+				);
+			}
+			for (const className of typeOnlyClasses) {
+				module.addFunction(
+					`${classPrefix(className)}ironclad.drop.${className}`,
+					binaryen.i32,
+					binaryen.none,
+					[],
+					module.nop()
+				);
 			}
 		};
 
@@ -2222,6 +2387,15 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					}
 				}
 			}
+			// Each class a union may hold starts with its id, which tells it from the others.
+			for (const union of programClasses.keys()) {
+				if (!UNION_CLASSES.has(union)) continue;
+				for (const className of [union, ...familyOf(union)]) {
+					if (!classIds.has(className)) {
+						classIds.set(className, classIds.size + 1);
+					}
+				}
+			}
 			// A class extending a `Shared` one is counted too: a holder may see it as its parent.
 			const marked = new Set(programShared);
 			for (const className of programClasses.keys()) {
@@ -2238,6 +2412,18 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				} else if (marked.has(className)) {
 					throw new Error(
 						`the class \`${className}\` implements \`Shared\` and extends \`${root}\`, which is not: a family is counted from its root`
+					);
+				}
+			}
+			for (const [union, members] of UNION_CLASSES) {
+				if (!programClasses.has(union)) continue;
+				const counted = members.filter((member) => programShared.has(member));
+				if (counted.length === members.length) {
+					programShared.add(union);
+				} else if (counted.length > 0) {
+					leftOutClasses.set(
+						union,
+						`\`${counted[0]}\` is \`Shared\` and not each other class of the union is`
 					);
 				}
 			}
@@ -2301,6 +2487,13 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		 * @returns {string[]} it and every class that extends it, at any depth
 		 */
 		const familyOf = (className) =>
+			(UNION_CLASSES.get(className) || [className]).flatMap(familyOfClass);
+
+		/**
+		 * @param {string} className a class, no union of them
+		 * @returns {string[]} it and every class that extends it, at any depth
+		 */
+		const familyOfClass = (className) =>
 			[...programClasses.keys()].filter((other) => {
 				for (
 					let at = /** @type {string | undefined} */ (other);
@@ -2319,7 +2512,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		 */
 		const extendsClass = (type, base) =>
 			type === base ||
-			(programClasses.has(base) && familyOf(base).includes(type));
+			(programClasses.has(base) &&
+				(UNION_CLASSES.has(type)
+					? familyOf(type).every((member) => familyOf(base).includes(member))
+					: familyOf(base).includes(type)));
 
 		/**
 		 * @param {string} className a class
@@ -2375,6 +2571,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			sharedClasses[named] = {
 				drop,
 				getters: [],
+				...(named.startsWith("record#") && { leftOut: droppedOf(named) }),
 				fields: Array.from(layout.fields, ([name, field]) => ({
 					name,
 					offset: field.offset,
@@ -2416,12 +2613,31 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			}
 		};
 
+		// Each record a literal of which gives a field it leaves out a value, with the
+		// field: JavaScript would find none there.
+		/** @type {Map<string, Set<string>>} */
+		const droppedWrites = new Map();
+		/**
+		 * @param {string} record a record's class
+		 * @returns {Set<string>} the fields a literal gives a value nothing holds, filled as code is lowered
+		 */
+		const droppedOf = (record) => {
+			let fields = droppedWrites.get(record);
+			if (fields === undefined) {
+				fields = new Set();
+				droppedWrites.set(record, fields);
+			}
+			return fields;
+		};
 		// The dispatch functions added, by name.
 		/** @type {Set<string>} */
 		const dispatchers = new Set();
 		// Each program file's start function, in the order Node.js runs their top-level code.
 		/** @type {string[]} */
 		const starts = [];
+		// What making each module-level table calls, by its file and name.
+		/** @type {{ table: string, calls: string[] }[]} */
+		const tableCalls = [];
 		// Each function that could not be lowered, by its name in the module: why.
 		/** @type {Map<string, { file: string, name: string, found: { start: number, text: string }[] }>} */
 		const stubs = new Map();
@@ -2566,6 +2782,32 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				/** @type {Trial} */ (trial).found.set(filename, tried);
 			}
 			const leftOutBefore = leftOutClasses.size;
+			const others = otherClasses.get(filename);
+			const otherClassRegExp =
+				others === undefined
+					? null
+					: new RegExp(
+							`(?<![\\w$#])(?:${[...others].join("|").replace(/\$/g, "\\$")})(?![\\w$])`
+						);
+			/**
+			 * @param {string} type a type
+			 * @param {number} start where it is read
+			 */
+			const refuseOtherClass = (type, start) => {
+				if (
+					otherClassRegExp !== null &&
+					otherClassRegExp.test(
+						type.replace(/union#\d+/g, (union) =>
+							/** @type {string[]} */ (UNION_CLASSES.get(union)).join(" ")
+						)
+					)
+				) {
+					throw new Refusal(
+						`\`${type}\` names a class of a file the program does not hold, and it has another of that name`,
+						start
+					);
+				}
+			};
 			const isTried = trial === undefined || tried !== undefined;
 			for (const typeName of facts.hosts.keys()) hostTypes.add(typeName);
 			/** @type {number[]} */
@@ -2961,6 +3203,14 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					// Its instances are copied for JavaScript when written back.
 					shareCopied(eitherMember === null ? member.type : eitherMember.list);
 				}
+				if (
+					kind === "call" &&
+					listElement(optionalBase(member.returns) || member.returns) !== null
+				) {
+					usesLentArrays = true;
+					usesLists = true;
+					shareCopied(/** @type {string} */ (member.returns));
+				}
 				// An instance a host's callback is given is read through a facade.
 				if (kind === "call" && member.parameters !== null) {
 					for (const type of member.parameters) {
@@ -2982,7 +3232,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								binaryen.i32,
 								binaryen.i32,
 								.../** @type {(string | null)[]} */ (member.parameters).map(
-									(type) => wasmType(/** @type {string} */ (type), binaryen)
+									(type) =>
+										isBitsAcross(/** @type {string} */ (type))
+											? binaryen.i64
+											: wasmType(/** @type {string} */ (type), binaryen)
 								)
 							]
 						: [binaryen.i32];
@@ -2993,8 +3246,11 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					binaryen.createType(parameters),
 					kind === "has" || (kind === "get" && eitherMember !== null)
 						? binaryen.i32
-						: kind === "get" &&
-							  isBitsAcross(/** @type {string} */ (member.type))
+						: isBitsAcross(
+									/** @type {string} */ (
+										kind === "get" ? member.type : member.returns
+									)
+							  )
 							? binaryen.i64
 							: wasmType(
 									/** @type {string} */ (
@@ -3004,6 +3260,29 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								)
 				);
 				return { name, member };
+			};
+
+			/**
+			 * Calls a host's function: a value held as a NaN of its own crosses as its bits.
+			 * @param {string} name its import
+			 * @param {import("./typecheck").HostMember} member the function
+			 * @param {ExpressionRef[]} given its object's handle, how many arguments the call passes, then each
+			 * @returns {ExpressionRef} the call
+			 */
+			const hostCall = (name, member, given) => {
+				const parameters = /** @type {string[]} */ (member.parameters);
+				const returns = /** @type {string} */ (member.returns);
+				const isBits = isBitsAcross(returns);
+				const called = module.call(
+					name,
+					given.map((value, i) =>
+						i > 1 && isBitsAcross(parameters[i - 2])
+							? module.i64.reinterpret(value)
+							: value
+					),
+					isBits ? binaryen.i64 : wasmType(returns, binaryen)
+				);
+				return isBits ? module.f64.reinterpret(called) : called;
 			};
 
 			/** @type {Refusal[]} */
@@ -3067,6 +3346,18 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					// A class is named by its own name, its methods behind its file's prefix.
 					if (programClasses.has(local)) continue;
 					const origin = facts.origins.get(local);
+					// One read as code runs, `getEditor().settle`, is refused where it is read.
+					if (
+						local.includes(LINKED_READ) &&
+						(origin === undefined ||
+							!filePrefixes.has(origin.filename) ||
+							leftOutFiles.has(origin.filename) ||
+							(!facts.signatures.has(local) &&
+								!fileGlobals.has(origin.filename)))
+					) {
+						unreadable.set(local, UNLINKED_READ);
+						continue;
+					}
 					const leftOut =
 						origin === undefined
 							? undefined
@@ -3618,6 +3909,74 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						);
 						continue;
 					}
+					// A function the program sets before it calls it: none yet, whose call stops.
+					if (init === 0 && functionOf(type || null) !== null) {
+						globals.set(name, /** @type {string} */ (type));
+						mutableGlobals.add(prefix + name);
+						module.addGlobal(
+							prefix + name,
+							binaryen.i64,
+							true,
+							module.i64.const(ABSENT_FUNCTION)
+						);
+						continue;
+					}
+					// `new Uint8Array(0)`, `[]`, `new Map()`: built once as the program starts,
+					// then replaced as one that starts as `null` is.
+					if (
+						type !== undefined &&
+						type !== null &&
+						isOwned(type) &&
+						!programClasses.has(unwrapped(type) || type) &&
+						init !== 0 &&
+						(site.type(init) === NodeType.NewExpression ||
+							site.type(init) === NodeType.ArrayExpression)
+					) {
+						globals.set(name, type);
+						statics.set(name, declarator);
+						mutableGlobals.add(prefix + name);
+						mutableStatics.add(name);
+						rawGlobals.add(name);
+						topLevel.add(statement);
+						module.addGlobal(
+							prefix + name,
+							binaryen.i32,
+							true,
+							module.i32.const(0)
+						);
+						continue;
+					}
+					// `boolean | "strict"` starting as that string.
+					const kept =
+						init !== 0 &&
+						site.type(init) === NodeType.Literal &&
+						type !== undefined &&
+						type !== null
+							? site.value(init)
+							: null;
+					if (
+						kept !== null &&
+						(isBoolLiteral(String(type)) ||
+							floatLiteralOf(String(type)) !== null) &&
+						(kept === unionLiteralOf(String(type)) ||
+							typeof kept ===
+								(isBoolLiteral(String(type)) ? "boolean" : "number"))
+					) {
+						globals.set(name, String(type));
+						mutableGlobals.add(prefix + name);
+						const isBool = isBoolLiteral(String(type));
+						module.addGlobal(
+							prefix + name,
+							wasmType(String(type), binaryen),
+							true,
+							isBool
+								? module.i32.const(typeof kept === "string" ? 3 : Number(kept))
+								: typeof kept === "string"
+									? module.f64.const_bits(literalFloatBits(kept))
+									: module.f64.const(Number(kept))
+						);
+						continue;
+					}
 					if (typeof text !== "string" && number === null) {
 						unreadable.set(
 							name,
@@ -3812,6 +4171,36 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					);
 				}
 			);
+
+			/**
+			 * The drop glue of a union of classes: that of the class the instance is.
+			 * @param {string} union the union's name
+			 */
+			const addUnionGlue = (union) => {
+				const instance = () => module.local.get(0, binaryen.i32);
+				module.addFunction(
+					glueOf(union),
+					binaryen.i32,
+					binaryen.none,
+					[],
+					module.block(null, [
+						module.if(module.i32.eqz(instance()), module.return()),
+						...familyOf(union).map((member) =>
+							module.if(
+								module.i32.eq(
+									module.i32.load(0, 4, instance()),
+									module.i32.const(/** @type {number} */ (classIds.get(member)))
+								),
+								module.block(null, [
+									module.call(glueOf(member), [instance()], binaryen.none),
+									module.return()
+								])
+							)
+						),
+						module.unreachable()
+					])
+				);
+			};
 
 			/**
 			 * @param {string} className the class a call's receiver is typed as
@@ -4074,6 +4463,27 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				}
 			};
 
+			// Each field a constructor sets to a static, by the static: `[class, field]`.
+			/** @type {Map<string, [string, string][]>} */
+			const fieldsOfStatics = new Map();
+
+			/**
+			 * Leaves out each field a constructor sets to a static the start cannot
+			 * build: it has nothing to hold, so code reading it refuses.
+			 * @param {string} name the static
+			 */
+			const leaveOutFieldsOf = (name) => {
+				for (const [className, field] of fieldsOfStatics.get(name) || []) {
+					staticFields.delete(`${className}.${field}`);
+					for (const member of familyOf(className)) {
+						const layout = layouts.get(member);
+						const placed =
+							layout === undefined ? undefined : layout.fields.get(field);
+						if (placed !== undefined) placed.type = null;
+					}
+				}
+			};
+
 			/**
 			 * Records each field the class's constructor sets to a static, `this.tree = T`.
 			 * @param {JavascriptPath} site the path
@@ -4117,9 +4527,15 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							isOwned(facts.constants.get(site.name(right)) || null) &&
 							!emptyArrays.has(site.name(right))
 						) {
-							staticFields.add(
-								`${className}.${site.name(site.field(0, Field.property, left))}`
-							);
+							const field = site.name(site.field(0, Field.property, left));
+							staticFields.add(`${className}.${field}`);
+							const name = site.name(right);
+							const fields = fieldsOfStatics.get(name);
+							if (fields === undefined) {
+								fieldsOfStatics.set(name, [[className, field]]);
+							} else {
+								fields.push([className, field]);
+							}
 						}
 					}
 				}
@@ -4583,6 +4999,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							site.start(parameter)
 						);
 					}
+					refuseOtherClass(type, site.start(parameter));
 					const parameterName = pattern
 						? `#pattern ${site.start(parameter)}`
 						: site.name(parameter);
@@ -5287,6 +5704,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 * @returns {string} it, when its class was not left out
 				 */
 				const keptType = (type, node) => {
+					refuseOtherClass(type, site.start(node));
 					const why = leftOutClasses.get(
 						/** @type {string} */ (unwrapped(type))
 					);
@@ -5686,7 +6104,45 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					}
 					// One that may be absent to another of the same base, as the checker allows:
 					// `null` and `undefined` are one value, so it stays as it is.
-					if (fromBase !== null && toBase !== null) return expression;
+					if (fromBase !== null && toBase !== null) {
+						// Two numbers: absent stays so, any other goes in as it does where neither may be.
+						if (
+							fromBase === toBase ||
+							!NUMBER_TYPES.has(fromBase) ||
+							!NUMBER_TYPES.has(toBase)
+						) {
+							return expression;
+						}
+						const wasm = wasmType(from, binaryen);
+						const held = addLocal(wasm);
+						const get = () => module.local.get(held, wasm);
+						return module.block(
+							null,
+							[
+								module.local.set(held, expression),
+								module.if(
+									isAbsent(get(), from),
+									absentValue(to),
+									boxValue(convert(get(), from, toBase, node), toBase)
+								)
+							],
+							wasmType(to, binaryen)
+						);
+					}
+					// Out of a union: the class wanted, or the program stops.
+					if (UNION_CLASSES.has(from) && !extendsClass(from, to)) {
+						const held = addLocal(binaryen.i32);
+						const get = () => module.local.get(held, binaryen.i32);
+						return module.block(
+							null,
+							[
+								module.local.set(held, expression),
+								module.if(module.i32.eqz(isOneOf(get, to)), stop()),
+								get()
+							],
+							binaryen.i32
+						);
+					}
 					// Down a family only where `instanceof` narrowed it, as the checker reads it.
 					if (extendsClass(from, to) || extendsClass(to, from)) {
 						return expression;
@@ -5790,6 +6246,21 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						site.start(node)
 					);
 				};
+
+				/**
+				 * @param {() => ExpressionRef} instance an instance's address, not `0`, read each time
+				 * @param {string} className a class, whose instances start with their class's id
+				 * @returns {ExpressionRef} whether it is one of that class or of one extending it
+				 */
+				const isOneOf = (instance, className) =>
+					familyOf(className)
+						.map((member) =>
+							module.i32.eq(
+								module.i32.load(0, 4, instance()),
+								module.i32.const(/** @type {number} */ (classIds.get(member)))
+							)
+						)
+						.reduce((either, next) => module.i32.or(either, next));
 
 				/**
 				 * @param {ExpressionRef} pointer a string's or record's address
@@ -5910,7 +6381,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 * @returns {ExpressionRef} whether JavaScript reads it as true
 				 */
 				const truthOfValue = (read, type) => {
-					if (type === "bool") return read();
+					// A host's function is read as whether the host has one.
+					if (type === "bool" || type === "Function") return read();
 					if (boxedOf(type) !== null) {
 						const tag = () =>
 							module.i64.shr_u(
@@ -6893,7 +7365,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						escaping.node === node &&
 						functionOf(unwrapped(type) || type) !== null &&
 						(site.type(node) === NodeType.ArrowFunctionExpression ||
-							site.type(node) === NodeType.FunctionExpression)
+							site.type(node) === NodeType.FunctionExpression ||
+							(site.type(node) === NodeType.Identifier &&
+								lookupLocal(site.name(node)) &&
+								lookup(site.name(node), node).closure !== undefined))
 					) {
 						return lowerFunctionValue(node, type, true);
 					}
@@ -6944,6 +7419,21 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				};
 
 				/**
+				 * @param {string} type a parameter of a host's function a call does not pass
+				 * @returns {ExpressionRef} any value of it: the host sees only as many as the count says
+				 */
+				const absentArgument = (type) => {
+					const wasm = wasmType(type, binaryen);
+					return wasm === binaryen.i64
+						? module.i64.const(BigInt(0))
+						: wasm === binaryen.f64
+							? module.f64.const(0)
+							: wasm === binaryen.f32
+								? module.f32.const(0)
+								: module.i32.const(0);
+				};
+
+				/**
 				 * @param {string} name the host's import
 				 * @param {ExpressionRef} handle the host's object
 				 * @param {string} type what it reads, `Function` for whether a function is there
@@ -6951,6 +7441,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 * @returns {ExpressionRef} the member read, a NaN of its own passed as its bits
 				 */
 				const hostGet = (name, handle, type, kind) => {
+					if (kind === "get" && (isText(type) || boxedOf(unwrapped(type)))) {
+						usesStrings = true;
+					}
 					if (kind === "get" && isBitsAcross(type)) {
 						return module.f64.reinterpret(
 							module.call(name, [handle], binaryen.i64)
@@ -7517,6 +8010,16 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					if (left.literal) return literalMeets(left, right.type);
 					if (right.literal) return literalMeets(right, left.type);
 					if (left.type === right.type) return left.type;
+					// Two instances that may be one: their addresses, whatever each is typed as.
+					if (
+						programClasses.has(left.type) &&
+						programClasses.has(right.type) &&
+						familyOf(left.type).some((member) =>
+							familyOf(right.type).includes(member)
+						)
+					) {
+						return UNION_CLASSES.has(right.type) ? right.type : left.type;
+					}
 					const leftBits = SMALL_INTEGER_BITS.get(left.type);
 					const rightBits = SMALL_INTEGER_BITS.get(right.type);
 					if (leftBits !== undefined && rightBits !== undefined) {
@@ -8045,6 +8548,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					}
 					const layout = layouts.get(type);
 					const property = site.field(0, Field.property, node);
+					const union = UNION_CLASSES.get(type);
+					if (union !== undefined) {
+						return placeInUnion(node, holder(), union);
+					}
 					// A tuple's item, `pair[0]`, is its field `0`.
 					const indexed =
 						site.flag(Flag.computed, node) &&
@@ -8080,6 +8587,54 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							binaryen.i32
 						),
 						element
+					};
+				};
+
+				/**
+				 * A field each class of a union has, typed alike: where the class the
+				 * instance is keeps it.
+				 * @param {number} node `definition.name`
+				 * @param {ExpressionRef} instance the instance
+				 * @param {string[]} union the union's classes
+				 * @returns {{ address: ExpressionRef, element: string }} where it is, and its type
+				 */
+				const placeInUnion = (node, instance, union) => {
+					const name = site.name(site.field(0, Field.property, node));
+					const held = addLocal(binaryen.i32);
+					const get = () => module.local.get(held, binaryen.i32);
+					const fields = union.map((member) => {
+						const layout = layouts.get(member);
+						const field =
+							layout === undefined ? undefined : layout.fields.get(name);
+						if (field === undefined || field.type === null) {
+							throw notSupported(node);
+						}
+						return { ...field, member };
+					});
+					const [{ type }] = fields;
+					return {
+						address: module.block(
+							null,
+							[
+								module.local.set(held, instance),
+								module.i32.add(
+									get(),
+									fields.reduceRight(
+										(others, { member, offset }, i) =>
+											i === fields.length - 1
+												? module.i32.const(offset)
+												: module.if(
+														isOneOf(get, member),
+														module.i32.const(offset),
+														others
+													),
+										module.i32.const(0)
+									)
+								)
+							],
+							binaryen.i32
+						),
+						element: /** @type {string} */ (type)
 					};
 				};
 
@@ -10040,6 +10595,36 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								)
 							};
 						}
+						// `parentAt(0)` of module state holding a function: none yet stops the program.
+						const kept =
+							named === null && !facts.signatures.has(name)
+								? unwrapped(globals.get(name) || null)
+								: null;
+						if (functionOf(kept) !== null) {
+							const read = () =>
+								module.global.get(globalName(name), binaryen.i64);
+							const call = callValue(
+								name,
+								/** @type {string} */ (kept),
+								read,
+								args,
+								node
+							);
+							return {
+								...call,
+								expression: module.block(
+									null,
+									[
+										module.if(
+											module.i64.eq(read(), module.i64.const(ABSENT_FUNCTION)),
+											module.unreachable()
+										),
+										call.expression
+									],
+									wasmType(call.type, binaryen)
+								)
+							};
+						}
 						const intrinsic = intrinsics.get(name);
 						if (intrinsic !== undefined && !lookupLocal(name)) {
 							return lowerIntrinsic(intrinsic, args, node);
@@ -10434,22 +11019,20 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						const parameters = member.parameters;
 						const { name } = hostImport("call", receiver, property);
 						const returns = /** @type {string} */ (member.returns);
-						if (returns === "string") usesStrings = true;
+						if (isText(returns) || boxedOf(unwrapped(returns)) !== null) {
+							usesStrings = true;
+						}
 						return {
-							expression: module.call(
-								name,
-								[
-									valueAs(object, receiver),
-									// How many the call passes: the host's callback sees no more.
-									module.i32.const(count),
-									...parameters.map((type, i) =>
-										i < count
-											? valueAs(args[i], /** @type {string} */ (type))
-											: constant(/** @type {string} */ (type), 0)
-									)
-								],
-								wasmType(returns, binaryen)
-							),
+							expression: hostCall(name, member, [
+								valueAs(object, receiver),
+								// How many the call passes: the host's callback sees no more.
+								module.i32.const(count),
+								...parameters.map((type, i) =>
+									i < count
+										? valueAs(args[i], /** @type {string} */ (type))
+										: absentArgument(/** @type {string} */ (type))
+								)
+							]),
 							type: returns,
 							fresh: isText(returns)
 						};
@@ -12771,13 +13354,24 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						) {
 							return lowerFunctionValue(arg, type);
 						}
+						// `null` is no left-out one: where the callee makes a default it stops
+						// the program, as a `T | null` does wherever a `T` goes.
+						if (
+							called.made !== undefined &&
+							called.made[i] === true &&
+							!isUndefined(arg) &&
+							typeAt(arg).endsWith(" | null")
+						) {
+							const held = /** @type {string} */ (optionalBase(type));
+							return boxValue(valueAs(arg, held), held);
+						}
 						// An optional string's `undefined` is the `0` a left-out one is.
 						if (
 							i >= called.required &&
 							isText(type) &&
 							optionalBase(type) === null
 						) {
-							return valueAs(arg, `${type} | undefined`);
+							return valueAs(arg, optionalOf(type));
 						}
 						// A field's string, or boxed value, held for the call: the callee may
 						// write the field, as the parser's `next()` does `this.value`.
@@ -13373,12 +13967,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						);
 						return {
 							expression: module.block(null, code, binaryen.i32),
-							type: `${valueType} | undefined`
+							type: optionalOf(valueType)
 						};
 					}
 					if ((property === "get" || lends) && copied) {
 						// A missing key gives `undefined`, as Rust's `get` gives `None`.
-						const optional = `${valueType} | undefined`;
+						const optional = optionalOf(valueType);
 						const entry = addLocal(binaryen.i32);
 						code.push(module.local.set(entry, found()));
 						const present = loadAt(
@@ -13638,9 +14232,11 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					site.type(node) === NodeType.MemberExpression &&
 					(!site.flag(Flag.computed, node) ||
 						listElement(
-							facts.types.get(
-								rangeKey(site, site.field(0, Field.object, node))
-							) || null
+							unwrapped(
+								facts.types.get(
+									rangeKey(site, site.field(0, Field.object, node))
+								) || null
+							)
 						) !== null);
 
 				/**
@@ -14802,7 +15398,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						given === undefined
 							? facts.types.get(rangeKey(site, init))
 							: given.type;
-					const type = typeof written === "string" ? written : "";
+					const whole = typeof written === "string" ? written : "";
+					// One a test found there: Rust's `unwrap()`, absent stops the program.
+					const type =
+						given === undefined
+							? /** @type {string} */ (unwrapped(whole))
+							: whole;
 					if (
 						given === undefined &&
 						facts.hosts.has(type) &&
@@ -14906,6 +15507,14 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								lentAt: (at) => usedAfter(site.name(name), declared, at)
 							});
 						}
+					}
+					if (type !== whole) {
+						current.code.push(
+							module.if(
+								module.i32.eqz(module.local.get(holder, binaryen.i32)),
+								stop()
+							)
+						);
 					}
 					for (const [name, key] of names) {
 						const bound = facts.types.get(rangeKey(site, name));
@@ -15133,9 +15742,13 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						];
 						for (const [name, { offset, type: field }] of fields) {
 							const item = written.get(name);
-							// A field of no type the compiler has stays zero; only `undefined` is written to it.
+							// A field of no type the compiler has stays zero: no code can read it, so
+							// a write that costs nothing but memory is dropped.
 							if (field === null) {
 								if (item !== undefined && !isUndefined(item)) {
+									droppedOf(type).add(name);
+								}
+								if (item !== undefined && !costsNothing(item)) {
 									throw new Refusal(
 										`the field \`${name}\` is left out: it needs a type, a number, a string, an array, a table or a class`,
 										site.start(item)
@@ -15696,7 +16309,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 
 				/**
 				 * `for (const k of Object.keys(D)) if (Object.prototype.hasOwnProperty.call(S, k))
-				 * T[k] = S[k];` of records: unrolled over `D`'s fields when the program
+				 * T[k] = S[k];` of records, or testing `S[k] !== undefined`: unrolled over `D`'s fields when the program
 				 * compiles, each field `S` holds written to `T`, as Rust's struct update.
 				 * A field `S` holds as `undefined` is left as `T` has it.
 				 * @param {number} node a `for…of`
@@ -15732,7 +16345,22 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						site.type(left) === NodeType.VariableDeclaration
 							? site.field(0, Field.id, site.field(0, Field.declarations, left))
 							: 0;
-					const test = only(site.field(0, Field.body, node));
+					// `const value = S[k]; if (value !== undefined) T[k] = value;` too.
+					const body = site.field(0, Field.body, node);
+					const bound =
+						site.type(body) === NodeType.BlockStatement &&
+						site.fieldCount(Field.body, body) === 2
+							? site.field(0, Field.body, body)
+							: 0;
+					const declared =
+						bound !== 0 &&
+						site.type(bound) === NodeType.VariableDeclaration &&
+						site.textOf(Part.kind, bound) === "const" &&
+						site.fieldCount(Field.declarations, bound) === 1
+							? site.field(0, Field.declarations, bound)
+							: 0;
+					const test =
+						declared === 0 ? only(body) : site.field(1, Field.body, body);
 					if (
 						key === 0 ||
 						site.type(key) !== NodeType.Identifier ||
@@ -15754,39 +16382,58 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							? site.field(0, Field.expression, statement)
 							: 0;
 					if (
-						site.type(has) !== NodeType.CallExpression ||
-						sourceOf(
-							site.start(site.field(0, Field.callee, has)),
-							site.end(site.field(0, Field.callee, has))
-						) !== "Object.prototype.hasOwnProperty.call" ||
-						site.fieldCount(Field.arguments, has) !== 2 ||
 						write === 0 ||
 						site.type(write) !== NodeType.AssignmentExpression ||
 						site.textOf(Part.operator, write) !== "="
 					) {
 						return null;
 					}
-					const source = bare(site.field(0, Field.arguments, has));
 					const target = bare(site.field(0, Field.left, write));
-					const read = bare(site.field(0, Field.right, write));
+					const given = bare(site.field(0, Field.right, write));
 					/**
 					 * @param {number} at a node
-					 * @returns {boolean} whether it names the loop's key
+					 * @param {number} name an identifier
+					 * @returns {boolean} whether it names that
 					 */
-					const isKey = (at) =>
+					const isNamed = (at, name) =>
+						site.type(name) === NodeType.Identifier &&
 						site.type(bare(at)) === NodeType.Identifier &&
-						site.name(bare(at)) === site.name(key);
+						site.name(bare(at)) === site.name(name);
+					const value = declared === 0 ? 0 : site.field(0, Field.id, declared);
+					const isTested =
+						declared === 0
+							? site.type(has) === NodeType.CallExpression &&
+								sourceOf(
+									site.start(site.field(0, Field.callee, has)),
+									site.end(site.field(0, Field.callee, has))
+								) === "Object.prototype.hasOwnProperty.call" &&
+								site.fieldCount(Field.arguments, has) === 2 &&
+								isNamed(site.field(1, Field.arguments, has), key)
+							: site.type(has) === NodeType.BinaryExpression &&
+								site.textOf(Part.operator, has) === "!==" &&
+								isNamed(site.field(0, Field.left, has), value) &&
+								isUndefined(site.field(0, Field.right, has)) &&
+								isNamed(given, value);
+					const read =
+						declared === 0 ? given : bare(site.field(0, Field.init, declared));
 					if (
-						!isKey(site.field(1, Field.arguments, has)) ||
+						!isTested ||
 						site.type(target) !== NodeType.MemberExpression ||
 						site.type(read) !== NodeType.MemberExpression ||
-						!isKey(site.field(0, Field.property, target)) ||
-						!isKey(site.field(0, Field.property, read)) ||
-						sourceOf(site.start(source), site.end(source)) !==
-							sourceOf(
-								site.start(bare(site.field(0, Field.object, read))),
-								site.end(bare(site.field(0, Field.object, read)))
-							)
+						!site.flag(Flag.computed, target) ||
+						!site.flag(Flag.computed, read) ||
+						!isNamed(site.field(0, Field.property, target), key) ||
+						!isNamed(site.field(0, Field.property, read), key)
+					) {
+						return null;
+					}
+					const source = bare(site.field(0, Field.object, read));
+					if (
+						declared === 0 &&
+						sourceOf(
+							site.start(bare(site.field(0, Field.arguments, has))),
+							site.end(bare(site.field(0, Field.arguments, has)))
+						) !== sourceOf(site.start(source), site.end(source))
 					) {
 						return null;
 					}
@@ -15799,9 +16446,15 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					const keys = keysType === null ? undefined : layouts.get(keysType);
 					const from =
 						sourceType === null ? undefined : layouts.get(sourceType);
+					const members =
+						sourceType === null ? undefined : facts.hosts.get(sourceType);
 					const to =
 						writtenType === null ? undefined : layouts.get(writtenType);
-					if (keys === undefined || from === undefined || to === undefined) {
+					if (
+						keys === undefined ||
+						(from === undefined && members === undefined) ||
+						to === undefined
+					) {
 						throw new Refusal(
 							"a loop copying fields by `Object.keys` copies between records",
 							site.start(node)
@@ -15826,7 +16479,14 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						)
 					];
 					for (const name of keys.fields.keys()) {
-						const given = from.fields.get(name);
+						const member =
+							members === undefined ? undefined : members.get(name);
+						const given =
+							from !== undefined
+								? from.fields.get(name)
+								: member === undefined || member.parameters !== null
+									? undefined
+									: { type: member.type, offset: 0 };
 						const kept = to.fields.get(name);
 						if (
 							given === undefined ||
@@ -15879,13 +16539,24 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						code.push(
 							module.local.set(
 								value,
-								loadAt(
-									given.type,
-									module.i32.add(
-										module.local.get(theirs, binaryen.i32),
-										module.i32.const(given.offset)
-									)
-								)
+								from === undefined
+									? hostGet(
+											hostImport(
+												"get",
+												/** @type {string} */ (sourceType),
+												name
+											).name,
+											module.local.get(theirs, binaryen.i32),
+											given.type,
+											"get"
+										)
+									: loadAt(
+											given.type,
+											module.i32.add(
+												module.local.get(theirs, binaryen.i32),
+												module.i32.const(given.offset)
+											)
+										)
 							),
 							optionalBase(given.type) === null
 								? stored
@@ -16561,6 +17232,138 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				};
 
 				/**
+				 * @param {string} written a local's name
+				 * @param {number} node a closure stored past its function
+				 * @returns {number} an assignment to it once the closure is made, `0` for none
+				 */
+				const writtenPast = (written, node) => {
+					const start = site.start(node);
+					const end = site.end(node);
+					/**
+					 * @param {number} at a node
+					 * @param {boolean} looped whether a loop the closure is made in holds it
+					 * @returns {number} an assignment inside it, `0` for none
+					 */
+					const search = (at, looped) => {
+						const type = site.type(at);
+						const target =
+							type === NodeType.AssignmentExpression
+								? site.field(0, Field.left, at)
+								: type === NodeType.UpdateExpression
+									? site.field(0, Field.argument, at)
+									: 0;
+						if (
+							target !== 0 &&
+							site.type(target) === NodeType.Identifier &&
+							site.name(target) === written &&
+							(looped || site.start(at) >= start)
+						) {
+							return at;
+						}
+						const isLoop =
+							looped ||
+							((type === NodeType.ForStatement ||
+								type === NodeType.ForOfStatement ||
+								type === NodeType.ForInStatement ||
+								type === NodeType.WhileStatement ||
+								type === NodeType.DoWhileStatement) &&
+								site.start(at) <= start &&
+								site.end(at) >= end);
+						for (const child of site.children(at)) {
+							const found = child === 0 ? 0 : search(child, isLoop);
+							if (found !== 0) return found;
+						}
+						return 0;
+					};
+					return search(site.field(0, Field.body, fn), false);
+				};
+
+				/**
+				 * What a closure stored past its function captured, made its own, as
+				 * Rust's `move ||` takes it: a string gets a reference of its own, an
+				 * owner moves in when the closure says `Move<F>`; else the closure may
+				 * outlive what it borrows, and is refused.
+				 * @param {LiftedClosure} lifted the closure
+				 * @param {number} node where it is stored
+				 * @returns {{ taken: ExpressionRef[], texts: ExpressionRef[] }} the code run once its frame is copied, and before
+				 */
+				const keepCaptured = (lifted, node) => {
+					/** @type {ExpressionRef[]} */
+					const taken = [];
+					/** @type {ExpressionRef[]} */
+					const texts = [];
+					const isMoved = /Move<[^]*\*\/\s*\(\s*$/.test(
+						code
+							.slice(0, site.start(node))
+							.slice(code.lastIndexOf("/**", site.start(node)))
+					);
+					for (const read of lifted.reads) {
+						if (read.raw === true) continue;
+						const type = unwrapped(read.type) || read.type;
+						const written = writtenPast(read.name, node);
+						if (written !== 0) {
+							borrowError(
+								"E0506",
+								`cannot assign to \`${read.name}\` because it is borrowed`,
+								written
+							);
+							continue;
+						}
+						if (isText(type)) {
+							const text = () => module.local.get(read.index, binaryen.i32);
+							texts.push(
+								module.if(text(), stringCall("stringRetain", [text()]))
+							);
+							continue;
+						}
+						const isFunction = functionOf(type) !== null;
+						if (!isFunction && !isOwned(type) && boxedOf(type) === null) {
+							continue;
+						}
+						if (isFunction) {
+							// One a field gave is kept by it already; a parameter's frame ends with its caller.
+							if (read.start >= site.start(site.field(0, Field.body, fn))) {
+								continue;
+							}
+							throw new Refusal(
+								`a closure stored past its function captures \`${read.name}\`, a function only lent for the call`,
+								site.start(node)
+							);
+						}
+						if (read.mode === "borrow" || read.mode === "borrowMut") {
+							borrowError(
+								"E0521",
+								`borrowed data escapes outside of function: \`${read.name}\` is only lent for the call`,
+								node
+							);
+						} else if (!read.owned || boxedOf(type) !== null) {
+							throw new Refusal(
+								`a closure stored past its function captures \`${read.name}\`, a value of several types, which is not supported yet`,
+								site.start(node)
+							);
+						} else if (isMoved) {
+							current.events.push({
+								kind: "move",
+								index: read.index,
+								name: read.name,
+								start: site.start(node)
+							});
+							taken.push(
+								module.local.set(read.index, module.i32.const(0)),
+								frameStore(read)
+							);
+						} else {
+							borrowError(
+								"E0373",
+								`closure may outlive the current function, but it borrows \`${read.name}\`, which is owned by the current function: cast it to \`Move<F>\``,
+								node
+							);
+						}
+					}
+					return { taken, texts };
+				};
+
+				/**
 				 * A function passed as a value: a closure, a callback written in
 				 * place, a top-level function or a function-typed parameter.
 				 * @param {number} node what is passed
@@ -16686,26 +17489,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							site.start(node)
 						);
 					}
-					// Beside dynamic files what is lent may be gone by then: one may call again.
-					for (const read of options.exposure === undefined
-						? []
-						: lifted.reads) {
-						const isFunction =
-							functionOf(unwrapped(read.type) || read.type) !== null;
-						if (
-							!isFunction &&
-							((read.mode !== "borrow" && read.mode !== "borrowMut") ||
-								isShared(read.type))
-						) {
-							continue;
-						}
-						throw new Refusal(
-							`a closure stored past its function captures \`${read.name}\`, ${
-								isFunction ? "a function" : "which is"
-							} only lent for the call`,
-							site.start(node)
-						);
-					}
+					const { taken, texts } = keepCaptured(lifted, node);
 					usesHeap = true;
 					const copy = addLocal(binaryen.i32);
 					const allocated = module.i32.const(0);
@@ -16724,6 +17508,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						null,
 						[
 							...stored,
+							...texts,
 							module.local.set(copy, module.i32.const(0)),
 							module.if(
 								frame,
@@ -16747,6 +17532,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									)
 								])
 							),
+							...taken,
 							packFunction(
 								tableIndexOf(valueTarget(lifted)),
 								module.local.get(copy, binaryen.i32)
@@ -17110,26 +17896,15 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							]),
 							wasmType(returns, binaryen),
 							[],
-							module.call(
-								imported,
-								[
-									module.local.get(0, binaryen.i32),
-									module.i32.const(parameters.length),
-									...all.map((type, i) => {
-										const wasm = wasmType(type, binaryen);
-										if (i < parameters.length) {
-											return module.local.get(i + 1, wasm);
-										}
-										// Not passed: the host sees only as many as the count says.
-										return wasm === binaryen.i64
-											? module.i64.const(BigInt(0))
-											: wasm === binaryen.f64
-												? module.f64.const(0)
-												: module.i32.const(0);
-									})
-								],
-								wasmType(returns, binaryen)
-							)
+							hostCall(imported, member, [
+								module.local.get(0, binaryen.i32),
+								module.i32.const(parameters.length),
+								...all.map((type, i) =>
+									i < parameters.length
+										? module.local.get(i + 1, wasmType(type, binaryen))
+										: absentArgument(type)
+								)
+							])
 						)
 					)();
 					return name;
@@ -17444,7 +18219,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								site.start(node)
 							);
 						}
-						const type = `${listed} | undefined`;
+						const type = optionalOf(listed);
 						const wasm = wasmType(type, binaryen);
 						const itemWasm = wasmType(listed, binaryen);
 						const answer = addLocal(wasm);
@@ -18981,6 +19756,46 @@ const buildModule = (binaryen, code, file, filename, options) => {
 
 				const body = startup ? 0 : site.field(0, Field.body, fn);
 				/**
+				 * A number's, boolean's or string's default, `count = list.length`, made
+				 * where a call leaves it out: the body reads a local that always holds one.
+				 * @param {number} given the parameter's local
+				 * @param {string} type its type, `T | undefined`
+				 * @param {number} fallback the default
+				 */
+				const makeDefault = (given, type, fallback) => {
+					const [name, binding] = /** @type {[string, Binding]} */ (
+						[...scopes[0]].find(([, { index }]) => index === given)
+					);
+					const base = /** @type {string} */ (optionalBase(type));
+					const wasm = wasmType(base, binaryen);
+					const read = () => module.local.get(given, wasmType(type, binaryen));
+					const held = addLocal(wasm);
+					current.code.push(
+						module.if(
+							isAbsent(read(), type),
+							module.local.set(
+								held,
+								base === "string"
+									? ownedString(fallback)
+									: valueAs(fallback, base)
+							),
+							module.block(null, [
+								...(base === "string"
+									? [stringCall("stringRetain", [read()])]
+									: []),
+								module.local.set(held, unwrapValue(read(), type))
+							])
+						)
+					);
+					declare(scopes[0], name, {
+						...binding,
+						index: held,
+						type: base,
+						owned: base === "string",
+						mutable: true
+					});
+				};
+				/**
 				 * @param {string} tableName a module-level table the start function built
 				 */
 				const publish = (tableName) => {
@@ -19012,7 +19827,18 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							table === null || !mayFold(code)
 								? undefined
 								: foldConstants(code, filename).tables.get(table);
+						const from = events.length;
 						try {
+							if (
+								table !== null &&
+								options.leftOutTables !== undefined &&
+								options.leftOutTables.has(`${filename}\0${table}`)
+							) {
+								throw new Refusal(
+									"a function it is made by is refused",
+									site.start(statement)
+								);
+							}
 							if (folded !== undefined && typeof folded !== "string") {
 								const name = /** @type {string} */ (table);
 								const type = /** @type {string} */ (globals.get(name));
@@ -19037,12 +19863,19 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							// Published as soon as it is built: a function the rest of the
 							// top-level code calls reads it, as Rust's statics are set first.
 							if (table !== null) publish(table);
+							if (table !== null && events.length > from) {
+								tableCalls.push({
+									table: `${filename}\0${table}`,
+									calls: events.slice(from)
+								});
+							}
 						} catch (err) {
 							if (!(err instanceof Refusal) || table === null) throw err;
 							// A table its start cannot build is left out: code reading it refuses.
 							unreadable.set(table, err.message);
 							statics.delete(table);
 							globals.delete(table);
+							leaveOutFieldsOf(table);
 							continue;
 						}
 						flushTemps();
@@ -19076,6 +19909,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									module.local.set(index, module.i32.const(EMPTY_HANDLE))
 								)
 							);
+						} else if (
+							type !== null &&
+							signature.made !== undefined &&
+							signature.made[i] === true
+						) {
+							makeDefault(i + shift, type, fallback);
 						} else if (
 							fallback !== 0 &&
 							type !== null &&
@@ -19440,13 +20279,17 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						for (const className of facts.classes.keys()) {
 							// A runtime file's records are none of the program's.
 							if (
-								!className.startsWith("record#") ||
+								!/^(?:record|union)#/.test(className) ||
 								gluedRecords.has(className) ||
 								!layouts.has(className)
 							) {
 								continue;
 							}
 							gluedRecords.add(className);
+							if (UNION_CLASSES.has(className)) {
+								addUnionGlue(className);
+								continue;
+							}
 							addDropGlue(
 								className,
 								/** @type {{ fields: Map<string, { offset: number, type: string | null }> }} */ (
@@ -19573,6 +20416,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									);
 									continue;
 								}
+								const made = exportedFunction(site, statement);
+								if (made !== null) functions.set(made.name, made.fn);
 								const entries = exportsOf(site, statement);
 								if (entries !== null) {
 									exported.push(...entries);
@@ -19844,14 +20689,34 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								continue;
 							}
 							if (
-								[signature.returns, ...signature.parameters].some((type) => {
+								[signature.returns, ...signature.parameters].some((type, i) => {
 									const base = optionalBase(type);
-									return base !== null && !isText(type) && !isOwned(base);
+									return (
+										base !== null &&
+										!isText(type) &&
+										!isOwned(base) &&
+										!facts.hosts.has(base) &&
+										// Its default is refused below.
+										!(signature.made && signature.made[i - 1] === true)
+									);
 								})
 							) {
 								refused.push(
 									new Refusal(
 										"an exported function takes and returns no number or boolean that may be `undefined` yet",
+										start
+									)
+								);
+								continue;
+							}
+							if (
+								[signature.returns, ...signature.parameters].some(
+									(type) => type !== null && boxedOf(type) !== null
+								)
+							) {
+								refused.push(
+									new Refusal(
+										"an exported function takes and returns no value of several types, `number | string`, yet",
 										start
 									)
 								);
@@ -19917,7 +20782,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							defaults[exportName] = defaultsOf(
 								site,
 								/** @type {number} */ (functions.get(functionName)),
-								refused
+								refused,
+								signature
 							);
 						}
 					}
@@ -19967,14 +20833,27 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			return exports;
 		};
 
-		const files = programFiles(code, filename, options.trial !== undefined);
+		const files = programFiles(
+			code,
+			filename,
+			options.trial !== undefined,
+			options.trial !== undefined || options.linksReads === true
+		);
 		programThrows =
 			options.careful !== undefined ||
 			files.some((file) => THROWS.test(file.code));
 		programMutating = mutatingMethods(
 			files.map((file) => ({ code: file.code }))
 		);
-		for (const program of files) {
+		// The files a report is about before what they require, which may be left out.
+		const { trial } = options;
+		const asked = trial === undefined ? undefined : trial.files;
+		for (const program of asked === undefined
+			? files
+			: [...files].sort(
+					(a, b) =>
+						Number(asked.has(b.filename)) - Number(asked.has(a.filename))
+				)) {
 			const name =
 				program.filename === filename
 					? file
@@ -19982,10 +20861,40 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			program.file = name;
 			program.prefix = program.filename === filename ? "" : `${name}:`;
 			filePrefixes.set(program.filename, program.prefix);
+			// A report takes in files no one program holds: of two that declare a class
+			// of one name, the later is left out.
+			if (options.trial !== undefined) {
+				const { classes, origins } = checked(
+					program.code,
+					program.filename,
+					false
+				).facts;
+				const taken = [...classes.keys()].find(
+					(className) =>
+						!origins.has(className) &&
+						!/^(?:record|union)#/.test(className) &&
+						classFiles.has(className)
+				);
+				if (taken !== undefined) {
+					leftOutFiles.set(
+						program.filename,
+						`the class \`${taken}\` is declared in another file of the program too`
+					);
+					continue;
+				}
+			}
 			addProgramClasses(
 				checked(program.code, program.filename, false).facts,
 				program.prefix,
-				name
+				name,
+				program.filename
+			);
+		}
+		for (const program of files) {
+			if (leftOutFiles.has(program.filename)) continue;
+			addTypeOnlyClasses(
+				checked(program.code, program.filename, false).facts,
+				program.filename
 			);
 		}
 		layOutClasses();
@@ -20009,6 +20918,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		let exports = {};
 		// Dependencies first, as Node.js runs them: a file reads what it imports already lowered.
 		for (const program of files) {
+			if (leftOutFiles.has(program.filename)) continue;
 			const started = starts.length;
 			/** @type {Record<string, Signature>} */
 			let lowered;
@@ -20160,6 +21070,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			);
 		}
 		events = [];
+		addTypeOnlyBodies();
 		if (usesToInt32) addToInt32(module, binaryen);
 		if (usesArrayHelpers) addArrayHelpers(module, binaryen);
 		if (usesFind) addFindHelpers(module, binaryen);
@@ -20275,6 +21186,20 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			else reached.set(where, found);
 		}
 		if (reached.size > 0) {
+			// A table made by one is left out, if the program reads none of it: found
+			// only now, so the program is built once more without it.
+			const refusedTables = tableCalls.filter(({ calls }) => {
+				const seen = new Set(calls);
+				for (const name of seen) {
+					const stub = stubs.get(name);
+					if (stub !== undefined && !allowed.has(stub.name)) return true;
+					for (const called of effects.get(name) || []) seen.add(called);
+				}
+				return false;
+			});
+			if (refusedTables.length > 0) {
+				throw new RefusedTables(refusedTables.map(({ table }) => table));
+			}
 			throw new Error(
 				[...reached.values()]
 					.flatMap((found) =>
@@ -20385,13 +21310,40 @@ const compile = async (
 ) => {
 	const { default: binaryen } = await import("binaryen");
 	return withRedirects(options.redirects || new Map(), () => {
+		const build = (/** @type {string} */ source) => {
+			let given = options;
+			for (;;) {
+				try {
+					return buildModule(binaryen, source, file, filename, given);
+				} catch (err) {
+					if (err instanceof RefusedTables) {
+						given = {
+							...given,
+							leftOutTables: new Set([
+								...(given.leftOutTables || []),
+								...err.tables
+							])
+						};
+						continue;
+					}
+					// Few programs reach what a function requires a file for: only those link it.
+					if (
+						given.linksReads !== undefined ||
+						!(err instanceof Error) ||
+						!err.message.includes(UNLINKED_READ)
+					) {
+						throw err;
+					}
+					given = { ...given, linksReads: true };
+				}
+			}
+		};
 		if (!isTypeScript(filename)) {
 			readImportedTypes(code, filename);
-			return buildModule(binaryen, code, file, filename, options);
+			return build(code);
 		}
 		try {
-			const { code: converted } = convert(code, filename, true);
-			return buildModule(binaryen, converted, file, filename, options);
+			return build(convert(code, filename, true).code);
 		} catch (err) {
 			throw require("./typescript").namedFrom(err, file, filename);
 		}

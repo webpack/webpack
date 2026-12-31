@@ -25,12 +25,15 @@ const {
 	arrayOrFunctionOf,
 	boolClassOf,
 	boxedOf,
+	floatLiteralOf,
 	isBitsAcross,
 	isBoolLiteral,
+	isLentItem,
 	listElement,
 	literalFloatBits,
 	optionalBase,
 	slotOf,
+	unionLiteralOf,
 	unwrapped
 } = require("./type-text");
 
@@ -54,6 +57,7 @@ const {
  * @typedef {object} SharedClass
  * @property {string} drop the export freeing an instance and what its fields own
  * @property {{ name: string, offset: number, type: string }[]} fields each field, its offset and type
+ * @property {Set<string>=} leftOut the fields the program gave a value it does not hold, having no type for it
  * @property {{ name: string, exported: string, returns: string }[]} getters each getter a copy for JavaScript reads, of a class a host's lent array holds
  */
 
@@ -92,6 +96,23 @@ const ERROR_CLASSES = new Map([
 const VIEWS_KEPT = 64;
 // A code unit past one byte, which makes a string two bytes a character.
 const WIDE_REGEXP = /[^\0-\xFF]/;
+
+// The numbers that cross as they are; any other type has a form of its own.
+const HOST_NUMBERS = new Set([
+	"NonZeroI32",
+	"f32",
+	"f64",
+	"i16",
+	"i32",
+	"i64",
+	"i8",
+	"isize",
+	"u16",
+	"u32",
+	"u64",
+	"u8",
+	"usize"
+]);
 
 /**
  * @param {string} type a checker type
@@ -211,6 +232,41 @@ const instantiate = (compiled) => {
 	 */
 	const release = (text) =>
 		/** @type {(text: number) => void} */ (raw["ironclad.stringRelease"])(text);
+	// The host's strings a boxed value holds and its own objects, lent until the exported call ends.
+	/** @type {Map<string, number>} */
+	const lentTexts = new Map();
+	/** @type {Map<Record<string, unknown>, number>} */
+	const lentObjects = new Map();
+	/**
+	 * @param {string} text a host's string
+	 * @returns {number} one copy of it, lent until the exported call ends
+	 */
+	const lendText = (text) => {
+		const known = lentTexts.get(text);
+		if (known !== undefined) return known;
+		const copy = copyIn(text);
+		lentTexts.set(text, copy);
+		return copy;
+	};
+	/**
+	 * @param {Record<string, unknown>} object an object one of the host's holds
+	 * @returns {number} its handle, held until the exported call ends
+	 */
+	const lendObject = (object) => {
+		let handle = lentObjects.get(object);
+		if (handle === undefined) {
+			handle = hold(object);
+			lentObjects.set(object, handle);
+		}
+		return handle;
+	};
+	/**
+	 * @param {number} tag a boxed value's kind
+	 * @param {number} low its pointer, or a boolean's number
+	 * @returns {bigint} the NaN holding both
+	 */
+	const taggedBits = (tag, low) =>
+		(BigInt(tag) << BigInt(48)) | BigInt(low >>> 0);
 	/**
 	 * What a type's text says is asked once: a parse passes some 20 values, and
 	 * reading their types each time cost more than parsing a short module.
@@ -219,6 +275,13 @@ const instantiate = (compiled) => {
 	 */
 	const writerOf = (type) => {
 		if (type === null) return (value) => (value === undefined ? 0 : value);
+		// An object of the host's own, held until the exported call ends; none is the handle `0`.
+		if (compiled.hostTypes.includes(optionalBase(type) || type)) {
+			return (value) =>
+				value === undefined || value === null
+					? 0
+					: lendObject(/** @type {Record<string, unknown>} */ (value));
+		}
 		// A function or an array: the array lent, else nothing; the program asks for the function.
 		const either = arrayOrFunctionOf(unwrapped(type) || type);
 		if (either !== null) {
@@ -226,7 +289,7 @@ const instantiate = (compiled) => {
 			return (value) => (Array.isArray(value) ? lendArray(value, item) : 0);
 		}
 		// A boolean that may be left out: `undefined` 2.
-		if (type === "bool | undefined") {
+		if (optionalBase(type) === "bool" && !isBoolLiteral(type)) {
 			return (value) =>
 				typeof value === "boolean" ? (value ? 1 : 0) : ABSENT_BOOL;
 		}
@@ -242,10 +305,11 @@ const instantiate = (compiled) => {
 						: ABSENT_BOOL;
 		}
 		// `bool | C`: `undefined` 0, `true` 1, `false` 2, else the instance a facade reads.
-		if (boolClassOf(type) !== null) {
+		const isInstance = (optionalBase(type) || type) in compiled.classes;
+		if (boolClassOf(type) !== null || isInstance) {
 			return (value) => {
 				if (value === undefined || value === null) return 0;
-				if (typeof value === "boolean") return value ? 1 : 2;
+				if (typeof value === "boolean" && !isInstance) return value ? 1 : 2;
 				const lent = facades.get(
 					/** @type {Record<string, unknown>} */ (value)
 				);
@@ -266,26 +330,51 @@ const instantiate = (compiled) => {
 		}
 		// A number union's string, or `undefined`, is a NaN of its own, passed as its bits.
 		if (isBitsAcross(type)) {
+			const isBoxed = boxedOf(optionalBase(type) || type) !== null;
+			const isSingle = optionalBase(type) === "f32";
 			return (value) => {
 				if (typeof value === "number") {
 					const bits = new DataView(new ArrayBuffer(8));
-					bits.setFloat64(0, value);
+					bits.setFloat64(0, isSingle ? Math.fround(value) : value);
 					return bits.getBigInt64(0);
 				}
+				const text = typeof value === "string" ? value : null;
 				return BigInt.asIntN(
 					64,
-					typeof value === "string"
-						? literalFloatBits(value)
-						: ABSENT_FLOAT_BITS
+					isBoxed && text !== null
+						? taggedBits(BOXED_STRING, lendText(text))
+						: isBoxed && typeof value === "boolean"
+							? taggedBits(BOXED_BOOL, value ? 1 : 0)
+							: text !== null
+								? literalFloatBits(text)
+								: ABSENT_FLOAT_BITS
 				);
 			};
 		}
-		if (type === "string" || type === "string | undefined") {
-			return (value) => (value === undefined ? 0 : copyIn(String(value)));
+		if (type === "string") return (value) => copyIn(String(value));
+		if (optionalBase(type) === "string") {
+			return (value) =>
+				value === undefined || value === null ? 0 : copyIn(String(value));
+		}
+		if (OPTIONAL_INTEGERS.has(String(optionalBase(type)))) {
+			return (value) =>
+				typeof value === "number" ? BigInt(value) : ABSENT_INTEGER;
 		}
 		if (type === "bool") return (value) => (value ? 1 : 0);
 		if (type === "void") return () => undefined;
-		return (value) => (value === undefined ? 0 : value);
+		if (HOST_NUMBERS.has(optionalBase(type) || type)) {
+			return (value) => (value === undefined || value === null ? 0 : value);
+		}
+		// A record, a table or a function of the host's: only none of it crosses.
+		const isFunction = (optionalBase(type) || type).startsWith("(");
+		return (value) => {
+			if (value === undefined || value === null) {
+				return isFunction ? BigInt(-1) : 0;
+			}
+			throw new TypeError(
+				"ironclad: a host's record, table or typed array is not passed in yet"
+			);
+		};
 	};
 	// The host's arrays lent this call, each copied in once and written back when it ends.
 	/** @type {Map<unknown[], { address: number, element: string }>} */
@@ -409,6 +498,83 @@ const instantiate = (compiled) => {
 		}
 		lentArrays.clear();
 	};
+	/**
+	 * @param {string} type a type held as a NaN of its own in an `f64`
+	 * @param {bigint} bits a value of it
+	 * @param {null | undefined} nothing what an absent one is
+	 * @returns {unknown} it, as JavaScript holds it
+	 */
+	const fromBits = (type, bits, nothing) => {
+		const held = BigInt.asUintN(64, bits);
+		if (held === ABSENT_FLOAT_BITS) return nothing;
+		const base = optionalBase(type) || type;
+		const literal = floatLiteralOf(type) || floatLiteralOf(base);
+		if (literal !== null && held === literalFloatBits(literal)) return literal;
+		if (boxedOf(base) !== null) {
+			const tag = Number(held >> BigInt(48));
+			const low = Number(held & BigInt(0xffffffff));
+			if (tag === BOXED_STRING) return read(low);
+			if (tag === BOXED_BOOL) return low !== 0;
+		}
+		const double = new DataView(new ArrayBuffer(8));
+		double.setBigUint64(0, held);
+		return double.getFloat64(0);
+	};
+	/**
+	 * @param {string} type a type of a value that is there, no string
+	 * @param {number | bigint} value a value of it the program passes
+	 * @returns {unknown} it, an array as a copy no one may write
+	 */
+	const valueOf = (type, value) => {
+		if (type === "bool" || HOST_NUMBERS.has(type)) return fromWasm(type, value);
+		const element = listElement(type);
+		if (element === null || !isLentItem(element)) {
+			throw new TypeError(
+				"ironclad: a record, a table or a typed array is not passed to the host yet"
+			);
+		}
+		const list = /** @type {number} */ (value);
+		const length = memoryView().getInt32(list, true);
+		const data = memoryView().getInt32(list + 12, true);
+		const slot = slotOf(element);
+		return Object.freeze(
+			Array.from({ length }, (_, i) =>
+				readItem(element, memoryView(), data + i * slot)
+			)
+		);
+	};
+	/**
+	 * @param {string} type a parameter of a host's function
+	 * @param {number | bigint} value what the program passes
+	 * @returns {unknown} what JavaScript gets
+	 */
+	const argumentOf = (type, value) => {
+		const nothing =
+			/\|\s*null\b/.test(type) && !/\bundefined\b/.test(type)
+				? null
+				: undefined;
+		if (type === "string") return read(/** @type {number} */ (value));
+		if (isBitsAcross(type)) {
+			return fromBits(type, /** @type {bigint} */ (value), nothing);
+		}
+		const base = optionalBase(type);
+		if (base === null) return valueOf(type, value);
+		if (isBoolLiteral(type)) {
+			return value === 3
+				? unionLiteralOf(type) || unionLiteralOf(base)
+				: value === ABSENT_BOOL
+					? nothing
+					: value !== 0;
+		}
+		if (base === "bool") return value === ABSENT_BOOL ? nothing : value !== 0;
+		if (OPTIONAL_INTEGERS.has(base)) {
+			return value === ABSENT_INTEGER ? nothing : Number(value);
+		}
+		if (value === 0) return nothing;
+		return base === "string"
+			? read(/** @type {number} */ (value))
+			: valueOf(base, value);
+	};
 	/** @type {Record<string, (...args: number[]) => unknown>} */
 	const host = {};
 	for (const [
@@ -421,7 +587,10 @@ const instantiate = (compiled) => {
 			/** @type {Record<string, unknown>} */ (objects.get(handle));
 		host[name] =
 			kind === "has"
-				? (handle) => (objectOf(handle)[property] !== undefined ? 1 : 0)
+				? (handle) => {
+						const member = objectOf(handle)[property];
+						return member === undefined || member === null ? 0 : 1;
+					}
 				: kind === "get"
 					? (handle) => written(objectOf(handle)[property])
 					: (handle, count, ...args) => {
@@ -430,12 +599,11 @@ const instantiate = (compiled) => {
 							const lent = { live: true };
 							const values = args.slice(0, count).map((arg, i) => {
 								const type = /** @type {string} */ (parameters[i]);
-								if (type === "string") return read(arg);
 								const named = optionalBase(type) || type;
-								if (named in compiled.classes) {
-									return arg === 0 ? null : facade(named, arg, lent);
+								if (named in compiled.classes && arg !== 0) {
+									return facade(named, arg, lent);
 								}
-								return fromWasm(type, arg);
+								return argumentOf(type, arg);
 							});
 							const object = objectOf(handle);
 							try {
@@ -664,6 +832,7 @@ const instantiate = (compiled) => {
 		let prototype = prototypes.get(className);
 		if (prototype === undefined) {
 			prototype = {};
+			const { leftOut } = compiled.classes[className];
 			for (const { name, offset, type } of compiled.classes[className].fields) {
 				/** @type {ReturnType<typeof readerOf> | undefined} */
 				let reader;
@@ -674,6 +843,11 @@ const instantiate = (compiled) => {
 								facades.get(this)
 							);
 						if (!state.root.live) throw new Error("the tree was released");
+						if (leftOut !== undefined && leftOut.has(name)) {
+							throw new Error(
+								`the compiled program does not hold \`${name}\`: it has no type the compiler reads`
+							);
+						}
 						if (reader === undefined) reader = readerOf(type);
 						return reader(state.address + offset, state.root);
 					}
@@ -824,7 +998,8 @@ const instantiate = (compiled) => {
 		const { parameters, returns } = compiled.exports[name];
 		const defaults = compiled.defaults[name];
 		const hosted = parameters.map(
-			(type) => type !== null && compiled.hostTypes.includes(type)
+			(type) =>
+				type !== null && compiled.hostTypes.includes(optionalBase(type) || type)
 		);
 		const texts = parameters.map(
 			(type) => type === "string" || optionalBase(type) === "string"
@@ -844,6 +1019,13 @@ const instantiate = (compiled) => {
 					arg = defaults[i] === "object" ? {} : defaults[i];
 				}
 				if (hosted[i]) {
+					// None given, where the type has it, is the handle `0`.
+					if (
+						(arg === undefined || arg === null) &&
+						String(parameters[i]).includes(` | ${arg}`)
+					) {
+						return 0;
+					}
 					const handle = hold(/** @type {Record<string, unknown>} */ (arg));
 					handles.push(handle);
 					return handle;
@@ -885,7 +1067,17 @@ const instantiate = (compiled) => {
 				return text;
 			} finally {
 				calls.depth--;
-				if (calls.depth === 0 && lentArrays.size > 0) returnArrays();
+				if (calls.depth === 0) {
+					if (lentArrays.size > 0) returnArrays();
+					if (lentTexts.size > 0) {
+						for (const copy of lentTexts.values()) release(copy);
+						lentTexts.clear();
+					}
+					if (lentObjects.size > 0) {
+						for (const handle of lentObjects.values()) objects.delete(handle);
+						lentObjects.clear();
+					}
+				}
 				for (const copy of copies) {
 					pinned.delete(copy);
 					release(copy);

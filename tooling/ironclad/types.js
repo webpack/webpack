@@ -35,8 +35,15 @@ const { compiledAsOf, withoutOwnership } = require("./markers");
  * @property {Map<string, { request: string, name: string }>} imports each name an `@import` brings in, by its local name
  * @property {Map<string, Set<string>>} cells each `@typedef`'s fields its comment types `Cell<T>` or `RefCell<T>`, by name
  * @property {Map<string, string[]>} templates each generic `@typedef`'s `@template` names, in order, by name
+ * @property {Map<string, { request: string, name: string }>} required each name a top-level `require` brings in, by its local name
+ * @property {Set<string>} classes each class it declares at its top level, by name
+ * @property {string | null} exported the one binding it exports whole, `module.exports = Module`
  * @property {Map<string, string>} compiled each `@typedef` tagged `@ironclad C`, with the class `C` its values compile as, by name
  */
+
+// A class at the top of a file, and the one binding a file exports whole.
+const CLASS_REGEXP = /^class ([A-Za-z_$][\w$]*)/gm;
+const EXPORTED_REGEXP = /^module\.exports = ([A-Za-z_$][\w$]*);/m;
 
 /** @type {Map<string, FileTypes | null>} */
 const cache = new Map();
@@ -127,6 +134,51 @@ const splitTopLevel = (type, separator) => {
 };
 
 /**
+ * @param {string} text a file's source
+ * @returns {string[]} each JSDoc block, one for each `@typedef` where a block has more than one
+ */
+const typedefsOf = (text) => {
+	/** @type {string[]} */
+	const blocks = [];
+	for (const comment of text.match(/\/\*\*[\s\S]*?\*\//g) || []) {
+		let from = 0;
+		let next = comment.indexOf("@typedef");
+		while (
+			next !== -1 &&
+			(next = comment.indexOf("@typedef", next + 8)) !== -1
+		) {
+			blocks.push(comment.slice(from, next));
+			from = next;
+		}
+		blocks.push(comment.slice(from));
+	}
+	return blocks;
+};
+
+/**
+ * @param {string} text a file's source
+ * @returns {Map<string, { request: string, name: string }>} each name a `require` at its top level brings in, `default` for all it exports
+ */
+const requiredNames = (text) => {
+	/** @type {Map<string, { request: string, name: string }>} */
+	const names = new Map();
+	for (const [, listed, whole, request] of text.matchAll(
+		/^const (?:\{([^{}=]*)\}|([A-Za-z_$][\w$]*)) = require\("(\.[^"]*)"\)/gm
+	)) {
+		if (whole !== undefined) {
+			names.set(whole, { request, name: "default" });
+			continue;
+		}
+		for (const [, name, , local = name] of listed
+			.replace(/\/\/[^\n]*/g, "")
+			.matchAll(/([A-Za-z_$][\w$]*)(\s*:\s*([A-Za-z_$][\w$]*))?/g)) {
+			names.set(local, { request, name });
+		}
+	}
+	return names;
+};
+
+/**
  * @param {string} filename a file's absolute path
  * @returns {FileTypes | null} the types it declares and imports, `null` when unreadable
  */
@@ -149,8 +201,15 @@ const fileTypes = (filename) => {
 		imports: new Map(),
 		cells: new Map(),
 		templates: new Map(),
-		compiled: new Map()
+		compiled: new Map(),
+		classes: new Set(
+			Array.from(text.matchAll(CLASS_REGEXP), (found) => found[1])
+		),
+		required: requiredNames(text),
+		exported: null
 	};
+	const exported = EXPORTED_REGEXP.exec(text);
+	if (exported !== null) types.exported = exported[1];
 	if (filename.endsWith(".d.ts")) {
 		const aliasRegexp = /^export type ([A-Za-z_$][\w$]*) = ([^;]+);/gm;
 		for (
@@ -183,6 +242,8 @@ const fileTypes = (filename) => {
 				}
 			}
 		}
+	}
+	for (const comment of typedefsOf(text)) {
 		const typedef = /@typedef\s*(?=\{)/.exec(comment);
 		if (typedef === null) continue;
 		const found = braced(comment, typedef.index + typedef[0].length);
@@ -197,16 +258,20 @@ const fileTypes = (filename) => {
 		);
 		if (compiledAs !== null) types.compiled.set(name[1], compiledAs.compiled);
 		// A field typed `Cell<T>` or `RefCell<T>`: written through a shared borrow.
-		const cells = [
-			...[
-				...found[0].matchAll(/([A-Za-z_$][\w$]*)\??\s*:\s*(?:Ref)?Cell\s*</g)
-			].map((cell) => cell[1]),
-			...[
-				...comment.matchAll(
-					/@property\s*\{\s*(?:Ref)?Cell\s*<[^\n]*\}=?\s*\[?([A-Za-z_$][\w$]*)/g
-				)
-			].map((cell) => cell[1])
-		];
+		const cells = !comment.includes("Cell")
+			? []
+			: [
+					...[
+						...found[0].matchAll(
+							/([A-Za-z_$][\w$]*)\??\s*:\s*(?:Ref)?Cell\s*</g
+						)
+					].map((cell) => cell[1]),
+					...[
+						...comment.matchAll(
+							/@property\s*\{\s*(?:Ref)?Cell\s*<[^\n]*\}=?\s*\[?([A-Za-z_$][\w$]*)/g
+						)
+					].map((cell) => cell[1])
+				];
 		if (cells.length > 0) types.cells.set(name[1], new Set(cells));
 		// `@ironclad T`, or a union of them on the rest of its line, `Set<string> | null`.
 		const retyped =
@@ -283,6 +348,10 @@ const compiledAs = (name, filename) => {
 	return target === null ? null : compiledAs(imported.name, target);
 };
 
+// Each file a request was found as, by the path it asks for.
+/** @type {Map<string, string>} */
+const resolved = new Map();
+
 /**
  * @param {string | null} filename a file's absolute path
  * @returns {string | null} it, when its types can be read
@@ -299,6 +368,8 @@ const resolveRequest = (from, request) => {
 	if (!request.startsWith(".") && !path.isAbsolute(request)) return null;
 	const base = path.resolve(path.dirname(from), request);
 	if (isTypeScript(from)) return readable(resolveSource(from, base));
+	const known = resolved.get(base);
+	if (known !== undefined) return known;
 	for (const candidate of [
 		base,
 		`${base}.js`,
@@ -306,10 +377,54 @@ const resolveRequest = (from, request) => {
 		path.join(base, "index.js")
 	]) {
 		if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+			resolved.set(base, candidate);
 			return candidate;
 		}
 	}
 	return readable(resolveSource(from, base));
+};
+
+/**
+ * @param {string} name a type name, perhaps imported
+ * @param {string} filename the file it is written in
+ * @returns {{ name: string, filename: string } | null} the class it names and the file declaring that, `null` when it names none
+ */
+const classOf = (name, filename) => {
+	const types = fileTypes(filename);
+	if (types === null || types.aliases.has(name)) return null;
+	const own = name === "default" ? types.exported : name;
+	if (own === null) return null;
+	if (types.classes.has(own)) return { name: own, filename };
+	const imported = types.imports.get(own) || types.required.get(own);
+	if (imported === undefined) return null;
+	const target = resolveRequest(filename, imported.request);
+	return target === null ? null : classOf(imported.name, target);
+};
+
+/**
+ * Names in one file what another declares, as an `@import` of it would:
+ * `import("./file").Name`, and a name a type another file writes holds.
+ * @param {string} name a type's name in the file declaring or importing it, `default` for what that exports whole
+ * @param {string} request that file, as the first one names it
+ * @param {string} filename the file to name it in
+ * @returns {string} its name there
+ */
+const importedAs = (name, request, filename) => {
+	const types = fileTypes(filename);
+	const target = resolveRequest(filename, request);
+	if (types === null || target === null) return name;
+	for (const [local, imported] of types.imports) {
+		if (
+			imported.name === name &&
+			(imported.request === request ||
+				resolveRequest(filename, imported.request) === target)
+		) {
+			return local;
+		}
+	}
+	const local = `$import$${types.imports.size}$${name}`;
+	types.imports.set(local, { request, name });
+	return local;
 };
 
 /**
@@ -524,6 +639,69 @@ const recordType = (name, filename) => {
 		.join(", ")} }`;
 };
 
+// Each typedef of an object type that was asked about, by file and name: whether
+// its fields lead back to it.
+/** @type {Map<string, boolean>} */
+const recursiveRecords = new Map();
+
+/**
+ * @param {string} name a type name
+ * @param {string} filename the file it is written in
+ * @returns {{ name: string, filename: string } | null} the typedef it names, an object type whose fields lead back to it, as a tree's node holds nodes: its name and the file declaring it
+ */
+const recursiveRecord = (name, filename) => {
+	const declared = declarationOf(name, filename);
+	if (declared === null || recordType(name, filename) === null) return null;
+	const key = `${declared.filename}\0${declared.name}`;
+	const known = recursiveRecords.get(key);
+	if (known !== undefined) return known ? declared : null;
+	/** @type {Set<string>} */
+	const seen = new Set();
+	const pending = [declared];
+	let isRecursive = false;
+	for (
+		let at = pending.pop();
+		at !== undefined && !isRecursive;
+		at = pending.pop()
+	) {
+		const type =
+			recordType(at.name, at.filename) ||
+			/** @type {{ type: string }} */ (lookup(at.name, at.filename)).type;
+		// A field's name is no type's.
+		for (const [word] of type.matchAll(
+			/(?<![\w$."'])[A-Za-z_$][\w$]*(?![\w$"'(]|\??\s*:)/g
+		)) {
+			const next = declarationOf(word, at.filename);
+			if (next === null) continue;
+			const place = `${next.filename}\0${next.name}`;
+			if (place === key) {
+				isRecursive = true;
+				break;
+			}
+			if (seen.has(place)) continue;
+			seen.add(place);
+			pending.push(next);
+		}
+	}
+	recursiveRecords.set(key, isRecursive);
+	return isRecursive ? declared : null;
+};
+
+/**
+ * @param {string} name a type name, perhaps imported
+ * @param {string} filename the file it is written in
+ * @returns {{ name: string, filename: string } | null} the `@typedef` it names: its name and the file declaring it
+ */
+const declarationOf = (name, filename) => {
+	const types = fileTypes(filename);
+	if (types === null) return null;
+	if (types.aliases.has(name)) return { name, filename };
+	const imported = types.imports.get(name);
+	if (imported === undefined) return null;
+	const target = resolveRequest(filename, imported.request);
+	return target === null ? null : declarationOf(imported.name, target);
+};
+
 /**
  * @param {string} name a type name
  * @param {string} filename the file it is written in
@@ -609,7 +787,10 @@ module.exports = {
 	aliasOf,
 	allowsUndefined,
 	cellFields,
+	classOf,
 	compiledAs,
+	declarationOf,
+	importedAs,
 	isIntegerConstant,
 	layoutOwner,
 	layoutUnion,
@@ -619,6 +800,7 @@ module.exports = {
 	numberType,
 	propertyType,
 	recordType,
+	recursiveRecord,
 	tagEnd,
 	tagType,
 	templateNames,
