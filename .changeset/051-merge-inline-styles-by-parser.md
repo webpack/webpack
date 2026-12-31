@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Merge inline scripts and styles and inline SVG styles by parsing them, so more of them merge and a broken or clashing script no longer breaks its neighbors.
+Merge inline scripts and styles and inline SVG styles by parsing them, so more of them merge and a broken or clashing script no longer breaks its neighbors, and SVG styles inline faster.
