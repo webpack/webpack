@@ -269,7 +269,7 @@ var trace = [];
 function select(value) {
   switch ("Bar" + value / 4) {
     case 0:
-    return missing;
+      return missing;
   }
   return "after";
 }
@@ -292,7 +292,7 @@ for (var value of [Symbol("value"), 1n]) {
 function stringCase(value) {
   switch ("Bar" + value) {
     case "Bar2":
-    return "match";
+      return "match";
   }
   return "miss";
 }
@@ -300,7 +300,7 @@ console.log(stringCase(2));
 function testedCase(value) {
   switch ("Bar" + value) {
     case trace.push("test"), 0:
-    return missing;
+      return missing;
   }
   return trace.join(",");
 }
@@ -308,17 +308,17 @@ console.log(testedCase(3));
 function defaultCase(value) {
   switch ("Bar" + value) {
     case 0:
-    return missing;
+      return missing;
     default:
-    return "default";
+      return "default";
   }
 }
 console.log(defaultCase(4));
 function hoisted(value) {
   switch ("Bar" + value) {
     case 0:
-    var held = missing;
-    return held;
+      var held = missing;
+      return held;
   }
   return typeof held;
 }
@@ -328,7 +328,7 @@ function mutable(value) {
   key = value;
   switch (key) {
     case 0:
-    return "number";
+      return "number";
   }
   return "other";
 }
@@ -336,7 +336,7 @@ console.log(mutable(0));
 function labeled(value) {
   stop: switch ("Bar" + value) {
     case 0:
-    return missing;
+      return missing;
   }
   return "label";
 }
@@ -344,7 +344,7 @@ console.log(labeled(6));
 function comment(value) {
   switch ("Bar" + value) {
     case 0:
-    return missing;
+      return missing;
   }
   return "comment";
 }

@@ -65,8 +65,8 @@ switch (a) {}
 switch (a) {
   case 1:
   case 2:
-  b();
-  break;
+    b();
+    break;
   default:
 }
 ```

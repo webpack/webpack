@@ -37,8 +37,8 @@ Program[0,52] sourceType="module"
 function s(w, x, y) {
   A: switch (w(), 42) {
     case 42:
-    y();
-    x();
+      y();
+      x();
   }
 }
 ```

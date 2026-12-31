@@ -298,14 +298,13 @@ var find = function find() {
   }
 };
 switch (1) {
-  case 1:
-  {
+  case 1: {
     var _x = "case";
     console.log(_x);
   }
   default:
-  var x = "default";
-  console.log(x);
+    var x = "default";
+    console.log(x);
 }
 var loop = 0;
 var _loop3 = function _loop3() {

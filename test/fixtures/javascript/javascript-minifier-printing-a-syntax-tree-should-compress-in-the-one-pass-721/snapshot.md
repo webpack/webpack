@@ -108,8 +108,7 @@ Program[0,401] sourceType="module"
 ```
 function a(v) {
   switch (v) {
-    case E:
-    {
+    case E: {
       try {
         w();
       } finally {
@@ -121,8 +120,7 @@ function a(v) {
 }
 function b(v) {
   switch (v) {
-    case E:
-    {
+    case E: {
       if (v) {
         g();
       }
@@ -132,12 +130,11 @@ function b(v) {
 }
 switch (1 + 2) {
   case probe():
-  break;
+    break;
 }
 function c(v) {
   switch (v) {
-    case E:
-    {
+    case E: {
       try {
         w();
       } finally {
@@ -155,8 +152,7 @@ function c(v) {
 function d(v, t) {
   if (t) {
     switch (v) {
-      case E:
-      {
+      case E: {
         g();
         h();
         break;

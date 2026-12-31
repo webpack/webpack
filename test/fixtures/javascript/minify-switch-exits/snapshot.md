@@ -602,11 +602,11 @@ var expect = function (value) {
 function labeled(log, x) {
   switch (x) {
     case 1:
-    log.push("one");
-    found: break;
-    log.push("dead");
+      log.push("one");
+      found: break;
+      log.push("dead");
     default:
-    log.push("other");
+      log.push("other");
   }
   return log;
 }
@@ -629,8 +629,7 @@ function laterTest(log) {
 
 function blockCase(x) {
   switch (x) {
-    case 1:
-    {
+    case 1: {
       let data = x + 1;
       return data;
     }
@@ -640,8 +639,7 @@ function blockCase(x) {
 
 function blockScoped(x, make) {
   switch (x) {
-    case 1:
-    {
+    case 1: {
       let data = make(x);
       return data + data;
     }
@@ -651,14 +649,13 @@ function blockScoped(x, make) {
 
 function blockBreak(log, x) {
   switch (x) {
-    case 1:
-    {
+    case 1: {
       let data = log.length;
       log.push("block", data);
       break;
     }
     default:
-    break;
+      break;
   }
   log.push("after");
   return log;

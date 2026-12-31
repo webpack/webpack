@@ -333,11 +333,11 @@ console.log(closure.value() === closureFactory);
 try {
   switch (1) {
     case 0:
-    const lexicalFactory = () => ({ value: "unreached" });
-    break;
+      const lexicalFactory = () => ({ value: "unreached" });
+      break;
     case 1:
-    var lexical = lexicalFactory();
-    console.log(lexical.value);
+      var lexical = lexicalFactory();
+      console.log(lexical.value);
   }
 } catch (error) {
   console.log(error.name);

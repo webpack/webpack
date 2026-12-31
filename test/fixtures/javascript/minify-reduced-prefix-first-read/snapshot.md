@@ -176,21 +176,20 @@ function describeUnknownElementTypeFrameInDEV(type, source, ownerFn) {
 
   switch (type) {
     case exports.Suspense:
-    return describeBuiltInComponentFrame("Suspense");
+      return describeBuiltInComponentFrame("Suspense");
     case REACT_SUSPENSE_LIST_TYPE:
-    return describeBuiltInComponentFrame("SuspenseList");
+      return describeBuiltInComponentFrame("SuspenseList");
   }
 
   if (typeof type === "object") {
     switch (type.$$typeof) {
       case REACT_FORWARD_REF_TYPE:
-      return describeFunctionComponentFrame(type.render);
+        return describeFunctionComponentFrame(type.render);
       case REACT_MEMO_TYPE:
-      return describeUnknownElementTypeFrameInDEV(type.type, source, ownerFn);
+        return describeUnknownElementTypeFrameInDEV(type.type, source, ownerFn);
       case REACT_BLOCK_TYPE:
-      return describeFunctionComponentFrame(type._render);
-      case REACT_LAZY_TYPE:
-      {
+        return describeFunctionComponentFrame(type._render);
+      case REACT_LAZY_TYPE: {
         var lazyComponent = type;
         var payload = lazyComponent._payload;
         var init = lazyComponent._init;

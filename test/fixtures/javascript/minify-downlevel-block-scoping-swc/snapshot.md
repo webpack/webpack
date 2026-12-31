@@ -330,14 +330,13 @@ var find = function find() {
   }
 };
 switch (1) {
-  case 1:
-  {
+  case 1: {
     var x = "case";
     console.log(x);
   }
   default:
-  var x1 = "default";
-  console.log(x1);
+    var x1 = "default";
+    console.log(x1);
 }
 var loop = 0;
 while (loop < 3) _loop1();

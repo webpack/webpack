@@ -33,9 +33,9 @@ Program[0,144] sourceType="module"
 ```
 async function f() {}
 class A {
-  * o() {}
+  *o() {}
   async n() {}
-  async* m() {}
+  async *m() {}
 }
 ```
 

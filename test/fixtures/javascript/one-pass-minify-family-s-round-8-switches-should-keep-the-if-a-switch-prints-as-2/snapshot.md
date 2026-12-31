@@ -29,10 +29,10 @@ Program[0,41] sourceType="module"
 ```
 switch (a) {
   case 1:
-  f(1);
-  break;
+    f(1);
+    break;
   default:
-  f(2);
+    f(2);
 }
 ```
 

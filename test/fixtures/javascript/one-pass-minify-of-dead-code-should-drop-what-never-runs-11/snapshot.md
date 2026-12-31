@@ -32,10 +32,10 @@ Program[0,85] sourceType="module"
 ```
 switch (id(123)) {
   case 1:
-  "no side effect";
+    "no side effect";
   case 1:
   default:
-  console.log("PASS");
+    console.log("PASS");
 }
 ```
 

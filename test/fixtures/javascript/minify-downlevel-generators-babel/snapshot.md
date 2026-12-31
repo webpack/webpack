@@ -2004,27 +2004,27 @@ function inner(n) {
     function (_context) {
       while (1) switch (_context.p = _context.n) {
         case 0:
-        _context.p = 0;
-        _context.n = 1;
-        return n;
+          _context.p = 0;
+          _context.n = 1;
+          return n;
         case 1:
-        got = _context.v;
-        log.push("got" + got);
-        return _context.d(_regeneratorValues([n + 1, n + 2]), 2);
+          got = _context.v;
+          log.push("got" + got);
+          return _context.d(_regeneratorValues([n + 1, n + 2]), 2);
         case 2:
-        return _context.a(2, "done");
+          return _context.a(2, "done");
         case 3:
-        _context.p = 3;
-        _t = _context.v;
-        log.push("caught" + _t);
-        _context.n = 4;
-        return "recovered";
+          _context.p = 3;
+          _t = _context.v;
+          log.push("caught" + _t);
+          _context.n = 4;
+          return "recovered";
         case 4:
-        _context.p = 4;
-        log.push("finally");
-        return _context.f(4);
+          _context.p = 4;
+          log.push("finally");
+          return _context.f(4);
         case 5:
-        return _context.a(2);
+          return _context.a(2);
       }
     },
     _marked,
@@ -2038,47 +2038,47 @@ function outer() {
     function (_context2) {
       while (1) switch (_context2.n) {
         case 0:
-        return _context2.d(_regeneratorValues(inner(1)), 1);
+          return _context2.d(_regeneratorValues(inner(1)), 1);
         case 1:
-        result = _context2.v;
-        if (!(result === "done")) {
+          result = _context2.v;
+          if (!(result === "done")) {
+            _context2.n = 2;
+            break;
+          }
           _context2.n = 2;
-          break;
-        }
-        _context2.n = 2;
-        return result;
+          return result;
         case 2:
-        i = 0;
+          i = 0;
         case 3:
-        if (!(i < 3)) {
-          _context2.n = 6;
-          break;
-        }
-        if (!(i === 1)) {
-          _context2.n = 4;
-          break;
-        }
-        return _context2.a(3, 5);
+          if (!(i < 3)) {
+            _context2.n = 6;
+            break;
+          }
+          if (!(i === 1)) {
+            _context2.n = 4;
+            break;
+          }
+          return _context2.a(3, 5);
         case 4:
-        _context2.n = 5;
-        return i;
+          _context2.n = 5;
+          return i;
         case 5:
-        i++;
-        _context2.n = 3;
-        break;
+          i++;
+          _context2.n = 3;
+          break;
         case 6:
-        _context2.n = 7;
-        return "ask";
+          _context2.n = 7;
+          return "ask";
         case 7:
-        _t2 = _context2.v;
-        _context2.n = _t2 === "a" ? 8 : 9;
-        break;
+          _t2 = _context2.v;
+          _context2.n = _t2 === "a" ? 8 : 9;
+          break;
         case 8:
-        return _context2.a(2, "A");
+          return _context2.a(2, "A");
         case 9:
-        return _context2.d(_regeneratorValues([7, 8]), 10);
+          return _context2.d(_regeneratorValues([7, 8]), 10);
         case 10:
-        return _context2.a(2);
+          return _context2.a(2);
       }
     },
     _marked2
@@ -2107,10 +2107,10 @@ var object = {
       function (_context3) {
         while (1) switch (_context3.n) {
           case 0:
-          _context3.n = 1;
-          return this.v;
+            _context3.n = 1;
+            return this.v;
           case 1:
-          return _context3.a(2);
+            return _context3.a(2);
         }
       },
       each,

@@ -180,31 +180,31 @@ Program[0,757] sourceType="module"
 function run(foo) {
   switch (foo) {
     case 1:
-    console.log("same", foo);
-    break;
+      console.log("same", foo);
+      break;
     default:
-    console.log("same", foo);
-    break;
+      console.log("same", foo);
+      break;
     case "qux":
-    console.log("same", foo);
-    break;
+      console.log("same", foo);
+      break;
   }
 }
 function differs(foo) {
   switch (foo) {
     case 1:
-    console.log("one", foo);
-    break;
+      console.log("one", foo);
+      break;
     default:
-    console.log("other", foo);
+      console.log("other", foo);
   }
 }
 function fallsThrough(foo) {
   switch (foo) {
     case 1:
-    console.log("same", foo);
+      console.log("same", foo);
     default:
-    console.log("same", foo);
+      console.log("same", foo);
   }
 }
 run(1);
@@ -221,10 +221,10 @@ function tag(strings) {
 function tagged(foo) {
   switch (foo) {
     case 0:
-    tag`x`;
-    break;
+      tag`x`;
+      break;
     default:
-    tag`x`;
+      tag`x`;
   }
 }
 tagged(0);

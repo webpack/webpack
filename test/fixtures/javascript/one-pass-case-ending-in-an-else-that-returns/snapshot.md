@@ -111,17 +111,17 @@ var log = [];
 function only(value) {
   switch (value) {
     case 1:
-    if (log.length) log.push("only"); else return "first";
+      if (log.length) log.push("only"); else return "first";
   }
   log.push("after");
 }
 function either(value) {
   switch (value) {
     case 1:
-    if (log.length > 9) return "full"; else log.push("either");
-    break;
+      if (log.length > 9) return "full"; else log.push("either");
+      break;
     default:
-    if (log.length) log.push("other"); else return "never";
+      if (log.length) log.push("other"); else return "never";
   }
   return log.length;
 }

@@ -141,7 +141,7 @@ function cased(x) {
   }
   switch (x) {
     case 1:
-    both();
+      both();
   }
 }
 function returned(x) {

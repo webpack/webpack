@@ -48,7 +48,7 @@ Program[0,201] sourceType="module"
 ```
 console.log(
   {
-    * p() {
+    *p() {
       return x();
     },
   }.p()

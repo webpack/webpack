@@ -79,7 +79,7 @@ async function f() {
 x ? () => async(x) : y;
 switch (y) {
   case async(x):
-  break;
+    break;
 }
 ```
 

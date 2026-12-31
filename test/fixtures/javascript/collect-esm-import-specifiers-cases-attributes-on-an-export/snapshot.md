@@ -18,19 +18,11 @@ Program[0,47] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export * from "./a.json"with{
-  type: "json"
-};
+export * from "./a.json" with { type: "json" };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 export*from"./a.json"with{type:"json"};
-```
-
-## prints {"mode":"copy"}: code
-
-```
-export * from "./a.json" with { type: "json" };
 ```

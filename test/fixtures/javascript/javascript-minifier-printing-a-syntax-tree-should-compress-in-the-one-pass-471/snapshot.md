@@ -54,10 +54,10 @@ while (n ? x : x) ;
 do {} while (n ? x : x);
 switch (n ? x : x) {
   case 1:
-  f();
-  break;
+    f();
+    break;
   case 2:
-  g();
+    g();
 }
 ```
 

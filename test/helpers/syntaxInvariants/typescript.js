@@ -262,14 +262,13 @@ const KEYED = new Set([
 ]);
 
 /**
- * @param {string} code a print
- * @param {string} source its source
- * @returns {string[]} the names each of the two spells once, which a map holds a place of
+ * @param {string} text a TypeScript module
+ * @returns {Map<number, string>} the names a map holds a place of, by where they start
  */
-const mapAnchors = (code, source) => {
+const mappedNames = (text) => {
 	const { Field, NodeType } = parser;
-	/** @type {Set<string>} */
-	const names = new Set();
+	/** @type {Map<number, string>} */
+	const names = new Map();
 	new SourceProcessor()
 		.use({
 			[NodeType.Identifier]: (path) => {
@@ -282,13 +281,29 @@ const mapAnchors = (code, source) => {
 						path.field(0, Field.property, parent) !== path.node) &&
 					(!KEYED.has(type) || path.field(0, Field.key, parent) !== path.node)
 				) {
-					names.add(path.name());
+					names.set(path.start(), path.name());
 				}
 			}
 		})
-		.process(code, { typescript: true });
-	return [...names].filter((name) =>
-		[code, source].every((text) => text.split(name).length === 2)
+		.process(text, { typescript: true });
+	return names;
+};
+
+/**
+ * @param {string} code a print
+ * @param {string} source its source
+ * @returns {string[]} the names a map holds a place of, which each of the two spells once
+ */
+const mapAnchors = (code, source) => {
+	const read = [code, source].map((text) => ({
+		text,
+		names: mappedNames(text)
+	}));
+	return [...new Set(read[0].names.values())].filter((name) =>
+		read.every(
+			({ text, names }) =>
+				text.split(name).length === 2 && names.get(text.indexOf(name)) === name
+		)
 	);
 };
 
@@ -322,7 +337,7 @@ const printedTree = (value) => {
 	if (type === "SequenceExpression") {
 		return { type, expressions: sequenceItems(value).map(printedTree) };
 	}
-	if (isInfinity(value)) return { type: "Literal", value: "Infinity" };
+	if (isInfinity(value)) return { type: "Infinity" };
 	/** @type {JsonObject} */
 	const printed = {};
 	for (const key of Object.keys(value)) {

@@ -30,7 +30,7 @@ function bar(foo) {
   switch (foo) {
     case 1:
     case 2:
-    doIt();
+      doIt();
   }
 }
 ```

@@ -47,19 +47,19 @@ switch (2) {
 
 switch (3) {
   default:
-  break;
+    break;
 }
 
 switch (4) {
   default:
-  break;
+    break;
 }
 
 switch (5) {
   default:
-  foo();
-  bar();
-  break;
+    foo();
+    bar();
+    break;
 }
 ```
 

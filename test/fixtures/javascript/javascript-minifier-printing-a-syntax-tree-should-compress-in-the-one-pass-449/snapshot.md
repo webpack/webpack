@@ -31,7 +31,7 @@ Program[0,49] sourceType="module"
 function f() {
   switch (d) {
     case 1:
-    if (a) b(); else c();
+      if (a) b(); else c();
   }
 }
 ```

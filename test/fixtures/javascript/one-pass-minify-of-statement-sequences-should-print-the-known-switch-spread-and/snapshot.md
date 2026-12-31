@@ -506,15 +506,15 @@ var KIND = "square";
 function matched(log) {
   switch (KIND) {
     case "circle":
-    log.push("circle");
-    break;
+      log.push("circle");
+      break;
     case "square":
-    log.push("square");
+      log.push("square");
     case "triangle":
-    log.push("falls through");
-    break;
+      log.push("falls through");
+      break;
     default:
-    log.push("default");
+      log.push("default");
   }
   return log;
 }
@@ -522,12 +522,12 @@ function matched(log) {
 function fallback(log) {
   switch (3) {
     default:
-    log.push("default");
+      log.push("default");
     case 1:
-    log.push("one");
-    break;
+      log.push("one");
+      break;
     case 2:
-    log.push("two");
+      log.push("two");
   }
   return log;
 }
@@ -535,18 +535,18 @@ function fallback(log) {
 function scoped() {
   switch (1) {
     case 1:
-    let value = Math.random() < 2 ? "block" : "never";
-    return value;
+      let value = Math.random() < 2 ? "block" : "never";
+      return value;
     case 2:
-    return "two";
+      return "two";
   }
 }
 
 function shadowed(log, label) {
   switch (1) {
     case 1:
-    let label = "inner";
-    log.push(label);
+      let label = "inner";
+      log.push(label);
   }
   log.push(label);
   return log;
@@ -556,7 +556,7 @@ function unmatched(log, flag) {
   if (flag) {
     switch (1) {
       case 2:
-      log.push("two");
+        log.push("two");
     }
   } else log.push("else");
   return log;
@@ -565,10 +565,10 @@ function unmatched(log, flag) {
 function labeled(log) {
   found: switch (1) {
     case 1:
-    log.push("one");
-    break found;
+      log.push("one");
+      break found;
     default:
-    log.push("default");
+      log.push("default");
   }
   return log;
 }
@@ -577,8 +577,8 @@ function guarded(log, done) {
   if (done) return;
   switch (1) {
     case 1:
-    log.push("a");
-    log.push("b");
+      log.push("a");
+      log.push("b");
   }
 }
 
@@ -586,17 +586,17 @@ function guardedEmpty(log, done) {
   if (done) return;
   switch (1) {
     case 2:
-    log.push("two");
+      log.push("two");
   }
 }
 
 function unknownFirst(log, at) {
   switch (1) {
     case at():
-    log.push("at");
-    break;
+      log.push("at");
+      break;
     case 1:
-    log.push("one");
+      log.push("one");
   }
   return log;
 }
@@ -604,11 +604,11 @@ function unknownFirst(log, at) {
 function nestedBreak(log, flag) {
   switch (1) {
     case 1:
-    if (flag) break;
-    log.push("after");
-    break;
+      if (flag) break;
+      log.push("after");
+      break;
     default:
-    log.push("default");
+      log.push("default");
   }
   return log;
 }
@@ -616,9 +616,9 @@ function nestedBreak(log, flag) {
 function hoisted(log) {
   switch (1) {
     case 0:
-    var held = "set";
+      var held = "set";
     case 1:
-    log.push(typeof held);
+      log.push(typeof held);
   }
   return log;
 }

@@ -119,8 +119,7 @@ function g(x, y) {
 }
 function h(a, c) {
   switch (a) {
-    case 3:
-    {
+    case 3: {
       for (var b of c) console.log(b);
     }
   }

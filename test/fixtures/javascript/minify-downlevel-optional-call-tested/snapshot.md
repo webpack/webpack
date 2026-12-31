@@ -1027,12 +1027,12 @@ each("switch", function (world, body) {
   var _a, _b;
   switch ((_a = world.native) === null || _a === void 0 ? void 0 : _a.value) {
     case 0:
-    return "zero";
+      return "zero";
     case undefined:
-    (_b = world.get()) === null || _b === void 0 ? void 0 : _b.call(body);
-    return "missing";
+      (_b = world.get()) === null || _b === void 0 ? void 0 : _b.call(body);
+      return "missing";
     default:
-    return "other";
+      return "other";
   }
 });
 class Application {

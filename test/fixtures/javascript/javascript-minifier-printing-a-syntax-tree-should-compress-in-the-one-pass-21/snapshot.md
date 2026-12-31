@@ -111,9 +111,9 @@ function f(m, c, e) {
   g(p);
   switch (c) {
     case 1:
-    var q = () => 2;
+      var q = () => 2;
     case 2:
-    g(q);
+      g(q);
   }
   const r = () => 3;
   for (;;) g(r);

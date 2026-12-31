@@ -161,9 +161,9 @@ function b() {
 function c(x) {
   switch (x) {
     case g():
-    break;
+      break;
     default:
-    break;
+      break;
   }
 }
 function d(x) {
@@ -182,7 +182,7 @@ function f(x) {
   switch (x) {
     case g():
     case 2:
-    h();
+      h();
   }
 }
 function i(x, c) {

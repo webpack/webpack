@@ -157,11 +157,11 @@ Program[0,547] sourceType="module"
 function a(x) {
   switch (x) {
     case 1:
-    y: break;
-    g();
+      y: break;
+      g();
     default:
-    z: break;
-    h();
+      z: break;
+      h();
   }
 }
 function b() {
@@ -177,20 +177,20 @@ function c() {
 function d(x) {
   switch (x) {
     case 1:
-    p();
-    y: break;
+      p();
+      y: break;
     default:
-    q();
+      q();
   }
 }
 function e() {
   switch (1) {
     case 1:
-    p();
-    y: break;
-    q();
+      p();
+      y: break;
+      q();
     default:
-    r();
+      r();
   }
 }
 function k() {
@@ -209,20 +209,20 @@ function m() {
 function n(x) {
   switch (x) {
     case 1:
-    break;
-    g();
+      break;
+      g();
     default:
-    break;
-    h();
+      break;
+      h();
   }
 }
 function p(x) {
   switch (x) {
     case 1:
-    q();
-    y: break;
+      q();
+      y: break;
     default:
-    r();
+      r();
   }
 }
 ```

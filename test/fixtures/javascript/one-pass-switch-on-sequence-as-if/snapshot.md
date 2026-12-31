@@ -90,14 +90,14 @@ function run(label) {
 function first(value) {
   switch (run("lead"), value) {
     case 1:
-    run("one");
+      run("one");
   }
 }
 function assigned(value) {
   var unused;
   switch (unused = 2, value) {
     case run("test"):
-    run("matched");
+      run("matched");
   }
   return "assigned";
 }

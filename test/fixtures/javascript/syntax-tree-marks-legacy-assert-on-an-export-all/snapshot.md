@@ -24,12 +24,8 @@ Program[0,93] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export * from "./a"assert{
-  type: "json"
-};
-export * as b from "./b"with{
-  type: "json"
-};
+export * from "./a" assert { type: "json" };
+export * as b from "./b" with { type: "json" };
 ```
 
 ## prints {"mode":"minify"}: code

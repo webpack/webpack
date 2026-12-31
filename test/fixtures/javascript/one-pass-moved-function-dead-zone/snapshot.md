@@ -197,18 +197,18 @@ arrow();
 function chosen(key) {
   switch (key) {
     case 0:
-    let third = function () {
-      log.push("third");
-    };
-    function inCase() {
-      third();
-    }
+      let third = function () {
+        log.push("third");
+      };
+      function inCase() {
+        third();
+      }
     case 1:
-    try {
-      inCase();
-    } catch (error) {
-      log.push(error.name);
-    }
+      try {
+        inCase();
+      } catch (error) {
+        log.push(error.name);
+      }
   }
 }
 chosen(1);

@@ -108,7 +108,7 @@ loop: while (iterations < 3) {
   }
   switch (console.log("switch")) {
     case 1:
-    continue loop;
+      continue loop;
   }
 }
 

@@ -77,53 +77,46 @@ switch (true) {
 }
 
 switch (x) {
-  case x:
-  {}
-  case y:
-  {}
+  case x: {}
+  case y: {}
 }
 
 switch (x) {
   default:
-  break;
+    break;
 }
 
 switch (x) {
-  default:
-  {
+  default: {
+    break;
+  }
+}
+
+switch (x) {
+  default: {
     break;
   }
 }
 
 switch (x) {
   default:
-  {
+    break;
+}
+
+switch (x) {
+  default: {
     break;
   }
 }
 
 switch (x) {
-  default:
-  break;
-}
-
-switch (x) {
-  default:
-  {
+  default: {
     break;
   }
 }
 
 switch (x) {
-  default:
-  {
-    break;
-  }
-}
-
-switch (x) {
-  default:
-  {
+  default: {
     break;
   }
 }

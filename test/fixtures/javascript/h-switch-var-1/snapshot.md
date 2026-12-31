@@ -70,27 +70,27 @@ Program[0,212] sourceType="module"
 ```
 switch (1) {
   case 0:
-  var x = 1;
+    var x = 1;
   case 1:
-  console.log(x);
+    console.log(x);
 }
 if (z) switch (1) {
   case 0:
-  var y = 1;
+    var y = 1;
   case 1:
-  g(y);
+    g(y);
 }
 function h() {
   switch (1) {
     case 2:
-    var q = 3;
+      var q = 3;
     default:
-    k();
+      k();
   }
 }
 switch (2) {
   case 1:
-  var w = 0;
+    var w = 0;
 }
 ```
 

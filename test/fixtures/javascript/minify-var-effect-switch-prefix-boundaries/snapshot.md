@@ -353,7 +353,7 @@ function converted(value) {
   var unused = effect();
   switch ("Bar" + value / 4) {
     case 0:
-    return missing;
+      return missing;
   }
   return "after";
 }
@@ -381,7 +381,7 @@ function nested(flag, value) {
     var unused = effect();
     switch ("Bar" + value) {
       case 0:
-      return missing;
+        return missing;
     }
   } else return "else";
   return "after";
@@ -394,7 +394,7 @@ function loop(flag, value) {
     var unused = effect();
     switch ("Bar" + value) {
       case 0:
-      return missing;
+        return missing;
     }
   } else return "else";
   return "after";
@@ -407,7 +407,7 @@ function lexical(value) {
   let key = "Bar" + value;
   switch (key) {
     case 0:
-    return missing;
+      return missing;
   }
   return "lexical";
 }
@@ -417,7 +417,7 @@ function multiple(value) {
   var first = effect(), second = effect();
   switch ("Bar" + value) {
     case 0:
-    return missing;
+      return missing;
   }
   return "multiple";
 }

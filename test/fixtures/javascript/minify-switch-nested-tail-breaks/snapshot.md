@@ -306,13 +306,12 @@ var log = [];
 function single(a, b) {
   switch (a) {
     case 3:
-    if (b) break;
+      if (b) break;
   }
 }
 function nested(a, b) {
   switch (a) {
-    case 3:
-    {
+    case 3: {
       if (b) {
         log.push("c");
       } else {
@@ -323,8 +322,7 @@ function nested(a, b) {
 }
 function branches(a, b) {
   switch (a) {
-    case 3:
-    {
+    case 3: {
       if (b) {
         log.push("c");
         break;
@@ -338,28 +336,28 @@ function branches(a, b) {
 function withDefault(x) {
   switch (x) {
     case 1:
-    if (x) {
-      log.push("f");
+      if (x) {
+        log.push("f");
+        break;
+      }
       break;
-    }
-    break;
     default:
-    log.push("g");
-    break;
+      log.push("g");
+      break;
   }
 }
 function fallsThrough(a, b) {
   for (var i = 0; i < 2; i++) {
     switch (a) {
       case 1:
-      if (b) {
-        log.push("c");
-        break;
-      }
-      log.push("d");
+        if (b) {
+          log.push("c");
+          break;
+        }
+        log.push("d");
       case 2:
-      if (b) break;
-      log.push("e");
+        if (b) break;
+        log.push("e");
     }
   }
 }
@@ -367,9 +365,9 @@ function labeled(a, b) {
   outer: for (var i = 0; i < 2; i++) {
     switch (a) {
       case 1:
-      log.push("l");
-      if (b) break outer;
-      break;
+        log.push("l");
+        if (b) break outer;
+        break;
       case 2:
     }
     switch (b) {}
@@ -379,16 +377,16 @@ function labeled(a, b) {
 function kept(a, b) {
   switch (a) {
     case 1:
-    if (b) {
-      log.push("k");
-      break;
-    }
+      if (b) {
+        log.push("k");
+        break;
+      }
   }
 }
 function literal(x) {
   switch (x) {
     case 1:
-    if (/s/) break;
+      if (/s/) break;
   }
   log.push(x);
 }

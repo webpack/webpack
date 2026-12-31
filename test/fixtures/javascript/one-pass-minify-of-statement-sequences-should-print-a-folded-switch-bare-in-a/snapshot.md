@@ -106,25 +106,25 @@ function f(a) {
     x();
     switch (1) {
       case 1:
-      x();
-      if (a) break O;
-      y();
+        x();
+        if (a) break O;
+        y();
     }
   }
   try {
     switch (1) {
       case 1:
-      x();
-      if (a) return;
-      y();
+        x();
+        if (a) return;
+        y();
     }
   } finally {}
   if (a) {
     switch (1) {
       case 1:
-      x();
-      if (a) return;
-      y();
+        x();
+        if (a) return;
+        y();
     }
   }
 }

@@ -88,38 +88,38 @@ Program[0,312] sourceType="module"
 function f(c) {
   switch (c) {
     case -1:
-    c = 1;
-    break;
+      c = 1;
+      break;
     case 0:
-    c = 2;
-    break;
+      c = 2;
+      break;
     default:
-    break;
+      break;
   }
   switch (c) {
     case 1:
-    x();
-    break;
+      x();
+      break;
   }
   switch (c) {
     default:
-    break;
+      break;
   }
   switch (c) {
     case 1:
-    y();
-    break;
+      y();
+      break;
     default:
   }
   a: switch (c) {
     case 1:
-    z();
-    break a;
+      z();
+      break a;
   }
   switch (c) {
     case 1:
-    y();
-    break;
+      y();
+      break;
   }
   var i = r(c);
   return import(i);

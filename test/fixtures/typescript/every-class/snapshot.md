@@ -2828,16 +2828,16 @@ let a = class {};
 {
   class A {
     async a() {}
-    * c() {}
-    async* e() {}
+    *c() {}
+    async *e() {}
   }
 }
 {
   class A {
     static a() {}
     static async b() {}
-    static * c() {}
-    static async* d() {}
+    static *c() {}
+    static async *d() {}
   }
 }
 {
@@ -2845,8 +2845,8 @@ let a = class {};
     a() {}
     static b() {}
     async c() {}
-    * d() {}
-    async* e() {}
+    *d() {}
+    async *e() {}
   }
 }
 {
@@ -3058,7 +3058,7 @@ let a = class {};
 {
   class A {
     a;
-    * c() {}
+    *c() {}
   }
 }
 {
@@ -3697,16 +3697,16 @@ declare abstract class A {}
 {
   class A {
     async a(): Promise<b> {}
-    * c(): d {}
-    async* e<T>() {}
+    *c(): d {}
+    async *e<T>() {}
   }
 }
 {
   class A {
     static a() {}
     static async b() {}
-    static * c() {}
-    static async* d() {}
+    static *c() {}
+    static async *d() {}
   }
 }
 {
@@ -3714,8 +3714,8 @@ declare abstract class A {}
     public a() {}
     private static b() {}
     protected async c() {}
-    public * d() {}
-    public async* e() {}
+    public *d() {}
+    public async *e() {}
   }
 }
 {
@@ -3940,7 +3940,7 @@ declare abstract class A {}
 {
   class A {
     a: b;
-    * c() {}
+    *c() {}
   }
 }
 {

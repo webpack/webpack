@@ -667,9 +667,9 @@ function switched(t, x, y, log) {
     if (k) {
       switch (x) {
         case 0:
-        throw "b";
+          throw "b";
         default:
-        if (y) throw "c";
+          if (y) throw "c";
       }
     } else throw "d";
   } else log("a");
@@ -680,9 +680,9 @@ function bareSwitch(t, x, log) {
   if (t) {
     if (k) switch (x) {
       case 0:
-      throw "b";
+        throw "b";
       default:
-      log("c");
+        log("c");
     } else throw "d";
   }
   log("e");
@@ -694,9 +694,9 @@ function looped(t, x, y) {
     if (k) {
       switch (x) {
         case 0:
-        throw "b";
+          throw "b";
         default:
-        if (y) throw "c";
+          if (y) throw "c";
       }
     } else throw "d";
   }

@@ -152,7 +152,7 @@ function loop(a) {
   while (j++ < 2) switch (a) {
     case 1:
     case 2:
-    break;
+      break;
   }
   do {
     switch (a) {

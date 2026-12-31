@@ -133,20 +133,20 @@ var log = [];
 function cases(first, second) {
   switch (true) {
     case second:
-    log.push("second");
-    break;
+      log.push("second");
+      break;
     case first:
     default:
-    log.push("default");
+      log.push("default");
   }
 }
 function counted(first, second) {
   switch (true) {
     case second:
-    return arguments[0];
+      return arguments[0];
     case first:
     default:
-    return "default";
+      return "default";
   }
 }
 cases(true, false);

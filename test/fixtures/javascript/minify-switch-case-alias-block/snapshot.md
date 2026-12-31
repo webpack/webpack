@@ -109,9 +109,8 @@ Program[0,444] sourceType="module"
 function nameOf(type) {
   switch (type.kind) {
     case 1:
-    return nameOf(type.inner);
-    case 2:
-    {
+      return nameOf(type.inner);
+    case 2: {
       var lazy = type;
       var payload = lazy.payload;
       var init = lazy.init;

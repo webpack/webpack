@@ -115,62 +115,62 @@ Program[0,620] sourceType="module"
 ```
 switch (foo) {
   case "bar":
-  doSomething();
+    doSomething();
   case "baz":
-  doOtherThing();
+    doOtherThing();
 }
 
 switch (foo) {
   case "bar":
-  doSomething();
+    doSomething();
   case "baz":
-  doOtherThing();
+    doOtherThing();
 }
 
 switch (foo) {
   case "bar":
-  doSomething();
+    doSomething();
   case "baz":
-  doOtherThing();
+    doOtherThing();
 }
 
 switch (foo) {
   case "bar":
-  doSomething();
+    doSomething();
   case "baz":
-  doOtherThing();
+    doOtherThing();
 }
 
 switch (x) {
   case y:
-  call();
-  break;
+    call();
+    break;
   case z:
-  call();
-  break;
+    call();
+    break;
 }
 
 switch (a) {
   case b:
-  if (1) {}
-  ;
-  c;
+    if (1) {}
+    ;
+    c;
 }
 
 switch (a) {
   case x:
   case y:
-  call();
+    call();
   case z:
-  call();
+    call();
 }
 
 switch (a) {
   case x:
   case y:
-  call();
+    call();
   case z:
-  call();
+    call();
 }
 ```
 

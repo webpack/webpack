@@ -104,20 +104,20 @@ switch (
   }
 ) {
   case b:
-  console.log("FAIL function");
+    console.log("FAIL function");
 }
 switch ({}) {
   case log("object"):
-  console.log("FAIL object");
+    console.log("FAIL object");
 }
 switch ([]) {
   case log("array"):
-  console.log("FAIL array");
-  break;
+    console.log("FAIL array");
+    break;
 }
 switch (class {}) {
   case log("class"):
-  for (;log("never");) {}
+    for (;log("never");) {}
 }
 console.log(seen.join());
 ```

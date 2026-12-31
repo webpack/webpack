@@ -1335,45 +1335,45 @@ var __generator =
         switch (op[0]) {
           case 0:
           case 1:
-          t = op;
-          break;
-          case 4:
-          _.label++;
-          return { value: op[1], done: false };
-          case 5:
-          _.label++;
-          y = op[1];
-          op = [0];
-          continue;
-          case 7:
-          op = _.ops.pop();
-          _.trys.pop();
-          continue;
-          default:
-          if (
-            !(t = _.trys, t = t.length > 0 && t[t.length - 1]) &&
-              (op[0] === 6 || op[0] === 2)
-          ) {
-            _ = 0;
-            continue;
-          }
-          if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
-            _.label = op[1];
-            break;
-          }
-          if (op[0] === 6 && _.label < t[1]) {
-            _.label = t[1];
             t = op;
             break;
-          }
-          if (t && _.label < t[2]) {
-            _.label = t[2];
-            _.ops.push(op);
-            break;
-          }
-          if (t[2]) _.ops.pop();
-          _.trys.pop();
-          continue;
+          case 4:
+            _.label++;
+            return { value: op[1], done: false };
+          case 5:
+            _.label++;
+            y = op[1];
+            op = [0];
+            continue;
+          case 7:
+            op = _.ops.pop();
+            _.trys.pop();
+            continue;
+          default:
+            if (
+              !(t = _.trys, t = t.length > 0 && t[t.length - 1]) &&
+                (op[0] === 6 || op[0] === 2)
+            ) {
+              _ = 0;
+              continue;
+            }
+            if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
+              _.label = op[1];
+              break;
+            }
+            if (op[0] === 6 && _.label < t[1]) {
+              _.label = t[1];
+              t = op;
+              break;
+            }
+            if (t && _.label < t[2]) {
+              _.label = t[2];
+              _.ops.push(op);
+              break;
+            }
+            if (t[2]) _.ops.pop();
+            _.trys.pop();
+            continue;
         }
         op = body.call(thisArg, _);
       } catch (e) {
@@ -1443,27 +1443,27 @@ function inner(n) {
   return __generator(this, function (_a) {
     switch (_a.label) {
       case 0:
-      _a.trys.push([0, 3, 5, 6]);
-      return [4, n];
+        _a.trys.push([0, 3, 5, 6]);
+        return [4, n];
       case 1:
-      got = _a.sent();
-      log.push("got" + got);
-      return [5, __values([n + 1, n + 2])];
+        got = _a.sent();
+        log.push("got" + got);
+        return [5, __values([n + 1, n + 2])];
       case 2:
-      _a.sent();
-      return [2, "done"];
+        _a.sent();
+        return [2, "done"];
       case 3:
-      e_1 = _a.sent();
-      log.push("caught" + e_1);
-      return [4, "recovered"];
+        e_1 = _a.sent();
+        log.push("caught" + e_1);
+        return [4, "recovered"];
       case 4:
-      _a.sent();
-      return [3, 6];
+        _a.sent();
+        return [3, 6];
       case 5:
-      log.push("finally");
-      return [7];
+        log.push("finally");
+        return [7];
       case 6:
-      return [2];
+        return [2];
     }
   });
 }
@@ -1472,45 +1472,45 @@ function outer() {
   return __generator(this, function (_b) {
     switch (_b.label) {
       case 0:
-      return [5, __values(inner(1))];
+        return [5, __values(inner(1))];
       case 1:
-      result = _b.sent();
-      if (!(result === "done")) return [3, 3];
-      return [4, result];
+        result = _b.sent();
+        if (!(result === "done")) return [3, 3];
+        return [4, result];
       case 2:
-      _b.sent();
-      _b.label = 3;
+        _b.sent();
+        _b.label = 3;
       case 3:
-      i = 0;
-      _b.label = 4;
+        i = 0;
+        _b.label = 4;
       case 4:
-      if (!(i < 3)) return [3, 7];
-      if (i === 1) return [3, 6];
-      return [4, i];
+        if (!(i < 3)) return [3, 7];
+        if (i === 1) return [3, 6];
+        return [4, i];
       case 5:
-      _b.sent();
-      _b.label = 6;
+        _b.sent();
+        _b.label = 6;
       case 6:
-      i++;
-      return [3, 4];
+        i++;
+        return [3, 4];
       case 7:
-      return [4, "ask"];
+        return [4, "ask"];
       case 8:
-      _a = _b.sent();
-      switch (_a) {
-        case "a":
-        return [3, 9];
-      }
-      return [3, 10];
+        _a = _b.sent();
+        switch (_a) {
+          case "a":
+            return [3, 9];
+        }
+        return [3, 10];
       case 9:
-      return [2, "A"];
+        return [2, "A"];
       case 10:
-      return [5, __values([7, 8])];
+        return [5, __values([7, 8])];
       case 11:
-      _b.sent();
-      _b.label = 12;
+        _b.sent();
+        _b.label = 12;
       case 12:
-      return [2];
+        return [2];
     }
   });
 }
@@ -1536,10 +1536,10 @@ var object = {
     return __generator(this, function (_a) {
       switch (_a.label) {
         case 0:
-        return [4, this.v];
+          return [4, this.v];
         case 1:
-        _a.sent();
-        return [2];
+          _a.sent();
+          return [2];
       }
     });
   },

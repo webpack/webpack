@@ -1602,8 +1602,8 @@ do {
 "use strict";
 switch (a) {
   case 1:
-  ;
-  ;
+    ;
+    ;
 }
 debugger;
 {
@@ -2021,8 +2021,8 @@ do {
 type A = b;
 switch (a) {
   case 1:
-  type A = b;
-  interface C {}
+    type A = b;
+    interface C {}
 }
 debugger;
 type A = b;

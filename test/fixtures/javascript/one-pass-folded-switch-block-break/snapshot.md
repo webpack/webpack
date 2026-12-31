@@ -183,22 +183,20 @@ function step(name, value) {
 }
 function pick(type) {
   switch (type) {
-    case "async":
-    {
+    case "async": {
       const id = step("start", 3);
       step("id" + id);
       break;
     }
     case "sync":
-    step("never");
+      step("never");
   }
   step("after");
 }
 pick("async");
 function returned() {
   switch ("a") {
-    case "a":
-    {
+    case "a": {
       step("returned");
       return 1;
       break;
@@ -209,8 +207,7 @@ function returned() {
 function looped() {
   var n = 0;
   switch ("a") {
-    case "a":
-    {
+    case "a": {
       for (;;) {
         if (++n > 2) break;
         step("loop" + n);
@@ -223,8 +220,7 @@ function looped() {
 }
 function labeled() {
   switch ("a") {
-    case "a":
-    {
+    case "a": {
       inner: {
         step("labeled");
         break inner;
@@ -236,8 +232,7 @@ function labeled() {
 }
 function early(x) {
   switch ("a") {
-    case "a":
-    {
+    case "a": {
       if (x) break;
       step("early");
       break;

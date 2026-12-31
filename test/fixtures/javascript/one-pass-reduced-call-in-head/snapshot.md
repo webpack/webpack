@@ -116,10 +116,10 @@ function second() {
 function tested() {
   switch (first()) {
     case 2:
-    log.push("two");
-    break;
+      log.push("two");
+      break;
     case 3:
-    log.push("three");
+      log.push("three");
   }
   log.push("switch");
 }

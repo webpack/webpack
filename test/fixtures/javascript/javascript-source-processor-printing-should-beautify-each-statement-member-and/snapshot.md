@@ -77,13 +77,13 @@ class A {
 }
 switch (x) {
   case 1:
-  y();
-  break;
+    y();
+    break;
   case 2:
-  w();
-  break;
+    w();
+    break;
   default:
-  z();
+    z();
 }
 const o = { a: 1, b: [2, 3] };
 ```
@@ -106,13 +106,13 @@ class A {
 }
 switch (x) {
   case 1:
-  y();
-  break;
+    y();
+    break;
   case 2:
-  w();
-  break;
+    w();
+    break;
   default:
-  z();
+    z();
 }
 const o = { a: 1, b: [2, 3] };
 ```

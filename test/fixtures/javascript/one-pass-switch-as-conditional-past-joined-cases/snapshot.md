@@ -311,33 +311,33 @@ Program[0,1600] sourceType="module"
 function joined(definitelyTrue, maybeTrue) {
   switch (true) {
     case maybeTrue:
-    console.log("maybe");
-    break;
+      console.log("maybe");
+      break;
     case definitelyTrue:
     default:
-    console.log("definitely");
-    break;
+      console.log("definitely");
+      break;
   }
 }
 function unlabeled(definitelyTrue, maybeTrue) {
   switch (true) {
     case maybeTrue:
-    console.log("maybe");
-    break;
+      console.log("maybe");
+      break;
     default:
     case definitelyTrue:
-    console.log("definitely");
-    break;
+      console.log("definitely");
+      break;
   }
 }
 function written(value, other) {
   other = value > 1;
   switch (value) {
     case other:
-    console.log("same");
-    break;
+      console.log("same");
+      break;
     default:
-    console.log("differs", value);
+      console.log("differs", value);
   }
 }
 function runsNothing(value) {
@@ -350,13 +350,13 @@ function runsNothing(value) {
 function order(read) {
   switch (1) {
     case read():
-    console.log(111);
-    break;
+      console.log(111);
+      break;
     case 1:
-    console.log(222);
-    break;
+      console.log(222);
+      break;
     case 2:
-    console.log(333);
+      console.log(333);
   }
 }
 joined(true, false);
@@ -376,10 +376,10 @@ order(function () {
 function deadZone(o) {
   switch (x) {
     case 1:
-    o.run(1);
-    break;
+      o.run(1);
+      break;
     default:
-    o.run(2);
+      o.run(2);
   }
   let x = 3;
   return x;
@@ -402,10 +402,10 @@ function pinned(n, o, sink) {
   );
   switch (n) {
     case 1:
-    o.f("A");
-    break;
+      o.f("A");
+      break;
     default:
-    o.f("B");
+      o.f("B");
   }
 }
 var picked = [];

@@ -75,7 +75,7 @@ var f = function (v) {
 function run(x, a) {
   switch (x) {
     case 1:
-    if (a) return f(1); else f(2);
+      if (a) return f(1); else f(2);
   }
   f(3);
 }

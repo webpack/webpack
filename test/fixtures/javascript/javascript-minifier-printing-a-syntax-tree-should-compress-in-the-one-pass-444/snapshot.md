@@ -30,8 +30,8 @@ Program[0,52] sourceType="module"
 function f() {
   switch (d) {
     case 1:
-    for (k in o) break;
-    g();
+      for (k in o) break;
+      g();
   }
 }
 ```

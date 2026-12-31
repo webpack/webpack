@@ -36,7 +36,7 @@ async function* a() {
 }
 
 class X {
-  async* b() {
+  async *b() {
     yield* a();
   }
 }

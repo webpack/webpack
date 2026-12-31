@@ -63,9 +63,9 @@ Program[0,222] sourceType="module"
 function run(value) {
   switch (value) {
     case 1:
-    throw value;
+      throw value;
     default:
-    value = 3;
+      value = 3;
   }
   throw value;
 }

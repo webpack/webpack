@@ -179,7 +179,7 @@ function* takesCase() {
     switch (1) {
       case 1:
       default:
-      ;
+        ;
     }
   }
 }
@@ -192,8 +192,8 @@ switch (1) {
   default:
   case 1:
   case 1:
-  break;
-  var unset;
+    break;
+    var unset;
 }
 ```
 

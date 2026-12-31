@@ -100,17 +100,17 @@ function next() {
 function single() {
   A: switch (next()) {
     case 1:
-    log.push("one");
+      log.push("one");
   }
   log.push("single");
 }
 function jumped() {
   C: switch (next()) {
     case 7:
-    log.push("seven");
-    break C;
+      log.push("seven");
+      break C;
     default:
-    log.push("default");
+      log.push("default");
   }
 }
 single();

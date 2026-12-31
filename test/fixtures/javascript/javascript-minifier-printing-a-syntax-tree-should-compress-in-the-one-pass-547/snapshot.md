@@ -86,42 +86,42 @@ Program[0,227] sourceType="module"
 ```
 switch (x) {
   case 0:
-  f();
-  break;
+    f();
+    break;
   case 1:
   case 2:
   default:
-  g();
+    g();
 }
 switch (x) {
   case 1:
   default:
-  g();
+    g();
   case 2:
-  h();
+    h();
 }
 switch (x) {
   case 1:
   default:
-  g();
+    g();
   case f():
-  h();
+    h();
 }
 switch (x) {
   case 1:
   default:
-  g();
-  break;
+    g();
+    break;
   case 1:
-  h();
+    h();
 }
 switch (x) {
   case 1:
   default:
-  g();
-  break;
+    g();
+    break;
   case y:
-  h();
+    h();
 }
 ```
 

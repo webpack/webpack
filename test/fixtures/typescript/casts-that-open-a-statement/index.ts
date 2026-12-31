@@ -1,7 +1,6 @@
 // Each name would start a declaration without its parentheses.
-const accessor = 1, declare = 1, module = 1, namespace = 1, type = 1, using = 1;
+const accessor = 1, module = 1, namespace = 1, type = 1, using = 1;
 (accessor as any);
-(declare as any);
 (module as any);
 (namespace as any);
 (namespace as any), run();

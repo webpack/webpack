@@ -64,8 +64,8 @@ var o = {
   get e() {},
   set e(v) {},
   async f() {},
-  * g() {},
-  async* h() {},
+  *g() {},
+  async *h() {},
   ...spread,
   __proto__: null,
 };

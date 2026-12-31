@@ -452,7 +452,7 @@ function conditional(count) {
   }
   switch (value()) {
     case true:
-    return "ran";
+      return "ran";
   }
   return "skipped";
 }
@@ -463,7 +463,7 @@ function logical(count) {
   }
   switch (value()) {
     case true:
-    return "ran";
+      return "ran";
   }
   return "skipped";
 }
@@ -475,7 +475,7 @@ function assigned() {
   }
   switch (value()) {
     case true:
-    return "ran";
+      return "ran";
   }
   return "skipped";
 }
@@ -486,7 +486,7 @@ function onRight(count) {
   }
   switch (true) {
     case value():
-    return "ran";
+      return "ran";
   }
   return "skipped";
 }
@@ -497,9 +497,9 @@ function withDefault(count) {
   }
   switch (value()) {
     case true:
-    return "ran";
+      return "ran";
     default:
-    return "skipped";
+      return "skipped";
   }
 }
 
@@ -509,7 +509,7 @@ function updated(count) {
   }
   switch (value()) {
     case 1:
-    return "ran";
+      return "ran";
   }
   return "skipped";
 }
@@ -520,7 +520,7 @@ function sequenced(count) {
   }
   switch (value()) {
     case 1:
-    return "ran";
+      return "ran";
   }
   return "skipped";
 }
@@ -532,7 +532,7 @@ function withPrefix(count) {
   }
   switch (value()) {
     case 1:
-    return "ran";
+      return "ran";
   }
   return "skipped";
 }
@@ -553,7 +553,7 @@ console.log(withPrefix(2), withPrefix(1));
       }
       switch (value()) {
         case 2:
-        return "match";
+          return "match";
       }
       return "miss";
     }
@@ -570,9 +570,9 @@ console.log(withPrefix(2), withPrefix(1));
       }
       switch (false) {
         case value():
-        return "match";
+          return "match";
         default:
-        return "miss";
+          return "miss";
       }
     }
 
@@ -591,7 +591,7 @@ console.log(withPrefix(2), withPrefix(1));
         }()
       ) {
         case 2:
-        return "match";
+          return "match";
       }
       return "miss";
     }
@@ -609,9 +609,9 @@ console.log(withPrefix(2), withPrefix(1));
             return n === 10;
           }();
         }():
-        return "match";
+          return "match";
         default:
-        return "miss";
+          return "miss";
       }
     }
 
@@ -626,9 +626,9 @@ console.log(withPrefix(2), withPrefix(1));
         case function () {
           return console.log("evaluated"), n & 10;
         }():
-        return "match";
+          return "match";
         default:
-        return "miss";
+          return "miss";
       }
     }
 

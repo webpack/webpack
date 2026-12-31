@@ -26,9 +26,9 @@ Program[0,106] sourceType="module"
 ```
 switch (foo) {
   case "bar":
-  bar();
+    bar();
   default:
-  other();
+    other();
 }
 ```
 

@@ -150,7 +150,7 @@ class Shape {
   get area() {
     return 1;
   }
-  async* items() {}
+  async *items() {}
   static field=1;
   method(label = `x`) {
     return label;
@@ -347,7 +347,7 @@ class Shape {
   get area(): number {
     return 1;
   }
-  public async* items(): AsyncGenerator<number> {}
+  public async *items(): AsyncGenerator<number> {}
   static field = 1;
   method(label = `x`): string {
     return label;

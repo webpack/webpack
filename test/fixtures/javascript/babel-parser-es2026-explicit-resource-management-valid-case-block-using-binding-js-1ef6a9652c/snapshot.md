@@ -33,13 +33,11 @@ Program[0,123] sourceType="module"
 
 ```
 switch (1) {
-  case 1:
-  {
+  case 1: {
     {}
     using x = bar();
   }
-  default:
-  {
+  default: {
     {}
     using x = bar();
   }

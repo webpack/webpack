@@ -43,9 +43,9 @@ Program[0,70] sourceType="module"
 }
 switch (y) {
   case 1:
-  ;
+    ;
   case 2:
-  let z;
+    let z;
 }
 ```
 

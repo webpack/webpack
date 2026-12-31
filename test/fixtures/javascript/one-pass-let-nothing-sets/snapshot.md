@@ -226,9 +226,9 @@ function jumped(c) {
   try {
     switch (c) {
       case 0:
-      let v;
+        let v;
       case 1:
-      return v?.a;
+        return v?.a;
     }
   } catch (e) {
     return e.name;

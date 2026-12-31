@@ -53,7 +53,7 @@ class A extends B {
   }
   get [k]() {}
   q() {}
-  static async* g() {}
+  static async *g() {}
 }
 ```
 

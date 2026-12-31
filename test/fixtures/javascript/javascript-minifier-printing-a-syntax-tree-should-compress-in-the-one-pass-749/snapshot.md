@@ -188,95 +188,95 @@ Program[0,664] sourceType="module"
 ```
 switch (x) {
   case 1:
-  f();
-  break;
+    f();
+    break;
   case 2:
-  f();
-  break;
+    f();
+    break;
   case 3:
-  g();
+    g();
 }
 switch (x) {
   case "a":
-  f();
-  break;
+    f();
+    break;
   default:
-  f();
-  break;
+    f();
+    break;
   case 3:
-  g();
+    g();
 }
 function a() {
   switch (x) {
     case 1:
-    return 1;
+      return 1;
     case 2:
-    return 1;
+      return 1;
     case 3:
-    return 2;
+      return 2;
   }
 }
 switch (x) {
   case 1:
-  f();
+    f();
   case 2:
-  f();
-  break;
+    f();
+    break;
   case 3:
-  g();
+    g();
 }
 switch (x) {
   case 1:
-  f();
-  break;
+    f();
+    break;
   case 2:
-  f();
+    f();
 }
 switch (x) {
   case 1:
-  f();
-  break;
+    f();
+    break;
   case 2:
-  f();
+    f();
   case 3:
-  g();
+    g();
 }
 switch (x) {
   case 1:
-  f();
-  break;
+    f();
+    break;
   case 2:
-  f();
-  break;
+    f();
+    break;
   case 3:
-  g();
+    g();
 }
 switch (x) {
   case 1:
-  break;
+    break;
   case 2:
-  break;
+    break;
   case 3:
-  g();
+    g();
 }
 switch (x) {
   case 1:
-  f();
+    f();
   case 2:
-  f();
+    f();
   case 3:
-  g();
+    g();
 }
 switch (x) {
   case 1:
-  f();
-  break;
+    f();
+    break;
   case 2:
-  f();
+    f();
   case 3:
   case 4:
   default:
-  g();
+    g();
 }
 ```
 

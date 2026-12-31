@@ -226,15 +226,14 @@ try {
   const inFinally = 15;
 }
 switch (top) {
-  case 1:
-  {
+  case 1: {
     const inCaseBlock = 16;
   }
   case 2:
-  let inCase = 17;
-  break;
+    let inCase = 17;
+    break;
   default:
-  const inDefault = 18;
+    const inDefault = 18;
 }
 function fn() {
   const inFunction = 19;

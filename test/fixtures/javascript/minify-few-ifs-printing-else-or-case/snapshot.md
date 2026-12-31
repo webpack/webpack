@@ -121,12 +121,12 @@ function elsed(a, b) {
 function cased(x, y) {
   switch (x) {
     case 1:
-    use("one");
-    break;
+      use("one");
+      break;
   }
   switch (use("first"), y) {
     case 2:
-    use("two");
+      use("two");
   }
   return x;
 }

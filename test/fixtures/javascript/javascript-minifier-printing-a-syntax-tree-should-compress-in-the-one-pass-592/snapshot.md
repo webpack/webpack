@@ -216,111 +216,111 @@ Program[0,638] sourceType="module"
 ```
 switch (a) {
   case 1:
-  b();
-  break;
+    b();
+    break;
   default:
-  c();
+    c();
 }
 switch (a) {
   case 1:
-  b();
+    b();
   default:
-  c();
+    c();
 }
 switch (a) {
   default:
-  c();
-  break;
+    c();
+    break;
   case 1:
-  b();
+    b();
 }
 switch (a) {
   default:
-  c();
+    c();
   case 1:
-  b();
+    b();
 }
 switch (a) {
   default:
-  b();
-  break;
+    b();
+    break;
   case 1:
 }
 switch (a) {
   case 1:
-  break;
+    break;
   default:
-  b();
+    b();
 }
 switch (a) {
   case 1:
-  b();
-  break;
+    b();
+    break;
   default:
-  if (y) z();
+    if (y) z();
 }
 w();
 switch (a) {
   case 1:
-  if (y) z();
-  break;
+    if (y) z();
+    break;
   default:
-  w();
+    w();
 }
 switch (a) {
   case 1:
-  {
-    let q = g();
-    f(q, q);
-  }
-  break;
+    {
+      let q = g();
+      f(q, q);
+    }
+    break;
   default:
-  h();
+    h();
 }
 switch (a) {
   case 1:
-  f();
-  if (x) break;
-  g();
-  break;
+    f();
+    if (x) break;
+    g();
+    break;
   default:
-  h();
+    h();
 }
 for (;;) switch (a) {
   case 1:
-  f();
-  break;
+    f();
+    break;
   default:
-  g();
+    g();
 }
 if (x) {
   switch (a) {
     case 1:
-    f();
+      f();
     default:
-    g();
+      g();
   }
 } else h();
 switch (a) {
   case 1:
-  b();
-  break;
+    b();
+    break;
   default:
-  c();
+    c();
 }
 switch (b()) {
   case 1:
-  c();
-  break;
+    c();
+    break;
   default:
-  d();
+    d();
 }
 switch (a) {
   case f():
-  c();
-  break;
+    c();
+    break;
   default:
-  d();
+    d();
 }
 ```
 

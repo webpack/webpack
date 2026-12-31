@@ -60,7 +60,7 @@ export function guarded(items, skips) {
     if (skips(item)) continue;
     switch (void 0) {
       case 1:
-      continue;
+        continue;
     }
   }
 }

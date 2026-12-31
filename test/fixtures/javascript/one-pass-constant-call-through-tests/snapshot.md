@@ -218,9 +218,9 @@ function viaSwitch() {
   const get = () => {
     switch ("apple") {
       case "apple":
-      return "1";
+        return "1";
       case "banana":
-      return "2";
+        return "2";
     }
     return "3";
   };
@@ -230,9 +230,9 @@ function viaDefault() {
   const get = () => {
     switch ("x") {
       case "a":
-      return "a";
+        return "a";
       default:
-      return "d";
+        return "d";
     }
   };
   return get();
@@ -241,7 +241,7 @@ function viaBreak() {
   const get = () => {
     switch ("a") {
       case "a":
-      break;
+        break;
     }
     return "after";
   };
@@ -261,8 +261,8 @@ function runs() {
   const get = () => {
     switch ("a") {
       case "a":
-      f("ran");
-      return "1";
+        f("ran");
+        return "1";
     }
     return "3";
   };
@@ -272,7 +272,7 @@ function unknown(x) {
   const get = () => {
     switch (x) {
       case "a":
-      return "1";
+        return "1";
     }
     return "3";
   };

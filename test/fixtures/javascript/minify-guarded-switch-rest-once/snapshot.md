@@ -138,12 +138,12 @@ function pick(skip, value) {
   push("picked");
   switch (value) {
     case 0:
-    {
-      return;
-    }
-    break;
+      {
+        return;
+      }
+      break;
     default:
-    return 3;
+      return 3;
   }
 }
 function run(skip, value) {
@@ -153,12 +153,11 @@ function run(skip, value) {
   push("run");
   switch (value) {
     case 0:
-    {
-      return;
-    }
-    break;
-    default:
-    {
+      {
+        return;
+      }
+      break;
+    default: {
       push("default");
       return 0;
     }

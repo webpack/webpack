@@ -31,9 +31,9 @@ Program[0,73] sourceType="module"
 ```
 switch (id(1)) {
   case 1:
-  console.log("PASS");
+    console.log("PASS");
   case 2:
-  "no side effect";
+    "no side effect";
 }
 ```
 

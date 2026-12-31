@@ -221,25 +221,25 @@ function f4(x) {
 function f5(x) {
   switch (x) {
     case 1:
-    e.push("one");
+      e.push("one");
     default:
-    return 3;
+      return 3;
   }
   return 4;
 }
 function f6(x) {
   switch (x) {
     case 1:
-    break;
+      break;
     default:
-    return 3;
+      return 3;
   }
   return 4;
 }
 function f7(x) {
   switch (x) {
     default:
-    return 3;
+      return 3;
     case 2:
   }
   return 4;

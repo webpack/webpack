@@ -65,14 +65,14 @@ Program[0,230] sourceType="module"
 
 ```
 class A {
-  * generator() {}
+  *generator() {}
   [computed]=1;
   get [accessor]() {
     return 1;
   }
   [key]=1;
   async method() {}
-  static * staticGenerator() {}
+  static *staticGenerator() {}
   quoted=1;
   1=1;
 }
@@ -145,14 +145,14 @@ Program[0,230] sourceType="module"
 
 ```
 class A {
-  private * generator() {}
+  private *generator() {}
   private [computed] = 1;
   private get [accessor]() {
     return 1;
   }
   readonly [key] = 1;
   private async method() {}
-  private static * staticGenerator() {}
+  private static *staticGenerator() {}
   private quoted = 1;
   private 1 = 1;
 }

@@ -45,7 +45,7 @@ class NeedsSemicolon {
   a=1 + 2;
   [b]=2;
   c=1 + 2;
-  * d() {}
+  *d() {}
   #e=1 + 2;
   [f]=2;
 }

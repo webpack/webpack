@@ -167,8 +167,7 @@ say((new Retained()).value(), 2);
 say(new (new Object(say(1)).constructor)(1));
 function early(value) {
   switch (say) {
-    case say:
-    {
+    case say: {
       if (value) break;
       say(1);
       break;
@@ -177,8 +176,7 @@ function early(value) {
 }
 function earlyOfGiven(value) {
   switch (value) {
-    case value:
-    {
+    case value: {
       if (say(value)) break;
       value;
       break;
@@ -200,7 +198,7 @@ function* takesCase() {
     switch (1) {
       case 1:
       default:
-      ;
+        ;
     }
   }
 }

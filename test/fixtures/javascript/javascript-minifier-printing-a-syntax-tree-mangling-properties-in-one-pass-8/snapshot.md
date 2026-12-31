@@ -268,7 +268,7 @@ console.log(
 );
 switch (x) {
   case o.zA:
-  break;
+    break;
 }
 class Q {
   static ["zS" + "t"]=1;

@@ -173,13 +173,13 @@ let kept = (x) => x;
 console.log(kept(4, console.log("runs")));
 switch (1) {
   case 0:
-  const skipped = (x) => x;
+    const skipped = (x) => x;
   case 1:
-  try {
-    console.log(skipped(5));
-  } catch (e) {
-    console.log("skipped");
-  }
+    try {
+      console.log(skipped(5));
+    } catch (e) {
+      console.log("skipped");
+    }
 }
 ```
 

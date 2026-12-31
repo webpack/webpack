@@ -27,7 +27,7 @@ Program[0,55] sourceType="module"
 function f() {
   switch (1) {
     case 1:
-    "use strict";
+      "use strict";
   }
   return this;
 }

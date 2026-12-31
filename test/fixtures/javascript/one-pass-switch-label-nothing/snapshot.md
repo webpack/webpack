@@ -65,12 +65,12 @@ function run(y) {
   L: switch (0) {
     default:
     case y:
-    break L;
+      break L;
   }
   M: {
     N: switch (1) {
       case y:
-      break N;
+        break N;
     }
     break M;
   }

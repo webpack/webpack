@@ -158,38 +158,38 @@ function f(v) {
 function a(t) {
   switch (1) {
     case t:
-    f("t");
-    break;
+      f("t");
+      break;
     case 1:
-    f("one");
+      f("one");
   }
 }
 function b(t) {
   switch (1) {
     case t:
-    f("t");
+      f("t");
     case 1:
-    f("one");
+      f("one");
   }
 }
 function c(t, u) {
   switch (true) {
     case u:
-    f("u");
-    break;
+      f("u");
+      break;
     case t:
     default:
-    f("d");
+      f("d");
   }
 }
 function d(t, u) {
   switch (u) {
     case t:
     default:
-    f("e");
-    break;
+      f("e");
+      break;
     case 1:
-    f("1");
+      f("1");
   }
 }
 a(1);

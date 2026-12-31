@@ -49,7 +49,7 @@ try {
 }
 switch (a) {
   case 1:
-  fn();
+    fn();
 }
 ```
 

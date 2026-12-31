@@ -158,23 +158,22 @@ function f(v) {
 function a(x) {
   switch (x) {
     case 1:
-    return;
+      return;
   }
 }
 function b(x) {
   switch (x) {
     case 1:
-    f(1);
-    return;
+      f(1);
+      return;
     case 2:
-    f(2);
-    return;
+      f(2);
+      return;
   }
 }
 function c(x) {
   switch (x) {
-    case 1:
-    {
+    case 1: {
       f(3);
       return;
     }
@@ -184,15 +183,14 @@ function d(x) {
   for (var i = 0; i < 2; i++) {
     switch (x) {
       case 1:
-      f(4);
-      continue;
+        f(4);
+        continue;
     }
   }
 }
 function e(x) {
   switch (x) {
-    case 3:
-    {
+    case 3: {
       for (var y of [5]) {
         f(y);
         break;

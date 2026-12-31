@@ -323,13 +323,13 @@ function loops(value) {
 function cases(value) {
   switch (typeof value) {
     case "number":
-    value = clamp(value);
-    if (value < 0) {
-      value = 5 + value;
-      if (value < 0) value = 0;
-    }
+      value = clamp(value);
+      if (value < 0) {
+        value = 5 + value;
+        if (value < 0) value = 0;
+      }
     case "string":
-    for (var i = 0; i < 2; i++) hit(value);
+      for (var i = 0; i < 2; i++) hit(value);
   }
 }
 [1, 7, 12, 20].forEach(function (value) {

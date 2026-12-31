@@ -334,7 +334,7 @@ function d() {
   var x = typeof f;
   switch (1) {
     case 1:
-    function f() {}
+      function f() {}
   }
   return x + typeof f;
 }

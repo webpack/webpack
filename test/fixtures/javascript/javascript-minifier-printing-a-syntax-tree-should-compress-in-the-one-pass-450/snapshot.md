@@ -32,8 +32,7 @@ Program[0,48] sourceType="module"
 ```
 function f() {
   switch (d) {
-    case 1:
-    {
+    case 1: {
       let x = g();
       h(x);
     }

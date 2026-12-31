@@ -230,10 +230,10 @@ function joined() {
 function cased(kind) {
   switch (kind) {
     case 0:
-    let made = [];
-    return "zero";
+      let made = [];
+      return "zero";
     default:
-    return "other";
+      return "other";
   }
 }
 joined();

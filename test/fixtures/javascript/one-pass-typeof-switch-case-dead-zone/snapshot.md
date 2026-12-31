@@ -165,40 +165,40 @@ function attempt(callback) {
 function broken(n) {
   switch (n) {
     case 0:
-    let value = {};
-    break;
+      let value = {};
+      break;
     case 1:
-    return typeof value;
+      return typeof value;
   }
 }
 function fallthrough(n) {
   switch (n) {
     case 0:
-    let value = {};
+      let value = {};
     case 1:
-    return typeof value;
+      return typeof value;
   }
 }
 function closure(n) {
   switch (n) {
     case 0:
-    let value = {};
-    return function () {
-      return typeof value;
-    };
+      let value = {};
+      return function () {
+        return typeof value;
+      };
     case 1:
-    return function () {
-      return typeof value;
-    };
+      return function () {
+        return typeof value;
+      };
   }
 }
 function sameCase(n) {
   switch (n) {
     case 0:
-    let value = [];
-    return typeof value;
+      let value = [];
+      return typeof value;
     case 1:
-    return 1;
+      return 1;
   }
 }
 console.log(
