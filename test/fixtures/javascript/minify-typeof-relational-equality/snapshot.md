@@ -127,7 +127,7 @@ var value=1e3;var missing;console.log("defined",false===typeof value>"u");consol
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var value=1e3,missing;console.log("defined","u">typeof value),console.log("undefined","u"<typeof missing),console.log("reversed","u">typeof value),console.log("before","u">typeof value),console.log("negated",(value??16)!=="u"<typeof value),console.log("outer",1+("u"<typeof value)),console.log("undeclared","u"<typeof absent);
+var value=1e3,missing;console.log("defined",value!==void 0),console.log("undefined",missing===void 0),console.log("reversed",value!==void 0),console.log("before",value!==void 0),console.log("negated",(value??16)!==(value===void 0)),console.log("outer",1+(value===void 0)),console.log("undeclared","u"<typeof absent);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true,"toplevel":true}: code
@@ -140,7 +140,7 @@ console.log("defined",!0),console.log("undefined",!0),console.log("reversed",!0)
 
 ```
 var value=1e3,missing
-console.log("defined","u">typeof value),console.log("undefined","u"<typeof missing),console.log("reversed","u">typeof value),console.log("before","u">typeof value),console.log("negated",(value??16)!=="u"<typeof value),console.log("outer",1+("u"<typeof value)),console.log("undeclared","u"<typeof absent)
+console.log("defined",value!==void 0),console.log("undefined",missing===void 0),console.log("reversed",value!==void 0),console.log("before",value!==void 0),console.log("negated",(value??16)!==(value===void 0)),console.log("outer",1+(value===void 0)),console.log("undeclared","u"<typeof absent)
 
 ```
 

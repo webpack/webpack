@@ -56,7 +56,7 @@ var y={};t(function(){0==y;y<1;y===1;null==y});
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var y={};t(function(){y==0,y<1});
+var y={};t(function(){});
 ```
 
 ## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":{}}: code

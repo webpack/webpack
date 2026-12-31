@@ -212,13 +212,13 @@ L1:for(var x=0;x<3;x++){break L1;L2:for(var y=0;y<2;y++){break L2}}console.log(x
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var x=0,y,b,c,q;x<3,console.log(x,y);var a=0;a<3,console.log(a,b,c),console.log(function(){"use strict";var i=1,j;return i<3,[i,j]}());var p=0;console.log("test"),console.log(p,q);var s=0;s<3,console.log(7,s);
+var x=0,y,b,c,q;console.log(x,y);var a=0;console.log(a,b,c),console.log(function(){"use strict";var i=1,j;return[i,j]}());var p=0;console.log("test"),console.log(p,q);var s=0;console.log(7,s);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var x=0,y,b,c,q;x<3,console.log(x,y);var a=0;a<3;function inner(){"use strict";var i=1,j;return i<3,[i,j]}console.log(a,b,c),console.log(inner());var p=0;test();function test(){return console.log("test"),1}console.log(p,q);for(var r=7,s=0;s<3;s++){break;var r}console.log(r,s);
+var x=0,y,b,c,q;console.log(x,y);var a=0;function inner(){"use strict";var i=1,j;return[i,j]}console.log(a,b,c),console.log(inner());var p=0;test();function test(){return console.log("test"),1}console.log(p,q);for(var r=7,s=0;s<3;s++){break;var r}console.log(r,s);
 ```
 
 ## prints {"mode":"copy"}: code

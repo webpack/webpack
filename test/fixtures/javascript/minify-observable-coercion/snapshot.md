@@ -147,13 +147,13 @@ console.log(events.join(","));
 const events=[];function left(){events.push("left");return{valueOf(){events.push("left:valueOf");return 1}}}const right={valueOf(){events.push("right:valueOf");return 2}};function makeKey(){events.push("makeKey");return{[Symbol.toPrimitive](){events.push("key:toPrimitive");return"field"}}}left()<=right;(class{static[makeKey()]=2});console.log(events.join(","));
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false}: code
 
 ```
 const events=[];function left(){return events.push("left"),{valueOf:()=>(events.push("left:valueOf"),1)}}const right={valueOf:()=>(events.push("right:valueOf"),2)};function makeKey(){return events.push("makeKey"),{[Symbol.toPrimitive]:()=>(events.push("key:toPrimitive"),"field")}}left()<right,class{static[makeKey()]=2},console.log(events.join(","));
 ```
 
-## prints {"mode":"minify","compress":{"passes":2},"mangle":true}: code
+## prints {"mode":"minify","compress":{"passes":2,"pure_conversions":false},"mangle":true}: code
 
 ```
 const events=[];function left(){return events.push("left"),{valueOf:()=>(events.push("left:valueOf"),1)}}const right={valueOf:()=>(events.push("right:valueOf"),2)};function makeKey(){return events.push("makeKey"),{[Symbol.toPrimitive]:()=>(events.push("key:toPrimitive"),"field")}}left()<right,class{static[makeKey()]=2},console.log(events.join(","));

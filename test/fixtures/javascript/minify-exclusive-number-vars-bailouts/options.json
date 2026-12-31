@@ -1,17 +1,21 @@
 [
-	{
-		"compress": {},
-		"mangle": false,
-		"module": false,
-		"sourceType": "script",
-		"mode": "minify",
-		"behavior": true
-	},
-	{
-		"mode": "minify",
-		"compress": {},
-		"mangle": false,
-		"module": false,
-		"behavior": true
-	}
+  {
+    "compress": {
+      "pure_conversions": false
+    },
+    "mangle": false,
+    "module": false,
+    "sourceType": "script",
+    "mode": "minify",
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "compress": {
+      "pure_conversions": false
+    },
+    "mangle": false,
+    "module": false,
+    "behavior": true
+  }
 ]

@@ -57,7 +57,7 @@ function f(a){return[typeof a=="undefined","undefined"!==typeof a.b,typeof g()!=
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(e){return["u"<typeof e,"u">typeof e.b,"u">typeof g(),"u"<typeof c]}
+function f(e){return[e===void 0,e.b!==void 0,g()!==void 0,"u"<typeof c]}
 ```
 
 ## prints {"mode":"copy"}: code

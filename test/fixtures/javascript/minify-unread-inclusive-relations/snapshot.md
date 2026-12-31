@@ -34,13 +34,13 @@ foo<=bar;foo>=bar;
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-foo<bar,foo<bar;
+foo,bar,foo,bar;
 ```
 
 ## prints {"mode":"minify","compress":{"comparisons":false},"mangle":false,"module":false}: code
 
 ```
-foo<=bar,foo>=bar;
+foo,bar,foo,bar;
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false,"module":false}: code
@@ -52,21 +52,13 @@ foo<=bar,foo>=bar;
 ## prints {"mode":"minify","compress":{"expression":true},"mangle":false,"module":false}: code
 
 ```
-foo<bar,foo<bar;
+foo,bar,foo,bar;
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":false,"module":false}: code
 
 ```
 foo<=bar;foo>=bar;
-```
-
-## prints {"mode":"copy"}: code
-
-```
-foo <= bar;
-foo >= bar;
-
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":false}: code
@@ -78,7 +70,7 @@ foo<=bar;foo>=bar;
 ## prints {"mode":"minify","compress":{"comparisons":false},"mangle":false}: code
 
 ```
-foo<=bar,foo>=bar;
+foo,bar,foo,bar;
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code
@@ -90,11 +82,19 @@ foo<=bar,foo>=bar;
 ## prints {"mode":"minify","compress":{"expression":true},"mangle":false}: code
 
 ```
-foo<bar,foo<bar;
+foo,bar,foo,bar;
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false,"side_effects":true},"mangle":false}: code
 
 ```
-foo<=bar;foo>=bar;
+foo,bar;foo,bar;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+foo <= bar;
+foo >= bar;
+
 ```

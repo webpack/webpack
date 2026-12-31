@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "return void class{static[n](){}}}(r),function(n){return void class{[n]",
+		"contains": "function(){try{return}finally{console.log(\"finally\")}}()),console.log(",
 		"presets": [
 			"default"
 		],

@@ -1,10 +1,18 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "u=console.log,e={b:1},s=2;function n(){return[3]}u(void e.b),u(v",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
 		"why": "known gap: a call of a function written in place, printed as the value it returns, keeps the parentheses a call's place may need"
+	},
+	{
+		"relation": "second pass",
+		"contains": "[3][0]),u(void 0),u(void 0),u(void(\"b\"in e)),u(void 0),u(void/x/.test(",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

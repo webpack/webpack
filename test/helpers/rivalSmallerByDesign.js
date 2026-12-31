@@ -20,71 +20,11 @@ const BY_DESIGN = [
 		]
 	],
 	[
-		"OXC_SMALLER",
-		"Only the quotes and the short names differ. At equal raw size, the rival saves 1 gzip byte.",
-		[]
-	],
-	[
 		"SWC_SMALLER",
 		"swc splits a constant object into variables where its members are called: `React.createElement(x)` hands an imported function the object as `this`, which the split takes away.",
 		[
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/.compat.2f7d9500/input.js"
 		]
-	],
-	[
-		"OXC_SMALLER",
-		'A value such as document.all has typeof "undefined" without being strictly undefined. Unknown arguments, call results, members and script globals can hold that value.',
-		[
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_typeof_guard_patterns:3742b50e",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_typeof_guard_patterns:6211b53e",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_typeof_guard_patterns:71b597ef",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:450bd79b",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:eaa7f3ac",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:e64256ab",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:701f52bc",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:f8765d10",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:2b4b89ac",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:20042079",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:9c3cf594",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:a7d0b0be",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:25a638c5",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:4158198f",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:eb31c303",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:2b8c385b",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:4f84b056",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_typeof_equals_undefined_resolved:8e12edfd",
-			"swc minifier: fixture/projects/angular/1/input.js"
-		]
-	],
-	[
-		"SWC_SMALLER",
-		'A value such as document.all has typeof "undefined" without being strictly undefined. Unknown arguments, call results, members and script globals can hold that value.',
-		["swc minifier: fixture/projects/angular/1/input.js"]
-	],
-	[
-		"OXC_SMALLER",
-		"The method property can hold document.all. The source skips the call and returns the zero offset; the strict undefined guard calls the value and throws.",
-		["swc minifier: fixture/projects/jquery/.17/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"The method property can hold document.all. The source skips the call and returns the zero offset; the strict undefined guard calls the value and throws.",
-		["swc minifier: fixture/projects/jquery/.17/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"A callback or parser property can hold document.all. The source tests typeof against undefined; the strict undefined checks change those branches and skip the missing-callback error.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
-		'A direct eval can assign a global: eval("Error=…") in any sloppy function replaces Error. Where the program holds one, new Error keeps its new, as the minifier does not read what an eval string runs.',
-		[]
-	],
-	[
-		"SWC_SMALLER",
-		'A direct eval can assign a global: eval("Error=…") in any sloppy function replaces Error. Where the program holds one, new Error keeps its new, as the minifier does not read what an eval string runs. arguments.length!==2 stays strict, as reading an unwritten arguments.length as a number measured 2 bytes bigger gzipped on the 21 bundles.',
-		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -105,11 +45,6 @@ const BY_DESIGN = [
 		["terser compress: block-scope/issue_334"]
 	],
 	[
-		"OXC_SMALLER",
-		"Combining the additions reads b and converts its value before converting a. The source converts a before reading b.",
-		[]
-	],
-	[
 		"SWC_SMALLER",
 		"swc writes a function at its call by binding each argument to a `var` first, `var option;…(option={…})`, which measured bigger once gzipped across the bundles and closed no case; webpack keeps the call",
 		[
@@ -124,11 +59,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"swc moves a function read once into the loop calling it, which makes the function anew each turn; webpack keeps the function outside unless it can eliminate the call without recreating the function",
 		["terser compress: functions/issue_2476"]
-	],
-	[
-		"SWC_SMALLER",
-		"swc binds an argument its function reads in a nested call with `var a;a=t(8249)`, which measured bigger once gzipped across the bundles, and prints `export default (function(){})` as a declaration, which is hoisted and so callable earlier from an import cycle",
-		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -256,16 +186,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"Both forms use 303 bytes. webpack writes the constant last in a comparison, which compresses smaller across the corpora; these sources write it first throughout, which gzips 2 bytes smaller here.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
-		"webpack joins expression statements into one comma sequence, as long or shorter. These sources gzip one or two bytes smaller with the statements apart.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
 		"A getter on console.log can read the script global the assignment sets. Moving the assignment into the call reads console.log first.",
 		[
 			"terser compress: sequences/lift_sequences_2",
@@ -310,79 +230,10 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"A computed class key converts its value to a property key. Evaluating the expression alone skips conversion hooks and possible exceptions.",
-		[
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:156dadf3",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:1d67a2fc",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:369df498",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:394a686b",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:a492ec49",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:b6119d66",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:cabc043b",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:d4988615",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:efc0b045",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_remove_unused_this:1fd47091",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:c151d708",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:ed6fc98f",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:70ad205b",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:73a182af",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:e35a5f70",
-			"terser compress: drop-unused/unused_class_which_might_throw_2",
-			"terser compress: drop-unused/unused_class_which_might_throw_3",
-			"terser compress: drop-unused/unused_class_which_might_throw_4"
-		]
-	],
-	[
-		"OXC_SMALLER",
 		"Loose equality can call valueOf on an object compared with a primitive. Reading the operands alone skips that conversion.",
 		[
-			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:555ee678",
-			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:cf3a7dde",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:7e88047a",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:815d85c1",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:9208254b",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:aaaa534d",
-			"oxc minifier: ecmascript/value_type.rs:binary_tests:555ee678",
-			"oxc minifier: ecmascript/value_type.rs:binary_tests:cf3a7dde",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:91bc3c40",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:c510d843",
-			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:7e88047a",
-			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:9208254b",
-			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:b547ada5",
-			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:f215918a",
-			"oxc minifier: peephole/remove_dead_code.rs:test_fold_block:737815d1",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:22c4b3b4",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:4fa0b744"
-		]
-	],
-	[
-		"OXC_SMALLER",
-		"A discarded comparison can invoke an operand's valueOf or throw on a Symbol. Reading the operands alone skips coercion.",
-		[
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:6707edcf",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:94cacb1f",
-			"oxc minifier: peephole/manual_pure_functions.rs:relational:b7ef1faa",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:1e74211c",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:308ef147",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:84b30fc1",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:ffca1351",
-			"terser compress: pure_funcs/relational"
-		]
-	],
-	[
-		"OXC_SMALLER",
-		"The call to id can change the script binding prop before the computed key is read. A fixed key ignores that change.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
-		"A computed static key can invoke user code during coercion or throw if it resolves to prototype.",
-		[
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:1858505e",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:5090748d",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:3d0fe40c",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:0afd5ce2",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:2f9eb778"
+			"oxc minifier: peephole/esbuild.rs:js_parser_test:c510d843"
 		]
 	],
 	[
@@ -398,11 +249,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"A getter on console.log can change the script bindings before the arguments are evaluated. Folding the products assumes their initial values.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
 		"The first concat can read Symbol.isConcatSpreadable and change the next argument. Merging calls reads that argument too early.",
 		[
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_concat_chaining:a3b8a6ac",
@@ -412,55 +258,10 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"A computed key can define a conversion method. Keeping only the key skips both key conversion and the comparison.",
-		[
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:322c59dc",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:f8f69924"
-		]
-	],
-	[
-		"OXC_SMALLER",
-		"A getter for the script global a can return an object after the write. Comparing it with 100 can then invoke valueOf.",
-		[
-			"terser compress: issue-143/transformation_sort_order_equal",
-			"terser compress: issue-143/transformation_sort_order_unequal"
-		]
-	],
-	[
-		"OXC_SMALLER",
 		"AggregateError consumes the iterable even when the error is unused. A custom iterator can run user code.",
 		[
 			"oxc minifier: peephole/normalize.rs:pure_constructors:19674926",
 			"oxc minifier: peephole/normalize.rs:pure_constructors:b1b6b588"
-		]
-	],
-	[
-		"OXC_SMALLER",
-		"Comparing the object with a string can call its conversion method. Dropping the comparison loses those effects.",
-		[
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:39cbe30b",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:b09fd6d1"
-		]
-	],
-	[
-		"OXC_SMALLER",
-		"Reading a after the assignment can invoke a getter that returns an object. The comparison then calls its conversion hooks.",
-		[
-			"terser compress: issue-143/transformation_sort_order_greater_or_equal",
-			"terser compress: issue-143/transformation_sort_order_lesser_or_equal"
-		]
-	],
-	[
-		"OXC_SMALLER",
-		"Subtracting the number 1 from a BigInt throws. Decrement would succeed.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
-		"The property can hold an object. Comparing it with 1 can invoke valueOf even when the result is discarded.",
-		[
-			"swc exec: terser_reduce_vars_side_effects_assign",
-			"terser compress: reduce_vars/side_effects_assign"
 		]
 	],
 	[
@@ -490,11 +291,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"After decrement, a global getter for h can return an object. The comparison coerces it and can run user code.",
-		["swc minifier: fixture/simple/sequences/.0001/input.js"]
-	],
-	[
-		"OXC_SMALLER",
 		"An empty object can inherit a setter for x. Dropping the assignment skips that setter.",
 		[
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_assignment_expression:daa71f8e"
@@ -513,16 +309,6 @@ const BY_DESIGN = [
 		[
 			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_variable_declaration:0eed9e73"
 		]
-	],
-	[
-		"OXC_SMALLER",
-		"Direct eval reads this.#used by name. Renaming the private field leaves the evaluated source invalid.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
-		"Dropping the comma expressions gives anonymous default functions the names b, d and f.",
-		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -643,11 +429,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"A global getter for y can run during the inner loop test. Dropping the test skips both the read and numeric conversion.",
-		["terser compress: loops/issue_2740_4"]
-	],
-	[
-		"SWC_SMALLER",
 		"Adding the length values can invoke valueOf or throw on a Symbol. The two reads alone skip coercion.",
 		["swc minifier: fixture/issues/5680/input.js"]
 	],
@@ -678,20 +459,8 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"Computed class keys convert their values to property keys before static initialization. Bare calls omit that conversion.",
-		[
-			"terser compress: class-properties/class_expression_properties_side_effects"
-		]
-	],
-	[
-		"SWC_SMALLER",
 		"Dropping slice skips a call to Array.prototype.slice, which can be replaced. The unsafe option is off.",
 		["swc minifier: fixture/issues/7331/2/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"Dropping the comma expressions gives anonymous default functions the names b, d and f.",
-		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -712,11 +481,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"Moving x + y past side_effect() delays observable valueOf calls.",
 		["terser compress: collapse_vars/collapse_vars_array"]
-	],
-	[
-		"SWC_SMALLER",
-		"Passing the arrow directly loses its inferred name onDone. A replacement setTimeout can read the callback name.",
-		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -757,11 +521,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"The local FOO shadows the configured global. Substituting the global value changes the first log from 0 to a string.",
 		["terser compress: global_defs/mixed"]
-	],
-	[
-		"SWC_SMALLER",
-		"The property can hold an object. Comparing it with 1 can invoke valueOf even when the result is discarded.",
-		["terser compress: reduce_vars/side_effects_assign"]
 	],
 	[
 		"SWC_SMALLER",
@@ -807,11 +566,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"Dropping the unused async parameter changes function length. The default keep_fargs setting preserves it.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
 		"Removing the braces requires Annex B support for a function declaration directly after if. Keeping the block avoids that syntax extension.",
 		["swc minifier: fixture/issues/12565/if_plain_cons/input.js"]
 	],
@@ -848,11 +602,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Inlining the two functions into the returned object saves six raw bytes but costs one gzip byte.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
 		"Both forms use 171 bytes. Reversing the equality test and swapping its branches saves one gzip byte here.",
 		["terser compress: reduce_vars/escape_await"]
 	],
@@ -865,11 +614,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Changing quotes, comparison order, assignment placement and local names saves 1 gzip byte at equal raw size.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
 		"Keeping braces around the inner if and changing local names costs 2 raw bytes but saves 2 gzip bytes.",
 		[
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:0fdbf8eb"
@@ -877,58 +621,8 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Negating the function call instead of wrapping the function in parentheses saves 1 raw byte but costs 2 gzip bytes here.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
-		"Repeating the value of the retained script constant costs 6 raw bytes but saves 1 gzip byte.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
-		"Reversing the typeof comparison saves 1 gzip byte at equal raw size.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
-		"Separate assignments and different local names cost one raw byte but save one gzip byte.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
 		"Using an arrow for read and negating the outer call saves 7 raw bytes but costs 3 gzip bytes here.",
 		["swc minifier: fixture/issues/12669/object-method/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"Separating statements saves 1 gzip byte at equal raw size.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
-		"Both forms use 250 raw bytes. Repeating 0/0 and -1/0 gzips to 145 bytes versus 148 with NaN and 1/-0.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
-		"Both forms use 452 bytes. Putting string constants first in the comparisons saves one gzip byte here.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
-		"Both forms use 526 bytes. Reversing the comparisons alone saves two gzip bytes here.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
-		"Both forms use 63 bytes. Putting zero first in the equality test saves two gzip bytes here.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
-		"Joining declarations and negating function calls saves 8 raw bytes but costs 3 gzip bytes here.",
-		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -939,21 +633,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"Moving both functions before the variables saves 1 gzip byte at equal raw size.",
 		["terser compress: collapse_vars/issue_1631_2"]
-	],
-	[
-		"SWC_SMALLER",
-		"Reversing the strict comparisons with false saves 1 gzip byte at equal raw size.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
-		"Separating statements saves 3 gzip bytes at equal raw size.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
-		"The rival puts the constant first and keeps const. This costs two raw bytes and saves three gzip bytes.",
-		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -1010,11 +689,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"The bitwise operations coerce the results of a, b and c. A returned object can run valueOf even when the numeric result is discarded.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
 		"Adding b to c can call valueOf on b. Reading c alone skips that call and the subsequent read of a.",
 		["terser compress: drop-unused/global_var"]
 	],
@@ -1063,11 +737,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"The shorter output omits the assignment to i. A later read must see the string bigint.",
-		[]
-	],
-	[
-		"SWC_SMALLER",
 		"Moving a function declaration ahead of the strict directive makes the fallback return the global object. In strict mode it returns undefined.",
 		["swc minifier: fixture/issues/8284/input.js"]
 	],
@@ -1083,11 +752,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"The comparison calls valueOf, which sets x to 1. Moving the earlier read of x after the comparison changes the second array element from undefined to 1.",
-		[]
-	],
-	[
-		"OXC_SMALLER",
 		"When sideEffectWith returns a number, evaluating the class throws a TypeError. Keeping just the call skips the superclass check.",
 		[
 			"swc minifier: fixture/issues/cycle-1/input.js",
@@ -1099,13 +763,11 @@ const BY_DESIGN = [
 		"Webpack preserves the scope of direct eval even for an empty string. Removing the arrow would move that call into module scope.",
 		["swc minifier: fixture/pr/11987/input.js"]
 	],
-
 	[
 		"SWC_SMALLER",
 		"Function.prototype.toString includes the function source as printed, including whitespace. Returning a fixed string bypasses that read.",
 		["terser compress: evaluate/issue_2919"]
 	],
-
 	[
 		"SWC_SMALLER",
 		"Reading a bound console method exposes its name and whether it is constructible. Replacing it with a bound arrow changes those properties.",
@@ -1118,11 +780,6 @@ const BY_DESIGN = [
 			"terser compress: collapse_vars/cascade_forin",
 			"swc minifier: fixture/issues/12587/top-level/input.js"
 		]
-	],
-	[
-		"OXC_SMALLER",
-		"oxc drops an unread `a == 42`, which converts an object operand: `{ valueOf() { log(); } } == 42` calls `valueOf`. webpack keeps the comparison and its call.",
-		["terser compress: lhs_constants/lhs_constants"]
 	],
 	[
 		"SWC_SMALLER",
@@ -1139,7 +796,6 @@ const BY_DESIGN = [
 		"A global setter can ignore the assignment to a and its getter can return an object. Removing --b then skips the object's valueOf call.",
 		["terser compress: drop-unused/issue_2768"]
 	],
-
 	[
 		"OXC_SMALLER",
 		"The rival uses other mangled names and a parenthesized immediate call. Neither change alone saves gzip bytes here, but together they save 1.",
@@ -1151,29 +807,9 @@ const BY_DESIGN = [
 		["swc minifier: fixture/issues/5910/1/input.js"]
 	],
 	[
-		"OXC_SMALLER",
-		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`, a backtick or a quote); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
-		[]
-	],
-	[
-		"SWC_SMALLER",
-		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
-		[]
-	],
-	[
-		"OXC_SMALLER",
-		"Folding `-(2/3)` writes 12 more characters. The digits still gzip 2 bytes smaller here.",
-		[]
-	],
-	[
 		"SWC_SMALLER",
 		"webpack prints the call of a function returning nothing as `void(n--&&h())`, 9 bytes shorter than swc's `function(){n--&&h()}()`. The `function` it drops repeated the one `function h` keeps, so deflate codes 1 byte more.",
 		["terser compress: reduce_vars/issue_3140_5"]
-	],
-	[
-		"OXC_SMALLER",
-		"webpack moves `f4`'s only read of `a` into its return as `return b*c`, 8 bytes shorter. The `var a=b;` it drops repeated the one `f1` keeps, so deflate codes 1 byte more.",
-		[]
 	],
 	[
 		"OXC_SMALLER",

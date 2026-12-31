@@ -72,7 +72,7 @@ Program[0,166] sourceType="module"
 ({valueOf(){console.log("left conversion");return 1}})<{valueOf(){console.log("right conversion");return 3}}>(console.log("right operand"),2);
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false}: code
 
 ```
 ({valueOf:()=>(console.log("left conversion"),1)})<{valueOf:()=>(console.log("right conversion"),3)},console.log("right operand");

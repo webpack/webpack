@@ -73,7 +73,7 @@ console.log("done");
 globalThis.key={toString(){console.log("key conversion");return"field"}};[][globalThis.key];(class{[globalThis.key](){}});console.log("done");
 ```
 
-## prints {"mode":"minify","module":true,"compress":{"pure_getters":false},"mangle":false}: code
+## prints {"mode":"minify","module":true,"compress":{"pure_getters":false,"pure_conversions":false},"mangle":false}: code
 
 ```
 globalThis.key={toString:()=>(console.log("key conversion"),"field")},[][globalThis.key],class{[globalThis.key](){}},console.log("done");

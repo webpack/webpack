@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "n=0;n:for(let o=0;o<3;o++)for(;;)",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: source character frequencies change the order used to allocate names during a rename-only pass. The counter, loop binding, label and break target are renamed consistently."
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	}
 ]

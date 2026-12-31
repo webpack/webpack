@@ -3354,7 +3354,12 @@ describe("released unread relations", () => {
 					expect(runner.run(source).stdout).toBe(expected);
 					for (const module of [false, true]) {
 						for (const mangle of [false, true]) {
-							const options = { sourceType, module, compress: {}, mangle };
+							const options = {
+								sourceType,
+								module,
+								compress: { pure_conversions: false },
+								mangle
+							};
 							const first = minify(source, options);
 							const next = minify(first, { ...options, mangle: false });
 							for (const code of [first, next]) {
@@ -3369,7 +3374,11 @@ describe("released unread relations", () => {
 						}
 					}
 				}
-				const options = { sourceType, compress: {}, mangle: false };
+				const options = {
+					sourceType,
+					compress: { pure_conversions: false },
+					mangle: false
+				};
 				const less = read("less.js");
 				for (const code of [less, minify(less, options)]) {
 					const result = runner.run(code, undefined, read("symbol.js"));
@@ -3389,7 +3398,7 @@ describe("released unread relations", () => {
 					);
 				}
 				if (sourceType === "module")
-					expect(minify(js(name), options)).toBe("age<17;");
+					expect(minify(js(name), { ...options, compress: {} })).toBe("age;");
 			} finally {
 				runner.close();
 			}
@@ -3401,23 +3410,31 @@ describe("released unread relations", () => {
 			mangle: false
 		};
 		for (const compress of [
-			{ comparisons: false },
+			{ comparisons: false, pureConversions: false },
 			{ sideEffects: false },
 			{ unused: false },
 			{ pureConversions: false },
-			{ defaults: false }
+			{ defaults: false, pureConversions: false }
 		]) {
 			expect(minify(read("less.js"), { ...options, compress })).toContain("<=");
 		}
 		expect(
-			minify(js(name), { ...options, compress: { expression: true } })
-		).toBe("age<=17;");
+			minify(js(name), {
+				...options,
+				compress: { expression: true, pure_conversions: false }
+			})
+		).toBe('({[age<=17]:"Too young"});');
 		for (const file of ["read.js", "assign.js", "authored.js"])
-			expect(minify(read(file), { ...options, compress: {} })).toContain("<=");
+			expect(
+				minify(read(file), {
+					...options,
+					compress: { pure_conversions: false }
+				})
+			).toContain("<=");
 		for (const file of ["comments.js", "kept.js"]) {
 			const first = minify(read(file), {
 				...options,
-				compress: {},
+				compress: { pure_conversions: false },
 				format: { comments: "all" }
 			});
 			expect(first).toContain(
@@ -3440,7 +3457,7 @@ describe("released unread relations", () => {
 			source: "unread-relation.js",
 			content: source
 		});
-		expect(mapped.code).toBe("age<17;");
+		expect(mapped.code).toBe("age;");
 		const map = new TraceMap(
 			/** @type {import("@jridgewell/trace-mapping").EncodedSourceMap} */ (
 				mapped.map
@@ -3460,7 +3477,7 @@ describe("released unread relations", () => {
 			try {
 				const options = {
 					sourceType: /** @type {const} */ ("module"),
-					compress: {},
+					compress: { pure_conversions: false },
 					mangle: false
 				};
 				const control = minify(read("quoted-control.mjs"), {

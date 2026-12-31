@@ -2,7 +2,8 @@
   {
     "mode": "minify",
     "compress": {
-      "defaults": true
+      "defaults": true,
+      "pure_conversions": false
     },
     "mangle": false,
     "module": false,
@@ -21,7 +22,8 @@
   {
     "mode": "minify",
     "compress": {
-      "defaults": false
+      "defaults": false,
+      "pure_conversions": false
     },
     "mangle": false,
     "module": false,

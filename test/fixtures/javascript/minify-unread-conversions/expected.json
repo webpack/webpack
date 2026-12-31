@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "[!0,!1,\"u\"<typeof missing].join()),console.log(n(()=>{class e{static[\"",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

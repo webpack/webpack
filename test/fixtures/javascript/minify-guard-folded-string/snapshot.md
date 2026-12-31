@@ -116,7 +116,7 @@ console.log(!void(ticks--<=0||"x"),ticks)
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-function n(n){n<0}n(1),n(0),console.log("done");var c=2;console.log(!void(c--<0),c);
+console.log("done");var n=2;console.log(!function(){n--}(),n);
 ```
 
 ## prints {"mode":"copy"}: code

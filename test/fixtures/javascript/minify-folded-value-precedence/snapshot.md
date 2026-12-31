@@ -119,37 +119,37 @@ function identity(value){return value}console.log(identity([,0].length===2).leng
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":true}: code
 
 ```
-function relation(left,value){return(left??16)!==`u`<typeof value}console.log((!0).length),console.log(relation(16),relation(!1),relation(!0),!1,!0),console.log(`u`>typeof notDeclared);
+function relation(left,value){return(left??16)!==(value===void 0)}console.log((!0).length),console.log(relation(16),relation(!1),relation(!0),!1,!0),console.log(`u`>typeof notDeclared);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"module":true}: code
 
 ```
-function e(e,n){return(e??16)!==`u`<typeof n}console.log((!0).length),console.log(e(16),e(!1),e(!0),!1,!0),console.log(`u`>typeof notDeclared);
+function e(e,n){return(e??16)!==(n===void 0)}console.log((!0).length),console.log(e(16),e(!1),e(!0),!1,!0),console.log(`u`>typeof notDeclared);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"module":true,"compress":{},"mangle":false,"format":{"braces":true}}: code
 
 ```
-function relation(left,value){return(left??16)!==`u`<typeof value}console.log((!0).length),console.log(relation(16),relation(!1),relation(!0),!1,!0),console.log(`u`>typeof notDeclared);
+function relation(left,value){return(left??16)!==(value===void 0)}console.log((!0).length),console.log(relation(16),relation(!1),relation(!0),!1,!0),console.log(`u`>typeof notDeclared);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"module":true,"compress":{},"mangle":false,"format":{"braces":true,"ecma":2020}}: code
 
 ```
-function relation(left,value){return(left??16)!==`u`<typeof value}console.log((!0).length),console.log(relation(16),relation(!1),relation(!0),!1,!0),console.log(`u`>typeof notDeclared);
+function relation(left,value){return(left??16)!==(value===void 0)}console.log((!0).length),console.log(relation(16),relation(!1),relation(!0),!1,!0),console.log(`u`>typeof notDeclared);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"module":true,"compress":{},"mangle":true,"format":{"braces":true}}: code
 
 ```
-function e(e,n){return(e??16)!==`u`<typeof n}console.log((!0).length),console.log(e(16),e(!1),e(!0),!1,!0),console.log(`u`>typeof notDeclared);
+function e(e,n){return(e??16)!==(n===void 0)}console.log((!0).length),console.log(e(16),e(!1),e(!0),!1,!0),console.log(`u`>typeof notDeclared);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"module":true,"compress":{},"mangle":true,"format":{"braces":true,"ecma":2020}}: code
 
 ```
-function e(e,n){return(e??16)!==`u`<typeof n}console.log((!0).length),console.log(e(16),e(!1),e(!0),!1,!0),console.log(`u`>typeof notDeclared);
+function e(e,n){return(e??16)!==(n===void 0)}console.log((!0).length),console.log(e(16),e(!1),e(!0),!1,!0),console.log(`u`>typeof notDeclared);
 ```
 
 ## prints {"mode":"copy"}: code

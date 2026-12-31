@@ -114,19 +114,19 @@ function scoped(n){for(;n<3;n++){if(typeof inner==="function")break;function inn
 ## prints {"mode":"minify","ecma":2020,"mangle":false}: code
 
 ```
-function scoped(n){return n<3,n}function targets(){let count=0;outer:for(let n=0;n<3;n++)for(;;){if(console.log(`target`,n),++count===2)break outer;break}return count}console.log(scoped(0),targets());
+function scoped(n){return n}function targets(){let count=0;outer:for(let n=0;n<3;n++)for(;;){if(console.log(`target`,n),++count===2)break outer;break}return count}console.log(scoped(0),targets());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"mangle":true}: code
 
 ```
-function scoped(o){return o<3,o}function targets(){let o=0;o:for(let e=0;e<3;e++)for(;;){if(console.log(`target`,e),++o===2)break o;break}return o}console.log(scoped(0),targets());
+function scoped(o){return o}function targets(){let o=0;o:for(let e=0;e<3;e++)for(;;){if(console.log(`target`,e),++o===2)break o;break}return o}console.log(scoped(0),targets());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
 
 ```
-function scoped(n){return n<3,n}function targets(){let count=0;outer:for(let n=0;n<3;n++)for(;;){if(console.log(`target`,n),++count===2)break outer;break}return count}console.log(scoped(0),targets());
+function scoped(n){return n}function targets(){let count=0;outer:for(let n=0;n<3;n++)for(;;){if(console.log(`target`,n),++count===2)break outer;break}return count}console.log(scoped(0),targets());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"closedFormalData"}}: code

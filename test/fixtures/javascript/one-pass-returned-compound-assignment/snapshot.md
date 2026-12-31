@@ -203,7 +203,7 @@ function step(x){var i=++x;return x+=i}function shift(a,b){return a&&(b>>=1)}fun
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(x){var i=++x;return x+i}(1),4,3,function(s){return s+String(s)}("a"),function(n){return n*n}(3)),console.log(function(n){try{return n+=1}finally{console.log("finally",n)}}(1),function(n){return n+=1,n}(1),function(n){return arguments[0]=5,n+=1}(1));
+console.log(function(x){var i=++x;return x+i}(1),4,3,function(s){return s+String(s)}("a"),9),console.log(function(n){try{return n+=1}finally{console.log("finally",n)}}(1),function(n){return n+=1,n}(1),function(n){return arguments[0]=5,n+=1}(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
