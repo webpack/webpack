@@ -691,6 +691,9 @@ describe("JSX", () => {
 			'"";"use strict";const calls=h("a",null);'
 		);
 		for (const [name, word] of [
+			["calls-refused-arguments-in-field", "arguments"],
+			["calls-refused-arguments-in-nested-arrow", "arguments"],
+			["calls-refused-arguments-in-static-block", "arguments"],
 			["calls-refused-await-in-arrow-parameter", "await"],
 			["calls-refused-await-in-async", "await"],
 			["calls-refused-await-in-async-arrow", "await"],
@@ -842,6 +845,9 @@ describe("JSX", () => {
 		"calls-components: refused by Babel",
 		"calls-import-source-by-comment: refused by Babel",
 		'calls-keys-and-spreads: ["__proto__"] for __proto__',
+		"calls-refused-arguments-in-field: refused by webpack",
+		"calls-refused-arguments-in-nested-arrow: refused by webpack",
+		"calls-refused-arguments-in-static-block: refused by webpack",
 		"calls-refused-await-in-arrow-parameter: refused by webpack",
 		"calls-refused-await-in-async: refused by webpack",
 		"calls-refused-await-in-async-arrow: refused by webpack",
