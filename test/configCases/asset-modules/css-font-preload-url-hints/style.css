@@ -1,0 +1,11 @@
+/* No urlHints rule matches this font, so `fontPreload` still preloads it. */
+@font-face {
+	font-family: "On";
+	src: url(./on.woff2) format("woff2");
+}
+
+/* The `urlHints` rule sets `preload: false` for this font, so no link. */
+@font-face {
+	font-family: "Off";
+	src: url(./off.woff2) format("woff2");
+}
