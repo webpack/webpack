@@ -1,0 +1,11 @@
+[
+	{
+		"mode": "minify",
+		"renderEmbeddedSource": "offers"
+	},
+	{
+		"mode": "minify",
+		"renderEmbeddedSource": "offers",
+		"removeEmptyAttributes": true
+	}
+]

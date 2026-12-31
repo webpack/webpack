@@ -45,7 +45,7 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[29,33]:adoption-agency-1
 ## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"javascript/event-handler":"f(1)"}}}: code
 
 ```
-<p>1<b>2<i onclick=f(1)>3</i></b><i onclick="f( 1 )">4</i>5
+<p>1<b>2<i onclick=f(1)>3</i></b><i onclick=f(1)>4</i>5
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
@@ -57,7 +57,7 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[29,33]:adoption-agency-1
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
-javascript/event-handler:"f( 1 )"
+javascript/event-handler:"f( 1 )" javascript/event-handler:"f( 1 )"
 ```
 
 ## prints {"mode":"copy"}: code

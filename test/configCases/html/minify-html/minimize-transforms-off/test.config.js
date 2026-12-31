@@ -17,9 +17,9 @@ module.exports = {
 
 		// One assertion per switch, naming what it stopped.
 		expect(page).toContain("<!-- an inert comment");
-		// No switch reaches a `style=""`: it is offered as css like an inline
+		// No switch reaches the list in a `style=""`, only its quotes: it is offered as css like an inline
 		// `<style>`, and a caller wanting it kept says so with its own renderer.
-		expect(page).toContain("style=color:red");
+		expect(page).toContain('style="color:red"');
 		expect(page).toContain('href="  /a  "');
 		expect(page).toContain("<li>one</li>");
 		expect(page).toContain('disabled="disabled"');

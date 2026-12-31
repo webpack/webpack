@@ -432,7 +432,7 @@ exports[`ConfigCacheTestCases html minify-html minify-html should compile 23`] =
 exports[`ConfigCacheTestCases html minify-html minify-html should compile 24`] = `
 "<!doctype html><html lang=\\"en\\"><head><title>t</title></head><body>
 <!-- an inert comment, kept because \`comments\` is off -->
-<p style=color:red>a style attribute is minified whatever these switches say</p>
+<p style=\\"color:red\\">a style attribute is minified whatever these switches say</p>
 <ul><li>one</li><li>two</li></ul>
 <input disabled=\\"disabled\\" type=\\"TEXT\\" tabindex=\\" 03 \\" class=\\"  b   a \\">
 <div data-x=\\"plain\\">a value that could go bare keeps its quotes</div>
@@ -605,8 +605,22 @@ Object {
 
 exports[`ConfigCacheTestCases html minify-html minify-html should compile: html-minify-render-embedded-source 1`] = `
 Object {
+  "cloned-before-equals.empty-later.html": "<!doctype html><title>t</title><p><b style=\\"\\" =x>one</b><p><b style=\\"\\" =x>two</b>
+",
+  "cloned-tag.answers-later-quoted.html": "<!doctype html><title>t</title><p><a style=\\"color:red\\" onclick=\\"a()\\" href=\\"data:text/css,color:red\\">one</a><p><a style=\\"color:red\\" onclick=\\"a()\\" href=\\"data:text/css,color:red\\">two</a>
+",
+  "cloned-tag.answers-later.html": "<!doctype html><title>t</title><p><a style=color:red onclick=a() href=data:text/css,color:red>one</a><p><a style=color:red onclick=a() href=data:text/css,color:red>two</a>
+",
+  "cloned-tag.offers.html": "<!doctype html><title>t</title><p><a style=color:red onclick=\\"a( 1 )\\" href=data:text/css,a{color:red}>one</a><p><a style=color:red onclick=\\"a( 1 )\\" href=data:text/css,a{color:red}>two</a>
+",
   "handler-top-level.answers.html": "<form onsubmit=return!1><input></form>",
   "handler-top-level.offers.html": "<form onsubmit=\\"return  false\\"><input></form>",
+  "merged-body.answers-later.html": "<!doctype html><title>t</title><body class=a style=color:red onclick=a()>onetwo
+</body>",
+  "merged-body.offers.html": "<!doctype html><title>t</title><body class=a style=color:red onclick=\\"a( 1 )\\">onetwo
+</body>",
+  "merged-first-body.answers-later.html": "<!doctype html><title>t</title><body style=color:red id=x>onetwo
+</body>",
   "srcdoc-after-slash.declines.html": "<iframe srcdoc=\\"<p>a\\"></iframe>",
   "srcdoc-after-slash.offers.html": "<iframe srcdoc=\\"<p>a\\"></iframe>",
   "srcdoc-bare.declines-later.html": "<p><iframe srcdoc=&lt;p&gt;a></iframe>",
