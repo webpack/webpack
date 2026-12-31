@@ -16,7 +16,8 @@ module.exports = {
 		]
 	},
 	plugins: [
-		new MiniCssExtractPlugin(),
+		// its version for older Node.js runs a child compiler by default
+		new MiniCssExtractPlugin({ experimentalUseImportModule: true }),
 		(compiler) => {
 			compiler.hooks.compilation.tap("Test", (compilation) => {
 				// kept modules pass a watched queue alongside the rebuilds

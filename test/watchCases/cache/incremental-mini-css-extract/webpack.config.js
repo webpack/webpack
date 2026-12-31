@@ -16,5 +16,8 @@ module.exports = {
 			}
 		]
 	},
-	plugins: [new MiniCssExtractPlugin()]
+	plugins: [
+		// its version for older Node.js runs a child compiler by default
+		new MiniCssExtractPlugin({ experimentalUseImportModule: true })
+	]
 };
