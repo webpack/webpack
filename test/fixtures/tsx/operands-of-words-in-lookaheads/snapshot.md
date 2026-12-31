@@ -1,7 +1,7 @@
 ## parses: tree
 
 ```
-Program[0,302] sourceType="module"
+Program[0,606] sourceType="module"
   body[0]: VariableDeclaration[0,57] kind="const"
     declarations: VariableDeclarator[6,56]
       id: Identifier[6,13] name="awaited"
@@ -103,4 +103,98 @@ Program[0,302] sourceType="module"
           typeAnnotation: TSTypeReference[294,295]
             typeName: Identifier[294,295] name="e"
         body: Identifier[299,300] name="a"
+  body[5]: VariableDeclaration[302,351] kind="const"
+    declarations: VariableDeclarator[308,350]
+      id: Identifier[308,313] name="named"
+      init: ArrowFunctionExpression[316,350] expression
+        params: AssignmentPattern[317,341]
+          left: Identifier[317,318] name="a"
+          right: BinaryExpression[321,341] operator="<"
+            left: BinaryExpression[321,331] operator=">"
+              left: BinaryExpression[321,327] operator="<"
+                left: Identifier[321,323] name="of"
+                right: Identifier[326,327] name="b"
+              right: Identifier[330,331] name="c"
+            right: Literal[334,341] raw="/b>[(]/"
+        returnType: TSTypeAnnotation[342,345]
+          typeAnnotation: TSTypeReference[344,345]
+            typeName: Identifier[344,345] name="d"
+        body: Identifier[349,350] name="a"
+  body[6]: VariableDeclaration[352,438] kind="const"
+    declarations: VariableDeclarator[358,437]
+      id: Identifier[358,366] name="property"
+      init: ArrowFunctionExpression[369,437] expression
+        params[0]: AssignmentPattern[370,396]
+          left: Identifier[370,371] name="a"
+          right: BinaryExpression[374,396] operator="<"
+            left: BinaryExpression[374,386] operator=">"
+              left: BinaryExpression[374,382] operator="<"
+                left: MemberExpression[374,378]
+                  object: Identifier[374,375] name="b"
+                  property: Identifier[376,378] name="of"
+                right: Identifier[381,382] name="c"
+              right: Identifier[385,386] name="d"
+            right: Literal[389,396] raw="/c>[(]/"
+        params[1]: AssignmentPattern[398,428]
+          left: Identifier[398,399] name="e"
+          right: BinaryExpression[402,428] operator="<"
+            left: BinaryExpression[402,418] operator=">"
+              left: BinaryExpression[402,414] operator="<"
+                left: ChainExpression[402,410]
+                  expression: MemberExpression[402,410] optional
+                    object: Identifier[402,403] name="b"
+                    property: Identifier[405,410] name="await"
+                right: Identifier[413,414] name="c"
+              right: Identifier[417,418] name="d"
+            right: Literal[421,428] raw="/c>[(]/"
+        returnType: TSTypeAnnotation[429,432]
+          typeAnnotation: TSTypeReference[431,432]
+            typeName: Identifier[431,432] name="f"
+        body: Identifier[436,437] name="a"
+  body[7]: VariableDeclaration[439,500] kind="const"
+    declarations: VariableDeclarator[445,499]
+      id: Identifier[445,451] name="spread"
+      init: ArrowFunctionExpression[454,499] expression
+        params: AssignmentPattern[455,490]
+          left: Identifier[455,456] name="a"
+          right: ArrowFunctionExpression[459,490] expression async
+            body: ArrayExpression[471,490]
+              elements: SpreadElement[472,489]
+                argument: AwaitExpression[475,489]
+                  argument: JSXElement[481,489]
+                    openingElement: JSXOpeningElement[481,484]
+                      name: JSXIdentifier[482,483] name="b"
+                    children: JSXText[484,485] value="'" raw="'"
+                    closingElement: JSXClosingElement[485,489]
+                      name: JSXIdentifier[487,488] name="b"
+        returnType: TSTypeAnnotation[491,494]
+          typeAnnotation: TSTypeReference[493,494]
+            typeName: Identifier[493,494] name="c"
+        body: Identifier[498,499] name="a"
+  body[8]: VariableDeclaration[501,605] kind="const"
+    declarations: VariableDeclarator[507,604]
+      id: Identifier[507,516] name="generator"
+      init: FunctionExpression[520,603] generator
+        body: BlockStatement[533,603]
+          body: VariableDeclaration[536,601] kind="const"
+            declarations: VariableDeclarator[542,600]
+              id: Identifier[542,547] name="inner"
+              init: ArrowFunctionExpression[550,600] expression
+                params: AssignmentPattern[551,591]
+                  left: Identifier[551,552] name="a"
+                  right: JSXElement[555,591]
+                    openingElement: JSXOpeningElement[555,558]
+                      name: JSXIdentifier[556,557] name="b"
+                    children: JSXExpressionContainer[558,587]
+                      expression: FunctionExpression[559,586] generator
+                        body: BlockStatement[572,586]
+                          body: ExpressionStatement[574,584]
+                            expression: YieldExpression[574,583]
+                              argument: Literal[580,583] raw="/'/"
+                    closingElement: JSXClosingElement[587,591]
+                      name: JSXIdentifier[589,590] name="b"
+                returnType: TSTypeAnnotation[592,595]
+                  typeAnnotation: TSTypeReference[594,595]
+                    typeName: Identifier[594,595] name="c"
+                body: Identifier[599,600] name="a"
 ```
