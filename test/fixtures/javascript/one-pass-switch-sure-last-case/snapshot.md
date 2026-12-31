@@ -158,7 +158,7 @@ var log=[];function bar(){return log.push("bar"),0}function one(){return log.pus
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],y;function bar(){return log.push("bar"),0}function one(){return log.push("one"),1}var x=5;switch(1){case bar():case bar():}console.log(x,y,log.join());switch(1){case one():case bar():}console.log("matched",log.join());switch(one()){case bar():case 1:console.log("unknown",log.join())}
+var log=[];function bar(){return log.push("bar"),0}function one(){return log.push("one"),1}var x=5,y;switch(1){case bar():case bar():}console.log(x,y,log.join());switch(1){case one():case bar():}console.log("matched",log.join());switch(one()){case bar():case 1:console.log("unknown",log.join())}
 ```
 
 ## prints {"mode":"copy"}: code

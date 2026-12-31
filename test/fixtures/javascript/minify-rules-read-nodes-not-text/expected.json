@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	},
+	{
+		"relation": "second pass",
+		"contains": "    !function(l){o(\"this\",l),o(l)}(l)}t(3),t(4)",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a method called once off its own object prints as a function called in place, whose body only a second compressing pass inlines"
+	}
+]

@@ -221,13 +221,13 @@ var b=1;do{console.log(function(){return a?"FAIL":a="PASS";try{a=2}catch(a){var 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var b=1;do{console.log(function(){return a?"FAIL":"PASS";var a}())}while(b--);console.log(function(){return["undefined",typeof d,typeof e,1];var d,e}()),console.log(function(){return typeof h;var h}()),console.log(function(n){if(n===1)throw Error("x");if(!n)try{n++}catch(n){var m=3}return[n,m]}(2));
+var b=1;do{console.log(function(){return a?"FAIL":"PASS";var a}())}while(b--);console.log(function(){return[typeof c,typeof d,typeof e,1];var c,d,e}()),console.log(function(){return typeof h;var h}()),console.log(function(n){if(n===1)throw Error("x");if(!n)try{n++}catch(n){var m=3}return[n,m]}(2));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var b=1;do{console.log(function(){return a?"FAIL":"PASS";var a}())}while(b--);function f(x){return["undefined",typeof d,typeof e,x];var d,e}function g(){return typeof h;var h}function k(n){if(n===1)throw Error("x");if(!n)try{n++}catch(n){var m=3}return[n,m]}console.log(f(1)),console.log(g()),console.log(k(2));
+var b=1;do{console.log(function(){return a?"FAIL":"PASS";var a}())}while(b--);function f(x){return[typeof c,typeof d,typeof e,x];var c,d,e}function g(){return typeof h;var h}function k(n){if(n===1)throw Error("x");if(!n)try{n++}catch(n){var m=3}return[n,m]}console.log(f(1)),console.log(g()),console.log(k(2));
 ```
 
 ## prints {"mode":"copy"}: code
