@@ -1028,6 +1028,131 @@ const acceptedValues = (syntax, strict = false) => {
 };
 
 /**
+ * How many components an item of a value can hold, a call being one.
+ * @param {SyntaxNode} node the syntax
+ * @returns {number} the most it holds, `Infinity` where nothing bounds it
+ */
+const mostComponents = (node) => {
+	switch (node.type) {
+		case "literal":
+			return 0;
+		case "type": {
+			const nested = VALUE_CLASSES.has(node.name)
+				? undefined
+				: syntaxes[node.name];
+			return nested === undefined
+				? 1
+				: mostComponents(parseValueSyntax(nested.syntax));
+		}
+		case "property": {
+			const nested = properties[node.name];
+			return nested === undefined
+				? Infinity
+				: mostComponents(
+						parseValueSyntax(/** @type {string} */ (nested.syntax))
+					);
+		}
+		case "group":
+		case "parens":
+			return mostComponents(node.body);
+		case "multiplier":
+			// Each item of a comma list is counted alone.
+			return (node.comma ? 1 : node.max) * mostComponents(node.body);
+		case "oneOf":
+			return Math.max(...node.items.map(mostComponents));
+		case "sequence":
+		case "allOf":
+		case "anyOf": {
+			let most = 0;
+			for (const item of node.items) most += mostComponents(item);
+			return most;
+		}
+		default:
+			return 1;
+	}
+};
+
+/**
+ * The keywords a value can hold with no `/` before them: `auto` is a size in
+ * `mask`, which only a `/` leads to.
+ * @param {string} syntax the value-definition syntax
+ * @returns {Set<string>} the keywords
+ */
+const keywordsBeforeSlash = (syntax) => {
+	/** @type {Set<string>} */
+	const out = new Set();
+	/** @type {Set<string>} */
+	const seen = new Set();
+	/**
+	 * @param {string} source a syntax to read, once
+	 * @returns {void}
+	 */
+	const enter = (source) => {
+		if (seen.has(source)) return;
+		seen.add(source);
+		walk(parseValueSyntax(source));
+	};
+	/**
+	 * @param {SyntaxNode} node the node to read
+	 * @returns {void}
+	 */
+	const walk = (node) => {
+		if (node.type === "keyword") {
+			out.add(node.name);
+		} else if (node.type === "type") {
+			if (!VALUE_CLASSES.has(node.name) && syntaxes[node.name]) {
+				enter(syntaxes[node.name].syntax);
+			}
+		} else if (node.type === "property") {
+			if (properties[node.name]) {
+				enter(/** @type {string} */ (properties[node.name].syntax));
+			}
+		} else if ("items" in node) {
+			for (const item of node.items) {
+				if (item.type === "literal" && item.value === "/") break;
+				walk(item);
+			}
+		} else if (node.type !== "function" && "body" in node) {
+			walk(node.body);
+		}
+	};
+	enter(syntax);
+	return out;
+};
+
+/**
+ * What each property with vendor spellings can hold: how many components at
+ * most, then every keyword, `/keyword` read after a `/` alone and `<type>`. One whose grammar names a
+ * type no dataset writes out is left out, as nothing could be told of it.
+ * @param {[string, [string, [string, number, number][]][]][]} prefixedProperties each property's vendor spellings
+ * @returns {[string, string][]} `[property, "most word <type>..."]`, sorted by property
+ */
+const collectPrefixedPropertyReads = (prefixedProperties) => {
+	/** @type {[string, string][]} */
+	const out = [];
+	for (const [name] of prefixedProperties) {
+		const entry = properties[name];
+		if (entry === undefined || typeof entry.syntax !== "string") continue;
+		const { keywords, classes } = acceptedValues(entry.syntax, true);
+		const leading = keywordsBeforeSlash(entry.syntax);
+		// A call's own arguments say nothing of a component that is no call.
+		const types = [...classes].filter((one) => !one.endsWith("()"));
+		if (types.some((one) => !VALUE_CLASSES.has(one))) continue;
+		out.push([
+			name,
+			[
+				mostComponents(parseValueSyntax(entry.syntax)),
+				...[...keywords]
+					.map((one) => `${leading.has(one) ? "" : "/"}${one.toLowerCase()}`)
+					.sort(),
+				...types.map((one) => `<${one}>`).sort()
+			].join(" ")
+		]);
+	}
+	return out.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+};
+
+/**
  * A slot's list with each `<'property'>` in it spelled out, sorted.
  * @param {string[]} slot the list, as `SUPPLEMENT.slotValues` states it
  * @returns {string[]} the words, calls and types it names
@@ -8928,6 +9053,12 @@ const PREFIX_WINDOW_STARTS = new Uint16Array([${windowStarts.join(", ")}]);
 /** @type {() => Map<string, [string, number][]>} */
 const getPrefixedProperties = memoize(() => ${prefixedPropertiesText});
 
+// What each of those can hold: the most components, then the keywords and
+// \`<type>\`s one that is no call may be. One not listed is not told of.
+const getPrefixedPropertyReads = memoize(() => new Map(${JSON.stringify(
+		collectPrefixedPropertyReads(prefixedProperties)
+	)}));
+
 /** @type {Map<string, [string, number][]>} */
 const PREFIXED_SELECTORS = ${prefixedSelectorsText};
 
@@ -9061,6 +9192,7 @@ module.exports.NUMBER_ARGUMENT_FUNCTIONS = NUMBER_ARGUMENT_FUNCTIONS;\nmodule.ex
 module.exports.PREDEFINED_COLOR_SPACES = PREDEFINED_COLOR_SPACES;
 module.exports.PREFIXED_AT_RULES = PREFIXED_AT_RULES;
 module.exports.getPrefixedProperties = getPrefixedProperties;
+module.exports.getPrefixedPropertyReads = getPrefixedPropertyReads;
 module.exports.PREFIXED_SELECTORS = PREFIXED_SELECTORS;
 module.exports.getPrefixedSpellingKeywords = getPrefixedSpellingKeywords;
 module.exports.PREFIXED_SPELLING_NUMBERS = PREFIXED_SPELLING_NUMBERS;
