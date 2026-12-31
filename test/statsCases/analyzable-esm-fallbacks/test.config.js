@@ -103,8 +103,8 @@ const CASES = {
 	// name nor the depth it is read from, which is all an update brings to a runtime.
 	"hmr-templated-public-path": {
 		file: "main.mjs",
-		expect: "fallback",
-		bailout: "written out of more than the chunk's own file name"
+		expect: "analyzable",
+		contains: /import\("\/assets\/([0-9a-f]+)\/async_js\.\1\.mjs"\)/
 	},
 	"hmr-hashed-css-depth": {
 		file: "js/main.mjs",

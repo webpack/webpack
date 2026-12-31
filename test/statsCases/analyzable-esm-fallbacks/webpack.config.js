@@ -202,9 +202,8 @@ module.exports = [
 		plugins: [new webpack.HotModuleReplacementPlugin()],
 		output: { filename: "js/[name].mjs" }
 	}),
-	// A public path and a chunk name both built from the compilation hash: the fill
-	// reads neither from the chunk's own file name nor from the depth the asset is read
-	// from, which is all an update brings, so the map keeps the runtime form.
+	// Also analyzable where the public path and the chunk name both move with the
+	// compilation hash: an update carries the map again, filled in with the new one.
 	base("hmr-templated-public-path", {
 		plugins: [new webpack.HotModuleReplacementPlugin()],
 		output: {
@@ -212,8 +211,8 @@ module.exports = [
 			chunkFilename: "[name].[fullhash].mjs"
 		}
 	}),
-	// A chunk both initial and loaded through a public path needing a base is at two
-	// urls, which no one literal fits — the bailout names the public paths that would.
+	// One chunk both initial and loaded through a public path needing a base is one file
+	// at two urls, which no one literal fits — the bailout names the public paths that would.
 	base("served-both-ways", {
 		entry: { main: "./index-both", side: "./side-both" },
 		module: { rules: [{ test: /\.txt$/, type: "asset/resource" }] },

@@ -37080,10 +37080,17 @@ declare abstract class RuntimeTemplate {
 
 	/**
 	 * The path back to the output root from the asset this code lands in, quoted. A hot
-	 * update carries a runtime module's code to a file at its own depth, which is not
-	 * the one its chunk sits at, so the path is left to the fill where it may move.
+	 * update carries a runtime module's code to a file at its own depth, fetched through
+	 * `output.publicPath`, so the path is left to the fill where it may move.
 	 */
 	analyzableRootOutputDir(chunk: Chunk, perAsset: boolean): string;
+
+	/**
+	 * A relative `output.publicPath` as an `import()` in this chunk's runtime reads it,
+	 * quoted. A hot update already sits under that path, so what reaches it from there
+	 * is not what reaches it from the chunk, and the fill spells each its own.
+	 */
+	analyzableHotPublicPath(chunk: Chunk): null | string;
 
 	/**
 	 * The `../` path from a chunk's own asset back to the output root. Hashes are

@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix the path a hot update's ESM chunk loader reads chunks through.
+Fix chunk, asset and update paths in ESM output after a hot update.
