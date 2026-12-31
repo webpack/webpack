@@ -335,5 +335,6 @@ module.exports = {
 	isDisposeSymbol,
 	withDropMethods,
 	withImplBlocks,
+	withoutLeftOut,
 	withoutNodeOnlyDocs
 };

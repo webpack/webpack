@@ -223,9 +223,10 @@ Refused as the program compiles, with its place, when a dynamic file may read it
 reads all): an array taken for good (`T[]`, not `Borrowed<T[]>`), one written
 while dynamic code may run, one of instances passed in, one passed to a dynamic
 function or returned by it, a typed array returned, a `Map`, a `Set`, a record, a class extending
-`Error`, a closure given to dynamic code by its name, and one stored that
-captures a function it was lent. Strict top-level code runs as the program
-compiles, so it calls no dynamic function.
+`Error`, a closure given to dynamic code by its name, and a function given to
+one that keeps it past the call, as dynamic code only lends it; a class whose
+constructor does throws when dynamic code makes one. Strict top-level code runs
+as the program compiles, so it calls no dynamic function.
 
 A lent closure's `length` is that of its type. As in strict code alone, what a
 module keeps at its top level is not borrow checked: a dynamic function called
@@ -888,6 +889,7 @@ How a file becomes WebAssembly, or a native program:
 | `strings.js`, `arrays.js`, `maps.js`, `numerals.js`, `errors.js`        | the runtime, of which a program has what it reaches                                                        |
 | `regexp-program.js`, `regexps.js`, `matches.js`                         | regular expressions: built as the program compiles, run by a matcher                                       |
 | `impls.js`, `statics.js`, `steps.js`                                    | drop methods, classes whose instances live as long as the program, and what one file installs into another |
+| `module-state.js`                                                       | finds the borrows of module state that are live where it is given another value                            |
 | `instantiate.js`                                                        | runs a compiled module in Node.js                                                                          |
 | `css-parser.js`, `html-parser.js`, `js-parser.js`, `markdown-parser.js` | webpack's parsers, compiled, behind the API they have as JavaScript                                        |
 

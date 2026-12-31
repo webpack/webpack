@@ -15,7 +15,7 @@
 
 /** @import { f64, i32, i64 } from "./ironclad.d.ts" */
 
-const { f64Bits, f64FromBits } = require("./memory");
+const { f64Bits, f64FromBits, trap } = require("./memory");
 const {
 	stringCharCodeAt,
 	stringLength,
@@ -43,6 +43,41 @@ function stringFromWord(value) {
 	for (let at = count - 1; at >= first; at--) {
 		const next = (rest / 10) | 0;
 		stringSetUnit(text, at, 48 + rest - next * 10);
+		rest = next;
+	}
+	return text;
+}
+
+/**
+ * @param {f64} value an integer
+ * @param {i32} radix from 2 to 36, any other stopping the program as JavaScript throws
+ * @returns {i32} it in that radix, a new string, as `toString(radix)` gives; a fraction stops the program
+ */
+function stringInRadix(value, radix) {
+	const negative = value < 0;
+	const magnitude = negative ? -value : value;
+	if (
+		radix < 2 ||
+		radix > 36 ||
+		magnitude > 9007199254740991 ||
+		Math.floor(magnitude) !== magnitude
+	) {
+		trap();
+	}
+	let count = negative ? 1 : 0;
+	let rest = magnitude;
+	do {
+		count++;
+		rest = Math.floor(rest / radix);
+	} while (rest !== 0);
+	const text = stringNew(count, 1);
+	if (negative) stringSetUnit(text, 0, 45);
+	rest = magnitude;
+	const first = negative ? 1 : 0;
+	for (let at = count - 1; at >= first; at--) {
+		const next = Math.floor(rest / radix);
+		const digit = (rest - next * radix) | 0;
+		stringSetUnit(text, at, digit + (digit < 10 ? 48 : 87));
 		rest = next;
 	}
 	return text;
@@ -1377,6 +1412,7 @@ module.exports = {
 	stringFixed,
 	stringFromInteger,
 	stringFromNumber,
+	stringInRadix,
 	stringPrecision,
 	stringToNumber
 };

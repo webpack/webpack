@@ -17,6 +17,7 @@ const path = require("path");
 const syntax = require("../../../lib/javascript/syntax");
 const LocConverter = require("../../../lib/util/LocConverter");
 const { compile } = require("../compile");
+const { withoutLeftOut } = require("../impls");
 const { checkSubset, emptyFacts } = require("../typecheck");
 const { NEEDS_TYPES, causeOf } = require("./automatic");
 const { readStrict, takeDynamic } = require("./boundary");
@@ -461,6 +462,8 @@ const reportFile = (file, tried, crossing) => {
 			ofClass.set(holder, cause);
 		}
 	}
+	// What only Node.js runs, a `NodeOnly` class among it, is blank there.
+	const kept = withoutLeftOut(code);
 	/** @type {FunctionReport[]} */
 	const reports = functions.map((place) => {
 		const causes = /** @type {Cause[]} */ (inside.get(place));
@@ -474,8 +477,17 @@ const reportFile = (file, tried, crossing) => {
 		) {
 			// No method of a class left out compiles, whatever is in it.
 			const { line: at, column: from } = locations.get(place.start);
-			cause =
-				holder === undefined && place.name.includes(".")
+			const isLeftOut = kept.slice(place.start, place.end).trim() === "";
+			cause = isLeftOut
+				? {
+						line: at,
+						column: from + 1,
+						rule: null,
+						message:
+							"its class is `NodeOnly`, code compiled programs leave out",
+						source: lineAt(code, place.start)
+					}
+				: holder === undefined && place.name.includes(".")
 					? {
 							line: at,
 							column: from + 1,

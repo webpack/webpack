@@ -1,8 +1,7 @@
 "use strict";
 
 // A closure kept past its function, in a field: what it captured is its own, a
-// string by a reference, an array moved in as Rust's `move ||`; kept for good.
-// leaks
+// string by a reference, an array moved in as Rust's `move ||`, freed with it.
 
 // call: counted(1)
 // call: counted(5)

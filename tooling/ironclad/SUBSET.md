@@ -200,8 +200,16 @@ function. Its instances live as long as the program, as Rust's `&'static`
 values do, so copies and drops of them compile to nothing (`statics.js`).
 
 A module `let` may hold an array, a map, an instance or a function, given at its
-declaration or when code runs, and be given another. What it held is not freed
-then, as a borrow of it may be left: Rust's `Box::leak`.
+declaration or when code runs, and be given another. What it held is freed
+then, once the new value is made. Where a borrow of the old one may still be
+read, in the function that replaces it or in one that calls it, the program is
+refused with E0506 at the place that replaces it (`module-state.js`): copy what
+is read later, replace it after the last use, or take it, `const x = held; held
+= null;`, Rust's `mem::take`. A borrow kept in a field or in other module
+state is live for good. Where a host's callback replaces it while strict code
+runs, the old one is freed when the outermost call returns. Typed
+`RawPointer<T>`, the state frees nothing: the leak is in the source, as Rust's
+`static mut X: *mut T`.
 
 A function giving `@returns {CompiledAs<T, value>}` compiles as returning that value, as
 Rust's `#[cfg]` picks code per target: Node.js runs its body, a fast path
@@ -323,7 +331,15 @@ update: a field `S` leaves `undefined` is not written.
 
 A closure stored in a field or module state outlives its function: it takes a
 copy of its function's frame, its numbers copied and its strings given a
-reference more, kept for good until function values have a drop. An array, map
+reference more, and a count of who holds it, Rust's `Rc<dyn Fn>`. The field's
+owner lets go of it when it is dropped or given another, a read into a `const`
+holds it until the block ends, and the last to let go frees the frame and what
+it captured. A closure returned, `const adder = (by) => (n) => n + by;`, or
+written in a record goes with who gets it; one kept in an array or map is
+refused for now. One that reads `this` may be kept in a field of that same
+object alone, and is not counted against it: Rust has no such borrow, so passing
+it on is E0521, as is keeping a function only lent for the call. A parameter a
+function stores is typed as kept, by itself. An array, map
 or instance it captured is E0373 unless it is cast `Move<F>`, Rust's `move ||`,
 which takes it over; one only lent is E0521, and assigning to a captured `let`
 once the closure is made E0506, as the closure would not see it. A
@@ -355,14 +371,27 @@ record that may be absent is one with every field left out, and
 of a number or string is `T | null`. A field written `Boolean(x)` is a `bool`.
 A static method, or a method of a computed name, is left out of its class.
 
+A constant is computed as Node.js does, `6 / 2` too, and one its type does not
+hold, `7 / 2` as an `i32`, is refused where it is read.
+
+A top-level table that writes no type, `const NAMES = { hz: "Hz" }` or `[1,
+2.5]`, takes what its values have in common, numbers meeting as doubles, as a
+`vec![…]`'s type is inferred. One of literals that nothing the program runs
+reads is not built. A parameter `value` of a function giving `@returns {value
+is T}` is lent, as the caller still has what it asked about. Where only some
+classes of a union have the field `kind`, `value.kind !== undefined` tells them
+apart. The two sides of `c ? f(x) : g(x)` each move `x` once, as Rust's `if`
+does; after it, `x` is gone.
+
 A top-level `const` holding `new Class(…)` is an instance the module owns,
 built when the program starts, as Rust's `static`: functions borrow it and
 cannot write it. Typed `Mutable<T>`, it is Rust's `static mut`: functions
 write its fields and lend it mutably. A top-level `let` of a class type,
-`T | null`, is Rust's `static mut X: Option<*mut T>`, unchecked as in
-`unsafe`: it holds a pointer no one frees, a read lends what it points at
-without a borrow check, a borrow stored there copies its pointer, and an
-owned value stored there moves in and is never freed, as `Box::leak`. A loop
+`T | null`, is Rust's `static mut X: Option<Box<T>>`: an owned value stored
+there moves in and is freed when it is given another, by the rule for module
+state above, a read lends what it holds, and a borrow stored there copies its
+pointer, which nothing frees. The fields of a `const` instance stay
+unchecked, as in `unsafe`. A loop
 over a list of a module instance's fields, `Object.keys(S)` perhaps filtered
 by `key !== "name"`, calling a function whose body swaps `S[key]` with
 `other[key]`, is Rust's `mem::swap` of those fields. A `const` naming one,
@@ -392,14 +421,18 @@ stop at the first answer, and `sort` is a stable insertion sort in place. A
 callback taking the array itself, and `filter` over arrays or instances, which
 would own each kept one twice, are refused.
 
+An array of numbers or strings has `concat`, `join`, `reverse`,
+`shift`, `unshift`, `slice`, `indexOf` and `lastIndexOf` too, one of strings a
+`sort` without a callback, by unit as JavaScript's; `[...map.keys()]`,
+`[...map.values()]` and `new Set(array)` copy their items.
+
 A parameter typed as a function, `(name: T) => R`, takes a closure, a callback
 written in place (typed by the parameter) or a top-level function's name, as
 Rust's `&dyn Fn` lends one for the call. Compiled, a function value is an `i64`:
 its index in the module's function table above its frame's pointer, called
 with `call_indirect`; a call that may run a closure stores the caller's slotted
 variables first and reloads them after. A function value is only called or
-passed to a call: kept in a variable, returned or exported, it is refused. A
-closure of a method passed as a value reads `this` from a slot of the method's
+passed to a call, or kept as above; exported, it is refused. A closure of a method passed as a value reads `this` from a slot of the method's
 frame. Its array or instance parameters are lent, so a function passed as a
 value types them `Borrowed<T>`. `Array.from(items, fn)` maps as `items.map(fn)`.
 
@@ -556,7 +589,8 @@ work.
 The subset has `+` between strings, `===` and `!==`, `<`, `<=`, `>` and `>=`
 ordering them unit by unit as JavaScript does, `length`, `charCodeAt`,
 `charAt`, `slice`, `indexOf`, `lastIndexOf`, `startsWith`, `endsWith`,
-`includes`, `repeat`, `trim`, `trimStart`, `trimEnd`, `toLowerCase` and
+`includes`, `repeat`, `padStart`, `padEnd`, `trim`, `trimStart`, `trimEnd`,
+`toLowerCase` and
 `toUpperCase`, template literals, and `switch` on string literals. A template,
 `` `a${b}c` ``, is Rust's `format!`: each part is written as `String(part)`
 writes it. `toLowerCase` and `toUpperCase`
@@ -585,7 +619,8 @@ subset. Each writes and reads exactly what V8 does: a double's digits come from
 exact arithmetic on big integers, as V8's fallback, double-conversion's bignum
 dtoa, finds them (the fewest that read back, a tie made even), and text is
 read to the nearest double, a tie to the even one; `parseInt` in a radix that
-is no power of two adds 32-bit parts in doubles, as V8 does. A `u64` is not
+is no power of two adds 32-bit parts in doubles, as V8 does. `n.toString(radix)`
+writes integers alone: a fraction in another base stops the program. A `u64` is not
 written as text yet.
 
 `Math`'s functions that WebAssembly has instructions for, its rounding ones,

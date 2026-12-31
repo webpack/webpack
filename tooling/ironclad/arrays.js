@@ -184,6 +184,47 @@ function arraySlice(array, start, end) {
 }
 
 /**
+ * @param {i32} first an array of copied items
+ * @param {i32} second another of the same items
+ * @returns {i32} a new array of the first's items, then the second's, as `concat` gives
+ */
+function arrayConcat(first, second) {
+	const joined = arraySlice(first, 0, load32(first + LENGTH));
+	const length = load32(joined + LENGTH);
+	const added = load32(second + LENGTH);
+	if (added === 0) return joined;
+	reserve(joined, length + added);
+	const slot = load32(joined + SLOT);
+	copyBytes(
+		load32(joined + DATA) + length * slot,
+		load32(second + DATA),
+		added * slot
+	);
+	store32(joined + LENGTH, length + added);
+	return joined;
+}
+
+/**
+ * Puts the items in the opposite order, in place, as `reverse` does.
+ * @param {i32} array an array
+ * @returns {void}
+ */
+function arrayReverse(array) {
+	const slot = load32(array + SLOT);
+	let low = load32(array + DATA);
+	let high = low + (load32(array + LENGTH) - 1) * slot;
+	while (low < high) {
+		for (let at = 0; at < slot; at += 4) {
+			const word = load32(low + at);
+			store32(low + at, load32(high + at));
+			store32(high + at, word);
+		}
+		low += slot;
+		high -= slot;
+	}
+}
+
+/**
  * Frees an array's blocks; its items are released before, by their type.
  * @param {i32} array an array, or `0` for none
  * @returns {void}
@@ -228,6 +269,7 @@ function arrayReturn(array) {
 }
 
 module.exports = {
+	arrayConcat,
 	arrayFree,
 	arrayLend,
 	arrayLength,
@@ -236,6 +278,7 @@ module.exports = {
 	arrayPop,
 	arrayPush,
 	arrayReturn,
+	arrayReverse,
 	arraySlice,
 	arraySlot,
 	arraySlotForWrite,

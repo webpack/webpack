@@ -723,6 +723,119 @@ function stringRepeat(text, count) {
 }
 
 /**
+ * @param {i32} text a string
+ * @param {i32} length how long to make it, at least
+ * @param {i32} fill what to fill it with, over and over
+ * @param {boolean} before whether that goes before it
+ * @returns {i32} a new string, as `padStart` or `padEnd` gives
+ */
+function stringPad(text, length, fill, before) {
+	const own = load32(text + LENGTH);
+	const unit = load32(fill + LENGTH);
+	const added = unit === 0 || length <= own ? 0 : length - own;
+	const ownWidth = load8(text + WIDTH);
+	const fillWidth = load8(fill + WIDTH);
+	const padded = stringNew(
+		own + added,
+		added === 0 || ownWidth > fillWidth ? ownWidth : fillWidth
+	);
+	copyUnits(text, 0, own, padded, before ? added : 0);
+	const from = before ? 0 : own;
+	for (let i = 0; i < added; i += unit) {
+		const left = added - i;
+		copyUnits(fill, 0, left < unit ? left : unit, padded, from + i);
+	}
+	return padded;
+}
+
+/**
+ * @param {i32} items where an array's strings are, a word each, `0` for an absent one
+ * @param {i32} count how many
+ * @param {i32} separator what goes between each two
+ * @returns {i32} a new string, as `join` gives
+ */
+function stringsJoin(items, count, separator) {
+	const between = load32(separator + LENGTH);
+	let length = count > 1 ? (count - 1) * between : 0;
+	/** @type {i32} */
+	let width = 1;
+	if (count > 1 && between !== 0) width = load8(separator + WIDTH);
+	for (let i = 0; i < count; i++) {
+		const item = load32(items + i * 4);
+		if (item === 0) continue;
+		length += load32(item + LENGTH);
+		if (load8(item + WIDTH) > width) width = load8(item + WIDTH);
+	}
+	const joined = stringNew(length, width);
+	let at = 0;
+	for (let i = 0; i < count; i++) {
+		if (i !== 0) {
+			copyUnits(separator, 0, between, joined, at);
+			at += between;
+		}
+		const item = load32(items + i * 4);
+		if (item === 0) continue;
+		copyUnits(item, 0, load32(item + LENGTH), joined, at);
+		at += load32(item + LENGTH);
+	}
+	return joined;
+}
+
+/**
+ * Takes one more reference to each string an array copied from another holds.
+ * @param {i32} items where they are, a word each, `0` for an absent one
+ * @param {i32} count how many
+ * @returns {void}
+ */
+function stringsRetain(items, count) {
+	for (let i = 0; i < count; i++) stringRetain(load32(items + i * 4));
+}
+
+/**
+ * Sinks a string to its place in a heap of them, the last in order on top.
+ * @param {i32} items where the strings are, a word each
+ * @param {i32} top which one
+ * @param {i32} count how many the heap holds
+ * @returns {void}
+ */
+function sink(items, top, count) {
+	const text = load32(items + top * 4);
+	let at = top;
+	for (;;) {
+		let child = at * 2 + 1;
+		if (child >= count) break;
+		if (
+			child + 1 < count &&
+			stringCompare(load32(items + child * 4 + 4), load32(items + child * 4)) >
+				0
+		) {
+			child++;
+		}
+		if (stringCompare(load32(items + child * 4), text) <= 0) break;
+		store32(items + at * 4, load32(items + child * 4));
+		at = child;
+	}
+	store32(items + at * 4, text);
+}
+
+/**
+ * Sorts an array's strings by their units, as `sort()` does; equal ones are
+ * alike, so their order cannot be told.
+ * @param {i32} items where they are, a word each
+ * @param {i32} count how many
+ * @returns {void}
+ */
+function stringsSort(items, count) {
+	for (let i = (count >> 1) - 1; i >= 0; i--) sink(items, i, count);
+	for (let last = count - 1; last > 0; last--) {
+		const greatest = load32(items);
+		store32(items, load32(items + last * 4));
+		store32(items + last * 4, greatest);
+		sink(items, 0, last);
+	}
+}
+
+/**
  * Scans for the first unit whose membership in a class is `stop`: a class of
  * ASCII units as four 32-bit words of bits, and whether units past ASCII are in it.
  * @param {i32} text a string
@@ -772,6 +885,7 @@ module.exports = {
 	stringLastIndexOf,
 	stringLength,
 	stringNew,
+	stringPad,
 	stringPointLength,
 	stringRelease,
 	stringRepeat,
@@ -782,5 +896,8 @@ module.exports = {
 	stringStartsWith,
 	stringToLowerCase,
 	stringToUpperCase,
-	stringTrim
+	stringTrim,
+	stringsJoin,
+	stringsRetain,
+	stringsSort
 };

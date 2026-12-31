@@ -22,4 +22,15 @@ class Listener {
 	}
 }
 
-module.exports = { Listener };
+/** @type {Listener | null} */
+let held = null;
+
+/**
+ * @param {(value: i32) => i32} run a function, kept past the call
+ * @returns {void}
+ */
+const hold = (run) => {
+	held = new Listener(run);
+};
+
+module.exports = { Listener, hold };

@@ -991,6 +991,13 @@ const instantiate = (compiled) => {
 			throw error;
 		}
 	};
+	// Kept for a program whose module state a call back from the host may replace.
+	const enter = /** @type {((depth: number) => void) | undefined} */ (
+		instance.exports["ironclad.enter"]
+	);
+	const flush = /** @type {(() => void) | undefined} */ (
+		instance.exports["ironclad.flush"]
+	);
 	/** @type {Record<string, (...args: unknown[]) => unknown>} */
 	const functions = {};
 	for (const name of Object.keys(compiled.exports)) {
@@ -1049,6 +1056,7 @@ const instantiate = (compiled) => {
 				return copy;
 			});
 			calls.depth++;
+			if (enter !== undefined) enter(calls.depth);
 			try {
 				const result = callRaising(fn, values);
 				// A returned instance moves to JavaScript: its facade owns it until released.
@@ -1067,7 +1075,9 @@ const instantiate = (compiled) => {
 				return text;
 			} finally {
 				calls.depth--;
+				if (enter !== undefined) enter(calls.depth);
 				if (calls.depth === 0) {
+					if (flush !== undefined) flush();
 					if (lentArrays.size > 0) returnArrays();
 					if (lentTexts.size > 0) {
 						for (const copy of lentTexts.values()) release(copy);

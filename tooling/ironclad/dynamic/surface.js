@@ -19,7 +19,7 @@ const {
 	unionLiteralOf,
 	unwrapped
 } = require("../type-text");
-const { functionOf } = require("../typecheck");
+const { functionOf, keepsParameter } = require("../typecheck");
 
 /** @import { ExposedMethod } from "../compile.js" */
 /** @import { Facts, ParameterMode, Signature } from "../typecheck.js" */
@@ -460,11 +460,12 @@ class Surface {
 	 * @param {number} place its file's place
 	 * @returns {{ parameters: Crossing[], returns: Crossing } | string} it as both sides know it, or why it does not cross
 	 */
-	shapeOf(
-		{ parameters, returns, required, modes, rest },
-		{ parameters: names, defaults, isPlain },
-		place
-	) {
+	shapeOf(signature, { parameters: names, defaults, isPlain }, place) {
+		const { parameters, returns, required, modes, rest } = signature;
+		const held = parameters.findIndex((_, i) => keepsParameter(signature, i));
+		if (held !== -1) {
+			return `keeps \`${names[held]}\`, a function dynamic code only lends for the call`;
+		}
 		const calls =
 			this.calling.has(place) ||
 			parameters.some((type) => functionOf(unwrapped(type)) !== null);

@@ -991,7 +991,6 @@ describe("ironclad/compile", () => {
 				"refused.js:54:9: CallExpression is not supported yet",
 				"refused.js:62:6: a variable needs a number type and an initial value",
 				"refused.js:70:24: a default is a number or `{}` for now",
-				"refused.js:86:13: an expression needs a number type",
 				"refused.js:94:10: a conversion from `i64` to `f64` is not supported yet",
 				"refused.js:101:9: Literal is not supported yet",
 				"refused.js:110:9: LogicalExpression is not supported yet",
@@ -1008,7 +1007,6 @@ describe("ironclad/compile", () => {
 				"refused.js:243:9: MemberExpression is not supported yet",
 				"refused.js:251:9: CallExpression is not supported yet",
 				"refused.js:259:9: CallExpression is not supported yet",
-				"refused.js:266:9: `HALF`: a module-level constant needs a number type and a value computed from literals and constants",
 				"refused.js:269:1: an export needs to name a function",
 				"refused.js:281:2: `missing` is not a function in this file",
 				"refused.js:294:2: an export needs to name a function",
@@ -1970,9 +1968,7 @@ describe("ironclad/compiled programs", () => {
 		};
 		await expect(compiled("refused-function-values")).rejects.toThrow(
 			[
-				"refused-function-values.js:30:16: a function value is only called, or passed to a call, yet",
 				"refused-function-values.js:55:17: a function value lends what it takes: type an array or instance parameter `Borrowed<T>`",
-				"refused-function-values.js:63:15: a function value is a closure, a callback written in place or a function's name yet",
 				"refused-function-values.js:79:9: `make` takes 0 arguments",
 				"refused-function-values.js:86:22: a parameter needs a name and a number type",
 				"refused-function-values.js:95:28: a function replacing reads the match and its groups only, not the offset or text yet",
@@ -4692,30 +4688,10 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
-	it("matches Node.js on spread arrays and sets, and refuses a set of doubles spread", async () => {
+	it("matches Node.js on spread arrays and sets", async () => {
 		expect(
 			await differences("spreads", callsOf("spread", [[5], [-1]]))
 		).toEqual([]);
-		const { compile } = require("../../../tooling/ironclad/compile");
-		await expect(
-			compile(
-				[
-					'"use strict";',
-					"/** @returns {number} a set of doubles spread */",
-					"function spreadMap() {",
-					"\t/** @type {Set<number>} */",
-					"\tconst table = new Set([1.5]);",
-					"\t/** @type {number[]} */",
-					"\tconst items = [...table];",
-					"\treturn items.length;",
-					"}",
-					"module.exports = { spreadMap };"
-				].join("\n"),
-				"spread-map.js"
-			)
-		).rejects.toThrow(
-			"spread-map.js:7:20: a spread gives the numbers or strings of an array, or of a set of them, yet"
-		);
 	});
 
 	it("matches Node.js on dictionaries: `Record<string, V>` made, written and read by key", async () => {

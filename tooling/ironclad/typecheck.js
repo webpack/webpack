@@ -434,8 +434,16 @@ const isPropertyName = (site) => {
  * @property {boolean[]=} made each parameter whose default the callee makes, as `count = list.length`: `T | undefined` to a call, a `T` in the body
  * @property {boolean=} lendsThis whether a method returns only `this`, lent back to the caller as Rust's `&Self`
  * @property {boolean=} diverges whether it never returns, written `@returns {never}`: Rust's `!`
+ * @property {(boolean | KeptBy[] | undefined)[]=} keeps each function it takes that outlives the call: stored, returned, or passed to what may keep it
  * @property {boolean[]=} once each parameter typed `Once<F>`, Rust's `FnOnce`: called or handed on at most once
  * @property {(number | boolean | undefined)[]=} defaults each parameter's default written as a number or boolean literal, passed when a call leaves it out
+ */
+
+/**
+ * A call passing a function parameter on, which keeps it where the called one does.
+ * @typedef {object} KeptBy
+ * @property {() => Signature | undefined} called what it calls, known once each file is read
+ * @property {number} index the argument's place
  */
 
 /** @typedef {"move" | "moveMut" | "borrow" | "borrowMut"} ParameterMode */
@@ -535,6 +543,8 @@ const STRING_METHODS = new Map(
 		["codePointAt", ["i32"], "i32 | undefined"],
 		["endsWith", ["string", "i32"], "bool"],
 		["lastIndexOf", ["string", "i32"], "i32"],
+		["padEnd", ["i32", "string"], "string"],
+		["padStart", ["i32", "string"], "string"],
 		["repeat", ["i32"], "string"],
 		["toUpperCase", [], "string"],
 		["trim", [], "string"],
@@ -642,7 +652,19 @@ const MATH_CONSTANTS = new Map([
 /** @type {Map<string, Map<string, number>>} */
 const GLOBAL_CONSTANTS = new Map([
 	["Math", MATH_CONSTANTS],
-	["Number", new Map([["NaN", Number.NaN]])]
+	[
+		"Number",
+		new Map([
+			["EPSILON", Number.EPSILON],
+			["MAX_SAFE_INTEGER", Number.MAX_SAFE_INTEGER],
+			["MAX_VALUE", Number.MAX_VALUE],
+			["MIN_SAFE_INTEGER", Number.MIN_SAFE_INTEGER],
+			["MIN_VALUE", Number.MIN_VALUE],
+			["NEGATIVE_INFINITY", Number.NEGATIVE_INFINITY],
+			["NaN", Number.NaN],
+			["POSITIVE_INFINITY", Number.POSITIVE_INFINITY]
+		])
+	]
 ]);
 
 // A closure's type, its function's range after it: the key of its signature too.
@@ -1745,6 +1767,24 @@ const functionOf = (type) => {
 	// A function or an array is called as its function; its array, at no table index, traps.
 	const either = arrayOrFunctionOf(type);
 	return functionType(either === null ? type : either.fn);
+};
+
+/**
+ * @param {Signature} signature a function's signature
+ * @param {number} i a parameter's place
+ * @param {Set<string>=} seen each signature and place asked already, by a call that comes back to it
+ * @returns {boolean} whether a function passed there outlives the call, as Rust's `F: 'static`
+ */
+const keepsParameter = (signature, i, seen = new Set()) => {
+	const kept = signature.keeps === undefined ? undefined : signature.keeps[i];
+	if (kept === undefined || typeof kept === "boolean") return kept === true;
+	return kept.some(({ called, index }) => {
+		const next = called();
+		if (next === undefined) return false;
+		const key = `${functionTypeOf(next)}${index}`;
+		if (seen.has(key)) return false;
+		return keepsParameter(next, index, seen.add(key));
+	});
 };
 
 /**
@@ -3707,10 +3747,17 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		/** @type {Map<string, string>} */
 		const marked = new Map();
 		for (const { kind, name } of namedMarkers(doc)) marked.set(name, kind);
+		const guard = /^\s*(?:asserts\s+)?([A-Za-z_$][\w$]*)\s+is\s/.exec(
+			String(given)
+		);
+		const guarded = guard === null ? null : guard[1];
 		/** @type {ParameterMode[]} */
 		const modes = names.map((_, i) => {
 			const mode = marked.get(tagged[i]);
 			if (mode === "borrow" || mode === "borrowMut") return mode;
+			// `@returns {value is T}` tells the caller of a value it still has: lent,
+			// as Rust's `fn is_t(value: &V) -> bool`.
+			if (mode === undefined && guarded === tagged[i]) return "borrow";
 			return mode === "mut" ? "moveMut" : "move";
 		});
 		const required = rest ? names.length - 1 : requiredCount(doc, names);
@@ -3740,6 +3787,11 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			);
 		}
 		const diverges = String(types.tagType(doc, "returns")).trim() === "never";
+		const keeps = parameters.map((type, i) =>
+			names[i] !== "" && type !== null && functionOf(unwrapped(type)) !== null
+				? keptUses(site, fn, names[i], className)
+				: undefined
+		);
 		return {
 			names,
 			signature: {
@@ -3756,9 +3808,136 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					once: names.map((_, i) => marked.get(tagged[i]) === "once")
 				}),
 				...(diverges && { diverges }),
+				...(keeps.some((kept) => kept !== undefined) && { keeps }),
 				...(defaults.some((value) => value !== undefined) && { defaults })
 			}
 		};
+	};
+
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @param {number} fn a function
+	 * @param {string} name a parameter holding a function
+	 * @param {string | null} className the class whose method it is
+	 * @returns {boolean | KeptBy[] | undefined} whether the function outlives the call: `true` when it is stored or returned, the calls it is passed to, `undefined` when it is only called
+	 */
+	const keptUses = (site, fn, name, className) => {
+		/** @type {Set<string>} */
+		const names = new Set([name]);
+		/** @type {KeptBy[]} */
+		const passed = [];
+		let stored = false;
+		/**
+		 * @param {number} node a node
+		 * @returns {boolean} whether one of the names is read in it
+		 */
+		const reads = (node) => {
+			if (site.type(node) === NodeType.Identifier) {
+				return names.has(site.name(node));
+			}
+			for (const child of site.children(node)) if (reads(child)) return true;
+			return false;
+		};
+		/**
+		 * @param {number} node an expression, `0` for none
+		 * @returns {boolean} whether it gives the function, or a closure calling it
+		 */
+		const gives = (node) => {
+			if (node === 0) return false;
+			switch (site.type(node)) {
+				case NodeType.Identifier:
+					return names.has(site.name(node));
+				case NodeType.ArrowFunctionExpression:
+				case NodeType.FunctionExpression:
+					return reads(node);
+				case NodeType.ParenthesizedExpression:
+					return gives(site.field(0, Field.expression, node));
+				case NodeType.ConditionalExpression:
+					return (
+						gives(site.field(0, Field.consequent, node)) ||
+						gives(site.field(0, Field.alternate, node))
+					);
+				case NodeType.LogicalExpression:
+					return (
+						gives(site.field(0, Field.left, node)) ||
+						gives(site.field(0, Field.right, node))
+					);
+				case NodeType.AssignmentExpression:
+					return gives(site.field(0, Field.right, node));
+				default:
+					return false;
+			}
+		};
+		/**
+		 * @param {number} node a call or `new`
+		 * @returns {(() => Signature | undefined) | null} what it calls, `null` for a collection's method that keeps what it is given
+		 */
+		const calledBy = (node) => {
+			const callee = site.field(0, Field.callee, node);
+			if (site.type(callee) === NodeType.Super) {
+				return () =>
+					methodOf(parents.get(String(className)) || "", "constructor");
+			}
+			if (site.type(callee) === NodeType.Identifier) {
+				const called = site.name(callee);
+				return site.type(node) === NodeType.NewExpression
+					? () => methodOf(called, "constructor")
+					: () => signatures.get(called);
+			}
+			if (
+				site.type(callee) !== NodeType.MemberExpression ||
+				site.flag(Flag.computed, callee)
+			) {
+				return () => undefined;
+			}
+			const method = site.name(site.field(0, Field.property, callee));
+			if (
+				site.type(site.field(0, Field.object, callee)) ===
+				NodeType.ThisExpression
+			) {
+				return () => methodOf(String(className), method);
+			}
+			return /^(?:push|unshift|set|add)$/.test(method) ? null : () => undefined;
+		};
+		/** @param {number} node a node */
+		const visit = (node) => {
+			const type = site.type(node);
+			if (type === NodeType.VariableDeclarator) {
+				const id = site.field(0, Field.id, node);
+				if (
+					site.type(id) === NodeType.Identifier &&
+					gives(site.field(0, Field.init, node))
+				) {
+					names.add(site.name(id));
+				}
+			} else if (type === NodeType.AssignmentExpression) {
+				if (gives(site.field(0, Field.right, node))) stored = true;
+			} else if (type === NodeType.Property) {
+				if (gives(site.field(0, Field.value, node))) stored = true;
+			} else if (type === NodeType.ArrayExpression) {
+				for (let i = 0; i < site.fieldCount(Field.elements, node); i++) {
+					if (gives(site.field(i, Field.elements, node))) stored = true;
+				}
+			} else if (type === NodeType.ReturnStatement) {
+				if (gives(site.field(0, Field.argument, node))) stored = true;
+			} else if (type === NodeType.ArrowFunctionExpression) {
+				if (gives(site.field(0, Field.body, node))) stored = true;
+			} else if (
+				type === NodeType.CallExpression ||
+				type === NodeType.NewExpression
+			) {
+				for (let i = 0; i < site.fieldCount(Field.arguments, node); i++) {
+					if (!gives(site.field(i, Field.arguments, node))) continue;
+					const called = calledBy(node);
+					if (called === null) stored = true;
+					else passed.push({ called, index: i });
+				}
+			}
+			for (const child of site.children(node)) visit(child);
+		};
+		visit(fn);
+		if (stored) return true;
+		return passed.length > 0 ? passed : undefined;
 	};
 
 	/**
@@ -4201,6 +4380,14 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 									own.returns
 								),
 								modes: positions.map((place) => own.modes[place]),
+								...(own.keeps !== undefined && {
+									keeps: positions.map(
+										(place) =>
+											/** @type {NonNullable<Signature["keeps"]>} */ (
+												own.keeps
+											)[place]
+									)
+								}),
 								mutatesThis: false,
 								drops: false,
 								required: positions.filter((place) => place < required).length
@@ -4287,6 +4474,103 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 	};
 
 	/**
+	 * @param {string} first a type
+	 * @param {string} second another
+	 * @returns {string | null} the one type values of both have, `null` for none: numbers meet as doubles, arrays, sets and maps by what they hold
+	 */
+	const metTypes = (first, second) => {
+		if (first === second) return first;
+		if (DOUBLES.has(first) && DOUBLES.has(second)) return "f64";
+		const items = [listElement(first), listElement(second)];
+		if (items[0] !== null && items[1] !== null) {
+			const met = metTypes(items[0], items[1]);
+			return met === null ? null : `Array<${met}>`;
+		}
+		const members = [setElement(first), setElement(second)];
+		if (members[0] !== null && members[1] !== null) {
+			const met = metTypes(members[0], members[1]);
+			return met === null ? null : `Set<${met}>`;
+		}
+		return null;
+	};
+
+	/**
+	 * The type of a module-level table that writes none, from what it holds, as
+	 * Rust infers a `vec![…]`'s and TypeScript this one's.
+	 * @param {JavascriptPath} site the path
+	 * @param {number} node an array literal, a `new Set(…)` or a `new Map(…)`, or what one holds
+	 * @returns {string | null} its type, `null` where something in it is of none
+	 */
+	const inferredTable = (site, node) => {
+		/**
+		 * @param {number} list an array literal
+		 * @param {(item: number) => string | null} typeOfItem gives an item's type
+		 * @returns {string | null} the one type its items have
+		 */
+		const shared = (list, typeOfItem) => {
+			/** @type {string | null} */
+			let met = null;
+			for (let i = 0; i < site.fieldCount(Field.elements, list); i++) {
+				const item = site.field(i, Field.elements, list);
+				if (item === 0 || site.type(item) === NodeType.SpreadElement) {
+					return null;
+				}
+				const type = typeOfItem(item);
+				if (type === null) return null;
+				met = met === null ? type : metTypes(met, type);
+				if (met === null) return null;
+			}
+			return met;
+		};
+		/**
+		 * @param {number} value a value the table holds
+		 * @returns {string | null} its type
+		 */
+		const held = (value) => {
+			const named =
+				site.type(value) === NodeType.Identifier
+					? constants.get(site.name(value))
+					: undefined;
+			return named === "string" || named === "bool"
+				? named
+				: inferredTable(site, value) || constantType(site, value);
+		};
+		if (site.type(node) === NodeType.ArrayExpression) {
+			const item = shared(node, held);
+			return item === null ? null : `Array<${item}>`;
+		}
+		if (
+			site.type(node) !== NodeType.NewExpression ||
+			site.type(site.field(0, Field.callee, node)) !== NodeType.Identifier ||
+			site.fieldCount(Field.arguments, node) !== 1
+		) {
+			return null;
+		}
+		const name = site.name(site.field(0, Field.callee, node));
+		const items = site.field(0, Field.arguments, node);
+		if (site.type(items) !== NodeType.ArrayExpression) return null;
+		if (name === "Set") {
+			const item = shared(items, held);
+			return item === null ? null : `Set<${item}>`;
+		}
+		if (name !== "Map") return null;
+		/**
+		 * @param {number} at which half of each pair
+		 * @returns {string | null} the one type it has
+		 */
+		const half = (at) =>
+			shared(items, (pair) =>
+				site.type(pair) === NodeType.ArrayExpression &&
+				site.fieldCount(Field.elements, pair) === 2
+					? held(site.field(at, Field.elements, pair))
+					: null
+			);
+		const key = half(0);
+		const value = half(1);
+		return key === null || value === null ? null : `Map<${key}, ${value}>`;
+	};
+
+	/**
 	 * A module-level table of literals: an array, a `Set` of literals or of a
 	 * constant array, or a `Map` of literal pairs.
 	 * @param {JavascriptPath} site the path
@@ -4295,6 +4579,10 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 	 * @returns {string | null} its type, `null` when it is none of these
 	 */
 	const tableType = (site, init, declared) => {
+		if (declared === null) {
+			const inferred = inferredTable(site, init);
+			if (inferred !== null) return inferred;
+		}
 		/**
 		 * @param {number} node an array literal
 		 * @returns {number[]} its items
@@ -4471,9 +4759,15 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			case NodeType.BinaryExpression: {
 				const left = constantType(site, site.field(0, Field.left, node));
 				const right = constantType(site, site.field(0, Field.right, node));
-				if (left === null || left !== right) return null;
+				if (left === null || right === null) return null;
+				const operator = String(site.textOf(Part.operator, node));
 				// `>>>` gives a `u32`, as it does in a function.
-				return site.textOf(Part.operator, node) === ">>>" ? "u32" : left;
+				if (operator === ">>>") return left === right ? "u32" : null;
+				if (DOUBLES.has(left) && DOUBLES.has(right)) {
+					if (BITWISE.has(operator)) return left === right ? left : "i32";
+					if (operator === "/" || left !== right) return "f64";
+				}
+				return left === right ? left : null;
 			}
 			default:
 				return null;
@@ -5162,6 +5456,100 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		/** @type {Set<number>} */
 		const numberKeyed = new Set();
 
+		// Each comparison with `null` beside one of the same value with `undefined`.
+		/** @type {Set<number>} */
+		const pairedTests = new Set();
+		/**
+		 * Finds `x !== null && x !== undefined`, or `=== … ||`: together they ask
+		 * whether there is anything, which a `T | null | undefined` does tell.
+		 * @param {number} node an `&&` or `||`
+		 */
+		const pairTests = (node) => {
+			const operator = site.textOf(Part.operator, node);
+			const compared = operator === "&&" ? "!==" : "===";
+			/** @type {Map<string, [number, boolean]>} */
+			const found = new Map();
+			/** @param {number} part an operand, or a chain of them */
+			const visit = (part) => {
+				if (
+					site.type(part) === NodeType.LogicalExpression &&
+					site.textOf(Part.operator, part) === operator
+				) {
+					visit(site.field(0, Field.left, part));
+					visit(site.field(0, Field.right, part));
+					return;
+				}
+				if (
+					site.type(part) !== NodeType.BinaryExpression ||
+					site.textOf(Part.operator, part) !== compared
+				) {
+					return;
+				}
+				const tested = site.field(0, Field.left, part);
+				const nothing = site.field(0, Field.right, part);
+				if (pathOf(tested) === null || !isAbsentLiteral(nothing)) return;
+				const name = site.source(site.start(tested), site.end(tested));
+				const isNull = site.type(nothing) === NodeType.Literal;
+				const other = found.get(name);
+				if (other === undefined) {
+					found.set(name, [part, isNull]);
+				} else if (other[1] !== isNull) {
+					pairedTests.add(part);
+					pairedTests.add(other[0]);
+				}
+			};
+			visit(node);
+		};
+
+		/**
+		 * @param {number} node one side of a choice
+		 * @returns {boolean} whether it takes its shape from what it is stored as: a literal, nothing, or a choice of those
+		 */
+		const isShapedLater = (node) =>
+			isAbsentLiteral(node) ||
+			objectItems.has(node) ||
+			arrayItems.has(node) ||
+			(site.type(node) === NodeType.ConditionalExpression &&
+				decidedTruth(site.field(0, Field.test, node)) === undefined &&
+				isShapedLater(site.field(0, Field.consequent, node)) &&
+				isShapedLater(site.field(0, Field.alternate, node)));
+
+		/**
+		 * `items.map((item) => …)` stored as numbers of a wider type: its callback
+		 * gives each as one, as Rust infers a closure's return from where it goes.
+		 * @param {string} target the type it is stored as
+		 * @param {Typed} value its type
+		 * @param {number} node the call
+		 * @returns {boolean} whether it was one, now typed as the target
+		 */
+		const widensMap = (target, value, node) => {
+			if (
+				value.type === null ||
+				site.type(node) !== NodeType.CallExpression ||
+				!DOUBLES.has(String(listElement(target))) ||
+				!SMALL_INTEGERS.has(String(listElement(value.type)))
+			) {
+				return false;
+			}
+			const callee = site.field(0, Field.callee, node);
+			const count = site.fieldCount(Field.arguments, node);
+			const fn = count === 0 ? 0 : site.field(count - 1, Field.arguments, node);
+			if (
+				fn === 0 ||
+				!isFunctionNodeAt(site, fn) ||
+				site.type(callee) !== NodeType.MemberExpression ||
+				site.flag(Flag.computed, callee) ||
+				!/^(?:map|from)$/.test(site.name(site.field(0, Field.property, callee)))
+			) {
+				return false;
+			}
+			const callback = signatures.get(`${CLOSURE}${rangeKey(site, fn)}`);
+			if (callback === undefined) return false;
+			callback.returns = listElement(target);
+			if (facts) facts.types.set(rangeKey(site, node), target);
+			return true;
+		};
+
 		/**
 		 * @param {string | null} target the type a value is stored as
 		 * @param {Typed} value the value
@@ -5193,6 +5581,35 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				return;
 			}
 			if (target === null || target === "void") return;
+			// A closure written where a function goes, in a record, a `return` or one
+			// side of a choice: checked as the function type it goes in as.
+			if (isFunctionNodeAt(site, node)) {
+				const kept = functionOf(unwrapped(target));
+				if (kept !== null) {
+					const key = rangeKey(site, node);
+					if (!signatures.has(`${CLOSURE}${key}`)) {
+						checkCallback(node, kept.parameters, kept.returns, true);
+					}
+					if (facts) facts.types.set(key, target);
+					return;
+				}
+			}
+			if (
+				site.type(node) === NodeType.ConditionalExpression &&
+				functionOf(unwrapped(target)) !== null
+			) {
+				const sides = [
+					site.field(0, Field.consequent, node),
+					site.field(0, Field.alternate, node)
+				];
+				if (sides.some((side) => isFunctionNodeAt(site, side))) {
+					for (const side of sides) {
+						if (!isAbsentLiteral(side)) store(target, typeOf(side), side);
+					}
+					if (facts) facts.types.set(rangeKey(site, node), target);
+					return;
+				}
+			}
 			// `c ? { … } : undefined`: each literal side shaped as what it is stored as.
 			if (site.type(node) === NodeType.ConditionalExpression) {
 				const sides = [
@@ -5205,14 +5622,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					if (facts) facts.types.set(rangeKey(site, node), target);
 					return;
 				}
-				if (
-					sides.every(
-						(side) =>
-							isAbsentLiteral(side) ||
-							objectItems.has(side) ||
-							arrayItems.has(side)
-					)
-				) {
+				if (sides.every(isShapedLater)) {
 					for (const side of sides) {
 						if (!isAbsentLiteral(side)) store(target, value, side);
 					}
@@ -5295,7 +5705,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				if (facts) facts.types.set(rangeKey(site, node), target);
 				return;
 			}
-			if (value.type === null) return;
+			if (value.type === null || widensMap(target, value, node)) return;
 			// A value goes where it may be `undefined`, as `Some(value)` does; one
 			// that may be `undefined` goes where it may not as what it holds, as `unwrap`.
 			// The string of a number union goes in as the union's own NaN.
@@ -5646,6 +6056,23 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		};
 
 		/**
+		 * @param {string} type an array's item type
+		 * @returns {boolean} whether it is a string, perhaps absent
+		 */
+		const isTextItem = (type) =>
+			type === "string" || optionalBase(type) === "string";
+
+		/**
+		 * @param {number} node what is spread
+		 * @returns {string | null} the type of each item of a map's `keys()` or `values()`, or a set's
+		 */
+		const iteratedItem = (node) => {
+			if (site.type(node) !== NodeType.CallExpression) return null;
+			const items = iteratedTypes(node);
+			return items === null || items.length !== 1 ? null : items[0];
+		};
+
+		/**
 		 * @param {number} node an array literal
 		 * @param {string} type the array type it is declared as
 		 * @returns {Typed} that type, each item checked against its element type
@@ -5658,7 +6085,15 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				if (item === 0) continue;
 				if (site.type(item) === NodeType.SpreadElement) {
 					const spread = typeOf(site.field(0, Field.argument, item)).type;
-					store(element, of(listElement(spread) || setElement(spread)), item);
+					store(
+						element,
+						of(
+							listElement(spread) ||
+								setElement(spread) ||
+								iteratedItem(site.field(0, Field.argument, item))
+						),
+						item
+					);
 				} else {
 					store(element, typeOf(item), item);
 				}
@@ -5728,9 +6163,9 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				if (method === "entries" && mapped !== null) {
 					return [mapped.key, mapped.value];
 				}
-				return (method === "keys" || method === "values") && element !== null
-					? [element]
-					: null;
+				if ((method === "keys" || method === "values") && element !== null) {
+					return [element];
+				}
 			}
 			// One that may be `null` is iterated as what it holds.
 			const type = unwrapped(typeOf(node).type);
@@ -6032,7 +6467,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					property === "slice" &&
 					args.length <= 2 &&
 					isValueType(listed) &&
-					(optionalBase(listed) || listed) !== "string"
+					functionOf(unwrapped(listed)) === null
 				) {
 					for (const [i, arg] of args.entries()) {
 						store("i32", arg, site.field(i, Field.arguments, node));
@@ -6054,7 +6489,46 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					}
 					return of("void");
 				}
-				return property === "pop" && args.length === 0 ? of(listed) : UNKNOWN;
+				// `items.concat(more)`: a new array of both's items.
+				if (
+					property === "concat" &&
+					args.length === 1 &&
+					(args[0].type === receiver ||
+						arrayItems.has(site.field(0, Field.arguments, node))) &&
+					isValueType(listed) &&
+					functionOf(unwrapped(listed)) === null
+				) {
+					store(receiver, args[0], site.field(0, Field.arguments, node));
+					return of(/** @type {string} */ (receiver));
+				}
+				if (property === "join" && args.length <= 1 && isTextItem(listed)) {
+					if (args.length === 1) {
+						store("string", args[0], site.field(0, Field.arguments, node));
+					}
+					return of("string");
+				}
+				// In place, giving the array itself.
+				if (
+					args.length === 0 &&
+					(property === "reverse" ||
+						(property === "sort" && listed === "string"))
+				) {
+					return of(receiver);
+				}
+				if (property === "lastIndexOf" && args.length === 1) {
+					if (!isValueType(listed) || optionalBase(listed) !== null) {
+						return UNKNOWN;
+					}
+					store(listed, args[0], site.field(0, Field.arguments, node));
+					return of("i32");
+				}
+				if (property === "unshift" && args.length === 1) {
+					store(listed, args[0], site.field(0, Field.arguments, node));
+					return of("i32");
+				}
+				return (property === "pop" || property === "shift") && args.length === 0
+					? of(listed)
+					: UNKNOWN;
 			}
 			const mapped = mapTypes(receiver);
 			const key = mapped === null ? setElement(receiver) : mapped.key;
@@ -6186,7 +6660,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			if (
 				receiver !== null &&
 				NUMBER_TYPES.has(receiver) &&
-				((property === "toString" && args.length === 0) ||
+				((property === "toString" && args.length < 2) ||
 					((property === "toFixed" || property === "toPrecision") &&
 						args.length === 1))
 			) {
@@ -6578,7 +7052,8 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 						])) {
 							if (
 								isAbsentLiteral(site.field(0, other, node)) &&
-								String(tested.type).endsWith(" | null | undefined")
+								String(tested.type).endsWith(" | null | undefined") &&
+								!pairedTests.has(node)
 							) {
 								report(
 									"mismatched-types",
@@ -6591,6 +7066,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					return typeOfBinary(operator, left, right, node);
 				}
 				case NodeType.LogicalExpression: {
+					pairTests(node);
 					// `typeof x === "number" || …` of a number: the left decides, and the
 					// right is never read, as an `if` it decides leaves a branch.
 					const operator = site.textOf(Part.operator, node);
@@ -6984,7 +7460,11 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 							item === 0
 								? UNKNOWN
 								: site.type(item) === NodeType.SpreadElement
-									? of(listElement(spread) || setElement(spread))
+									? of(
+											listElement(spread) ||
+												setElement(spread) ||
+												iteratedItem(site.field(0, Field.argument, item))
+										)
 									: typeOf(item);
 						items.push([item, typed]);
 					}
@@ -7158,6 +7638,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 						}
 						const held = typeOf(other);
 						if (listElement(held.type) === null) break;
+						typeOf(empty);
 						if (facts) {
 							facts.types.set(
 								rangeKey(site, empty),
@@ -7585,7 +8066,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			if (property === "map") {
 				return of(returns === null ? null : `Array<${returns}>`);
 			}
-			if (property === "filter") return of(receiver);
+			if (property === "filter" || property === "sort") return of(receiver);
 			if (property === "find") return of(optionalOf(listed));
 			if (property === "findIndex") return of("i32");
 			if (property === "some" || property === "every") return of("bool");
@@ -8189,6 +8670,22 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			}
 		};
 
+		/**
+		 * @param {number} node an array literal
+		 * @returns {boolean} whether an item, or one of an array in it, is computed, `216 / 24389`
+		 */
+		const computes = (node) => {
+			for (const item of site.children(node)) {
+				if (
+					site.type(item) === NodeType.BinaryExpression ||
+					(site.type(item) === NodeType.ArrayExpression && computes(item))
+				) {
+					return true;
+				}
+			}
+			return false;
+		};
+
 		if (program) {
 			// Declarations are typed above; the code between them runs once, at start.
 			const count = site.fieldCount(Field.body, fn);
@@ -8216,11 +8713,12 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 							(site.type(init) === NodeType.CallExpression ||
 								site.type(init) === NodeType.ObjectExpression ||
 								(site.type(init) === NodeType.ArrayExpression &&
-									classes.has(
+									(classes.has(
 										String(
 											listElement(/** @type {string} */ (lookup(site.name(id))))
 										)
-									)) ||
+									) ||
+										computes(init))) ||
 								(site.type(read) === NodeType.MemberExpression &&
 									!site.flag(Flag.computed, read) &&
 									classes.has(
@@ -8460,6 +8958,7 @@ module.exports = {
 	functionOf,
 	importOf,
 	isStackTraceLimit,
+	keepsParameter,
 	mapTypes,
 	preludeOf,
 	recordShape,

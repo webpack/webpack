@@ -83,6 +83,8 @@ const compileJsParser = () =>
 		"js-parser-entry.js",
 		ENTRY,
 		{
+			// Its constructor keeps a closure over `onToken`: known, so it is built once.
+			counts: ["(Tokenizer) => void"],
 			stubs: STUBS
 		}
 	);

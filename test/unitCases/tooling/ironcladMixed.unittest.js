@@ -192,7 +192,7 @@ describeCompiled("ironclad's programs of strict and dynamic files", () => {
 			"closures.js:18:2: `add` does not enter a dynamic file: a closure given twice would be two functions there"
 		);
 		await expect(compileRefused("stored.js")).rejects.toThrow(
-			"stored.js:13:14: a closure stored past its function captures `run`, a function only lent for the call"
+			"`hold` keeps `run`, a function dynamic code only lends for the call"
 		);
 	}, 240000);
 
