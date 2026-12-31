@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "webpack-expo-router",
+    "slug": "webpack-expo-router",
+    "scheme": "webpack-expo-router",
+    "web": { "bundler": "webpack", "output": "server" },
+    "extra": {
+      "router": {
+        "redirects": [{ "source": "/old-posts", "destination": "/posts", "permanent": true }],
+        "rewrites": [{ "source": "/about-me", "destination": "/settings/account" }],
+        "headers": { "X-Powered-By": "webpack" }
+      }
+    }
+  }
+}

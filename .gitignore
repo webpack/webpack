@@ -5,6 +5,7 @@
 /test/ChangesAndRemovalsTemp
 /test/**/generated/**
 /examples/**/dist
+/examples/expo-router/node_modules
 /examples/nodejs-addons/build/**
 /assembly/**/*.wat
 /assembly/**/*.wasm
