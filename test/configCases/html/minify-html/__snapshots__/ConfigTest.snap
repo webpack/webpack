@@ -605,8 +605,16 @@ Object {
 
 exports[`ConfigTestCases html minify-html minify-html should compile: html-minify-render-embedded-source 1`] = `
 Object {
+  "cloned-tag.answers-later.html": "<!doctype html><title>t</title><p><a style=color:red onclick=a() href=data:text/css,color:red>one</a><p><a style=color:red onclick=a() href=data:text/css,color:red>two</a>
+",
+  "cloned-tag.offers.html": "<!doctype html><title>t</title><p><a style=color:red onclick=\\"a( 1 )\\" href=data:text/css,a{color:red}>one</a><p><a style=color:red onclick=\\"a( 1 )\\" href=data:text/css,a{color:red}>two</a>
+",
   "handler-top-level.answers.html": "<form onsubmit=return!1><input></form>",
   "handler-top-level.offers.html": "<form onsubmit=\\"return  false\\"><input></form>",
+  "merged-body.answers-later.html": "<!doctype html><title>t</title><body class=a style=color:red onclick=a()>onetwo
+</body>",
+  "merged-body.offers.html": "<!doctype html><title>t</title><body class=a style=color:red onclick=\\"a( 1 )\\">onetwo
+</body>",
   "srcdoc-after-slash.declines.html": "<iframe srcdoc=\\"<p>a\\"></iframe>",
   "srcdoc-after-slash.offers.html": "<iframe srcdoc=\\"<p>a\\"></iframe>",
   "srcdoc-bare.declines-later.html": "<p><iframe srcdoc=&lt;p&gt;a></iframe>",

@@ -14,7 +14,7 @@ A `> [!REQUIRED]` callout under a heading makes the whole section **mandatory**:
 
 ## Working style
 
-These habits counter the usual coding-agent failures: assuming silently, overbuilding, editing what isn't understood, padding answers. They favor caution over speed; use judgement on a one-line fix. They work when diffs carry only requested changes, code is simple the first time, and questions come before mistakes.
+These habits counter the usual agent failures (assuming silently, overbuilding, editing what isn't understood, padding answers) and favor caution over speed; use judgement on a one-line fix.
 
 ### Plan first
 
@@ -31,12 +31,13 @@ These habits counter the usual coding-agent failures: assuming silently, overbui
   - **Look for a better route**: at least one real alternative (simpler, more general, cheaper, or fixing the root cause instead of a symptom); compare them on evidence (code read, a quick run), not taste.
   - **Report the verdict** in the plan: the chosen route, each rejected one with a one-line reason. When the requester's approach loses, say so and why before building it; build theirs only once they confirm.
 
-Share the plan in the reply, then continue unless a question in it blocks the work. **Skip the plan for small tasks** (a small bug fix, a regression revert, adding tests, a typo or a short docs change): state the goal in one line and go.
+Share the plan, then continue unless a question in it blocks the work. **Skip the plan for small tasks** (a small bug fix, a regression revert, adding tests, a typo or a short docs change): state the goal in one line and go.
 
 ### Habits
 
 - **Simplicity first.** Write the minimum that solves the ask: no unrequested feature, no abstraction for single-use code, no configurability nobody asked for, no error handling for impossible cases. If 200 lines could be 50, rewrite. Performance outranks size: on a hot path, longer code that measurably saves CPU or memory wins ([Performance and memory](#performance-and-memory)), but weigh the measured gain against the code it costs.
-- **Surgical changes.** Every changed line traces to the request. Don't "improve" adjacent code, comments or formatting; match the existing style. Remove imports, variables and functions your change made unused. Remove other dead code only when nothing uses it (no class, function, method or test) and it isn't public API (exported or re-exported, in `types.d.ts`, reachable through `package.json` `exports`, or a deep import `yarn find-deep-imports:check` reports); when unsure, ask.
+- **Fix the bugs you find** while working in the same PR, each with a test; never leave one open. Ask only if the fix is breaking.
+- **Surgical changes.** Every changed line traces to the request or such a bug. Don't "improve" adjacent code, comments or formatting; match the existing style. Remove imports, variables and functions your change made unused. Remove other dead code only when nothing uses it (no class, function, method or test) and it isn't public API (exported or re-exported, in `types.d.ts`, reachable through `package.json` `exports`, or a deep import `yarn find-deep-imports:check` reports); when unsure, ask.
 - **Push back.** Say when a simpler approach exists or the request looks wrong.
 
 **Keep the context lean**: hand read-heavy investigation (transcripts, large logs, wide searches) to a subagent so the reading stays out of this context. Give each task minimal context and one bounded deliverable; never duplicate an investigation across agents. Run anything longer than about ten minutes once, in the background, with its output in a file and no progress polls. Never read a generated or very large file whole (type declarations, generated tables, snapshots): search for the symbol, then read that range.

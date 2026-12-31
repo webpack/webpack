@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep `class`, `id` and `style` on reopened tags under `removeEmptyAttributes`.
+Keep attributes of reopened HTML tags, and minify their CSS, handlers and `data:` URLs.

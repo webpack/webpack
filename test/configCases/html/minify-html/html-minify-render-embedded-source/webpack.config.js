@@ -46,6 +46,10 @@ const decline = () => () => undefined;
 /** @type {() => Renderer} */
 const declineLater = () => () => Promise.resolve(undefined);
 
+/** @type {() => Renderer} */
+const answerLater = () => (source, info) =>
+	Promise.resolve(info.type === "css" ? "color:red" : "a()");
+
 /** @type {Page[]} */
 const PAGES = [
 	{
@@ -96,7 +100,19 @@ const PAGES = [
 		input: "srcdoc-bare.html",
 		renderer: "declines-later",
 		render: declineLater
-	}
+	},
+	{
+		input: "cloned-tag.html",
+		renderer: "answers-later",
+		render: answerLater
+	},
+	{ input: "cloned-tag.html", renderer: "offers", render: recordOffers },
+	{
+		input: "merged-body.html",
+		renderer: "answers-later",
+		render: answerLater
+	},
+	{ input: "merged-body.html", renderer: "offers", render: recordOffers }
 ];
 
 /**
