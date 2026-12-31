@@ -4,7 +4,7 @@
 
 A `> [!REQUIRED]` callout under a heading makes the whole section **mandatory**: follow it exactly, never paraphrase, skip it or swap in a similar convention from other tooling. A skipped or partly filled REQUIRED section (above all the [Pull request body](./docs/pull-requests.md#pull-request-body)) blocks the PR. Read applicable instructions in full once per conversation; record their paths, content hashes and applicable constraints in the scratch ledger below. Re-read changed or missing sections; compaction alone is not a reason to reload whole documents. Sections without the callout are guidance: use judgement.
 
-**Editing this guide.** Every session loads this file whole, so each line costs every task. Keep changes short and simple:
+**Editing this guide.** Every session loads this file whole, so each line costs every task. Keep changes short:
 
 - **Size budget: 40,000 characters**, where Claude Code starts warning about a large instruction file; `yarn lint:agents` (part of `yarn lint`) enforces it. Over budget, move a task-specific section to `docs/<topic>.md`, leaving its heading, its `[!REQUIRED]` callout, one line per rule it enforces and a link.
 - **Keep here** what every task needs: "never" rules, conventions touching every edit, gotchas that look safe but aren't. **Move out** workflows for one kind of task, reference material, tool explanations and maps.
@@ -22,7 +22,7 @@ These habits counter the usual agent failures (assuming silently, overbuilding, 
 
 **Every task opens with a short plan before the first edit**:
 
-- **Goal as a check**: "add validation" → "tests for invalid inputs fail, then pass"; "fix the bug" → "a test reproduces it, then passes" ([Testing](#testing)); "refactor X" → "tests pass before and after". A checkable goal lets you loop on your own; "make it work" needs constant clarification.
+- **Goal as a check**: "add validation" → "tests for invalid inputs fail, then pass"; "fix the bug" → "a test reproduces it, then passes" ([Testing](#testing)); "refactor X" → "tests pass before and after". A checkable goal lets you loop on your own; "make it work" does not.
 - **Steps**, each with its check: `1. [step] → verify: [check]`.
 - **Assumptions and open questions**: never pick silently between readings that lead to different work. When missing information could waste the work, ask one specific question and wait; otherwise state the assumption, go on and flag it in the report.
 - **Model and effort fit** ([below](#model-and-effort)).
@@ -36,7 +36,7 @@ Share the plan, then continue unless a question in it blocks the work. **Skip th
 ### Habits
 
 - **Simplicity first.** Write the minimum that solves the ask: no unrequested feature, no abstraction for single-use code, no configurability nobody asked for, no error handling for impossible cases. If 200 lines could be 50, rewrite. Performance outranks size: on a hot path, longer code that measurably saves CPU or memory wins ([Performance and memory](#performance-and-memory)), but weigh the measured gain against the code it costs.
-- **Fix the bugs you find** while working in the same PR, each with a test; never leave one open. Ask only if the fix is breaking.
+- **Fix the bugs you find** in the same PR, each with a test; leave none open. Ask only if a fix is breaking or unclear. [A dependency's bug](#a-dependencys-bug-is-fixed-in-the-dependency) is fixed there.
 - **Surgical changes.** Every changed line traces to the request or such a bug. Don't "improve" adjacent code, comments or formatting; match the existing style. Remove imports, variables and functions your change made unused. Remove other dead code only when nothing uses it (no class, function, method or test) and it isn't public API (exported or re-exported, in `types.d.ts`, reachable through `package.json` `exports`, or a deep import `yarn find-deep-imports:check` reports); when unsure, ask.
 - **Push back.** Say when a simpler approach exists or the request looks wrong.
 
@@ -72,11 +72,11 @@ Applies to everything you write: replies, docs, code comments, commit messages a
 - **Lighter is enough** for mechanical work: renames, a known one-line fix, tests for understood behavior, docs wording, lookups, reading a CI log. Suggest a faster model or lower effort.
 - **Heavier pays** for work where one wrong step wastes the rest: cross-cutting design, a bug of unknown cause, parser, minifier or codegen correctness, cache and serialization, performance or memory investigation. Suggest a stronger model or higher effort.
 
-Only a recommendation: keep working unless the requester switches.
+Keep working unless the requester switches.
 
 ## Commands
 
-Use **yarn**, not npm. A fresh checkout has no `node_modules`: if a script fails on a missing module, run `yarn --frozen-lockfile` first, as CI does. Every other repository task is a `package.json` script; the ones whose use isn't obvious from the name:
+Use **yarn**, not npm. A fresh checkout has no `node_modules`: if a script fails on a missing module, run `yarn --frozen-lockfile` first, as CI does. Every other task is a `package.json` script; the less obvious ones:
 
 - `yarn fix` — `fix:code` (ESLint) + `fix:special` + `fmt` (Prettier). Prefer as the final step.
 - `yarn fix:special` — Regenerate `types.d.ts`, declarations, schema validators and generated runtime code.

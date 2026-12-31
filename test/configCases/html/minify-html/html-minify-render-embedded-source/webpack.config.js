@@ -16,6 +16,7 @@ const { htmlMinify } = webpack.html;
  * @property {string} input the file in this directory the page is read from
  * @property {string} renderer what its renderer does, which names the asset
  * @property {(offers: string[]) => Renderer} render builds its renderer, which may record into `offers`
+ * @property {NonNullable<MinifyArguments[2]>=} options further minimizer options
  */
 
 /**
@@ -45,6 +46,9 @@ const decline = () => () => undefined;
 
 /** @type {() => Renderer} */
 const declineLater = () => () => Promise.resolve(undefined);
+
+/** @type {() => Renderer} */
+const emptyLater = () => () => Promise.resolve("");
 
 /** @type {() => Renderer} */
 const answerLater = () => (source, info) =>
@@ -112,7 +116,24 @@ const PAGES = [
 		renderer: "answers-later",
 		render: answerLater
 	},
-	{ input: "merged-body.html", renderer: "offers", render: recordOffers }
+	{ input: "merged-body.html", renderer: "offers", render: recordOffers },
+	{
+		input: "cloned-tag.html",
+		renderer: "answers-later-quoted",
+		render: answerLater,
+		options: { normalizeAttributeQuotes: false }
+	},
+	{
+		input: "cloned-before-equals.html",
+		renderer: "empty-later",
+		render: emptyLater
+	},
+	{
+		input: "merged-first-body.html",
+		renderer: "answers-later",
+		render: answerLater,
+		options: { removeEmptyAttributes: true }
+	}
 ];
 
 /**
@@ -124,7 +145,7 @@ const offers = {};
 const minifyPages = Object.assign(
 	minifyEmittedAssets(
 		__dirname,
-		PAGES.map(({ input, renderer, render }) => {
+		PAGES.map(({ input, renderer, render, options: given }) => {
 			const name = input.replace(/\.html$/, `.${renderer}.html`);
 			// One log across every compiler this configuration builds.
 			const log = offers[name] || (offers[name] = []);
@@ -142,7 +163,7 @@ const minifyPages = Object.assign(
 				minimizer: {
 					extractComments: false,
 					minify,
-					minimizerOptions: { renderEmbeddedSource: render(log) }
+					minimizerOptions: { ...given, renderEmbeddedSource: render(log) }
 				}
 			};
 		})

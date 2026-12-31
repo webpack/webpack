@@ -56,7 +56,10 @@ module.exports = {
 			"cloned-tag.answers-later.html": [],
 			"cloned-tag.offers.html": [...clonedOffers, ...clonedOffers],
 			"merged-body.answers-later.html": [],
-			"merged-body.offers.html": tagOffers
+			"merged-body.offers.html": tagOffers,
+			"cloned-tag.answers-later-quoted.html": [],
+			"cloned-before-equals.empty-later.html": [],
+			"merged-first-body.answers-later.html": []
 		});
 	}
 };
