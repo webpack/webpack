@@ -41,3 +41,9 @@ SyntaxError: An element takes one __self attribute (1:28)
 ```
 const calls=/*#__PURE__*/React.createElement("a",{__self:b,__self:c});
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+SyntaxError: An element takes one __self attribute (1:28)
+```

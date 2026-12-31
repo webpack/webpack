@@ -57,3 +57,9 @@ SyntaxError: React has no spread children (1:36)
 ```
 SyntaxError: React has no spread children (1:36)
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+SyntaxError: React has no spread children (1:36)
+```

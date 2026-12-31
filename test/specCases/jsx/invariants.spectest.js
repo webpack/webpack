@@ -125,7 +125,8 @@ const withoutAcornOnly = (value) => {
 /** @type {{ mode: "beautify" | "minify", options: JsxPluginOptions }[]} */
 const CALLS = [
 	{ mode: "beautify", options: { throwIfNamespace: false } },
-	{ mode: "minify", options: { runtime: "classic", throwIfNamespace: false } }
+	{ mode: "minify", options: { runtime: "classic", throwIfNamespace: false } },
+	{ mode: "minify", options: { development: true, throwIfNamespace: false } }
 ];
 
 /**
@@ -613,13 +614,13 @@ describe("JSX", () => {
 				"calls-by-options",
 				{ runtime: "classic", pragma: "class.b" },
 				"The JSX pragma is a name or a path of them",
-				0
+				28
 			],
 			[
 				"calls-by-options",
 				{ runtime: "classic", pragmaFrag: "await.b" },
 				"The JSX pragmaFrag is a name or a path of them",
-				0
+				28
 			]
 		];
 		for (const [name, options, message, pos] of refused) {
@@ -684,20 +685,40 @@ describe("JSX", () => {
 						}).code
 			);
 		expect(inScript("calls-reserved-names-in-script")).toBe(
-			"const names=[h(await.a,null),h(yield.a,null),h(let.a,null),h(package.a,null)];async function outer(){function inner(){return h(await.a,null)}}function*generate(){return()=>h(yield.a,null)}"
+			"const names=[h(await.a,null),h(yield.a,null),h(let.a,null),h(package.a,null)];async function outer(){function inner(){return h(await.a,null)}}function*generate(){return()=>h(yield.a,null)}async function fields(){return[class{a=h(await.b,null)},()=>(a=h(await.b,null))=>a]}"
 		);
 		expect(inScript("calls-after-an-empty-directive")).toBe(
 			'"";"use strict";const calls=h("a",null);'
 		);
 		for (const [name, word] of [
+			["calls-refused-await-in-arrow-parameter", "await"],
 			["calls-refused-await-in-async", "await"],
+			["calls-refused-await-in-async-arrow", "await"],
+			["calls-refused-await-in-class-key", "await"],
+			["calls-refused-await-in-static-arrow-parameter", "await"],
 			["calls-refused-await-in-static-block", "await"],
+			["calls-refused-yield-in-arrow-parameter", "yield"],
 			["calls-refused-yield-in-generator", "yield"],
 			["calls-refused-strict-name-in-class", "static"],
 			["calls-refused-strict-name-in-function", "package"]
 		]) {
 			expect(inScript(name)).toContain(`\`${word}\` is no name of a variable`);
 		}
+	});
+
+	it("reads the pragma at each call", () => {
+		expect(
+			printOrError(
+				() =>
+					new SourceProcessor()
+						.use(jsxPlugin({ runtime: "classic", pragma: "await.h" }))
+						.process(fixture("jsx", "calls-in-an-async-function"), {
+							mode: "minify",
+							jsx: true,
+							sourceType: "script"
+						}).code
+			)
+		).toContain("The JSX pragma is a name or a path of them (3:8)");
 	});
 
 	it("requires its runtime after an empty directive", () => {
@@ -813,22 +834,26 @@ describe("JSX", () => {
 	// choosing its runtime against the options; what else, is its parser's.
 	const CALLED_OTHERWISE = [
 		"attributes: refused by Babel",
-		"calls-by-comments: refused by Babel",
 		"calls-children:  \\n for ",
 		'calls-comments-on-a-line: const calls=h.x(Fragment,null,h.x("a",null) for import{jsx as _jsx,Fragment as _Fragment}from"react/jsx-runtime";const calls=_jsx(_Fragment,{children:_jsx("a",{})}',
 		"calls-comments-on-a-line: h.x(Fragment,null,h.x for React.createElement(React.Fragment,null,React.createElement",
-		'calls-comments-on-a-line: const calls=h.x(Fragment,null,h.x("a",null) for import{jsxDEV as _jsxDEV,Fragment as _Fragment}from"a/jsx-dev-runtime";const calls=_jsxDEV(_Fragment,{children:_jsxDEV("a",{},void 0,false)},void 0,false',
+		'calls-comments-on-a-line: const calls=h.x(Fragment,null,h.x("a",null) for import{jsxDEV as _jsxDEV,Fragment as _Fragment}from"react/jsx-dev-runtime";const calls=_jsxDEV(_Fragment,{children:_jsxDEV("a",{},void 0,false)},void 0,false',
 		"calls-comments-on-a-line: h.x(Fragment,null,h.x for b.c(d,null,b.c",
 		"calls-components: refused by Babel",
 		"calls-import-source-by-comment: refused by Babel",
 		'calls-keys-and-spreads: ["__proto__"] for __proto__',
+		"calls-refused-await-in-arrow-parameter: refused by webpack",
 		"calls-refused-await-in-async: refused by webpack",
+		"calls-refused-await-in-async-arrow: refused by webpack",
+		"calls-refused-await-in-class-key: refused by webpack",
+		"calls-refused-await-in-static-arrow-parameter: refused by webpack",
 		"calls-refused-await-in-static-block: refused by webpack",
 		"calls-refused-name: refused by webpack",
 		"calls-refused-name-with-hyphen: refused by webpack",
 		"calls-refused-reserved-name: refused by webpack",
 		"calls-refused-strict-name-in-class: refused by webpack",
 		"calls-refused-strict-name-in-function: refused by webpack",
+		"calls-refused-yield-in-arrow-parameter: refused by webpack",
 		"calls-refused-yield-in-generator: refused by webpack",
 		"calls-reserved-names-in-script: refused by webpack",
 		"code-points: refused by Babel",
@@ -846,7 +871,6 @@ describe("JSX", () => {
 				for (const options of /** @type {JsxPluginOptions[]} */ ([
 					...CALLS.map(({ options }) => options),
 					{},
-					{ development: true, importSource: "a", throwIfNamespace: false },
 					{
 						runtime: "classic",
 						pragma: "b.c",

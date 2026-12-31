@@ -33,3 +33,9 @@ SyntaxError: The classic JSX runtime takes no importSource (1:0)
 ```
 SyntaxError: The classic JSX runtime takes no importSource (1:0)
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+SyntaxError: The classic JSX runtime takes no importSource (1:0)
+```

@@ -59,3 +59,9 @@ const calls = [
 ```
 "use strict";const _jsxRuntime=/*#__PURE__*/React.createElement("a",null);const calls=[/*#__PURE__*/React.createElement("b",null),/*#__PURE__*/React.createElement("c",{..._jsxRuntime,key:"d"})];
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+"use strict";import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";import{createElement as _createElement}from"react";const _jsxRuntime=/*#__PURE__*/_jsxDEV("a",{},void 0,false);const calls=[/*#__PURE__*/_jsxDEV("b",{},void 0,false),/*#__PURE__*/_createElement("c",{..._jsxRuntime,key:"d"})];
+```

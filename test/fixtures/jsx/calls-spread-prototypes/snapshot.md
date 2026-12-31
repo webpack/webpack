@@ -57,3 +57,9 @@ const method = /*#__PURE__*/_jsx("a", { __proto__() {}, b: true });
 ```
 const shorthand=/*#__PURE__*/React.createElement("a",{["__proto__"]:__proto__,b:true});const method=/*#__PURE__*/React.createElement("a",{__proto__(){},b:true});
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const shorthand=/*#__PURE__*/_jsxDEV("a",{["__proto__"]:__proto__,b:true},void 0,false);const method=/*#__PURE__*/_jsxDEV("a",{__proto__(){},b:true},void 0,false);
+```

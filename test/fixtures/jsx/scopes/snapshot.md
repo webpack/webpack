@@ -124,3 +124,9 @@ function shadow(Component) {
 ```
 import{Component,unused,item}from"module";const local=/*#__PURE__*/React.createElement(Component,{item:item},/*#__PURE__*/React.createElement(Component.Part,null));const page=/*#__PURE__*/React.createElement("item",null,/*#__PURE__*/React.createElement("item-list",null),/*#__PURE__*/React.createElement("item:part",null),/*#__PURE__*/React.createElement(unresolved.part,null));const global=/*#__PURE__*/React.createElement(Unresolved,null);function shadow(Component){return/*#__PURE__*/React.createElement(Component,null)}
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{Component,unused,item}from"module";import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const local=/*#__PURE__*/_jsxDEV(Component,{item:item,children:/*#__PURE__*/_jsxDEV(Component.Part,{},void 0,false)},void 0,false);const page=/*#__PURE__*/_jsxDEV("item",{children:[/*#__PURE__*/_jsxDEV("item-list",{},void 0,false),/*#__PURE__*/_jsxDEV("item:part",{},void 0,false),/*#__PURE__*/_jsxDEV(unresolved.part,{},void 0,false)]},void 0,true);const global=/*#__PURE__*/_jsxDEV(Unresolved,{},void 0,false);function shadow(Component){return/*#__PURE__*/_jsxDEV(Component,{},void 0,false)}
+```

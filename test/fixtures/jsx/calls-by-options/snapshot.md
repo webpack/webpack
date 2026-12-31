@@ -58,3 +58,9 @@ const calls =
 ```
 const calls=/*#__PURE__*/React.createElement(A,{key:"b"},c,/*#__PURE__*/React.createElement(React.Fragment,null));
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{Fragment as _Fragment,jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const calls=/*#__PURE__*/_jsxDEV(A,{children:[c,/*#__PURE__*/_jsxDEV(_Fragment,{},void 0,false)]},"b",true);
+```

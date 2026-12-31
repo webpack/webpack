@@ -117,3 +117,9 @@ const nested =
 ```
 const empty=/*#__PURE__*/React.createElement("a",null);const closed=/*#__PURE__*/React.createElement("a",null);const spaced=/*#__PURE__*/React.createElement("a",null,"b");const nested=/*#__PURE__*/React.createElement("ul",null,/*#__PURE__*/React.createElement("li",null,"one"),/*#__PURE__*/React.createElement("li",null,/*#__PURE__*/React.createElement("b",null,"two")," and ",/*#__PURE__*/React.createElement("i",null,"three")));/*#__PURE__*/React.createElement("a",null);
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const empty=/*#__PURE__*/_jsxDEV("a",{},void 0,false);const closed=/*#__PURE__*/_jsxDEV("a",{},void 0,false);const spaced=/*#__PURE__*/_jsxDEV("a",{children:"b"},void 0,false);const nested=/*#__PURE__*/_jsxDEV("ul",{children:[/*#__PURE__*/_jsxDEV("li",{children:"one"},void 0,false),/*#__PURE__*/_jsxDEV("li",{children:[/*#__PURE__*/_jsxDEV("b",{children:"two"},void 0,false)," and ",/*#__PURE__*/_jsxDEV("i",{children:"three"},void 0,false)]},void 0,true)]},void 0,true);/*#__PURE__*/_jsxDEV("a",{},void 0,false);
+```

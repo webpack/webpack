@@ -56,3 +56,9 @@ const attribute = /*#__PURE__*/_jsx("a", { b: "c\r\nd" });
 ```
 const text=/*#__PURE__*/React.createElement("p",null,"a b c");const attribute=/*#__PURE__*/React.createElement("a",{b:"c\r\nd"});
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const text=/*#__PURE__*/_jsxDEV("p",{children:"a b c"},void 0,false);const attribute=/*#__PURE__*/_jsxDEV("a",{b:"c\r\nd"},void 0,false);
+```

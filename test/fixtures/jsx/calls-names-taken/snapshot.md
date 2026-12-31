@@ -91,3 +91,9 @@ export default /*#__PURE__*/_jsxs2(_Fragment3, {
 ```
 "use client";"use strict";import{jsx as _jsx}from"other";const _jsxs=_jsx(1);export{_jsxs};import _Fragment2 from"another";export default/*#__PURE__*/React.createElement(React.Fragment,null,/*#__PURE__*/React.createElement("a",null),/*#__PURE__*/React.createElement(_Fragment,null),_Fragment2);
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+"use client";"use strict";import{jsx as _jsx}from"other";const _jsxs=_jsx(1);export{_jsxs};import _Fragment2 from"another";import{jsxDEV as _jsxDEV,Fragment as _Fragment3}from"react/jsx-dev-runtime";export default/*#__PURE__*/_jsxDEV(_Fragment3,{children:[/*#__PURE__*/_jsxDEV("a",{},void 0,false),/*#__PURE__*/_jsxDEV(_Fragment,{},void 0,false),_Fragment2]},void 0,true);
+```

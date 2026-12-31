@@ -137,3 +137,9 @@ const objects =
 ```
 const empty=/*#__PURE__*/React.createElement("a",null);const expressions=/*#__PURE__*/React.createElement("a",null,b,(c,d),(e,f),"}",`${/*#__PURE__*/React.createElement("g",null,`h`)}`);const objects=/*#__PURE__*/React.createElement("a",null,{b:{}},function(){return/}/});
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const empty=/*#__PURE__*/_jsxDEV("a",{},void 0,false);const expressions=/*#__PURE__*/_jsxDEV("a",{children:[b,(c,d),(e,f),"}",`${/*#__PURE__*/_jsxDEV("g",{children:`h`},void 0,false)}`]},void 0,true);const objects=/*#__PURE__*/_jsxDEV("a",{children:[{b:{}},function(){return/}/}]},void 0,true);
+```

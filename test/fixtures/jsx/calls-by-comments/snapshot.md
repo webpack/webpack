@@ -46,3 +46,9 @@ const calls = h.create(Part, null, h.create("a", { b: "c" }, "d"));
 ```
 const calls=h.create(Part,null,h.create("a",{b:"c"},"d"));
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+const calls=h.create(Part,null,h.create("a",{b:"c"},"d"));
+```

@@ -86,3 +86,9 @@ const mixed =
 ```
 const quotes=/*#__PURE__*/React.createElement("p",null,'it\'s "quoted" and `ticked`');const operators=/*#__PURE__*/React.createElement("p",null,"a / b /* no comment */ // nor this one (still text] = + ;");const blank=/*#__PURE__*/React.createElement("p",null);const mixed=/*#__PURE__*/React.createElement("p",null,"one ",two," three",four);
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const quotes=/*#__PURE__*/_jsxDEV("p",{children:'it\'s "quoted" and `ticked`'},void 0,false);const operators=/*#__PURE__*/_jsxDEV("p",{children:"a / b /* no comment */ // nor this one (still text] = + ;"},void 0,false);const blank=/*#__PURE__*/_jsxDEV("p",{},void 0,false);const mixed=/*#__PURE__*/_jsxDEV("p",{children:["one ",two," three",four]},void 0,true);
+```

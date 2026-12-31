@@ -76,3 +76,9 @@ const attribute = /*#__PURE__*/_jsx("a", { b: "\"'©&unknown;", c: "&amp;" });
 ```
 const named=/*#__PURE__*/React.createElement("a",null," &<…Α€");const numbers=/*#__PURE__*/React.createElement("a",null,"ABA");const kept=/*#__PURE__*/React.createElement("a",null,"& &; &unknown; &constructor; &#; &#x; &#xg; &amp &AMP;");const attribute=/*#__PURE__*/React.createElement("a",{b:"\"'©&unknown;",c:"&amp;"});
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const named=/*#__PURE__*/_jsxDEV("a",{children:" &<…Α€"},void 0,false);const numbers=/*#__PURE__*/_jsxDEV("a",{children:"ABA"},void 0,false);const kept=/*#__PURE__*/_jsxDEV("a",{children:"& &; &unknown; &constructor; &#; &#x; &#xg; &amp &AMP;"},void 0,false);const attribute=/*#__PURE__*/_jsxDEV("a",{b:"\"'©&unknown;",c:"&amp;"},void 0,false);
+```

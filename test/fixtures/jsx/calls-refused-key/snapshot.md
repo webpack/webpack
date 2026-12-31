@@ -37,3 +37,9 @@ SyntaxError: A "key" attribute takes a value (1:24)
 ```
 SyntaxError: A "key" attribute takes a value (1:24)
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+SyntaxError: A "key" attribute takes a value (1:24)
+```

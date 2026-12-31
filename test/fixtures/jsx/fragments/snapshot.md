@@ -74,3 +74,9 @@ const spaced = /*#__PURE__*/_jsx(_Fragment, { children: a });
 ```
 const empty=/*#__PURE__*/React.createElement(React.Fragment,null);const nested=/*#__PURE__*/React.createElement(React.Fragment,null,/*#__PURE__*/React.createElement("a",null),/*#__PURE__*/React.createElement(React.Fragment,null,"text"));const spaced=/*#__PURE__*/React.createElement(React.Fragment,null,a);
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{Fragment as _Fragment,jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const empty=/*#__PURE__*/_jsxDEV(_Fragment,{},void 0,false);const nested=/*#__PURE__*/_jsxDEV(_Fragment,{children:[/*#__PURE__*/_jsxDEV("a",{},void 0,false),/*#__PURE__*/_jsxDEV(_Fragment,{children:"text"},void 0,false)]},void 0,true);const spaced=/*#__PURE__*/_jsxDEV(_Fragment,{children:a},void 0,false);
+```

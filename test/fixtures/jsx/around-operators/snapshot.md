@@ -150,3 +150,9 @@ const templates = `${/*#__PURE__*/_jsx("a", { children: "`" })}`;
 ```
 const divided=/*#__PURE__*/React.createElement("a",null)/2/3;const less=a<b;const chained=(/*#__PURE__*/React.createElement("a",null,"b")).props(/*#__PURE__*/React.createElement("c",null))[d];const either=a?/*#__PURE__*/React.createElement("b",null,":"):/*#__PURE__*/React.createElement("c",null,"?");const both=a&&/*#__PURE__*/React.createElement("b",null)||/*#__PURE__*/React.createElement("c",null);const calls=f(/*#__PURE__*/React.createElement("a",null),/b/g,/*#__PURE__*/React.createElement("c",null,"/d/"));const templates=`${/*#__PURE__*/React.createElement("a",null,"`")}`;/*#__PURE__*/React.createElement("a",null)/b/g;
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const divided=/*#__PURE__*/_jsxDEV("a",{},void 0,false)/2/3;const less=a<b;const chained=(/*#__PURE__*/_jsxDEV("a",{children:"b"},void 0,false)).props(/*#__PURE__*/_jsxDEV("c",{},void 0,false))[d];const either=a?/*#__PURE__*/_jsxDEV("b",{children:":"},void 0,false):/*#__PURE__*/_jsxDEV("c",{children:"?"},void 0,false);const both=a&&/*#__PURE__*/_jsxDEV("b",{},void 0,false)||/*#__PURE__*/_jsxDEV("c",{},void 0,false);const calls=f(/*#__PURE__*/_jsxDEV("a",{},void 0,false),/b/g,/*#__PURE__*/_jsxDEV("c",{children:"/d/"},void 0,false));const templates=`${/*#__PURE__*/_jsxDEV("a",{children:"`"},void 0,false)}`;/*#__PURE__*/_jsxDEV("a",{},void 0,false)/b/g;
+```

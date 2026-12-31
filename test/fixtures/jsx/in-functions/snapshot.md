@@ -145,3 +145,9 @@ export default /*#__PURE__*/_jsx("a", {});
 ```
 function*generator(){yield/*#__PURE__*/React.createElement("a",null);yield/*#__PURE__*/React.createElement("b",null,"c")}const arrow=async()=>/*#__PURE__*/React.createElement("a",null,await b);class Component extends Base{field=/*#__PURE__*/React.createElement("a",null,"it's");static{/*#__PURE__*/React.createElement("b",null)}render(){if(this.props)return/*#__PURE__*/React.createElement(this.props.a,null);for(const a of/*#__PURE__*/React.createElement("b",null))/*#__PURE__*/React.createElement("c",null);return/*#__PURE__*/React.createElement(React.Fragment,null,super.render())}}export default/*#__PURE__*/React.createElement("a",null);
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV,Fragment as _Fragment}from"react/jsx-dev-runtime";function*generator(){yield/*#__PURE__*/_jsxDEV("a",{},void 0,false);yield/*#__PURE__*/_jsxDEV("b",{children:"c"},void 0,false)}const arrow=async()=>/*#__PURE__*/_jsxDEV("a",{children:await b},void 0,false);class Component extends Base{field=/*#__PURE__*/_jsxDEV("a",{children:"it's"},void 0,false);static{/*#__PURE__*/_jsxDEV("b",{},void 0,false)}render(){if(this.props)return/*#__PURE__*/_jsxDEV(this.props.a,{},void 0,false);for(const a of/*#__PURE__*/_jsxDEV("b",{},void 0,false))/*#__PURE__*/_jsxDEV("c",{},void 0,false);return/*#__PURE__*/_jsxDEV(_Fragment,{children:super.render()},void 0,false)}}export default/*#__PURE__*/_jsxDEV("a",{},void 0,false);
+```

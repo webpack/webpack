@@ -35,3 +35,9 @@ SyntaxError: `a-b` is no name of a variable (1:15)
 ```
 SyntaxError: `a-b` is no name of a variable (1:15)
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+SyntaxError: `a-b` is no name of a variable (1:15)
+```

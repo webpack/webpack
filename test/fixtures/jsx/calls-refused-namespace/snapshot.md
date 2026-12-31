@@ -36,3 +36,9 @@ const calls = /*#__PURE__*/_jsx("b:c", {});
 ```
 const calls=/*#__PURE__*/React.createElement("b:c",null);
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const calls=/*#__PURE__*/_jsxDEV("b:c",{},void 0,false);
+```

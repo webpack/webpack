@@ -33,3 +33,9 @@ SyntaxError: The JSX pragma is a name or a path of them (1:0)
 ```
 SyntaxError: The JSX pragma is a name or a path of them (1:0)
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+SyntaxError: The JSX pragma is a name or a path of them (1:0)
+```

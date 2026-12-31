@@ -41,3 +41,9 @@ SyntaxError: `package` is no name of a variable (3:9)
 ```
 SyntaxError: `package` is no name of a variable (3:9)
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+SyntaxError: `package` is no name of a variable (3:9)
+```

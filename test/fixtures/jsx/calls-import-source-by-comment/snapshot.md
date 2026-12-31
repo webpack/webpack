@@ -50,3 +50,9 @@ const calls = [_jsx("a", {}), _createElement("a", { ...other, key: "b" })];
 ```
 import other from"other";import{jsx as _jsx}from"@scope/elements/jsx-runtime";import{createElement as _createElement}from"@scope/elements";const calls=[_jsx("a",{}),_createElement("a",{...other,key:"b"})];
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import other from"other";import{jsxDEV as _jsxDEV}from"@scope/elements/jsx-dev-runtime";import{createElement as _createElement}from"@scope/elements";const calls=[_jsxDEV("a",{},void 0,false),_createElement("a",{...other,key:"b"})];
+```

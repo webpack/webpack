@@ -46,3 +46,9 @@ const tag = /*#__PURE__*/_jsx("a", { b: "c", ...d, children: "text" });
 ```
 const tag=/*#__PURE__*/React.createElement("a",{b:"c",...d},"text");
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const tag=/*#__PURE__*/_jsxDEV("a",{b:"c",...d,children:"text"},void 0,false);
+```

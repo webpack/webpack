@@ -1,7 +1,7 @@
 ## parses: tree
 
 ```
-Program[0,192] sourceType="module"
+Program[0,307] sourceType="module"
   body[0]: VariableDeclaration[0,67] kind="const"
     declarations: VariableDeclarator[6,66]
       id: Identifier[6,11] name="names"
@@ -48,6 +48,30 @@ Program[0,192] sourceType="module"
               name: JSXMemberExpression[178,185]
                 object: JSXIdentifier[178,183] name="yield"
                 property: JSXIdentifier[184,185] name="a"
+  body[3]: FunctionDeclaration[192,306] async
+    id: Identifier[207,213] name="fields"
+    body: BlockStatement[216,306]
+      body: ReturnStatement[219,304]
+        argument: ArrayExpression[226,303]
+          elements[0]: ClassExpression[230,261]
+            body: ClassBody[236,261]
+              body: PropertyDefinition[241,257]
+                key: Identifier[241,242] name="a"
+                value: JSXElement[245,256]
+                  openingElement: JSXOpeningElement[245,256] selfClosing
+                    name: JSXMemberExpression[246,253]
+                      object: JSXIdentifier[246,251] name="await"
+                      property: JSXIdentifier[252,253] name="b"
+          elements[1]: ArrowFunctionExpression[265,300] expression
+            body: ArrowFunctionExpression[274,300] expression
+              params: AssignmentPattern[275,290]
+                left: Identifier[275,276] name="a"
+                right: JSXElement[279,290]
+                  openingElement: JSXOpeningElement[279,290] selfClosing
+                    name: JSXMemberExpression[280,287]
+                      object: JSXIdentifier[280,285] name="await"
+                      property: JSXIdentifier[286,287] name="b"
+              body: Identifier[299,300] name="a"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -62,12 +86,20 @@ async function outer() {
 function* generate() {
   return () => <yield.a />;
 }
+async function fields() {
+  return [
+    class {
+      a = <await.b />;
+    },
+    () => (a = <await.b />) => a
+  ];
+}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-const names=[<await.a/>,<yield.a/>,<let.a/>,<package.a/>];async function outer(){function inner(){return<await.a/>}}function*generate(){return()=><yield.a/>}
+const names=[<await.a/>,<yield.a/>,<let.a/>,<package.a/>];async function outer(){function inner(){return<await.a/>}}function*generate(){return()=><yield.a/>}async function fields(){return[class{a=<await.b/>},()=>(a=<await.b/>)=>a]}
 ```
 
 ## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
@@ -77,6 +109,12 @@ SyntaxError: `await` is no name of a variable (1:16)
 ```
 
 ## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+SyntaxError: `await` is no name of a variable (1:16)
+```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
 
 ```
 SyntaxError: `await` is no name of a variable (1:16)

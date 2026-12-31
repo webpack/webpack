@@ -117,3 +117,9 @@ const values = /*#__PURE__*/_jsx("a", { b: "c", d: { e: 1 }, f: (g, h), i: j });
 ```
 const names=/*#__PURE__*/React.createElement("a",{b:true,"c-d":true,class:"e","e:f":"g"});const strings=/*#__PURE__*/React.createElement("a",{b:"it's",c:'"',d:'"&',e:"\\n",f:""});const lines=/*#__PURE__*/React.createElement("a",{b:"first second & third"});const values=/*#__PURE__*/React.createElement("a",{b:"c",d:{e:1},f:(g,h),i:j});
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const names=/*#__PURE__*/_jsxDEV("a",{b:true,"c-d":true,class:"e","e:f":"g"},void 0,false);const strings=/*#__PURE__*/_jsxDEV("a",{b:"it's",c:'"',d:'"&',e:"\\n",f:""},void 0,false);const lines=/*#__PURE__*/_jsxDEV("a",{b:"first second & third"},void 0,false);const values=/*#__PURE__*/_jsxDEV("a",{b:"c",d:{e:1},f:(g,h),i:j},void 0,false);
+```

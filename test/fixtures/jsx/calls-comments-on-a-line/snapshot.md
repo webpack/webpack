@@ -40,3 +40,9 @@ const calls = h.x(Fragment, null, h.x("a", null));
 ```
 const calls=h.x(Fragment,null,h.x("a",null));
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+const calls=h.x(Fragment,null,h.x("a",null));
+```

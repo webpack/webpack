@@ -33,3 +33,9 @@ SyntaxError: The automatic JSX runtime takes no pragma or pragmaFrag (1:0)
 ```
 SyntaxError: The automatic JSX runtime takes no pragma or pragmaFrag (1:0)
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+SyntaxError: The automatic JSX runtime takes no pragma or pragmaFrag (1:0)
+```

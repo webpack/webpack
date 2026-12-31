@@ -38,3 +38,9 @@ SyntaxError: `await` is no name of a variable (2:9)
 ```
 SyntaxError: `await` is no name of a variable (2:9)
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+SyntaxError: `await` is no name of a variable (2:9)
+```

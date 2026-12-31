@@ -7,3 +7,13 @@ async function outer() {
 function* generate() {
 	return () => <yield.a />;
 }
+async function fields() {
+	return [
+		class {
+			a = <await.b />;
+		},
+		() =>
+			(a = <await.b />) =>
+				a
+	];
+}

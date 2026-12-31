@@ -44,3 +44,9 @@ SyntaxError: `static` is no name of a variable (3:10)
 ```
 SyntaxError: `static` is no name of a variable (3:10)
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+SyntaxError: `static` is no name of a variable (3:10)
+```
