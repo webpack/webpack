@@ -266,7 +266,7 @@ console.log(2);var count=0;console.log(count++,count),console.log((console.log("
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function pick(obj){return obj.bar()}console.log(pick({bar:function(){return 2}}));var count=0;function counted(obj){return obj.next()}console.log(counted({next:function(){return count++}}),count);function prefixed(obj){return obj.run()}console.log(prefixed({run:function(){return console.log("first"),3}}));function own(obj){return obj.get()}console.log(own({get:function(){return this.value},value:4}));function getter(obj){return obj.bar()}console.log(getter({get bar(){return console.log("getter"),function(){return 5}}}));function inherited(obj){return obj.bar()}console.log(inherited({__proto__:{bar:function(){return 6}}}));
+function pick(obj){return obj.bar()}console.log(pick({bar:function(){return 2}}));var count=0;function counted(obj){return obj.next()}function prefixed(obj){return obj.run()}function own(obj){return obj.get()}function getter(obj){return obj.bar()}function inherited(obj){return obj.bar()}console.log(counted({next:function(){return count++}}),count),console.log(prefixed({run:function(){return console.log("first"),3}})),console.log(own({get:function(){return this.value},value:4})),console.log(getter({get bar(){return console.log("getter"),function(){return 5}}})),console.log(inherited({__proto__:{bar:function(){return 6}}}));
 ```
 
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code

@@ -241,7 +241,7 @@ const names=[];function attempt(run){try{run();names.push("none")}catch(error){n
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const names=[];function attempt(run){try{run(),names.push("none")}catch(error){names.push(error.name)}}attempt(()=>{1n>>>1}),attempt(()=>{1n>>>1n}),attempt(()=>{1n-1}),attempt(()=>{1*1n}),attempt(()=>{+1n}),attempt(()=>{1n-1});function shift(a,b){return a>>>b}attempt(()=>{shift(1n,1)}),attempt(()=>{}),attempt(()=>{}),console.log(names.join());
+const names=[];function attempt(run){try{run(),names.push("none")}catch(error){names.push(error.name)}}function shift(a,b){return a>>>b}attempt(()=>{1n>>>1}),attempt(()=>{1n>>>1n}),attempt(()=>{1n-1}),attempt(()=>{1*1n}),attempt(()=>{+1n}),attempt(()=>{1n-1}),attempt(()=>{shift(1n,1)}),attempt(()=>{}),attempt(()=>{}),console.log(names.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

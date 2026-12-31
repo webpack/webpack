@@ -298,7 +298,7 @@ console.log([1,2].map(function(x){return[x].join("-")}));function log(value,othe
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function returned(x){return[x].join("-")}console.log([1,2].map(returned));function log(value,other){console.log(value,other)}function branch(x){x?log([x]):log([0],x)}branch(1),branch(0);function looped(n){for(var i=0;i<n;i++)console.log([i])}looped(2),looped(1);function cased(n){n===1&&console.log([n])}cased(1),cased(2);var box={get:function(){return this===box?"this":"value"}};function called(o){return(0,o.get)()}console.log([box,box].map(called));function again(x){var a;return x&&(a=[x],console.log(a)),a}console.log([3,0].map(again));
+function returned(x){return[x].join("-")}console.log([1,2].map(returned));function log(value,other){console.log(value,other)}function branch(x){x?log([x]):log([0],x)}branch(1),branch(0);function looped(n){for(var i=0;i<n;i++)console.log([i])}looped(2),looped(1);function cased(n){n===1&&console.log([n])}cased(1),cased(2);var box={get:function(){return this===box?"this":"value"}};function called(o){return(0,o.get)()}function again(x){var a;return x&&(a=[x],console.log(a)),a}console.log([box,box].map(called)),console.log([3,0].map(again));
 ```
 
 ## prints {"mode":"copy"}: code

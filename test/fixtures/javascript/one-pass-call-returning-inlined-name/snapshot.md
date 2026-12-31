@@ -193,19 +193,19 @@ var greeting="PASS";function read(){return greeting}(function(){var greeting="FA
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("PASS","FAIL"),console.log(7,7,7,7,0);function early(){return late}console.log(early()+"inner");var late="set";console.log(early()+"inner");var written=1;function changing(){return written}console.log(changing(),2),written=3,console.log(changing());
+function early(){return late}console.log("PASS","FAIL"),console.log(7,7,7,7,0),console.log(early()+"inner");var late="set";console.log(early()+"inner");var written=1;function changing(){return written}console.log(changing(),2),written=3,console.log(changing());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var greeting="PASS";function read(){return greeting}console.log(read(),"FAIL");var count=7;function many(){return count}console.log(many(),many(),many(),many(),0);function early(){return late}function caller(){return early()+"inner"}console.log(caller());var late="set";console.log(caller());var written=1;function changing(){return written}console.log(changing(),2),written=3,console.log(changing());
+var greeting="PASS";function read(){return greeting}console.log(read(),"FAIL");var count=7;function many(){return count}function early(){return late}function caller(){return early()+"inner"}console.log(many(),many(),many(),many(),0),console.log(caller());var late="set";console.log(caller());var written=1;function changing(){return written}console.log(changing(),2),written=3,console.log(changing());
 ```
 
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code
 
 ```
-console.log("PASS","FAIL"),console.log(7,7,7,7,0);function n(){return t}function e(){return n()+"inner"}console.log(e());var t="set";console.log(e());var r=1;function o(){return r}console.log(o(),2),r=3,console.log(o());
+function n(){return t}function e(){return n()+"inner"}console.log("PASS","FAIL"),console.log(7,7,7,7,0),console.log(e());var t="set";console.log(e());var r=1;function o(){return r}console.log(o(),2),r=3,console.log(o());
 ```
 
 ## prints {"mode":"copy"}: code

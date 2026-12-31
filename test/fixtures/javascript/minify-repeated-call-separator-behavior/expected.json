@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";function o(){return globalThis.tick}console.log(o()||!1);console.log(",
+		"contains": "function o(){return globalThis.tick}globalThis.x=function(){return con",
 		"presets": [
 			"default"
 		],

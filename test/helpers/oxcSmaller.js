@@ -61,7 +61,12 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc inlines more constants and functions, as oxc's `peephole/inline.rs` tests show",
-		[]
+		[
+			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:56aac854",
+			"terser compress: block-scope/issue_508",
+			"terser compress: collapse_vars/issue_1631_3",
+			"terser compress: reduce_vars/unsafe_evaluate_side_effect_free_2"
+		]
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
@@ -83,7 +88,8 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc's mangler picks shorter or better-compressing names",
 		[
 			"swc minifier: fixture/projects/yui/14/input.js",
-			"terser compress: drop-unused/class_used_within_itself_7_var_expname"
+			"terser compress: drop-unused/class_used_within_itself_7_var_expname",
+			"swc minifier: benches-full/react.js"
 		]
 	],
 	[
@@ -142,7 +148,6 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc prints a `switch` of one case, or of one and a `default`, as `&&` or `?:` where an `if` holds its `break`",
 		[]
 	],
-
 	[
 		"oxc writes an update and the read after it as one, `return++n` for `return n++,n`",
 		[]
@@ -171,7 +176,6 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc keeps `!(foo&&bar)`; webpack prints `!foo||!bar` (-3 B raw, +3 B gzip on its own output before), no fix tried",
 		[]
 	],
-
 	[
 		"webpack prints an early return as `a()&&b&&c()` where oxc prints `!a()||!b||c()` (-1 B raw, +1 B gzip on its own output before), no fix tried",
 		[]

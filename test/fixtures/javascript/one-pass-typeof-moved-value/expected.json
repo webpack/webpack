@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";function e(o){return typeof o[0]}console.log(e([1]),e([\"s\"]));",
+		"contains": "function e(o){return typeof o[0]}console.log(n[0],typeof n[1]),console",
 		"presets": [
 			"default"
 		],

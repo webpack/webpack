@@ -234,6 +234,12 @@ console.log(last({}));
 function loading(props){if(props.pastDelay)return null;if(false){}return null}console.log(loading({pastDelay:true}),loading({}));function chained(props){if(props.error)return"error";if(0);if(props.timedOut)return"timed out";return"loading"}console.log(chained({error:1}),chained({timedOut:1}),chained({}));function thrown(props){if(props.error)throw"error";if(1){}throw"other"}try{thrown({})}catch(error){console.log(error)}function kept(props){if(props.error)return"error";if(props.read){}return"kept"}console.log(kept({read:1}));function commented(props){if(props.error)return"error";if(0){}return"commented"}console.log(commented({}));function last(props){if(props.error)return"error";if(0){}}console.log(last({}));
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function loading(props){return props.pastDelay,null}function chained(props){return props.error?"error":props.timedOut?"timed out":"loading"}console.log(loading({pastDelay:!0}),loading({})),console.log(chained({error:1}),chained({timedOut:1}),chained({}));function thrown(props){throw props.error?"error":"other"}try{thrown({})}catch(error){console.log(error)}function kept(props){if(props.error)return"error";props.read;return"kept"}function commented(props){return props.error?"error":"commented"}function last(props){if(props.error)return"error"}console.log(kept({read:1})),console.log(commented({})),console.log(last({}));
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -285,10 +291,4 @@ function last(props) {
 }
 console.log(last({}));
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function loading(props){return props.pastDelay,null}console.log(loading({pastDelay:!0}),loading({}));function chained(props){return props.error?"error":props.timedOut?"timed out":"loading"}console.log(chained({error:1}),chained({timedOut:1}),chained({}));function thrown(props){throw props.error?"error":"other"}try{thrown({})}catch(error){console.log(error)}function kept(props){if(props.error)return"error";props.read;return"kept"}console.log(kept({read:1}));function commented(props){return props.error?"error":"commented"}console.log(commented({}));function last(props){if(props.error)return"error"}console.log(last({}));
 ```

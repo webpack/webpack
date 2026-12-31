@@ -202,7 +202,7 @@ console.log("repeat",3);for(var i=0;i<3;i++);console.log("y1");var value={toStri
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function repeat(count){console.log("repeat",count);for(var i=0;i<count;i++);}repeat(3);function kept(count){return"y"+count}console.log(kept(1));function converted(value){var text=value;text+="z",console.log("converted")}converted({toString:function(){console.log("toString");return""}});function closure(){var text="";return text+="w",function(){return text}}console.log(closure()());var global="";global+="1",console.log("global");
+function repeat(count){console.log("repeat",count);for(var i=0;i<count;i++);}function kept(count){return"y"+count}repeat(3),console.log(kept(1));function converted(value){var text=value;text+="z",console.log("converted")}function closure(){var text="";return text+="w",function(){return text}}converted({toString:function(){console.log("toString");return""}}),console.log(closure()());var global="";global+="1",console.log("global");
 ```
 
 ## prints {"mode":"copy"}: code

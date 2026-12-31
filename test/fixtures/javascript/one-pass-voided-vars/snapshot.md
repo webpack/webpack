@@ -195,23 +195,23 @@ console.log("PASS"),console.log(JSON.stringify(function(){var e;return[typeof e,
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log("PASS");function read(){return["undefined",{none:void 0}]}console.log(JSON.stringify(read()));function shorthand(){return{none:void 0}}console.log("none"in shorthand());function deletesNamed(){return!1}console.log(deletesNamed());var outer="outer";function nested(){}console.log(nested());function kept(){var pattern,often,head;return[pattern]=[1],[!1,pattern,head,often,often,often]}console.log(kept().join());try{(void 0).x}catch(error){console.log(error instanceof TypeError)}
+function read(){return["undefined",{none:void 0}]}function shorthand(){return{none:void 0}}function deletesNamed(){return!1}console.log("PASS"),console.log(JSON.stringify(read())),console.log("none"in shorthand()),console.log(deletesNamed());var outer="outer";function nested(){}function kept(){var pattern,often,head;return[pattern]=[1],[!1,pattern,head,often,often,often]}console.log(nested()),console.log(kept().join());try{(void 0).x}catch(error){console.log(error instanceof TypeError)}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-console.log("PASS");function read(){return["undefined",{none:void 0}]}console.log(JSON.stringify(read()));function shorthand(){return{none:void 0}}console.log("none"in shorthand());function deletesNamed(){return!1}console.log(deletesNamed());function nested(){function read(){}return read()}console.log(nested());function kept(){var pattern,often,head;return[pattern]=[1],[!1,pattern,head,often,often,often]}console.log(kept().join());try{(void 0).x}catch(error){console.log(error instanceof TypeError)}
+function read(){return["undefined",{none:void 0}]}function shorthand(){return{none:void 0}}function deletesNamed(){return!1}function nested(){function read(){}return read()}function kept(){var pattern,often,head;return[pattern]=[1],[!1,pattern,head,often,often,often]}console.log("PASS"),console.log(JSON.stringify(read())),console.log("none"in shorthand()),console.log(deletesNamed()),console.log(nested()),console.log(kept().join());try{(void 0).x}catch(error){console.log(error instanceof TypeError)}
 ```
 
 ## prints {"mode":"minify","ecma":2015,"compress":{},"mangle":false}: code
 
 ```
-console.log(`PASS`);function read(){return[`undefined`,{none:void 0}]}console.log(JSON.stringify(read()));function shorthand(){return{none:void 0}}console.log(`none`in shorthand());function deletesNamed(){return!1}console.log(deletesNamed());var outer=`outer`;function nested(){}console.log(nested());function kept(){var pattern,often,head;return[pattern]=[1],[!1,pattern,head,often,often,often]}console.log(kept().join());try{(void 0).x}catch(error){console.log(error instanceof TypeError)}
+function read(){return[`undefined`,{none:void 0}]}function shorthand(){return{none:void 0}}function deletesNamed(){return!1}console.log(`PASS`),console.log(JSON.stringify(read())),console.log(`none`in shorthand()),console.log(deletesNamed());var outer=`outer`;function nested(){}function kept(){var pattern,often,head;return[pattern]=[1],[!1,pattern,head,often,often,often]}console.log(nested()),console.log(kept().join());try{(void 0).x}catch(error){console.log(error instanceof TypeError)}
 ```
 
 ## prints {"mode":"minify","compress":{"ie8":true},"mangle":false}: code
 
 ```
-console.log("PASS");function read(){return["undefined",{none:void 0}]}console.log(JSON.stringify(read()));function shorthand(){return{none:void 0}}console.log("none"in shorthand());function deletesNamed(){return!1}console.log(deletesNamed());var outer="outer";function nested(){return}console.log(nested());function kept(){var pattern,often,head;return[pattern]=[1],[!1,pattern,head,often,often,often]}console.log(kept().join());try{!function(){var thrown;thrown.x}()}catch(error){console.log(error instanceof TypeError)}
+function read(){return["undefined",{none:void 0}]}function shorthand(){return{none:void 0}}function deletesNamed(){return!1}console.log("PASS"),console.log(JSON.stringify(read())),console.log("none"in shorthand()),console.log(deletesNamed());var outer="outer";function nested(){return}function kept(){var pattern,often,head;return[pattern]=[1],[!1,pattern,head,often,often,often]}console.log(nested()),console.log(kept().join());try{!function(){var thrown;thrown.x}()}catch(error){console.log(error instanceof TypeError)}
 ```

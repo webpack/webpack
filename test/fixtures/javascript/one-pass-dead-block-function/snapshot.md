@@ -159,13 +159,13 @@ var o,e;console.log("undefined",typeof o),console.log("taken"),console.log(typeo
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const OFF=!1;var kept,hoisted,other;console.log(typeof kept,typeof hoisted),console.log("taken"),console.log(typeof other);function inner(){var local;return typeof local}console.log(inner()),console.log(typeof blocked),console.log(typeof later);
+const OFF=!1;var kept,hoisted,other;console.log(typeof kept,typeof hoisted),console.log("taken");function inner(){var local;return typeof local}console.log(typeof other),console.log(inner()),console.log(typeof blocked),console.log(typeof later);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var hoisted,other;console.log("undefined",typeof hoisted),console.log("taken"),console.log(typeof other);function inner(){var local;return typeof local}console.log(inner()),console.log(typeof blocked),console.log(typeof later);
+var hoisted,other;console.log("undefined",typeof hoisted),console.log("taken");function inner(){var local;return typeof local}console.log(typeof other),console.log(inner()),console.log(typeof blocked),console.log(typeof later);
 ```
 
 ## prints {"mode":"copy"}: code

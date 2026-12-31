@@ -70,7 +70,7 @@ const SIZE=4;const SIZE_SHIFT=2;const START_OFFSET=0;const TYPE_OFFSET=1;export 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-export let start=buffer[index<<2];export let previousType=buffer[(index<<2)-3];
+export let start=buffer[index<<2],previousType=buffer[(index<<2)-3];
 ```
 
 ## prints {"mode":"copy"}: code

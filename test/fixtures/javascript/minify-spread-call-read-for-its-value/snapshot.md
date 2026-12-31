@@ -211,13 +211,13 @@ function empty(){}function show(value){console.log(JSON.stringify(value));return
 ## prints {"mode":"minify","sourceType":"script","ecma":2020,"compress":{"passes":2,"ecma":2020},"mangle":false}: code
 
 ```
-function empty(){}function show(value){return console.log(JSON.stringify(value)),value}function either(values){show(empty(...values)||0)}either([1,2]),either([]);function returned(values){return empty(...values,...values)||values}show(returned([3])),show(returned([`a`]));function twice(values){var value=([...values],2);return[value,value]}show(twice([4])),show(twice([5,6]));function called(values){show((show(`read`),empty(show(`argument`),...values))||show(`right`))}called([7]),called([]);function negated(values){show(!empty(...values))}negated([8]),negated([]);
+function empty(){}function show(value){return console.log(JSON.stringify(value)),value}function either(values){show(empty(...values)||0)}function returned(values){return empty(...values,...values)||values}function twice(values){var value=([...values],2);return[value,value]}either([1,2]),either([]),show(returned([3])),show(returned([`a`])),show(twice([4])),show(twice([5,6]));function called(values){show((show(`read`),empty(show(`argument`),...values))||show(`right`))}called([7]),called([]);function negated(values){show(!empty(...values))}negated([8]),negated([]);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","ecma":5,"compress":{"passes":2,"ecma":5,"arrows":false},"mangle":true}: code
 
 ```
-function empty(){}function show(e){return console.log(JSON.stringify(e)),e}function either(e){show(empty(...e)||0)}either([1,2]),either([]);function returned(e){return empty(...e,...e)||e}show(returned([3])),show(returned(["a"]));function twice(e){var u=([...e],2);return[u,u]}show(twice([4])),show(twice([5,6]));function called(e){show((show("read"),empty(show("argument"),...e))||show("right"))}called([7]),called([]);function negated(e){show(!empty(...e))}negated([8]),negated([]);
+function empty(){}function show(e){return console.log(JSON.stringify(e)),e}function either(e){show(empty(...e)||0)}function returned(e){return empty(...e,...e)||e}function twice(e){var u=([...e],2);return[u,u]}either([1,2]),either([]),show(returned([3])),show(returned(["a"])),show(twice([4])),show(twice([5,6]));function called(e){show((show("read"),empty(show("argument"),...e))||show("right"))}called([7]),called([]);function negated(e){show(!empty(...e))}negated([8]),negated([]);
 ```
 
 ## prints {"mode":"copy"}: code

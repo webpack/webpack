@@ -121,7 +121,7 @@ console.log("undefined"),console.log("undefined","undefined",typeof void void co
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function kind(value){return typeof value}console.log(kind(void 0));function unsetKind(){return"undefined"}function calledKind(){return"undefined"}function effect(){console.log("effect")}function voidedKind(){return typeof void effect()}console.log(unsetKind(),calledKind(),voidedKind());
+function kind(value){return typeof value}function unsetKind(){return"undefined"}function calledKind(){return"undefined"}function effect(){console.log("effect")}function voidedKind(){return typeof void effect()}console.log(kind(void 0)),console.log(unsetKind(),calledKind(),voidedKind());
 ```
 
 ## prints {"mode":"copy"}: code

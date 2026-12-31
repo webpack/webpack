@@ -133,7 +133,7 @@ var hits=0;Object.defineProperty(Function.prototype,"x",{configurable:!0,get:fun
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var hits=0;Object.defineProperty(Function.prototype,"x",{configurable:!0,get:function(){return hits++,1}});function declared(){}declared.x;class Plain{}Plain.x;const arrow=()=>1;arrow.x;var expression=function(){};expression.x;var object={};object.x,console.log(hits),delete Function.prototype.x;
+var hits=0;function declared(){}Object.defineProperty(Function.prototype,"x",{configurable:!0,get:function(){return hits++,1}}),declared.x;class Plain{}Plain.x;const arrow=()=>1;arrow.x;var expression=function(){};expression.x;var object={};object.x,console.log(hits),delete Function.prototype.x;
 ```
 
 ## prints {"mode":"copy"}: code

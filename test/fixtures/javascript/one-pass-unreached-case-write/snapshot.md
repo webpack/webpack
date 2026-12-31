@@ -187,19 +187,19 @@ var c="PASS";(function(b){switch(0){case 0:case b=1:b&&(c="FAIL")}})();console.l
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var c="PASS";console.log(c);function unknownTest(b,k){return b=k===2?1:3}console.log((console.log(5),5),function(b){return console.log(b),9}(5),unknownTest(5,2),unknownTest(5,0));
+var c="PASS";function unknownTest(b,k){return b=k===2?1:3}console.log(c),console.log((console.log(5),5),function(b){return console.log(b),9}(5),unknownTest(5,2),unknownTest(5,0));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var c="PASS";console.log(c);function before(b){return console.log(b),b}function fallback(b){return console.log(b),9}function unknownTest(b,k){return b=k===2?1:3}console.log(before(5),fallback(5),unknownTest(5,2),unknownTest(5,0));
+var c="PASS";function before(b){return console.log(b),b}function fallback(b){return console.log(b),9}function unknownTest(b,k){return b=k===2?1:3}console.log(c),console.log(before(5),fallback(5),unknownTest(5,2),unknownTest(5,0));
 ```
 
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false}: code
 
 ```
-var c="PASS";switch(0){case 0:case 1:}console.log(c);function before(b){switch(1){case 0:b=2;break;case 1:console.log(b)}return b}function fallback(b){switch(3){case 1:b=2;default:console.log(b);case 4:b=9}return b}function unknownTest(b,k){switch(2){case k:b=1;break;case 2:b=3}return b}console.log(before(5),fallback(5),unknownTest(5,2),unknownTest(5,0));
+var c="PASS";switch(0){case 0:case 1:}function before(b){switch(1){case 0:b=2;break;case 1:console.log(b)}return b}function fallback(b){switch(3){case 1:b=2;default:console.log(b);case 4:b=9}return b}function unknownTest(b,k){switch(2){case k:b=1;break;case 2:b=3}return b}console.log(c),console.log(before(5),fallback(5),unknownTest(5,2),unknownTest(5,0));
 ```
 
 ## prints {"mode":"copy"}: code

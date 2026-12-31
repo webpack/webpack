@@ -241,7 +241,7 @@ console.log(void 0,void 0,8,void 0,7,9),console.log([void 0,void 0],5,"undefined
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var b=7,y=8,a,x,z,later=9,w,u,s,r,shown;console.log(a,x,y,z,b,later);function rest(){return[void 0,void 0]}function setLater(){if(0)var[k]=[1];return 5}function typed(){return"undefined"}console.log(rest(),setLater(),typed()),console.log(w,r,u,s),console.log(JSON.stringify({shown:shown}),shown);
+var b=7,y=8,a,x,z,later=9,w,u,s,r,shown;function rest(){return[void 0,void 0]}function setLater(){if(0)var[k]=[1];return 5}function typed(){return"undefined"}console.log(a,x,y,z,b,later),console.log(rest(),setLater(),typed()),console.log(w,r,u,s),console.log(JSON.stringify({shown:shown}),shown);
 ```
 
 ## prints {"mode":"copy"}: code

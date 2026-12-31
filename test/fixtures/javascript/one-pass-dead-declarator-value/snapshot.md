@@ -184,7 +184,7 @@ console.log(void 0,void 0,8,void 0,7),console.log(1,3,"ss",function(){var f=1;re
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var b=7,y=8,a,x,z;console.log(a,x,y,z,b);function named(){return 1}function patterned(k){return 3}function after(){return"ss"}function counted(){var f=1;return++f}console.log(named(),patterned(),after(),counted());
+var b=7,y=8,a,x,z;function named(){return 1}function patterned(k){return 3}function after(){return"ss"}function counted(){var f=1;return++f}console.log(a,x,y,z,b),console.log(named(),patterned(),after(),counted());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -134,11 +134,11 @@ throws: Unexpected token (25:8)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=2;function down(){count--&&down()}start();function start(){down()}console.log(count),console.log("number"),console.log("function"),console.log(function(){label:function named(){}return typeof named}()),console.log("yes");
+var count=2;function down(){count--&&down()}function start(){down()}start(),console.log(count),console.log("number"),console.log("function"),console.log(function(){label:function named(){}return typeof named}()),console.log("yes");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var count=2;function down(){count--&&down()}"function"==typeof start&&start();function start(){"function"==typeof down&&down()}console.log(count);function written(){return"number"}console.log(written());function shadows(value){return"function"}console.log(shadows(1));function labeled(){label:function named(){}return typeof named}console.log(labeled());function hoisted(){return"yes"}console.log(hoisted());
+var count=2;function down(){count--&&down()}function start(){"function"==typeof down&&down()}function written(){return"number"}function shadows(value){return"function"}function labeled(){label:function named(){}return typeof named}function hoisted(){return"yes"}"function"==typeof start&&start(),console.log(count),console.log(written()),console.log(shadows(1)),console.log(labeled()),console.log(hoisted());
 ```

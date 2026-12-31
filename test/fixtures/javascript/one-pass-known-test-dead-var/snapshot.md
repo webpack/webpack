@@ -177,7 +177,7 @@ var o={};console.log(function(a){return a.x=1,console.log("A"),a.x}(o)),o.y=2,co
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var o={};function f(a){return a.x=1,console.log("A"),a.x}console.log(f(o));function g(a){a.y=2,console.log("A","undefined")}g(o);function h(a){if(a.z=3,1)console.log("A");else{function inner(){}}return typeof inner}console.log(h(o));
+var o={};function f(a){return a.x=1,console.log("A"),a.x}console.log(f(o));function g(a){a.y=2,console.log("A","undefined")}function h(a){if(a.z=3,1)console.log("A");else{function inner(){}}return typeof inner}g(o),console.log(h(o));
 ```
 
 ## prints {"mode":"copy"}: code

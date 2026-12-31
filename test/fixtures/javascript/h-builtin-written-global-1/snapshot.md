@@ -110,7 +110,7 @@ globalThis.RegExp=class{constructor(p){this.p=p}};globalThis["Error"]=class{cons
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-globalThis.RegExp=class{constructor(p){this.p=p}},globalThis.Error=class{constructor(m){this.m=m}};function make(a,b){return[new RegExp(a+b).p,new RegExp("ab").p,new Error(a).m]}console.log(make("x","y").join());
+function make(a,b){return[new RegExp(a+b).p,new RegExp("ab").p,new Error(a).m]}globalThis.RegExp=class{constructor(p){this.p=p}},globalThis.Error=class{constructor(m){this.m=m}},console.log(make("x","y").join());
 ```
 
 ## prints {"mode":"copy"}: code

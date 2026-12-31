@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "-> ,w=function n(){return g(n),1}();",
+		"contains": "function n(){return g(n),1}x=function(){return g(this),1}(),y=function",
 		"presets": [
 			"default"
 		],

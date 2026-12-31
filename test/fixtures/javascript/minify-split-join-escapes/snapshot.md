@@ -86,13 +86,13 @@ const operators="<<=$>>=$++$--$+=$-=$*=$/=$%=$&=$^=$|=$<=$>=$==$!=$&&$||$?$:$(){
 ## prints {"mode":"minify","sourceType":"module","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-export const pattern=RegExp(`^(\\`+`<<=$>>=$++$--$+=$-=$*=$/=$%=$&=$^=$|=$<=$>=$==$!=$&&$||$?$:$(){}`.split(``).join(`\\`).replace(/\\\$/g,`|`)+`)`);export const short=`a\\.\\b\\.\\c`;export const list=`a-b-c`;
+export const pattern=RegExp(`^(\\`+`<<=$>>=$++$--$+=$-=$*=$/=$%=$&=$^=$|=$<=$>=$==$!=$&&$||$?$:$(){}`.split(``).join(`\\`).replace(/\\\$/g,`|`)+`)`),short=`a\\.\\b\\.\\c`,list=`a-b-c`;
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
 
 ```
-export const pattern=RegExp("^(\\"+"<<=$>>=$++$--$+=$-=$*=$/=$%=$&=$^=$|=$<=$>=$==$!=$&&$||$?$:$(){}".split("").join("\\").replace(/\\\$/g,"|")+")");export const short="a\\.\\b\\.\\c";export const list="a-b-c";
+export const pattern=RegExp("^(\\"+"<<=$>>=$++$--$+=$-=$*=$/=$%=$&=$^=$|=$<=$>=$==$!=$&&$||$?$:$(){}".split("").join("\\").replace(/\\\$/g,"|")+")"),short="a\\.\\b\\.\\c",list="a-b-c";
 ```
 
 ## prints {"mode":"copy"}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(!0)**n]}n.push(a(2)[0],a(0)[0]),n.push(-1,-1/0,1/0,1/-0,\"aundefined\")",
+		"contains": "(!0)**n]}n.push(e(3),e(1,1),e(0,1)),n.push(7..y),n.push(a(2)[0],a(0)[0",
 		"presets": [
 			"default"
 		],

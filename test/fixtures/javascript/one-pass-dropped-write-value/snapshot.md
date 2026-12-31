@@ -219,13 +219,13 @@ function declared(){function g(){}return g=0,!!g}console.log(declared());functio
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function declared(){return!1}console.log(declared());function local(){return!1}console.log(local()),console.log(!1);function negated(){return!0}console.log(negated(),negated().toString());function added(){return 2}console.log(added());function read(){function g(){}return[typeof g,typeof(g=1)]}console.log(read());function evaluated(){function g(){}eval("");return!!(g=0)}console.log(evaluated());
+function declared(){return!1}function local(){return!1}function negated(){return!0}function added(){return 2}function read(){function g(){}return[typeof g,typeof(g=1)]}function evaluated(){function g(){}eval("");return!!(g=0)}console.log(declared()),console.log(local()),console.log(!1),console.log(negated(),negated().toString()),console.log(added()),console.log(read()),console.log(evaluated());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function declared(){return!1}console.log(declared());function local(){return!1}console.log(local()),console.log(!1);function negated(){return!0}console.log(negated(),negated().toString());function added(){return 2}console.log(added());function read(){function g(){}return[typeof g,typeof(g=1)]}console.log(read());function evaluated(){function g(){}eval("");return!!(g=0)}console.log(evaluated());
+function declared(){return!1}function local(){return!1}function negated(){return!0}function added(){return 2}function read(){function g(){}return[typeof g,typeof(g=1)]}function evaluated(){function g(){}eval("");return!!(g=0)}console.log(declared()),console.log(local()),console.log(!1),console.log(negated(),negated().toString()),console.log(added()),console.log(read()),console.log(evaluated());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -223,7 +223,7 @@ const log=[];function falls(count){switch(2){case 2:const unread=0;default:switc
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[];function falls(count){return count===0&&log.push("zero"),--count,count}function scoped(count){{let list=[count];list.push(list.length),log.push(list),count===0&&log.push("zero"),log.push("rest")}}console.log(falls(0),falls(3)),scoped(0),scoped(1),console.log(log.join());function leaves(value,call){if(value)return"left";call();return"stayed"}console.log(leaves(1),leaves(0,()=>console.log("called")));
+const log=[];function falls(count){return count===0&&log.push("zero"),--count,count}function scoped(count){{let list=[count];list.push(list.length),log.push(list),count===0&&log.push("zero"),log.push("rest")}}function leaves(value,call){if(value)return"left";call();return"stayed"}console.log(falls(0),falls(3)),scoped(0),scoped(1),console.log(log.join()),console.log(leaves(1),leaves(0,()=>console.log("called")));
 ```
 
 ## prints {"mode":"copy"}: code

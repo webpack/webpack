@@ -134,7 +134,7 @@ let reads=0;Object.defineProperty(globalThis,"value",{get(){return++reads},set(n
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-let reads=0;Object.defineProperty(globalThis,"value",{get(){return++reads},set(next){console.log(next)}});function read(next){return value=next,value?value:0}function fail(next){value=next;throw value?value:0}console.log(read(1));try{fail(1)}catch(error){console.log(error)}
+let reads=0;function read(next){return value=next,value?value:0}function fail(next){value=next;throw value?value:0}Object.defineProperty(globalThis,"value",{get(){return++reads},set(next){console.log(next)}}),console.log(read(1));try{fail(1)}catch(error){console.log(error)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -133,7 +133,7 @@ console.log(!0),console.log(!1),console.log(!0),console.log(!0);
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const made=()=>null,pick=()=>made;console.log(pick()==pick());const list=[],listed=()=>list;console.log(listed()!=listed());function scoped(){return!0}console.log(scoped());let later={};const read=()=>later;later=1,console.log(read()===read());
+const made=()=>null,pick=()=>made;console.log(pick()==pick());const list=[],listed=()=>list;function scoped(){return!0}console.log(listed()!=listed()),console.log(scoped());let later={};const read=()=>later;later=1,console.log(read()===read());
 ```
 
 ## prints {"mode":"copy"}: code

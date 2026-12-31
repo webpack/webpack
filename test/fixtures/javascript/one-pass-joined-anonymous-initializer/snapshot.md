@@ -170,7 +170,7 @@ function first(){return 1}function effect(){console.log("effect")}function run()
 ## prints {"mode":"minify","compress":{},"mangle":false,"keepFnames":true,"keepClassnames":true}: code
 
 ```
-function first(){return 1}function effect(){console.log("effect")}function run(){var a=first();effect();var live=function(){};return[a,a,live.name,live.name]}console.log(run().join(","));function classRun(){var a=first();effect();var live=class{};return[a,a,live.name,live.name]}console.log(classRun().join(","));function arrowRun(){var a=first();effect();var live=()=>1;return[a,a,live.name,live.name]}console.log(arrowRun().join(","));
+function first(){return 1}function effect(){console.log("effect")}function run(){var a=first();effect();var live=function(){};return[a,a,live.name,live.name]}function classRun(){var a=first();effect();var live=class{};return[a,a,live.name,live.name]}function arrowRun(){var a=first();effect();var live=()=>1;return[a,a,live.name,live.name]}console.log(run().join(",")),console.log(classRun().join(",")),console.log(arrowRun().join(","));
 ```
 
 ## prints {"mode":"copy"}: code

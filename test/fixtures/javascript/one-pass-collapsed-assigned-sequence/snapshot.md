@@ -267,7 +267,7 @@ console.log(2),console.log(3),console.log(!0),console.log("no"),console.log(func
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function returned(a,b){return a=b}console.log(returned(1,2));function added(a,b){return(a=b)+1}console.log(added(1,2));function negated(a,b){return!(a=b)}console.log(negated(1,0));function tested(a,b){return(a=b)?"yes":"no"}console.log(tested(1,0));function thrown(a,b){var c=a=b;try{throw c}catch(e){return e}}console.log(thrown(1,3));function member(a,b){return(a={x:b}).y=1,a.x+a.y}console.log(member(1,4));function kind(a,b){return typeof(a=b)}console.log(kind(1,"s"));
+function returned(a,b){return a=b}function added(a,b){return(a=b)+1}function negated(a,b){return!(a=b)}function tested(a,b){return(a=b)?"yes":"no"}function thrown(a,b){var c=a=b;try{throw c}catch(e){return e}}function member(a,b){return(a={x:b}).y=1,a.x+a.y}function kind(a,b){return typeof(a=b)}console.log(returned(1,2)),console.log(added(1,2)),console.log(negated(1,0)),console.log(tested(1,0)),console.log(thrown(1,3)),console.log(member(1,4)),console.log(kind(1,"s"));
 ```
 
 ## prints {"mode":"copy"}: code

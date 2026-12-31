@@ -191,7 +191,7 @@ console.log(1,"two"),console.log(3),function(){var o={};console.log(o==o,void 0)
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-function id(x){return x}console.log(id(1),id("two"));function first(x){return x}console.log(first(1)+first(2));function same(x){return x}var o={};console.log(same(o)===o,same());function writes(x){return 3}console.log(writes());function second(x,y){return y}console.log(second());
+function id(x){return x}function first(x){return x}console.log(id(1),id("two")),console.log(first(1)+first(2));function same(x){return x}var o={};function writes(x){return 3}function second(x,y){return y}console.log(same(o)===o,same()),console.log(writes()),console.log(second());
 ```
 
 ## prints {"mode":"copy"}: code

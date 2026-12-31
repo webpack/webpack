@@ -398,6 +398,8 @@ describe("path against the running Node.js", () => {
 			const ascii = "abcdefghijklmnopqrstuvwxyz0123456789-";
 			const unicode = ["é", "ß", "́", "и", "א"];
 			unicode.push("‍", "。", "ａ", "日", "💩");
+			// Node.js before 26.15.1 decodes a delimiter after no ASCII part
+			const decodesEmptyPart = url.domainToUnicode("xn---fiw") !== "xn---fiw";
 			/** @type {string[]} */
 			const differences = [];
 			for (let i = 0; i < RUNS; i++) {
@@ -421,6 +423,12 @@ describe("path against the running Node.js", () => {
 						continue;
 					}
 					labels.push(encoded);
+				}
+				if (
+					decodesEmptyPart &&
+					labels.some((label) => /^xn---[^-]*$/.test(label))
+				) {
+					continue;
 				}
 				const input = `file://${labels.join(".")}/a`;
 				if (

@@ -129,7 +129,7 @@ function unset(z){return[z,void 0,z]}console.log(void 0,void 0,void 0),console.l
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var undef=function(a){};console.log(undef(),undef(),void 0);function unset(z){return[z,void 0,z]}console.log(unset(),unset(1));function setLater(){var before=w,w=2;return[before,w]}console.log(setLater());
+var undef=function(a){};function unset(z){return[z,void 0,z]}function setLater(){var before=w,w=2;return[before,w]}console.log(undef(),undef(),void 0),console.log(unset(),unset(1)),console.log(setLater());
 ```
 
 ## prints {"mode":"copy"}: code

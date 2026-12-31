@@ -118,7 +118,7 @@ function x(){return console.log("x"),1}console.log(typeof[x()]),console.log(type
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function x(){return console.log("x"),1}function f(){return typeof[x()]}console.log(f());function g(){return typeof{k:x()}}console.log(g());function h(){return"object"}console.log(h());
+function x(){return console.log("x"),1}function f(){return typeof[x()]}function g(){return typeof{k:x()}}function h(){return"object"}console.log(f()),console.log(g()),console.log(h());
 ```
 
 ## prints {"mode":"copy"}: code

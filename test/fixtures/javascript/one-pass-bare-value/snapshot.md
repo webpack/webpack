@@ -248,13 +248,13 @@ function named(x,y){var a,r=x+y;a=r;return a+7}console.log([1,2].map(named));fun
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function named(x,y){return x+y+7}console.log([1,2].map(named));function member(o){return o.v+1}console.log([{v:1},{v:2}].map(member));var box={v:3,get:function(){return this===box?"this":"value"}};function called(o){return(0,o.get)()}console.log([box,box].map(called));function typed(flag){try{return typeof(flag?box:missing)}catch(e){return e.name}}console.log([0,1].map(typed));function evaluated(s){return(0,eval)(s)+"inner"}console.log(["typeof s2","typeof s2"].map(evaluated));
+function named(x,y){return x+y+7}function member(o){return o.v+1}console.log([1,2].map(named)),console.log([{v:1},{v:2}].map(member));var box={v:3,get:function(){return this===box?"this":"value"}};function called(o){return(0,o.get)()}function typed(flag){try{return typeof(flag?box:missing)}catch(e){return e.name}}function evaluated(s){return(0,eval)(s)+"inner"}console.log([box,box].map(called)),console.log([0,1].map(typed)),console.log(["typeof s2","typeof s2"].map(evaluated));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function named(x,y){return x+y+7}console.log([1,2].map(named));function member(o){return o.v+1}console.log([{v:1},{v:2}].map(member));var box={v:3,get:function(){return this===box?"this":"value"}};function called(o){return(0,o.get)()}console.log([box,box].map(called));function typed(flag){try{return typeof(flag?box:missing)}catch(e){return e.name}}console.log([0,1].map(typed));function evaluated(s){return(0,eval)(s)+"inner"}console.log(["typeof s2","typeof s2"].map(evaluated));
+function named(x,y){return x+y+7}function member(o){return o.v+1}console.log([1,2].map(named)),console.log([{v:1},{v:2}].map(member));var box={v:3,get:function(){return this===box?"this":"value"}};function called(o){return(0,o.get)()}function typed(flag){try{return typeof(flag?box:missing)}catch(e){return e.name}}function evaluated(s){return(0,eval)(s)+"inner"}console.log([box,box].map(called)),console.log([0,1].map(typed)),console.log(["typeof s2","typeof s2"].map(evaluated));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -181,13 +181,13 @@ const obj={eq:function(jqLite,index){return index>=0?jqLite(this[index]):jqLite(
 ## prints {"mode":"minify","module":false,"compress":{},"mangle":false}: code
 
 ```
-let obj={eq:function(jqLite,index){return jqLite(index>=0?this[index]:this[this.length+index])}};console.log(obj.eq(function(value){return console.log("call",value),value},{valueOf:function(){return console.log("convert"),0}}));function moduleArguments(callback,index){return arguments[0]=function(){console.log("replacement")},callback(index>=0?1:2)}console.log(moduleArguments(function(value){return console.log("parameter",value),value},console.index));export{obj,moduleArguments};
+let obj={eq:function(jqLite,index){return jqLite(index>=0?this[index]:this[this.length+index])}};function moduleArguments(callback,index){return arguments[0]=function(){console.log("replacement")},callback(index>=0?1:2)}console.log(obj.eq(function(value){return console.log("call",value),value},{valueOf:function(){return console.log("convert"),0}})),console.log(moduleArguments(function(value){return console.log("parameter",value),value},console.index));export{obj,moduleArguments};
 ```
 
 ## prints {"mode":"minify","module":false,"compress":{},"mangle":true}: code
 
 ```
-let e={eq:function(e,n){return e(n>=0?this[n]:this[this.length+n])}};console.log(e.eq(function(e){return console.log("call",e),e},{valueOf:function(){return console.log("convert"),0}}));function n(e,n){return arguments[0]=function(){console.log("replacement")},e(n>=0?1:2)}console.log(n(function(e){return console.log("parameter",e),e},console.index));export{e as obj,n as moduleArguments};
+let e={eq:function(e,n){return e(n>=0?this[n]:this[this.length+n])}};function n(e,n){return arguments[0]=function(){console.log("replacement")},e(n>=0?1:2)}console.log(e.eq(function(e){return console.log("call",e),e},{valueOf:function(){return console.log("convert"),0}})),console.log(n(function(e){return console.log("parameter",e),e},console.index));export{e as obj,n as moduleArguments};
 ```
 
 ## prints {"mode":"copy"}: code

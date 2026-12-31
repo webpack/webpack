@@ -19,7 +19,7 @@
       },
       "mangle": true
     },
-    "first": "var n=1,o=2,o;console.log(n,o);function a(n){var o=n;e();if(n===1)var o;return o}function e(){console.log(\"log\")}console.log(a(1),a(2));"
+    "first": "var n=1,o=2,o;function a(n){var o=n;e();if(n===1)var o;return o}function e(){console.log(\"log\")}console.log(n,o),console.log(a(1),a(2));"
   },
   {
     "label": "expression",
@@ -31,7 +31,7 @@
       },
       "mangle": true
     },
-    "first": "console.log(1,2);function o(n){var o=n;return console.log(\"log\"),o}console.log(o(1),o(2));"
+    "first": "function o(n){var o=n;return console.log(\"log\"),o}console.log(1,2),console.log(o(1),o(2));"
   },
   {
     "label": "pristine-off",

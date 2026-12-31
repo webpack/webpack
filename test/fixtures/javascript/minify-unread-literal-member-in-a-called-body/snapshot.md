@@ -286,13 +286,13 @@ var a={};function run(read){try{console.log(read())}catch(error){console.log(err
 ## prints {"mode":"minify","sourceType":"script","ecma":5,"compress":{},"mangle":false}: code
 
 ```
-var a={};function run(read){try{console.log(read())}catch(error){console.log(error.name)}}a.shorthand=function(){return q,0},a.keyed=function(){return q,1},a.arrow=function(){return q,2};function declared(){return q,3}function logged(object){return object.read,4}function emptied(object){return object.read,5}run(a.shorthand),run(a.keyed),run(a.arrow),run(declared);var counted={get read(){return console.log("read"),1}};console.log(logged(counted),emptied(counted));
+var a={};function run(read){try{console.log(read())}catch(error){console.log(error.name)}}function declared(){return q,3}function logged(object){return object.read,4}function emptied(object){return object.read,5}a.shorthand=function(){return q,0},a.keyed=function(){return q,1},a.arrow=function(){return q,2},run(a.shorthand),run(a.keyed),run(a.arrow),run(declared);var counted={get read(){return console.log("read"),1}};console.log(logged(counted),emptied(counted));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var a={};function run(read){try{console.log(read())}catch(error){console.log(error.name)}}a.shorthand=function(){return q,0},a.keyed=function(){return q,1},a.arrow=function(){return q,2};function declared(){return q,3}function logged(object){return object.read,4}function emptied(object){return object.read,5}run(a.shorthand),run(a.keyed),run(a.arrow),run(declared);var counted={get read(){return console.log(`read`),1}};console.log(logged(counted),emptied(counted));
+var a={};function run(read){try{console.log(read())}catch(error){console.log(error.name)}}function declared(){return q,3}function logged(object){return object.read,4}function emptied(object){return object.read,5}a.shorthand=function(){return q,0},a.keyed=function(){return q,1},a.arrow=function(){return q,2},run(a.shorthand),run(a.keyed),run(a.arrow),run(declared);var counted={get read(){return console.log(`read`),1}};console.log(logged(counted),emptied(counted));
 ```
 
 ## prints {"mode":"copy"}: code

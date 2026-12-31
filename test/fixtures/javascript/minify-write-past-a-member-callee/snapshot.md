@@ -169,13 +169,13 @@ var log=[];var sink={get push(){log.push("getter");return function(value){log.pu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],sink={get push(){return log.push("getter"),function(value){log.push(value)}}};function caught(run){try{run()}catch(error){sink.push(error)}}caught(function(){throw"boom"});function closed(run){var e;try{run()}catch(error){e=error,sink.push(e)}return function(){return e}}console.log(closed(function(){throw"late"})(),log.join());
+var log=[],sink={get push(){return log.push("getter"),function(value){log.push(value)}}};function caught(run){try{run()}catch(error){sink.push(error)}}function closed(run){var e;try{run()}catch(error){e=error,sink.push(e)}return function(){return e}}caught(function(){throw"boom"}),console.log(closed(function(){throw"late"})(),log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[],sink={get push(){return log.push(`getter`),function(value){log.push(value)}}};function caught(run){try{run()}catch(error){sink.push(error)}}caught(function(){throw`boom`});function closed(run){var e;try{run()}catch(error){e=error,sink.push(e)}return function(){return e}}console.log(closed(function(){throw`late`})(),log.join());
+var log=[],sink={get push(){return log.push(`getter`),function(value){log.push(value)}}};function caught(run){try{run()}catch(error){sink.push(error)}}function closed(run){var e;try{run()}catch(error){e=error,sink.push(e)}return function(){return e}}caught(function(){throw`boom`}),console.log(closed(function(){throw`late`})(),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -232,7 +232,7 @@ var o1,o;console.log(JSON.stringify({x:(o1={a:1,b:2}).a,y:o1.b})),console.log(JS
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function picked(){return{x:1,y:2}}console.log(JSON.stringify(picked()));var p={a:3,b:4};console.log(JSON.stringify([p.a,p.b]));function once(){return 5}console.log(once());function more(){return function(c){return console.log(c.a),c.b}({a:6,b:7})}console.log(more());function arrow(){return 17}console.log(arrow());
+function picked(){return{x:1,y:2}}console.log(JSON.stringify(picked()));var p={a:3,b:4};function once(){return 5}function more(){return function(c){return console.log(c.a),c.b}({a:6,b:7})}function arrow(){return 17}console.log(JSON.stringify([p.a,p.b])),console.log(once()),console.log(more()),console.log(arrow());
 ```
 
 ## prints {"mode":"copy"}: code

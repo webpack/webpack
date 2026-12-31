@@ -69,7 +69,7 @@ var state=0;RegExp.prototype.toString=function(){return String(state)};function 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var state=0;RegExp.prototype.toString=function(){return String(state)};function next(){return state=1,0}console.log(-/x/===next());
+var state=0;function next(){return state=1,0}RegExp.prototype.toString=function(){return String(state)},console.log(-/x/===next());
 ```
 
 ## prints {"mode":"copy"}: code

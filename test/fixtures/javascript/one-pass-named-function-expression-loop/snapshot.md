@@ -286,7 +286,7 @@ console.log(function(){let f=function self(){return self},results=[];for(let i=0
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function constant(){let f=function self(){return self},results=[];for(let i=0;i<2;i++)results.push(f());return results[0]===results[1]}console.log(constant());function changing(){let f=function self(){return self},results=[],i=0;for(;i++<2;)results.push(f());return results[0]===results[1]}console.log(changing());function plain(){for(var f=function self(){return self},results=[],i=0;i<2;i++)results.push(f());return results[0]===results[1]}console.log(plain());function nested(){var f=function self(){return self},results=[];function run(){results.push(f())}return run(),run(),results[0]===results[1]}console.log(nested());function once(){return function self(){return typeof self}()}console.log(once());
+function constant(){let f=function self(){return self},results=[];for(let i=0;i<2;i++)results.push(f());return results[0]===results[1]}function changing(){let f=function self(){return self},results=[],i=0;for(;i++<2;)results.push(f());return results[0]===results[1]}function plain(){for(var f=function self(){return self},results=[],i=0;i<2;i++)results.push(f());return results[0]===results[1]}function nested(){var f=function self(){return self},results=[];function run(){results.push(f())}return run(),run(),results[0]===results[1]}function once(){return function self(){return typeof self}()}console.log(constant()),console.log(changing()),console.log(plain()),console.log(nested()),console.log(once());
 ```
 
 ## prints {"mode":"copy"}: code

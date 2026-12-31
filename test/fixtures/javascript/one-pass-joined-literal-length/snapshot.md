@@ -187,7 +187,7 @@ var o_a_,o1;console.log(function(){var o={};if(o.a="PASS")return o.a}()),console
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function tested(){var o={};if(o.a="PASS")return o.a}console.log(tested());function summed(){return"PASSPASS"}console.log(summed());function kept(x){var o_a_="long value";return[o_a_,o_a_,o_a_,o_a_,2,x]}console.log(kept(1));function written(){var o={a:"PASS"};return o.a+="!",o.a+o.a}console.log(written());
+function tested(){var o={};if(o.a="PASS")return o.a}function summed(){return"PASSPASS"}function kept(x){var o_a_="long value";return[o_a_,o_a_,o_a_,o_a_,2,x]}function written(){var o={a:"PASS"};return o.a+="!",o.a+o.a}console.log(tested()),console.log(summed()),console.log(kept(1)),console.log(written());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -243,6 +243,12 @@ console.log(commentedValue(1, 2), commentedValue(0, 2));
 function first(value,fallback){if(value)return value;return fallback()}console.log(first("given",String),first("",()=>"fallback"));function withElse(value){if(value){return value}else{return"else"}}console.log(withElse(1),withElse(0));function joined(value,other){if(value)return value;return other||"none"}console.log(joined(1,2),joined(0,2),joined(0,0));function conditional(value,other){if(value)return value;return other?"yes":"no"}console.log(conditional(1,0),conditional(0,1),conditional(0,0));function nullish(value,other){if(value)return value;return other??"nullish"}console.log(nullish(1,2),nullish(0,null));function differs(value,other){if(value)return other;return"differs"}console.log(differs(1,2),differs(0,2));function commentedValue(value,other){if(value)return value;return other}console.log(commentedValue(1,2),commentedValue(0,2));
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function first(value,fallback){return value||fallback()}function withElse(value){return value||"else"}function joined(value,other){return value||other||"none"}function conditional(value,other){return value?value:other?"yes":"no"}function nullish(value,other){return value?value:other??"nullish"}function differs(value,other){return value?other:"differs"}function commentedValue(value,other){return value?/*! value */value:other}console.log(first("given",String),first("",()=>"fallback")),console.log(withElse(1),withElse(0)),console.log(joined(1,2),joined(0,2),joined(0,0)),console.log(conditional(1,0),conditional(0,1),conditional(0,0)),console.log(nullish(1,2),nullish(0,null)),console.log(differs(1,2),differs(0,2)),console.log(commentedValue(1,2),commentedValue(0,2));
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -285,10 +291,4 @@ function commentedValue(value, other) {
 }
 console.log(commentedValue(1, 2), commentedValue(0, 2));
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function first(value,fallback){return value||fallback()}console.log(first("given",String),first("",()=>"fallback"));function withElse(value){return value||"else"}console.log(withElse(1),withElse(0));function joined(value,other){return value||other||"none"}console.log(joined(1,2),joined(0,2),joined(0,0));function conditional(value,other){return value?value:other?"yes":"no"}console.log(conditional(1,0),conditional(0,1),conditional(0,0));function nullish(value,other){return value?value:other??"nullish"}console.log(nullish(1,2),nullish(0,null));function differs(value,other){return value?other:"differs"}console.log(differs(1,2),differs(0,2));function commentedValue(value,other){return value?/*! value */value:other}console.log(commentedValue(1,2),commentedValue(0,2));
 ```

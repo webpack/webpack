@@ -234,6 +234,12 @@ console.log(lets(make("lets")));
 function make(name){return function(value){console.log(name,value);return function(next){console.log(name,value,next);return next}}}function joins(require){var first=require(1);var second=first(2),unread=first(3);var third=first(4);return[second,second,third,third]}console.log(joins(make("joins")));function opensApart(require){var first=require(1);var unread=first(2),second=first(3);return[second,second]}console.log(opensApart(make("opensApart")));function opensNew(require){var first=require(1);var unread=new first(2),[second]=[first(3)];return[second,second]}console.log(opensNew(make("opensNew")));function lets(require){let first=require(1);let second=first(2),unread=first(3);return[second,second]}console.log(lets(make("lets")));
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function make(name){return function(value){return console.log(name,value),function(next){return console.log(name,value,next),next}}}function joins(require){var first=require(1),second=first(2),third=(first(3),first(4));return[second,second,third,third]}function opensApart(require){var first=require(1);first(2);var second=first(3);return[second,second]}function opensNew(require){var first=require(1);new first(2);var[second]=[first(3)];return[second,second]}function lets(require){let first=require(1),second=first(2);first(3);return[second,second]}console.log(joins(make("joins"))),console.log(opensApart(make("opensApart"))),console.log(opensNew(make("opensNew"))),console.log(lets(make("lets")));
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -276,10 +282,4 @@ function lets(require) {
 }
 console.log(lets(make("lets")));
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function make(name){return function(value){return console.log(name,value),function(next){return console.log(name,value,next),next}}}function joins(require){var first=require(1),second=first(2),third=(first(3),first(4));return[second,second,third,third]}console.log(joins(make("joins")));function opensApart(require){var first=require(1);first(2);var second=first(3);return[second,second]}console.log(opensApart(make("opensApart")));function opensNew(require){var first=require(1);new first(2);var[second]=[first(3)];return[second,second]}console.log(opensNew(make("opensNew")));function lets(require){let first=require(1),second=first(2);first(3);return[second,second]}console.log(lets(make("lets")));
 ```

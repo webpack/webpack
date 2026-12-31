@@ -263,7 +263,7 @@ console.log("logged"),console.log("local"),console.log("value");var object={valu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var first=0,second=0;console.log("logged")&&(first++,second++);let counter=0;counter++,counter++,counter--;function local(){return"local"}console.log(local());var seen=0,kept=console.log((seen++,"value")),object=0;object={valueOf:function(){return console.log("valueOf"),1}},object++;var read=0;read++,console.log(read);function early(){late++}try{early()}catch(error){console.log(error.name)}let late=0;early();var branch=0;console.log("test")?(branch++,console.log("yes")):(branch--,console.log("no"));for(var looped=0,index=0;index<3;index++)looped++;console.log(index);
+var first=0,second=0;console.log("logged")&&(first++,second++);let counter=0;function local(){return"local"}counter++,counter++,counter--,console.log(local());var seen=0,kept=console.log((seen++,"value")),object=0;object={valueOf:function(){return console.log("valueOf"),1}},object++;var read=0;read++,console.log(read);function early(){late++}try{early()}catch(error){console.log(error.name)}let late=0;early();var branch=0;console.log("test")?(branch++,console.log("yes")):(branch--,console.log("no"));for(var looped=0,index=0;index<3;index++)looped++;console.log(index);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code

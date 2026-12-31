@@ -395,8 +395,8 @@ describe("path", () => {
 		["0", "\\\\0.0.0.0\\a"],
 		// a code point no host may hold
 		["a@b", "\\\\\\a"],
-		// non-canonical punycode, which Node.js still decodes
-		["xn---dqo34k", "\\\\䫔䖱\\a"],
+		// non-canonical punycode, which Node.js decodes before 26.15.1
+		["xn---dqo34k", "\\\\xn---dqo34k\\a"],
 		// decodes to U+0080, which UTS #46 refuses
 		["xn--abc", "\\\\xn--abc\\a"],
 		// decodes to the mapped `É`
@@ -407,25 +407,22 @@ describe("path", () => {
 		["xn--9", "\\\\xn--9\\a"],
 		// holds a character that isn't a punycode digit
 		["xn--a-!", "\\\\xn--a-!\\a"]
-	])(
-		"should decode the UNC host %s as Node.js 24 does",
-		(hostname, expected) => {
-			// a URL-like object, since only newer URL parsers accept some of these hosts
-			const fileUrl = {
-				href: `file://${hostname}/a`,
-				protocol: "file:",
-				hostname,
-				pathname: "/a"
-			};
-			// like Node.js, a host the running URL parser refuses becomes empty
-			/** @type {string} */
-			const filePath = Reflect.apply(ours.fileURLToPath, ours, [
-				fileUrl,
-				{ windows: true }
-			]);
-			expect(filePath).toBe(parserAcceptsHost(hostname) ? expected : "\\\\\\a");
-		}
-	);
+	])("should decode the UNC host %s as Node.js does", (hostname, expected) => {
+		// a URL-like object, since only newer URL parsers accept some of these hosts
+		const fileUrl = {
+			href: `file://${hostname}/a`,
+			protocol: "file:",
+			hostname,
+			pathname: "/a"
+		};
+		// like Node.js, a host the running URL parser refuses becomes empty
+		/** @type {string} */
+		const filePath = Reflect.apply(ours.fileURLToPath, ours, [
+			fileUrl,
+			{ windows: true }
+		]);
+		expect(filePath).toBe(parserAcceptsHost(hostname) ? expected : "\\\\\\a");
+	});
 
 	describe("without the Node.js API", () => {
 		const browser = loadWithoutNodeApi(() => require("../../lib/util/path"));

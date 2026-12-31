@@ -414,7 +414,7 @@ console.log([1,2].map(function(x,y){var r=x+y;return r*r-r+7})),[1,2].forEach(fu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function sum(x,y){var r=x+y;return r*r-r+7}console.log([1,2].map(sum));function logged(x){console.log([x])}[1,2].forEach(logged);function last(c){c&&console.log([c])}last(3),last(0);var order=[];function g(){return order.push("g"),1}function h(){return order.push("h"),2}function both(){var a=g();console.log(h(),a)}both();both();console.log(g(),h(),order.join());function twice(n){var a=[n];return console.log(a,a),a}console.log([3,4].map(twice));function closed(n){var a=[n];return console.log(a),a}console.log([5,6].map(closed));function wrap(o){var i={};return i.next=function(v){v=o.next(v),console.log(v.done,v.value)},i}wrap({next:function(v){return{done:!1,value:v}}}).next(1);
+function sum(x,y){var r=x+y;return r*r-r+7}function logged(x){console.log([x])}console.log([1,2].map(sum)),[1,2].forEach(logged);function last(c){c&&console.log([c])}last(3),last(0);var order=[];function g(){return order.push("g"),1}function h(){return order.push("h"),2}function both(){var a=g();console.log(h(),a)}function twice(n){var a=[n];return console.log(a,a),a}function closed(n){var a=[n];return console.log(a),a}function wrap(o){var i={};return i.next=function(v){v=o.next(v),console.log(v.done,v.value)},i}both();both();console.log(g(),h(),order.join()),console.log([3,4].map(twice)),console.log([5,6].map(closed)),wrap({next:function(v){return{done:!1,value:v}}}).next(1);
 ```
 
 ## prints {"mode":"copy"}: code

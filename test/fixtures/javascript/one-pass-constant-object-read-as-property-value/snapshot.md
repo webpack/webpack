@@ -265,7 +265,7 @@ var o1,r_x,o2;console.log(JSON.stringify({x:1,y:2})),console.log(JSON.stringify(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function read(){return{x:1,y:2}}console.log(JSON.stringify(read()));function computed(){return JSON.stringify({k:1})}console.log(computed());function set(v){var o={a:1,b:2},r_x=o.a;return({y:o.a}=v),r_x+o.a}console.log(set({y:5}));function nested(v){var o={a:1};return({x:{y:o.a}}=v),o.a}console.log(nested({x:{y:7}}));function looped(list){var o={a:1};for({x:o.a}of list);return o.a}console.log(looped([{x:3},{x:4}]));
+function read(){return{x:1,y:2}}function computed(){return JSON.stringify({k:1})}function set(v){var o={a:1,b:2},r_x=o.a;return({y:o.a}=v),r_x+o.a}function nested(v){var o={a:1};return({x:{y:o.a}}=v),o.a}function looped(list){var o={a:1};for({x:o.a}of list);return o.a}console.log(JSON.stringify(read())),console.log(computed()),console.log(set({y:5})),console.log(nested({x:{y:7}})),console.log(looped([{x:3},{x:4}]));
 ```
 
 ## prints {"mode":"copy"}: code

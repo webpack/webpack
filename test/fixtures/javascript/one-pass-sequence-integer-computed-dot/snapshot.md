@@ -190,7 +190,7 @@ console.log(42..missingProperty),console.log("42.0"),console.log("101010"),conso
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function missing(){return 42..missingProperty}console.log(missing());function called(){return"42.0"}console.log(called());function dotted(){return"101010"}console.log(dotted());function indexed(){return 42[0]+42["a b"]}console.log(indexed());function seven(){return"7.00"}console.log(seven());function text(){return 1}console.log(text());
+function missing(){return 42..missingProperty}function called(){return"42.0"}function dotted(){return"101010"}function indexed(){return 42[0]+42["a b"]}function seven(){return"7.00"}function text(){return 1}console.log(missing()),console.log(called()),console.log(dotted()),console.log(indexed()),console.log(seven()),console.log(text());
 ```
 
 ## prints {"mode":"copy"}: code

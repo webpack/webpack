@@ -37,7 +37,7 @@ module.exports = {
 		expect(code).toContain("try{for(;;)step()}");
 		expect(code).toContain("try{for(;;)step(),step()}");
 		expect(code).toContain("if(count){for(;;)if(step())step()}else step()");
-		expect(code).toContain("for(;;){count++;if(count>0)break}");
+		expect(code).toContain("for(;count++,!(count>0););");
 		expect(code).toContain(
 			"function neverCalled(){for(;;);do{track(`loop`)}while(/*! kept */1)}"
 		);

@@ -115,13 +115,13 @@ var log=[];Object.defineProperty(Object.prototype,"inherited",{configurable:true
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];Object.defineProperty(Object.prototype,"inherited",{configurable:!0,get:function(){log.push("inherited getter")}});function make(value){return log.push("make"),value}make({})?.inherited,{a:make(1)}.inherited,delete Object.prototype.inherited,console.log(log.join());
+var log=[];function make(value){return log.push("make"),value}Object.defineProperty(Object.prototype,"inherited",{configurable:!0,get:function(){log.push("inherited getter")}}),make({})?.inherited,{a:make(1)}.inherited,delete Object.prototype.inherited,console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];Object.defineProperty(Object.prototype,"inherited",{configurable:!0,get:function(){log.push("inherited getter")}});function make(value){return log.push("make"),value}make({})?.inherited,{a:make(1)}.inherited,delete Object.prototype.inherited,console.log(log.join());
+var log=[];function make(value){return log.push("make"),value}Object.defineProperty(Object.prototype,"inherited",{configurable:!0,get:function(){log.push("inherited getter")}}),make({})?.inherited,{a:make(1)}.inherited,delete Object.prototype.inherited,console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code
