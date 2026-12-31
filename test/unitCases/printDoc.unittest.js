@@ -202,6 +202,13 @@ describe("document layout", () => {
 			"a b\nc"
 		);
 		expect(printDoc(["a", breakParent])).toBe("a");
+		// A line break inside a string hides none after it.
+		const raw = ["a\nb", line, "c", indent(ifBreak("", breakParent))];
+		expect(printDoc(group(raw))).toBe("a\nb\nc");
+		expect(printDoc(fill([group(raw), line, "d"]))).toBe("a\nb\nc\nd");
+		expect(printDoc(group(fill(["a\nb", line, [breakParent, "c"]])))).toBe(
+			"a\nb\nc"
+		);
 	});
 
 	it("fills around separators that are more than a line", () => {

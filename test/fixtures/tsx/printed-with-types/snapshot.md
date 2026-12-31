@@ -1,7 +1,7 @@
 ## parses: tree
 
 ```
-Program[0,490] sourceType="module"
+Program[0,515] sourceType="module"
   body[0]: VariableDeclaration[0,28] kind="const"
     declarations: VariableDeclarator[6,27]
       id: Identifier[6,9] name="one"
@@ -171,6 +171,12 @@ Program[0,490] sourceType="module"
               expression: TSAsExpression[469,484]
                 expression: Identifier[469,474] name="value"
                 typeAnnotation: TSStringKeyword[478,484]
+  body[9]: VariableDeclaration[490,514] kind="const"
+    declarations: VariableDeclarator[496,513]
+      id: Identifier[496,503] name="pattern"
+      init: BinaryExpression[506,513] operator="<"
+        left: Identifier[506,507] name="a"
+        right: Literal[510,513] raw="/b/"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -197,10 +203,11 @@ const long = (
     another={value as string}
   />
 );
+const pattern = a < /b/;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-const one=<T,>(x:T)=>x;const constant=<const T,>(x:T)=>x;const defaulted=<T=string>(x:T)=>x;const extended=<T extends U>(x:T)=><a<T>b={x as U}/>;const two=<T,U>(x:T,y:U)=>x;const later=async<T,>(x:T)=>x;function plain<T>(x:T){return<a>{x!}{x satisfies U}</a>}const wrapped=[(<a/>)!,(<a/>)<b>,<a/>as b,(<a/>)!<c,a< <b/>];const long=<Component<First,Second>attribute="a value that is long"another={value as string}/>;
+const one=<T,>(x:T)=>x;const constant=<const T,>(x:T)=>x;const defaulted=<T=string>(x:T)=>x;const extended=<T extends U>(x:T)=><a<T>b={x as U}/>;const two=<T,U>(x:T,y:U)=>x;const later=async<T,>(x:T)=>x;function plain<T>(x:T){return<a>{x!}{x satisfies U}</a>}const wrapped=[(<a/>)!,(<a/>)<b>,<a/>as b,(<a/>)!<c,a< <b/>];const long=<Component<First,Second>attribute="a value that is long"another={value as string}/>;const pattern=a< /b/;
 ```

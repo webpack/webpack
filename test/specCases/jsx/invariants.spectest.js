@@ -382,6 +382,36 @@ describe("JSX", () => {
 		}
 	});
 
+	it("refuses an edit of an element's name or flag alone", () => {
+		const { Flag, NodeType } = parser;
+		const source = fixture("jsx", "edited-by-a-visitor");
+		const renaming = new SourceProcessor().use({
+			[NodeType.JSXIdentifier]: (path) => {
+				path.setName("n");
+			}
+		});
+		const opening = new SourceProcessor().use({
+			[NodeType.JSXOpeningElement]: (path) => {
+				path.setFlag(Flag.selfClosing, true);
+			}
+		});
+		const options = /** @type {const} */ ({ mode: "minify", jsx: true });
+		expect(() => renaming.process(source, options)).toThrow(
+			"a JSXIdentifier takes no edit yet"
+		);
+		expect(() => opening.process(source, options)).toThrow(
+			"a JSXOpeningElement takes no edit yet"
+		);
+	});
+
+	it("tells a line break after a spelled-out space from a space", () => {
+		const source = fixture("jsx", "printed-whitespace");
+		const joined = source.replace(/(&#x20;)\s+/, "$1 ");
+		for (const { says } of jsxInvariants.printers(source)) {
+			expect(says(joined)).not.toBe(says(source));
+		}
+	});
+
 	it("reads no element a visitor puts into JavaScript", () => {
 		const processor = new SourceProcessor().use({
 			[parser.NodeType.Literal]: (path) => {

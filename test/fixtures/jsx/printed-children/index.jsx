@@ -11,3 +11,6 @@ const tagged = <style>{css`a { color: red }`}</style>;
 const array = [<a />, <Component attribute="a value that is long" another={value}>some text</Component>];
 const operand = <a>{b.c}{d + e}{await f}{await (<g />)}{!h}{new I()}{import("j")}</a>;
 const object = { key: <Component attribute="a value that is long" another={value}>some text</Component> };
+const verbatim = <a> 
+b <c d="e
+f" /></a>;

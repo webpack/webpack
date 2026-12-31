@@ -14,3 +14,4 @@ const compared = [
 ];
 const operated = [(<a />) <= b, (<a />) << b, (<a />) > b, a ** <b />, a && <b />, (<a />) || b];
 const awaited = async () => { (await (<a />)) < b; };
+const patterns = [a < /b/, a < /b/.c, a << /b/, a <= /b/];

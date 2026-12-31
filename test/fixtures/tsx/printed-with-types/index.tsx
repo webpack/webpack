@@ -7,3 +7,4 @@ const later = async <T,>(x: T) => x;
 function plain<T>(x: T) { return <a>{x!}{x satisfies U}</a>; }
 const wrapped = [(<a />)!, (<a />)<b>, <a /> as b, (<a />)! < c, a < <b />];
 const long = <Component<First, Second> attribute="a value that is long" another={value as string} />;
+const pattern = a < /b/;

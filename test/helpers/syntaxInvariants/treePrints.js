@@ -153,16 +153,18 @@ const shownText = (raw) => {
 /**
  * @param {JsonValue[]} children an element's children
  * @param {boolean} joins whether text parted by `{" "}` is one text, as a print that lays lines out has it
+ * @param {"raw" | "value"} spelling whether lines are trimmed as written, or once entities are read: compilers do either
  * @returns {JsonValue[]} what shows of them, each text as a string
  */
-const shownChildren = (children, joins) => {
+const shownChildren = (children, joins, spelling) => {
 	/** @type {JsonValue[]} */
 	const shown = [];
 	for (const child of children) {
-		const { type, raw, expression } = /** @type {JsonObject} */ (child);
+		const node = /** @type {JsonObject} */ (child);
+		const { type, expression } = node;
 		const text =
 			type === "JSXText"
-				? shownText(String(raw))
+				? shownText(String(node[spelling]))
 				: joins &&
 					  type === "JSXExpressionContainer" &&
 					  isObject(expression) &&
@@ -221,7 +223,10 @@ const printedTree = (value, joins) => {
 		if (RESPELLED.has(key)) continue;
 		const field = key === "body" ? body : value[key];
 		if (key === "children" && Array.isArray(field)) {
-			printed[key] = printedTree(shownChildren(field, joins), joins);
+			printed[key] = printedTree(shownChildren(field, joins, "raw"), joins);
+			printed.text = shownChildren(field, joins, "value").filter(
+				(child) => typeof child === "string"
+			);
 			continue;
 		}
 		// Whether an arrow's body is an expression, which `body` says.

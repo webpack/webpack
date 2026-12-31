@@ -1,7 +1,7 @@
 ## parses: tree
 
 ```
-Program[0,437] sourceType="module"
+Program[0,496] sourceType="module"
   body[0]: ExpressionStatement[0,75]
     expression: CallExpression[0,74]
       callee: Identifier[0,1] name="f"
@@ -150,6 +150,24 @@ Program[0,437] sourceType="module"
                   openingElement: JSXOpeningElement[421,426] selfClosing
                     name: JSXIdentifier[422,423] name="a"
               right: Identifier[431,432] name="b"
+  body[5]: VariableDeclaration[437,495] kind="const"
+    declarations: VariableDeclarator[443,494]
+      id: Identifier[443,451] name="patterns"
+      init: ArrayExpression[454,494]
+        elements[0]: BinaryExpression[455,462] operator="<"
+          left: Identifier[455,456] name="a"
+          right: Literal[459,462] raw="/b/"
+        elements[1]: BinaryExpression[464,473] operator="<"
+          left: Identifier[464,465] name="a"
+          right: MemberExpression[468,473]
+            object: Literal[468,471] raw="/b/"
+            property: Identifier[472,473] name="c"
+        elements[2]: BinaryExpression[475,483] operator="<<"
+          left: Identifier[475,476] name="a"
+          right: Literal[480,483] raw="/b/"
+        elements[3]: BinaryExpression[485,493] operator="<="
+          left: Identifier[485,486] name="a"
+          right: Literal[490,493] raw="/b/"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -180,10 +198,11 @@ const operated = [
 const awaited = async () => {
   await (<a />) < b;
 };
+const patterns = [a < /b/, a < /b/.c, a << /b/, a <= /b/];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-f((<a/>)(b),new(<a/>),(<a/>)`x`,(<a/>).b,(<a/>)?.b,(<></>).c);class Component extends(<a/>){field=<a/>}const compared=[(<a/>)<b,a< <b/>,a< <></>,a+(<a/>)<b,a+!(<a/>)<b,typeof(<a/>)<b,<a/>+b<c,-a.b(<a/>)<c];const operated=[<a/><=b,<a/><<b,<a/>>b,a**<b/>,a&&<b/>,<a/>||b];const awaited=async()=>{await(<a/>)<b};
+f((<a/>)(b),new(<a/>),(<a/>)`x`,(<a/>).b,(<a/>)?.b,(<></>).c);class Component extends(<a/>){field=<a/>}const compared=[(<a/>)<b,a< <b/>,a< <></>,a+(<a/>)<b,a+!(<a/>)<b,typeof(<a/>)<b,<a/>+b<c,-a.b(<a/>)<c];const operated=[<a/><=b,<a/><<b,<a/>>b,a**<b/>,a&&<b/>,<a/>||b];const awaited=async()=>{await(<a/>)<b};const patterns=[a< /b/,a< /b/.c,a<</b/,a<=/b/];
 ```
