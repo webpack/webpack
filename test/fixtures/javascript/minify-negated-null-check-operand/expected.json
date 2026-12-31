@@ -1,10 +1,10 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only",
+		"relation": "second pass",
+		"contains": ",e){return!e&&n==null}(n[e],e%2));for(var u=0;u<n.length;u++)console.l",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

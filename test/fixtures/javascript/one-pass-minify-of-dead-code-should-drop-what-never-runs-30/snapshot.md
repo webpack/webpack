@@ -119,7 +119,7 @@ function f(){try{}catch(e){var a;x(a)}finally{g()}return a}function h(){try{}cat
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(){g()}function h(){var e;return e}function i(){try{}catch({e}){}}function j(){}
+function f(){g()}function h(){return void 0}function i(){try{}catch({e}){}}function j(){}
 ```
 
 ## prints {"mode":"copy"}: code

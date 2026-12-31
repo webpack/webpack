@@ -78,3 +78,20 @@ Program[0,83] sourceType="module"
       id: Identifier[70,75] name="after"
       init: Literal[78,81] value="é" raw="\"é\""
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let x: "é😀日" = 1;
+type Ünïcödé = "ä";
+interface 名前 {
+  "値": string;
+}
+let after = "é";
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let x:"é😀日"=1;type Ünïcödé="ä";interface 名前{"値":string}let after="é";
+```

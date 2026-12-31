@@ -112,7 +112,7 @@ function setup(box){var read=()=>box.value;function make(options={}){return{...o
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function setup(e){var o=()=>e.value;return function(t){let n=e.other;return{...function(e={}){return{...e,value:o()}}(t),other:n}}}const use=setup({value:3,other:4});console.log(JSON.stringify(use({flag:!0})),use().value);
+function setup(e){return function(o){let t=e.other;return{...function(o={}){return{...o,value:e.value}}(o),other:t}}}const use=setup({value:3,other:4});console.log(JSON.stringify(use({flag:!0})),use().value);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

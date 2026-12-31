@@ -25,14 +25,14 @@
   },
   "native-callers": {
     "false": {
-      "first": "var input=12;!function(coefficient){for(let value of[2,1n,Symbol(\"native\"),{valueOf:function(){return console.log(\"valueOf\"),1n}}])try{console.log(value*(coefficient-11))}catch(error){console.log(error.name,error.message)}}(input);var scalar=1;!function(coefficient){try{console.log(1n*coefficient)}catch(error){console.log(error.name,error.message)}}(scalar),console.log(\"after\");",
-      "next": "for(let value of[2,1n,Symbol(\"native\"),{valueOf:function(){return console.log(\"valueOf\"),1n}}])try{console.log(value*1)}catch(error){console.log(error.name,error.message)}!function(){try{console.log(1n*1)}catch(error){console.log(error.name,error.message)}}(),console.log(\"after\");",
-      "renamed": "var e=12;!function(e){for(let o of[2,1n,Symbol(\"native\"),{valueOf:function(){return console.log(\"valueOf\"),1n}}])try{console.log(o*(e-11))}catch(e){console.log(e.name,e.message)}}(e);var o=1;!function(e){try{console.log(1n*e)}catch(e){console.log(e.name,e.message)}}(o),console.log(\"after\");"
+      "first": "(function(coefficient){for(let value of[2,1n,Symbol(\"native\"),{valueOf:function(){return console.log(\"valueOf\"),1n}}])try{console.log(value*(coefficient-11))}catch(error){console.log(error.name,error.message)}})(12),function(coefficient){try{console.log(1n*coefficient)}catch(error){console.log(error.name,error.message)}}(1),console.log(\"after\");",
+      "next": "!function(){for(let value of[2,1n,Symbol(\"native\"),{valueOf:function(){return console.log(\"valueOf\"),1n}}])try{console.log(value*1)}catch(error){console.log(error.name,error.message)}}(),function(){try{console.log(1n*1)}catch(error){console.log(error.name,error.message)}}(),console.log(\"after\");",
+      "renamed": "(function(e){for(let o of[2,1n,Symbol(\"native\"),{valueOf:function(){return console.log(\"valueOf\"),1n}}])try{console.log(o*(e-11))}catch(e){console.log(e.name,e.message)}})(12),function(e){try{console.log(1n*e)}catch(e){console.log(e.name,e.message)}}(1),console.log(\"after\");"
     },
     "true": {
-      "first": "var n=12;!function(n){for(let e of[2,1n,Symbol(\"native\"),{valueOf:function(){return console.log(\"valueOf\"),1n}}])try{console.log(e*(n-11))}catch(n){console.log(n.name,n.message)}}(n);var e=1;!function(n){try{console.log(1n*n)}catch(n){console.log(n.name,n.message)}}(e),console.log(\"after\");",
-      "next": "for(let e of[2,1n,Symbol(\"native\"),{valueOf:function(){return console.log(\"valueOf\"),1n}}])try{console.log(e*1)}catch(n){console.log(n.name,n.message)}!function(){try{console.log(1n*1)}catch(n){console.log(n.name,n.message)}}(),console.log(\"after\");",
-      "renamed": "var n=12;!function(n){for(let o of[2,1n,Symbol(\"native\"),{valueOf:function(){return console.log(\"valueOf\"),1n}}])try{console.log(o*(n-11))}catch(n){console.log(n.name,n.message)}}(n);var o=1;!function(n){try{console.log(1n*n)}catch(n){console.log(n.name,n.message)}}(o),console.log(\"after\");"
+      "first": "(function(n){for(let e of[2,1n,Symbol(\"native\"),{valueOf:function(){return console.log(\"valueOf\"),1n}}])try{console.log(e*(n-11))}catch(n){console.log(n.name,n.message)}})(12),function(n){try{console.log(1n*n)}catch(n){console.log(n.name,n.message)}}(1),console.log(\"after\");",
+      "next": "!function(){for(let e of[2,1n,Symbol(\"native\"),{valueOf:function(){return console.log(\"valueOf\"),1n}}])try{console.log(e*1)}catch(n){console.log(n.name,n.message)}}(),function(){try{console.log(1n*1)}catch(n){console.log(n.name,n.message)}}(),console.log(\"after\");",
+      "renamed": "(function(n){for(let o of[2,1n,Symbol(\"native\"),{valueOf:function(){return console.log(\"valueOf\"),1n}}])try{console.log(o*(n-11))}catch(n){console.log(n.name,n.message)}})(12),function(n){try{console.log(1n*n)}catch(n){console.log(n.name,n.message)}}(1),console.log(\"after\");"
     }
   }
 }

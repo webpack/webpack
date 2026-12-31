@@ -131,3 +131,21 @@ Program[0,195] sourceType="module"
       body: ReturnStatement[179,192]
         argument: Identifier[186,191] name="value"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const async = 1;
+const call = async(1);
+const typedCall = async<number>(1);
+const arrow = async (value: number) => value;
+async function asyncFunction<T>(value: T): Promise<T> {
+  return value;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const async=1;const call=async(1);const typedCall=async<number>(1);const arrow=async(value:number)=>value;async function asyncFunction<T>(value:T):Promise<T>{return value}
+```

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function t(o,n){return delete n.extra,o(n)}globalThis.load=function(o,",
+		"contains": "n())}catch(n){o.push(n.name)}console.log(o.join());",
 		"presets": [
 			"default"
 		],

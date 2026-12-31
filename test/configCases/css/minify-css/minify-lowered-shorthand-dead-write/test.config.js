@@ -18,7 +18,7 @@ module.exports = {
 			".a,.b,.c{text-decoration:underline;text-decoration-style:dotted}"
 		);
 		expect(css).toContain(
-			".d{& i{top:0}text-decoration:underline;text-decoration-style:dotted}"
+			".d i{top:0}.d{text-decoration:underline;text-decoration-style:dotted}"
 		);
 		expect(css).toContain(".e{text-decoration:overline!important;");
 		expect(css).toContain(".f{text-decoration-line:underline;");

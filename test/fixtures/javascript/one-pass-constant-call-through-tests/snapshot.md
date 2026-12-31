@@ -218,9 +218,9 @@ function viaSwitch() {
   const get = () => {
     switch ("apple") {
       case "apple":
-      return "1";
+        return "1";
       case "banana":
-      return "2";
+        return "2";
     }
     return "3";
   };
@@ -230,9 +230,9 @@ function viaDefault() {
   const get = () => {
     switch ("x") {
       case "a":
-      return "a";
+        return "a";
       default:
-      return "d";
+        return "d";
     }
   };
   return get();
@@ -241,7 +241,7 @@ function viaBreak() {
   const get = () => {
     switch ("a") {
       case "a":
-      break;
+        break;
     }
     return "after";
   };
@@ -261,8 +261,8 @@ function runs() {
   const get = () => {
     switch ("a") {
       case "a":
-      f("ran");
-      return "1";
+        f("ran");
+        return "1";
     }
     return "3";
   };
@@ -272,7 +272,7 @@ function unknown(x) {
   const get = () => {
     switch (x) {
       case "a":
-      return "1";
+        return "1";
     }
     return "3";
   };
@@ -307,7 +307,7 @@ var seen=[];function f(v){seen.push(v);return v}function viaSwitch(){const get=(
 ## prints {"mode":"minify","compress":{"passes":10},"mangle":false}: code
 
 ```
-var seen=[];function f(v){return seen.push(v),v}function viaSwitch(){return"1"}function viaDefault(){return"d"}function viaBreak(){return"after"}function viaIfs(env){return"staging"}function runs(){return f("ran"),"1"}function unknown(x){return"a"===x?"1":"3"}function tested(){return f(0)?"0":"1"}console.log(viaSwitch(),viaDefault(),viaBreak(),viaIfs(),runs(),unknown("a"),unknown("b"),tested(),seen);
+var seen=[];function f(v){return seen.push(v),v}function viaSwitch(){return"1"}function viaDefault(){return"d"}function viaBreak(){return"after"}function viaIfs(env){return"staging"}function runs(){return f("ran"),"1"}function unknown(x){return"a"===x?"1":"3"}function tested(){return f(0)?"0":"1"}console.log(viaSwitch(),viaDefault(),viaBreak(),viaIfs("e"),runs(),unknown("a"),unknown("b"),tested(),seen);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code

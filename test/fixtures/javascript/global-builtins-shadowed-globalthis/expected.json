@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "!function(a){a.Math.abs=function(){return 99},console.log(1,a.Math.abs",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

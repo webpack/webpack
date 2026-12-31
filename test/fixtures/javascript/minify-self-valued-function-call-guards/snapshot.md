@@ -316,7 +316,13 @@ var stored=[];(function(){function self(value){stored.push(self);console.log("se
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-var stored=[];!function(){function self(value){stored.push(self),console.log(`self`,self.name,self.length,value)}self(`keep`)}(),console.log(`retained`,stored.pop().name),function(){function changed(){stored.push(()=>changed)}changed(),changed=function(){},console.log(`write`,stored.pop()()===changed)}(),function(){function pinned(){stored.push(pinned)}pinned(),eval(`pinned = function replacement() {};`),console.log(`eval`,stored.pop()===pinned,pinned.name)}(),function(){function repeated(){stored.push(repeated)}for(var i=0;i<2;i++)repeated()}(),console.log(`loop`,stored.pop()===stored.pop()),function(){function Construct(){this.self=Construct}var value=new Construct;console.log(`constructor`,value.self.name,typeof value.self.prototype)}(),function(){function property(){stored.push(property)}var holder={method:property};holder.method(),console.log(`property`,stored.pop()===holder.method)}();
+var stored=[];!function(){function self(value){stored.push(self),console.log(`self`,self.name,self.length,value)}self(`keep`)}(),console.log(`retained`,stored.pop().name),function(){function changed(){stored.push(()=>changed)}changed(),changed=function(){},console.log(`write`,stored.pop()()===changed)}(),function(){function pinned(){stored.push(pinned)}pinned(),eval(`pinned = function replacement() {};`),console.log(`eval`,stored.pop()===pinned,pinned.name)}(),function(){function repeated(){stored.push(repeated)}for(var i=0;i<2;i++)repeated()}(),console.log(`loop`,stored.pop()===stored.pop()),function(){function Construct(){this.self=Construct}var value=new Construct;console.log(`constructor`,value.self.name,typeof value.self.prototype)}(),function(){function property(){stored.push(property)}property(),console.log(`property`,stored.pop()===property)}();
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"ecma":2020},"mangle":{"keep_fnames":true},"ecma":2020}: code
+
+```
+var stored=[];!function(){function self(e){stored.push(self),console.log(`self`,self.name,self.length,e)}self(`keep`)}(),console.log(`retained`,stored.pop().name),function(){function changed(){stored.push(()=>changed)}changed(),changed=function(){},console.log(`write`,stored.pop()()===changed)}(),function(){function pinned(){stored.push(pinned)}pinned(),eval(`pinned = function replacement() {};`),console.log(`eval`,stored.pop()===pinned,pinned.name)}(),function(){function repeated(){stored.push(repeated)}for(var e=0;e<2;e++)repeated()}(),console.log(`loop`,stored.pop()===stored.pop()),function(){function Construct(){this.self=Construct}var e=new Construct;console.log(`constructor`,e.self.name,typeof e.self.prototype)}(),function(){function property(){stored.push(property)}var e={method:property};e.method(),console.log(`property`,stored.pop()===e.method)}();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -357,10 +363,4 @@ console.log("loop", stored.pop() === stored.pop());
  console.log("property", stored.pop() === holder.method);
 })();
 
-```
-
-## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"ecma":2020},"mangle":{"keep_fnames":true},"ecma":2020}: code
-
-```
-var stored=[];!function(){function self(e){stored.push(self),console.log(`self`,self.name,self.length,e)}self(`keep`)}(),console.log(`retained`,stored.pop().name),function(){function changed(){stored.push(()=>changed)}changed(),changed=function(){},console.log(`write`,stored.pop()()===changed)}(),function(){function pinned(){stored.push(pinned)}pinned(),eval(`pinned = function replacement() {};`),console.log(`eval`,stored.pop()===pinned,pinned.name)}(),function(){function repeated(){stored.push(repeated)}for(var e=0;e<2;e++)repeated()}(),console.log(`loop`,stored.pop()===stored.pop()),function(){function Construct(){this.self=Construct}var e=new Construct;console.log(`constructor`,e.self.name,typeof e.self.prototype)}(),function(){function property(){stored.push(property)}var e={method:property};e.method(),console.log(`property`,stored.pop()===e.method)}();
 ```

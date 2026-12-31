@@ -23,8 +23,8 @@ Program[0,4174] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 184971, sha256 f29bdab3bc45e369
-import a from "b"assert{ type: "json" };
+length 184973, sha256 0890ba14a8f9d704
+import a from "b" assert { type: "json" };
 export function f(p) {
   p++;
   p++;
@@ -45,7 +45,7 @@ export function f(p) {
   p++;
   p++;
   p++;
-  p
+ 
 …
                 ]
                         ]

@@ -128,6 +128,21 @@ describe("what only the engine decides", () => {
 });
 
 describe("a print after another", () => {
+	it("should settle unread block function tests before trimming actuals", () => {
+		const source = js("minify-iife-function-declarations");
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		const first = minify(source, options);
+		const settled =
+			'console.log(1,"function"),console.log(typeof read)}t(),t();';
+		expect(first).toContain(settled);
+		expect(minify(first, { ...options, mangle: false })).toContain(settled);
+	});
+
 	it("should preserve numeric spellings after many distinct literals", () => {
 		const options = { compress: false, mangle: false };
 		const source = js("minify-number-spelling-reuse");
@@ -1178,7 +1193,7 @@ describe("joined call return sequences", () => {
 		}
 	);
 
-	it("should keep the script call frame independently of module hints", () => {
+	it("should drop the script call frame independently of module hints", () => {
 		const source = js("minify-dropped-object-arrow-sequence");
 		expect(runProgram(source)).toBe("3\n3");
 		for (const module of [undefined, false, true]) {
@@ -1189,13 +1204,13 @@ describe("joined call return sequences", () => {
 					compress: {},
 					mangle
 				});
-				expect(first).toMatch(/function\(\)\{return console.log\(3\),3\}\(\)/);
+				expect(first).toBe("console.log((console.log(3),3));");
 				expect(runProgram(first)).toBe("3\n3");
 			}
 		}
 	});
 
-	it("should map a joined scalar call to its retained property read", () => {
+	it("should map a joined scalar call to the property's value", () => {
 		const {
 			TraceMap,
 			originalPositionFor
@@ -1224,7 +1239,7 @@ describe("joined call return sequences", () => {
 			)
 		);
 		const at = first.indexOf("3");
-		const original = source.indexOf("point.x");
+		const original = source.indexOf("3");
 		const before = source.slice(0, original);
 		expect(originalPositionFor(map, { line: 1, column: at })).toEqual({
 			source: "scalar.js",
@@ -5333,4 +5348,456 @@ describe("committed unread nullish arms", () => {
 			callback: true
 		});
 	});
+});
+
+describe("native NaN array values", () => {
+	const checks = () =>
+		require("../fixtures/javascript/javascript-minifier-printing-a-syntax-tree-should-fold-literals-6/nan-checks.cjs");
+	it("finishes original array values under actual goals and independent module hints", () => {
+		expect(checks().checkOriginal(js(`${TREE}fold-literals-6`))).toEqual({
+			profiles: 6,
+			maps: 30
+		});
+	});
+	it("preserves coercion, errors, shadows and disabled options in native execution", () => {
+		expect(checks().checkGuards()).toEqual({ profiles: 23, maps: 115 });
+	});
+	it("maps values and resets global-name availability after errors and shadowed programs", () => {
+		expect(checks().checkRecovery(js(`${TREE}fold-literals-6`))).toEqual({
+			recovered: true,
+			mapped: true
+		});
+	});
+});
+
+describe("missing argument typeof facts", () => {
+	const checks = () =>
+		require("../fixtures/javascript/one-pass-negated-typeof-undefined/typeof-checks.cjs");
+	it("folds only actual Module owners with independent module hints and names", () => {
+		expect(
+			checks().checkOriginal(js("one-pass-negated-typeof-undefined"))
+		).toEqual({
+			profiles: 8,
+			maps: 40,
+			inactiveScript: 4
+		});
+	});
+	it("retains other reads, initializer effects and disabled options", () => {
+		expect(checks().checkGuards()).toEqual({
+			profiles: 20,
+			maps: 100,
+			mapRefusals: 1
+		});
+	});
+	it("rejects a nested walk and restores ordinary public processors", () => {
+		expect(
+			checks().checkRecovery(js("one-pass-negated-typeof-undefined"))
+		).toEqual({
+			mapped: true,
+			parse: true,
+			callback: true,
+			nested: true,
+			uncompressed: true
+		});
+	});
+});
+
+describe("already dropped strict directives", () => {
+	it("folds a retained identity call in its actual Module owner", () => {
+		const source = js("minify-unsafe-arrows-directives-header-comment");
+		for (const module of [false, true]) {
+			for (const mangle of [false, true]) {
+				const options = {
+					sourceType: /** @type {const} */ ("module"),
+					module,
+					mangle,
+					compress: {}
+				};
+				const first = minify(source, options);
+				expect(first).toContain("console.log(2,3,");
+				expect(minify(first, { ...options, mangle: false })).toBe(first);
+			}
+		}
+	});
+	it("keeps the strict directive in an actual Script owner", () => {
+		const first = minify(js("minify-unsafe-arrows-directives-header-comment"), {
+			sourceType: "script",
+			module: true,
+			mangle: false,
+			compress: { toplevel: true }
+		});
+		expect(first).toContain('"use strict"');
+		expect(first).toContain("console.log(f(2),3,");
+	});
+	it("retains a return of a different binding", () => {
+		const source = fs.readFileSync(
+			path.join(
+				__dirname,
+				"../fixtures/javascript/minify-unsafe-arrows-directives-header-comment/readonly-other-read.mjs"
+			),
+			"utf8"
+		);
+		const first = minify(source, {
+			sourceType: "module",
+			mangle: false,
+			compress: {}
+		});
+		expect(first).toContain("return globalValue");
+		expect(first).toContain("console.log(f(2),");
+	});
+	it("preserves first and extra argument effects in order", () => {
+		/** @param {string} code the fixture or its output @returns {string[]} its effects */
+		const execute = (code) => {
+			/** @type {string[]} */
+			const effects = [];
+			vm.runInNewContext(code, {
+				console: {
+					log: /** @type {(...values: (string | number | boolean)[]) => number} */ (
+						(...values) => effects.push(values.map(String).join(" "))
+					)
+				},
+				/** @param {string} label the observed argument @returns {number} its value */
+				mark: (label) => {
+					effects.push(`mark ${label}`);
+					return 9;
+				}
+			});
+			return effects;
+		};
+		/** @type {[string, string[]][]} */
+		const cases = [
+			["first-effect.mjs", ["mark first", "9 1 true"]],
+			["extra-effect.mjs", ["mark extra", "2 1 true"]]
+		];
+		for (const [file, expected] of cases) {
+			const source = fs.readFileSync(
+				path.join(
+					__dirname,
+					"../fixtures/javascript/minify-unsafe-arrows-directives-header-comment",
+					file
+				),
+				"utf8"
+			);
+			expect(execute(source)).toEqual(expected);
+			expect(
+				execute(
+					minify(source, { sourceType: "module", compress: {}, mangle: true })
+				)
+			).toEqual(expected);
+		}
+	});
+});
+
+describe("statement joins after late declaration removal", () => {
+	it("joins the newly adjacent expressions in one pass", () => {
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		const first = minify(js("one-pass-constant-through-write"), options);
+		expect(first).toBe(minify(first, { ...options, mangle: false }));
+	});
+
+	it("releases fresh wrapper state after a name counter throws", () => {
+		const processor = new JavascriptMinifier();
+		const source = js("one-pass-constant-through-write");
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		expect(() =>
+			minify(
+				source,
+				{
+					...options,
+					mangle: {
+						nthIdentifier: {
+							get() {
+								throw new Error("late join counter failure");
+							},
+							reset() {},
+							consider() {},
+							sort() {}
+						}
+					}
+				},
+				processor
+			)
+		).toThrow("late join counter failure");
+		expect(minify(source, options, processor)).toBe(minify(source, options));
+	});
+
+	it.each(["statement", "sequence"])(
+		"keeps the other occurrence of a shared %s unchanged",
+		(kind) => {
+			const source = fs.readFileSync(
+				path.join(
+					__dirname,
+					"../fixtures/javascript/one-pass-constant-through-write",
+					`shared-${kind}.mjs`
+				),
+				"utf8"
+			);
+			/** @type {JavascriptPlugin} */
+			const shared = {
+				option: "compress",
+				stage: -1,
+				/** @param {import("../../lib/javascript/syntax-printer").ParsedTree} parsed the original tree */
+				apply(parsed) {
+					const { tree, program } = parsed;
+					if (kind === "statement") {
+						const exported = tree.field(0, Field.body, program);
+						const fn = tree.field(0, Field.declaration, exported);
+						const block = tree.field(0, Field.body, fn);
+						const exit = tree.field(1, Field.body, block);
+						const statement = tree.field(2, Field.body, program);
+						tree.set(block, "body", [statement, exit]);
+					} else {
+						const first = tree.field(1, Field.body, program);
+						const second = tree.field(5, Field.body, program);
+						tree.set(
+							second,
+							"expression",
+							tree.field(0, Field.expression, first)
+						);
+					}
+				}
+			};
+			const processor = new javascript.syntax.SourceProcessor()
+				.use(shared)
+				.use(javascript.syntax.compressionPlugin)
+				.use(javascript.syntax.manglePlugin);
+			const options = {
+				sourceType: /** @type {const} */ ("module"),
+				module: true,
+				compress: {},
+				mangle: false
+			};
+			const result = processor.process(source, { ...options, mode: "minify" });
+			expect(result.code).toMatchSnapshot();
+			expect(result.code).toBe(minify(result.code, options));
+		}
+	);
+});
+
+describe("statement joins after unread return removal", () => {
+	it("joins the retained template tail in one pass", () => {
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		const first = minify(js("minify-returned-unread-template"), options);
+		expect(first).toBe(minify(first, { ...options, mangle: false }));
+	});
+
+	it("restores the processor after a name counter throws", () => {
+		const source = js("minify-returned-unread-template");
+		const processor = new JavascriptMinifier();
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		expect(() =>
+			minify(
+				source,
+				{
+					...options,
+					mangle: {
+						nthIdentifier: {
+							get() {
+								throw new Error("tail join counter failure");
+							},
+							reset() {},
+							consider() {},
+							sort() {}
+						}
+					}
+				},
+				processor
+			)
+		).toThrow("tail join counter failure");
+		expect(minify(source, options, processor)).toBe(minify(source, options));
+	});
+
+	it.each(["statement", "sequence"])(
+		"keeps the other occurrence of a shared %s unchanged",
+		(kind) => {
+			const source = fs.readFileSync(
+				path.join(
+					__dirname,
+					"../fixtures/javascript/minify-returned-unread-template",
+					`shared-${kind}.mjs`
+				),
+				"utf8"
+			);
+			/** @type {JavascriptPlugin} */
+			const shared = {
+				option: "compress",
+				stage: -1,
+				/** @param {import("../../lib/javascript/syntax-printer").ParsedTree} parsed the original tree */
+				apply(parsed) {
+					const { tree, program } = parsed;
+					const statement = tree.field(2, Field.body, program);
+					const call = tree.field(0, Field.expression, statement);
+					let fn = tree.field(0, Field.callee, call);
+					if (tree.type(fn) === NodeType.ParenthesizedExpression) {
+						fn = tree.field(0, Field.expression, fn);
+					}
+					const block = tree.field(0, Field.body, fn);
+					if (kind === "statement") {
+						const donor = tree.field(4, Field.body, program);
+						const exit = tree.field(1, Field.body, block);
+						tree.set(block, "body", [donor, exit]);
+					} else {
+						const donor = tree.field(3, Field.body, program);
+						const first = tree.field(0, Field.body, block);
+						tree.set(
+							first,
+							"expression",
+							tree.field(0, Field.expression, donor)
+						);
+					}
+				}
+			};
+			const processor = new javascript.syntax.SourceProcessor()
+				.use(shared)
+				.use(javascript.syntax.compressionPlugin)
+				.use(javascript.syntax.manglePlugin);
+			const options = {
+				mode: /** @type {const} */ ("minify"),
+				sourceType: /** @type {"module" | "script"} */ (
+					kind === "statement" ? "module" : "script"
+				),
+				module: kind !== "statement",
+				compress: {},
+				mangle: kind !== "statement"
+			};
+			expect(processor.process(source, options).code).toMatchSnapshot();
+		}
+	);
+});
+
+describe("nested literal-return calls", () => {
+	it("folds retained local call arguments in one pass", () => {
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		const first = minify(
+			js(
+				"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-8"
+			),
+			options
+		);
+		expect(first).toBe(minify(first, { ...options, mangle: false }));
+	});
+
+	it("restores the processor after a name counter throws", () => {
+		const source = js(
+			"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-8"
+		);
+		const processor = new JavascriptMinifier();
+		const options = {
+			sourceType: /** @type {const} */ ("module"),
+			module: true,
+			compress: {},
+			mangle: true
+		};
+		expect(() =>
+			minify(
+				source,
+				{
+					...options,
+					mangle: {
+						nthIdentifier: {
+							get() {
+								throw new Error("local call counter failure");
+							},
+							reset() {},
+							consider() {},
+							sort() {}
+						}
+					}
+				},
+				processor
+			)
+		).toThrow("local call counter failure");
+		expect(minify(source, options, processor)).toBe(minify(source, options));
+	});
+
+	it.each(["different-bindings", "same-binding"])(
+		"preserves values from a call shared across %s",
+		(kind) => {
+			const source = fs.readFileSync(
+				path.join(
+					__dirname,
+					"../fixtures/javascript/folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-8",
+					`shared-${kind}.mjs`
+				),
+				"utf8"
+			);
+			/** @type {JavascriptPlugin} */
+			const shared = {
+				option: "compress",
+				stage: -1,
+				/** @param {{ tree: Tree, program: number }} parsed the original tree */
+				apply(parsed) {
+					const { tree, program } = parsed;
+					/** @param {number} statement a function invocation statement */
+					const bodyOf = (statement) => {
+						const call = tree.field(0, Field.expression, statement);
+						const grouped = tree.field(0, Field.callee, call);
+						const fn = tree.field(0, Field.expression, grouped);
+						return tree.field(0, Field.body, fn);
+					};
+					const left = bodyOf(tree.field(1, Field.body, program));
+					const right =
+						kind === "different-bindings"
+							? bodyOf(tree.field(3, Field.body, program))
+							: bodyOf(tree.field(3, Field.body, left));
+					const first = tree.field(
+						0,
+						Field.expression,
+						tree.field(2, Field.body, left)
+					);
+					const second = tree.field(
+						0,
+						Field.expression,
+						tree.field(kind === "different-bindings" ? 2 : 0, Field.body, right)
+					);
+					const count = tree.fieldCount(Field.arguments, second);
+					const args = Array.from({ length: count }, (_, i) =>
+						tree.field(i, Field.arguments, second)
+					);
+					const donor = tree.field(1, Field.arguments, first);
+					expect(args[1]).not.toBe(donor);
+					args[1] = donor;
+					tree.set(second, "arguments", args);
+					expect(tree.field(1, Field.arguments, second)).toBe(donor);
+				}
+			};
+			const processor = new javascript.syntax.SourceProcessor()
+				.use(shared)
+				.use(javascript.syntax.compressionPlugin)
+				.use(javascript.syntax.manglePlugin);
+			const result = processor.process(source, {
+				mode: "minify",
+				sourceType: "module",
+				module: true,
+				compress: {},
+				mangle: false
+			});
+			expect(result.code).toMatchSnapshot();
+		}
+	);
 });

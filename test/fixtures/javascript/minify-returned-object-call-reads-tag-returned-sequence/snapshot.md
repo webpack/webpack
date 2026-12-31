@@ -80,7 +80,7 @@ console.log(function(){var result;return{a:function(){result=this===void 0?"unbo
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":true}: code
 
 ```
-console.log(function(){var n;return{a:function(){n=this===void 0?"unbound":"bound"}}.a`tag`,n}());
+console.log(function(){var u;return{a:function(){u=this===void 0?"unbound":"bound"}}.a`tag`,u}());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
@@ -92,7 +92,7 @@ console.log(function(){var result;return{a:function(){result=this===void 0?"unbo
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
 
 ```
-console.log(function(){var n;return{a:function(){n=this===void 0?"unbound":"bound"}}.a`tag`,n}());
+console.log(function(){var u;return{a:function(){u=this===void 0?"unbound":"bound"}}.a`tag`,u}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: code

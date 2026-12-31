@@ -68,3 +68,17 @@ export default          class A    extends B                 {
 }
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+export default abstract class A<T> extends B<T> implements C {
+  abstract d: E;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+export default abstract class A<T>extends B<T>implements C{abstract d:E}
+```

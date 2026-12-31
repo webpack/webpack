@@ -38,7 +38,7 @@ Stylesheet[0,34]
 ## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
 
 ```
-.p{@media print{-webkit-user-select:none;user-select:none}}
+@media print{.p{-webkit-user-select:none;user-select:none}}
 ```
 
 ## prints {"mode":"copy"}: code

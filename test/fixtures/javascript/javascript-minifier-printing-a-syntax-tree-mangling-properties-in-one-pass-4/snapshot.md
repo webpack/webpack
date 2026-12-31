@@ -177,12 +177,6 @@ Program[0,272] sourceType="module"
 !function(){function a({zAlpha:a=3,zBeta:z}){return a+z}var z={zAlpha:1,zBeta:{zAlpha:2},zSum(){return this.zAlpha}};console.log(z.zAlpha,z.zBeta.zAlpha,z.zSum(),a({zAlpha:4,zBeta:5}),a({zBeta:6}))}();
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-(function () { var zAlpha = 1, zBeta = { zAlpha: 2 }; function h({ zAlpha = 3, zBeta: g }) { return zAlpha + g; } var o = { zAlpha, zBeta, zSum() { return this.zAlpha; } }; console.log(o.zAlpha, o.zBeta.zAlpha, o.zSum(), h({ zAlpha: 4, zBeta: 5 }), h({ zBeta: 6 })); })();
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{}}}}: code
 
 ```
@@ -217,4 +211,10 @@ Program[0,272] sourceType="module"
 
 ```
 !function(){function a({_$zAlpha$S_:a=3,_$zBeta$S_:z}){return a+z}var z={_$zAlpha$S_:1,_$zBeta$S_:{_$zAlpha$S_:2},_$zSum$S_(){return this._$zAlpha$S_}};console.log(z._$zAlpha$S_,z._$zBeta$S_._$zAlpha$S_,z._$zSum$S_(),a({_$zAlpha$S_:4,_$zBeta$S_:5}),a({_$zBeta$S_:6}))}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { var zAlpha = 1, zBeta = { zAlpha: 2 }; function h({ zAlpha = 3, zBeta: g }) { return zAlpha + g; } var o = { zAlpha, zBeta, zSum() { return this.zAlpha; } }; console.log(o.zAlpha, o.zBeta.zAlpha, o.zSum(), h({ zAlpha: 4, zBeta: 5 }), h({ zBeta: 6 })); })();
 ```

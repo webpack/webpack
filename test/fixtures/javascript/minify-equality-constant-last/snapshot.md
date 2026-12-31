@@ -134,15 +134,15 @@ function check(value) {
 function pick(value) {
   switch (1) {
     case value:
-    return "one";
+      return "one";
     default:
-    return "other";
+      return "other";
   }
 }
 function grouped(value) {
   switch (2) {
     case log.push(value) || 2:
-    log.push("matched");
+      log.push("matched");
   }
 }
 grouped("x");

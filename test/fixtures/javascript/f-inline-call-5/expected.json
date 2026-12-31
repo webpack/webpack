@@ -1,8 +1,10 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only: c -> l",
-		"presets": ["default"],
-		"why": "Removing the guarded call changes the character frequencies used to name the function inside the loop."
+		"relation": "second pass",
+		"contains": "var o;for(o in{a:1,b:2})!function(n){console.log(n,globalThis.key=\"cha",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

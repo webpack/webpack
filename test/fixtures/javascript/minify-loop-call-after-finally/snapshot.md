@@ -72,7 +72,7 @@ function finish(){try{return}finally{missing();return}}for(;;){try{continue}catc
 ## prints {"mode":"minify","compress":{"toplevel":true}}: code
 
 ```
-function finish(){missing()}for(;;)finish();
+for(;;)missing();
 ```
 
 ## prints {"mode":"copy"}: code

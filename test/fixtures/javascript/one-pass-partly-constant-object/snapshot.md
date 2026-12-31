@@ -300,13 +300,13 @@ var log=[];function make(){var helper;var ERRORS={TIMEOUT:-101,ABORTED:-102,desc
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function make(){var helper,ERRORS={TIMEOUT:-101,ABORTED:-102,describe:function(code){return"code "+code},later:helper=function(){return"later"}};return[function(error){return error.code===-101},function(error){return-102<error.code?ERRORS.describe(error.code):""},helper]}function keep(){var COUNTS={LIMIT:1e3,get:function(){return this.LIMIT}};return[function(value){return value>COUNTS.LIMIT},function(){return COUNTS.get()}]}function early(){var captured,object={value:1,other:captured=read()};function read(){return object.value}return[captured,read()]}var made=make(),kept=keep();log.push(made[0]({code:-101}),made[1]({code:7}),made[2](),kept[0](2e3),kept[1]());try{log.push(early())}catch(error){log.push(error.name)}console.log(log.join());
+var log=[];function make(){var ERRORS_TIMEOUT=-101,ERRORS_ABORTED=-102,helper=function(){return"later"};return[function(error){return error.code===ERRORS_TIMEOUT},function(error){return ERRORS_ABORTED<error.code?"code "+error.code:""},helper]}function keep(){var COUNTS={LIMIT:1e3,get:function(){return this.LIMIT}};return[function(value){return value>COUNTS.LIMIT},function(){return COUNTS.get()}]}function early(){var captured,object={value:1,other:captured=object.value};return[captured,object.value]}var made=make(),kept=keep();log.push(made[0]({code:-101}),made[1]({code:7}),made[2](),kept[0](2e3),kept[1]());try{log.push(early())}catch(error){log.push(error.name)}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-var log=[];function make(){var e,r={TIMEOUT:-101,ABORTED:-102,describe:function(e){return"code "+e},later:e=function(){return"later"}};return[function(e){return e.code===-101},function(e){return-102<e.code?r.describe(e.code):""},e]}function keep(){var e={LIMIT:1e3,get:function(){return this.LIMIT}};return[function(r){return r>e.LIMIT},function(){return e.get()}]}function early(){var e,r={e:1,r:e=o()};function o(){return r.e}return[e,o()]}var made=make(),kept=keep();log.push(made[0]({code:-101}),made[1]({code:7}),made[2](),kept[0](2e3),kept[1]());try{log.push(early())}catch(e){log.push(e.name)}console.log(log.join());
+var log=[];function make(){var e=-101,r=-102,o=function(){return"later"};return[function(r){return r.code===e},function(e){return r<e.code?"code "+e.code:""},o]}function keep(){var e={LIMIT:1e3,get:function(){return this.LIMIT}};return[function(r){return r>e.LIMIT},function(){return e.get()}]}function early(){var e,r={value:1,other:e=r.value};return[e,r.value]}var made=make(),kept=keep();log.push(made[0]({code:-101}),made[1]({code:7}),made[2](),kept[0](2e3),kept[1]());try{log.push(early())}catch(e){log.push(e.name)}console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

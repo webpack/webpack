@@ -103,7 +103,7 @@ function make(){return console.log("made"),4}console.log(make());var other=make(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function make(){return console.log("made"),4}function same(x){return x}var value=make();console.log(same(value));function first(x,y){return x}var other=make();console.log(first(other),first(other));
+function make(){return console.log("made"),4}function same(x){return x}var value=make();console.log(same(value));function first(x,y){return x}var other=make();console.log(first(other,1),first(other,2));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -118,7 +118,7 @@ function returned(value) {
   switch (value) {
     case 1:
     default:
-    call("after return");
+      call("after return");
   }
 }
 function broken(value) {
@@ -128,7 +128,7 @@ function broken(value) {
     switch (value) {
       case 1:
       default:
-      call("after break");
+        call("after break");
     }
   }
 }
@@ -137,7 +137,7 @@ function thrown(value) {
   switch (value) {
     case 1:
     default:
-    call("after throw");
+      call("after throw");
   }
 }
 returned(1);
@@ -159,7 +159,7 @@ const log=[];const call=value=>log.push(value);function returned(value){call("be
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],call=value=>log.push(value);function returned(value){call("before")}function broken(value){for(;;){call("loop");break}}function thrown(value){throw value}returned(),broken();try{thrown(3)}catch(error){call(error)}console.log(log.join());
+const log=[],call=value=>log.push(value);function returned(value){call("before")}function broken(value){for(;;){call("loop");break}}function thrown(value){throw value}returned(1),broken(2);try{thrown(3)}catch(error){call(error)}console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

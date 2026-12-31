@@ -55,16 +55,6 @@ function g(a,b,c){if(a&&b&&c)throw 0}
 function g(n,r,t){if(n&&r&&t)throw 0}
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function g(a, b, c) {
-    if (!a || !b || !c) return;
-    throw 0;
-}
-
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020,"map":true}: code
 
 ```
@@ -85,4 +75,14 @@ function g(a,b,c){if(a&&b&&c)throw 0}
 1:27 c) <- 2:21 c
 1:29 throw  <- 3:4
 1:35 0} <- 3:10
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(a, b, c) {
+    if (!a || !b || !c) return;
+    throw 0;
+}
+
 ```

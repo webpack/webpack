@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "!function(u){u.run=function(u){return u*3+1},console.log(u.run(4))}({}",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

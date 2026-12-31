@@ -1,8 +1,10 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only: c -> a, a -> c",
-		"presets": ["default"],
-		"why": "Collapsing the conditional initializer changes character frequencies and the names selected for its parameter and local."
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	}
 ]

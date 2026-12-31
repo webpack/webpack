@@ -75,7 +75,7 @@ function f(a,b){if(!(a=b))return this;console.log("one");console.log("two");retu
 ## prints {"compress":true,"mangle":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-function f(a,b){return b&&(console.log(`one`),console.log(`two`)),this}console.keep=f,f(0,!0),f(0,!1);
+function f(a,b){return b&&(console.log(`one`),console.log(`two`)),this}console.keep=f,f(!1,!0),f(!0,!1);
 ```
 
 ## prints {"mode":"copy"}: code

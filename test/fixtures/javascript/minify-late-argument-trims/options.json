@@ -1,0 +1,20 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": { "side_effects": false },
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": { "keepClassnames": true, "keepFnames": true },
+		"mangle": false,
+		"behavior": true
+	}
+]

@@ -31,10 +31,10 @@ Program[0,53] sourceType="module"
 function f() {
   switch (a) {
     case 1:
-    b();
-    break;
+      b();
+      break;
     default:
-    c();
+      c();
   }
 }
 ```

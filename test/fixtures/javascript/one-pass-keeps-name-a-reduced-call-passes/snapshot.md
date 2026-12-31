@@ -226,7 +226,7 @@ function picked(){var o={a:1,b:2};return function(c){return{x:c.a,y:c.b}}(o)}con
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(JSON.stringify({x:1,y:2})),console.log(JSON.stringify([3,4])),console.log(5),console.log(function(c){return console.log(c.a),c.b}({a:6,b:7})),console.log(function(){return 17}());
+var o1,o;console.log(JSON.stringify({x:(o1={a:1,b:2}).a,y:o1.b})),console.log(JSON.stringify([3,4])),console.log(5),console.log(function(c){return console.log(c.a),c.b}({a:6,b:7})),console.log((o=[8,9])[0]+o[1]);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

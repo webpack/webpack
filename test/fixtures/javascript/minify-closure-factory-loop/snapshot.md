@@ -128,7 +128,7 @@ function factory(Target){var saved=values.shift();return function invoke(){retur
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function factory(Target){var saved=values.shift();return function(){return Target(saved)}}var values=[1,2],calls=function(){var list=[];for(console.log(double.length);values.length;){var wrapped=factory(double);list.push(wrapped)}function double(n){return n*2}return list}();console.log(calls[0](),calls[1]());
+var values=[1,2],calls=function(){var list=[];for(console.log(double.length);values.length;){var wrapped=function(Target){var saved=values.shift();return function(){return Target(saved)}}(double);list.push(wrapped)}function double(n){return n*2}return list}();console.log(calls[0](),calls[1]());
 ```
 
 ## prints {"mode":"copy"}: code

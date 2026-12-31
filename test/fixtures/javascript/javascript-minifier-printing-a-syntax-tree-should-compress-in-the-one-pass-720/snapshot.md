@@ -168,8 +168,7 @@ Program[0,628] sourceType="module"
 ```
 function a(v) {
   switch (v) {
-    case E:
-    {
+    case E: {
       let { data } = v;
       call(data);
     }
@@ -177,8 +176,7 @@ function a(v) {
 }
 function b(v) {
   switch (v) {
-    case E:
-    {
+    case E: {
       function d() {}
       call(d);
     }
@@ -187,27 +185,25 @@ function b(v) {
 function c(v, o) {
   switch (v) {
     case E:
-    {
-      let d = v;
-      call(d);
-    }
-    break;
+      {
+        let d = v;
+        call(d);
+      }
+      break;
     default:
-    o();
+      o();
   }
 }
 function d(v) {
   switch (v) {
-    case E:
-    {
+    case E: {
       call(v);
     }
   }
 }
 function e(v) {
   switch (v) {
-    case E:
-    {
+    case E: {
       let d = h();
       g(d, d);
       break;
@@ -216,8 +212,7 @@ function e(v) {
 }
 function f(v) {
   switch (v) {
-    case E:
-    {
+    case E: {
       g();
       h();
       break;
@@ -227,16 +222,14 @@ function f(v) {
 }
 function i(v) {
   switch (v) {
-    case E:
-    {
+    case E: {
       break;
     }
   }
 }
 function j(v) {
   switch (v) {
-    case E:
-    {
+    case E: {
       if (v) break;
       g();
       break;
@@ -245,13 +238,12 @@ function j(v) {
 }
 function k(v) {
   switch (v) {
-    case E:
-    {
+    case E: {
       g();
       break;
     }
     default:
-    m();
+      m();
   }
 }
 ```
@@ -311,8 +303,8 @@ function i(v) {
 function j(v) {
   switch (v) {
     case E:
-    if (v) break;
-    g();
+      if (v) break;
+      g();
   }
 }
 function k(v) {

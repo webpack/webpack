@@ -84,10 +84,10 @@ function k() {
 function m(a) {
   switch (a) {
     case 1:
-    let z = g();
-    break;
+      let z = g();
+      break;
     case 2:
-    z;
+      z;
   }
 }
 function n() {

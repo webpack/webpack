@@ -506,15 +506,15 @@ var KIND = "square";
 function matched(log) {
   switch (KIND) {
     case "circle":
-    log.push("circle");
-    break;
+      log.push("circle");
+      break;
     case "square":
-    log.push("square");
+      log.push("square");
     case "triangle":
-    log.push("falls through");
-    break;
+      log.push("falls through");
+      break;
     default:
-    log.push("default");
+      log.push("default");
   }
   return log;
 }
@@ -522,12 +522,12 @@ function matched(log) {
 function fallback(log) {
   switch (3) {
     default:
-    log.push("default");
+      log.push("default");
     case 1:
-    log.push("one");
-    break;
+      log.push("one");
+      break;
     case 2:
-    log.push("two");
+      log.push("two");
   }
   return log;
 }
@@ -535,18 +535,18 @@ function fallback(log) {
 function scoped() {
   switch (1) {
     case 1:
-    let value = Math.random() < 2 ? "block" : "never";
-    return value;
+      let value = Math.random() < 2 ? "block" : "never";
+      return value;
     case 2:
-    return "two";
+      return "two";
   }
 }
 
 function shadowed(log, label) {
   switch (1) {
     case 1:
-    let label = "inner";
-    log.push(label);
+      let label = "inner";
+      log.push(label);
   }
   log.push(label);
   return log;
@@ -556,7 +556,7 @@ function unmatched(log, flag) {
   if (flag) {
     switch (1) {
       case 2:
-      log.push("two");
+        log.push("two");
     }
   } else log.push("else");
   return log;
@@ -565,10 +565,10 @@ function unmatched(log, flag) {
 function labeled(log) {
   found: switch (1) {
     case 1:
-    log.push("one");
-    break found;
+      log.push("one");
+      break found;
     default:
-    log.push("default");
+      log.push("default");
   }
   return log;
 }
@@ -577,8 +577,8 @@ function guarded(log, done) {
   if (done) return;
   switch (1) {
     case 1:
-    log.push("a");
-    log.push("b");
+      log.push("a");
+      log.push("b");
   }
 }
 
@@ -586,17 +586,17 @@ function guardedEmpty(log, done) {
   if (done) return;
   switch (1) {
     case 2:
-    log.push("two");
+      log.push("two");
   }
 }
 
 function unknownFirst(log, at) {
   switch (1) {
     case at():
-    log.push("at");
-    break;
+      log.push("at");
+      break;
     case 1:
-    log.push("one");
+      log.push("one");
   }
   return log;
 }
@@ -604,11 +604,11 @@ function unknownFirst(log, at) {
 function nestedBreak(log, flag) {
   switch (1) {
     case 1:
-    if (flag) break;
-    log.push("after");
-    break;
+      if (flag) break;
+      log.push("after");
+      break;
     default:
-    log.push("default");
+      log.push("default");
   }
   return log;
 }
@@ -616,9 +616,9 @@ function nestedBreak(log, flag) {
 function hoisted(log) {
   switch (1) {
     case 0:
-    var held = "set";
+      var held = "set";
     case 1:
-    log.push(typeof held);
+      log.push(typeof held);
   }
   return log;
 }
@@ -660,7 +660,7 @@ var KIND="square";function matched(log){switch(KIND){case"circle":log.push("circ
 ## prints {"mode":"minify","module":true,"compress":{},"mangle":{}}: code
 
 ```
-function e(e,t){{let t="inner";e.push(t)}return e.push(t),e}function t(e,t){if(!t)e.push("else");return e}function o(e,t){if(!t)e.push("a"),e.push("b")}function l(e,t){switch(1){case 1:if(t)break;e.push("after")}return e}it("should print the statements a `switch` on a known value runs",()=>{expect(function(e){return e.push("square"),e.push("falls through"),e}([])).toEqual(["square","falls through"]),expect(function(e){return e.push("default"),e.push("one"),e}([])).toEqual(["default","one"]),expect(function(){{let e=Math.random()<2?"block":"never";return e}}()).toBe("block"),expect(e([],"outer")).toEqual(["inner","outer"]),expect(e([],"other")).toEqual(["inner","other"]),expect(function(e){return e.push("one"),e}([])).toEqual(["one"])}),it("should keep a `switch` whose path is not known or whose dropped cases declare",()=>{var e=[];o(e,!0),o(e,!1),expect(e).toEqual(["a","b"]),expect(t([],!0)).toEqual([]),expect(t([],!1)).toEqual(["else"]),expect(function(e){return e.push("at"),e}([])).toEqual(["at"]),expect(l([],!0)).toEqual([]),expect(l([],!1)).toEqual(["after"]),expect(function(e){return e.push("undefined"),e}([])).toEqual(["undefined"])});
+function e(e,t){e.push("inner");return e.push(t),e}function t(e,t){if(!t)e.push("else");return e}function o(e,t){if(!t)e.push("a"),e.push("b")}function l(e,t){switch(1){case 1:if(t)break;e.push("after")}return e}it("should print the statements a `switch` on a known value runs",()=>{expect(function(e){return e.push("square"),e.push("falls through"),e}([])).toEqual(["square","falls through"]),expect(function(e){return e.push("default"),e.push("one"),e}([])).toEqual(["default","one"]),expect(function(){{let e=Math.random()<2?"block":"never";return e}}()).toBe("block"),expect(e([],"outer")).toEqual(["inner","outer"]),expect(e([],"other")).toEqual(["inner","other"]),expect(function(e){return e.push("one"),e}([])).toEqual(["one"])}),it("should keep a `switch` whose path is not known or whose dropped cases declare",()=>{var e=[];o(e,!0),o(e,!1),expect(e).toEqual(["a","b"]),expect(t([],!0)).toEqual([]),expect(t([],!1)).toEqual(["else"]),expect(function(e){return e.push("at"),e}([])).toEqual(["at"]),expect(l([],!0)).toEqual([]),expect(l([],!1)).toEqual(["after"]),expect(function(e){return e.push("undefined"),e}([])).toEqual(["undefined"])});
 ```
 
 ## prints {"mode":"copy"}: code

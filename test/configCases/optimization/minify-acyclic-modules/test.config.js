@@ -12,7 +12,9 @@ module.exports = {
 				.map((file) => fs.readFileSync(path.join(output.path, file), "utf8"))
 				.join("\n");
 			// A module reading the module cache may reach any exports early.
-			expect(code.includes('("acyclic label")')).toBe(index < 2);
+			expect(/return"\[acyclic label\]"|\("acyclic label"\)/.test(code)).toBe(
+				index < 2
+			);
 			expect(code).not.toContain('return"cyclic label"');
 			expect(code).not.toContain("ACYCLIC_MODULE");
 		}

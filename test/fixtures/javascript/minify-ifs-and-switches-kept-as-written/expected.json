@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "s&&e===1}function labelHoldsNothing(s,e)",
+		"contains": "e:for(let e of s)if(s)break e}",
 		"presets": [
 			"default"
 		],

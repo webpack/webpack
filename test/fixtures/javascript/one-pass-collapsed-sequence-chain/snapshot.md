@@ -148,13 +148,13 @@ var store={a:1,b:{c:2}};function make(){return store}function first(skip){consol
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var store={a:1,b:{c:2}};function make(){return store}console.log(make().a),console.log(store.b),console.log(make().b.c+1);
+var store={a:1,b:{c:2}};console.log(store.a),console.log(store.b),console.log(store.b.c+1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var store={a:1,b:{c:2}};function make(){return store}function first(skip){console.log(make().a)}function whole(skip){console.log(store.b)}function deep(skip){console.log(make().b.c+1)}first(),whole(),deep();
+var store={a:1,b:{c:2}};function make(){return store}function first(skip){console.log(make().a)}function whole(skip){console.log(store.b)}function deep(skip){console.log(make().b.c+1)}first(1),whole(2),deep(3);
 ```
 
 ## prints {"mode":"copy"}: code

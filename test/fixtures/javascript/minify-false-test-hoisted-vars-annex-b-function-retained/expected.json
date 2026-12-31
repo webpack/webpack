@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "Known naming limitation: the first pass ranks identifier characters from the original source before printing; compression changes emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "e=[];console.log(function(){var n=typeof inner;return e.push(\"test\"),n",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

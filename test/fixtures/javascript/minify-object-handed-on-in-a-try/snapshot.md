@@ -376,7 +376,7 @@ function*yields(value){say("generator")}const yielded={run(){}};try{handsToGener
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"passes":3,"pure_getters":true,"unsafe_arrows":true,"unsafe_methods":true},"ecma":2020,"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-try{say(`after a generator`)}catch{}let n={run(){}};try{!function(n){missing(n,say)}(n)}catch(n){say(n.name)}let t={run(){}};try{!function(n){missing(n)}(t)}catch(n){say(n.name)}let c=say;try{!function(n){missing(n)}(c)}catch(n){say(n.name)}let a=say;try{!function(n){missing(n)}(a)}catch(n){say(n.name)}let s,i={run(){}};try{!function(n){s??=n}(i)}catch{}say(typeof s);try{say(`after a getter`)}catch{}let o={run(){}};try{missing(o);do{}while(given(0))}catch(n){say(n.name)}
+try{say(`after a generator`)}catch{}try{missing({run(){}},say)}catch(n){say(n.name)}try{missing({run(){}})}catch(n){say(n.name)}let n=say,c;try{missing(n)}catch(n){say(n.name)}let t=say;try{missing(t)}catch(n){say(n.name)}try{c??={run(){}}}catch{}say(typeof c);try{say(`after a getter`)}catch{}let a={run(){}};try{missing(a);do{}while(given(0))}catch(n){say(n.name)}
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2},"mangle":{"toplevel":true},"toplevel":true,"format":{"comments":"all"}}: code
@@ -384,7 +384,7 @@ try{say(`after a generator`)}catch{}let n={run(){}};try{!function(n){missing(n,s
 ```
 // An object only a `try` hands on folds into the call that takes it, but
 // where what takes it on is a generator, takes more, runs more or is unknown.
-function*e(e){say("generator")}try{e(),say("after a generator")}catch{}let n={run(){}};try{!function(e){missing(e,say)}(n)}catch(e){say(e.name)}let a={run(){}};try{!function(e){missing(e)}(a)}catch(e){say(e.name)}let t=say;try{!function(e){missing(e)}(t)}catch(e){say(e.name)}let r=say;try{!function(e){missing(e)}(r)}catch(e){say(e.name)}let s,o={run(){}};try{!function(e){s??=e}(o)}catch{}say(typeof s);try{say("after a getter")}catch{}let c={run(){}};try{missing(c);do{}while(given(0))}catch(e){say(e.name)}
+function*e(e){say("generator")}try{e(),say("after a generator")}catch{}try{missing({run(){}},say)}catch(e){say(e.name)}let n={run(){}},r;try{missing(n)}catch(e){say(e.name)}let a=say;try{missing(a)}catch(e){say(e.name)}let t=say;try{missing(t)}catch(e){say(e.name)}try{r??={run(){}}}catch{}say(typeof r);try{say("after a getter")}catch{}let s={run(){}};try{missing(s);do{}while(given(0))}catch(e){say(e.name)}
 ```
 
 ## prints {"mode":"copy"}: code

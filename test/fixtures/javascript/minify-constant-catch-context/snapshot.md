@@ -77,13 +77,13 @@ throws: Deleting local variable in strict mode (12:11)
 ## prints {"mode":"minify","module":false,"ecma":2020,"compress":{"ecma":2020},"mangle":true}: code
 
 ```
-function receiver(){var e;return e=function(){return this}()===globalThis}function deleted(){return!1}console.log(receiver(),deleted());
+function receiver(){return function(){return this}()===globalThis}function deleted(){return!1}console.log(receiver(),deleted());
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":2020,"compress":{"ecma":2020},"mangle":false}: code
 
 ```
-function receiver(){var result;return result=function(){return this}()===globalThis}function deleted(){return!1}console.log(receiver(),deleted());
+function receiver(){return function(){return this}()===globalThis}function deleted(){return!1}console.log(receiver(),deleted());
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"compress":{"ecma":2020},"mangle":false}: code

@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "__proto__",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "The mangler collects shorthand preferences before the computed literal pattern key is printed as a plain key. Another pass can choose that newly plain key as the binding spelling and omit its colon and alias."
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	}
 ]

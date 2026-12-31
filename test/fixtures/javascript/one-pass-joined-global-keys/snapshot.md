@@ -186,7 +186,7 @@ var o={};o[NaN]=1;o[0/0]=2;o[undefined]=3;o[Infinity]=4;o[1/0]=5;console.log(o[N
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var o={NaN:2,undefined:3,[1/0]:5};console.log(o.NaN,o.NaN,o[void 0],o[1/0],Object.keys(o).join()),console.log(function(){var p={NaN:1,undefined:2};return[p.NaN,p[void 0],Object.keys(p).join()].join()}()),console.log("NaN,0.5"),console.log(o.NaN,class{}.name);
+var p,o={NaN:2,undefined:3,[1/0]:5};console.log(o.NaN,o.NaN,o[void 0],o[1/0],Object.keys(o).join()),console.log([(p={NaN:1,undefined:2}).NaN,p[void 0],Object.keys(p).join()].join()),console.log("NaN,0.5"),console.log(o.NaN,class{}.name);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

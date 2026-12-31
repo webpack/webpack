@@ -85,7 +85,7 @@ async (j) => j;
 ({ k: 1, l: l });
 switch (m) {
   case 1:
-  let n;
+    let n;
 }
 ```
 

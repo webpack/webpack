@@ -163,7 +163,7 @@ function choose(direct,skip,source){var result,current;if(direct)result=source.d
 ## prints {"mode":"minify","compress":{"passes":2},"module":true,"mangle":false}: code
 
 ```
-function choose(direct,skip,source){var result,current;return direct?result=source.direct:(current=source.other,skip()||(current=source.fallback),result=current+1),result}let source={get direct(){return console.log("direct"),1},get other(){return console.log("other"),2},get fallback(){return console.log("fallback"),3}};for(let direct of[!0,!1])for(let skip of[!0,!1])console.log(choose(direct,()=>skip,source));
+let source={get direct(){return console.log("direct"),1},get other(){return console.log("other"),2},get fallback(){return console.log("fallback"),3}};for(let direct of[!0,!1])for(let skip of[!0,!1])console.log(function(direct,skip,source){var result,current;return direct?result=source.direct:(current=source.other,skip()||(current=source.fallback),result=current+1),result}(direct,()=>skip,source));
 ```
 
 ## prints {"mode":"copy"}: code

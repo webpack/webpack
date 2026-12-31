@@ -53,7 +53,7 @@ const a=1;function f(){const b=g();h(b);return b}f(a);
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-const a=1;function f(){let n=g();return h(n),n}f();
+const a=1;function f(){let n=g();return h(n),n}f(1);
 ```
 
 ## prints {"mode":"copy"}: code

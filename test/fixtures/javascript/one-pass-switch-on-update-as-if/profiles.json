@@ -808,7 +808,7 @@
 		"sourceEquivalent": true,
 		"control": {
 			"first": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(source){if(source.next===1)return\"hit\";return\"miss\"}console.log(choose(value),choose(value));",
-			"next": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(source){return source.next===1?\"hit\":\"miss\"}console.log(choose(value),choose(value));",
+			"next": "var count=0,value={get next(){return console.log(\"get\",++count),count}};console.log(value.next===1?\"hit\":\"miss\",value.next===1?\"hit\":\"miss\");",
 			"plain": "var count=0,value={get next(){return console.log(\"get\",++count),count}};function choose(source){if(source.next===1)return\"hit\";return\"miss\"}console.log(choose(value),choose(value));",
 			"renamed": "var o=0,e={get next(){return console.log(\"get\",++o),o}};function n(o){if(o.next===1)return\"hit\";return\"miss\"}console.log(n(e),n(e));",
 			"renamePlain": "var o=0,e={get next(){return console.log(\"get\",++o),o}};function n(o){if(o.next===1)return\"hit\";return\"miss\"}console.log(n(e),n(e));"
@@ -829,7 +829,7 @@
 		"sourceEquivalent": true,
 		"control": {
 			"first": "var e=0,o={get next(){return console.log(\"get\",++e),e}};function c(e){if(e.next===1)return\"hit\";return\"miss\"}console.log(c(o),c(o));",
-			"next": "var e=0,o={get next(){return console.log(\"get\",++e),e}};function c(e){return e.next===1?\"hit\":\"miss\"}console.log(c(o),c(o));",
+			"next": "var e=0,o={get next(){return console.log(\"get\",++e),e}};console.log(o.next===1?\"hit\":\"miss\",o.next===1?\"hit\":\"miss\");",
 			"plain": "var e=0,o={get next(){return console.log(\"get\",++e),e}};function c(e){if(e.next===1)return\"hit\";return\"miss\"}console.log(c(o),c(o));",
 			"renamed": "var e=0,o={get next(){return console.log(\"get\",++e),e}};function n(e){if(e.next===1)return\"hit\";return\"miss\"}console.log(n(o),n(o));",
 			"renamePlain": "var e=0,o={get next(){return console.log(\"get\",++e),e}};function n(e){if(e.next===1)return\"hit\";return\"miss\"}console.log(n(o),n(o));"

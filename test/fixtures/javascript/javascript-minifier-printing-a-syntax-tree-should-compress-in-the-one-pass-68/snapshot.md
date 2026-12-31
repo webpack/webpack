@@ -74,7 +74,7 @@ function f(){function bar(k){console.log(k)}function foo(x){return bar(x)}functi
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){function o(o){console.log(o)}o(42),o(1)}
+function f(){console.log(42),console.log(1)}
 ```
 
 ## prints {"mode":"copy"}: code

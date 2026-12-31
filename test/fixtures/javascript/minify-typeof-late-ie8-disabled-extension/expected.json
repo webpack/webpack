@@ -1,1 +1,10 @@
-[]
+[
+	{
+		"relation": "second pass",
+		"contains": "-> console.log(!1,!0);",
+		"presets": [
+			"default"
+		],
+		"why": "Known gap: the one pass folds the `typeof` in the helper after its calls are settled, so only another compressing pass evaluates them."
+	}
+]

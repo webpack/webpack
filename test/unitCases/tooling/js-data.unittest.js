@@ -48,10 +48,10 @@ describe("JavaScript syntax data", () => {
 
 	// What the printer asks of a name: any engine's, or Unicode 8's alone.
 	it("should read a name as any engine's, or Unicode 8's alone", () => {
-		const { isIdentifierCharacter, isIdentifierString } = createUnicode();
+		const { isIdentifierCharBroad, isIdentifierString } = createUnicode();
 		const characters = ["a", "$", "\u200c", "é", "-", "\u{1E900}", "😀"];
 		expect(
-			characters.filter((character) => !isIdentifierCharacter(character))
+			characters.filter((character) => !isIdentifierCharBroad(character))
 		).toEqual(["-", "😀"]);
 		for (const [
 			name,

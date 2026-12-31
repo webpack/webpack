@@ -123,3 +123,25 @@ Program[0,107] sourceType="module"
         key: Identifier[91,99] name="readonly"
         value: Literal[102,103] value=2 raw="2"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+class A {
+  private;
+  x = 1;
+  readonly;
+  y;
+  declare;
+  z;
+  public = 1;
+  protected() {}
+  static readonly = 2;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+class A{private;x=1;readonly;y;declare;z;public=1;protected(){}static readonly=2}
+```

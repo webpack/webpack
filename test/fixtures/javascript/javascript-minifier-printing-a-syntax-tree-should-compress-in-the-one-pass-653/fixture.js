@@ -16,7 +16,7 @@ module.exports.nativeArrayNaN = (_result, context) => {
 	const fs = require("fs");
 	const os = require("os");
 	const path = require("path");
-	const { execFileSync } = require("child_process");
+	const runScript = require("../../../helpers/runScript");
 	const {
 		TraceMap,
 		decodedMappings,
@@ -87,10 +87,9 @@ module.exports.nativeArrayNaN = (_result, context) => {
 		const config = `${file}.json`;
 		fs.writeFileSync(file, code);
 		fs.writeFileSync(config, JSON.stringify({ ...packet, file }));
-		const transcript = execFileSync(
-			process.execPath,
-			[path.join(__dirname, "native-array-runner.cjs"), config],
-			{ encoding: "utf8", timeout: 5000 }
+		const transcript = runScript(
+			path.join(__dirname, "native-array-runner.cjs"),
+			[config]
 		);
 		/** @type {{ goal: Goal, namespace: string[] | null, threw: unknown, probe: { strict: boolean, arguments: boolean } }} */
 		const answer = JSON.parse(transcript);

@@ -70,34 +70,34 @@ Program[0,217] sourceType="module"
 ```
 switch (foo) {
   case "bar":
-  bar();
-  break;
+    bar();
+    break;
   case "moo":
   case moo:
   case "baz":
-  break;
+    break;
 }
 switch (a) {
   case 1:
-  b();
-  break;
+    b();
+    break;
   case 2:
-  c();
-  break;
+    c();
+    break;
   case 3:
 }
 switch (a) {
   case 1:
-  b();
-  break;
+    b();
+    break;
   default:
-  break;
+    break;
   case g():
 }
 switch (a) {
   case 1:
-  b();
-  break;
+    b();
+    break;
   case g():
 }
 ```

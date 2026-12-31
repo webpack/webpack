@@ -65,14 +65,14 @@ Program[0,230] sourceType="module"
 
 ```
 class A {
-  * generator() {}
+  *generator() {}
   [computed]=1;
   get [accessor]() {
     return 1;
   }
   [key]=1;
   async method() {}
-  static * staticGenerator() {}
+  static *staticGenerator() {}
   quoted=1;
   1=1;
 }
@@ -139,4 +139,27 @@ Program[0,230] sourceType="module"
       body[7]: PropertyDefinition[213,227] accessibility="private"
         key: Literal[221,222] value=1 raw="1"
         value: Literal[225,226] value=1 raw="1"
+```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+class A {
+  private *generator() {}
+  private [computed] = 1;
+  private get [accessor]() {
+    return 1;
+  }
+  readonly [key] = 1;
+  private async method() {}
+  private static *staticGenerator() {}
+  private quoted = 1;
+  private 1 = 1;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+class A{private*generator(){}private[computed]=1;private get[accessor](){return 1}readonly[key]=1;private async method(){}private static*staticGenerator(){}private quoted=1;private 1=1}
 ```

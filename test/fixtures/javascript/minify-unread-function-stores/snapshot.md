@@ -321,7 +321,7 @@ const log=[];function helper(){return log.push("never")}function One(){return he
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let log=[];log.push("value runs");let held;(held=log.length)&&held>0&&log.push(held);function Read(){}Read.displayName="Read",log.push(Read.displayName);function Inherits(){}Inherits.__proto__={set late(value){log.push(`setter ${value}`)}},Inherits.late=1;class Setter{static set first(value){log.push(`first ${this.second} ${value}`)}}Setter.second=2,Setter.first=1;function Compound(){}Compound.count=1,Compound.count+=log.push("compound");try{Early.displayName="Early"}catch(error){log.push(error.name)}class Early{}console.log(log.join());
+let log=[],held;log.push("value runs"),(held=log.length)&&held>0&&log.push(held);function Read(){}Read.displayName="Read",log.push(Read.displayName);function Inherits(){}Inherits.__proto__={set late(value){log.push(`setter ${value}`)}},Inherits.late=1;class Setter{static set first(value){log.push(`first ${this.second} ${value}`)}}Setter.second=2,Setter.first=1;function Compound(){}Compound.count=1,Compound.count+=log.push("compound");try{Early.displayName="Early"}catch(error){log.push(error.name)}class Early{}console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

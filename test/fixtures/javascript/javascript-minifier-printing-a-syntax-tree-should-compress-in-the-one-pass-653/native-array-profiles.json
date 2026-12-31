@@ -1243,14 +1243,14 @@
     "unchangedFirst": false,
     "file": "catch.mjs",
     "control": {
-      "first": "try{x=[0/0]}catch(r){console.log(r.name,r.message)}",
+      "first": "try{x=[NaN]}catch(r){console.log(r.name,r.message)}",
       "next": "try{x=[NaN]}catch(r){console.log(r.name,r.message)}",
-      "plain": "try{x=[0/0]}catch(r){console.log(r.name,r.message)}",
-      "renamed": "try{x=[0/0]}catch(e){console.log(e.name,e.message)}",
-      "renamePlain": "try{x=[0/0]}catch(e){console.log(e.name,e.message)}"
+      "plain": "try{x=[NaN]}catch(r){console.log(r.name,r.message)}",
+      "renamed": "try{x=[NaN]}catch(a){console.log(a.name,a.message)}",
+      "renamePlain": "try{x=[NaN]}catch(a){console.log(a.name,a.message)}"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": false,
       "renamePlain": true
@@ -1272,14 +1272,14 @@
     "unchangedFirst": false,
     "file": "catch.mjs",
     "control": {
-      "first": "try{x=[0/0]}catch(r){console.log(r.name,r.message)}",
+      "first": "try{x=[NaN]}catch(r){console.log(r.name,r.message)}",
       "next": "try{x=[NaN]}catch(r){console.log(r.name,r.message)}",
-      "plain": "try{x=[0/0]}catch(r){console.log(r.name,r.message)}",
-      "renamed": "try{x=[0/0]}catch(e){console.log(e.name,e.message)}",
-      "renamePlain": "try{x=[0/0]}catch(e){console.log(e.name,e.message)}"
+      "plain": "try{x=[NaN]}catch(r){console.log(r.name,r.message)}",
+      "renamed": "try{x=[NaN]}catch(a){console.log(a.name,a.message)}",
+      "renamePlain": "try{x=[NaN]}catch(a){console.log(a.name,a.message)}"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": false,
       "renamePlain": true
@@ -1301,14 +1301,14 @@
     "unchangedFirst": false,
     "file": "catch-no-param.mjs",
     "control": {
-      "first": "try{x=[0/0]}catch{console.log(\"caught\")}",
+      "first": "try{x=[NaN]}catch{console.log(\"caught\")}",
       "next": "try{x=[NaN]}catch{console.log(\"caught\")}",
-      "plain": "try{x=[0/0]}catch{console.log(\"caught\")}",
-      "renamed": "try{x=[0/0]}catch{console.log(\"caught\")}",
-      "renamePlain": "try{x=[0/0]}catch{console.log(\"caught\")}"
+      "plain": "try{x=[NaN]}catch{console.log(\"caught\")}",
+      "renamed": "try{x=[NaN]}catch{console.log(\"caught\")}",
+      "renamePlain": "try{x=[NaN]}catch{console.log(\"caught\")}"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -1330,14 +1330,14 @@
     "unchangedFirst": false,
     "file": "catch-no-param.mjs",
     "control": {
-      "first": "try{x=[0/0]}catch{console.log(\"caught\")}",
+      "first": "try{x=[NaN]}catch{console.log(\"caught\")}",
       "next": "try{x=[NaN]}catch{console.log(\"caught\")}",
-      "plain": "try{x=[0/0]}catch{console.log(\"caught\")}",
-      "renamed": "try{x=[0/0]}catch{console.log(\"caught\")}",
-      "renamePlain": "try{x=[0/0]}catch{console.log(\"caught\")}"
+      "plain": "try{x=[NaN]}catch{console.log(\"caught\")}",
+      "renamed": "try{x=[NaN]}catch{console.log(\"caught\")}",
+      "renamePlain": "try{x=[NaN]}catch{console.log(\"caught\")}"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -1359,14 +1359,14 @@
     "unchangedFirst": false,
     "file": "getter.mjs",
     "control": {
-      "first": "var object={get value(){return 1}};x=[0/0],console.log(object.value);",
+      "first": "var object={get value(){return 1}};x=[NaN],console.log(object.value);",
       "next": "var object={get value(){return 1}};x=[NaN],console.log(object.value);",
-      "plain": "var object={get value(){return 1}};x=[0/0],console.log(object.value);",
-      "renamed": "var object={get value(){return 1}};x=[0/0],console.log(object.value);",
-      "renamePlain": "var object={get value(){return 1}};x=[0/0],console.log(object.value);"
+      "plain": "var object={get value(){return 1}};x=[NaN],console.log(object.value);",
+      "renamed": "var object={get value(){return 1}};x=[NaN],console.log(object.value);",
+      "renamePlain": "var object={get value(){return 1}};x=[NaN],console.log(object.value);"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -1388,14 +1388,14 @@
     "unchangedFirst": false,
     "file": "getter.mjs",
     "control": {
-      "first": "var e={get value(){return 1}};x=[0/0],console.log(e.value);",
-      "next": "var e={get value(){return 1}};x=[NaN],console.log(e.value);",
-      "plain": "var e={get value(){return 1}};x=[0/0],console.log(e.value);",
-      "renamed": "var e={get value(){return 1}};x=[0/0],console.log(e.value);",
-      "renamePlain": "var e={get value(){return 1}};x=[0/0],console.log(e.value);"
+      "first": "x=[NaN],console.log({get value(){return 1}}.value);",
+      "next": "x=[NaN],console.log({get value(){return 1}}.value);",
+      "plain": "x=[NaN],console.log({get value(){return 1}}.value);",
+      "renamed": "x=[NaN],console.log({get value(){return 1}}.value);",
+      "renamePlain": "x=[NaN],console.log({get value(){return 1}}.value);"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -1475,14 +1475,14 @@
     "unchangedFirst": false,
     "file": "empty-class.mjs",
     "control": {
-      "first": "class Empty{}x=[0/0];",
+      "first": "class Empty{}x=[NaN];",
       "next": "class Empty{}x=[NaN];",
-      "plain": "class Empty{}x=[0/0];",
-      "renamed": "class Empty{}x=[0/0];",
-      "renamePlain": "class Empty{}x=[0/0];"
+      "plain": "class Empty{}x=[NaN];",
+      "renamed": "class Empty{}x=[NaN];",
+      "renamePlain": "class Empty{}x=[NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -1504,14 +1504,14 @@
     "unchangedFirst": false,
     "file": "empty-class.mjs",
     "control": {
-      "first": "x=[0/0];",
+      "first": "x=[NaN];",
       "next": "x=[NaN];",
-      "plain": "x=[0/0];",
-      "renamed": "x=[0/0];",
-      "renamePlain": "x=[0/0];"
+      "plain": "x=[NaN];",
+      "renamed": "x=[NaN];",
+      "renamePlain": "x=[NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -1533,14 +1533,14 @@
     "unchangedFirst": false,
     "file": "dynamic.mjs",
     "control": {
-      "first": "x=[0/0],console.log(Function(\"return 1\")());",
+      "first": "x=[NaN],console.log(Function(\"return 1\")());",
       "next": "x=[NaN],console.log(Function(\"return 1\")());",
-      "plain": "x=[0/0],console.log(Function(\"return 1\")());",
-      "renamed": "x=[0/0],console.log(Function(\"return 1\")());",
-      "renamePlain": "x=[0/0],console.log(Function(\"return 1\")());"
+      "plain": "x=[NaN],console.log(Function(\"return 1\")());",
+      "renamed": "x=[NaN],console.log(Function(\"return 1\")());",
+      "renamePlain": "x=[NaN],console.log(Function(\"return 1\")());"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -1562,14 +1562,14 @@
     "unchangedFirst": false,
     "file": "dynamic.mjs",
     "control": {
-      "first": "x=[0/0],console.log(Function(\"return 1\")());",
+      "first": "x=[NaN],console.log(Function(\"return 1\")());",
       "next": "x=[NaN],console.log(Function(\"return 1\")());",
-      "plain": "x=[0/0],console.log(Function(\"return 1\")());",
-      "renamed": "x=[0/0],console.log(Function(\"return 1\")());",
-      "renamePlain": "x=[0/0],console.log(Function(\"return 1\")());"
+      "plain": "x=[NaN],console.log(Function(\"return 1\")());",
+      "renamed": "x=[NaN],console.log(Function(\"return 1\")());",
+      "renamePlain": "x=[NaN],console.log(Function(\"return 1\")());"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -1591,14 +1591,14 @@
     "unchangedFirst": false,
     "file": "source-observer.mjs",
     "control": {
-      "first": "x=[0/0],console.log(Error(\"owned stack\").stack);",
+      "first": "x=[NaN],console.log(Error(\"owned stack\").stack);",
       "next": "x=[NaN],console.log(Error(\"owned stack\").stack);",
-      "plain": "x=[0/0],console.log(Error(\"owned stack\").stack);",
-      "renamed": "x=[0/0],console.log(Error(\"owned stack\").stack);",
-      "renamePlain": "x=[0/0],console.log(Error(\"owned stack\").stack);"
+      "plain": "x=[NaN],console.log(Error(\"owned stack\").stack);",
+      "renamed": "x=[NaN],console.log(Error(\"owned stack\").stack);",
+      "renamePlain": "x=[NaN],console.log(Error(\"owned stack\").stack);"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -1620,14 +1620,14 @@
     "unchangedFirst": false,
     "file": "source-observer.mjs",
     "control": {
-      "first": "x=[0/0],console.log(Error(\"owned stack\").stack);",
+      "first": "x=[NaN],console.log(Error(\"owned stack\").stack);",
       "next": "x=[NaN],console.log(Error(\"owned stack\").stack);",
-      "plain": "x=[0/0],console.log(Error(\"owned stack\").stack);",
-      "renamed": "x=[0/0],console.log(Error(\"owned stack\").stack);",
-      "renamePlain": "x=[0/0],console.log(Error(\"owned stack\").stack);"
+      "plain": "x=[NaN],console.log(Error(\"owned stack\").stack);",
+      "renamed": "x=[NaN],console.log(Error(\"owned stack\").stack);",
+      "renamePlain": "x=[NaN],console.log(Error(\"owned stack\").stack);"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -1649,14 +1649,14 @@
     "unchangedFirst": false,
     "file": "trace.mjs",
     "control": {
-      "first": "x=[0/0],console.trace(\"done\");",
+      "first": "x=[NaN],console.trace(\"done\");",
       "next": "x=[NaN],console.trace(\"done\");",
-      "plain": "x=[0/0],console.trace(\"done\");",
-      "renamed": "x=[0/0],console.trace(\"done\");",
-      "renamePlain": "x=[0/0],console.trace(\"done\");"
+      "plain": "x=[NaN],console.trace(\"done\");",
+      "renamed": "x=[NaN],console.trace(\"done\");",
+      "renamePlain": "x=[NaN],console.trace(\"done\");"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -1678,14 +1678,14 @@
     "unchangedFirst": false,
     "file": "trace.mjs",
     "control": {
-      "first": "x=[0/0],console.trace(\"done\");",
+      "first": "x=[NaN],console.trace(\"done\");",
       "next": "x=[NaN],console.trace(\"done\");",
-      "plain": "x=[0/0],console.trace(\"done\");",
-      "renamed": "x=[0/0],console.trace(\"done\");",
-      "renamePlain": "x=[0/0],console.trace(\"done\");"
+      "plain": "x=[NaN],console.trace(\"done\");",
+      "renamed": "x=[NaN],console.trace(\"done\");",
+      "renamePlain": "x=[NaN],console.trace(\"done\");"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -1707,14 +1707,14 @@
     "unchangedFirst": false,
     "file": "quoted.mjs",
     "control": {
-      "first": "x=[0/0];var noncallable=0;try{noncallable(function(e,r,t,o,h,n,s,a){console.log(e,r,t,o,h,n,s,a)})}catch(e){console.log(e.name,e.message)}",
+      "first": "x=[NaN];var noncallable=0;try{noncallable(function(e,r,t,o,h,n,s,a){console.log(e,r,t,o,h,n,s,a)})}catch(e){console.log(e.name,e.message)}",
       "next": "x=[NaN];var noncallable=0;try{noncallable(function(e,r,t,o,h,n,s,a){console.log(e,r,t,o,h,n,s,a)})}catch(e){console.log(e.name,e.message)}",
-      "plain": "x=[0/0];var noncallable=0;try{noncallable(function(e,r,t,o,h,n,s,a){console.log(e,r,t,o,h,n,s,a)})}catch(e){console.log(e.name,e.message)}",
-      "renamed": "x=[0/0];var noncallable=0;try{noncallable(function(e,n,o,a,l,c,s,t){console.log(e,n,o,a,l,c,s,t)})}catch(e){console.log(e.name,e.message)}",
-      "renamePlain": "x=[0/0];var noncallable=0;try{noncallable(function(e,n,o,a,l,c,s,t){console.log(e,n,o,a,l,c,s,t)})}catch(e){console.log(e.name,e.message)}"
+      "plain": "x=[NaN];var noncallable=0;try{noncallable(function(e,r,t,o,h,n,s,a){console.log(e,r,t,o,h,n,s,a)})}catch(e){console.log(e.name,e.message)}",
+      "renamed": "x=[NaN];var noncallable=0;try{noncallable(function(e,a,n,o,l,c,s,t){console.log(e,a,n,o,l,c,s,t)})}catch(e){console.log(e.name,e.message)}",
+      "renamePlain": "x=[NaN];var noncallable=0;try{noncallable(function(e,a,n,o,l,c,s,t){console.log(e,a,n,o,l,c,s,t)})}catch(e){console.log(e.name,e.message)}"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": false,
       "renamePlain": true
@@ -1736,11 +1736,11 @@
     "unchangedFirst": false,
     "file": "quoted.mjs",
     "control": {
-      "first": "x=[0/0];try{0(function(e,r,t,o,h,n,s,a){console.log(e,r,t,o,h,n,s,a)})}catch(e){console.log(e.name,e.message)}",
+      "first": "x=[NaN];try{0(function(e,r,t,o,h,n,s,a){console.log(e,r,t,o,h,n,s,a)})}catch(e){console.log(e.name,e.message)}",
       "next": "x=[NaN];try{0()}catch(e){console.log(e.name,e.message)}",
-      "plain": "x=[0/0];try{0(function(e,r,t,o,h,n,s,a){console.log(e,r,t,o,h,n,s,a)})}catch(e){console.log(e.name,e.message)}",
-      "renamed": "x=[0/0];try{0(function(e,o,n,s,a,c,t,l){console.log(e,o,n,s,a,c,t,l)})}catch(e){console.log(e.name,e.message)}",
-      "renamePlain": "x=[0/0];try{0(function(e,o,n,s,a,c,t,l){console.log(e,o,n,s,a,c,t,l)})}catch(e){console.log(e.name,e.message)}"
+      "plain": "x=[NaN];try{0(function(e,r,t,o,h,n,s,a){console.log(e,r,t,o,h,n,s,a)})}catch(e){console.log(e.name,e.message)}",
+      "renamed": "x=[NaN];try{0(function(e,o,n,a,s,c,t,l){console.log(e,o,n,a,s,c,t,l)})}catch(e){console.log(e.name,e.message)}",
+      "renamePlain": "x=[NaN];try{0(function(e,o,n,a,s,c,t,l){console.log(e,o,n,a,s,c,t,l)})}catch(e){console.log(e.name,e.message)}"
     },
     "controlFlags": {
       "compression": false,
@@ -1795,7 +1795,7 @@
     "file": "nan-shadow.mjs",
     "control": {
       "first": "x=[parseFloat(\"bad\")];",
-      "next": "x=[0/0];",
+      "next": "x=[NaN];",
       "plain": "x=[parseFloat(\"bad\")];",
       "renamed": "x=[parseFloat(\"bad\")];",
       "renamePlain": "x=[parseFloat(\"bad\")];"
@@ -1910,14 +1910,14 @@
     "unchangedFirst": true,
     "file": "native-shadow.mjs",
     "control": {
-      "first": "x=[0/0];",
+      "first": "x=[NaN];",
       "next": "x=[NaN];",
-      "plain": "x=[0/0];",
-      "renamed": "x=[0/0];",
-      "renamePlain": "x=[0/0];"
+      "plain": "x=[NaN];",
+      "renamed": "x=[NaN];",
+      "renamePlain": "x=[NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2184,14 +2184,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x=[0/0,0/0,NaN,NaN,0/0];",
+      "first": "x=[NaN,NaN,NaN,NaN,NaN];",
       "next": "x=[NaN,NaN,NaN,NaN,NaN];",
-      "plain": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamed": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamePlain": "x=[0/0,0/0,NaN,NaN,0/0];"
+      "plain": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamed": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamePlain": "x=[NaN,NaN,NaN,NaN,NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2218,14 +2218,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x=[0/0,0/0,NaN,NaN,0/0];",
+      "first": "x=[NaN,NaN,NaN,NaN,NaN];",
       "next": "x=[NaN,NaN,NaN,NaN,NaN];",
-      "plain": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamed": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamePlain": "x=[0/0,0/0,NaN,NaN,0/0];"
+      "plain": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamed": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamePlain": "x=[NaN,NaN,NaN,NaN,NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2252,14 +2252,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x=[0/0,0/0,NaN,NaN,0/0];",
+      "first": "x=[NaN,NaN,NaN,NaN,NaN];",
       "next": "x=[NaN,NaN,NaN,NaN,NaN];",
-      "plain": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamed": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamePlain": "x=[0/0,0/0,NaN,NaN,0/0];"
+      "plain": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamed": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamePlain": "x=[NaN,NaN,NaN,NaN,NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2286,14 +2286,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x=[0/0,0/0,NaN,NaN,0/0];",
+      "first": "x=[NaN,NaN,NaN,NaN,NaN];",
       "next": "x=[NaN,NaN,NaN,NaN,NaN];",
-      "plain": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamed": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamePlain": "x=[0/0,0/0,NaN,NaN,0/0];"
+      "plain": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamed": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamePlain": "x=[NaN,NaN,NaN,NaN,NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2318,14 +2318,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x=[0/0,0/0,NaN,NaN,0/0];",
+      "first": "x=[NaN,NaN,NaN,NaN,NaN];",
       "next": "x=[NaN,NaN,NaN,NaN,NaN];",
-      "plain": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamed": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamePlain": "x=[0/0,0/0,NaN,NaN,0/0];"
+      "plain": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamed": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamePlain": "x=[NaN,NaN,NaN,NaN,NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2350,14 +2350,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x=[0/0,0/0,NaN,NaN,0/0];",
+      "first": "x=[NaN,NaN,NaN,NaN,NaN];",
       "next": "x=[NaN,NaN,NaN,NaN,NaN];",
-      "plain": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamed": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamePlain": "x=[0/0,0/0,NaN,NaN,0/0];"
+      "plain": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamed": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamePlain": "x=[NaN,NaN,NaN,NaN,NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2382,14 +2382,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x=[0/0,0/0,NaN,NaN,0/0];",
+      "first": "x=[NaN,NaN,NaN,NaN,NaN];",
       "next": "x=[NaN,NaN,NaN,NaN,NaN];",
-      "plain": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamed": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamePlain": "x=[0/0,0/0,NaN,NaN,0/0];"
+      "plain": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamed": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamePlain": "x=[NaN,NaN,NaN,NaN,NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2414,14 +2414,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x=[0/0,0/0,NaN,NaN,0/0];",
+      "first": "x=[NaN,NaN,NaN,NaN,NaN];",
       "next": "x=[NaN,NaN,NaN,NaN,NaN];",
-      "plain": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamed": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamePlain": "x=[0/0,0/0,NaN,NaN,0/0];"
+      "plain": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamed": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamePlain": "x=[NaN,NaN,NaN,NaN,NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2446,14 +2446,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x=[0/0,0/0,NaN,NaN,0/0];",
+      "first": "x=[NaN,NaN,NaN,NaN,NaN];",
       "next": "x=[NaN,NaN,NaN,NaN,NaN];",
-      "plain": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamed": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamePlain": "x=[0/0,0/0,NaN,NaN,0/0];"
+      "plain": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamed": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamePlain": "x=[NaN,NaN,NaN,NaN,NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2478,14 +2478,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x=[0/0,0/0,NaN,NaN,0/0];",
+      "first": "x=[NaN,NaN,NaN,NaN,NaN];",
       "next": "x=[NaN,NaN,NaN,NaN,NaN];",
-      "plain": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamed": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamePlain": "x=[0/0,0/0,NaN,NaN,0/0];"
+      "plain": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamed": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamePlain": "x=[NaN,NaN,NaN,NaN,NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2574,14 +2574,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x=[0/0,0/0,NaN,NaN,0/0];",
+      "first": "x=[NaN,NaN,NaN,NaN,NaN];",
       "next": "x=[NaN,NaN,NaN,NaN,NaN];",
-      "plain": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamed": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamePlain": "x=[0/0,0/0,NaN,NaN,0/0];"
+      "plain": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamed": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamePlain": "x=[NaN,NaN,NaN,NaN,NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2606,14 +2606,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x=[0/0,0/0,NaN,NaN,0/0];",
+      "first": "x=[NaN,NaN,NaN,NaN,NaN];",
       "next": "x=[NaN,NaN,NaN,NaN,NaN];",
-      "plain": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamed": "x=[0/0,0/0,NaN,NaN,0/0];",
-      "renamePlain": "x=[0/0,0/0,NaN,NaN,0/0];"
+      "plain": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamed": "x=[NaN,NaN,NaN,NaN,NaN];",
+      "renamePlain": "x=[NaN,NaN,NaN,NaN,NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2637,14 +2637,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x = [0 / 0, 0 / 0, NaN, NaN, 0 / 0];",
+      "first": "x = [NaN, NaN, NaN, NaN, NaN];",
       "next": "x = [NaN, NaN, NaN, NaN, NaN];",
-      "plain": "x = [0 / 0, 0 / 0, NaN, NaN, 0 / 0];",
-      "renamed": "x = [0 / 0, 0 / 0, NaN, NaN, 0 / 0];",
-      "renamePlain": "x = [0 / 0, 0 / 0, NaN, NaN, 0 / 0];"
+      "plain": "x = [NaN, NaN, NaN, NaN, NaN];",
+      "renamed": "x = [NaN, NaN, NaN, NaN, NaN];",
+      "renamePlain": "x = [NaN, NaN, NaN, NaN, NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true
@@ -2668,14 +2668,14 @@
     "replaceParseFloat": false,
     "file": "javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-653.mjs",
     "control": {
-      "first": "x = [0 / 0, 0 / 0, NaN, NaN, 0 / 0];",
+      "first": "x = [NaN, NaN, NaN, NaN, NaN];",
       "next": "x = [NaN, NaN, NaN, NaN, NaN];",
-      "plain": "x = [0 / 0, 0 / 0, NaN, NaN, 0 / 0];",
-      "renamed": "x = [0 / 0, 0 / 0, NaN, NaN, 0 / 0];",
-      "renamePlain": "x = [0 / 0, 0 / 0, NaN, NaN, 0 / 0];"
+      "plain": "x = [NaN, NaN, NaN, NaN, NaN];",
+      "renamed": "x = [NaN, NaN, NaN, NaN, NaN];",
+      "renamePlain": "x = [NaN, NaN, NaN, NaN, NaN];"
     },
     "controlFlags": {
-      "compression": false,
+      "compression": true,
       "plain": true,
       "rename": true,
       "renamePlain": true

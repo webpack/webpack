@@ -41,10 +41,9 @@ Program[0,171] sourceType="module"
 run(1);
 switch (a()) {
   case 1:
-  run(5);
-  break;
-  default:
-  {
+    run(5);
+    break;
+  default: {
     {}
     run(6);
     run(7);

@@ -63,12 +63,12 @@ class A {
   set a(a) {}
   constructor() {}
   a() {}
-  * a() {}
+  *a() {}
   static get a() {}
   static set a(a) {}
   static constructor() {}
   static a() {}
-  static * a() {}
+  static *a() {}
 }
 ```
 

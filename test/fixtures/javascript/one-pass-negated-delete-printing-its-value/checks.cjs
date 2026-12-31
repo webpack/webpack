@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const assert = require("assert");
-const { execFileSync } = require("child_process");
+const runScript = require("../../../helpers/runScript");
 const { createHash } = require("crypto");
 const { gzipSync } = require("zlib");
 const certify = require("./engine-certificate.cjs");
@@ -59,7 +59,6 @@ module.exports.check = (source) => {
 	);
 	/** @type {Map<string, {raw: string, out: NativeReceipt}>} */
 	const native = new Map();
-	const host = process.versions.bun ? "bun" : "node";
 	/**
 	 * Executes written source or an actual phase, without wrapping its compiled input.
 	 * @param {string} code the source or phase
@@ -75,20 +74,7 @@ module.exports.check = (source) => {
 			`${native.size}.${goal === "module" ? "mjs" : goal === "commonjs" ? "cjs" : "js"}`
 		);
 		fs.writeFileSync(file, code);
-		const args =
-			host === "bun"
-				? ["--smol", path.join(__dirname, "native.cjs"), file, goal]
-				: [
-						"--max-old-space-size=96",
-						"--max-semi-space-size=2",
-						path.join(__dirname, "native.cjs"),
-						file,
-						goal
-					];
-		const raw = execFileSync(process.execPath, args, {
-			encoding: "utf8",
-			timeout: 5000
-		});
+		const raw = runScript(path.join(__dirname, "native.cjs"), [file, goal]);
 		/** @type {NativeReceipt} */
 		const out = JSON.parse(raw);
 		assert.equal(out.goal, goal);
@@ -324,10 +310,11 @@ module.exports.check = (source) => {
 					assert.equal(after.raw, written.raw, "source behavior changed");
 				}
 				if (!process.versions.bun) {
+					const before = gzipSync(profile.control[phase], { level: 9 }).length;
+					const after = gzipSync(printed[phase], { level: 9 }).length;
 					assert(
-						gzipSync(printed[phase], { level: 9 }).length <=
-							gzipSync(profile.control[phase], { level: 9 }).length,
-						"a phase grew under canonical Node gzip9"
+						after <= before,
+						`${profile.id} (${profile.name}) ${phase} grew under canonical Node gzip9: ${before} -> ${after}`
 					);
 				}
 			}

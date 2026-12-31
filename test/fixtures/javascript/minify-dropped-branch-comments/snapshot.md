@@ -165,10 +165,10 @@ var second = run(8);
 )();
 if (a) switch (run(11)) {
   case 1:
-  !console.log(6);
-  break;
+    !console.log(6);
+    break;
   default:
-  !console.log(7);
+    !console.log(7);
 } else run(12);
 ```
 

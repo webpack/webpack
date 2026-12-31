@@ -44,7 +44,7 @@ a{color:red;& b{color:blue}color:green}
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-a{color:red;& b{color:blue}color:green}
+a b{color:blue}a{color:green}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -160,7 +160,7 @@ function effect(name){console.log(name);return name}function Plain(){this.kind="
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function effect(name){return console.log(name),name}function Plain(){this.kind="plain"}function Reads(value){this.value=value}function Counts(){this.count=arguments.length}function build(condition){return[new Plain(condition&&effect("then")).kind,new Plain(condition||effect("else")).kind,new Plain(effect(condition?"both then":"both else")).kind,new Reads(condition?effect("read"):2).value,new Counts(condition?effect("counted"):2).count]}console.log(build(!0),build(!1));
+function effect(name){return console.log(name),name}function Plain(){this.kind="plain"}function Reads(value){this.value=value}function Counts(){this.count=arguments.length}function build(condition){return[new Plain(1,condition?effect("then"):2,3).kind,new Plain(condition?1:effect("else")).kind,new Plain(effect(condition?"both then":"both else")).kind,new Reads(condition?effect("read"):2).value,new Counts(condition?effect("counted"):2).count]}console.log(build(!0),build(!1));
 ```
 
 ## prints {"mode":"copy"}: code

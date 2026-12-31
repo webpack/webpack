@@ -1,0 +1,796 @@
+[
+  {
+    "id": 0,
+    "name": "original",
+    "file": null,
+    "actualGoal": "script",
+    "sourceHash": "3ec0eb82e3c6503952f648655e1031db47383052e89623fadaddeaa36a1ec540",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "inactive": true,
+    "control": [
+      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": true
+  },
+  {
+    "id": 1,
+    "name": "original",
+    "file": null,
+    "actualGoal": "script",
+    "sourceHash": "3ec0eb82e3c6503952f648655e1031db47383052e89623fadaddeaa36a1ec540",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": true
+  },
+  {
+    "id": 2,
+    "name": "original",
+    "file": null,
+    "actualGoal": "script",
+    "sourceHash": "3ec0eb82e3c6503952f648655e1031db47383052e89623fadaddeaa36a1ec540",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "inactive": true,
+    "control": [
+      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": true
+  },
+  {
+    "id": 3,
+    "name": "original",
+    "file": null,
+    "actualGoal": "script",
+    "sourceHash": "3ec0eb82e3c6503952f648655e1031db47383052e89623fadaddeaa36a1ec540",
+    "options": {
+      "mode": "minify",
+      "sourceType": "script",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": true
+  },
+  {
+    "id": 4,
+    "name": "original",
+    "file": null,
+    "actualGoal": "module",
+    "sourceHash": "3ec0eb82e3c6503952f648655e1031db47383052e89623fadaddeaa36a1ec540",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": false
+    },
+    "inactive": false,
+    "control": [
+      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}console.log(before(),!1,after(),!0,spelled(void 0),!0,member({}),member({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,member({}),member({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}console.log(before(),!1,after(),!0,spelled(void 0),!0,member({}),member({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function e(e){return typeof e>\"u\"}function u(e){return typeof e<\"u\"}function r(e){return typeof e<\"u\"}function t(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,u(),!0,r(void 0),!0,t({}),t({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function e(e){return typeof e>\"u\"}function u(e){return typeof e<\"u\"}function r(e){return typeof e<\"u\"}function t(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,u(),!0,r(void 0),!0,t({}),t({key:1}),typeof notDeclaredAnywhere>\"u\");"
+    ],
+    "expectedFirst": "function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,member({}),member({key:1}),typeof notDeclaredAnywhere>\"u\");",
+    "controlMaps": null,
+    "native": true
+  },
+  {
+    "id": 5,
+    "name": "original",
+    "file": null,
+    "actualGoal": "module",
+    "sourceHash": "3ec0eb82e3c6503952f648655e1031db47383052e89623fadaddeaa36a1ec540",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": false,
+    "control": [
+      "function e(e){return typeof e>\"u\"}function u(e){return typeof e<\"u\"}function n(e){return typeof e<\"u\"}function r(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,u(),!0,n(void 0),!0,r({}),r({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function r(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,r({}),r({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function e(e){return typeof e>\"u\"}function u(e){return typeof e<\"u\"}function n(e){return typeof e<\"u\"}function r(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,u(),!0,n(void 0),!0,r({}),r({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function e(e){return typeof e>\"u\"}function n(e){return typeof e<\"u\"}function t(e){return typeof e<\"u\"}function u(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,n(),!0,t(void 0),!0,u({}),u({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function e(e){return typeof e>\"u\"}function n(e){return typeof e<\"u\"}function t(e){return typeof e<\"u\"}function u(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,n(),!0,t(void 0),!0,u({}),u({key:1}),typeof notDeclaredAnywhere>\"u\");"
+    ],
+    "expectedFirst": "function e(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,e({}),e({key:1}),typeof notDeclaredAnywhere>\"u\");",
+    "controlMaps": null,
+    "native": true
+  },
+  {
+    "id": 6,
+    "name": "original",
+    "file": null,
+    "actualGoal": "module",
+    "sourceHash": "3ec0eb82e3c6503952f648655e1031db47383052e89623fadaddeaa36a1ec540",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": false
+    },
+    "inactive": false,
+    "control": [
+      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}console.log(before(),!1,after(),!0,spelled(void 0),!0,member({}),member({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,member({}),member({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}console.log(before(),!1,after(),!0,spelled(void 0),!0,member({}),member({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function e(e){return typeof e>\"u\"}function u(e){return typeof e<\"u\"}function r(e){return typeof e<\"u\"}function t(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,u(),!0,r(void 0),!0,t({}),t({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function e(e){return typeof e>\"u\"}function u(e){return typeof e<\"u\"}function r(e){return typeof e<\"u\"}function t(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,u(),!0,r(void 0),!0,t({}),t({key:1}),typeof notDeclaredAnywhere>\"u\");"
+    ],
+    "expectedFirst": "function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,member({}),member({key:1}),typeof notDeclaredAnywhere>\"u\");",
+    "controlMaps": null,
+    "native": true
+  },
+  {
+    "id": 7,
+    "name": "original",
+    "file": null,
+    "actualGoal": "module",
+    "sourceHash": "3ec0eb82e3c6503952f648655e1031db47383052e89623fadaddeaa36a1ec540",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": false,
+    "control": [
+      "function e(e){return typeof e>\"u\"}function u(e){return typeof e<\"u\"}function n(e){return typeof e<\"u\"}function r(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,u(),!0,n(void 0),!0,r({}),r({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function r(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,r({}),r({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function e(e){return typeof e>\"u\"}function u(e){return typeof e<\"u\"}function n(e){return typeof e<\"u\"}function r(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,u(),!0,n(void 0),!0,r({}),r({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function e(e){return typeof e>\"u\"}function n(e){return typeof e<\"u\"}function t(e){return typeof e<\"u\"}function u(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,n(),!0,t(void 0),!0,u({}),u({key:1}),typeof notDeclaredAnywhere>\"u\");",
+      "function e(e){return typeof e>\"u\"}function n(e){return typeof e<\"u\"}function t(e){return typeof e<\"u\"}function u(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,n(),!0,t(void 0),!0,u({}),u({key:1}),typeof notDeclaredAnywhere>\"u\");"
+    ],
+    "expectedFirst": "function e(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,e({}),e({key:1}),typeof notDeclaredAnywhere>\"u\");",
+    "controlMaps": null,
+    "native": true
+  },
+  {
+    "id": 9,
+    "name": "capture",
+    "file": "typeof-capture.mjs",
+    "actualGoal": "module",
+    "sourceHash": "2c830978c6991e299fe3add5212d5efe64a5304c255eb7c3a7b1560310d3373d",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "console.log(function(n){return function(){return typeof n}}()());",
+      "console.log(\"undefined\");",
+      "console.log(function(n){return function(){return typeof n}}()());",
+      "console.log(function(n){return function(){return typeof n}}()());",
+      "console.log(function(n){return function(){return typeof n}}()());"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 11,
+    "name": "comments",
+    "file": "typeof-comments.mjs",
+    "actualGoal": "module",
+    "sourceHash": "9f4a69d1cf349b3756e8fe89fb25a07bae70befd3a52d33d1827fd9e85298bc8",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "console.log(function(/*! formal */n){return typeof/*! read */n}(void/*! actual */0));",
+      "console.log(function(/*! formal */n){return typeof/*! read */n}(void/*! actual */0));",
+      "console.log(function(/*! formal */n){return typeof/*! read */n}(void/*! actual */0));",
+      "console.log(function(/*! formal */n){return typeof/*! read */n}(void/*! actual */0));",
+      "console.log(function(/*! formal */n){return typeof/*! read */n}(void/*! actual */0));"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 15,
+    "name": "custom-errors",
+    "file": "typeof-custom-errors.mjs",
+    "actualGoal": "module",
+    "sourceHash": "d8f8becafddd615e5cbe458f5ea813f934e9c6b4ffee66a7bcdca6c758b30392",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": false,
+    "control": [
+      "function e(e){return typeof e>\"u\"}try{console.log(e(),e(void 0));throw Error(\"authored exact\")}catch(e){console.log(e.name,e.message)}",
+      "function e(e){return typeof e>\"u\"}try{console.log(e(),e(void 0));throw Error(\"authored exact\")}catch(e){console.log(e.name,e.message)}",
+      "function e(e){return typeof e>\"u\"}try{console.log(e(),e(void 0));throw Error(\"authored exact\")}catch(e){console.log(e.name,e.message)}",
+      "function e(e){return typeof e>\"u\"}try{console.log(e(),e(void 0));throw Error(\"authored exact\")}catch(e){console.log(e.name,e.message)}",
+      "function e(e){return typeof e>\"u\"}try{console.log(e(),e(void 0));throw Error(\"authored exact\")}catch(e){console.log(e.name,e.message)}"
+    ],
+    "expectedFirst": "try{console.log(!0,!0);throw Error(\"authored exact\")}catch(e){console.log(e.name,e.message)}",
+    "controlMaps": null,
+    "native": true
+  },
+  {
+    "id": 17,
+    "name": "default",
+    "file": "typeof-default.mjs",
+    "actualGoal": "module",
+    "sourceHash": "afcbc7bf84a14923b1f3bfef4bc38dae89ea79b308a620bf7c78cd85b9384997",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "function n(n=1){return typeof n}console.log(n(),n(void 0));",
+      "function n(n=1){return typeof n}console.log(n(),n(void 0));",
+      "function n(n=1){return typeof n}console.log(n(),n(void 0));",
+      "function n(n=1){return typeof n}console.log(n(),n(void 0));",
+      "function n(n=1){return typeof n}console.log(n(),n(void 0));"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 19,
+    "name": "effectful-void",
+    "file": "typeof-effectful-void.mjs",
+    "actualGoal": "module",
+    "sourceHash": "0c2750726240c3ba9a5e9acdac4cf0a79ea5ac59d496392e255335ec21fa7268",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "console.log(typeof void console.log(\"effect\"));",
+      "console.log(typeof void console.log(\"effect\"));",
+      "console.log(typeof void console.log(\"effect\"));",
+      "console.log(typeof void console.log(\"effect\"));",
+      "console.log(typeof void console.log(\"effect\"));"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": true
+  },
+  {
+    "id": 21,
+    "name": "eval",
+    "file": "typeof-eval.mjs",
+    "actualGoal": "module",
+    "sourceHash": "188e2031dca6e6d4b7bf2215fe89737214ac497dab5101c18c518e083ae52a17",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "function kind(value){return eval(\"typeof value\")}console.log(kind());",
+      "function kind(value){return eval(\"typeof value\")}console.log(kind());",
+      "function kind(value){return eval(\"typeof value\")}console.log(kind());",
+      "function kind(value){return eval(\"typeof value\")}console.log(kind());",
+      "function kind(value){return eval(\"typeof value\")}console.log(kind());"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 25,
+    "name": "optional",
+    "file": "typeof-optional.mjs",
+    "actualGoal": "module",
+    "sourceHash": "687f8d24e8f6de7db84edc237c36d0db6189f7c4f8a0b91d249d1d81758e0cc8",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": false,
+    "control": [
+      "console.log(function(n){return typeof n}());",
+      "console.log(\"undefined\");",
+      "console.log(function(n){return typeof n}());",
+      "console.log(function(n){return typeof n}());",
+      "console.log(function(n){return typeof n}());"
+    ],
+    "expectedFirst": "console.log(\"undefined\");",
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 31,
+    "name": "rest",
+    "file": "typeof-rest.mjs",
+    "actualGoal": "module",
+    "sourceHash": "e6b68999ef76cb749664559f0d24285d268db47acdb0a902f372766c477f24a8",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "console.log(\"object\");",
+      "console.log(\"object\");",
+      "console.log(\"object\");",
+      "console.log(\"object\");",
+      "console.log(\"object\");"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 33,
+    "name": "spread",
+    "file": "typeof-spread.mjs",
+    "actualGoal": "module",
+    "sourceHash": "68669c2bd781d6f6d76da8b950d420cb673fb45271bb53f00711d8cd3e85714d",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "console.log(\"number\");",
+      "console.log(\"number\");",
+      "console.log(\"number\");",
+      "console.log(\"number\");",
+      "console.log(\"number\");"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 37,
+    "name": "unsupported-value",
+    "file": "typeof-unsupported-value.mjs",
+    "actualGoal": "module",
+    "sourceHash": "93a1e81af246fad12f50231cae0635be607deb536f2f11f0dc9bfcbb2e8a9d1b",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "console.log(NaN);",
+      "console.log(NaN);",
+      "console.log(NaN);",
+      "console.log(NaN);",
+      "console.log(NaN);"
+    ],
+    "expectedFirst": null,
+    "controlMaps": [
+      {
+        "version": 3,
+        "file": "missing-typeof.js",
+        "sources": [
+          "missing-typeof.js"
+        ],
+        "sourcesContent": [
+          "function kind(value){return typeof value===\"undefined\"?value+1:0}console.log(kind());\n"
+        ],
+        "names": [
+          "console"
+        ],
+        "mappings": "AAAiEA,YAAY"
+      },
+      {
+        "version": 3,
+        "file": "missing-typeof.js",
+        "sources": [
+          "missing-typeof.js"
+        ],
+        "sourcesContent": [
+          "console.log(NaN);"
+        ],
+        "names": [
+          "console",
+          "NaN"
+        ],
+        "mappings": "AAAAA,YAAYC"
+      },
+      {
+        "version": 3,
+        "file": "missing-typeof.js",
+        "sources": [
+          "missing-typeof.js"
+        ],
+        "sourcesContent": [
+          "console.log(NaN);"
+        ],
+        "names": [
+          "console",
+          "NaN"
+        ],
+        "mappings": "AAAAA,YAAYC"
+      },
+      {
+        "version": 3,
+        "file": "missing-typeof.js",
+        "sources": [
+          "missing-typeof.js"
+        ],
+        "sourcesContent": [
+          "console.log(NaN);"
+        ],
+        "names": [
+          "console",
+          "NaN"
+        ],
+        "mappings": "AAAAA,YAAYC"
+      },
+      {
+        "version": 3,
+        "file": "missing-typeof.js",
+        "sources": [
+          "missing-typeof.js"
+        ],
+        "sourcesContent": [
+          "console.log(NaN);"
+        ],
+        "names": [
+          "console",
+          "NaN"
+        ],
+        "mappings": "AAAAA,YAAYC"
+      }
+    ],
+    "native": true
+  },
+  {
+    "id": 39,
+    "name": "written",
+    "file": "typeof-written.mjs",
+    "actualGoal": "module",
+    "sourceHash": "58d5bedb9d4c139a3a29f5f3bca076fe5620dc3dd15f256ae11d6b5715fe5ad7",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": true,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "console.log(\"number\");",
+      "console.log(\"number\");",
+      "console.log(\"number\");",
+      "console.log(\"number\");",
+      "console.log(\"number\");"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 40,
+    "name": "option-typeofs-off",
+    "file": "typeof-plain-type.mjs",
+    "actualGoal": "module",
+    "sourceHash": "3b4e7d7cc09be2a8e1f9405baeac12a8d1ff0e018f10bb3fbb9a2afcb80e5af6",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "typeofs": false
+      },
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 41,
+    "name": "option-evaluate-off",
+    "file": "typeof-plain-type.mjs",
+    "actualGoal": "module",
+    "sourceHash": "3b4e7d7cc09be2a8e1f9405baeac12a8d1ff0e018f10bb3fbb9a2afcb80e5af6",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "evaluate": false
+      },
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 42,
+    "name": "option-reduce-vars-off",
+    "file": "typeof-plain-type.mjs",
+    "actualGoal": "module",
+    "sourceHash": "3b4e7d7cc09be2a8e1f9405baeac12a8d1ff0e018f10bb3fbb9a2afcb80e5af6",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "reduce_vars": false
+      },
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 43,
+    "name": "option-inline-off",
+    "file": "typeof-plain-type.mjs",
+    "actualGoal": "module",
+    "sourceHash": "3b4e7d7cc09be2a8e1f9405baeac12a8d1ff0e018f10bb3fbb9a2afcb80e5af6",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "inline": false
+      },
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),n(2));",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),n(2));",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),n(2));",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),n(2));",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),n(2));"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 46,
+    "name": "option-defaults-off",
+    "file": "typeof-plain-type.mjs",
+    "actualGoal": "module",
+    "sourceHash": "3b4e7d7cc09be2a8e1f9405baeac12a8d1ff0e018f10bb3fbb9a2afcb80e5af6",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "defaults": false
+      },
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 47,
+    "name": "option-defaults-explicit",
+    "file": "typeof-plain-type.mjs",
+    "actualGoal": "module",
+    "sourceHash": "3b4e7d7cc09be2a8e1f9405baeac12a8d1ff0e018f10bb3fbb9a2afcb80e5af6",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "defaults": false,
+        "evaluate": true,
+        "typeofs": true,
+        "reduce_vars": true,
+        "inline": true,
+        "unused": true
+      },
+      "mangle": true
+    },
+    "inactive": false,
+    "control": [
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);"
+    ],
+    "expectedFirst": "console.log(!0,!0,!1);",
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 48,
+    "name": "option-compression-off",
+    "file": "typeof-plain-type.mjs",
+    "actualGoal": "module",
+    "sourceHash": "3b4e7d7cc09be2a8e1f9405baeac12a8d1ff0e018f10bb3fbb9a2afcb80e5af6",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": false,
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "function n(n){return typeof n===\"undefined\"}console.log(n(),n(void 0),n(2));",
+      "function n(n){return typeof n===\"undefined\"}console.log(n(),n(void 0),n(2));",
+      "function n(n){return typeof n===\"undefined\"}console.log(n(),n(void 0),n(2));",
+      "function n(n){return typeof n===\"undefined\"}console.log(n(),n(void 0),n(2));",
+      "function n(n){return typeof n===\"undefined\"}console.log(n(),n(void 0),n(2));"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 49,
+    "name": "option-expression",
+    "file": "typeof-plain-type.mjs",
+    "actualGoal": "module",
+    "sourceHash": "3b4e7d7cc09be2a8e1f9405baeac12a8d1ff0e018f10bb3fbb9a2afcb80e5af6",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {
+        "expression": true
+      },
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
+      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  },
+  {
+    "id": 50,
+    "name": "comments-on-type-read",
+    "file": "typeof-read-comments.mjs",
+    "actualGoal": "module",
+    "sourceHash": "7401fc4c1214cd7e270f565771937bb618bc93b08bb6d40c0195af8e4e888a70",
+    "options": {
+      "mode": "minify",
+      "sourceType": "module",
+      "module": false,
+      "compress": {},
+      "mangle": true
+    },
+    "inactive": true,
+    "control": [
+      "function n(n){return typeof/*! read */n==\"undefined\"}console.log(n(),n(void 0),n(2));",
+      "function n(n){return typeof/*! read */n==\"undefined\"}console.log(n(),n(void 0),n(2));",
+      "function n(n){return typeof/*! read */n==\"undefined\"}console.log(n(),n(void 0),n(2));",
+      "function n(n){return typeof/*! read */n==\"undefined\"}console.log(n(),n(void 0),n(2));",
+      "function n(n){return typeof/*! read */n==\"undefined\"}console.log(n(),n(void 0),n(2));"
+    ],
+    "expectedFirst": null,
+    "controlMaps": null,
+    "native": false
+  }
+]

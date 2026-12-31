@@ -36,10 +36,10 @@ Program[0,72] sourceType="module"
 if (a) {
   if (c) switch (b) {
     case 2:
-    switch (a) {
-      case 2:
-      foo();
-    }
+      switch (a) {
+        case 2:
+          foo();
+      }
   }
   b();
 }

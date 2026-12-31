@@ -280,7 +280,7 @@ Stylesheet[0,1037]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]},"transforms":{"customMedia":true,"customSelectors":true,"rewriteDirSelector":true}}: code
 
 ```
-.a{color:red}.a .b{color:blue}.a.c{color:green}:is(.d,.e) .f{color:teal}.g[dir=rtl]{color:navy}@media (width>400px){.h{color:olive}}.i{color:#ba00c2;color:color-mix(in oklch,red,blue)}.j{color:red;& .k{color:blue}color:green}.l{color:red;@media print{color:blue}}.m{color:color-mix(in srgb,currentcolor,red)}@media (width>400px),(orientation:portrait){.n{color:red}}@media screen and (width>400px),screen and (orientation:portrait){.o{color:red}}:is(h1,h2){color:purple}
+.a{color:red}.a .b{color:blue}.a.c{color:green}:is(.d,.e) .f{color:teal}.g[dir=rtl]{color:navy}@media (width>400px){.h{color:olive}}.i{color:#ba00c2;color:color-mix(in oklch,red,blue)}.j .k{color:blue}.j{color:green}.l{color:red}@media print{.l{color:blue}}.m{color:color-mix(in srgb,currentcolor,red)}@media (width>400px),(orientation:portrait){.n{color:red}}@media screen and (width>400px),screen and (orientation:portrait){.o{color:red}}:is(h1,h2){color:purple}
 ```
 
 ## prints {"mode":"copy"}: code

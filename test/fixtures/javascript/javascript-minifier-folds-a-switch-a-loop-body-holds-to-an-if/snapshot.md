@@ -241,109 +241,109 @@ Program[0,977] sourceType="module"
 ```
 for (;;) switch (x) {
   case 1:
-  a();
-  continue;
+    a();
+    continue;
   default:
-  b();
+    b();
 }
 for (;;) switch (x) {
   case 1:
-  a();
-  break;
+    a();
+    break;
   default:
-  b();
+    b();
 }
 for (;;) switch (x) {
   case 1:
-  break;
+    break;
   default:
-  b();
+    b();
 }
 for (;;) switch (x) {
   case 1:
-  if (y) break;
-  a();
-  break;
+    if (y) break;
+    a();
+    break;
   default:
-  b();
+    b();
 }
 for (k in o) switch (k) {
   default:
-  b();
+    b();
   case 1:
-  c();
+    c();
 }
 L: for (;;) switch (x) {
   case 1:
-  a();
-  continue L;
+    a();
+    continue L;
   default:
-  b();
+    b();
 }
 L: for (;;) {
   M: for (;;) switch (x) {
     case 1:
-    a();
-    continue L;
+      a();
+      continue L;
     default:
-    b();
+      b();
   }
 }
 for (;;) N: switch (x) {
   case 1:
-  a();
-  continue;
+    a();
+    continue;
   default:
-  b();
+    b();
 }
 do {
   switch (x) {
     case 1:
-    a();
-    continue;
+      a();
+      continue;
     default:
-    b();
+      b();
   }
 } while (y);
 while (y) switch (x) {
   case 1:
-  a();
+    a();
 }
 if (q) for (;;) switch (x) {
   case 1:
-  a();
-  break;
+    a();
+    break;
   default:
-  if (y) b();
+    if (y) b();
 } else c();
 if (q) for (;;) switch (x) {
   case 1:
-  a();
+    a();
 } else c();
 if (q) {
   for (;;) switch (x) {
     case 1:
-    a();
-    break;
+      a();
+      break;
     default:
-    if (y) b();
+      if (y) b();
   }
 } else c();
 for (;;) switch (x) {
   case 1:
-  a();
-  continue;
+    a();
+    continue;
   case 2:
-  c();
-  continue;
+    c();
+    continue;
 }
 for (;;) {
   switch (x) {
     case 1:
-    a();
-    continue;
+      a();
+      continue;
     default:
-    b();
+      b();
   }
   c();
 }

@@ -25,7 +25,7 @@ Program[0,34] sourceType="module"
 
 ```
 var x = {
-  * test() {
+  *test() {
     yield* v;
   },
 };

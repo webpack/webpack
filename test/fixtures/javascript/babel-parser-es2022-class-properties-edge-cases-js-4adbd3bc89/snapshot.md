@@ -125,11 +125,11 @@ class A6 {
 
 class A7 {
   get;
-  * a() {}
+  *a() {}
 }
 
 class A8 {
-  static * a() {}
+  static *a() {}
 }
 
 class A9 {

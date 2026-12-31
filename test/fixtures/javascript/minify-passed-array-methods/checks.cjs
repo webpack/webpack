@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const assert = require("assert");
-const { execFileSync } = require("child_process");
+const runScript = require("../../../helpers/runScript");
 const { createHash } = require("crypto");
 const { TraceMap, decodedMappings } = require("@jridgewell/trace-mapping");
 const syntax = require("webpack").javascript.syntax;
@@ -58,17 +58,9 @@ module.exports.check = (source) => {
 			`${executed.size}.${goal === "module" ? "mjs" : "js"}`
 		);
 		fs.writeFileSync(file, code);
-		const args = process.versions.bun
-			? ["--smol"]
-			: ["--max-old-space-size=128"];
-		args.push(path.join(__dirname, "native.cjs"), file, goal);
 		/** @type {{observation: Observation, execution: {inputHash: string}}} */
 		const receipt = JSON.parse(
-			execFileSync(process.execPath, args, {
-				encoding: "utf8",
-				timeout: 10000,
-				env: { ...process.env, NODE_OPTIONS: "" }
-			})
+			runScript(path.join(__dirname, "native.cjs"), [file, goal], 10000)
 		);
 		assert.equal(
 			receipt.execution.inputHash,

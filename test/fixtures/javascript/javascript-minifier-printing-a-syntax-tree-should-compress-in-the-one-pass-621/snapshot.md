@@ -123,9 +123,9 @@ function k() {
   if (x) return;
   switch (d) {
     case 1:
-    a();
+      a();
     default:
-    b();
+      b();
   }
 }
 function m() {
@@ -134,9 +134,9 @@ function m() {
     g();
     switch (d) {
       case 1:
-      a();
+        a();
       default:
-      b();
+        b();
     }
   }
 }
@@ -150,9 +150,9 @@ function n() {
 l: for (let i = 0; i < 1; i++) {
   switch (i) {
     case 0:
-    continue l;
+      continue l;
     default:
-    break l;
+      break l;
   }
 }
 for (;;) {
@@ -170,7 +170,7 @@ function f(){if(x)return;do{for(;;)g();a()}while(0)}function k(){if(x)return;swi
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(!x){for(;;)g();a()}}function k(){if(!x){if(d===1)a();b()}}function m(){for(;;)if(!x){g();if(d===1)a();b()}}function n(){if(!x){for(;;)g();a()}}for(let i=0;i<1&&i===0;i++);for(;x;);
+function f(){if(!x){for(;;)g();a()}}function k(){x||(d===1&&a(),b())}function m(){for(;;)x||(g(),d===1&&a(),b())}function n(){if(!x){for(;;)g();a()}}for(let i=0;i<1&&i===0;i++);for(;x;);
 ```
 
 ## prints {"mode":"copy"}: code

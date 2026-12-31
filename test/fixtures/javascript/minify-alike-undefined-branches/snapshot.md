@@ -94,6 +94,18 @@ function nothing(flag){return flag?void 5:void 0}function early(flag,log){if(fla
 function nothing(flag){}function early(flag,log){flag||log.push("late")}var log=[];console.log(nothing(1),nothing(0),early(1,log),early(0,log),log.join());
 ```
 
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"emptyGroups"}}: code
+
+```
+function l(o,l){o||l.push("late")}var g=[];console.log(void 0,void 0,l(1,g),l(0,g),g.join());
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"emptyGroups"}}: check
+
+```
+{"profiles":172,"actualScript":86,"actualModule":86,"recovered":true}
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -107,16 +119,4 @@ function early(flag, log) {
 var log = [];
 console.log(nothing(1), nothing(0), early(1, log), early(0, log), log.join());
 
-```
-
-## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"emptyGroups"}}: code
-
-```
-function l(o,l){o||l.push("late")}var g=[];console.log(void 0,void 0,l(1,g),l(0,g),g.join());
-```
-
-## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"emptyGroups"}}: check
-
-```
-{"profiles":172,"actualScript":86,"actualModule":86,"recovered":true}
 ```

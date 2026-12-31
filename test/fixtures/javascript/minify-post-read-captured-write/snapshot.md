@@ -69,7 +69,7 @@ var foo;function wrapper(arg0,arg1){let x=foo;let y={valueOf(){x=1}};let z=x;ret
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify","sourceType":"script"}: code
 
 ```
-var foo;function wrapper(e,o){let t=foo;return[{valueOf(){}}==1,t]}
+var foo;function wrapper(e,o){let r=foo;return[{valueOf(){}}==1,r]}
 ```
 
 ## prints {"mode":"copy"}: code

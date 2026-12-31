@@ -203,11 +203,11 @@
       "compress": {},
       "mangle": false
     },
-    "first": "!function(callback){console.log(callback.toString()),callback()}(function(){var b=0;b=1,console.log(b)});",
-    "next": "!function(callback){console.log(callback.toString()),callback()}(function(){console.log(1)});",
-    "plain": "!function(callback){console.log(callback.toString()),callback()}(function(){var b=0;b=1,console.log(b)});",
-    "renamed": "!function(c){console.log(c.toString()),c()}(function(){var c=0;c=1,console.log(c)});",
-    "renamePlain": "!function(c){console.log(c.toString()),c()}(function(){var c=0;c=1,console.log(c)});"
+    "first": "var callback=function(){var b=0;b=1,console.log(b)};console.log(callback.toString()),callback();",
+    "next": "var callback=function(){console.log(1)};console.log(callback.toString()),callback();",
+    "plain": "var callback=function(){var b=0;b=1,console.log(b)};console.log(callback.toString()),callback();",
+    "renamed": "var l=function(){var l=0;l=1,console.log(l)};console.log(l.toString()),l();",
+    "renamePlain": "var l=function(){var l=0;l=1,console.log(l)};console.log(l.toString()),l();"
   },
   {
     "name": "quoted-callback",
@@ -218,7 +218,7 @@
       "mangle": true
     },
     "first": "!function(l){console.log(l.toString()),l()}(function(){var l=0;l=1,console.log(l)});",
-    "next": "!function(l){console.log(l.toString()),l()}(function(){console.log(1)});",
+    "next": "var l=function(){console.log(1)};console.log(l.toString()),l();",
     "plain": "!function(l){console.log(l.toString()),l()}(function(){var l=0;l=1,console.log(l)});",
     "renamed": "!function(l){console.log(l.toString()),l()}(function(){var l=0;l=1,console.log(l)});",
     "renamePlain": "!function(l){console.log(l.toString()),l()}(function(){var l=0;l=1,console.log(l)});"

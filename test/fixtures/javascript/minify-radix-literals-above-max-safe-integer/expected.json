@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "acorn",
+		"contains": "acorn:",
+		"why": "acorn adds up a `0x`, `0o` or `0b` literal's digits, which rounds more than once past the safe integers"
+	}
+]

@@ -60,7 +60,7 @@ Program[0,108] sourceType="module"
     },
     set g(v) {},
     async af() {},
-    * gen() {},
+    *gen() {},
     [k]: 1,
     s: 2,
     3: 3,

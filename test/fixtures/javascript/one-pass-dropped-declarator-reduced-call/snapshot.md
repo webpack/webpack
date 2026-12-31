@@ -128,13 +128,13 @@ var log=[];(function(load){var unused=load("lib");log.push("ran")})(function(){r
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];log.push("ran"),log.push("set up"),log.push(typeof{}),console.log(log.join());
+var log=[];log.push("ran"),log.push("set up"),log.push("object"),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];log.push("ran");function setup(load){load("lib"),log.push("set up")}setup(function(){return[]}),function(){log.push(typeof{})}(),console.log(log.join());
+var log=[];log.push("ran");function setup(load){load("lib"),log.push("set up")}setup(function(){return[]}),function(){log.push("object")}(),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

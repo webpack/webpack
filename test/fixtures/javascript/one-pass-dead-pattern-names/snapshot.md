@@ -235,7 +235,7 @@ var b=7,y=8;if(0){var a=1,[x,y,z=later]=[2,3,4],b=5}var later=9;console.log(a,x,
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(void 0,void 0,8,void 0,7,9),console.log([void 0,void 0],function(){if(0)var[k]=[1];return 5}(),"undefined"),console.log(void 0,void 0,void 0,void 0);var shown;console.log(JSON.stringify({shown:shown}),shown);
+console.log(void 0,void 0,8,void 0,7,9),console.log([void 0,void 0],5,"undefined"),console.log(void 0,void 0,void 0,void 0);var shown;console.log(JSON.stringify({shown:shown}),shown);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

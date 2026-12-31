@@ -56,7 +56,7 @@ class B {
   [1]() {}
 }
 class C {
-  * n() {}
+  *n() {}
 }
 ```
 
@@ -116,4 +116,28 @@ Program[0,100] sourceType="module"
         key: Identifier[91,92] name="n"
         value: FunctionExpression[92,97] generator
           body: BlockStatement[95,97]
+```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+class A {
+  x;
+  declare y: string;
+}
+class B {
+  a = 1;
+  m(): void;
+  [1]() {}
+}
+class C {
+  declare x;
+  *n() {}
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+class A{x;declare y:string}class B{a=1;m():void;[1](){}}class C{declare x;*n(){}}
 ```

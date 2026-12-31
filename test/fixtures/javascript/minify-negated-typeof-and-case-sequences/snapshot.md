@@ -124,10 +124,10 @@ function check(b) {
 function pick(a, b) {
   switch (a) {
     case 1:
-    if (b) {
-      log.push("b");
-    }
-    log.push("one");
+      if (b) {
+        log.push("b");
+      }
+      log.push("one");
   }
 }
 for (var i = 0; i < 2; i++) {

@@ -1,0 +1,23 @@
+.a { align-content: normal; place-items: center }
+.a { justify-content: normal; place-items: normal }
+.a { place-items: flex-end; place-content: center }
+.b { margin: 1px; margin-inline-start: 2px }
+.b { margin-inline-end: 2px }
+.b { margin-inline: 2px; margin: 0 !important }
+.c { flex-flow: wrap !important; flex-direction: row }
+.c { flex-wrap: nowrap; flex-flow: nowrap }
+.c { flex-flow: nowrap }
+.d { grid-row: 1 }
+.d { grid-column: auto / auto }
+.e { border-top-left-radius: 5%; border-top-right-radius: 1px; border-bottom-right-radius: 2px }
+.e { border-bottom-left-radius: 1px }
+.f { -webkit-animation: ease; -webkit-animation-duration: 2s }
+/* A vendor copy an old target needs stays as long as its property does. */
+.g { text-emphasis: none }
+.g { -webkit-text-emphasis: blue; text-emphasis-color: blue }
+.g { text-emphasis: blue }
+.h { text-emphasis: none; -webkit-text-emphasis-color: red }
+.h { text-emphasis-style: blue; -webkit-text-emphasis: blue }
+.h { text-emphasis: dot }
+/* A call only a comment holds is none. */
+.i { color: RED/* var(--w) */ }

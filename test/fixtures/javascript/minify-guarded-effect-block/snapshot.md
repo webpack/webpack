@@ -67,7 +67,7 @@ function visit(a, b) {
     if (b) switch (console.log("inside")) {
       case 1:
       case 2:
-      break;
+        break;
     }
     console.log("after");
   }

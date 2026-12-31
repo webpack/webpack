@@ -48,9 +48,9 @@ Program[0,175] sourceType="module"
 function match(value) {
   switch (value) {
     case "bar":
-    return "hit";
+      return "hit";
     default:
-    return "miss";
+      return "miss";
   }
 }
 console.log(

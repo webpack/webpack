@@ -24,3 +24,20 @@ Program[0,78] sourceType="module"
                 typeAnnotation: TSNumberKeyword[65,71]
           body: BlockStatement[73,75]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+class Point {
+  constructor(
+    private x: number,
+    public readonly y: number,
+  ) {}
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+class Point{constructor(private x:number,public readonly y:number){}}
+```

@@ -101,29 +101,29 @@ Program[0,551] sourceType="module"
 function name(kind) {
   switch (kind) {
     case "bar":
-    return "PASS";
+      return "PASS";
     default:
-    return "FAIL";
+      return "FAIL";
   }
 }
 console.log(name("bar"), name("baz"));
 function read(kind, value) {
   switch (kind) {
     case value:
-    return kind + 1;
+      return kind + 1;
     default:
-    return kind - 1;
+      return kind - 1;
   }
 }
 console.log(read(1, 1), read(1, 2));
 function called(kind) {
   switch (kind) {
     case 1:
-    return String(kind);
+      return String(kind);
     default:
-    return function () {
-      return kind;
-    };
+      return function () {
+        return kind;
+      };
   }
 }
 console.log(called(1), typeof called(2));
@@ -138,7 +138,7 @@ function name(kind){switch(kind){case"bar":return"PASS";default:return"FAIL"}}co
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function name(kind){return"bar"===kind?"PASS":"FAIL"}console.log(name("bar"),name("baz"));function read(kind,value){return kind===value?kind+1:kind-1}console.log(read(1,1),read(1,2));function called(kind){return kind===1?String(kind):function(){return kind}}console.log(called(1),typeof called(2));
+function called(kind){return kind===1?String(kind):function(){return kind}}console.log("PASS","FAIL"),console.log(2,0),console.log(called(1),typeof called(2));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

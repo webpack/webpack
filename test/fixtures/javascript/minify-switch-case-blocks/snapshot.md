@@ -54,13 +54,11 @@ Program[0,195] sourceType="module"
 ```
 function choose(value) {
   switch (value) {
-    default:
-    {
+    default: {
       console.log("default");
       break;
     }
-    case 1:
-    {
+    case 1: {
       console.log("one");
       break;
     }

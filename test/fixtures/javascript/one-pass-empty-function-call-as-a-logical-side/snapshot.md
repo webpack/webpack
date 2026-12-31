@@ -137,6 +137,18 @@ var c=1;var calls=[];function log(name){calls.push(name)}function run(x){functio
 var c=1,calls=[];function log(name){calls.push(name)}function run(x){function empty(){}return x>=0&&(c=0),x||(c=2),x&&(c=3),x&&(log("a"),log("b")),x&&(x>1?log("c"):log("d")),c}console.log(run(0),run(2),calls);
 ```
 
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"regionalBindings"}}: code
+
+```
+var c=1,l=[];function n(c){l.push(c)}function o(l){return l>=0&&(c=0),l||(c=2),l&&(c=3),l&&(n("a"),n("b")),l&&(l>1?n("c"):n("d")),c}console.log(o(0),o(2),l);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"regionalBindings"}}: check
+
+```
+{"profiles":62,"actualScript":28,"actualModule":34,"recovered":true}
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -156,16 +168,4 @@ function run(x) {
 }
 console.log(run(0), run(2), calls);
 
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"regionalBindings"}}: code
-
-```
-var c=1,l=[];function n(c){l.push(c)}function o(l){return l>=0&&(c=0),l||(c=2),l&&(c=3),l&&(n("a"),n("b")),l&&(l>1?n("c"):n("d")),c}console.log(o(0),o(2),l);
-```
-
-## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"regionalBindings"}}: check
-
-```
-{"profiles":62,"actualScript":28,"actualModule":34,"recovered":true}
 ```

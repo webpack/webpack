@@ -174,13 +174,13 @@ function earlier(b){var a=b+1,c="FAIL";c=a;console.log(a,c);return[a,c]}function
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function earlier(b){var a=b+1,c=a;console.log(a,c);return[a,c]}function constant(){return[[],"two","two"]}function reads(b){var a=1;return[a+=b,a]}function runs(g){var a=1;return[a=g(),a]}console.log(earlier(1),earlier(2),constant(),constant(),reads(3),reads(4)),console.log(runs(function(){return 5}),runs(function(){return 6}));
+function earlier(b){var a=b+1;console.log(a,a);return[a,a]}function constant(){return[[],"two","two"]}function reads(b){var a=1;return[a+=b,a]}function runs(g){var a=1;return[a=g(),a]}console.log(earlier(1),earlier(2),constant(),constant(),reads(3),reads(4)),console.log(runs(function(){return 5}),runs(function(){return 6}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function earlier(b){var a=b+1,c=a;console.log(a,c);return[a,c]}function constant(){return[[],"two","two"]}function reads(b){var a=1;return[a+=b,a]}function runs(g){var a=1;return[a=g(),a]}console.log(earlier(1),earlier(2),constant(),constant(),reads(3),reads(4)),console.log(runs(function(){return 5}),runs(function(){return 6}));
+function earlier(b){var a=b+1;console.log(a,a);return[a,a]}function constant(){return[[],"two","two"]}function reads(b){var a=1;return[a+=b,a]}function runs(g){var a=1;return[a=g(),a]}console.log(earlier(1),earlier(2),constant(),constant(),reads(3),reads(4)),console.log(runs(function(){return 5}),runs(function(){return 6}));
 ```
 
 ## prints {"mode":"copy"}: code

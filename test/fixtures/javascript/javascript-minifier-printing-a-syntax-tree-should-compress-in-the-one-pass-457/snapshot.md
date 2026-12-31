@@ -26,7 +26,7 @@ Program[0,35] sourceType="module"
 function f() {
   switch (d) {
     case 1:
-    x();
+      x();
   }
 }
 ```

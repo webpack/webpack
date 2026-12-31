@@ -192,8 +192,8 @@ function inCase(x) {
   }
   switch (x) {
     case 1:
-    const [x] = [7];
-    return (new CaseReader()).read() + x;
+      const [x] = [7];
+      return (new CaseReader()).read() + x;
   }
 }
 console.log(inCase(1));

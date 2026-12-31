@@ -131,13 +131,13 @@ var log=[];function nested(){try{}catch(error){var value=read();try{var value=re
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function nested(){var value;return value}function deeper(){var kind;return typeof kind}function read(){return 1}log.push(nested(),deeper()),console.log(log.join(","));
+var log=[];function nested(){return void 0}function deeper(){return"undefined"}function read(){return 1}log.push(nested(),deeper()),console.log(log.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function nested(){var r;return r}function deeper(){var r;return typeof r}function read(){return 1}log.push(nested(),deeper()),console.log(log.join(","));
+var log=[];function nested(){return void 0}function deeper(){return"undefined"}function read(){return 1}log.push(nested(),deeper()),console.log(log.join(","));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -25,7 +25,7 @@ Program[0,92] sourceType="module"
 switch (foo) {
   case 1:
   case 2:
-  doIt();
+    doIt();
 }
 ```
 

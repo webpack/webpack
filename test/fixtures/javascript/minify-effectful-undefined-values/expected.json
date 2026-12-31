@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";var t;t=1,globalThis[console.log(t)]=vo",
+		"contains": ";var t=1;globalThis[console.log(t)]=void 0;",
 		"presets": [
 			"default"
 		],
-		"why": "The retained IIFE still prints two assignments before its final return. A later pass combines them into the returned sequence."
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

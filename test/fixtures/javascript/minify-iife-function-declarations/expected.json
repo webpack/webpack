@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!function(){function n(){return 1}console.log(1,typeof n)}(),console.l",
+		"contains": "!function(){let n=e.value;console.log(n,n)}()}o({value:5}),o({value:6}",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

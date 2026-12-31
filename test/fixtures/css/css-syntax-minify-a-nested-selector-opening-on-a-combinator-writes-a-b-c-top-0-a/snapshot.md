@@ -41,7 +41,7 @@ a{~b{c{top:0}}}
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-:is(a~b) c{top:0}
+a~b c{top:0}
 ```
 
 ## prints {"mode":"copy"}: code

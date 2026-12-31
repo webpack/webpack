@@ -253,19 +253,19 @@ function square(a){var b=Math.abs(a);return Math.pow(b,2)}function larger(a,g){v
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var twice=function(v){return v*2};console.log(function(a){return Math.pow(Math.abs(a),2)}(-3),Math.max(twice(5),2),String.fromCharCode(twice(33)),function(g){var b=g(1);return"local"}(twice)),console.log(function(g){var b=g(4);return Math.unknown?Math.unknown(b):b}(twice)),console.log(function(){var b=Math.abs({valueOf:function(){return Math.round=function(){return"replaced"},2}});return Math.round(b)}());
+var b4,b5,twice=function(v){return v*2};console.log(function(a){return Math.pow(Math.abs(a),2)}(-3),Math.max(twice(5),2),String.fromCharCode(twice(33)),(twice(1),"local")),console.log((b4=twice(4),Math.unknown?Math.unknown(b4):b4)),console.log((b5=Math.abs({valueOf:function(){return Math.round=function(){return"replaced"},2}}),Math.round(b5)));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function square(a){return Math.pow(Math.abs(a),2)}function larger(a,g){return Math.max(g(a),2)}function code(a,g){return String.fromCharCode(g(a))}function shadowed(a,g){var b=g(a);return"local"}function unknown(a,g){var b=g(a);return Math.unknown?Math.unknown(b):b}function replaced(a){var b=Math.abs(a);return Math.round(b)}var twice=function(v){return v*2};console.log(square(-3),larger(5,twice),code(33,twice),shadowed(1,twice)),console.log(unknown(4,twice)),console.log(replaced({valueOf:function(){return Math.round=function(){return"replaced"},2}}));
+function square(a){return Math.pow(Math.abs(a),2)}function larger(a,g){return Math.max(g(a),2)}function code(a,g){return String.fromCharCode(g(a))}function shadowed(a,g){return g(a),"local"}function unknown(a,g){var b=g(a);return Math.unknown?Math.unknown(b):b}function replaced(a){var b=Math.abs(a);return Math.round(b)}var twice=function(v){return v*2};console.log(square(-3),larger(5,twice),code(33,twice),shadowed(1,twice)),console.log(unknown(4,twice)),console.log(replaced({valueOf:function(){return Math.round=function(){return"replaced"},2}}));
 ```
 
 ## prints {"mode":"minify","compress":{"pristineGlobals":false},"mangle":false}: code
 
 ```
-function square(a){var b=Math.abs(a);return Math.pow(b,2)}function larger(a,g){var b=g(a);return Math.max(b,2)}function code(a,g){var b=g(a);return String.fromCharCode(b)}function shadowed(a,g){var b=g(a);return"local"}function unknown(a,g){var b=g(a);return Math.unknown?Math.unknown(b):b}function replaced(a){var b=Math.abs(a);return Math.round(b)}var twice=function(v){return v*2};console.log(square(-3),larger(5,twice),code(33,twice),shadowed(1,twice)),console.log(unknown(4,twice)),console.log(replaced({valueOf:function(){return Math.round=function(){return"replaced"},2}}));
+function square(a){var b=Math.abs(a);return Math.pow(b,2)}function larger(a,g){var b=g(a);return Math.max(b,2)}function code(a,g){var b=g(a);return String.fromCharCode(b)}function shadowed(a,g){return g(a),"local"}function unknown(a,g){var b=g(a);return Math.unknown?Math.unknown(b):b}function replaced(a){var b=Math.abs(a);return Math.round(b)}var twice=function(v){return v*2};console.log(square(-3),larger(5,twice),code(33,twice),shadowed(1,twice)),console.log(unknown(4,twice)),console.log(replaced({valueOf:function(){return Math.round=function(){return"replaced"},2}}));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -199,10 +199,10 @@ function inSwitch(kind) {
     let held = 4;
     switch (kind) {
       case 1:
-      function held() {
-        return 7;
-      }
-      note(held());
+        function held() {
+          return 7;
+        }
+        note(held());
     }
   }
   note(held);
@@ -237,10 +237,10 @@ function inCatch(kind) {
   } catch ({ held }) {
     switch (kind) {
       case 1:
-      function held() {
-        return 6;
-      }
-      note(held());
+        function held() {
+          return 6;
+        }
+        note(held());
     }
   }
   note(held);
@@ -269,7 +269,7 @@ globalThis.held="global";const log=[],note=value=>log.push(String(value));functi
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-globalThis.held="global";let log=[],note=value=>log.push(String(value));function inSwitch(kind){{let held=4;switch(kind){case 1:function held(){return 7}note(held())}}note(held)}function inBlock(kind){{const held=kind;note(held);{function held(){return 8}note(held()+held())}}note(typeof held)}function inLoop(list){for(const held of list){note(held()+held());function held(){return 9}}note(held)}function inCatch(kind){try{throw{held:5}}catch({held}){switch(kind){case 1:function held(){return 6}note(held())}}note(held)}for(let kind of[1,2])inSwitch(kind),inBlock(kind),inLoop([kind]),inCatch(kind);console.log(log.join());
+globalThis.held="global";let log=[],note=value=>log.push(String(value));for(let kind of[1,2])!function(kind){{let held=4;switch(kind){case 1:function held(){return 7}note(held())}}note(held)}(kind),function(kind){{const held=kind;note(held);{function held(){return 8}note(held()+held())}}note(typeof held)}(kind),function(list){for(const held of list){note(held()+held());function held(){return 9}}note(held)}([kind]),function(kind){try{throw{held:5}}catch({held}){switch(kind){case 1:function held(){return 6}note(held())}}note(held)}(kind);console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code

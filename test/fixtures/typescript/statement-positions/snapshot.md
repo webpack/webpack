@@ -99,3 +99,21 @@ Program[0,176] sourceType="module"
         literal: Literal[154,155] value=1 raw="1"
     test: Identifier[164,173] name="condition"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+if (condition) type Alias = 1;
+if (condition) {} else declare const value: 1;
+while (condition) interface Shape {}
+for (;;) type Loop = 1;
+do {
+  type Body = 1;
+} while (condition);
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+if(condition)type Alias=1;if(condition){}else declare const value:1;while(condition)interface Shape{}for(;;)type Loop=1;do{type Body=1}while(condition);
+```

@@ -1028,6 +1028,131 @@ const acceptedValues = (syntax, strict = false) => {
 };
 
 /**
+ * How many components an item of a value can hold, a call being one.
+ * @param {SyntaxNode} node the syntax
+ * @returns {number} the most it holds, `Infinity` where nothing bounds it
+ */
+const mostComponents = (node) => {
+	switch (node.type) {
+		case "literal":
+			return 0;
+		case "type": {
+			const nested = VALUE_CLASSES.has(node.name)
+				? undefined
+				: syntaxes[node.name];
+			return nested === undefined
+				? 1
+				: mostComponents(parseValueSyntax(nested.syntax));
+		}
+		case "property": {
+			const nested = properties[node.name];
+			return nested === undefined
+				? Infinity
+				: mostComponents(
+						parseValueSyntax(/** @type {string} */ (nested.syntax))
+					);
+		}
+		case "group":
+		case "parens":
+			return mostComponents(node.body);
+		case "multiplier":
+			// Each item of a comma list is counted alone.
+			return (node.comma ? 1 : node.max) * mostComponents(node.body);
+		case "oneOf":
+			return Math.max(...node.items.map(mostComponents));
+		case "sequence":
+		case "allOf":
+		case "anyOf": {
+			let most = 0;
+			for (const item of node.items) most += mostComponents(item);
+			return most;
+		}
+		default:
+			return 1;
+	}
+};
+
+/**
+ * The keywords a value can hold with no `/` before them: `auto` is a size in
+ * `mask`, which only a `/` leads to.
+ * @param {string} syntax the value-definition syntax
+ * @returns {Set<string>} the keywords
+ */
+const keywordsBeforeSlash = (syntax) => {
+	/** @type {Set<string>} */
+	const out = new Set();
+	/** @type {Set<string>} */
+	const seen = new Set();
+	/**
+	 * @param {string} source a syntax to read, once
+	 * @returns {void}
+	 */
+	const enter = (source) => {
+		if (seen.has(source)) return;
+		seen.add(source);
+		walk(parseValueSyntax(source));
+	};
+	/**
+	 * @param {SyntaxNode} node the node to read
+	 * @returns {void}
+	 */
+	const walk = (node) => {
+		if (node.type === "keyword") {
+			out.add(node.name);
+		} else if (node.type === "type") {
+			if (!VALUE_CLASSES.has(node.name) && syntaxes[node.name]) {
+				enter(syntaxes[node.name].syntax);
+			}
+		} else if (node.type === "property") {
+			if (properties[node.name]) {
+				enter(/** @type {string} */ (properties[node.name].syntax));
+			}
+		} else if ("items" in node) {
+			for (const item of node.items) {
+				if (item.type === "literal" && item.value === "/") break;
+				walk(item);
+			}
+		} else if (node.type !== "function" && "body" in node) {
+			walk(node.body);
+		}
+	};
+	enter(syntax);
+	return out;
+};
+
+/**
+ * What each property with vendor spellings can hold: how many components at
+ * most, then every keyword, `/keyword` read after a `/` alone and `<type>`. One whose grammar names a
+ * type no dataset writes out is left out, as nothing could be told of it.
+ * @param {[string, [string, [string, number, number][]][]][]} prefixedProperties each property's vendor spellings
+ * @returns {[string, string][]} `[property, "most word <type>..."]`, sorted by property
+ */
+const collectPrefixedPropertyReads = (prefixedProperties) => {
+	/** @type {[string, string][]} */
+	const out = [];
+	for (const [name] of prefixedProperties) {
+		const entry = properties[name];
+		if (entry === undefined || typeof entry.syntax !== "string") continue;
+		const { keywords, classes } = acceptedValues(entry.syntax, true);
+		const leading = keywordsBeforeSlash(entry.syntax);
+		// A call's own arguments say nothing of a component that is no call.
+		const types = [...classes].filter((one) => !one.endsWith("()"));
+		if (types.some((one) => !VALUE_CLASSES.has(one))) continue;
+		out.push([
+			name,
+			[
+				mostComponents(parseValueSyntax(entry.syntax)),
+				...[...keywords]
+					.map((one) => `${leading.has(one) ? "" : "/"}${one.toLowerCase()}`)
+					.sort(),
+				...types.map((one) => `<${one}>`).sort()
+			].join(" ")
+		]);
+	}
+	return out.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+};
+
+/**
  * A slot's list with each `<'property'>` in it spelled out, sorted.
  * @param {string[]} slot the list, as `SUPPLEMENT.slotValues` states it
  * @returns {string[]} the words, calls and types it names
@@ -1617,18 +1742,23 @@ const numericLeaves = (syntax) => {
  * purpose: it is read to refuse a rewrite (a non-integer where an integer is
  * expected is rounded, not dropped — `z-index: calc(1.5)` computes to `2`), so
  * naming one property too many costs a rewrite and naming one too few is a bug.
+ * Every other spelling of one is named with it, so a vendor copy prints alike.
+ * @param {[string, string][]} aliases `[spelling, property]` for every other spelling
  * @returns {string[]} the property names, sorted
  */
-const collectIntegerProperties = () => {
-	/** @type {string[]} */
-	const out = [];
+const collectIntegerProperties = (aliases) => {
+	/** @type {Set<string>} */
+	const out = new Set();
 	for (const [name, entry] of Object.entries(properties)) {
 		if (typeof entry.syntax !== "string") continue;
 		if (numericLeaves(entry.syntax).some(([type]) => type === "integer")) {
-			out.push(name);
+			out.add(name);
 		}
 	}
-	return out.sort();
+	for (const [spelling, name] of aliases) {
+		if (out.has(name)) out.add(spelling);
+	}
+	return [...out].sort();
 };
 
 /**
@@ -3171,6 +3301,50 @@ const collectColorOnlyProperties = () => {
 	return out.sort();
 };
 
+/**
+ * The properties a value of which may reach one of some productions, with those
+ * stating no grammar: in any other, a word or a call spelling one is a name.
+ * @param {Set<string>} productions the productions
+ * @param {boolean=} unstated whether one stating no grammar counts
+ * @returns {string[]} the property names, sorted
+ */
+const collectPropertiesReaching = (productions, unstated = true) => {
+	/** @type {string[]} */
+	const out = [];
+	for (const [name, entry] of Object.entries(properties)) {
+		if (typeof entry.syntax === "string") {
+			const reachable = reachableProductions(entry.syntax);
+			if ([...productions].every((one) => !reachable.has(one))) continue;
+		} else if (!unstated) {
+			continue;
+		}
+		out.push(name);
+	}
+	return out.sort();
+};
+
+/**
+ * The properties whose whole value may be of one of some classes.
+ * @param {string[]} wanted the value classes
+ * @param {string[]=} without the classes none of them may take as well
+ * @returns {string[]} the property names, sorted
+ */
+const collectPropertiesTaking = (wanted, without = []) => {
+	/** @type {string[]} */
+	const out = [];
+	for (const [name, entry] of Object.entries(properties)) {
+		if (typeof entry.syntax !== "string") continue;
+		const { classes } = acceptedValues(entry.syntax);
+		if (
+			wanted.some((one) => classes.has(one)) &&
+			without.every((one) => !classes.has(one))
+		) {
+			out.push(name);
+		}
+	}
+	return out.sort();
+};
+
 // WHY: CSS Modules keyword tables. A `css/module` localizes the custom identifiers in
 // a handful of property values (`animation-name: spin` names a scoped
 // `@keyframes`), so the parser needs to know which idents in those values are
@@ -4565,6 +4739,7 @@ const SUPPLEMENT = {
 	// and `perspective`'s own two spellings are refused by all three anyway — so
 	// keeping the `calc()` there costs a declaration that does nothing either way.
 	numberOnlyOutsideCalcProperties: [
+		"-moz-perspective",
 		"-webkit-perspective",
 		"perspective",
 		"stroke-dasharray",
@@ -4873,8 +5048,12 @@ const SUPPLEMENT = {
 		"rotate",
 		"scroll-margin",
 		"scroll-margin-block",
+		"scroll-margin-block-end",
+		"scroll-margin-block-start",
 		"scroll-margin-bottom",
 		"scroll-margin-inline",
+		"scroll-margin-inline-end",
+		"scroll-margin-inline-start",
 		"scroll-margin-left",
 		"scroll-margin-right",
 		"scroll-margin-top",
@@ -6210,6 +6389,7 @@ const SUPPORTED_FEATURES = [
 	["oklabColors", ["css.types.color.oklab", "css.types.color.oklch"]],
 	["insetShorthand", ["css.properties.inset"]],
 	["mediaQueryRange", ["css.at-rules.media.range_syntax"]],
+	["fontStretchPercentage", ["css.properties.font-stretch.percentage"]],
 	["overflowTwoValues", ["css.properties.overflow.multiple_keywords"]],
 	[
 		"placeShorthand",
@@ -7799,6 +7979,10 @@ const collectData = async () => {
 	const selectorFunctions = collectSelectorFunctions();
 	const canonicalNames = collectCanonicalNames();
 	const colorOnlyProperties = collectColorOnlyProperties();
+	const colorReadingProperties = collectPropertiesReaching(COLOR_PRODUCTIONS);
+	const easingReadingProperties = collectPropertiesReaching(
+		new Set(["easing-function"])
+	);
 	const keywordOnlyProperties = collectKeywordOnlyProperties();
 	const caseInsensitive = collectCaseInsensitiveContexts();
 	const repeat = parseValueSyntax(syntaxes["auto-repeat"].syntax);
@@ -7885,11 +8069,12 @@ const collectData = async () => {
 		mathFunctions,
 		mathFunctionArity
 	);
-	const integerProperties = collectIntegerProperties();
 	const zeroUnitKeepingProperties = [
 		...new Set([
 			...SUPPLEMENT.zeroUnitKeepingProperties,
-			...collectZeroUnitAmbiguousProperties()
+			...collectZeroUnitAmbiguousProperties(),
+			// No length is a value there, so without its unit one would become one.
+			...collectPropertiesTaking(["number", "integer"], ["length"])
 		])
 	].sort();
 	const alphaValueProperties = collectAlphaValueProperties();
@@ -7959,6 +8144,7 @@ const collectData = async () => {
 	const eighthTurnCosine = collectEighthTurnCosine();
 	const prefixedProperties = collectPrefixTable(bcd.css.properties, true, true);
 	const propertyAliases = collectPropertyAliases(prefixedProperties);
+	const integerProperties = collectIntegerProperties(propertyAliases);
 	const declarationRanks = collectDeclarationRanks(
 		[
 			...Object.keys(properties),
@@ -8273,6 +8459,21 @@ const NTH_NAMED_EQUIVALENTS = ${mapLiteral(nthNamedEquivalents)};
 // a named color written in one is that color and may be spelled the shortest way.
 const COLOR_ONLY_PROPERTIES = ${setLiteral(colorOnlyProperties)};
 
+// The properties a color, or an easing function, may stand somewhere in, with
+// those whose grammar no dataset states.
+const COLOR_READING_PROPERTIES = ${setLiteral(colorReadingProperties)};
+const EASING_READING_PROPERTIES = ${setLiteral(easingReadingProperties)};
+
+// The properties taking a name of the author's own, which a word or a call
+// spelling another type is where the property reads no such type.
+const NAME_READING_PROPERTIES = ${setLiteral(collectPropertiesReaching(NAME_PRODUCTIONS, false))};
+
+// The properties a lone color, image or number is a value of, which is what
+// makes a later one of those stand over an earlier value.
+const LONE_COLOR_PROPERTIES = ${setLiteral(collectPropertiesTaking(["color"]))};
+const LONE_IMAGE_PROPERTIES = ${setLiteral(collectPropertiesTaking(["image"]))};
+const LONE_NUMBER_PROPERTIES = ${setLiteral(collectPropertiesTaking(["number"]))};
+
 // WHY: The properties whose value is keywords alone, so an identifier standing
 // directly in one is a keyword rather than a name of the author's — and matches
 // ASCII case-insensitively. A call's arguments are read against the function's
@@ -8548,8 +8749,8 @@ const FEATURELESS_PSEUDO_CLASSES = ${setLiteral(
 	)};
 
 // The properties whose zero length keeps its unit: those whose own grammar
-// offers a bare number beside the length, so the unit is what picks the
-// reading, and the two an engine reads its own way.
+// offers a bare number beside the length, or takes a number and no length, so
+// the unit is what picks the reading, and the two an engine reads its own way.
 const ZERO_UNIT_KEEPING_PROPERTIES = ${setLiteral(zeroUnitKeepingProperties)};
 
 // The properties an engine takes no \`calc()\` in, so one stays as written
@@ -8852,6 +9053,12 @@ const PREFIX_WINDOW_STARTS = new Uint16Array([${windowStarts.join(", ")}]);
 /** @type {() => Map<string, [string, number][]>} */
 const getPrefixedProperties = memoize(() => ${prefixedPropertiesText});
 
+// What each of those can hold: the most components, then the keywords and
+// \`<type>\`s one that is no call may be. One not listed is not told of.
+const getPrefixedPropertyReads = memoize(() => new Map(${JSON.stringify(
+		collectPrefixedPropertyReads(prefixedProperties)
+	)}));
+
 /** @type {Map<string, [string, number][]>} */
 const PREFIXED_SELECTORS = ${prefixedSelectorsText};
 
@@ -8953,7 +9160,7 @@ module.exports.BOX_FAMILY_PREFIX = BOX_FAMILY_PREFIX;
 module.exports.BOX_LONGHANDS = BOX_LONGHANDS;
 module.exports.BOX_SHORTHANDS = BOX_SHORTHANDS;
 module.exports.CASE_INSENSITIVE_PROPERTIES = CASE_INSENSITIVE_PROPERTIES;\nmodule.exports.CASE_INSENSITIVE_FUNCTIONS = CASE_INSENSITIVE_FUNCTIONS;\nmodule.exports.KNOWN_UNITS = KNOWN_UNITS;\nmodule.exports.MEDIA_FEATURES = MEDIA_FEATURES;\nmodule.exports.REPEAT_COUNT_KEYWORDS = REPEAT_COUNT_KEYWORDS;\nmodule.exports.COUNTER_SYSTEM_KEYWORDS = COUNTER_SYSTEM_KEYWORDS;\nmodule.exports.LENGTH_UNITS = LENGTH_UNITS;\nmodule.exports.FONT_KEYWORDS = FONT_KEYWORDS;\nmodule.exports.CALC_CONSTANTS = CALC_CONSTANTS;\nmodule.exports.CALC_REJECTING_PROPERTIES = CALC_REJECTING_PROPERTIES;\nmodule.exports.CANONICAL_NAMES = CANONICAL_NAMES;\nmodule.exports.getDeclarationRanks = getDeclarationRanks;\nmodule.exports.getPropertyAliases = getPropertyAliases;\nmodule.exports.CLAMPED_VALUE_RANGES = CLAMPED_VALUE_RANGES;\nmodule.exports.COLOR_ARGUMENT_FUNCTIONS = COLOR_ARGUMENT_FUNCTIONS;\nmodule.exports.COLOR_FUNCTIONS = COLOR_FUNCTIONS;
-module.exports.COLOR_KEYWORDS = COLOR_KEYWORDS;\nmodule.exports.getColorNameToRgb = getColorNameToRgb;\nmodule.exports.getColorNameToShortest = getColorNameToShortest;\nmodule.exports.COLOR_ONLY_PROPERTIES = COLOR_ONLY_PROPERTIES;\nmodule.exports.getColorSpaceModel = getColorSpaceModel;
+module.exports.COLOR_KEYWORDS = COLOR_KEYWORDS;\nmodule.exports.getColorNameToRgb = getColorNameToRgb;\nmodule.exports.getColorNameToShortest = getColorNameToShortest;\nmodule.exports.COLOR_ONLY_PROPERTIES = COLOR_ONLY_PROPERTIES;\nmodule.exports.COLOR_READING_PROPERTIES = COLOR_READING_PROPERTIES;\nmodule.exports.EASING_READING_PROPERTIES = EASING_READING_PROPERTIES;\nmodule.exports.LONE_COLOR_PROPERTIES = LONE_COLOR_PROPERTIES;\nmodule.exports.LONE_IMAGE_PROPERTIES = LONE_IMAGE_PROPERTIES;\nmodule.exports.LONE_NUMBER_PROPERTIES = LONE_NUMBER_PROPERTIES;\nmodule.exports.NAME_READING_PROPERTIES = NAME_READING_PROPERTIES;\nmodule.exports.getColorSpaceModel = getColorSpaceModel;
 module.exports.COMPOUND_CONTINUATIONS = COMPOUND_CONTINUATIONS;
 module.exports.getCssModulesKeywords = getCssModulesKeywords;
 module.exports.CSS_MODULES_KEYWORD_OPTIONS = CSS_MODULES_KEYWORD_OPTIONS;
@@ -8985,6 +9192,7 @@ module.exports.NUMBER_ARGUMENT_FUNCTIONS = NUMBER_ARGUMENT_FUNCTIONS;\nmodule.ex
 module.exports.PREDEFINED_COLOR_SPACES = PREDEFINED_COLOR_SPACES;
 module.exports.PREFIXED_AT_RULES = PREFIXED_AT_RULES;
 module.exports.getPrefixedProperties = getPrefixedProperties;
+module.exports.getPrefixedPropertyReads = getPrefixedPropertyReads;
 module.exports.PREFIXED_SELECTORS = PREFIXED_SELECTORS;
 module.exports.getPrefixedSpellingKeywords = getPrefixedSpellingKeywords;
 module.exports.PREFIXED_SPELLING_NUMBERS = PREFIXED_SPELLING_NUMBERS;

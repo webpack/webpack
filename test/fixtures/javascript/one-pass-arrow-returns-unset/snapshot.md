@@ -123,13 +123,13 @@ var undef=function(a){return(b=>b)()};console.log(undef(),undef(),(c=>c)());func
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function unset(z){return[z,void 0,z]}console.log(void 0,void 0,void 0),console.log(unset(),unset(1)),console.log(function(){var w,before=w;w=2;return[before,w]}());
+function unset(z){return[z,void 0,z]}console.log(void 0,void 0,void 0),console.log(unset(),unset(1)),console.log(function(){var before=w,w=2;return[before,w]}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var undef=function(a){};console.log(undef(),undef(),void 0);function unset(z){return[z,void 0,z]}console.log(unset(),unset(1));function setLater(){var w,before=w;w=2;return[before,w]}console.log(setLater());
+var undef=function(a){};console.log(undef(),undef(),void 0);function unset(z){return[z,void 0,z]}console.log(unset(),unset(1));function setLater(){var before=w,w=2;return[before,w]}console.log(setLater());
 ```
 
 ## prints {"mode":"copy"}: code

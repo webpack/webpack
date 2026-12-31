@@ -163,9 +163,9 @@ function make(value) {
 function describe(node) {
   switch (node.tag) {
     case 1:
-    return node = make(node.tag), node;
+      return node = make(node.tag), node;
     default:
-    return "";
+      return "";
   }
 }
 function chosen(node, other) {

@@ -92,7 +92,7 @@ let calls=0;function test(){console.log(++calls);return calls%2}let previous;for
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-let calls=0;function test(){return console.log(++calls),calls%2}let previous;for(let i=0;i<2;i++){let chosen=(test(),function(){});console.log(previous===chosen,chosen.name),previous=chosen}
+let calls=0,previous;function test(){return console.log(++calls),calls%2}for(let i=0;i<2;i++){let chosen=(test(),function(){});console.log(previous===chosen,chosen.name),previous=chosen}
 ```
 
 ## prints {"mode":"copy"}: code

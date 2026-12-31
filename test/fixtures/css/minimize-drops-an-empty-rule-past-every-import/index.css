@@ -1,0 +1,1 @@
+@import url(x.css); .a { } @media print { @import url(y.css); } .b { top: 0; }

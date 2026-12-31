@@ -30,8 +30,8 @@ Program[0,45] sourceType="module"
 function f() {
   l: switch (d) {
     case 1:
-    x();
-    break l;
+      x();
+      break l;
   }
 }
 ```

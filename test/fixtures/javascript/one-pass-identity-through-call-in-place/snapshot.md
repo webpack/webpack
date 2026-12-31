@@ -185,7 +185,7 @@ function named(a){return function a(){return a}()}function own(a){return functio
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const id=a=>a,undef=a=>{},five=a=>5,nothing=a=>{};function named(a){return function a(){return a}()}function own(a){return function(){return this}()}var g=1;const global=a=>g;g=2,console.log(id(1),id("x"),undef(),undef(),five(),five()),console.log(nothing(),nothing(),typeof named(),typeof named()),console.log(typeof own(),typeof own(),global(),global());
+const id=a=>a,undef=a=>{},five=a=>5,nothing=a=>{};function named(a){return function a(){return a}()}function own(a){return function(){return this}()}var g=1;const global=a=>g;g=2,console.log(id(1),id("x"),undef(),undef(),five(),five()),console.log(nothing(),nothing(),typeof named(1),typeof named(2)),console.log(typeof own(1),typeof own(2),global(),global());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

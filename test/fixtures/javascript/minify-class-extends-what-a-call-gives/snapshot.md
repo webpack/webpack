@@ -202,7 +202,7 @@ let s=s=>{try{s()}catch(s){say(s.name)}};class a{num(){}}let e=say;say(1,(new a)
 
 ```
 // A class runs what it extends, and is made anew by each `new` of it.
-let a=a=>{try{a()}catch(a){say(a.name)}};class e{num(){}}let t=say;say(1,(new e).num(),2);say/*! kept */((new class{value(){return say("kept")}}).value(),t===say);{let a=say("value");given("static")}a(()=>{class a extends(1){}}),a(()=>{class a extends([say]){}});{let a=say;given()}
+let a=a=>{try{a()}catch(a){say(a.name)}};class e{num(){}}let t=say;say(1,(new e).num(),2);say/*! kept */((new class{value(){return say("kept")}}).value(),t===say);{say("value"),given("static")}a(()=>{class a extends(1){}}),a(()=>{class a extends([say]){}});{say,given()}
 ```
 
 ## prints {"mode":"copy"}: code

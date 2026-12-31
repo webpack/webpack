@@ -176,7 +176,7 @@ var count=0;function step(){count++;return"step"}console.log(function(){return s
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=0;function step(){count++;return"step"}console.log(function(){return step(),3}(),count),function(read){console.log([read()],read.length)}(function(){return step(),4}),function(read){read(),console.log(count)}(function(){return step(),5});var total=1;total+=(total=2,1),console.log(total);
+var count=0;function step(){count++;return"step"}console.log(function(){return step(),3}(),count);var read=function(){return step(),4};console.log([read()],read.length),function(read){read(),console.log(count)}(function(){return step(),5});var total=1;total+=(total=2,1),console.log(total);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

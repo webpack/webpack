@@ -192,7 +192,7 @@ function unset(y){var x;if(x){console.log("never")}else{console.log("else",y)}}u
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function unset(y){console.log("else",y)}unset(1),unset(2);function declared(y){console.log("else",y)}declared(1),declared(2);function unpassed(a){a?console.log("a"):console.log("no a",2)}unpassed();unpassed();function passed(a){a?console.log("a",3):console.log("no a")}passed(1),passed(0);
+function unpassed(a){a?console.log("a"):console.log("no a",2)}function passed(a){a?console.log("a",3):console.log("no a")}console.log("else",1),console.log("else",2),console.log("else",1),console.log("else",2);unpassed();unpassed();passed(1),passed(0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -204,7 +204,7 @@ function unset(y){console.log("else",y)}unset(1),unset(2);function declared(y){c
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(e){console.log("else",e)}e(1),e(2);function o(e){console.log("else",e)}o(1),o(2);function s(e){e?console.log("a"):console.log("no a",2)}s();s();function n(e){e?console.log("a",3):console.log("no a")}n(1),n(0);
+function e(e){e?console.log("a"):console.log("no a",2)}function o(e){e?console.log("a",3):console.log("no a")}console.log("else",1),console.log("else",2),console.log("else",1),console.log("else",2);e();e();o(1),o(0);
 ```
 
 ## prints {"mode":"copy"}: code

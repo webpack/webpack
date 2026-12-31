@@ -41,11 +41,11 @@ Program[0,70] sourceType="module"
 function s(w, x, y) {
   switch (w(), 42) {
     case 13:
-    x();
+      x();
     case 42:
-    y();
+      y();
     default:
-    x();
+      x();
   }
 }
 ```

@@ -199,7 +199,7 @@ var log=[];function make(e){return log.push("make"+String(e)),e?0:"made"}functio
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var e=[];function l(l){return e.push("make"+String(l)),l?0:"made"}function u(l){return e.push("hit"+String(l)),l}[null,0,1,"text"].forEach(function(a){e.push(String(function(e){e=l(e)??1}(a))),e.push(String(function(e){return e=l(e)||1}(a)))}),console.log(e.join());
+var e=[];function l(l){return e.push("make"+String(l)),l?0:"made"}[null,0,1,"text"].forEach(function(a){e.push(String(function(e){e=l(e)??1}(a))),e.push(String(function(e){return e=l(e)||1}(a)))}),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

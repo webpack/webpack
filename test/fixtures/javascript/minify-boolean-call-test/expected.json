@@ -1,8 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function l(l){return l==null||l!=null}console.log(",
-		"presets": ["default"],
+		"contains": "function l(l){return l==null||l!=null}console.log(!0,!0,!0,l({}));",
+		"presets": [
+			"default"
+		],
 		"why": "The remaining object-argument call is outside the literal-argument scalar consumer. A later pass moves the now-single-use helper into that call."
 	}
 ]

@@ -161,7 +161,7 @@ var log=[];var first,second=first="PASS";log.push(second);var unread;var both=un
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];log.push("PASS"),log.push(1);var other=2;log.push(other,2);var holder={},member=holder.value=3;log.push(member,holder.value),log.push(4),function(){"use strict";log.push(5)}(),console.log(log.join());
+var log=[];log.push("PASS"),log.push(1),log.push(2,2);var holder={},member=holder.value=3;log.push(member,holder.value),log.push(4),function(){"use strict";log.push(5)}(),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -173,7 +173,7 @@ var log=[],first,second=first="PASS";log.push(second);var unread,both=unread=1;l
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var e=[];e.push("PASS"),e.push(1);var l=2;e.push(l,2);var h={},n=h.value=3;e.push(n,h.value),e.push(4),function(){"use strict";e.push(5)}(),console.log(e.join());
+var e=[];e.push("PASS"),e.push(1),e.push(2,2);var h={},n=h.value=3;e.push(n,h.value),e.push(4),function(){"use strict";e.push(5)}(),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

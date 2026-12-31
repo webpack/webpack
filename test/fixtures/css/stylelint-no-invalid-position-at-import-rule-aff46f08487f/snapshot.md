@@ -30,7 +30,7 @@ Stylesheet[0,39]
 ## prints {"mode":"minify"}: code
 
 ```
-@import url(foo.css);
+@media print{}@import url(foo.css);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -40,7 +40,7 @@ a.\31 23{& b{color:red}}
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-:is(a.\31 23) b{color:red}
+a.\31 23 b{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

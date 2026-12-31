@@ -154,12 +154,6 @@ var o={zAlpha:1,zGamma:3,4:"four",zNested:{zDeep:5}};o.zDelta=o.zAlpha+1,o.zEpsi
 var o={o:1,zGamma:3,4:"four",D:{i:5}};o.m=o.o+1,o.zEpsilon=6,console.log(o.o,o.A,o[4],o.D.i,o.m,o.G,"m"in o,"N"in o);
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-var o = { zAlpha: 1, "zGamma": 3, 4: "four", zNested: { zDeep: 5 } }; o.zDelta = o.zAlpha + 1; o["zEpsilon"] = 6; console.log(o.zAlpha, o.zGamma, o[4], o.zNested.zDeep, o.zDelta, o.zEpsilon, "zDelta" in o, "zZeta" in o);
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{}}}}: code
 
 ```
@@ -206,4 +200,10 @@ var o={_$zAlpha$_:1,_$zGamma$_:3,4:"four",_$zNested$_:{_$zDeep$_:5}};o._$zDelta$
 
 ```
 var o={_$zAlpha$S_:1,_$zGamma$S_:3,4:"four",_$zNested$S_:{_$zDeep$S_:5}};o._$zDelta$S_=o._$zAlpha$S_+1,o._$zEpsilon$S_=6,console.log(o._$zAlpha$S_,o._$zGamma$S_,o[4],o._$zNested$S_._$zDeep$S_,o._$zDelta$S_,o._$zEpsilon$S_,"_$zDelta$S_"in o,"_$zZeta$S_"in o);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = { zAlpha: 1, "zGamma": 3, 4: "four", zNested: { zDeep: 5 } }; o.zDelta = o.zAlpha + 1; o["zEpsilon"] = 6; console.log(o.zAlpha, o.zGamma, o[4], o.zNested.zDeep, o.zDelta, o.zEpsilon, "zDelta" in o, "zZeta" in o);
 ```

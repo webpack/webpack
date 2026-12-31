@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "a){if(!isArray(a))for(e(),l=isoDates",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],

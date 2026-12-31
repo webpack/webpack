@@ -46,13 +46,13 @@ function m() {
 }
 switch (m()) {
   case 1:
-  x();
-  break;
+    x();
+    break;
   case 2:
-  y();
-  break;
+    y();
+    break;
   default:
-  z();
+    z();
 }
 ```
 

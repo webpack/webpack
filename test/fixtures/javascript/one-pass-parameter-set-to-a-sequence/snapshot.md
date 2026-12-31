@@ -195,13 +195,13 @@ var log=[];function run(value){log.push(value);return value}function returned(x)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function run(value){return log.push(value),value}function returned(x){return run(1),2}function element(x){return[(run(3),4)]}function argument(x){return run(5),x=6,run(x)}function member(x){return(run(8),"nine").length}function negated(x){return run(10),!0}function branch(x,c){if(c)return run(11),12}console.log(returned(),element(),argument(),member(),negated(),branch(0,1),log);
+var log=[];function run(value){return log.push(value),value}function returned(x){return run(1),2}function element(x){return[(run(3),4)]}function argument(x){return run(5),x=6,run(x,7)}function member(x){return(run(8),"nine").length}function negated(x){return run(10),!0}function branch(x,c){if(c)return run(11),12}console.log(returned(),element(),argument(),member(),negated(),branch(0,1),log);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var log=[];function run(n){return log.push(n),n}console.log((run(1),2),[(run(3),4)],run((run(5),6)),(run(8),"nine").length,!(run(10),0),function(n){return run(11),12}(),log);
+var log=[];function run(n){return log.push(n),n}console.log((run(1),2),[(run(3),4)],run((run(5),6)),(run(8),"nine").length,!(run(10),0),function(){return run(11),12}(),log);
 ```
 
 ## prints {"mode":"copy"}: code

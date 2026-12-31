@@ -22,6 +22,12 @@ module.exports = {
 			'css/block-contents:"color: red"',
 			'svg/foreign-element:"<svg><rect\\u00000:0\\u0000/></svg>"'
 		];
+		// A tag printed twice offers its values twice, a merged one only once.
+		const tagOffers = [
+			'css/block-contents:"color: red"',
+			'javascript/event-handler:"a( 1 )"'
+		];
+		const clonedOffers = [...tagOffers, 'css:"a { color: red }"'];
 		expect(offers).toEqual({
 			"svg-style-quoted.answers.html": [],
 			"svg-style-quoted.offers.html": svgOffers,
@@ -46,7 +52,14 @@ module.exports = {
 			"handler-top-level.offers.html": [
 				'javascript/event-handler:"return  false"'
 			],
-			"srcdoc-bare.declines-later.html": []
+			"srcdoc-bare.declines-later.html": [],
+			"cloned-tag.answers-later.html": [],
+			"cloned-tag.offers.html": [...clonedOffers, ...clonedOffers],
+			"merged-body.answers-later.html": [],
+			"merged-body.offers.html": tagOffers,
+			"cloned-tag.answers-later-quoted.html": [],
+			"cloned-before-equals.empty-later.html": [],
+			"merged-first-body.answers-later.html": []
 		});
 	}
 };

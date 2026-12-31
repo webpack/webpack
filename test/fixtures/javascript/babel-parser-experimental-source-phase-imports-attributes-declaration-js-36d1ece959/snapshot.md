@@ -20,17 +20,11 @@ Program[0,46] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import source s from "x"with{ attr: "val" };
+import source s from "x" with { attr: "val" };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 import source s from"x"with{attr:"val"};
-```
-
-## prints {"mode":"copy"}: code
-
-```
-import source s from "x" with { attr: "val" };
 ```

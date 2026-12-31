@@ -41,13 +41,13 @@ Program[0,180] sourceType="module"
 ```
 switch (a) {
   case b:
-  run(1);
+    run(1);
   default:
-  try {
-    run(2);
-  } catch (err) {
-    run(3);
-  }
+    try {
+      run(2);
+    } catch (err) {
+      run(3);
+    }
 }
 run(4);
 ```

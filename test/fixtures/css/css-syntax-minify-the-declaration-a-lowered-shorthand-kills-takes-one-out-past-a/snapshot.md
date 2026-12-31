@@ -46,7 +46,7 @@ a{text-decoration:overline;& b{top:0}text-decoration:underline dotted}
 ## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
 
 ```
-a{& b{top:0}text-decoration:underline;text-decoration-style:dotted}
+a b{top:0}a{text-decoration:underline;text-decoration-style:dotted}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -120,13 +120,13 @@ function loop(value){for(var unread;;){console.log((unread,value));break}}functi
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-for(;;){console.log(1);break}for(var count=0;count<2;count++)console.log(2,count);for(var read;;){console.log(3,read);break}
+for(;;){console.log(1);break}for(var count=0;count<2;count++)console.log(2,count);for(;;){console.log(3,void 0);break}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function loop(value){for(;;){console.log(value);break}}function counted(value){for(var count=0;count<2;count++)console.log(value,count)}function kept(value){for(var read;;){console.log(value,read);break}}loop(1),counted(2),kept(3);
+function loop(value){for(;;){console.log(value);break}}function counted(value){for(var count=0;count<2;count++)console.log(value,count)}function kept(value){for(;;){console.log(value,void 0);break}}loop(1),counted(2),kept(3);
 ```
 
 ## prints {"mode":"copy"}: code

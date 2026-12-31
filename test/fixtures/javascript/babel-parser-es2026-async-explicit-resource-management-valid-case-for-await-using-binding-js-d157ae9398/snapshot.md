@@ -30,7 +30,7 @@ Program[0,83] sourceType="module"
 async function f() {
   switch (1) {
     case 1:
-    for (await using x = bar(); ;) ;
+      for (await using x = bar(); ;) ;
   }
 }
 ```

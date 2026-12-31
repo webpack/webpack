@@ -778,15 +778,15 @@ var KIND = "square";
 function matched(log) {
   switch (KIND) {
     case "circle":
-    log.push("circle");
-    break;
+      log.push("circle");
+      break;
     case "square":
-    log.push("square");
+      log.push("square");
     case "triangle":
-    log.push("falls through");
-    break;
+      log.push("falls through");
+      break;
     default:
-    log.push("default");
+      log.push("default");
   }
   return log;
 }
@@ -794,12 +794,12 @@ function matched(log) {
 function fallback(log) {
   switch (3) {
     default:
-    log.push("default");
+      log.push("default");
     case 1:
-    log.push("one");
-    break;
+      log.push("one");
+      break;
     case 2:
-    log.push("two");
+      log.push("two");
   }
   return log;
 }
@@ -807,18 +807,18 @@ function fallback(log) {
 function scoped() {
   switch (1) {
     case 1:
-    let value = Math.random() < 2 ? "block" : "never";
-    return value;
+      let value = Math.random() < 2 ? "block" : "never";
+      return value;
     case 2:
-    return "two";
+      return "two";
   }
 }
 
 function shadowed(log, label) {
   switch (1) {
     case 1:
-    let label = "inner";
-    log.push(label);
+      let label = "inner";
+      log.push(label);
   }
   log.push(label);
   return log;
@@ -828,7 +828,7 @@ function unmatched(log, flag) {
   if (flag) {
     switch (1) {
       case 2:
-      log.push("two");
+        log.push("two");
     }
   } else log.push("else");
   return log;
@@ -837,10 +837,10 @@ function unmatched(log, flag) {
 function labeled(log) {
   found: switch (1) {
     case 1:
-    log.push("one");
-    break found;
+      log.push("one");
+      break found;
     default:
-    log.push("default");
+      log.push("default");
   }
   return log;
 }
@@ -849,8 +849,8 @@ function guarded(log, done) {
   if (done) return;
   switch (1) {
     case 1:
-    log.push("a");
-    log.push("b");
+      log.push("a");
+      log.push("b");
   }
 }
 
@@ -858,17 +858,17 @@ function guardedEmpty(log, done) {
   if (done) return;
   switch (1) {
     case 2:
-    log.push("two");
+      log.push("two");
   }
 }
 
 function unknownFirst(log, at) {
   switch (1) {
     case at():
-    log.push("at");
-    break;
+      log.push("at");
+      break;
     case 1:
-    log.push("one");
+      log.push("one");
   }
   return log;
 }
@@ -876,11 +876,11 @@ function unknownFirst(log, at) {
 function nestedBreak(log, flag) {
   switch (1) {
     case 1:
-    if (flag) break;
-    log.push("after");
-    break;
+      if (flag) break;
+      log.push("after");
+      break;
     default:
-    log.push("default");
+      log.push("default");
   }
   return log;
 }
@@ -888,9 +888,9 @@ function nestedBreak(log, flag) {
 function hoisted(log) {
   switch (1) {
     case 0:
-    var held = "set";
+      var held = "set";
     case 1:
-    log.push(typeof held);
+      log.push(typeof held);
   }
   return log;
 }
@@ -932,7 +932,7 @@ var show=function(value){if(typeof value==="function")return"[function]";try{ret
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var show=function(value){if("function"==typeof value)return"[function]";try{return String(JSON.stringify(value,function(key,one){return"bigint"==typeof one?one+"n":"function"==typeof one?"[function]":"number"==typeof one&&(one!=one||one===1/0||one===-1/0||one===0&&1/one==-1/0)?(one===0?"-0":String(one))+" (number)":one}))}catch(error){return String(value)}},it=function(title,body){console.log("it",title);try{body(function(){})}catch(error){console.log("throws",error&&error.name)}},expect=function(value){var matchers=new Proxy({},{get:function(target,name){return name==="not"||name==="resolves"||name==="rejects"?matchers:function(){if(!/Snapshot$/.test(name)){if(/^toThrow/.test(name)&&"function"==typeof value){try{console.log(name,"returns",show(value()))}catch(error){console.log(name,"throws",error&&error.name)}return}console.log(name,show(value))}}}});return matchers},KIND="square";function matched(log){switch(KIND){case"circle":log.push("circle");break;case"square":log.push("square");case"triangle":log.push("falls through");break;default:log.push("default")}return log}function fallback(log){return log.push("default"),log.push("one"),log}function scoped(){{let value=Math.random()<2?"block":"never";return value}}function shadowed(log,label){{let label="inner";log.push(label)}return log.push(label),log}function unmatched(log,flag){if(!flag)log.push("else");return log}function labeled(log){return log.push("one"),log}function guarded(log,done){if(!done)log.push("a"),log.push("b")}function guardedEmpty(log,done){}function unknownFirst(log,at){return at()===1?log.push("at"):log.push("one"),log}function nestedBreak(log,flag){switch(1){case 1:if(flag)break;log.push("after")}return log}function hoisted(log){return log.push("undefined"),log}it("should print the statements a `switch` on a known value runs",()=>{expect(matched([])).toEqual(["square","falls through"]),expect(fallback([])).toEqual(["default","one"]),expect(scoped()).toBe("block"),expect(shadowed([],"outer")).toEqual(["inner","outer"]),expect(shadowed([],"other")).toEqual(["inner","other"]),expect(labeled([])).toEqual(["one"])}),it("should keep a `switch` whose path is not known or whose dropped cases declare",()=>{var log=[];guarded(log,!0),guarded(log,!1),guardedEmpty(log,!0),guardedEmpty(log,!1),expect(log).toEqual(["a","b"]),expect(unmatched([],!0)).toEqual([]),expect(unmatched([],!1)).toEqual(["else"]),expect(unknownFirst([],()=>1)).toEqual(["at"]),expect(nestedBreak([],!0)).toEqual([]),expect(nestedBreak([],!1)).toEqual(["after"]),expect(hoisted([])).toEqual(["undefined"])});
+var show=function(value){if("function"==typeof value)return"[function]";try{return String(JSON.stringify(value,function(key,one){return"bigint"==typeof one?one+"n":"function"==typeof one?"[function]":"number"==typeof one&&(one!=one||one===1/0||one===-1/0||one===0&&1/one==-1/0)?(one===0?"-0":String(one))+" (number)":one}))}catch(error){return String(value)}},it=function(title,body){console.log("it",title);try{body(function(){})}catch(error){console.log("throws",error&&error.name)}},expect=function(value){var matchers=new Proxy({},{get:function(target,name){return name==="not"||name==="resolves"||name==="rejects"?matchers:function(){if(!/Snapshot$/.test(name)){if(/^toThrow/.test(name)&&"function"==typeof value){try{console.log(name,"returns",show(value()))}catch(error){console.log(name,"throws",error&&error.name)}return}console.log(name,show(value))}}}});return matchers},KIND="square";function matched(log){switch(KIND){case"circle":log.push("circle");break;case"square":log.push("square");case"triangle":log.push("falls through");break;default:log.push("default")}return log}function fallback(log){return log.push("default"),log.push("one"),log}function scoped(){{let value=Math.random()<2?"block":"never";return value}}function shadowed(log,label){log.push("inner");return log.push(label),log}function unmatched(log,flag){if(!flag)log.push("else");return log}function labeled(log){return log.push("one"),log}function guarded(log,done){if(!done)log.push("a"),log.push("b")}function guardedEmpty(log,done){}function unknownFirst(log,at){return at()===1?log.push("at"):log.push("one"),log}function nestedBreak(log,flag){switch(1){case 1:if(flag)break;log.push("after")}return log}function hoisted(log){return log.push("undefined"),log}it("should print the statements a `switch` on a known value runs",()=>{expect(matched([])).toEqual(["square","falls through"]),expect(fallback([])).toEqual(["default","one"]),expect(scoped()).toBe("block"),expect(shadowed([],"outer")).toEqual(["inner","outer"]),expect(shadowed([],"other")).toEqual(["inner","other"]),expect(labeled([])).toEqual(["one"])}),it("should keep a `switch` whose path is not known or whose dropped cases declare",()=>{var log=[];guarded(log,!0),guarded(log,!1),guardedEmpty(log,!0),guardedEmpty(log,!1),expect(log).toEqual(["a","b"]),expect(unmatched([],!0)).toEqual([]),expect(unmatched([],!1)).toEqual(["else"]),expect(unknownFirst([],()=>1)).toEqual(["at"]),expect(nestedBreak([],!0)).toEqual([]),expect(nestedBreak([],!1)).toEqual(["after"]),expect(hoisted([])).toEqual(["undefined"])});
 ```
 
 ## prints {"mode":"copy"}: code

@@ -66,8 +66,7 @@ function f() {
 }
 function run(x) {
   switch (x) {
-    case 1:
-    {
+    case 1: {
       for (var b = 5; f() && 0;) ;
     }
   }

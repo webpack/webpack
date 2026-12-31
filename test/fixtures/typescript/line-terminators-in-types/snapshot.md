@@ -90,3 +90,21 @@ Program[0,73] sourceType="module"
       id: Identifier[65,66] name="d"
       init: Literal[69,70] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let a: {
+  b: number;
+} = { b: 1 };
+
+type C = 1 | 2;
+
+let d = 1;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let a:{b:number}={b:1};type C=1|2;let d=1;
+```

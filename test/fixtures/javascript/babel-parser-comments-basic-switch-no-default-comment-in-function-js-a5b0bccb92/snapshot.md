@@ -28,9 +28,9 @@ Program[0,134] sourceType="module"
 function bar(a) {
   switch (a) {
     case 2:
-    break;
+      break;
     case 1:
-    break;
+      break;
   }
 }
 ```

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function e(o){return Math.max(!o+1,o)}o(0,{a:1}),o(\"x\"),console.log(e(",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

@@ -111,7 +111,7 @@ var store={read:function(label){return console.log("read",label),function(){retu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var store={read:function(label){return console.log("read",label),function(){return this===store?"bound":"unbound"}}};function second(skip){console.log(store.read("second")())}second(),console.log(store.read("again")());
+var store={read:function(label){return console.log("read",label),function(){return this===store?"bound":"unbound"}}};function second(skip){console.log(store.read("second")())}second(store),console.log(store.read("again")());
 ```
 
 ## prints {"mode":"copy"}: code

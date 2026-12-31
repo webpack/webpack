@@ -2004,27 +2004,27 @@ function inner(n) {
     function (_context) {
       while (1) switch (_context.p = _context.n) {
         case 0:
-        _context.p = 0;
-        _context.n = 1;
-        return n;
+          _context.p = 0;
+          _context.n = 1;
+          return n;
         case 1:
-        got = _context.v;
-        log.push("got" + got);
-        return _context.d(_regeneratorValues([n + 1, n + 2]), 2);
+          got = _context.v;
+          log.push("got" + got);
+          return _context.d(_regeneratorValues([n + 1, n + 2]), 2);
         case 2:
-        return _context.a(2, "done");
+          return _context.a(2, "done");
         case 3:
-        _context.p = 3;
-        _t = _context.v;
-        log.push("caught" + _t);
-        _context.n = 4;
-        return "recovered";
+          _context.p = 3;
+          _t = _context.v;
+          log.push("caught" + _t);
+          _context.n = 4;
+          return "recovered";
         case 4:
-        _context.p = 4;
-        log.push("finally");
-        return _context.f(4);
+          _context.p = 4;
+          log.push("finally");
+          return _context.f(4);
         case 5:
-        return _context.a(2);
+          return _context.a(2);
       }
     },
     _marked,
@@ -2038,47 +2038,47 @@ function outer() {
     function (_context2) {
       while (1) switch (_context2.n) {
         case 0:
-        return _context2.d(_regeneratorValues(inner(1)), 1);
+          return _context2.d(_regeneratorValues(inner(1)), 1);
         case 1:
-        result = _context2.v;
-        if (!(result === "done")) {
+          result = _context2.v;
+          if (!(result === "done")) {
+            _context2.n = 2;
+            break;
+          }
           _context2.n = 2;
-          break;
-        }
-        _context2.n = 2;
-        return result;
+          return result;
         case 2:
-        i = 0;
+          i = 0;
         case 3:
-        if (!(i < 3)) {
-          _context2.n = 6;
-          break;
-        }
-        if (!(i === 1)) {
-          _context2.n = 4;
-          break;
-        }
-        return _context2.a(3, 5);
+          if (!(i < 3)) {
+            _context2.n = 6;
+            break;
+          }
+          if (!(i === 1)) {
+            _context2.n = 4;
+            break;
+          }
+          return _context2.a(3, 5);
         case 4:
-        _context2.n = 5;
-        return i;
+          _context2.n = 5;
+          return i;
         case 5:
-        i++;
-        _context2.n = 3;
-        break;
+          i++;
+          _context2.n = 3;
+          break;
         case 6:
-        _context2.n = 7;
-        return "ask";
+          _context2.n = 7;
+          return "ask";
         case 7:
-        _t2 = _context2.v;
-        _context2.n = _t2 === "a" ? 8 : 9;
-        break;
+          _t2 = _context2.v;
+          _context2.n = _t2 === "a" ? 8 : 9;
+          break;
         case 8:
-        return _context2.a(2, "A");
+          return _context2.a(2, "A");
         case 9:
-        return _context2.d(_regeneratorValues([7, 8]), 10);
+          return _context2.d(_regeneratorValues([7, 8]), 10);
         case 10:
-        return _context2.a(2);
+          return _context2.a(2);
       }
     },
     _marked2
@@ -2107,10 +2107,10 @@ var object = {
       function (_context3) {
         while (1) switch (_context3.n) {
           case 0:
-          _context3.n = 1;
-          return this.v;
+            _context3.n = 1;
+            return this.v;
           case 1:
-          return _context3.a(2);
+            return _context3.a(2);
         }
       },
       each,
@@ -2131,7 +2131,7 @@ function _typeof(o){"@babel/helpers - typeof";return _typeof="function"==typeof 
 ## prints {"mode":"minify","module":false,"ecma":2020,"compress":{"ecma":2020}}: code
 
 ```
-function _typeof(e){return _typeof=`symbol`==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},_typeof(e)}function _toConsumableArray(e){var r=_iterableToArray(e);return r===e?_arrayLikeToArray(e):r||_unsupportedIterableToArray(e)||_nonIterableSpread()}function _nonIterableSpread(){throw TypeError(`Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.`)}function _unsupportedIterableToArray(e,r){if(e){if(`string`==typeof e)return _arrayLikeToArray(e,r);var t={}.toString.call(e).slice(8,-1);return t===`Object`&&e.constructor&&(t=e.constructor.name),t===`Map`||t===`Set`?Array.from(e):t===`Arguments`||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)?_arrayLikeToArray(e,r):void 0}}function _iterableToArray(e){var r=e[Symbol.iterator]||e[`@@iterator`];if(Array.isArray(e)&&(r==null||r===[][Symbol.iterator]||r===[][`@@iterator`]))return e;if(r!=null){for(var t,n=[],o=r.call(e);!(t=o.next()).done;)n.push(t.value);return n}}function _arrayLikeToArray(e,r){(r==null||r>e.length)&&(r=e.length);for(var t=0,n=Array(r);t<r;t++)n[t]=e[t];return n}function _regeneratorValues(e){if(e!=null){var r=e[Symbol.iterator||`@@iterator`],t=0;if(r)return r.call(e);if(`function`==typeof e.next)return e;if(!isNaN(e.length))return{next:function(){return e&&t>=e.length&&(e=void 0),{value:e&&e[t++],done:!e}}}}throw TypeError(_typeof(e)+` is not iterable`)}function _regenerator(){var v,e,r=Symbol,t=r.iterator||`@@iterator`,n=r.toStringTag||`@@toStringTag`;function w(r,t,n,i){var u=Object.create((t&&t.prototype instanceof a?t:a).prototype);return _regeneratorDefine2(u,`_invoke`,function(r,t,n){var i,u,c,f=0,l=n||[],y=!1,s={p:0,n:0,v,a,f:a.bind(v,4),d:function(e,r){return i=e,u=0,c=v,s.n=r,o}};function a(r,t){for(u=r,c=t,e=0;!y&&f&&!n&&e<l.length;e++){var n,a=l[e],i=s.p,p=a[2];r>3?(n=p===t)&&(c=a[(u=a[4])?5:(u=3,3)],a[4]=a[5]=v):a[0]<=i&&((n=r<2&&i<a[1])?(u=0,s.v=t,s.n=a[1]):i<p&&(n=r<3||a[0]>t||t>p)&&(a[4]=r,a[5]=t,s.n=p,u=0))}if(n||r>1)return o;throw y=!0,t}return function(n,l,p){if(f>1)throw TypeError(`Generator is already running`);for(y&&l===1&&a(l,p),u=l,c=p;(e=u<2?v:c)||!y;){i||(u?(u>1&&(s.n=u<3?-1:c),a(u,c)):s.v=c);try{if(f=2,i){if(u||(n=`next`),e=i[n]){if(!(e=e.call(i,c)))throw TypeError(`iterator result is not an object`);if(!e.done)return e;c=e.value,u<2&&(u=0)}else u===1&&(e=i.return)&&e.call(i),u<2&&(c=TypeError(`The iterator does not provide a '`+n+`' method`),u=1);i=v}else if((e=(y=s.n<0)?c:r.call(t,s))!==o)break}catch(e){i=v,u=1,c=e}finally{f=1}}return{value:e,done:y}}}(r,n,i),!0),u}var o={};function a(){}function i(){}function u(){}e=Object.getPrototypeOf;var c=u.prototype=a.prototype=Object.create([][t]?e(e([][t]())):(_regeneratorDefine2(e={},t,function(){return this}),e));function m(e){return Object.setPrototypeOf?Object.setPrototypeOf(e,u):(e.__proto__=u,_regeneratorDefine2(e,n,`GeneratorFunction`)),e.prototype=Object.create(c),e}return i.prototype=u,_regeneratorDefine2(c,`constructor`,u),_regeneratorDefine2(u,`constructor`,i),i.displayName=`GeneratorFunction`,_regeneratorDefine2(u,n,`GeneratorFunction`),_regeneratorDefine2(c),_regeneratorDefine2(c,n,`Generator`),_regeneratorDefine2(c,t,function(){return this}),_regeneratorDefine2(c,`toString`,function(){return`[object Generator]`}),(_regenerator=function(){return{w,m}})()}function _regeneratorDefine2(e,r,t,n){var o=Object.defineProperty;try{o({},``,{})}catch{o=0}_regeneratorDefine2=function(e,r,t,n){function a(r,t){_regeneratorDefine2(e,r,function(e){return this._invoke(r,t,e)})}r?o?o(e,r,{value:t,enumerable:!n,configurable:!n,writable:!n}):e[r]=t:(a(`next`,0),a(`throw`,1),a(`return`,2))},_regeneratorDefine2(e,r,t,n)}var _marked=_regenerator().m(inner),_marked2=_regenerator().m(outer),log=[];function inner(e){var r,t;return _regenerator().w(function(n){for(;;)switch(n.p=n.n){case 0:n.p=0,n.n=1;return e;case 1:r=n.v,log.push(`got`+r);return n.d(_regeneratorValues([e+1,e+2]),2);case 2:return n.a(2,`done`);case 3:n.p=3,t=n.v,log.push(`caught`+t),n.n=4;return`recovered`;case 4:n.p=4,log.push(`finally`);return n.f(4);case 5:return n.a(2)}},_marked,null,[[0,3,4,5]])}function outer(){var e,r;return _regenerator().w(function(n){for(;;)switch(n.n){case 0:return n.d(_regeneratorValues(inner(1)),1);case 1:if((e=n.v)!==`done`){n.n=2;break}n.n=2;return e;case 2:r=0;case 3:if(!(r<3)){n.n=6;break}if(r!==1){n.n=4;break}return n.a(3,5);case 4:n.n=5;return r;case 5:r++,n.n=3;break;case 6:n.n=7;return`ask`;case 7:n.n=n.v===`a`?8:9;break;case 8:return n.a(2,`A`);case 9:return n.d(_regeneratorValues([7,8]),10);case 10:return n.a(2)}},_marked2)}var run=function(e){var r=outer(),t=[],n=r.next();while(!n.done)t.push(n.value),n=r.next(e);return t.concat(n.value).join()};console.log(run(`a`),run(`b`));var it=inner(5);it.next(),console.log(it.throw(`x`).value,JSON.stringify(it.return(`r`)),it.next().done);var object={each:_regenerator().m(function e(){return _regenerator().w(function(e){for(;;)switch(e.n){case 0:e.n=1;return this.v;case 1:return e.a(2)}},e,this)}),v:3};console.log(_toConsumableArray(object.each()).join(),log.join());
+function _typeof(e){return _typeof=`symbol`==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},_typeof(e)}function _toConsumableArray(e){var r=_iterableToArray(e);return r===e?_arrayLikeToArray(e):r||_unsupportedIterableToArray(e)||_nonIterableSpread()}function _nonIterableSpread(){throw TypeError(`Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.`)}function _unsupportedIterableToArray(e,r){if(e){if(`string`==typeof e)return _arrayLikeToArray(e,r);var t={}.toString.call(e).slice(8,-1);return t===`Object`&&e.constructor&&(t=e.constructor.name),t===`Map`||t===`Set`?Array.from(e):t===`Arguments`||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)?_arrayLikeToArray(e,r):void 0}}function _iterableToArray(e){var r=e[Symbol.iterator]||e[`@@iterator`];if(Array.isArray(e)&&(r==null||r===[][Symbol.iterator]||r===[][`@@iterator`]))return e;if(r!=null){for(var t,n=[],o=r.call(e);!(t=o.next()).done;)n.push(t.value);return n}}function _arrayLikeToArray(e,r){(r==null||r>e.length)&&(r=e.length);for(var t=0,n=Array(r);t<r;t++)n[t]=e[t];return n}function _regeneratorValues(e){if(e!=null){var r=e[Symbol.iterator||`@@iterator`],t=0;if(r)return r.call(e);if(`function`==typeof e.next)return e;if(!isNaN(e.length))return{next:function(){return e&&t>=e.length&&(e=void 0),{value:e&&e[t++],done:!e}}}}throw TypeError(_typeof(e)+` is not iterable`)}function _regenerator(){var v,e,r=Symbol,t=r.iterator||`@@iterator`,n=r.toStringTag||`@@toStringTag`;function w(r,t,n,i){var u=Object.create((t&&t.prototype instanceof a?t:a).prototype);return _regeneratorDefine2(u,`_invoke`,function(r,t,n){var i,u,c,f=0,l=n||[],y=!1,s={p:0,n:0,v,a,f:a.bind(v,4),d:function(e,r){return i=e,u=0,c=v,s.n=r,o}};function a(r,t){for(u=r,c=t,e=0;!y&&f&&!n&&e<l.length;e++){var n,a=l[e],i=s.p,p=a[2];r>3?(n=p===t)&&(c=a[(u=a[4])?5:(u=3,3)],a[4]=a[5]=v):a[0]<=i&&((n=r<2&&i<a[1])?(u=0,s.v=t,s.n=a[1]):i<p&&(n=r<3||a[0]>t||t>p)&&(a[4]=r,a[5]=t,s.n=p,u=0))}if(n||r>1)return o;throw y=!0,t}return function(n,l,p){if(f>1)throw TypeError(`Generator is already running`);for(y&&l===1&&a(l,p),u=l,c=p;(e=u<2?v:c)||!y;){i||(u?(u>1&&(s.n=u<3?-1:c),a(u,c)):s.v=c);try{if(f=2,i){if(u||(n=`next`),e=i[n]){if(!(e=e.call(i,c)))throw TypeError(`iterator result is not an object`);if(!e.done)return e;c=e.value,u<2&&(u=0)}else u===1&&(e=i.return)&&e.call(i),u<2&&(c=TypeError(`The iterator does not provide a '`+n+`' method`),u=1);i=v}else if((e=(y=s.n<0)?c:r.call(t,s))!==o)break}catch(e){i=v,u=1,c=e}finally{f=1}}return{value:e,done:y}}}(r,n,i),!0),u}var o={};function a(){}function i(){}function u(){}e=Object.getPrototypeOf;var c=u.prototype=a.prototype=Object.create([][t]?e(e([][t]())):(_regeneratorDefine2(e={},t,function(){return this}),e));function m(e){return Object.setPrototypeOf?Object.setPrototypeOf(e,u):(e.__proto__=u,_regeneratorDefine2(e,n,`GeneratorFunction`)),e.prototype=Object.create(c),e}return i.prototype=u,_regeneratorDefine2(c,`constructor`,u),_regeneratorDefine2(u,`constructor`,i),i.displayName=`GeneratorFunction`,_regeneratorDefine2(u,n,`GeneratorFunction`),_regeneratorDefine2(c),_regeneratorDefine2(c,n,`Generator`),_regeneratorDefine2(c,t,function(){return this}),_regeneratorDefine2(c,`toString`,function(){return`[object Generator]`}),(_regenerator=function(){return{w,m}})()}function _regeneratorDefine2(e,r,t,n){var o=Object.defineProperty;try{o({},``,{})}catch{o=0}_regeneratorDefine2=function(e,r,t,n){function a(r,t){_regeneratorDefine2(e,r,function(e){return this._invoke(r,t,e)})}r?o?o(e,r,{value:t,enumerable:!n,configurable:!n,writable:!n}):e[r]=t:(a(`next`,0),a(`throw`,1),a(`return`,2))},_regeneratorDefine2(e,r,t,n)}var _marked=_regenerator().m(inner),_marked2=_regenerator().m(outer),log=[];function inner(e){var r,t;return _regenerator().w(function(n){for(;;)switch(n.p=n.n){case 0:n.p=0,n.n=1;return e;case 1:r=n.v,log.push(`got`+r);return n.d(_regeneratorValues([e+1,e+2]),2);case 2:return n.a(2,`done`);case 3:n.p=3,t=n.v,log.push(`caught`+t),n.n=4;return`recovered`;case 4:n.p=4,log.push(`finally`);return n.f(4);case 5:return n.a(2)}},_marked,null,[[0,3,4,5]])}function outer(){var e,r;return _regenerator().w(function(t){for(;;)switch(t.n){case 0:return t.d(_regeneratorValues(inner(1)),1);case 1:if((e=t.v)!==`done`){t.n=2;break}t.n=2;return e;case 2:r=0;case 3:if(!(r<3)){t.n=6;break}if(r!==1){t.n=4;break}return t.a(3,5);case 4:t.n=5;return r;case 5:r++,t.n=3;break;case 6:t.n=7;return`ask`;case 7:t.n=t.v===`a`?8:9;break;case 8:return t.a(2,`A`);case 9:return t.d(_regeneratorValues([7,8]),10);case 10:return t.a(2)}},_marked2)}var run=function(e){var r=outer(),t=[],n=r.next();while(!n.done)t.push(n.value),n=r.next(e);return t.concat(n.value).join()};console.log(run(`a`),run(`b`));var it=inner(5);it.next(),console.log(it.throw(`x`).value,JSON.stringify(it.return(`r`)),it.next().done);var object={each:_regenerator().m(function e(){return _regenerator().w(function(e){for(;;)switch(e.n){case 0:e.n=1;return this.v;case 1:return e.a(2)}},e,this)}),v:3};console.log(_toConsumableArray(object.each()).join(),log.join());
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code

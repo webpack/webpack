@@ -87,7 +87,7 @@ length 416, sha256 61ed379a98158ad7
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
 
 ```
-.p{color:red}.p .c0{z-index:0}.p .c1{z-index:1}.p .c2{z-index:2}.p .c3{z-index:3}.p .a{top:0}.q{.b{top:0}color:red;.d0{left:0}.d1{left:1px}.d2{left:2px}}
+.p .a{top:0}.p{color:red}.p .c0{z-index:0}.p .c1{z-index:1}.p .c2{z-index:2}.p .c3{z-index:3}.p .a,.q .b{top:0}.q{color:red}.q .d0{left:0}.q .d1{left:1px}.q .d2{left:2px}
 ```
 
 ## prints {"mode":"copy"}: code

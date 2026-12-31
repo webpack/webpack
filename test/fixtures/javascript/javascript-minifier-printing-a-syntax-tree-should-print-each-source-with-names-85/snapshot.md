@@ -88,11 +88,9 @@ export { "a b" as g } from "d";
 export * as "a b" from "c";
 export { a };
 export { b as "h" };
-export * from "x"with{
-  type: "json"
-};
-export { y } from "z"with{ type: "json" };
-import j from "k"with{ __proto__: "x" };
+export * from "x" with { type: "json" };
+export { y } from "z" with { type: "json" };
+import j from "k" with { __proto__: "x" };
 ```
 
 ## prints {"mode":"minify"}: code

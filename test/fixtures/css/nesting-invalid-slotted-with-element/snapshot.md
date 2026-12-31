@@ -62,5 +62,5 @@ Stylesheet[0,64]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
 
 ```
-:not(:not(:before,:slotted(a)#\ ,[a='"'])) *{border-style:solid ridge}
+:not(:not([a='"'],:before,:slotted(a)#\ )) *{border-style:solid ridge}
 ```

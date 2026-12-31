@@ -127,7 +127,7 @@ throws: Deleting local variable in strict mode (26:8)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var trace=[];function after(test){try{return"returned"}finally{trace.push("finally")}}function looped(items){var item="first";for(item of items)trace.push(item)}function destructured(pair){var head=0;[head]=pair,trace.push(head)}function deleted(){return!1}console.log(after(),looped(["a","b"]),destructured([7]),deleted()),console.log(trace.join());
+var trace=[];function after(test){try{return"returned"}finally{trace.push("finally")}}function looped(items){var item="first";for(item of items)trace.push(item)}function destructured(pair){var head=0;[head]=pair,trace.push(head)}function deleted(){return!1}console.log(after(()=>!0),looped(["a","b"]),destructured([7]),deleted()),console.log(trace.join());
 ```
 
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false}: code

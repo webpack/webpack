@@ -10,7 +10,7 @@ exports[`ConfigCacheTestCases optimization minify-javascript exported tests mini
 
 exports[`ConfigCacheTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve assignments when joining bare declarations across blocks 1`] = `"function joined(flag,calls){if(flag)var extra=calls.push(1);calls.push(2);var result=calls.push(3);return[calls.push(4),extra,result]}"`;
 
-exports[`ConfigCacheTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve assignments when joining bare declarations across blocks 2`] = `"function e(e,t){if(e)var r=t.push(1);t.push(2);var n=t.push(3);return[t.push(4),r,n]}"`;
+exports[`ConfigCacheTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve assignments when joining bare declarations across blocks 2`] = `"function e(e,t){if(e)var a=t.push(1);t.push(2);var r=t.push(3);return[t.push(4),a,r]}"`;
 
 exports[`ConfigCacheTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve captured values beside nested functions with their own variables 1`] = `"function capture(make){var source=make();return[function(){var copy=source;return copy.value+copy.value},function(){for(var source=make(),index=0;index<source.value;index++)var copy=index;return copy},()=>make().value]}"`;
 

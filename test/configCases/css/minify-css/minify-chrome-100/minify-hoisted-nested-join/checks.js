@@ -18,7 +18,7 @@ module.exports = {
 		expect(css).toContain(".d{bottom:1px}.d .x,.d .y{bottom:0}");
 		expect(css).toContain(".e .x{margin:0}.e .y{margin:1px}.e .z{margin:0}");
 		expect(css).toContain("@media print{.f .x,.f .y{padding:0}}");
-		expect(css).toContain(".g{top:0;.x{top:0}left:0}");
+		expect(css).toContain(".g,.g .x{top:0}.g{left:0}");
 
 		// The rule a hoist wrote is a neighbor of what stands either side of it.
 		expect(css).toContain(".h,.i .x{color:teal}");

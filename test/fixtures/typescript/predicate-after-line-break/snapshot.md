@@ -71,3 +71,16 @@ function b(c)
           {}
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+type A = (a: string) => asserts a is string;
+function b(c): asserts c is string {}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+type A=(a:string)=>asserts a is string;function b(c):asserts c is string{}
+```

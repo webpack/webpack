@@ -39,7 +39,7 @@ Stylesheet[0,20]
 ## prints {"mode":"minify"}: code
 
 ```
--- >b,->b{c:d}
+->b{c:d}-- >b{c:d}
 ```
 
 ## prints {"mode":"copy"}: code

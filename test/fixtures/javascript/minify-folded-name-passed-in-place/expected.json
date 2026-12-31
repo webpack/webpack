@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(e){return{mapped:e.key||\"default\"}}(u).mapped,function(",
+		"contains": "e=[],u={get key(){return e.push(\"key\"),function(){return this===void 0",
 		"presets": [
 			"default"
 		],

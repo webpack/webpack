@@ -175,3 +175,23 @@ Program[0,200] sourceType="module"
         left: Identifier[183,188] name="maybe"
         right: Identifier[193,198] name="other"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const a = maybe!;
+const b = maybe!.property;
+const c = maybe![0];
+const d = maybe!!;
+const e = call()!.result!;
+maybe! = 1;
+const f = maybe!(1);
+const g = maybe! == other;
+const h = maybe !== other;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const a=maybe!;const b=maybe!.property;const c=maybe![0];const d=maybe!!;const e=call()!.result!;maybe! =1;const f=maybe!(1);const g=maybe! ==other;const h=maybe!==other;
+```

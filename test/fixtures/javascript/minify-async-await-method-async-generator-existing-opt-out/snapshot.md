@@ -48,7 +48,7 @@ Program[0,108] sourceType="module"
 
 ```
 var object = {
-  async* p() {
+  async *p() {
     return await 3;
   },
 };

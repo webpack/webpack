@@ -48,10 +48,10 @@ Program[0,123] sourceType="module"
 try {
   switch (true) {
     case i == 1:
-    console.log("bad");
-    break;
+      console.log("bad");
+      break;
     case false:
-    let i = 1;
+      let i = 1;
   }
 } catch (e) {
   console.log(e instanceof ReferenceError);

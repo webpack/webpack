@@ -141,9 +141,9 @@ function returned(a, b) {
 function switched(a) {
   switch (a) {
     case 1:
-    var unread = note(5);
+      var unread = note(5);
     default:
-    note(6);
+      note(6);
   }
 }
 declared(0);

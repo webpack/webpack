@@ -23,7 +23,7 @@ Program[0,24] sourceType="module"
 ```
 (
   {
-    * foo() {
+    *foo() {
       yield;
     }
   }

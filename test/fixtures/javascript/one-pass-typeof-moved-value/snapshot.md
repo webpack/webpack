@@ -238,13 +238,13 @@ function f(a){var a;return typeof a}function g(a){return typeof a}function h(a){
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("object","function",!1,"object"),console.log(typeof class{[(console.log("key"),"k")](){}});function unset(a,b){return typeof b}console.log(unset(),unset(1,2)),console.log("function"),console.log("function");var held=[1,{k:2}];console.log(held[0],typeof held[1]);function first(x){return typeof x[0]}console.log(first([1]),first(["s"]));
+console.log("object","function",!1,"object"),console.log(typeof class{[(console.log("key"),"k")](){}});function unset(a,b){return typeof b}console.log(unset(),unset(1,2)),console.log("function"),console.log("function");var held=[1,{k:2}];console.log(held[0],typeof held[1]),console.log("number","string");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(a){return typeof a}function g(a){return typeof a}function h(a){return!a}function k(a){return typeof a}console.log(f([]),g(function(){}),h({}),k(/x/));function impure(a){return typeof a}console.log(impure(class{[(console.log("key"),"k")](){}}));function unset(a,b){return typeof b}console.log(unset(),unset(1,2));var listed=[function(){}];console.log(typeof listed[0]);var nested=[[function(){}]];console.log(typeof nested[0][0]);var held=[1,{k:2}];console.log(held[0],typeof held[1]);function first(x){return typeof x[0]}console.log(first([1]),first(["s"]));
+function f(a){return typeof a}function g(a){return typeof a}function h(a){return!a}function k(a){return typeof a}console.log(f([]),g(function(){}),h({}),k(/x/));function impure(a){return typeof a}console.log(impure(class{[(console.log("key"),"k")](){}}));function unset(a,b){return typeof b}console.log(unset([]),unset(1,2));var listed=[function(){}];console.log(typeof listed[0]);var nested=[[function(){}]];console.log(typeof nested[0][0]);var held=[1,{k:2}];console.log(held[0],typeof held[1]);function first(x){return typeof x[0]}console.log(first([1]),first(["s"]));
 ```
 
 ## prints {"mode":"copy"}: code

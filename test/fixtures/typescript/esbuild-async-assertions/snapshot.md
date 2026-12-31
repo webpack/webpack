@@ -83,3 +83,19 @@ Program[0,89] sourceType="module"
       params: Identifier[65,74] name="satisfies"
       body: Identifier[78,87] name="satisfies"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+function f(async?) {
+  g(async as boolean);
+}
+async (as) => as;
+async (satisfies) => satisfies;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+function f(async?){g(async as boolean)}async as=>as;async satisfies=>satisfies;
+```

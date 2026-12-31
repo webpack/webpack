@@ -94,27 +94,27 @@ Program[0,452] sourceType="module"
 function same(value) {
   switch (value) {
     case 1:
-    return value;
+      return value;
     default:
-    console.log("default");
+      console.log("default");
   }
   return value;
 }
 function different(value) {
   switch (value) {
     case 1:
-    return 2;
+      return 2;
     default:
-    console.log("default");
+      console.log("default");
   }
   return value;
 }
 function changes(value) {
   switch (value) {
     case 1:
-    return value;
+      return value;
     default:
-    value = 4;
+      value = 4;
   }
   return value;
 }

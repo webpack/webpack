@@ -136,7 +136,7 @@ for (;;) if (a) break; else b();
 l: if (a) break l; else b();
 switch (a) {
   case 1:
-  if (b) break; else c();
+    if (b) break; else c();
 }
 ```
 

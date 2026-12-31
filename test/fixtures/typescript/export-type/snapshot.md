@@ -112,3 +112,22 @@ Program[0,231] sourceType="module"
       id: Identifier[224,225] name="e"
       init: Literal[228,229] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+export type { A, B } from "./types";
+export type * from "./all";
+export type * as Namespace from "./namespace";
+export type Alias = string;
+export { type C, d } from "./mixed";
+export { e, type F };
+export { type G };
+const e = 1;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+export type{A,B}from"./types";export type*from"./all";export type*as Namespace from"./namespace";export type Alias=string;export{type C,d}from"./mixed";export{e,type F};export{type G};const e=1;
+```

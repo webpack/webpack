@@ -15,3 +15,15 @@ Program[0,34] sourceType="module"
         left: Identifier[22,27] name="Other"
         right: Identifier[28,32] name="Name"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+export import Alias = Other.Name;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+export import Alias=Other.Name;
+```

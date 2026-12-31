@@ -65,7 +65,7 @@ if((()=>console.log("effect"))(),true){}else{var c=1;for(var c;unknownGlobal&&tr
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-if(console.log(`effect`),0)var c,c,d;console.log(c,d);
+console.log(`effect`);var c,d;console.log(c,d);
 ```
 
 ## prints {"mode":"copy"}: code

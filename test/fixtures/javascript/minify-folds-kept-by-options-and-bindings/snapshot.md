@@ -194,10 +194,10 @@ function chosen(w) {
   var u;
   switch (w) {
     case 1:
-    u = 1;
-    break;
+      u = 1;
+      break;
     default:
-    u = 2;
+      u = 2;
   }
   return u;
 }

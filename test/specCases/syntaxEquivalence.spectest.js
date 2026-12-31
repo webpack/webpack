@@ -1973,7 +1973,7 @@ const LOWERING_FIXTURES = [
 		name: "nesting",
 		// The rules the lowering writes on their own, which the source states
 		// inside the one they were written in.
-		produces: ["a b{", "a.x{", ":is(a,section) p{", "main>i{", ":is(a b) c{"],
+		produces: ["a b{", "a.x{", ":is(a,section) p{", "main>i{", "a b c{"],
 		css:
 			"a{color:red;& b{color:blue}&.x{color:green}}" +
 			"a,section{& p{color:teal}}" +

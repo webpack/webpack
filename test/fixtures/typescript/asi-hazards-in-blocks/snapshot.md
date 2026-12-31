@@ -104,3 +104,26 @@ Program[0,114] sourceType="module"
       body[2]: ExpressionStatement[108,111]
         expression: Literal[109,110] value=3 raw="3"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+{
+  interface Shape {}
+  1;
+}
+if (condition) {}
+interface Other {}
+2;
+function f() {
+  let x;
+  interface Inner {}
+  3;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+{interface Shape{}1}if(condition){}interface Other{}2;function f(){let x;interface Inner{}3}
+```

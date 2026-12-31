@@ -271,72 +271,72 @@ function id(value) {
 function apart(value) {
   switch (id(value)) {
     case 1:
-    console.log("one or three");
-    break;
+      console.log("one or three");
+      break;
     case 2:
-    console.log("two or nine");
-    break;
+      console.log("two or nine");
+      break;
     case 3:
     case 4:
-    console.log("one or three");
-    break;
+      console.log("one or three");
+      break;
     case 9:
-    console.log("two or nine");
-    break;
+      console.log("two or nine");
+      break;
     case 5:
     case 6:
-    console.log("one or three");
-    break;
+      console.log("one or three");
+      break;
   }
 }
 function returns(value) {
   switch (id(value)) {
     case 1:
-    return "odd";
+      return "odd";
     case 2:
-    return "even";
+      return "even";
     case 3:
-    return "odd";
+      return "odd";
     case 4:
-    return "even";
+      return "even";
   }
   return "none";
 }
 function lastWithoutBreak(value) {
   switch (id(value)) {
     case 1:
-    console.log("first");
-    break;
+      console.log("first");
+      break;
     case 2:
-    console.log("second");
-    break;
+      console.log("second");
+      break;
     case 3:
-    console.log("first");
+      console.log("first");
   }
 }
 function passesOverCall(value, other) {
   switch (id(value)) {
     case 1:
-    console.log("same");
-    break;
+      console.log("same");
+      break;
     case id(other):
-    console.log("other");
-    break;
+      console.log("other");
+      break;
     case 3:
-    console.log("same");
-    break;
+      console.log("same");
+      break;
   }
 }
 function fallenInto(value) {
   switch (id(value)) {
     case 1:
-    console.log("same");
-    break;
+      console.log("same");
+      break;
     case 2:
-    console.log("two");
+      console.log("two");
     case 3:
-    console.log("same");
-    break;
+      console.log("same");
+      break;
   }
 }
 for (var i = 0; i < 10; i++) {
@@ -358,7 +358,7 @@ var seen=[];function id(value){seen.push(value);return value}function apart(valu
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var seen=[];function id(value){return seen.push(value),value}function apart(value){switch(id(value)){case 1:case 3:case 4:case 5:case 6:console.log("one or three");break;case 2:case 9:console.log("two or nine")}}function returns(value){switch(id(value)){case 1:case 3:return"odd";case 2:case 4:return"even"}return"none"}function lastWithoutBreak(value){switch(id(value)){case 1:case 3:console.log("first");break;case 2:console.log("second")}}function passesOverCall(value,other){switch(id(value)){case 1:console.log("same");break;case id(other):console.log("other");break;case 3:console.log("same")}}function fallenInto(value){switch(id(value)){case 1:console.log("same");break;case 2:console.log("two");case 3:console.log("same")}}for(var i=0;i<10;i++)apart(i),console.log(returns(i)),lastWithoutBreak(i),passesOverCall(i,3),fallenInto(i);console.log(seen.join());
+var seen=[];function id(value){return seen.push(value),value}for(var i=0;i<10;i++)!function(value){switch(id(value)){case 1:case 3:case 4:case 5:case 6:console.log("one or three");break;case 2:case 9:console.log("two or nine")}}(i),console.log(function(value){switch(id(value)){case 1:case 3:return"odd";case 2:case 4:return"even"}return"none"}(i)),function(value){switch(id(value)){case 1:case 3:console.log("first");break;case 2:console.log("second")}}(i),function(value){switch(id(value)){case 1:console.log("same");break;case id(3):console.log("other");break;case 3:console.log("same")}}(i),function(value){switch(id(value)){case 1:console.log("same");break;case 2:console.log("two");case 3:console.log("same")}}(i);console.log(seen.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

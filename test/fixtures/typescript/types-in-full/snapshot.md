@@ -562,3 +562,56 @@ let t                         , u       ;
 ;                                                         
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let a: abstract new <T>(x: T) => T;
+let b: new () => void;
+let c: (
+  this: Window,
+  { x, y }: Point,
+  [z]?: number[],
+  ...rest: string[]
+) => asserts x is string;
+let d: typeof import("a", { with: { type: "json" } }).b.c<string>;
+let e: typeof this.key;
+let f: import("a").B<C>["d"][];
+let g: "a" | -1 | 2n | true | null | `b` | `c${string}d${number}`;
+let h: A & (B | C);
+let i: [first: string, second?: number, ...rest: string[]];
+let j: [string, number?, ...string[]];
+let k: { readonly [K in keyof T as `get${K}`]?: T[K] };
+let l: { -readonly [K in T]-?: U };
+let m: { +readonly [K in T]+?: U };
+let n: { [K in T] };
+let o: {
+  (x): y;
+  new (x): y;
+  <T>(x: T): T;
+  new <T>(x: T): T;
+  get a(): T;
+  set a(v: T);
+  readonly b?: T;
+  readonly;
+  [key: string]: T;
+  c?<T>(): T;
+  [Symbol.iterator](): T;
+  d: T;
+  1: T;
+};
+let p: T extends (infer U extends string)[] ? U : T extends infer V ? V : never;
+let q: unique symbol, r: readonly string[], s: keyof typeof a;
+let t: (x: any) => x is string, u: any.b;
+type Name = intrinsic;
+type Intrinsic = intrinsic.name;
+function assertThis(this: T): asserts this;
+function isThis(): this is T;
+interface Call<in T, out U, in out V> extends A.B<T>, C {}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let a:abstract new<T>(x:T)=>T;let b:new()=>void;let c:(this:Window,{x,y}:Point,[z]?:number[],...rest:string[])=>asserts x is string;let d:typeof import("a",{with:{type:"json"}}).b.c<string>;let e:typeof this.key;let f:import("a").B<C>["d"][];let g:"a"|-1|2n|true|null|`b`|`c${string}d${number}`;let h:A&(B|C);let i:[first:string,second?:number,...rest:string[]];let j:[string,number?,...string[]];let k:{readonly[K in keyof T as`get${K}`]?:T[K]};let l:{-readonly[K in T]-?:U};let m:{+readonly[K in T]+?:U};let n:{[K in T]};let o:{(x):y;new(x):y;<T>(x:T):T;new<T>(x:T):T;get a():T;set a(v:T);readonly b?:T;readonly;[key:string]:T;c?<T>():T;[Symbol.iterator]():T;d:T;1:T};let p:T extends(infer U extends string)[]?U:T extends infer V?V:never;let q:unique symbol,r:readonly string[],s:keyof typeof a;let t:(x:any)=>x is string,u:any.b;type Name=intrinsic;type Intrinsic=intrinsic.name;function assertThis(this:T):asserts this;function isThis():this is T;interface Call<in T,out U,in out V>extends A.B<T>,C{}
+```

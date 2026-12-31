@@ -127,3 +127,18 @@ Program[0,162] sourceType="module"
       argument: Identifier[154,155] name="i"
     body: BlockStatement[159,161]
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+for (const item of items as string[]) {}
+for (const key in object as object) {}
+for (let i: number = 0; i < 10; i++) {}
+for (let i = 0 as number; i < 10; i++) {}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+for(const item of items as string[]){}for(const key in object as object){}for(let i:number=0;i<10;i++){}for(let i=0 as number;i<10;i++){}
+```

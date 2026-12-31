@@ -63,7 +63,7 @@ Program[0,204] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import a, * as b from "c"with{ type: "json" };
+import a, * as b from "c" with { type: "json" };
 export { a };
 export * from "d";
 class E {

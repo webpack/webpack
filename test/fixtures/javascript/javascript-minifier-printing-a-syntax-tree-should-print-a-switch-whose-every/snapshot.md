@@ -30,7 +30,7 @@ Program[0,36] sourceType="module"
 var a = 1, b = 2;
 switch (a--) {
   default:
-  b++;
+    b++;
 }
 ```
 

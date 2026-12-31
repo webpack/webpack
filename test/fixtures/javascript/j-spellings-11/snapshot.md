@@ -70,20 +70,17 @@ Program[0,230] sourceType="module"
 ```
 function f(a, q) {
   switch (a) {
-    default:
-    {
+    default: {
       console.log(1);
       break;
     }
-    case 1:
-    {
+    case 1: {
       console.log(2);
       break;
     }
   }
   switch (q) {
-    case 2:
-    {
+    case 2: {
       let y = a + 1;
       console.log(y, y);
       break;

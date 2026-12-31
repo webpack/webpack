@@ -1173,6 +1173,13 @@ const EXPECTED = [
 		why: "asm.js reads a number's spelling, so the printer keeps it as written"
 	},
 	{
+		relation: "acorn",
+		contains: "acorn 1152921504606847000",
+		source:
+			"test/configCases/optimization/minify-javascript/minify-astral-names-and-big-literals/index.js",
+		why: "acorn adds up a `0x`, `0o` or `0b` literal's digits, which rounds more than once past the safe integers"
+	},
+	{
 		relation: "idempotence",
 		contains: "return 3*(",
 		source: "Swagger UI 5 (bundle)",

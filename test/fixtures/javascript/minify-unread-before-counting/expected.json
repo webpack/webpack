@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "(t=>t+1)(value(1))),log(\"flag\",void 0),log(\"link\",value(5)),log(\"throw",
+		"presets": [
+			"default"
+		],
+		"why": "an arrow function moved into the one call of its parameter is called there, which only another pass unwraps"
+	}
+]

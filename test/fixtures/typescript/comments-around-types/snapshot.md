@@ -82,3 +82,18 @@ Program[0,203] sourceType="module"
     typeAnnotation: TSLiteralType[200,201]
       literal: Literal[200,201] value=1 raw="1"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let x: T = 1;
+function f(a: number): void {}
+interface I {}
+type T = 1;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let x:T=1;function f(a:number):void{}interface I{}type T=1;
+```

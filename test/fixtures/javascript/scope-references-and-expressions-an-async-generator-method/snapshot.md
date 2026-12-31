@@ -28,7 +28,7 @@ Program[0,47] sourceType="module"
 
 ```
 const o = {
-  async* m() {
+  async *m() {
     await a;
     yield b;
   },

@@ -1,0 +1,5 @@
+[
+	{ "mode": "minify", "environment": { "browsers": ["chrome 100"] } },
+	{ "mode": "minify", "environment": { "browsers": ["chrome 60", "safari 11"] } },
+	{ "mode": "minify", "environment": { "browsers": ["chrome 20", "safari 6"] } }
+]

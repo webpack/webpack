@@ -31,10 +31,10 @@ Program[0,158] sourceType="module"
 ```
 for (;run(1);) switch (run(2)) {
   case 1:
-  0;
-  break;
+    0;
+    break;
   default:
-  0;
+    0;
 }
 ```
 

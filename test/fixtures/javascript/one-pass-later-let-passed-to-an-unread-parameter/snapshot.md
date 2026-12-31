@@ -126,7 +126,7 @@ function sink(){console.log("sink")}try{later,sink();let later=1}catch(e){consol
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function sink(){console.log("sink")}try{later,sink();let later=1}catch(e){console.log(e.name)}try{later,sink();let later=1}catch(e){console.log(e.name)}
+function sink(){console.log("sink")}try{(input=>sink(input))(later);let later=1}catch(e){console.log(e.name)}try{!function(input){sink(input)}(later);let later=1}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"copy"}: code

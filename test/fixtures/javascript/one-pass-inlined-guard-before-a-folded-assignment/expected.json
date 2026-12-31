@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "f.y=2,console.log(f.y);",
+		"contains": "var f={y:1};f.y=2,console.log(f.y);",
 		"presets": [
 			"default"
 		],

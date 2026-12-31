@@ -714,7 +714,7 @@ it("should preserve reads of a loop binding in its own iterable", () => {
 it("should preserve iteration when enumerating an array with a spread", () => {
   let iterations = 0;
   const iterable = {
-    * [Symbol.iterator]() {
+    *[Symbol.iterator]() {
       iterations++;
       yield 4;
       yield 5;

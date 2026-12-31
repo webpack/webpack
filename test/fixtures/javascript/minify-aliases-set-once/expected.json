@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "r=e,a,t,l;log(\"declared\",r.size+r.step,r.size),value(0),log(\"late\",e.s",
+		"presets": [
+			"default"
+		],
+		"why": "an inner parameter named like the variable an alias is set to keeps the alias, and takes another name only once mangled"
+	}
+]

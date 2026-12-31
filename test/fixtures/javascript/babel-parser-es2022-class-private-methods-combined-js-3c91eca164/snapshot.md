@@ -54,7 +54,7 @@ Program[0,160] sourceType="module"
 ```
 class Foo {
   a=1;
-  * #a() {
+  *#a() {
     yield bar();
   }
   #b=2;

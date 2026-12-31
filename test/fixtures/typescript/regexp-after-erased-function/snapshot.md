@@ -95,3 +95,17 @@ Program[0,69] sourceType="module"
             property: Identifier[60,64] name="test"
           arguments: Identifier[65,66] name="z"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+function f(): void {}
+/re/g.test(z);
+let x = (y as any) / re / g.test(z);
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+function f():void{}/re/g.test(z);let x=(y as any)/re/g.test(z);
+```

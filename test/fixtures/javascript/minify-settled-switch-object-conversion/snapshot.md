@@ -75,10 +75,10 @@ let i = {
 };
 switch (true) {
   case i == 3:
-  events.push("bad");
-  break;
+    events.push("bad");
+    break;
   case i == 1:
-  events.push("match");
+    events.push("match");
 }
 console.log(events.join("|"));
 ```

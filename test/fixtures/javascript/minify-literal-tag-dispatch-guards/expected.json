@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "\"error\"===n?3:2:1}).join(\",\")),console.log(n.map(function(n){return\"lo",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

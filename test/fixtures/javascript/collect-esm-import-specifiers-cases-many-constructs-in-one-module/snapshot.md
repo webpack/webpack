@@ -93,7 +93,7 @@ export * as ns from "./b";
 const r = /['"`]/g.test(a) / 2;
 const t = `${{ x: "}" }.x}${`${import("./c")}`}`;
 if (a) /"/.test(b);
-export { d } from "./d"with{ type: "json" };
+export { d } from "./d" with { type: "json" };
 const f = async () => (await import("./e")).default;
 export default class {
   import() {}

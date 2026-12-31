@@ -314,8 +314,8 @@ function fromTry() {
 function fromSwitch() {
   switch (1) {
     case 1:
-    "use strict";
-    console.log("switch");
+      "use strict";
+      console.log("switch");
   }
   return this === undefined;
 }

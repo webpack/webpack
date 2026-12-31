@@ -6590,15 +6590,19 @@ declare class CssLoadingRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "concatenated"
 		| "consume-shared"
+		| "container-entry"
 		| "context"
 		| "css"
 		| "delegated"
 		| "dll"
 		| "external"
+		| "fallback"
 		| "html"
+		| "lazy-compilation-proxy"
 		| "normal"
 		| "provide-shared"
 		| "raw"
+		| "raw-data-url"
 		| "remote"
 		| "runtime"
 	>;
@@ -12497,15 +12501,19 @@ declare class ExternalModule extends Module<ExternalModuleState> {
 	static KINDS: Set<
 		| "concatenated"
 		| "consume-shared"
+		| "container-entry"
 		| "context"
 		| "css"
 		| "delegated"
 		| "dll"
 		| "external"
+		| "fallback"
 		| "html"
+		| "lazy-compilation-proxy"
 		| "normal"
 		| "provide-shared"
 		| "raw"
+		| "raw-data-url"
 		| "remote"
 		| "runtime"
 	>;
@@ -13554,15 +13562,19 @@ declare class GetChunkFilenameRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "concatenated"
 		| "consume-shared"
+		| "container-entry"
 		| "context"
 		| "css"
 		| "delegated"
 		| "dll"
 		| "external"
+		| "fallback"
 		| "html"
+		| "lazy-compilation-proxy"
 		| "normal"
 		| "provide-shared"
 		| "raw"
+		| "raw-data-url"
 		| "remote"
 		| "runtime"
 	>;
@@ -21291,6 +21303,11 @@ declare interface JavascriptReadOptions {
 	sourceType?: "commonjs" | "event-handler" | "module" | "script";
 
 	/**
+	 * whether to read TypeScript, as `parseProgram` does: `true` walks and prints its types, enums and namespaces too, `"strip"` leaves the JavaScript alone; no `minify` option or plugin goes with either
+	 */
+	typescript?: "strip" | boolean;
+
+	/**
 	 * the format options a print reads, as `minify` reads them under `format`
 	 */
 	format?: GivenFormatOptions;
@@ -22427,15 +22444,19 @@ declare class JsonpChunkLoadingRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "concatenated"
 		| "consume-shared"
+		| "container-entry"
 		| "context"
 		| "css"
 		| "delegated"
 		| "dll"
 		| "external"
+		| "fallback"
 		| "html"
+		| "lazy-compilation-proxy"
 		| "normal"
 		| "provide-shared"
 		| "raw"
+		| "raw-data-url"
 		| "remote"
 		| "runtime"
 	>;
@@ -23756,15 +23777,19 @@ declare class LoadScriptRuntimeModule extends HelperRuntimeModule {
 	static KINDS: Set<
 		| "concatenated"
 		| "consume-shared"
+		| "container-entry"
 		| "context"
 		| "css"
 		| "delegated"
 		| "dll"
 		| "external"
+		| "fallback"
 		| "html"
+		| "lazy-compilation-proxy"
 		| "normal"
 		| "provide-shared"
 		| "raw"
+		| "raw-data-url"
 		| "remote"
 		| "runtime"
 	>;
@@ -26243,15 +26268,19 @@ declare class Module<
 		K extends
 			| "concatenated"
 			| "consume-shared"
+			| "container-entry"
 			| "context"
 			| "css"
 			| "delegated"
 			| "dll"
 			| "external"
+			| "fallback"
 			| "html"
+			| "lazy-compilation-proxy"
 			| "normal"
 			| "provide-shared"
 			| "raw"
+			| "raw-data-url"
 			| "remote"
 			| "runtime"
 	>(kind: K): boolean;
@@ -26384,15 +26413,19 @@ declare class Module<
 	static KINDS: Set<
 		| "concatenated"
 		| "consume-shared"
+		| "container-entry"
 		| "context"
 		| "css"
 		| "delegated"
 		| "dll"
 		| "external"
+		| "fallback"
 		| "html"
+		| "lazy-compilation-proxy"
 		| "normal"
 		| "provide-shared"
 		| "raw"
+		| "raw-data-url"
 		| "remote"
 		| "runtime"
 	>;
@@ -26430,15 +26463,19 @@ declare class ModuleChunkLoadingRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "concatenated"
 		| "consume-shared"
+		| "container-entry"
 		| "context"
 		| "css"
 		| "delegated"
 		| "dll"
 		| "external"
+		| "fallback"
 		| "html"
+		| "lazy-compilation-proxy"
 		| "normal"
 		| "provide-shared"
 		| "raw"
+		| "raw-data-url"
 		| "remote"
 		| "runtime"
 	>;
@@ -28686,15 +28723,19 @@ declare class NormalModule<
 	static KINDS: Set<
 		| "concatenated"
 		| "consume-shared"
+		| "container-entry"
 		| "context"
 		| "css"
 		| "delegated"
 		| "dll"
 		| "external"
+		| "fallback"
 		| "html"
+		| "lazy-compilation-proxy"
 		| "normal"
 		| "provide-shared"
 		| "raw"
+		| "raw-data-url"
 		| "remote"
 		| "runtime"
 	>;
@@ -36116,15 +36157,19 @@ declare class RuntimeModule extends Module {
 	static KINDS: Set<
 		| "concatenated"
 		| "consume-shared"
+		| "container-entry"
 		| "context"
 		| "css"
 		| "delegated"
 		| "dll"
 		| "external"
+		| "fallback"
 		| "html"
+		| "lazy-compilation-proxy"
 		| "normal"
 		| "provide-shared"
 		| "raw"
+		| "raw-data-url"
 		| "remote"
 		| "runtime"
 	>;
@@ -39012,15 +39057,19 @@ declare class StartupEntrypointRuntimeModule extends RuntimeModule {
 	static KINDS: Set<
 		| "concatenated"
 		| "consume-shared"
+		| "container-entry"
 		| "context"
 		| "css"
 		| "delegated"
 		| "dll"
 		| "external"
+		| "fallback"
 		| "html"
+		| "lazy-compilation-proxy"
 		| "normal"
 		| "provide-shared"
 		| "raw"
+		| "raw-data-url"
 		| "remote"
 		| "runtime"
 	>;
@@ -44923,6 +44972,7 @@ declare namespace exports {
 		): Promise<{ code: string; map?: SourceMap; extractedComments?: string[] }>;
 		export namespace jsMinify {
 			export let supportsWorkerThreads: () => boolean;
+			export let getMinPoolInputSize: (workers: number) => number;
 			export let getMinimizerVersion: () => string;
 			export let getTypes: () => string[];
 			export let filter: (name: string) => boolean;
@@ -45488,7 +45538,6 @@ declare namespace exports {
 					isIdentifierChar: (character: string) => boolean;
 					isIdentifierStartBroad: (character: string) => boolean;
 					isIdentifierCharBroad: (character: string) => boolean;
-					isIdentifierCharacter: (character: string) => boolean;
 					isIdentifierString: (
 						str: string,
 						allowSurrogates?: boolean
@@ -45806,6 +45855,7 @@ declare namespace exports {
 		}>;
 		export namespace cssMinify {
 			export let supportsWorkerThreads: () => boolean;
+			export let getMinPoolInputSize: (workers: number) => number;
 			export let getBannerPosition: () => "end";
 			export let getTypes: () => string[];
 			export let getEmbeddedTypes: () => string[];
@@ -46069,6 +46119,7 @@ declare namespace exports {
 		}>;
 		export namespace htmlMinify {
 			export let supportsWorkerThreads: () => boolean;
+			export let getMinPoolInputSize: () => number;
 			export let getTypes: () => string[];
 			export let getEmbeddedTypes: () => string[];
 			export let filter: (name: string) => boolean;

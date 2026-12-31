@@ -123,18 +123,18 @@ if (a()) run(3); else {
 for (;run(4);) run(5);
 switch (a()) {
   case 0:
-  (() => 0)();
-  0;
-  break;
+    (() => 0)();
+    0;
+    break;
   default:
-  run(6);
+    run(6);
 }
 switch (a()) {
   case b:
-  run(7);
-  break;
+    run(7);
+    break;
   default:
-  run(8);
+    run(8);
 }
 try {} finally {}
 run(11);

@@ -77,11 +77,11 @@
 			"mangle": true
 		},
 		"phases": [
-			"console.log(function(){let n=\"\u00e9\",l=2;return`${n}${l}`}());",
-			"console.log(\"\u00e92\");",
-			"console.log(function(){let n=\"\u00e9\",l=2;return`${n}${l}`}());",
-			"console.log(function(){let n=\"\u00e9\",l=2;return`${n}${l}`}());",
-			"console.log(function(){let n=\"\u00e9\",l=2;return`${n}${l}`}());"
+			"console.log(function(){let n=\"é\",l=2;return`${n}${l}`}());",
+			"console.log(\"é2\");",
+			"console.log(function(){let n=\"é\",l=2;return`${n}${l}`}());",
+			"console.log(function(){let n=\"é\",l=2;return`${n}${l}`}());",
+			"console.log(function(){let n=\"é\",l=2;return`${n}${l}`}());"
 		]
 	},
 	{
@@ -111,11 +111,11 @@
 			"mangle": true
 		},
 		"phases": [
-			"console.log(function(){let n=\"\ud83d\ude00\",l=2;return`${n}${l}`}());",
-			"console.log(\"\ud83d\ude002\");",
-			"console.log(function(){let n=\"\ud83d\ude00\",l=2;return`${n}${l}`}());",
-			"console.log(function(){let n=\"\ud83d\ude00\",l=2;return`${n}${l}`}());",
-			"console.log(function(){let n=\"\ud83d\ude00\",l=2;return`${n}${l}`}());"
+			"console.log(function(){let n=\"😀\",l=2;return`${n}${l}`}());",
+			"console.log(\"😀2\");",
+			"console.log(function(){let n=\"😀\",l=2;return`${n}${l}`}());",
+			"console.log(function(){let n=\"😀\",l=2;return`${n}${l}`}());",
+			"console.log(function(){let n=\"😀\",l=2;return`${n}${l}`}());"
 		]
 	},
 	{

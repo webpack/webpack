@@ -20,10 +20,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
-		[
-			"swc minifier: fixture/issues/6175/1/input.js",
-			"swc minifier: benches-full/three.js"
-		]
+		["swc minifier: benches-full/three.js"]
 	],
 	[
 		"oxc drops more unused expressions, as oxc's `peephole/remove_unused_expression.rs` tests show",
@@ -68,7 +65,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
-		["swc minifier: fixture/issues/7241/input.js"]
+		[]
 	],
 	[
 		"oxc goes further than webpack on what terser's `conditionals` tests cover",
@@ -84,7 +81,10 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc's mangler picks shorter or better-compressing names",
-		["swc minifier: fixture/projects/yui/14/input.js"]
+		[
+			"swc minifier: fixture/projects/yui/14/input.js",
+			"terser compress: drop-unused/class_used_within_itself_7_var_expname"
+		]
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, or an alias of another binding",
@@ -153,9 +153,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"webpack keeps a free global read inside an arrow: a getter may observe the arrow as its caller",
-		[
-			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:37c77db7"
-		]
+		[]
 	],
 	[
 		"oxc runs a sequence's first expressions before the call it is an argument of; webpack leaves the whole sequence in the argument",

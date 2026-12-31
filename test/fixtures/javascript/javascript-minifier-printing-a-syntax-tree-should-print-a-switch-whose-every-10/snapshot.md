@@ -26,9 +26,9 @@ Program[0,45] sourceType="module"
 ```
 switch (x()) {
   default:
-  g();
-  break;
-  function q() {}
+    g();
+    break;
+    function q() {}
 }
 ```
 

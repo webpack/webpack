@@ -158,3 +158,30 @@ Program[0,158] sourceType="module"
   body[15]: ExpressionStatement[154,157]
     expression: Literal[155,156] value=3 raw="3"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+let a;
+interface Shape {}
+1;
+let b;
+type Alias = 1;
+[1];
+let c;
+declare const value: 1;
+-1;
+let d;
+type First = 1;
+type Second = 2;
+2;
+let e;
+interface Other {}
+3;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+let a;interface Shape{}1;let b;type Alias=1;[1];let c;declare const value:1;-1;let d;type First=1;type Second=2;2;let e;interface Other{}3;
+```

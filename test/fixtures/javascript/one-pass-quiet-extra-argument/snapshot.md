@@ -141,13 +141,13 @@ var count=1;function report(){console.log("report")}function run(){report(count)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function run(){console.log("report")}run();run();function late(){try{later,console.log("warn")}catch(error){console.log("dead zone")}}late();let later=2;late();function counted(){console.log(arguments.length)}function pass(){counted(1)}pass();pass();
+console.log("report");console.log("report");function late(){try{later,console.log("warn")}catch(error){console.log("dead zone")}}late();let later=2;late();function counted(){console.log(arguments.length)}counted(1);counted(1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var count=1;function report(){console.log("report")}function run(){report()}run();run();function warn(){console.log("warn")}function late(){try{warn(later)}catch(error){console.log("dead zone")}}late();let later=2;late();function counted(){console.log(arguments.length)}function pass(){counted(count)}pass();pass();
+var count=1;function report(){console.log("report")}function run(){report(count)}run();run();function warn(){console.log("warn")}function late(){try{warn(later)}catch(error){console.log("dead zone")}}late();let later=2;late();function counted(){console.log(arguments.length)}function pass(){counted(count)}pass();pass();
 ```
 
 ## prints {"mode":"copy"}: code

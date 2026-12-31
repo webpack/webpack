@@ -152,3 +152,19 @@ Program[0,168] sourceType="module"
           expressions[1]: Identifier[160,161] name="v"
         alternate: Identifier[165,166] name="w"
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+const a = test ? b : (c) => d;
+const e = test ? (f): g => h : (i): j => k;
+const l = test ? m : (n): o => p;
+const q = test ? r : s;
+const t = test ? (u, v) : w;
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+const a=test?b:(c)=>d;const e=test?(f):g=>h:(i):j=>k;const l=test?m:(n):o=>p;const q=test?r:s;const t=test?(u,v):w;
+```

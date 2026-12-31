@@ -22,8 +22,7 @@ Program[0,37] sourceType="module"
 
 ```
 switch (a()) {
-  default:
-  {
+  default: {
     let y;
   }
 }

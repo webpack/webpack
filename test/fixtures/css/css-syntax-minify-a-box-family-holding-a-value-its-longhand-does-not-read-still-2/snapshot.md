@@ -32,7 +32,7 @@ a{inset:initial}
 ## prints {"mode":"minify","environment":{"browsers":["edge 18"]}}: code
 
 ```
-a{top:initial;right:initial;bottom:initial;left:initial}
+a{top:auto;right:auto;bottom:auto;left:auto}
 ```
 
 ## prints {"mode":"copy"}: code

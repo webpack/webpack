@@ -23,8 +23,7 @@ Program[0,39] sourceType="module"
 
 ```
 switch (a) {
-  case 1:
-  {
+  case 1: {
     using x = y;
   }
 }

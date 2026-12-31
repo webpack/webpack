@@ -95,34 +95,34 @@ Program[0,295] sourceType="module"
 switch (a()) {}
 switch (a) {
   default:
-  break;
+    break;
 }
 switch (a) {
   case 3:
-  b();
+    b();
   case 2:
   case 1:
 }
 switch (a) {
   case 3:
-  b();
-  break;
+    b();
+    break;
   case 2:
-  break;
+    break;
 }
 switch (a) {
   case f():
 }
 switch (a) {
   default:
-  b();
+    b();
 }
 switch (a) {
   case 1:
-  b();
-  break;
+    b();
+    break;
   case 2:
-  c();
+    c();
   case 3:
 }
 if (x) switch (y) {

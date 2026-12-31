@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "{let n=5;o(n);var t=1;o(++t)}{let n=6;o([n,2,2].join(\"\"));var t=2,a=n;",
+		"contains": ";{let l=6;o([l,2,2].join(\"\"));var n=2,t=l;o(++n+\"\"+--t)}console.log(l.",
 		"presets": [
 			"default"
 		],

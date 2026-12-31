@@ -125,28 +125,28 @@ function note(value) {
 }
 switch (1) {
   case 0:
-  var x = 1;
+    var x = 1;
   case empty():
   default:
   case empty(2):
   case 1:
-  console.log("declared", x);
+    console.log("declared", x);
 }
 switch (2) {
   case 0:
-  var y = 1;
+    var y = 1;
   case function () {}():
-  console.log("expression");
-  break;
+    console.log("expression");
+    break;
   case 2:
-  console.log("matched", y);
+    console.log("matched", y);
 }
 switch (3) {
   case empty(note("runs")):
-  console.log("not reached");
-  break;
+    console.log("not reached");
+    break;
   case 3:
-  console.log("third");
+    console.log("third");
 }
 console.log(seen.join());
 ```
@@ -166,7 +166,7 @@ var seen=[];function empty(){}console.log("declared",void 0),console.log("matche
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[],x,y;function empty(){}function note(value){return seen.push(value),value}switch(1){case empty():case empty():}console.log("declared",x),console.log("matched",y),empty(note("runs"))===3?console.log("not reached"):console.log("third"),console.log(seen.join());
+var seen=[],x,y;function empty(){}function note(value){return seen.push(value),value}switch(1){case empty():case empty(2):}console.log("declared",x),console.log("matched",y),empty(note("runs"))===3?console.log("not reached"):console.log("third"),console.log(seen.join());
 ```
 
 ## prints {"mode":"copy"}: code

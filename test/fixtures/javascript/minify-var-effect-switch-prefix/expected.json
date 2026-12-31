@@ -1,10 +1,18 @@
 [
-  {
-    "relation": "idempotence",
-    "contains": "rename-only",
-    "presets": [
-      "default"
-    ],
-    "why": "Compression changes the source character frequencies, so reparsing chooses different short names without changing the structure."
-  }
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "Compression changes the source character frequencies, so reparsing chooses different short names without changing the structure."
+	},
+	{
+		"relation": "second pass",
+		"contains": "=[];function t(){return e.push(\"effect\"),0}var n={valueOf:function(){r",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
 ]

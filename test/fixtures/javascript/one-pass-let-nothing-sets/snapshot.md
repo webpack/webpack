@@ -226,9 +226,9 @@ function jumped(c) {
   try {
     switch (c) {
       case 0:
-      let v;
+        let v;
       case 1:
-      return v?.a;
+        return v?.a;
     }
   } catch (e) {
     return e.name;
@@ -268,13 +268,13 @@ function chain(){let x;x?.y?.();return 1}function member(){let n;return n.NaN}le
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function chain(){return 1}function member(){return(void 0).NaN}let u;{let v;console.log(u,v)}function hoisted(){try{return v?.a}catch(e){return e.name}let v}function before(){try{return v?.a}catch(e){return e.name}let v}function jumped(c){try{switch(c){case 0:let v;case 1:return v?.a}}catch(e){return e.name}}function written(){return 1}function evaluated(){let v;return eval("v?.a")}try{member()}catch(e){console.log(e.name)}console.log(chain(),hoisted(),before(),jumped(1),jumped(0),written(),evaluated());
+function chain(){return 1}function member(){return(void 0).NaN}let u;console.log(u,void 0);function hoisted(){try{return v?.a}catch(e){return e.name}let v}function before(){try{return v?.a}catch(e){return e.name}let v}function jumped(c){try{switch(c){case 0:let v;case 1:return v?.a}}catch(e){return e.name}}function written(){return 1}function evaluated(){let v;return eval("v?.a")}try{member()}catch(e){console.log(e.name)}console.log(chain(),hoisted(),before(),jumped(1),jumped(0),written(),evaluated());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-function chain(){return 1}function member(){return(void 0).NaN}let u;{let e;console.log(u,e)}function hoisted(){try{return e?.a}catch(e){return e.name}let e}function before(){try{return e?.a}catch(e){return e.name}let e}function jumped(e){try{switch(e){case 0:let e;case 1:return e?.a}}catch(e){return e.name}}function written(){return 1}function evaluated(){let v;return eval("v?.a")}try{member()}catch(e){console.log(e.name)}console.log(chain(),hoisted(),before(),jumped(1),jumped(0),written(),evaluated());
+function chain(){return 1}function member(){return(void 0).NaN}let u;console.log(u,void 0);function hoisted(){try{return e?.a}catch(e){return e.name}let e}function before(){try{return e?.a}catch(e){return e.name}let e}function jumped(e){try{switch(e){case 0:let t;case 1:return t?.a}}catch(e){return e.name}}function written(){return 1}function evaluated(){let v;return eval("v?.a")}try{member()}catch(e){console.log(e.name)}console.log(chain(),hoisted(),before(),jumped(1),jumped(0),written(),evaluated());
 ```
 
 ## prints {"mode":"copy"}: code

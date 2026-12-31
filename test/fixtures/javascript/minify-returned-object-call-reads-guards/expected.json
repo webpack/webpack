@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function(){return{a:1}}(console.log(\"argument\")).a),console.log(\"argum",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

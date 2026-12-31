@@ -1,0 +1,13 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`nested literal-return calls preserves values from a call shared across different-bindings 1`] = `"export const leftFence=0;!function(x=init()){function g(){return 4}console.log(\\"one\\",g(),g())}();export const middleFence=0;!function(x=init()){function g(){return 5}console.log(\\"two\\",g(),g())}();export const rightFence=0;"`;
+
+exports[`nested literal-return calls preserves values from a call shared across same-binding 1`] = `"export const leftFence=0;!function(x=init()){function g(){return 4}console.log(\\"outer\\",4),function(y=init()){console.log(\\"inner\\",4)}()}();export const rightFence=0;"`;
+
+exports[`statement joins after late declaration removal keeps the other occurrence of a shared sequence unchanged 1`] = `"export let leftBoundary=0;console.log(\\"S1\\"),console.log(\\"S2\\"),console.log(\\"R\\",2,2);export let middleBoundary=0;console.log(\\"S1\\"),console.log(\\"S2\\");export let rightBoundary=0;console.log(\\"module\\",function(){return this}()===void 0,function(a){return arguments[0]=2,a===1}(1),0,0,0);"`;
+
+exports[`statement joins after late declaration removal keeps the other occurrence of a shared statement unchanged 1`] = `"export function replay(a,b){console.log(\\"S1\\"),console.log(\\"S2\\");return\`\${a}\${b}\`}export let leftBoundary=0;console.log(\\"S1\\"),console.log(\\"S2\\"),console.log(\\"R\\",2,2);export let middleBoundary=0;Reflect.apply(replay,null,[1,2]);export let rightBoundary=0;console.log(\\"module\\",function(){return this}()===void 0,function(a){return arguments[0]=2,a===1}(1),0,0,0);"`;
+
+exports[`statement joins after unread return removal keeps the other occurrence of a shared sequence unchanged 1`] = `"var log=[];function value(l){return{toString:function(){return log.push(l),l}}}!function(l,o){log.push(\\"s1\\"),log.push(\\"s2\\"),\`\${l}\${o}\`}(value(\\"a\\"),value(\\"b\\")),log.push(\\"s1\\"),log.push(\\"s2\\"),console.log(log.join(\\",\\"));"`;
+
+exports[`statement joins after unread return removal keeps the other occurrence of a shared statement unchanged 1`] = `"var log=[];function value(label){return{toString:function(){return log.push(label),label}}}var first=value(\\"a\\"),second=value(\\"b\\");log.push(\\"shared\\"),\`\${first}\${second}\`;export const fence=0;log.push(\\"shared\\");export const rightFence=0;console.log(log.join(\\",\\"));"`;

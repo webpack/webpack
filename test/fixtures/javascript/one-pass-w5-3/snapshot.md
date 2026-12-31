@@ -124,10 +124,10 @@ function picked() {
   for (const item of [1]) console.log(item);
   switch (mode) {
     case "production":
-    console.log("production");
-    return "expected";
+      console.log("production");
+      return "expected";
     default:
-    return "other";
+      return "other";
   }
   console.log("never");
   return "unexpected";
@@ -135,23 +135,23 @@ function picked() {
 function broken() {
   switch (mode) {
     case "production":
-    console.log("broken");
-    break;
+      console.log("broken");
+      break;
   }
   return "after";
 }
 function hoisting() {
   switch (mode) {
     case "production":
-    return later;
+      return later;
   }
   var later = 1;
 }
 function labeled(flag) {
   label: switch (mode) {
     case "production":
-    if (flag) break label;
-    return "labeled";
+      if (flag) break label;
+      return "labeled";
   }
   return "rest";
 }

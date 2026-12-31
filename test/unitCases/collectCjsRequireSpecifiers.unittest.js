@@ -288,6 +288,13 @@ describe("collectCjsRequireSpecifiers", () => {
 			)
 		],
 		[
+			"name outside the basic plane ending in require",
+			fixture(
+				"javascript",
+				"collect-cjs-require-specifiers-cases-astral-name-ending-in-require"
+			)
+		],
+		[
 			"unicode escape in the specifier",
 			fixture(
 				"javascript",

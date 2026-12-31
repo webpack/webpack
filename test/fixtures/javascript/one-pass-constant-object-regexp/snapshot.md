@@ -132,13 +132,13 @@ console.log(function(){var o={p:3};return o.q=/foo/,o.r="bar"}());console.log(fu
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(){var o={p:3};return o.q=/foo/,o.r="bar"}()),console.log("xx"),console.log(function(){var o=/a/g;o.lastIndex=1;return"x"+o.lastIndex}());
+var o,o_q_;console.log(((o={p:3}).q=/foo/,o.r="bar")),console.log("xx"),console.log(((o_q_=/a/g).lastIndex=1,"x"+o_q_.lastIndex));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(function(){var o={p:3};return o.q=/foo/,o.r="bar"}()),console.log("xx"),console.log(function(){var o=/a/g;o.lastIndex=1;return"x"+o.lastIndex}());
+console.log(function(){var o={p:3};return o.q=/foo/,o.r="bar"}()),console.log("xx"),console.log(function(){var o_q_=/a/g;o_q_.lastIndex=1;return"x"+o_q_.lastIndex}());
 ```
 
 ## prints {"mode":"copy"}: code

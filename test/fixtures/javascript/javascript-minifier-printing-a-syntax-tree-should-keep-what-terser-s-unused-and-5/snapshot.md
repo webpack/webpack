@@ -48,7 +48,7 @@ function f(x){var g=()=>C;if(x)return;class C{}return g()}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(x){if(x)return;class C{}return C}
+function f(x){if(x)return;return class{}}
 ```
 
 ## prints {"mode":"minify","compress":{"inline":false},"mangle":false}: code

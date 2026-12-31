@@ -1,0 +1,10 @@
+[
+	{
+		"mode": "minify",
+		"sourceType": "module",
+		"compress": {"defaults": true, "toplevel": true, "inline": 2},
+		"mangle": false,
+		"behavior": true,
+		"check": {"fixture": "keepsHelper"}
+	}
+]

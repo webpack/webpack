@@ -62,12 +62,6 @@ f(), t();
 function f(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}f(),t();
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function f(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}f(),t();
-```
-
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
 
 ```
@@ -250,4 +244,10 @@ function a(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}a(),t
 
 ```
 function a(){return g(),h()}function t(){throw g(),h()}a(),t();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}f(),t();
 ```

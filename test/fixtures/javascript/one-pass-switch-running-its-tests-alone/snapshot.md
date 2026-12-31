@@ -235,67 +235,67 @@ function run(value) {
 function names(value) {
   switch (value) {
     case first:
-    run("names");
-    break;
+      run("names");
+      break;
     case second:
-    run("names");
-    break;
+      run("names");
+      break;
     default:
-    run("names");
+      run("names");
   }
 }
 function called(value) {
   switch (value) {
     case run("test"):
-    run("called");
-    break;
+      run("called");
+      break;
     case second:
-    run("called");
-    break;
+      run("called");
+      break;
     default:
-    run("called");
+      run("called");
   }
 }
 function calls(value) {
   switch (value) {
     case run("first"):
-    run("calls");
-    break;
+      run("calls");
+      break;
     case run("second"):
-    run("calls");
-    break;
+      run("calls");
+      break;
     default:
-    run("calls");
+      run("calls");
   }
 }
 function labeled(value) {
   out: switch (value) {
     case first:
-    run("labeled");
-    break out;
+      run("labeled");
+      break out;
     default:
-    run("labeled");
+      run("labeled");
   }
 }
 function branch(value, c) {
   if (c) switch (value) {
     case first:
-    run("branch");
-    break;
+      run("branch");
+      break;
     default:
-    run("branch");
+      run("branch");
   } else run("other");
 }
 function unbound(value) {
   switch (value) {
     case run("matched"):
-    run("unbound");
-    break;
+      run("unbound");
+      break;
     case missing:
-    run("unbound");
-    break;
+      run("unbound");
+      break;
     default:
-    run("unbound");
+      run("unbound");
   }
 }
 unbound(void 0);
@@ -317,7 +317,7 @@ var log=[];var first=1,second=2;function run(value){log.push(value)}function nam
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],first=1,second=2;function run(value){log.push(value)}function names(value){run("names")}function called(value){run("test"),run("called")}function calls(value){switch(value){case run("first"):case run("second"):}run("calls")}function labeled(value){run("labeled")}function branch(value,c){run(c?"branch":"other")}function unbound(value){switch(value){case run("matched"):case missing:}run("unbound")}unbound(void 0),names(1),called(void 0),calls(void 0),labeled(2),branch(1,!0),branch(1,!1),console.log(log);
+var log=[],first=1,second=2;function run(value){log.push(value)}function names(value){run("names")}function called(value){run("test"),run("called")}function calls(value){switch(value){case run("first"):case run("second"):}run("calls")}function labeled(value){run("labeled")}function branch(value,c){run(c?"branch":"other")}function unbound(value){switch(value){case run("matched"):case missing:}run("unbound")}unbound(void 0),names(1),called(0),calls(void 0),labeled(2),branch(1,!0),branch(1,!1),console.log(log);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code

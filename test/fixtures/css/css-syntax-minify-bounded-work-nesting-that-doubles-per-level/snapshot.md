@@ -71,10 +71,10 @@ length 1457, sha256 a517d81c1e5cac25
 ## prints {"print":"cssMinify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-length 233834, sha256 573cc0f9b6dd0f8a
-:is(:is(:is(:is(:is(:is(:is(:is(.x .x) :is(.x .x)) :is(:is(.x .x) :is(.x .x))) :is(:is(:is(.x .x) :is(.x .x)) :is(:is(.x .x) :is(.x .x)))) :is(:is(:is(:is(.x .x) :is(.x .x)) :is(:is(.x .x) :is(.x .x))
+length 45546, sha256 b96941db4d54a2d9
+.x .x :is(.x .x) :is(.x .x :is(.x .x)) :is(.x .x :is(.x .x) :is(.x .x :is(.x .x))) :is(.x .x :is(.x .x) :is(.x .x :is(.x .x)) :is(.x .x :is(.x .x) :is(.x .x :is(.x .x)))) :is(.x .x :is(.x .x) :is(.x .
 …
- &{& &{top:0}}}}}}}}}}}}}}}}}}}}}}}}}"],"names":[],"mappings":"AAAA"}
+s":"AAAmD,2/3CAAI,IAAI,IAAI,IAAI,IAAI,IAAI,IAAI,IAAI,IAAI,IAAI,IAAI"}
 ── warnings
 CSS minification: writing every nested rule out would grow the stylesheet past its size bound, so some are left nested
 ```

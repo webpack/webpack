@@ -309,7 +309,7 @@ var _a,_b,_c,_d,_e,_f;const log=[],box={get v(){return log.push(`get`),this.x},s
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-var o,l,n,s,e,t;let u=[],c={get v(){return u.push(`get`),this.x},set v(o){u.push(`set`+o),this.x=o}},v=()=>(u.push(`of`),c);for(let g of[null,0,1]){c.x=g,(l=(o=v()).v)??(o.v=`n`),console.log(c.x),c.x=g,(n=v()).v||(n.v=`o`),console.log(c.x),c.x=g,(s=v()).v&&(s.v=`a`),console.log(c.x);let x=g;x??(x=u.push(`local`)),x||(x=`or`),x&&(x+=1);if(x!=null?x:x=0)console.log(x);console.log((t=(e=c.y)!=null?e:c.y=g)!=null?t:`none`)}console.log(u.join());
+var o,n,s,e,t;let u=[],c={get v(){return u.push(`get`),this.x},set v(o){u.push(`set`+o),this.x=o}},v=()=>(u.push(`of`),c);for(let g of[null,0,1]){c.x=g,(o=v()).v??(o.v=`n`),console.log(c.x),c.x=g,(n=v()).v||(n.v=`o`),console.log(c.x),c.x=g,(s=v()).v&&(s.v=`a`),console.log(c.x);let x=g;x??(x=u.push(`local`)),x||(x=`or`),x&&(x+=1);if(x!=null?x:x=0)console.log(x);console.log((t=(e=c.y)!=null?e:c.y=g)!=null?t:`none`)}console.log(u.join());
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

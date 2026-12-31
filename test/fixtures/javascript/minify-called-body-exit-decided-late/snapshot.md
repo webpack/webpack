@@ -172,7 +172,7 @@ const log=[];const push=value=>log.push(value);function either(value){(()=>{if(v
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],push=value=>log.push(value);function either(value){push("either")}function valued(value){push("valued")}function nested(){push("nested")}either(),either(),valued(),valued(),nested(),console.log(log.join());
+const log=[],push=value=>log.push(value);function either(value){push("either")}function valued(value){push("valued")}function nested(){push("nested")}either(0),either(1),valued(0),valued(1),nested(),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

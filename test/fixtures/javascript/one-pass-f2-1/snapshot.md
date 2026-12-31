@@ -193,7 +193,7 @@ function F(a){this.a=a}class C{constructor(a){this.a=a}}class B{}out.f=new F(1,2
 ## prints {"mode":"minify","compress":{"ecma":2020,"toplevel":true},"ecma":2020,"mangle":false}: code
 
 ```
-function F(a){this.a=a}class C{constructor(a){this.a=a}}class B{}out.f=new F(1,g()),out.c=new C(1,h(),k(),m()),out.b=new B,out.e=new function(){this.e=1},out.x=new class{constructor(){this.x=1}},out.d=new function({value}){this.value=value}({value:1}),out.F=F,out.C=C;
+function F(a){this.a=a}class C{constructor(a){this.a=a}}out.f=new F(1,g()),out.c=new C(1,h(),k(),m()),out.b=new class{},out.e=new function(){this.e=1},out.x=new class{constructor(){this.x=1}},out.d=new function({value}){this.value=value}({value:1}),out.F=F,out.C=C;
 ```
 
 ## prints {"mode":"copy"}: code

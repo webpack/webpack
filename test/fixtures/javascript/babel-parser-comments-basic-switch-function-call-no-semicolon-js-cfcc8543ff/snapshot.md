@@ -27,9 +27,9 @@ Program[0,82] sourceType="module"
 ```
 switch (x) {
   case 1:
-  console.log("1");
+    console.log("1");
   default:
-  break;
+    break;
 }
 ```
 

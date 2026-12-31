@@ -119,3 +119,19 @@ f    = x;
 ({ a: f    } = x);
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+(f<T>) = x;
+(f<T>) = x;
+(f<T>)++;
+[f<T>] = x;
+({ a: f<T> } = x);
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+(f<T>)=x;(f<T>)=x;(f<T>)++;[f<T>]=x;({a:f<T>}=x);
+```

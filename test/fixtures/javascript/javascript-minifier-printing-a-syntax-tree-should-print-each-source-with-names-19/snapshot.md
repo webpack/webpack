@@ -39,9 +39,9 @@ Program[0,90] sourceType="module"
 ```
 switch (a) {
   case 1:
-  b();
+    b();
   default:
-  c();
+    c();
 }
 switch (x) {}
 try {

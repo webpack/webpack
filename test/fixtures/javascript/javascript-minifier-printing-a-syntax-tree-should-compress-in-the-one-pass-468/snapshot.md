@@ -26,7 +26,7 @@ Program[0,31] sourceType="module"
 ```
 if (c) switch (d) {
   case 1:
-  if (a) b();
+    if (a) b();
 }
 ```
 

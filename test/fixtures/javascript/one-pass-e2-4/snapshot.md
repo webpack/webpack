@@ -108,29 +108,29 @@ function log(name) {
 function first() {
   switch (2) {
     case log("a"), 1:
-    log("one");
-    break;
+      log("one");
+      break;
     case 2:
-    log("two");
-    break;
+      log("two");
+      break;
   }
 }
 function fallback() {
   switch (3) {
     default:
-    log("default");
+      log("default");
     case log("b"), 1:
-    log("after");
+      log("after");
   }
 }
 function none() {
   switch (4) {
     case log("c"), 1:
-    log("x");
-    break;
+      log("x");
+      break;
     case log("d"), 2:
-    log("y");
-    break;
+      log("y");
+      break;
   }
 }
 first();

@@ -213,3 +213,36 @@ class 𐐆     {
 }
 
 ```
+
+## prints {"typescript":true,"mode":"beautify"}: code
+
+```
+type 𐐀 = number;
+interface 𐐁 {}
+type A = string;
+type B = string;
+type CD = string;
+export type 𐐂 = 𐐀;
+declare namespace 𐐃 {}
+declare const 𐐄: 𐐀;
+let a: 𐐀 = 1;
+const b = (): 𐐀 => a as 𐐀;
+function 𐐅(x: string): void;
+function 𐐅(x: any) {}
+class 𐐆<𐐇> {
+  private "𐐈": 𐐇;
+  static "𐐉"?: string;
+  readonly ab: number;
+  static #𐐊: string;
+  get 1() {
+    return 1;
+  }
+  declare "𐐋": string;
+}
+```
+
+## prints {"typescript":true,"mode":"minify"}: code
+
+```
+type 𐐀=number;interface 𐐁{}type A=string;type B=string;type CD=string;export type 𐐂=𐐀;declare namespace 𐐃{}declare const 𐐄:𐐀;let a:𐐀=1;const b=():𐐀=>a as 𐐀;function 𐐅(x:string):void;function 𐐅(x:any){}class 𐐆<𐐇>{private"𐐈":𐐇;static"𐐉"?:string;readonly ab:number;static#𐐊:string;get 1(){return 1}declare"𐐋":string}
+```

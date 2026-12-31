@@ -184,7 +184,7 @@ Stylesheet[0,549]
 ## prints {"mode":"minify"}: code
 
 ```
-@import "a.css" screen and (orientation:landscape);@import "a.css"screen and (orientation:landscape);@import url(a.css) supports(display:grid) screen and (width>=.5px),print and (width>=.75px);@custom-media --feature screen and (width:.5px),print and (width:.75px);@import "a.css" screen and (future-feature:.5);
+@import "a.css" screen and (orientation:landscape);@import "a.css"screen and (orientation:landscape);@import url(a.css) supports(display:grid) screen and (width>=.5px),print and (width>=.75px);@media only screen and (device-pixel-ratio>=.5),only screen and (device-pixel-ratio>=.5),print and (width:.75px){}@custom-media --feature screen and (width:.5px),print and (width:.75px);@import "a.css" screen and (future-feature:.5);@media (future-feature:.5),(--custom:.5),(not all){}
 ```
 
 ## prints {"mode":"beautify","printWidth":40,"source":"input.css"}: code
@@ -262,7 +262,7 @@ Stylesheet[0,549]
 ## prints {"mode":"minify","source":"input.css"}: code
 
 ```
-@import "a.css" screen and (orientation:landscape);@import "a.css"screen and (orientation:landscape);@import url(a.css) supports(display:grid) screen and (width>=.5px),print and (width>=.75px);@custom-media --feature screen and (width:.5px),print and (width:.75px);@import "a.css" screen and (future-feature:.5);
+@import "a.css" screen and (orientation:landscape);@import "a.css"screen and (orientation:landscape);@import url(a.css) supports(display:grid) screen and (width>=.5px),print and (width>=.75px);@media only screen and (device-pixel-ratio>=.5),only screen and (device-pixel-ratio>=.5),print and (width:.75px){}@custom-media --feature screen and (width:.5px),print and (width:.75px);@import "a.css" screen and (future-feature:.5);@media (future-feature:.5),(--custom:.5),(not all){}
 ```
 
 ## prints {"mode":"copy"}: code

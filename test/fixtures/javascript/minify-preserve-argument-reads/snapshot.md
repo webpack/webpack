@@ -132,7 +132,7 @@ function fields(input){return{a:input.left,b:input.right}}console.log(fields({ge
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(input){return{a:input.left,b:input.right}}({get left(){return console.log("get"),1},right:2})),console.log(function(item){for(var more=function(value){var next=value.next;return next&&next()};more(item);)item=item.next;return item}({next:()=>!1}).next());
+console.log(function(input){return{a:input.left,b:input.right}}({get left(){return console.log("get"),1},right:2})),console.log(function(item){for(;function(value){var next=value.next;return next&&next()}(item);)item=item.next;return item}({next:()=>!1}).next());
 ```
 
 ## prints {"mode":"copy"}: code

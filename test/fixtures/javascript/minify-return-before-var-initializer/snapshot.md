@@ -41,7 +41,7 @@ const mode = "active";
 function hoisting() {
   switch (mode) {
     case "active":
-    return later;
+      return later;
   }
   var later = 1;
 }
