@@ -850,7 +850,84 @@ The cases pin V8's behaviour, so they run on Node only. Update a snapshot with
 
 ## Files
 
-| file            | what it holds                                                                                       |
+How a file becomes WebAssembly, or a native program:
+
+```text
+             file.js or file.ts
+                     |  webpack's own parser
+         +-----------+------------+
+    strict mode              dynamic mode
+         |                        |
+    types.js                 scopes.js
+    typecheck.js             lower.js
+    mutability.js            declared.js, inline.js
+    compile.js               emit.js, runtime and library
+         +-----------+------------+
+               Binaryen -> .wasm
+                     |  native/wasm-to-c.js, then a C compiler
+               native program
+```
+
+**What a program is written with**
+
+| file                     | what it does                                                               |
+| ------------------------ | -------------------------------------------------------------------------- |
+| `ironclad.d.ts`          | every type to write: the numbers and the ownership                         |
+| `types.js`, `markers.js` | read types and ownership from JSDoc, across files                          |
+| `typescript/`            | turns a TypeScript file into the JavaScript with JSDoc that means the same |
+| `externals.js`           | reads the sources and finds what they import                               |
+
+**Strict mode**
+
+| file                                                                    | what it does                                                                                               |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `typecheck.js`                                                          | checks the types                                                                                           |
+| `mutability.js`                                                         | infers which methods write `this`                                                                          |
+| `compile.js`                                                            | checks moves and borrows, and writes the WebAssembly; the command line of both modes                       |
+| `memory.js`, `heap.js`                                                  | linear memory and the allocator                                                                            |
+| `strings.js`, `arrays.js`, `maps.js`, `numerals.js`, `errors.js`        | the runtime, of which a program has what it reaches                                                        |
+| `regexp-program.js`, `regexps.js`, `matches.js`                         | regular expressions: built as the program compiles, run by a matcher                                       |
+| `impls.js`, `statics.js`, `steps.js`                                    | drop methods, classes whose instances live as long as the program, and what one file installs into another |
+| `instantiate.js`                                                        | runs a compiled module in Node.js                                                                          |
+| `css-parser.js`, `html-parser.js`, `js-parser.js`, `markdown-parser.js` | webpack's parsers, compiled, behind the API they have as JavaScript                                        |
+
+**Dynamic mode, in `dynamic/`**
+
+| file                                                        | what it does                                                                            |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `graph.js`, `program.js`                                    | find the files of a program with webpack                                                |
+| `parse.js`, `scopes.js`, `modules.js`                       | the tree, what each name means, and how ES modules link                                 |
+| `lower.js`, `emit.js`, `optimize.js`                        | turn that into a few operations, those into WebAssembly, and optimize it                |
+| `declared.js`, `inline.js`                                  | take what types say as what to try first                                                |
+| `automatic.js`, `report.js`                                 | choose a mode for each function, and tell what keeps one dynamic                        |
+| `cells.js`                                                  | the values and the garbage collector                                                    |
+| `objects.js`, `operators.js`, `runtime.js`                  | objects, operators and calls; arrays, texts, buffers and `JSON` have files of their own |
+| `library/`                                                  | JavaScript's built-ins, and in `library/node/` the modules of Node.js                   |
+| `reach.js`, `segments.js`                                   | leave out what of the library a program does not use                                    |
+| `boundary.js`, `surface.js`, `crossings.js`, `instances.js` | join strict files to dynamic ones                                                       |
+| `evaluator.js`, `bytecode.js`, `interpreter.js`             | `eval` and `new Function`                                                               |
+| `sites.js`, `traces.js`                                     | the lines `error.stack` names                                                           |
+| `host.js`, `systems.js`                                     | run a program in Node.js, and ask the system for it                                     |
+
+**Native programs, in `native/`**
+
+| file                                                            | what it does                                                               |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `index.js`, `wasm-to-c.js`                                      | write a module as C and have a C compiler finish it                        |
+| `main.c`, `host.c`, `events.c`                                  | start the program, give it memory and output, and wait for what it is told |
+| `sockets.c`, `processes.c`, `watchers.c`, `system.c`, `facts.c` | what `net`, `child_process`, `fs`, `process` and `os` ask of the system    |
+
+**Tests**
+
+| file                                       | what it does                                                 |
+| ------------------------------------------ | ------------------------------------------------------------ |
+| `compare.js`, `dynamic/compare.js`         | run a program on Node.js and compiled, and tell what differs |
+| `dynamic/test262.js`, `dynamic/engines.js` | run test262, and the tests of V8, QuickJS and core-js        |
+| `measure-parsers.js`, `measure-html.js`    | time the compiled parsers against Node.js                    |
+
+**The run-time checker**, which [What it reports](#what-it-reports) is about
+
+| file            | what it does                                                                                        |
 | --------------- | --------------------------------------------------------------------------------------------------- |
 | `instrument.js` | `JavascriptSourceProcessor` walks, `analyzeScope` bindings, insertion splicing, `require` hook, CLI |
 | `runtime.js`    | site table, `track()`, the registry, settle loop, report                                            |
