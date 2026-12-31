@@ -1,4 +1,5 @@
 import lost from "./lost";
+import custom from "./custom-type";
 import emitted from "./emitted.css";
 import image from "./image.svg";
 import inline from "./inline.svg";
@@ -14,6 +15,7 @@ it("should report only modules whose content reaches a source map", () => {
 	);
 
 	expect(lost).toBe(1);
+	expect(custom).toBe(1);
 	expect(emitted).toMatch(/emitted\.css$/);
 	expect(map.sources.join()).toContain("emitted.css");
 	expect(image).toMatch(/\.svg$/);

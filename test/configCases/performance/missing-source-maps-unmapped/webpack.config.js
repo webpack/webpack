@@ -27,6 +27,11 @@ module.exports = {
 				use: path.resolve(__dirname, "losing-loader.js")
 			},
 			{
+				test: /custom-type\.js$/,
+				type: "assetized-text",
+				use: path.resolve(__dirname, "losing-loader.js")
+			},
+			{
 				test: /emitted\.css$/,
 				type: "asset/resource",
 				generator: { binary: false },
@@ -50,6 +55,26 @@ module.exports = {
 			}
 		]
 	},
+	plugins: [
+		(compiler) => {
+			compiler.hooks.compilation.tap(
+				"CustomTypePlugin",
+				(compilation, { normalModuleFactory }) => {
+					// A plugin's own type, printed as JavaScript.
+					normalModuleFactory.hooks.createParser
+						.for("assetized-text")
+						.tap("CustomTypePlugin", () =>
+							normalModuleFactory.getParser("javascript/auto")
+						);
+					normalModuleFactory.hooks.createGenerator
+						.for("assetized-text")
+						.tap("CustomTypePlugin", () =>
+							normalModuleFactory.getGenerator("javascript/auto")
+						);
+				}
+			);
+		}
+	],
 	performance: {
 		hints: "warning",
 		sourceMaps: true
