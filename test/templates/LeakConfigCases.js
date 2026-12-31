@@ -21,7 +21,7 @@ const prepareOptions = require("../helpers/prepareOptions");
 
 // Every config case built twice, then closed: a rebuild must free the build
 // before it, and a closed compiler must free everything. `yarn test:leak` runs
-// it; how to read a failure: TESTING_DOCS.md#leak-cases.
+// it; how to read a failure: docs/testing.md#leak-cases.
 
 const casesPath = path.join(__dirname, "..", "configCases");
 

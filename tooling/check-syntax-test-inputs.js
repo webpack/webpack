@@ -865,7 +865,7 @@ if (require.main === module) {
 		console.error(
 			`Move ${
 				count === 1 ? "it" : "each"
-			} into test/fixtures/<lang>/<name>/ and read it with fixture() (see "fixtures/" in TESTING_DOCS.md).`
+			} into test/fixtures/<lang>/<name>/ and read it with fixture() (see "fixtures/" in docs/testing.md).`
 		);
 		process.exitCode = 1;
 	} else {

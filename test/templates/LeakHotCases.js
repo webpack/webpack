@@ -23,7 +23,7 @@ const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
 
 // Every hot case built through its updates, then closed: each update must free
 // the build before it, and closing must free everything. How to read a failure:
-// TESTING_DOCS.md#leak-cases.
+// docs/testing.md#leak-cases.
 
 const casesPath = path.join(__dirname, "..", "hotCases");
 const fakeUpdateLoader = path.join(casesPath, "fake-update-loader.js");

@@ -220,7 +220,7 @@ jobs:
               done
             done
             echo
-            echo "Fix: add each shrunk source as a fixture, or a \`known\` entry if it is no bug (TESTING_DOCS.md, Fuzzing)."
+            echo "Fix: add each shrunk source as a fixture, or a \`known\` entry if it is no bug (docs/testing.md, Fuzzing)."
           } > issue.md
           # GitHub takes at most 65536 characters in a body or a comment.
           if [ "$(wc -c < issue.md)" -gt 65000 ]; then
