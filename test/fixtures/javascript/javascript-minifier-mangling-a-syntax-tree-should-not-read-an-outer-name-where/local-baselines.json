@@ -247,7 +247,7 @@
 		},
 		{
 			"first": "result=function(){let t=1;try{throw{get message(){console.log(\"get\");return\"authored\"}}}catch(e){return t+\":\"+e.message}}();",
-			"next": "result=function(){try{throw{get message(){console.log(\"get\");return\"authored\"}}}catch(e){return\"1:\"+e.message}}();",
+			"next": "result=function(){try{throw{get message(){return console.log(\"get\"),\"authored\"}}}catch(e){return\"1:\"+e.message}}();",
 			"plain": "result=function(){let t=1;try{throw{get message(){console.log(\"get\");return\"authored\"}}}catch(e){return t+\":\"+e.message}}();",
 			"renamed": "result=function(){let e=1;try{throw{get message(){console.log(\"get\");return\"authored\"}}}catch(t){return e+\":\"+t.message}}();",
 			"renamePlain": "result=function(){let e=1;try{throw{get message(){console.log(\"get\");return\"authored\"}}}catch(t){return e+\":\"+t.message}}();"
@@ -732,7 +732,7 @@
 		},
 		{
 			"first": "result=function(){let t=1;try{throw{get message(){console.log(\"get\");return\"authored\"}}}catch(e){return t+\":\"+e.message}}();",
-			"next": "result=function(){try{throw{get message(){console.log(\"get\");return\"authored\"}}}catch(e){return\"1:\"+e.message}}();",
+			"next": "result=function(){try{throw{get message(){return console.log(\"get\"),\"authored\"}}}catch(e){return\"1:\"+e.message}}();",
 			"plain": "result=function(){let t=1;try{throw{get message(){console.log(\"get\");return\"authored\"}}}catch(e){return t+\":\"+e.message}}();",
 			"renamed": "result=function(){let e=1;try{throw{get message(){console.log(\"get\");return\"authored\"}}}catch(t){return e+\":\"+t.message}}();",
 			"renamePlain": "result=function(){let e=1;try{throw{get message(){console.log(\"get\");return\"authored\"}}}catch(t){return e+\":\"+t.message}}();"

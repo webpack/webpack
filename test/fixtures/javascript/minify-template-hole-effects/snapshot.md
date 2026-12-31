@@ -81,7 +81,7 @@ function text(){console.log("text");return"q"}console.log(`a${text()}`[9]);Strin
 ## prints {"mode":"minify","sourceType":"script","module":false,"mangle":false,"compress":{}}: code
 
 ```
-function text(){console.log("text");return"q"}console.log(`a${text()}`[9]),String.prototype[9]="prototype",console.log("aq"[9]),delete String.prototype[9];
+function text(){return console.log("text"),"q"}console.log(`a${text()}`[9]),String.prototype[9]="prototype",console.log("aq"[9]),delete String.prototype[9];
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"mangle":false,"compress":{}}: code

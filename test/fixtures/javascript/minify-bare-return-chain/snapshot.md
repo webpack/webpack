@@ -199,7 +199,7 @@ function choose(d,a,b,c){if(d){if(a)return b;return}return c}function chooseElse
 ## prints {"mode":"minify","compress":{"inline":false,"unused":false},"mangle":false}: code
 
 ```
-function choose(d,a,b,c){return d?a?b:void 0:c}function chooseElse(d,a,b,c){return d?a?b:void 0:c}function chooseEffect(d,a,value){return d?a?value():void 0:value()}async function*chooseAsync(d,a,b,c){if(d){if(a)return b;return}return c}for(var d=0;d<2;d++)for(var a=0;a<2;a++)console.log(choose(d,a,"yes","no")),console.log(chooseElse(d,a,"yes","no")),console.log(chooseEffect(d,a,function(){console.log("effect");return"value"}));
+function choose(d,a,b,c){return d?a?b:void 0:c}function chooseElse(d,a,b,c){return d?a?b:void 0:c}function chooseEffect(d,a,value){return d?a?value():void 0:value()}async function*chooseAsync(d,a,b,c){if(d){if(a)return b;return}return c}for(var d=0;d<2;d++)for(var a=0;a<2;a++)console.log(choose(d,a,"yes","no")),console.log(chooseElse(d,a,"yes","no")),console.log(chooseEffect(d,a,function(){return console.log("effect"),"value"}));
 ```
 
 ## prints {"mode":"copy"}: code

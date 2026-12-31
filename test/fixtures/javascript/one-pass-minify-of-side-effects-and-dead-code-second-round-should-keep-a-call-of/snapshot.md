@@ -53,7 +53,7 @@ globalThis.RegExp=function(){console.log("r");return["z"]};RegExp("x");RegExp();
 ## prints {"mode":"minify","compress":{"pristineGlobals":true},"mangle":false}: code
 
 ```
-globalThis.RegExp=function(){console.log("r");return["z"]},RegExp("x"),RegExp();
+globalThis.RegExp=function(){return console.log("r"),["z"]},RegExp("x"),RegExp();
 ```
 
 ## prints {"mode":"copy"}: code

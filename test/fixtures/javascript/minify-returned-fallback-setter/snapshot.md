@@ -112,7 +112,7 @@ var change;var show=function(){return run;function pick(value){var property=valu
 ## prints {"mode":"minify","compress":true,"mangle":true,"module":false}: code
 
 ```
-var change,show=function(n){return change=()=>n=null,function(n){return n.label||n}(n)};console.log(show({get label(){change();return!1},id:3}).id);
+var change,show=function(n){return change=()=>n=null,function(n){return n.label||n}(n)};console.log(show({get label(){return change(),!1},id:3}).id);
 ```
 
 ## prints {"mode":"copy"}: code

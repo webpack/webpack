@@ -92,7 +92,7 @@ var value=[],skip=false,left=false,right=false;function run(){console.log("calle
 ## prints {"mode":"minify","compress":true,"mangle":true,"module":false}: code
 
 ```
-var value=[],skip=!1,left=!1,right=!1;function run(){console.log("called");return!0}(!(value instanceof Array)||skip||(left||!(value&&right))&&run())&&(value=null),console.log(value);
+var value=[],skip=!1,left=!1,right=!1;function run(){return console.log("called"),!0}(!(value instanceof Array)||skip||(left||!(value&&right))&&run())&&(value=null),console.log(value);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -193,13 +193,13 @@ function choose(value,fallback){return typeof value>"u"?"missing":fallback}funct
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function choose(value,fallback){return typeof value>`u`?`missing`:fallback}function nested(value,fallback){return typeof value<`u`?value:typeof fallback<`u`?fallback:`missing`}function compare(value,left){return(left??16)!==typeof value>`u`}function equalInline(value,left){return left===typeof value>`u`}function lessInline(value,right){return typeof value>`u`<right}console.log(choose(void 0,0),choose(null,2),nested(void 0,3)),console.log(compare(void 0,!1),compare({},0)),console.log(equalInline(void 0,!0),lessInline(0,1)),globalThis.minifyEqualityCases=[choose,nested,compare,equalInline,lessInline];
+function choose(value,fallback){return`u`<typeof value?`missing`:fallback}function nested(value,fallback){return`u`>typeof value?value:`u`>typeof fallback?fallback:`missing`}function compare(value,left){return(left??16)!==`u`<typeof value}function equalInline(value,left){return left===`u`<typeof value}function lessInline(value,right){return`u`<typeof value<right}console.log(choose(void 0,0),choose(null,2),nested(void 0,3)),console.log(compare(void 0,!1),compare({},0)),console.log(equalInline(void 0,!0),lessInline(0,1)),globalThis.minifyEqualityCases=[choose,nested,compare,equalInline,lessInline];
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-function choose(e,n){return typeof e>`u`?`missing`:n}function nested(e,n){return typeof e<`u`?e:typeof n<`u`?n:`missing`}function compare(e,n){return(n??16)!==typeof e>`u`}function equalInline(e,n){return n===typeof e>`u`}function lessInline(e,n){return typeof e>`u`<n}console.log(choose(void 0,0),choose(null,2),nested(void 0,3)),console.log(compare(void 0,!1),compare({},0)),console.log(equalInline(void 0,!0),lessInline(0,1)),globalThis.minifyEqualityCases=[choose,nested,compare,equalInline,lessInline];
+function choose(e,n){return`u`<typeof e?`missing`:n}function nested(e,n){return`u`>typeof e?e:`u`>typeof n?n:`missing`}function compare(e,n){return(n??16)!==`u`<typeof e}function equalInline(e,n){return n===`u`<typeof e}function lessInline(e,n){return`u`<typeof e<n}console.log(choose(void 0,0),choose(null,2),nested(void 0,3)),console.log(compare(void 0,!1),compare({},0)),console.log(equalInline(void 0,!0),lessInline(0,1)),globalThis.minifyEqualityCases=[choose,nested,compare,equalInline,lessInline];
 ```
 
 ## prints {"mode":"copy"}: code

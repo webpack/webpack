@@ -52,11 +52,11 @@
 		"file": "authored.mjs",
 		"sourceEquivalent": false,
 		"control": {
-			"first": "try{null(function(value){return value||3}(0))}catch(error){console.log(\"handler\",error.name,error.message)}var trace=[];try{throw{name:\"Authored\",get message(){trace.push(\"message\");return\"exact custom message\"}}}catch(error){console.log(error.name,error.message,trace.join(\",\"))}",
-			"next": "try{null()}catch(error){console.log(\"handler\",error.name,error.message)}var trace=[];try{throw{name:\"Authored\",get message(){trace.push(\"message\");return\"exact custom message\"}}}catch(error){console.log(error.name,error.message,trace.join(\",\"))}",
-			"plain": "try{null(function(value){return value||3}(0))}catch(error){console.log(\"handler\",error.name,error.message)}var trace=[];try{throw{name:\"Authored\",get message(){trace.push(\"message\");return\"exact custom message\"}}}catch(error){console.log(error.name,error.message,trace.join(\",\"))}",
-			"renamed": "try{null(function(e){return e||3}(0))}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){e.push(\"message\");return\"exact custom message\"}}}catch(r){console.log(r.name,r.message,e.join(\",\"))}",
-			"renamePlain": "try{null(function(e){return e||3}(0))}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){e.push(\"message\");return\"exact custom message\"}}}catch(r){console.log(r.name,r.message,e.join(\",\"))}"
+			"first": "try{null(function(value){return value||3}(0))}catch(error){console.log(\"handler\",error.name,error.message)}var trace=[];try{throw{name:\"Authored\",get message(){return trace.push(\"message\"),\"exact custom message\"}}}catch(error){console.log(error.name,error.message,trace.join(\",\"))}",
+			"next": "try{null()}catch(error){console.log(\"handler\",error.name,error.message)}var trace=[];try{throw{name:\"Authored\",get message(){return trace.push(\"message\"),\"exact custom message\"}}}catch(error){console.log(error.name,error.message,trace.join(\",\"))}",
+			"plain": "try{null(function(value){return value||3}(0))}catch(error){console.log(\"handler\",error.name,error.message)}var trace=[];try{throw{name:\"Authored\",get message(){return trace.push(\"message\"),\"exact custom message\"}}}catch(error){console.log(error.name,error.message,trace.join(\",\"))}",
+			"renamed": "try{null(function(e){return e||3}(0))}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(r){console.log(r.name,r.message,e.join(\",\"))}",
+			"renamePlain": "try{null(function(e){return e||3}(0))}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(r){console.log(r.name,r.message,e.join(\",\"))}"
 		}
 	},
 	{
@@ -72,11 +72,11 @@
 		"file": "authored.mjs",
 		"sourceEquivalent": false,
 		"control": {
-			"first": "try{null(function(e){return e||3}(0))}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){e.push(\"message\");return\"exact custom message\"}}}catch(r){console.log(r.name,r.message,e.join(\",\"))}",
-			"next": "try{null()}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){e.push(\"message\");return\"exact custom message\"}}}catch(r){console.log(r.name,r.message,e.join(\",\"))}",
-			"plain": "try{null(function(e){return e||3}(0))}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){e.push(\"message\");return\"exact custom message\"}}}catch(r){console.log(r.name,r.message,e.join(\",\"))}",
-			"renamed": "try{null(function(e){return e||3}(0))}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){e.push(\"message\");return\"exact custom message\"}}}catch(s){console.log(s.name,s.message,e.join(\",\"))}",
-			"renamePlain": "try{null(function(e){return e||3}(0))}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){e.push(\"message\");return\"exact custom message\"}}}catch(s){console.log(s.name,s.message,e.join(\",\"))}"
+			"first": "try{null(function(e){return e||3}(0))}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(r){console.log(r.name,r.message,e.join(\",\"))}",
+			"next": "try{null()}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(r){console.log(r.name,r.message,e.join(\",\"))}",
+			"plain": "try{null(function(e){return e||3}(0))}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(r){console.log(r.name,r.message,e.join(\",\"))}",
+			"renamed": "try{null(function(e){return e||3}(0))}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(s){console.log(s.name,s.message,e.join(\",\"))}",
+			"renamePlain": "try{null(function(e){return e||3}(0))}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(s){console.log(s.name,s.message,e.join(\",\"))}"
 		}
 	},
 	{
@@ -452,11 +452,11 @@
 		"file": "arguments.mjs",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function mapped(value){value||=3;return[value,arguments[0]].join(\":\")}function written(value){return arguments[0]=value?5:4,value||=3}console.log(mapped(0),mapped(1),written(0),written(1));",
-			"next": "function mapped(value){value||=3;return[value,arguments[0]].join(\":\")}function written(value){return arguments[0]=value?5:4,value||=3}console.log(mapped(0),mapped(1),written(0),written(1));",
-			"plain": "function mapped(value){value||=3;return[value,arguments[0]].join(\":\")}function written(value){return arguments[0]=value?5:4,value||=3}console.log(mapped(0),mapped(1),written(0),written(1));",
-			"renamed": "function e(e){e||=3;return[e,arguments[0]].join(\":\")}function n(e){return arguments[0]=e?5:4,e||=3}console.log(e(0),e(1),n(0),n(1));",
-			"renamePlain": "function e(e){e||=3;return[e,arguments[0]].join(\":\")}function n(e){return arguments[0]=e?5:4,e||=3}console.log(e(0),e(1),n(0),n(1));"
+			"first": "function mapped(value){return value||=3,[value,arguments[0]].join(\":\")}function written(value){return arguments[0]=value?5:4,value||=3}console.log(mapped(0),mapped(1),written(0),written(1));",
+			"next": "function mapped(value){return value||=3,[value,arguments[0]].join(\":\")}function written(value){return arguments[0]=value?5:4,value||=3}console.log(mapped(0),mapped(1),written(0),written(1));",
+			"plain": "function mapped(value){return value||=3,[value,arguments[0]].join(\":\")}function written(value){return arguments[0]=value?5:4,value||=3}console.log(mapped(0),mapped(1),written(0),written(1));",
+			"renamed": "function e(e){return e||=3,[e,arguments[0]].join(\":\")}function n(e){return arguments[0]=e?5:4,e||=3}console.log(e(0),e(1),n(0),n(1));",
+			"renamePlain": "function e(e){return e||=3,[e,arguments[0]].join(\":\")}function n(e){return arguments[0]=e?5:4,e||=3}console.log(e(0),e(1),n(0),n(1));"
 		}
 	},
 	{
@@ -472,11 +472,11 @@
 		"file": "arguments.mjs",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function a(a){a||=3;return[a,arguments[0]].join(\":\")}function e(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),e(0),e(1));",
-			"next": "function a(a){a||=3;return[a,arguments[0]].join(\":\")}function e(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),e(0),e(1));",
-			"plain": "function a(a){a||=3;return[a,arguments[0]].join(\":\")}function e(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),e(0),e(1));",
-			"renamed": "function a(a){a||=3;return[a,arguments[0]].join(\":\")}function n(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),n(0),n(1));",
-			"renamePlain": "function a(a){a||=3;return[a,arguments[0]].join(\":\")}function n(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),n(0),n(1));"
+			"first": "function a(a){return a||=3,[a,arguments[0]].join(\":\")}function e(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),e(0),e(1));",
+			"next": "function a(a){return a||=3,[a,arguments[0]].join(\":\")}function e(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),e(0),e(1));",
+			"plain": "function a(a){return a||=3,[a,arguments[0]].join(\":\")}function e(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),e(0),e(1));",
+			"renamed": "function a(a){return a||=3,[a,arguments[0]].join(\":\")}function n(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),n(0),n(1));",
+			"renamePlain": "function a(a){return a||=3,[a,arguments[0]].join(\":\")}function n(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),n(0),n(1));"
 		}
 	},
 	{

@@ -204,13 +204,13 @@ const log=[];(function(){function size(value){if(value.length>3){for(;;){log.pus
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[];{globalThis.bound=function(){return function(value){if(value.length>3)for(;;)return log.push("long"),value;for(;;)return"short"}([this.text]+"")},globalThis.yielded=function*(read){return function(value){if(value.length>3)for(;;){log.push("long");return"long"}for(;;)return"short"}((yield read())+"")},log.push(bound.call({text:"a text"}));let iterator=yielded(()=>"value");log.push(iterator.next().value,iterator.next("sent").value)}console.log(log.join());
+const log=[];{globalThis.bound=function(){return function(value){if(value.length>3)for(;;)return log.push("long"),value;for(;;)return"short"}([this.text]+"")},globalThis.yielded=function*(read){return function(value){if(value.length>3)for(;;)return log.push("long"),"long";for(;;)return"short"}((yield read())+"")},log.push(bound.call({text:"a text"}));let iterator=yielded(()=>"value");log.push(iterator.next().value,iterator.next("sent").value)}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-const log=[];{globalThis.bound=function(){return function(e){if(e.length>3)for(;;)return log.push("long"),e;for(;;)return"short"}([this.text]+"")},globalThis.yielded=function*(e){return function(e){if(e.length>3)for(;;){log.push("long");return"long"}for(;;)return"short"}((yield e())+"")},log.push(bound.call({text:"a text"}));let e=yielded(()=>"value");log.push(e.next().value,e.next("sent").value)}console.log(log.join());
+const log=[];{globalThis.bound=function(){return function(e){if(e.length>3)for(;;)return log.push("long"),e;for(;;)return"short"}([this.text]+"")},globalThis.yielded=function*(e){return function(e){if(e.length>3)for(;;)return log.push("long"),"long";for(;;)return"short"}((yield e())+"")},log.push(bound.call({text:"a text"}));let e=yielded(()=>"value");log.push(e.next().value,e.next("sent").value)}console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

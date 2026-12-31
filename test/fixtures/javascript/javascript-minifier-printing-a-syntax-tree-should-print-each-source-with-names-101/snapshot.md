@@ -58,19 +58,19 @@ q = "a'b" + 'a"b' + "'\"" + "\u2028\u2029\ufeff\0\x001" + "\b\f\v\t\r\n" + "\\";
 ## prints {"mode":"minify"}: code
 
 ```
-x=null;y=true;z=false;w=1000n;v=0b1n;q="a'b"+'a"b'+"'\""+"\u2028\u2029\ufeff\0\x001"+"\b\f\v\t\r\n"+"\\";
+x=null;y=true;z=false;w=1000n;v=1n;q="a'b"+'a"b'+"'\""+"\u2028\u2029\ufeff\0\x001"+"\b\f\v\t\r\n"+"\\";
 ```
 
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-x=null,y=!0,z=!1,w=1000n,v=0b1n,q="a'ba\"b'\"\u2028\u2029\ufeff\0\x001\b\f\v\t\r\n\\";
+x=null,y=!0,z=!1,w=1000n,v=1n,q="a'ba\"b'\"\u2028\u2029\ufeff\0\x001\b\f\v\t\r\n\\";
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-x=null,y=!0,z=!1,w=1000n,v=0b1n,q="a'ba\"b'\"\u2028\u2029\ufeff\0\x001\b\f\v\t\r\n\\";
+x=null,y=!0,z=!1,w=1000n,v=1n,q="a'ba\"b'\"\u2028\u2029\ufeff\0\x001\b\f\v\t\r\n\\";
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
@@ -83,20 +83,20 @@ x=null,y=!0,z=!1,w=1_000n,v=0b1n,q="a'ba\"b'\"\u2028\u2029\ufeff\0\x001\b\f\v\t\
 
 ```
 /* p */
-x=null,y=!0,z=!1,w=1000n,v=0b1n,q="a'ba\"b'\"\u2028\u2029\ufeff\0\x001\b\f\x0B\t\r\n\\"
+x=null,y=!0,z=!1,w=1000n,v=1n,q="a'ba\"b'\"\u2028\u2029\ufeff\0\x001\b\f\x0B\t\r\n\\"
 
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-x=null,y=!0,z=!1,w=1000n,v=0b1n,q="a'ba\"b'\"\u2028\u2029\ufeff\0\x001\b\f\v\t\r\n\\";
+x=null,y=!0,z=!1,w=1000n,v=1n,q="a'ba\"b'\"\u2028\u2029\ufeff\0\x001\b\f\v\t\r\n\\";
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-x=null,y=!0,z=!1,w=1000n,v=0b1n,q="a'ba\"b'\"\u2028\u2029\ufeff\0\x001\b\f\v\t\r\n\\";
+x=null,y=!0,z=!1,w=1000n,v=1n,q="a'ba\"b'\"\u2028\u2029\ufeff\0\x001\b\f\v\t\r\n\\";
 ```
 
 ## prints {"mode":"copy"}: code

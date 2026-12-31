@@ -79,7 +79,7 @@ var x;x=x||1;var y;y=y+1;function f(a){var a;a=a??2;let b;b=b||3;return[a,b]}
 ## prints {"mode":"minify","compress":{"toplevel":false,"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-var x=x||1,y;y+=1;function f(a){a=a??2;let b;b=b||3;return[a,b]}
+var x=x||1,y;y+=1;function f(a){a=a??2;let b;return b=b||3,[a,b]}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -251,7 +251,7 @@ Program[0,557] sourceType="module"
 ## prints {"compress":{"passes":2,"ecma":2020,"pure_getters":false},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-(()=>{let events=[];class Base{set k(value){events.push(`set:`+value)}}function test(label){events.push(label);return!0}class Outer extends Base{constructor(){let before=()=>{test(`before`)?this.k=1:this.k=2};try{before()}catch(error){events.push(error.name)}super(),this.k=test(`inside`)?3:4,before(),test(`after`)?this.k=5:this.k=6,function(){this.k=test(`normal`)?7:8}.call({set k(value){events.push(`normal set:`+value)}})}}new Outer,console.log(events.join(`,`))})();
+(()=>{let events=[];class Base{set k(value){events.push(`set:`+value)}}function test(label){return events.push(label),!0}class Outer extends Base{constructor(){let before=()=>{test(`before`)?this.k=1:this.k=2};try{before()}catch(error){events.push(error.name)}super(),this.k=test(`inside`)?3:4,before(),test(`after`)?this.k=5:this.k=6,function(){this.k=test(`normal`)?7:8}.call({set k(value){events.push(`normal set:`+value)}})}}new Outer,console.log(events.join(`,`))})();
 ```
 
 ## prints {"mode":"copy"}: code

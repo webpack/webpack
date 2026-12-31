@@ -149,13 +149,13 @@ const seen=[];function note(value){seen.push(value);return{seen:seen}}globalThis
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":false}: code
 
 ```
-let seen=[];function note(value){seen.push(value);return{seen:seen}}globalThis.folded=function(item){return(passed=>(()=>passed)(note(item)).name)(item)},globalThis.moved=function(item){return(passed=>(()=>passed)(note(item)).name)(item)},console.log(globalThis.folded({name:"folded"}),globalThis.moved({name:"moved"}),seen.length);
+let seen=[];function note(value){return seen.push(value),{seen:seen}}globalThis.folded=function(item){return(passed=>(()=>passed)(note(item)).name)(item)},globalThis.moved=function(item){return(passed=>(()=>passed)(note(item)).name)(item)},console.log(globalThis.folded({name:"folded"}),globalThis.moved({name:"moved"}),seen.length);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{}}: code
 
 ```
-let seen=[];function note(e){seen.push(e);return{seen:seen}}globalThis.folded=function(e){return(n=>(e=>n)(note(e)).name)(e)},globalThis.moved=function(e){return(n=>(e=>n)(note(e)).name)(e)},console.log(globalThis.folded({name:"folded"}),globalThis.moved({name:"moved"}),seen.length);
+let seen=[];function note(e){return seen.push(e),{seen:seen}}globalThis.folded=function(e){return(n=>(e=>n)(note(e)).name)(e)},globalThis.moved=function(e){return(n=>(e=>n)(note(e)).name)(e)},console.log(globalThis.folded({name:"folded"}),globalThis.moved({name:"moved"}),seen.length);
 ```
 
 ## prints {"mode":"copy"}: code

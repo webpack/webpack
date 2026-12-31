@@ -40,7 +40,13 @@ function excluded(value){return!(value=="first"||value=="second")}
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
 
 ```
-function excluded(value){return"first"!=value&&"second"!=value}
+function excluded(value){return value!="first"&&value!="second"}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+function excluded(value){return value!="first"&&value!="second"}
 ```
 
 ## prints {"mode":"copy"}: code
@@ -50,10 +56,4 @@ function excluded(value) {
  return !(value == "first" || value == "second");
 }
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"script"}: code
-
-```
-function excluded(value){return"first"!=value&&"second"!=value}
 ```

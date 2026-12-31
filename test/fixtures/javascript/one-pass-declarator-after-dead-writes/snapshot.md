@@ -250,13 +250,13 @@ function before(){a={};var a=[];return a}function parameter(a){var a=[1];return 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log([],[1],[2],[3],function(a){a=[4];return[a,arguments[0]]}(0),5,function(a){return console.log("effect"),7}());var updated=[],counted=1,counted={valueOf:function(){return updated.push("valueOf"),1}};counted++,console.log(updated);
+console.log([],[1],[2],[3],function(a){return[a=[4],arguments[0]]}(0),5,function(a){return console.log("effect"),7}());var updated=[],counted=1,counted={valueOf:function(){return updated.push("valueOf"),1}};counted++,console.log(updated);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function before(){return[]}function parameter(a){return[1]}function deadParameter(a){return[2]}function setAgain(a){return[3]}function mapped(a){a=[4];return[a,arguments[0]]}function later(a){return a=[6],a=5}function effect(a){return console.log("effect"),7}console.log(before(),parameter(),deadParameter(0),setAgain(0),mapped(0),later(0),effect(0));var updated=[];!function(){var counted=1,counted={valueOf:function(){return updated.push("valueOf"),1}};counted++}(),console.log(updated);
+function before(){return[]}function parameter(a){return[1]}function deadParameter(a){return[2]}function setAgain(a){return[3]}function mapped(a){return[a=[4],arguments[0]]}function later(a){return a=[6],a=5}function effect(a){return console.log("effect"),7}console.log(before(),parameter(),deadParameter(0),setAgain(0),mapped(0),later(0),effect(0));var updated=[];!function(){var counted=1,counted={valueOf:function(){return updated.push("valueOf"),1}};counted++}(),console.log(updated);
 ```
 
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code

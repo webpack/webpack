@@ -15,7 +15,13 @@ Program[0,10] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-0xFFF123n;
+0xfff123n;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+16773411n;
 ```
 
 ## prints {"mode":"copy"}: code

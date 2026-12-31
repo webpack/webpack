@@ -169,13 +169,25 @@ console.operand={valueOf(){console.log("convert");return 2}};1<console.operand;c
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.operand={valueOf:()=>(console.log("convert"),2)},1<console.operand,console.operand<3,1>console.operand,console.operand<3,console.relation=function(){return 1<console.operand,1},console.log(console.relation()),console.operand==2,console.operand!=2,console.log("done");
+console.operand={valueOf:()=>(console.log("convert"),2)},console.operand>1,console.operand<3,console.operand<1,console.operand<3,console.relation=function(){return console.operand>1,1},console.log(console.relation()),console.operand==2,console.operand!=2,console.log("done");
 ```
 
 ## prints {"mode":"minify","compress":{"unsafe":true,"pureConversions":false},"mangle":false}: code
 
 ```
-console.operand={valueOf:()=>(console.log("convert"),2)},1<console.operand,console.operand<3,1>console.operand,console.operand<3,console.relation=function(){return 1<console.operand,1},console.log(console.relation()),console.operand==2,console.operand!=2,console.log("done");
+console.operand={valueOf:()=>(console.log("convert"),2)},console.operand>1,console.operand<3,console.operand<1,console.operand<3,console.relation=function(){return console.operand>1,1},console.log(console.relation()),console.operand==2,console.operand!=2,console.log("done");
+```
+
+## prints {"mode":"minify","compress":{"pureConversions":true},"mangle":false}: code
+
+```
+console.operand={valueOf:()=>(console.log("convert"),2)},console.operand>1,console.operand<3,console.operand<1,console.operand<3,console.relation=function(){return console.operand>1,1},console.log(console.relation()),console.operand==2,console.operand!=2,console.log("done");
+```
+
+## prints {"mode":"minify","compress":{"unsafe":true},"mangle":false}: code
+
+```
+console.operand={valueOf:()=>(console.log("convert"),2)},console.relation=function(){return 1},console.log(console.relation()),console.log("done");
 ```
 
 ## prints {"mode":"copy"}: code
@@ -207,16 +219,4 @@ console.operand === 2;
 console.operand !== 2;
 console.log("done");
 
-```
-
-## prints {"mode":"minify","compress":{"pureConversions":true},"mangle":false}: code
-
-```
-console.operand={valueOf:()=>(console.log("convert"),2)},1<console.operand,console.operand<3,1>console.operand,console.operand<3,console.relation=function(){return 1<console.operand,1},console.log(console.relation()),console.operand==2,console.operand!=2,console.log("done");
-```
-
-## prints {"mode":"minify","compress":{"unsafe":true},"mangle":false}: code
-
-```
-console.operand={valueOf:()=>(console.log("convert"),2)},console.relation=function(){return 1},console.log(console.relation()),console.log("done");
 ```

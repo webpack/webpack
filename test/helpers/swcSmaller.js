@@ -21,7 +21,17 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/react-autowhatever/1/input.js",
 			"swc minifier: fixture/next/cryptojs/input.js",
 			"swc minifier: fixture/projects/jquery/24/input.js",
-			"swc minifier: fixture/projects/yui/13/input.js"
+			"swc minifier: fixture/projects/yui/13/input.js",
+			"swc minifier: pass-1/4/input.js",
+			"swc minifier: pass-1/5/input.js",
+			"swc minifier: fixture/projects/mootools/3/input.js",
+			"swc minifier: fixture/projects/react/15/input.js",
+			"swc minifier: fixture/issues/3173/1/input.js",
+			"swc minifier: fixture/issues/8119/input.js",
+			"swc minifier: fixture/projects/angular/5/input.js",
+			"swc minifier: fixture/projects/jquery/5/input.js",
+			"swc minifier: fixture/projects/next/.archive-4/266-aee26c928109d49d6151/input.js",
+			"terser compress: switch/if_else8"
 		]
 	],
 	[

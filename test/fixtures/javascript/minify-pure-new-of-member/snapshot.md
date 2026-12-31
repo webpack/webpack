@@ -248,7 +248,7 @@ globalThis.checkPrototype();
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){function effect(label){console.log(label);return[1]}[...effect("statement")],[...effect("call")],[...effect("new")],console.log(new function(x){this.x=x}(3).x),console.log((new function(){return{made:!0}}).made)}(),globalThis.checkPrototype=function(){let api={Point:function(){this.point=!0}},first;for(let index=0;index<2;index++){let prototype=Object.getPrototypeOf(new api.Point);index&&console.log(first===prototype),first=prototype}},globalThis.checkPrototype();
+!function(){function effect(label){return console.log(label),[1]}[...effect("statement")],[...effect("call")],[...effect("new")],console.log(new function(x){this.x=x}(3).x),console.log((new function(){return{made:!0}}).made)}(),globalThis.checkPrototype=function(){let api={Point:function(){this.point=!0}},first;for(let index=0;index<2;index++){let prototype=Object.getPrototypeOf(new api.Point);index&&console.log(first===prototype),first=prototype}},globalThis.checkPrototype();
 ```
 
 ## prints {"mode":"copy"}: code

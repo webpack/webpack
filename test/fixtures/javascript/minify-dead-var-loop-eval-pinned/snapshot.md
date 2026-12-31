@@ -205,7 +205,7 @@ var trace=[];function record(){var values=[];for(var index=0;index<arguments.len
 ## prints {"mode":"minify","ecma":2020,"sourceType":"script","module":false,"compress":{},"mangle":false}: code
 
 ```
-var trace=[],observedError;function record(){for(var values=[],index=0;index<arguments.length;index++){var value=arguments[index];values.push(`object`==typeof value?JSON.stringify(value):String(value))}trace.push(values.join(`|`))}function header(){trace.push(`header`);return[1,2]}function f(){eval(``);var se=header(),a;return[a,se]}try{record(JSON.stringify(f()))}catch(error){observedError=error.name+`:`+error.message}var observation={trace};if(observedError!==void 0)observation.error=observedError;console.log(JSON.stringify(observation));
+var trace=[],observedError;function record(){for(var values=[],index=0;index<arguments.length;index++){var value=arguments[index];values.push(`object`==typeof value?JSON.stringify(value):String(value))}trace.push(values.join(`|`))}function header(){return trace.push(`header`),[1,2]}function f(){eval(``);var se=header(),a;return[a,se]}try{record(JSON.stringify(f()))}catch(error){observedError=error.name+`:`+error.message}var observation={trace};if(observedError!==void 0)observation.error=observedError;console.log(JSON.stringify(observation));
 ```
 
 ## prints {"mode":"copy"}: code

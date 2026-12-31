@@ -140,13 +140,13 @@ Program[0,459] sourceType="module"
 ## prints {"mode":"minify","compress":{"inline":false,"collapse_vars":false,"reduce_funcs":false},"mangle":false,"ecma":2020}: code
 
 ```
-!function(){function mutable(){return 0}console.log(`mutable`,(mutable=function(){return`0`})()===0),function(){function pinned(){return 0}eval(`pinned = function () { return '0'; }`),console.log(`eval`,pinned()===0)}();const record={get numeric(){return console.log(`callee`),function(){console.log(`call`);return`0`}}};console.log(`member`,record.numeric()===0)}();
+!function(){function mutable(){return 0}console.log(`mutable`,(mutable=function(){return`0`})()===0),function(){function pinned(){return 0}eval(`pinned = function () { return '0'; }`),console.log(`eval`,pinned()===0)}();const record={get numeric(){return console.log(`callee`),function(){return console.log(`call`),`0`}}};console.log(`member`,record.numeric()===0)}();
 ```
 
 ## prints {"mode":"minify","compress":{"inline":false,"collapse_vars":false,"reduce_funcs":false},"mangle":true,"ecma":2020}: code
 
 ```
-!function(){function mutable(){return 0}console.log(`mutable`,(mutable=function(){return`0`})()===0),function(){function pinned(){return 0}eval(`pinned = function () { return '0'; }`),console.log(`eval`,pinned()===0)}();const record={get numeric(){return console.log(`callee`),function(){console.log(`call`);return`0`}}};console.log(`member`,record.numeric()===0)}();
+!function(){function mutable(){return 0}console.log(`mutable`,(mutable=function(){return`0`})()===0),function(){function pinned(){return 0}eval(`pinned = function () { return '0'; }`),console.log(`eval`,pinned()===0)}();const record={get numeric(){return console.log(`callee`),function(){return console.log(`call`),`0`}}};console.log(`member`,record.numeric()===0)}();
 ```
 
 ## prints {"mode":"copy"}: code

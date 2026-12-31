@@ -57,7 +57,7 @@ Expression[301,315]
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){var log=[];function make(value){log.push(value);return{value:value}}let value0=make(0),value1=make(1),value2=make(2);log.push(value0),log.push(value1),log.push(value2),console.log(JSON.stringify(log))}();
+!function(){var log=[];function make(value){return log.push(value),{value:value}}let value0=make(0),value1=make(1),value2=make(2);log.push(value0),log.push(value1),log.push(value2),console.log(JSON.stringify(log))}();
 ```
 
 ## prints {"mode":"copy"}: code

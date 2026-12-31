@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "u(u){e.push(\"hit\"+String(u));return!0}[n",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],

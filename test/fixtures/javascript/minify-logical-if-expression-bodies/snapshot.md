@@ -163,13 +163,13 @@ var log=[];function note(value){log.push(value);return value}function block(flag
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function note(value){return log.push(value),value}function block(flag){flag||(note("first"),note("second"))}function testOnly(flag,other){flag&&other.checked}function sequence(flag){note("ran"),flag&&note("matched")}block(0),block(1),testOnly(1,{get checked(){log.push("checked");return!1}}),sequence(0),sequence(1),console.log(log.join());
+var log=[];function note(value){return log.push(value),value}function block(flag){flag||(note("first"),note("second"))}function testOnly(flag,other){flag&&other.checked}function sequence(flag){note("ran"),flag&&note("matched")}block(0),block(1),testOnly(1,{get checked(){return log.push("checked"),!1}}),sequence(0),sequence(1),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function note(value){return log.push(value),value}function block(flag){flag||(note(`first`),note(`second`))}function testOnly(flag,other){flag&&other.checked}function sequence(flag){note(`ran`),flag&&note(`matched`)}block(0),block(1),testOnly(1,{get checked(){log.push(`checked`);return!1}}),sequence(0),sequence(1),console.log(log.join());
+var log=[];function note(value){return log.push(value),value}function block(flag){flag||(note(`first`),note(`second`))}function testOnly(flag,other){flag&&other.checked}function sequence(flag){note(`ran`),flag&&note(`matched`)}block(0),block(1),testOnly(1,{get checked(){return log.push(`checked`),!1}}),sequence(0),sequence(1),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -162,13 +162,25 @@ var log=[];function key(){log.push("key");return"k"}delete null?.key;delete(void
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];console.log(!0,!0,log.length),console.log(delete{[{toString:function(){log.push("toString");return"a"}}]:1}.a,delete{a:log.push("value")}.a,log.join());try{delete null.deep?.key}catch(e){console.log(e.name)}
+var log=[];console.log(!0,!0,log.length),console.log(delete{[{toString:function(){return log.push("toString"),"a"}}]:1}.a,delete{a:log.push("value")}.a,log.join());try{delete null.deep?.key}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function key(){log.push("key");return"k"}console.log(!0,!0,log.length);var k={toString:function(){log.push("toString");return"a"}};console.log(delete{[k]:1}.a,delete{a:log.push("value")}.a,log.join());try{delete null.deep?.key}catch(e){console.log(e.name)}
+var log=[];function key(){return log.push("key"),"k"}console.log(!0,!0,log.length);var k={toString:function(){return log.push("toString"),"a"}};console.log(delete{[k]:1}.a,delete{a:log.push("value")}.a,log.join());try{delete null.deep?.key}catch(e){console.log(e.name)}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+var log=[];console.log(!0,!0,log.length),console.log(delete{[{toString:function(){return log.push("toString"),"a"}}]:1}.a,delete{a:log.push("value")}.a,log.join());try{delete null.deep?.key}catch(e){console.log(e.name)}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+var log=[];console.log(!0,!0,log.length),console.log(delete{[{toString:function(){return log.push("toString"),"a"}}]:1}.a,delete{a:log.push("value")}.a,log.join());try{delete null.deep?.key}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"copy"}: code
@@ -195,16 +207,4 @@ try {
 	console.log(e.name);
 }
 
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
-
-```
-var log=[];console.log(!0,!0,log.length),console.log(delete{[{toString:function(){log.push("toString");return"a"}}]:1}.a,delete{a:log.push("value")}.a,log.join());try{delete null.deep?.key}catch(e){console.log(e.name)}
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
-
-```
-var log=[];console.log(!0,!0,log.length),console.log(delete{[{toString:function(){log.push("toString");return"a"}}]:1}.a,delete{a:log.push("value")}.a,log.join());try{delete null.deep?.key}catch(e){console.log(e.name)}
 ```

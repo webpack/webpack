@@ -80,7 +80,7 @@ var calls=0;function make(){calls++;return{calls:calls}}var failure;failure!=nul
 ## prints {"mode":"minify","compress":{"ecma":2020},"mangle":{},"ecma":2020}: code
 
 ```
-var calls=0,failure;function make(){calls++;return{calls}}failure??(failure=make()),failure??(failure=make()),console.log(failure.calls,calls);
+var calls=0,failure;function make(){return calls++,{calls}}failure??(failure=make()),failure??(failure=make()),console.log(failure.calls,calls);
 ```
 
 ## prints {"mode":"copy"}: code

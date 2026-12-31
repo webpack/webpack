@@ -100,7 +100,7 @@ globalThis.inspect={same(first,second){console.log(first,second)}};globalThis.ma
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
 
 ```
-globalThis.inspect={same(first,second){console.log(first,second)}},globalThis.mark=function(){console.log(`mark`);return`different`};inspect.same(`a`,`a`);inspect.same(`b`,`b`);inspect.same(mark(),`different`);inspect.same(`a`,`b`);
+globalThis.inspect={same(first,second){console.log(first,second)}},globalThis.mark=function(){return console.log(`mark`),`different`};inspect.same(`a`,`a`);inspect.same(`b`,`b`);inspect.same(mark(),`different`);inspect.same(`a`,`b`);
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":false,"ecma":2020}: code

@@ -58,7 +58,7 @@ function f(z){var q=z.p;function g(a,b){return a}return[g(x,q),g(y,2)]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){n.p;return[x,y]}
+function f(n){return n.p,[x,y]}
 ```
 
 ## prints {"mode":"copy"}: code

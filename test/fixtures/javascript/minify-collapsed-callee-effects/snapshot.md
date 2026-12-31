@@ -103,7 +103,7 @@ function make(){console.log("made");return{nested:{call(){}}}}function dotted(){
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function make(){console.log("made");return{nested:{call(){}}}}function dotted(){make().nested.call()}function computed(){var key=String(console.log("key")||"call");make().nested[key]()}for(let invoke of[dotted,computed])invoke();
+function make(){return console.log("made"),{nested:{call(){}}}}function dotted(){make().nested.call()}function computed(){var key=String(console.log("key")||"call");make().nested[key]()}for(let invoke of[dotted,computed])invoke();
 ```
 
 ## prints {"mode":"copy"}: code

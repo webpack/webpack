@@ -1368,11 +1368,11 @@
     "shared": null,
     "sourceHash": "85e30b5bae95c3b06de11498f9a62245e51ac474ed59128602b8f6abcadf866c",
     "control": {
-      "first": "let box={get value(){console.log(\"get\");return{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);",
-      "next": "let box={get value(){console.log(\"get\");return{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);",
-      "plain": "let box={get value(){console.log(\"get\");return{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);",
-      "renamed": "let box={get value(){console.log(\"get\");return{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);",
-      "renamePlain": "let box={get value(){console.log(\"get\");return{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);"
+      "first": "let box={get value(){return console.log(\"get\"),{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);",
+      "next": "let box={get value(){return console.log(\"get\"),{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);",
+      "plain": "let box={get value(){return console.log(\"get\"),{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);",
+      "renamed": "let box={get value(){return console.log(\"get\"),{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);",
+      "renamePlain": "let box={get value(){return console.log(\"get\"),{field:4}}};function run(e){e=box.value,console.log(e.field,\"field\"in e)}run(1);"
     },
     "engineKind": null,
     "requiresStable": false
@@ -1394,9 +1394,9 @@
     "shared": null,
     "sourceHash": "85e30b5bae95c3b06de11498f9a62245e51ac474ed59128602b8f6abcadf866c",
     "control": {
-      "first": "let e={get value(){console.log(\"get\");return{field:4}}};!function(l){l=e.value,console.log(l.field,\"field\"in l)}(1);",
-      "next": "let e={get value(){console.log(\"get\");return{field:4}}};var l=1;l=e.value,console.log(l.field,\"field\"in l);",
-      "plain": "let e={get value(){console.log(\"get\");return{field:4}}};!function(l){l=e.value,console.log(l.field,\"field\"in l)}(1);",
+      "first": "let e={get value(){return console.log(\"get\"),{field:4}}};!function(l){l=e.value,console.log(l.field,\"field\"in l)}(1);",
+      "next": "let e={get value(){return console.log(\"get\"),{field:4}}};var l=1;l=e.value,console.log(l.field,\"field\"in l);",
+      "plain": "let e={get value(){return console.log(\"get\"),{field:4}}};!function(l){l=e.value,console.log(l.field,\"field\"in l)}(1);",
       "renamed": "let l={get value(){console.log(\"get\");return{field:4}}};!function(e){e=l.value,console.log(e.field,\"field\"in e)}(1);",
       "renamePlain": "let l={get value(){console.log(\"get\");return{field:4}}};!function(e){e=l.value,console.log(e.field,\"field\"in e)}(1);"
     },

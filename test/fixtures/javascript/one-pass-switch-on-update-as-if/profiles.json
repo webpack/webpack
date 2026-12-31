@@ -597,11 +597,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function between(value){if(--value===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"first": "function between(value){return--value===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
 			"next": "function between(value){return--value===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
-			"plain": "function between(value){if(--value===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
-			"renamed": "function between(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
-			"renamePlain": "function between(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));"
+			"plain": "function between(value){return--value===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"renamed": "function between(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"renamePlain": "function between(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));"
 		}
 	},
 	{
@@ -618,11 +618,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function between(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"first": "function between(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
 			"next": "function between(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
-			"plain": "function between(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
-			"renamed": "function between(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
-			"renamePlain": "function between(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));"
+			"plain": "function between(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"renamed": "function between(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"renamePlain": "function between(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(e){return--e===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));"
 		}
 	},
 	{
@@ -639,11 +639,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function between(value){if(--value===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"first": "function between(value){return--value===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
 			"next": "function between(value){return--value===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
-			"plain": "function between(value){if(--value===1)return\"hit\";console.log(\"between\");return\"miss\"}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
-			"renamed": "function e(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
-			"renamePlain": "function e(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));"
+			"plain": "function between(value){return--value===1?\"hit\":(console.log(\"between\"),\"miss\")}function existing(value){return--value===1?\"hit\":\"miss\"}console.log(between(2),between(5),existing(2),existing(5));",
+			"renamed": "function e(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
+			"renamePlain": "function e(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));"
 		}
 	},
 	{
@@ -660,11 +660,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function e(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
+			"first": "function e(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
 			"next": "function e(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
-			"plain": "function e(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
-			"renamed": "function e(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
-			"renamePlain": "function e(e){if(--e===1)return\"hit\";console.log(\"between\");return\"miss\"}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));"
+			"plain": "function e(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
+			"renamed": "function e(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));",
+			"renamePlain": "function e(e){return--e===1?\"hit\":(console.log(\"between\"),\"miss\")}function n(e){return--e===1?\"hit\":\"miss\"}console.log(e(2),e(5),n(2),n(5));"
 		}
 	},
 	{

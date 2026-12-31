@@ -183,7 +183,7 @@ Program[0,418] sourceType="module"
 ## prints {"compress":{"passes":2,"ecma":2020,"pure_getters":false},"mangle":false,"module":false,"ecma":2020,"format":{"comments":"all"},"mode":"minify"}: code
 
 ```
-(()=>{let events=[],again;class Base{constructor(){events.push(`super`)}set k(value){events.push(`set:`+value)}}function key(){events.push(`key`);return`k`}class Outer extends Base{constructor(){(again=()=>{super();/* keep order */(function(){events.push(`test`);return!0})()?this[key()]=1:this[key()]=2})()}}new Outer;try{again()}catch(error){events.push(error.name)}console.log(events.join(`,`))})();
+(()=>{let events=[],again;class Base{constructor(){events.push(`super`)}set k(value){events.push(`set:`+value)}}function key(){return events.push(`key`),`k`}class Outer extends Base{constructor(){(again=()=>{super();/* keep order */(function(){return events.push(`test`),!0})()?this[key()]=1:this[key()]=2})()}}new Outer;try{again()}catch(error){events.push(error.name)}console.log(events.join(`,`))})();
 ```
 
 ## prints {"mode":"copy"}: code

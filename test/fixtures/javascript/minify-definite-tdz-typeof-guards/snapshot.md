@@ -191,7 +191,7 @@ function later(){return typeof value==="undefined"}let value={};console.log("lat
 ## prints {"mode":"minify","ecma":2022,"module":false,"sourceType":"script","compress":{"ecma":2022},"mangle":true}: code
 
 ```
-function later(){return typeof value>`u`}let value={},existing;console.log(`later`,later());const Deferred=class{field=typeof initialized>`u`};let initialized={};console.log(`field`,(new Deferred).field),console.log(`initialized`,typeof existing>`u`);function deferred(){return()=>typeof closed>`u`}const callback=deferred();let closed={};console.log(`callback`,callback());try{console.log(e!==void 0);let e}catch(e){console.log(`let`,e.name)}try{console.log(e===void 0);let e=1}catch(e){console.log(`const`,e.name)}
+function later(){return`u`<typeof value}let value={},existing;console.log(`later`,later());const Deferred=class{field=`u`<typeof initialized};let initialized={};console.log(`field`,(new Deferred).field),console.log(`initialized`,`u`<typeof existing);function deferred(){return()=>`u`<typeof closed}const callback=deferred();let closed={};console.log(`callback`,callback());try{console.log(e!==void 0);let e}catch(e){console.log(`let`,e.name)}try{console.log(e===void 0);let e=1}catch(e){console.log(`const`,e.name)}
 ```
 
 ## prints {"mode":"copy"}: code

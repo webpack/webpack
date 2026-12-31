@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{console.log(function(e){return+(\"object\"===e)}(e),function(e){switch(",
+		"contains": "{console.log(function(e){return+(e===\"object\")}(e),function(e){switch(",
 		"presets": [
 			"default"
 		],

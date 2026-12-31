@@ -80,7 +80,7 @@ let value=1;function apply(read){const delta=read();value+=delta}function seed()
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true}: code
 
 ```
-let value=1;function apply(read){let delta=read();value+=delta}function seed(){value=8;return++value}apply(seed),console.log(value);export{apply,seed};
+let value=1;function apply(read){let delta=read();value+=delta}function seed(){return value=8,++value}apply(seed),console.log(value);export{apply,seed};
 ```
 
 ## prints {"mode":"copy"}: code

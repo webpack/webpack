@@ -79,7 +79,7 @@ console.log(outer(), assigns());
 /*! kept license */
 "use strict";function outer(){
 /*! kept notice */
-return typeof this}function assigns(){try{undeclared=1;return"sloppy"}catch(r){return r.name}}console.log(outer(),assigns());
+return typeof this}function assigns(){try{return undeclared=1,"sloppy"}catch(r){return r.name}}console.log(outer(),assigns());
 ```
 
 ## prints {"mode":"copy"}: code

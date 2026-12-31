@@ -60,7 +60,13 @@ export const IndexPage=value=>{if(value==="loading"){return 1}else if(value==="e
 ## prints {"compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false,"mode":"minify","sourceType":"module","module":true}: code
 
 ```
-export const IndexPage=value=>"loading"===value?1:"error"===value?2:3;
+export const IndexPage=value=>value==="loading"?1:value==="error"?2:3;
+```
+
+## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false}: code
+
+```
+export const IndexPage=value=>value==="loading"?1:value==="error"?2:3;
 ```
 
 ## prints {"mode":"copy"}: code
@@ -77,10 +83,4 @@ export const IndexPage = (value) => {
     return 4;
 };
 
-```
-
-## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false}: code
-
-```
-export const IndexPage=value=>"loading"===value?1:"error"===value?2:3;
 ```

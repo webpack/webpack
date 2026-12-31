@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!function(e){e[e.Square=1]=\"Square\"}(n={});return[e,n]}();r(e).t",
+		"contains": "function(){t++}(),1)).toBe(1),r(t).toBe(1)}),n(\"should keep a guard th",
 		"presets": [
 			"default"
 		],

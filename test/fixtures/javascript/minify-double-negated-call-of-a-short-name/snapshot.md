@@ -248,13 +248,13 @@ var log=[];function hit(value){log.push("hit"+String(value));return true}functio
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function hit(u){log.push("hit"+String(u));return!0}function other(u){log.push("other"+String(u));return!1}function a(u){return log.push("a"),u===1}function guards(u){a(u)&&hit(u)}function leaves(u){a(u)||hit(u)}function loops(u){if(!a(u))for(var e=0;e<2;e++)hit(u)}function chooses(u){a(u)?hit(u):other(u)}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(u){log.push(String(guards(u))),log.push(String(leaves(u))),log.push(String(loops(u))),log.push(String(chooses(u)))}),console.log(log.join());
+var log=[];function hit(u){return log.push("hit"+String(u)),!0}function other(u){return log.push("other"+String(u)),!1}function a(u){return log.push("a"),u===1}function guards(u){a(u)&&hit(u)}function leaves(u){a(u)||hit(u)}function loops(u){if(!a(u))for(var e=0;e<2;e++)hit(u)}function chooses(u){a(u)?hit(u):other(u)}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(u){log.push(String(guards(u))),log.push(String(leaves(u))),log.push(String(loops(u))),log.push(String(chooses(u)))}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var u=[];function e(e){u.push("hit"+String(e));return!0}function l(e){return u.push("a"),e===1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(a){u.push(String(function(u){l(u)&&e(u)}(a))),u.push(String(function(u){l(u)||e(u)}(a))),u.push(String(function(u){if(!l(u))for(var a=0;a<2;a++)e(u)}(a))),u.push(String(function(a){l(a)?e(a):u.push("other"+String(a))}(a)))}),console.log(u.join());
+var u=[];function e(e){return u.push("hit"+String(e)),!0}function l(e){return u.push("a"),e===1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(a){u.push(String(function(u){l(u)&&e(u)}(a))),u.push(String(function(u){l(u)||e(u)}(a))),u.push(String(function(u){if(!l(u))for(var a=0;a<2;a++)e(u)}(a))),u.push(String(function(a){l(a)?e(a):u.push("other"+String(a))}(a)))}),console.log(u.join());
 ```
 
 ## prints {"mode":"copy"}: code

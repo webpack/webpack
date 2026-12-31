@@ -216,19 +216,19 @@ var events=[];function value(label,number){return{valueOf:function(){events.push
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-var events=[];function value(label,number){return{valueOf:function(){return events.push(label+":value"),number},toString:function(){return events.push(label+":string"),label}}}var first=value("first",2),second=value("second",3);console.log(first+second,first<second,first==2);var object={};object[first]=second,console.log(object.first===second,String(first),Number(second));var broken={valueOf:function(){events.push("bad:value");return{}},toString:function(){events.push("bad:string");return{}}};try{console.log(+broken)}catch(error){console.log(error.name)}console.log(events.join("|"));
+var events=[];function value(label,number){return{valueOf:function(){return events.push(label+":value"),number},toString:function(){return events.push(label+":string"),label}}}var first=value("first",2),second=value("second",3);console.log(first+second,first<second,first==2);var object={};object[first]=second,console.log(object.first===second,String(first),Number(second));var broken={valueOf:function(){return events.push("bad:value"),{}},toString:function(){return events.push("bad:string"),{}}};try{console.log(+broken)}catch(error){console.log(error.name)}console.log(events.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var e=[];function n(n,r){return{valueOf:function(){return e.push(n+":value"),r},toString:function(){return e.push(n+":string"),n}}}var r=n("first",2),o=n("second",3);console.log(r+o,r<o,r==2);var t={};t[r]=o,console.log(t.first===o,String(r),Number(o));var s={valueOf:function(){e.push("bad:value");return{}},toString:function(){e.push("bad:string");return{}}};try{console.log(+s)}catch(e){console.log(e.name)}console.log(e.join("|"));
+var e=[];function n(n,r){return{valueOf:function(){return e.push(n+":value"),r},toString:function(){return e.push(n+":string"),n}}}var r=n("first",2),o=n("second",3);console.log(r+o,r<o,r==2);var t={};t[r]=o,console.log(t.first===o,String(r),Number(o));var s={valueOf:function(){return e.push("bad:value"),{}},toString:function(){return e.push("bad:string"),{}}};try{console.log(+s)}catch(e){console.log(e.name)}console.log(e.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-var events=[];function value(label,number){return{valueOf:function(){return events.push(label+":value"),number},toString:function(){return events.push(label+":string"),label}}}var first=value("first",2),second=value("second",3);console.log(first+second,first<second,first==2);var object={};object[first]=second,console.log(object.first===second,String(first),Number(second));var broken={valueOf:function(){events.push("bad:value");return{}},toString:function(){events.push("bad:string");return{}}};try{console.log(+broken)}catch(error){console.log(error.name)}console.log(events.join("|"));
+var events=[];function value(label,number){return{valueOf:function(){return events.push(label+":value"),number},toString:function(){return events.push(label+":string"),label}}}var first=value("first",2),second=value("second",3);console.log(first+second,first<second,first==2);var object={};object[first]=second,console.log(object.first===second,String(first),Number(second));var broken={valueOf:function(){return events.push("bad:value"),{}},toString:function(){return events.push("bad:string"),{}}};try{console.log(+broken)}catch(error){console.log(error.name)}console.log(events.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code

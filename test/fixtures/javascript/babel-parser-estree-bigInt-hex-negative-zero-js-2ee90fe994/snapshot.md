@@ -19,6 +19,12 @@ Program[0,7] sourceType="module"
 -0x0n;
 ```
 
+## prints {"mode":"minify"}: code
+
+```
+-0n;
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

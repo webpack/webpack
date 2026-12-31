@@ -60,7 +60,7 @@ globalThis.Object.keys=function(){console.log("r");return["z"]};console.log(Obje
 ## prints {"mode":"minify","compress":{"pristineGlobals":true},"mangle":false}: code
 
 ```
-globalThis.Object.keys=function(){console.log("r");return["z"]},console.log(Object.keys({a:1}));
+globalThis.Object.keys=function(){return console.log("r"),["z"]},console.log(Object.keys({a:1}));
 ```
 
 ## prints {"mode":"copy"}: code

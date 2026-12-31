@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";let n=()=>typeof t>\"u\",t={};console.log(\"callback\",n());try{console.l",
+		"contains": ";let n=()=>\"u\"<typeof t,t={};console.log(\"callback\",n());try{console.l",
 		"presets": [
 			"default"
 		],

@@ -125,7 +125,7 @@ function f(o){const T=1;g(T?o:2);g(!T?1:(o,2));delete(T?o.x:1);(T?o.f:1)();(T?o.
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(o){g(o),g(2),o.x,(0,o.f)(),(0,o.f)``,u,g(o.f),g(1?o:h(/*! c */2));return()=>({})}
+function f(o){return g(o),g(2),o.x,(0,o.f)(),(0,o.f)``,u,g(o.f),g(1?o:h(/*! c */2)),()=>({})}
 ```
 
 ## prints {"mode":"copy"}: code

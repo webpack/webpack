@@ -87,7 +87,7 @@ function read(probe){var before=1;while(probe.value&&false){var missing}var afte
 ## prints {"mode":"minify","compress":{"toplevel":true}}: code
 
 ```
-console.log(({get value(){console.log("read");return!0}}.value,[1,void 0,2]));
+console.log(({get value(){return console.log("read"),!0}}.value,[1,void 0,2]));
 ```
 
 ## prints {"mode":"copy"}: code

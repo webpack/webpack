@@ -68,7 +68,7 @@ function f(c){var a=0,b=0;true?a=1:a=2;c?0?b=1:b=2:b=3;return[a,b]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a){var b=0,r=0;b=1,r=a?2:3;return[b,r]}
+function f(a){var b=0,r=0;return b=1,r=a?2:3,[b,r]}
 ```
 
 ## prints {"mode":"copy"}: code

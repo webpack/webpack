@@ -14,11 +14,11 @@
     },
     "inactive": true,
     "control": [
-      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());"
+      "function before(value){return\"u\"<typeof value}function after(value){return\"u\">typeof value}function spelled(value){return\"u\">typeof value}function member(value){return\"u\"<typeof value.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(value){return\"u\"<typeof value}function after(value){return\"u\">typeof value}function spelled(value){return\"u\">typeof value}function member(value){return\"u\"<typeof value.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(value){return\"u\"<typeof value}function after(value){return\"u\">typeof value}function spelled(value){return\"u\">typeof value}function member(value){return\"u\"<typeof value.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());"
     ],
     "expectedFirst": null,
     "controlMaps": null,
@@ -39,11 +39,11 @@
     },
     "inactive": true,
     "control": [
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());"
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());"
     ],
     "expectedFirst": null,
     "controlMaps": null,
@@ -64,11 +64,11 @@
     },
     "inactive": true,
     "control": [
-      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(value){return typeof value>\"u\"}function after(value){return typeof value<\"u\"}function spelled(value){return typeof value<\"u\"}function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());"
+      "function before(value){return\"u\"<typeof value}function after(value){return\"u\">typeof value}function spelled(value){return\"u\">typeof value}function member(value){return\"u\"<typeof value.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(value){return\"u\"<typeof value}function after(value){return\"u\">typeof value}function spelled(value){return\"u\">typeof value}function member(value){return\"u\"<typeof value.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(value){return\"u\"<typeof value}function after(value){return\"u\">typeof value}function spelled(value){return\"u\">typeof value}function member(value){return\"u\"<typeof value.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());"
     ],
     "expectedFirst": null,
     "controlMaps": null,
@@ -89,11 +89,11 @@
     },
     "inactive": true,
     "control": [
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
-      "function before(e){return typeof e>\"u\"}function after(e){return typeof e<\"u\"}function spelled(e){return typeof e<\"u\"}function member(e){return typeof e.key>\"u\"?\"missing\":\"set\"}function undeclared(){return typeof notDeclaredAnywhere>\"u\"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());"
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());",
+      "function before(e){return\"u\"<typeof e}function after(e){return\"u\">typeof e}function spelled(e){return\"u\">typeof e}function member(e){return\"u\"<typeof e.key?\"missing\":\"set\"}function undeclared(){return\"u\"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(\"\"),member({}),member({key:1}),undeclared());"
     ],
     "expectedFirst": null,
     "controlMaps": null,
@@ -120,7 +120,7 @@
       "function e(e){return typeof e>\"u\"}function u(e){return typeof e<\"u\"}function r(e){return typeof e<\"u\"}function t(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,u(),!0,r(void 0),!0,t({}),t({key:1}),typeof notDeclaredAnywhere>\"u\");",
       "function e(e){return typeof e>\"u\"}function u(e){return typeof e<\"u\"}function r(e){return typeof e<\"u\"}function t(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,u(),!0,r(void 0),!0,t({}),t({key:1}),typeof notDeclaredAnywhere>\"u\");"
     ],
-    "expectedFirst": "function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,member({}),member({key:1}),typeof notDeclaredAnywhere>\"u\");",
+    "expectedFirst": "function member(value){return\"u\"<typeof value.key?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,member({}),member({key:1}),\"u\"<typeof notDeclaredAnywhere);",
     "controlMaps": null,
     "native": true
   },
@@ -145,7 +145,7 @@
       "function e(e){return typeof e>\"u\"}function n(e){return typeof e<\"u\"}function t(e){return typeof e<\"u\"}function u(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,n(),!0,t(void 0),!0,u({}),u({key:1}),typeof notDeclaredAnywhere>\"u\");",
       "function e(e){return typeof e>\"u\"}function n(e){return typeof e<\"u\"}function t(e){return typeof e<\"u\"}function u(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,n(),!0,t(void 0),!0,u({}),u({key:1}),typeof notDeclaredAnywhere>\"u\");"
     ],
-    "expectedFirst": "function e(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,e({}),e({key:1}),typeof notDeclaredAnywhere>\"u\");",
+    "expectedFirst": "function e(e){return\"u\"<typeof e.key?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,e({}),e({key:1}),\"u\"<typeof notDeclaredAnywhere);",
     "controlMaps": null,
     "native": true
   },
@@ -170,7 +170,7 @@
       "function e(e){return typeof e>\"u\"}function u(e){return typeof e<\"u\"}function r(e){return typeof e<\"u\"}function t(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,u(),!0,r(void 0),!0,t({}),t({key:1}),typeof notDeclaredAnywhere>\"u\");",
       "function e(e){return typeof e>\"u\"}function u(e){return typeof e<\"u\"}function r(e){return typeof e<\"u\"}function t(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,u(),!0,r(void 0),!0,t({}),t({key:1}),typeof notDeclaredAnywhere>\"u\");"
     ],
-    "expectedFirst": "function member(value){return typeof value.key>\"u\"?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,member({}),member({key:1}),typeof notDeclaredAnywhere>\"u\");",
+    "expectedFirst": "function member(value){return\"u\"<typeof value.key?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,member({}),member({key:1}),\"u\"<typeof notDeclaredAnywhere);",
     "controlMaps": null,
     "native": true
   },
@@ -195,7 +195,7 @@
       "function e(e){return typeof e>\"u\"}function n(e){return typeof e<\"u\"}function t(e){return typeof e<\"u\"}function u(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,n(),!0,t(void 0),!0,u({}),u({key:1}),typeof notDeclaredAnywhere>\"u\");",
       "function e(e){return typeof e>\"u\"}function n(e){return typeof e<\"u\"}function t(e){return typeof e<\"u\"}function u(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(e(),!1,n(),!0,t(void 0),!0,u({}),u({key:1}),typeof notDeclaredAnywhere>\"u\");"
     ],
-    "expectedFirst": "function e(e){return typeof e.key>\"u\"?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,e({}),e({key:1}),typeof notDeclaredAnywhere>\"u\");",
+    "expectedFirst": "function e(e){return\"u\"<typeof e.key?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,!0,e({}),e({key:1}),\"u\"<typeof notDeclaredAnywhere);",
     "controlMaps": null,
     "native": true
   },
@@ -566,11 +566,11 @@
     },
     "inactive": true,
     "control": [
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);"
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);"
     ],
     "expectedFirst": null,
     "controlMaps": null,
@@ -593,11 +593,11 @@
     },
     "inactive": true,
     "control": [
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);"
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);"
     ],
     "expectedFirst": null,
     "controlMaps": null,
@@ -620,11 +620,11 @@
     },
     "inactive": true,
     "control": [
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);"
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);"
     ],
     "expectedFirst": null,
     "controlMaps": null,
@@ -647,11 +647,11 @@
     },
     "inactive": true,
     "control": [
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),n(2));",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),n(2));",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),n(2));",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),n(2));",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),n(2));"
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),n(2));",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),n(2));",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),n(2));",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),n(2));",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),n(2));"
     ],
     "expectedFirst": null,
     "controlMaps": null,
@@ -674,11 +674,11 @@
     },
     "inactive": true,
     "control": [
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);"
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);"
     ],
     "expectedFirst": null,
     "controlMaps": null,
@@ -758,11 +758,11 @@
     },
     "inactive": true,
     "control": [
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);",
-      "function n(n){return typeof n>\"u\"}console.log(n(),n(void 0),!1);"
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);",
+      "function n(n){return\"u\"<typeof n}console.log(n(),n(void 0),!1);"
     ],
     "expectedFirst": null,
     "controlMaps": null,

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "r(){return\"f\"}function i(n){try{n();return\"ran\"}",
+		"contains": "r(){return\"f\"}function i(n){try{return n(),\"ran\"}catch(n){return n.nam",
 		"presets": [
 			"default"
 		],

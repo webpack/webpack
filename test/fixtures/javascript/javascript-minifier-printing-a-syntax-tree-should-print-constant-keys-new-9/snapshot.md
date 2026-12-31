@@ -50,7 +50,7 @@ export function r(g){g(Object);return[Object.keys([1]),typeof Object,g instanceo
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function r(e){e(Object);return[Object.keys([1]),typeof Object,e instanceof Object]}
+export function r(e){return e(Object),[Object.keys([1]),typeof Object,e instanceof Object]}
 ```
 
 ## prints {"mode":"copy"}: code

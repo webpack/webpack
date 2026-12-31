@@ -97,19 +97,19 @@ var count="a,b,c".split(",").length;var second="a,b,c".split(",")[1];function ke
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var count=3,second="b";function kept(index){var parts="a,b".split(",");parts[1]="x";return["a,b,c".split(",")[5],"a,b,c".split(",")[index],parts]}console.log(count,second,kept(0));
+var count=3,second="b";function kept(index){var parts="a,b".split(",");return parts[1]="x",["a,b,c".split(",")[5],"a,b,c".split(",")[index],parts]}console.log(count,second,kept(0));
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-var count=3,second="b";function kept(t){var a="a,b".split(",");a[1]="x";return["a,b,c".split(",")[5],"a,b,c".split(",")[t],a]}console.log(count,second,kept(0));
+var count=3,second="b";function kept(t){var a="a,b".split(",");return a[1]="x",["a,b,c".split(",")[5],"a,b,c".split(",")[t],a]}console.log(count,second,kept(0));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-var count=3,second="b";function kept(index){var parts="a,b".split(",");parts[1]="x";return["a,b,c".split(",")[5],"a,b,c".split(",")[index],parts]}console.log(count,second,kept(0));
+var count=3,second="b";function kept(index){var parts="a,b".split(",");return parts[1]="x",["a,b,c".split(",")[5],"a,b,c".split(",")[index],parts]}console.log(count,second,kept(0));
 ```
 
 ## prints {"mode":"copy"}: code

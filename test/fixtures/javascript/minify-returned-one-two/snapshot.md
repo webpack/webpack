@@ -135,7 +135,7 @@ function f1(){var not_used=sideeffect(),x=g1+g2;var y=x/4,z="Bar"+y;if("x"!=z){r
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-function f1(){sideeffect();return`x`!=`Bar`+(g1+g2)/4?g9:g5}function f2(){var r=g1+g2;sideeffect();return`x`!=`Bar`+r/4?g9:g5}function f3(r){return!r+1}
+function f1(){return sideeffect(),`Bar`+(g1+g2)/4!=`x`?g9:g5}function f2(){var r=g1+g2;return sideeffect(),`Bar`+r/4!=`x`?g9:g5}function f3(r){return!r+1}
 ```
 
 ## prints {"mode":"copy"}: code

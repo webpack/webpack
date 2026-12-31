@@ -48,7 +48,7 @@ function foo(){this.$chk=function(obj){return!!(obj||obj===0)}}
 ## prints {"mode":"minify","compress":{"defaults":true,"passes":10},"mangle":false}: code
 
 ```
-function foo(){this.$chk=function(obj){return!!(obj||0===obj)}}
+function foo(){this.$chk=function(obj){return!!(obj||obj===0)}}
 ```
 
 ## prints {"mode":"minify","compress":{"comparisons":false},"mangle":false}: code

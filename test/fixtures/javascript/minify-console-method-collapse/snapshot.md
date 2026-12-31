@@ -80,7 +80,7 @@ let count=0;function make(){count++;return{value:count}}const made=make();consol
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let count=0;function make(){count++;return{value:count}}console.log(make().value),count&&console.log(make().value,count);
+let count=0;function make(){return count++,{value:count}}console.log(make().value),count&&console.log(make().value,count);
 ```
 
 ## prints {"mode":"copy"}: code

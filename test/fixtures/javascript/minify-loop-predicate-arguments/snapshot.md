@@ -85,7 +85,7 @@ function visit(available){arguments[0]=function(){console.log("override");return
 ## prints {"mode":"minify","compress":true,"mangle":false,"module":false}: code
 
 ```
-function visit(available){arguments[0]=function(){console.log("override");return!1};for(let key of["key"])if(available(key))throw Error("unexpected predicate");function available(key){return key&&key!==""}}visit(null);
+function visit(available){arguments[0]=function(){return console.log("override"),!1};for(let key of["key"])if(available(key))throw Error("unexpected predicate");function available(key){return key&&key!==""}}visit(null);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -207,7 +207,7 @@ export const obj={each:function(obj,callback,args){var value,i=0,length=obj.leng
 ## prints {"mode":"minify","compress":{"defaults":true,"passes":10},"mangle":false}: code
 
 ```
-export const obj={each:function(obj,callback,args){var i=0,length=obj.length,isArray=isArraylike(obj);if(args){if(isArray)for(;i<length&&!1!==callback.apply(obj[i],args);i++);else for(i in obj)if(!1===callback.apply(obj[i],args))break}else if(isArray)for(;i<length&&!1!==callback.call(obj[i],i,obj[i]);i++);else for(i in obj)if(!1===callback.call(obj[i],i,obj[i]))break;return obj}};
+export const obj={each:function(obj,callback,args){var i=0,length=obj.length,isArray=isArraylike(obj);if(args){if(isArray)for(;i<length&&callback.apply(obj[i],args)!==!1;i++);else for(i in obj)if(callback.apply(obj[i],args)===!1)break}else if(isArray)for(;i<length&&callback.call(obj[i],i,obj[i])!==!1;i++);else for(i in obj)if(callback.call(obj[i],i,obj[i])===!1)break;return obj}};
 ```
 
 ## prints {"mode":"minify","compress":{"comparisons":false},"mangle":false}: code
@@ -219,13 +219,13 @@ export const obj={each:function(obj,callback,args){var i=0,length=obj.length,isA
 ## prints {"mode":"minify","compress":{"loops":false},"mangle":false}: code
 
 ```
-export const obj={each:function(obj,callback,args){var i=0,length=obj.length,isArray=isArraylike(obj);if(args){if(isArray)for(;i<length&&!1!==callback.apply(obj[i],args);i++);else for(i in obj)if(!1===callback.apply(obj[i],args))break}else if(isArray)for(;i<length&&!1!==callback.call(obj[i],i,obj[i]);i++);else for(i in obj)if(!1===callback.call(obj[i],i,obj[i]))break;return obj}};
+export const obj={each:function(obj,callback,args){var i=0,length=obj.length,isArray=isArraylike(obj);if(args){if(isArray)for(;i<length&&callback.apply(obj[i],args)!==!1;i++);else for(i in obj)if(callback.apply(obj[i],args)===!1)break}else if(isArray)for(;i<length&&callback.call(obj[i],i,obj[i])!==!1;i++);else for(i in obj)if(callback.call(obj[i],i,obj[i])===!1)break;return obj}};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-export const obj={each:function(a,l,e){var i=0,r=a.length,b=isArraylike(a);if(e){if(b)for(;i<r&&!1!==l.apply(a[i],e);i++);else for(i in a)if(!1===l.apply(a[i],e))break}else if(b)for(;i<r&&!1!==l.call(a[i],i,a[i]);i++);else for(i in a)if(!1===l.call(a[i],i,a[i]))break;return a}};
+export const obj={each:function(a,l,e){var i=0,r=a.length,b=isArraylike(a);if(e){if(b)for(;i<r&&l.apply(a[i],e)!==!1;i++);else for(i in a)if(l.apply(a[i],e)===!1)break}else if(b)for(;i<r&&l.call(a[i],i,a[i])!==!1;i++);else for(i in a)if(l.call(a[i],i,a[i])===!1)break;return a}};
 ```
 
 ## prints {"mode":"copy"}: code

@@ -127,27 +127,27 @@ var value=1e3;var missing;console.log("defined",false===typeof value>"u");consol
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var value=1e3,missing;console.log("defined",typeof value<"u"),console.log("undefined",typeof missing>"u"),console.log("reversed",typeof value<"u"),console.log("before",typeof value<"u"),console.log("negated",(value??16)!==typeof value>"u"),console.log("outer",1+(typeof value>"u")),console.log("undeclared",typeof absent>"u");
+var value=1e3,missing;console.log("defined","u">typeof value),console.log("undefined","u"<typeof missing),console.log("reversed","u">typeof value),console.log("before","u">typeof value),console.log("negated",(value??16)!=="u"<typeof value),console.log("outer",1+("u"<typeof value)),console.log("undeclared","u"<typeof absent);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true,"toplevel":true}: code
 
 ```
-console.log("defined",!0),console.log("undefined",!0),console.log("reversed",!0),console.log("before",!0),console.log("negated",!0),console.log("outer",1),console.log("undeclared",typeof absent>"u");
+console.log("defined",!0),console.log("undefined",!0),console.log("reversed",!0),console.log("before",!0),console.log("negated",!0),console.log("outer",1),console.log("undeclared","u"<typeof absent);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"semicolons":false}}: code
 
 ```
 var value=1e3,missing
-console.log("defined",typeof value<"u"),console.log("undefined",typeof missing>"u"),console.log("reversed",typeof value<"u"),console.log("before",typeof value<"u"),console.log("negated",(value??16)!==typeof value>"u"),console.log("outer",1+(typeof value>"u")),console.log("undeclared",typeof absent>"u")
+console.log("defined","u">typeof value),console.log("undefined","u"<typeof missing),console.log("reversed","u">typeof value),console.log("before","u">typeof value),console.log("negated",(value??16)!=="u"<typeof value),console.log("outer",1+("u"<typeof value)),console.log("undeclared","u"<typeof absent)
 
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
 
 ```
-console.log("defined",!0),console.log("undefined",!0),console.log("reversed",!0),console.log("before",!0),console.log("negated",!0),console.log("outer",1),console.log("undeclared",typeof absent>"u");
+console.log("defined",!0),console.log("undefined",!0),console.log("reversed",!0),console.log("before",!0),console.log("negated",!0),console.log("outer",1),console.log("undeclared","u"<typeof absent);
 ```
 
 ## prints {"mode":"copy"}: code

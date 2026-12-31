@@ -20,7 +20,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
-		["swc minifier: benches-full/three.js"]
+		["swc minifier: pass-1/5/input.js"]
 	],
 	[
 		"oxc drops more unused expressions, as oxc's `peephole/remove_unused_expression.rs` tests show",

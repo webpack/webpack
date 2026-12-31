@@ -236,13 +236,13 @@ var log=[];function make(value){log.push("make");return value?"made":value===0?1
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function make(e){return log.push("make"),e?"made":e===0?1:e}function hit(e){log.push("hit"+String(e));return!0}function other(e){log.push("other"+String(e));return!1}function loose(e){(e=make(e))!=null&&e&&hit(1)}function strict(e){(e=make(e))!==void 0&&e?hit(1):other(1)}function chooses(e){return(e=make(e))!=null&&e?hit(1):other(1)}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(e){log.push(String(loose(e))),log.push(String(strict(e))),log.push(String(chooses(e)))}),console.log(log.join());
+var log=[];function make(e){return log.push("make"),e?"made":e===0?1:e}function hit(e){return log.push("hit"+String(e)),!0}function other(e){return log.push("other"+String(e)),!1}function loose(e){(e=make(e))!=null&&e&&hit(1)}function strict(e){(e=make(e))!==void 0&&e?hit(1):other(1)}function chooses(e){return(e=make(e))!=null&&e?hit(1):other(1)}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(e){log.push(String(loose(e))),log.push(String(strict(e))),log.push(String(chooses(e)))}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var e=[];function u(u){return e.push("make"),u?"made":u===0?1:u}function l(u){e.push("hit"+String(u));return!0}function a(u){e.push("other"+String(u));return!1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(t){e.push(String(function(e){(e=u(e))!=null&&e&&l(1)}(t))),e.push(String(function(e){(e=u(e))!==void 0&&e?l(1):a(1)}(t))),e.push(String(function(e){return(e=u(e))!=null&&e?l(1):a(1)}(t)))}),console.log(e.join());
+var e=[];function u(u){return e.push("make"),u?"made":u===0?1:u}function l(u){return e.push("hit"+String(u)),!0}function a(u){return e.push("other"+String(u)),!1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(t){e.push(String(function(e){(e=u(e))!=null&&e&&l(1)}(t))),e.push(String(function(e){(e=u(e))!==void 0&&e?l(1):a(1)}(t))),e.push(String(function(e){return(e=u(e))!=null&&e?l(1):a(1)}(t)))}),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

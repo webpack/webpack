@@ -175,19 +175,19 @@ function key(label){console.log(label);return"a"}({a:1,b:2})[key("object")];[1,2
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function key(label){console.log(label);return"a"}key("object"),key("array"),{get a(){return console.log("getter"),1}}[key("getter")],{a:key("value")}[key("valued")];try{({__proto__:{get a(){throw Error("inherited")}}})[key("inherited")]}catch(error){console.log(error.message)}key("null prototype");var read={a:3}[key("read")];console.log(read);
+function key(label){return console.log(label),"a"}key("object"),key("array"),{get a(){return console.log("getter"),1}}[key("getter")],{a:key("value")}[key("valued")];try{({__proto__:{get a(){throw Error("inherited")}}})[key("inherited")]}catch(error){console.log(error.message)}key("null prototype");var read={a:3}[key("read")];console.log(read);
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function key(e){console.log(e);return"a"}key("object"),key("array"),{get a(){return console.log("getter"),1}}[key("getter")],{a:key("value")}[key("valued")];try{({__proto__:{get a(){throw Error("inherited")}}})[key("inherited")]}catch(e){console.log(e.message)}key("null prototype");var read={a:3}[key("read")];console.log(read);
+function key(e){return console.log(e),"a"}key("object"),key("array"),{get a(){return console.log("getter"),1}}[key("getter")],{a:key("value")}[key("valued")];try{({__proto__:{get a(){throw Error("inherited")}}})[key("inherited")]}catch(e){console.log(e.message)}key("null prototype");var read={a:3}[key("read")];console.log(read);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-function key(label){console.log(label);return"a"}key("object"),key("array"),{get a(){return console.log("getter"),1}}[key("getter")],{a:key("value")}[key("valued")];try{({__proto__:{get a(){throw Error("inherited")}}})[key("inherited")]}catch(error){console.log(error.message)}key("null prototype");var read={a:3}[key("read")];console.log(read);
+function key(label){return console.log(label),"a"}key("object"),key("array"),{get a(){return console.log("getter"),1}}[key("getter")],{a:key("value")}[key("valued")];try{({__proto__:{get a(){throw Error("inherited")}}})[key("inherited")]}catch(error){console.log(error.message)}key("null prototype");var read={a:3}[key("read")];console.log(read);
 ```
 
 ## prints {"mode":"copy"}: code

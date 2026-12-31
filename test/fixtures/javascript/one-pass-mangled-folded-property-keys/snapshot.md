@@ -100,13 +100,13 @@ function read(suffix){const key="first"+"Name";const o={firstName:1,lastName:2,[
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"properties":true}}: code
 
 ```
-function read(s){let a={o:1,i:2,["m"]:3},{["i"]:e}=a;a.o+=s;return[a.o,a.o,a.m,a.i,e]}console.log(read(4).join());
+function read(s){let a={o:1,i:2,["m"]:3},{["i"]:e}=a;return a.o+=s,[a.o,a.o,a.m,a.i,e]}console.log(read(4).join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"properties":{"keep_quoted":true}}}: code
 
 ```
-function read(s){let a={o:1,i:2,["m"]:3},{["i"]:e}=a;a.o+=s;return[a.o,a.o,a.m,a.i,e]}console.log(read(4).join());
+function read(s){let a={o:1,i:2,["m"]:3},{["i"]:e}=a;return a.o+=s,[a.o,a.o,a.m,a.i,e]}console.log(read(4).join());
 ```
 
 ## prints {"mode":"copy"}: code

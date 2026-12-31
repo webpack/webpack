@@ -38,7 +38,7 @@ Infinity=0;if(!(1<Infinity))t();
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-Infinity=0,1<Infinity||t();
+Infinity=0,Infinity>1||t();
 ```
 
 ## prints {"mode":"copy"}: code

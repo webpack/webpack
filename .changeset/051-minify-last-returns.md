@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Shrink minified JavaScript by folding last returns into one expression.
+Fix wrongly minified small functions and shrink the minified output.

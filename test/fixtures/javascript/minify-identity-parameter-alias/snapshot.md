@@ -149,13 +149,13 @@ function identity(value){return value}function twice(input){const alias=identity
 ## prints {"mode":"minify","compress":{"toplevel":true},"ecma":2020,"mangle":false}: code
 
 ```
-function identity(value){return value}function twice(input){return input.left+input.right}function write(input){let alias=input;input++;return[alias,input]}function effect(input){return identity(input,console.log(`extra`))+identity(input,console.log(`again`))}console.log(twice({left:1,right:2}),write(4),effect(3)),console.log(twice({left:4,right:5}),write(2),effect(1));
+function identity(value){return value}function twice(input){return input.left+input.right}function write(input){let alias=input;return input++,[alias,input]}function effect(input){return identity(input,console.log(`extra`))+identity(input,console.log(`again`))}console.log(twice({left:1,right:2}),write(4),effect(3)),console.log(twice({left:4,right:5}),write(2),effect(1));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"ecma":2020}: code
 
 ```
-function identity(t){return t}function twice(t){return t.left+t.right}function write(t){let e=t;t++;return[e,t]}function effect(t){return identity(t,console.log(`extra`))+identity(t,console.log(`again`))}console.log(twice({left:1,right:2}),write(4),effect(3)),console.log(twice({left:4,right:5}),write(2),effect(1));
+function identity(t){return t}function twice(t){return t.left+t.right}function write(t){let e=t;return t++,[e,t]}function effect(t){return identity(t,console.log(`extra`))+identity(t,console.log(`again`))}console.log(twice({left:1,right:2}),write(4),effect(3)),console.log(twice({left:4,right:5}),write(2),effect(1));
 ```
 
 ## prints {"mode":"copy"}: code

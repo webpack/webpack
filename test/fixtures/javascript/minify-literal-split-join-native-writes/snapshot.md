@@ -117,13 +117,13 @@ String.prototype.split=function(){console.log("custom split");return["patched"]}
 ## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":true}: code
 
 ```
-String.prototype.split=function(){console.log("custom split");return["patched"]},console.log("a_b".split("_").join("-")),Object.defineProperty(Array.prototype,"join",{get(){return console.log("get join"),function(){return"patched join"}},configurable:!0}),console.log("a_b".split("_").join("-"));
+String.prototype.split=function(){return console.log("custom split"),["patched"]},console.log("a_b".split("_").join("-")),Object.defineProperty(Array.prototype,"join",{get(){return console.log("get join"),function(){return"patched join"}},configurable:!0}),console.log("a_b".split("_").join("-"));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"pristineGlobals":false},"mangle":true}: code
 
 ```
-String.prototype.split=function(){console.log("custom split");return["patched"]},console.log("a_b".split("_").join("-")),Object.defineProperty(Array.prototype,"join",{get(){return console.log("get join"),function(){return"patched join"}},configurable:!0}),console.log("a_b".split("_").join("-"));
+String.prototype.split=function(){return console.log("custom split"),["patched"]},console.log("a_b".split("_").join("-")),Object.defineProperty(Array.prototype,"join",{get(){return console.log("get join"),function(){return"patched join"}},configurable:!0}),console.log("a_b".split("_").join("-"));
 ```
 
 ## prints {"mode":"copy"}: code

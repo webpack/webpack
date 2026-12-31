@@ -202,7 +202,7 @@ function kept(value){var result=typeof value==="function"?value():value;console.
 ## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"ecma":2020}: code
 
 ```
-function kept(n){var e=`function`==typeof n?n():n;console.log(e);return!1}function escaped(n){var e=`function`==typeof n?n():n;console.log(e);return!1}function pinned(value){var result=`function`==typeof value?value():value;console.log(eval(`result`));return!1}console.log(kept(4),kept(function(){return 7})),console.log(escaped(5),escaped(function(){return 8})),console.log(pinned(6),pinned(function(){return 9})),console.log(typeof missing);
+function kept(n){var e=`function`==typeof n?n():n;return console.log(e),!1}function escaped(n){var e=`function`==typeof n?n():n;return console.log(e),!1}function pinned(value){var result=`function`==typeof value?value():value;return console.log(eval(`result`)),!1}console.log(kept(4),kept(function(){return 7})),console.log(escaped(5),escaped(function(){return 8})),console.log(pinned(6),pinned(function(){return 9})),console.log(typeof missing);
 ```
 
 ## prints {"mode":"copy"}: code
