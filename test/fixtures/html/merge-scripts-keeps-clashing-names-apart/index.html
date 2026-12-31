@@ -1,0 +1,23 @@
+<!doctype html>
+<p>Redeclared</p>
+<script>let a=1</script>
+<script>let a=2</script>
+<p>A var a let redeclares</p>
+<script>var a=1</script>
+<script>let a=2</script>
+<p>A let a nested var redeclares</p>
+<script>let a=1</script>
+<script>if(1){var a=2}</script>
+<p>A class</p>
+<script>class A{}</script>
+<script>function A(){}</script>
+<p>A read before the declaration</p>
+<script>f(typeof a)</script>
+<script>var c;function d(){}const {b,k:[a]}=o</script>
+<p>Names that do not meet</p>
+<script>let a=1;{let b}</script>
+<script>f(a);{let a}let b,c</script>
+<p>Three of them</p>
+<script>let a</script>
+<script>let b</script>
+<script>let a</script>

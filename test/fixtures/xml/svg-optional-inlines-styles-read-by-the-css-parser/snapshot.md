@@ -65,7 +65,7 @@ Document[0,369]
 ## prints {"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" style="fill:red   url(#p);opacity:calc(1 - .5)"/><rect class="c" data-x="&lt;" width="2" height="1" style="stroke:r\65 d!important;fill:blue"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" style="fill:red url(#p);opacity:calc(1 - .5)"/><rect class="c" data-x="&lt;" width="2" height="1" style="stroke:r\65 d!important;fill:blue"/></svg>
 ```
 
 ## prints {"mode":"copy"}: code
