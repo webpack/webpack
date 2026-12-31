@@ -66,3 +66,31 @@ Program[0,277] sourceType="module"
           openingElement: JSXOpeningElement[260,273] selfClosing
             name: JSXIdentifier[261,270] name="Component"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+import { Component, unused, item } from "module";
+const local = (
+  <Component item={item}>
+    <Component.Part />
+  </Component>
+);
+const page = (
+  <item>
+    <item-list />
+    <item:part />
+    <unresolved.part />
+  </item>
+);
+const global = <Unresolved />;
+function shadow(Component) {
+  return <Component />;
+}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+import{Component,unused,item}from"module";const local=<Component item={item}><Component.Part/></Component>;const page=<item><item-list/><item:part/><unresolved.part/></item>;const global=<Unresolved/>;function shadow(Component){return<Component/>}
+```

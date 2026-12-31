@@ -21,3 +21,23 @@ Program[0,70] sourceType="module"
             name: JSXIdentifier[56,57] name="b"
             value: Literal[58,64] value="c\r\nd" raw="\"c\r\nd\""
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const text = <p>a b c</p>;
+
+const attribute = (
+  <a
+    b="c\r
+d"
+  />
+);
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const text=<p>a b c</p>;const attribute=<a b="c\r
+d"/>;
+```

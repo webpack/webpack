@@ -24,6 +24,10 @@ const {
 const { plain } = require("../../helpers/javascriptParse");
 const { invariantFindings } = require("../../helpers/syntaxInvariants");
 const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
+const {
+	FULL_PRINT_RELATION,
+	printTree
+} = require("../../helpers/syntaxInvariants/treePrints");
 const typescript = require("../../helpers/syntaxInvariants/typescript");
 const {
 	normalizeTree,
@@ -297,7 +301,10 @@ describe("TypeScript fixtures", () => {
 				it(`prints ${JSON.stringify({ typescript: true, mode })}`, () => {
 					if (typescript.fullTree.spans(source) === null) return;
 					snapshotEntries(dir, [
-						["code", snapshotText(typescript.printFullTree(source, mode))]
+						[
+							"code",
+							snapshotText(printTree(source, mode, typescript.FULL_GOAL))
+						]
 					]);
 				});
 			}
@@ -306,9 +313,7 @@ describe("TypeScript fixtures", () => {
 				expect(
 					unexplained(
 						invariantFindings(typescript.fullTree, [[name, source]]),
-						allowed.filter(
-							({ relation }) => relation === typescript.FULL_PRINT_RELATION
-						),
+						allowed.filter(({ relation }) => relation === FULL_PRINT_RELATION),
 						source
 					)
 				).toEqual([]);
@@ -463,7 +468,7 @@ describe("TypeScript fixtures", () => {
 				"minify"
 			])) {
 				const printed = accepted.map(({ source }) =>
-					typescript.printFullTree(source, mode)
+					printTree(source, mode, typescript.FULL_GOAL)
 				);
 				for (const [index, tree] of typescriptEstree(printed).entries()) {
 					const { name } = accepted[index];
@@ -490,7 +495,7 @@ describe("TypeScript fixtures", () => {
 			tree: true
 		});
 		expect(new SourceProcessor().process(tree, { mode: "beautify" }).code).toBe(
-			typescript.printFullTree(source, "beautify")
+			printTree(source, "beautify", typescript.FULL_GOAL)
 		);
 	});
 
@@ -686,8 +691,7 @@ for (const entry of ENTRIES) {
 		reading: { typescript: "strip" },
 		expected: entry.expected.filter(
 			({ relation }) =>
-				relation !== NODE_RELATION &&
-				relation !== typescript.FULL_PRINT_RELATION
+				relation !== NODE_RELATION && relation !== FULL_PRINT_RELATION
 		)
 	});
 }

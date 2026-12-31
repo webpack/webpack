@@ -1,6 +1,7 @@
 "use strict";
 
 const {
+	breakParent,
 	fill,
 	group,
 	ifBreak,
@@ -193,6 +194,22 @@ describe("document layout", () => {
 		).toBe("aaa bbb\nx1234");
 		expect(() => fill(["a", " ", "b"])).toThrow("fill separator");
 		expect(() => fill(["a", line])).toThrow("fill must end");
+	});
+
+	it("breaks the groups around a break and no others", () => {
+		const list = [softline, "a", line, "b"];
+		expect(printDoc(group([breakParent, group(list), line, "c"]))).toBe(
+			"a b\nc"
+		);
+		expect(printDoc(["a", breakParent])).toBe("a");
+	});
+
+	it("fills around separators that are more than a line", () => {
+		const spaced = ifBreak(["_", softline], " ");
+		const document = fill(["a", spaced, "b", ["!", indent(hardline)], "c"]);
+		expect(printDoc(document)).toBe("a b!\n  c");
+		expect(printDoc(document, { printWidth: 2 })).toBe("a_\nb!\n  c");
+		expect(() => fill(["a", ["b", []], "c"])).toThrow("fill separator");
 	});
 
 	it("keeps fill layout stable after an already broken separator", () => {

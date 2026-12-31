@@ -1,8 +1,8 @@
 ## parses: tree
 
 ```
-Program[0,44] sourceType="module"
-  body: VariableDeclaration[0,43] kind="const"
+Program[0,81] sourceType="module"
+  body[0]: VariableDeclaration[0,43] kind="const"
     declarations: VariableDeclarator[6,42]
       id: Identifier[6,12] name="spread"
       init: JSXElement[15,42]
@@ -17,4 +17,34 @@ Program[0,44] sourceType="module"
                 name: JSXIdentifier[31,32] name="c"
         closingElement: JSXClosingElement[38,42]
           name: JSXIdentifier[40,41] name="a"
+  body[1]: VariableDeclaration[44,80] kind="const"
+    declarations: VariableDeclarator[50,79]
+      id: Identifier[50,58] name="sequence"
+      init: JSXElement[61,79]
+        openingElement: JSXOpeningElement[61,64]
+          name: JSXIdentifier[62,63] name="a"
+        children: JSXSpreadChild[64,75]
+          expression: SequenceExpression[69,73]
+            expressions[0]: Identifier[69,70] name="b"
+            expressions[1]: Identifier[72,73] name="c"
+        closingElement: JSXClosingElement[75,79]
+          name: JSXIdentifier[77,78] name="a"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+const spread = (
+  <a>
+    {...b}
+    {...[<c />]}
+  </a>
+);
+const sequence = <a>{...(b, c)}</a>;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const spread=<a>{...b}{...[<c/>]}</a>;const sequence=<a>{...(b,c)}</a>;
 ```

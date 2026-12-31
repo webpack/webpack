@@ -2,13 +2,19 @@
 
 const acorn = require("acorn");
 const jsx = require("acorn-jsx");
-const { parser, scopes } = require("../../../lib/javascript/syntax");
+const {
+	SourceProcessor,
+	compressionPlugin,
+	parser,
+	scopes
+} = require("../../../lib/javascript/syntax");
 const { blankTypeScript } = require("../../../lib/typescript/blankTypeScript");
 const {
 	fixture,
 	fixtures,
 	saveFixtureSnapshots,
 	snapshotEntries,
+	snapshotText,
 	syntaxTreeText,
 	unexplained
 } = require("../../helpers/fixture");
@@ -26,6 +32,7 @@ const {
 	tsx: tsxInvariants
 } = require("../../helpers/syntaxInvariants/jsx");
 const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
+const { printTree } = require("../../helpers/syntaxInvariants/treePrints");
 const {
 	normalizeTree,
 	supportsTypescriptEstree,
@@ -43,6 +50,7 @@ const TSX_ENTRIES = fixtures("tsx");
 const READ_OTHERWISE = [
 	"after-line-breaks: refused by acorn-jsx",
 	"code-points: refused by acorn-jsx",
+	"edited-by-a-visitor: refused by acorn-jsx",
 	"spread-children: refused by acorn-jsx"
 ];
 
@@ -133,12 +141,24 @@ for (const { lang, entries, goal, invariants } of [
 					]);
 				});
 
+				for (const mode of /** @type {("beautify" | "minify")[]} */ ([
+					"beautify",
+					"minify"
+				])) {
+					it(`prints ${JSON.stringify({ mode })}`, () => {
+						if (invariants.spans(source) === null) return;
+						snapshotEntries(dir, [
+							["code", snapshotText(printTree(source, mode, goal))]
+						]);
+					});
+				}
+
 				it("writes its tree alike from ESTree objects", () => {
 					if (invariants.spans(source) === null) return;
 					expect(treeFindings(source, goal)).toEqual([]);
 				});
 
-				it("holds the parser's invariants", () => {
+				it("holds the invariants of its tree and prints", () => {
 					expect(
 						unexplained(
 							invariantFindings(invariants, [[name, source]]),
@@ -289,6 +309,111 @@ describe("JSX", () => {
 			"a-b-",
 			"\u00E9a"
 		]);
+	});
+
+	it("prints a kept tree", () => {
+		const source = fixture("jsx", "elements");
+		const { tree } = new SourceProcessor().process(source, {
+			jsx: true,
+			tree: true
+		});
+		expect(new SourceProcessor().process(tree, { mode: "beautify" }).code).toBe(
+			printTree(source, "beautify", JSX_GOAL)
+		);
+	});
+
+	it("prints elements a visitor edits", () => {
+		const { NodeType } = parser;
+		const source = fixture("jsx", "in-conditionals");
+		const processor = new SourceProcessor().use({
+			[NodeType.JSXElement]: (path) => {
+				if (path.source() === "<e />") path.replaceWith("a < <b c='d' />");
+			}
+		});
+		expect(processor.process(source, { mode: "minify", jsx: true }).code).toBe(
+			printTree(source, "minify", JSX_GOAL).replace("<e/>", 'a< <b c="d"/>')
+		);
+	});
+
+	it("prints edits of the expressions elements hold", () => {
+		const { NodeType } = parser;
+		/** @type {Record<string, string>} */
+		const replacements = { e: "i < <j />", f: "(k, <></>)", g: "'l'" };
+		const processor = new SourceProcessor().use({
+			[NodeType.Identifier]: (path) => {
+				const replacement = replacements[path.source()];
+				if (replacement !== undefined) path.replaceWith(replacement);
+			},
+			[NodeType.JSXEmptyExpression]: (path) => {
+				path.replaceWith("m");
+			}
+		});
+		const source = fixture("jsx", "edited-by-a-visitor");
+		expect(processor.process(source, { mode: "minify", jsx: true }).code).toBe(
+			'const a=<b c="d"{...i< <j/>}>text {(k,<></>)}{m}{..."l"}<h/></b>;'
+		);
+	});
+
+	it("refuses an edit of an element's name, attributes and children", () => {
+		const { NodeType } = parser;
+		const source = fixture("jsx", "edited-by-a-visitor");
+		for (const [type, holder] of /** @type {const} */ ([
+			[NodeType.JSXIdentifier, "JSXOpeningElement"],
+			[NodeType.JSXAttribute, "JSXOpeningElement"],
+			[NodeType.Literal, "JSXAttribute"],
+			[NodeType.JSXText, "JSXElement"]
+		])) {
+			for (const edit of /** @type {("remove" | "replaceWith")[]} */ ([
+				"remove",
+				"replaceWith"
+			])) {
+				/** @type {import("../../../lib/javascript/JavascriptSourceProcessor").JavascriptVisitorMap} */
+				const visitors = {
+					[type]: (path) => {
+						if (edit === "remove") path.remove();
+						else path.replaceWith("n");
+					}
+				};
+				const processor = new SourceProcessor().use(visitors);
+				expect(() =>
+					processor.process(source, { mode: "minify", jsx: true })
+				).toThrow(`a ${holder} takes no edit yet`);
+			}
+		}
+	});
+
+	it("reads no element a visitor puts into JavaScript", () => {
+		const processor = new SourceProcessor().use({
+			[parser.NodeType.Literal]: (path) => {
+				path.replaceWith("<a />");
+			}
+		});
+		const source = fixture("typescript", "plain-javascript");
+		expect(() => processor.process(source, { mode: "minify" })).toThrow(
+			/Unexpected token/
+		);
+	});
+
+	it("refuses a minify option or plugin", () => {
+		const source = fixture("jsx", "elements");
+		const message = /A JSX source prints with no minify option or plugin yet/;
+		const options = /** @type {const} */ ({ mode: "minify", jsx: true });
+		const { tree } = new SourceProcessor().process(source, {
+			jsx: true,
+			tree: true
+		});
+		for (const print of [
+			() =>
+				new SourceProcessor().use(compressionPlugin).process(source, options),
+			() =>
+				new SourceProcessor().process(source, { ...options, compress: false }),
+			() =>
+				new SourceProcessor()
+					.use(compressionPlugin)
+					.process(tree, { mode: "minify" })
+		]) {
+			expect(print).toThrow(message);
+		}
 	});
 
 	it("reads each source alike among all the others", () => {

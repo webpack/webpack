@@ -64,3 +64,17 @@ Program[0,162] sourceType="module"
         closingElement: JSXClosingElement[156,160]
           name: JSXIdentifier[158,159] name="a"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const arrows = a ? (b) => <c>:</c> : (d) => <e />;
+const grouped = a ? <b>)</b> : <c>(</c>;
+const nested = <a>{b ? (c) => <d /> : <e f={g ? h : i} />}</a>;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const arrows=a?b=><c>:</c>:d=><e/>;const grouped=a?<b>)</b>:<c>(</c>;const nested=<a>{b?c=><d/>:<e f={g?h:i}/>}</a>;
+```

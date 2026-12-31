@@ -65,3 +65,26 @@ Program[0,169] sourceType="module"
       openingElement: JSXOpeningElement[161,167] selfClosing
         name: JSXIdentifier[162,163] name="a"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const empty = <a></a>;
+const closed = <a />;
+const spaced = <a>b</a>;
+const nested = (
+  <ul>
+    <li>one</li>
+    <li>
+      <b>two</b> and <i>three</i>
+    </li>
+  </ul>
+);
+<a />;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const empty=<a></a>;const closed=<a/>;const spaced=<a>b</a>;const nested=<ul><li>one</li><li><b>two</b> and <i>three</i></li></ul>;<a/>;
+```

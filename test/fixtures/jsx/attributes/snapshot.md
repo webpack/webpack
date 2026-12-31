@@ -138,3 +138,29 @@ Program[0,356] sourceType="module"
             name: JSXIdentifier[337,338] name="d"
             value: Literal[339,351] value="line\nbreak" raw="\"line\nbreak\""
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const plain = <a b c-d e:f />;
+const strings = <a b="c" d="e" f="'" g='"' h="" i="" />;
+const values = <a b={c} d={{ e: 1 }} f={() => <g />} />;
+const elements = <a b=<c /> d=<></> e=<f>g</f> />;
+const spread = <a {...b} c {...{ d: d, ...e }} {...f} />;
+const assigned = <a b="c" d={e} />;
+const escapes = (
+  <a
+    b="\n"
+    c="\"
+    d="line
+break"
+  />
+);
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const plain=<a b c-d e:f/>;const strings=<a b="c"d="e"f="'"g='"'h=""i=""/>;const values=<a b={c}d={{e:1}}f={()=><g/>}/>;const elements=<a b=<c/>d=<></>e=<f>g</f>/>;const spread=<a{...b}c{...{d:d,...e}}{...f}/>;const assigned=<a b="c"d={e}/>;const escapes=<a b="\n"c="\"d="line
+break"/>;
+```

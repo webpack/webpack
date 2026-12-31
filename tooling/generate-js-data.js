@@ -2017,6 +2017,15 @@ const FIELD_GOAL_SUPPLEMENT = {
 	"ArrowFunctionExpression.id": { types: "", nullable: true }
 };
 
+// The one field of a JSX node that takes an expression. A name, an attribute
+// and a child stand in no source of their own, so their fields take no edit.
+/** @type {Record<string, string>} */
+const JSX_EXPRESSION_FIELDS = {
+	JSXExpressionContainer: "expression",
+	JSXSpreadAttribute: "argument",
+	JSXSpreadChild: "expression"
+};
+
 /**
  * Each node type's node and list fields as `name:goal:set`, `goal?` where the
  * field may hold no node: what text written into the field is parsed as, and
@@ -2146,6 +2155,8 @@ const readFieldGoals = (api) => {
 			for (const property of propertiesOf(map).values()) {
 				if (property.type !== undefined) nodeTypesOf(property.type, into);
 			}
+			// ESTree's JSX extension makes elements expressions too.
+			if (into.has("ThisExpression")) into.add("JSXElement").add("JSXFragment");
 		} else if (is.isTypeReferenceNode(type)) {
 			const name = type.typeName.getText();
 			const alias = aliases.get(name);
@@ -2223,6 +2234,10 @@ const readFieldGoals = (api) => {
 			goals.push(`${field}:${goal}${nullable ? "?" : ""}:${set}`);
 		}
 		result[name] = goals.join(" ");
+	}
+	for (const name of Object.keys(JSX_EXPRESSION_FIELDS)) {
+		result[name] =
+			`${JSX_EXPRESSION_FIELDS[name]}:expression:${typeSetOf("Expression")}`;
 	}
 	return { goals: result, types: typeSets };
 };

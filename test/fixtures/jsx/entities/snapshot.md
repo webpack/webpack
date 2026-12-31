@@ -42,3 +42,18 @@ Program[0,248] sourceType="module"
             name: JSXIdentifier[230,231] name="c"
             value: Literal[232,243] value="&amp;" raw="'&amp;amp;'"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const named = <a>&nbsp;&amp;&lt;&hellip;&Alpha;&euro;</a>;
+const numbers = <a>&#65;&#x42;&#0065;</a>;
+const kept = <a>& &; &unknown; &constructor; &#; &#x; &#xg; &amp &AMP;</a>;
+const attribute = <a b='"&#39;&copy;&unknown;' c="&amp;amp;" />;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const named=<a>&nbsp;&amp;&lt;&hellip;&Alpha;&euro;</a>;const numbers=<a>&#65;&#x42;&#0065;</a>;const kept=<a>& &; &unknown; &constructor; &#; &#x; &#xg; &amp &AMP;</a>;const attribute=<a b='"&#39;&copy;&unknown;'c="&amp;amp;"/>;
+```

@@ -95,3 +95,26 @@ Program[0,272] sourceType="module"
           attributes[2]: JSXAttribute[266,267]
             name: JSXIdentifier[266,267] name="c"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const members = <a.b.c d />;
+const closed = <A.B>text</A.B>;
+const instance = <this.b />;
+const self = <this />;
+const namespaced = <a:b c:d="e"></a:b>;
+const keywords = (
+  <class for="a" if>
+    <new />
+  </class>
+);
+const hyphens = <a-b- c--d />;
+const letters = <éa $a _b c />;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const members=<a.b.c d/>;const closed=<A.B>text</A.B>;const instance=<this.b/>;const self=<this/>;const namespaced=<a:b c:d="e"></a:b>;const keywords=<class for="a"if><new/></class>;const hyphens=<a-b- c--d/>;const letters=<éa $a _b c/>;
+```

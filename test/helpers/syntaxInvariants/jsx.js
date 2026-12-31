@@ -13,6 +13,7 @@ const {
 	jsSpans
 } = require("./javascript");
 const { cutsAt } = require("./relations");
+const { treePrinters } = require("./treePrints");
 const { TS_CUTS } = require("./typescript");
 
 /** @import { EstreeParseOptions } from "../javascriptParse.js" */
@@ -65,10 +66,10 @@ const JSX_CUTS = [
 /**
  * @param {EstreeParseOptions} goal what a source is read as
  * @param {[string, RegExp][]} patterns where it is cut short
- * @returns {import("./index").SyntaxInvariants} what its tree answers; no print writes one yet
+ * @returns {import("./index").SyntaxInvariants} what its tree and its prints answer
  */
 const treeInvariants = (goal, patterns) => ({
-	printers: () => [],
+	printers: treePrinters(goal),
 	lifecycle: () => [],
 	respellings: () => [],
 	spans: (source) => {
