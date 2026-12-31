@@ -37,7 +37,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {string | null} owner the class its `this` is
  * @property {boolean} mutable whether it writes `this` itself, or says `&mut self`
  * @property {Set<string>} calls the methods it calls through `this`, by bare name
- * @property {Set<string>} reached the methods it calls through a field of `this`, by bare name
+ * @property {Set<string>} reached the methods it calls through a field of `this`, as `field.method`, by bare name both
  * @property {boolean} getter whether it is a getter, whose writes to `this` fill caches
  */
 
@@ -63,6 +63,20 @@ const MUTATORS = new Set([
 	"splice",
 	"unshift"
 ]);
+
+// The built-in classes whose methods are the ones above and readers.
+const COLLECTIONS = new Set(["Map", "Set", "WeakMap", "WeakSet"]);
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} node an expression
+ * @returns {string} the field it reads, `""` when it is no plain `x.field`
+ */
+const fieldName = (site, node) =>
+	site.type(node) === NodeType.MemberExpression &&
+	!site.flag(Flag.computed, node)
+		? site.name(site.field(0, Field.property, node))
+		: "";
 
 /**
  * @param {string} code source
@@ -96,7 +110,7 @@ const docBefore = (code, comments, position, cast = false) => {
  * @property {Set<string>} sharedClasses the `Shared` ones
  * @property {Set<string>} interiorFields fields a holder writes through `&self`: `RefCell<T>` and `RawPointer<T>` ones
  * @property {Set<string>} rawFields `RawPointer<T>` ones alone: a raw pointer, whose `&mut` calls still want `&mut self`
- * @property {{ field: string, type: string }[]} typedFields each field with the class its type names
+ * @property {{ field: string, type: string }[]} typedFields each field with the class its type names, `""` for none
  */
 
 /** @typedef {(facts: MethodFacts, site: JavascriptPath, body: number, docAt: (position: number) => string) => void} BodyVisitor */
@@ -329,7 +343,7 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
 				}
 				if (RAW_FIELD_REGEXP.test(doc)) rawFields.add(field);
 				const type = /@type\s*\{\s*([A-Za-z_$][\w$]*)/.exec(doc);
-				if (type !== null) typedFields.push({ field, type: type[1] });
+				typedFields.push({ field, type: type === null ? "" : type[1] });
 			}
 		})
 		.process(code, { sourceType: "script" });
@@ -425,8 +439,15 @@ const mutatingMethods = (sources) => {
 		for (const name of own.rawFields) rawFields.add(name);
 		typedFields.push(...own.typedFields);
 	}
+	// Fields only ever typed a built-in collection: no method of a class runs on one.
+	/** @type {Map<string, boolean>} */
+	const collectionFields = new Map();
 	for (const { field, type } of typedFields) {
 		if (sharedClasses.has(type)) sharedFields.add(field);
+		collectionFields.set(
+			field,
+			collectionFields.get(field) !== false && COLLECTIONS.has(type)
+		);
 	}
 
 	/**
@@ -561,7 +582,7 @@ const mutatingMethods = (sources) => {
 							facts.mutable = true;
 							return;
 						}
-						facts.reached.add(calleeName);
+						facts.reached.add(`${fieldName(site, object)}.${calleeName}`);
 					}
 				}
 				const lent =
@@ -652,8 +673,9 @@ const mutatingMethods = (sources) => {
 				}
 			}
 			if (!facts.mutable) {
-				for (const name of facts.reached) {
-					if (mutableNames.has(name)) {
+				for (const reached of facts.reached) {
+					const [field, name] = reached.split(".", 2);
+					if (mutableNames.has(name) && collectionFields.get(field) !== true) {
 						facts.mutable = true;
 						break;
 					}
