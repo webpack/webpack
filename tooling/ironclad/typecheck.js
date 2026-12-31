@@ -48,6 +48,7 @@ const {
 	compiledValues,
 	countedClasses,
 	fieldMarker,
+	lifetimeOf,
 	namedMarkers,
 	removedMarkers,
 	typeLifetime,
@@ -458,6 +459,7 @@ const isPropertyName = (site) => {
  * @property {boolean=} diverges whether it never returns, written `@returns {never}`: Rust's `!`
  * @property {(boolean | KeptBy[] | undefined)[]=} keeps each function it takes that outlives the call: stored, returned, or passed to what may keep it
  * @property {(string | null)[]=} outlives the lifetime each borrowed parameter names, `Borrowed<T, "a">` as `'a`: a constructor may keep that one
+ * @property {string=} returnsLifetime the lifetime what it returns keeps, `@returns {Owned<Parser, "a">}` as Rust's `Parser<'a>`
  * @property {boolean[]=} once each parameter typed `Once<F>`, Rust's `FnOnce`: called or handed on at most once
  * @property {(number | boolean | undefined)[]=} defaults each parameter's default written as a number or boolean literal, passed when a call leaves it out
  */
@@ -1468,7 +1470,9 @@ const emptyFacts = () => ({
 	cellFields: new Set(),
 	weakFields: new Set(),
 	borrowFields: new Set(),
+	mutableBorrowFields: new Set(),
 	counted: [],
+	countedRecords: new Map(),
 	rawCasts: new Set(),
 	diverging: new Set(),
 	implemented: new Set(),
@@ -1708,8 +1712,10 @@ const moduleFactsOf = (filename) => {
  * @property {Map<string, boolean>} cfgFolded each condition a `CompiledAs<T, null>` function decides, `x !== null` of its result, by its `start:end` range
  * @property {Set<string>} cellFields each field a class types `Cell<T>` or `RefCell<T>`, `Class.field`: written through any borrow
  * @property {Set<string>} borrowFields each field a constructor keeps a `Borrowed<T, "a">` in, `Class.field`: Rust's `&'a T`
+ * @property {Set<string>} mutableBorrowFields those keeping a `MutablyBorrowed<T, "a">`: Rust's `&'a mut T`
  * @property {Set<string>} weakFields each field typed `WeakReference<C>`, `Class.field`: Rust's `Weak<C>`
- * @property {(CountedClass & { line: number, column: number })[]} counted each class it types `ReferenceCounted<C>` or `WeakReference<C>`
+ * @property {(CountedClass & { line: number, column: number, record: string | null })[]} counted each class it types `ReferenceCounted<C>` or `WeakReference<C>`, with the record a `@typedef` of that name is
+ * @property {Map<string, string>} countedRecords each `@typedef` it types so, with the record it is
  * @property {Set<string>} rawFields each field typed `RawPointer<T>`, `Class.field`: a raw pointer to what another owns, Rust's `*mut T`
  * @property {Set<string>} cfgNull each `const` holding a `CompiledAs<T, null>` function's result, by its `start:end` range: never built
  */
@@ -4230,6 +4236,16 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			);
 		}
 		const diverges = String(types.tagType(doc, "returns")).trim() === "never";
+		const returned = /@returns?\s*(?=\{)/.exec(doc);
+		const returnsLifetime =
+			returned === null
+				? null
+				: lifetimeOf(
+						doc.slice(
+							returned.index + returned[0].length + 1,
+							types.tagEnd(doc, returned[0].trim().slice(1)) - 1
+						)
+					);
 		const keeps = parameters.map((type, i) =>
 			names[i] !== "" && type !== null && functionOf(unwrapped(type)) !== null
 				? keptUses(site, fn, names[i], className)
@@ -4250,6 +4266,8 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				...(lifetimes.size > 0 && {
 					outlives: names.map((_, i) => lifetimes.get(tagged[i]) || null)
 				}),
+				...(returnsLifetime !== null &&
+					returnsLifetime !== STATIC_LIFETIME && { returnsLifetime }),
 				...(names.some((_, i) => marked.get(tagged[i]) === "once") && {
 					once: names.map((_, i) => marked.get(tagged[i]) === "once")
 				}),
@@ -4652,13 +4670,22 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				signature.outlives[given] !== null &&
 				isLentWhole(signature.parameters[given]);
 			// `this.hooks = hooks` of a `Borrowed<T, "a">`: the instance borrows it on.
+			const marker = typeMarker(fieldDoc);
 			if (
 				facts &&
 				(isLent ||
-					(typeMarker(fieldDoc) === "borrow" &&
+					((marker === "borrow" || marker === "borrowMut") &&
 						typeLifetime(fieldDoc) !== null))
 			) {
 				facts.borrowFields.add(`${className}.${field}`);
+				if (
+					marker === "borrowMut" ||
+					(marker !== "borrow" &&
+						isLent &&
+						signature.modes[given] === "borrowMut")
+				) {
+					facts.mutableBorrowFields.add(`${className}.${field}`);
+				}
 			}
 			let type = typeIn(types.tagType(fieldDoc, "type"));
 			if (conditional) {
@@ -9853,9 +9880,13 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					break;
 				}
 				case NodeType.WhileStatement:
-				case NodeType.DoWhileStatement:
 					condition(site.field(0, Field.test, node));
 					check(site.field(0, Field.body, node));
+					break;
+				case NodeType.DoWhileStatement:
+					// Its body runs first, so may give a `let x;` the type its test reads.
+					check(site.field(0, Field.body, node));
+					condition(site.field(0, Field.test, node));
 					break;
 				case NodeType.ForStatement: {
 					scopes.push(new Map());
@@ -10092,6 +10123,13 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 	// What it declares is all another file asks of it.
 	if (isDeclared) return problems;
 	isDeclarationRead = true;
+	// `ReferenceCounted<Hooks>` of a `@typedef` counts the record it is.
+	for (const { name } of facts ? countedClasses(code) : []) {
+		const record = classes.has(name) ? null : typeIn(name);
+		if (record !== null && record.startsWith("record#")) {
+			/** @type {Facts} */ (facts).countedRecords.set(name, record);
+		}
+	}
 	if (copies !== null) copies.startCheck(filename);
 	const declaredProblems = problems.length;
 	/**
@@ -10330,6 +10368,7 @@ const checkSubset = (written, filename, facts) => {
 	if (facts) {
 		facts.counted = countedClasses(code).map((counted) => ({
 			...counted,
+			record: facts.countedRecords.get(counted.name) || null,
 			...locations.get(counted.at)
 		}));
 	}
@@ -10365,6 +10404,7 @@ module.exports = {
 	functionOf,
 	importOf,
 	isStackTraceLimit,
+	isValueType,
 	keepsParameter,
 	mapTypes,
 	overloadsBefore,

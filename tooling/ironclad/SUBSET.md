@@ -774,7 +774,9 @@ bound, `Borrowed<T, "a: b">` as Rust's `<'a: 'b>`, on a parameter, what
 `@returns` gives or a binding; `RefCell<T, "static">` and `Owned<T, "static">`
 are Rust's `static`. `Once<F>` is Rust's `FnOnce`: calling it or handing it
 on moves it, so a second call on any path is E0382, and one inside an array's
-callback E0507; passing it where a plain function goes is E0525. A closure cast
+callback E0507; passing it where a plain function goes is E0525. A local typed
+`Once<F>`, or cast to it, is checked so whether it is given a closure, a named
+function or a parameter; giving it another makes it callable again. A closure cast
 `/** @type {Move<F>} */ (() => …)` is Rust's `move ||`. Wrappers nest,
 `Mutable<ReferenceCounted<T>>` as Rust's `let mut x: Rc<T>`. A field typed
 `RawPointer<T>` is Rust's `*mut T`, and one typed `Cell<T>` (a string, number
@@ -818,8 +820,9 @@ use.
 **`ReferenceCounted<C>`** and **`WeakReference<C>`** make each instance of the
 class `C`, its bases and its subclasses count its holders, wherever they are
 typed, as `@implements {Shared}` does: passing, storing or binding one is one
-holder more. A record, of a `@typedef`, has no place for the count and is
-refused. Unlike a `Shared` class's, the fields of a class counted so are checked
+holder more. A `@typedef`'s record is counted alike, and so is every record of
+its shape, as types tell records apart by shape alone; a number or an array is
+refused. Unlike a `Shared` class's, the fields of what is counted so are checked
 as a `RefCell<T>`'s are, since every holder reads and writes them.
 
 A field typed `WeakReference<C>`, perhaps `| null`, keeps its instance alive no
@@ -838,9 +841,24 @@ what it lends back: written meanwhile is E0502 or E0506, moved E0505. The field
 is read, never written or written through, but for a `RefCell<T>` it reaches,
 and only the constructor sets it. A parameter naming no lifetime kept so, or
 passed to a `super(…)` that keeps it, is E0621, and a new value, which no name
-holds, E0716. The instance stays in its `const`: moved, returned or stored it
-is refused, where Rust would carry the lifetime on. `MutablyBorrowed<T, "a">` is
-not kept yet.
+holds, E0716. The instance stays in its `const`: moved or stored it is refused.
+
+**`MutablyBorrowed<T, "a">`** kept so is Rust's `&'a mut T`: methods write
+through the field, and until the instance's last use, or that of what it lends
+back, nothing else reads (E0502, E0503), writes (E0506), moves (E0505) or lends
+mutably (E0499) what it holds, itself or through a closure or a name lent before.
+The constructor does not use the parameter once it is kept (E0382). It holds
+what the function owns or is lent mutably, not a static, a `RefCell<T>`, a
+counted instance or what a closure captures.
+
+**`@returns {Owned<Parser, "a">}`** is Rust's `Parser<'a>`: a function returns an
+instance that borrows only its own parameters typed `Borrowed<T, "a">` or
+`MutablyBorrowed<T, "a">`, by whole (`new Parser(hooks)`, a `const` of one, or
+such a function's call), and a caller's `const parser = parserOf(hooks)` keeps
+`hooks` borrowed as `new Parser(hooks)` does. Returning one that borrows a local
+is E0515, a parameter of no or another lifetime E0621. A method, a closure and a
+`return` in a `try` with a `finally` carry none on, and such a function is only
+called, neither passed on nor given to JavaScript.
 
 A name borrows for the names lent from it, `const { items } = box; const first =
 items[0];`, and for the closures that read it, and a closure that writes a
@@ -853,7 +871,9 @@ field another value (E0506), taking or replacing an item of its list or map
 (E0502), and moving (E0505), replacing (E0506) or ending the block of (E0597)
 the object lent from are refused, in the function, in what it calls and in what
 a host's function may call back (`module-state.js`). The field is told by its
-class, not by its instance, as in `const items = box.all(); other.items = [];`:
+class, not by its instance, but for `const items = box.all(); other.items = [];`
+where both are `const`s of the function, each alone owning all it reaches: a
+callee's write, a parameter's or a counted instance's may be the same one's, so
 use what is lent first. What frees nothing is let be:
 
 - appending: `push`, `list[at] = x` right after `const old = list[at]; if (old

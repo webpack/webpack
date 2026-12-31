@@ -39,6 +39,7 @@ const {
 	CELL_FIELD_REGEXP,
 	RAW_FIELD_REGEXP,
 	compiledValues,
+	fieldMarker,
 	typeMarkers
 } = require("./markers");
 const { MAXIMUM_PAGES } = require("./memory");
@@ -116,6 +117,7 @@ const {
 	functionOf,
 	importOf,
 	isStackTraceLimit,
+	isValueType,
 	keepsParameter,
 	mapTypes,
 	preludeOf,
@@ -268,6 +270,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {Map<string, Binding>} scope the scope declaring the name
  * @property {Map<string, Binding> | null} from the scope declaring what the place starts from
  * @property {(at: number) => boolean} lentAt whether the name is used after a point
+ * @property {boolean} mutable whether it is lent as Rust's `&mut T`, so no one else reads it either
  */
 
 /**
@@ -278,6 +281,17 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {number} outer the region around it, `0` for none
  * @property {number} loops how many loops are around it
  * @property {Binding[]} owned the owning locals declared in it, released when an error leaves it
+ * @property {Block} entry the block it starts in, or goes on in past a `return`
+ * @property {number} from the first of that block's events in it
+ * @property {number} blocks how many blocks the function had then
+ */
+
+/**
+ * The part of a block a `try` protects, an error in which resumes at its handler.
+ * @typedef {object} ProtectedSpan
+ * @property {Block} handler the handler
+ * @property {number} from the first of the block's events in it
+ * @property {number} to the first past it
  */
 
 /**
@@ -1577,10 +1591,11 @@ const successorsOf = (block) => {
  * Rust's move check on a function's control-flow graph: a forward dataflow of
  * the bindings that may have moved, so a use on any path after a move is found.
  * @param {Block[]} blocks the function's blocks, the entry first
+ * @param {Map<Block, ProtectedSpan[]>} protectedSpans what of each block a `try` protects
  * @param {(first: number, second: number) => boolean} isEither whether two places are the two sides of one `c ? a : b`, of which one runs
  * @returns {OwnershipEvent[]} each use or move of a value that may have moved already
  */
-const movedUses = (blocks, isEither) => {
+const movedUses = (blocks, protectedSpans, isEither) => {
 	/** @type {Map<Block, Set<number>>} */
 	const entering = new Map(blocks.map((block) => [block, new Set()]));
 	/**
@@ -1618,8 +1633,35 @@ const movedUses = (blocks, isEither) => {
 		}
 		return state;
 	};
+	/**
+	 * @param {Block} block a block
+	 * @param {ProtectedSpan} span what of it a `try` protects
+	 * @returns {Set<number>} what may have moved when an error leaves that
+	 */
+	const thrownWith = (block, { from, to }) => {
+		const { events } = block;
+		const moved = through(
+			{ ...block, events: events.slice(0, from) },
+			/** @type {Set<number>} */ (entering.get(block)),
+			null
+		);
+		for (const event of events.slice(from, to)) {
+			if (event.kind === "move") moved.add(event.index);
+		}
+		return moved;
+	};
 	// Every block once, then again whenever what enters it grows.
 	const work = [...blocks].reverse();
+	/**
+	 * @param {Block} next where a path goes on
+	 * @param {Set<number>} moved what may have moved on it
+	 */
+	const enter = (next, moved) => {
+		const known = /** @type {Set<number>} */ (entering.get(next));
+		const size = known.size;
+		for (const index of moved) known.add(index);
+		if (known.size !== size) work.push(next);
+	};
 	while (work.length > 0) {
 		const block = /** @type {Block} */ (work.pop());
 		const leaving = through(
@@ -1627,11 +1669,9 @@ const movedUses = (blocks, isEither) => {
 			/** @type {Set<number>} */ (entering.get(block)),
 			null
 		);
-		for (const next of successorsOf(block)) {
-			const known = /** @type {Set<number>} */ (entering.get(next));
-			const size = known.size;
-			for (const index of leaving) known.add(index);
-			if (known.size !== size) work.push(next);
+		for (const next of successorsOf(block)) enter(next, leaving);
+		for (const span of protectedSpans.get(block) || []) {
+			enter(span.handler, thrownWith(block, span));
 		}
 	}
 	/** @type {OwnershipEvent[]} */
@@ -3124,12 +3164,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				weak,
 				wrapper,
 				misplaced,
+				record,
 				line,
 				column
 			} of facts.counted) {
 				const origin = facts.origins.get(name);
 				programCounted.push({
-					name: origin === undefined ? name : origin.name,
+					name: record || (origin === undefined ? name : origin.name),
 					weak,
 					wrapper,
 					misplaced,
@@ -3180,6 +3221,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					if (!lent.startsWith(`${className}.`)) continue;
 					borrowFields.add(lent);
 					borrowingClasses.add(className);
+					if (facts.mutableBorrowFields.has(lent)) {
+						mutableBorrowFields.add(lent);
+					}
 				}
 				for (const weak of facts.weakFields) {
 					if (weak.startsWith(`${className}.`)) weakFields.add(weak);
@@ -3358,6 +3402,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		// `Class.field`, and each class with one, its own or inherited.
 		/** @type {Set<string>} */
 		const borrowFields = new Set();
+		// Those of them holding a `MutablyBorrowed<T, "a">`, written through as well.
+		/** @type {Set<string>} */
+		const mutableBorrowFields = new Set();
 		/** @type {Set<string>} */
 		const borrowingClasses = new Set();
 		// Each class a `WeakReference<C>` may point at, with its family: its instances
@@ -3431,15 +3478,76 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		/**
 		 * @param {string | null} type what holds a field
 		 * @param {string} field the field
-		 * @returns {boolean} whether it holds a `Borrowed<T, "a">`
+		 * @returns {boolean} whether it holds a `Borrowed<T, "a">`, or a `MutablyBorrowed<T, "a">`
 		 */
 		const isBorrowField = (type, field) => isFieldOf(borrowFields, type, field);
+		/**
+		 * @param {string | null} type what holds a field
+		 * @param {string} field the field
+		 * @returns {boolean} whether it holds a `MutablyBorrowed<T, "a">`
+		 */
+		const isMutableBorrowField = (type, field) =>
+			isFieldOf(mutableBorrowFields, type, field);
+		/**
+		 * @param {string} type a type
+		 * @param {Set<string>=} seen the classes and records asked already
+		 * @returns {boolean} whether all a value of it reaches is its own: nothing counted, borrowed, static or behind a raw pointer
+		 */
+		const ownsAlone = (type, seen = new Set()) => {
+			const base = optionalBase(type) || type;
+			if (isValueType(base) || ARRAY_ELEMENTS.has(base)) {
+				return true;
+			}
+			const element = listElement(base);
+			if (element !== null) return ownsAlone(element, seen);
+			const key = keyOf(base);
+			if (key !== null) {
+				const value = tableValueOf(base);
+				return (
+					ownsAlone(key, seen) && (value === null || ownsAlone(value, seen))
+				);
+			}
+			if (seen.has(base)) return true;
+			seen.add(base);
+			const layout = layouts.get(base);
+			if (layout === undefined || programShared.has(base)) return false;
+			return (
+				[...layout.fields].every(
+					([field, { type: held }]) =>
+						held !== null &&
+						!isStaticField(base, field) &&
+						[borrowFields, rawFields, weakFields].every(
+							(marked) => !isFieldOf(marked, base, field)
+						) &&
+						ownsAlone(held, seen)
+				) &&
+				(!programClasses.has(base) ||
+					familyOf(base).every((member) => ownsAlone(member, seen)))
+			);
+		};
 		/**
 		 * @param {string | null} type a type
 		 * @returns {boolean} whether it is a class holding a `Borrowed<T, "a">`
 		 */
 		const isBorrowing = (type) =>
 			type !== null && borrowingClasses.has(unwrapped(type) || type);
+
+		/**
+		 * @param {string} name a record
+		 * @returns {string[]} it and each record laid out as it is, which goes where it does: its family's forms, and its shape with or without a `Cell`
+		 */
+		const recordsLike = (name) => {
+			const laidOut = (/** @type {string} */ record) =>
+				withoutCells(programForms.get(record) || record);
+			const own = laidOut(name);
+			return [
+				name,
+				/** @type {string} */ (own),
+				...[...programClasses.keys()].filter(
+					(other) => other.startsWith("record#") && laidOut(other) === own
+				)
+			];
+		};
 
 		// Each record or class a value of several types may hold, `string | R`.
 		/** @type {Set<string>} */
@@ -3457,11 +3565,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				/** @type {Set<string>} */
 				const members = new Set();
 				if (name.startsWith("record#")) {
-					const family = programForms.get(name) || name;
-					members.add(family);
-					for (const [form, base] of programForms) {
-						if (base === family) members.add(form);
-					}
+					for (const member of recordsLike(name)) members.add(member);
 				} else {
 					for (const member of UNION_CLASSES.get(name) || [name]) {
 						members.add(member);
@@ -3508,8 +3612,16 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				}
 				if (!programClasses.has(name) || UNION_CLASSES.has(name)) {
 					throw new Error(
-						`${place}: \`${wrapper}<${name}>\` counts who holds an instance of a class, as Rust's \`Rc\`: declare \`${name}\` as one`
+						`${place}: \`${wrapper}<${name}>\` counts who holds a record or an instance of a class, as Rust's \`Rc\`: declare \`${name}\` as one`
 					);
+				}
+				if (name.startsWith("record#")) {
+					for (const member of recordsLike(name)) {
+						checkedClasses.add(member);
+						programShared.add(member);
+						if (weak) programWeak.add(member);
+					}
+					continue;
 				}
 				let root = name;
 				for (
@@ -4936,7 +5048,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						value
 					);
 				}
-				if (type === "i64" || type === "u64") {
+				if (type === "i64" || type === "u64" || functionOf(type) !== null) {
 					// Binaryen's `i64.const` takes a bigint; its declarations still say number.
 					const i64 = /** @type {{ const(value: bigint): ExpressionRef }} */ (
 						/** @type {unknown} */ (module.i64)
@@ -6559,6 +6671,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				// The `try` blocks lowered around the code being lowered, the innermost last.
 				/** @type {TryRegion[]} */
 				const tries = [];
+				// Where each local owning what it holds is declared: none of it is lent.
+				/** @type {Set<number>} */
+				const ownedStarts = new Set();
+				// The types of each name's locals, one for each that a scope declares.
+				/** @type {Map<string, Set<string>>} */
+				const declaredTypes = new Map();
 				/**
 				 * @param {Map<string, Binding>} scope a scope
 				 * @param {string} bindingName a name
@@ -6566,6 +6684,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 */
 				const declare = (scope, bindingName, binding) => {
 					scope.set(bindingName, binding);
+					if (binding.owned && !isBorrowing(binding.type)) {
+						ownedStarts.add(binding.start);
+					}
+					declaredTypes.set(
+						bindingName,
+						(declaredTypes.get(bindingName) || new Set()).add(binding.type)
+					);
 					if (
 						declaring !== null &&
 						declaring.named === bindingName &&
@@ -6589,6 +6714,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				// The borrows of module state a local keeps, each with the local's last use.
 				/** @type {{ loan: StateLoan, last: number, binding: Binding }[]} */
 				const heldStates = [];
+				// Where each `const` is declared, and for one borrowing from another's instance, where that one is.
+				/** @type {Set<number>} */
+				const constStarts = new Set();
+				/** @type {Map<number, number>} */
+				const lentOf = new Map();
 				/**
 				 * @param {string} type a type
 				 * @returns {boolean} whether a value of it may point into what another owns
@@ -7194,6 +7324,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					return block;
 				};
 				let current = newBlock();
+				// What of each block a `try` protects, known once the `try` ends.
+				/** @type {Map<Block, ProtectedSpan[]>} */
+				const protectedSpans = new Map();
 				if (closure !== null) {
 					for (const [captured, binding] of closure.captures) {
 						if (scopes[0].has(captured)) continue;
@@ -9435,17 +9568,65 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				/**
 				 * Marks a value stored past its function, each side of a choice too.
 				 * @param {number} given the value
+				 * @param {Set<number>=} marked the values marked, those stored past their function unless said
 				 */
-				const escape = (given) => {
+				const escape = (given, marked = escaping) => {
 					const node = liveOf(given);
-					escaping.add(node);
+					marked.add(node);
 					if (site.type(node) === NodeType.ConditionalExpression) {
-						escape(site.field(0, Field.consequent, node));
-						escape(site.field(0, Field.alternate, node));
+						escape(site.field(0, Field.consequent, node), marked);
+						escape(site.field(0, Field.alternate, node), marked);
 					} else if (site.type(node) === NodeType.LogicalExpression) {
-						escape(site.field(0, Field.left, node));
-						escape(site.field(0, Field.right, node));
+						escape(site.field(0, Field.left, node), marked);
+						escape(site.field(0, Field.right, node), marked);
+					} else if (site.type(node) === NodeType.ParenthesizedExpression) {
+						escape(site.field(0, Field.expression, node), marked);
 					}
+				};
+
+				// Each function value given where at most one call is made: to a `Once<F>`.
+				/** @type {Set<number>} */
+				const calledOnce = new Set();
+				/**
+				 * @param {number} given an expression giving a function value
+				 * @returns {number} the name it is, past its casts, `0` for anything else
+				 */
+				const namedFunction = (given) => {
+					let node = liveOf(given);
+					while (site.type(node) === NodeType.ParenthesizedExpression) {
+						node = liveOf(site.field(0, Field.expression, node));
+					}
+					return site.type(node) === NodeType.Identifier &&
+						lookupLocal(site.name(node))
+						? node
+						: 0;
+				};
+
+				/**
+				 * @param {number} given an expression giving a function value
+				 * @returns {boolean} whether it may be one that runs at most once: a `Once<F>`, or a closure calling one
+				 */
+				const isOnce = (given) => {
+					const node = liveOf(given);
+					if (site.type(node) === NodeType.ConditionalExpression) {
+						return (
+							isOnce(site.field(0, Field.consequent, node)) ||
+							isOnce(site.field(0, Field.alternate, node))
+						);
+					}
+					if (site.type(node) === NodeType.LogicalExpression) {
+						return (
+							isOnce(site.field(0, Field.left, node)) ||
+							isOnce(site.field(0, Field.right, node))
+						);
+					}
+					const named = namedFunction(node);
+					if (named === 0) return false;
+					const { once, closure: called } = lookup(site.name(named), named);
+					return (
+						once !== undefined ||
+						(called !== undefined && called.consumes.size > 0)
+					);
 				};
 
 				/**
@@ -9496,7 +9677,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					if (hosted !== null) return hosted;
 					// A closure written in place where it outlives its function: a copy of its frame.
 					if (functionOf(unwrapped(type) || type) !== null && escapes(node)) {
-						return lowerFunctionValue(node, type, true, true);
+						return lowerFunctionValue(node, type, true, !calledOnce.has(node));
 					}
 					// A function's name, or a closure's, where a function value goes.
 					if (
@@ -9508,7 +9689,17 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								(runtimeImports.has(site.name(node)) &&
 									facts.signatures.has(site.name(node))))
 					) {
-						return lowerFunctionValue(node, type);
+						return lowerFunctionValue(node, type, false, !calledOnce.has(node));
+					}
+					// A `Once<F>` read as a value moves, and only to what runs it once.
+					const named =
+						isFunctionType(type) && !tested.has(node) ? namedFunction(node) : 0;
+					if (named !== 0) {
+						const binding = lookup(site.name(named), named);
+						consumeOnce(binding, named);
+						if (binding.once !== undefined && !calledOnce.has(named)) {
+							runsOnce(named);
+						}
 					}
 					const lowered = lower(node, type);
 					// A cast number that may be absent: its double as it is, a NaN where absent.
@@ -11481,7 +11672,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					if (!isOutliving(node)) {
 						borrowError(
 							"E0621",
-							`explicit lifetime required in the type of what \`${field}\` is given: a parameter typed \`Borrowed<T, "a">\``,
+							`explicit lifetime required in the type of what \`${field}\` is given: a parameter typed \`${
+								isMutableBorrowField(thisType, field)
+									? "MutablyBorrowed"
+									: "Borrowed"
+							}<T, "a">\``,
 							node
 						);
 						return module.i32.const(0);
@@ -11494,41 +11689,171 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							site.name(site.field(i, Field.params, fn)) === site.name(node)
 					);
 					if (at !== -1 && signature.modes[at] === "borrowMut") {
-						throw new Refusal(
-							`\`${field}\` keeping a \`MutablyBorrowed<T, "a">\` is not supported yet: lend it to each method instead`,
-							site.start(target)
+						keptMutably.push(node);
+					} else if (isMutableBorrowField(thisType, field)) {
+						borrowError(
+							"E0308",
+							`mismatched types: \`${field}\` keeps a \`MutablyBorrowed<T, "a">\`, so it is given a parameter typed as one`,
+							node
 						);
 					}
 					return isUndefined(node) ? module.i32.const(0) : valueAs(node, type);
 				};
 
+				// Each `MutablyBorrowed<T, "a">` parameter kept, where it moves into a field.
+				/** @type {number[]} */
+				const keptMutably = [];
+				/**
+				 * Refuses each use of a `MutablyBorrowed<T, "a">` parameter once a field
+				 * keeps it, as an `&mut T` moves.
+				 */
+				const checkKept = () => {
+					/**
+					 * @param {number} node a node
+					 */
+					const visit = (node) => {
+						if (
+							site.type(node) === NodeType.Identifier &&
+							keptMutably.some(
+								(kept) =>
+									site.name(kept) === site.name(node) &&
+									site.start(kept) < site.start(node)
+							)
+						) {
+							borrowError(
+								"E0382",
+								`use of moved value: \`${site.name(node)}\``,
+								node
+							);
+						}
+						// `this.hooks` names a field, not the parameter.
+						if (
+							site.type(node) === NodeType.MemberExpression &&
+							!site.flag(Flag.computed, node)
+						) {
+							visit(site.field(0, Field.object, node));
+							return;
+						}
+						for (const child of site.children(node)) visit(child);
+					};
+					if (keptMutably.length > 0) visit(site.field(0, Field.body, fn));
+				};
+
 				// The `const` whose `new` is being lowered, which may borrow what it is given.
-				/** @type {{ init: number, named: string, declared: number } | null} */
+				/** @type {{ init: number, named: string, start: number, declared: number } | null} */
 				let borrower = null;
+				// What each such `const` borrows, by where it is declared.
+				/** @type {Map<number, number[]>} */
+				const borrowedBy = new Map();
+				// Each value this function returns that keeps a `Borrowed<T, "a">` of its parameters.
+				/** @type {Set<number>} */
+				const returnedBorrowers = new Set();
+				/**
+				 * Refuses returning what borrows `arg` but where the function's own types
+				 * name the lifetime of both, as Rust's `fn f<'a>(x: &'a T) -> Parser<'a>`.
+				 * @param {number} arg what is borrowed
+				 */
+				const checkReturned = (arg) => {
+					if (isUndefined(arg)) return;
+					const named =
+						site.type(arg) === NodeType.Identifier ? site.name(arg) : "";
+					if (
+						named !== "" &&
+						!lookupLocal(named) &&
+						statics.has(named) &&
+						!mutableStatics.has(named) &&
+						!cellGlobals.has(named) &&
+						!rawGlobals.has(named)
+					) {
+						return;
+					}
+					const at = signature.parameters.findIndex((_, i) => {
+						const parameter = site.field(i, Field.params, fn);
+						return (
+							named !== "" &&
+							scopeOf(named) === scopes[0] &&
+							site.type(parameter) === NodeType.Identifier &&
+							site.name(parameter) === named
+						);
+					});
+					if (at === -1 || !signature.modes[at].startsWith("borrow")) {
+						borrowError(
+							"E0515",
+							`cannot return a value referencing \`${placeName(arg) || "a temporary value"}\`, which is no parameter lent for \`"${String(signature.returnsLifetime).slice(1)}"\``,
+							arg
+						);
+					} else if (
+						signature.outlives === undefined ||
+						signature.outlives[at] !== signature.returnsLifetime ||
+						assignsTo(fn, named)
+					) {
+						borrowError(
+							"E0621",
+							`explicit lifetime \`"${String(signature.returnsLifetime).slice(1)}"\` required in the type of \`${named}\``,
+							arg
+						);
+					}
+				};
+				/**
+				 * Lends a `const` what the function called for it says it keeps:
+				 * each parameter of the lifetime its result names.
+				 * @param {number} node the call
+				 * @param {string} type what it returns
+				 */
+				const lendReturned = (node, type) => {
+					const callee = site.field(0, Field.callee, node);
+					const named =
+						site.type(callee) === NodeType.Identifier &&
+						!lookupLocal(site.name(callee))
+							? facts.signatures.get(site.name(callee))
+							: undefined;
+					if (named !== undefined && named.returnsLifetime !== undefined) {
+						lendBorrower(node, type, named);
+					} else if (
+						named === undefined &&
+						site.type(callee) !== NodeType.MemberExpression
+					) {
+						throw new Refusal(
+							`a function value returning a \`${type}\`, which keeps a \`Borrowed<T, "a">\`, names no lifetime: call the function itself`,
+							site.start(node)
+						);
+					}
+				};
 				/**
 				 * Lends a new instance what its constructor keeps, for as long as the
-				 * \`const\` it is made for is used, as Rust's \`Parser<'a>\`.
-				 * @param {number} node the \`new\`
+				 * `const` it is made for is used, as Rust's `Parser<'a>`.
+				 * @param {number} node the `new`, or the call returning one
 				 * @param {string} made its class
-				 * @param {Signature | undefined} constructor its constructor
+				 * @param {Signature | undefined} constructor its constructor, or the function called
 				 */
 				const lendBorrower = (node, made, constructor) => {
 					if (!isBorrowing(made)) return;
-					if (borrower === null || borrower.init !== node) {
+					const isReturned = returnedBorrowers.has(node);
+					if (!isReturned && (borrower === null || borrower.init !== node)) {
 						throw new Refusal(
 							`a \`${made}\` keeps a \`Borrowed<T, "a">\`: make it as the value of a \`const\`, whose uses tell how long that is borrowed`,
 							site.start(node)
 						);
 					}
 					const outlives = (constructor && constructor.outlives) || [];
+					const returned = constructor && constructor.returnsLifetime;
+					/** @type {number[]} */
+					const kept = [];
+					if (borrower !== null && borrower.init === node) {
+						borrowedBy.set(borrower.start, kept);
+					}
 					for (const [i, lifetime] of outlives.entries()) {
 						if (
 							lifetime === null ||
+							(returned !== undefined && lifetime !== returned) ||
 							i >= site.fieldCount(Field.arguments, node)
 						) {
 							continue;
 						}
 						const arg = liveOf(site.field(i, Field.arguments, node));
+						if (isReturned) checkReturned(arg);
+						if (isReturned || borrower === null) continue;
+						kept.push(arg);
 						if (isUndefined(arg)) continue;
 						const place =
 							(site.type(arg) === NodeType.Identifier ||
@@ -11546,8 +11871,18 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							continue;
 						}
 						const root = startOf(place);
+						const isMutable =
+							constructor !== undefined && constructor.modes[i] === "borrowMut";
+						if (isMutable) checkExclusive(arg, root, made);
 						if (root === "this" || scopeOf(root) !== null) {
-							lendTo(place, borrower.named, borrower.declared);
+							lendTo(place, borrower.named, borrower.declared, isMutable);
+							if (isMutable) {
+								exclusives.push({
+									place,
+									named: borrower.named,
+									declared: borrower.declared
+								});
+							}
 						} else if (
 							mutableStatics.has(root) &&
 							!cellGlobals.has(root) &&
@@ -11562,7 +11897,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
-				 * Refuses moving an instance holding a \`Borrowed<T, "a">\` out of its \`const\`.
+				 * Refuses moving an instance holding a `Borrowed<T, "a">` out of its `const`.
 				 * @param {string} type the type of what moves
 				 * @param {number} node where
 				 */
@@ -11577,7 +11912,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				/**
 				 * @param {number} place a place written or lent mutably
 				 * @param {boolean} whole whether the place itself is, not what holds it
-				 * @returns {string | null} the \`Borrowed<T, "a">\` field it is reached through, \`null\` for none
+				 * @returns {string | null} the `Borrowed<T, "a">` field it is reached through, `null` for none
 				 */
 				const behindBorrow = (place, whole) => {
 					if (borrowFields.size === 0) return null;
@@ -11597,12 +11932,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						}
 						const object = site.field(0, Field.object, node);
 						const field = site.name(site.field(0, Field.property, node));
+						const holder = facts.types.get(rangeKey(site, object)) || null;
 						if (
 							!site.flag(Flag.computed, node) &&
-							isBorrowField(
-								facts.types.get(rangeKey(site, object)) || null,
-								field
-							)
+							isBorrowField(holder, field) &&
+							!isMutableBorrowField(holder, field)
 						) {
 							return field;
 						}
@@ -12540,17 +12874,26 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					}
 					const wasm = wasmType(type, binaryen);
 					if (isFunctionType(type) && operator === "=") {
+						const isGivenOnce = written.once !== undefined;
+						if (isGivenOnce) escape(right, calledOnce);
 						if (isLentFunction(right)) lentFunctions.add(originOf(written));
 						if (isCounted(type)) {
 							const next = addLocal(wasm);
+							const given = heldOnce(valueAs(right, type));
+							if (isGivenOnce) onceGiven(written, site.start(node));
 							return {
 								expression: module.block(null, [
-									module.local.set(next, heldOnce(valueAs(right, type))),
+									module.local.set(next, given),
 									releaseValue(type, readBinding(written, wasm)),
 									writeBinding(written, module.local.get(next, wasm))
 								]),
 								type: "void"
 							};
+						}
+						if (isGivenOnce) {
+							const given = valueAs(right, type);
+							onceGiven(written, site.start(node));
+							return { expression: writeBinding(written, given), type: "void" };
 						}
 					}
 					if (isText(type)) {
@@ -13208,7 +13551,28 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				const lowerCall = (node) => {
 					const worked = selfReceiver(node);
 					if (worked !== 0) return lowerSelfCall(node, worked);
+					for (let i = 0; i < site.fieldCount(Field.arguments, node); i++) {
+						const given = liveOf(site.field(i, Field.arguments, node));
+						const named =
+							site.type(given) === NodeType.Identifier &&
+							!lookupLocal(site.name(given))
+								? facts.signatures.get(site.name(given))
+								: undefined;
+						if (named !== undefined && named.returnsLifetime !== undefined) {
+							throw new Refusal(
+								`\`${site.name(given)}\` returns what keeps a \`Borrowed<T, "a">\` it is given, which a call of it alone shows: do not pass it on`,
+								site.start(given)
+							);
+						}
+					}
 					const lowered = lowerCalled(node);
+					if (
+						isBorrowing(lowered.type) &&
+						!isStaticCall(node) &&
+						tableReceiver(node) === node
+					) {
+						lendReturned(node, lowered.type);
+					}
 					if (isStaticCall(node) && mayBorrow(lowered.type)) {
 						// What it lends back is as good as what it is called with.
 						const callee = site.field(0, Field.callee, node);
@@ -13609,9 +13973,85 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						facts.types.get(rangeKey(site, object)) || null,
 						site.name(site.field(0, Field.property, target))
 					)) {
+						for (const loan of lentApart(object)) {
+							loan.skipped.push(events.length);
+						}
 						events.push(FREES_PLACE + place);
 						placeEvent();
 					}
+				};
+				/**
+				 * @param {number} object what a field written is of
+				 * @returns {StateLoan[]} each borrow a `const` keeps of another local's own instance, which that write lets go of nothing of
+				 */
+				const lentApart = (object) => {
+					const written = soleOwner(object);
+					if (written === null) return [];
+					return heldStates
+						.filter(({ binding }) => {
+							const lender = lentOf.get(binding.start);
+							return lender !== undefined && lender !== written.start;
+						})
+						.map(({ loan }) => loan);
+				};
+				/**
+				 * @param {number} node an expression
+				 * @returns {Binding | null} the `const` of this function it names that alone owns its instance, `null` for anything else
+				 */
+				const soleOwner = (node) => {
+					if (
+						site.type(node) !== NodeType.Identifier ||
+						!lookupLocal(site.name(node))
+					) {
+						return null;
+					}
+					const binding = lookup(site.name(node), node);
+					return constStarts.has(binding.start) &&
+						binding.owned &&
+						binding.mode === "own" &&
+						!isShared(binding.type)
+						? binding
+						: null;
+				};
+				/**
+				 * Tells whose instance a `const` borrows from: a method's result, which
+				 * its receiver holds, or a place in one.
+				 * @param {number} given what it is given
+				 * @returns {number | null} where the owner is declared, `null` where that is not known
+				 */
+				const lenderOf = (given) => {
+					let node = liveOf(given);
+					if (site.type(node) === NodeType.CallExpression) {
+						const callee = site.field(0, Field.callee, node);
+						if (
+							site.type(callee) !== NodeType.MemberExpression ||
+							site.flag(Flag.computed, callee)
+						) {
+							return null;
+						}
+						for (let i = 0; i < site.fieldCount(Field.arguments, node); i++) {
+							const type = facts.types.get(
+								rangeKey(site, site.field(i, Field.arguments, node))
+							);
+							if (!type || (!isText(type) && mayBorrow(type))) return null;
+						}
+						node = site.field(0, Field.object, callee);
+						const type = facts.types.get(rangeKey(site, node));
+						const method = site.name(site.field(0, Field.property, callee));
+						if (!type || methodOf(type, method) === null) return null;
+					}
+					while (site.type(node) === NodeType.MemberExpression) {
+						node = site.field(0, Field.object, node);
+					}
+					if (
+						site.type(node) === NodeType.Identifier &&
+						lookupLocal(site.name(node))
+					) {
+						const lender = lentOf.get(lookup(site.name(node), node).start);
+						if (lender !== undefined) return lender;
+					}
+					const owner = soleOwner(node);
+					return owner !== null && ownsAlone(owner.type) ? owner.start : null;
 				};
 
 				// Each new array a call works on in place, by its expression: the local holding it.
@@ -13735,11 +14175,15 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							? constructor.outlives || []
 							: []
 						).entries()) {
-							if (
-								lifetime === null ||
-								i >= args.length ||
-								isOutliving(liveOf(args[i]))
-							) {
+							if (lifetime === null || i >= args.length) continue;
+							const kept = liveOf(args[i]);
+							if (isOutliving(kept)) {
+								if (
+									constructor.modes[i] === "borrowMut" &&
+									site.type(kept) === NodeType.Identifier
+								) {
+									keptMutably.push(kept);
+								}
 								continue;
 							}
 							borrowError(
@@ -13758,10 +14202,8 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									constructor.parameters.some(
 										(type, i) =>
 											isFunctionType(type) ||
-											// What the base keeps moves out of what is passed.
-											(isOwned(type) &&
-												(constructor.modes[i] === "move" ||
-													constructor.modes[i] === "moveMut"))
+											// What the base keeps moves out of what is passed; what it writes is lent so.
+											(isOwned(type) && constructor.modes[i] !== "borrow")
 									)
 										? argumentsOf(args, constructor, [])
 										: args.map((arg, i) =>
@@ -16324,7 +16766,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						};
 						return search(fn);
 					};
-					for (const event of movedUses(graph, isEither)) {
+					for (const event of movedUses(graph, protectedSpans, isEither)) {
 						if (reported.has(event.start)) continue;
 						reported.add(event.start);
 						refused.push(
@@ -16354,8 +16796,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					);
 				};
 
-				// Each enclosing `finally` block, with how many loops were open around its `try`.
-				/** @type {{ node: number, loops: number }[]} */
+				// Each enclosing `finally` block, with how many loops and scopes were open
+				// around its `try`, and the region an error in that leaves by.
+				/** @type {{ node: number, loops: number, depth: number, region: TryRegion | null }[]} */
 				const finalizers = [];
 
 				// What each enclosing `for…of` lends while its body runs, and each value
@@ -16386,8 +16829,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 * @param {string | null} place the place
 				 * @param {string} named the name
 				 * @param {number} declared where its declaration ends
+				 * @param {boolean=} mutable whether as Rust's `&mut T`
 				 */
-				const lendTo = (place, named, declared) => {
+				const lendTo = (place, named, declared, mutable = false) => {
 					if (place === null) return;
 					/** @type {[string, number][] | null} */
 					let closures = null;
@@ -16396,7 +16840,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						named,
 						scope: scopes[scopes.length - 1],
 						from: scopeOf(startOf(place)),
+						mutable,
 						lentAt: (at) => {
+							// What makes it is given it: no other's use of it.
+							if (mutable && at < declared) return false;
 							if (usedAfter(named, declared, at)) return true;
 							closures = closures || closuresOf(named, declared);
 							return closures.some(([closed, end]) =>
@@ -16553,6 +17000,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				const usedAfter = (name, declared, at) => {
 					/** @type {number[]} */
 					const cuts = [];
+					// What runs once a `return` around the point is reached: each `finally`.
+					/** @type {number[]} */
+					const landings = [];
 					/** @type {[number, number][]} */
 					const uses = [];
 					/**
@@ -16584,6 +17034,16 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							const lastNode =
 								count > 0 ? site.field(count - 1, Field.body, child) : 0;
 							const last = lastNode === 0 ? 0 : site.type(lastNode);
+							if (
+								type === NodeType.TryStatement &&
+								site.start(child) <= at &&
+								at < site.end(child)
+							) {
+								for (const part of [Field.handler, Field.finalizer]) {
+									const landing = site.field(0, part, child);
+									if (landing !== 0) landings.push(landing);
+								}
+							}
 							// A `continue` ends the turn of a loop the binding is declared in, and
 							// a `break` without a label leaves it; a `return` written alone,
 							// `if (x) return (…)`, ends the path too.
@@ -16623,8 +17083,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					return uses.some(
 						([start, until]) =>
 							until > at &&
-							cuts.every(
-								(block) => start >= site.start(block) && start < site.end(block)
+							cuts.every((block) =>
+								[block, ...landings].some(
+									(part) => start >= site.start(part) && start < site.end(part)
+								)
 							)
 					);
 				};
@@ -16639,6 +17101,372 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					loans.some(
 						(loan) => overlaps(place, loan.place) && isActive(loan, at)
 					);
+
+				// Each place a `const`'s instance keeps as a `MutablyBorrowed<T, "a">`.
+				/** @type {{ place: string, named: string, declared: number }[]} */
+				const exclusives = [];
+				/**
+				 * Refuses keeping as a `MutablyBorrowed<T, "a">` what others may hold,
+				 * whose uses this function does not show.
+				 * @param {number} arg what is lent
+				 * @param {string} root the name it starts from
+				 * @param {string} made the class keeping it
+				 */
+				const checkExclusive = (arg, root, made) => {
+					const scope = scopeOf(root);
+					const binding = scope === null ? undefined : scope.get(root);
+					const captured =
+						closure === null ? undefined : closure.captures.get(root);
+					const isOutside =
+						(root !== "this" && binding === undefined) ||
+						(root === "this" && closure !== null) ||
+						(binding !== undefined &&
+							captured !== undefined &&
+							originOf(binding) === originOf(captured));
+					let isHeld =
+						isOutside ||
+						(binding !== undefined && binding.raw === true) ||
+						cellOf(arg).granted;
+					for (let node = arg; !isHeld;) {
+						const type = facts.types.get(rangeKey(site, node)) || null;
+						if (type !== null && isShared(unwrapped(type) || type)) {
+							isHeld = true;
+						}
+						const receiver = tableReceiver(node);
+						if (receiver !== node) {
+							node = receiver;
+							continue;
+						}
+						if (site.type(node) !== NodeType.MemberExpression) break;
+						const object = site.field(0, Field.object, node);
+						const holder = facts.types.get(rangeKey(site, object)) || null;
+						if (
+							!site.flag(Flag.computed, node) &&
+							holder !== null &&
+							isRawField(
+								unwrapped(holder) || holder,
+								site.name(site.field(0, Field.property, node))
+							)
+						) {
+							isHeld = true;
+						}
+						node = object;
+					}
+					if (!isHeld) return;
+					throw new Refusal(
+						`a \`${made}\` keeps a \`MutablyBorrowed<T, "a">\`, which only what this function owns or is lent mutably gives: not a static, a \`RefCell<T>\`, a counted instance or what a closure captures`,
+						site.start(arg)
+					);
+				};
+				/**
+				 * Refuses each use of what an instance keeps as a `MutablyBorrowed<T, "a">`
+				 * while that instance, or what it lends, is still used, as rustc does.
+				 */
+				const checkExclusives = () => {
+					/** @type {Set<number>} */
+					const told = new Set(refused.map(({ start }) => start));
+					/**
+					 * @param {number} node an expression
+					 * @returns {boolean} whether it is a number, a boolean or a string, which holds no borrow
+					 */
+					const isPlain = (node) => {
+						const type = facts.types.get(rangeKey(site, node)) || null;
+						/** @type {Set<string>} */
+						const types = new Set(type === null ? [] : [type]);
+						if (type === null) {
+							if (site.type(node) !== NodeType.Identifier) return false;
+							const name = site.name(node);
+							for (const each of declaredTypes.get(name) || []) types.add(each);
+							const captured =
+								closure === null ? undefined : closure.captures.get(name);
+							if (captured !== undefined) types.add(captured.type);
+							// Nothing lent is given to the module's own.
+							if (types.size === 0) return globals.has(name);
+						}
+						return [...types].every(
+							(each) =>
+								!isFunctionType(each) && (isText(each) || !mayBorrow(each))
+						);
+					};
+					/**
+					 * @param {number} node a node
+					 * @param {(child: number) => boolean} test what is looked for
+					 * @returns {boolean} whether it is there
+					 */
+					const some = (node, test) =>
+						test(node) ||
+						[...site.children(node)].some((child) => some(child, test));
+					/**
+					 * @param {number} node a node
+					 * @returns {boolean} whether it is a function
+					 */
+					const isFunction = (node) =>
+						site.type(node) === NodeType.ArrowFunctionExpression ||
+						site.type(node) === NodeType.FunctionExpression;
+					/**
+					 * Each name given a value made of what is looked for, which may borrow it.
+					 * @param {(node: number) => boolean} names whether a node is what is looked for
+					 * @param {number} left the declarator left out
+					 * @returns {Map<string, number>} each, and the last assignment giving it one, `0` for none
+					 */
+					const heldBy = (names, left) => {
+						/** @type {Map<string, number>} */
+						const held = new Map();
+						/** @type {Set<string>} */
+						const closures = new Set();
+						const isHeld = (/** @type {number} */ node) =>
+							names(node) ||
+							(site.type(node) === NodeType.Identifier &&
+								held.has(site.name(node)));
+						/**
+						 * @param {number} pattern a name or a pattern
+						 * @param {number} given what it is given
+						 * @param {number} assignment the assignment, `0` for a declaration
+						 */
+						const bind = (pattern, given, assignment) => {
+							if (given === 0 || !some(given, isHeld)) return;
+							const isClosure = some(
+								given,
+								(node) =>
+									isFunction(node) ||
+									(site.type(node) === NodeType.Identifier &&
+										closures.has(site.name(node)))
+							);
+							some(pattern, (node) => {
+								if (
+									site.type(node) === NodeType.Identifier &&
+									(isFunction(bareOf(given)) || !isPlain(node)) &&
+									(isClosure || !ownedStarts.has(site.start(node)))
+								) {
+									const name = site.name(node);
+									held.set(name, assignment || held.get(name) || 0);
+									if (isClosure) closures.add(name);
+								}
+								return false;
+							});
+						};
+						/**
+						 * @param {number} node a node
+						 */
+						const visit = (node) => {
+							const type = site.type(node);
+							if (type === NodeType.VariableDeclarator && node !== left) {
+								bind(
+									site.field(0, Field.id, node),
+									site.field(0, Field.init, node),
+									0
+								);
+							} else if (type === NodeType.AssignmentExpression) {
+								const target = site.field(0, Field.left, node);
+								if (site.type(target) !== NodeType.MemberExpression) {
+									bind(target, site.field(0, Field.right, node), node);
+								}
+							} else if (type === NodeType.ForOfStatement) {
+								bind(
+									site.field(0, Field.left, node),
+									site.field(0, Field.right, node),
+									0
+								);
+							} else if (
+								type === NodeType.FunctionDeclaration &&
+								some(site.field(0, Field.body, node), isHeld)
+							) {
+								const name = site.name(site.field(0, Field.id, node));
+								held.set(name, 0);
+								closures.add(name);
+							}
+							for (const child of site.children(node)) visit(child);
+						};
+						for (let known = -1; known !== held.size;) {
+							known = held.size;
+							visit(site.field(0, Field.body, fn));
+						}
+						return held;
+					};
+					for (const { place, named, declared } of exclusives) {
+						/** @type {number} */
+						let declarator = 0;
+						some(fn, (node) => {
+							if (
+								site.type(node) === NodeType.VariableDeclarator &&
+								site.end(node) === declared
+							) {
+								declarator = node;
+							}
+							return declarator !== 0;
+						});
+						const users = heldBy(
+							(node) =>
+								site.type(node) === NodeType.Identifier &&
+								site.name(node) === named,
+							0
+						);
+						for (const [name, assignment] of users) {
+							if (assignment === 0) continue;
+							throw new Refusal(
+								`\`${name}\` is assigned what \`${named}\` lends, which keeps a \`MutablyBorrowed<T, "a">\`: declare it with that value`,
+								site.start(assignment)
+							);
+						}
+						const lenders = heldBy((node) => {
+							const read = placeName(node);
+							return read !== null && overlaps(read, place);
+						}, declarator);
+						// Another instance keeping it is refused where it is made.
+						for (const { named: other } of exclusives) lenders.delete(other);
+						/** @type {[number, number][]} */
+						const looped = [];
+						const isUser = (/** @type {number} */ node) =>
+							site.type(node) === NodeType.Identifier &&
+							(site.name(node) === named || users.has(site.name(node)));
+						some(fn, (node) => {
+							if (
+								site.type(node) === NodeType.ForOfStatement &&
+								some(site.field(0, Field.right, node), isUser)
+							) {
+								looped.push([
+									site.start(site.field(0, Field.body, node)),
+									site.end(node)
+								]);
+							}
+							return false;
+						});
+						/**
+						 * @param {number} at a point
+						 * @returns {boolean} whether the instance, or what it lends, is used from there on
+						 */
+						const isUsed = (at) =>
+							[named, ...users.keys()].some((name) =>
+								usedAfter(name, declared, at)
+							) || looped.some(([from, to]) => from <= at && at < to);
+						/**
+						 * @param {number} node a place read
+						 * @param {string} read its name
+						 * @param {number} at where what holds it starts
+						 */
+						const refuse = (node, read, at) => {
+							const start = site.start(node);
+							if (start <= declared || told.has(start) || !isUsed(at)) return;
+							told.add(start);
+							borrowError(
+								isPlain(node) ? "E0503" : "E0502",
+								isPlain(node)
+									? `cannot use \`${read}\` because it was mutably borrowed`
+									: `cannot borrow \`${read}\` as immutable because it is also borrowed as mutable`,
+								node
+							);
+						};
+						/**
+						 * @param {number} node a place
+						 * @param {number} at where what holds it starts
+						 */
+						const visitPlace = (node, at) => {
+							let read = node;
+							for (let part = node; ;) {
+								const receiver = tableReceiver(part);
+								if (receiver !== part) {
+									const count = site.fieldCount(Field.arguments, part);
+									for (let i = 0; i < count; i++) {
+										visit(site.field(i, Field.arguments, part), at);
+									}
+									part = receiver;
+									continue;
+								}
+								if (site.type(part) !== NodeType.MemberExpression) {
+									const root = placeName(part);
+									if (root !== null && lenders.has(root)) read = part;
+									break;
+								}
+								const object = site.field(0, Field.object, part);
+								const property = site.field(0, Field.property, part);
+								if (site.flag(Flag.computed, part)) {
+									visit(property, at);
+								} else {
+									// What is no field reads all of its object: a method, a getter, a length.
+									const holder =
+										facts.types.get(rangeKey(site, object)) || null;
+									const layout =
+										holder === null
+											? undefined
+											: layouts.get(unwrapped(holder) || holder);
+									if (
+										layout === undefined ||
+										!layout.fields.has(site.name(property))
+									) {
+										read = object;
+									}
+								}
+								part = object;
+							}
+							const name = placeName(read);
+							if (
+								name !== null &&
+								(lenders.has(startOf(name)) || overlaps(name, place))
+							) {
+								refuse(read, name, at);
+							}
+						};
+						/**
+						 * @param {number} node a node
+						 * @param {number} at where the outermost call or function around it starts, `-1` outside one
+						 */
+						const visit = (node, at) => {
+							const type = site.type(node);
+							const from =
+								at === -1 &&
+								(type === NodeType.CallExpression ||
+									type === NodeType.NewExpression ||
+									type === NodeType.FunctionDeclaration ||
+									isFunction(node))
+									? site.start(node)
+									: at;
+							const point = from === -1 ? site.start(node) : from;
+							// `a.b[i].c` is one place, which none of its parts is read apart from.
+							if (placeName(node) !== null) {
+								visitPlace(node, point);
+							} else if (type === NodeType.Property) {
+								if (site.flag(Flag.computed, node)) {
+									visit(site.field(0, Field.key, node), point);
+								}
+								visit(site.field(0, Field.value, node), from);
+							} else if (
+								type === NodeType.MemberExpression &&
+								!site.flag(Flag.computed, node)
+							) {
+								visit(site.field(0, Field.object, node), from);
+							} else if (type === NodeType.VariableDeclarator) {
+								const init = site.field(0, Field.init, node);
+								if (init !== 0) visit(init, from);
+							} else {
+								for (const child of site.children(node)) visit(child, from);
+							}
+						};
+						visit(site.field(0, Field.body, fn), -1);
+					}
+				};
+
+				/**
+				 * Reports a mutable borrow of what is lent, as rustc does.
+				 * @param {string} place the place borrowed
+				 * @param {number} at where the borrow starts
+				 * @param {number} node where it is reported
+				 * @param {string=} by what borrows it, where that is not the place's own use
+				 */
+				const refuseMutable = (place, at, node, by = "") => {
+					const twice = loans.some(
+						(loan) =>
+							loan.mutable && overlaps(place, loan.place) && isActive(loan, at)
+					);
+					borrowError(
+						twice ? "E0499" : "E0502",
+						`cannot borrow \`${place}\` as mutable${by} ${
+							twice
+								? "more than once at a time"
+								: "because it is also borrowed as immutable"
+						}`,
+						node
+					);
+				};
 
 				// `this` in a method: a borrow, mutable in a constructor or `&mut self` method.
 				const mutatesThis =
@@ -16815,20 +17643,31 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 
 				/**
 				 * @param {string} type a record
-				 * @param {ExpressionRef} record a new one
-				 * @returns {ExpressionRef[]} what gives it its one holder, where those are counted
+				 * @param {() => ExpressionRef} record a new one
+				 * @returns {ExpressionRef[]} what gives it its one holder, and no weak one, where those are counted
 				 */
-				const firstHolder = (type, record) =>
-					isShared(type)
+				const firstHolder = (type, record) => [
+					...(isShared(type)
 						? [
 								module.i32.store(
 									holdersAt(type),
 									4,
-									record,
+									record(),
 									module.i32.const(1)
 								)
 							]
-						: [];
+						: []),
+					...(programWeak.has(type)
+						? [
+								module.i32.store(
+									holdersAt(type) + 4,
+									4,
+									record(),
+									module.i32.const(0)
+								)
+							]
+						: [])
+				];
 
 				/**
 				 * A `Shared` instance read where it is held, one more holder counted.
@@ -17163,10 +18002,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									)
 								)
 							: undefined;
-					if (conflict !== undefined) {
-						borrowError(
-							"E0502",
-							`cannot borrow \`${conflict}\` as mutable because it is also borrowed as immutable`,
+					if (typeof conflict === "string") {
+						refuseMutable(
+							conflict,
+							activates === undefined ? site.start(node) : activates,
 							node
 						);
 					}
@@ -17207,6 +18046,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						if (i >= args.length) return leftOutArgument(called, i);
 						const arg = args[i];
 						const mode = called.modes[i];
+						if (called.once !== undefined && called.once[i]) {
+							escape(arg, calledOnce);
+						}
 						// One the callee keeps takes a frame of its own, as Rust's `F: 'static`.
 						if (isFunctionType(type) && keepsParameter(called, i)) {
 							keptBy = 0;
@@ -17716,9 +18558,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						site.flag(Flag.computed, target) &&
 						isLent(placeName(object), site.start(target))
 					) {
-						borrowError(
-							"E0502",
-							`cannot borrow \`${placeName(object)}\` as mutable because it is also borrowed as immutable`,
+						refuseMutable(
+							/** @type {string} */ (placeName(object)),
+							site.start(target),
 							target
 						);
 					} else if (isLent(placeName(target), site.start(target))) {
@@ -19885,8 +20727,16 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 * @param {number} declared where the declaration ends, after which its names are used
 				 * @param {boolean} isLet whether it is a `let`
 				 * @param {Binding=} given the parameter it takes apart, in place of `init`
+				 * @param {string=} doc its declaration's JSDoc
 				 */
-				const lowerPattern = (pattern, init, declared, isLet, given) => {
+				const lowerPattern = (
+					pattern,
+					init,
+					declared,
+					isLet,
+					given,
+					doc = ""
+				) => {
 					const written =
 						given === undefined
 							? facts.types.get(rangeKey(site, init))
@@ -20095,6 +20945,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							name: site.name(name),
 							start: site.start(name)
 						});
+						if (fieldMarker(doc, key) === "once") markOnce(site.name(name));
 					}
 					flushTemps();
 				};
@@ -20282,7 +21133,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								)
 							),
 							module.if(module.i32.eqz(get()), module.unreachable()),
-							...firstHolder(type, get())
+							...firstHolder(type, get)
 						];
 						for (const [name, { offset, type: field }] of fields) {
 							const item = written.get(name);
@@ -21351,6 +22202,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						named: "",
 						scope: scopes[scopes.length - 1],
 						from: place === null ? null : scopeOf(startOf(place)),
+						mutable: false,
 						lentAt: () => true
 					};
 					if (place !== null) loans.push(loan);
@@ -21390,6 +22242,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							name: site.name(name),
 							start: site.start(name)
 						});
+						if (declaresOnce(head, 0)) markOnce(site.name(name));
 					};
 					if (tuple !== null) {
 						const item = addLocal(binaryen.i32);
@@ -21672,26 +22525,57 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
-				 * Types a function value or closure just declared `Once<F>`, where its JSDoc does.
-				 * @param {string} declared its name
-				 * @param {number} node its declaration
+				 * @param {number} node a declaration, or what it gives
+				 * @returns {string} the JSDoc right before it, past a cast's `(`, or `""`
 				 */
-				const markOnce = (declared, node) => {
-					if (!code.includes("Once<")) return;
+				const docOf = (node) => {
 					const from = code.lastIndexOf("/**", site.start(node));
-					const doc = from === -1 ? "" : code.slice(from, site.start(node));
-					if (doc.trimEnd().indexOf("*/") !== doc.trimEnd().length - 2) return;
-					if (!typeMarkers(doc).includes("once")) return;
-					const binding = /** @type {Binding} */ (
-						scopes[scopes.length - 1].get(declared)
+					const doc =
+						from === -1
+							? ""
+							: code.slice(from, site.start(node)).replace(/[\s(]+$/, "");
+					return doc.indexOf("*/") === doc.length - 2 ? doc : "";
+				};
+
+				/**
+				 * @param {number} node a declaration
+				 * @param {number} init what it gives its name, `0` for nothing
+				 * @returns {boolean} whether its name is a `Once<F>`: its JSDoc says so, a cast does, or it says nothing and is given one
+				 */
+				const declaresOnce = (node, init) => {
+					const doc = docOf(node);
+					if (typeMarkers(doc).includes("once")) return true;
+					if (init === 0) return false;
+					return (
+						typeMarkers(docOf(init)).includes("once") ||
+						(!doc.includes("@type") && isOnce(init))
 					);
-					binding.once = level;
+				};
+
+				/**
+				 * Notes that a `Once<F>` holds a function that has not run.
+				 * @param {Binding} binding its binding
+				 * @param {number} start where
+				 */
+				const onceGiven = (binding, start) => {
 					current.events.push({
 						kind: "init",
 						index: -2 - binding.start,
 						name: binding.name,
-						start: binding.start
+						start
 					});
+				};
+
+				/**
+				 * Types a function value or closure just declared as a `Once<F>`.
+				 * @param {string} declared its name
+				 */
+				const markOnce = (declared) => {
+					const binding = /** @type {Binding} */ (
+						scopes[scopes.length - 1].get(declared)
+					);
+					binding.once = level;
+					onceGiven(binding, binding.start);
 				};
 
 				/**
@@ -21735,10 +22619,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						if (binding === undefined || originOf(binding) !== origin) continue;
 						noteWrite(place);
 						if (!isLent(place, site.start(node))) continue;
-						borrowError(
-							"E0502",
-							`cannot borrow \`${place}\` as mutable, which this closure does, because it is also borrowed as immutable`,
-							node
+						refuseMutable(
+							place,
+							site.start(node),
+							node,
+							", which this closure does,"
 						);
 					}
 					for (const read of called.reads) {
@@ -23438,8 +24323,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						handler,
 						outer: tries.length === 0 ? 0 : tries[tries.length - 1].id,
 						loops: loops.length,
-						owned: []
+						owned: [],
+						entry: current,
+						from: 0,
+						blocks: 0
 					};
+					startProtection(region);
 					current.code.push(
 						module.local.set(handlerIndex(), module.i32.const(region.id))
 					);
@@ -23448,11 +24337,40 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
+				 * Notes that what is lowered from here on is in a `try` region.
+				 * @param {TryRegion} region the region
+				 */
+				const startProtection = (region) => {
+					region.entry = current;
+					region.from = current.events.length;
+					region.blocks = blocks.length;
+				};
+
+				/**
+				 * Notes that what is lowered from here on is in a `try` region no more:
+				 * of the block being filled what is there, all of any other it made.
+				 * @param {TryRegion} region the region
+				 */
+				const endProtection = ({ entry, from, handler, blocks: first }) => {
+					for (const block of new Set([entry, ...blocks.slice(first)])) {
+						protectedSpans.set(block, [
+							...(protectedSpans.get(block) || []),
+							{
+								handler,
+								from: block === entry ? from : 0,
+								to: block === current ? block.events.length : Infinity
+							}
+						]);
+					}
+				};
+
+				/**
 				 * Ends a `try` region on its way out without an error.
 				 * @param {TryRegion} region the region
 				 */
 				const leaveTry = (region) => {
 					tries.pop();
+					endProtection(region);
 					current.code.push(
 						module.local.set(handlerIndex(), module.i32.const(region.outer))
 					);
@@ -23497,7 +24415,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					// Where nothing throws, `finally` runs on the ways out a program takes.
 					if (finalizer !== 0 && programThrows) protectedRegion = enterTry();
 					if (finalizer !== 0) {
-						finalizers.push({ node: finalizer, loops: loops.length });
+						finalizers.push({
+							node: finalizer,
+							loops: loops.length,
+							depth: scopes.length,
+							region: protectedRegion
+						});
 					}
 					if (clause === 0) {
 						lowerStatement(block);
@@ -23987,6 +24910,29 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 */
 				const lowerReturn = (given) => {
 					const argument = given === 0 ? 0 : liveOf(given);
+					// A `finally` could write what the value returned borrows.
+					const returnsBorrower =
+						argument !== 0 &&
+						signature.returnsLifetime !== undefined &&
+						isBorrowing(returns) &&
+						closure === null &&
+						thisType === null &&
+						finalizers.length === 0;
+					if (returnsBorrower) {
+						/**
+						 * @param {number} node what is returned, or a side of it
+						 */
+						const mark = (node) => {
+							const side = liveOf(node);
+							if (site.type(side) === NodeType.ConditionalExpression) {
+								mark(site.field(0, Field.consequent, side));
+								mark(site.field(0, Field.alternate, side));
+							} else {
+								returnedBorrowers.add(side);
+							}
+						};
+						mark(argument);
+					}
 					// `return undefined` in an `@overload` copy whose type has no `undefined`:
 					// the overload says it is never reached, Rust's `unreachable!()`.
 					if (
@@ -24050,7 +24996,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							argument
 						);
 					} else if (moved !== null) {
-						refuseBorrower(moved.type, argument);
+						const borrowed = returnsBorrower
+							? borrowedBy.get(moved.start)
+							: undefined;
+						if (borrowed === undefined) refuseBorrower(moved.type, argument);
+						else for (const arg of borrowed) checkReturned(arg);
 						if (moved.using === true) usingMoved(moved, argument);
 						current.events.push({
 							kind: "move",
@@ -24118,20 +25068,54 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						const temporary = addLocal(wasm);
 						current.code.push(module.local.set(temporary, value));
 						value = module.local.get(temporary, wasm);
+						// A new one is let go where a `finally` throws in its place.
+						if (
+							finalizers.length > 0 &&
+							(isOwned(returns) ||
+								isText(returns) ||
+								isCounted(returns) ||
+								isBoxed(returns)) &&
+							moved === null &&
+							!lendsBack &&
+							!lendsField
+						) {
+							unwound(temporary, returns);
+						}
 					}
 					flushTemps();
-					// Each enclosing `finally` runs, innermost first, once the value is computed.
+					// Each enclosing `finally` runs, innermost first, once the value is computed:
+					// past its `try`, whose names it does not see and whose handler it leaves.
+					const kept = moved === null ? -1 : moved.index;
 					const enclosing = finalizers.splice(0);
+					const inside = [...scopes];
+					const protecting = [...tries];
 					finallyDepth++;
-					for (const { node: finalizer } of [...enclosing].reverse()) {
+					for (const { node: finalizer, depth, region } of [
+						...enclosing
+					].reverse()) {
+						releaseDownTo(depth, kept);
+						scopes.length = depth;
+						if (region !== null) {
+							for (const left of tries.splice(tries.indexOf(region))) {
+								endProtection(left);
+							}
+							current.code.push(
+								module.local.set(handlerIndex(), module.i32.const(region.outer))
+							);
+						}
 						lowerStatement(finalizer);
 						flushTemps();
 					}
 					finallyDepth--;
 					finalizers.push(...enclosing);
-					releaseDownTo(0, moved === null ? -1 : moved.index);
+					releaseDownTo(0, kept);
 					current.terminator = { kind: "return", value };
 					current = newBlock();
+					scopes.push(...inside.slice(scopes.length));
+					for (const region of protecting.slice(tries.length)) {
+						startProtection(region);
+						tries.push(region);
+					}
 				};
 
 				/**
@@ -24245,7 +25229,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 										id,
 										init,
 										site.end(declarator),
-										site.textOf(Part.kind, node) === "let"
+										site.textOf(Part.kind, node) === "let",
+										undefined,
+										docOf(node)
 									);
 									continue;
 								}
@@ -24257,9 +25243,15 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 										? {
 												init,
 												named: site.name(id),
+												start: site.start(id),
 												declared: site.end(declarator)
 											}
 										: null;
+								if (borrower !== null) {
+									constStarts.add(borrower.start);
+									const lender = lenderOf(init);
+									if (lender !== null) lentOf.set(borrower.start, lender);
+								}
 								declaring = init === 0 ? null : { init, named: site.name(id) };
 								const written = facts.types.get(rangeKey(site, id));
 								const type =
@@ -24271,7 +25263,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									site.type(init) === NodeType.FunctionExpression
 								) {
 									lowerClosure(id, init);
-									markOnce(site.name(id), node);
+									if (declaresOnce(node, 0)) markOnce(site.name(id));
 									continue;
 								}
 								if (type === undefined || type === null) {
@@ -24335,8 +25327,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 										name: site.name(id),
 										start: site.start(id)
 									});
+									if (isFunctionType(type) && declaresOnce(node, 0)) {
+										markOnce(site.name(id));
+									}
 									continue;
 								}
+								const once = isFunctionType(type) && declaresOnce(node, init);
+								if (once) escape(init, calledOnce);
 								const owned = isOwned(type);
 								const map = tableReceiver(init);
 								const field = isLentPlace(init);
@@ -24736,6 +25733,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									start: site.start(id),
 									...(using && { using })
 								});
+								if (once) markOnce(site.name(id));
 								if (isFunctionType(type) && isLentFunction(init)) {
 									lentFunctions.add(
 										/** @type {Binding} */ (
@@ -25272,6 +26270,8 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								: { kind: "unreachable" };
 				}
 
+				checkKept();
+				checkExclusives();
 				checkMoves(blocks);
 				// Closures of a top-level function that capture nothing get a null frame, never read.
 				// Binaryen's typings leave out the constant's setter its API has.
@@ -26037,6 +27037,15 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								refused.push(
 									new Refusal(
 										"an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet",
+										start
+									)
+								);
+								continue;
+							}
+							if (isBorrowing(signature.returns)) {
+								refused.push(
+									new Refusal(
+										`an exported function returns no \`${signature.returns}\`, which keeps a \`Borrowed<T, "a">\` JavaScript could free first`,
 										start
 									)
 								);

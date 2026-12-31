@@ -27,7 +27,6 @@ const CORE = path.join(__dirname, "../../lib/css/syntax-core.js");
 // The printer's streaming and its reading of plain preludes, which no parse
 // reaches: each stays refused, a trap.
 const STUBS = [
-	"consumeAPlainPrelude",
 	"heldForLayerGather",
 	"streamActivate",
 	"streamFinishBlock",

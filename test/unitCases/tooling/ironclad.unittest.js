@@ -3011,7 +3011,6 @@ describe("ironclad/compiled programs", () => {
 			"../../fixtures/ironclad-programs/css-parse.js"
 		);
 		const stubs = [
-			"consumeAPlainPrelude",
 			"heldForLayerGather",
 			"streamActivate",
 			"streamFinishBlock",
