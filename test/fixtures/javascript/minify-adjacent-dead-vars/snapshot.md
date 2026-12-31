@@ -104,7 +104,7 @@ if(false){var first=console.log("unreachable")}else{console.log(first)}if(true){
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var first,second;console.log(first),console.log(second);if(globalThis.takeBranch)var active=console.log("conditional");else console.log(active);console.log(active);
+var first,second;if(console.log(first),console.log(second),globalThis.takeBranch)var active=console.log("conditional");else console.log(active);console.log(active);
 ```
 
 ## prints {"mode":"copy"}: code

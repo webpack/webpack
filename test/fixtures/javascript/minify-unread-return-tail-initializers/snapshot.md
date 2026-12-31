@@ -152,7 +152,7 @@ function run(start){var target,n=start;function check(){return n++>0}function ar
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function run(start){var target,n=start;return n++>0||(target=1),target}function captured(flag){var read;return function(){read=function(){return value};if(!flag)var value={}}(),typeof read()}console.log(run(0),run(1)),console.log(captured(!1),captured(!0));
+function run(start){var target,n=start;return n++>0||(target=1),target}console.log(run(0),run(1));function captured(flag){var read;return function(){if(read=function(){return value},!flag)var value={}}(),typeof read()}console.log(captured(!1),captured(!0));
 ```
 
 ## prints {"mode":"copy"}: code

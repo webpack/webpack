@@ -85,7 +85,7 @@ const log=[];function call(callback){return callback()}{call(()=>{log.push(1)});
 ## prints {"mode":"minify","compress":{},"toplevel":true}: code
 
 ```
-let l=[];l.push(1);if(l.length)for(let o of[2])l.push(o);console.log(JSON.stringify(l));
+let l=[];if(l.push(1),l.length)for(let o of[2])l.push(o);console.log(JSON.stringify(l));
 ```
 
 ## prints {"mode":"copy"}: code

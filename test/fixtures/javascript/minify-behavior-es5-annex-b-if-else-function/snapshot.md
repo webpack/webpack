@@ -71,19 +71,19 @@ if(false)function left(){return 1}else function right(){return 2}console.log(typ
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-if(0)function left(){return 1}else function right(){return 2}console.log(typeof left,typeof right,right());if(1)function kept(){return 3}else function dropped(){return 4}console.log(typeof kept,typeof dropped,kept());
+if(0)function left(){return 1}else function right(){return 2}if(console.log(typeof left,typeof right,right()),1)function kept(){return 3}else function dropped(){return 4}console.log(typeof kept,typeof dropped,kept());
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-if(0)function e(){return 1}else function t(){return 2}console.log(typeof e,typeof t,t());if(1)function o(){return 3}else function n(){return 4}console.log(typeof o,typeof n,o());
+if(0)function e(){return 1}else function t(){return 2}if(console.log(typeof e,typeof t,t()),1)function o(){return 3}else function n(){return 4}console.log(typeof o,typeof n,o());
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-if(0)function left(){return 1}else function right(){return 2}console.log(typeof left,typeof right,right());if(1)function kept(){return 3}else function dropped(){return 4}console.log(typeof kept,typeof dropped,kept());
+if(0)function left(){return 1}else function right(){return 2}if(console.log(typeof left,typeof right,right()),1)function kept(){return 3}else function dropped(){return 4}console.log(typeof kept,typeof dropped,kept());
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code

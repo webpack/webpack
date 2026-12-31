@@ -237,7 +237,7 @@ const log=[];const call=value=>log.push(value);function chosen(skip,ends){if(ski
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],call=value=>log.push(value);function chosen(skip,ends){if(!skip){if(ends)return 1;call("alternate")}}function read(skip,ends,holder){if(!skip){if(ends)return 1;holder.value}}function listed(list,kind){for(let item of list)if(!item){if(kind===1)return 1;return holder.value,2}}const holder={get value(){return call("read")}};console.log(chosen(1,0),chosen(0,1),chosen(0,0)),console.log(read(1,0,holder),read(0,1,holder),read(0,0,holder)),console.log(listed([1,0],1),listed([1,0],2),listed([1],2)),console.log(log.join());
+const log=[],call=value=>log.push(value);function chosen(skip,ends){if(!skip){if(ends)return 1;call("alternate")}}function read(skip,ends,holder){if(!skip){if(ends)return 1;holder.value}}function listed(list,kind){for(let item of list)if(!item){return kind===1?1:(holder.value,2)}}const holder={get value(){return call("read")}};console.log(chosen(1,0),chosen(0,1),chosen(0,0)),console.log(read(1,0,holder),read(0,1,holder),read(0,0,holder)),console.log(listed([1,0],1),listed([1,0],2),listed([1],2)),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

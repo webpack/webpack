@@ -98,10 +98,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
-		[
-			"swc minifier: fixture/issues/firebase/dist/1/input.js",
-			"swc minifier: fixture/projects/jquery/1/input.js"
-		]
+		["swc minifier: fixture/issues/firebase/dist/1/input.js"]
 	],
 	[
 		"oxc's output is wrong: it drops a write in a `for…of` or `for…in` right side to the loop's own `let`, which throws a ReferenceError there, as its own test keeps it",

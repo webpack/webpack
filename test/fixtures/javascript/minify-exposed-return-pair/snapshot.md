@@ -155,7 +155,7 @@ export function f(condition){if(condition)return 1;return tail()}export function
 ## prints {"mode":"minify","module":true,"ecma":2020,"compress":{"ecma":2020,"if_return":false},"mangle":false}: code
 
 ```
-export function f(condition){if(condition)return 1;return tail()}export function methods(condition,object){if(condition)return object.method();return object.tail()}export function lexical(condition){{let value=mark();if(condition)return value}return tail()}export function finalized(condition){try{if(condition)return 1}finally{mark()}return tail()}
+export function f(condition){return condition?1:tail()}export function methods(condition,object){return condition?object.method():object.tail()}export function lexical(condition){{let value=mark();if(condition)return value}return tail()}export function finalized(condition){try{if(condition)return 1}finally{mark()}return tail()}
 ```
 
 ## prints {"mode":"copy"}: code

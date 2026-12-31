@@ -45,38 +45,37 @@ throws: Unexpected token (1:39)
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-({}=a);if(a)function f(){}c;
+if(({}=a),a)function f(){}c;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-({}=a);if(a)function f(){}c;
+if(({}=a),a)function f(){}c;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
 
 ```
-({}=a);if(a)function f(){}c;
+if(({}=a),a)function f(){}c;
 ```
 
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
 
 ```
 /* p */
-({}=a)
-if(a)function f(){}c
+if(({}=a),a)function f(){}c
 
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-({}=a);if(a)function f(){}c;
+if(({}=a),a)function f(){}c;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-({}=a);if(a)function f(){}c;
+if(({}=a),a)function f(){}c;
 ```

@@ -138,7 +138,7 @@ import{base,setBase}from"./base.js";export function power(exponent){return Math.
 ## prints {"mode":"minify","module":true,"ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-import{base,setBase}from"./base.js";export function power(exponent){return(+base)**+exponent}export function captured(exponent){return setBase({valueOf:()=>(exponent=4,2)}),Math.pow(base,exponent)}export function early(first=Math.pow(base,later),later=3){return first}export function effectful(getExponent){return Math.pow(base,getExponent())}export function asString(exponent){return((+base)**+exponent).toString()}
+import{base,setBase}from"./base.js";export function power(exponent){return(+base)**exponent}export function captured(exponent){return setBase({valueOf:()=>(exponent=4,2)}),Math.pow(base,exponent)}export function early(first=Math.pow(base,later),later=3){return first}export function effectful(getExponent){return Math.pow(base,getExponent())}export function asString(exponent){return((+base)**exponent).toString()}
 ```
 
 ## prints {"mode":"copy"}: code

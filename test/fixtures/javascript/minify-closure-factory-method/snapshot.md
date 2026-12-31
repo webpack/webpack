@@ -119,7 +119,7 @@ function factory(Target){var saved=[3].pop();return function invoke(){return Tar
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var run=function(){console.log(add.length);var saved,wrapped=(saved=[3].pop(),function(){return add(saved,this.x)});function add(left,right){return left+right+1}return wrapped}();console.log(run.call({x:2}),run.call({x:4}));
+var run=function(){console.log(add.length);var saved=[3].pop(),wrapped=function(){return add(saved,this.x)};function add(left,right){return left+right+1}return wrapped}();console.log(run.call({x:2}),run.call({x:4}));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -340,31 +340,31 @@ labelled:{break labelled;var fromLabel=1}fromLabel=2;if(0){var fromZero=1,other}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unset;console.log(fromLabel,fromZero,other,fromFalse,fromNull,fromEmpty);if(0)var readFirst;console.log(readFirst),readFirst=2;if(0)var added;added+=2,console.log(readFirst,added,unset);if(0){var beside;function declared(){return beside}}beside=2,console.log(beside,typeof declared);if(0)var withElse;else console.log("else");withElse=2;var truthy=1;truthy=2,console.log(withElse,truthy);other:{console.log("runs");break other;var afterRun}afterRun=2,console.log(afterRun);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
+var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unset;if(console.log(fromLabel,fromZero,other,fromFalse,fromNull,fromEmpty),0)var readFirst;if(console.log(readFirst),readFirst=2,0)var added;if(added+=2,console.log(readFirst,added,unset),0){var beside;function declared(){return beside}}if(beside=2,console.log(beside,typeof declared),0)var withElse;else console.log("else");withElse=2;var truthy=1;truthy=2,console.log(withElse,truthy);other:{console.log("runs");break other;var afterRun}afterRun=2,console.log(afterRun);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unset;console.log(fromLabel,fromZero,other,fromFalse,fromNull,fromEmpty);if(0)var readFirst;console.log(readFirst),readFirst=2;if(0)var added;added+=2,console.log(readFirst,added,unset);if(0){var beside;function declared(){return beside}}beside=2,console.log(beside,typeof declared);if(0)var withElse;else console.log("else");withElse=2;var truthy=1;truthy=2,console.log(withElse,truthy);e:{console.log("runs");break e;var afterRun}afterRun=2,console.log(afterRun);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
+var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unset;if(console.log(fromLabel,fromZero,other,fromFalse,fromNull,fromEmpty),0)var readFirst;if(console.log(readFirst),readFirst=2,0)var added;if(added+=2,console.log(readFirst,added,unset),0){var beside;function declared(){return beside}}if(beside=2,console.log(beside,typeof declared),0)var withElse;else console.log("else");withElse=2;var truthy=1;truthy=2,console.log(withElse,truthy);e:{console.log("runs");break e;var afterRun}afterRun=2,console.log(afterRun);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(2,2,void 0,3,3,4);if(0)var readFirst;console.log(readFirst),readFirst=2;if(0)var added;added+=2,console.log(readFirst,added,void 0);if(0){var beside;function declared(){return beside}}beside=2,console.log(beside,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
+if(console.log(2,2,void 0,3,3,4),0)var readFirst;if(console.log(readFirst),readFirst=2,0)var added;if(added+=2,console.log(readFirst,added,void 0),0){var beside;function declared(){return beside}}beside=2,console.log(beside,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(2,2,void 0,3,3,4);if(0)var e;console.log(e),e=2;if(0)var o;o+=2,console.log(e,o,void 0);if(0){var r;function l(){return r}}r=2,console.log(r,typeof l),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(s){var s=3;console.log(s)}console.log(typeof s),console.log(2);
+if(console.log(2,2,void 0,3,3,4),0)var e;if(console.log(e),e=2,0)var o;if(o+=2,console.log(e,o,void 0),0){var r;function l(){return r}}r=2,console.log(r,typeof l),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(s){var s=3;console.log(s)}console.log(typeof s),console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false,"map":true}: code
 
 ```
-var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unset;console.log(fromLabel,fromZero,other,fromFalse,fromNull,fromEmpty);if(0)var readFirst;console.log(readFirst),readFirst=2;if(0)var added;added+=2,console.log(readFirst,added,unset);if(0){var beside;function declared(){return beside}}beside=2,console.log(beside,typeof declared);if(0)var withElse;else console.log("else");withElse=2;var truthy=1;truthy=2,console.log(withElse,truthy);other:{console.log("runs");break other;var afterRun}afterRun=2,console.log(afterRun);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
+var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unset;if(console.log(fromLabel,fromZero,other,fromFalse,fromNull,fromEmpty),0)var readFirst;if(console.log(readFirst),readFirst=2,0)var added;if(added+=2,console.log(readFirst,added,unset),0){var beside;function declared(){return beside}}if(beside=2,console.log(beside,typeof declared),0)var withElse;else console.log("else");withElse=2;var truthy=1;truthy=2,console.log(withElse,truthy);other:{console.log("runs");break other;var afterRun}afterRun=2,console.log(afterRun);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false,"map":true}: map
@@ -383,32 +383,32 @@ var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unse
 1:64 fromEmpty= <- 17:12 fromEmpty
 1:74 4, <- 18:12
 1:76 unset; <- 25:11 unset
-1:82 console.log( <- 19:0 console
-1:94 fromLabel, <- 19:12 fromLabel
-1:104 fromZero, <- 19:23 fromZero
-1:113 other, <- 19:33 other
-1:119 fromFalse, <- 19:40 fromFalse
-1:129 fromNull, <- 19:51 fromNull
-1:138 fromEmpty); <- 19:61 fromEmpty
-1:149 if( <- 20:0
+1:82 if( <- 20:0
+1:85 console.log( <- 19:0 console
+1:97 fromLabel, <- 19:12 fromLabel
+1:107 fromZero, <- 19:23 fromZero
+1:116 other, <- 19:33 other
+1:122 fromFalse, <- 19:40 fromFalse
+1:132 fromNull, <- 19:51 fromNull
+1:141 fromEmpty), <- 19:61 fromEmpty
 1:152 0) <- 20:4
 1:154 var  <- 20:7
 1:158 readFirst; <- 20:11 readFirst
-1:168 console.log( <- 21:0 console
-1:180 readFirst), <- 21:12 readFirst
-1:191 readFirst= <- 22:0 readFirst
-1:201 2; <- 22:12
-1:203 if( <- 23:0
+1:168 if( <- 23:0
+1:171 console.log( <- 21:0 console
+1:183 readFirst), <- 21:12 readFirst
+1:194 readFirst= <- 22:0 readFirst
+1:204 2, <- 22:12
 1:206 0) <- 23:4
 1:208 var  <- 23:7
 1:212 added; <- 23:11 added
-1:218 added+= <- 24:0 added
-1:225 2, <- 24:9
-1:227 console.log( <- 26:0 console
-1:239 readFirst, <- 26:12 readFirst
-1:249 added, <- 26:23 added
-1:255 unset); <- 26:30 unset
-1:262 if( <- 28:0
+1:218 if( <- 28:0
+1:221 added+= <- 24:0 added
+1:228 2, <- 24:9
+1:230 console.log( <- 26:0 console
+1:242 readFirst, <- 26:12 readFirst
+1:252 added, <- 26:23 added
+1:258 unset), <- 26:30 unset
 1:265 0) <- 28:4
 1:267 { <- 28:7
 1:268 var  <- 29:1
@@ -417,13 +417,13 @@ var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unse
 1:288 declared(){ <- 30:10 declared
 1:299 return  <- 31:2
 1:306 beside}} <- 31:9 beside
-1:314 beside= <- 34:0 beside
-1:321 2, <- 34:9
-1:323 console.log( <- 35:0 console
-1:335 beside, <- 35:12 beside
-1:342 typeof  <- 35:20
-1:349 declared); <- 35:27 declared
-1:359 if( <- 36:0
+1:314 if( <- 36:0
+1:317 beside= <- 34:0 beside
+1:324 2, <- 34:9
+1:326 console.log( <- 35:0 console
+1:338 beside, <- 35:12 beside
+1:345 typeof  <- 35:20
+1:352 declared), <- 35:27 declared
 1:362 0) <- 36:4
 1:364 var  <- 37:1
 1:368 withElse;else  <- 37:5 withElse
@@ -472,7 +472,7 @@ var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unse
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true,"map":true}: code
 
 ```
-var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unset;console.log(fromLabel,fromZero,other,fromFalse,fromNull,fromEmpty);if(0)var readFirst;console.log(readFirst),readFirst=2;if(0)var added;added+=2,console.log(readFirst,added,unset);if(0){var beside;function declared(){return beside}}beside=2,console.log(beside,typeof declared);if(0)var withElse;else console.log("else");withElse=2;var truthy=1;truthy=2,console.log(withElse,truthy);e:{console.log("runs");break e;var afterRun}afterRun=2,console.log(afterRun);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
+var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unset;if(console.log(fromLabel,fromZero,other,fromFalse,fromNull,fromEmpty),0)var readFirst;if(console.log(readFirst),readFirst=2,0)var added;if(added+=2,console.log(readFirst,added,unset),0){var beside;function declared(){return beside}}if(beside=2,console.log(beside,typeof declared),0)var withElse;else console.log("else");withElse=2;var truthy=1;truthy=2,console.log(withElse,truthy);e:{console.log("runs");break e;var afterRun}afterRun=2,console.log(afterRun);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true,"map":true}: map
@@ -491,32 +491,32 @@ var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unse
 1:64 fromEmpty= <- 17:12 fromEmpty
 1:74 4, <- 18:12
 1:76 unset; <- 25:11 unset
-1:82 console.log( <- 19:0 console
-1:94 fromLabel, <- 19:12 fromLabel
-1:104 fromZero, <- 19:23 fromZero
-1:113 other, <- 19:33 other
-1:119 fromFalse, <- 19:40 fromFalse
-1:129 fromNull, <- 19:51 fromNull
-1:138 fromEmpty); <- 19:61 fromEmpty
-1:149 if( <- 20:0
+1:82 if( <- 20:0
+1:85 console.log( <- 19:0 console
+1:97 fromLabel, <- 19:12 fromLabel
+1:107 fromZero, <- 19:23 fromZero
+1:116 other, <- 19:33 other
+1:122 fromFalse, <- 19:40 fromFalse
+1:132 fromNull, <- 19:51 fromNull
+1:141 fromEmpty), <- 19:61 fromEmpty
 1:152 0) <- 20:4
 1:154 var  <- 20:7
 1:158 readFirst; <- 20:11 readFirst
-1:168 console.log( <- 21:0 console
-1:180 readFirst), <- 21:12 readFirst
-1:191 readFirst= <- 22:0 readFirst
-1:201 2; <- 22:12
-1:203 if( <- 23:0
+1:168 if( <- 23:0
+1:171 console.log( <- 21:0 console
+1:183 readFirst), <- 21:12 readFirst
+1:194 readFirst= <- 22:0 readFirst
+1:204 2, <- 22:12
 1:206 0) <- 23:4
 1:208 var  <- 23:7
 1:212 added; <- 23:11 added
-1:218 added+= <- 24:0 added
-1:225 2, <- 24:9
-1:227 console.log( <- 26:0 console
-1:239 readFirst, <- 26:12 readFirst
-1:249 added, <- 26:23 added
-1:255 unset); <- 26:30 unset
-1:262 if( <- 28:0
+1:218 if( <- 28:0
+1:221 added+= <- 24:0 added
+1:228 2, <- 24:9
+1:230 console.log( <- 26:0 console
+1:242 readFirst, <- 26:12 readFirst
+1:252 added, <- 26:23 added
+1:258 unset), <- 26:30 unset
 1:265 0) <- 28:4
 1:267 { <- 28:7
 1:268 var  <- 29:1
@@ -525,13 +525,13 @@ var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unse
 1:288 declared(){ <- 30:10 declared
 1:299 return  <- 31:2
 1:306 beside}} <- 31:9 beside
-1:314 beside= <- 34:0 beside
-1:321 2, <- 34:9
-1:323 console.log( <- 35:0 console
-1:335 beside, <- 35:12 beside
-1:342 typeof  <- 35:20
-1:349 declared); <- 35:27 declared
-1:359 if( <- 36:0
+1:314 if( <- 36:0
+1:317 beside= <- 34:0 beside
+1:324 2, <- 34:9
+1:326 console.log( <- 35:0 console
+1:338 beside, <- 35:12 beside
+1:345 typeof  <- 35:20
+1:352 declared), <- 35:27 declared
 1:362 0) <- 36:4
 1:364 var  <- 37:1
 1:368 withElse;else  <- 37:5 withElse
@@ -580,7 +580,7 @@ var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unse
 ## prints {"mode":"minify","sourceType":"script","module":true,"compress":{},"mangle":false,"map":true}: code
 
 ```
-var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unset;console.log(fromLabel,fromZero,other,fromFalse,fromNull,fromEmpty);if(0)var readFirst;console.log(readFirst),readFirst=2;if(0)var added;added+=2,console.log(readFirst,added,unset);if(0){var beside;function declared(){return beside}}beside=2,console.log(beside,typeof declared);if(0)var withElse;else console.log("else");withElse=2;var truthy=1;truthy=2,console.log(withElse,truthy);other:{console.log("runs");break other;var afterRun}afterRun=2,console.log(afterRun);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
+var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unset;if(console.log(fromLabel,fromZero,other,fromFalse,fromNull,fromEmpty),0)var readFirst;if(console.log(readFirst),readFirst=2,0)var added;if(added+=2,console.log(readFirst,added,unset),0){var beside;function declared(){return beside}}if(beside=2,console.log(beside,typeof declared),0)var withElse;else console.log("else");withElse=2;var truthy=1;truthy=2,console.log(withElse,truthy);other:{console.log("runs");break other;var afterRun}afterRun=2,console.log(afterRun);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":true,"compress":{},"mangle":false,"map":true}: map
@@ -599,32 +599,32 @@ var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unse
 1:64 fromEmpty= <- 17:12 fromEmpty
 1:74 4, <- 18:12
 1:76 unset; <- 25:11 unset
-1:82 console.log( <- 19:0 console
-1:94 fromLabel, <- 19:12 fromLabel
-1:104 fromZero, <- 19:23 fromZero
-1:113 other, <- 19:33 other
-1:119 fromFalse, <- 19:40 fromFalse
-1:129 fromNull, <- 19:51 fromNull
-1:138 fromEmpty); <- 19:61 fromEmpty
-1:149 if( <- 20:0
+1:82 if( <- 20:0
+1:85 console.log( <- 19:0 console
+1:97 fromLabel, <- 19:12 fromLabel
+1:107 fromZero, <- 19:23 fromZero
+1:116 other, <- 19:33 other
+1:122 fromFalse, <- 19:40 fromFalse
+1:132 fromNull, <- 19:51 fromNull
+1:141 fromEmpty), <- 19:61 fromEmpty
 1:152 0) <- 20:4
 1:154 var  <- 20:7
 1:158 readFirst; <- 20:11 readFirst
-1:168 console.log( <- 21:0 console
-1:180 readFirst), <- 21:12 readFirst
-1:191 readFirst= <- 22:0 readFirst
-1:201 2; <- 22:12
-1:203 if( <- 23:0
+1:168 if( <- 23:0
+1:171 console.log( <- 21:0 console
+1:183 readFirst), <- 21:12 readFirst
+1:194 readFirst= <- 22:0 readFirst
+1:204 2, <- 22:12
 1:206 0) <- 23:4
 1:208 var  <- 23:7
 1:212 added; <- 23:11 added
-1:218 added+= <- 24:0 added
-1:225 2, <- 24:9
-1:227 console.log( <- 26:0 console
-1:239 readFirst, <- 26:12 readFirst
-1:249 added, <- 26:23 added
-1:255 unset); <- 26:30 unset
-1:262 if( <- 28:0
+1:218 if( <- 28:0
+1:221 added+= <- 24:0 added
+1:228 2, <- 24:9
+1:230 console.log( <- 26:0 console
+1:242 readFirst, <- 26:12 readFirst
+1:252 added, <- 26:23 added
+1:258 unset), <- 26:30 unset
 1:265 0) <- 28:4
 1:267 { <- 28:7
 1:268 var  <- 29:1
@@ -633,13 +633,13 @@ var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unse
 1:288 declared(){ <- 30:10 declared
 1:299 return  <- 31:2
 1:306 beside}} <- 31:9 beside
-1:314 beside= <- 34:0 beside
-1:321 2, <- 34:9
-1:323 console.log( <- 35:0 console
-1:335 beside, <- 35:12 beside
-1:342 typeof  <- 35:20
-1:349 declared); <- 35:27 declared
-1:359 if( <- 36:0
+1:314 if( <- 36:0
+1:317 beside= <- 34:0 beside
+1:324 2, <- 34:9
+1:326 console.log( <- 35:0 console
+1:338 beside, <- 35:12 beside
+1:345 typeof  <- 35:20
+1:352 declared), <- 35:27 declared
 1:362 0) <- 36:4
 1:364 var  <- 37:1
 1:368 withElse;else  <- 37:5 withElse
@@ -688,7 +688,7 @@ var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unse
 ## prints {"mode":"minify","sourceType":"script","module":true,"compress":{},"mangle":true,"map":true}: code
 
 ```
-var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unset;console.log(fromLabel,fromZero,other,fromFalse,fromNull,fromEmpty);if(0)var readFirst;console.log(readFirst),readFirst=2;if(0)var added;added+=2,console.log(readFirst,added,unset);if(0){var beside;function declared(){return beside}}beside=2,console.log(beside,typeof declared);if(0)var withElse;else console.log("else");withElse=2;var truthy=1;truthy=2,console.log(withElse,truthy);e:{console.log("runs");break e;var afterRun}afterRun=2,console.log(afterRun);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
+var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unset;if(console.log(fromLabel,fromZero,other,fromFalse,fromNull,fromEmpty),0)var readFirst;if(console.log(readFirst),readFirst=2,0)var added;if(added+=2,console.log(readFirst,added,unset),0){var beside;function declared(){return beside}}if(beside=2,console.log(beside,typeof declared),0)var withElse;else console.log("else");withElse=2;var truthy=1;truthy=2,console.log(withElse,truthy);e:{console.log("runs");break e;var afterRun}afterRun=2,console.log(afterRun);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":true,"compress":{},"mangle":true,"map":true}: map
@@ -707,32 +707,32 @@ var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unse
 1:64 fromEmpty= <- 17:12 fromEmpty
 1:74 4, <- 18:12
 1:76 unset; <- 25:11 unset
-1:82 console.log( <- 19:0 console
-1:94 fromLabel, <- 19:12 fromLabel
-1:104 fromZero, <- 19:23 fromZero
-1:113 other, <- 19:33 other
-1:119 fromFalse, <- 19:40 fromFalse
-1:129 fromNull, <- 19:51 fromNull
-1:138 fromEmpty); <- 19:61 fromEmpty
-1:149 if( <- 20:0
+1:82 if( <- 20:0
+1:85 console.log( <- 19:0 console
+1:97 fromLabel, <- 19:12 fromLabel
+1:107 fromZero, <- 19:23 fromZero
+1:116 other, <- 19:33 other
+1:122 fromFalse, <- 19:40 fromFalse
+1:132 fromNull, <- 19:51 fromNull
+1:141 fromEmpty), <- 19:61 fromEmpty
 1:152 0) <- 20:4
 1:154 var  <- 20:7
 1:158 readFirst; <- 20:11 readFirst
-1:168 console.log( <- 21:0 console
-1:180 readFirst), <- 21:12 readFirst
-1:191 readFirst= <- 22:0 readFirst
-1:201 2; <- 22:12
-1:203 if( <- 23:0
+1:168 if( <- 23:0
+1:171 console.log( <- 21:0 console
+1:183 readFirst), <- 21:12 readFirst
+1:194 readFirst= <- 22:0 readFirst
+1:204 2, <- 22:12
 1:206 0) <- 23:4
 1:208 var  <- 23:7
 1:212 added; <- 23:11 added
-1:218 added+= <- 24:0 added
-1:225 2, <- 24:9
-1:227 console.log( <- 26:0 console
-1:239 readFirst, <- 26:12 readFirst
-1:249 added, <- 26:23 added
-1:255 unset); <- 26:30 unset
-1:262 if( <- 28:0
+1:218 if( <- 28:0
+1:221 added+= <- 24:0 added
+1:228 2, <- 24:9
+1:230 console.log( <- 26:0 console
+1:242 readFirst, <- 26:12 readFirst
+1:252 added, <- 26:23 added
+1:258 unset), <- 26:30 unset
 1:265 0) <- 28:4
 1:267 { <- 28:7
 1:268 var  <- 29:1
@@ -741,13 +741,13 @@ var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unse
 1:288 declared(){ <- 30:10 declared
 1:299 return  <- 31:2
 1:306 beside}} <- 31:9 beside
-1:314 beside= <- 34:0 beside
-1:321 2, <- 34:9
-1:323 console.log( <- 35:0 console
-1:335 beside, <- 35:12 beside
-1:342 typeof  <- 35:20
-1:349 declared); <- 35:27 declared
-1:359 if( <- 36:0
+1:314 if( <- 36:0
+1:317 beside= <- 34:0 beside
+1:324 2, <- 34:9
+1:326 console.log( <- 35:0 console
+1:338 beside, <- 35:12 beside
+1:345 typeof  <- 35:20
+1:352 declared), <- 35:27 declared
 1:362 0) <- 36:4
 1:364 var  <- 37:1
 1:368 withElse;else  <- 37:5 withElse
@@ -796,34 +796,34 @@ var fromLabel=2,fromZero=2,other,fromFalse=3,fromNull=fromFalse,fromEmpty=4,unse
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false}: code
 
 ```
-console.log(2,2,void 0,3,3,4);if(0)var readFirst;console.log(readFirst),readFirst=2;if(0)var added;added+=2,console.log(readFirst,added,void 0),console.log(2,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
+if(console.log(2,2,void 0,3,3,4),0)var readFirst;if(console.log(readFirst),readFirst=2,0)var added;added+=2,console.log(readFirst,added,void 0),console.log(2,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false,"map":true}: code
 
 ```
-console.log(2,2,void 0,3,3,4);if(0)var readFirst;console.log(readFirst),readFirst=2;if(0)var added;added+=2,console.log(readFirst,added,void 0),console.log(2,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
+if(console.log(2,2,void 0,3,3,4),0)var readFirst;if(console.log(readFirst),readFirst=2,0)var added;added+=2,console.log(readFirst,added,void 0),console.log(2,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":false,"map":true}: map
 
 ```
-1:0 console.log( <- 19:0 console
-1:12 2, <- 5:12
-1:14 2, <- 10:11
-1:16 void 0, <- 19:33
-1:23 3, <- 12:12
-1:25 3, <- 12:12
-1:27 4); <- 18:12
-1:30 if( <- 20:0
+1:0 if( <- 20:0
+1:3 console.log( <- 19:0 console
+1:15 2, <- 5:12
+1:17 2, <- 10:11
+1:19 void 0, <- 19:33
+1:26 3, <- 12:12
+1:28 3, <- 12:12
+1:30 4), <- 18:12
 1:33 0) <- 20:4
 1:35 var  <- 20:7
 1:39 readFirst; <- 20:11 readFirst
-1:49 console.log( <- 21:0 console
-1:61 readFirst), <- 21:12 readFirst
-1:72 readFirst= <- 22:0 readFirst
-1:82 2; <- 22:12
-1:84 if( <- 23:0
+1:49 if( <- 23:0
+1:52 console.log( <- 21:0 console
+1:64 readFirst), <- 21:12 readFirst
+1:75 readFirst= <- 22:0 readFirst
+1:85 2, <- 22:12
 1:87 0) <- 23:4
 1:89 var  <- 23:7
 1:93 added; <- 23:11 added
@@ -867,34 +867,34 @@ console.log(2,2,void 0,3,3,4);if(0)var readFirst;console.log(readFirst),readFirs
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
 
 ```
-console.log(2,2,void 0,3,3,4);if(0)var e;console.log(e),e=2;if(0)var o;o+=2,console.log(e,o,void 0),console.log(2,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(f){var f=3;console.log(f)}console.log(typeof f),console.log(2);
+if(console.log(2,2,void 0,3,3,4),0)var e;if(console.log(e),e=2,0)var o;o+=2,console.log(e,o,void 0),console.log(2,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(f){var f=3;console.log(f)}console.log(typeof f),console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true,"map":true}: code
 
 ```
-console.log(2,2,void 0,3,3,4);if(0)var e;console.log(e),e=2;if(0)var o;o+=2,console.log(e,o,void 0),console.log(2,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(f){var f=3;console.log(f)}console.log(typeof f),console.log(2);
+if(console.log(2,2,void 0,3,3,4),0)var e;if(console.log(e),e=2,0)var o;o+=2,console.log(e,o,void 0),console.log(2,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(f){var f=3;console.log(f)}console.log(typeof f),console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true,"map":true}: map
 
 ```
-1:0 console.log( <- 19:0 console
-1:12 2, <- 5:12
-1:14 2, <- 10:11
-1:16 void 0, <- 19:33
-1:23 3, <- 12:12
-1:25 3, <- 12:12
-1:27 4); <- 18:12
-1:30 if( <- 20:0
+1:0 if( <- 20:0
+1:3 console.log( <- 19:0 console
+1:15 2, <- 5:12
+1:17 2, <- 10:11
+1:19 void 0, <- 19:33
+1:26 3, <- 12:12
+1:28 3, <- 12:12
+1:30 4), <- 18:12
 1:33 0) <- 20:4
 1:35 var  <- 20:7
 1:39 e; <- 20:11 readFirst
-1:41 console.log( <- 21:0 console
-1:53 e), <- 21:12 readFirst
-1:56 e= <- 22:0 readFirst
-1:58 2; <- 22:12
-1:60 if( <- 23:0
+1:41 if( <- 23:0
+1:44 console.log( <- 21:0 console
+1:56 e), <- 21:12 readFirst
+1:59 e= <- 22:0 readFirst
+1:61 2, <- 22:12
 1:63 0) <- 23:4
 1:65 var  <- 23:7
 1:69 o; <- 23:11 added
@@ -938,28 +938,28 @@ console.log(2,2,void 0,3,3,4);if(0)var e;console.log(e),e=2;if(0)var o;o+=2,cons
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"map":true}: code
 
 ```
-console.log(2,2,void 0,3,3,4);if(0)var readFirst;console.log(readFirst),readFirst=2;if(0)var added;added+=2,console.log(readFirst,added,void 0),console.log(2,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
+if(console.log(2,2,void 0,3,3,4),0)var readFirst;if(console.log(readFirst),readFirst=2,0)var added;added+=2,console.log(readFirst,added,void 0),console.log(2,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(caught){var caught=3;console.log(caught)}console.log(typeof caught),console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":false,"map":true}: map
 
 ```
-1:0 console.log( <- 19:0 console
-1:12 2, <- 5:12
-1:14 2, <- 10:11
-1:16 void 0, <- 19:33
-1:23 3, <- 12:12
-1:25 3, <- 12:12
-1:27 4); <- 18:12
-1:30 if( <- 20:0
+1:0 if( <- 20:0
+1:3 console.log( <- 19:0 console
+1:15 2, <- 5:12
+1:17 2, <- 10:11
+1:19 void 0, <- 19:33
+1:26 3, <- 12:12
+1:28 3, <- 12:12
+1:30 4), <- 18:12
 1:33 0) <- 20:4
 1:35 var  <- 20:7
 1:39 readFirst; <- 20:11 readFirst
-1:49 console.log( <- 21:0 console
-1:61 readFirst), <- 21:12 readFirst
-1:72 readFirst= <- 22:0 readFirst
-1:82 2; <- 22:12
-1:84 if( <- 23:0
+1:49 if( <- 23:0
+1:52 console.log( <- 21:0 console
+1:64 readFirst), <- 21:12 readFirst
+1:75 readFirst= <- 22:0 readFirst
+1:85 2, <- 22:12
 1:87 0) <- 23:4
 1:89 var  <- 23:7
 1:93 added; <- 23:11 added
@@ -1003,28 +1003,28 @@ console.log(2,2,void 0,3,3,4);if(0)var readFirst;console.log(readFirst),readFirs
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"map":true}: code
 
 ```
-console.log(2,2,void 0,3,3,4);if(0)var e;console.log(e),e=2;if(0)var o;o+=2,console.log(e,o,void 0),console.log(2,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(f){var f=3;console.log(f)}console.log(typeof f),console.log(2);
+if(console.log(2,2,void 0,3,3,4),0)var e;if(console.log(e),e=2,0)var o;o+=2,console.log(e,o,void 0),console.log(2,typeof declared),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(f){var f=3;console.log(f)}console.log(typeof f),console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"map":true}: map
 
 ```
-1:0 console.log( <- 19:0 console
-1:12 2, <- 5:12
-1:14 2, <- 10:11
-1:16 void 0, <- 19:33
-1:23 3, <- 12:12
-1:25 3, <- 12:12
-1:27 4); <- 18:12
-1:30 if( <- 20:0
+1:0 if( <- 20:0
+1:3 console.log( <- 19:0 console
+1:15 2, <- 5:12
+1:17 2, <- 10:11
+1:19 void 0, <- 19:33
+1:26 3, <- 12:12
+1:28 3, <- 12:12
+1:30 4), <- 18:12
 1:33 0) <- 20:4
 1:35 var  <- 20:7
 1:39 e; <- 20:11 readFirst
-1:41 console.log( <- 21:0 console
-1:53 e), <- 21:12 readFirst
-1:56 e= <- 22:0 readFirst
-1:58 2; <- 22:12
-1:60 if( <- 23:0
+1:41 if( <- 23:0
+1:44 console.log( <- 21:0 console
+1:56 e), <- 21:12 readFirst
+1:59 e= <- 22:0 readFirst
+1:61 2, <- 22:12
 1:63 0) <- 23:4
 1:65 var  <- 23:7
 1:69 o; <- 23:11 added

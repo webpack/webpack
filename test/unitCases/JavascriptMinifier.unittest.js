@@ -541,7 +541,7 @@ describe("power coercion order", () => {
 			);
 			const options = { compress: {}, mangle: false, module: true, ecma: 2020 };
 			const { code } = onePass(source, options);
-			expect(code).toContain("(+base)**+exponent");
+			expect(code).toContain("(+base)**exponent");
 			/** @typedef {number | bigint | symbol | { valueOf(): number }} PowerValue */
 			/** @param {string} text a module @returns {Promise<(number | string | boolean)[]>} its results */
 			const execute = async (text) => {

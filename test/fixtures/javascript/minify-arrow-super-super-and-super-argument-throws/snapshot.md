@@ -186,7 +186,7 @@ Program[0,468] sourceType="module"
 ## prints {"compress":{"passes":2,"ecma":2020,"pure_getters":false},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-{let events=[],mode;class Base{constructor(value){events.push(`super:`+value);throw Error(`super throw`)}}class Outer extends Base{constructor(){super(function(){events.push(`argument`);if(mode===1)throw Error(`argument throw`);return mode}()),events.push(`bad test`),this.k=1}}for(mode=0;mode<2;mode++)try{new Outer}catch(error){events.push(error.message)}console.log(events.join(`,`))}
+{let events=[],mode;class Base{constructor(value){events.push(`super:`+value);throw Error(`super throw`)}}class Outer extends Base{constructor(){super(function(){if(events.push(`argument`),mode===1)throw Error(`argument throw`);return mode}()),events.push(`bad test`),this.k=1}}for(mode=0;mode<2;mode++)try{new Outer}catch(error){events.push(error.message)}console.log(events.join(`,`))}
 ```
 
 ## prints {"mode":"copy"}: code

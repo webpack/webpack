@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";if(s(22)!==22)s(23);s(24);if(s(25)===1)s(26);s(27),s(29),s(",
+		"contains": "if(s(21),s(22)!==22)s(23);if(s(24),s(25)===1)s(26);s(27),s(29),s(30),s",
 		"presets": [
 			"default"
 		],

@@ -168,13 +168,13 @@ var log=[];function step(name){log.push(name)}function run(a,b,c,d,e){if(a)step(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function step(name){log.push(name)}function run(a,b,c,d,e){if(a)step("a");if(b)step("b");if(c)step("c");if(d)step("d");if(e)step("e");for(var i=0;i<2;i++){if(a)step("loop a");if(b)step("loop b");step("each"),c||step("not c")}step("end");if(e)step("e again");return log.length}console.log(run(1,0,0,1,1),run(0,1,1,0,0),log.join());
+var log=[];function step(name){log.push(name)}function run(a,b,c,d,e){if(a)step("a");if(b)step("b");if(c)step("c");if(d)step("d");if(e)step("e");for(var i=0;i<2;i++){if(a)step("loop a");if(b)step("loop b");step("each"),c||step("not c")}if(step("end"),e)step("e again");return log.length}console.log(run(1,0,0,1,1),run(0,1,1,0,0),log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function step(name){log.push(name)}function run(a,b,c,d,e){if(a)step(`a`);if(b)step(`b`);if(c)step(`c`);if(d)step(`d`);if(e)step(`e`);for(var i=0;i<2;i++){if(a)step(`loop a`);if(b)step(`loop b`);step(`each`),c||step(`not c`)}step(`end`);if(e)step(`e again`);return log.length}console.log(run(1,0,0,1,1),run(0,1,1,0,0),log.join());
+var log=[];function step(name){log.push(name)}function run(a,b,c,d,e){if(a)step(`a`);if(b)step(`b`);if(c)step(`c`);if(d)step(`d`);if(e)step(`e`);for(var i=0;i<2;i++){if(a)step(`loop a`);if(b)step(`loop b`);step(`each`),c||step(`not c`)}if(step(`end`),e)step(`e again`);return log.length}console.log(run(1,0,0,1,1),run(0,1,1,0,0),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -20,7 +20,8 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/react-autowhatever/1/input.js",
 			"swc minifier: fixture/next/cryptojs/input.js",
-			"swc minifier: fixture/projects/jquery/24/input.js"
+			"swc minifier: fixture/projects/jquery/24/input.js",
+			"swc minifier: fixture/projects/yui/13/input.js"
 		]
 	],
 	[

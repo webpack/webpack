@@ -41,15 +41,6 @@ prefix();if(test())body();else fallback();
 if(prefix(),test())body();else fallback();
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-prefix();
-if (test()) body();
-else fallback();
-
-```
-
 ## prints {"mode":"minify","sourceType":"script","compress":{"conditionals":false,"sequences":false},"mangle":false}: code
 
 ```
@@ -83,7 +74,7 @@ prefix();if(test())body();else fallback();
 ## prints {"mode":"minify","sourceType":"commonjs","compress":{"conditionals":false,"sequences":true},"mangle":false}: code
 
 ```
-prefix();if(test())body();else fallback();
+if(prefix(),test())body();else fallback();
 ```
 
 ## prints {"mode":"minify","sourceType":"event-handler","compress":{"conditionals":false,"sequences":false},"mangle":false}: code
@@ -95,5 +86,14 @@ prefix();if(test())body();else fallback()
 ## prints {"mode":"minify","sourceType":"event-handler","compress":{"conditionals":false,"sequences":true},"mangle":false}: code
 
 ```
-prefix();if(test())body();else fallback()
+if(prefix(),test())body();else fallback()
+```
+
+## prints {"mode":"copy"}: code
+
+```
+prefix();
+if (test()) body();
+else fallback();
+
 ```

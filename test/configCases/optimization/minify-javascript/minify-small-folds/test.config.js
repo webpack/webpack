@@ -28,7 +28,7 @@ module.exports = {
 		expect(code).toContain("var first,named,last,rest,key;return");
 		expect(code).not.toContain("unread");
 		expect(code).toContain(
-			"flag.push(`kept`),flag.push(`on`);if(flag.length)flag.push(`else`);if(0){"
+			"if(flag.push(`kept`),flag.push(`on`),flag.length)flag.push(`else`);if(0){"
 		);
 		expect(code).toContain(
 			"return[`undefined`,`undefined`,`undefined`,`undefined`]"
@@ -42,7 +42,7 @@ module.exports = {
 			"function neverCalled(){for(;;);do{track(`loop`)}while(/*! kept */1)}"
 		);
 		expect(code).toContain(
-			"log.push(`before`),log.push(`one`),done||log.push(`two`);if(done)log.push(`bare`),log.length&&log.push(`again`);log.push(`try`);"
+			"if(log.push(`before`),log.push(`one`),done||log.push(`two`),done)log.push(`bare`),log.length&&log.push(`again`);if(log.push(`try`),done)"
 		);
 		const chunk = files.find(
 			(file) => file !== "bundle0.js" && file.endsWith(".js")

@@ -118,7 +118,7 @@ while(x){if(y)continue;z();w()}g();for(;;){if(y)continue;z();if(q)continue;w();v
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-for(;x;)y||(z(),w());for(g();;)y||(z(),q||(w(),v()));for(g();;)y||(z(),a={});g();if(a)for(;;)y||(z(),w());else q();for(;;);
+for(;x;)y||(z(),w());for(g();;)y||(z(),q||(w(),v()));for(g();;)y||(z(),a={});if(g(),a)for(;;)y||(z(),w());else q();for(;;);
 ```
 
 ## prints {"mode":"copy"}: code
