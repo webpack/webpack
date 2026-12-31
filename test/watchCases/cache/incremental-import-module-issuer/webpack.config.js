@@ -20,6 +20,7 @@ module.exports = {
 				compilation.hooks.afterSeal.tap("Test", () => {
 					const { moduleGraph } = compilation;
 					for (const module of compilation.modules) {
+						/** @type {Set<import("../../../../").Module>} */
 						const seen = new Set();
 						for (
 							let issuer = moduleGraph.getIssuer(module);
