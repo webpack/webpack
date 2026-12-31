@@ -3,3 +3,6 @@
 .length { color: light-dark(1px, red) }
 .keyword { color: light-dark(a, a) }
 .variable { color: light-dark(var(--x), red) }
+.no-image { background-image: url(x.png); background-image: light-dark(none, NONE) }
+.no-color { color: light-dark(none, none) }
+.no-color-mixed { color: light-dark(none, var(--x)) }

@@ -14,6 +14,7 @@ const {
 } = require("../../helpers/markdownCorpus");
 
 /** @typedef {import("../../../lib/markdown/syntax-parser").MarkdownParseOptions} MarkdownParseOptions */
+/** @typedef {import("../../helpers/markdownMdast").MdastNode} MdastNode */
 /** @typedef {import("../../helpers/markdownCorpus").MarkdownCorpusCase} MarkdownCorpusCase */
 /** @typedef {{ example: number, reason: string, provenance: string, publishedHtml: string, referenceHtml: string }} MarkdownCorpusPolicy */
 
@@ -59,6 +60,10 @@ testReference("Markdown reference fidelity", () => {
 	let compareReference = () => {
 		throw new Error("Reference comparer was not loaded");
 	};
+	/** @type {Awaited<ReturnType<typeof loadMarkdownReference>>["confirms"]} */
+	let confirms = () => {
+		throw new Error("Reference confirmation was not loaded");
+	};
 	/** @type {(source: string, options: MarkdownParseOptions) => string} */
 	let renderReference = () => {
 		throw new Error("Reference renderer was not loaded");
@@ -81,6 +86,7 @@ testReference("Markdown reference fidelity", () => {
 		parseReference = reference.parse;
 		parserDifference = reference.parserDifference;
 		compareReference = reference.compare;
+		confirms = reference.confirms;
 		renderReference = reference.render;
 		renderProfile = reference.renderProfile;
 		renderPublished = reference.renderPublished;
@@ -256,6 +262,31 @@ testReference("Markdown reference fidelity", () => {
 		expect(compareReference(source, wrong, {}).html).toBe(
 			renderReference(source, {})
 		);
+	});
+	it.each([
+		"_shared/oracle-label-in-code-span",
+		"_shared/oracle-label-in-fence"
+	])("rejects code in %s that a reference label's escape changed", (name) => {
+		const source = fixture("markdown", name);
+		const options = /** @type {const} */ ({ dialect: "gfm" });
+		/**
+		 * @param {MdastNode} node a tree
+		 * @returns {MdastNode} it with the code escaped
+		 */
+		const escaped = (node) => {
+			const copy = { ...node };
+			if (/^(?:code|inlineCode)$/.test(node.type)) {
+				copy.value = String(node.value).replace("][", "]\\[");
+			}
+			if (node.children !== undefined) {
+				copy.children = node.children.map(escaped);
+			}
+			return copy;
+		};
+		const actual = toMdast(source, options);
+		expect(escaped(actual)).not.toEqual(actual);
+		expect(confirms(source, actual, options)).toBe(true);
+		expect(confirms(source, escaped(actual), options)).toBe(false);
 	});
 	it("does not split a non-interrupting ordered marker from its paragraph", () => {
 		const source = fixture(
