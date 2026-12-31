@@ -245,3 +245,9 @@ const pattern = a < /b/;
 ```
 const one=<T,>(x:T)=>x;const constant=<const T,>(x:T)=>x;const defaulted=<T=string>(x:T)=>x;const extended=<T extends U>(x:T)=>/*#__PURE__*/React.createElement("a",{b:x as U});const two=<T,U>(x:T,y:U)=>x;const later=async<T,>(x:T)=>x;function plain<T>(x:T){return/*#__PURE__*/React.createElement("a",null,x!,x satisfies U)}const wrapped=[(/*#__PURE__*/React.createElement("a",null))!,/*#__PURE__*/React.createElement("a",null)<b>,/*#__PURE__*/React.createElement("a",null)as b,(/*#__PURE__*/React.createElement("a",null))!<c,a< /*#__PURE__*/React.createElement("b",null)];const long=/*#__PURE__*/React.createElement(Component,{attribute:"a value that is long",another:value as string});const pattern=a< /b/;
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const one=<T,>(x:T)=>x;const constant=<const T,>(x:T)=>x;const defaulted=<T=string>(x:T)=>x;const extended=<T extends U>(x:T)=>/*#__PURE__*/_jsxDEV("a",{b:x as U},void 0,false);const two=<T,U>(x:T,y:U)=>x;const later=async<T,>(x:T)=>x;function plain<T>(x:T){return/*#__PURE__*/_jsxDEV("a",{children:[x!,x satisfies U]},void 0,true)}const wrapped=[(/*#__PURE__*/_jsxDEV("a",{},void 0,false))!,/*#__PURE__*/_jsxDEV("a",{},void 0,false)<b>,/*#__PURE__*/_jsxDEV("a",{},void 0,false)as b,(/*#__PURE__*/_jsxDEV("a",{},void 0,false))!<c,a< /*#__PURE__*/_jsxDEV("b",{},void 0,false)];const long=/*#__PURE__*/_jsxDEV(Component,{attribute:"a value that is long",another:value as string},void 0,false);const pattern=a< /b/;
+```

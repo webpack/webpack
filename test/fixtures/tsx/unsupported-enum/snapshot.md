@@ -48,3 +48,9 @@ const c = /*#__PURE__*/_jsx(A.b, {});
 ```
 enum A{b=1}const c=/*#__PURE__*/React.createElement(A.b,null);
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";enum A{b=1}const c=/*#__PURE__*/_jsxDEV(A.b,{},void 0,false);
+```

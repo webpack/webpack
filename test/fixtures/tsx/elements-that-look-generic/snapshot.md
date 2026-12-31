@@ -70,3 +70,9 @@ const constant = /*#__PURE__*/_jsx("const", { a: true });
 ```
 const attribute=/*#__PURE__*/React.createElement(T,{extends:true});const valued=/*#__PURE__*/React.createElement(T,{extends:"a"});const closed=/*#__PURE__*/React.createElement(T,{extends:true},"a");const constant=/*#__PURE__*/React.createElement("const",{a:true});
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const attribute=/*#__PURE__*/_jsxDEV(T,{extends:true},void 0,false);const valued=/*#__PURE__*/_jsxDEV(T,{extends:"a"},void 0,false);const closed=/*#__PURE__*/_jsxDEV(T,{extends:true,children:"a"},void 0,false);const constant=/*#__PURE__*/_jsxDEV("const",{a:true},void 0,false);
+```

@@ -193,3 +193,9 @@ const compared = a ? (b): c => d < e : f;
 ```
 const body=a?(b):c=>/*#__PURE__*/React.createElement("d",null,"it's : ,"):e;const alternate=a?b:(c)=>/*#__PURE__*/React.createElement("d",null,", : )");const generic=a?(b)=><T,>(c:T=/*#__PURE__*/React.createElement("d",null,") :"))=>/*#__PURE__*/React.createElement("e",null,":"):f;const typed=a?<T,>(b=/*#__PURE__*/React.createElement("c",null,") :"),{d=/*#__PURE__*/React.createElement("e",null,"}")}):f=>b:/*#__PURE__*/React.createElement("g",null);const nested=a?(b=/*#__PURE__*/React.createElement("c",null,")")):d=>b?/*#__PURE__*/React.createElement("e",null,":"):/*#__PURE__*/React.createElement("f",null,":"):g;const compared=a?(b):c=>d<e:f;
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const body=a?(b):c=>/*#__PURE__*/_jsxDEV("d",{children:"it's : ,"},void 0,false):e;const alternate=a?b:(c)=>/*#__PURE__*/_jsxDEV("d",{children:", : )"},void 0,false);const generic=a?(b)=><T,>(c:T=/*#__PURE__*/_jsxDEV("d",{children:") :"},void 0,false))=>/*#__PURE__*/_jsxDEV("e",{children:":"},void 0,false):f;const typed=a?<T,>(b=/*#__PURE__*/_jsxDEV("c",{children:") :"},void 0,false),{d=/*#__PURE__*/_jsxDEV("e",{children:"}"},void 0,false)}):f=>b:/*#__PURE__*/_jsxDEV("g",{},void 0,false);const nested=a?(b=/*#__PURE__*/_jsxDEV("c",{children:")"},void 0,false)):d=>b?/*#__PURE__*/_jsxDEV("e",{children:":"},void 0,false):/*#__PURE__*/_jsxDEV("f",{children:":"},void 0,false):g;const compared=a?(b):c=>d<e:f;
+```

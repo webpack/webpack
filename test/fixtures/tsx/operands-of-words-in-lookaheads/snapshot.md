@@ -285,3 +285,9 @@ const generator = function* () {
 ```
 const awaited=(a=async()=>await/*#__PURE__*/React.createElement("b",null,"'")):c=>a;const body=d?(a):c=>async()=>await/*#__PURE__*/React.createElement("b",null,":"):e;const each=(a=()=>{for(const b of/*#__PURE__*/React.createElement("c",null,"'"))d(b)}):c=>a;const yielded=(a=function*(){yield/*#__PURE__*/React.createElement("b",null,"'")}):c=>a;const compared=(a=of<b,c=of>d):e=>a;const named=(a=(of<b)>c< /b>[(]/):d=>a;const property=(a=(b.of<c)>d< /c>[(]/,e=(b?.await<c)>d< /c>[(]/):f=>a;const spread=(a=async()=>[...await/*#__PURE__*/React.createElement("b",null,"'")]):c=>a;const generator=function*(){const inner=(a=/*#__PURE__*/React.createElement("b",null,function*(){yield/'/})):c=>a};
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const awaited=(a=async()=>await/*#__PURE__*/_jsxDEV("b",{children:"'"},void 0,false)):c=>a;const body=d?(a):c=>async()=>await/*#__PURE__*/_jsxDEV("b",{children:":"},void 0,false):e;const each=(a=()=>{for(const b of/*#__PURE__*/_jsxDEV("c",{children:"'"},void 0,false))d(b)}):c=>a;const yielded=(a=function*(){yield/*#__PURE__*/_jsxDEV("b",{children:"'"},void 0,false)}):c=>a;const compared=(a=of<b,c=of>d):e=>a;const named=(a=(of<b)>c< /b>[(]/):d=>a;const property=(a=(b.of<c)>d< /c>[(]/,e=(b?.await<c)>d< /c>[(]/):f=>a;const spread=(a=async()=>[...await/*#__PURE__*/_jsxDEV("b",{children:"'"},void 0,false)]):c=>a;const generator=function*(){const inner=(a=/*#__PURE__*/_jsxDEV("b",{children:function*(){yield/'/}},void 0,false)):c=>a};
+```

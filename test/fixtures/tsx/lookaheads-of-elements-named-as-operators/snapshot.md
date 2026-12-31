@@ -157,3 +157,9 @@ export const i = <await extends c>(b: await) => b;
 ```
 const a=(b=function*(){return/*#__PURE__*/React.createElement("yield",{extends:true,c:true},"'")}):d=>b;const e=(b=async()=>/*#__PURE__*/React.createElement("await",{extends:true,c:true},")")):d=>b;const f=(b=<yield_ extends c>(g:")")=>g):d=>b;export const h=<await,>(b:await)=>b;export const i=<await extends c>(b:await)=>b;
 ```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const a=(b=function*(){return/*#__PURE__*/_jsxDEV("yield",{extends:true,c:true,children:"'"},void 0,false)}):d=>b;const e=(b=async()=>/*#__PURE__*/_jsxDEV("await",{extends:true,c:true,children:")"},void 0,false)):d=>b;const f=(b=<yield_ extends c>(g:")")=>g):d=>b;export const h=<await,>(b:await)=>b;export const i=<await extends c>(b:await)=>b;
+```
