@@ -1,5 +1,6 @@
 "use strict";
 
+const { spawnSync } = require("child_process");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -7,6 +8,11 @@ const path = require("path");
 const MOCK_WEBPACK = path.resolve(
 	__dirname,
 	"helpers/webpack-cli/mock-webpack.js"
+);
+
+const CLI = path.resolve(
+	path.dirname(require.resolve("webpack-cli/package.json")),
+	require("webpack-cli/package.json").bin["webpack-cli"]
 );
 
 // webpack-cli requires a newer Node than webpack itself, so skip on Node versions
@@ -45,51 +51,40 @@ const supportsWebpackCli =
  */
 
 /**
- * Runs webpack-cli in-process against a mock webpack module injected via the
- * documented `WEBPACK_PACKAGE` env var, since webpack-cli loads webpack through
- * a native import `jest.mock` cannot intercept. `process.exit` and
- * `console.error` are spied, so a validation failure surfaces as an exit code
- * plus the captured messages.
+ * Runs webpack-cli in its own process against a mock webpack module injected via
+ * the documented `WEBPACK_PACKAGE` env var: it is an ES module, which jest can't
+ * load on every runtime this suite runs on.
  * @param {string[]} args args
- * @returns {Promise<{ config: CapturedConfig, exitCode: number, errors: string }>} result
+ * @returns {{ config: CapturedConfig, exitCode: number | null, errors: string }} result
  */
-const run = async (args) => {
+const run = (args) => {
 	const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wp-cli-"));
 	const capture = path.join(dir, "config.json");
-	process.env.WEBPACK_PACKAGE = MOCK_WEBPACK;
-	process.env.WEBPACK_CLI_TEST_CAPTURE = capture;
-	jest.resetModules();
-
-	const WebpackCLI = require("webpack-cli").default;
-
-	const exitSpy = jest.spyOn(process, "exit").mockImplementation((code) => {
-		throw new Error(`__exit__ ${code}`);
-	});
-	/** @type {string[]} */
-	const errors = [];
-	const errorSpy = jest
-		.spyOn(console, "error")
-		.mockImplementation((message) => {
-			errors.push(String(message));
-		});
-	let exitCode = 0;
 	try {
-		await new WebpackCLI().run(["node", "webpack", "build", ...args]);
-	} catch (error) {
-		const match = /__exit__ (\d+)/.exec(/** @type {Error} */ (error).message);
-		if (!match) throw error;
-		exitCode = Number(match[1]);
+		const { error, status, stderr } = spawnSync(
+			process.execPath,
+			[CLI, "build", ...args],
+			{
+				encoding: "utf8",
+				env: {
+					...process.env,
+					WEBPACK_PACKAGE: MOCK_WEBPACK,
+					WEBPACK_CLI_TEST_CAPTURE: capture
+				}
+			}
+		);
+		if (error) throw error;
+		const config = /** @type {CapturedConfig} */ (
+			fs.existsSync(capture)
+				? JSON.parse(fs.readFileSync(capture, "utf8"))
+				: undefined
+		);
+		// A run that captured nothing and wasn't refused says why only on stderr.
+		if (config === undefined && status !== 2) throw new Error(stderr);
+		return { config, exitCode: status, errors: stderr };
 	} finally {
-		exitSpy.mockRestore();
-		errorSpy.mockRestore();
-		delete process.env.WEBPACK_PACKAGE;
-		delete process.env.WEBPACK_CLI_TEST_CAPTURE;
+		fs.rmSync(dir, { recursive: true, force: true });
 	}
-	const config = fs.existsSync(capture)
-		? JSON.parse(fs.readFileSync(capture, "utf8"))
-		: undefined;
-	fs.rmSync(dir, { recursive: true, force: true });
-	return { config, exitCode, errors: errors.join("\n") };
 };
 
 describe("WebpackCLI integration", () => {
@@ -101,8 +96,8 @@ describe("WebpackCLI integration", () => {
 		return;
 	}
 
-	it("parses every cli argument type into the webpack config", async () => {
-		const { config } = await run([
+	it("parses every cli argument type into the webpack config", () => {
+		const { config } = run([
 			"--flag",
 			"--count",
 			"42",
@@ -131,36 +126,36 @@ describe("WebpackCLI integration", () => {
 		expect(config.mode).toBe("production"); // const
 	});
 
-	it("resets an array via the reset flag", async () => {
-		const { config } = await run(["--list-reset"]);
+	it("resets an array via the reset flag", () => {
+		const { config } = run(["--list-reset"]);
 		expect(config.list).toEqual([]);
 	});
 
-	it("collects multiple values for a multiple flag", async () => {
-		const { config } = await run(["--list", "a", "--list", "b", "--list", "c"]);
+	it("collects multiple values for a multiple flag", () => {
+		const { config } = run(["--list", "a", "--list", "b", "--list", "c"]);
 		expect(config.list).toEqual(["a", "b", "c"]);
 	});
 
-	it("negates a boolean flag via --no-flag", async () => {
-		const { config } = await run(["--no-flag"]);
+	it("negates a boolean flag via --no-flag", () => {
+		const { config } = run(["--no-flag"]);
 		expect(config.flag).toBe(false);
 	});
 
-	it("accepts the other allowed enum value", async () => {
-		const { config } = await run(["--level", "info"]);
+	it("accepts the other allowed enum value", () => {
+		const { config } = run(["--level", "info"]);
 		expect(config.level).toBe("info");
 	});
 
-	it("treats a boolean `const` as a boolean flag", async () => {
-		const { config } = await run(["--bool-const"]);
+	it("treats a boolean `const` as a boolean flag", () => {
+		const { config } = run(["--bool-const"]);
 		expect(config.boolConst).toBe(true);
 	});
 
-	it("accepts a numeric `const` and rejects other numbers", async () => {
-		const ok = await run(["--num-const", "5"]);
+	it("accepts a numeric `const` and rejects other numbers", () => {
+		const ok = run(["--num-const", "5"]);
 		expect(ok.config.numConst).toBe(5);
 
-		const bad = await run(["--num-const", "6"]);
+		const bad = run(["--num-const", "6"]);
 		expect(bad.exitCode).toBe(2);
 		expect(bad.errors).toMatch(
 			/Invalid value '6' for the '--num-const' option/
@@ -168,21 +163,21 @@ describe("WebpackCLI integration", () => {
 		expect(bad.errors).toMatch(/Expected: '5'/);
 	});
 
-	it("registers flags from both branches of an if/then/else schema", async () => {
-		const { config } = await run(["--when-prod", "hello", "--when-dev"]);
+	it("registers flags from both branches of an if/then/else schema", () => {
+		const { config } = run(["--when-prod", "hello", "--when-dev"]);
 		expect(config.whenProd).toBe("hello"); // from `then`
 		expect(config.whenDev).toBe(true); // from `else`
 	});
 
-	it("rejects an enum value outside the allowed set", async () => {
-		const { exitCode, errors } = await run(["--level", "nope"]);
+	it("rejects an enum value outside the allowed set", () => {
+		const { exitCode, errors } = run(["--level", "nope"]);
 		expect(exitCode).toBe(2);
 		expect(errors).toMatch(/Invalid value 'nope' for the '--level' option/);
 		expect(errors).toMatch(/Expected: 'info \| warn'/);
 	});
 
-	it("rejects a value other than the `const`", async () => {
-		const { exitCode, errors } = await run(["--mode", "development"]);
+	it("rejects a value other than the `const`", () => {
+		const { exitCode, errors } = run(["--mode", "development"]);
 		expect(exitCode).toBe(2);
 		expect(errors).toMatch(
 			/Invalid value 'development' for the '--mode' option/
@@ -198,66 +193,64 @@ describe("WebpackCLI integration", () => {
 	/**
 	 * @param {string} file fixture file name in the define-config directory
 	 * @param {string[]=} args extra cli args prepended before --config
-	 * @returns {Promise<CapturedConfig>} the single resolved config
+	 * @returns {CapturedConfig} the single resolved config
 	 */
-	const loadConfig = async (file, args = []) =>
-		(await run([...args, "--config", path.join(CONFIG, file)])).config;
+	const loadConfig = (file, args = []) =>
+		run([...args, "--config", path.join(CONFIG, file)]).config;
 
 	/**
 	 * @param {string} file fixture file name in the define-config directory
 	 * @param {string[]=} args extra cli args prepended before --config
-	 * @returns {Promise<CapturedConfig[]>} the resolved multi-compiler config
+	 * @returns {CapturedConfig[]} the resolved multi-compiler config
 	 */
-	const loadMultiConfig = async (file, args) =>
+	const loadMultiConfig = (file, args) =>
 		// a multi config's capture holds the array of its configs
 		/** @type {CapturedConfig[]} */ (
-			/** @type {CapturedConfig | CapturedConfig[]} */ (
-				await loadConfig(file, args)
-			)
+			/** @type {CapturedConfig | CapturedConfig[]} */ (loadConfig(file, args))
 		);
 
-	it("loads a defineConfig object configuration", async () => {
-		const config = await loadConfig("object.js");
+	it("loads a defineConfig object configuration", () => {
+		const config = loadConfig("object.js");
 		expect(config.name).toBe("object");
 	});
 
-	it("loads a defineConfig multi-compiler configuration", async () => {
-		const config = await loadMultiConfig("multi.js");
+	it("loads a defineConfig multi-compiler configuration", () => {
+		const config = loadMultiConfig("multi.js");
 		expect(config.map((c) => c.name)).toEqual(["first", "second"]);
 	});
 
-	it("loads a defineConfig function configuration", async () => {
-		const config = await loadConfig("function.js");
+	it("loads a defineConfig function configuration", () => {
+		const config = loadConfig("function.js");
 		expect(config.name).toBe("function");
 	});
 
-	it("loads a defineConfig function returning an array", async () => {
-		const config = await loadMultiConfig("function-multi.js");
+	it("loads a defineConfig function returning an array", () => {
+		const config = loadMultiConfig("function-multi.js");
 		expect(config.map((c) => c.name)).toEqual(["first", "second"]);
 	});
 
-	it("loads a defineConfig async function configuration", async () => {
-		const config = await loadConfig("async-function.js");
+	it("loads a defineConfig async function configuration", () => {
+		const config = loadConfig("async-function.js");
 		expect(config.name).toBe("async-function");
 	});
 
-	it("loads a defineConfig array of functions configuration", async () => {
-		const config = await loadMultiConfig("array-functions.js");
+	it("loads a defineConfig array of functions configuration", () => {
+		const config = loadMultiConfig("array-functions.js");
 		expect(config.map((c) => c.name)).toEqual(["first", "second"]);
 	});
 
-	it("loads a defineConfig promise configuration", async () => {
-		const config = await loadConfig("promise.js");
+	it("loads a defineConfig promise configuration", () => {
+		const config = loadConfig("promise.js");
 		expect(config.name).toBe("promise");
 	});
 
-	it("loads a defineConfig promise returning an array", async () => {
-		const config = await loadMultiConfig("promise-multi.js");
+	it("loads a defineConfig promise returning an array", () => {
+		const config = loadMultiConfig("promise-multi.js");
 		expect(config.map((c) => c.name)).toEqual(["first", "second"]);
 	});
 
-	it("threads --env and argv into a defineConfig function", async () => {
-		const config = await loadConfig("env-args.js", [
+	it("threads --env and argv into a defineConfig function", () => {
+		const config = loadConfig("env-args.js", [
 			"--env",
 			"name=demo",
 			"--mode",
@@ -266,8 +259,8 @@ describe("WebpackCLI integration", () => {
 		expect(config.name).toBe("demo:production");
 	});
 
-	it("threads --env into a defineConfig function returning an array", async () => {
-		const config = await loadMultiConfig("env-args-multi.js", [
+	it("threads --env into a defineConfig function returning an array", () => {
+		const config = loadMultiConfig("env-args-multi.js", [
 			"--env",
 			"first=a",
 			"--env",
