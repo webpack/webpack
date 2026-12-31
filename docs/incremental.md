@@ -55,9 +55,10 @@ are rebuilt; webpack then drops that compilation and starts a fresh one. Plugins
 see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 `thisCompilation`, `compilation` and `make` twice for that rebuild, and
 `finishMake` too when the reason shows only there. The fresh one takes the
-modules the dropped one built without building them again, so it calls
-`stillValidModule` for them; it still reports their problems and those of their
-importers, and drops their unused code. The reasons are:
+modules the dropped one built that are still valid without building them again,
+so it calls `stillValidModule` for them. It still reports their problems and
+those of their importers, and with `optimization.innerGraph` drops their unused
+code. The reasons are:
 
 - The changed module requests other exports of side-effect-free modules that
   import others.
