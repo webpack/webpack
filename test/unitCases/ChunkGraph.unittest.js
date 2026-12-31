@@ -175,20 +175,17 @@ describe("ChunkGraph", () => {
 
 		it("adds fractional sizes in the order of the modules", () => {
 			const chunkGraph = new ChunkGraph(new ModuleGraph(), "md4");
-			const shared = new SizedModule("shared", 0.3);
+			// These sizes add up to a different number in each order.
+			const shared = new SizedModule("shared", 0.7);
 			const a = createChunk(chunkGraph, [new SizedModule("a", 0.1), shared]);
-			const b = createChunk(chunkGraph, [
-				shared,
-				new SizedModule("b1", 0.7),
-				new SizedModule("b2", 1000)
-			]);
+			const b = createChunk(chunkGraph, [shared, new SizedModule("b", 0.2)]);
 			const noOverhead = { chunkOverhead: 0 };
 
 			expect(chunkGraph.getIntegratedChunksSize(a, b, noOverhead)).toBe(
-				0.1 + 0.3 + 0.7 + 1000
+				0.1 + 0.7 + 0.2
 			);
 			expect(chunkGraph.getIntegratedChunksSize(b, a, noOverhead)).toBe(
-				0.3 + 0.7 + 1000 + 0.1
+				0.7 + 0.2 + 0.1
 			);
 		});
 
