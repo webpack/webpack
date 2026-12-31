@@ -40,6 +40,9 @@ runs the complete `seal`: chunks, optimizations and output are built again. Ther
   read in the previous build; what a removed module resolved is dropped.
 - Keeps what lazy barrels (side-effect-free modules) deferred in the previous
   build, so their deferred requests stay deferred.
+- Leaves out what only loaders loaded, through `importModule` or `loadModule`.
+  A loader that runs again loads it as in a fresh build; one whose module is
+  kept doesn't run, as when a cache restores its module.
 - Assumes module factory callbacks (a rule's `use` function, a
   `NormalModuleReplacementPlugin` callback) depend only on their inputs and on
   files, as `module.unsafeCache` already does: a callback answering differently
@@ -86,16 +89,17 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
   from `seal` on, as type checkers and linters do: each build reports those
   again. One reporting from what a module factory hook saw doesn't, as kept
   modules skip the factory. Without a cache that restores modules, plugins' later errors count too.
-- The previous build executed modules while building (`importModule`), did not
-  finish sealing, or a plugin changed module connections after `make`.
+- A plugin executed modules in the previous build (`executeModule`), that build
+  did not finish sealing, or a plugin changed module connections after `make`.
 - The previous build was superseded before its files were watched:
   `watching.invalidate()` ran while it built, or before `Watching` started the
   watcher on the next tick (from an `afterDone` tap).
 - A module isn't a normal, external, raw, context, DLL or delegated module (a
   `false` in `resolve.fallback` or `resolve.alias` makes a raw one;
   `require.context` and an `import()` with an expression make a context one;
-  `DllPlugin` makes DLL ones, `DllReferencePlugin` delegated ones) or isn't
-  cacheable, a changed module is side-effect-free (a lazy barrel), or a
+  `DllPlugin` makes DLL ones, `DllReferencePlugin` delegated ones), nor one of a
+  plugin's own class while a cache restores modules, as mini-css-extract-plugin's,
+  or isn't cacheable, a changed module is side-effect-free (a lazy barrel), or a
   description file of a module changed. A context module builds again when its
   directory changes, as in a fresh build.
 - `optimization.concatenateModules`, `module.unsafeCache: true`, a custom
