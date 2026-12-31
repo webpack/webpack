@@ -47,7 +47,7 @@ which no code reads before testing which member it has. Members that
 disagree on a field's type are refused where the union is used. A
 number or boolean field typed `Cell<T>` in a record's `@typedef` is Rust's
 `Cell`: it may be written through a shared borrow, as
-`Cell::set` does; on any other field it changes nothing. `Math.min` and `Math.max`
+`Cell::set` does, and any other field typed `RefCell<T>` too. `Math.min` and `Math.max`
 of integers of one type keep that type, as the least or greatest is one of
 them.
 
@@ -774,7 +774,8 @@ callback E0507; passing it where a plain function goes is E0525. A closure cast
 or boolean, replaced whole) or `RefCell<T>` (anything else), in a class or a
 `@typedef`, is written through a shared borrow; a class with
 `@implements {Shared}` is Rust's `Rc`, and `ReferenceCounted<T>` a binding of
-one. `WeakReference<T>` is Rust's `Weak`, read as no ownership yet. A
+one, `WeakReference<T>` Rust's `Weak`: [Counted and shared
+state](#counted-and-shared-state) says how each is compiled. A
 pattern's own type marks each name by its field, `/** @type {{ taken: Piece,
 span: Mutable<Span> }} */ const { taken, span }` as Rust's `let Rule { taken,
 mut span }`, its value keeping the type its initializer gives; a cast's wrapper
@@ -787,6 +788,59 @@ the way down, as Rust's `&` is (`ReadonlyArray`, `ReadonlyMap` and
 not, but to a field typed `Cell<T>` or `RefCell<T>`; a primitive, function,
 typed array or `RegExp` stays as it is, and `tsc` cannot tell a method that
 writes. The type generator leaves them out of `types.d.ts`.
+
+### Counted and shared state
+
+**`RefCell<T>`** of an array, map, set, object or string, on a class's field, a
+`@typedef`'s or a module's `const` or `let`, is written through any borrow, in
+place (`scope.seen.push(id)`) and whole (`scope.seen = []`). Rust's `RefCell`
+counts its borrows as it runs and panics; ironclad proves over the whole
+program that none is live, so it costs nothing and nothing panics
+(`module-state.js`). A borrow is a name, a `for…of`, an argument or what a
+function lends back, until its last use; a write meanwhile, there, in a callee,
+a closure or a caller, is E0502, a replacement E0506 and a second mutable
+borrow E0499, each naming both places. Every instance of a class shares one
+answer: a loop over `node.children` that calls what pushes to another node's
+`children` is refused, where Rust's would run. Loop by index, or collect what
+to add and add it after. Reading a number or a length borrows nothing on.
+`if (this.made === null) this.made = …;` replaces nothing, as `OnceCell`.
+`/** @type {MutablyBorrowed<T>} */ const seen = scope.seen` is
+`borrow_mut()` held by a name, and nothing else reads the cell until its last
+use.
+
+**`ReferenceCounted<C>`** and **`WeakReference<C>`** make each instance of the
+class `C`, its bases and its subclasses count its holders, wherever they are
+typed, as `@implements {Shared}` does: passing, storing or binding one is one
+holder more. A record, of a `@typedef`, has no place for the count and is
+refused. Unlike a `Shared` class's, the fields of a class counted so are checked
+as a `RefCell<T>`'s are, since every holder reads and writes them.
+
+A field typed `WeakReference<C>`, perhaps `| null`, keeps its instance alive no
+longer than its holders do, so a child pointing at its parent leaks neither.
+JavaScript's plain reference never dies, so one read once its instance is gone
+stops the program, `upgrade().unwrap()`, instead of reading `None`. What a read gives is
+held until the statement ends, or as long as the name it is given lives. It is
+set from what something else holds: `child.parent = new Module(1)` is refused,
+as nothing would. It is a class's own field, no array's, map's, `@typedef`'s or
+pattern's, and a class with one is not given to JavaScript.
+
+**`Borrowed<T, "a">`** on a constructor's parameter may be kept in a field, as
+`struct Parser<'a> { hooks: &'a Hooks }`. What `const parser = new
+Parser(hooks)` is given stays borrowed until the last use of `parser`, or of
+what it lends back: written meanwhile is E0502 or E0506, moved E0505. The field
+is read, never written or written through, but for a `RefCell<T>` it reaches,
+and only the constructor sets it. A parameter naming no lifetime kept so, or
+passed to a `super(…)` that keeps it, is E0621, and a new value, which no name
+holds, E0716. The instance stays in its `const`: moved, returned or stored it
+is refused, where Rust would carry the lifetime on. `MutablyBorrowed<T, "a">` is
+not kept yet.
+
+A name borrows for the names lent from it, `const { items } = box; const first =
+items[0];`, and for the closures that read it, and a closure that writes a
+place writes it where it is called. One hole is left, as in
+`unsafe`: what a method lends of its own fields, `const items = box.all()`,
+borrows nothing of `box`, unless the field is a `RefCell<T>` or a counted
+class's.
 
 One tag has no type yet and stays a tag: `@unsafe`, Rust's `unsafe`, on a
 function or a field. `Drop` is a `[Symbol.dispose]()` method (see

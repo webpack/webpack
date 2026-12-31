@@ -22,6 +22,15 @@ const REPLACES = "replaces ";
 /** What they name giving it its first value as, where a test before says it holds none. */
 const FILLS = "fills ";
 
+/** What they name writing what a `RefCell<T>` holds as, before `Class.field` or its global. */
+const CHANGES = "changes ";
+/** What they name writing what a function lends back as, before its name. */
+const CHANGES_LENT = "changes what is lent by ";
+/** What they name borrowing what a `RefCell<T>` holds as. */
+const BORROWS = "borrows ";
+/** What they name writing what a parameter or local borrows mutably as. */
+const MUTATES = "changes what is lent";
+
 /**
  * A borrow of what module state holds, or of what a call lends back.
  * @typedef {object} StateLoan
@@ -33,6 +42,9 @@ const FILLS = "fills ";
  * @property {string} owner the function holding it, by its name in the module
  * @property {string} file that function's file
  * @property {number} at where it is read
+ * @property {boolean} mutable whether it is a `RefCell<T>`'s `borrow_mut()`, which no other borrow may meet
+ * @property {number} borrowed where in the events a `RefCell<T>`'s borrow is noted, `-1` once it outlives what reads it
+ * @property {number[]} skipped the events that are its own write
  */
 
 /**
@@ -59,6 +71,7 @@ const FILLS = "fills ";
  * @property {Map<string, StateReturns>} returns what each function lends back
  * @property {StateLoan[]} kept the borrows stored past their function
  * @property {Set<string>} owned the globals given something they own when code runs
+ * @property {Set<string>} cells the `RefCell<T>` fields and globals, whose every borrow and write is checked
  * @property {Map<string, string[]>} effects each function's calls and writes
  * @property {string[]} hosted the functions the host gives, which may call an export
  * @property {string[]} exported the functions the host may call
@@ -68,6 +81,7 @@ const FILLS = "fills ";
  * @typedef {object} StateConflict
  * @property {string} state the global
  * @property {StateLoan} loan the borrow
+ * @property {boolean} writes whether that writes what is borrowed, and does not only borrow it too
  * @property {number} event where in the loan's events the state is replaced, `-1` for a borrow kept past its function
  */
 
@@ -81,6 +95,7 @@ const checkModuleState = ({
 	returns,
 	kept,
 	owned,
+	cells,
 	effects,
 	hosted,
 	exported
@@ -89,7 +104,7 @@ const checkModuleState = ({
 	const conflicts = [];
 	/** @type {Set<string>} */
 	const nested = new Set();
-	if (owned.size === 0) return { conflicts, nested };
+	if (owned.size === 0 && cells.size === 0) return { conflicts, nested };
 	/** @type {Map<string, Set<string>>} */
 	const lent = new Map();
 	/**
@@ -155,16 +170,36 @@ const checkModuleState = ({
 			}
 		}
 	}
-	/** @type {Map<string, { direct: Set<string>, hosted: Set<string> }>} */
+	// What writes a cell a function lends back, by the cell.
+	/** @type {Map<string, string[]>} */
+	const throughLent = new Map();
+	for (const event of cells.size === 0 ? [] : callers.keys()) {
+		if (!event.startsWith(CHANGES_LENT)) continue;
+		for (const state of lentBy(event.slice(CHANGES_LENT.length))) {
+			if (!cells.has(state)) continue;
+			throughLent.set(state, [...(throughLent.get(state) || []), event]);
+		}
+	}
+	/** @type {Map<string, { direct: Set<string>, hosted: Set<string>, borrowing: Set<string> }>} */
 	const replacing = new Map();
-	for (const state of owned) {
-		const direct = grown(new Set([REPLACES + state]));
+	for (const state of new Set([...owned, ...cells])) {
+		const direct = grown(
+			new Set([
+				REPLACES + state,
+				...(cells.has(state) ? [CHANGES + state] : []),
+				...(throughLent.get(state) || [])
+			])
+		);
+		const borrowing = cells.has(state)
+			? grown(new Set([BORROWS + state]))
+			: new Set();
 		// The host's functions may call any export, so replace what one does.
 		const through = exported.some((name) => direct.has(name)) ? hosted : [];
 		replacing.set(state, {
 			direct,
 			hosted:
-				through.length === 0 ? direct : grown(new Set([...direct, ...through]))
+				through.length === 0 ? direct : grown(new Set([...direct, ...through])),
+			borrowing
 		});
 	}
 	for (const loan of loans) {
@@ -176,8 +211,16 @@ const checkModuleState = ({
 			const found = replacing.get(state);
 			if (found === undefined) continue;
 			for (let i = loan.from; i < Math.min(loan.to, loan.events.length); i++) {
-				if (found.direct.has(loan.events[i])) {
-					conflicts.push({ state, loan, event: i });
+				if (loan.skipped.includes(i)) continue;
+				if (
+					found.direct.has(loan.events[i]) ||
+					(loan.mutable && found.borrowing.has(loan.events[i])) ||
+					(cells.has(state) && found.hosted.has(loan.events[i]))
+				) {
+					const writes =
+						found.direct.has(loan.events[i]) ||
+						!found.borrowing.has(loan.events[i]);
+					conflicts.push({ state, loan, event: i, writes });
 					break;
 				}
 				if (found.hosted.has(loan.events[i])) nested.add(state);
@@ -190,8 +233,14 @@ const checkModuleState = ({
 				? lentBy(/** @type {string} */ (loan.lender))
 				: [loan.state];
 		for (const state of states) {
-			if (owned.has(state) && callers.has(REPLACES + state)) {
-				conflicts.push({ state, loan, event: -1 });
+			if (
+				(owned.has(state) && callers.has(REPLACES + state)) ||
+				(cells.has(state) &&
+					(callers.has(REPLACES + state) ||
+						callers.has(CHANGES + state) ||
+						throughLent.has(state)))
+			) {
+				conflicts.push({ state, loan, event: -1, writes: true });
 			}
 		}
 	}
@@ -383,4 +432,13 @@ const filledStates = (site, fn, isState) => {
 	return found;
 };
 
-module.exports = { FILLS, REPLACES, checkModuleState, filledStates };
+module.exports = {
+	BORROWS,
+	CHANGES,
+	CHANGES_LENT,
+	FILLS,
+	MUTATES,
+	REPLACES,
+	checkModuleState,
+	filledStates
+};

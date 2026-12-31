@@ -28,13 +28,19 @@ const {
 	withoutNodeOnlyDocs
 } = require("./impls");
 const {
+	CELL_FIELD_REGEXP,
 	RAW_FIELD_REGEXP,
 	SHARED_CLASS_REGEXP,
+	STATIC_LIFETIME,
+	WEAK_FIELD_REGEXP,
 	compiledAsOf,
 	compiledValues,
+	countedClasses,
 	fieldMarker,
 	namedMarkers,
 	removedMarkers,
+	typeLifetime,
+	typeMarker,
 	typeMarkers,
 	withoutOwnership
 } = require("./markers");
@@ -59,6 +65,7 @@ const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
 const JavascriptSourceProcessor = syntax.SourceProcessor;
 
 /** @import { CollectedComment as Comment, JavascriptPath } from "../../lib/javascript/syntax-parser.js" */
+/** @import { CountedClass } from "./markers.js" */
 
 /**
  * @typedef {object} Declaration
@@ -435,6 +442,7 @@ const isPropertyName = (site) => {
  * @property {boolean=} lendsThis whether a method returns only `this`, lent back to the caller as Rust's `&Self`
  * @property {boolean=} diverges whether it never returns, written `@returns {never}`: Rust's `!`
  * @property {(boolean | KeptBy[] | undefined)[]=} keeps each function it takes that outlives the call: stored, returned, or passed to what may keep it
+ * @property {(string | null)[]=} outlives the lifetime each borrowed parameter names, `Borrowed<T, "a">` as `'a`: a constructor may keep that one
  * @property {boolean[]=} once each parameter typed `Once<F>`, Rust's `FnOnce`: called or handed on at most once
  * @property {(number | boolean | undefined)[]=} defaults each parameter's default written as a number or boolean literal, passed when a call leaves it out
  */
@@ -1407,6 +1415,10 @@ const emptyFacts = () => ({
 	cfgFolded: new Map(),
 	cfgNull: new Set(),
 	rawFields: new Set(),
+	cellFields: new Set(),
+	weakFields: new Set(),
+	borrowFields: new Set(),
+	counted: [],
 	rawCasts: new Set(),
 	diverging: new Set(),
 	implemented: new Set(),
@@ -1517,6 +1529,10 @@ const moduleFactsOf = (filename) => {
  * @property {Set<string>} implemented each class another file declares that an impl block here, `class C$impl`, adds methods to
  * @property {Set<string>} rawCasts each cast of a number that may be absent to a number, or of an `i32` to a `NonZeroI32 | null`, by its `start:end` range: read as it is
  * @property {Map<string, boolean>} cfgFolded each condition a `CompiledAs<T, null>` function decides, `x !== null` of its result, by its `start:end` range
+ * @property {Set<string>} cellFields each field a class types `Cell<T>` or `RefCell<T>`, `Class.field`: written through any borrow
+ * @property {Set<string>} borrowFields each field a constructor keeps a `Borrowed<T, "a">` in, `Class.field`: Rust's `&'a T`
+ * @property {Set<string>} weakFields each field typed `WeakReference<C>`, `Class.field`: Rust's `Weak<C>`
+ * @property {(CountedClass & { line: number, column: number })[]} counted each class it types `ReferenceCounted<C>` or `WeakReference<C>`
  * @property {Set<string>} rawFields each field tagged `@unsafe`, `Class.field`: a raw pointer to what another owns, Rust's `*mut T`
  * @property {Set<string>} cfgNull each `const` holding a `CompiledAs<T, null>` function's result, by its `start:end` range: never built
  */
@@ -3415,7 +3431,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 	/**
 	 * @param {string} record a record's class
 	 * @param {Set<string>} cells the fields a `@typedef` marks `Cell<T>`
-	 * @returns {string[]} those holding a copied value: a `Cell` of something owned would lend it out
+	 * @returns {string[]} those it has, of a type the compiler reads
 	 */
 	const valueCells = (record, cells) => {
 		const fields = /** @type {Map<string, string | null>} */ (
@@ -3423,7 +3439,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		);
 		return [...cells].filter((cell) => {
 			const type = fields.get(cell);
-			return type !== undefined && type !== null && isValueType(type);
+			return type !== undefined && type !== null;
 		});
 	};
 	/**
@@ -3746,7 +3762,14 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		const returns = typeIn(given === "this" && lendsThis ? className : given);
 		/** @type {Map<string, string>} */
 		const marked = new Map();
-		for (const { kind, name } of namedMarkers(doc)) marked.set(name, kind);
+		/** @type {Map<string, string>} */
+		const lifetimes = new Map();
+		for (const { kind, name, lifetime } of namedMarkers(doc)) {
+			marked.set(name, kind);
+			if (lifetime !== null && lifetime !== STATIC_LIFETIME) {
+				lifetimes.set(name, lifetime);
+			}
+		}
 		const guard = /^\s*(?:asserts\s+)?([A-Za-z_$][\w$]*)\s+is\s/.exec(
 			String(given)
 		);
@@ -3804,6 +3827,9 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				...(rest && { rest }),
 				...(made.length > 0 && { made }),
 				...(lendsThis && { lendsThis }),
+				...(lifetimes.size > 0 && {
+					outlives: names.map((_, i) => lifetimes.get(tagged[i]) || null)
+				}),
 				...(names.some((_, i) => marked.get(tagged[i]) === "once") && {
 					once: names.map((_, i) => marked.get(tagged[i]) === "once")
 				}),
@@ -4140,6 +4166,9 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 	 * @param {Signature} signature its signature
 	 */
 	const readFields = (site, fn, className, signature) => {
+		// A string is counted and a number copied: neither is a borrow to keep.
+		const isLentWhole = (/** @type {string | null} */ type) =>
+			type !== null && !isValueType(optionalBase(type) || type);
 		const fields = /** @type {Map<string, string | null>} */ (
 			classes.get(className)
 		);
@@ -4186,6 +4215,30 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			// `@unsafe`: a raw pointer to what another owns, never freed by this one.
 			if (facts && RAW_FIELD_REGEXP.test(fieldDoc)) {
 				facts.rawFields.add(`${className}.${field}`);
+			}
+			if (facts && CELL_FIELD_REGEXP.test(fieldDoc)) {
+				facts.cellFields.add(`${className}.${field}`);
+			}
+			if (facts && WEAK_FIELD_REGEXP.test(fieldDoc)) {
+				facts.weakFields.add(`${className}.${field}`);
+			}
+			const given =
+				site.type(right) === NodeType.Identifier
+					? names.indexOf(site.name(right))
+					: -1;
+			const isLent =
+				given !== -1 &&
+				signature.outlives !== undefined &&
+				signature.outlives[given] !== null &&
+				isLentWhole(signature.parameters[given]);
+			// `this.hooks = hooks` of a `Borrowed<T, "a">`: the instance borrows it on.
+			if (
+				facts &&
+				(isLent ||
+					(typeMarker(fieldDoc) === "borrow" &&
+						typeLifetime(fieldDoc) !== null))
+			) {
+				facts.borrowFields.add(`${className}.${field}`);
 			}
 			let type = typeIn(types.tagType(fieldDoc, "type"));
 			if (conditional) {
@@ -8928,6 +8981,12 @@ const checkSubset = (written, filename, facts) => {
 		})
 		.process(code, { sourceType: "script" });
 	problems.push(...checkNumbers(code, filename, facts));
+	if (facts) {
+		facts.counted = countedClasses(code).map((counted) => ({
+			...counted,
+			...locations.get(counted.at)
+		}));
+	}
 	return problems.sort((a, b) => a.line - b.line || a.column - b.column);
 };
 

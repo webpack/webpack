@@ -21,13 +21,13 @@ function unknowable(value, other) {
 }
 
 /**
- * @typedef {{ size: i32, inner: RefCell<{ label: string }> }} Holder
- * `inner` is an owned field, which `RefCell` leaves as it is
+ * @typedef {{ size: i32, inner: { label: string } }} Holder
+ * `inner` is a plain field, no `RefCell`
  */
 
 /**
  * @param {Borrowed<Holder>} holder a holder
- * @returns {void} rejected: E0594, only a number or boolean is a `Cell`
+ * @returns {void} rejected: E0594, as `inner` is no `RefCell`
  */
 function replaceInner(holder) {
 	holder.inner = { label: "b" };

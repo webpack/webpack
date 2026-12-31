@@ -69,4 +69,40 @@ describeCompiled("ironclad's strict mode, by fixture", () => {
 			expect(mismatches.map(formatMismatch)).toEqual([]);
 		}, 120000);
 	}
+
+	it("stops the program where what a `WeakReference<T>` points at is gone", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const { instantiate } = require("../../../tooling/ironclad/instantiate");
+
+		const code = `"use strict";
+class Module {
+	/** @param {number} id its id */
+	constructor(id) {
+		/** @type {number} */
+		this.id = id;
+		/** @type {WeakReference<Module> | null} */
+		this.parent = null;
+	}
+}
+/** @returns {Module} a child whose parent is let go */
+const orphan = () => {
+	const parent = new Module(1);
+	/** @type {Mutable<Module>} */
+	const child = new Module(2);
+	child.parent = parent;
+	return child;
+};
+/** @returns {number} its own id */
+const own = () => orphan().id;
+/** @returns {number} its parent's */
+const up = () => {
+	const child = orphan();
+	return child.parent === null ? 0 : child.parent.id;
+};
+module.exports = { own, up };
+`;
+		const { own, up } = instantiate(await compile(code, "weak.js"));
+		expect(own()).toBe(2);
+		expect(up).toThrow(WebAssembly.RuntimeError);
+	}, 120000);
 });

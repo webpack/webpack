@@ -466,6 +466,13 @@ class Surface {
 		if (held !== -1) {
 			return `keeps \`${names[held]}\`, a function dynamic code only lends for the call`;
 		}
+		const borrowed =
+			signature.returns === "void" && signature.outlives !== undefined
+				? signature.outlives.findIndex((lifetime) => lifetime !== null)
+				: -1;
+		if (borrowed !== -1) {
+			return `may keep \`${names[borrowed]}\`, which dynamic code only lends for the call`;
+		}
 		const calls =
 			this.calling.has(place) ||
 			parameters.some((type) => functionOf(unwrapped(type)) !== null);

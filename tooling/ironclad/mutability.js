@@ -19,6 +19,7 @@ const {
 	CELL_FIELD_REGEXP,
 	RAW_FIELD_REGEXP,
 	SHARED_CLASS_REGEXP,
+	countedClasses,
 	namedMarkers,
 	typeMarker
 } = require("./markers");
@@ -132,6 +133,9 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
 		rawFields,
 		typedFields
 	} = declarations;
+
+	// What a `ReferenceCounted<C>` or `WeakReference<C>` reaches is written through any holder.
+	for (const { name } of countedClasses(code)) sharedClasses.add(name);
 
 	/**
 	 * @param {string} name a callee's bare name
@@ -428,14 +432,15 @@ const mutatingMethods = (sources) => {
 			}
 			if (type !== NodeType.MemberExpression) return false;
 			const object = site.field(0, Field.object, current);
-			if (
-				site.type(object) === NodeType.ThisExpression &&
-				!site.flag(Flag.computed, current)
-			) {
+			if (!site.flag(Flag.computed, current)) {
 				const field = site.name(site.field(0, Field.property, current));
+				// A cell further down too, `this.log.lines`: what holds it is only read.
 				if (
 					(interiorFields.has(field) && (written || !rawFields.has(field))) ||
-					(written && sharedFields.has(field) && current !== node)
+					(written &&
+						sharedFields.has(field) &&
+						current !== node &&
+						site.type(object) === NodeType.ThisExpression)
 				) {
 					interior = true;
 				}

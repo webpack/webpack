@@ -29,10 +29,19 @@ const { HEAP_START, UNTOUCHED } = require("./heap");
 const { DROP_METHOD, implementedClass, withImplBlocks } = require("./impls");
 const { instantiate } = require("./instantiate");
 const { BITS, LOW, STRING, VALUE } = require("./maps");
-const { RAW_FIELD_REGEXP, compiledValues, typeMarkers } = require("./markers");
+const {
+	CELL_FIELD_REGEXP,
+	RAW_FIELD_REGEXP,
+	compiledValues,
+	typeMarkers
+} = require("./markers");
 const { MAXIMUM_PAGES } = require("./memory");
 const {
+	BORROWS,
+	CHANGES,
+	CHANGES_LENT,
 	FILLS,
+	MUTATES,
 	REPLACES,
 	checkModuleState,
 	filledStates
@@ -215,6 +224,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {Set<Binding>} reads the declared variables it, or a closure it calls, may read
  * @property {number} node the function
  * @property {LiftedClosure[]} closures the closures around it that it names
+ * @property {Map<string, Binding>} writes each place it writes of the functions around it, `list` or `scope.items`, with what that starts from
  * @property {Set<Binding>} consumes the `Once<F>` functions around it that it calls or hands on: it may then run once itself
  */
 
@@ -232,6 +242,16 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {Map<Binding, Binding>} origins each copy's declared binding
  * @property {() => number} reserveThis where `this` is kept in the top-level function's frame, for closures passed as values
  * @property {number} thisOffset that slot, `-1` until one is
+ */
+
+/**
+ * A place lent to a name.
+ * @typedef {object} PlaceLoan
+ * @property {string} place the place, `list` or `this.items`
+ * @property {string} named the name, `""` for a loop's
+ * @property {Map<string, Binding>} scope the scope declaring the name
+ * @property {Map<string, Binding> | null} from the scope declaring what the place starts from
+ * @property {(at: number) => boolean} lentAt whether the name is used after a point
  */
 
 /**
@@ -2276,8 +2296,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		 * @param {string | null} state the global borrowed from, `null` for what a call lends
 		 * @param {string | null} lender the function called
 		 * @param {number} at where
+		 * @param {boolean=} mutable whether it borrows mutably, as Rust's `borrow_mut()`
+		 * @param {number=} borrowed where in the events the borrow itself is noted, `-1` for none
 		 */
-		const openState = (state, lender, at) => {
+		const openState = (state, lender, at, mutable = false, borrowed = -1) => {
 			/** @type {StateLoan} */
 			const loan = {
 				state,
@@ -2287,20 +2309,58 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				to: Infinity,
 				owner: lowering.owner,
 				file: lowering.file,
-				at
+				at,
+				mutable,
+				borrowed,
+				skipped: []
 			};
 			stateLoans.push(loan);
 			openStates.push(loan);
 		};
+		// Each `RefCell<T>` borrowed or written, a field as `Class.field` or a global.
+		/** @type {Set<string>} */
+		const cellStates = new Set();
+		/**
+		 * Borrows what a `RefCell<T>` holds, as Rust's `borrow()`.
+		 * @param {string} cell the cell
+		 * @param {number} at where
+		 */
+		const openCell = (cell, at) => {
+			cellStates.add(cell);
+			events.push(BORROWS + cell);
+			placeEvent();
+			openState(cell, null, at, false, events.length - 1);
+		};
+		/**
+		 * @param {string} event an event
+		 * @returns {boolean} whether it may run the program's code or write what is borrowed, as no helper of the runtime does
+		 */
+		const runsProgram = (event) =>
+			event !== "" &&
+			!event.startsWith(BORROWS) &&
+			[STRINGS_PREFIX, ARRAYS_PREFIX, MAPS_PREFIX].every(
+				(helpers) => !event.startsWith(helpers)
+			);
 		/**
 		 * Ends each borrow a part of the source started that nothing keeps.
 		 * @param {number} start where the part starts
+		 * @param {number=} open how many borrows were open before it was lowered, which stay so
 		 */
-		const closeStates = (start) => {
+		const closeStates = (start, open = 0) => {
 			let kept = 0;
-			for (const loan of openStates) {
-				if (loan.at >= start) loan.to = events.length;
-				else openStates[kept++] = loan;
+			for (const [i, loan] of openStates.entries()) {
+				if (i < open || loan.at < start) {
+					openStates[kept++] = loan;
+					continue;
+				}
+				loan.to = events.length;
+				// One read and ended with nothing run meanwhile disturbs no other borrow.
+				if (
+					loan.borrowed !== -1 &&
+					!events.slice(loan.borrowed + 1).some(runsProgram)
+				) {
+					events[loan.borrowed] = "";
+				}
 			}
 			openStates.length = kept;
 		};
@@ -2374,6 +2434,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					.filter(([owner]) => runs(owner))
 					.flatMap(([, loans]) => loans),
 				owned,
+				cells: cellStates,
 				effects,
 				hosted: Object.keys(hostImports)
 					.filter((name) => hostImports[name].kind === "call")
@@ -2395,7 +2456,36 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				const text = `${place}: ${message}`;
 				found.set(text, { owner, file: where, at, text });
 			};
-			for (const { state, loan, event } of conflicts) {
+			for (const { state, loan, event, writes } of conflicts) {
+				if (cellStates.has(state)) {
+					// A record is told by its shape, so its field alone is named.
+					const cell = state.replace(/^(?:record#[^.]*\.|.*:)/, "");
+					const kept = event === -1;
+					const placed = eventPlaces.get(loan.events) || [];
+					const where =
+						kept || placed[event] === undefined ? loan.at : placed[event];
+					const [line, column] = /** @type {(at: number) => string} */ (
+						placesOf.get(loan.file)
+					)(loan.at)
+						.split(":")
+						.slice(-2);
+					const called = kept ? "" : loan.events[event];
+					const direct = [REPLACES, CHANGES, BORROWS].some((what) =>
+						called.startsWith(what)
+					);
+					const borrowed = `borrowed as ${loan.mutable ? "mutable" : "immutable"} at ${line}:${column}`;
+					add(
+						loan.owner,
+						loan.file,
+						where,
+						kept
+							? `error[E0502]: cannot keep a pointer into \`${cell}\`, a \`RefCell<T>\` written while it is borrowed`
+							: called.startsWith(REPLACES)
+								? `error[E0506]: cannot assign to \`${cell}\` because it is ${borrowed}`
+								: `error[${loan.mutable && writes ? "E0499" : "E0502"}]: cannot borrow \`${cell}\` as ${writes ? "mutable" : "immutable"}${direct ? "" : ", which this call does,"} because it is also ${borrowed}`
+					);
+					continue;
+				}
 				const name = state.slice(state.lastIndexOf(":") + 1);
 				const help = `use it before then, or type \`${name}\` \`RawPointer<T>\` to never free what it held`;
 				if (event === -1) {
@@ -2434,6 +2524,78 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			}
 			return { found: [...found.values()], nested };
 		};
+		// Each `RefCell<T>` field by the class declaring it, a record as its shape has
+		// it, and how many were known when that was worked out.
+		/** @type {Set<string>} */
+		const cellFields = new Set();
+		let knownCells = 0;
+		// Each class field typed `Cell<T>` or `RefCell<T>`, by the class writing it so.
+		/** @type {Set<string>} */
+		const programCells = new Set();
+		const hasCells = () =>
+			CELL_FIELDS.size + programCells.size + checkedClasses.size > 0;
+		/**
+		 * @param {string | null} type what holds a field
+		 * @param {string} field the field
+		 * @returns {string[]} the cells it may be, one for each class of a union: `Class.field`, by the class declaring it
+		 */
+		const cellsOf = (type, field) => {
+			if (type === null || !hasCells()) return [];
+			if (knownCells !== CELL_FIELDS.size + programCells.size) {
+				knownCells = CELL_FIELDS.size + programCells.size;
+				for (const cell of [...CELL_FIELDS, ...programCells]) {
+					const dot = cell.lastIndexOf(".");
+					cellFields.add(
+						`${withoutCells(cell.slice(0, dot))}${cell.slice(dot)}`
+					);
+				}
+			}
+			const held = unwrapped(type) || type;
+			/** @type {string[]} */
+			const found = [];
+			for (const member of UNION_CLASSES.get(held) || [held]) {
+				/** @type {string | null} */
+				let owner = /** @type {string} */ (
+					withoutCells(programForms.get(member) || member)
+				);
+				let declared = "";
+				for (; owner !== null; owner = programParents.get(owner) || null) {
+					const fields = programClasses.get(owner);
+					if (
+						cellFields.has(`${owner}.${field}`) ||
+						// Any holder of an instance counted by a type writes its fields.
+						(checkedClasses.has(owner) &&
+							fields !== undefined &&
+							fields.has(field))
+					) {
+						declared = `${owner}.${field}`;
+					}
+				}
+				if (declared !== "") found.push(declared);
+			}
+			return found;
+		};
+		/**
+		 * @param {string | null} type what holds a field
+		 * @param {string} field the field
+		 * @returns {boolean} whether its type says it is written through any borrow
+		 */
+		const isCellField = (type, field) => {
+			if (type === null) return false;
+			const held = unwrapped(type) || type;
+			return (UNION_CLASSES.get(held) || [held]).every((member) => {
+				/** @type {string | null} */
+				let owner = member;
+				for (; owner !== null; owner = programParents.get(owner) || null) {
+					const cell = `${owner}.${field}`;
+					if (CELL_FIELDS.has(cell) || programCells.has(cell)) return true;
+				}
+				return false;
+			});
+		};
+		// Where the count of weak ones is in the classes whose `ironclad.weak.drop` is added.
+		/** @type {Set<number>} */
+		const weakDrops = new Set();
 		let hasMemory = false;
 		// Once, before any load or store: Binaryen ties each to the memory that exists.
 		const ensureMemory = () => {
@@ -2754,6 +2916,23 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			for (const [form, family] of facts.families) {
 				programForms.set(form, family);
 			}
+			for (const {
+				name,
+				weak,
+				wrapper,
+				misplaced,
+				line,
+				column
+			} of facts.counted) {
+				const origin = facts.origins.get(name);
+				programCounted.push({
+					name: origin === undefined ? name : origin.name,
+					weak,
+					wrapper,
+					misplaced,
+					place: `${file}:${line}:${column + 1}`
+				});
+			}
 			for (const [className, fields] of facts.classes) {
 				// A union of classes is one, whichever file writes it: it has no field.
 				if (UNION_CLASSES.has(className)) {
@@ -2788,8 +2967,19 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				classPrefixes.set(className, prefix);
 				classFiles.set(className, filename);
 				if (facts.shared.has(className)) programShared.add(className);
+				for (const cell of facts.cellFields) {
+					if (cell.startsWith(`${className}.`)) programCells.add(cell);
+				}
 				for (const raw of facts.rawFields) {
 					if (raw.startsWith(`${className}.`)) rawFields.add(raw);
+				}
+				for (const lent of facts.borrowFields) {
+					if (!lent.startsWith(`${className}.`)) continue;
+					borrowFields.add(lent);
+					borrowingClasses.add(className);
+				}
+				for (const weak of facts.weakFields) {
+					if (weak.startsWith(`${className}.`)) weakFields.add(weak);
 				}
 				const parent = facts.parents.get(className);
 				if (parent !== undefined) programParents.set(className, parent);
@@ -2955,6 +3145,25 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		// counted, and none frees one, as Rust's `&'static` is never dropped.
 		/** @type {Set<string>} */
 		const programStatic = new Set();
+		// Each class typed `ReferenceCounted<C>` or `WeakReference<C>`, and where.
+		/** @type {{ name: string, weak: boolean, wrapper: string, misplaced: boolean, place: string }[]} */
+		const programCounted = [];
+		// Each class counted for such a type alone, its fields checked as a `RefCell<T>`'s.
+		/** @type {Set<string>} */
+		const checkedClasses = new Set();
+		// Each field holding a `Borrowed<T, "a">` its constructor was given,
+		// `Class.field`, and each class with one, its own or inherited.
+		/** @type {Set<string>} */
+		const borrowFields = new Set();
+		/** @type {Set<string>} */
+		const borrowingClasses = new Set();
+		// Each class a `WeakReference<C>` may point at, with its family: its instances
+		// count those too, after their holders.
+		/** @type {Set<string>} */
+		const programWeak = new Set();
+		// Each field typed `WeakReference<C>`, `Class.field`.
+		/** @type {Set<string>} */
+		const weakFields = new Set();
 		// Each field, `Class.field`, its constructor sets to a static: Rust's `&'static`.
 		/** @type {Set<string>} */
 		const staticFields = new Set();
@@ -2995,8 +3204,71 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			return false;
 		};
 
+		/**
+		 * @param {Set<string>} fields fields, each as `Class.field`
+		 * @param {string | null} type what holds a field
+		 * @param {string} field the field
+		 * @returns {boolean} whether it is one of them, its class's or a base's
+		 */
+		const isFieldOf = (fields, type, field) => {
+			if (fields.size === 0 || type === null) return false;
+			/** @type {string | null} */
+			let owner = unwrapped(type) || type;
+			for (; owner !== null; owner = programParents.get(owner) || null) {
+				if (fields.has(`${owner}.${field}`)) return true;
+			}
+			return false;
+		};
+		/**
+		 * @param {string | null} type what holds a field
+		 * @param {string} field the field
+		 * @returns {boolean} whether it is a `WeakReference<C>`
+		 */
+		const isWeakField = (type, field) => isFieldOf(weakFields, type, field);
+		/**
+		 * @param {string | null} type what holds a field
+		 * @param {string} field the field
+		 * @returns {boolean} whether it holds a `Borrowed<T, "a">`
+		 */
+		const isBorrowField = (type, field) => isFieldOf(borrowFields, type, field);
+		/**
+		 * @param {string | null} type a type
+		 * @returns {boolean} whether it is a class holding a `Borrowed<T, "a">`
+		 */
+		const isBorrowing = (type) =>
+			type !== null && borrowingClasses.has(unwrapped(type) || type);
+
 		// Once every program file's classes are recorded: ids, layouts and `[Symbol.dispose]()` methods.
 		const layOutClasses = () => {
+			for (const className of borrowingClasses) {
+				for (const member of familyOf(className)) borrowingClasses.add(member);
+			}
+			for (const { name, weak, wrapper, misplaced, place } of programCounted) {
+				if (misplaced) {
+					throw new Error(
+						`${place}: a \`WeakReference<T>\` is a class's field of its own, not part of another type or of a \`@typedef\``
+					);
+				}
+				if (!programClasses.has(name) || UNION_CLASSES.has(name)) {
+					throw new Error(
+						`${place}: \`${wrapper}<${name}>\` counts who holds an instance of a class, as Rust's \`Rc\`: declare \`${name}\` as one`
+					);
+				}
+				let root = name;
+				for (
+					let owner = programParents.get(name);
+					owner !== undefined;
+					owner = programParents.get(owner)
+				) {
+					root = owner;
+				}
+				// One that is `Shared` itself stays unchecked, unless a weak one may point at it.
+				for (const member of familyOf(root)) {
+					if (weak || !programShared.has(root)) checkedClasses.add(member);
+				}
+				programShared.add(root);
+				if (weak) for (const member of familyOf(root)) programWeak.add(member);
+			}
 			for (const [child, parent] of programParents) {
 				for (const className of [parent, child]) {
 					if (!classIds.has(className)) {
@@ -3047,7 +3319,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			for (const [className, fields] of programClasses) {
 				let size =
 					(classIds.has(className) ? 4 : 0) +
-					(programShared.has(className) ? 4 : 0);
+					(programShared.has(className) ? 4 : 0) +
+					(programWeak.has(className) ? 4 : 0);
 				/** @type {Map<string, { offset: number, type: string | null }>} */
 				const placed = new Map();
 				for (const [field, type] of fields) {
@@ -3080,6 +3353,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				}
 				layouts.set(form, { size: base.size, fields: placed });
 			}
+			for (const className of borrowingClasses) {
+				if (!programShared.has(className)) continue;
+				throw new Error(
+					`the class \`${className}\` keeps a \`Borrowed<T, "a">\` and is counted: a holder of it could outlive what it borrows`
+				);
+			}
 			// A trait's method takes `&mut self` when an impl does: inferred over
 			// every file, an override elsewhere makes the method it overrides
 			// `&mut self`, and each method calling that one.
@@ -3091,7 +3370,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				if (signature.drops) {
 					if (programShared.has(name.slice(0, dot))) {
 						throw new Error(
-							`the class \`${name.slice(0, dot)}\` implements \`Shared\` and has a \`[Symbol.dispose]()\` method: its last holder frees it`
+							`the class \`${name.slice(0, dot)}\` ${checkedClasses.has(name.slice(0, dot)) ? "is counted, by a `ReferenceCounted<T>` or `WeakReference<T>` of it," : "implements `Shared`"} and has a \`[Symbol.dispose]()\` method: its last holder frees it`
 						);
 					}
 					dropMethods.add(name.slice(0, dot));
@@ -3199,6 +3478,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				`${classPrefix(named)}ironclad.drop.${named}`,
 				drop
 			);
+			for (const name of layout.fields.keys()) {
+				if (!isWeakField(named, name)) continue;
+				throw new Error(
+					`the class \`${named}\` is given to JavaScript, which cannot tell whether what its \`WeakReference<T>\` \`${name}\` points at is still alive`
+				);
+			}
 			// A class's fields are typed: `addClass` refuses one that is not.
 			for (const field of layout.fields.values()) {
 				share(/** @type {string} */ (field.type));
@@ -3346,7 +3631,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			}
 			return exposed;
 		};
-		/** @type {Map<string, { prefix: string, globals: Map<string, string>, values: Map<string, number | bigint>, texts: Map<string, string>, enums: Set<string>, unreadable: Map<string, string>, mutable: Set<string>, regexps: Map<string, RegExpEntry> }>} */
+		/** @type {Map<string, { prefix: string, globals: Map<string, string>, values: Map<string, number | bigint>, texts: Map<string, string>, enums: Set<string>, unreadable: Map<string, string>, mutable: Set<string>, cells: Set<string>, regexps: Map<string, RegExpEntry> }>} */
 		const fileGlobals = new Map();
 
 		/**
@@ -3530,6 +3815,70 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			 */
 			const holdersAt = (type) =>
 				classIds.has(optionalBase(type) || type) ? 4 : 0;
+
+			/**
+			 * @param {() => ExpressionRef} instance an instance of a class held weakly, never absent
+			 * @param {string} type its class, or `T | null` of it
+			 * @returns {ExpressionRef} one more `WeakReference<C>` counted
+			 */
+			const countWeak = (instance, type) =>
+				module.i32.store(
+					holdersAt(type) + 4,
+					4,
+					instance(),
+					module.i32.add(
+						module.i32.load(holdersAt(type) + 4, 4, instance()),
+						module.i32.const(1)
+					)
+				);
+
+			/**
+			 * @param {string} type a class held weakly, or `T | null` of it
+			 * @returns {string} what lets go of a `WeakReference<C>`: the last frees the block of a dead instance
+			 */
+			const weakDrop = (type) => {
+				const at = holdersAt(type) + 4;
+				const drop = `ironclad.weak.drop.${at}`;
+				if (weakDrops.has(at)) return drop;
+				weakDrops.add(at);
+				separately(() => {
+					const instance = () => module.local.get(0, binaryen.i32);
+					const left = () => module.local.get(1, binaryen.i32);
+					module.addFunction(
+						drop,
+						binaryen.i32,
+						binaryen.none,
+						[binaryen.i32],
+						module.block(null, [
+							module.if(module.i32.eqz(instance()), module.return()),
+							module.i32.store(
+								at,
+								4,
+								instance(),
+								module.local.tee(
+									1,
+									module.i32.sub(
+										module.i32.load(at, 4, instance()),
+										module.i32.const(1)
+									),
+									binaryen.i32
+								)
+							),
+							module.if(
+								module.i32.eqz(
+									module.i32.or(left(), module.i32.load(at - 4, 4, instance()))
+								),
+								module.call(
+									`${HEAP_PREFIX}release`,
+									[instance()],
+									binaryen.none
+								)
+							)
+						])
+					);
+				})();
+				return drop;
+			};
 
 			/**
 			 * @param {string} className a class
@@ -3980,9 +4329,24 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				})();
 				storeOf(global);
 			};
+			// Each static typed `RefCell<T>`, written with its borrows checked.
+			/** @type {Set<string>} */
+			const cellGlobals = new Set();
 			// Each static declared `Mutable<T>`, Rust's `static mut`: lent mutably.
 			/** @type {Set<string>} */
 			const mutableStatics = new Set();
+			/**
+			 * @param {string} name a static
+			 * @param {number} start where its declaration starts
+			 */
+			const addCell = (name, start) => {
+				const written = code.slice(code.lastIndexOf("/**", start), start);
+				if (!/\*\/\s*$/.test(written) || !CELL_FIELD_REGEXP.test(written)) {
+					return;
+				}
+				cellGlobals.add(name);
+				mutableStatics.add(name);
+			};
 			// The top-level statements the start function runs, tables' declarations among them.
 			/** @type {Set<number>} */
 			const topLevel = new Set();
@@ -4087,6 +4451,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					if (why !== undefined) unreadable.set(local, why);
 					// A `Mutable<T>` static stays one under the name this file gives it.
 					if (theirs.mutable.has(origin.name)) mutableStatics.add(local);
+					if (theirs.cells.has(origin.name)) cellGlobals.add(local);
 					if (theirs.enums.has(origin.name)) enums.add(local);
 					// A regular expression another file declares, run as it runs there;
 					// one keeping a `lastIndex` keeps it there, which this file cannot reach.
@@ -4350,6 +4715,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						if (facts.mutable.has(rangeKey(site, id))) {
 							mutableStatics.add(site.name(id));
 						}
+						addCell(site.name(id), site.start(statement));
 
 						topLevel.add(statement);
 						module.addGlobal(
@@ -4550,6 +4916,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						mutableGlobals.add(prefix + name);
 						mutableStatics.add(name);
 						addRawState(name, type, site.start(statement));
+						addCell(name, site.start(statement));
 						module.addGlobal(
 							prefix + name,
 							binaryen.i32,
@@ -4626,6 +4993,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						mutableGlobals.add(prefix + name);
 						mutableStatics.add(name);
 						addRawState(name, type, site.start(statement));
+						addCell(name, site.start(statement));
 						// A table the start function builds is its own from then on.
 						if (!keptRaw.has(name)) {
 							storeOf(prefix + name).owns.add(`${prefix}ironclad.start`);
@@ -4772,6 +5140,14 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							)
 						);
 					}
+					// Dead from here on: what it owns goes, its block once no weak one points at it.
+					if (programWeak.has(className)) {
+						const at = holdersAt(className);
+						code.push(
+							module.i32.store(at, 4, instance(), module.i32.const(0)),
+							countWeak(instance, className)
+						);
+					}
 					for (const [field, { offset, type }] of fields) {
 						if (type !== null && boxedOf(optionalBase(type) || type) !== null) {
 							code.push(
@@ -4795,6 +5171,17 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						if (!isOwned(type) && !isText(type)) continue;
 						if (isStaticField(className, field)) continue;
 						if (isRawField(className, field)) continue;
+						if (isBorrowField(className, field)) continue;
+						if (isWeakField(className, field)) {
+							code.push(
+								module.call(
+									weakDrop(/** @type {string} */ (type)),
+									[module.i32.load(offset, 4, instance())],
+									binaryen.none
+								)
+							);
+							continue;
+						}
 						if (isText(type)) events.push(FREES + field);
 						code.push(
 							releaseValue(
@@ -4804,7 +5191,13 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						);
 					}
 					code.push(
-						module.call(`${HEAP_PREFIX}release`, [instance()], binaryen.none)
+						module.call(
+							programWeak.has(className)
+								? weakDrop(className)
+								: `${HEAP_PREFIX}release`,
+							[instance()],
+							binaryen.none
+						)
 					);
 					const family = classIds.has(className);
 					const shared = programShared.has(className);
@@ -5528,6 +5921,18 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					if (site.type(node) !== NodeType.MemberExpression) {
 						return false;
 					}
+					// What a weak one gives is a holder of its own, never lent.
+					if (
+						!site.flag(Flag.computed, node) &&
+						isWeakField(
+							facts.types.get(
+								rangeKey(site, site.field(0, Field.object, node))
+							) || null,
+							site.name(site.field(0, Field.property, node))
+						)
+					) {
+						return false;
+					}
 					let root = site.field(0, Field.object, node);
 					while (
 						site.type(root) === NodeType.MemberExpression &&
@@ -5705,10 +6110,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 * @param {number=} from where its value starts, borrows from before it left out
 				 */
 				const bindStates = (binding, from = 0) => {
+					const owns = binding.mode === "own" || binding.owned;
 					if (
 						openStates.length === 0 ||
-						binding.mode === "own" ||
-						binding.owned ||
+						(owns && !isBorrowing(binding.type)) ||
 						binding.name === "" ||
 						!mayBorrow(binding.type)
 					) {
@@ -5722,8 +6127,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						...(boundStates.get(origin) || []),
 						...passed.map((loan) => ({ ...loan }))
 					]);
-					for (const { state, lender, at } of passed) {
-						openState(state, lender, at);
+					for (const loan of passed) loan.borrowed = -1;
+					for (const { state, lender, at, mutable } of passed) {
+						openState(state, lender, at, mutable);
 						heldStates.push({
 							loan: /** @type {StateLoan} */ (openStates.pop()),
 							last: tree.homes.has(binding) ? Infinity : last,
@@ -6357,10 +6763,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						if (startup && i === 0 && statics.has(name)) {
 							events.push(`${READS}${prefix}${name}`);
 						}
-						for (const { state, lender } of boundStates.get(
+						for (const { state, lender, mutable } of boundStates.get(
 							originOf(binding)
 						) || []) {
-							openState(state, lender, site.start(node));
+							openState(state, lender, site.start(node), mutable);
 						}
 						return binding;
 					}
@@ -6368,7 +6774,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					if (type !== undefined) {
 						// A table is a static: lent, never moved or written, as Rust's `static`.
 						const mutable = mutableStatics.has(name);
-						if (rawGlobals.has(name)) {
+						if (cellGlobals.has(name)) {
+							openCell(globalName(name), site.start(node));
+						} else if (rawGlobals.has(name)) {
 							openState(globalName(name), null, site.start(node));
 						}
 						return {
@@ -7410,13 +7818,14 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 */
 				const lower = (given, hint) => {
 					const { at } = lowering;
+					const open = openStates.length;
 					lowering.at = site.start(given);
 					const lowered = holdFunction(
 						liveOf(given),
 						lowerExpression(given, hint)
 					);
 					// A number, boolean or string read of it borrows nothing on.
-					if (!mayBorrow(lowered.type)) closeStates(lowering.at);
+					if (!mayBorrow(lowered.type)) closeStates(lowering.at, open);
 					lowering.at = at;
 					return lowered;
 				};
@@ -8097,16 +8506,18 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							return result;
 						}
 						case NodeType.MemberExpression:
-							return dictionaryOf(node) === null
-								? lowerMember(node)
-								: lowerTableCall(
-										node,
-										site.field(0, Field.object, node),
-										/** @type {string} */ (dictionaryOf(node)),
-										"get",
-										[site.field(0, Field.property, node)],
-										true
-									);
+							return isWeakRead(node)
+								? upgraded(lowerMember(node))
+								: dictionaryOf(node) === null
+									? lowerMember(node)
+									: lowerTableCall(
+											node,
+											site.field(0, Field.object, node),
+											/** @type {string} */ (dictionaryOf(node)),
+											"get",
+											[site.field(0, Field.property, node)],
+											true
+										);
 						case NodeType.ThisExpression:
 							if (thisType === null) throw notSupported(node);
 							return {
@@ -8822,6 +9233,30 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 */
 				const lastUseOf = (bound, declared) => {
 					let last = declared;
+					// Past its block another may have its name.
+					let limit = site.end(fn);
+					for (let inner = fn; inner !== 0;) {
+						let holder = 0;
+						for (const child of site.children(inner)) {
+							if (site.start(child) <= declared && declared < site.end(child)) {
+								holder = child;
+							}
+						}
+						inner = holder;
+						if (inner === 0) break;
+						const type = site.type(inner);
+						if (
+							type === NodeType.BlockStatement ||
+							type === NodeType.SwitchStatement ||
+							type === NodeType.ForStatement ||
+							type === NodeType.ForOfStatement ||
+							type === NodeType.ForInStatement ||
+							type === NodeType.ArrowFunctionExpression ||
+							type === NodeType.FunctionExpression
+						) {
+							limit = site.end(inner);
+						}
+					}
 					/**
 					 * @param {number} node a node
 					 * @param {number} loopEnd the end of the outermost loop it repeats in, `-1` outside one
@@ -8847,7 +9282,22 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									(init !== 0 && site.end(init) >= declared))
 									? site.end(child)
 									: loopEnd;
-							if (type === NodeType.Identifier && site.name(child) === bound) {
+							// `x.name` and `{ name: … }` name a member, not the `const`.
+							const names =
+								(site.type(node) === NodeType.MemberExpression &&
+									!site.flag(Flag.computed, node) &&
+									child === site.field(0, Field.property, node)) ||
+								(site.type(node) === NodeType.Property &&
+									!site.flag(Flag.computed, node) &&
+									site.start(site.field(0, Field.value, node)) !==
+										site.start(child) &&
+									child === site.field(0, Field.key, node));
+							if (
+								type === NodeType.Identifier &&
+								site.start(child) < limit &&
+								!names &&
+								site.name(child) === bound
+							) {
 								last = Math.max(last, end, site.end(child));
 							}
 							visit(child, end);
@@ -8871,6 +9321,54 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						else heldStates[count++] = held;
 					}
 					heldStates.length = count;
+				};
+
+				/**
+				 * Rests each borrow of module state or a cell no path from an `if`'s first
+				 * side uses, `if (list === undefined) map.set(k, [x]); else list.push(x);`,
+				 * as Rust's borrows live only where a use is reached.
+				 * @param {number} consequent the first side
+				 * @param {number} alternate the other, `0` for none
+				 * @returns {() => void} what resumes them once the first is lowered
+				 */
+				const restStates = (consequent, alternate) => {
+					let last = consequent;
+					while (site.type(last) === NodeType.BlockStatement) {
+						const count = site.fieldCount(Field.body, last);
+						if (count === 0) break;
+						last = site.field(count - 1, Field.body, last);
+					}
+					const leaves =
+						tries.length === 0 &&
+						finalizers.length === 0 &&
+						(site.type(last) === NodeType.ReturnStatement ||
+							site.type(last) === NodeType.ThrowStatement);
+					/**
+					 * @param {number} node a node
+					 * @param {string} named a name
+					 * @returns {boolean} whether it is in it
+					 */
+					const names = (node, named) =>
+						(site.type(node) === NodeType.Identifier &&
+							site.name(node) === named) ||
+						[...site.children(node)].some((child) => names(child, named));
+					const rested = heldStates.filter(
+						(held) =>
+							(leaves ||
+								(alternate !== 0 &&
+									held.last > site.start(alternate) &&
+									held.last <= site.end(alternate))) &&
+							!names(consequent, held.binding.name)
+					);
+					for (const { loan } of rested) loan.to = events.length;
+					return () => {
+						for (const held of rested) {
+							if (held.last <= site.end(consequent)) continue;
+							const { state, lender, at, mutable } = held.loan;
+							openState(state, lender, at, mutable);
+							held.loan = /** @type {StateLoan} */ (openStates.pop());
+						}
+					};
 				};
 
 				/**
@@ -9523,6 +10021,21 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				const placeOf = (node, writes = false) => {
 					const object = site.field(0, Field.object, node);
 					const written = typeAt(object);
+					const read = facts.types.get(rangeKey(site, node)) || null;
+					if (
+						!writes &&
+						!site.flag(Flag.computed, node) &&
+						read !== null &&
+						mayBorrow(read)
+					) {
+						const field = site.name(site.field(0, Field.property, node));
+						// What a weak one gives is held until the statement ends.
+						for (const cell of isWeakField(written, field)
+							? []
+							: cellsOf(written, field)) {
+							openCell(cell, site.start(node));
+						}
+					}
 					const base = optionalBase(written);
 					const type = base === null ? written : base;
 					/**
@@ -10235,6 +10748,288 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				};
 
 				/**
+				 * @param {number} node what goes where a `Borrowed<T, "a">` is kept
+				 * @returns {boolean} whether it outlives the call: a parameter naming a lifetime, a static, or nothing
+				 */
+				const isOutliving = (node) => {
+					if (isUndefined(node)) return true;
+					if (site.type(node) !== NodeType.Identifier) return false;
+					const named = site.name(node);
+					if (!lookupLocal(named)) {
+						return statics.has(named) && !mutableStatics.has(named);
+					}
+					if (signature.outlives === undefined) return false;
+					const scope = scopeOf(named);
+					return signature.outlives.some(
+						(lifetime, i) =>
+							lifetime !== null &&
+							scope === scopes[0] &&
+							site.type(site.field(i, Field.params, fn)) ===
+								NodeType.Identifier &&
+							site.name(site.field(i, Field.params, fn)) === named
+					);
+				};
+
+				/**
+				 * Keeps what a constructor is lent in a field, Rust's `&'a T`: the
+				 * instance's owner keeps it borrowed for as long as the instance is used.
+				 * @param {number} target the field
+				 * @param {number} right the value
+				 * @param {string} type the field's type
+				 * @returns {ExpressionRef} the pointer
+				 */
+				const keptBorrow = (target, right, type) => {
+					const field = site.name(site.field(0, Field.property, target));
+					if (
+						name !== `${thisType}.constructor` ||
+						site.type(site.field(0, Field.object, target)) !==
+							NodeType.ThisExpression
+					) {
+						throw new Refusal(
+							`\`${field}\` keeps a \`Borrowed<T, "a">\`, which only its constructor sets: make a new instance instead`,
+							site.start(target)
+						);
+					}
+					const node = liveOf(right);
+					if (!isOutliving(node)) {
+						borrowError(
+							"E0621",
+							`explicit lifetime required in the type of what \`${field}\` is given: a parameter typed \`Borrowed<T, "a">\``,
+							node
+						);
+						return module.i32.const(0);
+					}
+					const at = signature.parameters.findIndex(
+						(_, i) =>
+							site.type(node) === NodeType.Identifier &&
+							site.type(site.field(i, Field.params, fn)) ===
+								NodeType.Identifier &&
+							site.name(site.field(i, Field.params, fn)) === site.name(node)
+					);
+					if (at !== -1 && signature.modes[at] === "borrowMut") {
+						throw new Refusal(
+							`\`${field}\` keeping a \`MutablyBorrowed<T, "a">\` is not supported yet: lend it to each method instead`,
+							site.start(target)
+						);
+					}
+					return isUndefined(node) ? module.i32.const(0) : valueAs(node, type);
+				};
+
+				// The `const` whose `new` is being lowered, which may borrow what it is given.
+				/** @type {{ init: number, named: string, declared: number } | null} */
+				let borrower = null;
+				/**
+				 * Lends a new instance what its constructor keeps, for as long as the
+				 * \`const\` it is made for is used, as Rust's \`Parser<'a>\`.
+				 * @param {number} node the \`new\`
+				 * @param {string} made its class
+				 * @param {Signature | undefined} constructor its constructor
+				 */
+				const lendBorrower = (node, made, constructor) => {
+					if (!isBorrowing(made)) return;
+					if (borrower === null || borrower.init !== node) {
+						throw new Refusal(
+							`a \`${made}\` keeps a \`Borrowed<T, "a">\`: make it as the value of a \`const\`, whose uses tell how long that is borrowed`,
+							site.start(node)
+						);
+					}
+					const outlives = (constructor && constructor.outlives) || [];
+					for (const [i, lifetime] of outlives.entries()) {
+						if (
+							lifetime === null ||
+							i >= site.fieldCount(Field.arguments, node)
+						) {
+							continue;
+						}
+						const arg = liveOf(site.field(i, Field.arguments, node));
+						if (isUndefined(arg)) continue;
+						const place =
+							(site.type(arg) === NodeType.Identifier ||
+								site.type(arg) === NodeType.MemberExpression ||
+								site.type(arg) === NodeType.ThisExpression) &&
+							!isWeakRead(arg)
+								? placeName(arg)
+								: null;
+						if (place === null) {
+							borrowError(
+								"E0716",
+								`temporary value dropped while borrowed: keep what the \`${made}\` borrows in a \`const\` first`,
+								arg
+							);
+							continue;
+						}
+						const root = startOf(place);
+						if (root === "this" || scopeOf(root) !== null) {
+							lendTo(place, borrower.named, borrower.declared);
+						} else if (
+							mutableStatics.has(root) &&
+							!cellGlobals.has(root) &&
+							!rawGlobals.has(root)
+						) {
+							throw new Refusal(
+								`\`${root}\` is a \`Mutable<T>\` static, whose borrows go unchecked: type it \`RefCell<T>\` to lend it to a \`${made}\``,
+								site.start(arg)
+							);
+						}
+					}
+				};
+
+				/**
+				 * Refuses moving an instance holding a \`Borrowed<T, "a">\` out of its \`const\`.
+				 * @param {string} type the type of what moves
+				 * @param {number} node where
+				 */
+				const refuseBorrower = (type, node) => {
+					if (!isBorrowing(type)) return;
+					throw new Refusal(
+						`a \`${unwrapped(type) || type}\` keeps a \`Borrowed<T, "a">\`, so it stays in the \`const\` it is made for: lend it, as \`Borrowed<T>\`, instead of moving it`,
+						site.start(node)
+					);
+				};
+
+				/**
+				 * @param {number} place a place written or lent mutably
+				 * @param {boolean} whole whether the place itself is, not what holds it
+				 * @returns {string | null} the \`Borrowed<T, "a">\` field it is reached through, \`null\` for none
+				 */
+				const behindBorrow = (place, whole) => {
+					if (borrowFields.size === 0) return null;
+					let node =
+						whole || site.type(place) !== NodeType.MemberExpression
+							? place
+							: site.field(0, Field.object, place);
+					for (;;) {
+						if (site.type(node) !== NodeType.MemberExpression) {
+							const receiver = tableReceiver(node);
+							if (receiver === node) return null;
+							node = receiver;
+							continue;
+						}
+						if (isShared(facts.types.get(rangeKey(site, node)) || null)) {
+							return null;
+						}
+						const object = site.field(0, Field.object, node);
+						const field = site.name(site.field(0, Field.property, node));
+						if (
+							!site.flag(Flag.computed, node) &&
+							isBorrowField(
+								facts.types.get(rangeKey(site, object)) || null,
+								field
+							)
+						) {
+							return field;
+						}
+						node = object;
+					}
+				};
+
+				/**
+				 * Points a `WeakReference<C>` field at an instance another holds, as
+				 * Rust's `Rc::downgrade`: nothing moves, and no holder is counted.
+				 * @param {ExpressionRef} address where the field is
+				 * @param {number} right the instance, perhaps `null`
+				 * @param {string} type the field's type
+				 * @returns {ExpressionRef} the store
+				 */
+				const storeWeak = (address, right, type) => {
+					const node = liveOf(right);
+					if (
+						site.type(node) === NodeType.NewExpression ||
+						(site.type(node) === NodeType.CallExpression && !isStaticCall(node))
+					) {
+						throw new Refusal(
+							"nothing holds what this `WeakReference<T>` is given, so it is dead once the statement ends: keep it in a `const` or a field first",
+							site.start(node)
+						);
+					}
+					const where = addLocal(binaryen.i32);
+					const next = addLocal(binaryen.i32);
+					const old = addLocal(binaryen.i32);
+					const get = () => module.local.get(next, binaryen.i32);
+					return module.block(null, [
+						module.local.set(where, address),
+						module.local.set(
+							next,
+							isUndefined(node) ? module.i32.const(0) : valueAs(node, type)
+						),
+						module.if(get(), countWeak(get, type)),
+						module.local.set(
+							old,
+							module.i32.load(0, 4, module.local.get(where, binaryen.i32))
+						),
+						module.i32.store(
+							0,
+							4,
+							module.local.get(where, binaryen.i32),
+							get()
+						),
+						module.call(
+							weakDrop(type),
+							[module.local.get(old, binaryen.i32)],
+							binaryen.none
+						)
+					]);
+				};
+
+				/**
+				 * @param {number} node an expression
+				 * @returns {boolean} whether it is a `WeakReference<C>` field
+				 */
+				const isWeakRead = (node) =>
+					weakFields.size > 0 &&
+					site.type(node) === NodeType.MemberExpression &&
+					!site.flag(Flag.computed, node) &&
+					isWeakField(
+						facts.types.get(
+							rangeKey(site, site.field(0, Field.object, node))
+						) || null,
+						site.name(site.field(0, Field.property, node))
+					);
+
+				/**
+				 * Reads a `WeakReference<C>` field, as Rust's `upgrade().unwrap()`: held
+				 * until the statement ends, one whose instance is gone stopping the program.
+				 * @param {Lowered} read the field read
+				 * @returns {Lowered} the instance, or `null`
+				 */
+				const upgraded = ({ expression, type }) => {
+					const temporary = addLocal(binaryen.i32);
+					const get = () => module.local.get(temporary, binaryen.i32);
+					const at = holdersAt(type);
+					pendingOwned.push([temporary, type]);
+					unwound(temporary, type);
+					return {
+						expression: module.block(
+							null,
+							[
+								module.local.set(temporary, expression),
+								module.if(
+									get(),
+									module.block(null, [
+										module.if(
+											module.i32.eqz(module.i32.load(at, 4, get())),
+											stop()
+										),
+										module.i32.store(
+											at,
+											4,
+											get(),
+											module.i32.add(
+												module.i32.load(at, 4, get()),
+												module.i32.const(1)
+											)
+										)
+									])
+								),
+								get()
+							],
+							binaryen.i32
+						),
+						type
+					};
+				};
+
+				/**
 				 * Writes an owning field: the new value moves in, then the old one,
 				 * if any, is freed, as Rust drops a field's value when it is replaced.
 				 * @param {number} target `instance.field`
@@ -10259,6 +11054,23 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						keepStates(site.start(right));
 						return {
 							expression: module.i32.store(0, 4, address, value),
+							type: "void"
+						};
+					}
+					if (isBorrowField(holder, field)) {
+						return {
+							expression: module.i32.store(
+								0,
+								4,
+								address,
+								keptBorrow(target, right, type)
+							),
+							type: "void"
+						};
+					}
+					if (isWeakField(holder, field)) {
+						return {
+							expression: storeWeak(address, right, type),
 							type: "void"
 						};
 					}
@@ -10362,6 +11174,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				const keepStates = (from) => {
 					const passed = openStates.filter(({ at }) => at >= from);
 					if (passed.length === 0) return;
+					for (const loan of passed) loan.borrowed = -1;
 					const kept = keptStates.get(lowering.owner) || [];
 					keptStates.set(lowering.owner, [...kept, ...passed]);
 				};
@@ -10918,6 +11731,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						written.global === null &&
 						written.mode === "own"
 					) {
+						noteWrite(written.name);
 						if (isLent(written.name, site.start(node))) {
 							borrowError(
 								"E0506",
@@ -11818,6 +12632,23 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						const constructor = /** @type {Signature} */ (
 							programMethods.get(constructorName)
 						);
+						for (const [i, lifetime] of (isBorrowing(parent)
+							? constructor.outlives || []
+							: []
+						).entries()) {
+							if (
+								lifetime === null ||
+								i >= args.length ||
+								isOutliving(liveOf(args[i]))
+							) {
+								continue;
+							}
+							borrowError(
+								"E0621",
+								'explicit lifetime required in the type of what `super` keeps: a parameter typed `Borrowed<T, "a">`',
+								args[i]
+							);
+						}
 						return {
 							expression: module.call(
 								methodName(constructorName),
@@ -12349,12 +13180,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						usesLists = true;
 						const array = addLocal(binaryen.i32);
 						const get = () => module.local.get(array, binaryen.i32);
-						const lent = lendValue(
-							object,
-							/** @type {string} */ (receiver),
-							"borrowMut",
-							[]
-						);
+						const lent = lendWorked(object, /** @type {string} */ (receiver));
 						if (property === "push") {
 							return {
 								expression: module.block(
@@ -13508,6 +14334,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					lowerStatement(statement);
 					flushTemps();
 					const lent = lookup(site.name(id), id);
+					closeStates(site.start(statement));
+					const held = heldStates.filter(({ binding }) => binding === lent);
+					for (const { loan } of held) loan.to = events.length;
 					// Its loan, the last one taken, rests while it is absent.
 					const loan = loans[loans.length - 1];
 					const { lentAt } = loan;
@@ -13576,6 +14405,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									).expression
 						)
 					);
+					closeStates(site.start(statement));
+					for (const entry of held) {
+						const { state, lender, at, mutable } = entry.loan;
+						openState(state, lender, at, mutable);
+						entry.loan = /** @type {StateLoan} */ (openStates.pop());
+					}
 					absent = false;
 					jump(joinBlock);
 					current = joinBlock;
@@ -13699,6 +14534,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						!isOwned(type) ||
 						site.type(init) !== NodeType.MemberExpression ||
 						site.flag(Flag.computed, init) ||
+						isWeakRead(init) ||
 						site.type(write) !== NodeType.AssignmentExpression ||
 						site.textOf(Part.operator, write) !== "=" ||
 						!(
@@ -13712,7 +14548,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						return false;
 					}
 					checkWritable(init);
-					const { address } = placeOf(init);
+					const { address } = placeOf(init, true);
 					const where = addLocal(binaryen.i32);
 					const local = addLocal(binaryen.i32);
 					const get = (/** @type {number} */ index) =>
@@ -14400,8 +15236,171 @@ const buildModule = (binaryen, code, file, filename, options) => {
 
 				// What each enclosing `for…of` lends while its body runs, and each value
 				// `map.get` lent while its binding is used, as places: `list`, `this.items`.
-				/** @type {{ place: string, lentAt: (at: number) => boolean }[]} */
+				/** @type {PlaceLoan[]} */
 				const loans = [];
+				/**
+				 * @param {string} place a place
+				 * @returns {string} the name it starts from
+				 */
+				const startOf = (place) => {
+					const dot = place.indexOf(".");
+					return dot === -1 ? place : place.slice(0, dot);
+				};
+				/**
+				 * @param {string} named a name
+				 * @returns {Map<string, Binding> | null} the innermost scope binding it, `null` where none here does
+				 */
+				const scopeOf = (named) => {
+					for (let i = scopes.length - 1; i >= 0; i--) {
+						if (scopes[i].has(named)) return scopes[i];
+					}
+					return null;
+				};
+				/**
+				 * Lends a place to a name for as long as the name is used, itself or
+				 * through a closure made of it.
+				 * @param {string | null} place the place
+				 * @param {string} named the name
+				 * @param {number} declared where its declaration ends
+				 */
+				const lendTo = (place, named, declared) => {
+					if (place === null) return;
+					/** @type {[string, number][] | null} */
+					let closures = null;
+					loans.push({
+						place,
+						named,
+						scope: scopes[scopes.length - 1],
+						from: scopeOf(startOf(place)),
+						lentAt: (at) => {
+							if (usedAfter(named, declared, at)) return true;
+							closures = closures || closuresOf(named, declared);
+							return closures.some(([closed, end]) =>
+								usedAfter(closed, end, at)
+							);
+						}
+					});
+				};
+				/**
+				 * @param {string} named a name
+				 * @param {number} declared where its declaration ends
+				 * @returns {[string, number][]} each closure declared after it that reads it, itself or through another, by name, and where its declaration ends
+				 */
+				const closuresOf = (named, declared) => {
+					/** @type {Map<string, number>} */
+					const found = new Map();
+					/**
+					 * @param {number} node a node
+					 * @param {Set<string>} read names
+					 * @returns {boolean} whether it reads one
+					 */
+					const reads = (node, read) =>
+						(site.type(node) === NodeType.Identifier &&
+							read.has(site.name(node))) ||
+						[...site.children(node)].some((child) => reads(child, read));
+					/**
+					 * @param {number} node a node
+					 */
+					const visit = (node) => {
+						for (const child of site.children(node)) {
+							if (site.end(child) <= declared) continue;
+							const type = site.type(child);
+							const init =
+								type === NodeType.VariableDeclarator
+									? site.field(0, Field.init, child)
+									: 0;
+							const closed =
+								type === NodeType.FunctionDeclaration ||
+								(init !== 0 &&
+									(site.type(init) === NodeType.ArrowFunctionExpression ||
+										site.type(init) === NodeType.FunctionExpression));
+							const id = closed ? site.field(0, Field.id, child) : 0;
+							if (
+								id !== 0 &&
+								site.type(id) === NodeType.Identifier &&
+								site.start(child) >= declared &&
+								!found.has(site.name(id)) &&
+								reads(child, new Set([named, ...found.keys()]))
+							) {
+								found.set(site.name(id), site.end(child));
+							}
+							visit(child);
+						}
+					};
+					// One declared before the closure it calls is found the next time round.
+					for (let known = -1; known !== found.size;) {
+						known = found.size;
+						visit(fn);
+					}
+					return [...found];
+				};
+				/**
+				 * @param {PlaceLoan} loan a loan
+				 * @param {number} at a point
+				 * @param {Set<PlaceLoan>=} seen those asked already
+				 * @returns {boolean} whether the name it is lent to is used after, or one lent from that
+				 */
+				const isActive = (loan, at, seen = new Set()) =>
+					loan.lentAt(at) ||
+					loans.some((other) => {
+						if (
+							other === loan ||
+							other.from !== loan.scope ||
+							startOf(other.place) !== loan.named ||
+							seen.has(other)
+						) {
+							return false;
+						}
+						seen.add(other);
+						return isActive(other, at, seen);
+					});
+				/**
+				 * Notes a write of what a function around this closure declares, which
+				 * its caller's borrows of that may not outlive.
+				 * @param {string | null} place the place written
+				 */
+				const noteWrite = (place) => {
+					if (closure === null || place === null) return;
+					const named = startOf(place);
+					const scope = scopeOf(named);
+					const binding = scope === null ? undefined : scope.get(named);
+					const captured = closure.captures.get(named);
+					if (
+						binding === undefined ||
+						captured === undefined ||
+						originOf(binding) !== originOf(captured)
+					) {
+						return;
+					}
+					closure.lifted.writes.set(place, originOf(captured));
+				};
+				/**
+				 * @param {string} place a place
+				 * @param {string} other another
+				 * @returns {boolean} whether one holds the other, or they are one
+				 */
+				const overlaps = (place, other) =>
+					place === other ||
+					other.startsWith(`${place}.`) ||
+					place.startsWith(`${other}.`);
+				/**
+				 * @param {string} named a local
+				 * @returns {string[]} the places lent to it, itself or through another local
+				 */
+				const lentTo = (named) => {
+					/** @type {Set<string>} */
+					const places = new Set();
+					const names = new Set([named]);
+					for (const name of names) {
+						const scope = scopeOf(name);
+						for (const loan of loans) {
+							if (loan.named !== name || loan.scope !== scope) continue;
+							places.add(loan.place);
+							names.add(startOf(loan.place));
+						}
+					}
+					return [...places];
+				};
 
 				/**
 				 * @param {number} node an expression
@@ -14514,11 +15513,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				const isLent = (place, at) =>
 					place !== null &&
 					loans.some(
-						(loan) =>
-							loan.lentAt(at) &&
-							(loan.place === place ||
-								loan.place.startsWith(`${place}.`) ||
-								place.startsWith(`${loan.place}.`))
+						(loan) => overlaps(place, loan.place) && isActive(loan, at)
 					);
 
 				// `this` in a method: a borrow, mutable in a constructor or `&mut self` method.
@@ -14739,6 +15734,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				const moveValue = (node, lent) => {
 					const binding = bindingOf(node);
 					if (binding === null) return ownedValue(node, typeAt(node));
+					refuseBorrower(binding.type, node);
 					// A `Shared` instance is copied, one more holder, as Rust's `Rc::clone`.
 					if (isShared(typeAt(node))) return sharedCopy(node);
 					const empty =
@@ -14765,7 +15761,11 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					}
 					if (binding.using === true) usingMoved(binding, node);
 					if (
-						lent.some(({ index }) => index === binding.index) ||
+						lent.some(
+							({ index, name: other }) =>
+								index === binding.index ||
+								lentTo(other).some((from) => overlaps(from, binding.name))
+						) ||
 						isLent(binding.name, site.start(node))
 					) {
 						borrowError(
@@ -14837,7 +15837,21 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						site.type(node) === NodeType.MemberExpression
 							? site.field(0, Field.object, node)
 							: tableReceiver(node);
-					if (isStaticCall(node)) return staticValue(node, type);
+					if (isStaticCall(node)) {
+						const lentBack = staticValue(node, type);
+						if (kind === "borrowMut") changesCell(node, false);
+						const callee = site.field(0, Field.callee, node);
+						if (site.type(callee) === NodeType.MemberExpression) {
+							const lender = site.field(0, Field.object, callee);
+							const place = isBorrowing(typeAt(lender))
+								? placeName(lender)
+								: null;
+							if (place !== null) {
+								lent.push({ index: -1, name: startOf(place), kind: "borrow" });
+							}
+						}
+						return lentBack;
+					}
 					// `S.items[i]` is lent through `S`, the place's root, as Rust borrows it;
 					// `this.stack[i].declared` through `this`, an array's item as a field.
 					let root = holder;
@@ -14882,6 +15896,33 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							site.start(node)
 						);
 					}
+					// What a `RefCell<T>` holds is written through any borrow, checked apart.
+					const written = kind === "borrowMut" ? cellOf(node) : null;
+					const lendable = () => {
+						if (binding === thisBinding && holder === node) {
+							return module.local.get(0, binaryen.i32);
+						}
+						const value = valueAs(node, type);
+						if (kind === "borrowMut") changesCell(node, false);
+						return value;
+					};
+					if (written !== null && written.granted) {
+						lent.push({
+							index: binding.index,
+							name: binding.name,
+							kind: "borrow"
+						});
+						return lendable();
+					}
+					const lender = kind === "borrowMut" ? behindBorrow(node, true) : null;
+					if (lender !== null) {
+						borrowError(
+							"E0596",
+							`cannot borrow \`${placeName(node)}\` as mutable, as \`${lender}\` is behind a \`&\` reference`,
+							node
+						);
+						return lendable();
+					}
 					// A field lent, `grow(b.inner)`, is named whole, as rustc names it.
 					const lentPlace =
 						root === node ? binding.name : placeName(node) || binding.name;
@@ -14909,7 +15950,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						}
 					}
 					// A raw pointer's borrows go unchecked, as in `unsafe`.
-					if (binding.raw === true) return valueAs(node, type);
+					if (binding.raw === true) return lendable();
 					for (const other of lent) {
 						// Every static has index -1, so its name tells two apart.
 						if (other.index !== binding.index || other.name !== binding.name) {
@@ -14934,6 +15975,23 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						}
 					}
 					const place = placeName(node);
+					if (kind === "borrowMut") noteWrite(place);
+					// `f(items, scope)`: a name lent from what the same call borrows mutably.
+					const aliased =
+						kind === "borrowMut" && place !== null
+							? lent.find(
+									({ name: other }) =>
+										other !== binding.name &&
+										lentTo(other).some((from) => overlaps(from, place))
+								)
+							: undefined;
+					if (aliased !== undefined) {
+						borrowError(
+							"E0502",
+							`cannot borrow \`${place}\` as mutable because \`${aliased.name}\` borrows it as immutable`,
+							node
+						);
+					}
 					const conflict =
 						kind === "borrowMut"
 							? (fields === undefined || place === null
@@ -14954,10 +16012,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						);
 					}
 					lent.push({ index: binding.index, name: binding.name, kind });
-					if (binding === thisBinding && holder === node) {
-						return module.local.get(0, binaryen.i32);
-					}
-					return valueAs(node, type);
+					return lendable();
 				};
 
 				/**
@@ -15219,19 +16274,249 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				};
 
 				/**
+				 * Finds the `RefCell<T>` a place is written through, the innermost one, as
+				 * Rust borrows that one mutably and those around it shared.
+				 * @param {number} place `x.cell`, `x.cell[0].field` or a name
+				 * @returns {{ cells: string[], granted: boolean, whole: boolean, call: boolean, root: number }} the cells written, whether one lets any borrow write, whether it is the place itself, whether what a call lends is written, and what the place starts from
+				 */
+				const cellOf = (place) => {
+					/** @type {string[]} */
+					const cells = [];
+					let whole = false;
+					for (let node = liveOf(place); ;) {
+						if (site.type(node) === NodeType.MemberExpression) {
+							const object = site.field(0, Field.object, node);
+							if (!site.flag(Flag.computed, node)) {
+								const type = facts.types.get(rangeKey(site, object)) || null;
+								const field = site.name(site.field(0, Field.property, node));
+								if (
+									type !== null &&
+									facts.rawFields.has(`${unwrapped(type) || type}.${field}`)
+								) {
+									return { cells, granted: false, whole, call: false, root: 0 };
+								}
+								const found = cellsOf(type, field);
+								if (found.length > 0) {
+									if (node === place) whole = true;
+									cells.push(...found);
+								}
+								if (isCellField(type, field)) {
+									return { cells, granted: true, whole, call: false, root: 0 };
+								}
+							}
+							const reached = facts.types.get(rangeKey(site, node)) || null;
+							if (node !== place && isShared(reached)) {
+								return { cells, granted: false, whole, call: false, root: 0 };
+							}
+							node = object;
+							continue;
+						}
+						const receiver = tableReceiver(node);
+						if (receiver !== node) {
+							node = receiver;
+							continue;
+						}
+						const granted =
+							site.type(node) === NodeType.Identifier &&
+							!lookupLocal(site.name(node)) &&
+							cellGlobals.has(site.name(node));
+						if (granted) cells.push(globalName(site.name(node)));
+						return {
+							cells,
+							granted,
+							whole,
+							call: site.type(node) === NodeType.CallExpression,
+							root: node
+						};
+					}
+				};
+
+				// Where each field assigned right after a test found it empty starts.
+				/** @type {Set<number> | null} */
+				let fills = null;
+				/**
+				 * @param {number} place a field assigned to
+				 * @returns {boolean} whether a test just found it empty, `if (this.x === undefined) this.x = f();`: Rust's `OnceCell::get_or_init`, which no borrow of what it held meets
+				 */
+				const isFilled = (place) => {
+					if (fills === null) {
+						/** @type {Set<number>} */
+						const found = new Set();
+						/**
+						 * @param {number} node a node
+						 */
+						const visit = (node) => {
+							if (site.type(node) === NodeType.IfStatement) {
+								const test = site.field(0, Field.test, node);
+								let first = site.field(0, Field.consequent, node);
+								if (
+									site.type(first) === NodeType.BlockStatement &&
+									site.fieldCount(Field.body, first) > 0
+								) {
+									first = site.field(0, Field.body, first);
+								}
+								const store =
+									site.type(first) === NodeType.ExpressionStatement
+										? site.field(0, Field.expression, first)
+										: 0;
+								if (
+									store !== 0 &&
+									site.type(store) === NodeType.AssignmentExpression &&
+									site.textOf(Part.operator, store) === "=" &&
+									site.type(test) === NodeType.BinaryExpression &&
+									site.textOf(Part.operator, test) === "===" &&
+									isUndefined(site.field(0, Field.right, test))
+								) {
+									const tested = site.field(0, Field.left, test);
+									const left = site.field(0, Field.left, store);
+									const object =
+										site.type(tested) === NodeType.MemberExpression
+											? site.type(site.field(0, Field.object, tested))
+											: NodeType.Program;
+									if (
+										(object === NodeType.Identifier ||
+											object === NodeType.ThisExpression) &&
+										code.slice(site.start(tested), site.end(tested)) ===
+											code.slice(site.start(left), site.end(left))
+									) {
+										found.add(site.start(left));
+									}
+								}
+							}
+							for (const child of site.children(node)) visit(child);
+						};
+						visit(fn);
+						fills = found;
+					}
+					return fills.has(site.start(place));
+				};
+
+				/**
+				 * Notes that a place is written, as Rust's `borrow_mut()` of the cell it is
+				 * in: no other borrow of what that holds may be live then.
+				 * @param {number} place what is written
+				 * @param {boolean} assigned whether it is assigned to, not lent
+				 * @returns {boolean} whether a `RefCell<T>` lets any borrow write it
+				 */
+				const changesCell = (place, assigned) => {
+					if (!hasCells() && cellGlobals.size === 0) return false;
+					const { cells, granted, whole, call, root } = cellOf(place);
+					const start = site.start(place);
+					// A number, boolean or symbol replaced frees nothing a borrow reads.
+					const frees = !whole || !assigned || mayBorrow(typeAt(place));
+					// A constructor's `this` is new: only the constructor may have borrowed of it.
+					const isNew =
+						whole &&
+						assigned &&
+						name === `${thisType}.constructor` &&
+						site.type(place) === NodeType.MemberExpression &&
+						site.type(site.field(0, Field.object, place)) ===
+							NodeType.ThisExpression &&
+						stateLoans.every(
+							({ owner, state }) =>
+								owner !== lowering.owner ||
+								state === null ||
+								!cells.includes(state)
+						);
+					if (!frees || isNew || (whole && assigned && isFilled(place))) {
+						return granted;
+					}
+					const own = openStates.filter(({ at }) => at >= start);
+					/**
+					 * @param {string} event what is written
+					 * @param {(loan: StateLoan) => boolean} isOwn whether a borrow is the write's own
+					 */
+					const note = (event, isOwn) => {
+						for (const loan of own) {
+							if (isOwn(loan)) loan.skipped.push(events.length);
+						}
+						events.push(event);
+						placeEvent();
+					};
+					for (const cell of cells) {
+						cellStates.add(cell);
+						note(
+							(whole && assigned ? REPLACES : CHANGES) + cell,
+							({ state }) => state === cell
+						);
+					}
+					if (call) {
+						for (const { lender } of own) {
+							if (lender === null) continue;
+							note(CHANGES_LENT + lender, (loan) => loan.lender === lender);
+						}
+					}
+					// What a call lent, kept in a local that writes unchecked: written there.
+					const local =
+						root !== 0 && site.type(root) === NodeType.Identifier
+							? scopes.reduce(
+									/**
+									 * @param {Binding | undefined} found the innermost so far
+									 * @param {Map<string, Binding>} scope a scope
+									 * @returns {Binding | undefined} that of the name
+									 */
+									(found, scope) => scope.get(site.name(root)) || found,
+									undefined
+								)
+							: undefined;
+					if (local !== undefined && local.raw === true) {
+						const held = heldStates.filter(({ binding }) => binding === local);
+						for (const { state, lender } of boundStates.get(originOf(local)) ||
+							[]) {
+							for (const { loan } of held) loan.skipped.push(events.length);
+							note(
+								state === null ? CHANGES_LENT + lender : CHANGES + state,
+								(loan) => loan.state === state && loan.lender === lender
+							);
+						}
+					}
+					if (cells.length === 0 && !call) events.push(MUTATES);
+					if (!assigned) {
+						for (const loan of own) {
+							if (
+								call
+									? loan.lender !== null
+									: loan.state !== null && cells.includes(loan.state)
+							) {
+								loan.mutable = true;
+								loan.borrowed = -1;
+							}
+						}
+					}
+					return granted;
+				};
+
+				/**
+				 * Lends what a built-in method writes: Rust's two-phase borrow, shared
+				 * while the arguments are computed.
+				 * @param {number} given what the method is called on
+				 * @param {string} type its type
+				 * @param {number=} activates where the write is, past the call's arguments
+				 * @returns {ExpressionRef} the value lent
+				 */
+				const lendWorked = (given, type, activates) => {
+					const lent = lendValue(given, type, "borrowMut", [], activates);
+					for (const loan of openStates) {
+						if (loan.at >= site.start(given)) loan.mutable = false;
+					}
+					return lent;
+				};
+
+				/**
 				 * @param {number} target `binding.field` or `binding[index]` written to
 				 */
 				const checkWritable = (target) => {
 					const object = site.field(0, Field.object, target);
-					// A `RefCell<T>` field is written through any borrow, as Rust's `Cell::set`.
-					if (
-						!site.flag(Flag.computed, target) &&
-						CELL_FIELDS.has(
-							`${unwrapped(typeAt(object))}.${site.name(
-								site.field(0, Field.property, target)
-							)}`
-						)
-					) {
+					// A `RefCell<T>` field is written through any borrow, as Rust's `borrow_mut()`.
+					if (changesCell(target, true)) return;
+					noteWrite(placeName(target));
+					const lender = behindBorrow(target, false);
+					if (lender !== null) {
+						borrowError(
+							"E0594",
+							`cannot assign to \`${placeName(target)}\`, as \`${lender}\` is behind a \`&\` reference`,
+							target
+						);
 						return;
 					}
 					if (
@@ -15262,12 +16547,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						if (
 							!site.flag(Flag.computed, root) &&
 							heldClass !== null &&
-							(CELL_FIELDS.has(
+							facts.rawFields.has(
 								`${heldClass}.${site.name(site.field(0, Field.property, root))}`
-							) ||
-								facts.rawFields.has(
-									`${heldClass}.${site.name(site.field(0, Field.property, root))}`
-								))
+							)
 						) {
 							return;
 						}
@@ -15555,13 +16837,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					const code = [
 						module.local.set(
 							local,
-							lendValue(
-								object,
-								type,
-								writes ? "borrowMut" : "borrow",
-								[],
-								site.end(node)
-							)
+							writes
+								? lendWorked(object, type, site.end(node))
+								: lendValue(object, type, "borrow", [], site.end(node))
 						)
 					];
 					if (property === "clear" && args.length === 0) {
@@ -15941,7 +17219,17 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					const shared =
 						site.type(root) === NodeType.ThisExpression &&
 						!signature.mutatesThis;
-					return lendValue(node, type, shared ? "borrow" : "borrowMut", []);
+					// What a `RefCell<T>` holds is lent back shared too.
+					return lendValue(
+						node,
+						type,
+						shared ||
+							(site.type(node) !== NodeType.CallExpression &&
+								cellOf(node).granted)
+							? "borrow"
+							: "borrowMut",
+						[]
+					);
 				};
 
 				/**
@@ -16059,7 +17347,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					writesItems(object);
 					return {
 						expression: module.block(null, [
-							module.local.set(array, lendValue(object, type, "borrowMut", [])),
+							module.local.set(array, lendWorked(object, type)),
 							module.local.set(wanted, valueAs(right, "i32")),
 							module.loop(
 								`${label}.grow`,
@@ -16177,9 +17465,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					const code = [
 						module.local.set(
 							array,
-							fresh
-								? ownedValue(object, type)
-								: lendValue(object, type, "borrowMut", [])
+							fresh ? ownedValue(object, type) : lendWorked(object, type)
 						)
 					];
 					if (property === "set") {
@@ -16425,10 +17711,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								expression: module.block(
 									null,
 									[
-										module.local.set(
-											array,
-											lendValue(object, type, "borrowMut", [])
-										),
+										module.local.set(array, lendWorked(object, type)),
 										module.local.set(value, ownedItem(args[0], listed)),
 										storeAt(
 											listed,
@@ -16456,7 +17739,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							writesItems(object);
 							const wasm = wasmType(listed, binaryen);
 							const taken = addLocal(wasm);
-							const lent = lendValue(object, type, "borrowMut", []);
+							const lent = lendWorked(object, type);
 							const shifted = module.block(
 								null,
 								[
@@ -16510,10 +17793,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							writesItems(object);
 							return {
 								expression: module.block(null, [
-									module.local.set(
-										array,
-										lendValue(object, type, "borrowMut", [])
-									),
+									module.local.set(array, lendWorked(object, type)),
 									property === "reverse"
 										? module.call(
 												`${ARRAYS_PREFIX}arrayReverse`,
@@ -16590,10 +17870,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						const slot = addLocal(binaryen.i32);
 						return {
 							expression: module.block(null, [
-								module.local.set(
-									array,
-									lendValue(object, type, "borrowMut", [])
-								),
+								module.local.set(array, lendWorked(object, type)),
 								...added.map((local, i) =>
 									module.local.set(local, valueAs(args[i + 2], listed))
 								),
@@ -17315,6 +18592,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							name: site.name(name),
 							start: site.start(name)
 						});
+						closeStates(site.start(name));
 					}
 					flushTemps();
 				};
@@ -17436,13 +18714,11 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						);
 						const place = placeName(init);
 						for (const [name, key] of place === null ? [] : names) {
-							loans.push({
-								place:
-									fields === undefined
-										? /** @type {string} */ (place)
-										: `${place}.${key}`,
-								lentAt: (at) => usedAfter(site.name(name), declared, at)
-							});
+							lendTo(
+								fields === undefined ? place : `${place}.${key}`,
+								site.name(name),
+								declared
+							);
 						}
 					}
 					if (type !== whole) {
@@ -17464,6 +18740,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						) {
 							throw new Refusal(
 								"a variable needs a number type and an initial value",
+								site.start(name)
+							);
+						}
+						if (isWeakField(type, key)) {
+							throw new Refusal(
+								`\`${key}\` is a \`WeakReference<T>\`: read it by its field, \`x.${key}\``,
 								site.start(name)
 							);
 						}
@@ -17503,6 +18785,17 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							);
 						}
 						const owned = isOwned(bound);
+						for (const cell of mayBorrow(bound) && field !== undefined
+							? cellsOf(type, key)
+							: []) {
+							openCell(cell, site.start(name));
+							if (!owned || lent !== "borrowMut") continue;
+							const loan = openStates[openStates.length - 1];
+							loan.mutable = true;
+							loan.skipped.push(events.length);
+							events.push(CHANGES + cell);
+							placeEvent();
+						}
 						declare(scopes[scopes.length - 1], site.name(name), {
 							index: local,
 							type: bound,
@@ -18181,6 +19474,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					const parameters =
 						constructor === undefined ? [] : constructor.parameters;
 					if (count > parameters.length) throw notSupported(node);
+					lendBorrower(node, made, constructor);
 					const layout = /** @type {{ size: number }} */ (layouts.get(made));
 					const instance = addLocal(binaryen.i32);
 					const get = () => module.local.get(instance, binaryen.i32);
@@ -18749,6 +20043,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					const place = type === "string" ? null : placeName(source);
 					const loan = {
 						place: place === null ? "" : place,
+						named: "",
+						scope: scopes[scopes.length - 1],
+						from: place === null ? null : scopeOf(startOf(place)),
 						lentAt: () => true
 					};
 					if (place !== null) loans.push(loan);
@@ -18974,6 +20271,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						reads,
 						node: fn,
 						closures,
+						writes: new Map(),
 						consumes: new Set()
 					};
 					if (id !== 0) {
@@ -19118,6 +20416,19 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 */
 				const useReads = (called, node) => {
 					for (const consumed of called.consumes) consumeOnce(consumed, node);
+					for (const [place, origin] of called.writes) {
+						const scope = scopeOf(startOf(place));
+						const binding =
+							scope === null ? undefined : scope.get(startOf(place));
+						if (binding === undefined || originOf(binding) !== origin) continue;
+						noteWrite(place);
+						if (!isLent(place, site.start(node))) continue;
+						borrowError(
+							"E0502",
+							`cannot borrow \`${place}\` as mutable, which this closure does, because it is also borrowed as immutable`,
+							node
+						);
+					}
 					for (const read of called.reads) {
 						if (closure !== null) closure.lifted.reads.add(read);
 						const home = /** @type {Home} */ (tree.homes.get(read));
@@ -19453,6 +20764,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								site.start(node)
 							);
 						} else if (isMoved) {
+							refuseBorrower(type, node);
 							current.events.push({
 								kind: "move",
 								index: read.index,
@@ -21402,6 +22714,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							argument
 						);
 					} else if (moved !== null) {
+						refuseBorrower(moved.type, argument);
 						if (moved.using === true) usingMoved(moved, argument);
 						current.events.push({
 							kind: "move",
@@ -21440,8 +22753,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						mayBorrow(returns) &&
 						(lendsField || !isOwned(returns))
 					) {
-						for (const { state, lender, at } of openStates) {
+						for (const loan of openStates) {
+							const { state, lender, at } = loan;
 							if (at < site.start(argument)) continue;
+							loan.borrowed = -1;
 							if (state !== null) lentStates.states.add(state);
 							if (lender !== null) lentStates.lenders.add(lender);
 						}
@@ -21591,6 +22906,14 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								if (site.type(id) !== NodeType.Identifier) {
 									throw notSupported(id);
 								}
+								borrower =
+									init !== 0 && site.textOf(Part.kind, node) === "const"
+										? {
+												init,
+												named: site.name(id),
+												declared: site.end(declarator)
+											}
+										: null;
 								const written = facts.types.get(rangeKey(site, id));
 								const type =
 									written === undefined || written === null
@@ -21675,6 +22998,45 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								const lent = facts.lentMutably.has(rangeKey(site, id))
 									? "borrowMut"
 									: "borrow";
+								const lender =
+									init !== 0 &&
+									site.type(init) === NodeType.CallExpression &&
+									site.type(site.field(0, Field.callee, init)) ===
+										NodeType.MemberExpression
+										? site.field(
+												0,
+												Field.object,
+												site.field(0, Field.callee, init)
+											)
+										: 0;
+								// What a method of one keeping a `Borrowed<T, "a">` gives: lent through it.
+								if (
+									owned &&
+									lender !== 0 &&
+									isStaticCall(init) &&
+									isBorrowing(typeAt(lender))
+								) {
+									const local = addLocal(binaryen.i32);
+									current.code.push(
+										module.local.set(local, staticValue(init, type))
+									);
+									lendTo(
+										placeName(lender),
+										site.name(id),
+										site.end(declarator)
+									);
+									declare(scopes[scopes.length - 1], site.name(id), {
+										index: local,
+										type,
+										global: null,
+										owned: false,
+										mode: "borrow",
+										mutable: false,
+										name: site.name(id),
+										start: site.start(id)
+									});
+									continue;
+								}
 								if (owned && isStaticCall(init)) {
 									const local = addLocal(binaryen.i32);
 									current.code.push(
@@ -21736,10 +23098,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 										module.local.set(local, lendValue(init, type, lent, []))
 									);
 									const declared = site.end(declarator);
-									loans.push({
-										place: /** @type {string} */ (placeName(init)),
-										lentAt: (at) => usedAfter(site.name(id), declared, at)
-									});
+									lendTo(placeName(init), site.name(id), declared);
 									declare(scopes[scopes.length - 1], site.name(id), {
 										index: local,
 										type,
@@ -21779,6 +23138,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									const declared = site.end(declarator);
 									/** @type {ExpressionRef[]} */
 									const sides = [];
+									// First, as what it borrows ends before either side borrows.
+									const chosen = truthOf(choice[0]);
 									for (const branch of choice.slice(1)) {
 										sides.push(
 											isStaticCall(branch)
@@ -21788,17 +23149,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 													: valueAs(branch, type)
 										);
 										const place = placeName(branch);
-										if (place !== null) {
-											loans.push({
-												place,
-												lentAt: (at) => usedAfter(site.name(id), declared, at)
-											});
-										}
+										lendTo(place, site.name(id), declared);
 									}
 									current.code.push(
 										module.local.set(
 											local,
-											module.if(truthOf(choice[0]), sides[0], sides[1])
+											module.if(chosen, sides[0], sides[1])
 										)
 									);
 									declare(scopes[scopes.length - 1], site.name(id), {
@@ -21862,20 +23218,22 @@ const buildModule = (binaryen, code, file, filename, options) => {
 										!lookupLocal(site.name(init)) &&
 										globals.has(site.name(init)))
 								) {
-									const mutable =
-										aliased === null
+									// One of a `RefCell<T>` is shared unless typed `MutablyBorrowed<T>`.
+									const isCell =
+										aliased === null && cellGlobals.has(site.name(init));
+									const mutable = isCell
+										? facts.lentMutably.has(rangeKey(site, id))
+										: aliased === null
 											? mutableStatics.has(site.name(init))
 											: aliased.mode === "borrowMut";
 									const local = addLocal(binaryen.i32);
 									current.code.push(
 										module.local.set(local, valueAs(init, type))
 									);
+									if (isCell && mutable) changesCell(init, false);
 									if (aliased !== null) {
 										const declared = site.end(declarator);
-										loans.push({
-											place: site.name(init),
-											lentAt: (at) => usedAfter(site.name(id), declared, at)
-										});
+										lendTo(site.name(init), site.name(id), declared);
 									}
 									declare(scopes[scopes.length - 1], site.name(id), {
 										index: local,
@@ -21886,7 +23244,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 										mutable,
 										raw:
 											aliased === null
-												? rawGlobals.has(site.name(init))
+												? rawGlobals.has(site.name(init)) && !isCell
 												: aliased.raw === true,
 										name: site.name(id),
 										start: site.start(id)
@@ -21913,10 +23271,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 										)
 									);
 									const declared = site.end(declarator);
-									loans.push({
-										place: /** @type {string} */ (placeName(map)),
-										lentAt: (at) => usedAfter(site.name(id), declared, at)
-									});
+									lendTo(placeName(map), site.name(id), declared);
 									declare(scopes[scopes.length - 1], site.name(id), {
 										index: local,
 										type,
@@ -22101,7 +23456,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								ifFalse: elseBlock
 							};
 							current = thenBlock;
-							lowerStatement(site.field(0, Field.consequent, node));
+							const consequent = site.field(0, Field.consequent, node);
+							const resumed = restStates(consequent, alternate);
+							lowerStatement(consequent);
+							resumed();
 							jump(joinBlock);
 							if (alternate !== 0) {
 								current = elseBlock;
@@ -23414,6 +24772,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				enums,
 				unreadable,
 				mutable: mutableStatics,
+				cells: cellGlobals,
 				regexps
 			});
 			return exports;

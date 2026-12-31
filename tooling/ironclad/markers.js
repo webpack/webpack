@@ -187,6 +187,13 @@ const RAW_FIELD_REGEXP = /(?:^|[\s*])(?:@unsafe\b|@type\s*\{\s*RawPointer\s*<)/;
 // `RefCell<T>`.
 const CELL_FIELD_REGEXP = /(?:^|[\s*])@type\s*\{\s*(?:Ref)?Cell\s*</;
 
+// `WeakReference<C>`, perhaps absent: the whole of a type.
+const WEAK_TYPE_REGEXP =
+	/^\s*\(?\s*WeakReference\s*<[^<>{}|]+>\s*\)?\s*(?:\|\s*(?:null|undefined)\s*)*=?\s*$/;
+
+// A field that is Rust's `Weak`: typed `WeakReference<C>`.
+const WEAK_FIELD_REGEXP = /(?:^|[\s*])@type\s*\{\s*\(?\s*WeakReference\s*</;
+
 // `Int32Array<ArrayBuffer>`: TypeScript's buffer argument, which wasm's one
 // memory has no use for.
 const TYPED_ARRAY_BUFFER_REGEXP =
@@ -214,6 +221,54 @@ const compiledAsOf = (type) => {
 		}
 	}
 	return null;
+};
+
+/**
+ * A class typed `ReferenceCounted<C>` or `WeakReference<C>` somewhere: its
+ * instances count their holders, as Rust's `Rc<C>` and `Weak<C>` do.
+ * @typedef {object} CountedClass
+ * @property {string} name the class
+ * @property {boolean} weak whether it is held by a `WeakReference<C>`
+ * @property {string} wrapper the type as written, `WeakReference`
+ * @property {boolean} misplaced whether it is a `WeakReference<C>` inside another type, or a `@typedef`'s, where no field keeps it alone
+ * @property {number} at where it is written
+ */
+
+/**
+ * @param {string} code a source
+ * @returns {CountedClass[]} each class it types `ReferenceCounted<C>` or `WeakReference<C>`
+ */
+const countedClasses = (code) => {
+	/** @type {CountedClass[]} */
+	const found = [];
+	if (!/\b(?:ReferenceCounted|WeakReference)\s*</.test(code)) return found;
+	for (const block of code.matchAll(/\/\*\*(?:[^*]|\*(?!\/))*\*\//g)) {
+		for (const tag of block[0].matchAll(
+			/@(type|param|returns?|satisfies|typedef|property)\s*(?=\{)/g
+		)) {
+			const open = tag.index + tag[0].length;
+			const end = braceEnd(block[0], open);
+			if (end === -1) continue;
+			const type = block[0].slice(open + 1, end - 1);
+			for (const use of type.matchAll(
+				/\b(ReferenceCounted|WeakReference)\s*<\s*([A-Za-z_$][\w$]*)/g
+			)) {
+				const weak = use[1] === "WeakReference";
+				found.push({
+					name: use[2],
+					weak,
+					wrapper: use[1],
+					misplaced:
+						weak &&
+						(tag[1] === "typedef" ||
+							tag[1] === "property" ||
+							!WEAK_TYPE_REGEXP.test(type)),
+					at: block.index + open + 1 + use.index
+				});
+			}
+		}
+	}
+	return found;
 };
 
 /**
@@ -337,8 +392,12 @@ const typeMarkers = (text) => {
 	const open = match.index + match[0].length;
 	const end = braceEnd(text, open);
 	if (end === -1) return markers;
+	// `MutablyBorrowed<T> | undefined`: Rust's `Option<&mut T>`.
+	const type = text
+		.slice(open + 1, end - 1)
+		.replace(/(?:\s*\|\s*(?:null|undefined))+\s*$/, "");
 	for (
-		let owned = ownershipOf(text.slice(open + 1, end - 1));
+		let owned = ownershipOf(type);
 		owned !== null;
 		owned = ownershipOf(owned.inner)
 	) {
@@ -427,8 +486,10 @@ module.exports = {
 	RAW_FIELD_REGEXP,
 	SHARED_CLASS_REGEXP,
 	STATIC_LIFETIME,
+	WEAK_FIELD_REGEXP,
 	compiledAsOf,
 	compiledValues,
+	countedClasses,
 	fieldMarker,
 	isNodeOnlyOverload,
 	lifetimeOf,
