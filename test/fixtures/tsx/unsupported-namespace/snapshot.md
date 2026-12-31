@@ -80,3 +80,24 @@ Program[0,193] sourceType="module"
             object: JSXIdentifier[185,186] name="A"
             property: JSXIdentifier[187,188] name="b"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+namespace A {
+  const b = <c>it's )</c>;
+  export let d = e ? <f g={"}"} /> : <T,>(h: T) => <i>)</i>;
+  class J {
+    k = <l>it's )</l>;
+    m = n < o;
+  }
+  if (p < q) r(<s>{t}</s>);
+}
+const u = <A.b />;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+namespace A{const b=<c>it's )</c>;export let d=e?<f g={"}"}/>:<T,>(h:T)=><i>)</i>;class J{k=<l>it's )</l>;m=n<o}if(p<q)r(<s>{t}</s>)}const u=<A.b/>;
+```

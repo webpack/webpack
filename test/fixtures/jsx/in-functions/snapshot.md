@@ -88,3 +88,31 @@ Program[0,319] sourceType="module"
       openingElement: JSXOpeningElement[312,317] selfClosing
         name: JSXIdentifier[313,314] name="a"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+function* generator() {
+  yield <a />;
+  yield <b>c</b>;
+}
+const arrow = async () => <a>{await b}</a>;
+class Component extends Base {
+  field = <a>it's</a>;
+  static {
+    <b />;
+  }
+  render() {
+    if (this.props) return <this.props.a />;
+    for (const a of <b />) <c />;
+    return <>{super.render()}</>;
+  }
+}
+export default <a />;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+function*generator(){yield<a/>;yield<b>c</b>}const arrow=async()=><a>{await b}</a>;class Component extends Base{field=<a>it's</a>;static{<b/>}render(){if(this.props)return<this.props.a/>;for(const a of<b/>)<c/>;return<>{super.render()}</>}}export default<a/>;
+```

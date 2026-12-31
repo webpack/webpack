@@ -17,3 +17,19 @@ Program[0,144] sourceType="module"
         closingElement: JSXClosingElement[118,142]
           name: JSXIdentifier[132,133] name="a"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const tag = (
+  <a b="c" {...d}>
+    text
+  </a>
+);
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const tag=<a b="c"{...d}>text</a>;
+```

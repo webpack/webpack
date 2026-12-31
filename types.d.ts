@@ -1363,6 +1363,9 @@ declare abstract class BranchID {
 	separatedFrom(alt: BranchID): boolean;
 	sibling(): BranchID;
 }
+declare interface BreakParentDoc {
+	type: "break-parent";
+}
 type BufferEncoding =
 	| "ascii"
 	| "base64"
@@ -9491,6 +9494,7 @@ declare interface DllReferencePluginOptionsManifest {
 type Doc =
 	| string
 	| BoundaryDoc
+	| BreakParentDoc
 	| ContainerDoc
 	| DocArray
 	| FillDoc
@@ -17866,7 +17870,7 @@ declare interface JavascriptParseOptions {
 	typescript?: "strip" | boolean;
 
 	/**
-	 * whether to read JSX into the tree, as `JSXElement` and the other nodes ESTree's JSX extension names; with `typescript`, as a `.tsx` file is read, where `<T>x` is an element and `<T,>(x: T) => x` a generic arrow. No print writes such a tree yet
+	 * whether to read JSX into the tree, as `JSXElement` and the other nodes ESTree's JSX extension names; with `typescript`, as a `.tsx` file is read, where `<T>x` is an element and `<T,>(x: T) => x` a generic arrow
 	 */
 	jsx?: boolean;
 
@@ -21320,6 +21324,11 @@ declare interface JavascriptReadOptions {
 	 * whether to read TypeScript, as `parseProgram` does: `true` walks and prints its types, enums and namespaces too, `"strip"` leaves the JavaScript alone; no `minify` option or plugin goes with either
 	 */
 	typescript?: "strip" | boolean;
+
+	/**
+	 * whether to read JSX, as `parseProgram` does, and print it back as JSX; no `minify` option or plugin goes with it
+	 */
+	jsx?: boolean;
 
 	/**
 	 * the format options a print reads, as `minify` reads them under `format`

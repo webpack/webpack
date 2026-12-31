@@ -1,0 +1,12 @@
+const short = a ? <b /> : <c />;
+const both = condition ? <Component attribute="a value" /> : <Another attribute="another value" />;
+const nothing = condition ? <Component attribute="a value" another={value}>text</Component> : null;
+const absent = condition ? undefined : <Component attribute="a value" another={value}>text</Component>;
+const chain = first ? <Component attribute="a value" /> : second ? <Another attribute="another value" /> : <Last />;
+const deep = first ? second ? <Component attribute="a value" /> : <Another attribute="another" /> : "string";
+const tested = <Component attribute="a value" /> ? "a string that is long enough" : "another string of this";
+const logical = condition && <Component attribute="a value" another={value}>text</Component>;
+const chained = condition && another && <Component attribute="a value" another={value}>text</Component>;
+const longer = aConditionWithLongName && anotherConditionWithLongName && yetAnotherConditionWithLongName && <b />;
+const mixed = condition || another && <Component attribute="a value" another={value}>text</Component>;
+const children = <a>{a ? <b /> : <c />}{condition ? <Component attribute="a value" /> : <Another attribute="another" />}{condition && <Component attribute="a value" another={value} />}</a>;

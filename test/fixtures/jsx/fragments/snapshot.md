@@ -30,3 +30,22 @@ Program[0,84] sourceType="module"
           expression: Identifier[76,77] name="a"
         closingFragment: JSXClosingFragment[78,82]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const empty = <></>;
+const nested = (
+  <>
+    <a />
+    <>text</>
+  </>
+);
+const spaced = <>{a}</>;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const empty=<></>;const nested=<><a/><>text</></>;const spaced=<>{a}</>;
+```

@@ -23,3 +23,16 @@ Program[0,101] sourceType="module"
           attributes: JSXAttribute[94,96]
             name: JSXIdentifier[94,96] name="𠮷"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const text = <a b="&#x1F600;">&#128512;&#1114111;&#1114112;&__proto__;</a>;
+const name = <𠮷a 𠮷 />;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const text=<a b="&#x1F600;">&#128512;&#1114111;&#1114112;&__proto__;</a>;const name=<𠮷a 𠮷/>;
+```

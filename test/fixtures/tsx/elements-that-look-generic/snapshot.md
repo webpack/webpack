@@ -39,3 +39,18 @@ Program[0,130] sourceType="module"
           attributes: JSXAttribute[124,125]
             name: JSXIdentifier[124,125] name="a"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const attribute = <T extends />;
+const valued = <T extends="a" />;
+const closed = <T extends>a</T>;
+const constant = <const a />;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const attribute=<T extends/>;const valued=<T extends="a"/>;const closed=<T extends>a</T>;const constant=<const a/>;
+```

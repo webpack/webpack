@@ -101,3 +101,20 @@ Program[0,273] sourceType="module"
           openingElement: JSXOpeningElement[266,271] selfClosing
             name: JSXIdentifier[267,268] name="b"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const trailing = <T,>(a: T) => <b>{a}</b>;
+const several = <T, U>(a: T, b: U): U => b;
+const constrained = <T extends U>(a: T) => a;
+const assigned = <T = any,>(a: T) => a;
+const constant = <const T,>(a: T) => a;
+const asynchronous = async <T,>(a: T): Promise<T> => <b />;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const trailing=<T,>(a:T)=><b>{a}</b>;const several=<T,U>(a:T,b:U):U=>b;const constrained=<T extends U>(a:T)=>a;const assigned=<T=any>(a:T)=>a;const constant=<const T,>(a:T)=>a;const asynchronous=async<T,>(a:T):Promise<T>=><b/>;
+```

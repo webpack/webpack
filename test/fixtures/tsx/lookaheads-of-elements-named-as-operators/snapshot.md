@@ -96,3 +96,33 @@ Program[0,291] sourceType="module"
                 typeName: Identifier[278,283] name="await"
           body: Identifier[288,289] name="b"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const a = (
+  b = function* () {
+    return (
+      <yield extends c>
+        '
+      </yield>
+    );
+  },
+): d => b;
+const e = (
+  b = async () => (
+    <await extends c>
+      )
+    </await>
+  ),
+): d => b;
+const f = (b = <yield_ extends c>(g: ")") => g): d => b;
+export const h = <await,>(b: await) => b;
+export const i = <await extends c>(b: await) => b;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const a=(b=function*(){return<yield extends c>'</yield>}):d=>b;const e=(b=async()=><await extends c>)</await>):d=>b;const f=(b=<yield_ extends c>(g:")")=>g):d=>b;export const h=<await,>(b:await)=>b;export const i=<await extends c>(b:await)=>b;
+```

@@ -12,6 +12,7 @@ if (process.versions.deno) {
 	// force polling. Mirrors the Bun preload's workaround.
 	if (!process.env.WATCHPACK_POLLING) process.env.WATCHPACK_POLLING = "100";
 
+	const { randomBytes } = require("crypto");
 	const fs = require("fs");
 	const os = require("os");
 	const path = require("path");
@@ -20,9 +21,13 @@ if (process.versions.deno) {
 
 	const RealWorker = workerThreads.Worker;
 
-	let seq = 0;
+	// Each test file and worker thread of one process loads this anew, so a
+	// counter would repeat, and a worker's exit remove another one's file.
 	const tempCjs = () =>
-		path.join(os.tmpdir(), `webpack-deno-worker-${process.pid}-${seq++}.cjs`);
+		path.join(
+			os.tmpdir(),
+			`webpack-deno-worker-${process.pid}-${randomBytes(8).toString("hex")}.cjs`
+		);
 	/**
 	 * @param {string | URL} resource worker resource
 	 * @returns {string | undefined} its path

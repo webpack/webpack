@@ -44,3 +44,24 @@ Program[0,204] sourceType="module"
         closingElement: JSXClosingElement[198,202]
           name: JSXIdentifier[200,201] name="p"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const quotes = <p>it's "quoted" and `ticked`</p>;
+const operators = (
+  <p>a / b /* no comment */ // nor this one (still text] = + ;</p>
+);
+const blank = <p></p>;
+const mixed = (
+  <p>
+    one {two} three{four}
+  </p>
+);
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const quotes=<p>it's "quoted" and `ticked`</p>;const operators=<p>a / b /* no comment */ // nor this one (still text] = + ;</p>;const blank=<p></p>;const mixed=<p>one {two} three{four}</p>;
+```

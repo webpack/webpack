@@ -69,3 +69,39 @@ Program[0,193] sourceType="module"
         closingElement: JSXClosingElement[187,191]
           name: JSXIdentifier[189,190] name="a"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const empty = (
+  <a>
+    {}
+    {}
+    {}
+    {}
+  </a>
+);
+const expressions = (
+  <a>
+    {b}
+    {(c, d)}
+    {(e, f)}
+    {"}"}
+    {`${<g>{`h`}</g>}`}
+  </a>
+);
+const objects = (
+  <a>
+    {{ b: {} }}
+    {function () {
+      return /}/;
+    }}
+  </a>
+);
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const empty=<a>{}{}{}{}</a>;const expressions=<a>{b}{(c,d)}{(e,f)}{"}"}{`${<g>{`h`}</g>}`}</a>;const objects=<a>{{b:{}}}{function(){return/}/}}</a>;
+```

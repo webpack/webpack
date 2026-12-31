@@ -32,3 +32,24 @@ Program[0,92] sourceType="module"
       openingElement: JSXOpeningElement[86,91] selfClosing
         name: JSXIdentifier[87,88] name="c"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+function first() {
+  let a;
+  <b />;
+}
+const second = <a />;
+const third = <b />;
+{
+  third;
+}
+<c />;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+function first(){let a;<b/>}const second=<a/>;const third=<b/>;{third}<c/>;
+```

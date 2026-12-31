@@ -105,3 +105,25 @@ Program[0,261] sourceType="module"
                   params: TSTypeReference[253,254]
                     typeName: Identifier[253,254] name="D"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+const closed = <A<B> />;
+const open = <A<B<C>>>it's</A>;
+const several = (
+  <A.B<C, "d", { e: F }> g="h" {...i}>
+    j
+  </A.B>
+);
+const functions = <A<(b: C) => D> />;
+const commented = <A<B> c />;
+const tight = <A<B> />;
+const attribute = <a b=<C<D> /> />;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+const closed=<A<B>/>;const open=<A<B<C>>>it's</A>;const several=<A.B<C,"d",{e:F}>g="h"{...i}>j</A.B>;const functions=<A<(b:C)=>D>/>;const commented=<A<B>c/>;const tight=<A<B>/>;const attribute=<a b=<C<D>/>/>;
+```

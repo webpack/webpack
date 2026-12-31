@@ -17,3 +17,18 @@ Program[0,36] sourceType="module"
             object: JSXIdentifier[28,29] name="A"
             property: JSXIdentifier[30,31] name="b"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+enum A {
+  b = 1,
+}
+const c = <A.b />;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+enum A{b=1}const c=<A.b/>;
+```

@@ -1,6 +1,7 @@
 "use strict";
 
 const {
+	breakParent,
 	fill,
 	group,
 	ifBreak,
@@ -193,6 +194,39 @@ describe("document layout", () => {
 		).toBe("aaa bbb\nx1234");
 		expect(() => fill(["a", " ", "b"])).toThrow("fill separator");
 		expect(() => fill(["a", line])).toThrow("fill must end");
+	});
+
+	it("breaks the groups around a break and no others", () => {
+		const list = [softline, "a", line, "b"];
+		expect(printDoc(group([breakParent, group(list), line, "c"]))).toBe(
+			"a b\nc"
+		);
+		expect(printDoc(["a", breakParent])).toBe("a");
+		// A line break inside a string hides none after it.
+		const raw = ["a\nb", line, "c", indent(ifBreak("", breakParent))];
+		expect(printDoc(group(raw))).toBe("a\nb\nc");
+		expect(printDoc(fill([group(raw), line, "d"]))).toBe("a\nb\nc\nd");
+		expect(printDoc(group(fill(["a\nb", line, [breakParent, "c"]])))).toBe(
+			"a\nb\nc"
+		);
+		// One in the contents a broken group leaves out breaks nothing.
+		const id = Symbol("group");
+		const other = ifBreak("", breakParent, { groupId: id });
+		expect(
+			printDoc([
+				group(["x", hardline, "y"], { id }),
+				group(["a\nb", line, "c", other])
+			])
+		).toBe("x\nya\nb c");
+		expect(printDoc(group(["a\nb", line, "c", other], { id }))).toBe("a\nb\nc");
+	});
+
+	it("fills around separators that are more than a line", () => {
+		const spaced = ifBreak(["_", softline], " ");
+		const document = fill(["a", spaced, "b", ["!", indent(hardline)], "c"]);
+		expect(printDoc(document)).toBe("a b!\n  c");
+		expect(printDoc(document, { printWidth: 2 })).toBe("a_\nb!\n  c");
+		expect(() => fill(["a", ["b", []], "c"])).toThrow("fill separator");
 	});
 
 	it("keeps fill layout stable after an already broken separator", () => {
