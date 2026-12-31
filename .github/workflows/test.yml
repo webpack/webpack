@@ -839,51 +839,18 @@ jobs:
       # core; Bun's threads share one `--smol` heap, so it keeps the default.
       - run: yarn test:${{ matrix.runtime }} ${{ matrix.runtime == 'deno' && '--maxWorkers=100%' || '' }} --ci --cacheDirectory .jest-cache
 
-  integration:
+  # The one integration job the benchmarks wait for. It keeps the name the
+  # matrix below would give it, which the required checks match.
+  integration-first:
+    name: integration (${{ matrix.os }}, ${{ matrix.node-version }})
     needs: [lint, basic, unit, spec, test262, invariants]
     strategy:
-      fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        node-version: [22.x, 24.x, 26.x]
-        include:
-          # Test with main branches of webpack dependencies. This and the
-          # Windows and macOS LTS jobs below collect coverage; a new key here
-          # would join these jobs' names, which the required checks match.
-          - os: ubuntu-latest
-            node-version: lts/*
-            use_main_branches: 1
-          # Code reached only on Windows or macOS; keep 26.x the current LTS.
-          - os: windows-latest
-            node-version: 26.x
-            coverage: true
-          - os: macos-latest
-            node-version: 26.x
-            coverage: true
-          # Test on old Node.js versions, without the long tests (`part: a`)
-          - os: ubuntu-latest
-            node-version: 20.x
-            part: a
-          - os: ubuntu-latest
-            node-version: 18.x
-            part: a
-          - os: ubuntu-latest
-            node-version: 16.x
-            part: a
-          - os: ubuntu-latest
-            node-version: 14.x
-            part: a
-          - os: ubuntu-latest
-            node-version: 12.x
-            part: a
-          # The shipped baseline. Ubuntu only: the Node 10 job exists to catch
-          # syntax and APIs newer than 10.13 in `lib/`, which is the same source
-          # on every platform, so Windows and macOS repeat it for nothing.
-          - os: ubuntu-latest
-            node-version: 10.x
+        os: [ubuntu-latest]
+        node-version: [26.x]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
-    steps:
+    steps: &integration-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node.js ${{ matrix.node-version }}
@@ -981,11 +948,70 @@ jobs:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         if: matrix.coverage || matrix.use_main_branches
 
+  integration:
+    needs: [lint, basic, unit, spec, test262, invariants]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node-version: [22.x, 24.x, 26.x]
+        exclude:
+          # Runs as `integration-first`.
+          - os: ubuntu-latest
+            node-version: 26.x
+        include:
+          # Test with main branches of webpack dependencies. This and the
+          # Windows and macOS LTS jobs below collect coverage; a new key here
+          # would join these jobs' names, which the required checks match.
+          - os: ubuntu-latest
+            node-version: lts/*
+            use_main_branches: 1
+          # Code reached only on Windows or macOS; keep 26.x the current LTS.
+          - os: windows-latest
+            node-version: 26.x
+            coverage: true
+          - os: macos-latest
+            node-version: 26.x
+            coverage: true
+          # Test on old Node.js versions, without the long tests (`part: a`)
+          - os: ubuntu-latest
+            node-version: 20.x
+            part: a
+          - os: ubuntu-latest
+            node-version: 18.x
+            part: a
+          - os: ubuntu-latest
+            node-version: 16.x
+            part: a
+          - os: ubuntu-latest
+            node-version: 14.x
+            part: a
+          - os: ubuntu-latest
+            node-version: 12.x
+            part: a
+          # The shipped baseline. Ubuntu only: the Node 10 job exists to catch
+          # syntax and APIs newer than 10.13 in `lib/`, which is the same source
+          # on every platform, so Windows and macOS repeat it for nothing.
+          - os: ubuntu-latest
+            node-version: 10.x
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps: *integration-steps
+
   # Codecov holds its statuses and comment (`manual_trigger` in codecov.yml)
   # until this runs, so they are computed once, over every suite below. A new
   # job uploading coverage joins `needs`, or Codecov reports before it does.
   coverage-notify:
-    needs: [unit, invariants, test262, spec, syntax-equivalence, integration]
+    needs:
+      [
+        unit,
+        invariants,
+        test262,
+        spec,
+        syntax-equivalence,
+        integration-first,
+        integration
+      ]
     # A failed or skipped suite still gets a report from what did upload.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -1003,13 +1029,13 @@ jobs:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   # The eight benchmark shards are around four runner-hours, so on a pull
-  # request they come through here, behind the gate and `integration`, which
-  # gets the free runners first. A push to `main` runs `benchmarks.yml` on its
-  # own trigger instead and is never gated: CodSpeed draws every later
-  # comparison against that commit's baseline.
+  # request they come through here, behind the gate and `integration-first`; the
+  # other integration jobs are queued with that one, so ahead of these. A push
+  # to `main` runs `benchmarks.yml` on its own trigger instead and is never
+  # gated: CodSpeed draws every later comparison against that commit's baseline.
   benchmarks:
     if: github.event_name == 'pull_request'
-    needs: [lint, basic, unit, spec, test262, invariants, integration]
+    needs: [lint, basic, unit, spec, test262, invariants, integration-first]
     # At least what the called workflow declares, or the call is rejected.
     permissions:
       contents: read
