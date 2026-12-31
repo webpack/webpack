@@ -35362,6 +35362,8 @@ declare interface RuleGlob {
 	 */
 	glob: string | string[];
 }
+type RuleKey =
+	(undefined | null | "" | 0 | false | RuleSetRule)[] | RuleSetRule;
 
 /**
  * Defines the rule set type used by this module.
@@ -35378,14 +35380,14 @@ declare interface RuleSet {
 	exec: (effectData: EffectData) => Effect[];
 
 	/**
-	 * the rules that never matched, outermost first, without the paths another rule set of the same rules used
+	 * the rules that never matched, outermost first, without those another rule set used
 	 */
-	unusedRules: (usedElsewhere?: Set<string>) => CompiledRule[];
+	unusedRules: (usedElsewhere?: Set<RuleKey>) => CompiledRule[];
 
 	/**
-	 * adds the paths of the rules that matched
+	 * adds the keys of the rules that matched
 	 */
-	collectUsedRules: (result: Set<string>) => void;
+	collectUsedRules: (result: Set<RuleKey>) => void;
 }
 type RuleSetCondition =
 	| string

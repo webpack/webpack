@@ -41,6 +41,14 @@ class ChildCompilationPlugin {
 				]
 			);
 			if (nested.length > 0) new ChildCompilationPlugin(nested).apply(child);
+			const { rules } = compiler.options.module;
+			child.options.module = {
+				...child.options.module,
+				rules: [
+					...rules.slice(0, 2),
+					{ test: /entry\.js$/, type: "javascript/auto" }
+				]
+			};
 			child.runAsChild((err) => callback(err));
 		});
 	}
@@ -80,7 +88,9 @@ module.exports = {
 				test: /\.nested$/,
 				type: "javascript/auto",
 				oneOf: [{ resourceQuery: /unused/ }, { test: /\.nested$/ }]
-			}
+			},
+			// The child compilation has another rule at this index.
+			{ test: /\.replaced$/, type: "javascript/auto" }
 		]
 	},
 	plugins: [

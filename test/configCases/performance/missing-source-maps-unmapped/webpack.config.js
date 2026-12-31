@@ -18,6 +18,7 @@ module.exports = {
 		minimize: false
 	},
 	experiments: {
+		css: true,
 		html: true
 	},
 	module: {
@@ -29,6 +30,11 @@ module.exports = {
 			{
 				test: /shaken\.js$/,
 				sideEffects: false,
+				use: path.resolve(__dirname, "losing-loader.js")
+			},
+			{
+				// The style written in the page
+				mimetype: "text/css",
 				use: path.resolve(__dirname, "losing-loader.js")
 			},
 			{

@@ -24,4 +24,5 @@ it("should report only modules whose content reaches a source map", () => {
 	expect(text.trim()).toBe("1");
 	expect(data.value).toBe(1);
 	expect(page).toContain("<p>1</p>");
+	expect(page).toContain("order: 1");
 });
