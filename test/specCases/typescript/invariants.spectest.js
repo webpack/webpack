@@ -65,6 +65,7 @@ const REFUSED = [
 	"invalid-type: refused by both",
 	"namespace-declarations-parted-from-names: refused by both",
 	"printed-with-care: refused by typescript-eslint",
+	"type-arguments-in-assignment-target: refused by typescript-eslint",
 	"unsupported-namespace-with-parted-interface: refused by webpack"
 ];
 

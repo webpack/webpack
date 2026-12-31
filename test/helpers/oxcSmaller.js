@@ -61,11 +61,21 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc inlines more constants and functions, as oxc's `peephole/inline.rs` tests show",
-		[]
+		[
+			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:56aac854",
+			"terser compress: block-scope/issue_508",
+			"terser compress: collapse_vars/issue_1631_3",
+			"terser compress: reduce_vars/unsafe_evaluate_side_effect_free_2"
+		]
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
-		[]
+		[
+			"swc exec: terser_drop_unused_issue_2516_1",
+			"swc exec: terser_drop_unused_issue_2516_2",
+			"terser compress: drop-unused/issue_2516_1",
+			"terser compress: drop-unused/issue_2516_2"
+		]
 	],
 	[
 		"oxc goes further than webpack on what terser's `conditionals` tests cover",
@@ -83,7 +93,10 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc's mangler picks shorter or better-compressing names",
 		[
 			"swc minifier: fixture/projects/yui/14/input.js",
-			"terser compress: drop-unused/class_used_within_itself_7_var_expname"
+			"terser compress: drop-unused/class_used_within_itself_7_var_expname",
+			"swc minifier: benches-full/lodash.js",
+			"swc minifier: benches-full/moment.js",
+			"swc minifier: benches-full/react.js"
 		]
 	],
 	[
@@ -94,7 +107,11 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
 		[
 			"swc minifier: fixture/issues/firebase/dist/1/input.js",
-			"swc minifier: fixture/projects/jquery/1/input.js"
+			"swc minifier: fixture/projects/jquery/1/input.js",
+			"oxc minifier: peephole/esbuild.rs:js_parser_test:fd9284ef",
+			"swc minifier: fixture/issues/do-while-false-terminal-jump/labels/input.js",
+			"swc minifier: fixture/issues/do-while-false-terminal-jump/rejected/input.js",
+			"terser compress: issue-59/keep_continue"
 		]
 	],
 	[
@@ -149,7 +166,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc prints an immediately called function as its statements or its value where webpack keeps the call",
-		[]
+		["swc minifier: fixture/issues/8924/input.js"]
 	],
 	[
 		"webpack keeps a free global read inside an arrow: a getter may observe the arrow as its caller",
@@ -183,6 +200,67 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"webpack quotes strings with a backtick only where the program holds enough templates (+1 B gzip on its own output before), which saves about 950 B gzip over the packages",
 		[]
+	],
+	[
+		"oxc joins neighboring exported declarations of one kind, `export const a=1,b=2` for `export const a=1;export const b=2`",
+		[
+			"oxc minifier: peephole/dead_code_elimination.rs:dce_remove_unused_class_identifier_heritage_under_assumptions:79c52498",
+			"oxc minifier: peephole/dead_code_elimination.rs:does_not_duplicate_large_tracked_strings_when_folding_addition:640fa7f4",
+			"oxc minifier: peephole/dead_code_elimination.rs:does_not_duplicate_large_tracked_strings_when_folding_addition:edc599d8",
+			"oxc minifier: peephole/dead_code_elimination.rs:does_not_duplicate_large_tracked_strings_when_folding_addition:f66fbcb4",
+			"oxc minifier: peephole/fold_constants.rs:test_does_not_duplicate_large_tracked_strings_when_folding_addition:640fa7f4",
+			"oxc minifier: peephole/fold_constants.rs:test_does_not_duplicate_large_tracked_strings_when_folding_addition:edc599d8",
+			"oxc minifier: peephole/fold_constants.rs:test_does_not_duplicate_large_tracked_strings_when_folding_addition:f66fbcb4",
+			"oxc minifier: peephole/fold_constants.rs:test_fold_int32_add_sub:4f2d04d3",
+			"swc minifier: fixture/issues/3709/input.js",
+			"swc minifier: fixture/issues/7678/input.js",
+			"swc minifier: fixture/issues/8228/input.js",
+			"swc minifier: fixture/pr/7856/2/input.js"
+		]
+	],
+	[
+		"oxc moves function declarations before the statements around them and joins those statements into one; webpack keeps the declarations in place",
+		[
+			"swc minifier: fixture/issues/12177/input.js",
+			"swc minifier: fixture/issues/12634/input.js",
+			"swc minifier: fixture/projects/react/5/input.js",
+			"terser compress: collapse_vars/issue_2437_1",
+			"terser compress: reduce_vars/defun_assign"
+		]
+	],
+	[
+		"oxc unwraps a `do…while` whose condition is constant and falsy, also around a `break` or under `void 0`",
+		[
+			"swc minifier: fixture/issues/do-while-false-hoisted-bindings/input.js",
+			"swc minifier: fixture/issues/do-while-false-terminal-jump/simple/input.js"
+		]
+	],
+	[
+		"oxc hoists a `var` out of an `if` and writes both branches' assignments as one `?:`",
+		[
+			"oxc minifier: peephole/minimize_conditions.rs:test_fold_conditional_var_declaration:07d2bd7d",
+			"oxc minifier: peephole/minimize_conditions.rs:test_fold_conditional_var_declaration:458f6fa7"
+		]
+	],
+	[
+		"oxc folds a read off an object literal that also holds an accessor or `__proto__`",
+		[
+			"oxc minifier: peephole/esbuild.rs:test_flatten_values:55582c16",
+			"terser compress: properties/accessor_2"
+		]
+	],
+	[
+		"oxc joins the statement before a case's `return` into it",
+		[
+			"swc minifier: fixture/issues/do-while-false-terminal-jump/defaults-mangle/input.js"
+		]
+	],
+	[
+		"webpack writes a constant's value at its reads though the constant stays declared, where the name is shorter",
+		[
+			"swc exec: issue_9741_global_objects_collision",
+			"terser compress: classes/class_static_block_pinned"
+		]
 	]
 ];
 

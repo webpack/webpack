@@ -22,7 +22,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Only the quotes and the short names differ. At equal raw size, the rival saves 1 gzip byte.",
-		["swc minifier: fixture/issues/11684/identifier-side-effects/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -145,7 +145,8 @@ const BY_DESIGN = [
 		"Arithmetic with a Number and an unknown BigInt throws a different TypeError message from unary plus. Webpack preserves the original conversion error.",
 		[
 			"oxc minifier: ecmascript/is_literal_value.rs:test_binary_expressions:216308f1",
-			"oxc minifier: peephole/dead_code_elimination.rs:keeps_numeric_identities:ef934d94"
+			"oxc minifier: peephole/dead_code_elimination.rs:keeps_numeric_identities:ef934d94",
+			"oxc minifier: ecmascript/value_type.rs:binary_tests:2161f55e"
 		]
 	],
 	[
@@ -209,14 +210,15 @@ const BY_DESIGN = [
 			"swc exec: issue_12397_hoist_props_destructuring_member_targets",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:d6562713",
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
-			"swc minifier: fixture/issues/12298/input.js",
 			"terser compress: reduce_vars/var_assign_5",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:619c6113",
 			"swc exec: issue_8864_1",
 			"swc minifier: fixture/issues/6636/input.js",
 			"swc minifier: fixture/issues/7412/input.js",
 			"swc minifier: fixture/projects/backbone/7/input.js",
-			"terser compress: reduce_vars/issue_3140_1"
+			"terser compress: reduce_vars/issue_3140_1",
+			"swc minifier: fixture/issues/do-while-false-terminal-jump/completion/guard-after-expression/input.js",
+			"terser compress: reduce_vars/conditional_nested_3"
 		]
 	],
 	[
@@ -371,20 +373,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"The call to id can change the script binding prop before the computed key is read. A fixed key ignores that change.",
-		[
-			"terser compress: mangleprops-computed/computed_props_keep_quoted_inlined_sub_10",
-			"terser compress: mangleprops-computed/computed_props_keep_quoted_optional_property_access_sub",
-			"terser compress: mangleprops-computed/computed_props_keep_quoted_property_access_sub",
-			"terser compress: mangleprops-computed/no_computed_props_keep_quoted_inlined_sub_10",
-			"terser compress: mangleprops-computed/no_computed_props_keep_quoted_optional_property_access_sub",
-			"terser compress: mangleprops-computed/no_computed_props_keep_quoted_property_access_sub",
-			"terser compress: mangleprops-strict-computed/computed_props_keep_quoted_inlined_sub_10",
-			"terser compress: mangleprops-strict-computed/computed_props_keep_quoted_optional_property_access_sub",
-			"terser compress: mangleprops-strict-computed/computed_props_keep_quoted_property_access_sub",
-			"terser compress: mangleprops-strict-computed/no_computed_props_keep_quoted_inlined_sub_10",
-			"terser compress: mangleprops-strict-computed/no_computed_props_keep_quoted_optional_property_access_sub",
-			"terser compress: mangleprops-strict-computed/no_computed_props_keep_quoted_property_access_sub"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1185,7 +1174,35 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"webpack moves `f4`'s only read of `a` into its return as `return b*c`, 8 bytes shorter. The `var a=b;` it drops repeated the one `f1` keeps, so deflate codes 1 byte more.",
-		["terser compress: drop-unused/issue_2226_1"]
+		[]
+	],
+	[
+		"OXC_SMALLER",
+		"Math.pow converts an imported base to a number. `**` on the bare operands raises two BigInts instead of throwing.",
+		["swc minifier: fixture/issues/d3-color/1/input.js"]
+	],
+	[
+		"OXC_SMALLER",
+		"The case reads `x` before its `let` runs. Dropping the switch loses the ReferenceError.",
+		[
+			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:b9fdf90f"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"Adding a number to an object literal calls the `valueOf` and `toString` it inherits, which a program can replace. The folded text ignores them.",
+		[
+			"swc exec: terser_evaluate_unsafe_float_key_complex",
+			"terser compress: evaluate/unsafe_float_key_complex"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"webpack prints `f0`'s array as `[][1]=2`, 8 bytes shorter. The `var e=[` it drops repeated the ones `f1` and `f2` keep, so deflate codes 1 or 2 bytes more.",
+		[
+			"swc exec: terser_reduce_vars_unsafe_evaluate_array_1",
+			"terser compress: reduce_vars/unsafe_evaluate_array_1"
+		]
 	]
 ];
 

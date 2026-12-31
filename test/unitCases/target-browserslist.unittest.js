@@ -259,10 +259,10 @@ describe("browserslist target", () => {
 		const withConfig = path.resolve(__dirname, "./target-browserslist");
 
 		// What a browserslist query reads, asked for by request rather than by
-		// path, so `require.cache` is read with the key Node itself wrote
+		// path, so `require.cache` is read with the key Node itself wrote. Not
+		// caniuse-lite's agents: the config half loads them with its unpackers
 		const QUERY_DATA = [
 			"browserslist",
-			"caniuse-lite/dist/unpacker/agents",
 			"electron-to-chromium/versions",
 			"node-releases/data/processed/envs.json",
 			"baseline-browser-mapping"
