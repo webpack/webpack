@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+	<rect width="1" height="1" style="fill:r\65/**/d;stroke:blue"/>
+	<rect width="2" height="1" style="fill: blue/**/"/>
+	<rect width="3" height="1" style="fill: /**/blue"/>
+</svg>
