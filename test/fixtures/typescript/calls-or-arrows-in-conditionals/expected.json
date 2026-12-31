@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js refuses it",
+		"why": "Node.js's parser takes `async <T>(b) : c => d` for an arrow function before it knows the conditional's `:`; TypeScript reads a call there."
+	}
+]

@@ -79,6 +79,11 @@ declare module "yamljs" {
 	): string;
 }
 
+declare module "acorn-jsx/xhtml" {
+	const entities: Record<string, string>;
+	export = entities;
+}
+
 declare module "color-name" {
 	const colors: { [name: string]: [number, number, number] };
 	export = colors;

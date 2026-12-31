@@ -13,7 +13,7 @@ const { namedRenderer } = require("./embeddedRenderers");
 const ROOT = path.join(__dirname, "..", "..");
 const FIXTURES = path.join(ROOT, "test", "fixtures");
 
-/** @typedef {"css" | "html" | "javascript" | "json" | "markdown" | "typescript" | "xml"} FixtureLanguage */
+/** @typedef {"css" | "html" | "javascript" | "json" | "jsx" | "markdown" | "tsx" | "typescript" | "xml"} FixtureLanguage */
 
 /** @type {Map<string, string>} */
 const cache = new Map();

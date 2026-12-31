@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "node",
+		"contains": "Node.js refuses it",
+		"why": "Node.js's parser reads `using` in `for (using of: T = a;;)` as a name; TypeScript declares `of` there."
+	}
+]

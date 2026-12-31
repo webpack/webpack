@@ -29,9 +29,10 @@ Module._resolveFilename = function (request, ...rest) {
 	)} : request, ...rest);
 };
 const { parse } = Module.createRequire(${JSON.stringify(__filename)})("@typescript-eslint/typescript-estree");
-const trees = JSON.parse(require("fs").readFileSync(0, "utf8")).map((source) => {
+const { sources, jsx } = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const trees = sources.map((source) => {
 	try {
-		return parse(source, { range: true, suppressDeprecatedPropertyWarnings: true });
+		return parse(source, { range: true, jsx, suppressDeprecatedPropertyWarnings: true });
 	} catch (_err) {
 		return null;
 	}
@@ -43,12 +44,13 @@ process.stdout.write(JSON.stringify(trees, (key, value) =>
 
 /**
  * @param {string[]} sources TypeScript modules
+ * @param {boolean=} jsx whether to read each as a `.tsx` file
  * @returns {(JsonObject | null)[]} each one's program as typescript-eslint reads it, null where it refuses it
  */
-const typescriptEstree = (sources) =>
+const typescriptEstree = (sources, jsx = false) =>
 	JSON.parse(
 		execFileSync(process.execPath, ["-e", SCRIPT], {
-			input: JSON.stringify(sources),
+			input: JSON.stringify({ sources, jsx }),
 			encoding: "utf8",
 			maxBuffer: 1 << 28
 		})

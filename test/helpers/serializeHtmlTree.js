@@ -88,7 +88,10 @@ const writeHtmlTree = (root, line) => {
 		for (const a of attrs) {
 			line(
 				depth + 1,
-				`${a.serializedName || a.name}="${decodeEntities(a.value, true)}"`
+				`${a.serializedName || a.name}="${decodeEntities(
+					a.value.replace(/\r\n?/g, "\n"),
+					true
+				)}"`
 			);
 		}
 		const tc = A.field(0, Field.content, node);

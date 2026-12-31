@@ -195,6 +195,7 @@
     "@webref/elements": "^2.8.0",
     "@webref/idl": "^3.83.1",
     "acorn": "^8.16.0",
+    "acorn-jsx": "^5.3.2",
     "assemblyscript": "^0.28.18",
     "axios": "1.23.0",
     "babel-loader": "^10.0.0",
