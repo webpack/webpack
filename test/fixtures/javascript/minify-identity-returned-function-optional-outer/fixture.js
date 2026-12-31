@@ -10,7 +10,7 @@ module.exports.optionalAnswer = (_result, _context) => {
 	const fs = require("fs");
 	const os = require("os");
 	const path = require("path");
-	const { execFileSync } = require("child_process");
+	const runScript = require("../../../helpers/runScript");
 	const { TraceMap, decodedMappings } = require("@jridgewell/trace-mapping");
 	const syntax = require("webpack").javascript.syntax;
 	const temporary = fs.mkdtempSync(
@@ -41,17 +41,12 @@ module.exports.optionalAnswer = (_result, _context) => {
 		if (found !== undefined) return found;
 		const input = path.join(temporary, `${native.size}.mjs`);
 		fs.writeFileSync(input, code);
-		const transcript = execFileSync(
-			process.execPath,
-			[
-				path.join(
-					__dirname,
-					"../minify-alike-undefined-branches/empty-native.cjs"
-				),
-				input,
-				goal
-			],
-			{ encoding: "utf8", timeout: 5000 }
+		const transcript = runScript(
+			path.join(
+				__dirname,
+				"../minify-alike-undefined-branches/empty-native.cjs"
+			),
+			[input, goal]
 		);
 		if (
 			transcript.length === 0 ||

@@ -15,7 +15,7 @@ module.exports.switchReturnData = (_result, context) => {
 	const fs = require("fs");
 	const os = require("os");
 	const path = require("path");
-	const { execFileSync } = require("child_process");
+	const runScript = require("../../../helpers/runScript");
 	const {
 		TraceMap,
 		eachMapping,
@@ -60,19 +60,14 @@ module.exports.switchReturnData = (_result, context) => {
 			`${receipts.size}.${goal === "module" ? "mjs" : "js"}`
 		);
 		fs.writeFileSync(file, code);
-		const output = execFileSync(
-			process.execPath,
-			[
-				path.join(
-					__dirname,
-					"..",
-					"minify-empty-break-loop-body-boundaries",
-					"native.cjs"
-				),
-				file,
-				goal
-			],
-			{ encoding: "utf8", timeout: 5000 }
+		const output = runScript(
+			path.join(
+				__dirname,
+				"..",
+				"minify-empty-break-loop-body-boundaries",
+				"native.cjs"
+			),
+			[file, goal]
 		);
 		/** @type {Receipt} */
 		const answer = JSON.parse(output);

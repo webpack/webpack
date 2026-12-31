@@ -63,7 +63,7 @@ module.exports.actualReferences = (_result, context) => {
 	const fs = require("fs");
 	const os = require("os");
 	const path = require("path");
-	const { execFileSync } = require("child_process");
+	const runScript = require("../../../helpers/runScript");
 	const syntax = require("webpack").javascript.syntax;
 	const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "webpack-unused-"));
 	const processor = new syntax.SourceProcessor()
@@ -112,16 +112,11 @@ module.exports.actualReferences = (_result, context) => {
 					if (found !== undefined) return found;
 					const input = path.join(temporary, `${native.size}.mjs`);
 					fs.writeFileSync(input, code);
-					const transcript = execFileSync(
-						process.execPath,
-						[
-							path.join(__dirname, "native.cjs"),
-							input,
-							sourceType,
-							exports ? "exports" : ""
-						],
-						{ encoding: "utf8", timeout: 5000 }
-					);
+					const transcript = runScript(path.join(__dirname, "native.cjs"), [
+						input,
+						sourceType,
+						exports ? "exports" : ""
+					]);
 					if (transcript.length === 0) {
 						throw new Error(`${file} did not execute as ${sourceType}`);
 					}
@@ -213,7 +208,7 @@ module.exports.adjacentMotion = (_result, context) => {
 	const fs = require("fs");
 	const os = require("os");
 	const path = require("path");
-	const { execFileSync } = require("child_process");
+	const runScript = require("../../../helpers/runScript");
 	const { TraceMap, decodedMappings } = require("@jridgewell/trace-mapping");
 	const syntax = require("webpack").javascript.syntax;
 	const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "webpack-motion-"));
@@ -246,11 +241,11 @@ module.exports.adjacentMotion = (_result, context) => {
 		if (found !== undefined) return found;
 		const input = path.join(temporary, `${native.size}.mjs`);
 		fs.writeFileSync(input, `${setup}\n${code}`);
-		const transcript = execFileSync(
-			process.execPath,
-			[path.join(__dirname, "native.cjs"), input, goal, "exports"],
-			{ encoding: "utf8", timeout: 5000 }
-		);
+		const transcript = runScript(path.join(__dirname, "native.cjs"), [
+			input,
+			goal,
+			"exports"
+		]);
 		if (
 			transcript.length === 0 ||
 			(goal === "module" && !transcript.endsWith("[]\n"))

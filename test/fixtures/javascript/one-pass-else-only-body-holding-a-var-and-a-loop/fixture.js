@@ -12,7 +12,7 @@ module.exports.readonlyWrites = (result, context) => {
 	const fs = require("fs");
 	const os = require("os");
 	const path = require("path");
-	const { execFileSync } = require("child_process");
+	const runScript = require("../../../helpers/runScript");
 	const { gzipSync } = require("zlib");
 	const {
 		TraceMap,
@@ -57,11 +57,7 @@ module.exports.readonlyWrites = (result, context) => {
 					: "") +
 				code
 		);
-		const answer = execFileSync(
-			process.execPath,
-			[native, file, goal, "exports"],
-			{ encoding: "utf8", timeout: 5000 }
-		);
+		const answer = runScript(native, [file, goal, "exports"]);
 		if (!answer.trim()) throw new Error("literal guard did not execute");
 		traces.set(key, answer);
 		return answer;

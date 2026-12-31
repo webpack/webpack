@@ -11,7 +11,7 @@ module.exports.comparisons = (_result, _context) => {
 	const fs = require("fs");
 	const os = require("os");
 	const path = require("path");
-	const { execFileSync } = require("child_process");
+	const runScript = require("../../../helpers/runScript");
 	const syntax = require("webpack").javascript.syntax;
 	const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "webpack-void-"));
 	const native = path.join(
@@ -47,11 +47,7 @@ module.exports.comparisons = (_result, _context) => {
 					if (found !== undefined) return found;
 					const input = path.join(temporary, transcripts.size + ".mjs");
 					fs.writeFileSync(input, code);
-					const transcript = execFileSync(
-						process.execPath,
-						[native, input, sourceType],
-						{ encoding: "utf8", timeout: 5000 }
-					);
+					const transcript = runScript(native, [input, sourceType]);
 					if (transcript.length === 0)
 						throw new Error(file + " did not execute as " + sourceType);
 					transcripts.set(key, transcript);

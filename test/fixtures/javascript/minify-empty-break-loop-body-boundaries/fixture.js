@@ -14,7 +14,7 @@ module.exports.closedFormalData = (_result, context) => {
 	const fs = require("fs");
 	const os = require("os");
 	const path = require("path");
-	const { execFileSync } = require("child_process");
+	const runScript = require("../../../helpers/runScript");
 	const {
 		TraceMap,
 		decodedMappings,
@@ -60,11 +60,11 @@ module.exports.closedFormalData = (_result, context) => {
 			`${receipts.size}.${goal === "module" ? "mjs" : "js"}`
 		);
 		fs.writeFileSync(file, code);
-		const output = execFileSync(
-			process.execPath,
-			[path.join(__dirname, "native.cjs"), file, goal, protocol || "normal"],
-			{ encoding: "utf8", timeout: 5000 }
-		);
+		const output = runScript(path.join(__dirname, "native.cjs"), [
+			file,
+			goal,
+			protocol || "normal"
+		]);
 		/** @type {{ lines: string[], goal: string, namespace: string[] | null, threw: { name: string } | null, probe: { strict: boolean, arguments: boolean } }} */
 		const result = JSON.parse(output);
 		if (

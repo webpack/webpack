@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const { createHash } = require("crypto");
-const { execFileSync } = require("child_process");
+const runScript = require("../../../helpers/runScript");
 const { gzipSync } = require("zlib");
 const { TraceMap, decodedMappings, originalPositionFor } = require("@jridgewell/trace-mapping");
 const syntax = require("webpack").javascript.syntax;
@@ -88,13 +88,8 @@ const withNative = (check) => {
 		if (known !== undefined) return known;
 		const file = path.join(directory, cache.size + (goal === "module" ? ".mjs" : ".js"));
 		fs.writeFileSync(file, code);
-		const args = process.versions.bun ? ["--smol"] : process.versions.deno
-			? ["run", "--allow-read", "--allow-write", "--allow-env", "--allow-sys", "--v8-flags=--max-old-space-size=128"]
-			: ["--max-old-space-size=128"];
-		if (!process.versions.bun && !process.versions.deno && Number(process.versions.node.split(".")[0]) < 13) args.push("--experimental-modules");
-		args.push(path.join(__dirname, "typeof-native.cjs"), file, goal);
 		/** @type {{ inputHash: string, observation: Observation }} */
-		const result = JSON.parse(execFileSync(process.execPath, args, { encoding: "utf8", timeout: 10000, env: { ...process.env, NODE_OPTIONS: "" } }));
+		const result = JSON.parse(runScript(path.join(__dirname, "typeof-native.cjs"), [file, goal], 10000));
 		assert.equal(result.inputHash, createHash("sha256").update(code).digest("hex"));
 		assert.equal(fs.readFileSync(file, "utf8"), code);
 		assert.equal(result.observation.goal, goal);
