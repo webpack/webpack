@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Stop reporting missing source maps for assets, WebAssembly, JSON and HTML.
+Report missing source maps only for modules whose content can be mapped.
