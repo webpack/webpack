@@ -71,6 +71,9 @@ const formatMismatch = ({ call: [name, args], javascript, compiled }) =>
 		.map((arg) => util.inspect(arg))
 		.join(", ")}): JavaScript ${show(javascript)}, compiled ${show(compiled)}`;
 
+// What only Node.js itself loads: a module, and TypeScript, whose types it strips.
+const RUN_BY_NODE = /\.(?:mjs|[cm]?ts)$/;
+
 /**
  * Loads a program as Node.js does, but with a module cache of its own, so the
  * state of its modules (a heap, a counter) starts fresh for each comparison.
@@ -101,7 +104,7 @@ const loadFresh = (file, cache = new Map()) => {
 		const requireFrom = (request) => {
 			if (!request.startsWith(".")) return require(request);
 			const base = path.resolve(path.dirname(filename), request);
-			if (base.endsWith(".mjs")) return require(base);
+			if (RUN_BY_NODE.test(base)) return require(base);
 			return load(fs.existsSync(`${base}.js`) ? `${base}.js` : base);
 		};
 		const run = vm.compileFunction(
@@ -123,7 +126,7 @@ const loadFresh = (file, cache = new Map()) => {
 		}
 		return module.exports;
 	};
-	return load(file);
+	return RUN_BY_NODE.test(file) ? require(file) : load(file);
 };
 
 /**

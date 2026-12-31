@@ -13,6 +13,10 @@
  */
 
 const fs = require("fs");
+const path = require("path");
+const LocConverter = require("../../lib/util/LocConverter");
+
+/** @import { TypeScriptFile } from "./typescript/index.js" */
 
 /** @type {Map<string, string>} each such file's source by its path, which its source alone decides */
 const sources = new Map();
@@ -23,14 +27,138 @@ const externals = new Set();
 /** @type {Map<string, string>} */
 let redirects = new Map();
 
+// The types of the compiler, wherever a program has them, are read as they are written.
+const DECLARATIONS_FILE = path.join("ironclad", "ironclad.d.ts");
+
+/**
+ * @param {string} filename a file's path
+ * @returns {boolean} whether it is TypeScript, which is read as the JavaScript with JSDoc that means the same
+ */
+const isTypeScript = (filename) =>
+	/\.[cm]?ts$/.test(filename) && !filename.endsWith(DECLARATIONS_FILE);
+
+/**
+ * @param {string} file a path
+ * @returns {boolean} whether a file is there
+ */
+const isFile = (file) => {
+	try {
+		return fs.statSync(file).isFile();
+	} catch (_err) {
+		return false;
+	}
+};
+
+/**
+ * Finds the file an import names by a path: one of a TypeScript file as
+ * TypeScript does, one of a JavaScript file as Node.js does, then as TypeScript.
+ * @param {string} from the importing file's path
+ * @param {string} base the path it names, absolute
+ * @returns {string | null} the file, `null` for none
+ */
+const resolveSource = (from, base) => {
+	const script = [`${base}.js`, base];
+	const stem = base.replace(/\.([cm]?)js$/, ".$1ts");
+	const typed = [
+		...(stem === base ? [] : [stem]),
+		`${base}.ts`,
+		`${base}.mts`,
+		`${base}.cts`,
+		`${base}.d.ts`,
+		path.join(base, "index.ts")
+	];
+	const index = path.join(base, "index.js");
+	const candidates = /\.[cm]?ts$/.test(from)
+		? [...typed, ...script, index]
+		: [...script, index, ...typed];
+	return candidates.find(isFile) || null;
+};
+
+/**
+ * @param {string} from the importing file's path
+ * @param {string} request what it imports
+ * @returns {string | null} the file, `null` for none, and for a name that is no path
+ */
+const resolvePath = (from, request) =>
+	request.startsWith(".") || path.isAbsolute(request)
+		? resolveSource(from, path.resolve(path.dirname(from), request))
+		: null;
+
+/**
+ * @param {string} source a TypeScript file's source
+ * @param {string} filename its absolute path
+ * @param {boolean} isStrict whether the strict mode reads it
+ * @returns {TypeScriptFile} it, converted
+ */
+const convert = (source, filename, isStrict) => {
+	const { convertTypeScript } = require("./typescript");
+
+	const file = convertTypeScript(source, filename, isStrict);
+	if (!isStrict || converted.has(filename)) return file;
+	converted.add(filename);
+	for (const request of file.requests) {
+		const target = resolvePath(filename, request);
+		if (target !== null && !hasTypes(target)) readSource(target);
+	}
+	return file;
+};
+
+/** @type {Set<string>} the TypeScript files the strict mode has read, by their paths */
+const converted = new Set();
+
+/**
+ * Reading a type walks a tree, in which no other file is parsed: a TypeScript
+ * file is read before, with those it imports, or gives no types.
+ * @param {string} filename a file's absolute path
+ * @returns {boolean} whether its types can be read
+ */
+const hasTypes = (filename) =>
+	!isTypeScript(filename) || converted.has(filename);
+
+// What a JSDoc takes types from; one written `.js` is a TypeScript file's only if the program has that.
+const TYPE_REQUEST =
+	/(?:@import\s[^"']*?\sfrom\s+|\bimport\(\s*)["'](\.[^"']+)["']/g;
+
+/**
+ * Reads the TypeScript files a JavaScript file takes types from.
+ * @param {string} code its source
+ * @param {string} filename its absolute path
+ * @returns {void}
+ */
+const readImportedTypes = (code, filename) => {
+	if (isTypeScript(filename)) return;
+	for (const [, request] of code.matchAll(TYPE_REQUEST)) {
+		if (/\.[cm]?js$/.test(request)) continue;
+		const target = resolvePath(filename, request);
+		if (target !== null && !hasTypes(target)) readSource(target);
+	}
+};
+
 /**
  * @param {string} filename a file's absolute path
- * @returns {string} its source, of one on disk or of one made for this compilation
+ * @returns {string} its source, of one on disk or of one made for this compilation, a TypeScript file's as the strict mode reads it
  */
 const readSource = (filename) => {
 	const added = redirects.get(redirectKey("", filename));
 	const made = added === undefined ? sources.get(filename) : added;
-	return made === undefined ? fs.readFileSync(filename, "utf8") : made;
+	if (made !== undefined) return made;
+	const source = fs.readFileSync(filename, "utf8");
+	return isTypeScript(filename) ? convert(source, filename, true).code : source;
+};
+
+/**
+ * @param {string} code what a mode compiles of a file
+ * @param {string} filename its absolute path
+ * @param {boolean=} isStrict whether the strict mode does, as by default
+ * @returns {{ get: (offset: number) => { line: number, column: number } }} the line, 1-based, and column, 0-based, of a place in it, those of the file as written
+ */
+const locationsOf = (code, filename, isStrict = true) => {
+	const file = isTypeScript(filename)
+		? require("./typescript").convertedFile(filename, isStrict)
+		: undefined;
+	if (file === undefined) return new LocConverter(code, "javascript");
+	const { edited, locations } = file;
+	return { get: (offset) => locations.get(edited.originOf(offset)) };
 };
 
 /**
@@ -83,9 +211,16 @@ const withRedirects = (used, run) => {
 
 module.exports = {
 	addSource,
+	convert,
+	hasTypes,
 	isExternal,
+	isTypeScript,
+	locationsOf,
+	readImportedTypes,
 	readSource,
 	redirectKey,
 	redirectOf,
+	resolvePath,
+	resolveSource,
 	withRedirects
 };

@@ -13,7 +13,12 @@
 
 const fs = require("fs");
 const path = require("path");
-const { readSource } = require("./externals");
+const {
+	hasTypes,
+	isTypeScript,
+	readSource,
+	resolveSource
+} = require("./externals");
 const { compiledAsOf, withoutOwnership } = require("./markers");
 
 /**
@@ -279,6 +284,13 @@ const compiledAs = (name, filename) => {
 };
 
 /**
+ * @param {string | null} filename a file's absolute path
+ * @returns {string | null} it, when its types can be read
+ */
+const readable = (filename) =>
+	filename !== null && hasTypes(filename) ? filename : null;
+
+/**
  * @param {string} from the importing file's absolute path
  * @param {string} request what it imports, as written
  * @returns {string | null} the imported file's absolute path, for a request that is a path
@@ -286,6 +298,7 @@ const compiledAs = (name, filename) => {
 const resolveRequest = (from, request) => {
 	if (!request.startsWith(".") && !path.isAbsolute(request)) return null;
 	const base = path.resolve(path.dirname(from), request);
+	if (isTypeScript(from)) return readable(resolveSource(from, base));
 	for (const candidate of [
 		base,
 		`${base}.js`,
@@ -296,7 +309,7 @@ const resolveRequest = (from, request) => {
 			return candidate;
 		}
 	}
-	return null;
+	return readable(resolveSource(from, base));
 };
 
 /**

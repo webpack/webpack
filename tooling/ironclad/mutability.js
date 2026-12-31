@@ -8,7 +8,12 @@
 const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
-const { redirectOf } = require("./externals");
+const {
+	isTypeScript,
+	readSource,
+	redirectOf,
+	resolveSource
+} = require("./externals");
 const { implementedClass, withImplBlocks } = require("./impls");
 const {
 	CELL_FIELD_REGEXP,
@@ -640,7 +645,9 @@ const linkedSources = new Map();
  * @returns {string} its source, its impl blocks and steps linked; what cannot be read is thrown
  */
 const linkedSourceOf = (filename) => {
-	const written = fs.readFileSync(filename, "utf8");
+	const written = isTypeScript(filename)
+		? readSource(filename)
+		: fs.readFileSync(filename, "utf8");
 	const cached = linkedSources.get(filename);
 	if (cached !== undefined && cached.written === written) return cached.source;
 	const source = withLinkedSteps(withImplBlocks(written), filename);
@@ -669,7 +676,7 @@ const mutatingMethodsOf = (code, filename) => {
 		// The compiler may hand over a rewritten source, its `require`s blanked:
 		// the file on disk still names them.
 		let requiring = source;
-		if (at === filename) {
+		if (at === filename && !isTypeScript(at)) {
 			try {
 				requiring += `\n${fs.readFileSync(at, "utf8")}`;
 			} catch (_err) {
@@ -680,8 +687,9 @@ const mutatingMethodsOf = (code, filename) => {
 		for (const found of requiring.matchAll(
 			/^(?:const|let)\b[^;]*?\brequire\("(\.{1,2}\/[^"]+)"\)/gm
 		)) {
-			let required = path.resolve(path.dirname(at), found[1]);
-			if (!required.endsWith(".js")) required += ".js";
+			const base = path.resolve(path.dirname(at), found[1]);
+			const required =
+				resolveSource(at, base) || (base.endsWith(".js") ? base : `${base}.js`);
 			if (seen.has(required) || redirectOf(at, required) !== undefined) {
 				continue;
 			}

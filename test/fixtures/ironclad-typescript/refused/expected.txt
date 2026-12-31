@@ -1,0 +1,44 @@
+== borrows.ts
+borrows.ts:11:58: error[E0594]: cannot assign to `input.size`, which is behind a `&` reference
+borrows.ts:14:28: error[E0382]: use of moved value: `chunk`
+borrows.ts:18:7: error[E0596]: cannot borrow `chunk` as mutable, as it is not declared as mutable
+borrows.ts:21:59: error[E0507]: cannot move out of `chunk`, which is behind a shared reference
+borrows.ts:25:7: error[E0382]: use of moved value: `chunk`
+borrows.ts:26:2: error[E0594]: cannot assign to `held.size`, as `held` is not declared as mutable
+borrows.ts:27:9: error[E0382]: use of moved value: `chunk`
+== closing.ts
+closing.ts:1:50: JSX is not supported (typescript-syntax)
+== decorator.ts
+decorator.ts:2:1: decorators are not supported (typescript-syntax)
+== element.ts
+element.ts:2:2: JSX is not supported (typescript-syntax)
+== missing.ts
+missing.ts:3:14: a function returning a value needs a `@returns` type (typed-return)
+missing.ts:3:34: a parameter needs a `@param` type (typed-parameter)
+missing.ts:4:43: expected `string`, found `i32` (mismatched-types)
+missing.ts:10:9: expected `i32`, found `string` (mismatched-types)
+== names.ts
+names.ts:5:30: a parameter needs a name and a number type
+names.ts:6:21: a parameter needs a name and a number type
+names.ts:7:23: a parameter needs a name and a number type
+== parameter.ts
+parameter.ts:5:39: `keyof` has no meaning in strict code: write the type its values have (typescript-type)
+parameter.ts:7:35: `any` has no meaning in strict code: write the type its values have (typescript-type)
+parameter.ts:8:23: a conditional type has no meaning in strict code: write the type its values have (typescript-type)
+== types.ts
+types.ts:3:36: `any` has no meaning in strict code: write the type its values have (typescript-type)
+types.ts:4:36: a mapped type has no meaning in strict code: write the type its values have (typescript-type)
+types.ts:5:33: `unknown` has no meaning in strict code: write the type its values have (typescript-type)
+types.ts:8:8: a template literal type has no meaning in strict code: write the type its values have (typescript-type)
+types.ts:11:8: `object` has no meaning in strict code: write the type its values have (typescript-type)
+types.ts:15:22: `symbol` has no meaning in strict code: write the type its values have (typescript-type)
+== whole.ts
+whole.ts:3:1: strict code exports all of a TypeScript file only: name what this one gives (typescript-syntax)
+whole.ts:4:11: the namespace `Tools` holds more than constants, which strict code has no object for: export them from a file (typescript-syntax)
+whole.ts:12:2: `A` is known only once the program runs: strict enums hold constants (typescript-syntax)
+whole.ts:17:1: a strict class with fields that extends another needs its constructor written (typescript-syntax)
+whole.ts:19:2: a field of a strict class has a plain name (typescript-syntax)
+whole.ts:20:2: `d` is given no value: give it one here, or by a statement of its own in the constructor (typescript-syntax)
+whole.ts:21:9: strict classes have no static fields: make it a `const` of the module (typescript-syntax)
+whole.ts:24:14: `limit` is also a name of the constructor, where strict code writes this field: rename one (typescript-syntax)
+whole.ts:28:27: `library` is a whole module, which strict code reads only members of: `library.member` (typescript-syntax)

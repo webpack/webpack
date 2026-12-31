@@ -17,8 +17,13 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const syntax = require("../../../lib/javascript/syntax");
-const LocConverter = require("../../../lib/util/LocConverter");
-const { addSource, redirectKey, withRedirects } = require("../externals");
+const {
+	addSource,
+	locationsOf,
+	readImportedTypes,
+	redirectKey,
+	withRedirects
+} = require("../externals");
 const {
 	MODULE_EXPORT,
 	checkSubset,
@@ -377,11 +382,11 @@ const readStrict = (code, file) => {
 };
 
 /**
- * @param {string} code a dynamic file's source
+ * @param {Unit} unit a dynamic file
  * @param {string} request what it requires a strict file by
  * @returns {Set<string> | null} what it may read of that file's exports, `null` for any of them
  */
-const usedOf = (code, request) => {
+const usedOf = ({ code, goal }, request) => {
 	/** @type {Set<string>} */
 	const used = new Set();
 	// The variables that hold all of the exports, with how often each is named otherwise.
@@ -438,7 +443,7 @@ const usedOf = (code, request) => {
 				named.push(site.name(site.node));
 			}
 		})
-		.process(code, { sourceType: "script" });
+		.process(code, { sourceType: goal === "module" ? "module" : "script" });
 	for (const [holder, count] of holders) {
 		let others = count;
 		for (const name of named) if (name === holder) others++;
@@ -830,8 +835,10 @@ const planBoundary = (units) => {
 	 * @param {string} message what is wrong
 	 * @returns {void}
 	 */
-	const refuse = ({ code, file }, start, message) => {
-		const { line, column } = new LocConverter(code, "javascript").get(start);
+	const refuse = ({ code, file, isStrict }, start, message) => {
+		const { line, column } = locationsOf(code, file, isStrict === true).get(
+			start
+		);
 		refused.push(
 			`${path.relative(directory, file)}:${line}:${column + 1}: ${message}`
 		);
@@ -839,7 +846,9 @@ const planBoundary = (units) => {
 	/** @type {Map<string, StrictFile>} */
 	const strict = new Map();
 	for (const { isStrict, code, file } of units) {
-		if (isStrict) strict.set(file, readStrict(code, file));
+		if (!isStrict) continue;
+		readImportedTypes(code, file);
+		strict.set(file, readStrict(code, file));
 	}
 	const surface = new Surface(units, strict);
 	const { redirects, steps, sources } = takeDynamic(
@@ -1034,10 +1043,10 @@ const planBoundary = (units) => {
 	};
 	// The program's first file gives its exports to whoever runs it.
 	use(0, null);
-	for (const { isStrict, code, requires } of units) {
-		if (isStrict || requires === undefined) continue;
-		for (const [request, at] of requires) {
-			if (units[at].isStrict) use(at, usedOf(code, request));
+	for (const unit of units) {
+		if (unit.isStrict || unit.requires === undefined) continue;
+		for (const [request, at] of unit.requires) {
+			if (units[at].isStrict) use(at, usedOf(unit, request));
 		}
 	}
 	for (const [place, unit] of units.entries()) {

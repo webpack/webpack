@@ -11,11 +11,15 @@
  * `@typedef` and `@import`. Checking what the types allow comes next.
  */
 
-const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
-const { readSource, redirectOf } = require("./externals");
+const {
+	isTypeScript,
+	readSource,
+	redirectOf,
+	resolveSource
+} = require("./externals");
 const {
 	DROP_METHOD,
 	LEFT_OUT_REGEXP,
@@ -301,6 +305,7 @@ const declarationTypes = (code, filename) => {
  * @property {number} line where, 1-based
  * @property {number} column where, 1-based
  * @property {string} message what is wrong
+ * @property {{ line: number, column: number }=} written where it is in a TypeScript file, as `line` and `column` are of the JavaScript it became
  */
 
 // Each rule `checkSubset` enforces, by id, with the message it reports.
@@ -1126,7 +1131,7 @@ const importOf = (site, declarator, filename) => {
 		}
 		names.push([site.name(key), site.name(local)]);
 	}
-	const required = fs.existsSync(`${base}.js`) ? `${base}.js` : base;
+	const required = resolveSource(filename, base) || base;
 	return { filename: redirectOf(filename, required) || required, names };
 };
 
@@ -5506,12 +5511,15 @@ const checkNumbers = (code, filename, facts) => {
 			return names;
 		};
 
+		/** @type {string | null} the type of the expression just read, without its `undefined` */
+		let asserted = null;
 		/**
 		 * @param {number} node an expression
 		 * @returns {Typed} its type, recorded in the facts
 		 */
 		const typeOf = (node) => {
 			const value = typeOfNode(node);
+			asserted = unwrapped(value.type);
 			if (facts) facts.types.set(rangeKey(site, node), value.type);
 			// A cast down a class family, `/** @type {SyntaxError} */ (error)`, reads it as that class.
 			if (
@@ -5621,7 +5629,10 @@ const checkNumbers = (code, filename, facts) => {
 			const open = code.slice(0, site.start(node)).trimEnd();
 			if (!open.endsWith("(")) return null;
 			const doc = docBefore(code, comments, open.length - 1);
-			return doc === "" ? null : typeIn(types.tagType(doc, "type"));
+			if (doc === "") return null;
+			const type = types.tagType(doc, "type");
+			// What TypeScript's `x!` is read as: `x`, whatever its type, which is there.
+			return type === "NonNullable" ? asserted : typeIn(type);
 		};
 
 		/**
@@ -7367,7 +7378,9 @@ const checkSubset = (written, filename, facts) => {
 	const code = withDropMethods(written);
 	const locations = new LocConverter(code, "javascript");
 	/** @type {Problem[]} */
-	const problems = [];
+	const problems = isTypeScript(filename)
+		? require("./typescript").problemsOf(filename)
+		: [];
 
 	/**
 	 * @param {Rule} rule the broken rule

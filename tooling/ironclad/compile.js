@@ -15,9 +15,16 @@
 const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
-const LocConverter = require("../../lib/util/LocConverter");
 const { threadBranches } = require("./dynamic/branches");
-const { isExternal, readSource, withRedirects } = require("./externals");
+const {
+	convert,
+	isExternal,
+	isTypeScript,
+	locationsOf,
+	readImportedTypes,
+	readSource,
+	withRedirects
+} = require("./externals");
 const { HEAP_START, UNTOUCHED } = require("./heap");
 const { DROP_METHOD, implementedClass, withImplBlocks } = require("./impls");
 const { instantiate } = require("./instantiate");
@@ -1567,9 +1574,11 @@ const programFiles = (code, filename, isTrial) => {
 	 */
 	const add = (required) => {
 		seen.add(required);
-		if (isTrial && !required.endsWith(".js")) return;
+		if (isTrial && !required.endsWith(".js") && !isTypeScript(required)) return;
+		const read = readSource(required);
+		readImportedTypes(read, required);
 		const text = withCompiledBodies(
-			withLinkedSteps(withImplBlocks(readSource(required)), required)
+			withLinkedSteps(withImplBlocks(read), required)
 		);
 		visit(text, required);
 		files.push({
@@ -2538,7 +2547,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			events = [];
 			isCareful =
 				options.careful !== undefined && options.careful.has(filename);
-			const locations = new LocConverter(code, "javascript");
+			const locations = locationsOf(code, filename);
 			/**
 			 * @param {number} start where a node starts
 			 * @param {number} end where it ends
@@ -2578,10 +2587,18 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			// Each class left out: what its methods' problems stop is left out with it.
 			/** @type {number[]} */
 			const leftOut = [];
-			const located = problems.map((problem) => ({
-				start: lineStarts[problem.line - 1] + problem.column - 1,
-				text: `${file}:${problem.line}:${problem.column}: ${problem.message} (${problem.rule})`
-			}));
+			const located = problems.map((problem) => {
+				const start = lineStarts[problem.line - 1] + problem.column - 1;
+				let { line, column } = problem.written || problem;
+				if (isTypeScript(filename) && problem.written === undefined) {
+					({ line, column } = locations.get(start));
+					column++;
+				}
+				return {
+					start,
+					text: `${file}:${line}:${column}: ${problem.message} (${problem.rule})`
+				};
+			});
 			const usesArrays = [...facts.types.values()].some(
 				(type) => type !== null && ARRAY_ELEMENTS.has(type)
 			);
@@ -20367,9 +20384,18 @@ const compile = async (
 	options = {}
 ) => {
 	const { default: binaryen } = await import("binaryen");
-	return withRedirects(options.redirects || new Map(), () =>
-		buildModule(binaryen, code, file, filename, options)
-	);
+	return withRedirects(options.redirects || new Map(), () => {
+		if (!isTypeScript(filename)) {
+			readImportedTypes(code, filename);
+			return buildModule(binaryen, code, file, filename, options);
+		}
+		try {
+			const { code: converted } = convert(code, filename, true);
+			return buildModule(binaryen, converted, file, filename, options);
+		} catch (err) {
+			throw require("./typescript").namedFrom(err, file, filename);
+		}
+	});
 };
 
 // Two runs of bytes this close are one segment: a segment's own header costs as much.

@@ -107,11 +107,19 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  */
 
 /**
+ * What a file was before it became what is compiled, as one of TypeScript.
+ * @typedef {object} SourceOrigin
+ * @property {(offset: number) => string} locate gives the line and column there of a place in it, `1:1` for the first
+ * @property {() => { text: string, placeOf: (start: number, end: number) => [number, number] } | null} readable gives what `toString` shows its functions from, and where one is in that, `null` for what is compiled
+ */
+
+/**
  * A file of a program.
  * @typedef {object} Unit
  * @property {string} code its source
  * @property {string} file its name
  * @property {Goal} goal how its own names are bound
+ * @property {SourceOrigin=} origin what it was, when it is not compiled as it is written
  * @property {boolean=} isLibrary whether it may call the runtime
  * @property {Map<string, number>=} requires the place of each file it requires, by what it writes
  * @property {Map<string, string>=} resolves the path of each file it only asks the path of, by what it writes
@@ -569,11 +577,15 @@ class FileLowering {
 	 * @returns {Error} an error saying so
 	 */
 	refusal(message, node) {
-		const before = this.unit.code.slice(0, this.site.start(node)).split("\n");
+		const start = this.site.start(node);
+		const { code, file, origin } = this.unit;
+		const before = code.slice(0, start).split("\n");
+		const place =
+			origin === undefined
+				? `${before.length}:${before[before.length - 1].length + 1}`
+				: origin.locate(start);
 		return new Error(
-			`${this.unit.file}:${before.length}:${
-				before[before.length - 1].length + 1
-			}: ${message} is not supported in dynamic mode yet`
+			`${file}:${place}: ${message} is not supported in dynamic mode yet`
 		);
 	}
 }
@@ -5633,9 +5645,15 @@ const lowerLinker = (program, linked, files, entries) => {
  */
 const lowerSources = (program, units, counts) => {
 	const { functions } = program;
+	const written = units.map(({ origin }) =>
+		origin === undefined ? null : origin.readable()
+	);
 	let unit = 0;
-	const places = functions.map(({ source: [start, end] }, index) => {
+	const places = functions.map(({ source: [from, to] }, index) => {
 		while (unit < counts.length - 1 && index >= counts[unit]) unit++;
+		const readable = written[unit];
+		const [start, end] =
+			readable && to > from ? readable.placeOf(from, to) : [from, to];
 		return `${unit} ${start} ${end}`;
 	});
 	functions.push({
@@ -5655,7 +5673,10 @@ const lowerSources = (program, units, counts) => {
 				}),
 				number(functions.length),
 				code("array", {
-					items: units.map((file) => program.string(file.code))
+					items: units.map((file, i) => {
+						const readable = written[i];
+						return program.string(readable ? readable.text : file.code);
+					})
 				}),
 				program.string(places.join(" "))
 			)

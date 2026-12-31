@@ -11,6 +11,7 @@
  */
 
 const { isBuiltin } = require("module");
+const path = require("path");
 const webpack = require("../../../");
 
 const { Field, NodeType, Part } =
@@ -52,6 +53,7 @@ const { addExports } = require("./commonjs-exports");
  */
 
 const PLUGIN_NAME = "ProgramGraphPlugin";
+const TYPESCRIPT_LOADER = path.join(__dirname, "../typescript/loader.js");
 // Says that the graph is finished: whatever comes after it is not wanted.
 const FINISHED = new Error("the module graph is finished");
 
@@ -317,6 +319,7 @@ const configOf = (entries, config, isWanted) => {
 					: [config.externals])
 		],
 		experiments: {
+			typescript: true,
 			...config.experiments,
 			deferImport: true,
 			sourceImport: true
@@ -330,7 +333,8 @@ const configOf = (entries, config, isWanted) => {
 			sideEffects: false
 		},
 		resolve: {
-			extensions: [".js", ".json", ".node"],
+			// What Node.js runs comes first, but where TypeScript asks.
+			extensions: [".js", ".json", ".node", ".ts", ".mts", ".cts"],
 			mainFields: ["main"],
 			aliasFields: [],
 			roots: [],
@@ -348,6 +352,19 @@ const configOf = (entries, config, isWanted) => {
 			...rest,
 			rules: [
 				...rules,
+				{
+					test: /\.[cm]?ts$/,
+					use: TYPESCRIPT_LOADER,
+					resolve: {
+						extensions: [".ts", ".mts", ".cts", ".js", ".json", ".node"],
+						extensionAlias: {
+							".js": [".ts", ".js"],
+							".cjs": [".cts", ".cjs"],
+							".mjs": [".mts", ".mjs"]
+						},
+						byDependency: { esm: { fullySpecified: false } }
+					}
+				},
 				// What is no code, or none of the program's, is only passed by.
 				{ test: /\.node$/, type: "asset/resource" },
 				...(isWanted === undefined
@@ -413,6 +430,19 @@ const kindOf = (module) => {
 };
 
 /**
+ * @param {string} file a file's absolute path
+ * @param {(Error & { error?: Error }) | null} error what webpack says is wrong with it
+ * @returns {Error} the error to throw: one of a TypeScript file has its places already
+ */
+const failureOf = (file, error) => {
+	if (error === null) return new Error(`${file}: no source`);
+	const { error: thrown } = error;
+	return thrown !== undefined && thrown.name === "TypeScriptError"
+		? thrown
+		: new Error(`${file}: ${error.message}`);
+};
+
+/**
  * The connections of webpack's graph stand in the order their modules were
  * found in, another at each build.
  * @param {Module | AsyncDependenciesBlock} block a module, or a block of one
@@ -465,9 +495,7 @@ class ProgramGraph {
 		const file = String(normal.nameForCondition()).replace(/\0/g, "");
 		const source = normal.originalSource();
 		if (source === null) {
-			throw new Error(
-				`${file}: ${normal.error === null ? "no source" : normal.error.message}`
-			);
+			throw failureOf(file, normal.error);
 		}
 		const code = source.source().toString();
 		const replacements = this.plugin.defined.has(module)
@@ -568,9 +596,7 @@ const graphOf = async (
 			const file = module === null ? null : graph.fileOf(module);
 			if (file === null || typeof file === "string") {
 				const [error] = compilation.errors;
-				throw new Error(
-					`${entries[i]}: ${error === undefined ? "not a program" : error.message}`
-				);
+				throw failureOf(entries[i], error || new Error("not a program"));
 			}
 			return file;
 		})

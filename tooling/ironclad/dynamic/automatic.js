@@ -21,9 +21,8 @@
 const crypto = require("crypto");
 const path = require("path");
 const syntax = require("../../../lib/javascript/syntax");
-const LocConverter = require("../../../lib/util/LocConverter");
 const { compile } = require("../compile");
-const { addSource } = require("../externals");
+const { addSource, locationsOf } = require("../externals");
 const { checkSubset, emptyFacts } = require("../typecheck");
 const { parseUnit } = require("./lower");
 const { fieldOf, listOf } = require("./scopes");
@@ -1380,11 +1379,9 @@ const splitAutomatic = async (units) => {
  * @param {Choice} choice what became of one of its functions
  * @returns {{ line: number, column: number, message: string, source: string } | null} why it stays dynamic, with its place, 1-based
  */
-const causeOf = ({ code }, { reason }) => {
+const causeOf = ({ code, file }, { reason }) => {
 	if (reason === null) return null;
-	const { line, column } = new LocConverter(code, "javascript").get(
-		reason.start
-	);
+	const { line, column } = locationsOf(code, file, false).get(reason.start);
 	return {
 		line,
 		column: column + 1,

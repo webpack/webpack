@@ -14,6 +14,7 @@ const fs = require("fs");
 const { isBuiltin } = require("module");
 const path = require("path");
 const { pathToFileURL } = require("url");
+const { isTypeScript, readSource } = require("../externals");
 const { graphOf } = require("./graph");
 const { importKey, moduleOfText } = require("./modules");
 
@@ -120,13 +121,16 @@ Object.defineProperty(globalThis, "${name}", {
 /**
  * @param {string} target what the bridge requires
  * @param {Iterable<string>} names what that exports
+ * @param {boolean=} isModule whether that was a module, whose `default` is one of them
  * @returns {string} the bridge's source
  */
-const bridgeSource = (target, names) => {
+const bridgeSource = (target, names, isModule = false) => {
 	const parts = [
 		`const value = require(${JSON.stringify(target)});`,
 		'const known = value === null || (typeof value !== "object" && typeof value !== "function") ? {} : value;',
-		"export { value as default };"
+		isModule
+			? "const { default: whole } = known; export { whole as default };"
+			: "export { value as default };"
 	];
 	let count = 0;
 	for (const name of names) {
@@ -306,6 +310,16 @@ class ProgramUnits {
 	}
 
 	/**
+	 * @param {GraphFile} file a file of code
+	 * @returns {boolean} whether the strict mode compiles it
+	 */
+	isStrict(file) {
+		if (this.libraryNames.has(file)) return false;
+		const mode = modeOf(file.code);
+		return this.isDynamic ? mode === "strict" : mode !== "dynamic";
+	}
+
+	/**
 	 * @param {GraphFile | string} target what an import leads to
 	 * @returns {number} the place of the module for it
 	 */
@@ -316,7 +330,7 @@ class ProgramUnits {
 		return this.placeOf(
 			file.kind === "json"
 				? "json"
-				: file.kind === "module"
+				: file.kind === "module" && !this.isStrict(file)
 					? "file"
 					: "bridge",
 			file
@@ -334,6 +348,9 @@ class ProgramUnits {
 		seen.add(of);
 		if (of.kind === "json") {
 			return new Set(Object.keys(new Object(JSON.parse(of.code))));
+		}
+		if (of.kind === "module" && isTypeScript(of.file)) {
+			return require("../typescript").exportedNames(of.file);
 		}
 		const { names, requests } = of.exports;
 		const all = new Set(names);
@@ -379,7 +396,8 @@ class ProgramUnits {
 					target,
 					known === undefined
 						? this.exportsOf(/** @type {GraphFile} */ (file))
-						: this.namesOf(known)
+						: this.namesOf(known),
+					file !== undefined && file.kind === "module"
 				),
 				file: target,
 				goal: "module",
@@ -447,12 +465,13 @@ class ProgramUnits {
 	 * @returns {Unit} it
 	 */
 	fileUnit(file) {
-		const { code } = file;
 		const libraryName = this.libraryNames.get(file);
 		const isLibrary = libraryName !== undefined;
-		const mode = modeOf(code);
-		const isStrict =
-			!isLibrary && (this.isDynamic ? mode === "strict" : mode !== "dynamic");
+		const mode = modeOf(file.code);
+		const isStrict = this.isStrict(file);
+		// Each mode has its own JavaScript for one, a strict one's without modules.
+		const isConverted = isStrict && isTypeScript(file.file);
+		const code = isConverted ? readSource(file.file) : file.code;
 		const goal =
 			isLibrary || isStrict || file.kind !== "module" ? "commonjs" : "module";
 		if (!isLibrary && !isStrict) {
@@ -467,7 +486,7 @@ class ProgramUnits {
 		for (const item of file.requests) {
 			const { request, target } = item;
 			if (isLibrary && !this.isLinked(request)) continue;
-			if (item.isImport) {
+			if (item.isImport && !isConverted) {
 				imports.set(importKey(request, item.type), this.importPlace(target));
 				continue;
 			}
@@ -494,6 +513,9 @@ class ProgramUnits {
 			resolves: file.resolves,
 			imports,
 			isLibrary,
+			...(isTypeScript(file.file) && {
+				origin: require("../typescript").originOf(file.file)
+			}),
 			isStrict,
 			isAutomatic: !isLibrary && mode === "" && this.isDynamic,
 			...(goal === "module" && {

@@ -102,6 +102,60 @@ such as `gcd(12, 18): JavaScript 6, compiled 0`.
 [`SUBSET.md`](./SUBSET.md) lists the subset's rules; `checkSubset` in
 `typecheck.js` reports each place a file breaks one, by its id.
 
+## TypeScript sources
+
+Both modes compile `.ts`, `.mts` and `.cts` files, read by webpack's own parser.
+`typescript/` writes each as the JavaScript with JSDoc that means the same, so
+one set of rules and checkers reads both spellings, and the same function gives
+the same WebAssembly:
+
+```ts
+import type { i32 } from "…/tooling/ironclad/ironclad";
+export const twice = (a: i32): i32 => a * 2;
+```
+
+```js
+/** @import { i32 } from "…/tooling/ironclad/ironclad" */
+/**
+ * @param {i32} a a number
+ * @returns {i32} twice that
+ */
+const twice = (a) => a * 2;
+
+module.exports = { twice };
+```
+
+`externals.js` hands that text to the strict mode, a webpack loader to the
+dynamic one. Each character of it knows where it comes from, so an error, a stack
+and a report name the line and column of the `.ts` file. A program without
+TypeScript loads none of it.
+
+| TypeScript                                                                                    | Strict mode                                                                                | Dynamic mode                                     |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| types of parameters, returns, variables, fields                                               | `@param`, `@returns`, `@type`                                                              | the same, read as JSDoc is                       |
+| `interface`, `type`, `extends`, generics                                                      | `@typedef`, `@property`, `@template`                                                       | the same                                         |
+| `as T`, `<T>x`, `as const`, `satisfies`                                                       | a cast, `@satisfies`                                                                       | the same                                         |
+| `x!`                                                                                          | a cast to the type without `undefined`                                                     | left out                                         |
+| overloads                                                                                     | `@overload`                                                                                | the same                                         |
+| `enum`                                                                                        | an object of constants                                                                     | the object TypeScript makes, names by number too |
+| `const enum`                                                                                  | its values in place                                                                        | as an `enum`                                     |
+| `namespace` with values                                                                       | constants only                                                                             | as TypeScript emits it                           |
+| class fields, parameter properties                                                            | writes of the constructor                                                                  | fields, and writes of the constructor            |
+| an abstract method                                                                            | a method that throws                                                                       | left out                                         |
+| `import`, `export`                                                                            | `require`, `module.exports`; `import * as` for its members, `export *` of TypeScript files | modules                                          |
+| `import x = require()`, `export =`                                                            | `require`, `module.exports`                                                                | the same                                         |
+| `declare`, `abstract`, `readonly`, `private`, index signatures                                | left out                                                                                   | left out                                         |
+| `any`, `unknown`, `object`, `symbol`, `keyof`, conditional, mapped and template literal types | refused where a parameter, return, variable or field has one (`typescript-type`)           | not read                                         |
+| decorators, JSX                                                                               | refused (`typescript-syntax`)                                                              | refused (`typescript-syntax`)                    |
+
+A JSDoc in a TypeScript file types nothing, as for TypeScript: only `@ironclad`
+and `@unsafe` are read from it. An import that nothing reads as a value is left
+out. `./a`, `./a.js` and `./a.ts` find `a.ts`: first for a TypeScript file, as
+TypeScript does, and after `a.js` for a JavaScript file, as Node.js runs that one.
+A JavaScript file that takes only types from `a.ts` names it `./a` or `./a.ts`.
+Strict code takes a function of a dynamic TypeScript file with the type it has
+there, when that is made of numbers, strings and booleans.
+
 ## Mixing strict and dynamic files
 
 A program may be strict files, compiled as above, and dynamic ones, plain
