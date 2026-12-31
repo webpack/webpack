@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";function o(o){return z[o?\"zLit\":\"zLit2\"]}console.log(z.zLit,z.zLit2,z",
+		"contains": "function o(o){return z[o?\"zLit\":\"zLit2\"]}z.zLit2=z.zLit,console.log(z.",
 		"presets": [
 			"default"
 		],

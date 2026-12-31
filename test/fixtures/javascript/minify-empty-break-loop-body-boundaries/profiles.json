@@ -630,11 +630,11 @@
     "sourceEquivalent": false,
     "requiresStable": false,
     "control": {
-      "first": "function scoped(n){return n<3,n}console.log(\"positive\",scoped(0));function probe(value){return eval(\"value\")}console.log(\"eval\",probe(2));",
-      "next": "function scoped(n){return n<3,n}console.log(\"positive\",scoped(0));function probe(value){return eval(\"value\")}console.log(\"eval\",probe(2));",
-      "plain": "function scoped(n){return n<3,n}console.log(\"positive\",scoped(0));function probe(value){return eval(\"value\")}console.log(\"eval\",probe(2));",
-      "renamed": "function scoped(e){return e<3,e}console.log(\"positive\",scoped(0));function probe(value){return eval(\"value\")}console.log(\"eval\",probe(2));",
-      "renamePlain": "function scoped(e){return e<3,e}console.log(\"positive\",scoped(0));function probe(value){return eval(\"value\")}console.log(\"eval\",probe(2));"
+      "first": "function scoped(n){return n<3,n}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
+      "next": "function scoped(n){return n<3,n}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
+      "plain": "function scoped(n){return n<3,n}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
+      "renamed": "function scoped(e){return e<3,e}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
+      "renamePlain": "function scoped(e){return e<3,e}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));"
     }
   },
   {
@@ -652,11 +652,11 @@
     "sourceEquivalent": false,
     "requiresStable": false,
     "control": {
-      "first": "function scoped(n){return n<3,n}console.log(\"positive\",scoped(0));function probe(value){return eval(\"value\")}console.log(\"eval\",probe(2));",
-      "next": "function scoped(n){return n<3,n}console.log(\"positive\",scoped(0));function probe(value){return eval(\"value\")}console.log(\"eval\",probe(2));",
-      "plain": "function scoped(n){return n<3,n}console.log(\"positive\",scoped(0));function probe(value){return eval(\"value\")}console.log(\"eval\",probe(2));",
-      "renamed": "function scoped(e){return e<3,e}console.log(\"positive\",scoped(0));function probe(value){return eval(\"value\")}console.log(\"eval\",probe(2));",
-      "renamePlain": "function scoped(e){return e<3,e}console.log(\"positive\",scoped(0));function probe(value){return eval(\"value\")}console.log(\"eval\",probe(2));"
+      "first": "function scoped(n){return n<3,n}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
+      "next": "function scoped(n){return n<3,n}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
+      "plain": "function scoped(n){return n<3,n}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
+      "renamed": "function scoped(e){return e<3,e}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
+      "renamePlain": "function scoped(e){return e<3,e}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));"
     }
   },
   {

@@ -170,7 +170,19 @@ console.log(!0),console.log(!0),console.log(!0),console.log(!1,typeof!0,[!0]),co
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(){}console.log((f(),!0));console.log((f(),!0));console.log((f(),!0));function m(){}console.log(!delete(m(),1),typeof delete(m(),1),[(m(),!0)]);function k(){}var t=(k(),"y");console.log(t);function g(){console.log("g")}console.log((g(),!0));var obj={p:1};function h(){}console.log(delete(h(),obj).p,obj);
+function f(){}function m(){}console.log((f(),!0));console.log((f(),!0));console.log((f(),!0));console.log(!delete(m(),1),typeof delete(m(),1),[(m(),!0)]);function k(){}var t=(k(),"y");function g(){console.log("g")}console.log(t),console.log((g(),!0));var obj={p:1};function h(){}console.log(delete(h(),obj).p,obj);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+console.log(!0),console.log(!0),console.log(!0),console.log(!1,typeof!0,[!0]),console.log("y"),console.log((console.log("g"),!0));var obj={p:1};console.log(delete obj.p,obj);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
+
+```
+console.log(!0),console.log(!0),console.log(!0),console.log(!1,typeof!0,[!0]),console.log("y"),console.log((console.log("g"),!0));var obj={p:1};console.log(delete obj.p,obj);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -195,16 +207,4 @@ var obj = { p: 1 };
 function h() {}
 console.log(delete (h(), obj).p, obj);
 
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
-
-```
-console.log(!0),console.log(!0),console.log(!0),console.log(!1,typeof!0,[!0]),console.log("y"),console.log((console.log("g"),!0));var obj={p:1};console.log(delete obj.p,obj);
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
-
-```
-console.log(!0),console.log(!0),console.log(!0),console.log(!1,typeof!0,[!0]),console.log("y"),console.log((console.log("g"),!0));var obj={p:1};console.log(delete obj.p,obj);
 ```

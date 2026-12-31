@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function a(){}(a=functio",
+		"contains": "function a(){}say(1,!1,2),say(3),(a=function(){})(),typeof say&&say(\"t",
 		"presets": [
 			"default"
 		],

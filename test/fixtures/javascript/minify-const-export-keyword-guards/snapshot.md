@@ -58,7 +58,7 @@ let p="PAYLOADpayload0123456789PAYLOADpayload0123456789";const other="other";exp
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"ecma":2020}: code
 
 ```
-let o=`PAYLOADpayload0123456789PAYLOADpayload0123456789`;export const a=()=>o+`other`;export const b=console.log(o);o=`changed`;
+let o=`PAYLOADpayload0123456789PAYLOADpayload0123456789`;export const a=()=>o+`other`,b=console.log(o);o=`changed`;
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":false,"module":true,"ecma":2020}: code

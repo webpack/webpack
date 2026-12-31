@@ -45,7 +45,7 @@ const p="PAYLOADpayload0123456789PAYLOADpayload0123456789";export const a=atob(p
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"ecma":2020}: code
 
 ```
-const o=`PAYLOADpayload0123456789PAYLOADpayload0123456789`;export const a=atob(o);export const b=`y`+o;
+const o=`PAYLOADpayload0123456789PAYLOADpayload0123456789`;export const a=atob(o),b=`y`+o;
 ```
 
 ## prints {"mode":"copy"}: code

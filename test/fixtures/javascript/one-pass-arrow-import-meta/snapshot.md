@@ -66,13 +66,13 @@ const load=name=>import.meta;export const url=load("a").url;function meta(name){
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-export const url=import.meta.url;export const same=import.meta===import.meta;
+export const url=import.meta.url,same=import.meta===import.meta;
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true}: code
 
 ```
-export const url=import.meta.url;export const same=import.meta===import.meta;
+export const url=import.meta.url,same=import.meta===import.meta;
 ```
 
 ## prints {"mode":"copy"}: code

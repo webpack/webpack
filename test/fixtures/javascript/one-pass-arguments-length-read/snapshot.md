@@ -275,13 +275,13 @@ function counted(){return arguments.length}counted(1,2);(function(){var unused=a
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function counted(){return arguments.length}counted(1,2),console.log(function(){return arguments.length}(1,2,3));function redefined(){return arguments.length,Object.defineProperty(arguments,"length",{get:function(){return console.log("getter"),9}}),arguments.length}console.log(redefined(1));function deleted(){return arguments.length,delete arguments.length,arguments.length}console.log(deleted(1));function assigned(){return arguments.length,[arguments.length]=[5],arguments.length}console.log(assigned(1));function evaluated(){var before=arguments.length;return eval("arguments.length")}console.log(evaluated(1,2));function arrow(){return arguments.length+function(){return arguments.length}(1)}console.log(arrow(1,2));
+function counted(){return arguments.length}function redefined(){return arguments.length,Object.defineProperty(arguments,"length",{get:function(){return console.log("getter"),9}}),arguments.length}function deleted(){return arguments.length,delete arguments.length,arguments.length}function assigned(){return arguments.length,[arguments.length]=[5],arguments.length}function evaluated(){var before=arguments.length;return eval("arguments.length")}function arrow(){return arguments.length+function(){return arguments.length}(1)}counted(1,2),console.log(function(){return arguments.length}(1,2,3)),console.log(redefined(1)),console.log(deleted(1)),console.log(assigned(1)),console.log(evaluated(1,2)),console.log(arrow(1,2));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function counted(){return arguments.length}counted(1,2),console.log(function(){return arguments.length}(1,2,3));function redefined(){return arguments.length,Object.defineProperty(arguments,"length",{get:function(){return console.log("getter"),9}}),arguments.length}console.log(redefined(1));function deleted(){return arguments.length,delete arguments.length,arguments.length}console.log(deleted(1));function assigned(){return arguments.length,[arguments.length]=[5],arguments.length}console.log(assigned(1));function evaluated(){var before=arguments.length;return eval("arguments.length")}console.log(evaluated(1,2));function arrow(){return arguments.length+function(){return arguments.length}(1)}console.log(arrow(1,2));
+function counted(){return arguments.length}function redefined(){return arguments.length,Object.defineProperty(arguments,"length",{get:function(){return console.log("getter"),9}}),arguments.length}function deleted(){return arguments.length,delete arguments.length,arguments.length}function assigned(){return arguments.length,[arguments.length]=[5],arguments.length}function evaluated(){var before=arguments.length;return eval("arguments.length")}function arrow(){return arguments.length+function(){return arguments.length}(1)}counted(1,2),console.log(function(){return arguments.length}(1,2,3)),console.log(redefined(1)),console.log(deleted(1)),console.log(assigned(1)),console.log(evaluated(1,2)),console.log(arrow(1,2));
 ```
 
 ## prints {"mode":"copy"}: code

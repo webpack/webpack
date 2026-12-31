@@ -117,13 +117,13 @@ function l(l){return[l==l,l!=l]}console.log(1,2,3,3,4),console.log(l(NaN).join()
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var o={null:1,true:2,NaN:3,1:4};console.log(o.null,o.true,o.NaN,o.NaN,o[1]);function self(value){return[value==value,value!=value]}console.log(self(NaN).join(),self("1").join());var global=1;console.log(global===global);
+var o={null:1,true:2,NaN:3,1:4};function self(value){return[value==value,value!=value]}console.log(o.null,o.true,o.NaN,o.NaN,o[1]),console.log(self(NaN).join(),self("1").join());var global=1;console.log(global===global);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-console.log(1,2,3,3,4);function self(value){return[value==value,value!=value]}console.log(self(NaN).join(),self("1").join()),console.log(!0);
+function self(value){return[value==value,value!=value]}console.log(1,2,3,3,4),console.log(self(NaN).join(),self("1").join()),console.log(!0);
 ```
 
 ## prints {"mode":"copy"}: code

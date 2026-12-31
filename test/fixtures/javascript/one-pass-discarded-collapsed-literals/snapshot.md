@@ -97,7 +97,7 @@ function makeLiteral(){let p="metric";let t={[`${p}_x`]:0,[`${p}_y`]:0};void t;r
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function makeLiteral(){return 1}console.log(makeLiteral());function makeArray(){return 2}console.log(makeArray());
+function makeLiteral(){return 1}function makeArray(){return 2}console.log(makeLiteral()),console.log(makeArray());
 ```
 
 ## prints {"mode":"copy"}: code

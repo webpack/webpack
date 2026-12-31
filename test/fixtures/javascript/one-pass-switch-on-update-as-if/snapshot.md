@@ -92,19 +92,19 @@ var a=1,b=2;switch(b++){case b:var c=a;var a;break}console.log(a,b,c);function d
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var b=2;if(b++===b)var c=1;console.log(1,b,c);function down(n){if(--n===1)return"one";return"other"}console.log(down(2),down(5));
+var b=2;if(b++===b)var c=1;function down(n){if(--n===1)return"one";return"other"}console.log(1,b,c),console.log(down(2),down(5));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return"one";return"other"}console.log(down(2),down(5));
+var a=1,b=2;if(b++===b)var c=a;function down(n){if(--n===1)return"one";return"other"}console.log(a,b,c),console.log(down(2),down(5));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"switchReturnData"}}: code
 
 ```
-var o=2;if(o++===o)var a=1;console.log(1,o,a);function c(n){return--n===1?"one":"other"}console.log(c(2),c(5));
+var o=2;if(o++===o)var a=1;function c(n){return--n===1?"one":"other"}console.log(1,o,a),console.log(c(2),c(5));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"switchReturnData"}}: check

@@ -195,13 +195,13 @@ var top;var top=typeof top;console.log(top);function same(o){var a;var a=o&&o.b;
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var top=typeof top;console.log(top);function same(o){return o&&o.b}console.log(same({b:1}),same(null)),console.log(1),console.log("undefined"),(0,console.log)(void 0),console.log(function(o){var k;for(var k in o);return k}({x:1}));
+var top=typeof top;function same(o){return o&&o.b}console.log(top),console.log(same({b:1}),same(null)),console.log(1),console.log("undefined"),(0,console.log)(void 0),console.log(function(o){var k;for(var k in o);return k}({x:1}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var top=typeof top;console.log(top);function same(o){return o&&o.b}console.log(same({b:1}),same(null));function after(){return 1}console.log(after());function dead(){return"undefined"}console.log(dead());function exits(f){f(void 0)}exits(console.log);function loop(o){var k;for(var k in o);return k}console.log(loop({x:1}));
+var top=typeof top;function same(o){return o&&o.b}function after(){return 1}function dead(){return"undefined"}console.log(top),console.log(same({b:1}),same(null)),console.log(after()),console.log(dead());function exits(f){f(void 0)}function loop(o){var k;for(var k in o);return k}exits(console.log),console.log(loop({x:1}));
 ```
 
 ## prints {"mode":"copy"}: code

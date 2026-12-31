@@ -275,7 +275,7 @@ console.log([1,2].map(function(x,y){var r=x+y;return r*r-r+7})),[1,2].forEach(fu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function sum(x,y){var r=x+y;return r*r-r+7}console.log([1,2].map(sum));function logged(x){console.log([x])}[1,2].forEach(logged);var order=[];function g(){return order.push("g"),1}function h(){return order.push("h"),2}function both(){var a=g();return h()+a}console.log([0,1].map(both),g(),h(),order.join());function twice(){console.log(0,0)}twice();twice();function closed(n){var a=1;return a=n,console.log(a),a}console.log([3,4].map(closed));
+function sum(x,y){var r=x+y;return r*r-r+7}function logged(x){console.log([x])}console.log([1,2].map(sum)),[1,2].forEach(logged);var order=[];function g(){return order.push("g"),1}function h(){return order.push("h"),2}function both(){var a=g();return h()+a}console.log([0,1].map(both),g(),h(),order.join());function twice(){console.log(0,0)}function closed(n){var a=1;return a=n,console.log(a),a}twice();twice();console.log([3,4].map(closed));
 ```
 
 ## prints {"mode":"copy"}: code

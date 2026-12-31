@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "_=[],u,l=(u={get a(){_.push(\"a\")},b:{c:[1,null,3]}},t(u,\"k1\",5),t(u,\"z",
+		"contains": "(e&&o.length===e));n=!0);}catch(r){i=!0,_=r}finally{try{n||t.return==n",
 		"presets": [
 			"default"
 		],

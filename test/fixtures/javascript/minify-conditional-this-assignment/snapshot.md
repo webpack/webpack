@@ -166,7 +166,7 @@ class Base{}class Child extends Base{constructor(enabled){globalThis.runWithRece
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-class Base{}class Child extends Base{constructor(enabled){globalThis.runWithReceiver(()=>{super(),this.key=test(enabled)?1:2})}}globalThis.runWithReceiver=function(callback){callback()};function test(enabled){return console.log("test"),enabled}console.log(new Child(!0).key,new Child(!1).key);try{new class extends Base{constructor(){test(!0)?this.key=1:this.key=2,super()}}}catch(error){console.log(error.name)}
+class Base{}class Child extends Base{constructor(enabled){globalThis.runWithReceiver(()=>{super(),this.key=test(enabled)?1:2})}}function test(enabled){return console.log("test"),enabled}globalThis.runWithReceiver=function(callback){callback()},console.log(new Child(!0).key,new Child(!1).key);try{new class extends Base{constructor(){test(!0)?this.key=1:this.key=2,super()}}}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"copy"}: code

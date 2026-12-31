@@ -194,7 +194,7 @@ function run(a,b){a+=4;var c={value:0};c.value=a*2;var named=function(){},object
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var held=1;function run(a,b){a+=4;var c={value:0};c.value=a*2;var named=function(){},object_value=a-1,object_list=[...[a>9?1:2]];return console.log(a,c,named.name,object_value,object_list,`${a/2}`),a+1}console.log(run(1,2),run(3,4));function missing(a){try{undeclared,a+=1}catch(error){console.log(error.name)}return a}console.log(missing(1));
+var held=1;function run(a,b){a+=4;var c={value:0};c.value=a*2;var named=function(){},object_value=a-1,object_list=[...[a>9?1:2]];return console.log(a,c,named.name,object_value,object_list,`${a/2}`),a+1}function missing(a){try{undeclared,a+=1}catch(error){console.log(error.name)}return a}console.log(run(1,2),run(3,4)),console.log(missing(1));
 ```
 
 ## prints {"mode":"copy"}: code

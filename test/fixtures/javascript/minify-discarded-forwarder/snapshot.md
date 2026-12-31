@@ -132,13 +132,13 @@ var values=["value"];function index(value){return values.indexOf(value)}function
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var values=["value"];function index(value){return values.indexOf(value)}function unused(value){return index(value)}function search(value){return index(value)}function read(index){return values[index]}function lookup(value){return read(search(value))}console.log(lookup("value"));function visible(value){return values.includes(value)}function kept(value){return visible(value)}console.log(kept("missing"));
+var values=["value"];function index(value){return values.indexOf(value)}function unused(value){return index(value)}function search(value){return index(value)}function read(index){return values[index]}function lookup(value){return read(search(value))}function visible(value){return values.includes(value)}function kept(value){return visible(value)}console.log(lookup("value")),console.log(kept("missing"));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var values=["value"];function index(e){return values.indexOf(e)}function unused(e){return index(e)}function search(e){return index(e)}function read(e){return values[e]}function lookup(e){return read(search(e))}console.log(lookup("value"));function visible(e){return values.includes(e)}function kept(e){return visible(e)}console.log(kept("missing"));
+var values=["value"];function index(e){return values.indexOf(e)}function unused(e){return index(e)}function search(e){return index(e)}function read(e){return values[e]}function lookup(e){return read(search(e))}function visible(e){return values.includes(e)}function kept(e){return visible(e)}console.log(lookup("value")),console.log(kept("missing"));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

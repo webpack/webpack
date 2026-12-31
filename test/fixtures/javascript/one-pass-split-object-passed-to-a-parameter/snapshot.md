@@ -129,7 +129,7 @@ var o1;function observe(x){console.log(String(x))}console.log(function(){let o={
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function observe(x){console.log(String(x))}function run(){let o={n:7,r:/x/};return observe(o.r),7}console.log(run());function run2(){var o={n:7,r:/x/};return observe(o.r),o.n}console.log(run2());
+function observe(x){console.log(String(x))}function run(){let o={n:7,r:/x/};return observe(o.r),7}function run2(){var o={n:7,r:/x/};return observe(o.r),o.n}console.log(run()),console.log(run2());
 ```
 
 ## prints {"mode":"copy"}: code

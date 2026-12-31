@@ -191,13 +191,13 @@ console.log("PASS"),console.log(0);var e,o;console.log(function(){var o=1;return
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function set(value){return value()}console.log(set(function(){return"PASS"}));function zero(){return 0}console.log(zero());var read,outer;function kept(){var a=1;return read=function(){return a},a=2}console.log(kept(),read());function settled(){var a;try{return a="set"}finally{console.log(a)}}console.log(settled());function global(){return outer=4}console.log(global(),outer);
+function set(value){return value()}function zero(){return 0}console.log(set(function(){return"PASS"})),console.log(zero());var read,outer;function kept(){var a=1;return read=function(){return a},a=2}function settled(){var a;try{return a="set"}finally{console.log(a)}}console.log(kept(),read()),console.log(settled());function global(){return outer=4}console.log(global(),outer);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-function set(value){return value()}console.log(set(function(){return"PASS"}));function zero(){return 0}console.log(zero());var read,outer;function kept(){var a=1;return read=function(){return a},a=2}console.log(kept(),read());function settled(){var a;try{return a="set"}finally{console.log(a)}}console.log(settled());function global(){return outer=4}console.log(global(),outer);
+function set(value){return value()}function zero(){return 0}console.log(set(function(){return"PASS"})),console.log(zero());var read,outer;function kept(){var a=1;return read=function(){return a},a=2}function settled(){var a;try{return a="set"}finally{console.log(a)}}console.log(kept(),read()),console.log(settled());function global(){return outer=4}console.log(global(),outer);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -95,7 +95,7 @@ a:1;b();if(c)l:2;+(1,2n);-(1,d());function*e(){yield(1,f())}delete(2,x[y]);g(),d
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-b(),c,+2n,-d();function*e(){yield f()}x[y],g(),x[z],h(),x[w];
+function*e(){yield f()}b(),c,+2n,-d(),x[y],g(),x[z],h(),x[w];
 ```
 
 ## prints {"mode":"copy"}: code

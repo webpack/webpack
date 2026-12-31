@@ -124,13 +124,13 @@ function unset(value){var hook;return()=>hook?hook(value):value}console.log(unse
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function unset(value){return()=>value}console.log(unset(3)());function set(value){var hook=number=>number+1;return()=>hook?hook(value):value}console.log(set(4)());function localEffect(value){return()=>(console.log("test"),value)}console.log(localEffect(5)());
+function unset(value){return()=>value}function set(value){var hook=number=>number+1;return()=>hook?hook(value):value}function localEffect(value){return()=>(console.log("test"),value)}console.log(unset(3)()),console.log(set(4)()),console.log(localEffect(5)());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function unset(o){return()=>o}console.log(unset(3)());function set(o){var e=o=>o+1;return()=>e?e(o):o}console.log(set(4)());function localEffect(o){return()=>(console.log("test"),o)}console.log(localEffect(5)());
+function unset(o){return()=>o}function set(o){var e=o=>o+1;return()=>e?e(o):o}function localEffect(o){return()=>(console.log("test"),o)}console.log(unset(3)()),console.log(set(4)()),console.log(localEffect(5)());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

@@ -232,7 +232,7 @@ function repeated(){const s="01234567890123456789";return s+s+s+s+s}console.log(
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function repeated(){return"0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"}console.log(repeated());function mixed(s){let o="0123456789";return o+o+s+o}console.log(mixed({toString:()=>(console.log("convert"),"X")}));function changed(){let s="changed";return s+s+s}console.log(changed());function captured(){let s="0123456789";return[()=>s,s+s+s]}const pair=captured();console.log(pair[0](),pair[1]);function extra(){let s="0123456789";return console.log(s),s+s+s}console.log(extra());function evaluated(){const s="0123456789";return eval("console.log(s)"),s+s+s}console.log(evaluated());
+function repeated(){return"0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"}function mixed(s){let o="0123456789";return o+o+s+o}function changed(){let s="changed";return s+s+s}console.log(repeated()),console.log(mixed({toString:()=>(console.log("convert"),"X")})),console.log(changed());function captured(){let s="0123456789";return[()=>s,s+s+s]}const pair=captured();function extra(){let s="0123456789";return console.log(s),s+s+s}function evaluated(){const s="0123456789";return eval("console.log(s)"),s+s+s}console.log(pair[0](),pair[1]),console.log(extra()),console.log(evaluated());
 ```
 
 ## prints {"mode":"copy"}: code

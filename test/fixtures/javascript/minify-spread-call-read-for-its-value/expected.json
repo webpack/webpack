@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var u=([...e],2);return[u,u]}u(n([4])),u(n([5,6]));function l(t){u((u(",
+		"contains": "var u=([...e],2);return[u,u]}t([1,2]),t([]),u(a([3])),u(a([\"a\"])),u(n(",
 		"presets": [
 			"default"
 		],

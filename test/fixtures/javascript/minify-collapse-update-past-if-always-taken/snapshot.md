@@ -110,7 +110,7 @@ function increment(value){let count=value;if(true)count++;return count}function 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function increment(value){let count=value;return++count}function add(value){let total=value;return console.log(total),total+=2}function skip(value){return value}console.log(increment(1),add(1),skip(1));
+function increment(value){let count=value;return++count}function add(value){let total=value;return console.log(total),total+2}function skip(value){return value}console.log(increment(1),add(1),skip(1));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -301,7 +301,7 @@ var log=[];function step(name,value){return log.push(name),value}function tested
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var log=[];function step(e,n){return log.push(e),n}console.log(function(){for(var e=0;step("test",e<3)&&(step("a"),step("b"),!step("exit",e===2));)e++;return e}(),function(){for(var e=0;e++,!(e>2);)step("body");return e}(),function(){for(var e=0;e<5&&(e++,step("keep",e<4));)step("then"),step("rest");return e}(),function(){for(var e=0;e<3;){let n=e++;if(n>1)break;step("scoped"+n)}return e}(),function(){for(var e=0;e<9&&(e++,!(e>1));)step("labeled");return e}(),function(){for(var e=0;e<9;e++){step("emptied");if(e>1)break}return e}(),log);
+var log=[];function step(e,n){return log.push(e),n}console.log(function(){for(var e=0;step("test",e<3)&&(step("a"),step("b"),!step("exit",e===2));)e++;return e}(),function(){for(var e=0;e++,!(e>2);)step("body");return e}(),function(){for(var e=0;e<5&&(e++,step("keep",e<4));)step("then"),step("rest");return e}(),function(){for(var e=0;e<3;){let n=e++;if(n>1)break;step("scoped"+n)}return e}(),function(){for(var e=0;e<9&&(e++,!(e>1));)step("labeled");return e}(),function(){for(var e=0;e<9&&(step("emptied"),!(e>1));e++);return e}(),log);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -215,13 +215,13 @@ const obj={};if(typeof obj!=="undefined")console.log(typeof obj);var fn=function
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("object");var fn=function(){console.log(count)},count=0;count++<2&&fn(),count++<2&&fn(),console.log("function"),console.log(typeof later);var later=[];console.log(typeof later);function changed(){}console.log(typeof changed),changed=1,console.log(typeof changed);function early(){return typeof dead}try{console.log(early())}catch(e){console.log(e.name)}let dead=/x/;console.log(early(),"object");{function inBlock(){}}console.log(typeof inBlock);
+console.log("object");var fn=function(){console.log(count)},count=0;count++<2&&fn(),count++<2&&fn(),console.log("function"),console.log(typeof later);var later=[];function changed(){}console.log(typeof later),console.log(typeof changed),changed=1,console.log(typeof changed);function early(){return typeof dead}try{console.log(early())}catch(e){console.log(e.name)}let dead=/x/;console.log(early(),"object");{function inBlock(){}}console.log(typeof inBlock);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const obj={};console.log("object");var fn=function(){console.log(count)},count=0;count++<2&&"function"==typeof fn&&fn(),count++<2&&"function"==typeof fn&&fn();function declared(){return 1}console.log(typeof declared),console.log(typeof later);var later=[];console.log(typeof later);function changed(){}console.log(typeof changed),changed=1,console.log(typeof changed);function early(){return typeof dead}try{console.log(early())}catch(e){console.log(e.name)}const dead=/x/;console.log(early(),"object");{function inBlock(){}}console.log(typeof inBlock);
+const obj={};console.log("object");var fn=function(){console.log(count)},count=0;function declared(){return 1}count++<2&&"function"==typeof fn&&fn(),count++<2&&"function"==typeof fn&&fn(),console.log(typeof declared),console.log(typeof later);var later=[];function changed(){}console.log(typeof later),console.log(typeof changed),changed=1,console.log(typeof changed);function early(){return typeof dead}try{console.log(early())}catch(e){console.log(e.name)}const dead=/x/;console.log(early(),"object");{function inBlock(){}}console.log(typeof inBlock);
 ```
 
 ## prints {"mode":"copy"}: code

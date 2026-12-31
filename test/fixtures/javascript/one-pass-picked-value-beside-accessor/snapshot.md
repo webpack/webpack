@@ -190,13 +190,13 @@ var log=[];var value=null;({run:function(name){log.push(name)},get value(){retur
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],value=null;log.push("run"),log.push(1),log.push({a:1,set a(next){}}.a),log.push({get a(){return 2},a:3}.a);var keys=0;log.push({a:4,get[(keys++,"b")](){return 5}}.a,keys),console.log(log);
+var log=[],value=null;log.push("run"),log.push(1),log.push({a:1,set a(next){}}.a),log.push(3);var keys=0;log.push({a:4,get[(keys++,"b")](){return 5}}.a,keys),console.log(log);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var log=[];log.push("run"),log.push(1),log.push({a:1,set a(e){}}.a),log.push({get a(){return 2},a:3}.a);var keys=0;log.push({a:4,get[(keys++,"b")](){return 5}}.a,keys),console.log(log);
+var log=[];log.push("run"),log.push(1),log.push({a:1,set a(e){}}.a),log.push(3);var keys=0;log.push({a:4,get[(keys++,"b")](){return 5}}.a,keys),console.log(log);
 ```
 
 ## prints {"mode":"copy"}: code

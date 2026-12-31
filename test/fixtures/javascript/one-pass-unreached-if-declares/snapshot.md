@@ -259,7 +259,7 @@ console.log(function(){return typeof named+",10";var named}()),console.log(funct
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function sloppy(){return typeof named+",10";var named}console.log(sloppy());function strict(){"use strict";return 10}console.log(strict());function both(flag){return"undefined,undefined"}console.log(both(!0));function loops(){for(var index=0;index<2;index++)var last;return[index,last].join()}console.log(loops());function caught(error){try{throw 1}catch(error){return error;var error}}console.log(caught(5));
+function sloppy(){return typeof named+",10";var named}function strict(){"use strict";return 10}function both(flag){return"undefined,undefined"}function loops(){for(var index=0;index<2;index++)var last;return[index,last].join()}function caught(error){try{throw 1}catch(error){return error;var error}}console.log(sloppy()),console.log(strict()),console.log(both(!0)),console.log(loops()),console.log(caught(5));
 ```
 
 ## prints {"mode":"copy"}: code

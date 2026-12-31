@@ -111,7 +111,7 @@ function choose(b,c,d,e){return b?(c|+d)!==0:(d|+e)!==0}console.log(choose(true,
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-function choose(b,c,d,e){return!!(b?c|+d:d|+e)}console.log(choose(!0,1,0,0),choose(!1,1,0,0));function other(b,c,d){return b?(c|d)!==0:(d|c)!==0}console.log(other(!0,0n,0n)),console.log(other(!1,1n,0n));
+function choose(b,c,d,e){return!!(b?c|+d:d|+e)}function other(b,c,d){return b?(c|d)!==0:(d|c)!==0}console.log(choose(!0,1,0,0),choose(!1,1,0,0)),console.log(other(!0,0n,0n)),console.log(other(!1,1n,0n));
 ```
 
 ## prints {"mode":"copy"}: code

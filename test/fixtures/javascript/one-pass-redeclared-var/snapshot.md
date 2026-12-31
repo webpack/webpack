@@ -283,7 +283,7 @@ console.log([1,2].map(function(b){return-3+b})),console.log(["x","y"].map(functi
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function last(b){return-3+b}console.log([1,2].map(last));function passed(x){return x}console.log(["x","y"].map(passed));var calls=0;function effect(){calls++;return"early"}function kept(x){return effect(),x+"!"}console.log(["late","later"].map(kept),calls);function again(flag){var a=1,a=2;if(flag)a=3;return a}console.log([0,1].map(again));function chained(x){var a=x,a=a+1;return a}console.log([1,2].map(chained));function closed(g){var a=1,f=function(){return a},a=2;return g(f)+g(f)}console.log([function(f){return f()},function(f){return f()+1}].map(closed));
+function last(b){return-3+b}function passed(x){return x}console.log([1,2].map(last)),console.log(["x","y"].map(passed));var calls=0;function effect(){calls++;return"early"}function kept(x){return effect(),x+"!"}function again(flag){var a=1,a=2;if(flag)a=3;return a}function chained(x){var a=x,a=a+1;return a}function closed(g){var a=1,f=function(){return a},a=2;return g(f)+g(f)}console.log(["late","later"].map(kept),calls),console.log([0,1].map(again)),console.log([1,2].map(chained)),console.log([function(f){return f()},function(f){return f()+1}].map(closed));
 ```
 
 ## prints {"mode":"copy"}: code

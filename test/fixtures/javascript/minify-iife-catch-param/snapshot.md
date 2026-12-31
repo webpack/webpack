@@ -176,7 +176,7 @@ function describe(run){try{return run()}catch(error){return function(value){retu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function describe(run){try{return run()}catch(error){return error instanceof Error?error.message:"unknown"}}console.log(describe(()=>1)),console.log(describe(()=>{throw Error("boom")})),console.log(describe(()=>{throw 1}));function message(run){try{return run()}catch(error){return"object"==typeof error&&error&&"message"in error?error.message:"unknown"}}console.log(message(()=>{throw null}),message(()=>{throw Error("boom")}));
+function describe(run){try{return run()}catch(error){return error instanceof Error?error.message:"unknown"}}function message(run){try{return run()}catch(error){return"object"==typeof error&&error&&"message"in error?error.message:"unknown"}}console.log(describe(()=>1)),console.log(describe(()=>{throw Error("boom")})),console.log(describe(()=>{throw 1})),console.log(message(()=>{throw null}),message(()=>{throw Error("boom")}));
 ```
 
 ## prints {"mode":"copy"}: code

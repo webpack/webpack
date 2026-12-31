@@ -81,36 +81,19 @@ Array.prototype.join=function(){return"7"};function convert(flag){return[+[flag=
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-Array.prototype.join=function(){return"7"};function convert(flag){return[+[flag===1,null],-[flag===1,null],+[0,flag===1,1]]}console.log(JSON.stringify(convert(1)));
+function convert(flag){return[+[flag===1,null],-[flag===1,null],+[0,flag===1,1]]}Array.prototype.join=function(){return"7"},console.log(JSON.stringify(convert(1)));
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-Array.prototype.join=function(){return"7"};function convert(n){return[+[n===1,null],-[n===1,null],+[0,n===1,1]]}console.log(JSON.stringify(convert(1)));
+function convert(n){return[+[n===1,null],-[n===1,null],+[0,n===1,1]]}Array.prototype.join=function(){return"7"},console.log(JSON.stringify(convert(1)));
 ```
 
 ## prints {"mode":"minify","compress":{"pureConversions":false},"mangle":false}: code
 
 ```
-Array.prototype.join=function(){return"7"};function convert(flag){return[+[flag===1,null],-[flag===1,null],+[0,flag===1,1]]}console.log(JSON.stringify(convert(1)));
-```
-
-## prints {"mode":"copy"}: code
-
-```
-Array.prototype.join = function () {
-	return "7";
-};
-/**
- * @param {number} flag an opaque value
- * @returns {number[]} the numeric conversions
- */
-function convert(flag) {
-	return [+[flag === 1, null], -[flag === 1, null], +[0, ...[flag === 1], 1]];
-}
-console.log(JSON.stringify(convert(1)));
-
+function convert(flag){return[+[flag===1,null],-[flag===1,null],+[0,flag===1,1]]}Array.prototype.join=function(){return"7"},console.log(JSON.stringify(convert(1)));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"unsafe":false,"pure_getters":false},"mangle":false,"module":false,"sourceType":"script"}: code
@@ -129,4 +112,21 @@ Array.prototype.join=function(){return"7"},console.log(JSON.stringify([+[!0,null
 
 ```
 Array.prototype.join=function(){return"7"};console.log(JSON.stringify([+[!0,null],-[!0,null],+[0,!0,1]]));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype.join = function () {
+	return "7";
+};
+/**
+ * @param {number} flag an opaque value
+ * @returns {number[]} the numeric conversions
+ */
+function convert(flag) {
+	return [+[flag === 1, null], -[flag === 1, null], +[0, ...[flag === 1], 1]];
+}
+console.log(JSON.stringify(convert(1)));
+
 ```

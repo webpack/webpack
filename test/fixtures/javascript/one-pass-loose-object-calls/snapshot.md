@@ -136,13 +136,13 @@ function named(){}function returnsName(){return named}console.log(returnsName()=
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function named(){}console.log(named==named);function returnsFresh(){return function(){}}console.log(returnsFresh()!=returnsFresh());function maybe(){}console.log(maybe()==maybe());function returnsNull(){return null}console.log(returnsNull()===maybe(),maybe()===returnsNull()),console.log(returnsFresh()===1);
+function named(){}function returnsFresh(){return function(){}}function maybe(){}function returnsNull(){return null}console.log(named==named),console.log(returnsFresh()!=returnsFresh()),console.log(maybe()==maybe()),console.log(returnsNull()===maybe(),maybe()===returnsNull()),console.log(returnsFresh()===1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function named(){}function returnsName(){return named}console.log(returnsName()===returnsName());function returnsFresh(){return function(){}}console.log(returnsFresh()!==returnsFresh());var flag=0;function maybe(){if(flag)return[]}console.log(maybe()===maybe());function returnsNull(){return null}console.log(returnsNull()===maybe(),maybe()===returnsNull());function returnsNumber(){return 1}console.log(returnsNumber()===returnsFresh());
+function named(){}function returnsName(){return named}function returnsFresh(){return function(){}}console.log(returnsName()===returnsName()),console.log(returnsFresh()!==returnsFresh());var flag=0;function maybe(){if(flag)return[]}function returnsNull(){return null}function returnsNumber(){return 1}console.log(maybe()===maybe()),console.log(returnsNull()===maybe(),maybe()===returnsNull()),console.log(returnsNumber()===returnsFresh());
 ```
 
 ## prints {"mode":"copy"}: code

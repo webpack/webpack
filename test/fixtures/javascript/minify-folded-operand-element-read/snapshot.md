@@ -243,7 +243,7 @@ var list=[read()];console.log((1?list:0)[0]||0);console.log((0||list)[0]||0);con
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var list=[read()];console.log(list[0]||0),console.log(list[0]||0),console.log(list[0]&&2),console.log(list[0]??0),console.log(list[0]?1:2),console.log(list[0]||list[0]),console.log(list.length||0,list.length?1:2),list[0]&&console.log("read");function first(){var o=[read()];return o[0]||o}console.log(first());function read(){return Date.now()>0?5:6}var holder={name:"holder",who(){return this===holder}};console.log((0,holder.who)(),(0,holder.who)());
+var list=[read()];function first(){var o=[read()];return o[0]||o}console.log(list[0]||0),console.log(list[0]||0),console.log(list[0]&&2),console.log(list[0]??0),console.log(list[0]?1:2),console.log(list[0]||list[0]),console.log(list.length||0,list.length?1:2),list[0]&&console.log("read"),console.log(first());function read(){return Date.now()>0?5:6}var holder={name:"holder",who(){return this===holder}};console.log((0,holder.who)(),(0,holder.who)());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

@@ -130,7 +130,7 @@ console.log(1),console.log(2),console.log("ABC"+String(Math.random()<2)),console
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var word="test";console.log(word.indexOf("e"));var letter="s";console.log("test".indexOf(letter));var text="abc";console.log(text.toUpperCase()+String(Math.random()<2));function inner(){return["e"]}console.log(inner());var list=[1,2];console.log(list.indexOf(2));
+var word="test";console.log(word.indexOf("e"));var letter="s";console.log("test".indexOf(letter));var text="abc";function inner(){return["e"]}console.log(text.toUpperCase()+String(Math.random()<2)),console.log(inner());var list=[1,2];console.log(list.indexOf(2));
 ```
 
 ## prints {"mode":"copy"}: code

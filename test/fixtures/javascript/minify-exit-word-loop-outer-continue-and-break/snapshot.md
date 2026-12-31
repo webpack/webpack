@@ -94,7 +94,7 @@ Program[0,175] sourceType="module"
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-{let events=[];outer:for(let i=0;i<3;i++){do{events.push(`body`+i);if(i===0)continue outer;break outer}while(0);events.push(`bad`)}console.log(events.join(`|`))}
+{let events=[];for(let i=0;i<3&&(events.push(`body`+i),i===0);i++);console.log(events.join(`|`))}
 ```
 
 ## prints {"mode":"copy"}: code

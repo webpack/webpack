@@ -117,7 +117,7 @@ function inner(x){var y=x;return console.log("log"),y}console.log(1,2),console.l
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a=1,b=2;console.log(a,b);function inner(x){var y=x;return log(),y}function log(){console.log("log")}console.log(inner(1),inner(2));
+var a=1,b=2;function inner(x){var y=x;return log(),y}function log(){console.log("log")}console.log(a,b),console.log(inner(1),inner(2));
 ```
 
 ## prints {"mode":"copy"}: code

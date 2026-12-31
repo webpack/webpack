@@ -308,13 +308,13 @@ var calls=0;function g(){calls++;return calls}function caught(){var a=0;try{a=g(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var calls=0;function g(){return calls++,calls}function caught(){var a=0;try{a=g(),missingCallee(a)}catch(e){return a}}console.log(caught(),caught());function caughtItems(){var a=0;try{a=g(),missingCallee(a)}catch(e){return a}}console.log(caughtItems(),caughtItems());function closed(){var a=0;try{a=g(),missingCallee(a)}catch(e){}return a}console.log(closed(),closed());var outer=0;try{outer=g(),missingCallee(outer)}catch(e){}console.log(outer);function folds(x){var a=[x];return"function"==typeof missingCallee?missingCallee(a):a}console.log(folds(1),folds(2));function every(step){return isFinite(step=Math.floor(step))?function(n){return n*step}:null}console.log(every(2.5)(3),every(1/0));
+var calls=0;function g(){return calls++,calls}function caught(){var a=0;try{a=g(),missingCallee(a)}catch(e){return a}}function caughtItems(){var a=0;try{a=g(),missingCallee(a)}catch(e){return a}}function closed(){var a=0;try{a=g(),missingCallee(a)}catch(e){}return a}console.log(caught(),caught()),console.log(caughtItems(),caughtItems()),console.log(closed(),closed());var outer=0;try{outer=g(),missingCallee(outer)}catch(e){}function folds(x){var a=[x];return"function"==typeof missingCallee?missingCallee(a):a}function every(step){return isFinite(step=Math.floor(step))?function(n){return n*step}:null}console.log(outer),console.log(folds(1),folds(2)),console.log(every(2.5)(3),every(1/0));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var calls=0;function g(){return calls++,calls}function caught(){var a=0;try{a=g(),missingCallee(a)}catch(e){return a}}console.log(caught(),caught());function caughtItems(){var a=0;try{a=g(),missingCallee(a)}catch(e){return a}}console.log(caughtItems(),caughtItems());function closed(){var a=0;try{a=g(),missingCallee(a)}catch(e){}return a}console.log(closed(),closed());var outer=0;function setsOuter(){outer=g(),missingCallee(outer)}try{setsOuter()}catch(e){}console.log(outer);function folds(x){var a=[x];return"function"==typeof missingCallee?missingCallee(a):a}console.log(folds(1),folds(2));function every(step){return isFinite(step=Math.floor(step))?function(n){return n*step}:null}console.log(every(2.5)(3),every(1/0));
+var calls=0;function g(){return calls++,calls}function caught(){var a=0;try{a=g(),missingCallee(a)}catch(e){return a}}function caughtItems(){var a=0;try{a=g(),missingCallee(a)}catch(e){return a}}function closed(){var a=0;try{a=g(),missingCallee(a)}catch(e){}return a}console.log(caught(),caught()),console.log(caughtItems(),caughtItems()),console.log(closed(),closed());var outer=0;function setsOuter(){outer=g(),missingCallee(outer)}try{setsOuter()}catch(e){}function folds(x){var a=[x];return"function"==typeof missingCallee?missingCallee(a):a}function every(step){return isFinite(step=Math.floor(step))?function(n){return n*step}:null}console.log(outer),console.log(folds(1),folds(2)),console.log(every(2.5)(3),every(1/0));
 ```
 
 ## prints {"mode":"copy"}: code

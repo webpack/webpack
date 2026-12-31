@@ -320,13 +320,13 @@ var trace=[];var i=0;while(++i<3)continue;trace.push(i);outer:for(i=0;i<3;i++)co
 ## prints {"mode":"minify","compress":{"defaults":true},"mangle":false,"module":false}: code
 
 ```
-for(var trace=[],i=0;++i<3;);for(trace.push(i),i=0;i<3;i++);trace.push(i);for(var key in{a:1,b:2});for(trace.push(key),i=0;++i<3;)try{trace.push("try"+i)}catch(error){}i=0;do{}while(++i<3);for(trace.push(i),i=0;i<3;i++);trace.push(i);function forever(){for(;;);}trace.push(typeof forever);function leave(){}trace.push(leave());function caught(){try{return}catch(error){var kept=1}return kept}trace.push(caught()),i=0;do{var late}while(++i<3&&!late);trace.push(i,late),console.log(trace.join());
+for(var trace=[],i=0;++i<3;);for(trace.push(i),i=0;i<3;i++);trace.push(i);for(var key in{a:1,b:2});for(trace.push(key),i=0;++i<3;)try{trace.push("try"+i)}catch(error){}i=0;do{}while(++i<3);for(trace.push(i),i=0;i<3;i++);function forever(){for(;;);}function leave(){}function caught(){try{return}catch(error){var kept=1}return kept}trace.push(i),trace.push(typeof forever),trace.push(leave()),trace.push(caught()),i=0;do{var late}while(++i<3&&!late);trace.push(i,late),console.log(trace.join());
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":true,"side_effects":false},"mangle":false,"module":false}: code
 
 ```
-for(var trace=[],i=0;++i<3;);for(trace.push(i),i=0;i<3;i++);trace.push(i);for(var key in{a:1,b:2});for(trace.push(key),i=0;++i<3;)try{trace.push("try"+i)}catch(error){}i=0;do{}while(++i<3);for(trace.push(i),i=0;i<3;i++);trace.push(i);function forever(){for(;;);}trace.push(typeof forever);function leave(){}trace.push(leave());function caught(){try{return}catch(error){var kept=1}return kept}trace.push(caught()),i=0;do{var late}while(++i<3&&!late);trace.push(i,late),console.log(trace.join());
+for(var trace=[],i=0;++i<3;);for(trace.push(i),i=0;i<3;i++);trace.push(i);for(var key in{a:1,b:2});for(trace.push(key),i=0;++i<3;)try{trace.push("try"+i)}catch(error){}i=0;do{}while(++i<3);for(trace.push(i),i=0;i<3;i++);function forever(){for(;;);}function leave(){}function caught(){try{return}catch(error){var kept=1}return kept}trace.push(i),trace.push(typeof forever),trace.push(leave()),trace.push(caught()),i=0;do{var late}while(++i<3&&!late);trace.push(i,late),console.log(trace.join());
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"module":false}: code

@@ -283,7 +283,7 @@ function last(node){for(var data;(data=node.data)&&data.a!=data.b;)node=node.dat
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function last(node){for(var data;(data=node.data)&&data.a!=data.b;)node=node.data;return node}console.log(last({a:1,b:2,data:{a:"hello"}}).a,last({a:"world"}).a);function count(list){for(var i=0;i<list.length;)i++;return i}console.log(count([1,2,3]));function grow(list){for(;list.length<3;)list.push(list.length);return list.join()}console.log(grow([]));function constant(n){for(;n<5;)n++;return n}console.log(constant(1));function apart(list){for(var i=0;i<list.length;i++)console.log("item",list[i])}apart([1,2]);
+function last(node){for(var data;(data=node.data)&&data.a!=data.b;)node=node.data;return node}function count(list){for(var i=0;i<list.length;)i++;return i}function grow(list){for(;list.length<3;)list.push(list.length);return list.join()}function constant(n){for(;n<5;)n++;return n}console.log(last({a:1,b:2,data:{a:"hello"}}).a,last({a:"world"}).a),console.log(count([1,2,3])),console.log(grow([])),console.log(constant(1));function apart(list){for(var i=0;i<list.length;i++)console.log("item",list[i])}apart([1,2]);
 ```
 
 ## prints {"mode":"copy"}: code

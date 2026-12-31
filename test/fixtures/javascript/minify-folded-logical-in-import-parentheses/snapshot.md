@@ -48,7 +48,7 @@ export const a=import(true&&(x?"./a":"./b"));export const b=import(false||(x?"./
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-export const a=import(x?"./a":"./b");export const b=import(x?"./a":"./b");
+export const a=import(x?"./a":"./b"),b=import(x?"./a":"./b");
 ```
 
 ## prints {"mode":"copy"}: code

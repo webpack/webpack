@@ -203,7 +203,7 @@ function Made(){var made=new.target===Made;return console.log(made),made}console
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function own(){return this===7}console.log(own.call(7));var base={name:function(){return"base"}},derived={__proto__:base,name(){return super.name()+"!"}};console.log(derived.name());function Made(){var made=new.target===Made;return console.log(made),made}console.log(new Made instanceof Made,Made());function nested(){var read=unused=>this;return function(){return read(4)}.call(5)}console.log(nested.call(6));
+function own(){return this===7}console.log(own.call(7));var base={name:function(){return"base"}},derived={__proto__:base,name(){return super.name()+"!"}};function Made(){var made=new.target===Made;return console.log(made),made}function nested(){var read=unused=>this;return function(){return read(4)}.call(5)}console.log(derived.name()),console.log(new Made instanceof Made,Made()),console.log(nested.call(6));
 ```
 
 ## prints {"mode":"copy"}: code

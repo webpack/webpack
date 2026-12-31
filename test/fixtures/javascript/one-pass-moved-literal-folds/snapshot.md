@@ -211,19 +211,19 @@ var kind="test";if(kind==="test"){var meat="beef";if(meat==="pork")console.log("
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-console.log("reached"),console.log("ab");function e(){this.x=1}new e,console.log((new e).x);var o=[];console.log((l("first"),l("second")),o.join());function l(e){return o.push(e),e}console.log(!0);
+function e(){this.x=1}console.log("reached"),console.log("ab"),new e,console.log((new e).x);var o=[];function l(e){return o.push(e),e}console.log((l("first"),l("second")),o.join()),console.log(!0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var kind="test";if(kind==="test"){var meat="beef";console.log(meat==="pork"?"unreachable":"reached")}function joined(){return"ab"}console.log(joined());function Made(){this.x=1}new Made,console.log(new Made(0).x);var flag=0,calls=[];console.log((log("first"),flag?log(1,2):log("second")),calls.join());function log(value){return calls.push(value),value}function called(read){return read()==="pork"}console.log(called(function(){return"pork"}));
+var kind="test";if(kind==="test"){var meat="beef";console.log(meat==="pork"?"unreachable":"reached")}function joined(){return"ab"}function Made(){this.x=1}console.log(joined()),new Made,console.log(new Made(0).x);var flag=0,calls=[];function log(value){return calls.push(value),value}function called(read){return read()==="pork"}console.log((log("first"),flag?log(1,2):log("second")),calls.join()),console.log(called(function(){return"pork"}));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-console.log("reached");function joined(){return"ab"}console.log(joined());function Made(){this.x=1}new Made,console.log(function(){return new Made}().x);var calls=[];console.log(function(){return log("first"),log("second")}(),calls.join());function log(value){return calls.push(value),value}function called(read){return read()==="pork"}console.log(called(function(){return"pork"}));
+function joined(){return"ab"}function Made(){this.x=1}console.log("reached"),console.log(joined()),new Made,console.log(function(){return new Made}().x);var calls=[];function log(value){return calls.push(value),value}function called(read){return read()==="pork"}console.log(function(){return log("first"),log("second")}(),calls.join()),console.log(called(function(){return"pork"}));
 ```
 
 ## prints {"mode":"copy"}: code

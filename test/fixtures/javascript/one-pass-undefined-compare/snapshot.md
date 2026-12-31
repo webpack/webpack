@@ -225,7 +225,7 @@ var log=[];console.log("PASS"),console.log(function(a){a();return[!0,!0,!0]}(fun
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function f(v){return log.push(v),v}const leak=()=>{};function scan(){return leak()===123?"FAIL":"PASS"}console.log(scan());function unset(a){a();return[!0,!0,!0]}console.log(unset(function(){}).join());function moved(){return!0}console.log(moved());function written(){return!1}console.log(written());function passed(){return void f(2)===void 0}console.log(passed(),log.join());
+var log=[];function f(v){return log.push(v),v}const leak=()=>{};function scan(){return leak()===123?"FAIL":"PASS"}function unset(a){a();return[!0,!0,!0]}function moved(){return!0}function written(){return!1}function passed(){return void f(2)===void 0}console.log(scan()),console.log(unset(function(){}).join()),console.log(moved()),console.log(written()),console.log(passed(),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

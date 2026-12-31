@@ -150,7 +150,7 @@ console.log(function(){let f=function named(){return named};function check(){ret
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function constant(){let f=function named(){return named};function check(){return f()}return check()===check()}console.log(constant());function changing(){let f=function named(){return named};function check(){return f()}return check()===check()}console.log(changing());function plain(){var f=function named(){return named};function check(){return f()}return check()===check()}console.log(plain());
+function constant(){let f=function named(){return named};function check(){return f()}return check()===check()}function changing(){let f=function named(){return named};function check(){return f()}return check()===check()}function plain(){var f=function named(){return named};function check(){return f()}return check()===check()}console.log(constant()),console.log(changing()),console.log(plain());
 ```
 
 ## prints {"mode":"copy"}: code

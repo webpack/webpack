@@ -266,7 +266,7 @@ function check(Component){var value=Component.prototype;return!!(value&&value.fl
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function check(Component){var value=Component.prototype;return!!(value&&value.flag)}let events=[];function source(value){return{get prototype(){return events.push("prototype"),value}}}console.log(check(source(null))),console.log(check(source({get flag(){return events.push("flag"),7}})));try{check({get prototype(){events.push("throw");throw Error("getter")}})}catch(error){console.log(error.message)}console.log(events.join(",")),console.log(function(Component){var value=Component.prototype;globalThis.read=()=>value;return!!(value&&value.flag)}(source({flag:1})),globalThis.read().flag);function twice(Component){var value=Component.prototype;return!!(value&&value.flag)}console.log(twice(source({flag:2})),twice(source({flag:0})));
+function check(Component){var value=Component.prototype;return!!(value&&value.flag)}let events=[];function source(value){return{get prototype(){return events.push("prototype"),value}}}console.log(check(source(null))),console.log(check(source({get flag(){return events.push("flag"),7}})));try{check({get prototype(){events.push("throw");throw Error("getter")}})}catch(error){console.log(error.message)}function twice(Component){var value=Component.prototype;return!!(value&&value.flag)}console.log(events.join(",")),console.log(function(Component){var value=Component.prototype;globalThis.read=()=>value;return!!(value&&value.flag)}(source({flag:1})),globalThis.read().flag),console.log(twice(source({flag:2})),twice(source({flag:0})));
 ```
 
 ## prints {"mode":"copy"}: code

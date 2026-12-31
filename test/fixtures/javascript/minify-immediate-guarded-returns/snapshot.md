@@ -162,25 +162,25 @@ function values(first,second,firstValue,secondValue){return function(){if(first)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function values(first,second,firstValue,secondValue){return first?firstValue:second?secondValue:void 0}console.log(values(!0,!0,"first","second"),values(!1,!0,"first","second"),values(!1,!1,"first","second"));function ownContext(first,second){return function(){if(first)return this;if(second)return arguments}()}console.log(ownContext.call({},!0,!1)===globalThis),console.log(ownContext(!1,!0).length);function withAlternate(first,second){return first?1:second?2:3}console.log(withAlternate(!1,!1));
+function values(first,second,firstValue,secondValue){return first?firstValue:second?secondValue:void 0}function ownContext(first,second){return function(){if(first)return this;if(second)return arguments}()}function withAlternate(first,second){return first?1:second?2:3}console.log(values(!0,!0,"first","second"),values(!1,!0,"first","second"),values(!1,!1,"first","second")),console.log(ownContext.call({},!0,!1)===globalThis),console.log(ownContext(!1,!0).length),console.log(withAlternate(!1,!1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function values(e,n,t,s){return e?t:n?s:void 0}console.log(values(!0,!0,"first","second"),values(!1,!0,"first","second"),values(!1,!1,"first","second"));function ownContext(e,n){return function(){if(e)return this;if(n)return arguments}()}console.log(ownContext.call({},!0,!1)===globalThis),console.log(ownContext(!1,!0).length);function withAlternate(e,n){return e?1:n?2:3}console.log(withAlternate(!1,!1));
+function values(e,n,t,s){return e?t:n?s:void 0}function ownContext(e,n){return function(){if(e)return this;if(n)return arguments}()}function withAlternate(e,n){return e?1:n?2:3}console.log(values(!0,!0,"first","second"),values(!1,!0,"first","second"),values(!1,!1,"first","second")),console.log(ownContext.call({},!0,!1)===globalThis),console.log(ownContext(!1,!0).length),console.log(withAlternate(!1,!1));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function values(first,second,firstValue,secondValue){return first?firstValue:second?secondValue:void 0}console.log(values(!0,!0,"first","second"),values(!1,!0,"first","second"),values(!1,!1,"first","second"));function ownContext(first,second){return function(){if(first)return this;if(second)return arguments}()}console.log(ownContext.call({},!0,!1)===globalThis),console.log(ownContext(!1,!0).length),console.log(3);
+function values(first,second,firstValue,secondValue){return first?firstValue:second?secondValue:void 0}function ownContext(first,second){return function(){if(first)return this;if(second)return arguments}()}console.log(values(!0,!0,"first","second"),values(!1,!0,"first","second"),values(!1,!1,"first","second")),console.log(ownContext.call({},!0,!1)===globalThis),console.log(ownContext(!1,!0).length),console.log(3);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(e,n,t,s){return e?t:n?s:void 0}console.log(e(!0,!0,"first","second"),e(!1,!0,"first","second"),e(!1,!1,"first","second"));function n(e,n){return function(){if(e)return this;if(n)return arguments}()}console.log(n.call({},!0,!1)===globalThis),console.log(n(!1,!0).length),console.log(3);
+function e(e,n,t,s){return e?t:n?s:void 0}function n(e,n){return function(){if(e)return this;if(n)return arguments}()}console.log(e(!0,!0,"first","second"),e(!1,!0,"first","second"),e(!1,!1,"first","second")),console.log(n.call({},!0,!1)===globalThis),console.log(n(!1,!0).length),console.log(3);
 ```
 
 ## prints {"mode":"copy"}: code

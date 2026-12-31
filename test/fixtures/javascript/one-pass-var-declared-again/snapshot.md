@@ -149,7 +149,7 @@ console.log("undefined"),console.log(1),console.log(",2"),console.log(function()
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var first;console.log(typeof first);var set=1;console.log(set);function local(){return",2"}console.log(local());function caught(){try{throw 1}catch(error){return error}}console.log(caught());function parameter(value){return value}console.log(parameter(3));
+var first;console.log(typeof first);var set=1;function local(){return",2"}function caught(){try{throw 1}catch(error){return error}}function parameter(value){return value}console.log(set),console.log(local()),console.log(caught()),console.log(parameter(3));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -70,33 +70,33 @@ console.log(Math.abs(-1));
 globalThis.holder={};function key(){console.log("key");return"holder"}globalThis[key()].abs=function(){return 99};console.log(Math.abs(-1));
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-globalThis.holder = {}; function key() { console.log('key'); return 'holder'; } globalThis[key()].abs = function () { return 99; }; console.log(Math.abs(-1));
-
-```
-
 ## prints {"mode":"minify","ecma":5,"compress":{},"mangle":false,"sourceType":"script"}: code
 
 ```
-globalThis.holder={};function key(){console.log("key");return"holder"}globalThis[key()].abs=function(){return 99},console.log(1);
+function key(){console.log("key");return"holder"}globalThis.holder={},globalThis[key()].abs=function(){return 99},console.log(1);
 ```
 
 ## prints {"mode":"minify","ecma":5,"compress":{},"mangle":true,"sourceType":"script"}: code
 
 ```
-globalThis.holder={};function key(){console.log("key");return"holder"}globalThis[key()].abs=function(){return 99},console.log(1);
+function key(){console.log("key");return"holder"}globalThis.holder={},globalThis[key()].abs=function(){return 99},console.log(1);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"sourceType":"script"}: code
 
 ```
-globalThis.holder={};function key(){console.log(`key`);return`holder`}globalThis[key()].abs=function(){return 99},console.log(1);
+function key(){console.log(`key`);return`holder`}globalThis.holder={},globalThis[key()].abs=function(){return 99},console.log(1);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"sourceType":"script"}: code
 
 ```
-globalThis.holder={};function key(){console.log(`key`);return`holder`}globalThis[key()].abs=function(){return 99},console.log(1);
+function key(){console.log(`key`);return`holder`}globalThis.holder={},globalThis[key()].abs=function(){return 99},console.log(1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis.holder = {}; function key() { console.log('key'); return 'holder'; } globalThis[key()].abs = function () { return 99; }; console.log(Math.abs(-1));
+
 ```

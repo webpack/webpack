@@ -178,7 +178,7 @@ console.log(void 0),console.log(void 0),console.log("body"),console.log(5),conso
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(void 0),console.log(void 0),console.log("body");var five=5;console.log(five);function g(a){return a}console.log(g(1),1),console.log(function(o=void console.log("default")){}()),console.log(function(o=void 0){return arguments.length}(1,2)),console.log(void 0);
+console.log(void 0),console.log(void 0),console.log("body");var five=5;function g(a){return a}console.log(five),console.log(g(1),1),console.log(function(o=void console.log("default")){}()),console.log(function(o=void 0){return arguments.length}(1,2)),console.log(void 0);
 ```
 
 ## prints {"mode":"copy"}: code

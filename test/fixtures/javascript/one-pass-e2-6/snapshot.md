@@ -59,7 +59,7 @@ export const mode="staging";const resolve=()=>mode==="production"?"prod":"other"
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false,"module":true}: code
 
 ```
-export const mode=`staging`;export const resolved=`other`;export function late(){return mode+`!`}
+export const mode=`staging`,resolved=`other`;export function late(){return mode+`!`}
 ```
 
 ## prints {"mode":"copy"}: code

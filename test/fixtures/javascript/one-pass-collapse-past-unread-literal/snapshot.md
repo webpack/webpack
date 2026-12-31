@@ -263,13 +263,13 @@ var n=0;function f(){return++n}function a(){var b=f(),c=4;return b}console.log(a
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var n=0;function f(){return++n}function a(){return f()}console.log(a(),a());function d(){return f()+1}console.log(d());function e(){return f()+f()}console.log(e());function h(){return f()}console.log(h());function k(){return f()}console.log(k());function l(){var b=f(),c=4;return eval("c"),b}console.log(l());function m(){var b=f();return function(){return b}}console.log(m()());function o(){for(var b=f();;)return b}console.log(o());
+var n=0;function f(){return++n}function a(){return f()}function d(){return f()+1}function e(){return f()+f()}function h(){return f()}function k(){return f()}function l(){var b=f(),c=4;return eval("c"),b}function m(){var b=f();return function(){return b}}function o(){for(var b=f();;)return b}console.log(a(),a()),console.log(d()),console.log(e()),console.log(h()),console.log(k()),console.log(l()),console.log(m()()),console.log(o());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var n=0;function f(){return++n}function a(){return f()}console.log(a(),a());function d(){return f()+1}console.log(d());function e(){return f()+f()}console.log(e());function h(){return f()}console.log(h());function k(){return f()}console.log(k());function l(){var b=f(),c=4;return eval("c"),b}console.log(l());function m(){var b=f();return function(){return b}}console.log(m()());function o(){for(var b=f();;)return b}console.log(o());
+var n=0;function f(){return++n}function a(){return f()}function d(){return f()+1}function e(){return f()+f()}function h(){return f()}function k(){return f()}function l(){var b=f(),c=4;return eval("c"),b}function m(){var b=f();return function(){return b}}function o(){for(var b=f();;)return b}console.log(a(),a()),console.log(d()),console.log(e()),console.log(h()),console.log(k()),console.log(l()),console.log(m()()),console.log(o());
 ```
 
 ## prints {"mode":"copy"}: code
