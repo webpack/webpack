@@ -106,17 +106,21 @@ for (const mode of ["static", "ssr", "development"]) {
 		});
 
 		it("runs server component pages with the route parameters", async () => {
-			for (const id of ["1", "2"]) {
-				assert.match((await get(`/posts/${id}`)).text, new RegExp(`data-testid="post-${id}"`));
+			// a static build has a file for 1 and 2 and renders the others on request
+			for (const id of ["1", "2", "7"]) {
+				const { text } = await get(`/posts/${id}`);
+				assert.match(text, new RegExp(`data-testid="post-${id}"`));
+				assert.match(text, new RegExp(`<title>Post ${id}</title>`));
 			}
-			// a static build has one file for all other posts, without content
-			const pattern = mode === "static" ? /<div id="root">(?:(?!post-).)*$/s : /data-testid="post-7"/;
-			assert.match((await get("/posts/7")).text, pattern);
 			await page.goto(`${base}/posts/7`);
 			await page.getByText("Post id: 7").waitFor();
 			const action = await callAction("./app/(tabs)/posts/[id].tsx/default", '[{"id":"2"}]');
 			assert.equal(action.status, 200);
 			assert.match(action.text, /Rendered by Expo/);
+			for (const params of ['[{"id":{"a":1}}]', '[{"id":[1]}]', '["2"]', "[]"]) {
+				const { status } = await callAction("./app/(tabs)/posts/[id].tsx/default", params);
+				assert.ok(status >= 400, params);
+			}
 			for (const name of ["generateMetadata", "generateStaticParams"]) {
 				const { status } = await callAction(`./app/(tabs)/posts/[id].tsx/${name}`, "[]");
 				assert.ok(status >= 400, name);
@@ -159,7 +163,7 @@ for (const mode of ["static", "ssr", "development"]) {
 			const files = fs.readdirSync(directory, { recursive: true, withFileTypes: true });
 			for (const file of files.filter((entry) => entry.isFile())) {
 				const content = fs.readFileSync(path.join(file.parentPath || file.path, file.name), "utf8");
-				assert.doesNotMatch(content, /Rendered on Node\.js|SECRET_ROW/, file.name);
+				assert.doesNotMatch(content, /Rendered on Node\.js|database of Node\.js|SECRET_ROW/, file.name);
 			}
 		});
 
@@ -226,6 +230,19 @@ for (const mode of ["static", "ssr", "development"]) {
 			await page.goto(`${base}/posts/1?from=mail`);
 			await click(page, "next-post");
 			await page.getByText("Post id: 2").waitFor();
+		});
+
+		it("keeps a server component layout while its pages change", async () => {
+			assert.match((await get("/settings/account")).text, /posts in the database/);
+			await page.goto(`${base}/settings/account`);
+			await page.getByTestId("settings").evaluate((element) => {
+				element.isSame = true;
+			});
+			requests.length = 0;
+			await click(page, "privacy-link");
+			await page.getByTestId("privacy").waitFor();
+			assert.ok(await page.getByTestId("settings").evaluate((element) => element.isSame));
+			assert.ok(!requests.some((request) => request.includes("/_flight/")), requests.join("\n"));
 		});
 
 		it("requests server components on client navigation", async () => {

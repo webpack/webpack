@@ -34,12 +34,12 @@ const keepOnly = (program, roots) => {
 };
 
 /**
- * Babel plugin for webpack and Metro: a page in app/ with `export default async` is a server
- * component. The "react-server" bundle gets the page as a server function, the other bundles
+ * Babel plugin for webpack and Metro: a page or layout in app/ with `export default async` is a
+ * server component. The "react-server" bundle gets it as a server function, the other bundles
  * get a component that shows what it returns.
  */
 module.exports = (api) => {
-	const { template } = api;
+	const { template, types } = api;
 	const isReactServer = api.caller((caller) => Boolean(caller && caller.isReactServer));
 	const isServer = api.caller((caller) => Boolean(caller && caller.isServer));
 	const statements = (code) => template.statements(code, { plugins: ["jsx"] })();
@@ -53,9 +53,7 @@ module.exports = (api) => {
 				if (!isServerComponentRoute(key, file.code)) return;
 
 				const page = program.get("body").find((node) => node.isExportDefaultDeclaration());
-				if (/\/_layout\.[^/]+$/.test(key)) {
-					throw page.buildCodeFrameError("A layout can't be a server component.");
-				}
+				const kind = /\/_layout\.[^/]+$/.test(key) ? "ServerComponentLayout" : "ServerComponentPage";
 				const isExport = (node) => node.isExportNamedDeclaration();
 				// tells Metro to put the file in its "react-server" bundle too
 				file.metadata.reactServerReference = pathToFileURL(filename).href;
@@ -69,21 +67,24 @@ module.exports = (api) => {
 							? node.node.specifiers.length === 0
 							: !node.isDeclaration();
 					keepOnly(program, [...program.get("body").filter(isEffect), page]);
-					const declaration = page.get("declaration");
-					if (!declaration.node.id) {
-						const name = program.scope.generateUidIdentifier("page");
-						if (declaration.isFunctionDeclaration()) declaration.node.id = name;
-						else {
-							page.insertBefore(api.types.variableDeclaration("const", [
-								api.types.variableDeclarator(name, declaration.node)
-							]));
-							declaration.replaceWith(api.types.cloneNode(name));
-						}
+					const { declaration } = page.node;
+					const component = declaration.id || program.scope.generateUidIdentifier("component");
+					const route = program.scope.generateUidIdentifier("route").name;
+					if (types.isFunctionDeclaration(declaration)) {
+						declaration.id = component;
+						page.replaceWith(declaration);
+					} else {
+						page.replaceWith(
+							types.variableDeclaration("const", [types.variableDeclarator(component, declaration)])
+						);
 					}
-					const { name } = page.node.declaration.id || page.node.declaration;
+					const checkParams = JSON.stringify(toRequest(filename, "lib/check-params"));
 					program.pushContainer("body", statements(`
 						import { registerServerReference } from "react-server-dom-webpack/server";
-						registerServerReference(${name}, ${id}, "default");
+						import { checkParams } from ${checkParams};
+						const ${route} = async (params) => ${component.name}(checkParams(params));
+						registerServerReference(${route}, ${id}, "default");
+						export default ${route};
 					`));
 					return;
 				}
@@ -102,10 +103,10 @@ module.exports = (api) => {
 				program.pushContainer("body", statements(`
 					import { createServerReference } from "react-server-dom-webpack/client";
 					import { callServerRSC } from "expo-router/rsc/internal";
-					import { ServerComponentRoute } from ${route};
-					const serverPage = createServerReference(${JSON.stringify(`${key}#default`)}, callServerRSC);
-					export default function ServerPage() {
-						return <ServerComponentRoute name={${id}} page={serverPage} />;
+					import { ${kind} } from ${route};
+					const render = createServerReference(${JSON.stringify(`${key}#default`)}, callServerRSC);
+					export default function ServerRoute() {
+						return <${kind} name={${id}} render={render} />;
 					}
 				`));
 			}

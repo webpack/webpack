@@ -92,19 +92,20 @@ const exportApp = async ({ ssr = false } = {}) => {
 		};
 	}
 
-	if (ssr) {
-		manifest.assets = { css: assets.css, js: [] };
-		manifest.rendering = { mode: "ssr", file: "_expo/server/render.js" };
-	} else {
-		// These include one page for each entry of `generateStaticParams`.
+	if (!ssr) {
+		// These include one page for each entry of `generateStaticParams`. Other values of a
+		// parameter have no file, so runtime/server.js renders them on request.
 		const pages = await render.getBuildTimeServerManifestAsync();
-		for (const page of [...pages.htmlRoutes, ...pages.notFoundRoutes]) {
+		const htmlRoutes = pages.htmlRoutes.filter(({ page }) => !/\[[^/]+\]/.test(page));
+		for (const page of [...htmlRoutes, ...pages.notFoundRoutes]) {
 			write(path.join(serverRoot, `${page.page}.html`), await renderPage(page, manifest, render, assets));
 		}
-		// They have no loader of their own: a loader request goes on to the route with the parameters.
-		const isKnown = (page) => manifest.htmlRoutes.some((route) => route.page === page.page);
-		manifest.htmlRoutes.unshift(...pages.htmlRoutes.filter((page) => !isKnown(page)));
+		// Without a loader, so that it doesn't run for a finished page: a loader request goes on
+		// to the route itself.
+		manifest.htmlRoutes.unshift(...htmlRoutes.map(({ loader, ...page }) => page));
 	}
+	manifest.assets = { css: assets.css, js: [] };
+	manifest.rendering = { mode: "ssr", file: "_expo/server/render.js" };
 	write(path.join(serverRoot, "_expo/routes.json"), JSON.stringify(manifest, null, 2));
 };
 

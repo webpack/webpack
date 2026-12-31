@@ -3,29 +3,28 @@ import { useLocalSearchParams } from "expo-router";
 import { findPayloadId } from "./payloads";
 import { ServerComponent } from "./server-component";
 
-type Props = { name: string; page: (params: object) => Promise<ReactNode> };
+type Props = { name: string; render: (params: object) => Promise<ReactNode> };
 
 const subscribe = () => () => {};
 
-/** A static file for every value of `[id]` is built with "[id]" as the value. */
-const isPlaceholder = (params: object) =>
-	Object.entries(params).some(([key, value]) =>
-		[`[${key}]`, `[...${key}]`].includes(String(value))
-	);
-
 /** Stands in for a server component page, see scripts/server-component-routes.js. */
-export function ServerComponentRoute({ name, page }: Props) {
+export function ServerComponentPage({ name, render }: Props) {
 	const params = useLocalSearchParams();
 	const current = `${name} ${JSON.stringify(params)}`;
 	// The first render in the browser has to show what the HTML has, even if that was
-	// built for other parameters. React then renders again with the current ones.
+	// built without the query. React then renders again with the current parameters.
 	const id = useSyncExternalStore(
 		subscribe,
 		() => current,
-		() => {
-			if (typeof window !== "undefined") return findPayloadId(`${name} `);
-			return isPlaceholder(params) ? undefined : current;
-		}
+		() => (typeof window !== "undefined" && findPayloadId(`${name} `)) || current
 	);
-	return id && <ServerComponent key={id} id={id} render={() => page(params)} />;
+	return <ServerComponent key={id} id={id} render={() => render(params)} />;
+}
+
+/**
+ * The same for a layout. It gets no parameters and stays when the user navigates below it,
+ * so that navigators and pages in it keep their state.
+ */
+export function ServerComponentLayout({ name, render }: Props) {
+	return <ServerComponent id={name} render={() => render({})} />;
 }

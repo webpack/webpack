@@ -9,7 +9,8 @@
     "dev": "node scripts/server.js --dev",
     "typecheck": "tsc --noEmit",
     "build:native": "expo export --platform ios --platform android --output-dir dist/native",
-    "test": "node --test test/run.js"
+    "test": "node --test test/run.js",
+    "test:native": "node --test test/native.js"
   },
   "dependencies": {
     "@babel/core": "^7.29.0",
