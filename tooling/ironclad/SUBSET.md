@@ -187,7 +187,7 @@ A class with `@implements {Shared}` is Rust's `Rc<RefCell<T>>`, as the CSS parse
 `LocConverter` is: its instance counts its holders in its first word.
 Passing, storing or binding one copies it, one holder more, and each holder's
 drop lets go of one; the last frees it. Its fields are written through any
-holder, unchecked. A class extending a shared one is shared too, its count
+holder, but not while what they hold is borrowed. A class extending a shared one is shared too, its count
 after its class id, as `Error` and its subclasses are: a module's constant
 error is thrown again and again and caught as that constant. A shared class
 extends no class that is not shared, and has no `[Symbol.dispose]()` method. A binding
@@ -837,10 +837,31 @@ not kept yet.
 
 A name borrows for the names lent from it, `const { items } = box; const first =
 items[0];`, and for the closures that read it, and a closure that writes a
-place writes it where it is called. One hole is left, as in
-`unsafe`: what a method lends of its own fields, `const items = box.all()`,
-borrows nothing of `box`, unless the field is a `RefCell<T>` or a counted
-class's.
+place writes it where it is called.
+
+What is lent of a field stays borrowed as long as it is used: what a method, a
+getter, a function or `this.byId.get(id)` lends back, and a field read through a
+parameter, `this`, a `Shared` instance or module state. Meanwhile giving that
+field another value (E0506), taking or replacing an item of its list or map
+(E0502), and moving (E0505), replacing (E0506) or ending the block of (E0597)
+the object lent from are refused, in the function, in what it calls and in what
+a host's function may call back (`module-state.js`). The field is told by its
+class, not by its instance, as in `const items = box.all(); other.items = [];`:
+use what is lent first. What frees nothing is let be:
+
+- appending: `push`, `list[at] = x` right after `const old = list[at]; if (old
+=== undefined)` or `if (at < list.length) return …;`, and `map.set(k, x)` where
+  `map.get(k)` gave none;
+- what a constructor gives its new `this`, for all but itself;
+- a call the host makes back, for a class whose instances no module object,
+  kept closure or export parameter reaches: it only makes its own.
+
+A boxed value, `string | number | Mark`, borrows for its record alone: its
+string is counted, and comparing it reads no record. A cast to a type without
+that record, `/** @type {string | number} */ (this.value)`, stops the program at
+one. One hole is left there: a record in a boxed value stored in a second place,
+`this.last = this.value`, is freed by both. What a `WeakReference<T>`'s instance
+holds is kept past the statement only once the instance has a name (E0716).
 
 One tag has no type yet and stays a tag: `@unsafe`, Rust's `unsafe`, on a
 function or a field. `Drop` is a `[Symbol.dispose]()` method (see

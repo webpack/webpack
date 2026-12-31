@@ -890,7 +890,7 @@ How a file becomes WebAssembly, or a native program:
 | `strings.js`, `arrays.js`, `maps.js`, `numerals.js`, `errors.js`        | the runtime, of which a program has what it reaches                                                        |
 | `regexp-program.js`, `regexps.js`, `matches.js`                         | regular expressions: built as the program compiles, run by a matcher                                       |
 | `impls.js`, `statics.js`, `steps.js`                                    | drop methods, classes whose instances live as long as the program, and what one file installs into another |
-| `module-state.js`                                                       | finds the borrows of module state that are live where it is given another value                            |
+| `module-state.js`                                                       | finds the borrows of module state and fields that are live where what they borrow is let go of             |
 | `instantiate.js`                                                        | runs a compiled module in Node.js                                                                          |
 | `css-parser.js`, `html-parser.js`, `js-parser.js`, `markdown-parser.js` | webpack's parsers, compiled, behind the API they have as JavaScript                                        |
 

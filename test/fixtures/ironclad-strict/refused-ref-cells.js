@@ -125,7 +125,7 @@ const inCaller = (scope) => readAfter(scope.items[0], scope); // refused: E0502
  */
 const drain = (items, scope) => {
 	const first = scope.items[0];
-	items.pop();
+	items.pop(); // refused: E0502
 	return first.id;
 };
 

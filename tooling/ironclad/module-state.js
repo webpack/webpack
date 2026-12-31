@@ -8,7 +8,8 @@
 /**
  * Module state in a `let` that holds an object: a borrow of what it holds must
  * end before it is given another, as the old one is freed then. Rust's E0506,
- * checked over the whole program once every function is lowered.
+ * checked over the whole program once every function is lowered. A borrow of what
+ * a field holds is checked alike, against all that lets go of it or of its items.
  */
 
 const syntax = require("../../lib/javascript/syntax");
@@ -31,6 +32,19 @@ const BORROWS = "borrows ";
 /** What they name writing what a parameter or local borrows mutably as. */
 const MUTATES = "changes what is lent";
 
+/** What they name letting go of what a class's field holds as, before its state. */
+const FREES_PLACE = "frees what is ";
+/** What a field's state starts with, `in Class.field`, or `in Class.field[]` for the items of a list there. */
+const PLACE = "in ";
+/** What they name a constructor giving a field of its new `this`, or a block's end dropping a local, as: only the function itself can have borrowed of it. */
+const LETS_GO = "lets go of what is ";
+/** What they name moving an owning local as, before its state. */
+const MOVES = "moves ";
+/** What an owning local's state starts with. */
+const LOCAL = "of ";
+/** What they name letting go of an item of a list no field is known of as, before the list's type. */
+const FREES_ITEMS = "frees an item of ";
+
 /**
  * A borrow of what module state holds, or of what a call lends back.
  * @typedef {object} StateLoan
@@ -45,6 +59,8 @@ const MUTATES = "changes what is lent";
  * @property {boolean} mutable whether it is a `RefCell<T>`'s `borrow_mut()`, which no other borrow may meet
  * @property {number} borrowed where in the events a `RefCell<T>`'s borrow is noted, `-1` once it outlives what reads it
  * @property {number[]} skipped the events that are its own write
+ * @property {boolean} isHanded whether it is an instance only given to a function value, which dynamic code keeps from being freed
+ * @property {number} items how deep in what is lent the borrow reaches, 1 for an item of a list there
  */
 
 /**
@@ -72,9 +88,13 @@ const MUTATES = "changes what is lent";
  * @property {StateLoan[]} kept the borrows stored past their function
  * @property {Set<string>} owned the globals given something they own when code runs
  * @property {Set<string>} cells the `RefCell<T>` fields and globals, whose every borrow and write is checked
+ * @property {(state: string) => { any: string[], own: string[] } | null} placeOf the events that let go of what a field's or local's state points at, anywhere and in the borrowing function itself, `null` for any other state
+ * @property {(state: string, count: number) => string} itemsOfPlace a place's state, that many lists deeper in it
+ * @property {(state: string) => boolean} isConfined whether what a state names is out of reach of a call the host makes back
  * @property {Map<string, string[]>} effects each function's calls and writes
  * @property {string[]} hosted the functions the host gives, which may call an export
  * @property {string[]} exported the functions the host may call
+ * @property {string[]} dynamic the functions of dynamic files
  */
 
 /**
@@ -96,15 +116,18 @@ const checkModuleState = ({
 	kept,
 	owned,
 	cells,
+	placeOf,
+	itemsOfPlace,
+	isConfined,
 	effects,
 	hosted,
-	exported
+	exported,
+	dynamic
 }) => {
 	/** @type {StateConflict[]} */
 	const conflicts = [];
 	/** @type {Set<string>} */
 	const nested = new Set();
-	if (owned.size === 0 && cells.size === 0) return { conflicts, nested };
 	/** @type {Map<string, Set<string>>} */
 	const lent = new Map();
 	/**
@@ -114,11 +137,23 @@ const checkModuleState = ({
 	const lentBy = (name) => {
 		const known = lent.get(name);
 		if (known !== undefined) return known;
+		if (name.endsWith("[]")) {
+			const items = new Set(
+				[...lentBy(name.slice(0, -2))].map((state) => itemsOfPlace(state, 1))
+			);
+			lent.set(name, items);
+			return items;
+		}
 		/** @type {Set<string>} */
 		const states = new Set();
 		lent.set(name, states);
 		const seen = new Set([name]);
 		for (const lender of seen) {
+			if (lender.endsWith("[]")) {
+				// An item of what that one lends back.
+				for (const state of lentBy(lender)) states.add(state);
+				continue;
+			}
 			const own = returns.get(lender);
 			if (own === undefined) {
 				// A dispatcher or a trampoline gives what it calls gives.
@@ -144,11 +179,14 @@ const checkModuleState = ({
 	}
 	/**
 	 * @param {Set<string>} reaching what replaces a global, grown by all that calls it
+	 * @param {string[]=} apart functions left out
 	 * @returns {Set<string>} it
 	 */
-	const grown = (reaching) => {
+	const grown = (reaching, apart = []) => {
 		for (const event of reaching) {
-			for (const name of callers.get(event) || []) reaching.add(name);
+			for (const name of callers.get(event) || []) {
+				if (!apart.includes(name)) reaching.add(name);
+			}
 		}
 		return reaching;
 	};
@@ -180,7 +218,7 @@ const checkModuleState = ({
 			throughLent.set(state, [...(throughLent.get(state) || []), event]);
 		}
 	}
-	/** @type {Map<string, { direct: Set<string>, hosted: Set<string>, borrowing: Set<string> }>} */
+	/** @type {Map<string, { direct: Set<string>, hosted: Set<string>, borrowing: Set<string>, own: Set<string> }>} */
 	const replacing = new Map();
 	for (const state of new Set([...owned, ...cells])) {
 		const direct = grown(
@@ -199,23 +237,55 @@ const checkModuleState = ({
 			direct,
 			hosted:
 				through.length === 0 ? direct : grown(new Set([...direct, ...through])),
-			borrowing
+			borrowing,
+			own: new Set()
 		});
 	}
+	/**
+	 * @param {string} state a state
+	 * @param {boolean} isHanded whether dynamic code keeps what is borrowed from being freed
+	 * @returns {{ direct: Set<string>, hosted: Set<string>, borrowing: Set<string>, own: Set<string> } | undefined} what replaces it, a field's found once a borrow of it is met
+	 */
+	const replacedBy = (state, isHanded) => {
+		const key = isHanded ? `handed ${state}` : state;
+		const known = replacing.get(key);
+		if (known !== undefined) return known;
+		const freeing = placeOf(state);
+		if (freeing === null) return undefined;
+		const direct = grown(new Set(freeing.any), isHanded ? dynamic : []);
+		const through =
+			!isHanded &&
+			!isConfined(state) &&
+			exported.some((name) => direct.has(name))
+				? hosted
+				: [];
+		const found = {
+			direct,
+			hosted:
+				through.length === 0 ? direct : grown(new Set([...direct, ...through])),
+			borrowing: new Set(),
+			own: new Set(freeing.own)
+		};
+		replacing.set(key, found);
+		return found;
+	};
 	for (const loan of loans) {
 		const states =
 			loan.state === null
-				? lentBy(/** @type {string} */ (loan.lender))
-				: [loan.state];
+				? [...lentBy(/** @type {string} */ (loan.lender))].map((state) =>
+						itemsOfPlace(state, loan.items)
+					)
+				: [itemsOfPlace(loan.state, loan.items)];
 		for (const state of states) {
-			const found = replacing.get(state);
+			const found = replacedBy(state, loan.isHanded);
 			if (found === undefined) continue;
 			for (let i = loan.from; i < Math.min(loan.to, loan.events.length); i++) {
 				if (loan.skipped.includes(i)) continue;
 				if (
 					found.direct.has(loan.events[i]) ||
+					found.own.has(loan.events[i]) ||
 					(loan.mutable && found.borrowing.has(loan.events[i])) ||
-					(cells.has(state) && found.hosted.has(loan.events[i]))
+					(!owned.has(state) && found.hosted.has(loan.events[i]))
 				) {
 					const writes =
 						found.direct.has(loan.events[i]) ||
@@ -437,7 +507,13 @@ module.exports = {
 	CHANGES,
 	CHANGES_LENT,
 	FILLS,
+	FREES_ITEMS,
+	FREES_PLACE,
+	LETS_GO,
+	LOCAL,
+	MOVES,
 	MUTATES,
+	PLACE,
 	REPLACES,
 	checkModuleState,
 	filledStates

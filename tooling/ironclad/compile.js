@@ -42,7 +42,13 @@ const {
 	CHANGES,
 	CHANGES_LENT,
 	FILLS,
+	FREES_ITEMS,
+	FREES_PLACE,
+	LETS_GO,
+	LOCAL,
+	MOVES,
 	MUTATES,
+	PLACE,
 	REPLACES,
 	checkModuleState,
 	filledStates
@@ -880,6 +886,8 @@ const wasmType = (type, binaryen) => {
 const TABLE = "ironclad.table";
 
 const BOXED_POINTER = 0x7ff7;
+// Deeper than any list in a list: a borrow of all a place holds.
+const DEEPEST = 64;
 
 // What a getter a copy for JavaScript reads returns: a string, a boolean or a 32-bit number.
 const COPIED_RETURNS = new Set([
@@ -2339,8 +2347,16 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		 * @param {number} at where
 		 * @param {boolean=} mutable whether it borrows mutably, as Rust's `borrow_mut()`
 		 * @param {number=} borrowed where in the events the borrow itself is noted, `-1` for none
+		 * @param {number=} items how deep in what is lent the borrow reaches: 1 for an item of a list, 2 for one of a list in it
 		 */
-		const openState = (state, lender, at, mutable = false, borrowed = -1) => {
+		const openState = (
+			state,
+			lender,
+			at,
+			mutable = false,
+			borrowed = -1,
+			items = 0
+		) => {
 			/** @type {StateLoan} */
 			const loan = {
 				state,
@@ -2353,7 +2369,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				at,
 				mutable,
 				borrowed,
-				skipped: []
+				skipped: [],
+				items,
+				isHanded: false
 			};
 			stateLoans.push(loan);
 			openStates.push(loan);
@@ -2455,6 +2473,76 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		// The table functions added: drop glue and releasing every entry, by name.
 		/** @type {Set<string>} */
 		const tableFunctions = new Set();
+		// Each file's module constants and state, by name, with their types.
+		/** @type {Map<string, string>[]} */
+		const programGlobals = [];
+		// The type of what each closure stored past its function captures, and each export is given.
+		/** @type {Set<string>} */
+		const keptTypes = new Set();
+		/**
+		 * A class no module object or kept closure holds, and no export is given: a call the host makes back cannot reach an instance made before it.
+		 * @returns {(state: string) => boolean} whether a place is a field of such a class, whose instances only the calls under way hold
+		 */
+		const confinedPlaces = () => {
+			/** @type {Set<string>} */
+			const reached = new Set();
+			/**
+			 * @param {string | null} type a type one may be reached through
+			 */
+			const reach = (type) => {
+				if (type === null || functionOf(unwrapped(type) || type) !== null) {
+					return;
+				}
+				for (const named of type.split(/[^\w$#.-]+/)) {
+					if (
+						reached.has(named) ||
+						!(programClasses.has(named) || UNION_CLASSES.has(named))
+					) {
+						continue;
+					}
+					reached.add(named);
+					for (const member of familyOf(named)) {
+						reached.add(member);
+						for (
+							let owner = /** @type {string | undefined} */ (member);
+							owner !== undefined;
+							owner = programParents.get(owner)
+						) {
+							for (const field of (
+								programClasses.get(owner) || new Map()
+							).values()) {
+								reach(field);
+							}
+						}
+					}
+				}
+			};
+			for (const globals of programGlobals) {
+				for (const type of globals.values()) reach(type);
+			}
+			for (const type of keptTypes) reach(type);
+			let givesCode = exposure !== undefined;
+			for (const { type, parameters, returns } of Object.values(hostImports)) {
+				// An instance a host's function is given it only reads, and gives none back.
+				reach(type);
+				reach(returns);
+				// But a function it is given it may call at any time.
+				givesCode =
+					givesCode ||
+					(parameters || []).some(
+						(given) => given !== null && given.includes("=>")
+					);
+			}
+			return (state) => {
+				if (givesCode || !state.startsWith(PLACE)) return false;
+				const owner = state.slice(PLACE.length, state.lastIndexOf("."));
+				return (
+					!owner.startsWith("record#") &&
+					programClasses.has(owner) &&
+					familyOf(owner).every((member) => !reached.has(member))
+				);
+			};
+		};
 		/**
 		 * Checks each borrow of module state against what replaces it, now that every
 		 * function is lowered, and says which states only a nested call replaces.
@@ -2476,11 +2564,15 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					.flatMap(([, loans]) => loans),
 				owned,
 				cells: cellStates,
+				placeOf: freeingOf,
+				itemsOfPlace,
+				isConfined: confinedPlaces(),
 				effects,
 				hosted: Object.keys(hostImports)
 					.filter((name) => hostImports[name].kind === "call")
 					.map((name) => `ironclad.host.${name}`),
-				exported: exportedNames
+				exported: exportedNames,
+				dynamic: externalNames
 			});
 			/** @type {Map<string, { owner: string, file: string, at: number, text: string }>} */
 			const found = new Map();
@@ -2498,22 +2590,37 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				found.set(text, { owner, file: where, at, text });
 			};
 			for (const { state, loan, event, writes } of conflicts) {
-				if (cellStates.has(state)) {
+				if (
+					cellStates.has(state) ||
+					state.startsWith(PLACE) ||
+					state.startsWith(LOCAL)
+				) {
 					// A record is told by its shape, so its field alone is named.
-					const cell = state.replace(/^(?:record#[^.]*\.|.*:)/, "");
+					const cell = state.replace(
+						/^(?:in |of )?(?:record#[^.]*\.|.*:)?|(?:\[\])+$/g,
+						""
+					);
 					const kept = event === -1;
 					const placed = eventPlaces.get(loan.events) || [];
 					const where =
-						kept || placed[event] === undefined ? loan.at : placed[event];
+						kept ||
+						placed[event] === undefined ||
+						loan.events[event].startsWith(LETS_GO + LOCAL)
+							? loan.at
+							: placed[event];
 					const [line, column] = /** @type {(at: number) => string} */ (
 						placesOf.get(loan.file)
 					)(loan.at)
 						.split(":")
 						.slice(-2);
 					const called = kept ? "" : loan.events[event];
-					const direct = [REPLACES, CHANGES, BORROWS].some((what) =>
-						called.startsWith(what)
-					);
+					const direct = [
+						REPLACES,
+						CHANGES,
+						BORROWS,
+						FREES_PLACE,
+						FREES_ITEMS
+					].some((what) => called.startsWith(what));
 					const borrowed = `borrowed as ${loan.mutable ? "mutable" : "immutable"} at ${line}:${column}`;
 					add(
 						loan.owner,
@@ -2521,9 +2628,15 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						where,
 						kept
 							? `error[E0502]: cannot keep a pointer into \`${cell}\`, a \`RefCell<T>\` written while it is borrowed`
-							: called.startsWith(REPLACES)
-								? `error[E0506]: cannot assign to \`${cell}\` because it is ${borrowed}`
-								: `error[${loan.mutable && writes ? "E0499" : "E0502"}]: cannot borrow \`${cell}\` as ${writes ? "mutable" : "immutable"}${direct ? "" : ", which this call does,"} because it is also ${borrowed}`
+							: called.startsWith(MOVES)
+								? `error[E0505]: cannot move out of \`${cell}\` because it is ${borrowed}`
+								: called.startsWith(LETS_GO + LOCAL)
+									? `error[E0597]: \`${cell}\` does not live long enough: it is ${borrowed}, and used after its block ends`
+									: called.startsWith(REPLACES) ||
+										  called.startsWith(LETS_GO) ||
+										  (called.startsWith(FREES_PLACE) && !called.endsWith("[]"))
+										? `error[E0506]: cannot assign to \`${cell}\` because it is ${borrowed}`
+										: `error[${loan.mutable && writes ? "E0499" : "E0502"}]: cannot borrow \`${cell}\` as ${writes ? "mutable" : "immutable"}${direct ? "" : ", which this call does,"} because it is also ${borrowed}`
 					);
 					continue;
 				}
@@ -2633,6 +2746,45 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				}
 				return false;
 			});
+		};
+		// Each place borrowed from, by its state, with the type of the list or map it
+		// holds, then of the one in that, for as long as an item is freed with it.
+		/** @type {Map<string, string[]>} */
+		const lentPlaces = new Map();
+		/**
+		 * @param {string} state a place's state, `Class.field[]` an item's
+		 * @param {number} count how many lists deeper
+		 * @returns {string} the state of an item there, as deep as an item is freed with its list
+		 */
+		const itemsOfPlace = (state, count) => {
+			const place = state.replace(/(?:\[\])+$/, "");
+			const { length } = lentPlaces.get(place) || [];
+			const depth = (state.length - place.length) / 2 + count;
+			return place + "[]".repeat(Math.min(depth, length));
+		};
+		/**
+		 * @param {string} state a state
+		 * @returns {{ any: string[], own: string[] } | null} the events that free what is borrowed of a field or local, anywhere and in the borrowing function itself, `null` where it is neither
+		 */
+		const freeingOf = (state) => {
+			const isLocal = state.startsWith(LOCAL);
+			if (!isLocal && !state.startsWith(PLACE)) return null;
+			const place = state.replace(/(?:\[\])+$/, "");
+			const depth = (state.length - place.length) / 2;
+			const any = [FREES_PLACE + place];
+			const lists = lentPlaces.get(place) || [];
+			for (let i = 0; i < depth; i++) {
+				any.push(
+					`${FREES_PLACE}${place}${"[]".repeat(i + 1)}`,
+					FREES_ITEMS + lists[i]
+				);
+			}
+			return {
+				any,
+				own: isLocal
+					? [REPLACES, MOVES, LETS_GO].map((what) => what + place)
+					: [LETS_GO + place]
+			};
 		};
 		// Where the count of weak ones is in the classes whose `ironclad.weak.drop` is added.
 		/** @type {Set<number>} */
@@ -3888,6 +4040,73 @@ const buildModule = (binaryen, code, file, filename, options) => {
 
 			/**
 			 * @param {string | null} type a type
+			 * @returns {string | null} what its items are, a map's its values, `null` where it has none
+			 */
+			const itemTypeOf = (type) => {
+				if (type === null) return null;
+				const held = unwrapped(type) || type;
+				return listElement(held) || tableValueOf(held);
+			};
+			/**
+			 * @param {string | null} type a type
+			 * @returns {boolean} whether a value of it is freed when what holds it lets go
+			 */
+			const isFreed = (type) => {
+				if (type === null || isText(type)) return false;
+				const held = unwrapped(type) || type;
+				const boxed = boxedOf(held);
+				if (boxed !== null) return boxed.pointer !== null;
+				return isOwned(held) && !programStatic.has(held);
+			};
+			/**
+			 * @param {string} state a place's state
+			 * @param {string} type what it holds
+			 */
+			const notePlace = (state, type) => {
+				/** @type {string[]} */
+				const lists = [];
+				for (
+					let list = /** @type {string | null} */ (type);
+					list !== null && isFreed(itemTypeOf(list));
+					list = itemTypeOf(list)
+				) {
+					lists.push(String(withoutCells(unwrapped(list) || list)));
+				}
+				const known = lentPlaces.get(state);
+				if (known === undefined || known.length < lists.length) {
+					lentPlaces.set(state, lists);
+				}
+			};
+			/**
+			 * @param {string | null} type what holds a field
+			 * @param {string} field the field
+			 * @returns {string[]} the field's state, one for each class of a union: by the first class of its family that has it
+			 */
+			const placesIn = (type, field) => {
+				if (type === null) return [];
+				const held = unwrapped(type) || type;
+				/** @type {string[]} */
+				const found = [];
+				for (const member of UNION_CLASSES.get(held) || [held]) {
+					/** @type {string | null} */
+					let owner = /** @type {string} */ (
+						withoutCells(programForms.get(member) || member)
+					);
+					let declared = "";
+					for (; owner !== null; owner = programParents.get(owner) || null) {
+						const fields =
+							programClasses.get(owner) || programClasses.get(member);
+						const written = fields && fields.get(field);
+						if (typeof written !== "string" || !isFreed(written)) continue;
+						declared = `${PLACE}${owner}.${field}`;
+						notePlace(declared, written);
+					}
+					if (declared !== "") found.push(declared);
+				}
+				return found;
+			};
+			/**
+			 * @param {string | null} type a type
 			 * @returns {boolean} whether it is a `Shared` class, or `T | null` of one: counted holders
 			 */
 			const isShared = (type) =>
@@ -4363,6 +4582,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 			// Each module-level constant's type, by name; each is a WebAssembly global.
 			/** @type {Map<string, string>} */
 			const globals = new Map();
+			programGlobals.push(globals);
 			// Each module-level table's declarator, by name, in order: built when the program starts.
 			/** @type {Map<string, number>} */
 			const statics = new Map();
@@ -5943,6 +6163,16 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					}
 				}
 				/**
+				 * @param {number} map an expression
+				 * @returns {boolean} whether it is a map whose values are lent, not counted or copied
+				 */
+				const lendsValue = (map) => {
+					const type = facts.types.get(rangeKey(site, map)) || null;
+					const value =
+						type === null ? null : tableValueOf(unwrapped(type) || type);
+					return value !== null && isFreed(value) && !isShared(value);
+				};
+				/**
 				 * @param {number} given a returned value
 				 * @param {Set<string>} aliases the function's names for statics
 				 * @param {Set<string>} shadowed the function's other names
@@ -5989,6 +6219,22 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						const callee = site.field(0, Field.callee, node);
 						if (site.type(callee) === NodeType.Identifier) {
 							return found.has(site.name(callee));
+						}
+						// `this.map.get(k)`: lent as the map is.
+						if (
+							site.type(callee) === NodeType.MemberExpression &&
+							!site.flag(Flag.computed, callee) &&
+							site.name(site.field(0, Field.property, callee)) === "get" &&
+							ownedReturners.has(name) &&
+							lendsValue(site.field(0, Field.object, callee))
+						) {
+							return isStaticField(
+								site.field(0, Field.object, callee),
+								aliases,
+								shadowed,
+								name,
+								bound
+							);
 						}
 						// `this.method()` of a method lending its own field.
 						return (
@@ -6165,11 +6411,23 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 */
 				const declare = (scope, bindingName, binding) => {
 					scope.set(bindingName, binding);
+					if (
+						declaring !== null &&
+						declaring.named === bindingName &&
+						!binding.owned &&
+						binding.mode !== "own"
+					) {
+						bindPlaces(binding, declaring.init);
+						refuseWeak(declaring.init, binding.type);
+					}
 					bindStates(binding);
 					if (!binding.owned) return;
 					ownedLocals.push(binding);
 					for (const region of tries) region.owned.push(binding);
 				};
+				// The local being declared, and what it is given.
+				/** @type {{ init: number, named: string } | null} */
+				let declaring = null;
 				// The stores into module state a test found empty, found once one is lowered.
 				/** @type {Map<number, number> | null} */
 				let filled = null;
@@ -6209,16 +6467,33 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					if (passed.length === 0) return;
 					const origin = originOf(binding);
 					const last = lastUseOf(binding.name, binding.start);
+					const boxed = boxedOf(unwrapped(binding.type) || binding.type);
+					// Only a record in a boxed value is borrowed; its string is held apart.
+					const lastRecord =
+						boxed === null || boxed.pointer === null
+							? last
+							: lastUseOf(binding.name, binding.start, readsRecord);
 					boundStates.set(origin, [
 						...(boundStates.get(origin) || []),
 						...passed.map((loan) => ({ ...loan }))
 					]);
 					for (const loan of passed) loan.borrowed = -1;
-					for (const { state, lender, at, mutable } of passed) {
-						openState(state, lender, at, mutable);
+					for (const { state, lender, at, mutable, items } of passed) {
+						openState(state, lender, at, mutable, -1, items);
+						const loan = /** @type {StateLoan} */ (openStates.pop());
+						// One given again each turn is still used as the next one starts.
+						const loop = loops.find(
+							({ continueTo, at: start }) =>
+								continueTo !== null && start > binding.start
+						);
+						if (loop !== undefined) loan.from = loop.from;
 						heldStates.push({
-							loan: /** @type {StateLoan} */ (openStates.pop()),
-							last: tree.homes.has(binding) ? Infinity : last,
+							loan,
+							last: tree.homes.has(binding)
+								? Infinity
+								: state !== null && state.startsWith(PLACE)
+									? lastRecord
+									: last,
 							binding
 						});
 					}
@@ -6805,7 +7080,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					}
 				}
 				// The innermost last; a `switch` has no `continueTo`.
-				/** @type {{ breakTo: Block, continueTo: Block | null, depth: number, label?: string | null }[]} */
+				/** @type {{ breakTo: Block, continueTo: Block | null, depth: number, label?: string | null, from: number, at: number }[]} */
 				const loops = [];
 				// The label a `name: while (…)` gives the loop pushed next.
 				/** @type {string | null} */
@@ -6814,7 +7089,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 * @param {{ breakTo: Block, continueTo: Block | null, depth: number }} loop a loop or `switch` entered
 				 */
 				const pushLoop = (loop) => {
-					loops.push({ ...loop, label: pendingLabel });
+					loops.push({
+						...loop,
+						label: pendingLabel,
+						from: events.length,
+						at: lowering.at
+					});
 					pendingLabel = null;
 				};
 
@@ -6850,10 +7130,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						if (startup && i === 0 && statics.has(name)) {
 							events.push(`${READS}${prefix}${name}`);
 						}
-						for (const { state, lender, mutable } of boundStates.get(
+						for (const { state, lender, mutable, items } of boundStates.get(
 							originOf(binding)
 						) || []) {
-							openState(state, lender, site.start(node), mutable);
+							openState(state, lender, site.start(node), mutable, -1, items);
 						}
 						return binding;
 					}
@@ -7303,7 +7583,23 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					const boxedTo = boxedOf(unwrapped(to) || to);
 					const boxedFrom = boxedOf(unwrapped(from) || from);
 					// One boxed value to another holding more, or nothing to its `undefined`.
-					if (boxedTo !== null && boxedFrom !== null) return expression;
+					if (boxedTo !== null && boxedFrom !== null) {
+						if (boxedFrom.pointer === null || boxedTo.pointer !== null) {
+							return expression;
+						}
+						// Cast to one without its record: such a record stops the program.
+						const held = addLocal(binaryen.f64);
+						const get = () => module.local.get(held, binaryen.f64);
+						return module.block(
+							null,
+							[
+								module.local.set(held, expression),
+								module.if(boxedIs(get(), BOXED_POINTER), stop()),
+								get()
+							],
+							binaryen.f64
+						);
+					}
 					if (boxedTo !== null && isText(from) && from !== "string") {
 						const text = addLocal(binaryen.i32);
 						return module.block(
@@ -7793,12 +8089,13 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					tested.add(node);
 					const wasm = wasmType(type, binaryen);
 					const local = addLocal(wasm);
+					const open = openStates.length;
+					const value = valueAs(node, type);
+					// Whether there is one borrows nothing on.
+					closeStates(0, open);
 					return module.block(
 						null,
-						[
-							module.local.set(local, valueAs(node, type)),
-							truthOfLocal(local, type)
-						],
+						[module.local.set(local, value), truthOfLocal(local, type)],
 						binaryen.i32
 					);
 				};
@@ -7899,6 +8196,80 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				};
 
 				/**
+				 * Borrows of the field an expression reads, which another holder of the
+				 * object may give another value: a `Shared` one's, or any a parameter or module state reaches.
+				 * @param {number} node the expression
+				 * @param {string} type its type
+				 */
+				const borrowsField = (node, type) => {
+					const isMember = site.type(node) === NodeType.MemberExpression;
+					if (
+						(!isMember && tableReceiver(node) === node) ||
+						!isFreed(type) ||
+						isShared(type)
+					) {
+						return;
+					}
+					let root = node;
+					let counted = false;
+					for (;;) {
+						const receiver = tableReceiver(root);
+						if (receiver !== root) {
+							root = receiver;
+						} else if (site.type(root) === NodeType.MemberExpression) {
+							root = liveOf(site.field(0, Field.object, root));
+							const holder = facts.types.get(rangeKey(site, root)) || null;
+							counted = counted || (holder !== null && isShared(holder));
+						} else {
+							break;
+						}
+					}
+					if (!counted && site.type(root) === NodeType.Identifier) {
+						const scope = scopeOf(site.name(root));
+						const binding =
+							scope === null ? undefined : scope.get(site.name(root));
+						// A borrow of an owning local's field is checked where it is declared,
+						// but not one of the record in a boxed value.
+						if (
+							binding !== undefined &&
+							binding.mode === "own" &&
+							boxedOf(unwrapped(type) || type) === null
+						) {
+							return;
+						}
+					}
+					for (const place of placesOf(node)) {
+						openState(place, null, site.start(node));
+					}
+				};
+
+				/**
+				 * Marks what a list or map lent back is borrowed for as its items too,
+				 * where an expression gives one, or runs a callback on each.
+				 * @param {number} node the expression
+				 * @param {number} open how many borrows were open before it
+				 */
+				const borrowsItems = (node, open) => {
+					if (openStates.length === open) return;
+					const type = site.type(node);
+					let gives =
+						(type === NodeType.MemberExpression &&
+							site.flag(Flag.computed, node)) ||
+						lendsEntry(node);
+					if (!gives && type === NodeType.CallExpression) {
+						for (let i = 0; i < site.fieldCount(Field.arguments, node); i++) {
+							const arg = site.type(site.field(i, Field.arguments, node));
+							gives =
+								gives ||
+								arg === NodeType.ArrowFunctionExpression ||
+								arg === NodeType.FunctionExpression;
+						}
+					}
+					if (!gives) return;
+					for (const loan of openStates.slice(open)) loan.items++;
+				};
+
+				/**
 				 * @param {number} given an expression
 				 * @param {string=} hint the type a literal is written as
 				 * @returns {Lowered} its code and type
@@ -7911,6 +8282,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						liveOf(given),
 						lowerExpression(given, hint)
 					);
+					const cast = facts.types.get(rangeKey(site, given));
+					borrowsField(liveOf(given), cast || lowered.type);
+					borrowsItems(liveOf(given), open);
 					// A number, boolean or string read of it borrows nothing on.
 					if (!mayBorrow(lowered.type)) closeStates(lowering.at, open);
 					lowering.at = at;
@@ -9130,6 +9504,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 */
 				const writesItems = (node) => {
 					const type = typeAt(node);
+					freesItem(node);
 					if (isText(listElement(unwrapped(type) || type))) {
 						events.push(WRITES + itemsOf(node), `${WRITES}[]*`);
 					}
@@ -9312,13 +9687,46 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				};
 
 				/**
+				 * @param {number} use where a boxed local is read
+				 * @param {number} around what reads it
+				 * @returns {boolean} whether its record may be read there, not only what kind it holds or its string or number
+				 */
+				const readsRecord = (use, around) => {
+					const type = site.type(around);
+					if (
+						type === NodeType.TemplateLiteral ||
+						(type === NodeType.UnaryExpression &&
+							site.textOf(Part.operator, around) === "typeof") ||
+						(type === NodeType.BinaryExpression &&
+							/^[!=]==$/.test(String(site.textOf(Part.operator, around))) &&
+							[Field.left, Field.right].some((side) => {
+								const other = site.field(0, side, around);
+								return (
+									site.type(other) === NodeType.Literal || isUndefined(other)
+								);
+							}))
+					) {
+						return false;
+					}
+					const read =
+						facts.types.get(
+							rangeKey(
+								site,
+								type === NodeType.ParenthesizedExpression ? around : use
+							)
+						) || null;
+					return read === null || isFreed(read);
+				};
+
+				/**
 				 * Where a `const` is used last: a use in a loop begun after it lasts to the
 				 * loop's end, and one of a `for`'s own to the end of that.
 				 * @param {string} bound the `const`
 				 * @param {number} declared where its declaration ends
+				 * @param {((use: number, around: number) => boolean)=} counts whether a use counts, given what it is part of
 				 * @returns {number} the position
 				 */
-				const lastUseOf = (bound, declared) => {
+				const lastUseOf = (bound, declared, counts) => {
 					let last = declared;
 					// Past its block another may have its name.
 					let limit = site.end(fn);
@@ -9383,7 +9791,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 								type === NodeType.Identifier &&
 								site.start(child) < limit &&
 								!names &&
-								site.name(child) === bound
+								site.name(child) === bound &&
+								(counts === undefined || counts(child, node))
 							) {
 								last = Math.max(last, end, site.end(child));
 							}
@@ -9404,8 +9813,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					}
 					let count = 0;
 					for (const held of heldStates) {
-						if (end >= held.last) held.loan.to = events.length;
-						else heldStates[count++] = held;
+						if (end < held.last) heldStates[count++] = held;
+						else if (held.loan.to === Infinity) held.loan.to = events.length;
 					}
 					heldStates.length = count;
 				};
@@ -9441,7 +9850,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						[...site.children(node)].some((child) => names(child, named));
 					const rested = heldStates.filter(
 						(held) =>
+							held.loan.to === Infinity &&
 							(leaves ||
+								held.last <= site.start(consequent) ||
 								(alternate !== 0 &&
 									held.last > site.start(alternate) &&
 									held.last <= site.end(alternate))) &&
@@ -9451,8 +9862,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					return () => {
 						for (const held of rested) {
 							if (held.last <= site.end(consequent)) continue;
-							const { state, lender, at, mutable } = held.loan;
-							openState(state, lender, at, mutable);
+							const { state, lender, at, mutable, items } = held.loan;
+							openState(state, lender, at, mutable, -1, items);
 							held.loan = /** @type {StateLoan} */ (openStates.pop());
 						}
 					};
@@ -11074,6 +11485,34 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					);
 
 				/**
+				 * Refuses keeping what a `WeakReference<C>`'s instance holds past the
+				 * statement that reads it, which alone keeps that instance.
+				 * @param {number} given what is kept
+				 * @param {string} type its type
+				 * @param {boolean=} isParted whether its fields are kept, not itself
+				 */
+				const refuseWeak = (given, type, isParted = false) => {
+					if (weakFields.size === 0 || !mayBorrow(type)) return;
+					if (isShared(type) && !isParted) return;
+					let inner = bareOf(given);
+					let isKept = isParted;
+					while (!isKept || !isWeakRead(inner)) {
+						isKept = true;
+						const callee =
+							site.type(inner) === NodeType.CallExpression
+								? site.field(0, Field.callee, inner)
+								: inner;
+						if (site.type(callee) !== NodeType.MemberExpression) return;
+						inner = bareOf(site.field(0, Field.object, callee));
+					}
+					borrowError(
+						"E0716",
+						"a temporary value is dropped while borrowed: a `WeakReference<T>`'s instance is held until the statement ends, so give it a name first",
+						given
+					);
+				};
+
+				/**
 				 * Reads a `WeakReference<C>` field, as Rust's `upgrade().unwrap()`: held
 				 * until the statement ends, one whose instance is gone stopping the program.
 				 * @param {Lowered} read the field read
@@ -11183,11 +11622,14 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							type: "void"
 						};
 					}
+					freesPlace(target);
 					const where = addLocal(binaryen.i32);
 					const value = addLocal(binaryen.i32);
 					const appends = site.textOf(Part.operator, node) === "+=";
 					if (site.flag(Flag.computed, target)) {
-						writesItems(site.field(0, Field.object, target));
+						if (isText(type)) {
+							writesItems(site.field(0, Field.object, target));
+						}
 					} else {
 						events.push(
 							(name === `${thisType}.constructor` &&
@@ -11492,10 +11934,13 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						site.type(left) === NodeType.Identifier &&
 						lookupLocal(site.name(left))
 					) {
-						bindStates(
-							lookup(site.name(left), left),
-							site.start(site.field(0, Field.right, node))
-						);
+						const right = site.field(0, Field.right, node);
+						const binding = lookup(site.name(left), left);
+						if (!binding.owned && binding.mode !== "own") {
+							bindPlaces(binding, right);
+							refuseWeak(right, binding.type);
+						}
+						bindStates(binding, site.start(right));
 					}
 					return lowered;
 				};
@@ -11686,6 +12131,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						boxedOf(unwrapped(typeAt(left)) || typeAt(left)) !== null
 					) {
 						checkWritable(left);
+						freesPlace(left);
 						const type = typeAt(left);
 						// An item written at the length is appended, as a number `0` to let go.
 						const { address } = placeOf(left, true);
@@ -11829,6 +12275,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						const next = addLocal(binaryen.i32);
 						const read = () => module.local.get(written.index, binaryen.i32);
 						const value = module.local.set(next, ownedValue(right, type));
+						localGone(REPLACES, written);
 						current.events.push({
 							kind: "init",
 							index: written.index,
@@ -12599,7 +13046,411 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				 */
 				const lowerCall = (node) => {
 					const worked = selfReceiver(node);
-					return worked === 0 ? lowerCalled(node) : lowerSelfCall(node, worked);
+					if (worked !== 0) return lowerSelfCall(node, worked);
+					const lowered = lowerCalled(node);
+					if (isStaticCall(node) && mayBorrow(lowered.type)) {
+						// What it lends back is as good as what it is called with.
+						const callee = site.field(0, Field.callee, node);
+						const given =
+							site.type(callee) === NodeType.MemberExpression
+								? [site.field(0, Field.object, callee)]
+								: [];
+						for (let i = 0; i < site.fieldCount(Field.arguments, node); i++) {
+							given.push(site.field(i, Field.arguments, node));
+						}
+						for (const from of given) {
+							// It may lend an item back, of a list however deep.
+							for (const place of [...placesOf(from), ...localsOf(from)]) {
+								openState(
+									place,
+									null,
+									site.start(node),
+									false,
+									-1,
+									listElement(lowered.type) === null ? DEEPEST : 0
+								);
+							}
+						}
+					}
+					return lowered;
+				};
+
+				/**
+				 * @param {Binding} binding an owning local
+				 * @returns {string} its state
+				 */
+				const localState = (binding) =>
+					`${LOCAL}${filename}:${originOf(binding).start}:${binding.name}`;
+				/**
+				 * Notes that an owning local lets go of what it holds.
+				 * @param {string} what how
+				 * @param {Binding} binding the local
+				 */
+				const localGone = (what, binding) => {
+					const state = localState(binding);
+					if (stateLoans.every((loan) => loan.state !== state)) return;
+					events.push(what + state);
+					placeEvent();
+				};
+				/**
+				 * @param {number} given an expression
+				 * @returns {string[]} the state of each local it is reached through
+				 */
+				const localsOf = (given) => {
+					const place = placeName(liveOf(given));
+					if (place === null) return [];
+					const root = startOf(place);
+					return [
+						...new Set([root, ...lentTo(root).map((from) => startOf(from))])
+					].flatMap((named) => {
+						const scope = scopeOf(named);
+						const binding = scope === null ? undefined : scope.get(named);
+						if (binding === undefined || binding.global !== null) return [];
+						const state = localState(binding);
+						notePlace(state, binding.type);
+						return named === "this" ? [] : [state];
+					});
+				};
+
+				// Whether `map.set(k, x)` after `x = map.get(k)` found none is being lowered.
+				let inserting = false;
+				// What each local borrowed of a field stands for, by its binding, and of
+				// those the ones it is itself, not only reached through.
+				/** @type {Map<Binding, Set<string>>} */
+				const boundPlaces = new Map();
+				/** @type {Map<Binding, Set<string>>} */
+				const boundOwn = new Map();
+				/**
+				 * @param {Binding} binding a local given a borrow
+				 * @param {number} given what it is given
+				 */
+				const bindPlaces = (binding, given) => {
+					const origin = originOf(binding);
+					for (const [places, isOwn] of /** @type {const} */ ([
+						[boundPlaces, false],
+						[boundOwn, true]
+					])) {
+						places.set(
+							origin,
+							new Set([
+								...(places.get(origin) || []),
+								...placesOf(given, 0, isOwn)
+							])
+						);
+					}
+				};
+				/**
+				 * @param {number} given an expression
+				 * @param {number=} items how deep in it an item is meant, `0` for itself
+				 * @param {boolean=} isOwn whether what holds the field is left out
+				 * @returns {string[]} the state of each field or module object it is reached through, a `[]` for each list an item is read of
+				 */
+				const placesOf = (given, items = 0, isOwn = false) => {
+					const node = bareOf(given);
+					switch (site.type(node)) {
+						case NodeType.ConditionalExpression:
+							return [
+								...placesOf(
+									site.field(0, Field.consequent, node),
+									items,
+									isOwn
+								),
+								...placesOf(site.field(0, Field.alternate, node), items, isOwn)
+							];
+						case NodeType.LogicalExpression:
+							return [
+								...placesOf(site.field(0, Field.left, node), items, isOwn),
+								...placesOf(site.field(0, Field.right, node), items, isOwn)
+							];
+						case NodeType.AssignmentExpression:
+							return placesOf(site.field(0, Field.left, node), items, isOwn);
+						case NodeType.Identifier: {
+							const scope = scopeOf(site.name(node));
+							if (scope === null) {
+								const type = facts.types.get(rangeKey(site, node)) || null;
+								if (
+									type === null ||
+									!globals.has(site.name(node)) ||
+									!isFreed(itemTypeOf(type))
+								) {
+									return [];
+								}
+								const state = `${PLACE}${prefix}${site.name(node)}`;
+								notePlace(state, type);
+								return [itemsOfPlace(state, items)];
+							}
+							const binding = /** @type {Binding} */ (
+								scope.get(site.name(node))
+							);
+							return [
+								...((isOwn ? boundOwn : boundPlaces).get(originOf(binding)) ||
+									[])
+							].map((place) => itemsOfPlace(place, items));
+						}
+						case NodeType.MemberExpression: {
+							const object = site.field(0, Field.object, node);
+							if (site.flag(Flag.computed, node)) {
+								return placesOf(object, items + 1, isOwn);
+							}
+							const type = facts.types.get(rangeKey(site, object)) || null;
+							const field = site.name(site.field(0, Field.property, node));
+							return [
+								...(isOwn ? [] : placesOf(object)),
+								...placesIn(type, field).map((place) =>
+									itemsOfPlace(place, items)
+								)
+							];
+						}
+						default: {
+							const receiver = tableReceiver(node);
+							return receiver === node
+								? []
+								: placesOf(
+										receiver,
+										lendsEntry(node) ? items + 1 : items,
+										isOwn
+									);
+						}
+					}
+				};
+				/**
+				 * Notes that an item of a list or map is let go of, which a borrow of it
+				 * somewhere else may not outlive.
+				 * @param {number} container the list or map
+				 */
+				const freesItem = (container) => {
+					const type = facts.types.get(rangeKey(site, container)) || null;
+					if (!isFreed(itemTypeOf(type))) return;
+					const places = placesOf(container, 1, true);
+					const root = placeName(liveOf(container));
+					// A local's own list, or one a parameter lends.
+					if (
+						places.length === 0 &&
+						root !== null &&
+						!root.includes(".") &&
+						root !== "this"
+					) {
+						const scope = scopeOf(root);
+						const binding = scope === null ? undefined : scope.get(root);
+						if (binding !== undefined && binding.mode === "own") {
+							places.push(
+								...localsOf(container).map((state) => itemsOfPlace(state, 1))
+							);
+							if (places.length === 0) return;
+						}
+					}
+					if (places.length === 0) {
+						places.push(
+							String(
+								withoutCells(unwrapped(/** @type {string} */ (type)) || type)
+							)
+						);
+					}
+					for (const place of places) {
+						events.push(
+							(place.startsWith(PLACE) || place.startsWith(LOCAL)
+								? FREES_PLACE
+								: FREES_ITEMS) + place
+						);
+						placeEvent();
+					}
+				};
+				// Where each item written where none was starts, once one is looked for.
+				/** @type {Set<number> | null} */
+				let appended = null;
+				/**
+				 * @param {number} target an item written, `list[at]`
+				 * @returns {boolean} whether the statement before told that the list has none there, `const known = list[at]; if (known === undefined) list[at] = …;` or `if (at < list.length) return …; list[at] = …;`
+				 */
+				const isAppended = (target) => {
+					if (appended === null) {
+						/** @type {Set<number>} */
+						const found = new Set();
+						const textOf = (/** @type {number} */ node) =>
+							code.slice(site.start(node), site.end(node));
+						/**
+						 * @param {number} given a statement
+						 * @returns {number} it, or the first of a block
+						 */
+						const firstOf = (given) =>
+							site.type(given) === NodeType.BlockStatement &&
+							site.fieldCount(Field.body, given) > 0
+								? site.field(0, Field.body, given)
+								: given;
+						/**
+						 * @param {number} given a statement
+						 * @returns {number} the item it writes, `0` for none
+						 */
+						const written = (given) => {
+							const statement = firstOf(given);
+							let store =
+								site.type(statement) === NodeType.ExpressionStatement
+									? site.field(0, Field.expression, statement)
+									: site.type(statement) === NodeType.ReturnStatement
+										? site.field(0, Field.argument, statement)
+										: 0;
+							while (
+								store !== 0 &&
+								site.type(store) === NodeType.ParenthesizedExpression
+							) {
+								store = site.field(0, Field.expression, store);
+							}
+							if (
+								store === 0 ||
+								site.type(store) !== NodeType.AssignmentExpression ||
+								site.textOf(Part.operator, store) !== "="
+							) {
+								return 0;
+							}
+							const left = site.field(0, Field.left, store);
+							// What another call makes could have filled the item itself.
+							const made = site.field(0, Field.right, store);
+							return (site.type(made) === NodeType.NewExpression ||
+								(site.type(made) === NodeType.CallExpression &&
+									site.fieldCount(Field.arguments, made) === 0 &&
+									site.type(site.field(0, Field.callee, made)) ===
+										NodeType.Identifier &&
+									!lookupLocal(
+										site.name(site.field(0, Field.callee, made))
+									))) &&
+								site.type(left) === NodeType.MemberExpression &&
+								site.flag(Flag.computed, left) &&
+								site.type(site.field(0, Field.property, left)) ===
+									NodeType.Identifier &&
+								isPlainPlace(site.field(0, Field.object, left))
+								? left
+								: 0;
+						};
+						/**
+						 * @param {number} node an expression
+						 * @returns {boolean} whether it is a name or field read of one, which gives the same list twice
+						 */
+						const isPlainPlace = (node) =>
+							site.type(node) === NodeType.Identifier ||
+							site.type(node) === NodeType.ThisExpression ||
+							(site.type(node) === NodeType.MemberExpression &&
+								!site.flag(Flag.computed, node) &&
+								isPlainPlace(site.field(0, Field.object, node)) &&
+								placesIn(
+									facts.types.get(
+										rangeKey(site, site.field(0, Field.object, node))
+									) || null,
+									site.name(site.field(0, Field.property, node))
+								).length > 0);
+						/**
+						 * @param {number} given a statement
+						 * @returns {boolean} whether it ends in a `return` or `throw`
+						 */
+						const leaves = (given) => {
+							let last = given;
+							while (
+								site.type(last) === NodeType.BlockStatement &&
+								site.fieldCount(Field.body, last) > 0
+							) {
+								last = site.field(
+									site.fieldCount(Field.body, last) - 1,
+									Field.body,
+									last
+								);
+							}
+							return (
+								site.type(last) === NodeType.ReturnStatement ||
+								site.type(last) === NodeType.ThrowStatement
+							);
+						};
+						/**
+						 * @param {number} first a statement
+						 * @param {number} second the one after it
+						 */
+						const learn = (first, second) => {
+							// `const known = list[at]; if (known === undefined) list[at] = …;`
+							if (
+								site.type(first) === NodeType.VariableDeclaration &&
+								site.fieldCount(Field.declarations, first) === 1 &&
+								site.type(second) === NodeType.IfStatement
+							) {
+								const declarator = site.field(0, Field.declarations, first);
+								const init = site.field(0, Field.init, declarator);
+								const test = site.field(0, Field.test, second);
+								const left = written(site.field(0, Field.consequent, second));
+								if (
+									left !== 0 &&
+									init !== 0 &&
+									textOf(init) === textOf(left) &&
+									site.type(test) === NodeType.BinaryExpression &&
+									site.textOf(Part.operator, test) === "===" &&
+									isUndefined(site.field(0, Field.right, test)) &&
+									textOf(site.field(0, Field.left, test)) ===
+										textOf(site.field(0, Field.id, declarator))
+								) {
+									found.add(site.start(left));
+								}
+							}
+							// `if (at < list.length) return …; list[at] = …;`
+							const left = written(second);
+							if (
+								left !== 0 &&
+								site.type(first) === NodeType.IfStatement &&
+								site.field(0, Field.alternate, first) === 0 &&
+								leaves(site.field(0, Field.consequent, first)) &&
+								textOf(site.field(0, Field.test, first)) ===
+									`${textOf(site.field(0, Field.property, left))} < ${textOf(site.field(0, Field.object, left))}.length`
+							) {
+								found.add(site.start(left));
+							}
+						};
+						/**
+						 * @param {number} node a node
+						 */
+						const visit = (node) => {
+							if (site.type(node) === NodeType.BlockStatement) {
+								const count = site.fieldCount(Field.body, node);
+								for (let i = 1; i < count; i++) {
+									learn(
+										site.field(i - 1, Field.body, node),
+										site.field(i, Field.body, node)
+									);
+								}
+							}
+							for (const child of site.children(node)) visit(child);
+						};
+						visit(fn);
+						appended = found;
+					}
+					return appended.has(site.start(target));
+				};
+				/**
+				 * Notes that what a field holds is let go of, as it is given another.
+				 * @param {number} target the field, or an item
+				 */
+				const freesPlace = (target) => {
+					if (site.flag(Flag.computed, target)) {
+						if (!isAppended(target)) {
+							freesItem(site.field(0, Field.object, target));
+						}
+						return;
+					}
+					const object = site.field(0, Field.object, target);
+					// Only the constructor itself can have borrowed of a new `this`.
+					if (
+						name === `${thisType}.constructor` &&
+						site.type(object) === NodeType.ThisExpression
+					) {
+						const field = site.name(site.field(0, Field.property, target));
+						for (const place of placesIn(thisType, field)) {
+							events.push(LETS_GO + place);
+							placeEvent();
+						}
+						return;
+					}
+					if (isFilled(target)) return;
+					for (const place of placesIn(
+						facts.types.get(rangeKey(site, object)) || null,
+						site.name(site.field(0, Field.property, target))
+					)) {
+						events.push(FREES_PLACE + place);
+						placeEvent();
+					}
 				};
 
 				// Each new array a call works on in place, by its expression: the local holding it.
@@ -14469,7 +15320,10 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						owned: false,
 						mode: "own"
 					});
+					// What the read before found missing: the insert frees nothing.
+					inserting = true;
 					lowerStatement(insert);
+					inserting = false;
 					flushTemps();
 					// A `Shared` value the insert copied, one holder more: this one lets go.
 					if (isShared(lent.type)) {
@@ -14501,8 +15355,8 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					);
 					closeStates(site.start(statement));
 					for (const entry of held) {
-						const { state, lender, at, mutable } = entry.loan;
-						openState(state, lender, at, mutable);
+						const { state, lender, at, mutable, items } = entry.loan;
+						openState(state, lender, at, mutable, -1, items);
 						entry.loan = /** @type {StateLoan} */ (openStates.pop());
 					}
 					absent = false;
@@ -14662,6 +15516,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 										module.i32.store(0, 4, get(where), module.i32.const(0))
 									])
 					);
+					// What it held is a local's now, freed with it.
+					const outer = lowering.at;
+					lowering.at = site.start(statement);
+					closeStates(lowering.at);
+					freesPlace(init);
+					lowering.at = outer;
 					declare(scopes[scopes.length - 1], site.name(id), {
 						index: local,
 						type,
@@ -14931,6 +15791,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					}
 					loops.pop();
 					current = exit;
+					endLocals();
 					releaseDownTo(scopes.length - 1);
 					scopes.pop();
 				};
@@ -14943,6 +15804,14 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					scopes
 						.slice(depth)
 						.some((scope) => [...scope.values()].some(({ owned }) => owned));
+
+				/** Notes that the innermost scope's owning locals end, where its end is reached. */
+				const endLocals = () => {
+					if (current.terminator !== null) return;
+					for (const binding of scopes[scopes.length - 1].values()) {
+						if (binding.owned) localGone(LETS_GO, binding);
+					}
+				};
 
 				/**
 				 * Releases each typed array owned by the scopes from `depth` on, the
@@ -15662,6 +16531,19 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				};
 
 				/**
+				 * @param {number} node an expression
+				 * @returns {boolean} whether it is `map.get(k)`, which lends the map's value
+				 */
+				const lendsEntry = (node) => {
+					const map = tableReceiver(node);
+					if (map === node || selfReceiver(node) !== 0) return false;
+					const type = facts.types.get(rangeKey(site, map)) || null;
+					return (
+						type !== null && tableValueOf(unwrapped(type) || type) !== null
+					);
+				};
+
+				/**
 				 * @param {number} node an identifier or `this`
 				 * @returns {Binding | null} its binding, `null` for anything else
 				 */
@@ -15868,6 +16750,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							node
 						);
 					}
+					localGone(MOVES, binding);
 					current.events.push({
 						kind: "move",
 						index: binding.index,
@@ -16191,6 +17074,18 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						}
 						// A local record passed where a boxed value goes moves in, as it
 						// does into a boxed field: the callee keeps it.
+						// So is the string of what a call lends back of a field.
+						if (
+							site.type(arg) === NodeType.CallExpression &&
+							!isFreed(typeAt(arg)) &&
+							(isText(type) || boxedOf(unwrapped(type) || type) !== null)
+						) {
+							const open = openStates.length;
+							const value = valueAs(arg, type);
+							if (openStates.length === open) return value;
+							closeStates(0, open);
+							return heldValue(value, type);
+						}
 						const boxedParameter = boxedOf(unwrapped(type) || type);
 						if (
 							boxedParameter !== null &&
@@ -16239,7 +17134,15 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							return module.i32.const(0);
 						}
 						if (mode === "borrow" || mode === "borrowMut") {
-							return lendValue(arg, type, mode, lent);
+							const open = openStates.length;
+							const value = lendValue(arg, type, mode, lent);
+							// The callee may read an item of a list only lent to it.
+							if (mode === "borrow") {
+								for (const loan of openStates.slice(open)) {
+									loan.items = DEEPEST;
+								}
+							}
+							return value;
 						}
 						return moveValue(arg, lent);
 					});
@@ -16267,6 +17170,18 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				};
 
 				/**
+				 * @param {number} given an expression
+				 * @returns {number} it out of the parentheses of a cast
+				 */
+				const bareOf = (given) => {
+					let node = liveOf(given);
+					while (site.type(node) === NodeType.ParenthesizedExpression) {
+						node = liveOf(site.field(0, Field.expression, node));
+					}
+					return node;
+				};
+
+				/**
 				 * @param {number} arg a field read passed to a string or boxed parameter
 				 * @param {string} type the parameter's type
 				 * @returns {ExpressionRef} it, its string held once more until the statement ends
@@ -16286,15 +17201,41 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							binaryen.i32
 						);
 					}
+					return isText(type)
+						? module.local.tee(text, ownedString(arg, type), binaryen.i32)
+						: heldValue(valueAs(arg, type), type, text);
+				};
+
+				/**
+				 * @param {ExpressionRef} value a string or boxed value
+				 * @param {string} type its type
+				 * @param {number=} text the local its string is held in, a new one when left out
+				 * @returns {ExpressionRef} it, its string held once more until the statement ends
+				 */
+				const heldValue = (value, type, text = addLocal(binaryen.i32)) => {
+					if (!pendingTemps.includes(text)) {
+						pendingTemps.push(text);
+						unwound(text, "string");
+					}
 					if (isText(type)) {
-						return module.local.tee(text, ownedString(arg, type), binaryen.i32);
+						return module.block(
+							null,
+							[
+								module.local.set(text, value),
+								stringCall("stringRetain", [
+									module.local.get(text, binaryen.i32)
+								]),
+								module.local.get(text, binaryen.i32)
+							],
+							binaryen.i32
+						);
 					}
 					const held = addLocal(binaryen.f64);
 					const get = () => module.local.get(held, binaryen.f64);
 					return module.block(
 						null,
 						[
-							module.local.set(held, valueAs(arg, type)),
+							module.local.set(held, value),
 							module.if(
 								boxedIs(get(), BOXED_STRING),
 								module.block(null, [
@@ -16937,6 +17878,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						)
 					];
 					if (property === "clear" && args.length === 0) {
+						freesItem(object);
 						const empty = tableEmpty(type);
 						if (empty !== null) {
 							code.push(module.call(empty, [table()], binaryen.none));
@@ -16945,6 +17887,9 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							module.call(`${MAPS_PREFIX}mapClear`, [table()], binaryen.none)
 						);
 						return { expression: module.block(null, code), type: "void" };
+					}
+					if (property === "delete" || (property === "set" && !inserting)) {
+						freesItem(object);
 					}
 					if (
 						(property === "set" && valueType !== null && args.length === 2) ||
@@ -17305,9 +18250,21 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							binaryen.i32
 						);
 					}
-					let root = node;
+					const map = tableReceiver(bare);
+					// `return this.map.get(k);`: none where it is missing, as `HashMap::get`.
+					if (lendsEntry(bare) && optionalBase(type) !== null) {
+						return lowerTableCall(
+							bare,
+							map,
+							heldType(map),
+							"get",
+							[site.field(0, Field.arguments, bare)],
+							true
+						).expression;
+					}
+					let root = map;
 					while (site.type(root) === NodeType.MemberExpression) {
-						root = site.field(0, Field.object, root);
+						root = tableReceiver(site.field(0, Field.object, root));
 					}
 					// A field of `&self` is lent back shared, Rust's `&T` from `fn f(&self)`.
 					const shared =
@@ -17333,6 +18290,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 				const isLendable = (node) => {
 					// Nothing lent: the null pointer, as Rust's `None`.
 					if (isStaticCall(node) || isUndefined(node)) return true;
+					if (lendsEntry(node)) return true;
 					if (site.type(node) === NodeType.MemberExpression) {
 						return isLentPlace(node);
 					}
@@ -18815,6 +19773,12 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							);
 						}
 					}
+					refuseWeak(init, type, true);
+					if (site.type(pattern) === NodeType.ArrayPattern) {
+						for (const held of openStates) {
+							if (held.at >= site.start(init)) held.items++;
+						}
+					}
 					if (type !== whole) {
 						current.code.push(
 							module.if(
@@ -18979,6 +19943,20 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					}
 					if (site.type(node) === NodeType.Identifier) {
 						return moveValue(node, []);
+					}
+					if (
+						tableReceiver(node) !== node &&
+						selfReceiver(node) === 0 &&
+						isFreed(type) &&
+						!isShared(type)
+					) {
+						borrowError(
+							"E0507",
+							lendsEntry(node)
+								? "cannot move out of a map: what `get` gives is lent"
+								: "cannot move out of what is lent: this method gives its receiver back, so move the receiver itself",
+							node
+						);
 					}
 					if (
 						site.type(node) === NodeType.MemberExpression &&
@@ -20143,6 +21121,11 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						lentAt: () => true
 					};
 					if (place !== null) loans.push(loan);
+					refuseWeak(source, type);
+					// Each turn holds an item of what is gone through.
+					for (const held of openStates) {
+						if (held.at >= site.start(source)) held.items++;
+					}
 					pushLoop({
 						breakTo: exit,
 						continueTo: update,
@@ -20270,6 +21253,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						}
 					}
 					lowerStatement(site.field(0, Field.body, node));
+					endLocals();
 					releaseDownTo(scopes.length - 1);
 					scopes.pop();
 					jump(update);
@@ -20284,6 +21268,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 					);
 					jump(header);
 					current = exit;
+					endLocals();
 					releaseDownTo(scopes.length - 1);
 					scopes.pop();
 				};
@@ -20787,7 +21772,11 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							.slice(0, site.start(node))
 							.slice(code.lastIndexOf("/**", site.start(node)))
 					);
+					if (thisType !== null && readsThis(lifted)) {
+						keptTypes.add(thisType);
+					}
 					for (const read of lifted.reads) {
+						keptTypes.add(read.type);
 						const home = /** @type {Home} */ (tree.homes.get(read));
 						if (home.level !== level) {
 							throw new Refusal(
@@ -21790,7 +22779,20 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						throw arityError(name, calledSignature, node);
 					}
 					callsTable = true;
+					const open = openStates.length;
 					const values = argumentsOf(args, calledSignature, []);
+					// What dynamic code is given it keeps from being freed as it runs.
+					for (const loan of openStates.slice(open)) {
+						loan.isHanded = args.some(
+							(arg, i) =>
+								loan.at >= site.start(arg) &&
+								loan.at < site.end(arg) &&
+								exposedClasses.has(
+									unwrapped(calledSignature.parameters[i]) ||
+										String(calledSignature.parameters[i])
+								)
+						);
+					}
 					const called = binaryen.createType([
 						binaryen.i32,
 						...types.map((type) => wasmType(type, binaryen))
@@ -22297,6 +23299,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							start: site.start(clause)
 						});
 						lowerStatement(site.field(0, Field.body, clause));
+						endLocals();
 						releaseDownTo(scopes.length - 1);
 						scopes.pop();
 						jump(join);
@@ -22847,12 +23850,18 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						mayBorrow(returns) &&
 						(lendsField || !isOwned(returns))
 					) {
+						for (const place of placesOf(argument)) {
+							lentStates.states.add(place);
+						}
+						refuseWeak(argument, returns);
 						for (const loan of openStates) {
 							const { state, lender, at } = loan;
 							if (at < site.start(argument)) continue;
 							loan.borrowed = -1;
 							if (state !== null) lentStates.states.add(state);
-							if (lender !== null) lentStates.lenders.add(lender);
+							if (lender !== null) {
+								lentStates.lenders.add(lender + "[]".repeat(loan.items));
+							}
 						}
 					}
 					if (
@@ -22951,6 +23960,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 						case NodeType.BlockStatement:
 							scopes.push(new Map());
 							lowerList(node, Field.body);
+							endLocals();
 							releaseDownTo(scopes.length - 1);
 							scopes.pop();
 							break;
@@ -23008,6 +24018,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 												declared: site.end(declarator)
 											}
 										: null;
+								declaring = init === 0 ? null : { init, named: site.name(id) };
 								const written = facts.types.get(rangeKey(site, id));
 								const type =
 									written === undefined || written === null
@@ -23235,13 +24246,15 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									// First, as what it borrows ends before either side borrows.
 									const chosen = truthOf(choice[0]);
 									for (const branch of choice.slice(1)) {
+										const open = openStates.length;
 										sides.push(
-											isStaticCall(branch)
+											isStaticCall(branch) || lendsEntry(branch)
 												? staticValue(branch, type)
 												: site.type(branch) === NodeType.MemberExpression
 													? lendValue(branch, type, "borrow", [])
 													: valueAs(branch, type)
 										);
+										if (lendsEntry(branch)) borrowsItems(branch, open);
 										const place = placeName(branch);
 										lendTo(place, site.name(id), declared);
 									}
@@ -23349,6 +24362,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 									// `map.get(key)` lends the map's value, as Rust's gives `Option<&V>`.
 									const local = addLocal(binaryen.i32);
 									// Or a method lends its receiver back.
+									const open = openStates.length;
 									current.code.push(
 										module.local.set(
 											local,
@@ -23364,6 +24378,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 													).expression
 										)
 									);
+									borrowsItems(init, open);
 									const declared = site.end(declarator);
 									lendTo(placeName(map), site.name(id), declared);
 									declare(scopes[scopes.length - 1], site.name(id), {
@@ -23655,6 +24670,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 							flushTemps();
 							jump(header);
 							current = exit;
+							endLocals();
 							releaseDownTo(scopes.length - 1);
 							scopes.pop();
 							break;
@@ -25055,6 +26071,7 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		for (const signature of Object.values(exports)) {
 			share(/** @type {string} */ (signature.returns));
 			for (const type of signature.parameters) {
+				keptTypes.add(/** @type {string} */ (type));
 				share(/** @type {string} */ (type));
 			}
 		}
@@ -25316,8 +26333,14 @@ const buildModule = (binaryen, code, file, filename, options) => {
 		const runs = (/** @type {string} */ owner) =>
 			module.getFunction(owner) !== 0;
 		for (const { file: where, at, text } of checkStates(runs).found) {
-			const known = reached.get(where) || [];
-			reached.set(where, [...known, { start: at, text }]);
+			const shown = /** @type {(at: number) => string} */ (placesOf.get(where))(
+				0
+			).replace(/:\d+:\d+$/, "");
+			const known = reached.get(shown) || [];
+			// One a borrow of the place itself is refused for there is said once.
+			const code = text.slice(0, text.indexOf("]"));
+			if (known.some((other) => other.text.startsWith(code))) continue;
+			reached.set(shown, [...known, { start: at, text }]);
 		}
 		// A state nothing the program reaches gives a value of its own frees nothing.
 		for (const [state, { owns }] of stateStores) {
