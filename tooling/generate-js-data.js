@@ -36,6 +36,10 @@ const TYPESCRIPT_DATA_TARGET = path.resolve(
 	__dirname,
 	"../lib/javascript/typescript-data.js"
 );
+const JSX_DATA_TARGET = path.resolve(
+	__dirname,
+	"../lib/javascript/jsx-data.js"
+);
 const TYPESCRIPT_ESTREE_TARGET = path.resolve(
 	__dirname,
 	"../declarations/TypeScriptEstree.ts"
@@ -1679,6 +1683,26 @@ const NODE_TYPES = {
 	MetaProperty: "meta:node property:node"
 };
 
+// The node types JSX adds, as ESTree's JSX extension and Babel name them.
+/** @type {Record<string, string>} */
+const JSX_NODE_TYPES = {
+	JSXAttribute: "name:node value:node",
+	JSXClosingElement: "name:node",
+	JSXClosingFragment: "",
+	JSXElement: "openingElement:node children:list closingElement:node",
+	JSXEmptyExpression: "",
+	JSXExpressionContainer: "expression:node",
+	JSXFragment: "openingFragment:node children:list closingFragment:node",
+	JSXIdentifier: "name:string",
+	JSXMemberExpression: "object:node property:node",
+	JSXNamespacedName: "namespace:node name:node",
+	JSXOpeningElement: "name:node attributes:list selfClosing:flag",
+	JSXOpeningFragment: "",
+	JSXSpreadAttribute: "argument:node",
+	JSXSpreadChild: "expression:node",
+	JSXText: "value:value raw:string"
+};
+
 const TYPESCRIPT_FUNCTION_FIELDS = "typeParameters:node returnType:node";
 const TYPESCRIPT_CLASS_FIELDS =
 	"typeParameters:node superTypeArguments:node implements:list abstract:flag declare:flag";
@@ -1700,6 +1724,7 @@ const TYPESCRIPT_FIELDS = {
 	CallExpression: "typeArguments:node",
 	NewExpression: "typeArguments:node",
 	TaggedTemplateExpression: "typeArguments:node",
+	JSXOpeningElement: "typeArguments:node",
 	VariableDeclarator: "definite:flag",
 	VariableDeclaration: "declare:flag",
 	FunctionExpression: TYPESCRIPT_FUNCTION_FIELDS,
@@ -1862,7 +1887,8 @@ const collectNodeTables = () => {
 			}
 		}
 	};
-	for (const table of [NODE_TYPES, TYPESCRIPT_NODE_TYPES]) {
+	// JSX's before TypeScript's: a JavaScript tree's flags hold 16 bits
+	for (const table of [NODE_TYPES, JSX_NODE_TYPES, TYPESCRIPT_NODE_TYPES]) {
 		for (const name of Object.keys(table)) {
 			types[name] = Object.keys(types).length + 1;
 			number(table[name]);
@@ -1884,7 +1910,7 @@ const collectNodeTables = () => {
 const collectNodeFields = (typescript = false) => {
 	const { flags } = collectNodeTables();
 	/** @type {Record<string, string>} */
-	const nodeTypes = { ...NODE_TYPES };
+	const nodeTypes = { ...NODE_TYPES, ...JSX_NODE_TYPES };
 	if (typescript) {
 		for (const name of Object.keys(TYPESCRIPT_FIELDS)) {
 			nodeTypes[name] += ` ${TYPESCRIPT_FIELDS[name]}`;
@@ -2714,6 +2740,23 @@ const PARSE_ERRORS = [
 	},
 	{ template: "Unexpected token", probe: "a ~ ", sourceType: "script" },
 	{ template: "Unsyntactic *", probe: "break", sourceType: "script" },
+	{
+		template: "Adjacent JSX elements must be wrapped in an enclosing tag",
+		babel: "UnwrappedAdjacentJSXElements"
+	},
+	{
+		template: "Expected corresponding JSX closing tag for <>",
+		babel: "MissingClosingTagFragment"
+	},
+	{
+		template: "Expected corresponding JSX closing tag for <*>",
+		babel: "MissingClosingTagElement"
+	},
+	{
+		template: "JSX attributes must only be assigned a non-empty expression",
+		babel: "AttributeIsEmpty"
+	},
+	{ template: "Unterminated JSX contents", babel: "UnterminatedJsxContent" },
 	{ template: "Unterminated comment", probe: "/* x", sourceType: "script" },
 	{
 		template: "Unterminated regular expression",
@@ -3160,6 +3203,8 @@ const renderTypeScriptEstree = () => {
 		"Program.sourceType": '"script" | "module"',
 		"Identifier.name": "string",
 		"PrivateIdentifier.name": "string",
+		"JSXIdentifier.name": "string",
+		"JSXText.value": "string",
 		"TSEnumDeclaration.id": "TypeScriptEstreeIdentifier",
 		"TSEnumDeclaration.body": "TypeScriptEstreeTSEnumBody",
 		"TSEnumBody.members": "TypeScriptEstreeTSEnumMember[]",
@@ -3294,6 +3339,32 @@ module.exports = PARSE_ERROR_CODES;
 `;
 
 /**
+ * Build the module only a JSX text or attribute with an `&` reads.
+ * @returns {string} its source
+ */
+const renderJsxData = () => {
+	const entities = require("acorn-jsx/xhtml");
+
+	return `${renderHeader(
+		`acorn-jsx ${require("acorn-jsx/package.json").version}`
+	)}
+// What each entity JSX reads stands for: XHTML's, fewer than HTML's.
+/** @type {Readonly<Record<string, string>>} */
+const JSX_ENTITIES = Object.freeze(Object.assign(Object.create(null), ${JSON.stringify(
+		entities,
+		null,
+		1
+	).replace(
+		/[^\n -~]/g,
+		(character) =>
+			`\\u${character.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")}`
+	)}));
+
+module.exports.JSX_ENTITIES = JSX_ENTITIES;
+`;
+};
+
+/**
  * Build the module only an edit reads, so a parse whose visitors edit nothing
  * never loads these tables.
  * @returns {string} its source
@@ -3366,6 +3437,7 @@ const generate = async () => {
 	await writeGenerated(PRINTER_DATA_TARGET, renderPrinterData());
 	await writeGenerated(PARSE_ERROR_CODES_TARGET, renderParseErrorCodes());
 	await writeGenerated(FIELD_GOALS_TARGET, renderFieldGoals());
+	await writeGenerated(JSX_DATA_TARGET, renderJsxData());
 	await writeGenerated(TYPESCRIPT_DATA_TARGET, renderTypeScriptData());
 	await writeGenerated(TYPESCRIPT_ESTREE_TARGET, renderTypeScriptEstree());
 };

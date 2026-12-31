@@ -448,6 +448,74 @@ export interface TypeScriptEstreeMetaProperty extends TypeScriptEstreeBase {
 	meta: TypeScriptEstreeChild;
 	property: TypeScriptEstreeChild;
 }
+export interface TypeScriptEstreeJSXAttribute extends TypeScriptEstreeBase {
+	type: "JSXAttribute";
+	name: TypeScriptEstreeChild;
+	value: TypeScriptEstreeChild;
+}
+export interface TypeScriptEstreeJSXClosingElement extends TypeScriptEstreeBase {
+	type: "JSXClosingElement";
+	name: TypeScriptEstreeChild;
+}
+export interface TypeScriptEstreeJSXClosingFragment extends TypeScriptEstreeBase {
+	type: "JSXClosingFragment";
+}
+export interface TypeScriptEstreeJSXElement extends TypeScriptEstreeBase {
+	type: "JSXElement";
+	openingElement: TypeScriptEstreeChild;
+	children: TypeScriptEstreeChild[];
+	closingElement: TypeScriptEstreeChild;
+}
+export interface TypeScriptEstreeJSXEmptyExpression extends TypeScriptEstreeBase {
+	type: "JSXEmptyExpression";
+}
+export interface TypeScriptEstreeJSXExpressionContainer extends TypeScriptEstreeBase {
+	type: "JSXExpressionContainer";
+	expression: TypeScriptEstreeChild;
+}
+export interface TypeScriptEstreeJSXFragment extends TypeScriptEstreeBase {
+	type: "JSXFragment";
+	openingFragment: TypeScriptEstreeChild;
+	children: TypeScriptEstreeChild[];
+	closingFragment: TypeScriptEstreeChild;
+}
+export interface TypeScriptEstreeJSXIdentifier extends TypeScriptEstreeBase {
+	type: "JSXIdentifier";
+	name: string;
+}
+export interface TypeScriptEstreeJSXMemberExpression extends TypeScriptEstreeBase {
+	type: "JSXMemberExpression";
+	object: TypeScriptEstreeChild;
+	property: TypeScriptEstreeChild;
+}
+export interface TypeScriptEstreeJSXNamespacedName extends TypeScriptEstreeBase {
+	type: "JSXNamespacedName";
+	namespace: TypeScriptEstreeChild;
+	name: TypeScriptEstreeChild;
+}
+export interface TypeScriptEstreeJSXOpeningElement extends TypeScriptEstreeBase {
+	type: "JSXOpeningElement";
+	name: TypeScriptEstreeChild;
+	attributes: TypeScriptEstreeChild[];
+	selfClosing: boolean;
+	typeArguments: TypeScriptEstreeChild;
+}
+export interface TypeScriptEstreeJSXOpeningFragment extends TypeScriptEstreeBase {
+	type: "JSXOpeningFragment";
+}
+export interface TypeScriptEstreeJSXSpreadAttribute extends TypeScriptEstreeBase {
+	type: "JSXSpreadAttribute";
+	argument: TypeScriptEstreeChild;
+}
+export interface TypeScriptEstreeJSXSpreadChild extends TypeScriptEstreeBase {
+	type: "JSXSpreadChild";
+	expression: TypeScriptEstreeChild;
+}
+export interface TypeScriptEstreeJSXText extends TypeScriptEstreeBase {
+	type: "JSXText";
+	value: string;
+	raw: string | null;
+}
 export interface TypeScriptEstreeTSAbstractMethodDefinition extends TypeScriptEstreeBase {
 	type: "TSAbstractMethodDefinition";
 	static: boolean;
@@ -894,6 +962,21 @@ export type TypeScriptEstreeNode =
 	| TypeScriptEstreeExportAllDeclaration
 	| TypeScriptEstreeExportSpecifier
 	| TypeScriptEstreeMetaProperty
+	| TypeScriptEstreeJSXAttribute
+	| TypeScriptEstreeJSXClosingElement
+	| TypeScriptEstreeJSXClosingFragment
+	| TypeScriptEstreeJSXElement
+	| TypeScriptEstreeJSXEmptyExpression
+	| TypeScriptEstreeJSXExpressionContainer
+	| TypeScriptEstreeJSXFragment
+	| TypeScriptEstreeJSXIdentifier
+	| TypeScriptEstreeJSXMemberExpression
+	| TypeScriptEstreeJSXNamespacedName
+	| TypeScriptEstreeJSXOpeningElement
+	| TypeScriptEstreeJSXOpeningFragment
+	| TypeScriptEstreeJSXSpreadAttribute
+	| TypeScriptEstreeJSXSpreadChild
+	| TypeScriptEstreeJSXText
 	| TypeScriptEstreeTSAbstractMethodDefinition
 	| TypeScriptEstreeTSAbstractPropertyDefinition
 	| TypeScriptEstreeTSAnyKeyword

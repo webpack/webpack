@@ -17845,6 +17845,11 @@ declare interface JavascriptParseOptions {
 	typescript?: "strip" | boolean;
 
 	/**
+	 * whether to read JSX into the tree, as `JSXElement` and the other nodes ESTree's JSX extension names; with `typescript`, as a `.tsx` file is read, where `<T>x` is an element and `<T,>(x: T) => x` a generic arrow. No print writes such a tree yet
+	 */
+	jsx?: boolean;
+
+	/**
 	 * with `typescript: "strip"`, where to collect what was skipped, three numbers a range: its start, its end and the character its blanking writes at its start (0 for none), so blanking each range keeps the text the JavaScript the tree reads
 	 */
 	typeRanges?: number[];
@@ -42126,6 +42131,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 			moduleFallback?: boolean;
 			syntaxTree?: JavascriptSyntaxTree;
 			typescript?: "strip" | boolean;
+			jsx?: boolean;
 			typeRanges?: number[];
 		},
 		input: string,
@@ -44979,37 +44985,43 @@ declare namespace exports {
 					declaration: 40;
 					exported: 41;
 					meta: 42;
-					typeAnnotation: 43;
-					elementType: 44;
-					typeParameters: 45;
-					returnType: 46;
-					typeArguments: 47;
-					checkType: 48;
-					extendsType: 49;
-					trueType: 50;
-					falseType: 51;
-					members: 52;
-					initializer: 53;
-					moduleReference: 54;
-					qualifier: 55;
-					parameters: 56;
-					objectType: 57;
-					indexType: 58;
-					typeParameter: 59;
-					extends: 60;
-					types: 61;
-					literal: 62;
-					constraint: 63;
-					nameType: 64;
-					parameter: 65;
-					elementTypes: 66;
-					name: 67;
-					default: 68;
-					parameterName: 69;
-					exprName: 70;
-					typeName: 71;
-					superTypeArguments: 72;
-					implements: 73;
+					name: 43;
+					openingElement: 44;
+					children: 45;
+					closingElement: 46;
+					openingFragment: 47;
+					closingFragment: 48;
+					namespace: 49;
+					typeAnnotation: 50;
+					elementType: 51;
+					typeParameters: 52;
+					returnType: 53;
+					typeArguments: 54;
+					checkType: 55;
+					extendsType: 56;
+					trueType: 57;
+					falseType: 58;
+					members: 59;
+					initializer: 60;
+					moduleReference: 61;
+					qualifier: 62;
+					parameters: 63;
+					objectType: 64;
+					indexType: 65;
+					typeParameter: 66;
+					extends: 67;
+					types: 68;
+					literal: 69;
+					constraint: 70;
+					nameType: 71;
+					parameter: 72;
+					elementTypes: 73;
+					default: 74;
+					parameterName: 75;
+					exprName: 76;
+					typeName: 77;
+					superTypeArguments: 78;
+					implements: 79;
 				}>;
 				export let Flag: Readonly<{
 					computed: 1;
@@ -45024,16 +45036,17 @@ declare namespace exports {
 					static: 512;
 					tail: 1024;
 					await: 2048;
-					override: 4096;
-					readonly: 8192;
-					definite: 16384;
-					declare: 32768;
-					abstract: 65536;
-					const: 131072;
-					global: 262144;
-					in: 524288;
-					out: 1048576;
-					asserts: 2097152;
+					selfClosing: 4096;
+					override: 8192;
+					readonly: 16384;
+					definite: 32768;
+					declare: 65536;
+					abstract: 131072;
+					const: 262144;
+					global: 524288;
+					in: 1048576;
+					out: 2097152;
+					asserts: 4194304;
 				}>;
 				export let NodeType: Readonly<{
 					Identifier: 1;
@@ -45109,75 +45122,90 @@ declare namespace exports {
 					ExportAllDeclaration: 71;
 					ExportSpecifier: 72;
 					MetaProperty: 73;
-					TSAbstractMethodDefinition: 74;
-					TSAbstractPropertyDefinition: 75;
-					TSAnyKeyword: 76;
-					TSArrayType: 77;
-					TSAsExpression: 78;
-					TSBigIntKeyword: 79;
-					TSBooleanKeyword: 80;
-					TSCallSignatureDeclaration: 81;
-					TSClassImplements: 82;
-					TSConditionalType: 83;
-					TSConstructSignatureDeclaration: 84;
-					TSConstructorType: 85;
-					TSDeclareFunction: 86;
-					TSEmptyBodyFunctionExpression: 87;
-					TSEnumBody: 88;
-					TSEnumDeclaration: 89;
-					TSEnumMember: 90;
-					TSExportAssignment: 91;
-					TSExternalModuleReference: 92;
-					TSFunctionType: 93;
-					TSImportEqualsDeclaration: 94;
-					TSImportType: 95;
-					TSIndexSignature: 96;
-					TSIndexedAccessType: 97;
-					TSInferType: 98;
-					TSInstantiationExpression: 99;
-					TSInterfaceBody: 100;
-					TSInterfaceDeclaration: 101;
-					TSInterfaceHeritage: 102;
-					TSIntersectionType: 103;
-					TSIntrinsicKeyword: 104;
-					TSLiteralType: 105;
-					TSMappedType: 106;
-					TSMethodSignature: 107;
-					TSModuleBlock: 108;
-					TSModuleDeclaration: 109;
-					TSNamedTupleMember: 110;
-					TSNamespaceExportDeclaration: 111;
-					TSNeverKeyword: 112;
-					TSNonNullExpression: 113;
-					TSNullKeyword: 114;
-					TSNumberKeyword: 115;
-					TSObjectKeyword: 116;
-					TSOptionalType: 117;
-					TSParameterProperty: 118;
-					TSPropertySignature: 119;
-					TSQualifiedName: 120;
-					TSRestType: 121;
-					TSSatisfiesExpression: 122;
-					TSStringKeyword: 123;
-					TSSymbolKeyword: 124;
-					TSTemplateLiteralType: 125;
-					TSThisType: 126;
-					TSTupleType: 127;
-					TSTypeAliasDeclaration: 128;
-					TSTypeAnnotation: 129;
-					TSTypeAssertion: 130;
-					TSTypeLiteral: 131;
-					TSTypeOperator: 132;
-					TSTypeParameter: 133;
-					TSTypeParameterDeclaration: 134;
-					TSTypeParameterInstantiation: 135;
-					TSTypePredicate: 136;
-					TSTypeQuery: 137;
-					TSTypeReference: 138;
-					TSUndefinedKeyword: 139;
-					TSUnionType: 140;
-					TSUnknownKeyword: 141;
-					TSVoidKeyword: 142;
+					JSXAttribute: 74;
+					JSXClosingElement: 75;
+					JSXClosingFragment: 76;
+					JSXElement: 77;
+					JSXEmptyExpression: 78;
+					JSXExpressionContainer: 79;
+					JSXFragment: 80;
+					JSXIdentifier: 81;
+					JSXMemberExpression: 82;
+					JSXNamespacedName: 83;
+					JSXOpeningElement: 84;
+					JSXOpeningFragment: 85;
+					JSXSpreadAttribute: 86;
+					JSXSpreadChild: 87;
+					JSXText: 88;
+					TSAbstractMethodDefinition: 89;
+					TSAbstractPropertyDefinition: 90;
+					TSAnyKeyword: 91;
+					TSArrayType: 92;
+					TSAsExpression: 93;
+					TSBigIntKeyword: 94;
+					TSBooleanKeyword: 95;
+					TSCallSignatureDeclaration: 96;
+					TSClassImplements: 97;
+					TSConditionalType: 98;
+					TSConstructSignatureDeclaration: 99;
+					TSConstructorType: 100;
+					TSDeclareFunction: 101;
+					TSEmptyBodyFunctionExpression: 102;
+					TSEnumBody: 103;
+					TSEnumDeclaration: 104;
+					TSEnumMember: 105;
+					TSExportAssignment: 106;
+					TSExternalModuleReference: 107;
+					TSFunctionType: 108;
+					TSImportEqualsDeclaration: 109;
+					TSImportType: 110;
+					TSIndexSignature: 111;
+					TSIndexedAccessType: 112;
+					TSInferType: 113;
+					TSInstantiationExpression: 114;
+					TSInterfaceBody: 115;
+					TSInterfaceDeclaration: 116;
+					TSInterfaceHeritage: 117;
+					TSIntersectionType: 118;
+					TSIntrinsicKeyword: 119;
+					TSLiteralType: 120;
+					TSMappedType: 121;
+					TSMethodSignature: 122;
+					TSModuleBlock: 123;
+					TSModuleDeclaration: 124;
+					TSNamedTupleMember: 125;
+					TSNamespaceExportDeclaration: 126;
+					TSNeverKeyword: 127;
+					TSNonNullExpression: 128;
+					TSNullKeyword: 129;
+					TSNumberKeyword: 130;
+					TSObjectKeyword: 131;
+					TSOptionalType: 132;
+					TSParameterProperty: 133;
+					TSPropertySignature: 134;
+					TSQualifiedName: 135;
+					TSRestType: 136;
+					TSSatisfiesExpression: 137;
+					TSStringKeyword: 138;
+					TSSymbolKeyword: 139;
+					TSTemplateLiteralType: 140;
+					TSThisType: 141;
+					TSTupleType: 142;
+					TSTypeAliasDeclaration: 143;
+					TSTypeAnnotation: 144;
+					TSTypeAssertion: 145;
+					TSTypeLiteral: 146;
+					TSTypeOperator: 147;
+					TSTypeParameter: 148;
+					TSTypeParameterDeclaration: 149;
+					TSTypeParameterInstantiation: 150;
+					TSTypePredicate: 151;
+					TSTypeQuery: 152;
+					TSTypeReference: 153;
+					TSUndefinedKeyword: 154;
+					TSUnionType: 155;
+					TSUnknownKeyword: 156;
+					TSVoidKeyword: 157;
 				}>;
 				export let Part: Readonly<{
 					raw: 1;
@@ -47737,6 +47765,74 @@ interface TypeScriptEstreeMetaProperty extends TypeScriptEstreeBase {
 	meta: TypeScriptEstreeChild;
 	property: TypeScriptEstreeChild;
 }
+interface TypeScriptEstreeJSXAttribute extends TypeScriptEstreeBase {
+	type: "JSXAttribute";
+	name: TypeScriptEstreeChild;
+	value: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeJSXClosingElement extends TypeScriptEstreeBase {
+	type: "JSXClosingElement";
+	name: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeJSXClosingFragment extends TypeScriptEstreeBase {
+	type: "JSXClosingFragment";
+}
+interface TypeScriptEstreeJSXElement extends TypeScriptEstreeBase {
+	type: "JSXElement";
+	openingElement: TypeScriptEstreeChild;
+	children: TypeScriptEstreeChild[];
+	closingElement: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeJSXEmptyExpression extends TypeScriptEstreeBase {
+	type: "JSXEmptyExpression";
+}
+interface TypeScriptEstreeJSXExpressionContainer extends TypeScriptEstreeBase {
+	type: "JSXExpressionContainer";
+	expression: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeJSXFragment extends TypeScriptEstreeBase {
+	type: "JSXFragment";
+	openingFragment: TypeScriptEstreeChild;
+	children: TypeScriptEstreeChild[];
+	closingFragment: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeJSXIdentifier extends TypeScriptEstreeBase {
+	type: "JSXIdentifier";
+	name: string;
+}
+interface TypeScriptEstreeJSXMemberExpression extends TypeScriptEstreeBase {
+	type: "JSXMemberExpression";
+	object: TypeScriptEstreeChild;
+	property: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeJSXNamespacedName extends TypeScriptEstreeBase {
+	type: "JSXNamespacedName";
+	namespace: TypeScriptEstreeChild;
+	name: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeJSXOpeningElement extends TypeScriptEstreeBase {
+	type: "JSXOpeningElement";
+	name: TypeScriptEstreeChild;
+	attributes: TypeScriptEstreeChild[];
+	selfClosing: boolean;
+	typeArguments: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeJSXOpeningFragment extends TypeScriptEstreeBase {
+	type: "JSXOpeningFragment";
+}
+interface TypeScriptEstreeJSXSpreadAttribute extends TypeScriptEstreeBase {
+	type: "JSXSpreadAttribute";
+	argument: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeJSXSpreadChild extends TypeScriptEstreeBase {
+	type: "JSXSpreadChild";
+	expression: TypeScriptEstreeChild;
+}
+interface TypeScriptEstreeJSXText extends TypeScriptEstreeBase {
+	type: "JSXText";
+	value: string;
+	raw: string | null;
+}
 interface TypeScriptEstreeTSAbstractMethodDefinition extends TypeScriptEstreeBase {
 	type: "TSAbstractMethodDefinition";
 	static: boolean;
@@ -48183,6 +48279,21 @@ type TypeScriptEstreeNode =
 	| TypeScriptEstreeExportAllDeclaration
 	| TypeScriptEstreeExportSpecifier
 	| TypeScriptEstreeMetaProperty
+	| TypeScriptEstreeJSXAttribute
+	| TypeScriptEstreeJSXClosingElement
+	| TypeScriptEstreeJSXClosingFragment
+	| TypeScriptEstreeJSXElement
+	| TypeScriptEstreeJSXEmptyExpression
+	| TypeScriptEstreeJSXExpressionContainer
+	| TypeScriptEstreeJSXFragment
+	| TypeScriptEstreeJSXIdentifier
+	| TypeScriptEstreeJSXMemberExpression
+	| TypeScriptEstreeJSXNamespacedName
+	| TypeScriptEstreeJSXOpeningElement
+	| TypeScriptEstreeJSXOpeningFragment
+	| TypeScriptEstreeJSXSpreadAttribute
+	| TypeScriptEstreeJSXSpreadChild
+	| TypeScriptEstreeJSXText
 	| TypeScriptEstreeTSAbstractMethodDefinition
 	| TypeScriptEstreeTSAbstractPropertyDefinition
 	| TypeScriptEstreeTSAnyKeyword
