@@ -117,6 +117,82 @@ describe("ChunkGraph", () => {
 		});
 	});
 
+	describe("getIntegratedChunksSize", () => {
+		let sizeReads = 0;
+
+		class SizedModule extends RawModule {
+			/**
+			 * @param {string} name module name
+			 * @param {number} moduleSize size of the module
+			 */
+			constructor(name, moduleSize) {
+				super("", name);
+				this.moduleSize = moduleSize;
+			}
+
+			/**
+			 * @returns {number} size of the module
+			 */
+			size() {
+				sizeReads++;
+				return this.moduleSize;
+			}
+		}
+
+		/**
+		 * @param {ChunkGraph} chunkGraph chunk graph
+		 * @param {SizedModule[]} modules modules of the chunk
+		 * @returns {Chunk} chunk with the modules
+		 */
+		const createChunk = (chunkGraph, modules) => {
+			const chunk = new Chunk(undefined, false);
+			for (const module of modules) {
+				chunkGraph.connectChunkAndModule(chunk, module);
+			}
+			return chunk;
+		};
+
+		const options = { chunkOverhead: 5 };
+
+		it("counts a module both chunks contain once", () => {
+			const chunkGraph = new ChunkGraph(new ModuleGraph(), "md4");
+			const shared = new SizedModule("shared", 100);
+			const a = createChunk(chunkGraph, [shared, new SizedModule("a", 10)]);
+			const b = createChunk(chunkGraph, [
+				new SizedModule("b1", 1),
+				shared,
+				new SizedModule("b2", 2)
+			]);
+			const empty = createChunk(chunkGraph, []);
+
+			expect(chunkGraph.getIntegratedChunksSize(a, b, options)).toBe(118);
+			expect(chunkGraph.getIntegratedChunksSize(b, a, options)).toBe(118);
+			expect(chunkGraph.getIntegratedChunksSize(a, empty, options)).toBe(115);
+
+			chunkGraph.connectChunkAndModule(a, new SizedModule("later", 1000));
+			expect(chunkGraph.getIntegratedChunksSize(a, b, options)).toBe(1118);
+		});
+
+		it("reads the sizes of a large chunk's modules once for all small chunks", () => {
+			const chunkGraph = new ChunkGraph(new ModuleGraph(), "md4");
+			/** @type {SizedModule[]} */
+			const modules = [];
+			for (let i = 0; i < 100; i++) modules.push(new SizedModule(`${i}`, i));
+			const large = createChunk(chunkGraph, modules);
+
+			sizeReads = 0;
+			for (let i = 0; i < 100; i++) {
+				const small = createChunk(chunkGraph, [
+					new SizedModule(`small ${i}`, 1)
+				]);
+				expect(chunkGraph.getIntegratedChunksSize(large, small, options)).toBe(
+					4956
+				);
+			}
+			expect(sizeReads).toBe(200);
+		});
+	});
+
 	describe("getRuntimeChunkDependentChunksIterable", () => {
 		it("visits a shared dependent entrypoint only once", () => {
 			const chunkGraph = new ChunkGraph(new ModuleGraph(), "xxhash64");
