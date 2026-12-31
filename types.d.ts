@@ -9043,6 +9043,9 @@ declare abstract class DependencyTemplates {
 	getHash(): string;
 	clone(): DependencyTemplates;
 }
+type DependencyWithUsedByExports = Dependency & {
+	usedByExports?: boolean | Set<string>;
+};
 
 /**
  * Defines the destructuring assignment property type used by this module.
@@ -16891,7 +16894,8 @@ declare interface InnerGraphUtils {
 		parserState: ParserState,
 		onUsageCallback: (
 			value: undefined | boolean | Set<string>,
-			module: Module
+			module: Module,
+			compilation: Compilation
 		) => void
 	) => void;
 	setTopLevelSymbol: (
@@ -45627,6 +45631,13 @@ declare namespace exports {
 			export let STAGE_DEFAULT: 0;
 		}
 		export namespace InnerGraph {
+			export let createUsedByExportsCallback: (
+				dependency: DependencyWithUsedByExports
+			) => (
+				value: undefined | boolean | Set<string>,
+				module: Module,
+				compilation: Compilation
+			) => void;
 			export let getDependencyUsedByExportsCondition: (
 				dependency: Dependency,
 				moduleGraph: ModuleGraph
