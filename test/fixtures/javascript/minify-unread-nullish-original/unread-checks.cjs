@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const { createHash } = require("crypto");
-const { execFileSync } = require("child_process");
+const runScript = require("../../../helpers/runScript");
 const {
 	TraceMap,
 	decodedMappings,
@@ -168,37 +168,13 @@ const withNative = (check) => {
 		if (known !== undefined) return known;
 		const file = path.join(directory, cache.size + ".mjs");
 		fs.writeFileSync(file, code);
-		const args = process.versions.bun
-			? ["--smol"]
-			: process.versions.deno
-				? [
-						"run",
-						"--allow-read",
-						"--allow-write",
-						"--allow-env",
-						"--allow-sys",
-						"--v8-flags=--max-old-space-size=128"
-					]
-				: ["--max-old-space-size=128"];
-		if (
-			!process.versions.bun &&
-			!process.versions.deno &&
-			Number(process.versions.node.split(".")[0]) < 13
-		)
-			args.push("--experimental-modules");
-		args.push(
-			path.join(__dirname, "unread-native.cjs"),
-			file,
-			"module",
-			scenario
-		);
 		/** @type {{ inputHash: string, observation: Observation }} */
 		const receipt = JSON.parse(
-			execFileSync(process.execPath, args, {
-				encoding: "utf8",
-				timeout: 10000,
-				env: { ...process.env, NODE_OPTIONS: "" }
-			})
+			runScript(
+				path.join(__dirname, "unread-native.cjs"),
+				[file, "module", scenario],
+				10000
+			)
 		);
 		assert.equal(
 			receipt.inputHash,

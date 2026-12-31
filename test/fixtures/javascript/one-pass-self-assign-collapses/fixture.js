@@ -14,7 +14,7 @@ module.exports.returnedWriteData = (_result, context) => {
   const fs = require("fs");
   const os = require("os");
   const path = require("path");
-  const { execFileSync } = require("child_process");
+  const runScript = require("../../../helpers/runScript");
   const {
     TraceMap,
     decodedMappings,
@@ -69,18 +69,10 @@ module.exports.returnedWriteData = (_result, context) => {
       `${native.size}.${goal === "module" ? "mjs" : "js"}`,
     );
     fs.writeFileSync(file, code);
-    const transcript = execFileSync(
-      process.execPath,
-      [
-        path.join(
+    const transcript = runScript(path.join(
           __dirname,
           "../javascript-minifier-mangling-a-syntax-tree-should-not-read-an-outer-name-where/owned-native.cjs",
-        ),
-        file,
-        goal,
-      ],
-      { encoding: "utf8", timeout: 5000 },
-    );
+        ), [file, goal]);
     /** @type {{ goal: string, namespace: string[] | null, threw: { name: string } | null, probe: { strict: boolean, arguments: boolean } }} */
     const answer = JSON.parse(transcript);
     if (

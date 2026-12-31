@@ -18,7 +18,7 @@ module.exports.catchAliases = (result, context) => {
 	const os = require("os");
 	const path = require("path");
 	const vm = require("vm");
-	const { execFileSync } = require("child_process");
+	const runScript = require("../../../helpers/runScript");
 	const { gzipSync } = require("zlib");
 	const {
 		TraceMap,
@@ -86,11 +86,7 @@ module.exports.catchAliases = (result, context) => {
 		fs.writeFileSync(file, source);
 		const answer = /** @type {ReturnType<typeof execute>} */ (
 			JSON.parse(
-				execFileSync(
-					process.execPath,
-					[path.join(__dirname, "owned-native.cjs"), file, goal],
-					{ encoding: "utf8", timeout: 5000 }
-				)
+				runScript(path.join(__dirname, "owned-native.cjs"), [file, goal])
 			)
 		);
 		if (

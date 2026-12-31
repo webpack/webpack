@@ -15,7 +15,7 @@ module.exports.nativeAliasData = (_result, context) => {
 	const fs = require("fs");
 	const os = require("os");
 	const path = require("path");
-	const { execFileSync } = require("child_process");
+	const runScript = require("../../../helpers/runScript");
 	const { TraceMap, eachMapping } = require("@jridgewell/trace-mapping");
 	const syntax = require("webpack").javascript.syntax;
 	const processor = new syntax.SourceProcessor()
@@ -56,11 +56,7 @@ module.exports.nativeAliasData = (_result, context) => {
 			`${receipts.size}.${goal === "module" ? "mjs" : "js"}`
 		);
 		fs.writeFileSync(file, code);
-		const output = execFileSync(
-			process.execPath,
-			[path.join(__dirname, "native.cjs"), file, goal],
-			{ encoding: "utf8", timeout: 5000 }
-		);
+		const output = runScript(path.join(__dirname, "native.cjs"), [file, goal]);
 		/** @type {Receipt} */
 		const answer = JSON.parse(output);
 		if (

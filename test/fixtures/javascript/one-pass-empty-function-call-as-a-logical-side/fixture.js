@@ -12,7 +12,7 @@ module.exports.regionalBindings = (result, context) => {
 	const fs = require("fs");
 	const os = require("os");
 	const path = require("path");
-	const { execFileSync } = require("child_process");
+	const runScript = require("../../../helpers/runScript");
 	const {
 		TraceMap,
 		originalPositionFor
@@ -46,14 +46,7 @@ module.exports.regionalBindings = (result, context) => {
 		if (found !== undefined) return found;
 		const input = path.join(temporary, transcripts.size + ".mjs");
 		fs.writeFileSync(input, start + code);
-		const answer = execFileSync(
-			process.execPath,
-			[native, input, goal, "exports"],
-			{
-				encoding: "utf8",
-				timeout: 5000
-			}
-		);
+		const answer = runScript(native, [input, goal, "exports"]);
 		if (answer.length === 0) throw new Error("regional input did not execute");
 		transcripts.set(key, answer);
 		return answer;

@@ -9,7 +9,7 @@ module.exports.literalNew = (_result, _context) => {
 	const fs = require("fs"),
 		path = require("path"),
 		os = require("os"),
-		cp = require("child_process");
+		runScript = require("../../../helpers/runScript");
 	const syntax = require("webpack").javascript.syntax;
 	const { TraceMap, decodedMappings } = require("@jridgewell/trace-mapping");
 	const read = (/** @type {string} */ file) =>
@@ -34,17 +34,12 @@ module.exports.literalNew = (_result, _context) => {
 		if (found !== undefined) return found;
 		const file = path.join(temporary, executions.size + ".mjs");
 		fs.writeFileSync(file, read("setup.js") + "\n" + code);
-		const transcript = cp.execFileSync(
-			process.execPath,
-			[
-				path.join(
-					__dirname,
-					"../one-pass-minify-of-unread-values-should-drop-a-class-whose-static-blocks-run-9/native.cjs"
-				),
-				file,
-				goal
-			],
-			{ encoding: "utf8", timeout: 5000 }
+		const transcript = runScript(
+			path.join(
+				__dirname,
+				"../one-pass-minify-of-unread-values-should-drop-a-class-whose-static-blocks-run-9/native.cjs"
+			),
+			[file, goal]
 		);
 		if (goal === "module" && JSON.parse(transcript).strictProbe !== true)
 			throw Error("literal new did not execute as Module");

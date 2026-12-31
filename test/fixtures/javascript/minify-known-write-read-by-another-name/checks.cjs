@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const assert = require("assert");
-const { execFileSync } = require("child_process");
+const runScript = require("../../../helpers/runScript");
 const {
 	TraceMap,
 	decodedMappings,
@@ -322,20 +322,7 @@ module.exports.check = (source) => {
 			`${native.size}.${goal === "module" ? "mjs" : goal === "commonjs" ? "cjs" : "js"}`
 		);
 		fs.writeFileSync(file, code);
-		const args =
-			host === "bun"
-				? ["--smol", path.join(__dirname, "native.cjs"), file, goal]
-				: [
-						"--max-old-space-size=96",
-						"--max-semi-space-size=2",
-						path.join(__dirname, "native.cjs"),
-						file,
-						goal
-					];
-		const raw = execFileSync(process.execPath, args, {
-			encoding: "utf8",
-			timeout: 5000
-		});
+		const raw = runScript(path.join(__dirname, "native.cjs"), [file, goal]);
 		/** @type {NativeReceipt} */
 		const out = JSON.parse(raw);
 		assert.equal(out.goal, goal);
