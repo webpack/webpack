@@ -26,6 +26,12 @@ module.exports = {
 	module: {
 		rules: [
 			{ test: /lost\.js$/, use },
+			{ test: /text-imported\.css$/, use },
+			{
+				test: /text(?:-imported)?\.css$/,
+				type: "css",
+				parser: { exportType: "text" }
+			},
 			{ test: /linked\.css$/, type: "css", use },
 			{
 				test: /emitted\.css$/,

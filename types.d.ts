@@ -35378,14 +35378,14 @@ declare interface RuleSet {
 	exec: (effectData: EffectData) => Effect[];
 
 	/**
-	 * the rules that never matched, outermost first, without those another rule set used
+	 * the rules that never matched, outermost first, without the paths another rule set of the same rules used
 	 */
-	unusedRules: (usedElsewhere?: Set<RuleSetRule>) => CompiledRule[];
+	unusedRules: (usedElsewhere?: Set<string>) => CompiledRule[];
 
 	/**
-	 * adds the raw rules that matched
+	 * adds the paths of the rules that matched
 	 */
-	collectUsedRules: (result: Set<RuleSetRule>) => void;
+	collectUsedRules: (result: Set<string>) => void;
 }
 type RuleSetCondition =
 	| string
