@@ -41,12 +41,12 @@ const { INTERPRETED, lastUpTo, readSites } = require("../dynamic/sites");
  * @property {{ module: string, name: string, type: number }[]} imports the functions it imports
  * @property {number[]} functions each own function's type
  * @property {{ minimum: number, maximum: number }} memory its memory, in pages
- * @property {number} table how many functions its table holds
+ * @property {{ start: number, size: number }[]} tables where each table is among the places of all, one after another, and how many it has
  * @property {number[]} tags each tag's type
  * @property {{ type: ValueType, value: string }[]} globals its globals and what they start as
  * @property {{ name: string, kind: number, index: number }[]} exports its exports
  * @property {number} startFunction the function it starts with, `-1` for none
- * @property {{ offset: number, functions: number[] }[]} elements what fills its table
+ * @property {{ offset: number, functions: number[] }[]} elements what fills its tables, by the place among those of all
  * @property {{ offset: number, bytes: Uint8Array }[]} data what fills its memory, at `-1` once its code asks for it
  * @property {FunctionBody[]} bodies its functions' code
  */
@@ -228,7 +228,7 @@ const parse = (bytes) => {
 		imports: [],
 		functions: [],
 		memory: { minimum: 0, maximum: 0 },
-		table: 0,
+		tables: [],
 		tags: [],
 		globals: [],
 		exports: [],
@@ -276,7 +276,11 @@ const parse = (bytes) => {
 			case 4:
 				reader.list(() => {
 					reader.byte();
-					parsed.table = limits().minimum;
+					const last = parsed.tables[parsed.tables.length - 1];
+					parsed.tables.push({
+						start: last === undefined ? 0 : last.start + last.size,
+						size: limits().minimum
+					});
 				});
 				break;
 			case 5:
@@ -304,11 +308,15 @@ const parse = (bytes) => {
 				break;
 			case 9:
 				parsed.elements = reader.list(() => {
-					if (reader.unsigned() !== 0) throw new Error("only active elements");
-					return {
-						offset: Number.parseInt(constantOf(reader), 10),
-						functions: reader.list(() => reader.unsigned())
-					};
+					const kind = reader.unsigned();
+					if (kind !== 0 && kind !== 2) {
+						throw new Error("only active elements");
+					}
+					const { start } = parsed.tables[kind === 0 ? 0 : reader.unsigned()];
+					const offset = start + Number.parseInt(constantOf(reader), 10);
+					// What the elements are: functions.
+					if (kind === 2) reader.byte();
+					return { offset, functions: reader.list(() => reader.unsigned()) };
 				});
 				break;
 			case 10:
@@ -1001,10 +1009,10 @@ class FunctionTranslator {
 			}
 			case 0x11: {
 				const type = reader.unsigned();
-				reader.unsigned();
+				const { start, size } = module.tables[reader.unsigned()];
 				const target = this.pop();
 				this.call(
-					`((${this.owner.pointerType(type)})callee(${target}, ${type}))`,
+					`((${this.owner.pointerType(type)})callee(${target}, ${start}, ${size}, ${type}))`,
 					module.types[type],
 					true,
 					at
@@ -1537,9 +1545,9 @@ class ModuleTranslator {
 					`{ (void (*)(void))${this.nameOf(index)}, ${this.typeIndex(index)} }`;
 			}
 		}
-		const count = Math.max(table.length, 1);
+		const last = module.tables[module.tables.length - 1];
+		const count = Math.max(last === undefined ? 0 : last.start + last.size, 1);
 		head.push(
-			`#define TABLE_SIZE ${count}u`,
 			`${isShared ? "extern" : "static"} const struct entry table[${count}];`,
 			'#include "table.h"'
 		);

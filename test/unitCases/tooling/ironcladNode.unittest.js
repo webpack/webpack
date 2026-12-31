@@ -105,6 +105,32 @@ describeCompiled("ironclad's modules of Node.js", () => {
 		);
 	}
 
+	itNative(
+		"builds a native program of strict and dynamic files, each calling through a table of its own",
+		async () => {
+			const { buildProgram } = require("../../../tooling/ironclad/native");
+
+			const directory = fs.mkdtempSync(
+				path.join(os.tmpdir(), "ironclad-test-")
+			);
+			try {
+				const source = path.join(FIXTURES, "strict/main.js");
+				const output = path.join(directory, "program");
+				await buildProgram(source, output, { compiler, level: "-O0" });
+				const native = childProcess.spawnSync(output, { encoding: "utf8" });
+				const node = childProcess.spawnSync(process.execPath, [source], {
+					encoding: "utf8"
+				});
+				expect(native.stdout).toBe(node.stdout);
+				expect(node.stdout).toBe("22,44,66 5\n");
+				expect(native.status).toBe(0);
+			} finally {
+				fs.rmSync(directory, { recursive: true });
+			}
+		},
+		240000
+	);
+
 	for (const name of fs.readdirSync(path.join(FIXTURES, "programs"))) {
 		it(`ends as Node.js does when it runs programs/${name}`, () => {
 			const file = path.join(FIXTURES, "programs", name);
