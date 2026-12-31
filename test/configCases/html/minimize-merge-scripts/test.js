@@ -50,3 +50,22 @@ it("leaves the entry chunk's `use strict` where it is a directive", () => {
 	const afterBanner = entry.replace(/^\s*\/\*[\s\S]*?\*\//, "").trimStart();
 	expect(afterBanner.startsWith('"use strict"')).toBe(true);
 });
+
+// The minimizer renders these bodies itself, and still each merged one is whole.
+it("merges the scripts a page carries itself, except where names clash", () => {
+	const html = fs
+		.readFileSync(path.resolve(__dirname, "static.html"))
+		.toString("utf-8");
+	const merged = html
+		.split("<script>")
+		.slice(1)
+		.map((part) => part.slice(0, part.indexOf("</script>")));
+
+	expect(merged).toHaveLength(3);
+	expect(new Function(`${merged[0]};return order;`)()).toEqual([
+		"first",
+		"second"
+	]);
+	expect(merged[1]).toContain("clash");
+	expect(merged[2]).toContain("clash");
+});
