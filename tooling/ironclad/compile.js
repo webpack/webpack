@@ -62,6 +62,7 @@ const {
 } = require("./module-state");
 const { MUTATORS, mutatingMethods } = require("./mutability");
 const { foldConstants, regexpProgram } = require("./regexp-program");
+const { staticMethodNamed } = require("./static-methods");
 const { jsdocBefore, loadTimeClasses, onceStatics } = require("./statics");
 const {
 	LINKED_READ,
@@ -2358,6 +2359,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		// How a place in each file reads in a message.
 		/** @type {Map<string, (at: number) => string>} */
 		const placesOf = new Map();
+		// Where a place in each file as it is compiled is in it as written, by its name for messages.
+		/** @type {Map<string, (at: number) => number>} */
+		const originsOf = new Map();
 		// Each function called by its name, by how many calls take what it lends.
 		/** @type {Map<string, number>} */
 		const lentCalls = new Map();
@@ -3184,15 +3188,22 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				misplaced,
 				record,
 				line,
-				column
+				column,
+				at
 			} of facts.counted) {
 				const origin = facts.origins.get(name);
+				const generics = programGenerics();
+				const source = generics === null ? null : generics.sourceOf(filename);
+				const place =
+					generics === null || source === null
+						? { line, column }
+						: locationsOf(source, filename).get(generics.placeOf(filename, at));
 				programCounted.push({
 					name: record || (origin === undefined ? name : origin.name),
 					weak,
 					wrapper,
 					misplaced,
-					place: `${file}:${line}:${column + 1}`
+					place: `${file}:${place.line}:${place.column + 1}`
 				});
 			}
 			for (const [className, fields] of facts.classes) {
@@ -4089,10 +4100,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			const placed = locationsOf(written === null ? code : written, filename);
 			/**
 			 * @param {number} at a place in the code
-			 * @returns {number} that place in the file, before copies of its generics were made
+			 * @returns {number} that place in the file, before its static methods were lowered and copies of its generics made
 			 */
 			const originOf = (at) =>
-				generics === null ? at : generics.originOf(filename, at).at;
+				generics === null ? at : generics.placeOf(filename, at);
 			/**
 			 * @param {number} at a place in the code
 			 * @returns {boolean} whether a report leaves out what is refused there, as copies are compiled in its place
@@ -4103,6 +4114,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				written === null
 					? placed
 					: { get: (/** @type {number} */ at) => placed.get(originOf(at)) };
+			originsOf.set(file, originOf);
 			placesOf.set(filename, (at) => {
 				const { line, column } = locations.get(at);
 				return `${file}:${line}:${column + 1}`;
@@ -4993,6 +5005,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						origin === undefined
 							? undefined
 							: leftOutFiles.get(origin.filename);
+					if (leftOut !== undefined && staticMethodNamed(local) !== undefined) {
+						unreadable.set(
+							local,
+							`its class is in a file left out: ${leftOut}`
+						);
+						continue;
+					}
 					if (leftOut !== undefined) {
 						throw new Refusal(
 							`\`${local}\` is in a file left out: ${leftOut}`,
@@ -14732,6 +14751,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						!site.flag(Flag.computed, callee) &&
 						site.type(site.field(0, Field.object, callee)) ===
 							NodeType.Identifier &&
+						!facts.classes.has(
+							site.name(site.field(0, Field.object, callee))
+						) &&
 						!lookupLocal(site.name(site.field(0, Field.object, callee)))
 							? `${site.name(site.field(0, Field.object, callee))}.${site.name(
 									site.field(0, Field.property, callee)
@@ -28330,7 +28352,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						}),
 						...stubbed
 					]
-						.sort((a, b) => a.start - b.start)
+						.sort(
+							(a, b) =>
+								originOf(a.start) - originOf(b.start) || a.start - b.start
+						)
 						.map(({ text }) => text)
 						.join("\n")
 				);
@@ -28514,7 +28539,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				const tried = options.trial.found.get(where);
 				if (tried === undefined) continue;
 				tried.refused.push({
-					start: generics === null ? at : generics.originOf(where, at).at,
+					start: generics === null ? at : generics.placeOf(where, at),
 					text
 				});
 			}
@@ -28828,10 +28853,18 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				throw new RefusedTables(refusedTables.map(({ table }) => table));
 			}
 			throw new Error(
-				[...reached.values()]
-					.flatMap((found) =>
-						[...found].sort((a, b) => a.start - b.start).map(({ text }) => text)
-					)
+				[...reached]
+					.flatMap(([where, found]) => {
+						const originOf = /** @type {(at: number) => number} */ (
+							originsOf.get(where)
+						);
+						return [...found]
+							.sort(
+								(a, b) =>
+									originOf(a.start) - originOf(b.start) || a.start - b.start
+							)
+							.map(({ text }) => text);
+					})
 					.join("\n")
 			);
 		}

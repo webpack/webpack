@@ -206,17 +206,44 @@ describeCompiled("ironclad's programs of strict and dynamic files", () => {
 		/** @type {import("../../../tooling/ironclad/dynamic/report.js").Report} */
 		const made = JSON.parse(run("--json", "files", "report"));
 		expect(made.totals).toEqual({
-			files: 15,
+			files: 16,
 			strictFiles: 11,
-			functions: 116,
-			strictFunctions: 95,
-			crossingFunctions: 93,
-			dynamicFunctions: 21
+			functions: 121,
+			strictFunctions: 97,
+			crossingFunctions: 94,
+			dynamicFunctions: 24
 		});
 		const file = made.files.find(
 			({ file }) => path.basename(file) === "steps.js"
 		);
 		expect(file).toMatchObject({ mode: "dynamic", failure: null });
+		// A static method is judged as a function, and named as it is written.
+		const statics = made.files.find(
+			({ file }) => path.basename(file) === "statics.js"
+		);
+		expect(
+			/** @type {NonNullable<typeof statics>} */ (statics).functions.map(
+				({ name, mode, cause }) => [name, mode, cause && cause.message]
+			)
+		).toEqual([
+			["Text.units", "strict", null],
+			[
+				"Text.same",
+				"dynamic",
+				"`this` in the static method `Text.same` is the class it is called on, which may be a subclass: name the class, `Text`"
+			],
+			[
+				"Text.untyped",
+				"dynamic",
+				"a function returning a value needs a `@returns` type"
+			],
+			["twice", "strict", null],
+			[
+				"passed",
+				"dynamic",
+				"`Text.untyped` is left out: it needs a type for each parameter and for what it returns"
+			]
+		]);
 		expect(run("--summary", "files")).toContain(
 			"files/numbers.js: strict, 8 of 8 functions strict"
 		);

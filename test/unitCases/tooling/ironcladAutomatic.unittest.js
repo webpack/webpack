@@ -44,6 +44,7 @@ describeCompiled("ironclad's choice of a mode for each function", () => {
 		"objects.js",
 		"order.js",
 		"state.js",
+		"static-methods.js",
 		"texts.js",
 		"types.js"
 	])(
@@ -94,6 +95,10 @@ describeCompiled("ironclad's choice of a mode for each function", () => {
 		await expect(chosen("order.js")).resolves.toEqual({
 			steps:
 				"`STEP` is a variable of the module: pass it as an argument, or make it a `const` of a number, a string or a boolean at the top of the file"
+		});
+		await expect(chosen("static-methods.js")).resolves.toEqual({
+			letters: "strict",
+			spaces: "`spaces` does not go over"
 		});
 		const texts = await chosen("texts.js");
 		expect(texts.given).toBe(

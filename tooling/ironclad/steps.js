@@ -115,20 +115,39 @@ const installersOf = (declaring) => {
 	return found;
 };
 
+// Each file's `SourceProcessor.TextEdits` that `withoutStaticAliases` blanks, by its path.
+/** @type {Map<string, Set<string>>} */
+const assignedStatics = new Map();
+
+/**
+ * @param {string} filename a file's absolute path
+ * @returns {Set<string>} each static its classes are given from outside, `SourceProcessor.TextEdits`, as it was last linked
+ */
+const assignedStaticsOf = (filename) =>
+	assignedStatics.get(filename) || new Set();
+
 /**
  * A class given its file's other exports as statics, `SourceProcessor.TextEdits = TextEdits;`
  * at the top level, is only another way to reach them: compiled, each is blanked.
  * @param {string} code a file's source
+ * @param {string} filename its absolute path
  * @returns {string} it without those assignments
  */
-const withoutStaticAliases = (code) => {
+const withoutStaticAliases = (code, filename) => {
+	/** @type {Set<string>} */
+	const assigned = new Set();
+	assignedStatics.set(filename, assigned);
 	if (!code.includes("\nclass ")) return code;
 	const classes = new Set(
 		Array.from(code.matchAll(/^class ([A-Za-z_$][\w$]*)/gm), ([, name]) => name)
 	);
 	return code.replace(
-		/^([A-Za-z_$][\w$]*)\.[A-Za-z_$][\w$]* = [A-Za-z_$][\w$]*;$/gm,
-		(line, owner) => (classes.has(owner) ? line.replace(/[^\n]/g, " ") : line)
+		/^([A-Za-z_$][\w$]*)\.([A-Za-z_$][\w$]*) = [A-Za-z_$][\w$]*;$/gm,
+		(line, owner, name) => {
+			if (!classes.has(owner)) return line;
+			assigned.add(`${owner}.${name}`);
+			return line.replace(/[^\n]/g, " ");
+		}
 	);
 };
 
@@ -245,7 +264,7 @@ const withLinkedReads = (code, filename) => {
  */
 const withLinkedSteps = (written, filename) => {
 	const code = withLinkedReads(
-		withLinkedHalves(withoutStaticAliases(written), filename),
+		withLinkedHalves(withoutStaticAliases(written, filename), filename),
 		filename
 	);
 	const required = requiredBy(code, filename);
@@ -319,6 +338,7 @@ const linkedReadFiles = (code, filename) => {
 
 module.exports = {
 	LINKED_READ,
+	assignedStaticsOf,
 	linkedReadFiles,
 	linkedStepFiles,
 	requestOf,

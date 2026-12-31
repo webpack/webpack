@@ -7,6 +7,7 @@
 
 const crypto = require("crypto");
 const syntax = require("../../lib/javascript/syntax");
+const { explainStatics, lowerStatics } = require("./static-methods");
 
 const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
 
@@ -560,11 +561,16 @@ const completeGiven = (known, given) => {
 	return isMore;
 };
 
+// How many programs were compiled so far, which numbers each.
+let programCount = 0;
+
 /**
  * The generics of one program, and the copies found of them.
  */
 class Generics {
 	constructor() {
+		/** @type {number} */
+		this.number = ++programCount;
 		/** @type {Map<string, GenericFile>} */
 		this.files = new Map();
 		/** @type {Map<string, Given>} */
@@ -593,6 +599,9 @@ class Generics {
 		// Each generic a file's check named as it is written, by that file.
 		/** @type {Map<string, Set<Generic>>} */
 		this.kept = new Map();
+		// What lowering its static methods changed in each file, by its path.
+		/** @type {Map<string, InstanceType<typeof EditedSource>>} */
+		this.lowered = new Map();
 	}
 
 	/**
@@ -826,6 +835,42 @@ class Generics {
 	}
 
 	/**
+	 * @param {string} filename a file
+	 * @param {number} offset a place in it as it is compiled
+	 * @returns {number} that place in the file as it is written, before its static methods were lowered
+	 */
+	placeOf(filename, offset) {
+		const { at } = this.originOf(filename, offset);
+		const edited = this.lowered.get(filename);
+		return edited === undefined ? at : edited.originOf(at);
+	}
+
+	/**
+	 * Notes what lowering a file's static methods changed, for `placeOf`.
+	 * @param {string} filename the file
+	 * @param {string} source what was lowered
+	 * @param {InstanceType<typeof EditedSource> | null} edited its changes, `null` for none
+	 * @returns {void}
+	 */
+	noteLowered(filename, source, edited) {
+		const before = this.lowered.get(filename);
+		if (edited !== null) {
+			this.lowered.set(filename, edited);
+			return;
+		}
+		if (before === undefined || before.code === source) return;
+		const file = this.files.get(filename);
+		// What was lowered already is asked for again, with its copies in it.
+		if (
+			file === undefined ||
+			file.written === null ||
+			file.written.code !== source
+		) {
+			this.lowered.delete(filename);
+		}
+	}
+
+	/**
 	 * @param {Iterable<string>} names names a file gives generics
 	 * @param {string} text some of its source
 	 * @returns {boolean} whether a call, a type or a value there may name one: not an import, an export or a declaration alone
@@ -858,9 +903,11 @@ class Generics {
 
 	/**
 	 * @param {string} filename a file
-	 * @returns {string | null} its source, where it is compiled with copies in it, else `null`
+	 * @returns {string | null} its source, where it is compiled with copies in it or its static methods lowered, else `null`
 	 */
 	sourceOf(filename) {
+		const lowered = this.lowered.get(filename);
+		if (lowered !== undefined) return lowered.source;
 		const file = this.files.get(filename);
 		return file === undefined ||
 			file.written === null ||
@@ -1282,7 +1329,9 @@ const withGenerics = (compile) => {
 	try {
 		return compile();
 	} catch (err) {
-		if (err instanceof Error) err.message = program.explain(err.message);
+		if (err instanceof Error) {
+			err.message = explainStatics(program.explain(err.message));
+		}
 		throw err;
 	} finally {
 		program = before;
@@ -1297,10 +1346,18 @@ const programGenerics = () => program;
 /**
  * @param {string} source a file's source, as the compiler reads it
  * @param {string} filename its absolute path
- * @returns {string} it with the copies of its generics the program uses
+ * @returns {string} it with its static methods lowered and the copies of its generics the program uses
  */
-const withCopies = (source, filename) =>
-	program === null ? source : program.expand(source, filename);
+const withCopies = (source, filename) => {
+	const { code, edited } = lowerStatics(
+		source,
+		filename,
+		program === null ? 0 : program.number
+	);
+	if (program === null) return code;
+	program.noteLowered(filename, source, edited);
+	return program.expand(code, filename);
+};
 
 module.exports = {
 	GIVEN_MARK,

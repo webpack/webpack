@@ -18,6 +18,7 @@ const syntax = require("../../../lib/javascript/syntax");
 const LocConverter = require("../../../lib/util/LocConverter");
 const { compile } = require("../compile");
 const { withoutLeftOut } = require("../impls");
+const { explainStatics } = require("../static-methods");
 const { checkSubset, emptyFacts } = require("../typecheck");
 const { NEEDS_TYPES, causeOf } = require("./automatic");
 const { readStrict, takeDynamic } = require("./boundary");
@@ -394,7 +395,8 @@ const reportFile = (file, tried, crossing) => {
 	 */
 	const add = (start, text) => {
 		const named = RULE_REGEXP.exec(text);
-		const [message, rule] = named === null ? [text, null] : named.slice(1);
+		const [refused, rule] = named === null ? [text, null] : named.slice(1);
+		const message = explainStatics(refused);
 		const key = `${start} ${message}`;
 		if (seen.has(key)) return;
 		seen.add(key);

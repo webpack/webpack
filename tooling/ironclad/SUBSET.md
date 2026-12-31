@@ -376,7 +376,7 @@ parameters fits where more are passed, the rest dropped. `conf || {}` of a
 record that may be absent is one with every field left out, and
 `{ ...conf, k: v }` spreads none of its fields where it is absent. `a || null`
 of a number or string is `T | null`. A field written `Boolean(x)` is a `bool`.
-A static method, or a method of a computed name, is left out of its class.
+A method of a computed name is left out of its class.
 
 A constant is computed as Node.js does, `6 / 2` too, and one its type does not
 hold, `7 / 2` as an `i32`, is refused where it is read.
@@ -1023,7 +1023,7 @@ borrow. An instance is owned like a typed array: by the `const` its `new`
 initializes, released when that scope ends.
 
 Returning a `new` value, or an owned local, moves it to the caller, whose
-`const` then owns it, as a Rust function returns a value. `static` members and
+`const` then owns it, as a Rust function returns a value. `static` fields and
 class fields are refused for now; so is a call's new value used without a `const` to own it. A field may
 own a typed array, an array, a map, a set or an instance, unless its class has
 a `[Symbol.dispose]()` method, or a string.
@@ -1045,6 +1045,54 @@ overridden and dispatched as methods are. `static` accessors, and accessors in
 an object literal, stay refused (`no-accessor`). A top-level function declared
 `@this {C}` takes a `C` as `this`, lent first: `fn.call(instance, …)` calls
 it, as Rust calls a method by its path, `C::fn(&instance, …)`.
+
+A `static` method is a function of its module named by its class, Rust's
+associated function: `A.make(1)` is `A::make(1)`. It takes, lends, returns and
+defaults what any function does, may have templates and `@overload`s of its own,
+and is refused for what any function is. `B.make` of a `B` that extends `A` is
+`A.make` where no class between them has one of its own, `super.make` in a static
+method is the one above it, and a file that imports the class calls it so too. A
+static and an instance method may share a name.
+
+```js
+class Point {
+	/** @param {i32} x across */
+	constructor(x) {
+		/** @type {i32} */
+		this.x = x;
+	}
+
+	/**
+	 * @param {i32} x across
+	 * @returns {Point} a point there, moved to the caller
+	 */
+	static of(x) {
+		return new Point(x);
+	}
+
+	/**
+	 * @param {Point} point taken
+	 * @returns {i32} what it was
+	 */
+	static take(point) {
+		return point.x;
+	}
+}
+
+const point = Point.of(1);
+Point.take(point);
+Point.take(point); // rejected: E0382
+[1, 2].map(Point.of); // a function value, as any function's name is
+```
+
+`this` in one is the class it is called on, `B` in `B.make()`, which no type says:
+it is refused (`no-this`), so `new this()` and `this.other()` name the class. Refused
+where it is read (`static-member`) is a static field or accessor, a method given
+another value, `A.make = f`, one a private name is read in, one its class declares
+twice, one read as the file loads before its class, and a class whose name something
+else in the file has too. `A?.make()` and `A["make"]()` name no function. Code of
+the dynamic mode cannot call one of a strict class: export a function that does.
+In a file that asks for no mode a static method, as any method, stays dynamic.
 
 A host's function may be kept as a value, in a field typed by the host's
 property, `Options["parseError"]`: it calls the host's with the object it came
@@ -1430,14 +1478,15 @@ out or passes `undefined`, Rust's `count.unwrap_or_else(|| text.len())`.
 Features with no fixed meaning before the program runs, so nothing can compile
 them ahead of time:
 
-| Id                | Rule                                    | Why                                                 |
-| ----------------- | --------------------------------------- | --------------------------------------------------- |
-| `strict-equality` | No `==` or `!=`                         | they convert their operands; Rust compares one type |
-| `no-with`         | No `with`                               | names resolve at run time                           |
-| `no-delete`       | No `delete`                             | it changes an object's layout; set `undefined`      |
-| `no-eval`         | No `eval` or `new Function`             | code built at run time                              |
-| `no-accessor`     | No static or literal getters or setters | code runs where a field looks read or written       |
-| `no-proxy`        | No `Proxy`                              | code runs on every access                           |
+| Id                | Rule                                        | Why                                                 |
+| ----------------- | ------------------------------------------- | --------------------------------------------------- |
+| `strict-equality` | No `==` or `!=`                             | they convert their operands; Rust compares one type |
+| `no-with`         | No `with`                                   | names resolve at run time                           |
+| `no-delete`       | No `delete`                                 | it changes an object's layout; set `undefined`      |
+| `no-eval`         | No `eval` or `new Function`                 | code built at run time                              |
+| `no-accessor`     | No static or literal getters or setters     | code runs where a field looks read or written       |
+| `static-member`   | No static member but a method declared once | a class is no value with fields of its own          |
+| `no-proxy`        | No `Proxy`                                  | code runs on every access                           |
 
 ```js
 // rejected: strict-equality, no-delete

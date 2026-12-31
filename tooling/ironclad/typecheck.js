@@ -57,6 +57,11 @@ const {
 	withoutOwnership
 } = require("./markers");
 const { mutatingMethodsOf } = require("./mutability");
+const {
+	explainStatics,
+	lowerStatics,
+	staticMethodNamed
+} = require("./static-methods");
 const { withLinkedSteps } = require("./steps");
 const {
 	arrayOrFunctionOf,
@@ -411,6 +416,8 @@ const RULES = {
 		"a value assigned, passed or returned needs its target's type",
 	"literal-out-of-range": "a literal needs to fit in its type",
 	"condition-not-bool": "a condition needs a value; `void` has no truth",
+	"static-member":
+		"a static member is a method declared once, named by its class: make a field or an accessor a `const` or a function of the module",
 	"generic-types":
 		"a generic is compiled as one copy for each set of types the program gives it",
 	"removed-marker": "an ownership tag a type replaced is refused"
@@ -738,6 +745,25 @@ const isValueType = (type) => {
 		base === "string" ||
 		base === "bool"
 	);
+};
+
+/**
+ * @param {string} type a type
+ * @returns {RegExpExecArray | null} the name and the arguments of one generic type, `null` for any other, `A<T> | A<U>` too
+ */
+const genericCall = (type) => {
+	const found = /^([A-Za-z_$][\w$]*)<([^]*)>$/.exec(type);
+	if (found === null) return null;
+	const [, , inner] = found;
+	let depth = 0;
+	for (let i = 0; i < inner.length; i++) {
+		if (inner[i] === "<") {
+			depth++;
+		} else if (inner[i] === ">" && inner[i - 1] !== "=" && depth-- === 0) {
+			return null;
+		}
+	}
+	return found;
 };
 
 /**
@@ -1649,6 +1675,13 @@ const moduleFactsOf = (filename) => {
 					for (const [name, local] of entries || []) {
 						if (local !== null) read.exports.set(name, local);
 					}
+					// A static method comes with its class, whichever file names that.
+					const statement = site.field(i, Field.body, site.node);
+					if (site.type(statement) !== NodeType.FunctionDeclaration) continue;
+					const name = site.name(site.field(0, Field.id, statement));
+					if (staticMethodNamed(name) !== undefined) {
+						read.exports.set(name, name);
+					}
 				}
 			}
 		})
@@ -1660,6 +1693,8 @@ const moduleFactsOf = (filename) => {
 		: written.declaredBy(filename).keys()) {
 		if (name.startsWith("exports$") && !read.exports.has(name.slice(8))) {
 			read.exports.set(name.slice(8), name);
+		} else if (staticMethodNamed(name) !== undefined) {
+			read.exports.set(name, name);
 		}
 	}
 	const depth = reading.size;
@@ -3212,7 +3247,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		const branded = BRANDED.exec(trimmed);
 		if (branded !== null) return typeIn(branded[1]);
 		// A generic alias of one, `TreeOf<Program>`, or of a conditional giving one.
-		const aliasCall = /^([A-Za-z_$][\w$]*)<([^]*)>$/.exec(trimmed);
+		const aliasCall = genericCall(trimmed);
 		// A generic typedef of `CompiledAs<T, U>`, `TreeChild<Expression>`: `U`.
 		const compiledCall =
 			aliasCall === null ? null : types.compiledAs(aliasCall[1], filename);
@@ -10232,13 +10267,13 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 };
 
 /**
- * @param {string} written a JavaScript file's source
+ * @param {string} code a JavaScript file's source, its static methods lowered
  * @param {string} filename its absolute path, to follow `@import` from
+ * @param {{ start: number, message: string }[]} statics what it reads of static members that are no functions
  * @param {Facts=} facts what to record for the compiler, as `checkNumbers` records it
  * @returns {Problem[]} each place it breaks a rule of ironclad's subset, in source order
  */
-const checkSubset = (written, filename, facts) => {
-	const code = withDropMethods(written);
+const checkLowered = (code, filename, statics, facts) => {
 	const locations = new LocConverter(code, "javascript");
 	/** @type {Problem[]} */
 	const problems = isTypeScript(filename)
@@ -10248,11 +10283,15 @@ const checkSubset = (written, filename, facts) => {
 	/**
 	 * @param {Rule} rule the broken rule
 	 * @param {number} start where
+	 * @param {string=} message what to say of it, by default what the rule says
 	 */
-	const report = (rule, start) => {
+	const report = (rule, start, message = RULES[rule]) => {
 		const { line, column } = locations.get(start);
-		problems.push({ rule, line, column: column + 1, message: RULES[rule] });
+		problems.push({ rule, line, column: column + 1, message });
 	};
+	for (const { start, message } of statics) {
+		report("static-member", start, message);
+	}
 
 	readImportedTypes(code, filename);
 	const found = withWantedTypes(
@@ -10326,6 +10365,21 @@ const checkSubset = (written, filename, facts) => {
 	};
 
 	/**
+	 * @param {JavascriptPath} site path at `this`
+	 * @returns {string | undefined} the static method it is in, past arrows, as it is written
+	 */
+	const staticMethodAround = (site) => {
+		for (let level = 0; ; level++) {
+			const around = site.ancestor(level);
+			if (around === 0) return undefined;
+			if (site.type(around) === NodeType.FunctionDeclaration) {
+				return staticMethodNamed(site.name(site.field(0, Field.id, around)));
+			}
+			if (site.type(around) === NodeType.FunctionExpression) return undefined;
+		}
+	};
+
+	/**
 	 * @param {JavascriptPath} site path at a property or method
 	 */
 	const checkAccessor = (site) => {
@@ -10366,7 +10420,14 @@ const checkSubset = (written, filename, facts) => {
 			[NodeType.NewExpression]: checkCallee,
 			[NodeType.ThisExpression]: (site) => {
 				if (!site.within(NodeType.MethodDefinition) && !declaresThis(site)) {
-					report("no-this", site.start());
+					const written = staticMethodAround(site);
+					report(
+						"no-this",
+						site.start(),
+						written === undefined
+							? undefined
+							: `\`this\` in the static method \`${written}\` is the class it is called on, which may be a subclass: name the class, \`${written.split(".", 1)[0]}\``
+					);
 				}
 			},
 			[NodeType.Property]: checkAccessor,
@@ -10382,6 +10443,47 @@ const checkSubset = (written, filename, facts) => {
 		}));
 	}
 	return problems.sort((a, b) => a.line - b.line || a.column - b.column);
+};
+
+/**
+ * @param {string} written a JavaScript file's source
+ * @param {string} filename its absolute path, to follow `@import` from
+ * @param {Facts=} facts what to record for the compiler, as `checkNumbers` records it
+ * @returns {Problem[]} each place it breaks a rule of ironclad's subset, in source order
+ */
+const checkSubset = (written, filename, facts) => {
+	const source = withDropMethods(written);
+	const generics = programGenerics();
+	const { code, edited, problems } = lowerStatics(
+		source,
+		filename,
+		generics === null ? 0 : generics.number
+	);
+	const found = checkLowered(code, filename, problems, facts);
+	if (edited === null) return found;
+	// Each is said where the static method it is in is written.
+	const lines = [0];
+	for (
+		let at = code.indexOf("\n");
+		at !== -1;
+		at = code.indexOf("\n", at + 1)
+	) {
+		lines.push(at + 1);
+	}
+	const locations = new LocConverter(source, "javascript");
+	return found
+		.map((problem) => {
+			const { line, column } = locations.get(
+				edited.originOf(lines[problem.line - 1] + problem.column - 1)
+			);
+			return {
+				...problem,
+				line,
+				column: column + 1,
+				message: explainStatics(problem.message)
+			};
+		})
+		.sort((a, b) => a.line - b.line || a.column - b.column);
 };
 
 module.exports = {

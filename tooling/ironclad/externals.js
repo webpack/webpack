@@ -228,6 +228,11 @@ const redirectOf = (filename, required) =>
 	redirects.get(redirectKey(filename, required));
 
 /**
+ * @returns {Map<string, string>} what `withRedirects` gives now, one object as long as it does
+ */
+const currentRedirects = () => redirects;
+
+/**
  * @param {string} filename a file's absolute path
  * @returns {boolean} whether its functions are a dynamic file's, imported by the module
  */
@@ -263,6 +268,7 @@ const withRedirects = (used, run) => {
 module.exports = {
 	addSource,
 	convert,
+	currentRedirects,
 	hasTypes,
 	isExternal,
 	isTypeScript,
