@@ -31,18 +31,20 @@ const handlers = new Map();
 
 /**
  * Runs the handlers of all that happened.
- * @returns {void}
+ * @returns {boolean} whether the program was told that nothing is left to do
  */
 const deliver = () => {
+	let isEnding = false;
 	for (;;) {
 		const event = ask(NEXT_EVENT, "");
-		if (typeof event === "number" || event.length === 0) return;
+		if (typeof event === "number" || event.length === 0) return isEnding;
 		const end = event.indexOf(10);
 		const [id, kind, about] = JSON.parse(
 			runtime.readUtf8(event, 0, end, false)
 		);
 		const handler = handlers.get(id);
 		if (kind === "close") handlers.delete(id);
+		else if (kind === "beforeExit") isEnding = true;
 		if (handler === undefined) continue;
 		handler(kind, about, event.subarray(end + 1));
 		// The intrinsic: others may have put theirs before it.
@@ -52,10 +54,8 @@ const deliver = () => {
 };
 
 const runTimers = runtime.RUN_TIMERS();
-runtime.RUN_TIMERS((isDue) => {
-	if (isDue) deliver();
-	return runTimers(isDue);
-});
+// What `beforeExit` starts runs in a turn of its own, even when it is due already.
+runtime.RUN_TIMERS((isDue) => runTimers(isDue && !deliver()));
 
 /**
  * @param {string} id a handle's number

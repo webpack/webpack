@@ -231,7 +231,7 @@ class Handles {
 		// Not at once: the program may be running, and have asked for this.
 		process.nextTick(() => {
 			this.isWaking = false;
-			this.wake();
+			if (this.events.length > 0) this.wake();
 		});
 	}
 
