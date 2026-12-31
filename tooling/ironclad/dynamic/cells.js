@@ -1936,10 +1936,12 @@ function collect() {
 }
 
 /**
- * Frees every cell that no root reaches.
+ * Frees every cell that no root reaches, and the texts of small numbers only
+ * `fromWhole` keeps, as each number written for the first time adds one.
  * @returns {void}
  */
 function collectAll() {
+	clearWords(load32(NUMBERS), NUMBER_COUNT * 8);
 	collectCells(true);
 }
 
