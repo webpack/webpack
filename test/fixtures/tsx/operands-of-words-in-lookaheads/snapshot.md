@@ -239,3 +239,49 @@ const generator = function* () {
 ```
 const awaited=(a=async()=>await(<b>'</b>)):c=>a;const body=d?(a):c=>async()=>await(<b>:</b>):e;const each=(a=()=>{for(const b of<c>'</c>)d(b)}):c=>a;const yielded=(a=function*(){yield<b>'</b>}):c=>a;const compared=(a=of<b,c=of>d):e=>a;const named=(a=(of<b)>c< /b>[(]/):d=>a;const property=(a=(b.of<c)>d< /c>[(]/,e=(b?.await<c)>d< /c>[(]/):f=>a;const spread=(a=async()=>[...await(<b>'</b>)]):c=>a;const generator=function*(){const inner=(a=<b>{function*(){yield/'/}}</b>):c=>a};
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+const awaited = (
+  a = async () => await /*#__PURE__*/_jsx("b", { children: "'" }),
+): c => a;
+const body =
+  d ? (a): c => async () => await /*#__PURE__*/_jsx("b", { children: ":" }) : e;
+const each = (
+  a = () => {
+    for (const b of /*#__PURE__*/_jsx("c", { children: "'" })) d(b);
+  },
+): c => a;
+const yielded = (
+  a = function* () {
+    yield /*#__PURE__*/_jsx("b", { children: "'" });
+  },
+): c => a;
+const compared = (a = of < b, c = of > d): e => a;
+const named = (a = (of < b) > c < /b>[(]/): d => a;
+const property = (
+  a = (b.of < c) > d < /c>[(]/,
+  e = (b?.await < c) > d < /c>[(]/,
+): f => a;
+const spread = (
+  a = async () => [...await /*#__PURE__*/_jsx("b", { children: "'" })],
+): c => a;
+const generator = function* () {
+  const inner = (
+    a =
+      /*#__PURE__*/_jsx("b", {
+        children: function* () {
+          yield /'/;
+        },
+      }),
+  ): c => a;
+};
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const awaited=(a=async()=>await/*#__PURE__*/React.createElement("b",null,"'")):c=>a;const body=d?(a):c=>async()=>await/*#__PURE__*/React.createElement("b",null,":"):e;const each=(a=()=>{for(const b of/*#__PURE__*/React.createElement("c",null,"'"))d(b)}):c=>a;const yielded=(a=function*(){yield/*#__PURE__*/React.createElement("b",null,"'")}):c=>a;const compared=(a=of<b,c=of>d):e=>a;const named=(a=(of<b)>c< /b>[(]/):d=>a;const property=(a=(b.of<c)>d< /c>[(]/,e=(b?.await<c)>d< /c>[(]/):f=>a;const spread=(a=async()=>[...await/*#__PURE__*/React.createElement("b",null,"'")]):c=>a;const generator=function*(){const inner=(a=/*#__PURE__*/React.createElement("b",null,function*(){yield/'/})):c=>a};
+```

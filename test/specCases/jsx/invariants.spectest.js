@@ -5,10 +5,13 @@ const jsx = require("acorn-jsx");
 const {
 	SourceProcessor,
 	compressionPlugin,
+	jsxPlugin,
+	manglePlugin,
 	parser,
 	scopes
 } = require("../../../lib/javascript/syntax");
 const { blankTypeScript } = require("../../../lib/typescript/blankTypeScript");
+const { babelJsx, supportsBabel } = require("../../helpers/babelJsx");
 const {
 	fixture,
 	fixtures,
@@ -32,6 +35,7 @@ const {
 	tsx: tsxInvariants
 } = require("../../helpers/syntaxInvariants/jsx");
 const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
+const { mapReports } = require("../../helpers/syntaxInvariants/sourceMaps");
 const { printTree } = require("../../helpers/syntaxInvariants/treePrints");
 const {
 	normalizeTree,
@@ -40,6 +44,8 @@ const {
 } = require("../../helpers/typescriptEstree");
 
 /** @import { JsonObject, JsonValue } from "../../../lib/fs/fs.js" */
+/** @import { JsxPluginOptions } from "../../../lib/javascript/syntax-jsx-plugin.js" */
+/** @import { EstreeParseOptions } from "../../helpers/javascriptParse.js" */
 /** @import { CollectedComment, JavascriptParseOptions } from "../../../lib/javascript/syntax-parser.js" */
 
 const JSX_ENTRIES = fixtures("jsx");
@@ -112,6 +118,38 @@ const withoutAcornOnly = (value) => {
 	return copy;
 };
 
+// What the elements of each fixture turn into, its print and its options.
+/** @type {{ mode: "beautify" | "minify", options: JsxPluginOptions }[]} */
+const CALLS = [
+	{ mode: "beautify", options: { throwIfNamespace: false } },
+	{ mode: "minify", options: { runtime: "classic", throwIfNamespace: false } }
+];
+
+/**
+ * @param {string} source a module
+ * @param {"beautify" | "minify"} mode the print mode
+ * @param {EstreeParseOptions} goal what it is read as
+ * @param {JsxPluginOptions=} options what its elements turn into
+ * @returns {string} its print, each element a call
+ */
+const printCalls = (source, mode, { typescript, jsx }, options) =>
+	new SourceProcessor()
+		.use(jsxPlugin(options))
+		.process(source, { mode, typescript, jsx }).code;
+
+/**
+ * @param {() => string} print a print
+ * @returns {string} it, or the error it throws
+ */
+const printOrError = (print) => {
+	try {
+		return print();
+	} catch (err) {
+		if (!(err instanceof SyntaxError)) throw err;
+		return `${err.name}: ${err.message}`;
+	}
+};
+
 for (const { lang, entries, goal, invariants } of [
 	{
 		lang: "JSX",
@@ -152,6 +190,63 @@ for (const { lang, entries, goal, invariants } of [
 						]);
 					});
 				}
+
+				for (const { mode, options } of CALLS) {
+					it(`turns into calls ${JSON.stringify({ mode, ...options })}`, () => {
+						if (invariants.spans(source) === null) return;
+						snapshotEntries(dir, [
+							[
+								"code",
+								snapshotText(
+									printOrError(() => printCalls(source, mode, goal, options))
+								)
+							]
+						]);
+					});
+				}
+
+				it("turns into calls that read as JavaScript, mapped to its source", () => {
+					if (invariants.spans(source) === null) return;
+					const { typescript, jsx } = /** @type {EstreeParseOptions} */ (goal);
+					for (const { options } of CALLS) {
+						/** @type {string[]} */
+						const trees = [];
+						for (const mode of /** @type {("beautify" | "minify")[]} */ ([
+							"beautify",
+							"minify"
+						])) {
+							const printed = printOrError(() =>
+								printCalls(source, mode, goal, options)
+							);
+							if (printed.startsWith("SyntaxError: ")) continue;
+							const { code, map } = new SourceProcessor()
+								.use(jsxPlugin(options))
+								.process(source, {
+									mode,
+									typescript,
+									jsx,
+									source: "index.jsx"
+								});
+							expect(code).toBe(printed);
+							const visited = new SourceProcessor()
+								.use([
+									jsxPlugin(options),
+									{ [parser.NodeType.Program]: () => {} }
+								])
+								.process(source, { mode, typescript, jsx }).code;
+							// A visited `<` may keep parentheses, for the edits to come.
+							expect(printTree(visited, "minify", { typescript })).toBe(
+								printTree(printed, "minify", { typescript })
+							);
+							expect(mapReports(code, map, source, { names: false })).toEqual(
+								[]
+							);
+							// Read without `jsx`, an element would be refused.
+							trees.push(printTree(printed, "minify", { typescript }));
+						}
+						expect(trees[1]).toBe(trees[0]);
+					}
+				});
 
 				it("writes its tree alike from ESTree objects", () => {
 					if (invariants.spans(source) === null) return;
@@ -445,6 +540,284 @@ describe("JSX", () => {
 			expect(print).toThrow(message);
 		}
 	});
+
+	it("refuses a minify option or plugin beside its plugin", () => {
+		const source = fixture("jsx", "elements");
+		const options = /** @type {const} */ ({ mode: "minify", jsx: true });
+		for (const print of [
+			() =>
+				new SourceProcessor()
+					.use([jsxPlugin(), manglePlugin])
+					.process(source, options),
+			() =>
+				new SourceProcessor()
+					.use(jsxPlugin())
+					.process(source, { ...options, compress: false })
+		]) {
+			expect(print).toThrow(
+				"A print with `jsxPlugin` takes no minify option or other plugin yet"
+			);
+		}
+	});
+
+	it("refuses a runtime it does not know", () => {
+		expect(() =>
+			jsxPlugin(
+				/** @type {JsxPluginOptions} */ (
+					/** @type {{ runtime: string }} */ ({ runtime: "preserve" })
+				)
+			)
+		).toThrow(
+			'jsxPlugin: "runtime" is either "automatic" or "classic", not "preserve"'
+		);
+	});
+
+	it("refuses what React has none of, at its place", () => {
+		/** @type {[string, JsxPluginOptions, string, number][]} */
+		const refused = [
+			["calls-refused-namespace", {}, "React has no namespaced names", 15],
+			[
+				"calls-refused-namespace-of-attribute",
+				{},
+				"React has no namespaced names",
+				17
+			],
+			["spread-children", {}, "React has no spread children", 18],
+			["calls-refused-key", {}, 'A "key" attribute takes a value', 24],
+			["calls-by-options", { pragma: "b" }, "takes no pragma or pragmaFrag", 0],
+			[
+				"calls-by-options",
+				{ runtime: "classic", importSource: "b" },
+				"takes no importSource",
+				0
+			],
+			[
+				"calls-by-options",
+				{ runtime: "classic", pragma: "b()" },
+				"The JSX pragma is a name or a path of them",
+				0
+			],
+			[
+				"calls-by-options",
+				{ runtime: "classic", pragmaFrag: "b." },
+				"The JSX pragmaFrag is a name or a path of them",
+				0
+			]
+		];
+		for (const [name, options, message, pos] of refused) {
+			/** @type {(SyntaxError & { pos?: number }) | undefined} */
+			let error;
+			try {
+				printCalls(fixture("jsx", name), "minify", JSX_GOAL, options);
+			} catch (err) {
+				error = /** @type {SyntaxError} */ (err);
+			}
+			expect(error).toBeInstanceOf(SyntaxError);
+			expect(String(error)).toContain(message);
+			expect(/** @type {{ pos?: number }} */ (error).pos).toBe(pos);
+		}
+		// Without an element, none of its options is read.
+		const source = fixture("typescript", "plain-javascript");
+		expect(printCalls(source, "minify", JSX_GOAL, { pragma: "b" })).toBe(
+			printTree(source, "minify", JSX_GOAL)
+		);
+	});
+
+	it("turns into the calls each option asks for", () => {
+		const source = fixture("jsx", "calls-by-options");
+		/** @type {[JsxPluginOptions, string][]} */
+		const calls = [
+			[
+				{ pure: false },
+				'import{Fragment as _Fragment,jsx as _jsx,jsxs as _jsxs}from"react/jsx-runtime";const calls=_jsxs(A,{children:[c,_jsx(_Fragment,{})]},"b");'
+			],
+			[
+				{ importSource: "d", pure: true },
+				'import{Fragment as _Fragment,jsx as _jsx,jsxs as _jsxs}from"d/jsx-runtime";const calls=/*#__PURE__*/_jsxs(A,{children:[c,/*#__PURE__*/_jsx(_Fragment,{})]},"b");'
+			],
+			[
+				{ development: true, importSource: "d" },
+				'import{Fragment as _Fragment,jsxDEV as _jsxDEV}from"d/jsx-dev-runtime";const calls=_jsxDEV(A,{children:[c,_jsxDEV(_Fragment,{},void 0,false)]},"b",true);'
+			],
+			[
+				{ runtime: "classic", pragma: "this.d", pragmaFrag: "e.F" },
+				'const calls=this.d(A,{key:"b"},c,this.d(e.F,null));'
+			]
+		];
+		for (const [options, expected] of calls) {
+			expect(printCalls(source, "minify", JSX_GOAL, options)).toBe(expected);
+		}
+	});
+
+	it("reads a member of a word only a module reserves in a script", () => {
+		const source = fixture("jsx", "calls-refused-reserved-name");
+		expect(
+			new SourceProcessor()
+				.use(jsxPlugin({ runtime: "classic" }))
+				.process(source, { mode: "minify", jsx: true, sourceType: "script" })
+				.code
+		).toBe("const calls=/*#__PURE__*/React.createElement(await.a,null);");
+	});
+
+	it("lets a file's comments choose the other runtime than the options", () => {
+		/** @type {[string, JsxPluginOptions, string][]} */
+		const files = [
+			// Another package's runtime is the automatic one.
+			[
+				"calls-import-source-by-comment",
+				{ runtime: "classic", pragma: "h", pragmaFrag: "F" },
+				'from"@scope/elements/jsx-runtime"'
+			],
+			["calls-comments-on-a-line", { importSource: "preact" }, "h.x(Fragment"]
+		];
+		for (const [name, options, expected] of files) {
+			const source = fixture("jsx", name);
+			const calls = printCalls(source, "minify", JSX_GOAL, options);
+			expect(calls).toContain(expected);
+			expect(calls).toBe(printCalls(source, "minify", JSX_GOAL, {}));
+		}
+	});
+
+	it("requires its runtime where the source is no module", () => {
+		for (const sourceType of /** @type {const} */ (["script", "commonjs"])) {
+			expect(
+				new SourceProcessor()
+					.use(jsxPlugin())
+					.process(fixture("jsx", "calls-required"), {
+						mode: "minify",
+						jsx: true,
+						sourceType
+					}).code
+			).toBe(
+				'"use strict";var _jsxRuntime2=require("react/jsx-runtime");var _jsxSource=require("react");const _jsxRuntime=/*#__PURE__*/_jsxRuntime2.jsx("a",{});const calls=[/*#__PURE__*/_jsxRuntime2.jsx("b",{}),/*#__PURE__*/_jsxSource.createElement("c",{..._jsxRuntime,key:"d"})];'
+			);
+		}
+	});
+
+	it("turns a kept tree's elements into calls, leaving the tree", () => {
+		const source = fixture("jsx", "elements");
+		const { tree } = new SourceProcessor().process(source, {
+			jsx: true,
+			tree: true
+		});
+		const processor = new SourceProcessor().use(jsxPlugin());
+		for (let i = 0; i < 2; i++) {
+			expect(processor.process(tree, { mode: "minify" }).code).toBe(
+				printCalls(source, "minify", JSX_GOAL)
+			);
+		}
+		expect(new SourceProcessor().process(tree, { mode: "minify" }).code).toBe(
+			printTree(source, "minify", JSX_GOAL)
+		);
+		tree.release();
+	});
+
+	it("hands visitors the calls, which they may edit and wait for", async () => {
+		const { Flag, NodeType } = parser;
+		const source = fixture("jsx", "calls-edited-by-a-visitor");
+		/** @type {string[]} */
+		const read = [];
+		/** @type {import("../../../lib/javascript/JavascriptSourceProcessor").JavascriptVisitorMap} */
+		const visitors = {
+			[NodeType.JSXElement]: () => {
+				read.push("an element");
+			},
+			[NodeType.CallExpression]: (path) => {
+				read.push(`${path.source()} ${path.flag(Flag.pure)}`);
+			},
+			[NodeType.Identifier]: (path) => {
+				if (path.name() === "c") path.replaceWith("d(1)");
+			}
+		};
+		const options = /** @type {const} */ ({ mode: "minify", jsx: true });
+		const expected =
+			'import{jsx as _jsx}from"react/jsx-runtime";const calls=/*#__PURE__*/_jsx("a",{b:d(1)});';
+		const processor = new SourceProcessor().use([jsxPlugin(), visitors]);
+		expect(processor.process(source, options).code).toBe(expected);
+		expect(read).toEqual(["<a b={c} /> true", " false"]);
+		const waiting = new SourceProcessor().use([jsxPlugin(), visitors]).use({
+			[NodeType.CallExpression]: async () => {
+				await Promise.resolve();
+			}
+		});
+		expect((await waiting.processAsync(source, options)).code).toBe(expected);
+	});
+
+	it("copies its elements as written", () => {
+		const source = fixture("jsx", "elements");
+		expect(
+			new SourceProcessor()
+				.use(jsxPlugin())
+				.process(source, { mode: "copy", jsx: true }).code
+		).toBe(source);
+	});
+
+	// WHY: each on purpose. Babel trims a spelled-out space, sets the prototype
+	// for a `__proto__` attribute and writes `class.a` and `"a-b".c`, which run
+	// or read as nothing meant. It reads one comment a line, and refuses a file
+	// choosing its runtime against the options; what else, is its parser's.
+	const CALLED_OTHERWISE = [
+		"attributes: refused by Babel",
+		"calls-by-comments: refused by Babel",
+		"calls-children: other calls",
+		"calls-comments-on-a-line: other calls",
+		"calls-components: refused by Babel",
+		"calls-import-source-by-comment: refused by Babel",
+		"calls-keys-and-spreads: other calls",
+		"calls-refused-name: refused by webpack",
+		"calls-refused-name-with-hyphen: refused by webpack",
+		"calls-refused-reserved-name: refused by webpack",
+		"code-points: refused by Babel",
+		"expression-containers: refused by Babel",
+		"printed-whitespace: other calls"
+	];
+
+	(supportsBabel() ? it : it.skip)(
+		"turns into the calls Babel writes",
+		() => {
+			/** @type {{ name: string, source: string, options: JsxPluginOptions }[]} */
+			const units = [];
+			for (const { name, source } of JSX_ENTRIES) {
+				if (jsxInvariants.spans(source) === null) continue;
+				for (const options of /** @type {JsxPluginOptions[]} */ ([
+					...CALLS.map(({ options }) => options),
+					{},
+					{ development: true, importSource: "a", throwIfNamespace: false },
+					{
+						runtime: "classic",
+						pragma: "b.c",
+						pragmaFrag: "d",
+						throwIfNamespace: false
+					}
+				])) {
+					units.push({ name, source, options });
+				}
+			}
+			const codes = babelJsx(units);
+			/** @type {Set<string>} */
+			const otherwise = new Set();
+			for (const [index, { name, source, options }] of units.entries()) {
+				const code = codes[index];
+				const printed = printOrError(() =>
+					printCalls(source, "minify", JSX_GOAL, options)
+				);
+				const refuses = printed.startsWith("SyntaxError: ");
+				if (code === null || refuses) {
+					if (refuses !== (code === null)) {
+						otherwise.add(
+							`${name}: refused by ${refuses ? "webpack" : "Babel"}`
+						);
+					}
+				} else if (
+					printTree(printed, "minify", {}) !== printTree(code, "minify", {})
+				) {
+					otherwise.add(`${name}: other calls`);
+				}
+			}
+			expect([...otherwise]).toEqual(CALLED_OTHERWISE);
+		},
+		60000
+	);
 
 	it("reads each source alike among all the others", () => {
 		for (const [invariants, entries] of /** @type {const} */ ([

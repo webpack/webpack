@@ -45,3 +45,15 @@ const a = (
 ```
 const a=<b c="d"{...e}>text {f}{}{...g}<h/></b>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+SyntaxError: React has no spread children (1:36)
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+SyntaxError: React has no spread children (1:36)
+```

@@ -316,3 +316,83 @@ const children = (
 ```
 const short=a?<b/>:<c/>;const both=condition?<Component attribute="a value"/>:<Another attribute="another value"/>;const nothing=condition?<Component attribute="a value"another={value}>text</Component>:null;const absent=condition?undefined:<Component attribute="a value"another={value}>text</Component>;const chain=first?<Component attribute="a value"/>:second?<Another attribute="another value"/>:<Last/>;const deep=first?second?<Component attribute="a value"/>:<Another attribute="another"/>:"string";const tested=<Component attribute="a value"/>?"a string that is long enough":"another string of this";const logical=condition&&<Component attribute="a value"another={value}>text</Component>;const chained=condition&&another&&<Component attribute="a value"another={value}>text</Component>;const longer=aConditionWithLongName&&anotherConditionWithLongName&&yetAnotherConditionWithLongName&&<b/>;const mixed=condition||another&&<Component attribute="a value"another={value}>text</Component>;const children=<a>{a?<b/>:<c/>}{condition?<Component attribute="a value"/>:<Another attribute="another"/>}{condition&&<Component attribute="a value"another={value}/>}</a>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+const short = a ? /*#__PURE__*/_jsx("b", {}) : /*#__PURE__*/_jsx("c", {});
+const both =
+  condition ? /*#__PURE__*/_jsx(Component, {
+    attribute: "a value",
+  }) : /*#__PURE__*/_jsx(Another, { attribute: "another value" });
+const nothing =
+  condition ? /*#__PURE__*/_jsx(Component, {
+    attribute: "a value",
+    another: value,
+    children: "text",
+  }) : null;
+const absent =
+  condition ? undefined : /*#__PURE__*/_jsx(Component, {
+    attribute: "a value",
+    another: value,
+    children: "text",
+  });
+const chain =
+  first ? /*#__PURE__*/_jsx(Component, {
+    attribute: "a value",
+  }) : second ? /*#__PURE__*/_jsx(Another, {
+    attribute: "another value",
+  }) : /*#__PURE__*/_jsx(Last, {});
+const deep =
+  first ? second ? /*#__PURE__*/_jsx(Component, {
+    attribute: "a value",
+  }) : /*#__PURE__*/_jsx(Another, { attribute: "another" }) : "string";
+const tested =
+  /*#__PURE__*/_jsx(Component, {
+    attribute: "a value",
+  }) ? "a string that is long enough" : "another string of this";
+const logical =
+  condition &&
+  /*#__PURE__*/_jsx(Component, {
+    attribute: "a value",
+    another: value,
+    children: "text",
+  });
+const chained =
+  condition && another &&
+  /*#__PURE__*/_jsx(Component, {
+    attribute: "a value",
+    another: value,
+    children: "text",
+  });
+const longer =
+  aConditionWithLongName && anotherConditionWithLongName &&
+  yetAnotherConditionWithLongName &&
+  /*#__PURE__*/_jsx("b", {});
+const mixed =
+  condition ||
+  another &&
+    /*#__PURE__*/_jsx(Component, {
+      attribute: "a value",
+      another: value,
+      children: "text",
+    });
+const children =
+  /*#__PURE__*/_jsxs("a", {
+    children: [
+      a ? /*#__PURE__*/_jsx("b", {}) : /*#__PURE__*/_jsx("c", {}),
+      condition ? /*#__PURE__*/_jsx(Component, {
+        attribute: "a value",
+      }) : /*#__PURE__*/_jsx(Another, { attribute: "another" }),
+      condition &&
+        /*#__PURE__*/_jsx(Component, { attribute: "a value", another: value })
+    ],
+  });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const short=a?/*#__PURE__*/React.createElement("b",null):/*#__PURE__*/React.createElement("c",null);const both=condition?/*#__PURE__*/React.createElement(Component,{attribute:"a value"}):/*#__PURE__*/React.createElement(Another,{attribute:"another value"});const nothing=condition?/*#__PURE__*/React.createElement(Component,{attribute:"a value",another:value},"text"):null;const absent=condition?undefined:/*#__PURE__*/React.createElement(Component,{attribute:"a value",another:value},"text");const chain=first?/*#__PURE__*/React.createElement(Component,{attribute:"a value"}):second?/*#__PURE__*/React.createElement(Another,{attribute:"another value"}):/*#__PURE__*/React.createElement(Last,null);const deep=first?second?/*#__PURE__*/React.createElement(Component,{attribute:"a value"}):/*#__PURE__*/React.createElement(Another,{attribute:"another"}):"string";const tested=/*#__PURE__*/React.createElement(Component,{attribute:"a value"})?"a string that is long enough":"another string of this";const logical=condition&&/*#__PURE__*/React.createElement(Component,{attribute:"a value",another:value},"text");const chained=condition&&another&&/*#__PURE__*/React.createElement(Component,{attribute:"a value",another:value},"text");const longer=aConditionWithLongName&&anotherConditionWithLongName&&yetAnotherConditionWithLongName&&/*#__PURE__*/React.createElement("b",null);const mixed=condition||another&&/*#__PURE__*/React.createElement(Component,{attribute:"a value",another:value},"text");const children=/*#__PURE__*/React.createElement("a",null,a?/*#__PURE__*/React.createElement("b",null):/*#__PURE__*/React.createElement("c",null),condition?/*#__PURE__*/React.createElement(Component,{attribute:"a value"}):/*#__PURE__*/React.createElement(Another,{attribute:"another"}),condition&&/*#__PURE__*/React.createElement(Component,{attribute:"a value",another:value}));
+```

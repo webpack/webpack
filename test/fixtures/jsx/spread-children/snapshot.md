@@ -48,3 +48,15 @@ const sequence = <a>{...(b, c)}</a>;
 ```
 const spread=<a>{...b}{...[<c/>]}</a>;const sequence=<a>{...(b,c)}</a>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+SyntaxError: React has no spread children (1:18)
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+SyntaxError: React has no spread children (1:18)
+```

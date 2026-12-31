@@ -65,3 +65,24 @@ const mixed = (
 ```
 const quotes=<p>it's "quoted" and `ticked`</p>;const operators=<p>a / b /* no comment */ // nor this one (still text] = + ;</p>;const blank=<p></p>;const mixed=<p>one {two} three{four}</p>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+const quotes =
+  /*#__PURE__*/_jsx("p", { children: 'it\'s "quoted" and `ticked`' });
+const operators =
+  /*#__PURE__*/_jsx("p", {
+    children: "a / b /* no comment */ // nor this one (still text] = + ;",
+  });
+const blank = /*#__PURE__*/_jsx("p", {});
+const mixed =
+  /*#__PURE__*/_jsxs("p", { children: ["one ", two, " three", four] });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const quotes=/*#__PURE__*/React.createElement("p",null,'it\'s "quoted" and `ticked`');const operators=/*#__PURE__*/React.createElement("p",null,"a / b /* no comment */ // nor this one (still text] = + ;");const blank=/*#__PURE__*/React.createElement("p",null);const mixed=/*#__PURE__*/React.createElement("p",null,"one ",two," three",four);
+```

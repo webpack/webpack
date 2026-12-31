@@ -33,3 +33,16 @@ const tag = (
 ```
 const tag=<a b="c"{...d}>text</a>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+const tag = /*#__PURE__*/_jsx("a", { b: "c", ...d, children: "text" });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const tag=/*#__PURE__*/React.createElement("a",{b:"c",...d},"text");
+```

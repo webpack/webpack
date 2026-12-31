@@ -32,3 +32,19 @@ const c = <A.b />;
 ```
 enum A{b=1}const c=<A.b/>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+enum A {
+  b = 1,
+}
+const c = /*#__PURE__*/_jsx(A.b, {});
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+enum A{b=1}const c=/*#__PURE__*/React.createElement(A.b,null);
+```

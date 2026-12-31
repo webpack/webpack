@@ -162,3 +162,26 @@ export default <T,>(props: T) => <a {...props} />;
 ```
 const a=<b>{c as d}{e!}{f satisfies g}</b>as h;const b:C<D>=<e f={(g:h)=>g as i}/>;const c=d<e>(<f/>);const d=<e/>as any satisfies f;type G<T>=<U>(a:U)=>T;let e:<T>(a:T)=>T=<f/>;interface I{a:<T>()=>T}export default<T,>(props:T)=><a{...props}/>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsxs as _jsxs, jsx as _jsx } from "react/jsx-runtime";
+const a =
+  /*#__PURE__*/_jsxs("b", { children: [c as d, e!, f satisfies g] }) as h;
+const b: C<D> = /*#__PURE__*/_jsx("e", { f: (g: h) => g as i });
+const c = d<e>(/*#__PURE__*/_jsx("f", {}));
+const d = /*#__PURE__*/_jsx("e", {}) as any satisfies f;
+type G<T> = <U>(a: U) => T;
+let e: <T>(a: T) => T = /*#__PURE__*/_jsx("f", {});
+interface I {
+  a: <T>() => T;
+}
+export default <T,>(props: T) => /*#__PURE__*/_jsx("a", { ...props });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const a=/*#__PURE__*/React.createElement("b",null,c as d,e!,f satisfies g)as h;const b:C<D>=/*#__PURE__*/React.createElement("e",{f:(g:h)=>g as i});const c=d<e>(/*#__PURE__*/React.createElement("f",null));const d=/*#__PURE__*/React.createElement("e",null)as any satisfies f;type G<T>=<U>(a:U)=>T;let e:<T>(a:T)=>T=/*#__PURE__*/React.createElement("f",null);interface I{a:<T>()=>T}export default<T,>(props:T)=>/*#__PURE__*/React.createElement("a",props);
+```

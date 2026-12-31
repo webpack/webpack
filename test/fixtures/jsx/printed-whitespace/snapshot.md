@@ -378,3 +378,97 @@ const runs=<p>  two  spaces{a}   three   </p>;const spaces=<p> {a} {b}{" "}{" "}
 	one &#32; two 
 </p>;const blankLines=<ul><li/><li/>text text</ul>;const nested=<p><b>{" "}&#32;=</b>{" "}{a}</p>;const punctuation=<p><b>one</b>, <i>two</i>. <br/>! <br/>long <br/><i>three</i>({a})<br/>long<br/>!</p>;const inside=<p>two  spaces inside a line</p>;const after=<p>{a}  two spaces after</p>;const parted=<ul><li/><li/>{a}</ul>;const leading=<p>{" "}<b>one</b> text</p>;const trailing=<p><b>one</b> text{" "}</p>;const oneSpace=<p> <b/> </p>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsxs as _jsxs, jsx as _jsx } from "react/jsx-runtime";
+const runs =
+  /*#__PURE__*/_jsxs("p", { children: ["  two  spaces", a, "   three   "] });
+const spaces =
+  /*#__PURE__*/_jsxs("p", { children: [" ", a, " ", b, " ", " ", c, " "] });
+const spelled =
+  /*#__PURE__*/_jsxs("p", {
+    children: [
+      " ",
+      "one",
+      " ",
+      /*#__PURE__*/_jsx("b", { children: "two" }),
+      " ",
+      " ",
+      "three",
+      " "
+    ],
+  });
+const empty = [
+  /*#__PURE__*/_jsx("p", { children: " " }),
+  /*#__PURE__*/_jsx("p", { children: "  " }),
+  /*#__PURE__*/_jsx("p", { children: " " }),
+  /*#__PURE__*/_jsx("p", {})
+];
+const entities = /*#__PURE__*/_jsx("p", { children: " spelled out  text" });
+const beside = /*#__PURE__*/_jsx("p", { children: "one   two " });
+const blankLines =
+  /*#__PURE__*/_jsxs("ul", {
+    children: [
+      /*#__PURE__*/_jsx("li", {}),
+      /*#__PURE__*/_jsx("li", {}),
+      "text text"
+    ],
+  });
+const nested =
+  /*#__PURE__*/_jsxs("p", {
+    children: [
+      /*#__PURE__*/_jsxs("b", {
+        children: [" ", " ="],
+      }),
+      " ",
+      a
+    ],
+  });
+const punctuation =
+  /*#__PURE__*/_jsxs("p", {
+    children: [
+      /*#__PURE__*/_jsx("b", { children: "one" }),
+      ", ",
+      /*#__PURE__*/_jsx("i", { children: "two" }),
+      ". ",
+      /*#__PURE__*/_jsx("br", {}),
+      "! ",
+      /*#__PURE__*/_jsx("br", {}),
+      "long ",
+      /*#__PURE__*/_jsx("br", {}),
+      /*#__PURE__*/_jsx("i", { children: "three" }),
+      "(",
+      a,
+      ")",
+      /*#__PURE__*/_jsx("br", {}),
+      "long",
+      /*#__PURE__*/_jsx("br", {}),
+      "!"
+    ],
+  });
+const inside =
+  /*#__PURE__*/_jsx("p", { children: "two  spaces inside a line" });
+const after = /*#__PURE__*/_jsxs("p", { children: [a, "  two spaces after"] });
+const parted =
+  /*#__PURE__*/_jsxs("ul", {
+    children: [/*#__PURE__*/_jsx("li", {}), /*#__PURE__*/_jsx("li", {}), a],
+  });
+const leading =
+  /*#__PURE__*/_jsxs("p", {
+    children: [" ", /*#__PURE__*/_jsx("b", { children: "one" }), " text"],
+  });
+const trailing =
+  /*#__PURE__*/_jsxs("p", {
+    children: [/*#__PURE__*/_jsx("b", { children: "one" }), " text", " "],
+  });
+const oneSpace =
+  /*#__PURE__*/_jsxs("p", { children: [" ", /*#__PURE__*/_jsx("b", {}), " "] });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const runs=/*#__PURE__*/React.createElement("p",null,"  two  spaces",a,"   three   ");const spaces=/*#__PURE__*/React.createElement("p",null," ",a," ",b," "," ",c," ");const spelled=/*#__PURE__*/React.createElement("p",null," ","one"," ",/*#__PURE__*/React.createElement("b",null,"two")," "," ","three"," ");const empty=[/*#__PURE__*/React.createElement("p",null," "),/*#__PURE__*/React.createElement("p",null,"  "),/*#__PURE__*/React.createElement("p",null," "),/*#__PURE__*/React.createElement("p",null)];const entities=/*#__PURE__*/React.createElement("p",null," spelled out  text");const beside=/*#__PURE__*/React.createElement("p",null,"one   two ");const blankLines=/*#__PURE__*/React.createElement("ul",null,/*#__PURE__*/React.createElement("li",null),/*#__PURE__*/React.createElement("li",null),"text text");const nested=/*#__PURE__*/React.createElement("p",null,/*#__PURE__*/React.createElement("b",null," "," =")," ",a);const punctuation=/*#__PURE__*/React.createElement("p",null,/*#__PURE__*/React.createElement("b",null,"one"),", ",/*#__PURE__*/React.createElement("i",null,"two"),". ",/*#__PURE__*/React.createElement("br",null),"! ",/*#__PURE__*/React.createElement("br",null),"long ",/*#__PURE__*/React.createElement("br",null),/*#__PURE__*/React.createElement("i",null,"three"),"(",a,")",/*#__PURE__*/React.createElement("br",null),"long",/*#__PURE__*/React.createElement("br",null),"!");const inside=/*#__PURE__*/React.createElement("p",null,"two  spaces inside a line");const after=/*#__PURE__*/React.createElement("p",null,a,"  two spaces after");const parted=/*#__PURE__*/React.createElement("ul",null,/*#__PURE__*/React.createElement("li",null),/*#__PURE__*/React.createElement("li",null),a);const leading=/*#__PURE__*/React.createElement("p",null," ",/*#__PURE__*/React.createElement("b",null,"one")," text");const trailing=/*#__PURE__*/React.createElement("p",null,/*#__PURE__*/React.createElement("b",null,"one")," text"," ");const oneSpace=/*#__PURE__*/React.createElement("p",null," ",/*#__PURE__*/React.createElement("b",null)," ");
+```

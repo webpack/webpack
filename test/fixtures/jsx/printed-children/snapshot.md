@@ -336,3 +336,93 @@ const words=<p>some text that is long enough to take more than one line, {name},
 b <c d="e
 f"/></a>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+const words =
+  /*#__PURE__*/_jsxs("p", {
+    children: [
+      "some text that is long enough to take more than one line, ",
+      name,
+      ", with ",
+      /*#__PURE__*/_jsx("b", { children: "bold" }),
+      " words. The end"
+    ],
+  });
+const mapped =
+  /*#__PURE__*/_jsx("ul", {
+    children: items.map(
+      (item) => /*#__PURE__*/_jsx("li", { children: item.name }, item.id)
+    ),
+  });
+const long =
+  /*#__PURE__*/_jsx("ul", {
+    children: items.map(
+      (item) => /*#__PURE__*/_jsx(
+        Item,
+        { ...item, name: item.name, description: "long" },
+        item.id
+      )
+    ),
+  });
+const chained =
+  /*#__PURE__*/_jsx("ul", {
+    children: items?.map((item) => /*#__PURE__*/_jsx("li", {})),
+  });
+useEffect(
+  () => /*#__PURE__*/_jsx("div", {
+    className: "an attribute that is long",
+    children: "and some text that is long enough",
+  }),
+  [a, b]
+);
+useEffect(
+  () => /*#__PURE__*/_jsx("div", {
+    className: "an attribute that is long",
+    children: "and text long enough",
+  })
+);
+const template = /*#__PURE__*/_jsx("style", { jsx: true, children: `
+	a { color: red; }
+` });
+const tagged = /*#__PURE__*/_jsx("style", { children: css`a { color: red }` });
+const array = [
+  /*#__PURE__*/_jsx("a", {}),
+  /*#__PURE__*/_jsx(Component, {
+    attribute: "a value that is long",
+    another: value,
+    children: "some text",
+  })
+];
+const operand =
+  /*#__PURE__*/_jsxs("a", {
+    children: [
+      b.c,
+      d + e,
+      await f,
+      await /*#__PURE__*/_jsx("g", {}),
+      !h,
+      new I(),
+      import("j")
+    ],
+  });
+const object = {
+  key: /*#__PURE__*/_jsx(Component, {
+    attribute: "a value that is long",
+    another: value,
+    children: "some text",
+  }),
+};
+const verbatim =
+  /*#__PURE__*/_jsxs("a", {
+    children: ["  b ", /*#__PURE__*/_jsx("c", { d: "e\nf" })],
+  });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const words=/*#__PURE__*/React.createElement("p",null,"some text that is long enough to take more than one line, ",name,", with ",/*#__PURE__*/React.createElement("b",null,"bold")," words. The end");const mapped=/*#__PURE__*/React.createElement("ul",null,items.map(item=>/*#__PURE__*/React.createElement("li",{key:item.id},item.name)));const long=/*#__PURE__*/React.createElement("ul",null,items.map(item=>/*#__PURE__*/React.createElement(Item,{key:item.id,...item,name:item.name,description:"long"})));const chained=/*#__PURE__*/React.createElement("ul",null,items?.map(item=>/*#__PURE__*/React.createElement("li",null)));useEffect(()=>/*#__PURE__*/React.createElement("div",{className:"an attribute that is long"},"and some text that is long enough"),[a,b]);useEffect(()=>/*#__PURE__*/React.createElement("div",{className:"an attribute that is long"},"and text long enough"));const template=/*#__PURE__*/React.createElement("style",{jsx:true},`\n\ta { color: red; }\n`);const tagged=/*#__PURE__*/React.createElement("style",null,css`a { color: red }`);const array=[/*#__PURE__*/React.createElement("a",null),/*#__PURE__*/React.createElement(Component,{attribute:"a value that is long",another:value},"some text")];const operand=/*#__PURE__*/React.createElement("a",null,b.c,d+e,await f,await/*#__PURE__*/React.createElement("g",null),!h,new I,import("j"));const object={key:/*#__PURE__*/React.createElement(Component,{attribute:"a value that is long",another:value},"some text")};const verbatim=/*#__PURE__*/React.createElement("a",null,"  b ",/*#__PURE__*/React.createElement("c",{d:"e\nf"}));
+```

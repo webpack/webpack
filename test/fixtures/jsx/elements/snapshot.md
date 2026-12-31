@@ -88,3 +88,32 @@ const nested = (
 ```
 const empty=<a></a>;const closed=<a/>;const spaced=<a>b</a>;const nested=<ul><li>one</li><li><b>two</b> and <i>three</i></li></ul>;<a/>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+const empty = /*#__PURE__*/_jsx("a", {});
+const closed = /*#__PURE__*/_jsx("a", {});
+const spaced = /*#__PURE__*/_jsx("a", { children: "b" });
+const nested =
+  /*#__PURE__*/_jsxs("ul", {
+    children: [
+      /*#__PURE__*/_jsx("li", { children: "one" }),
+      /*#__PURE__*/_jsxs("li", {
+        children: [
+          /*#__PURE__*/_jsx("b", { children: "two" }),
+          " and ",
+          /*#__PURE__*/_jsx("i", { children: "three" })
+        ],
+      })
+    ],
+  });
+/*#__PURE__*/_jsx("a", {});
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const empty=/*#__PURE__*/React.createElement("a",null);const closed=/*#__PURE__*/React.createElement("a",null);const spaced=/*#__PURE__*/React.createElement("a",null,"b");const nested=/*#__PURE__*/React.createElement("ul",null,/*#__PURE__*/React.createElement("li",null,"one"),/*#__PURE__*/React.createElement("li",null,/*#__PURE__*/React.createElement("b",null,"two")," and ",/*#__PURE__*/React.createElement("i",null,"three")));/*#__PURE__*/React.createElement("a",null);
+```

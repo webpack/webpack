@@ -206,3 +206,48 @@ const patterns = [a < /b/, a < /b/.c, a << /b/, a <= /b/];
 ```
 f((<a/>)(b),new(<a/>),(<a/>)`x`,(<a/>).b,(<a/>)?.b,(<></>).c);class Component extends(<a/>){field=<a/>}const compared=[(<a/>)<b,a< <b/>,a< <></>,a+(<a/>)<b,a+!(<a/>)<b,typeof(<a/>)<b,<a/>+b<c,-a.b(<a/>)<c];const operated=[<a/><=b,<a/><<b,<a/>>b,a**<b/>,a&&<b/>,<a/>||b];const awaited=async()=>{await(<a/>)<b};const patterns=[a< /b/,a< /b/.c,a<</b/,a<=/b/];
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx, Fragment as _Fragment } from "react/jsx-runtime";
+f(
+  (/*#__PURE__*/_jsx("a", {}))(b),
+  new (/*#__PURE__*/_jsx("a", {}))(),
+  (/*#__PURE__*/_jsx("a", {}))`x`,
+  (/*#__PURE__*/_jsx("a", {})).b,
+  (/*#__PURE__*/_jsx("a", {}))?.b,
+  (/*#__PURE__*/_jsx(_Fragment, {})).c
+);
+class Component extends(/*#__PURE__*/_jsx("a", {})){
+  field = /*#__PURE__*/_jsx("a", {});
+}
+const compared = [
+  /*#__PURE__*/_jsx("a", {}) < b,
+  a < /*#__PURE__*/_jsx("b", {}),
+  a < /*#__PURE__*/_jsx(_Fragment, {}),
+  a + /*#__PURE__*/_jsx("a", {}) < b,
+  a + !/*#__PURE__*/_jsx("a", {}) < b,
+  typeof /*#__PURE__*/_jsx("a", {}) < b,
+  /*#__PURE__*/_jsx("a", {}) + b < c,
+  -a.b(/*#__PURE__*/_jsx("a", {})) < c
+];
+const operated = [
+  /*#__PURE__*/_jsx("a", {}) <= b,
+  /*#__PURE__*/_jsx("a", {}) << b,
+  /*#__PURE__*/_jsx("a", {}) > b,
+  a ** /*#__PURE__*/_jsx("b", {}),
+  a && /*#__PURE__*/_jsx("b", {}),
+  /*#__PURE__*/_jsx("a", {}) || b
+];
+const awaited = async () => {
+  await /*#__PURE__*/_jsx("a", {}) < b;
+};
+const patterns = [a < /b/, a < /b/.c, a << /b/, a <= /b/];
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+f((/*#__PURE__*/React.createElement("a",null))(b),new(/*#__PURE__*/React.createElement("a",null)),(/*#__PURE__*/React.createElement("a",null))`x`,(/*#__PURE__*/React.createElement("a",null)).b,(/*#__PURE__*/React.createElement("a",null))?.b,(/*#__PURE__*/React.createElement(React.Fragment,null)).c);class Component extends(/*#__PURE__*/React.createElement("a",null)){field=/*#__PURE__*/React.createElement("a",null)}const compared=[/*#__PURE__*/React.createElement("a",null)<b,a< /*#__PURE__*/React.createElement("b",null),a< /*#__PURE__*/React.createElement(React.Fragment,null),a+/*#__PURE__*/React.createElement("a",null)<b,a+!/*#__PURE__*/React.createElement("a",null)<b,typeof/*#__PURE__*/React.createElement("a",null)<b,/*#__PURE__*/React.createElement("a",null)+b<c,-a.b(/*#__PURE__*/React.createElement("a",null))<c];const operated=[/*#__PURE__*/React.createElement("a",null)<=b,/*#__PURE__*/React.createElement("a",null)<<b,/*#__PURE__*/React.createElement("a",null)>b,a**/*#__PURE__*/React.createElement("b",null),a&&/*#__PURE__*/React.createElement("b",null),/*#__PURE__*/React.createElement("a",null)||b];const awaited=async()=>{await/*#__PURE__*/React.createElement("a",null)<b};const patterns=[a< /b/,a< /b/.c,a<</b/,a<=/b/];
+```

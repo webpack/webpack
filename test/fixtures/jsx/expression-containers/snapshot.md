@@ -105,3 +105,35 @@ const objects = (
 ```
 const empty=<a>{}{}{}{}</a>;const expressions=<a>{b}{(c,d)}{(e,f)}{"}"}{`${<g>{`h`}</g>}`}</a>;const objects=<a>{{b:{}}}{function(){return/}/}}</a>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+const empty = /*#__PURE__*/_jsx("a", {});
+const expressions =
+  /*#__PURE__*/_jsxs("a", {
+    children: [
+      b,
+      (c, d),
+      (e, f),
+      "}",
+      `${/*#__PURE__*/_jsx("g", { children: `h` })}`
+    ],
+  });
+const objects =
+  /*#__PURE__*/_jsxs("a", {
+    children: [
+      { b: {} },
+      function () {
+        return /}/;
+      }
+    ],
+  });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const empty=/*#__PURE__*/React.createElement("a",null);const expressions=/*#__PURE__*/React.createElement("a",null,b,(c,d),(e,f),"}",`${/*#__PURE__*/React.createElement("g",null,`h`)}`);const objects=/*#__PURE__*/React.createElement("a",null,{b:{}},function(){return/}/});
+```

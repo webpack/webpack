@@ -1,0 +1,13 @@
+const key = <a b={1} key="c" d />;
+const keyBefore = <a key={b} {...c} />;
+const keyAfter = <a {...b} key="c">{d}{e}</a>;
+const spread = <a {...b} />;
+const between = <a b {...c} d="e" />;
+const inline = <a {...{ b, c: 1, d() {}, ...e, "f-g": 2 }} h />;
+const inlinedAlone = <a {...{ b: 1 }} />;
+const prototype = <a {...{ __proto__: b }} />;
+const quotedPrototype = <a {...{ "__proto__": b, c }} d />;
+const ownPrototype = <a {...{ ["__proto__"]: b }} />;
+const prototypeProp = <a __proto__={b} />;
+const spreadElement = <a {...<b />} />;
+const reserved = <a __self={b} __source={c} d />;

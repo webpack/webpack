@@ -164,3 +164,33 @@ break"
 const plain=<a b c-d e:f/>;const strings=<a b="c"d="e"f="'"g='"'h=""i=""/>;const values=<a b={c}d={{e:1}}f={()=><g/>}/>;const elements=<a b=<c/>d=<></>e=<f>g</f>/>;const spread=<a{...b}c{...{d:d,...e}}{...f}/>;const assigned=<a b="c"d={e}/>;const escapes=<a b="\n"c="\"d="line
 break"/>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx, Fragment as _Fragment } from "react/jsx-runtime";
+const plain = /*#__PURE__*/_jsx("a", { b: true, "c-d": true, "e:f": true });
+const strings =
+  /*#__PURE__*/_jsx("a", { b: "c", d: "e", f: "'", g: '"', h: "", i: "" });
+const values =
+  /*#__PURE__*/_jsx("a", {
+    b: c,
+    d: { e: 1 },
+    f: () => /*#__PURE__*/_jsx("g", {}),
+  });
+const elements =
+  /*#__PURE__*/_jsx("a", {
+    b: /*#__PURE__*/_jsx("c", {}),
+    d: /*#__PURE__*/_jsx(_Fragment, {}),
+    e: /*#__PURE__*/_jsx("f", { children: "g" }),
+  });
+const spread = /*#__PURE__*/_jsx("a", { ...b, c: true, d: d, ...e, ...f });
+const assigned = /*#__PURE__*/_jsx("a", { b: "c", d: e });
+const escapes = /*#__PURE__*/_jsx("a", { b: "\\n", c: "\\", d: "line\nbreak" });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const plain=/*#__PURE__*/React.createElement("a",{b:true,"c-d":true,"e:f":true});const strings=/*#__PURE__*/React.createElement("a",{b:"c",d:"e",f:"'",g:'"',h:"",i:""});const values=/*#__PURE__*/React.createElement("a",{b:c,d:{e:1},f:()=>/*#__PURE__*/React.createElement("g",null)});const elements=/*#__PURE__*/React.createElement("a",{b:/*#__PURE__*/React.createElement("c",null),d:/*#__PURE__*/React.createElement(React.Fragment,null),e:/*#__PURE__*/React.createElement("f",null,"g")});const spread=/*#__PURE__*/React.createElement("a",{...b,c:true,d:d,...e,...f});const assigned=/*#__PURE__*/React.createElement("a",{b:"c",d:e});const escapes=/*#__PURE__*/React.createElement("a",{b:"\\n",c:"\\",d:"line\nbreak"});
+```

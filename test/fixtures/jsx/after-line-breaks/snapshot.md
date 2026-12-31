@@ -53,3 +53,25 @@ const third = <b />;
 ```
 function first(){let a;<b/>}const second=<a/>;const third=<b/>;{third}<c/>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+function first() {
+  let a;
+  /*#__PURE__*/_jsx("b", {});
+}
+const second = /*#__PURE__*/_jsx("a", {});
+const third = /*#__PURE__*/_jsx("b", {});
+{
+  third;
+}
+/*#__PURE__*/_jsx("c", {});
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+function first(){let a;/*#__PURE__*/React.createElement("b",null)}const second=/*#__PURE__*/React.createElement("a",null);const third=/*#__PURE__*/React.createElement("b",null);{third}/*#__PURE__*/React.createElement("c",null);
+```

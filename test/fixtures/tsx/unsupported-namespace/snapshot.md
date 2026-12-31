@@ -101,3 +101,29 @@ const u = <A.b />;
 ```
 namespace A{const b=<c>it's )</c>;export let d=e?<f g={"}"}/>:<T,>(h:T)=><i>)</i>;class J{k=<l>it's )</l>;m=n<o}if(p<q)r(<s>{t}</s>)}const u=<A.b/>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+namespace A {
+  const b = /*#__PURE__*/_jsx("c", { children: "it's )" });
+  export let d =
+    e ? /*#__PURE__*/_jsx("f", { g: "}" }) : <T,>(h: T) => /*#__PURE__*/_jsx(
+      "i",
+      { children: ")" }
+    );
+  class J {
+    k = /*#__PURE__*/_jsx("l", { children: "it's )" });
+    m = n < o;
+  }
+  if (p < q) r(/*#__PURE__*/_jsx("s", { children: t }));
+}
+const u = /*#__PURE__*/_jsx(A.b, {});
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+namespace A{const b=/*#__PURE__*/React.createElement("c",null,"it's )");export let d=e?/*#__PURE__*/React.createElement("f",{g:"}"}):<T,>(h:T)=>/*#__PURE__*/React.createElement("i",null,")");class J{k=/*#__PURE__*/React.createElement("l",null,"it's )");m=n<o}if(p<q)r(/*#__PURE__*/React.createElement("s",null,t))}const u=/*#__PURE__*/React.createElement(A.b,null);
+```

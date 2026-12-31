@@ -1889,6 +1889,8 @@ const collectNodeTables = () => {
 	};
 	// JSX's before TypeScript's: a JavaScript tree's flags hold 16 bits
 	for (const table of [NODE_TYPES, JSX_NODE_TYPES, TYPESCRIPT_NODE_TYPES]) {
+		// A call a plugin marks as doing nothing but answer, no field of ESTree's.
+		if (table === TYPESCRIPT_NODE_TYPES) flags.pure = 1 << flagCount++;
 		for (const name of Object.keys(table)) {
 			types[name] = Object.keys(types).length + 1;
 			number(table[name]);

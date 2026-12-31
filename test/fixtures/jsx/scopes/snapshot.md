@@ -94,3 +94,33 @@ function shadow(Component) {
 ```
 import{Component,unused,item}from"module";const local=<Component item={item}><Component.Part/></Component>;const page=<item><item-list/><item:part/><unresolved.part/></item>;const global=<Unresolved/>;function shadow(Component){return<Component/>}
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { Component, unused, item } from "module";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+const local =
+  /*#__PURE__*/_jsx(Component, {
+    item: item,
+    children: /*#__PURE__*/_jsx(Component.Part, {}),
+  });
+const page =
+  /*#__PURE__*/_jsxs("item", {
+    children: [
+      /*#__PURE__*/_jsx("item-list", {}),
+      /*#__PURE__*/_jsx("item:part", {}),
+      /*#__PURE__*/_jsx(unresolved.part, {})
+    ],
+  });
+const global = /*#__PURE__*/_jsx(Unresolved, {});
+function shadow(Component) {
+  return /*#__PURE__*/_jsx(Component, {});
+}
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+import{Component,unused,item}from"module";const local=/*#__PURE__*/React.createElement(Component,{item:item},/*#__PURE__*/React.createElement(Component.Part,null));const page=/*#__PURE__*/React.createElement("item",null,/*#__PURE__*/React.createElement("item-list",null),/*#__PURE__*/React.createElement("item:part",null),/*#__PURE__*/React.createElement(unresolved.part,null));const global=/*#__PURE__*/React.createElement(Unresolved,null);function shadow(Component){return/*#__PURE__*/React.createElement(Component,null)}
+```

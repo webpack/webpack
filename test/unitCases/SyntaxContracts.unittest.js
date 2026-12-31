@@ -166,7 +166,13 @@ const FACADES = [
 		() => require("../../lib/javascript/syntax"),
 		require("../../lib/javascript/syntax-parser"),
 		require("../../lib/javascript/syntax-printer"),
-		["compressionPlugin", "manglePlugin", "scopes", "toEstreeObject"]
+		[
+			"compressionPlugin",
+			"jsxPlugin",
+			"manglePlugin",
+			"scopes",
+			"toEstreeObject"
+		]
 	],
 	[
 		"markdown",

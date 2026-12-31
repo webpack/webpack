@@ -54,3 +54,19 @@ const constant = <const a />;
 ```
 const attribute=<T extends/>;const valued=<T extends="a"/>;const closed=<T extends>a</T>;const constant=<const a/>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+const attribute = /*#__PURE__*/_jsx(T, { extends: true });
+const valued = /*#__PURE__*/_jsx(T, { extends: "a" });
+const closed = /*#__PURE__*/_jsx(T, { extends: true, children: "a" });
+const constant = /*#__PURE__*/_jsx("const", { a: true });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const attribute=/*#__PURE__*/React.createElement(T,{extends:true});const valued=/*#__PURE__*/React.createElement(T,{extends:"a"});const closed=/*#__PURE__*/React.createElement(T,{extends:true},"a");const constant=/*#__PURE__*/React.createElement("const",{a:true});
+```

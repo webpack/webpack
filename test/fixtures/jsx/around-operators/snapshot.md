@@ -119,3 +119,34 @@ const templates = `${<a>`</a>}`;
 ```
 const divided=<a/>/2/3;const less=a<b;const chained=(<a>b</a>).props(<c/>)[d];const either=a?<b>:</b>:<c>?</c>;const both=a&&<b/>||<c/>;const calls=f(<a/>,/b/g,<c>/d/</c>);const templates=`${<a>`</a>}`;<a/>/b/g;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+const divided = /*#__PURE__*/_jsx("a", {}) / 2 / 3;
+const less = a < b;
+const chained =
+  (/*#__PURE__*/_jsx("a", { children: "b" })).props(/*#__PURE__*/_jsx("c", {}))[
+    d
+  ];
+const either =
+  a ? /*#__PURE__*/_jsx("b", { children: ":" }) : /*#__PURE__*/_jsx("c", {
+    children: "?",
+  });
+const both = a && /*#__PURE__*/_jsx("b", {}) || /*#__PURE__*/_jsx("c", {});
+const calls =
+  f(
+    /*#__PURE__*/_jsx("a", {}),
+    /b/g,
+    /*#__PURE__*/_jsx("c", { children: "/d/" })
+  );
+const templates = `${/*#__PURE__*/_jsx("a", { children: "`" })}`;
+/*#__PURE__*/_jsx("a", {}) / b / g;
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const divided=/*#__PURE__*/React.createElement("a",null)/2/3;const less=a<b;const chained=(/*#__PURE__*/React.createElement("a",null,"b")).props(/*#__PURE__*/React.createElement("c",null))[d];const either=a?/*#__PURE__*/React.createElement("b",null,":"):/*#__PURE__*/React.createElement("c",null,"?");const both=a&&/*#__PURE__*/React.createElement("b",null)||/*#__PURE__*/React.createElement("c",null);const calls=f(/*#__PURE__*/React.createElement("a",null),/b/g,/*#__PURE__*/React.createElement("c",null,"/d/"));const templates=`${/*#__PURE__*/React.createElement("a",null,"`")}`;/*#__PURE__*/React.createElement("a",null)/b/g;
+```
