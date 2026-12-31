@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const vm = require("vm");
 const acorn = require("acorn");
 
 const page = fs
@@ -61,11 +62,19 @@ it("merges the scripts a page carries itself, except where names clash", () => {
 		.slice(1)
 		.map((part) => part.slice(0, part.indexOf("</script>")));
 
-	expect(merged).toHaveLength(3);
 	expect(new Function(`${merged[0]};return order;`)()).toEqual([
 		"first",
 		"second"
 	]);
 	expect(merged[1]).toContain("clash");
 	expect(merged[2]).toContain("clash");
+
+	// Each classic script gets its own global declaration instantiation.
+	// Earlier calls and global-object reads must not observe later declarations.
+	/** @type {(string | number | boolean)[]} */
+	const results = [];
+	const context = vm.createContext({ results });
+	for (const body of merged.slice(3)) vm.runInContext(body, context);
+	expect(results).toEqual(["undefined", 7, false, 7, 1, 2]);
+	expect(merged).toHaveLength(9);
 });

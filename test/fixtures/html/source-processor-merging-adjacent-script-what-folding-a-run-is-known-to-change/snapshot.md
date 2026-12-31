@@ -28,10 +28,3 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <script>log(typeof f)</script><script>function f(){}</script>
 ```
-
-## prints {"mode":"minify","mergeScripts":true}: code
-
-```
-<script>log(typeof f)
-;function f(){}</script>
-```
