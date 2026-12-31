@@ -36,7 +36,10 @@ const {
 } = require("../../helpers/syntaxInvariants/jsx");
 const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
 const { mapReports } = require("../../helpers/syntaxInvariants/sourceMaps");
-const { printTree } = require("../../helpers/syntaxInvariants/treePrints");
+const {
+	mapAnchors,
+	printTree
+} = require("../../helpers/syntaxInvariants/treePrints");
 const {
 	normalizeTree,
 	supportsTypescriptEstree,
@@ -238,9 +241,12 @@ for (const { lang, entries, goal, invariants } of [
 							expect(printTree(visited, "minify", { typescript })).toBe(
 								printTree(printed, "minify", { typescript })
 							);
-							expect(mapReports(code, map, source, { names: false })).toEqual(
-								[]
-							);
+							expect(
+								mapReports(code, map, source, {
+									names: false,
+									anchors: mapAnchors(code, source, goal)
+								})
+							).toEqual([]);
 							// Read without `jsx`, an element would be refused.
 							trees.push(printTree(printed, "minify", { typescript }));
 						}
@@ -602,6 +608,18 @@ describe("JSX", () => {
 				{ runtime: "classic", pragmaFrag: "b." },
 				"The JSX pragmaFrag is a name or a path of them",
 				0
+			],
+			[
+				"calls-by-options",
+				{ runtime: "classic", pragma: "class.b" },
+				"The JSX pragma is a name or a path of them",
+				0
+			],
+			[
+				"calls-by-options",
+				{ runtime: "classic", pragmaFrag: "await.b" },
+				"The JSX pragmaFrag is a name or a path of them",
+				0
 			]
 		];
 		for (const [name, options, message, pos] of refused) {
@@ -640,8 +658,8 @@ describe("JSX", () => {
 				'import{Fragment as _Fragment,jsxDEV as _jsxDEV}from"d/jsx-dev-runtime";const calls=_jsxDEV(A,{children:[c,_jsxDEV(_Fragment,{},void 0,false)]},"b",true);'
 			],
 			[
-				{ runtime: "classic", pragma: "this.d", pragmaFrag: "e.F" },
-				'const calls=this.d(A,{key:"b"},c,this.d(e.F,null));'
+				{ runtime: "classic", pragma: "this.class", pragmaFrag: "e.F" },
+				'const calls=this.class(A,{key:"b"},c,this.class(e.F,null));'
 			]
 		];
 		for (const [options, expected] of calls) {
@@ -649,14 +667,51 @@ describe("JSX", () => {
 		}
 	});
 
-	it("reads a member of a word only a module reserves in a script", () => {
-		const source = fixture("jsx", "calls-refused-reserved-name");
+	it("reads a member of a word where no scope of a script reserves it", () => {
+		/**
+		 * @param {string} name a fixture's name
+		 * @returns {string} its calls as a script, or the error
+		 */
+		const inScript = (name) =>
+			printOrError(
+				() =>
+					new SourceProcessor()
+						.use(jsxPlugin({ runtime: "classic", pragma: "h" }))
+						.process(fixture("jsx", name), {
+							mode: "minify",
+							jsx: true,
+							sourceType: "script"
+						}).code
+			);
+		expect(inScript("calls-reserved-names-in-script")).toBe(
+			"const names=[h(await.a,null),h(yield.a,null),h(let.a,null),h(package.a,null)];async function outer(){function inner(){return h(await.a,null)}}function*generate(){return()=>h(yield.a,null)}"
+		);
+		expect(inScript("calls-after-an-empty-directive")).toBe(
+			'"";"use strict";const calls=h("a",null);'
+		);
+		for (const [name, word] of [
+			["calls-refused-await-in-async", "await"],
+			["calls-refused-await-in-static-block", "await"],
+			["calls-refused-yield-in-generator", "yield"],
+			["calls-refused-strict-name-in-class", "static"],
+			["calls-refused-strict-name-in-function", "package"]
+		]) {
+			expect(inScript(name)).toContain(`\`${word}\` is no name of a variable`);
+		}
+	});
+
+	it("requires its runtime after an empty directive", () => {
 		expect(
 			new SourceProcessor()
-				.use(jsxPlugin({ runtime: "classic" }))
-				.process(source, { mode: "minify", jsx: true, sourceType: "script" })
-				.code
-		).toBe("const calls=/*#__PURE__*/React.createElement(await.a,null);");
+				.use(jsxPlugin({ pure: false }))
+				.process(fixture("jsx", "calls-after-an-empty-directive"), {
+					mode: "minify",
+					jsx: true,
+					sourceType: "script"
+				}).code
+		).toBe(
+			'"";"use strict";var _jsxRuntime=require("react/jsx-runtime");const calls=_jsxRuntime.jsx("a",{});'
+		);
 	});
 
 	it("lets a file's comments choose the other runtime than the options", () => {
@@ -759,17 +814,26 @@ describe("JSX", () => {
 	const CALLED_OTHERWISE = [
 		"attributes: refused by Babel",
 		"calls-by-comments: refused by Babel",
-		"calls-children: other calls",
-		"calls-comments-on-a-line: other calls",
+		"calls-children:  \\n for ",
+		'calls-comments-on-a-line: const calls=h.x(Fragment,null,h.x("a",null) for import{jsx as _jsx,Fragment as _Fragment}from"react/jsx-runtime";const calls=_jsx(_Fragment,{children:_jsx("a",{})}',
+		"calls-comments-on-a-line: h.x(Fragment,null,h.x for React.createElement(React.Fragment,null,React.createElement",
+		'calls-comments-on-a-line: const calls=h.x(Fragment,null,h.x("a",null) for import{jsxDEV as _jsxDEV,Fragment as _Fragment}from"a/jsx-dev-runtime";const calls=_jsxDEV(_Fragment,{children:_jsxDEV("a",{},void 0,false)},void 0,false',
+		"calls-comments-on-a-line: h.x(Fragment,null,h.x for b.c(d,null,b.c",
 		"calls-components: refused by Babel",
 		"calls-import-source-by-comment: refused by Babel",
-		"calls-keys-and-spreads: other calls",
+		'calls-keys-and-spreads: ["__proto__"] for __proto__',
+		"calls-refused-await-in-async: refused by webpack",
+		"calls-refused-await-in-static-block: refused by webpack",
 		"calls-refused-name: refused by webpack",
 		"calls-refused-name-with-hyphen: refused by webpack",
 		"calls-refused-reserved-name: refused by webpack",
+		"calls-refused-strict-name-in-class: refused by webpack",
+		"calls-refused-strict-name-in-function: refused by webpack",
+		"calls-refused-yield-in-generator: refused by webpack",
+		"calls-reserved-names-in-script: refused by webpack",
 		"code-points: refused by Babel",
 		"expression-containers: refused by Babel",
-		"printed-whitespace: other calls"
+		"printed-whitespace:  spelled out  for spelled out"
 	];
 
 	(supportsBabel() ? it : it.skip)(
@@ -808,10 +872,23 @@ describe("JSX", () => {
 							`${name}: refused by ${refuses ? "webpack" : "Babel"}`
 						);
 					}
-				} else if (
-					printTree(printed, "minify", {}) !== printTree(code, "minify", {})
-				) {
-					otherwise.add(`${name}: other calls`);
+				} else {
+					const ours = printTree(printed, "minify", {});
+					const theirs = printTree(code, "minify", {});
+					if (ours === theirs) continue;
+					// All from the first difference to the last is held.
+					let start = 0;
+					while (ours[start] === theirs[start]) start++;
+					let end = 0;
+					while (
+						end < Math.min(ours.length, theirs.length) - start &&
+						ours[ours.length - 1 - end] === theirs[theirs.length - 1 - end]
+					) {
+						end++;
+					}
+					otherwise.add(
+						`${name}: ${ours.slice(start, ours.length - end)} for ${theirs.slice(start, theirs.length - end)}`
+					);
 				}
 			}
 			expect([...otherwise]).toEqual(CALLED_OTHERWISE);

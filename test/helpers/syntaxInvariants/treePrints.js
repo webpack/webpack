@@ -405,4 +405,4 @@ const treePrinters = (goal) => (source) => {
 	);
 };
 
-module.exports = { FULL_PRINT_RELATION, printTree, treePrinters };
+module.exports = { FULL_PRINT_RELATION, mapAnchors, printTree, treePrinters };
