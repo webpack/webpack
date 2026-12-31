@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+	<style>
+		<![CDATA[<!--
+		.\61 { fill: red /* note */ url(#p) }
+		.b:FIRST-CHILD, [data-x="<"] { stroke: r\65 d !IMPORTANT; 1x: 1 }
+		rect:not( .c ) { opacity: calc(1 - .5) }
+		-->]]>
+	</style>
+	<rect class="a" width="1" height="1"/>
+	<rect class="b c" data-x="&lt;" width="2" height="1" style="f\69ll: blue; opacity"/>
+</svg>

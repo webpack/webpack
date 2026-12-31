@@ -32,7 +32,7 @@ Document[0,119]
 ## prints {"mode":"minify","collapseWhitespace":true,"inlineSvgStyles":true}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg"><style>path/**/.a { fill: red }</style><path class="a" d="M0 0h1"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h1" style="fill:red"/></svg>
 ```
 
 ## prints {"mode":"copy"}: code

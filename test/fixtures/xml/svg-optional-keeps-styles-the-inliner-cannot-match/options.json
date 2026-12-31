@@ -1,0 +1,7 @@
+[
+	{
+		"mode": "minify",
+		"collapseWhitespace": true,
+		"inlineSvgStyles": true
+	}
+]
