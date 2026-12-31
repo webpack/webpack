@@ -1,18 +1,22 @@
 {
   "name": "webpack-example-expo-router",
   "private": true,
+  "main": "expo-router/entry",
   "scripts": {
     "build": "node scripts/build.js",
     "build:ssr": "node scripts/build.js --ssr",
     "start": "node scripts/server.js",
     "dev": "node scripts/server.js --dev",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:native": "expo export --platform ios --platform android --output-dir dist/native",
+    "test": "node --test test/run.js"
   },
   "dependencies": {
     "@babel/core": "^7.29.0",
     "@expo/cli": "58.1.27",
     "@expo/metro-runtime": "58.0.19",
     "@expo/router-server": "58.0.28",
+    "@pmmmwh/react-refresh-webpack-plugin": "0.6.3",
     "@types/react": "19.3.4",
     "babel-loader": "10.1.1",
     "babel-preset-expo": "58.0.32",
@@ -30,6 +34,10 @@
     "react-native-screens": "4.31.0",
     "react-native-web": "0.22.0",
     "react-server-dom-webpack": "19.3.1",
-    "typescript": "7.1.2"
+    "typescript": "7.1.2",
+    "webpack-hot-middleware": "2.26.1"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
   }
 }

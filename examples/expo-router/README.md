@@ -1,6 +1,6 @@
 # Expo Router
 
-An [Expo Router](https://docs.expo.dev/router/introduction/) web app built by webpack instead of Metro, with the server features included. Nothing of Expo's is reimplemented: webpack bundles Expo's own packages, `@expo/router-server` renders the pages and `expo-server` answers the requests.
+An [Expo Router](https://docs.expo.dev/router/introduction/) app whose web version is built by webpack instead of Metro, with the server features included. iOS and Android use the same source files. Little of Expo's is reimplemented: webpack bundles Expo's own packages, `@expo/router-server` renders the pages and `expo-server` answers the requests.
 
 ## Running it
 
@@ -10,19 +10,24 @@ This example has its own dependencies (about 700 MB). Install webpack's first (`
 npm install
 npm run build      # static pages; "npm run build:ssr" renders them on each request instead
 npm start          # http://localhost:3000
-npm run dev        # rebuilds on every change; reload the page to see it
+npm run dev        # Fast Refresh, and server components update in place
 npm run typecheck  # after a build, which writes the route types
+npm test           # builds every mode and checks it over HTTP and in Chromium
+npm run build:native  # iOS and Android bundles in dist/native, built by Metro
 ```
 
-It needs Node.js 22 or later. In your own project, replace `require("../../")` and `require("../../../")` with `require("webpack")`.
+It needs Node.js 22 or later, and `npx playwright install chromium` before the first `npm test`. In your own project, replace `require("../../")` and `require("../../../")` with `require("webpack")`.
 
 ## Features
 
 | Feature                                                     | See                                | How webpack does it                                                                               |
 | ----------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
 | File-based routes, layouts, tabs, groups, dynamic routes    | `app/`                             | `require.context` in Expo's own code                                                              |
-| Async routes, one chunk for each route                      | `/_expo/static/js`                 | `require.context` in `"lazy"` mode, which webpack supports without a custom loader                |
-| React Server Components                                     | `actions/render-feed.tsx`, `/feed` | the `rsc` build with the `react-server` condition; the client build lists the chunks of `client/` |
+| Async routes, one chunk for each route                      | `/_expo/static/js`                 | `runtime/routes.js`: `require.context` in `"lazy"` mode, and in `"weak"` mode for the routes a page has already loaded, so that hydration keeps its HTML |
+| React Server Components                                     | `actions/render-feed.tsx`, `/feed` | the `rsc` build with the `react-server` condition; the client build lists the chunk of every `"use client"` file |
+| Server components in the HTML, hydrated without a request | `components/server-component.web.tsx` | `runtime/server-reference.js` runs the server function in the same process while the page renders |
+| Fast Refresh | `npm run dev` | `react-refresh` and `webpack-hot-middleware`; `runtime/hot.js` requests server components again when only they changed |
+| `"use client"` and `"use server"` files in any folder | `components/`, `actions/` | `scripts/directive-loader.js` finds them by their content |
 | Server functions (`"use server"`)                           | `actions/likes.ts`                 | `runtime/flight.js`, added as an API route                                                        |
 | Static pages at build time, `generateStaticParams`          | `app/(tabs)/posts/[id].tsx`        | `scripts/build.js` renders every route with the `server` build                                    |
 | Server rendering on each request                            | `npm run build:ssr`                | the same `server` build, loaded by `expo-server`                                                  |
@@ -38,15 +43,13 @@ It needs Node.js 22 or later. In your own project, replace `require("../../")` a
 
 | Build    | Target | Output                                         | Contains                                             |
 | -------- | ------ | ---------------------------------------------- | ---------------------------------------------------- |
-| `client` | `web`  | `dist/client`, served as is                    | the app, one chunk for each route and `client/` file |
+| `client` | `web`  | `dist/client`, served as is                    | the app, one chunk for each route and `"use client"` file |
 | `server` | `node` | `dist/server/_expo/{server,functions,loaders}` | the renderer, API routes, middleware, loaders        |
 | `rsc`    | `node` | `dist/server/_expo/functions/_flight`          | server functions and server components               |
 
 ## Limits
 
 - **Server components are returned from server functions**, Expo's `reactServerFunctions` mode. It works with `Stack`, `Tabs` and static pages; in the other mode, where routes themselves are server components, Expo Router has no `Stack` or `Tabs` yet.
-- Server components are requested after hydration, so the static HTML holds their fallback.
-- Files with `"use client"` that server components use go in `client/`, files with `"use server"` in `actions/`.
-- Development has no Fast Refresh; reload the page.
-- Web only. iOS and Android still need Metro.
-- Expo doesn't support webpack for Expo Router, and this example uses internal files of its packages, so their versions are pinned. Expect changes when you update them.
+- iOS and Android are built by Metro (`npm run build:native`), because webpack doesn't produce bundles for their JavaScript engine. A native app also needs the server that Metro exports: the one in `dist/server` only knows the client components of the web build.
+- A server component changes with Fast Refresh and keeps the state of the page; a changed loader reloads the page.
+- Expo doesn't support webpack for Expo Router, and this example uses internal files of its packages, so their versions are pinned. Run `npm test` after you update them.

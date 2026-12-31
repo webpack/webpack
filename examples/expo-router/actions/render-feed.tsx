@@ -1,8 +1,8 @@
 "use server";
 
 import { Suspense } from "react";
-import { LikeButton } from "../client/like-button";
-import { Text, View } from "../client/ui";
+import { LikeButton } from "../components/like-button";
+import { Link, Text, View } from "../components/ui";
 import { getPosts } from "../lib/database";
 
 /** An async server component: it reads the database and never ships to the browser. */
@@ -10,7 +10,7 @@ async function Feed() {
 	const posts = await getPosts();
 	return posts.map((post) => (
 		<View key={post.id} testID={`feed-${post.id}`}>
-			<Text>{post.title}</Text>
+			<Link href={{ pathname: "/posts/[id]", params: { id: post.id } }}>{post.title}</Link>
 			<LikeButton id={post.id} />
 		</View>
 	));

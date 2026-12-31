@@ -1,5 +1,7 @@
-import "expo-router/entry-classic";
+// Gives every "use client" file a chunk for server components to refer to.
+import "./client-files";
+import { readPayloads } from "../components/payloads";
 
-// Never called. It gives every "use client" file a chunk for server components to refer to.
-export const loadClientReference = (request) =>
-	import(/* webpackChunkName: "client-[request]" */ `../client/${request}`);
+if (process.env.NODE_ENV === "development") require("./hot");
+
+readPayloads().then(() => require("expo-router/entry-classic"));

@@ -39,7 +39,8 @@ const bundled = (directory, file) =>
 
 /** Sorts URLs into the shape Expo's renderer takes. */
 const toAssets = (urls) => {
-	const unique = [...new Set(urls)];
+	// hot updates are for pages that are already open
+	const unique = [...new Set(urls)].filter((url) => !url.endsWith(".hot-update.js"));
 	return {
 		css: unique.filter((url) => url.endsWith(".css")).map((href) => ({ type: "css", href })),
 		js: unique.filter((url) => url.endsWith(".js"))
@@ -86,12 +87,13 @@ const exportApp = async ({ ssr = false } = {}) => {
 		const { css, js } = toAssets(urls);
 		route.assets = {
 			css: css.filter(({ href }) => !assets.css.some((asset) => asset.href === href)),
-			js: js.filter((url) => !assets.js.includes(url))
+			// Routes go before the entry, so that hydration finds them loaded.
+			js: [...js.filter((url) => !assets.js.includes(url)), ...assets.js]
 		};
 	}
 
 	if (ssr) {
-		manifest.assets = assets;
+		manifest.assets = { css: assets.css, js: [] };
 		manifest.rendering = { mode: "ssr", file: "_expo/server/render.js" };
 	} else {
 		// These include one page for each entry of `generateStaticParams`.
@@ -121,7 +123,7 @@ const renderPage = async ({ page }, manifest, render, assets) => {
 		params,
 		assets: {
 			css: [...assets.css, ...route.assets.css],
-			js: [...assets.js, ...route.assets.js]
+			js: route.assets.js
 		},
 		output: "static"
 	};
@@ -133,11 +135,34 @@ const renderPage = async ({ page }, manifest, render, assets) => {
 	return render.getStreamingContent(new URL(pathname, "http://localhost"), options);
 };
 
-const build = ({ watch = false, ssr = false } = {}) =>
+/** Tells which server code changed: a loader needs a new page, a server component only a refetch. */
+const createChangeDetector = () => {
+	let previous = {};
+	return ({ stats }) => {
+		const next = {};
+		for (const { compilation } of stats) {
+			if (compilation.name === "client") continue;
+			for (const [name, entrypoint] of compilation.entrypoints) {
+				if (/_flight|loaders/.test(name)) next[name] = entrypoint.getRuntimeChunk().hash;
+			}
+		}
+		const changed = Object.keys(next).filter((name) => previous[name] !== next[name]);
+		previous = next;
+		return changed.length > 0 && { reload: changed.some((name) => name.includes("loaders")) };
+	};
+};
+
+/** `onWatch` gets the compiler, `onServerUpdate` runs after changes only the server bundles see. */
+const build = ({ watch = false, ssr = false, onWatch, onServerUpdate } = {}) =>
 	new Promise((resolve, reject) => {
-		fs.rmSync(path.join(root, "dist"), { recursive: true, force: true });
+		// dist/native belongs to "npm run build:native"
+		for (const name of ["client", "server"]) {
+			fs.rmSync(path.join(root, "dist", name), { recursive: true, force: true });
+		}
 		writeTypes();
 		const compiler = webpack(require("../webpack.config.js"));
+		const detectChange = createChangeDetector();
+		let isFirst = true;
 		const done = async (error, stats) => {
 			try {
 				if (error) throw error;
@@ -146,12 +171,16 @@ const build = ({ watch = false, ssr = false } = {}) =>
 				writeTypes();
 				await exportApp({ ssr });
 				console.log("Build ready in dist/");
+				const change = detectChange(stats);
+				if (!isFirst && change && onServerUpdate) onServerUpdate(change);
+				isFirst = false;
 				resolve();
 			} catch (err) {
 				if (watch) console.error(err);
 				else reject(err);
 			}
 		};
+		if (onWatch) onWatch(compiler);
 		if (watch) compiler.watch({}, done);
 		else compiler.run((error, stats) => compiler.close((closeError) => done(error || closeError, stats)));
 	});

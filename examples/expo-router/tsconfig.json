@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "types": ["node", "react"]
   },
-  "include": ["app", "actions", "client", "lib", "css.d.ts", "dist/types/*.d.ts"]
+  "include": ["app", "actions", "components", "lib", "types.d.ts", "dist/types/*.d.ts"]
 }

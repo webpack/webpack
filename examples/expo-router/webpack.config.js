@@ -5,11 +5,12 @@ const path = require("node:path");
 // in your own project: require("webpack")
 const webpack = require("../../");
 const appConfig = require("./app.json");
+const { findDirectiveFiles } = require("./scripts/directives");
 
 /** @import { Compiler, Configuration, RuleSetRule, WebpackPluginInstance } from "webpack" */
 
-const mode =
-	process.env.NODE_ENV === "development" ? "development" : "production";
+const isDevelopment = process.env.NODE_ENV === "development";
+const mode = isDevelopment ? "development" : "production";
 const appRoot = path.resolve(__dirname, "app");
 const serverRoot = path.resolve(__dirname, "dist/server");
 const extensions = [".web.tsx", ".web.ts", ".web.js", ".tsx", ".ts", ".js"];
@@ -41,6 +42,22 @@ const removeUnusedImports = () => ({
 });
 
 /**
+ * `generateStaticParams` only runs at build time, and a page with an export that isn't
+ * a component can't use Fast Refresh.
+ * @returns {{ visitor: import("@babel/core").Visitor }} the Babel plugin
+ */
+const removeStaticParams = () => ({
+	visitor: {
+		ExportNamedDeclaration(statement) {
+			const names = Object.keys(statement.getOuterBindingIdentifiers());
+			if (names.length === 1 && names[0] === "generateStaticParams") {
+				statement.remove();
+			}
+		}
+	}
+});
+
+/**
  * Compiles the app's own files with Expo's preset, which reads its settings from the caller.
  * @param {Record<string, boolean>} caller which bundle the files are compiled for
  * @param {RegExp=} exclude the files published ready to run
@@ -49,25 +66,49 @@ const removeUnusedImports = () => ({
 const babel = (caller, exclude = /node_modules/) => ({
 	test: /\.[jt]sx?$/,
 	exclude,
-	use: {
+	// WORKAROUND(babel-preset-expo): its "use server" plugin mixes up files that compile at
+	// the same time. A function gives every file new options, and so its own plugin.
+	use: () => ({
 		loader: "babel-loader",
 		options: {
 			babelrc: false,
 			configFile: false,
 			// presets run last to first
 			presets: [
-				() => ({ plugins: [removeUnusedImports] }),
-				"babel-preset-expo"
+				() => ({
+					plugins: caller.isServer
+						? [removeUnusedImports]
+						: [removeStaticParams, removeUnusedImports]
+				}),
+				["babel-preset-expo", {}]
 			],
 			caller: {
 				bundler: "webpack",
 				platform: "web",
 				projectRoot: __dirname,
 				routerRoot: "app",
-				isDev: mode === "development",
+				isDev: isDevelopment,
 				...caller
 			}
 		}
+	})
+});
+
+/**
+ * Fills runtime/client-files.js or runtime/action-files.js.
+ * @param {"use client" | "use server"} directive the directive to look for
+ * @param {boolean} lazy true to give every file its own chunk
+ * @returns {RuleSetRule} the rule
+ */
+const directiveFiles = (directive, lazy) => ({
+	test: directive === "use client" ? /client-files\.js$/ : /action-files\.js$/,
+	include: path.resolve(__dirname, "runtime"),
+	type: "javascript/auto",
+	// runtime/client.js imports it only for the chunks it creates
+	sideEffects: true,
+	use: {
+		loader: path.resolve(__dirname, "scripts/directive-loader.js"),
+		options: { directive, lazy }
 	}
 });
 
@@ -97,7 +138,7 @@ const metroCompatibility = ({ isServer, importMode }) => [
 		// browsers have no `process`; servers keep reading the real environment
 		...(!isServer && { "process.env": "({})" }),
 		"process.env.EXPO_SERVER": JSON.stringify(isServer),
-		__DEV__: JSON.stringify(mode === "development"),
+		__DEV__: JSON.stringify(isDevelopment),
 		__METRO_GLOBAL_PREFIX__: JSON.stringify(""),
 		"process.env.EXPO_OS": JSON.stringify("web"),
 		"process.env.EXPO_BASE_URL": JSON.stringify(""),
@@ -117,14 +158,13 @@ const metroCompatibility = ({ isServer, importMode }) => [
 	)
 ];
 
-/** Writes the module id and chunks of every file in client/, for the React Server Components build. */
+/** Writes the module id and chunks of every "use client" file, for the React Server Components build. */
 class ClientReferencesPlugin {
 	/**
 	 * @param {Compiler} compiler the compiler
 	 */
 	apply(compiler) {
 		const { Compilation, sources } = compiler.webpack;
-		const clientRoot = path.resolve(__dirname, "client") + path.sep;
 		compiler.hooks.thisCompilation.tap(
 			"ClientReferencesPlugin",
 			(compilation) => {
@@ -135,6 +175,11 @@ class ClientReferencesPlugin {
 						stage: Compilation.PROCESS_ASSETS_STAGE_REPORT
 					},
 					() => {
+						const keys = new Map(
+							[...findDirectiveFiles(__dirname, "use client")].map(
+								([key, file]) => [file, key]
+							)
+						);
 						/** @type {Record<string, { id: string | number | null, chunks: (string | number | null)[] }>} */
 						const references = {};
 						for (const group of compilation.chunkGroups) {
@@ -148,11 +193,8 @@ class ClientReferencesPlugin {
 									chunk
 								)) {
 									const file = module.nameForCondition();
-									if (!file || !file.startsWith(clientRoot)) continue;
-									const key = `./${path
-										.relative(__dirname, file)
-										.split(path.sep)
-										.join("/")}`;
+									const key = file && keys.get(file);
+									if (!key) continue;
 									references[key] = {
 										id: compilation.chunkGraph.getModuleId(module),
 										chunks
@@ -201,19 +243,18 @@ const getServerEntries = () => {
 	return entries;
 };
 
+const alias = {
+	"react-native$": "react-native-web",
+	// connects to Metro's hot reload server, which doesn't exist here
+	"@expo/metro-runtime$": /** @type {const} */ (false)
+};
+
 /** @type {Configuration} */
 const common = {
 	mode,
 	context: __dirname,
-	devtool: mode === "development" ? "cheap-module-source-map" : false,
-	resolve: {
-		extensions,
-		alias: {
-			"react-native$": "react-native-web",
-			// connects to Metro's hot reload server, which doesn't exist here
-			"@expo/metro-runtime$": false
-		}
-	},
+	devtool: isDevelopment ? "cheap-module-source-map" : false,
+	resolve: { extensions, alias },
 	// Expo's error overlay uses the default export of its CSS modules
 	module: { parser: { "css/auto": { namedExports: false } } },
 	// this file re-exports types only, which are gone from the published JavaScript
@@ -237,6 +278,9 @@ const node = {
 	optimization: { minimize: false }
 };
 
+// hot updates replace modules in place, so development needs no hash
+const name = isDevelopment ? "[name]" : "[name].[contenthash]";
+
 /** @type {Configuration} */
 const client = {
 	...common,
@@ -245,26 +289,44 @@ const client = {
 	entry: "./runtime/client.js",
 	output: {
 		path: path.resolve(__dirname, "dist/client"),
-		filename: "_expo/static/js/[name].[contenthash].js",
-		cssFilename: "_expo/static/css/[name].[contenthash].css",
-		cssChunkFilename: "_expo/static/css/[name].[contenthash].css",
+		filename: `_expo/static/js/${name}.js`,
+		cssFilename: `_expo/static/css/${name}.css`,
+		cssChunkFilename: `_expo/static/css/${name}.css`,
 		// absolute, so /settings/account loads /_expo/… and not /settings/_expo/…
 		publicPath: "/",
 		// the manifests are for the server only, so they stay out of the public directory
-		allowOutside: [serverRoot],
-		clean: true
+		allowOutside: [serverRoot]
 	},
 	performance: { hints: false },
 	module: {
 		...common.module,
-		rules: [babel({ isServer: false }), media(true)]
+		rules: [
+			babel({ isServer: false, isHMREnabled: isDevelopment }),
+			directiveFiles("use client", true),
+			media(true)
+		]
+	},
+	resolve: {
+		extensions,
+		alias: {
+			...alias,
+			"expo-router/_ctx$": path.resolve(__dirname, "runtime/routes.js")
+		}
 	},
 	plugins: [
 		...metroCompatibility({ isServer: false, importMode: "lazy" }),
 		new ClientReferencesPlugin(),
 		new webpack.ManifestPlugin({ filename: "../server/manifest.json" }),
 		// source module -> its files, so that a page links the chunks of its route
-		new webpack.SSRManifestPlugin({ filename: "../server/ssr-manifest.json" })
+		new webpack.SSRManifestPlugin({ filename: "../server/ssr-manifest.json" }),
+		...(isDevelopment
+			? [
+					new webpack.HotModuleReplacementPlugin(),
+					new (require("@pmmmwh/react-refresh-webpack-plugin"))({
+						overlay: false
+					})
+				]
+			: [])
 	]
 };
 
@@ -272,6 +334,17 @@ const client = {
 const server = {
 	...node,
 	name: "server",
+	resolve: {
+		extensions,
+		alias: {
+			...alias,
+			// runs server functions in this process
+			"react-server-dom-webpack/client$": path.resolve(
+				__dirname,
+				"runtime/server-reference.js"
+			)
+		}
+	},
 	entry: () => ({
 		"_expo/server/render": "./runtime/server.js",
 		...getServerEntries()
@@ -280,6 +353,7 @@ const server = {
 		...common.module,
 		rules: [
 			media(false),
+			directiveFiles("use client", false),
 			{
 				oneOf: [
 					{
@@ -300,7 +374,8 @@ const rsc = {
 	name: "rsc",
 	entry: { "_expo/functions/_flight/[...rsc]": "./runtime/flight.js" },
 	resolve: {
-		...common.resolve,
+		extensions,
+		alias,
 		// picks the server builds of React
 		conditionNames: ["react-server", "..."]
 	},
@@ -316,6 +391,7 @@ const rsc = {
 				},
 				/node_modules[\\/](?!expo-router[\\/])/
 			),
+			directiveFiles("use server", false),
 			media(false)
 		]
 	},
