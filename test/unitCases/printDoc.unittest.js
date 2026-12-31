@@ -209,6 +209,16 @@ describe("document layout", () => {
 		expect(printDoc(group(fill(["a\nb", line, [breakParent, "c"]])))).toBe(
 			"a\nb\nc"
 		);
+		// One in the contents a broken group leaves out breaks nothing.
+		const id = Symbol("group");
+		const other = ifBreak("", breakParent, { groupId: id });
+		expect(
+			printDoc([
+				group(["x", hardline, "y"], { id }),
+				group(["a\nb", line, "c", other])
+			])
+		).toBe("x\nya\nb c");
+		expect(printDoc(group(["a\nb", line, "c", other], { id }))).toBe("a\nb\nc");
 	});
 
 	it("fills around separators that are more than a line", () => {
