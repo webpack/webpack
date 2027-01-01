@@ -1,4 +1,4 @@
-import "./page.html";
+import page from "./page.html";
 
 const findLink = (predicate) =>
 	document.head._children.find(
@@ -29,6 +29,8 @@ it("should let an `<!-- webpackPrefetch: false -->` comment turn the rule defaul
 });
 
 it("should turn the rule default off for every url of the tag", () => {
+	expect(page).toContain("/off-1x.png 1x");
+	expect(page).toContain("/off-2x.png 2x");
 	expect(findLink((l) => l.href.endsWith("/off-1x.png"))).toBeUndefined();
 	expect(findLink((l) => l.href.endsWith("/off-2x.png"))).toBeUndefined();
 });
