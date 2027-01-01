@@ -2,7 +2,6 @@
 
 const { Base, fill } = require("./base");
 
-/** @implements {Shared} */
 class Words {
 	constructor() {
 		this.size = 0;
@@ -27,7 +26,7 @@ class Child extends Parent {
 		this.cache = [];
 		/** @type {RawPointer<number[]>} */
 		this.raw = [];
-		/** @type {Words} */
+		/** @type {ReferenceCounted<Words>} */
 		this.words = new Words();
 		/** @type {number} */
 		this.cached = 0;

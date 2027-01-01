@@ -183,7 +183,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @typedef {object} ExposedClass
  * @property {string} drop the export that lets go of an instance
  * @property {[string, number | null][]} members itself and each class that extends it, with the number in an instance's first word, `null` for a class alone
- * @property {number | null} holders where a `Shared` instance counts its holders, `null` for any other
+ * @property {number | null} holders where a counted instance counts its holders, `null` for any other
  * @property {boolean} isStatic whether its instances live as long as the program, uncounted
  * @property {Map<string, { offset: number, type: string | null }>} fields its fields
  */
@@ -2794,10 +2794,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					const fields = programClasses.get(owner);
 					if (
 						cellFields.has(`${owner}.${field}`) ||
-						// Any holder of an instance counted by a type writes its fields.
+						// Any holder of an instance counted by a type writes its fields, but
+						// one whose type is not read, which is left out.
 						(checkedClasses.has(owner) &&
 							fields !== undefined &&
-							fields.has(field))
+							typeof fields.get(field) === "string")
 					) {
 						declared = `${owner}.${field}`;
 					}
@@ -3240,7 +3241,6 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				programClasses.set(className, fields);
 				classPrefixes.set(className, prefix);
 				classFiles.set(className, filename);
-				if (facts.shared.has(className)) programShared.add(className);
 				for (const cell of facts.cellFields) {
 					if (cell.startsWith(`${className}.`)) programCells.add(cell);
 				}
@@ -3340,7 +3340,6 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				for (const [field, type] of fields) {
 					if (!known.has(field)) known.set(field, type);
 				}
-				if (facts.shared.has(className)) programShared.add(className);
 				const parent = facts.parents.get(className);
 				if (parent !== undefined) programParents.set(className, parent);
 				for (const [name, signature] of facts.signatures) {
@@ -3414,18 +3413,18 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		// Each class with a `[Symbol.dispose]()` method, Rust's `impl Drop`.
 		/** @type {Set<string>} */
 		const dropMethods = new Set();
-		// Each `Shared` class, whose instances count their holders as Rust's `Rc<T>`:
+		// Each counted class, whose instances count their holders as Rust's `Rc<T>`:
 		// the count is the instance's first word, and the last release frees it.
 		/** @type {Set<string>} */
 		const programShared = new Set();
-		// Each `Shared` class only the program's loading makes: no holder is
+		// Each counted class only the program's loading makes: no holder is
 		// counted, and none frees one, as Rust's `&'static` is never dropped.
 		/** @type {Set<string>} */
 		const programStatic = new Set();
 		// Each class typed `ReferenceCounted<C>` or `WeakReference<C>`, and where.
 		/** @type {{ name: string, weak: boolean, wrapper: string, misplaced: boolean, place: string }[]} */
 		const programCounted = [];
-		// Each class counted for such a type alone, its fields checked as a `RefCell<T>`'s.
+		// Each class counted for such a type, its fields checked as a `RefCell<T>`'s.
 		/** @type {Set<string>} */
 		const checkedClasses = new Set();
 		// Each field holding a `Borrowed<T, "a">` its constructor was given,
@@ -3661,10 +3660,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				) {
 					root = owner;
 				}
-				// One that is `Shared` itself stays unchecked, unless a weak one may point at it.
-				for (const member of familyOf(root)) {
-					if (weak || !programShared.has(root)) checkedClasses.add(member);
-				}
+				for (const member of familyOf(root)) checkedClasses.add(member);
 				programShared.add(root);
 				if (weak) for (const member of familyOf(root)) programWeak.add(member);
 			}
@@ -3684,7 +3680,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					}
 				}
 			}
-			// A class extending a `Shared` one is counted too: a holder may see it as its parent.
+			// A class extending a counted one is counted too: a holder may see it as its parent.
 			const marked = new Set(programShared);
 			for (const className of programClasses.keys()) {
 				let root = className;
@@ -3695,13 +3691,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				) {
 					root = owner;
 				}
-				if (marked.has(root)) {
-					programShared.add(className);
-				} else if (marked.has(className)) {
-					throw new Error(
-						`the class \`${className}\` implements \`Shared\` and extends \`${root}\`, which is not: a family is counted from its root`
-					);
-				}
+				if (marked.has(root)) programShared.add(className);
 			}
 			for (const [union, members] of UNION_CLASSES) {
 				if (!programClasses.has(union)) continue;
@@ -3711,7 +3701,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				} else if (counted.length > 0) {
 					leftOutClasses.set(
 						union,
-						`\`${counted[0]}\` is \`Shared\` and not each other class of the union is`
+						`\`${counted[0]}\` is counted and not each other class of the union is`
 					);
 				}
 			}
@@ -3769,7 +3759,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				if (signature.drops) {
 					if (programShared.has(name.slice(0, dot))) {
 						throw new Error(
-							`the class \`${name.slice(0, dot)}\` ${checkedClasses.has(name.slice(0, dot)) ? "is counted, by a `ReferenceCounted<T>` or `WeakReference<T>` of it," : "implements `Shared`"} and has a \`[Symbol.dispose]()\` method: its last holder frees it`
+							`the class \`${name.slice(0, dot)}\` is counted, by a \`ReferenceCounted<T>\` or \`WeakReference<T>\` of it, and has a \`[Symbol.dispose]()\` method: its last holder frees it`
 						);
 					}
 					dropMethods.add(name.slice(0, dot));
@@ -4323,13 +4313,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			};
 			/**
 			 * @param {string | null} type a type
-			 * @returns {boolean} whether it is a `Shared` class, or `T | null` of one: counted holders
+			 * @returns {boolean} whether it is a counted class, or `T | null` of one
 			 */
 			const isShared = (type) =>
 				type !== null && programShared.has(optionalBase(type) || type);
 
 			/**
-			 * @param {string} type a `Shared` class, or `T | null` of one
+			 * @param {string} type a counted class, or `T | null` of one
 			 * @returns {number} where its count of holders is: after the class id of a family
 			 */
 			const holdersAt = (type) =>
@@ -5815,7 +5805,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						module.block(null, code)
 					);
 					if (shared) {
-						// The glue of a `Shared` instance lets go of one holder; the last frees it.
+						// The glue of a counted instance lets go of one holder; the last frees it.
 						const at = holdersAt(className);
 						const count = () => module.i32.load(at, 4, instance());
 						module.addFunction(
@@ -8616,7 +8606,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 
 				/**
 				 * Borrows of the field an expression reads, which another holder of the
-				 * object may give another value: a `Shared` one's, or any a parameter or module state reaches.
+				 * object may give another value: a counted one's, or any a parameter or module state reaches.
 				 * @param {number} node the expression
 				 * @param {string} type its type
 				 */
@@ -12707,7 +12697,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						site.type(right) === NodeType.Identifier && !isUndefined(right)
 							? lookup(site.name(right), right)
 							: null;
-					// A `Shared` instance: the module holds it, one holder more, letting go of the old.
+					// A counted instance: the module holds it, one holder more, letting go of the old.
 					if (isShared(target.type)) {
 						const next = addLocal(binaryen.i32);
 						const get = () => module.local.get(next, binaryen.i32);
@@ -13300,7 +13290,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							type: "void"
 						};
 					}
-					// A borrow of a `Shared` instance borrows another: its holders keep both.
+					// A borrow of a counted instance borrows another: its holders keep both.
 					if (
 						isShared(type) &&
 						operator === "=" &&
@@ -13314,7 +13304,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							type: "void"
 						};
 					}
-					// A `Shared` holder takes the new one and lets go of the old, as
+					// A counted holder takes the new one and lets go of the old, as
 					// `Rc` assignment does.
 					if (
 						isShared(type) &&
@@ -16422,7 +16412,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					lowerStatement(insert);
 					inserting = false;
 					flushTemps();
-					// A `Shared` value the insert copied, one holder more: this one lets go.
+					// A counted value the insert copied, one holder more: this one lets go.
 					if (isShared(lent.type)) {
 						current.code.push(
 							releaseValue(lent.type, module.local.get(value, binaryen.i32))
@@ -18284,7 +18274,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				];
 
 				/**
-				 * A `Shared` instance read where it is held, one more holder counted.
+				 * A counted instance read where it is held, one more holder counted.
 				 * @param {number} node a name or a field holding one, perhaps `null`
 				 * @returns {ExpressionRef} the instance, held once more
 				 */
@@ -18346,7 +18336,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					const binding = bindingOf(node);
 					if (binding === null) return ownedValue(node, typeAt(node));
 					refuseBorrower(binding.type, node);
-					// A `Shared` instance is copied, one more holder, as Rust's `Rc::clone`.
+					// A counted instance is copied, one more holder, as Rust's `Rc::clone`.
 					if (isShared(typeAt(node))) return sharedCopy(node);
 					const empty =
 						binding.global === null ? undefined : emptyArrays.get(binding.name);
@@ -19198,7 +19188,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					}
 					// `b.inner.size = 1` writes through every holder to the binding at
 					// its root, as Rust's `&` is deep; a field reached through a `RefCell<T>`,
-					// `RawPointer<T>` or `Shared` one is interior mutable, and stops it.
+					// `RawPointer<T>` or counted one is interior mutable, and stops it.
 					let root = object;
 					while (site.type(root) === NodeType.MemberExpression) {
 						const holder = site.field(0, Field.object, root);
@@ -22851,7 +22841,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						}
 					}
 					const id = classIds.get(made);
-					// A class's id first, then a `Shared` instance's count of holders.
+					// A class's id first, then a counted instance's count of holders.
 					if (programShared.has(made)) {
 						code.splice(
 							3,
@@ -26294,7 +26284,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						!isUndefined(argument)
 							? lookup(site.name(argument), argument)
 							: null;
-					// A borrowed `Shared` value returned is one holder more, Rust's `Rc::clone`.
+					// A borrowed counted value returned is one holder more, Rust's `Rc::clone`.
 					const cloned = named !== null && !named.owned && isShared(named.type);
 					const moved = cloned ? null : named;
 					if (moved !== null && !moved.owned) {
@@ -26769,7 +26759,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									});
 									continue;
 								}
-								// A `Shared` field or array item is taken as one holder more, below.
+								// A counted field or array item is taken as one holder more, below.
 								const sharedField =
 									isShared(type) &&
 									site.type(init) === NodeType.MemberExpression &&
@@ -26856,7 +26846,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									});
 									continue;
 								}
-								// A `Shared` instance of module state, `let tree = spareTree`, of a
+								// A counted instance of module state, `let tree = spareTree`, of a
 								// field, `const prevType = this.type`, or an item: one holder more,
 								// owned, as Rust's `Rc::clone`, so the field may be written meanwhile.
 								if (

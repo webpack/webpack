@@ -4,7 +4,7 @@ import type {
 	Borrowed,
 	Mutable,
 	MutablyBorrowed,
-	Shared
+	ReferenceCounted
 } from "../../../../tooling/ironclad/ironclad";
 
 interface Point {
@@ -38,7 +38,7 @@ class Square extends Shape {
 		return this.side * this.side;
 	}
 }
-class Counter implements Shared {
+class Counter {
 	private count: i32 = 0;
 	step?: i32;
 	add(by: i32): this {
@@ -61,7 +61,7 @@ export const main = (): f64 => {
 	move(point, 5);
 	const placed: Placed = { x: 1, y: 1, depth: 7 };
 	const square = new Square(1.5);
-	const counter: Mutable<Counter> = new Counter();
+	const counter: Mutable<ReferenceCounted<Counter>> = new Counter();
 	counter.add(2).add(3);
 	const scale: Scale = { by: 2 };
 	return (

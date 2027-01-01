@@ -1,13 +1,12 @@
 "use strict";
 
-// A class whose instances several holders keep, `Shared`: Rust's `Rc<T>`, as
+// A class whose instances several holders keep: Rust's `Rc<T>`, as
 // the CSS parser's `LocConverter` is kept by a tokenizer, its state and a tree.
 
 /** @import { i32 } from "../../../tooling/ironclad/ironclad" */
 
 /**
  * A text's lines, counted on each read.
- * @implements {Shared}
  */
 class Lines {
 	/**
@@ -44,7 +43,7 @@ class Reader {
 
 class Keeper {
 	constructor() {
-		/** @type {Lines | null} */
+		/** @type {ReferenceCounted<Lines> | null} */
 		this.lines = null;
 	}
 }

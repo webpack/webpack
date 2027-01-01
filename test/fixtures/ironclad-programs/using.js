@@ -8,7 +8,6 @@
 
 /**
  * The digits the drops wrote, in order.
- * @implements {Shared}
  */
 class Log {
 	constructor() {
@@ -28,7 +27,7 @@ class Log {
 /** @implements {Disposable} */
 class Guard {
 	/**
-	 * @param {Log} log where its drop writes, kept
+	 * @param {ReferenceCounted<Log>} log where its drop writes, kept
 	 * @param {i32} id its digit
 	 */
 	constructor(log, id) {

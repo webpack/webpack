@@ -5,7 +5,6 @@
 // call: run(1)
 // call: run(4)
 
-/** @implements {Shared} */
 class Log {
 	constructor() {
 		/** @type {RefCell<string[]>} */
@@ -15,7 +14,7 @@ class Log {
 
 class Writer {
 	/**
-	 * @param {Log} log one more owner
+	 * @param {ReferenceCounted<Log>} log one more owner
 	 */
 	constructor(log) {
 		this.log = log;

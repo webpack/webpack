@@ -41,7 +41,6 @@ const {
 const {
 	CELL_FIELD_REGEXP,
 	RAW_FIELD_REGEXP,
-	SHARED_CLASS_REGEXP,
 	STATIC_LIFETIME,
 	WEAK_FIELD_REGEXP,
 	compiledAsOf,
@@ -1489,7 +1488,6 @@ const emptyFacts = () => ({
 	specializations: new Map(),
 	calls: new Map(),
 	aliases: new Map(),
-	shared: new Set(),
 	widened: new Map(),
 	families: new Map(),
 	cfgFolded: new Map(),
@@ -1737,7 +1735,6 @@ const moduleFactsOf = (filename) => {
  * @property {Map<string, Specialization[]>} specializations each function written with `@overload`s, its copies, by name
  * @property {Map<string, string>} calls each call of such a function, by its `start:end` range, after `name#k@` in a copy, with the copy it calls
  * @property {Map<string, string>} aliases each top-level `const a = f` naming a function, with the function
- * @property {Set<string>} shared each class marked `Shared`, whose instances are counted as Rust's `Rc<T>`
  * @property {Map<string, Map<string, string | null>>} widened each class another file declares, with the fields an intersection `C & { … }` here adds to it
  * @property {Map<string, string>} families each named form of a record family, `record#DraftOptions`, with the family's record it is laid out as
  * @property {Set<string>} diverging each `return f()` of a call that never returns, by the call's `start:end` range
@@ -2400,14 +2397,6 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				if (parent !== 0 && site.type(parent) === NodeType.Identifier) {
 					parents.set(site.name(id), site.name(parent));
 				}
-				if (
-					facts &&
-					SHARED_CLASS_REGEXP.test(
-						docBefore(code, comments, site.start(site.node))
-					)
-				) {
-					facts.shared.add(site.name(id));
-				}
 			}
 		})
 		.process(code, { sourceType: "script" });
@@ -2698,7 +2687,6 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		if (parent !== undefined && adopt(parent) !== null) {
 			parents.set(name, parent);
 		}
-		if (facts && theirs.facts.shared.has(name)) facts.shared.add(name);
 		for (const [method, signature] of theirs.facts.signatures) {
 			if (!method.startsWith(`${name}.`) || signatures.has(method)) continue;
 			signatures.set(method, {

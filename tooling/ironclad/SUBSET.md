@@ -183,17 +183,17 @@ function expression is a function. A `let` of a string or number that may be
 absent starts so where it has no value or `undefined`; a class may extend
 another through a `const` naming it, `const Base = Parser`.
 
-A class with `@implements {Shared}` is Rust's `Rc<RefCell<T>>`, as the CSS parser's
+A class some `ReferenceCounted<C>` names is Rust's `Rc<RefCell<T>>`, as the CSS parser's
 `LocConverter` is: its instance counts its holders in its first word.
 Passing, storing or binding one copies it, one holder more, and each holder's
 drop lets go of one; the last frees it. Its fields are written through any
-holder, but not while what they hold is borrowed. A class extending a shared one is shared too, its count
+holder, but not while what they hold is borrowed. A class extending a counted one is counted too, and the one it extends, its count
 after its class id, as `Error` and its subclasses are: a module's constant
-error is thrown again and again and caught as that constant. A shared class
-extends no class that is not shared, and has no `[Symbol.dispose]()` method. A binding
+error is thrown again and again and caught as that constant. A counted
+class has no `[Symbol.dispose]()` method. A binding
 holding one may be given another: an owning one takes a holder on the new and
 lets go of the old, a borrowing one borrows it.
-A shared class the module's loading alone makes, as the JavaScript tokenizer's
+A counted class the module's loading alone makes, as the JavaScript tokenizer's
 `TokenType` and `TokContext` are, counts no holder: each `new` of it sits
 outside every function, or in a top-level function only called outside every
 function. Its instances live as long as the program, as Rust's `&'static`
@@ -294,7 +294,7 @@ holds, Rust's `unwrap()`.
 `boolean | C` of a class is one pointer whose spare values are `undefined`
 (0), `true` (1) and `false` (2), as Rust packs `Option<Box<T>>`: `instanceof
 C` tests for an instance and narrows to it, `=== true` for the boolean. A
-module `let` of a `Shared` class holds its instance, one holder more, and
+module `let` of a counted class holds its instance, one holder more, and
 lets go of the old one it held.
 
 A function or an array, `((token: Token) => void) | Token[]` as acorn's
@@ -791,9 +791,8 @@ over is not borrowed then (E0505) and not used after (E0382). Wrappers nest,
 `Mutable<ReferenceCounted<T>>` as Rust's `let mut x: Rc<T>`. A field typed
 `RawPointer<T>` is Rust's `*mut T`, and one typed `Cell<T>` (a string, number
 or boolean, replaced whole) or `RefCell<T>` (anything else), in a class or a
-`@typedef`, is written through a shared borrow; a class with
-`@implements {Shared}` is Rust's `Rc`, and `ReferenceCounted<T>` a binding of
-one, `WeakReference<T>` Rust's `Weak`: [Counted and shared
+`@typedef`, is written through a shared borrow; `ReferenceCounted<T>`
+is Rust's `Rc`, `WeakReference<T>` Rust's `Weak`: [Counted and shared
 state](#counted-and-shared-state) says how each is compiled. A
 pattern's own type marks each name by its field, `/** @type {{ taken: Piece,
 span: Mutable<Span> }} */ const { taken, span }` as Rust's `let Rule { taken,
@@ -832,10 +831,10 @@ what it holds between uses, and only replacing `this.log` meanwhile is E0506.
 
 **`ReferenceCounted<C>`** and **`WeakReference<C>`** make each instance of the
 class `C`, its bases and its subclasses count its holders, wherever they are
-typed, as `@implements {Shared}` does: passing, storing or binding one is one
+typed: passing, storing or binding one is one
 holder more. A `@typedef`'s record is counted alike, and so is every record of
 its shape, as types tell records apart by shape alone; a number or an array is
-refused. Unlike a `Shared` class's, the fields of what is counted so are checked
+refused. The fields of what is counted so are checked
 as a `RefCell<T>`'s are, since every holder reads and writes them.
 
 A field typed `WeakReference<C>`, perhaps `| null`, keeps its instance alive no
@@ -902,7 +901,7 @@ place writes it where it is called.
 
 What is lent of a field stays borrowed as long as it is used: what a method, a
 getter, a function or `this.byId.get(id)` lends back, and a field read through a
-parameter, `this`, a `Shared` instance or module state. Meanwhile giving that
+parameter, `this`, a counted instance or module state. Meanwhile giving that
 field another value (E0506), taking or replacing an item of its list or map
 (E0502), and moving (E0505), replacing (E0506) or ending the block of (E0597)
 the object lent from are refused, in the function, in what it calls and in what
@@ -939,7 +938,7 @@ what to write instead:
 | `removed-marker` | Ownership is a type, never an old tag | the type says |
 
 A method takes `this` as `&mut self` when it writes a field short of a
-`Cell<T>`, `RefCell<T>`, `RawPointer<T>` or `Shared` one, calls a built-in mutator on one
+`Cell<T>`, `RefCell<T>`, `RawPointer<T>` or counted one, calls a built-in mutator on one
 (`push`, `set`), lends one where `&mut` is wanted, or calls such a method,
 inherited or reached through a field; a setter always does, and a getter's
 own writes fill caches. An override and the method it overrides take `this`
@@ -950,7 +949,7 @@ through is `&mut self` too.
 
 A write through a holder is one to its root, `b.inner.size = 1` as `b`'s,
 as Rust's `&` is deep: a field reached through a `Cell<T>`, `RefCell<T>`,
-`RawPointer<T>` or `Shared` one is the exception. `nested.js` beside `nested.rs` holds the cases.
+`RawPointer<T>` or counted one is the exception. `nested.js` beside `nested.rs` holds the cases.
 
 | Code  | Found when                                                                                                                           |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -1162,11 +1161,11 @@ the record's drop. `const x = items[i];` tested next by `if (x === undefined)`,
 or `!==`, is Rust's `items.get(i)`: past the end it gives none, as any read past
 the end of items that may be absent does; a write past their end fills the
 gap with absent ones, as JavaScript's holes read `undefined`. `stack.pop()` of
-an empty array of owned items gives none. A borrowed `Shared`
+an empty array of owned items gives none. A borrowed counted
 value returned is one holder more, `Rc::clone`. `Map#clear` frees the table's
 blocks too. A call's new array or object read in place, `stack().top`, is
 Rust's temporary, released when its statement ends, and one whose result is
-unused, `stack.pop();`, is let go at once. A `Shared` field bound to a name,
+unused, `stack.pop();`, is let go at once. A counted field bound to a name,
 `const prevType = this.type`, or an item, `const context = stack[i]`, is one
 holder more, so the field may be written meanwhile. A labeled loop is left or continued by its label, `continue
 outer`, and `a, b` runs both, giving `b`. A regular expression another file
@@ -1206,7 +1205,7 @@ when the program compiles, as an `@overload` copy does. `new
 type, and `new Int8Array(n).fill(-1)` is the filled array. A write at an
 array's length appends, its slot empty for the old value let go. `c ? [] :
 text.split(" ")` is a new array either way, owned by the loop it feeds. A
-`Shared` holder bound to a name is written through without `Mutable<T>`, as a
+counted holder bound to a name is written through without `Mutable<T>`, as a
 `RefCell` is. `T | null` goes where `T | null | undefined` does; an array of
 `T | null` cast to one of `T` is the same array; a number that may be absent
 cast to a number is its double as it is, a NaN where absent, which `| 0`

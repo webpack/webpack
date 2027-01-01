@@ -12,10 +12,11 @@
 // prelude is: each error keeps its name and message, as JavaScript's do.
 
 /**
- * Counted, as Rust's `Rc<T>`: a module's constant error is thrown again and
- * again, and the one caught is still that constant.
- * @implements {Shared}
+ * What `throw` gives a `catch`, Rust's `Rc<T>`: a module's constant error is
+ * thrown again and again, and the one caught is still that constant.
+ * @typedef {ReferenceCounted<Error>} Thrown
  */
+
 class Error {
 	/**
 	 * @param {string} message what went wrong

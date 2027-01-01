@@ -10,7 +10,6 @@
 
 /**
  * A line.
- * @implements {Shared}
  */
 class Spot {
 	/**
@@ -31,7 +30,7 @@ class Reader {
 		this.value = null;
 		/** @type {Carried[]} */
 		this.kept = [];
-		/** @type {Spot | undefined} */
+		/** @type {ReferenceCounted<Spot> | undefined} */
 		this.endLoc = this.here();
 	}
 

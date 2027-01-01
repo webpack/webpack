@@ -10,7 +10,6 @@
 
 /**
  * A token's kind, kept by `kinds` and `keywords` alike.
- * @implements {Shared}
  */
 class Kind {
 	/**
@@ -37,7 +36,7 @@ class Reader {
 	}
 }
 
-/** @type {Mutable<Record<string, Kind>>} */
+/** @type {Mutable<Record<string, ReferenceCounted<Kind>>>} */
 const keywords = {};
 
 /** @type {KindOptions} */
@@ -55,7 +54,7 @@ const keyword = (name, options) => {
 	return kind;
 };
 
-/** @satisfies {Mutable<Record<string, Kind>>} */
+/** @satisfies {Mutable<Record<string, ReferenceCounted<Kind>>>} */
 const kinds = {
 	braceL: new Kind("{", beforeExpr),
 	braceR: new Kind("}"),

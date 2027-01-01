@@ -30,10 +30,7 @@ const REMOVED_MARKERS = new Map([
 	["o", "type it `Once<F>`"],
 	["once", "type it `Once<F>`"],
 	["outlives", 'name the bound in the lifetime, `Borrowed<T, "a: b">`'],
-	[
-		"shared",
-		"write `@implements {Shared}` on the class, or type it `ReferenceCounted<T>`"
-	],
+	["shared", "type it `ReferenceCounted<T>`"],
 	[
 		"unsafe",
 		"type a field `RawPointer<T>`, and what a function gives `@returns {Unsafe<T>}`"
@@ -161,9 +158,6 @@ const ownershipOf = (type) => {
 		outlives: named === null || named[2] === undefined ? null : `'${named[2]}`
 	};
 };
-
-// A class that is Rust's `Rc`: `@implements {Shared}`, as TypeScript reads it.
-const SHARED_CLASS_REGEXP = /(?:^|[\s*])@implements\s*\{\s*Shared\s*\}/;
 
 // A class only Node.js runs, which compiled code leaves out: `@implements {NodeOnly}`.
 const NODE_ONLY_CLASS_REGEXP = /(?:^|[\s*])@implements\s*\{\s*NodeOnly\s*\}/;
@@ -487,7 +481,6 @@ module.exports = {
 	NODE_ONLY_CLASS_REGEXP,
 	OBJECT_SITE_TYPES,
 	RAW_FIELD_REGEXP,
-	SHARED_CLASS_REGEXP,
 	STATIC_LIFETIME,
 	UNSAFE_FUNCTION_REGEXP,
 	WEAK_FIELD_REGEXP,

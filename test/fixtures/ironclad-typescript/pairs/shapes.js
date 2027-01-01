@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { i32, f64, Borrowed, Mutable, MutablyBorrowed, Shared } from "../../../../tooling/ironclad/ironclad" */
+/** @import { i32, f64, Borrowed, Mutable, MutablyBorrowed, ReferenceCounted } from "../../../../tooling/ironclad/ironclad" */
 
 /**
  * @typedef {object} Point
@@ -61,9 +61,6 @@ class Square extends Shape {
 	}
 }
 
-/**
- * @implements {Shared}
- */
 class Counter {
 	constructor() {
 		/** @type {i32} */
@@ -123,7 +120,7 @@ const main = () => {
 	/** @type {Placed} */
 	const placed = { x: 1, y: 1, depth: 7 };
 	const square = new Square(1.5);
-	/** @type {Mutable<Counter>} */
+	/** @type {Mutable<ReferenceCounted<Counter>>} */
 	const counter = new Counter();
 	counter.add(2).add(3);
 	/** @type {Scale} */

@@ -13,7 +13,7 @@
  * freed once the collector finds the handle unreachable. Passed on as `T`, it is
  * strict code's again, and when that lets go of it while the handle still is
  * reachable, it is not freed but the handle's from there on (`keepInstance`).
- * So a handle never outlives its instance. A `Shared` instance counts its
+ * So a handle never outlives its instance. A counted instance counts its
  * handle as one more holder.
  *
  * What a `RefCell` checks, a handle does, as strict code trusts what it borrows

@@ -8,7 +8,6 @@
 
 /**
  * What a run saw, kept by the caller, the module and a tree alike.
- * @implements {Shared}
  */
 class Log {
 	constructor() {
@@ -45,7 +44,7 @@ class Tree {
  * @property {((count: i32) => void)=} report told how many words were read
  */
 
-/** @type {Log | null} what the running call records, null without `log` */
+/** @type {ReferenceCounted<Log> | null} what the running call records, null without `log` */
 let current = null;
 
 /**

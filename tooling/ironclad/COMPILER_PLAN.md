@@ -22,9 +22,8 @@ annotation says is proven, and its speed, memory and bugs are measured here.
 
 Step 1 settles the annotations' own design before any is added, in this order:
 
-1. Drop `implements Shared`: a counted value is typed `ReferenceCounted<T>` where
-   it is made or kept, as Rust writes `Rc<T>` at the use and not on the struct.
-   Ten classes in `lib/` have it.
+1. Done: no `implements Shared`. A counted value is typed `ReferenceCounted<T>`
+   where it is made or kept, as Rust writes `Rc<T>` at the use and not on the struct.
 2. `Mutable<T>` only where a value is written into: `let` already says that the
    variable is given another one.
 3. Drop `Unsafe<T>`, `isize` and `usize`, which nothing in `lib/` uses.
@@ -137,7 +136,7 @@ have large fixture and spec suites to compare against.
   `this` takes `&mut self`, inferred.
 - Interior mutability: `Cell<T>` and `RefCell<T>` fields, module-level state
   typed `RefCell<T>` (`Mutex` or a thread-local).
-- Sharing: `@implements {Shared}` and `ReferenceCounted<T>` are `Rc<T>`;
+- Sharing: `ReferenceCounted<T>` is `Rc<T>`;
   back-pointers (a child's `parent`) are `WeakReference<T>`, `Weak<T>`. No
   implicit cycles.
 - Destructors: `[Symbol.dispose]()` methods run when the owner goes away, by
@@ -196,7 +195,7 @@ objects, getters with side effects on shared data, `globalThis` writes.
    the optimizations know what they may reorder, merge or remove.
 5. **Borrow checker on that graph:** moves, borrows, lifetimes and drops on
    every path (see below).
-6. **Optimizations:** drop elision, reference-count elision for `Shared`
+6. **Optimizations:** drop elision, reference-count elision for `ReferenceCounted<T>`
    values whose count provably does not change, inlining, escape analysis to
    keep values on the stack.
 7. **Backend:** WebAssembly first, emitted and optimized with Binaryen; native
@@ -284,10 +283,10 @@ keep Polonius in mind for the cases NLL rejects.
 ## Memory management at run time
 
 - **Owned values:** freed at their drop point; no count.
-- **`Shared` values:** reference counted, with counts removed where the
+- **`ReferenceCounted<T>` values:** reference counted, with counts removed where the
   checker proves them unneeded (Perceus, as in Lean and Koka).
 - **Cycles:** forbidden without `WeakReference<T>`; a debug build checks for
-  leaked `Shared` cycles at exit.
+  leaked `ReferenceCounted<T>` cycles at exit.
 - **Arenas:** a `/** @arena */` scope frees everything allocated in it at once,
   the natural fit for webpack's per-`Compilation` data.
 - **Strings:** immutable and reference counted, so a copy costs an increment.
@@ -731,16 +730,16 @@ Postponed to the end: every parser step comes first.
 Postponed to the end with the printers: the parsers come first, as they are
 ready and change rarely.
 
-| #   | Size | Step                                                                                                                               | Done when                                                         |
-| --- | ---- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| 6.2 | M    | `lib/util/`: hashing, identifiers, comparators, `LazySet` and the other helpers                                                    | their unit tests pass compiled                                    |
-| 6.3 | M    | Host API for what webpack reads and writes: files, paths, processes, timers, through imports or WASI                               | a compiled program reads and writes files on Node.js and natively |
-| 6.4 | M    | `async`, Promises and callbacks lowered to state machines                                                                          | the async parts of `util/` pass                                   |
-| 6.5 | M    | Dependencies webpack runs: `tapable`, `webpack-sources`, `enhanced-resolve`, `watchpack` — annotated in a fork or replaced         | each passes its own tests compiled                                |
-| 6.6 | M    | The module graph: `Module`, `Dependency`, `ModuleGraph`, `ChunkGraph` with `Shared`, `WeakReference<T>` and per-compilation arenas | the cyclic graph frees all at once when a compilation ends        |
-| 6.7 | M    | `Compiler` and `Compilation`, one subsystem at a time (entry, resolve, build, seal, emit)                                          | each subsystem's tests pass with the rest still on Node.js        |
-| 6.8 | M    | Plugins under `lib/`, a directory at a time                                                                                        | `configCases/` for that directory pass compiled                   |
-| 6.9 | M    | Replace each remaining TypeScript call with our checker; drop the dependency                                                       | the compiler builds `lib/` with TypeScript uninstalled            |
+| #   | Size | Step                                                                                                                                            | Done when                                                         |
+| --- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 6.2 | M    | `lib/util/`: hashing, identifiers, comparators, `LazySet` and the other helpers                                                                 | their unit tests pass compiled                                    |
+| 6.3 | M    | Host API for what webpack reads and writes: files, paths, processes, timers, through imports or WASI                                            | a compiled program reads and writes files on Node.js and natively |
+| 6.4 | M    | `async`, Promises and callbacks lowered to state machines                                                                                       | the async parts of `util/` pass                                   |
+| 6.5 | M    | Dependencies webpack runs: `tapable`, `webpack-sources`, `enhanced-resolve`, `watchpack` — annotated in a fork or replaced                      | each passes its own tests compiled                                |
+| 6.6 | M    | The module graph: `Module`, `Dependency`, `ModuleGraph`, `ChunkGraph` with `ReferenceCounted<T>`, `WeakReference<T>` and per-compilation arenas | the cyclic graph frees all at once when a compilation ends        |
+| 6.7 | M    | `Compiler` and `Compilation`, one subsystem at a time (entry, resolve, build, seal, emit)                                                       | each subsystem's tests pass with the rest still on Node.js        |
+| 6.8 | M    | Plugins under `lib/`, a directory at a time                                                                                                     | `configCases/` for that directory pass compiled                   |
+| 6.9 | M    | Replace each remaining TypeScript call with our checker; drop the dependency                                                                    | the compiler builds `lib/` with TypeScript uninstalled            |
 
 ### Milestone C: webpack compiled
 
@@ -812,7 +811,7 @@ ready and change rarely.
   zig, which pins its own LLVM, is one way to keep the version in one place.
 
 - **Closures and callbacks:** webpack's style (hooks holding closures for the
-  whole build) needs `Move<F>` and `Shared` almost everywhere; real code may need
+  whole build) needs `Move<F>` and `ReferenceCounted<T>` almost everywhere; real code may need
   more marking than people accept.
 - **Strings:** UTF-16, immutable and shared; reference counting them costs on
   hot paths, and copying them across the JavaScript boundary costs on every call.

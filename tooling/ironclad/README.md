@@ -212,7 +212,7 @@ it does not fit:
 instance: strict code gives it away by returning it, dynamic code by passing it
 where a `T` is taken. When strict code lets go of one whose handle is still
 reachable, the handle owns it from there on, and the collector frees it with
-the handle; so nothing is freed while either side can reach it. A `Shared`
+the handle; so nothing is freed while either side can reach it. A counted
 instance counts its handle as a holder. A handle borrows as a `RefCell` does:
 using an instance while a strict function that still runs has it borrowed the
 other way, or giving strict code one it owns already, throws. A field whose
@@ -597,7 +597,7 @@ rustc does: a use it reaches, in the same function, not on another side of a
 branch, before any `return` or `throw` ends its path and before `a` is given a
 new value, is E0382 whether that path ran or not — for a binding holding an
 object, from `{…}`, `[…]` or `new`, or by its JSDoc type; a `@template` one
-may be anything, and a `Shared` one clones.
+may be anything, and a `ReferenceCounted<T>` one clones.
 `const b = x.f;` moves `f` out of `x`: `x.f` and `x` itself are then unusable,
 `x.g` is not, and `x.f = …` fills it again — Rust's partial move. Out of `this`
 or a borrowed `x` nothing may move (Rust's E0507); `/** @type {Borrowed<T>} */
@@ -681,8 +681,8 @@ E0594 and a writing method E0596, `Mutable<T>` or not, which only lets the bindi
 given another value. The value itself carries this: it is handed out behind a
 proxy, so a write through any other owner — an alias, a parameter it was
 passed to, or something reached through it — is reported at the declaration.
-What must change goes in a `RefCell<T>` field, as `Rc<RefCell<T>>`. A class
-with `@implements {Shared}` is counted so wherever it is held.
+What must change goes in a `RefCell<T>` field, as `Rc<RefCell<T>>`. Every
+instance of its class is counted so, wherever it is held.
 
 **Classes holding a borrow.** A lifetime on a constructor's borrowed parameter —
 `@param {Borrowed<Hooks, "a">} hooks` — is Rust's `struct Parser<'a> { hooks: &'a Hooks }`: the

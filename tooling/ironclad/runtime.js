@@ -36,7 +36,7 @@
  * @property {number} dropsMade instances made during a run that owe their drop
  * @property {number} dropsRan of those, the ones whose drop ran
  * @property {number} dropsMissed of those, the ones freed before it ran
- * @property {number} sharedWrites writes to a `Shared` value made here, through an owner other than its declaration
+ * @property {number} sharedWrites writes to a `ReferenceCounted<T>` value made here, through an owner other than its declaration
  * @property {Set<RustCode>} sharedCodes E0594 for an assignment among them, E0596 for a `&mut self` method
  */
 
@@ -61,8 +61,8 @@
  * @property {"const" | "let" | "var" | "parameter" | "self"} kind how it is declared; `self` is a method's `this`
  * @property {boolean} destructured bound by a pattern, among other names
  * @property {string | null} owner the function, when it is a parameter or `this`
- * @property {boolean} shared declared `Shared`, Rust's `Rc`: its data is never written through it
- * @property {boolean} mayReassign `Shared` and `Mutable<T>`: the binding itself may be given another value
+ * @property {boolean} shared declared `ReferenceCounted<T>`, Rust's `Rc`: its data is never written through it
+ * @property {boolean} mayReassign `ReferenceCounted<T>` and `Mutable<T>`: the binding itself may be given another value
  * @property {boolean} moduleLevel its module's own binding, Rust's `static`
  * @property {boolean} staticMut a module's own binding declared `Mutable<T>`, Rust's `static mut`
  * @property {number} writes writes made through it
@@ -81,8 +81,8 @@
  * @property {"const" | "let" | "var" | "parameter" | "self"} kind how it is declared; `self` is a method's `this`
  * @property {boolean} destructured bound by a pattern, among other names
  * @property {string | null} owner the function, when it is a parameter or `this`
- * @property {boolean=} shared declared `Shared`, Rust's `Rc`
- * @property {boolean=} mayReassign `Shared` and `Mutable<T>`
+ * @property {boolean=} shared declared `ReferenceCounted<T>`, Rust's `Rc`
+ * @property {boolean=} mayReassign `ReferenceCounted<T>` and `Mutable<T>`
  * @property {boolean=} moduleLevel its module's own binding
  * @property {boolean=} staticMut a module's own binding declared `Mutable<T>`
  */
@@ -204,7 +204,7 @@
  * @property {number[]} privateReaches per `x._y`, reaches from outside its class's file
  * @property {number[]} heldStrings strings each module-level container holds
  * @property {number[]} heldCharacters their length, per container
- * @property {number[]} sharedWrites per site, writes to its `Shared` values through another owner
+ * @property {number[]} sharedWrites per site, writes to its `ReferenceCounted<T>` values through another owner
  */
 
 /**
@@ -435,7 +435,7 @@ const track = (value, id) => {
 /**
  * The object of `other.#x`: a private field is read off the real object, as
  * JavaScript's brand check demands; written through a shared borrow or a
- * `Shared` value, it is E0594.
+ * `ReferenceCounted<T>` value, it is E0594.
  * @template T
  * @param {T} object what `#x` is read off, maybe a proxy
  * @param {boolean} written whether `#x` is assigned
@@ -462,7 +462,7 @@ const privateField = (object, written) => {
 	return target;
 };
 
-// Set by a write through a `Shared` value's own declaration, already counted there.
+// Set by a write through a `ReferenceCounted<T>` value's own declaration, already counted there.
 let ownerWrite = false;
 
 /**
@@ -1220,7 +1220,7 @@ const defineStaticMove = (id, use) => {
 const isMoved = (value) =>
 	value !== null && typeof value === "object" && !sharedValues.has(value);
 
-// Values declared `Shared`, Rust's `Rc`: handing one on clones it, never moves it.
+// Values declared `ReferenceCounted<T>`, Rust's `Rc`: handing one on clones it, never moves it.
 /** @type {WeakSet<EXPECTED_OBJECT>} */
 const sharedValues = new WeakSet();
 
@@ -4428,7 +4428,7 @@ const describeBinding = (binding, rule, count) => {
 		return `${name} ${how} ${plural(
 			count,
 			"time"
-		)}, but it holds a \`Shared\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in a \`RefCell<T>\` field`;
+		)}, but it holds a \`ReferenceCounted<T>\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in a \`RefCell<T>\` field`;
 	}
 	if (rule === "mutable call on immutable") {
 		const fix =

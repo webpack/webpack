@@ -21,7 +21,6 @@
 
 /**
  * The words of a matcher as a set, its `source` the same text.
- * @implements {Shared}
  */
 class WordList {
 	/**
@@ -44,7 +43,7 @@ class WordList {
 	}
 }
 
-/** @type {Mutable<Map<string, WordList>>} */
+/** @type {Mutable<Map<string, ReferenceCounted<WordList>>>} */
 const wordLists = new Map();
 
 /**

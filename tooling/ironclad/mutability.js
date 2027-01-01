@@ -19,7 +19,6 @@ const { implementedClass, withImplBlocks } = require("./impls");
 const {
 	CELL_FIELD_REGEXP,
 	RAW_FIELD_REGEXP,
-	SHARED_CLASS_REGEXP,
 	countedClasses,
 	namedMarkers,
 	typeMarker
@@ -130,7 +129,7 @@ const docBefore = (code, comments, position, cast = false) => {
  * @property {Map<string, string | null>} parents each class, with the one it extends
  * @property {Map<string, Set<number>>} lentMutably each function's and method's parameters lent as `&mut`, by bare name: a call names the callee, never its class
  * @property {Map<string, string>} aliases each class by another name
- * @property {Set<string>} sharedClasses the `Shared` ones
+ * @property {Set<string>} sharedClasses the ones a `ReferenceCounted<C>` or `WeakReference<C>` names
  * @property {Set<string>} interiorFields fields a holder writes through `&self`: `RefCell<T>` and `RawPointer<T>` ones
  * @property {Set<string>} rawFields `RawPointer<T>` ones alone: a raw pointer, whose `&mut` calls still want `&mut self`
  * @property {Map<string, Map<string, ClassField>>} classFields each class's own fields
@@ -290,9 +289,6 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
 							? site.name(superClass)
 							: null
 					);
-				}
-				if (SHARED_CLASS_REGEXP.test(docBefore(code, comments, site.start()))) {
-					sharedClasses.add(className);
 				}
 				const body = site.field(0, Field.body, site.node);
 				for (let i = 0; i < site.fieldCount(Field.body, body); i++) {
@@ -473,7 +469,7 @@ const mutatingMethods = (sources) => {
 		classFields,
 		typedFields
 	} = program;
-	// Fields of a `Shared` class: `Rc<T>`, whose data no write reaches, but
+	// Fields holding a counted class: `Rc<T>`, whose data no write reaches, but
 	// whose `&mut self` methods still want the holder's `&mut`.
 	/** @type {Set<string>} */
 	const sharedFields = new Set();
@@ -624,7 +620,7 @@ const mutatingMethods = (sources) => {
 		// A name is given another value, not the field it named.
 		if (written && site.type(node) === NodeType.Identifier) return false;
 		if (written) {
-			// What a `Shared` field of `this` holds is written through any holder.
+			// What a counted field of `this` holds is written through any holder.
 			let inner = node;
 			let field = 0;
 			while (

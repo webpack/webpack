@@ -6,7 +6,7 @@ exports[`ironclad 1`] = `
   8:4    error         \`@bm\` is gone: type it \`MutablyBorrowed<T>\`                                                                                                                      removed-marker
   9:4    error         \`@outlives\` is gone: name the bound in the lifetime, \`Borrowed<T, \\"a: b\\">\`                                                                                       removed-marker
   13:22  error[E0594]  \`output\` was written through 3 times, but a parameter is immutable unless its type is \`Mutable<T>\`; type it \`@param {Mutable<T>} output\` in the JSDoc of \`fill\`  mutated-immutable
-  17:5   error         \`@shared\` is gone: write \`@implements {Shared}\` on the class, or type it \`ReferenceCounted<T>\`                                                                   removed-marker
+  17:5   error         \`@shared\` is gone: type it \`ReferenceCounted<T>\`                                                                                                                 removed-marker
   17:13  error         \`@drop\` is gone: write the method as \`[Symbol.dispose]() {…}\`, run by \`x[Symbol.dispose]()\` or by \`using x = …\` at the scope's end                               removed-marker
   22:7   error         \`@mut\` is gone: type it \`Mutable<T>\`                                                                                                                             removed-marker
   24:7   error         \`@cell\` is gone: type it \`Cell<T>\` for a string, number or boolean, else \`RefCell<T>\`                                                                            removed-marker

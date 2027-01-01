@@ -1,9 +1,9 @@
 "use strict";
 
 // What is lent of a plain field, by a method, a getter, a function, a map or a
-// `Shared` instance, read once the field, an item or its object is gone.
+// counted instance, read once the field, an item or its object is gone.
 
-/** @import { Borrowed, i32, Mutable, MutablyBorrowed, Shared, WeakReference } from "../../../tooling/ironclad/ironclad" */
+/** @import { Borrowed, i32, Mutable, MutablyBorrowed, ReferenceCounted, WeakReference } from "../../../tooling/ironclad/ironclad" */
 
 class Item {
 	/**
@@ -93,7 +93,6 @@ class Box {
  * @typedef {object} Hooks
  * @property {(id: i32) => void} seen called with an id, by the host
  */
-/** @implements {Shared} */
 class Pool {
 	constructor() {
 		/** @type {Item[]} */
@@ -320,9 +319,9 @@ const nextTurn = () => {
  * @returns {i32} a number
  */
 const byAnotherHolder = () => {
-	/** @type {Mutable<Pool>} */
+	/** @type {Mutable<ReferenceCounted<Pool>>} */
 	const pool = new Pool();
-	/** @type {Mutable<Pool>} */
+	/** @type {Mutable<ReferenceCounted<Pool>>} */
 	const holder = pool;
 	const first = pool.items[0];
 	holder.items = []; // refused: E0506

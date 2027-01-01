@@ -809,7 +809,7 @@ describeOnNode("ironclad/drop uses", () => {
 });
 
 describe("ironclad/private fields", () => {
-	it("reads a #field off a `Shared` value's real object, and counts a write", () => {
+	it("reads a #field off a `ReferenceCounted<T>` value's real object, and counts a write", () => {
 		const id = ironcladRuntime.defineSite({
 			column: 1,
 			declared: "shared",
@@ -4402,7 +4402,7 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
-	it("matches Node.js on a `Shared` class, its instance kept by several holders and freed by the last", async () => {
+	it("matches Node.js on a counted class, its instance kept by several holders and freed by the last", async () => {
 		expect(
 			await differences("shared", [
 				...callsOf("lines", [
@@ -4521,7 +4521,7 @@ const read = (tree) => tree.count;`;
 		);
 	});
 
-	it("refuses a `Shared` class extending one that is not, or with a `[Symbol.dispose]()` method", async () => {
+	it("refuses a counted class with a `[Symbol.dispose]()` method", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const filename = path.join(
 			__dirname,
@@ -4548,18 +4548,8 @@ const read = (tree) => tree.count;`;
 		await expect(
 			compiled(
 				[
-					"class Base {}",
-					"/** @implements {Shared} */",
-					"class Child extends Base {}"
-				].join("\n")
-			)
-		).rejects.toThrow(
-			"the class `Child` implements `Shared` and extends `Base`, which is not: a family is counted from its root"
-		);
-		await expect(
-			compiled(
-				[
-					"/** @implements {Shared} */",
+					"/** @type {ReferenceCounted<Held> | null} */",
+					"let held = null;",
 					"class Held {",
 					"	/**",
 					"	 * @returns {void}",
@@ -4569,7 +4559,7 @@ const read = (tree) => tree.count;`;
 				].join("\n")
 			)
 		).rejects.toThrow(
-			"the class `Held` implements `Shared` and has a `[Symbol.dispose]()` method: its last holder frees it"
+			"the class `Held` is counted, by a `ReferenceCounted<T>` or `WeakReference<T>` of it, and has a `[Symbol.dispose]()` method: its last holder frees it"
 		);
 	});
 
@@ -6287,7 +6277,7 @@ describe("ironclad/ownership types", () => {
 		]);
 	});
 
-	it("reads a raw pointer, a shared class and a cell field from their types", () => {
+	it("reads a raw pointer and a cell field from their types", () => {
 		expect(markers.typeMarker("/** @type {RawPointer<Tokenizer>} */")).toBe(
 			"unsafe"
 		);
@@ -6296,9 +6286,6 @@ describe("ironclad/ownership types", () => {
 		).toBe("Int32Array");
 		expect(
 			markers.RAW_FIELD_REGEXP.test("/** @type {RawPointer<Tokenizer>} */")
-		).toBe(true);
-		expect(
-			markers.SHARED_CLASS_REGEXP.test("/**\n * @implements {Shared}\n */")
 		).toBe(true);
 		expect(markers.CELL_FIELD_REGEXP.test("/** @type {Cell<number>} */")).toBe(
 			true

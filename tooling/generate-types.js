@@ -143,9 +143,6 @@ const typeNodes = new Map();
 const OWNERSHIP_TYPE_REGEXP =
 	/\b(?:Borrowed|MutablyBorrowed|Mutable|Owned|ReferenceCounted|WeakReference|Cell|RefCell|RawPointer|Once|Move|Unsafe|CompiledAs)</g;
 
-// `@implements {Shared}`: Ironclad's `Rc`, no interface webpack's users see.
-const SHARED_IMPLEMENTS_REGEXP = /@implements\s*\{\s*Shared\s*\}/g;
-
 /**
  * @param {string} inner an ownership alias's type arguments
  * @returns {string} the type it wraps, without a lifetime `Borrowed<T, "a">` names
@@ -166,7 +163,6 @@ const withoutLifetime = (inner) => {
  * @returns {string} it with each ownership alias replaced by the type it wraps
  */
 const withoutOwnershipTypes = (text) => {
-	text = text.replace(SHARED_IMPLEMENTS_REGEXP, "");
 	if (!OWNERSHIP_TYPE_REGEXP.test(text)) return text;
 	OWNERSHIP_TYPE_REGEXP.lastIndex = 0;
 	let out = "";

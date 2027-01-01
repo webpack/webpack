@@ -961,7 +961,7 @@ const resolveBindings = (
 	 */
 	const staticUseAfterMove = (variable, declaration) => {
 		if (!holdsObject(variable, declaration)) return null;
-		// `Shared` is Rust's `Rc`: handing it on clones it.
+		// `ReferenceCounted<T>` is Rust's `Rc`: handing it on clones it.
 		const annotation =
 			declaration.kind === "variable"
 				? annotationAt(code, comments, declaration.declaration)
@@ -1128,7 +1128,7 @@ const resolveBindings = (
 						destructuredKey(code, name.start, variable.name)
 					)
 				: null;
-			// `Shared` is Rust's `Rc`: no binding may write its data, `mut` only
+			// `ReferenceCounted<T>` is Rust's `Rc`: no binding may write its data, `mut` only
 			// lets the binding itself be given another value.
 			const shared = Boolean(annotation && annotation.declared === "shared");
 			// `RefCell<T>` is Rust's `RefCell`, or a `static` behind a `Mutex`: written freely.
