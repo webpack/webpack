@@ -173,13 +173,13 @@ try{class UnusedArray extends(Array(6)){}console.log("missed array")}catch(error
 ## prints {"mode":"minify","ecma":2020,"module":true,"compress":{},"mangle":false}: code
 
 ```
-try{class UnusedArray extends([,,,,,,]){}console.log(`missed array`)}catch(error){console.log(error.name)}try{class UnusedNestedArray extends([,,,,,,]){}console.log(`missed nested array`)}catch(error){console.log(error.name)}try{class UnusedObject extends({}){}console.log(`missed object`)}catch(error){console.log(error.name)}try{class UnusedNumber extends(0){}console.log(`missed number`)}catch(error){console.log(error.name)}class ValidArray extends Array{}console.log(`valid heritage`);
+try{class UnusedArray extends([,,,,,,]){}console.log(`missed array`)}catch(error){console.log(error.name)}try{class UnusedNestedArray extends([,,,,,,]){}console.log(`missed nested array`)}catch(error){console.log(error.name)}try{console.log(`missed object`)}catch(error){console.log(error.name)}try{class UnusedNumber extends(0){}console.log(`missed number`)}catch(error){console.log(error.name)}console.log(`valid heritage`);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"module":true,"compress":{},"mangle":true}: code
 
 ```
-try{class e extends([,,,,,,]){}console.log(`missed array`)}catch(e){console.log(e.name)}try{class e extends([,,,,,,]){}console.log(`missed nested array`)}catch(e){console.log(e.name)}try{class e extends({}){}console.log(`missed object`)}catch(e){console.log(e.name)}try{class e extends(0){}console.log(`missed number`)}catch(e){console.log(e.name)}class e extends Array{}console.log(`valid heritage`);
+try{class e extends([,,,,,,]){}console.log(`missed array`)}catch(e){console.log(e.name)}try{class e extends([,,,,,,]){}console.log(`missed nested array`)}catch(e){console.log(e.name)}try{console.log(`missed object`)}catch(e){console.log(e.name)}try{class e extends(0){}console.log(`missed number`)}catch(e){console.log(e.name)}console.log(`valid heritage`);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -214,4 +214,16 @@ class ValidNull extends null {}
 class ValidFunction extends function () {} {}
 console.log("valid heritage");
 
+```
+
+## prints {"mode":"minify","ecma":2020,"module":true,"compress":{"pure_conversions":false},"mangle":false}: code
+
+```
+try{class UnusedArray extends([,,,,,,]){}console.log(`missed array`)}catch(error){console.log(error.name)}try{class UnusedNestedArray extends([,,,,,,]){}console.log(`missed nested array`)}catch(error){console.log(error.name)}try{class UnusedObject extends({}){}console.log(`missed object`)}catch(error){console.log(error.name)}try{class UnusedNumber extends(0){}console.log(`missed number`)}catch(error){console.log(error.name)}class ValidArray extends Array{}console.log(`valid heritage`);
+```
+
+## prints {"mode":"minify","ecma":2020,"module":true,"compress":{"pure_conversions":false},"mangle":true}: code
+
+```
+try{class e extends([,,,,,,]){}console.log(`missed array`)}catch(e){console.log(e.name)}try{class e extends([,,,,,,]){}console.log(`missed nested array`)}catch(e){console.log(e.name)}try{class e extends({}){}console.log(`missed object`)}catch(e){console.log(e.name)}try{class e extends(0){}console.log(`missed number`)}catch(e){console.log(e.name)}class e extends Array{}console.log(`valid heritage`);
 ```

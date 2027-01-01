@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "known bug: the mangler counts source characters before unused classes disappear, so another pass ranks names differently"
+	},
+	{
+		"relation": "second pass",
+		"contains": "!function(){e.another++}(console.heritage)}catch(e){console.log(e.name",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

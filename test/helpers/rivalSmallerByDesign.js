@@ -141,12 +141,7 @@ const BY_DESIGN = [
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:d6562713",
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
 			"terser compress: reduce_vars/var_assign_5",
-			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:619c6113",
 			"swc exec: issue_8864_1",
-			"swc minifier: fixture/issues/6636/input.js",
-			"swc minifier: fixture/issues/7412/input.js",
-			"swc minifier: fixture/projects/backbone/7/input.js",
-			"terser compress: reduce_vars/issue_3140_1",
 			"terser compress: reduce_vars/conditional_nested_3"
 		]
 	],
@@ -299,9 +294,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"An invalid superclass throws before either computed key runs. Reading all three names loses that check.",
-		[
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:8aac6e9f"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -435,7 +428,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Invalid heritage can throw before static initializers run. Replacing the class with calls also skips computed key coercion.",
-		["swc minifier: fixture/pr/11814_class_effect_order/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -650,10 +643,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Evaluating the superclass alone skips the constructor check and the read of its prototype. Either can throw even when the class is unused.",
-		[
-			"swc minifier: fixture/issues/11730_class_expr/input.js",
-			"swc minifier: fixture/issues/11730/input.js"
-		]
+		["swc minifier: fixture/issues/11730/input.js"]
 	],
 	[
 		"OXC_SMALLER",
@@ -671,16 +661,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Evaluating the superclass alone skips the constructor check and the read of its prototype. Either can throw even when the class is unused.",
-		[
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:647ab395",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:6b2ace17",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:8bf3ec35",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:dc49b3e8",
-			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_class_identifier_heritage_under_assumptions:f76f0549",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:466a2c39",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:78c9bc9b",
-			"swc minifier: fixture/issues/11730_class_expr/input.js"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -753,10 +734,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"When sideEffectWith returns a number, evaluating the class throws a TypeError. Keeping just the call skips the superclass check.",
-		[
-			"swc minifier: fixture/issues/cycle-1/input.js",
-			"swc minifier: fixture/issues/cycle-2/input.js"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",

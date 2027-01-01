@@ -93,7 +93,7 @@ class C {
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-a,f(),a,f(),class extends B{[a]},f(),class{static["prototype"](){}},class C{[r(()=>C)](){}};
+a,f(),a,f(),B,a,f(),class{static["prototype"](){}},class C{[r(()=>C)](){}};
 ```
 
 ## prints {"mode":"copy"}: code
