@@ -95,6 +95,14 @@ describe("Markdown htmlPlugin", () => {
 		expect(new Set(targets).size).toBe(ids.length - 1);
 	});
 
+	it("tells a lone surrogate in a footnote's label from what a URL has for it", () => {
+		const source = fixture("markdown", "html-plugin-footnote-surrogate");
+		const ids = toHtml(source, GFM).match(/ id="[^"]+"/g) || [];
+		expect(ids).toContain(' id="user-content-fn-a%ud800b"');
+		expect(ids).toContain(' id="user-content-fn-a%EF%BF%BDb"');
+		expect(new Set(ids).size).toBe(ids.length);
+	});
+
 	it("replaces a lone surrogate in a URL, and encodes a pair", () => {
 		/**
 		 * @param {string} url a destination
