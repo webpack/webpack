@@ -91,7 +91,7 @@ function run(values){var seen=[];var visit=function(){seen.push(values[index]);c
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-function run(n){for(var o=[],r=function(){o.push(n[u]),console.log(u)},u=0;u<n.length;u++)r();return o.join()}console.log(run([4,5]));
+function run(e){for(var t=[],n=function(){t.push(e[r]),console.log(r)},r=0;r<e.length;r++)n();return t.join()}console.log(run([4,5]));
 ```
 
 ## prints {"mode":"copy"}: code

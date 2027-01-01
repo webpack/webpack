@@ -189,7 +189,7 @@ function postfix(convert){let value={valueOf:()=>convert("postfix")};value++}fun
 ## prints {"mode":"minify","compress":{"passes":2}}: code
 
 ```
-function postfix(e){let o={valueOf:()=>e("postfix")};o++}function prefix(e){let o={valueOf:()=>e("prefix")};++o}function compound(e){let o={valueOf:()=>e("compound")};o+=2}function memberUpdate(e){return e("before update")+{field:{valueOf:()=>e("member update")}}.field++}function memberAssignment(e){return e("before assignment")+({field:{valueOf:()=>e("member assignment")}}.field+=2)}postfix(console.log),prefix(console.log),compound(console.log),memberUpdate(console.log),memberAssignment(console.log);
+function postfix(e){let o={valueOf:()=>e("postfix")};o++}function prefix(e){let o={valueOf:()=>e("prefix")};++o}function compound(e){let o={valueOf:()=>e("compound")};o+=2}function memberUpdate(e){return e("before update")+{field:{valueOf:()=>e("member update")}}.field++}function memberAssignment(e){return e("before assignment")+({field:{valueOf:()=>e("member assignment")}}.field+=2)}postfix(console.log);prefix(console.log);compound(console.log);memberUpdate(console.log);memberAssignment(console.log);
 ```
 
 ## prints {"mode":"copy"}: code

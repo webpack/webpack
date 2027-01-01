@@ -95,7 +95,7 @@ function record(input){console.log(input)}var receiver={get run(){record("callee
 ## prints {"mode":"minify","compress":true,"mangle":true,"module":false}: code
 
 ```
-function record(r){console.log(r)}var receiver={get run(){return record("callee"),record}};receiver.run((record("input"),1));try{record("first"),missing(),record(2)}catch{record("threw")}
+function record(r){console.log(r)}var receiver={get run(){return record("callee"),record}};receiver.run((record("input"),1));try{record("first");missing();record(2)}catch{record("threw")}
 ```
 
 ## prints {"mode":"copy"}: code

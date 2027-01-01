@@ -204,13 +204,13 @@ var count=2;(function(){if(count--<=0)return;({value:"ff".split("").length})})()
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var count=2;count--,console.log(count),count=0,count--,console.log(count);var log=[];count--,count-- >0||log.push("kept"),console.log(count,log.join());
+var count=2;count--;console.log(count);count=0;count--;console.log(count);var log=[];count--;count-- >0||log.push("kept");console.log(count,log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true}: code
 
 ```
-var count=2;count--,console.log(count),count=0,count--,console.log(count);var log=[];count--,count-- >0||log.push("kept"),console.log(count,log.join());
+var count=2;count--;console.log(count);count=0;count--;console.log(count);var log=[];count--;count-- >0||log.push("kept");console.log(count,log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"sequences":false},"mangle":false}: code

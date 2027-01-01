@@ -148,13 +148,13 @@ let tick=0;globalThis.x=function(){console.log("x");return tick++&1};globalThis.
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"ecma":2020}: code
 
 ```
-let tick=0;function pick(){return globalThis.tick}globalThis.x=function(){return console.log(`x`),tick++&1},globalThis.y=function(){return console.log(`y`),tick++&1};console.log(x()&&!0||y());console.log(y()&&!0||x());console.log(`end`);console.log(pick()||!1);console.log(pick()||!1);delete globalThis.x,delete globalThis.y;
+let tick=0;function pick(){return globalThis.tick}globalThis.x=function(){return console.log(`x`),tick++&1};globalThis.y=function(){return console.log(`y`),tick++&1};console.log(x()&&!0||y());console.log(y()&&!0||x());console.log(`end`);console.log(pick()||!1);console.log(pick()||!1);delete globalThis.x;delete globalThis.y;
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false,"sequences":true},"mangle":false,"module":false,"ecma":2020}: code
 
 ```
-let tick=0;globalThis.x=function(){return console.log(`x`),tick++&1},globalThis.y=function(){return console.log(`y`),tick++&1};console.log(x()&&!0||y());console.log(y()&&!0||x());console.log(`end`);function pick(){return globalThis.tick}console.log(pick()||!1);console.log(pick()||!1);delete globalThis.x,delete globalThis.y;
+let tick=0;globalThis.x=function(){return console.log(`x`),tick++&1};globalThis.y=function(){return console.log(`y`),tick++&1};console.log(x()&&!0||y());console.log(y()&&!0||x());console.log(`end`);function pick(){return globalThis.tick}console.log(pick()||!1);console.log(pick()||!1);delete globalThis.x;delete globalThis.y;
 ```
 
 ## prints {"mode":"copy"}: code

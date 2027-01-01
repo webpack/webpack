@@ -128,23 +128,6 @@ function check(actual,expected){console.log(actual,expected)}check(12345e23.toPr
 function check(actual,expected){console.log(actual,expected)}check(12345e23.toPrecision(19),"different");var expected="1.234499999999999962e+27";check(12345e23.toPrecision(19),expected);check(12345e23.toPrecision(19),"1.234499999999999962e+27","third");function shadow(Number){check(Number.toPrecision(19),"1.234499999999999962e+27")}shadow({toPrecision(){console.log("custom");return"custom"}});
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function check(actual, expected) {
-	console.log(actual, expected);
-}
-check((1.2345e27).toPrecision(19), "different");
-var expected = "1.234499999999999962e+27";
-check((1.2345e27).toPrecision(19), expected);
-check((1.2345e27).toPrecision(19), "1.234499999999999962e+27", "third");
-function shadow(Number) {
-	check(Number.toPrecision(19), "1.234499999999999962e+27");
-}
-shadow({ toPrecision() { console.log("custom"); return "custom"; } });
-
-```
-
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
@@ -160,11 +143,28 @@ function check(actual,expected){console.log(actual,expected)}check(12345e23.toPr
 ## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":true,"module":false,"sourceType":"script"}: code
 
 ```
-function check(e,c){console.log(e,c)}check(12345e23.toPrecision(19),"different"),check("1.234499999999999962e+27","1.234499999999999962e+27"),check("1.234499999999999962e+27","1.234499999999999962e+27"),check((console.log("custom"),"custom"),"1.234499999999999962e+27");
+function check(r,t){console.log(r,t)}check(12345e23.toPrecision(19),"different"),check("1.234499999999999962e+27","1.234499999999999962e+27"),check("1.234499999999999962e+27","1.234499999999999962e+27"),check((console.log("custom"),"custom"),"1.234499999999999962e+27");
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":true,"module":true,"sourceType":"module"}: code
 
 ```
-function e(e,c){console.log(e,c)}e(12345e23.toPrecision(19),"different"),e("1.234499999999999962e+27","1.234499999999999962e+27"),e("1.234499999999999962e+27","1.234499999999999962e+27"),e((console.log("custom"),"custom"),"1.234499999999999962e+27");
+function o(o,r){console.log(o,r)}o(12345e23.toPrecision(19),"different"),o("1.234499999999999962e+27","1.234499999999999962e+27"),o("1.234499999999999962e+27","1.234499999999999962e+27"),o((console.log("custom"),"custom"),"1.234499999999999962e+27");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function check(actual, expected) {
+	console.log(actual, expected);
+}
+check((1.2345e27).toPrecision(19), "different");
+var expected = "1.234499999999999962e+27";
+check((1.2345e27).toPrecision(19), expected);
+check((1.2345e27).toPrecision(19), "1.234499999999999962e+27", "third");
+function shadow(Number) {
+	check(Number.toPrecision(19), "1.234499999999999962e+27");
+}
+shadow({ toPrecision() { console.log("custom"); return "custom"; } });
+
 ```

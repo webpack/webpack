@@ -91,7 +91,7 @@ global.same_name=()=>console.log("PASS");function $(same_name){console.log(same_
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
 
 ```
-global.same_name=()=>console.log(`PASS`);function $(n){console.log(n===void 0?`PASS`:`FAIL`),indirection_1()}function indirection_1(){return indirection_2()}function indirection_2(){for(let n of[1]){same_name();return}}$();
+global.same_name=()=>console.log(`PASS`);function $(o){console.log(o===void 0?`PASS`:`FAIL`),indirection_1()}function indirection_1(){return indirection_2()}function indirection_2(){for(let o of[1]){same_name();return}}$();
 ```
 
 ## prints {"mode":"copy"}: code

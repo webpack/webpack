@@ -345,7 +345,7 @@ function a(){const{a:v,b:t=Object.defineProperty(v,"x",{get(){throw 1}}),a:{x:un
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-function a(){let{a:n,b:t=Object.defineProperty(n,"x",{get(){throw 1}}),a:{x:u,y:e}}={a:{x:0,y:1}};return[t,e]}function b(){let{b:t=1,a:{y:e}}={a:{x:0,y:1}};return[t,e]}function c(){let[,t=g(),[u,e]]=[1,2,[3,4]];return[t,e]}function d(){let{[g()]:n,a:{x:t,y:u}}={a:{x:0,y:1}};return[n,u]}function e(n=(()=>{n=n})()){return 1}function h(n=1,t=(()=>{n=n})()){return t}function i(){let[,[,t]]=[1,[3,4]];return t}function j(n){let{a:t,b:{x:u,y:e}}={get a(){return this.b={get x(){n("x")},y:2},1},b:{x:0,y:1}};return[t,e]}
+function a(){let{a:r,b:t=Object.defineProperty(r,"x",{get(){throw 1}}),a:{x:n,y:e}}={a:{x:0,y:1}};return[t,e]}function b(){let{b:t=1,a:{y:e}}={a:{x:0,y:1}};return[t,e]}function c(){let[,t=g(),[n,e]]=[1,2,[3,4]];return[t,e]}function d(){let{[g()]:r,a:{x:t,y:n}}={a:{x:0,y:1}};return[r,n]}function e(r=(()=>{r=r})()){return 1}function h(r=1,t=(()=>{r=r})()){return t}function i(){let[,[,t]]=[1,[3,4]];return t}function j(r){let{a:t,b:{x:n,y:e}}={get a(){return this.b={get x(){r("x")},y:2},1},b:{x:0,y:1}};return[t,e]}
 ```
 
 ## prints {"mode":"copy"}: code

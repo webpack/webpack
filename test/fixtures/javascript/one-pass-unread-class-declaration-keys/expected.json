@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";try{class u{[typeof u](){}}}catch(l){e.push(\"dead zone\")}n({toString:",
+		"contains": ";try{class n{[typeof n](){}}}catch(o){e.push(\"dead zone\")}m({toString:",
 		"presets": [
 			"default"
 		],

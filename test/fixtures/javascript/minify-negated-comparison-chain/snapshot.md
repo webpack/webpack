@@ -207,30 +207,7 @@ function check(a,b,c,d,e,f){if(a!=b&&c!=d||e!=f)throw"miss";return"match"}functi
 ## prints {"mode":"minify","module":false,"mangle":true}: code
 
 ```
-function check(o,r,e,c,a,l){if(o!=r&&e!=c||a!=l)throw"miss";return"match"}function relational(o,r,e,c,a,l){if(!((o<r||e<c)&&a<l))throw"miss";return"match"}for(var values of[[1,1,2,3,4,4],[1,2,3,3,4,5],[NaN,0,2,3,4,4],[{valueOf:()=>(console.log("convert"),1)},1,2,3,4,4]]){try{console.log(check(...values))}catch(o){console.log(o)}try{console.log(relational(...values))}catch(o){console.log(o)}}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-function check(a, b, c, d, e, f) {
-	if (!((a == b || c == d) && e == f)) throw "miss";
-	return "match";
-}
-function relational(a, b, c, d, e, f) {
-	if (!((a < b || c < d) && e < f)) throw "miss";
-	return "match";
-}
-for (var values of [
-	[1, 1, 2, 3, 4, 4],
-	[1, 2, 3, 3, 4, 5],
-	[NaN, 0, 2, 3, 4, 4],
-	[{ valueOf() { console.log("convert"); return 1; } }, 1, 2, 3, 4, 4]
-]) {
-	try { console.log(check(...values)); } catch (error) { console.log(error); }
-	try { console.log(relational(...values)); } catch (error) { console.log(error); }
-}
-
+function check(o,r,m,c,a,l){if(o!=r&&m!=c||a!=l)throw"miss";return"match"}function relational(o,r,m,c,a,l){if(!((o<r||m<c)&&a<l))throw"miss";return"match"}for(var values of[[1,1,2,3,4,4],[1,2,3,3,4,5],[NaN,0,2,3,4,4],[{valueOf:()=>(console.log("convert"),1)},1,2,3,4,4]]){try{console.log(check(...values))}catch(o){console.log(o)}try{console.log(relational(...values))}catch(o){console.log(o)}}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
@@ -348,4 +325,27 @@ function check(a,b,c,d,e,f){if(a!=b&&c!=d||e!=f)throw"miss";return"match"}functi
 1:383 error){ <- 16:52 error
 1:390 console.log( <- 16:61 console
 1:402 error)}} <- 16:73 error
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function check(a, b, c, d, e, f) {
+	if (!((a == b || c == d) && e == f)) throw "miss";
+	return "match";
+}
+function relational(a, b, c, d, e, f) {
+	if (!((a < b || c < d) && e < f)) throw "miss";
+	return "match";
+}
+for (var values of [
+	[1, 1, 2, 3, 4, 4],
+	[1, 2, 3, 3, 4, 5],
+	[NaN, 0, 2, 3, 4, 4],
+	[{ valueOf() { console.log("convert"); return 1; } }, 1, 2, 3, 4, 4]
+]) {
+	try { console.log(check(...values)); } catch (error) { console.log(error); }
+	try { console.log(relational(...values)); } catch (error) { console.log(error); }
+}
+
 ```

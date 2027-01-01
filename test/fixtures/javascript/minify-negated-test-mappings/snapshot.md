@@ -154,25 +154,25 @@ function select(key,isProto,hasOwnProperty,object){if(!(key=="constructor"&&(isP
 ## prints {"mode":"minify","mangle":false}: code
 
 ```
-function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isProto&&hasOwnProperty.call(object,key))for(var index=0;index<2;index++)console.log(key,index)}function repeat(condition,state){if(condition&&!condition(state))for(var index=0;index<2;index++)console.log(state,index)}select("name",!1,Object.prototype.hasOwnProperty,{}),select("constructor",!1,Object.prototype.hasOwnProperty,{}),repeat(function(state){return state<2},0),repeat(null,0);
+function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isProto&&hasOwnProperty.call(object,key))for(var index=0;index<2;index++)console.log(key,index)}function repeat(condition,state){if(condition&&!condition(state))for(var index=0;index<2;index++)console.log(state,index)}select("name",!1,Object.prototype.hasOwnProperty,{});select("constructor",!1,Object.prototype.hasOwnProperty,{});repeat(function(state){return state<2},0);repeat(null,0);
 ```
 
 ## prints {"mode":"minify","mangle":true}: code
 
 ```
-function select(e,t,o,n){if(e!="constructor"||!t&&o.call(n,e))for(var r=0;r<2;r++)console.log(e,r)}function repeat(e,t){if(e&&!e(t))for(var o=0;o<2;o++)console.log(t,o)}select("name",!1,Object.prototype.hasOwnProperty,{}),select("constructor",!1,Object.prototype.hasOwnProperty,{}),repeat(function(e){return e<2},0),repeat(null,0);
+function select(e,t,o,h){if(e!="constructor"||!t&&o.call(h,e))for(var r=0;r<2;r++)console.log(e,r)}function repeat(e,t){if(e&&!e(t))for(var o=0;o<2;o++)console.log(t,o)}select("name",!1,Object.prototype.hasOwnProperty,{}),select("constructor",!1,Object.prototype.hasOwnProperty,{}),repeat(function(e){return e<2},0),repeat(null,0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isProto&&hasOwnProperty.call(object,key))for(var index=0;index<2;index++)console.log(key,index)}function repeat(condition,state){if(condition&&!condition(state))for(var index=0;index<2;index++)console.log(state,index)}select("name",!1,Object.prototype.hasOwnProperty,{}),select("constructor",!1,Object.prototype.hasOwnProperty,{}),repeat(function(state){return state<2},0),repeat(null,0);
+function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isProto&&hasOwnProperty.call(object,key))for(var index=0;index<2;index++)console.log(key,index)}function repeat(condition,state){if(condition&&!condition(state))for(var index=0;index<2;index++)console.log(state,index)}select("name",!1,Object.prototype.hasOwnProperty,{});select("constructor",!1,Object.prototype.hasOwnProperty,{});repeat(function(state){return state<2},0);repeat(null,0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: code
 
 ```
-function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isProto&&hasOwnProperty.call(object,key))for(var index=0;index<2;index++)console.log(key,index)}function repeat(condition,state){if(condition&&!condition(state))for(var index=0;index<2;index++)console.log(state,index)}select("name",!1,Object.prototype.hasOwnProperty,{}),select("constructor",!1,Object.prototype.hasOwnProperty,{}),repeat(function(state){return state<2},0),repeat(null,0);
+function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isProto&&hasOwnProperty.call(object,key))for(var index=0;index<2;index++)console.log(key,index)}function repeat(condition,state){if(condition&&!condition(state))for(var index=0;index<2;index++)console.log(state,index)}select("name",!1,Object.prototype.hasOwnProperty,{});select("constructor",!1,Object.prototype.hasOwnProperty,{});repeat(function(state){return state<2},0);repeat(null,0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: map
@@ -225,19 +225,19 @@ function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isPro
 1:300 "name", <- 11:7
 1:307 !1, <- 11:15
 1:310 Object.prototype.hasOwnProperty, <- 11:22 Object
-1:342 {}), <- 11:55
+1:342 {}); <- 11:55
 1:346 select( <- 12:0 select
 1:353 "constructor", <- 12:7
 1:367 !1, <- 12:22
 1:370 Object.prototype.hasOwnProperty, <- 12:29 Object
-1:402 {}), <- 12:62
+1:402 {}); <- 12:62
 1:406 repeat( <- 13:0 repeat
 1:413 function( <- 13:7
 1:422 state){ <- 13:17 state
 1:429 return  <- 13:26
 1:436 state< <- 13:33 state
 1:442 2}, <- 13:41
-1:445 0), <- 13:47
+1:445 0); <- 13:47
 1:448 repeat( <- 14:0 repeat
 1:455 null, <- 14:7
 1:460 0); <- 14:13

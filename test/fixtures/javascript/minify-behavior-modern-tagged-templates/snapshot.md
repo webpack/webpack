@@ -179,19 +179,19 @@ let previous;const events=[];const holder={value:4,tag(strings,value){events.pus
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-let previous;const events=[],holder={value:4,tag(strings,value){events.push(this===holder,Object.isFrozen(strings),Object.isFrozen(strings.raw)),events.push(strings[0],strings.raw[0],value);let same=strings===previous;return previous=strings,same}};function site(value){return holder.tag`a\n${value}b`}function invalid(strings){console.log(strings[0]===void 0,strings.raw[0])}console.log(site(1),site(2)),invalid`\unicode`,console.log(events.join("|"));
+let previous;const events=[],holder={value:4,tag(strings,value){events.push(this===holder,Object.isFrozen(strings),Object.isFrozen(strings.raw)),events.push(strings[0],strings.raw[0],value);let same=strings===previous;return previous=strings,same}};function site(value){return holder.tag`a\n${value}b`}function invalid(strings){console.log(void 0===strings[0],strings.raw[0])}console.log(site(1),site(2)),invalid`\unicode`,console.log(events.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let s,e=[],n={value:4,tag(t,i){e.push(this===n,Object.isFrozen(t),Object.isFrozen(t.raw)),e.push(t[0],t.raw[0],i);let r=t===s;return s=t,r}};function t(s){return n.tag`a\n${s}b`}console.log(t(1),t(2)),(function(s){console.log(s[0]===void 0,s.raw[0])})`\unicode`,console.log(e.join("|"));
+let n,e=[],r={value:4,tag(t,i){e.push(this===r,Object.isFrozen(t),Object.isFrozen(t.raw)),e.push(t[0],t.raw[0],i);let o=t===n;return n=t,o}};function t(n){return r.tag`a\n${n}b`}console.log(t(1),t(2)),(function(n){console.log(void 0===n[0],n.raw[0])})`\unicode`,console.log(e.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-let previous;const events=[],holder={value:4,tag(strings,value){events.push(this===holder,Object.isFrozen(strings),Object.isFrozen(strings.raw)),events.push(strings[0],strings.raw[0],value);let same=strings===previous;return previous=strings,same}};function site(value){return holder.tag`a\n${value}b`}function invalid(strings){console.log(strings[0]===void 0,strings.raw[0])}console.log(site(1),site(2)),invalid`\unicode`,console.log(events.join("|"));
+let previous;const events=[],holder={value:4,tag(strings,value){events.push(this===holder,Object.isFrozen(strings),Object.isFrozen(strings.raw)),events.push(strings[0],strings.raw[0],value);let same=strings===previous;return previous=strings,same}};function site(value){return holder.tag`a\n${value}b`}function invalid(strings){console.log(void 0===strings[0],strings.raw[0])}console.log(site(1),site(2)),invalid`\unicode`,console.log(events.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code

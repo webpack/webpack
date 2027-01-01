@@ -166,7 +166,7 @@ var log=[];let proto={get read(){return log.push("read")}};log.first,{__proto__:
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function called(){(new class{start(){return()=>log.push(typeof this)}}).start()()}function summed(e){var t=e*e-e;log.push(t+7)}let proto={get read(){return log.push("read")}},object={__proto__:proto},unused=log.first;object.read,called(),summed(3),console.log(typeof proto,log.join());
+var log=[];function called(){(new class{start(){return()=>log.push(typeof this)}}).start()()}function summed(t){var e=t*t-t;log.push(e+7)}let proto={get read(){return log.push("read")}},object={__proto__:proto},unused=log.first;object.read,called(),summed(3),console.log(typeof proto,log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -115,7 +115,7 @@ Program[0,343] sourceType="module"
 ```
 !function(){
 /** @license Example 1.0 */
-function n(n){return n.a}function e(n){return n.b}console.log(n({a:1}),n({a:2}),e({b:3}),e({b:4}))}();
+function e(e){return e.a}function t(e){return e.b}console.log(e({a:1}),e({a:2}),t({b:3}),t({b:4}))}();
 ```
 
 ## prints {"mode":"copy"}: code

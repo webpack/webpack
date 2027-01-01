@@ -118,7 +118,7 @@ function makeRequests(urls,mix){var requests=[],req,url;for(var i=0;i<urls.lengt
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function makeRequests(urls,mix){for(var requests=[],req,url,i=0;i<urls.length;i++){if(url=urls[i],req={attributes:{}},"string"==typeof url)req.url=url;else{if(!url.url)continue;mix(req,url),url=url.url}mix(req,url),requests.push(req)}return requests}
+function makeRequests(urls,mix){for(var requests=[],req,url,i=0;i<urls.length;i++){if(url=urls[i],req={attributes:{}},typeof url=="string")req.url=url;else{if(!url.url)continue;mix(req,url),url=url.url}mix(req,url),requests.push(req)}return requests}
 ```
 
 ## prints {"mode":"minify","compress":{"sequences":false},"mangle":false}: code

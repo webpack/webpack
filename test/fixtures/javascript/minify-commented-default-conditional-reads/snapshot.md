@@ -134,28 +134,6 @@ var n=2;function report(label,run){try{console.log(label,run())}catch(e){console
 var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(/*! keep-default-test */next?n:n),next=0){return first}function ordinary(first=(/* keep ordinary default */next?n:n),next=0){return first}report(`legal`,function(){return legal()}),report(`ordinary`,function(){return ordinary()});
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-var n = 2;
-function report(label, run) {
-	try {
-		console.log(label, run());
-	} catch (e) {
-		console.log(label, e.name);
-	}
-}
-function legal(first = (() => /*! keep-default-test */ next ? n : n)(), next = 0) {
-	return first;
-}
-function ordinary(first = (() => /* keep ordinary default */ next ? n : n)(), next = 0) {
-	return first;
-}
-report("legal", function () { return legal(); });
-report("ordinary", function () { return ordinary(); });
-
-```
-
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
 
 ```
@@ -177,7 +155,7 @@ var n=2;function report(label,run){try{console.log(label,run())}catch(e){console
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":true}: code
 
 ```
-var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function legal(r=(/*! keep-default-test */e?n:n),e=0){return r}function ordinary(r=(e,n),e=0){return r}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function legal(r=(/*! keep-default-test */e?n:n),e=0){return r}function ordinary(r=(e,n),e=0){return r}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"defaults":false},"mangle":true}: code
@@ -207,7 +185,7 @@ function report(label,run){try{console.log(label,run())}catch(e){console.log(lab
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
 
 ```
-function n(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}n("legal",function(){return function(n=(/*! keep-default-test */r?2:2),r=0){return n}()}),n("ordinary",function(){return function(n=(r,2),r=0){return n}()});
+function e(e,t){try{console.log(e,t())}catch(t){console.log(e,t.name)}}e("legal",function(){return function(e=(/*! keep-default-test */t?2:2),t=0){return e}()}),e("ordinary",function(){return function(e=(t,2),t=0){return e}()});
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"defaults":false},"mangle":true}: code
@@ -225,7 +203,7 @@ var n=2;function r(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}f
 ## prints {"mode":"minify","sourceType":"script","compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: code
 
 ```
-var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: map
@@ -274,7 +252,7 @@ var n=2;function report(label,run){try{console.log(label,run())}catch(e){console
 1:279 "legal", <- 15:7
 1:287 function(){ <- 15:16
 1:298 return  <- 15:30
-1:305 legal()}), <- 15:37 legal
+1:305 legal()}); <- 15:37 legal
 1:315 report( <- 16:0 report
 1:322 "ordinary", <- 16:7
 1:333 function(){ <- 16:19
@@ -285,13 +263,13 @@ var n=2;function report(label,run){try{console.log(label,run())}catch(e){console
 ## prints {"mode":"minify","sourceType":"script","compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"}}: code
 
 ```
-var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: code
 
 ```
-var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: map
@@ -340,7 +318,7 @@ var n=2;function report(label,run){try{console.log(label,run())}catch(e){console
 1:279 "legal", <- 15:7
 1:287 function(){ <- 15:16
 1:298 return  <- 15:30
-1:305 legal()}), <- 15:37 legal
+1:305 legal()}); <- 15:37 legal
 1:315 report( <- 16:0 report
 1:322 "ordinary", <- 16:7
 1:333 function(){ <- 16:19
@@ -351,7 +329,7 @@ var n=2;function report(label,run){try{console.log(label,run())}catch(e){console
 ## prints {"mode":"minify","sourceType":"script","module":true,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: code
 
 ```
-var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+var n=2;function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?n:n)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?n:n)(),next=0){return first}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":true,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: map
@@ -400,7 +378,7 @@ var n=2;function report(label,run){try{console.log(label,run())}catch(e){console
 1:279 "legal", <- 15:7
 1:287 function(){ <- 15:16
 1:298 return  <- 15:30
-1:305 legal()}), <- 15:37 legal
+1:305 legal()}); <- 15:37 legal
 1:315 report( <- 16:0 report
 1:322 "ordinary", <- 16:7
 1:333 function(){ <- 16:19
@@ -411,7 +389,7 @@ var n=2;function report(label,run){try{console.log(label,run())}catch(e){console
 ## prints {"mode":"minify","sourceType":"module","compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: code
 
 ```
-function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?2:2)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?2:2)(),next=0){return first}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: map
@@ -457,7 +435,7 @@ function report(label,run){try{console.log(label,run())}catch(e){console.log(lab
 1:271 "legal", <- 15:7
 1:279 function(){ <- 15:16
 1:290 return  <- 15:30
-1:297 legal()}), <- 15:37 legal
+1:297 legal()}); <- 15:37 legal
 1:307 report( <- 16:0 report
 1:314 "ordinary", <- 16:7
 1:325 function(){ <- 16:19
@@ -468,13 +446,13 @@ function report(label,run){try{console.log(label,run())}catch(e){console.log(lab
 ## prints {"mode":"minify","sourceType":"module","compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"}}: code
 
 ```
-function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?2:2)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?2:2)(),next=0){return first}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: code
 
 ```
-function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?2:2)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?2:2)(),next=0){return first}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: map
@@ -520,7 +498,7 @@ function report(label,run){try{console.log(label,run())}catch(e){console.log(lab
 1:271 "legal", <- 15:7
 1:279 function(){ <- 15:16
 1:290 return  <- 15:30
-1:297 legal()}), <- 15:37 legal
+1:297 legal()}); <- 15:37 legal
 1:307 report( <- 16:0 report
 1:314 "ordinary", <- 16:7
 1:325 function(){ <- 16:19
@@ -531,7 +509,7 @@ function report(label,run){try{console.log(label,run())}catch(e){console.log(lab
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: code
 
 ```
-function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?2:2)(),next=0){return first}report("legal",function(){return legal()}),report("ordinary",function(){return ordinary()});
+function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}function legal(first=(()=>/*! keep-default-test */next?2:2)(),next=0){return first}function ordinary(first=(()=>/* keep ordinary default */next?2:2)(),next=0){return first}report("legal",function(){return legal()});report("ordinary",function(){return ordinary()});
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{"inline":false,"reduce_vars":false},"mangle":false,"format":{"comments":"all"},"map":true}: map
@@ -577,7 +555,7 @@ function report(label,run){try{console.log(label,run())}catch(e){console.log(lab
 1:271 "legal", <- 15:7
 1:279 function(){ <- 15:16
 1:290 return  <- 15:30
-1:297 legal()}), <- 15:37 legal
+1:297 legal()}); <- 15:37 legal
 1:307 report( <- 16:0 report
 1:314 "ordinary", <- 16:7
 1:325 function(){ <- 16:19
@@ -595,4 +573,26 @@ var n=2;function report(label,run){try{console.log(label,run())}catch(e){console
 
 ```
 function report(label,run){try{console.log(label,run())}catch(e){console.log(label,e.name)}}report("legal",function(){return function(first=(/*! keep-default-test */next?2:2),next=0){return first}()}),report("ordinary",function(){return function(first=(/* keep ordinary default */next?2:2),next=0){return first}()});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var n = 2;
+function report(label, run) {
+	try {
+		console.log(label, run());
+	} catch (e) {
+		console.log(label, e.name);
+	}
+}
+function legal(first = (() => /*! keep-default-test */ next ? n : n)(), next = 0) {
+	return first;
+}
+function ordinary(first = (() => /* keep ordinary default */ next ? n : n)(), next = 0) {
+	return first;
+}
+report("legal", function () { return legal(); });
+report("ordinary", function () { return ordinary(); });
+
 ```

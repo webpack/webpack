@@ -268,7 +268,79 @@ var n=2;function report(a,n){try{console.log(a,n())}catch(e){console.log(a,e.nam
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015}: code
 
 ```
-var n=2;function report(a,n){try{console.log(a,n())}catch(e){console.log(a,e.name)}}function later(a=(next,n),next=0){return a}function self(a=(a,n)){return a}function nested(a=(next,n),next=0){return a}function earlier(b,a=n){return a}function body(a){return a++,console.log(`body`,a),n}report(`later`,function(){return later()}),report(`self`,function(){return self()}),report(`nested`,function(){return nested()}),report(`earlier`,function(){return earlier(1)}),report(`written body`,function(){return body(1)}),report(`argument order`,function(){return later(void 0,(console.log(`argument`),1))}),report(`argument throw`,function(){return later(void 0,function(){console.log(`throwing argument`);throw TypeError(`argument`)}())});
+var n=2;function report(a,n){try{console.log(a,n())}catch(e){console.log(a,e.name)}}function later(a=(next,n),next=0){return a}function self(a=(a,n)){return a}function nested(a=(next,n),next=0){return a}function earlier(b,a=n){return a}function body(a){return a++,console.log(`body`,a),n}report(`later`,function(){return later()});report(`self`,function(){return self()});report(`nested`,function(){return nested()});report(`earlier`,function(){return earlier(1)});report(`written body`,function(){return body(1)});report(`argument order`,function(){return later(void 0,(console.log(`argument`),1))});report(`argument throw`,function(){return later(void 0,function(){console.log(`throwing argument`);throw TypeError(`argument`)}())});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
+
+```
+var n=2;function report(a,n){try{console.log(a,n())}catch(e){console.log(a,e.name)}}function later(a=(next,n),next=0){return a}function self(a=(a,n)){return a}function nested(a=(next,n),next=0){return a}function earlier(b,a=n){return a}function body(a){return a++,console.log("body",a),n}report("later",function(){return later()});report("self",function(){return self()});report("nested",function(){return nested()});report("earlier",function(){return earlier(1)});report("written body",function(){return body(1)});report("argument order",function(){return later(void 0,(console.log("argument"),1))});report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"side_effects":false},"mangle":false}: code
+
+```
+var n=2;function report(a,n){try{console.log(a,n())}catch(e){console.log(a,e.name)}}function later(a=(next,n),next=0){return a}function self(a=(a,n)){return a}function nested(a=(next,n),next=0){return a}function earlier(b,a=(b,n)){return a}function body(a){return a++,console.log("body",a),a,n}report("later",function(){return later()});report("self",function(){return self()});report("nested",function(){return nested()});report("earlier",function(){return earlier(1)});report("written body",function(){return body(1)});report("argument order",function(){return later(void 0,(console.log("argument"),1))});report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"defaults":false},"mangle":false}: code
+
+```
+var n=2;function report(a,n){try{console.log(a,n())}catch(e){console.log(a,e.name)}}function later(a=(next,n),next=0){return a}function self(a=(a,n)){return a}function nested(a=(next,n),next=0){return a}function earlier(b,a=n){return a}function body(a){a++;console.log("body",a);return n}report("later",function(){return later()});report("self",function(){return self()});report("nested",function(){return nested()});report("earlier",function(){return earlier(1)});report("written body",function(){return body(1)});report("argument order",function(){return later(void 0,(console.log("argument"),1))});report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":true}: code
+
+```
+var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function later(r=(e,n),e=0){return r}function self(r=(r,n)){return r}function nested(r=(e,n),e=0){return r}function earlier(r,e=n){return e}function body(r){return r++,console.log("body",r),n}report("later",function(){return later()});report("self",function(){return self()});report("nested",function(){return nested()});report("earlier",function(){return earlier(1)});report("written body",function(){return body(1)});report("argument order",function(){return later(void 0,(console.log("argument"),1))});report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"side_effects":false},"mangle":true}: code
+
+```
+var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function later(r=(e,n),e=0){return r}function self(r=(r,n)){return r}function nested(r=(e,n),e=0){return r}function earlier(r,e=(r,n)){return e}function body(r){return r++,console.log("body",r),r,n}report("later",function(){return later()});report("self",function(){return self()});report("nested",function(){return nested()});report("earlier",function(){return earlier(1)});report("written body",function(){return body(1)});report("argument order",function(){return later(void 0,(console.log("argument"),1))});report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"defaults":false},"mangle":true}: code
+
+```
+var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function later(r=(e,n),e=0){return r}function self(r=(r,n)){return r}function nested(r=(e,n),e=0){return r}function earlier(r,e=n){return e}function body(r){r++;console.log("body",r);return n}report("later",function(){return later()});report("self",function(){return self()});report("nested",function(){return nested()});report("earlier",function(){return earlier(1)});report("written body",function(){return body(1)});report("argument order",function(){return later(void 0,(console.log("argument"),1))});report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":true}: code
+
+```
+var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function later(r=(e?n:n),e=0){return r}function self(r=(r?n:n)){return r}function nested(r=(()=>e?n:n)(),e=0){return r}function earlier(r,e=(r?n:n)){return e}function body(r){r++;console.log("body",r);return r?n:n}report("later",function(){return later()});report("self",function(){return self()});report("nested",function(){return nested()});report("earlier",function(){return earlier(1)});report("written body",function(){return body(1)});report("argument order",function(){return later(void 0,(console.log("argument"),1))});report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw new TypeError("argument")}())});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
+
+```
+function report(a,n){try{console.log(a,n())}catch(e){console.log(a,e.name)}}function later(a=(next,2),next=0){return a}report("later",function(){return later()});report("self",function(){return function(a=(a,2)){return a}()});report("nested",function(){return function(a=(next,2),next=0){return a}()});report("earlier",function(){return function(b,a=2){return a}()});report("written body",function(){return console.log("body",2),2});report("argument order",function(){return later(void 0,(console.log("argument"),1))});report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{"defaults":false},"mangle":false}: code
+
+```
+function report(a,n){try{console.log(a,n())}catch(e){console.log(a,e.name)}}function later(a=(next,2),next=0){return a}report("later",function(){return later()});report("self",function(){return function(a=(a,2)){return a}()});report("nested",function(){return function(a=(next,2),next=0){return a}()});report("earlier",function(){return function(b,a=2){return a}()});report("written body",function(){return console.log("body",2),2});report("argument order",function(){return later(void 0,(console.log("argument"),1))});report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
+
+```
+function e(e,t){try{console.log(e,t())}catch(t){console.log(e,t.name)}}function t(e=(t,2),t=0){return e}e("later",function(){return t()});e("self",function(){return function(e=(e,2)){return e}()});e("nested",function(){return function(e=(t,2),t=0){return e}()});e("earlier",function(){return function(e,t=2){return t}()});e("written body",function(){return console.log("body",2),2});e("argument order",function(){return t(void 0,(console.log("argument"),1))});e("argument throw",function(){return t(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{"defaults":false},"mangle":true}: code
+
+```
+function n(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function r(n=(r,2),r=0){return n}n("later",function(){return r()});n("self",function(){return function(n=(n,2)){return n}()});n("nested",function(){return function(n=(r,2),r=0){return n}()});n("earlier",function(){return function(n,r=2){return r}()});n("written body",function(){return console.log("body",2),2});n("argument order",function(){return r(void 0,(console.log("argument"),1))});n("argument throw",function(){return r(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":false,"mangle":true}: code
+
+```
+var n=2;function r(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function e(r=(e?n:n),e=0){return r}function t(r=(r?n:n)){return r}function o(r=(()=>e?n:n)(),e=0){return r}function a(r,e=(r?n:n)){return e}function u(r){r++;console.log("body",r);return r?n:n}r("later",function(){return e()});r("self",function(){return t()});r("nested",function(){return o()});r("earlier",function(){return a(1)});r("written body",function(){return u(1)});r("argument order",function(){return e(void 0,(console.log("argument"),1))});r("argument throw",function(){return e(void 0,function(){console.log("throwing argument");throw new TypeError("argument")}())});
 ```
 
 ## prints {"mode":"copy"}: code
@@ -314,76 +386,4 @@ report("argument throw", function () {
 	})());
 });
 
-```
-
-## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
-
-```
-var n=2;function report(a,n){try{console.log(a,n())}catch(e){console.log(a,e.name)}}function later(a=(next,n),next=0){return a}function self(a=(a,n)){return a}function nested(a=(next,n),next=0){return a}function earlier(b,a=n){return a}function body(a){return a++,console.log("body",a),n}report("later",function(){return later()}),report("self",function(){return self()}),report("nested",function(){return nested()}),report("earlier",function(){return earlier(1)}),report("written body",function(){return body(1)}),report("argument order",function(){return later(void 0,(console.log("argument"),1))}),report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
-```
-
-## prints {"mode":"minify","sourceType":"script","compress":{"side_effects":false},"mangle":false}: code
-
-```
-var n=2;function report(a,n){try{console.log(a,n())}catch(e){console.log(a,e.name)}}function later(a=(next,n),next=0){return a}function self(a=(a,n)){return a}function nested(a=(next,n),next=0){return a}function earlier(b,a=(b,n)){return a}function body(a){return a++,console.log("body",a),a,n}report("later",function(){return later()}),report("self",function(){return self()}),report("nested",function(){return nested()}),report("earlier",function(){return earlier(1)}),report("written body",function(){return body(1)}),report("argument order",function(){return later(void 0,(console.log("argument"),1))}),report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
-```
-
-## prints {"mode":"minify","sourceType":"script","compress":{"defaults":false},"mangle":false}: code
-
-```
-var n=2;function report(a,n){try{console.log(a,n())}catch(e){console.log(a,e.name)}}function later(a=(next,n),next=0){return a}function self(a=(a,n)){return a}function nested(a=(next,n),next=0){return a}function earlier(b,a=n){return a}function body(a){a++;console.log("body",a);return n}report("later",function(){return later()});report("self",function(){return self()});report("nested",function(){return nested()});report("earlier",function(){return earlier(1)});report("written body",function(){return body(1)});report("argument order",function(){return later(void 0,(console.log("argument"),1))});report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
-```
-
-## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":true}: code
-
-```
-var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function later(r=(e,n),e=0){return r}function self(r=(r,n)){return r}function nested(r=(e,n),e=0){return r}function earlier(r,e=n){return e}function body(r){return r++,console.log("body",r),n}report("later",function(){return later()}),report("self",function(){return self()}),report("nested",function(){return nested()}),report("earlier",function(){return earlier(1)}),report("written body",function(){return body(1)}),report("argument order",function(){return later(void 0,(console.log("argument"),1))}),report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
-```
-
-## prints {"mode":"minify","sourceType":"script","compress":{"side_effects":false},"mangle":true}: code
-
-```
-var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function later(r=(e,n),e=0){return r}function self(r=(r,n)){return r}function nested(r=(e,n),e=0){return r}function earlier(r,e=(r,n)){return e}function body(r){return r++,console.log("body",r),r,n}report("later",function(){return later()}),report("self",function(){return self()}),report("nested",function(){return nested()}),report("earlier",function(){return earlier(1)}),report("written body",function(){return body(1)}),report("argument order",function(){return later(void 0,(console.log("argument"),1))}),report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
-```
-
-## prints {"mode":"minify","sourceType":"script","compress":{"defaults":false},"mangle":true}: code
-
-```
-var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function later(r=(e,n),e=0){return r}function self(r=(r,n)){return r}function nested(r=(e,n),e=0){return r}function earlier(r,e=n){return e}function body(r){r++;console.log("body",r);return n}report("later",function(){return later()});report("self",function(){return self()});report("nested",function(){return nested()});report("earlier",function(){return earlier(1)});report("written body",function(){return body(1)});report("argument order",function(){return later(void 0,(console.log("argument"),1))});report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
-```
-
-## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":true}: code
-
-```
-var n=2;function report(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function later(r=(e?n:n),e=0){return r}function self(r=(r?n:n)){return r}function nested(r=(()=>e?n:n)(),e=0){return r}function earlier(r,e=(r?n:n)){return e}function body(r){r++;console.log("body",r);return r?n:n}report("later",function(){return later()});report("self",function(){return self()});report("nested",function(){return nested()});report("earlier",function(){return earlier(1)});report("written body",function(){return body(1)});report("argument order",function(){return later(void 0,(console.log("argument"),1))});report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw new TypeError("argument")}())});
-```
-
-## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
-
-```
-function report(a,n){try{console.log(a,n())}catch(e){console.log(a,e.name)}}function later(a=(next,2),next=0){return a}report("later",function(){return later()}),report("self",function(){return function(a=(a,2)){return a}()}),report("nested",function(){return function(a=(next,2),next=0){return a}()}),report("earlier",function(){return function(b,a=2){return a}()}),report("written body",function(){return console.log("body",2),2}),report("argument order",function(){return later(void 0,(console.log("argument"),1))}),report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
-```
-
-## prints {"mode":"minify","sourceType":"module","compress":{"defaults":false},"mangle":false}: code
-
-```
-function report(a,n){try{console.log(a,n())}catch(e){console.log(a,e.name)}}function later(a=(next,2),next=0){return a}report("later",function(){return later()});report("self",function(){return function(a=(a,2)){return a}()});report("nested",function(){return function(a=(next,2),next=0){return a}()});report("earlier",function(){return function(b,a=2){return a}()});report("written body",function(){return console.log("body",2),2});report("argument order",function(){return later(void 0,(console.log("argument"),1))});report("argument throw",function(){return later(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
-```
-
-## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
-
-```
-function n(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function r(n=(r,2),r=0){return n}n("later",function(){return r()}),n("self",function(){return function(n=(n,2)){return n}()}),n("nested",function(){return function(n=(r,2),r=0){return n}()}),n("earlier",function(){return function(n,r=2){return r}()}),n("written body",function(){return console.log("body",2),2}),n("argument order",function(){return r(void 0,(console.log("argument"),1))}),n("argument throw",function(){return r(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
-```
-
-## prints {"mode":"minify","sourceType":"module","compress":{"defaults":false},"mangle":true}: code
-
-```
-function n(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function r(n=(r,2),r=0){return n}n("later",function(){return r()});n("self",function(){return function(n=(n,2)){return n}()});n("nested",function(){return function(n=(r,2),r=0){return n}()});n("earlier",function(){return function(n,r=2){return r}()});n("written body",function(){return console.log("body",2),2});n("argument order",function(){return r(void 0,(console.log("argument"),1))});n("argument throw",function(){return r(void 0,function(){console.log("throwing argument");throw TypeError("argument")}())});
-```
-
-## prints {"mode":"minify","sourceType":"module","compress":false,"mangle":true}: code
-
-```
-var n=2;function r(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function e(r=(e?n:n),e=0){return r}function t(r=(r?n:n)){return r}function o(r=(()=>e?n:n)(),e=0){return r}function a(r,e=(r?n:n)){return e}function u(r){r++;console.log("body",r);return r?n:n}r("later",function(){return e()});r("self",function(){return t()});r("nested",function(){return o()});r("earlier",function(){return a(1)});r("written body",function(){return u(1)});r("argument order",function(){return e(void 0,(console.log("argument"),1))});r("argument throw",function(){return e(void 0,function(){console.log("throwing argument");throw new TypeError("argument")}())});
 ```

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(){switch(1){case 0:let n=1;case 1:return}}(),console.log(\"no",
+		"contains": "!function(){switch(1){case 0:let e=1;case 1:return}}(),console.log(\"no",
 		"presets": [
 			"default"
 		],

@@ -65,7 +65,7 @@ function f(y){var h=function(x){return x.a};return[(x=>x)(y),function(){return y
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){return[/*! a */n,function(){/*! b */return n}(),function(n){return n.a}(/*! c */n)]}
+function f(r){return[/*! a */r,function(){/*! b */return r}(),function(r){return r.a}(/*! c */r)]}
 ```
 
 ## prints {"mode":"copy"}: code

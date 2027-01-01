@@ -86,7 +86,7 @@ Program[0,290] sourceType="module"
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-(function(){function n(){return 123}function o(){return[n,2]}var c=[o(),o()];console.log(c[0][0]===c[1][0],c[0][0]())})();
+(function(){function e(){return 123}function t(){return[e,2]}var n=[t(),t()];console.log(n[0][0]===n[1][0],n[0][0]())})();
 ```
 
 ## prints {"mode":"copy"}: code

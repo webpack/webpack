@@ -190,7 +190,7 @@ function f(){var a=0;for(;a<9;a++)use(a)}function h(){init();for(;c<b;c++)use()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){for(var a=0;a<9;a++)use(a)}function h(){for(init();c<b;c++)use()}function k(){for(var a=1,n=2;;)use(a++,n)}function m(){for(var a=use();a;a=a.next)use(a)}function n(){for(var a in b)use(a)}function p(){for(var a of b)use(a)}function q(){if(x)for(var a in b)use(a)}function r(){let a=1;for(;a<9;a++)use(a)}
+function f(){for(var t=0;t<9;t++)use(t)}function h(){for(init();c<b;c++)use()}function k(){for(var t=1,n=2;;)use(t++,n)}function m(){for(var t=use();t;t=t.next)use(t)}function n(){for(var t in b)use(t)}function p(){for(var t of b)use(t)}function q(){if(x)for(var t in b)use(t)}function r(){let t=1;for(;t<9;t++)use(t)}
 ```
 
 ## prints {"mode":"copy"}: code

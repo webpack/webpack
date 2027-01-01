@@ -136,6 +136,12 @@ var log=[];function next(){return log.push("next"),log.length}function single(){
 var log=[];function next(){return log.push("next"),log.length}function single(){next()===1&&log.push("one"),log.push("single")}function jumped(){next()===7?log.push("seven"):log.push("default")}single(),jumped(),console.log(log.join());
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+var e=[];function n(){return e.push("next"),e.length}n()===1&&e.push("one");e.push("single");n()===7?e.push("seven"):e.push("default");console.log(e.join());
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -164,10 +170,4 @@ single();
 jumped();
 console.log(log.join());
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
-
-```
-var e=[];function n(){return e.push("next"),e.length}n()===1&&e.push("one"),e.push("single"),n()===7?e.push("seven"):e.push("default"),console.log(e.join());
 ```

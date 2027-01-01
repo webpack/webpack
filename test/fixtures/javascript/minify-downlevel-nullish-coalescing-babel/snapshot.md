@@ -301,13 +301,13 @@ for(var log=[],note=function(l){return log.push(l),l},pick=function(l){return l?
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-for(var l=[],u=function(u){return l.push(u),u},v=function(l){return l?`set`:l??u(`default`)},e=0,n=[0,``,!1,null,void 0,`x`];e<n.length;e++){var o,i,r,a=n[e],d=a;console.log(v(a),a??`d`,(a??null)===null,!(a??!0),(o=(i=u(d))!=null?i:u(`b`))!=null?o:`c`,((r=a?.length)!=null?r:-1)+1),a??u(`unread`)}console.log(JSON.stringify(l));
+for(var t=[],e=function(e){return t.push(e),e},n=function(t){return t?`set`:t??e(`default`)},r=0,a=[0,``,!1,null,void 0,`x`];r<a.length;r++){var o,s,l,i=a[r],d=i;console.log(n(i),i??`d`,(i??null)===null,!(i??!0),(o=(s=e(d))!=null?s:e(`b`))!=null?o:`c`,((l=i?.length)!=null?l:-1)+1),i??e(`unread`)}console.log(JSON.stringify(t));
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code
 
 ```
-for(var log=[],note=function(value){return log.push(value),value},pick=function(value){return value?"set":value!=null?value:note("default")},_i=0,_arr=[0,"",!1,null,void 0,"x"];_i<_arr.length;_i++){var _ref,_note,_value$length,value=_arr[_i],_a={a:value},a=_a.a;console.log(pick(value),value!=null?value:"d",(value!=null?value:null)===null,value!=null&&!value,(_ref=(_note=note(a))!=null?_note:note("b"))!=null?_ref:"c",((_value$length=value==null?void 0:value.length)!=null?_value$length:-1)+1),value!=null||note("unread")}console.log(JSON.stringify(log));
+for(var log=[],note=function(value){return log.push(value),value},pick=function(value){return value?"set":value==null?note("default"):value},_i=0,_arr=[0,"",!1,null,void 0,"x"];_i<_arr.length;_i++){var _ref,_note,_value$length,value=_arr[_i],_a={a:value},a=_a.a;console.log(pick(value),value==null?"d":value,(value!=null?value:null)===null,value!=null&&!value,(_ref=(_note=note(a))==null?note("b"):_note)==null?"c":_ref,((_value$length=value!=null?value.length:void 0)!=null?_value$length:-1)+1),value!=null||note("unread")}console.log(JSON.stringify(log));
 ```
 
 ## prints {"mode":"copy"}: code

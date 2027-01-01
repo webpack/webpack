@@ -141,13 +141,13 @@ function run(value){console.log(value);return{member:value}}function quiet(){ret
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-function run(e){return console.log(e),{member:e}}function quiet(){return{member:1}}console.log((run("sequence"),1)),run("read").member,run("added")+1,run("tested"),run("nested").member,new run("constructed").member,quiet().member,console.log(quiet.name.length);var kept=quiet();console.log(kept.member);
+function run(e){return console.log(e),{member:e}}function quiet(){return{member:1}}console.log((run("sequence"),1));run("read").member;run("added")+1;run("tested");run("nested").member;new run("constructed").member;quiet().member;console.log(quiet.name.length);var kept=quiet();console.log(kept.member);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":true},"mangle":{}}: code
 
 ```
-function run(e){return console.log(e),{member:e}}function quiet(){return{member:1}}console.log((run("sequence"),1)),run("read"),run("added")+1,run("tested"),run("nested"),new run("constructed"),console.log(quiet.name.length);var kept=quiet();console.log(kept.member);
+function run(e){return console.log(e),{member:e}}function quiet(){return{member:1}}console.log((run("sequence"),1));run("read");run("added")+1;run("tested");run("nested");new run("constructed");console.log(quiet.name.length);var kept=quiet();console.log(kept.member);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"format":{"preserve_annotations":true}}: code

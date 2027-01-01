@@ -257,19 +257,19 @@ function update(tag,payload,state,flags){var next=state;a:switch(tag){case 3:fla
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-function update(tag,payload,state,flags){var next=state;a:switch(tag){case 3:flags.value=flags.value&-65537|128;case 0:if((next="function"==typeof(flags=payload)?flags.call(null,state,next):flags)==null)break a;state=Object.assign({},state,next);break a;case 2:state=null}return state}console.log(JSON.stringify(update(0,{a:1},{b:2},{}))),console.log(JSON.stringify(update(3,{a:1},{b:2},{value:0}))),console.log(JSON.stringify(update(0,function(s){return{c:s.b}},{b:2},{}))),console.log(JSON.stringify(update(0,null,{b:2},{}))),console.log(JSON.stringify(update(2,{a:1},{b:2},{})));
+function update(tag,payload,state,flags){var next=state;a:switch(tag){case 3:flags.value=flags.value&-65537|128;case 0:if((next="function"==typeof(flags=payload)?flags.call(null,state,next):flags)==null)break a;state=Object.assign({},state,next);break a;case 2:state=null}return state}console.log(JSON.stringify(update(0,{a:1},{b:2},{})));console.log(JSON.stringify(update(3,{a:1},{b:2},{value:0})));console.log(JSON.stringify(update(0,function(s){return{c:s.b}},{b:2},{})));console.log(JSON.stringify(update(0,null,{b:2},{})));console.log(JSON.stringify(update(2,{a:1},{b:2},{})));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-function a(a,t,e,l){var s=e;a:switch(a){case 3:l.value=l.value&-65537|128;case 0:if((s="function"==typeof(l=t)?l.call(null,e,s):l)==null)break a;e=Object.assign({},e,s);break a;case 2:e=null}return e}console.log(JSON.stringify(a(0,{a:1},{b:2},{}))),console.log(JSON.stringify(a(3,{a:1},{b:2},{value:0}))),console.log(JSON.stringify(a(0,function(a){return{c:a.b}},{b:2},{}))),console.log(JSON.stringify(a(0,null,{b:2},{}))),console.log(JSON.stringify(a(2,{a:1},{b:2},{})));
+function a(a,t,e,l){var s=e;a:switch(a){case 3:l.value=l.value&-65537|128;case 0:if((s="function"==typeof(l=t)?l.call(null,e,s):l)==null)break a;e=Object.assign({},e,s);break a;case 2:e=null}return e}console.log(JSON.stringify(a(0,{a:1},{b:2},{})));console.log(JSON.stringify(a(3,{a:1},{b:2},{value:0})));console.log(JSON.stringify(a(0,function(a){return{c:a.b}},{b:2},{})));console.log(JSON.stringify(a(0,null,{b:2},{})));console.log(JSON.stringify(a(2,{a:1},{b:2},{})));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-function update(tag,payload,state,flags){var next=state;a:switch(tag){case 3:flags.value=flags.value&-65537|128;case 0:if((next="function"==typeof(flags=payload)?flags.call(null,state,next):flags)==null)break a;state=Object.assign({},state,next);break a;case 2:state=null}return state}console.log(JSON.stringify(update(0,{a:1},{b:2},{}))),console.log(JSON.stringify(update(3,{a:1},{b:2},{value:0}))),console.log(JSON.stringify(update(0,function(s){return{c:s.b}},{b:2},{}))),console.log(JSON.stringify(update(0,null,{b:2},{}))),console.log(JSON.stringify(update(2,{a:1},{b:2},{})));
+function update(tag,payload,state,flags){var next=state;a:switch(tag){case 3:flags.value=flags.value&-65537|128;case 0:if((next="function"==typeof(flags=payload)?flags.call(null,state,next):flags)==null)break a;state=Object.assign({},state,next);break a;case 2:state=null}return state}console.log(JSON.stringify(update(0,{a:1},{b:2},{})));console.log(JSON.stringify(update(3,{a:1},{b:2},{value:0})));console.log(JSON.stringify(update(0,function(s){return{c:s.b}},{b:2},{})));console.log(JSON.stringify(update(0,null,{b:2},{})));console.log(JSON.stringify(update(2,{a:1},{b:2},{})));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code

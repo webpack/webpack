@@ -189,7 +189,7 @@ globalThis.order=[],globalThis.note=function(value){return globalThis.order.push
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{}}: code
 
 ```
-globalThis.order=[],globalThis.note=function(e){return globalThis.order.push(e),e},globalThis.check0=function(e){return globalThis.note(e),e},globalThis.check1=function(e){return((e,l)=>{globalThis.note(l)})("wrong",globalThis.note(e)),e},console.log(JSON.stringify([typeof globalThis.check0(1),globalThis.check0(0),typeof globalThis.check1(1),globalThis.check1(0),globalThis.order]));
+globalThis.order=[],globalThis.note=function(o){return globalThis.order.push(o),o},globalThis.check0=function(o){return globalThis.note(o),o},globalThis.check1=function(o){return((o,r)=>{globalThis.note(r)})("wrong",globalThis.note(o)),o},console.log(JSON.stringify([typeof globalThis.check0(1),globalThis.check0(0),typeof globalThis.check1(1),globalThis.check1(0),globalThis.order]));
 ```
 
 ## prints {"mode":"copy"}: code

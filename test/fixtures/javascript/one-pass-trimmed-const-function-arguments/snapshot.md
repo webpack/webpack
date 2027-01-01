@@ -119,13 +119,13 @@ const first=(a,b)=>a+"!";const both=function(a,b){return a+b};const counted=func
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let counted=function(){return arguments.length};function run(value){return[value+"!",value+"b",counted(1,2),value*2]}console.log(run("x")),console.log(run(1));
+let counted=function(){return arguments.length};function run(value){return[value+"!",value+"b",counted(1,2),value*2]}console.log(run("x"));console.log(run(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const first=(a,b)=>a+"!",both=function(a,b){return a+b},counted=function(){return arguments.length};let local=a=>a*2;function run(value){return[first(value),both(value,"b"),counted(1,2),local(value,9)]}console.log(run("x")),console.log(run(1));
+const first=(a,b)=>a+"!",both=function(a,b){return a+b},counted=function(){return arguments.length};let local=a=>a*2;function run(value){return[first(value),both(value,"b"),counted(1,2),local(value,9)]}console.log(run("x"));console.log(run(1));
 ```
 
 ## prints {"mode":"copy"}: code

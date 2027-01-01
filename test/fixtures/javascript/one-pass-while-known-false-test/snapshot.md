@@ -208,7 +208,7 @@ var calls=0;function count(){return calls++,1}function declares(){return void co
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var calls=0;function count(){return calls++,1}function branch(e){if(e)for(;count()&&0;)count();else count();return calls}count(),console.log(calls,void count(),(count(),calls),({get x(){return calls+=10,1}}.x,[1,void 0,2]),branch(1),branch(0),calls);
+var calls=0;function count(){return calls++,1}function branch(e){if(e)for(;count()&&0;)count();else count();return calls}count();console.log(calls,void count(),(count(),calls),({get x(){return calls+=10,1}}.x,[1,void 0,2]),branch(1),branch(0),calls);
 ```
 
 ## prints {"mode":"copy"}: code

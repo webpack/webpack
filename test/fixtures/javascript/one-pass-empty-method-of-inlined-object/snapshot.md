@@ -169,7 +169,7 @@ var log=[];function make(){log.push("argument"),console.log("logged")}make();fun
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var log=[];log.push("argument"),console.log("logged"),log.push("run");try{(({name:o})=>{})(null)}catch(o){log.push(o.name)}console.log(log);
+var log=[];log.push("argument");console.log("logged");log.push("run");try{(({name:o})=>{})(null)}catch(o){log.push(o.name)}console.log(log);
 ```
 
 ## prints {"mode":"copy"}: code

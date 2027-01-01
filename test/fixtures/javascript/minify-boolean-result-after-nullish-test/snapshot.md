@@ -156,7 +156,7 @@ function effect(){return"yes"}function choose(value){return value!=null&&typeof 
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function effect(){return"yes"}function choose(value){return value&&"object"==typeof value?effect():!1}function number(value){return value&&"object"==typeof value?1:0}function returned(value){return!!(value&&"object"==typeof value)}function assigned(value){return!!(value&&"object"==typeof value)}for(var value of[void 0,null,0,!1,{},"text"])console.log(choose(value),number(value),returned(value),assigned(value));
+function effect(){return"yes"}function choose(value){return value&&typeof value=="object"?effect():!1}function number(value){return value&&typeof value=="object"?1:0}function returned(value){return!!(value&&typeof value=="object")}function assigned(value){return!!(value&&typeof value=="object")}for(var value of[void 0,null,0,!1,{},"text"])console.log(choose(value),number(value),returned(value),assigned(value));
 ```
 
 ## prints {"mode":"copy"}: code

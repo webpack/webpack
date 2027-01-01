@@ -106,13 +106,13 @@ var x={value:8};var d=1;switch(d){case 1:x.value>>=1}switch(d){case 1:x.value<<=
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var x={value:8},d=1;if(d===1)x.value>>=1;if(d===1)x.value<<=3;if(d===1)x.value>>>=2;if(d!==2)x.value>>=1;console.log(x.value);
+var x={value:8},d=1;if(1===d)x.value>>=1;if(1===d)x.value<<=3;if(1===d)x.value>>>=2;if(2!==d)x.value>>=1;console.log(x.value);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var x={value:8},d=1;if(d===1)x.value>>=1;if(d===1)x.value<<=3;if(d===1)x.value>>>=2;if(d!==2)x.value>>=1;console.log(x.value);
+var x={value:8},d=1;if(1===d)x.value>>=1;if(1===d)x.value<<=3;if(1===d)x.value>>>=2;if(2!==d)x.value>>=1;console.log(x.value);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -59,7 +59,7 @@ function f(o){return[typeof function(){return undeclaredX}(),delete(()=>o.p)(),(
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(e){return[typeof(0,undeclaredX),(e.p,!0),(0,e.m)()]}
+function f(u){return[typeof(0,undeclaredX),(u.p,!0),(0,u.m)()]}
 ```
 
 ## prints {"mode":"copy"}: code

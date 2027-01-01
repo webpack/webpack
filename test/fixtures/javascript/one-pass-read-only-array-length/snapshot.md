@@ -331,7 +331,7 @@ function sum(){for(var a=[1,2,3],r=0,i=0;i<3;i++)r+=a[i];return r}function pushe
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var t,o,i,s;Object.defineProperty(Array.prototype,"probe",{configurable:!0,get(){return this.push(3),1}}),console.log(function(){for(var r=[1,2,3],e=0,n=0;n<3;n++)e+=r[n];return e}(),((t=[1,2,3]).push(4),t.length),((o=[1,2,3])[5]=1,o.length),((i=[1,2,3]).length=1,i.length),((s=[1,2,3]).push(0),s.length),function(){let r=[1,2,3];for(let e=0;e<r.length;e++)r[e]++;return r}(),[1,...[2,3]].length,function(){let r=[1,2];return[r.probe,r.length]}()),delete Array.prototype.probe;
+var r,i,a,o;Object.defineProperty(Array.prototype,"probe",{configurable:!0,get(){return this.push(3),1}}),console.log(function(){for(var e=[1,2,3],t=0,n=0;n<3;n++)t+=e[n];return t}(),((r=[1,2,3]).push(4),r.length),((i=[1,2,3])[5]=1,i.length),((a=[1,2,3]).length=1,a.length),((o=[1,2,3]).push(0),o.length),function(){let e=[1,2,3];for(let t=0;t<e.length;t++)e[t]++;return e}(),[1,...[2,3]].length,function(){let e=[1,2];return[e.probe,e.length]}()),delete Array.prototype.probe;
 ```
 
 ## prints {"mode":"copy"}: code

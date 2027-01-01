@@ -197,7 +197,7 @@ function loop(list){if(0)for(var item of list);item=1;while(0)for(var key in lis
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function loop(list){return"loop"}function value(list){return console.log("value")===void 0}function read(list){return 1}function compound(){if(0)for(var count of[]);return count+1}function pattern(){if(0)for(var first of[]);return[first]=[2],typeof first}function run(label){console.log(label)}console.log(loop([1]),value([]),read([]),compound(),pattern());
+function loop(list){return"loop"}function value(list){return void 0===console.log("value")}function read(list){return 1}function compound(){if(0)for(var count of[]);return count+1}function pattern(){if(0)for(var first of[]);return[first]=[2],typeof first}function run(label){console.log(label)}console.log(loop([1]),value([]),read([]),compound(),pattern());
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
@@ -209,7 +209,7 @@ function loop(o){return"loop"}function value(o){return console.log("value")===vo
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-function loop(list){return"loop"}function value(list){return console.log("value")===void 0}function read(list){return 1}function compound(){if(0)for(var count of[]);return count+1}function pattern(){if(0)for(var first of[]);return[first]=[2],typeof first}function run(label){console.log(label)}console.log(loop([1]),value([]),read([]),compound(),pattern());
+function loop(list){return"loop"}function value(list){return void 0===console.log("value")}function read(list){return 1}function compound(){if(0)for(var count of[]);return count+1}function pattern(){if(0)for(var first of[]);return[first]=[2],typeof first}function run(label){console.log(label)}console.log(loop([1]),value([]),read([]),compound(),pattern());
 ```
 
 ## prints {"mode":"copy"}: code

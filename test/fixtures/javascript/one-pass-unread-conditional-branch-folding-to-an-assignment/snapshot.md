@@ -103,13 +103,13 @@ var seen=[];var x={a:1};function f(v){seen.push(v);return v}f(0)?0:1&&(x.a=2);f(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[],x={a:1};function f(v){return seen.push(v),v}f(0)||(x.a=2),f(1)||(x.a=3),f(1)&&(x.b=4),console.log(seen,x);
+var seen=[],x={a:1};function f(v){return seen.push(v),v}f(0)||(x.a=2);f(1)||(x.a=3);f(1)&&(x.b=4);console.log(seen,x);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var seen=[],x={a:1};function f(e){return seen.push(e),e}f(0)||(x.a=2),f(1)||(x.a=3),f(1)&&(x.b=4),console.log(seen,x);
+var seen=[],x={a:1};function f(n){return seen.push(n),n}f(0)||(x.a=2),f(1)||(x.a=3),f(1)&&(x.b=4),console.log(seen,x);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -91,7 +91,7 @@ function useAsService(app,name){if(name==="serverAuth"){return null}var useServi
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function useAsService(app,name){return name==="serverAuth"?null:name}function check(value){if(value===1)throw Error("one");return value+1}console.log(useAsService(0,"auth"),useAsService(0,"serverAuth"),check(2));
+function useAsService(app,name){return"serverAuth"===name?null:name}function check(value){if(1===value)throw Error("one");return value+1}console.log(useAsService(0,"auth"),useAsService(0,"serverAuth"),check(2));
 ```
 
 ## prints {"mode":"copy"}: code

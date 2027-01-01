@@ -409,7 +409,7 @@ var shapes={sides:4,square:function(x){return x*x},cube:function(x){return x*x*x
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":true}}: code
 
 ```
-var e={sides:4,square:function(e){return e*e},cube:function(e){return e*e*e}};console.log(e.sides,e.cube(3));var o={p:1,"+":function(e){return e},"-":e=>e+1};console.log(o.p===o.p,o["+"](4),o["-"](5));var n={n:2,run:function(e){for(var o=0;o<e;o++)console.log("loop",o)}};n.run(2),console.log(n.n);var r={k:7,get:function(){return this.k}};console.log(r.get(),r.k);var t={a:1,f:function(e){return e*2}};console.log(t.f(3),t.f(4),t.a);var s={a:1,f:function(e){return e*2}};console.log(s.f(3),s.a),s.b=2;function l(e){return e+1}var c={a:1,f:function(e){return l(e)}};function f(){return[1,[2,9]]}console.log(c.f(1),c.a,l(2)),console.log(f(),f());
+var t={sides:4,square:function(t){return t*t},cube:function(t){return t*t*t}};console.log(t.sides,t.cube(3));var e={p:1,"+":function(t){return t},"-":t=>t+1};console.log(e.p===e.p,e["+"](4),e["-"](5));var n={n:2,run:function(t){for(var e=0;e<t;e++)console.log("loop",e)}};n.run(2);console.log(n.n);var r={k:7,get:function(){return this.k}};console.log(r.get(),r.k);var i={a:1,f:function(t){return t*2}};console.log(i.f(3),i.f(4),i.a);var a={a:1,f:function(t){return t*2}};console.log(a.f(3),a.a);a.b=2;function o(t){return t+1}var s={a:1,f:function(t){return o(t)}};function c(){return[1,[2,9]]}console.log(s.f(1),s.a,o(2));console.log(c(),c());
 ```
 
 ## prints {"mode":"copy"}: code

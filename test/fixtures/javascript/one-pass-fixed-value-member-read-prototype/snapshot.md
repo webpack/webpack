@@ -67,7 +67,7 @@ function prototype(){var o={};o.__proto__={get b(){console.log("prototype getter
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var o={};o.__proto__={get b(){console.log("prototype getter")}},o.b;
+var o={};o.__proto__={get b(){console.log("prototype getter")}};o.b;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

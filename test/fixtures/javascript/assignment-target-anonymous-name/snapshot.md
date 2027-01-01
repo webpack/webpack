@@ -133,7 +133,7 @@ var fn;fn=function(){};console.log(fn.name);fn=()=>{};console.log(fn.name);fn=cl
 ## prints {"mode":"minify","compress":{},"mangle":{},"keep_fnames":true,"keep_classnames":true}: code
 
 ```
-var fn;(fn)=function(){},console.log(fn.name),(fn)=()=>{},console.log(fn.name),(fn)=class{},console.log(fn.name),fn=null,(fn)||=function(){},console.log(fn.name),fn=!0,(fn)&&=function(){},console.log(fn.name),fn=null,(fn)??=function(){},console.log(fn.name);
+var fn;(fn)=function(){};console.log(fn.name);(fn)=()=>{};console.log(fn.name);(fn)=class{};console.log(fn.name);fn=null;(fn)||=function(){};console.log(fn.name);fn=!0;(fn)&&=function(){};console.log(fn.name);fn=null;(fn)??=function(){};console.log(fn.name);
 ```
 
 ## prints {"mode":"copy"}: code

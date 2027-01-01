@@ -94,7 +94,7 @@ export function f(a,l){return a?false:l(1)}export function g(a,l,b,c){if(a?true:
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function f(l,a){return!l&&a(1)}export function g(l,a,e,r){if(l||a(1))a(2);return l&&a(3)&&a(4),l&&!a(5)||a(6),l?!1:e||r}
+export function f(e,t){return!e&&t(1)}export function g(e,t,n,r){if(e||t(1))t(2);return e&&t(3)&&t(4),e&&!t(5)||t(6),e?!1:n||r}
 ```
 
 ## prints {"mode":"copy"}: code

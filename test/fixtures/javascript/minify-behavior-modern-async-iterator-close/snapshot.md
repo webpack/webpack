@@ -184,7 +184,7 @@ const events=[],iterable={[Symbol.asyncIterator](){let value=0;return{async next
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=[],n={[Symbol.asyncIterator](){let n=0;return{async next(){return e.push("next"),{value:++n,done:!1}},return(){return e.push("return"),{then(n){e.push("close then"),n({done:!0})}}}}}};(async()=>{try{for await(let t of n){e.push("body:"+t);break}e.push("after loop")}finally{e.push("finally")}console.log(e.join("|"))})();
+let l=[],n={[Symbol.asyncIterator](){let n=0;return{async next(){return l.push("next"),{value:++n,done:!1}},return(){return l.push("return"),{then(n){l.push("close then"),n({done:!0})}}}}}};(async()=>{try{for await(let t of n){l.push("body:"+t);break}l.push("after loop")}finally{l.push("finally")}console.log(l.join("|"))})();
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

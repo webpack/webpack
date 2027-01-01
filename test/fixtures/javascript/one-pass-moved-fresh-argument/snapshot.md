@@ -198,13 +198,13 @@ function kind(a){return typeof a}console.log(kind([]));function first(list){var 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("object"),console.log(2),console.log(2),console.log(42),console.log(function(fn){return fn()}(function(){return"outer"}));var n=0;console.log(function(b){return b+1}(n++),n);
+console.log("object");console.log(2);console.log(2);console.log(42);console.log(function(fn){return fn()}(function(){return"outer"}));var n=0;console.log(function(b){return b+1}(n++),n);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function kind(a){return typeof a}function first(list){return list.length}function picked(obj){return obj.bar()}function called(fn){return fn()}console.log(kind([])),console.log(first([1,2])),console.log(picked({bar:function(){return 2}})),console.log(called(function(){return 42}));var x="outer";function hidden(fn){return fn()}console.log(hidden(function(){return x}));var n=0;function after(a,b){return b+a.x}console.log(after({x:1},n++),n);
+function kind(a){return typeof a}function first(list){return list.length}function picked(obj){return obj.bar()}function called(fn){return fn()}console.log(kind([]));console.log(first([1,2]));console.log(picked({bar:function(){return 2}}));console.log(called(function(){return 42}));var x="outer";function hidden(fn){return fn()}console.log(hidden(function(){return x}));var n=0;function after(a,b){return b+a.x}console.log(after({x:1},n++),n);
 ```
 
 ## prints {"mode":"copy"}: code

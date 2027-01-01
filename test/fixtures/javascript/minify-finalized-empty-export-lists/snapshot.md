@@ -96,33 +96,13 @@ let a=1;export{a};let b=2;export{b};let c=3;export{c};export function bump(){a++
 ## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"module","module":true,"ecma":2015}: code
 
 ```
-let a=1;export{a,b,c};let b=2,c=3;export function bump(){a++,b+=2,c+=3}console.log(a,b,c),bump(),console.log(a,b,c);
-```
-
-## prints {"mode":"copy"}: code
-
-```
-let a = 1;
-export { a };
-let b = 2;
-export { b };
-let c = 3;
-export { c };
-export function bump() {
-	a++;
-	b += 2;
-	c += 3;
-}
-console.log(a, b, c);
-bump();
-console.log(a, b, c);
-
+let a=1;export{a,b,c};let b=2,c=3;export function bump(){a++,b+=2,c+=3}console.log(a,b,c);bump();console.log(a,b,c);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"module","module":true,"ecma":2015,"map":true}: code
 
 ```
-let a=1;export{a,b,c};let b=2,c=3;export function bump(){a++,b+=2,c+=3}console.log(a,b,c),bump(),console.log(a,b,c);
+let a=1;export{a,b,c};let b=2,c=3;export function bump(){a++,b+=2,c+=3}console.log(a,b,c);bump();console.log(a,b,c);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"module","module":true,"ecma":2015,"map":true}: map
@@ -151,10 +131,30 @@ let a=1;export{a,b,c};let b=2,c=3;export function bump(){a++,b+=2,c+=3}console.l
 1:71 console.log( <- 12:0 console
 1:83 a, <- 12:12 a
 1:85 b, <- 12:15 b
-1:87 c), <- 12:18 c
-1:90 bump(), <- 13:0 bump
+1:87 c); <- 12:18 c
+1:90 bump(); <- 13:0 bump
 1:97 console.log( <- 14:0 console
 1:109 a, <- 14:12 a
 1:111 b, <- 14:15 b
 1:113 c); <- 14:18 c
+```
+
+## prints {"mode":"copy"}: code
+
+```
+let a = 1;
+export { a };
+let b = 2;
+export { b };
+let c = 3;
+export { c };
+export function bump() {
+	a++;
+	b += 2;
+	c += 3;
+}
+console.log(a, b, c);
+bump();
+console.log(a, b, c);
+
 ```

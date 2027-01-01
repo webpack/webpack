@@ -177,7 +177,7 @@ const log=[];const call=value=>(log.push(value),value);function block(holder,sta
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-const log=[],call=l=>(log.push(l),l);function block(l,o){let n=l.value;call(n);var e=o;call(++e)}function deeper(l,o){let t=l.value;call([t,o,o].join(""));var e=o,n=t;call(++e+""+--n)}block({value:5},1),deeper({value:6},2),console.log(log.join());
+const log=[],call=e=>(log.push(e),e);function block(e,o){let n=e.value;call(n);var l=o;call(++l)}function deeper(e,o){let t=e.value;call([t,o,o].join(""));var l=o,n=t;call(++l+""+--n)}block({value:5},1),deeper({value:6},2),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

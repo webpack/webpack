@@ -76,7 +76,7 @@ var original=String.prototype.concat;try{String.prototype.concat=function(){retu
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
 
 ```
-var original=String.prototype.concat;try{String.prototype.concat=function(){return"custom"},console.log("a1".concat("b"))}finally{String.prototype.concat=original}
+var original=String.prototype.concat;try{String.prototype.concat=function(){return"custom"};console.log("a1".concat("b"))}finally{String.prototype.concat=original}
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code

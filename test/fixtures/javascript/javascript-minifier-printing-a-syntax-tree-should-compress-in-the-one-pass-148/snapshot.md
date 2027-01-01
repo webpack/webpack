@@ -57,7 +57,7 @@ function f(o){var h=function(){return o.m};const k=()=>undeclaredY;return[h()(),
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){return[(0,n.m)(),typeof(0,undeclaredY)]}
+function f(u){return[(0,u.m)(),typeof(0,undeclaredY)]}
 ```
 
 ## prints {"mode":"copy"}: code

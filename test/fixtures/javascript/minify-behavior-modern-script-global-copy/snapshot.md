@@ -111,7 +111,7 @@ var leaked=1;function read(object){return object.leaked}var copy=Object.assign({
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var leaked=1;function read(e){return e.leaked}var copy=Object.assign({},this),spread={...this};console.log(copy.leaked,spread.leaked,read(globalThis)),console.log(Reflect.apply(read,null,[this])),console.log(Object.keys(read).length>=0,JSON.stringify(this).indexOf('"leaked"')!==-1);
+var leaked=1;function read(e){return e.leaked}var copy=Object.assign({},this),spread={...this};console.log(copy.leaked,spread.leaked,read(globalThis));console.log(Reflect.apply(read,null,[this]));console.log(0<=Object.keys(read).length,-1!==JSON.stringify(this).indexOf('"leaked"'));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

@@ -1,18 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "return((e,l)=>{globalThis.note(l)})(\"wrong\",globalThis.note(e)),e},con",
+		"contains": ",globalThis.note=function(o){return globalThis.order.push(o),o},global",
 		"presets": [
 			"default"
 		],
 		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
-	},
-	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	}
 ]

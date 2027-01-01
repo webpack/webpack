@@ -121,7 +121,7 @@ var log=[];function note(value){log.push(String(value));return value}function li
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function note(e){return log.push(String(e)),e}function listed(){let e=note("held");note([e])}function named(){var e=note("named");note(e)}listed(),named(),console.log(log.join());
+var log=[];function note(e){return log.push(String(e)),e}function listed(){let e=note("held");note([e])}function named(){var e=note("named");note(e)}listed();named();console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

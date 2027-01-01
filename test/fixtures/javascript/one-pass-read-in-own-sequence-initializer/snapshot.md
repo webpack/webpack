@@ -199,7 +199,7 @@ var seen=[];function emit(value){seen.push(value)}function short(){var x=(emit(x
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var seen=[];function emit(e){seen.push(e)}function short(){var e=(emit(e),42);return e}function long(){var e=(emit(e),emit(typeof e),"st");return emit(e),e+e}function nested(){var e=(emit(function(){return e}),42);return e+seen[seen.length-1]()}function lexical(){try{let e=(emit(e),42);return e}catch(e){return e.name}}console.log(short(),long(),nested(),lexical(),seen.length,seen[0],seen[1],seen[2],seen[3]);
+var seen=[];function emit(a){seen.push(a)}function short(){var a=(emit(a),42);return a}function long(){var a=(emit(a),emit(typeof a),"st");return emit(a),a+a}function nested(){var a=(emit(function(){return a}),42);return a+seen[seen.length-1]()}function lexical(){try{let a=(emit(a),42);return a}catch(a){return a.name}}console.log(short(),long(),nested(),lexical(),seen.length,seen[0],seen[1],seen[2],seen[3]);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
@@ -211,7 +211,7 @@ var seen=[];function emit(value){seen.push(value)}console.log(function(){var x=(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var e=[];function n(n){e.push(n)}console.log(function(){var e=(n(e),42);return e}(),function(){var e=(n(e),n(typeof e),"st");return n(e),e+e}(),function(){var t=(n(function(){return t}),42);return t+e[e.length-1]()}(),function(){try{let e=(n(e),42);return e}catch(e){return e.name}}(),e.length,e[0],e[1],e[2],e[3]);
+var t=[];function e(e){t.push(e)}console.log(function(){var t=(e(t),42);return t}(),function(){var t=(e(t),e(typeof t),"st");return e(t),t+t}(),function(){var n=(e(function(){return n}),42);return n+t[t.length-1]()}(),function(){try{let t=(e(t),42);return t}catch(t){return t.name}}(),t.length,t[0],t[1],t[2],t[3]);
 ```
 
 ## prints {"mode":"copy"}: code

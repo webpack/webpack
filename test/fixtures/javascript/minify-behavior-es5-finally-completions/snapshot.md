@@ -162,7 +162,7 @@ var events=[];function finish(kind){try{if(kind===0)return"try";throw"thrown"}ca
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var n=[];function e(e){try{if(e===0)return"try";throw"thrown"}catch(e){return n.push(e),"catch"}finally{if(n.push("finally:"+e),e===2)return"override"}}console.log(e(0),e(1),e(2));for(var i=0;i<3;i++)try{if(i===0)continue;if(i===1)break}finally{n.push("loop:"+i)}console.log(n.join("|"));
+var n=[];function e(e){try{if(e===0)return"try";throw"thrown"}catch(e){return n.push(e),"catch"}finally{if(n.push("finally:"+e),e===2)return"override"}}console.log(e(0),e(1),e(2));for(var r=0;r<3;r++)try{if(r===0)continue;if(r===1)break}finally{n.push("loop:"+r)}console.log(n.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

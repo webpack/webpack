@@ -72,7 +72,7 @@ a.foo="bar";a.if="if";a["*"]="asterisk";a["ຳ"]="unicode";a[""]="whitespace";a.
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-a.foo=`bar`,a.if=`if`,a[`*`]=`asterisk`,a.ຳ=`unicode`,a[``]=`whitespace`,a.你好=`authored`;
+a.foo=`bar`;a.if=`if`;a[`*`]=`asterisk`;a.ຳ=`unicode`;a[``]=`whitespace`;a.你好=`authored`;
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"format":{"safari10":true}}: code

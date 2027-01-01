@@ -133,13 +133,13 @@ function log2(v){var r=(v>65535)<<4,shift;return v>>>=r,v>>>=shift=(v>255)<<3,r|
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code
 
 ```
-console.log(function(r){var v=(r>65535)<<4,t;return r>>>=v,r>>>=t=(r>255)<<3,v|=t,v|r>>1}(65536),[2,2,1,1]);
+console.log(function(e){var t=(e>65535)<<4,n;return e>>>=t,e>>>=n=(e>255)<<3,t|=n,t|e>>1}(65536),[2,2,1,1]);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"ownedArrayReturns"}}: code
 
 ```
-console.log(function(r){var v=(r>65535)<<4,t;return r>>>=v,r>>>=t=(r>255)<<3,v|=t,v|r>>1}(65536),[2,2,1,1]);
+console.log(function(e){var t=(e>65535)<<4,n;return e>>>=t,e>>>=n=(e>255)<<3,t|=n,t|e>>1}(65536),[2,2,1,1]);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"ownedArrayReturns"}}: check

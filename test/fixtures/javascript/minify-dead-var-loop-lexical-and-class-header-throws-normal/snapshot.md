@@ -261,7 +261,7 @@ var trace=[];function record(){var values=[];for(var index=0;index<arguments.len
 ## prints {"mode":"minify","ecma":2020,"sourceType":"script","module":false,"compress":{},"mangle":false}: code
 
 ```
-var trace=[];function record(){for(var values=[],index=0;index<arguments.length;index++){var value=arguments[index];values.push(`object`==typeof value?JSON.stringify(value):String(value))}trace.push(values.join(`|`))}var base=new Proxy(function(){},{get:function(target,key){return key===`prototype`&&trace.push(`base:prototype`),Reflect.get(target,key)}}),observedError;try{try{for(let lexical=missing;0;)var a=0}catch(e){record(e.name)}try{var se=class extends base{},b}catch(e){record(e.name)}record(typeof a,typeof b)}catch(error){observedError=error.name+`:`+error.message}var observation={trace};if(observedError!==void 0)observation.error=observedError;console.log(JSON.stringify(observation));
+var trace=[];function record(){for(var values=[],index=0;index<arguments.length;index++){var value=arguments[index];values.push(typeof value==`object`?JSON.stringify(value):String(value))}trace.push(values.join(`|`))}var base=new Proxy(function(){},{get:function(target,key){return`prototype`===key&&trace.push(`base:prototype`),Reflect.get(target,key)}}),observedError;try{try{for(let lexical=missing;0;)var a=0}catch(e){record(e.name)}try{var se=class extends base{},b}catch(e){record(e.name)}record(typeof a,typeof b)}catch(error){observedError=error.name+`:`+error.message}var observation={trace};if(void 0!==observedError)observation.error=observedError;console.log(JSON.stringify(observation));
 ```
 
 ## prints {"mode":"copy"}: code

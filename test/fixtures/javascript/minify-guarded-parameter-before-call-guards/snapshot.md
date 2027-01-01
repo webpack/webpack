@@ -229,7 +229,7 @@ const trace=[];const receiver={get accept(){trace.push("getter");return function
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
 
 ```
-const trace=[],receiver={get accept(){return trace.push("getter"),function(value){trace.push(value)}}};function run(flag,output="default"){flag==="b"&&(output="changed"),receiver.accept(output)}run("a"),run("b");function dynamic(flag,output="default"){if(flag==="b")output=trace.push("assignment");receiver.accept(output)}dynamic("b");function extra(flag,output="default"){if(trace.push("before"),flag==="b")output="changed";receiver.accept(output)}extra("b");function argumentsRead(flag,output="default"){if(flag==="b")output="changed";receiver.accept([output,arguments[1]].join(":"))}argumentsRead("b","argument"),console.log(trace.join(","));
+const trace=[],receiver={get accept(){return trace.push("getter"),function(value){trace.push(value)}}};function run(flag,output="default"){"b"===flag&&(output="changed"),receiver.accept(output)}run("a"),run("b");function dynamic(flag,output="default"){if("b"===flag)output=trace.push("assignment");receiver.accept(output)}dynamic("b");function extra(flag,output="default"){if(trace.push("before"),"b"===flag)output="changed";receiver.accept(output)}extra("b");function argumentsRead(flag,output="default"){if("b"===flag)output="changed";receiver.accept([output,arguments[1]].join(":"))}argumentsRead("b","argument"),console.log(trace.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false}: code
@@ -241,7 +241,7 @@ const trace=[],receiver={get accept(){return trace.push("getter"),function(t){tr
 ## prints {"mode":"minify","compress":{"conditionals":false},"mangle":false,"module":false}: code
 
 ```
-const trace=[],receiver={get accept(){return trace.push("getter"),function(value){trace.push(value)}}};function run(flag,output="default"){flag==="b"&&(output="changed"),receiver.accept(output)}run("a"),run("b");function dynamic(flag,output="default"){if(flag==="b")output=trace.push("assignment");receiver.accept(output)}dynamic("b");function extra(flag,output="default"){if(trace.push("before"),flag==="b")output="changed";receiver.accept(output)}extra("b");function argumentsRead(flag,output="default"){if(flag==="b")output="changed";receiver.accept([output,arguments[1]].join(":"))}argumentsRead("b","argument"),console.log(trace.join(","));
+const trace=[],receiver={get accept(){return trace.push("getter"),function(value){trace.push(value)}}};function run(flag,output="default"){"b"===flag&&(output="changed"),receiver.accept(output)}run("a"),run("b");function dynamic(flag,output="default"){if("b"===flag)output=trace.push("assignment");receiver.accept(output)}dynamic("b");function extra(flag,output="default"){if(trace.push("before"),"b"===flag)output="changed";receiver.accept(output)}extra("b");function argumentsRead(flag,output="default"){if("b"===flag)output="changed";receiver.accept([output,arguments[1]].join(":"))}argumentsRead("b","argument"),console.log(trace.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{"sequences":false},"mangle":false,"module":false}: code

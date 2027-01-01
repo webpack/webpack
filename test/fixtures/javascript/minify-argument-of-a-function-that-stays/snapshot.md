@@ -121,7 +121,7 @@ function pass(o){return o}var log=[];function ask(o){return log.push(o),o*2}new 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-function pass(n){return n}var log=[];function ask(n){return log.push(n),n*2}new function(){this[log.join()+"key"]=1};{let n=ask(1);log.push(n,pass(ask(n)))}console.log(log.join());
+function pass(l){return l}var log=[];function ask(l){return log.push(l),l*2}new function(){this[log.join()+"key"]=1};{let l=ask(1);log.push(l,pass(ask(l)))}console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -81,7 +81,7 @@ function plain(a,b){}console.log(plain.length);function removed(a,b){}delete rem
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function plain(a,b){}function removed(a,b){}function dynamic(a,b){}console.log(2),delete removed.length,console.log(removed.length),delete dynamic[key],console.log(dynamic.length);
+function plain(a,b){}function removed(a,b){}function dynamic(a,b){}console.log(2);delete removed.length;console.log(removed.length);delete dynamic[key];console.log(dynamic.length);
 ```
 
 ## prints {"mode":"copy"}: code

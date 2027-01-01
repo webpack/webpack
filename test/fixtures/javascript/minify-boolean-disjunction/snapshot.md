@@ -104,7 +104,7 @@ function isPresent(value){return value!=null}function choose(value){if(value==nu
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log([void 0,0,!1,{}].map(function(value){return value==null||value!=null})),console.log([void 0,0,!1,{}].map(function(value){return!!(value&&"object"==typeof value)}));
+console.log([void 0,0,!1,{}].map(function(value){return value==null||value!=null}));console.log([void 0,0,!1,{}].map(function(value){return!!(value&&"object"==typeof value)}));
 ```
 
 ## prints {"mode":"copy"}: code

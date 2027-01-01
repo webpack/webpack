@@ -156,7 +156,7 @@ for(var selected=0;selected<3;selected++){try{switch(selected){case 0:console.lo
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false,"format":{"comments":"all"}}: code
 
 ```
-for(var selected=0;selected<3;selected++)try{switch(selected){case 0:console.log("zero");default:console.log("fallback");break;case 1:let kept=selected;console.log("one",kept)}}catch(error){console.log(error.name)}try{switch(0){case 0:console.log("notice");
+for(var selected=0;selected<3;selected++)try{switch(selected){case 0:console.log("zero");default:console.log("fallback");break;case 1:console.log("one",selected)}}catch(error){console.log(error.name)}try{switch(0){case 0:console.log("notice");
 /* @license retained declaration notice */
 default:console.log("after notice")}}catch(error){console.log(error.name)}
 ```
@@ -164,7 +164,7 @@ default:console.log("after notice")}}catch(error){console.log(error.name)}
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":true,"toplevel":true}: code
 
 ```
-for(var e=0;e<3;e++)try{switch(e){case 0:console.log("zero");default:console.log("fallback");break;case 1:let o=e;console.log("one",o)}}catch(e){console.log(e.name)}try{switch(0){case 0:console.log("notice");
+for(var e=0;e<3;e++)try{switch(e){case 0:console.log("zero");default:console.log("fallback");break;case 1:console.log("one",e)}}catch(e){console.log(e.name)}try{switch(0){case 0:console.log("notice");
 /* @license retained declaration notice */
 default:console.log("after notice")}}catch(e){console.log(e.name)}
 ```
@@ -175,11 +175,10 @@ default:console.log("after notice")}}catch(e){console.log(e.name)}
 for(var selected=0;selected<3;selected++)try{switch(selected){case 0:console.log("zero")
 default:console.log("fallback")
 break
-case 1:let e=selected
-console.log("one",e)}}catch(e){console.log(e.name)}try{switch(0){case 0:console.log("notice")
+case 1:console.log("one",selected)}}catch(s){console.log(s.name)}try{switch(0){case 0:console.log("notice")
 
 ;/* @license retained declaration notice */
-default:console.log("after notice")}}catch(e){console.log(e.name)}
+default:console.log("after notice")}}catch(s){console.log(s.name)}
 ```
 
 ## prints {"mode":"copy"}: code

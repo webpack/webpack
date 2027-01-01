@@ -156,13 +156,13 @@ var log=[];function get(value){log.push(value);return value}function copied(x,y)
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function get(e){return log.push(e),e}function copied(e,n){return e=n=e,n+=e,[e,n]}function called(e,n){return n=get(4),n+=e=get(n),[e,n]}function chosen(e,n){return e=(n=e+1)!=null?n:1,n-=e,[e,n]}console.log(copied(2,3),called(2,3),chosen(5,9),log);
+var log=[];function get(o){return log.push(o),o}function copied(o,n){return o=n=o,n+=o,[o,n]}function called(o,n){return n=get(4),n+=o=get(n),[o,n]}function chosen(o,n){return o=(n=o+1)==null?1:n,n-=o,[o,n]}console.log(copied(2,3),called(2,3),chosen(5,9),log);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":false}: code
 
 ```
-var log=[];function get(value){return log.push(value),value}console.log(function(x,y){return x=y=x,y+=x,[x,y]}(2,3),function(x,y){return x=get(y=get(4)),y+=x,[x,y]}(2,3),function(x,y){return x=(y=x+1)!=null?y:1,y-=x,[x,y]}(5,9),log);
+var log=[];function get(value){return log.push(value),value}console.log(function(x,y){return x=y=x,y+=x,[x,y]}(2,3),function(x,y){return x=get(y=get(4)),y+=x,[x,y]}(2,3),function(x,y){return x=(y=x+1)==null?1:y,y-=x,[x,y]}(5,9),log);
 ```
 
 ## prints {"mode":"copy"}: code

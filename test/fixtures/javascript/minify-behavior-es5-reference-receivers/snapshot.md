@@ -201,19 +201,19 @@ var events=[];var object={value:4,get read(){events.push("get");return function(
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-var events=[],object={value:4,get read(){return events.push("get"),function(other){"use strict";return events.push(this===object?"object":this===void 0?"none":"other"),other+(this?this.value:0)}}};function argument(){return events.push("argument"),2}console.log(object.read(argument())),console.log((0,object.read)(argument())),console.log(object.read.call({value:8},argument()));var bound=object.read.bind(object,3);object.value=5,console.log(bound(),bound.call({value:20})),console.log(events.join("|"));
+var events=[],object={value:4,get read(){return events.push("get"),function(other){"use strict";return events.push(this===object?"object":this===void 0?"none":"other"),other+(this?this.value:0)}}};function argument(){return events.push("argument"),2}console.log(object.read(argument()));console.log((0,object.read)(argument()));console.log(object.read.call({value:8},argument()));var bound=object.read.bind(object,3);object.value=5;console.log(bound(),bound.call({value:20}));console.log(events.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var e=[],t={value:4,get read(){return e.push("get"),function(o){"use strict";return e.push(this===t?"object":this===void 0?"none":"other"),o+(this?this.value:0)}}};function o(){return e.push("argument"),2}console.log(t.read(o())),console.log((0,t.read)(o())),console.log(t.read.call({value:8},o()));var n=t.read.bind(t,3);t.value=5,console.log(n(),n.call({value:20})),console.log(e.join("|"));
+var e=[],s={value:4,get read(){return e.push("get"),function(o){"use strict";return e.push(this===s?"object":this===void 0?"none":"other"),o+(this?this.value:0)}}};function o(){return e.push("argument"),2}console.log(s.read(o())),console.log((0,s.read)(o())),console.log(s.read.call({value:8},o()));var n=s.read.bind(s,3);s.value=5,console.log(n(),n.call({value:20})),console.log(e.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-var events=[],object={value:4,get read(){return events.push("get"),function(other){"use strict";return events.push(this===object?"object":this===void 0?"none":"other"),other+(this?this.value:0)}}};function argument(){return events.push("argument"),2}console.log(object.read(argument())),console.log((0,object.read)(argument())),console.log(object.read.call({value:8},argument()));var bound=object.read.bind(object,3);object.value=5,console.log(bound(),bound.call({value:20})),console.log(events.join("|"));
+var events=[],object={value:4,get read(){return events.push("get"),function(other){"use strict";return events.push(this===object?"object":this===void 0?"none":"other"),other+(this?this.value:0)}}};function argument(){return events.push("argument"),2}console.log(object.read(argument()));console.log((0,object.read)(argument()));console.log(object.read.call({value:8},argument()));var bound=object.read.bind(object,3);object.value=5;console.log(bound(),bound.call({value:20}));console.log(events.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
@@ -232,6 +232,30 @@ object.value=5
 console.log(bound(),bound.call({value:20}))
 console.log(events.join("|"))
 
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"script","module":false,"format":{"comments":"all"}}: code
+
+```
+var events=[],object={value:4,get read(){return events.push("get"),function(other){"use strict";return events.push(this===object?"object":this===void 0?"none":"other"),other+(this?this.value:0)}}};function argument(){return events.push("argument"),2}console.log(object.read(argument()));console.log((0,object.read)(argument()));console.log(object.read.call({value:8},argument()));var bound=object.read.bind(object,3);object.value=5;console.log(bound(),bound.call({value:20}));console.log(events.join("|"));
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"module","module":true,"format":{"comments":"all"}}: code
+
+```
+var events=[],object={value:4,get read(){return events.push("get"),function(other){return events.push(this===object?"object":this===void 0?"none":"other"),other+(this?this.value:0)}}};function argument(){return events.push("argument"),2}console.log(object.read(argument()));console.log((0,object.read)(argument()));console.log(object.read.call({value:8},argument()));var bound=object.read.bind(object,3);object.value=5;console.log(bound(),bound.call({value:20}));console.log(events.join("|"));
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true}: code
+
+```
+var events=[],object={value:4,get read(){return events.push("get"),function(e){"use strict";return events.push(this===object?"object":this===void 0?"none":"other"),e+(this?this.value:0)}}};function argument(){return events.push("argument"),2}console.log(object.read(argument()));console.log((0,object.read)(argument()));console.log(object.read.call({value:8},argument()));var bound=object.read.bind(object,3);object.value=5;console.log(bound(),bound.call({value:20}));console.log(events.join("|"));
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
+
+```
+var e=[],s={value:4,get read(){return e.push("get"),function(o){return e.push(this===s?"object":this===void 0?"none":"other"),o+(this?this.value:0)}}};function o(){return e.push("argument"),2}console.log(s.read(o())),console.log((0,s.read)(o())),console.log(s.read.call({value:8},o()));var n=s.read.bind(s,3);s.value=5,console.log(n(),n.call({value:20})),console.log(e.join("|"));
 ```
 
 ## prints {"mode":"copy"}: code
@@ -258,28 +282,4 @@ object.value = 5;
 console.log(bound(), bound.call({ value: 20 }));
 console.log(events.join("|"));
 
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"script","module":false,"format":{"comments":"all"}}: code
-
-```
-var events=[],object={value:4,get read(){return events.push("get"),function(other){"use strict";return events.push(this===object?"object":this===void 0?"none":"other"),other+(this?this.value:0)}}};function argument(){return events.push("argument"),2}console.log(object.read(argument())),console.log((0,object.read)(argument())),console.log(object.read.call({value:8},argument()));var bound=object.read.bind(object,3);object.value=5,console.log(bound(),bound.call({value:20})),console.log(events.join("|"));
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"module","module":true,"format":{"comments":"all"}}: code
-
-```
-var events=[],object={value:4,get read(){return events.push("get"),function(other){return events.push(this===object?"object":this===void 0?"none":"other"),other+(this?this.value:0)}}};function argument(){return events.push("argument"),2}console.log(object.read(argument())),console.log((0,object.read)(argument())),console.log(object.read.call({value:8},argument()));var bound=object.read.bind(object,3);object.value=5,console.log(bound(),bound.call({value:20})),console.log(events.join("|"));
-```
-
-## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true}: code
-
-```
-var events=[],object={value:4,get read(){return events.push("get"),function(e){"use strict";return events.push(this===object?"object":this===void 0?"none":"other"),e+(this?this.value:0)}}};function argument(){return events.push("argument"),2}console.log(object.read(argument())),console.log((0,object.read)(argument())),console.log(object.read.call({value:8},argument()));var bound=object.read.bind(object,3);object.value=5,console.log(bound(),bound.call({value:20})),console.log(events.join("|"));
-```
-
-## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
-
-```
-var e=[],t={value:4,get read(){return e.push("get"),function(o){return e.push(this===t?"object":this===void 0?"none":"other"),o+(this?this.value:0)}}};function o(){return e.push("argument"),2}console.log(t.read(o())),console.log((0,t.read)(o())),console.log(t.read.call({value:8},o()));var n=t.read.bind(t,3);t.value=5,console.log(n(),n.call({value:20})),console.log(e.join("|"));
 ```

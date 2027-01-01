@@ -146,7 +146,7 @@ var o=[];switch(o.push("first"),o.length){case 2:o.push("two");break;case 3:o.pu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function first(){return log.push("first"),log.length}function second(){return log.push("second"),log.length>1}function tested(){switch(first()){case 2:log.push("two");break;case 3:log.push("three")}log.push("switch")}function chosen(x){second()&&log.push("if",x)}tested(),chosen(1),console.log(log.join());
+var log=[];function first(){return log.push("first"),log.length}function second(){return log.push("second"),1<log.length}function tested(){switch(first()){case 2:log.push("two");break;case 3:log.push("three")}log.push("switch")}function chosen(x){second()&&log.push("if",x)}tested(),chosen(1),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

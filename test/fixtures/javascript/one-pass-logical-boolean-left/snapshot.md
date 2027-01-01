@@ -155,7 +155,7 @@ function t(v){return v}var values=[0,1,"","a",null,undefined,{}];for(var i=0;i<v
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-for(var values=[0,1,"","a",null,void 0,{}],i=0;i<values.length;i++){var v=values[i];console.log(!!v&&"R",v&&!0||"R"),console.log("R","R");var o={p:v};console.log(!!o.p&&1,o.p&&!0||2),console.log((v||0)&&"Z",v&&1||"Y")}
+for(var values=[0,1,"","a",null,void 0,{}],i=0;i<values.length;i++){var v=values[i];console.log(!!v&&"R",v&&!0||"R");console.log("R","R");var o={p:v};console.log(!!o.p&&1,o.p&&!0||2);console.log((v||0)&&"Z",v&&1||"Y")}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -109,7 +109,7 @@ console.log(new Service(null).callback);
 ## prints {"compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false,"mode":"minify"}: code
 
 ```
-function load(value){return value+1}globalThis.Service=class{constructor(callback=load){this.callback=callback}};const first=new Service,second=new Service;console.log(first.callback===second.callback,first.callback(2)),console.log(new Service(null).callback);
+function load(value){return value+1}globalThis.Service=class{constructor(callback=load){this.callback=callback}};const first=new Service,second=new Service;console.log(first.callback===second.callback,first.callback(2));console.log(new Service(null).callback);
 ```
 
 ## prints {"mode":"copy"}: code

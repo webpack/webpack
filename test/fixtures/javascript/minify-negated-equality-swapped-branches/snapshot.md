@@ -237,13 +237,13 @@ function loose(a,b){if(!(a==b)){1}else{return"B"}}console.log(loose(1,2),loose(1
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function loose(a,b){if(a==b)return"B"}function strict(a,b){if(a===b)return"B"}function looseNot(a,b){if(a!=b)return"B"}function strictNot(a,b){if(a!==b)return"B"}console.log(loose(1,2),loose(1,1)),console.log(strict(1,2),strict(1,1)),console.log(looseNot(1,2),looseNot(1,1)),console.log(strictNot(1,2),strictNot(1,1));var calls=0;function kept(a,b){if(a==b)return"B";calls++}console.log(kept(1,2),kept(1,1),calls);function other(a,b){a!=b?calls++:calls--}other(1,2),other(1,1),console.log(calls);
+function loose(a,b){if(a==b)return"B"}function strict(a,b){if(a===b)return"B"}function looseNot(a,b){if(a!=b)return"B"}function strictNot(a,b){if(a!==b)return"B"}console.log(loose(1,2),loose(1,1)),console.log(strict(1,2),strict(1,1)),console.log(looseNot(1,2),looseNot(1,1)),console.log(strictNot(1,2),strictNot(1,1));var calls=0;function kept(a,b){if(a==b)return"B";calls++}console.log(kept(1,2),kept(1,1),calls);function other(a,b){a==b?calls--:calls++}other(1,2),other(1,1),console.log(calls);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-function o(o,l){if(o==l)return"B"}function l(o,l){if(o===l)return"B"}function e(o,l){if(o!=l)return"B"}function t(o,l){if(o!==l)return"B"}console.log(o(1,2),o(1,1)),console.log(l(1,2),l(1,1)),console.log(e(1,2),e(1,1)),console.log(t(1,2),t(1,1));var s=0;function c(o,l){if(o==l)return"B";s++}console.log(c(1,2),c(1,1),s);function n(o,l){o!=l?s++:s--}n(1,2),n(1,1),console.log(s);
+function o(o,l){if(o==l)return"B"}function l(o,l){if(o===l)return"B"}function e(o,l){if(o!=l)return"B"}function t(o,l){if(o!==l)return"B"}console.log(o(1,2),o(1,1)),console.log(l(1,2),l(1,1)),console.log(e(1,2),e(1,1)),console.log(t(1,2),t(1,1));var s=0;function c(o,l){if(o==l)return"B";s++}console.log(c(1,2),c(1,1),s);function n(o,l){o==l?s--:s++}n(1,2),n(1,1),console.log(s);
 ```
 
 ## prints {"mode":"copy"}: code

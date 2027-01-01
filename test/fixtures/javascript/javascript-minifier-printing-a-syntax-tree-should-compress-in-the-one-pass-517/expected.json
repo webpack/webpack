@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "?.c,(a?.b).c,a?.b?.(),a?.b?.[0],(a?.b)(),v=1-foo,v=foo-1,v=1",
+		"contains": "?.c;(a?.b).c;a?.b?.();a?.b?.[0];(a?.b)();v=1-foo;v=foo-1;v=1e3*d;v=5|b",
 		"presets": [
 			"default"
 		],

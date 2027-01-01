@@ -53,7 +53,7 @@ let s="PASS";if(typeof x=="undefined")console.log(s);if(typeof y!="undefined")co
 ## prints {"mode":"minify","compress":{},"ecma":2020}: code
 
 ```
-let s=`PASS`;`u`<typeof x&&console.log(s),`u`>typeof y&&console.log(y);
+let s=`PASS`;typeof x>`u`&&console.log(s);typeof y<`u`&&console.log(y);
 ```
 
 ## prints {"mode":"copy"}: code

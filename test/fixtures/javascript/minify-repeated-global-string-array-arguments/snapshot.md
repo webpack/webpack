@@ -128,7 +128,13 @@ const foo="string";console.log(new Array);console.log(new Array(0));console.log(
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-const foo=`string`;console.log([]),console.log([]),console.log([,]),console.log(Array(11)),console.log(Array(11)),console.log(Array(12)),console.log(Array(12)),console.log(Array(foo)),console.log(Array(foo)),console.log([`foo`]),console.log([`foo`]);
+const foo=`string`;console.log([]);console.log([]);console.log([,]);console.log(Array(11));console.log(Array(11));console.log(Array(12));console.log(Array(12));console.log(Array(foo));console.log(Array(foo));console.log([`foo`]);console.log([`foo`]);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"ecma":2020}: code
+
+```
+const foo=`string`;console.log([]);console.log([]);console.log([,]);console.log(Array(11));console.log(Array(11));console.log(Array(12));console.log(Array(12));console.log(Array(foo));console.log(Array(foo));console.log([`foo`]);console.log([`foo`]);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -148,10 +154,4 @@ console.log(Array(foo));
 console.log(new Array("foo"));
 console.log(Array("foo"));
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"ecma":2020}: code
-
-```
-const foo=`string`;console.log([]),console.log([]),console.log([,]),console.log(Array(11)),console.log(Array(11)),console.log(Array(12)),console.log(Array(12)),console.log(Array(foo)),console.log(Array(foo)),console.log([`foo`]),console.log([`foo`]);
 ```

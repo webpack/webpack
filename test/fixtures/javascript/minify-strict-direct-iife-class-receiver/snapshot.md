@@ -71,7 +71,7 @@ var result=function(){"use strict";class C{static value=this}return C.value===C}
 ## prints {"mode":"minify","compress":{"passes":10},"mangle":true,"module":false}: code
 
 ```
-var result=function(){"use strict";class s{static value=this}return s.value===s}();console.log(result);
+var result=function(){"use strict";class e{static value=this}return e.value===e}();console.log(result);
 ```
 
 ## prints {"mode":"copy"}: code

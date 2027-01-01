@@ -193,13 +193,13 @@ var log=[];function parse(n){return n%2}function walk(count){var type;var i=coun
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function parse(n){return n%2}function walk(count){for(var i=count;i>0;)parse(i)===1&&log.push("odd"),i--;for(;i<count;)parse(i)===0&&log.push("even"),i++}function kept(count){for(var type,i=count;i>0;)(type=parse(i))===1&&log.push("odd"),i--;return type}walk(3),log.push(kept(2)),console.log(log.join());
+var log=[];function parse(n){return n%2}function walk(count){for(var i=count;0<i;)1===parse(i)&&log.push("odd"),i--;for(;i<count;)0===parse(i)&&log.push("even"),i++}function kept(count){for(var type,i=count;0<i;)(type=parse(i))===1&&log.push("odd"),i--;return type}walk(3),log.push(kept(2)),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-var log=[];function parse(e){return e%2}function walk(e){for(var t=e;t>0;)parse(t)===1&&log.push("odd"),t--;for(;t<e;)parse(t)===0&&log.push("even"),t++}function kept(e){for(var t,i=e;i>0;)(t=parse(i))===1&&log.push("odd"),i--;return t}walk(3),log.push(kept(2)),console.log(log.join());
+var log=[];function parse(n){return n%2}function walk(n){for(var l=n;l>0;)parse(l)===1&&log.push("odd"),l--;for(;l<n;)parse(l)===0&&log.push("even"),l++}function kept(n){for(var l,r=n;r>0;)(l=parse(r))===1&&log.push("odd"),r--;return l}walk(3),log.push(kept(2)),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

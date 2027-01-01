@@ -86,7 +86,7 @@ var log=[];function first(x){if(x){}log.push("first",x)}function second(x){var y
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var o=[];o.push("first",1),o.push("second",2),console.log(o.join());
+var o=[];o.push("first",1);o.push("second",2);console.log(o.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

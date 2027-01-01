@@ -1,15 +1,7 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only:",
-		"presets": [
-			"default"
-		],
-		"why": "Known rename-only difference: character frequencies are ranked before the one-pass reductions. Reparsing the emitted code changes that ranking and binding names while leaving the remaining syntax unchanged."
-	},
-	{
 		"relation": "second pass",
-		"contains": ";let e=[];try{class e extends(void 0){}}catch(s){e.push(\"undefined:\"+s",
+		"contains": ";let e=[];try{class e extends(void 0){}}catch(t){e.push(\"undefined:\"+t",
 		"presets": [
 			"default"
 		],

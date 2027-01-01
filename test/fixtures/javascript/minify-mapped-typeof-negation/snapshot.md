@@ -67,13 +67,13 @@ console.log(!(!(true==5)!=(typeof absent!="undefined")));console.log(!(!(true==5
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log("u">typeof absent),console.log("u">typeof absent),console.log("u"<typeof absent);
+console.log("u">typeof absent);console.log("u">typeof absent);console.log("u"<typeof absent);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true,"toplevel":true}: code
 
 ```
-console.log("u">typeof absent),console.log("u">typeof absent),console.log("u"<typeof absent);
+console.log("u">typeof absent);console.log("u">typeof absent);console.log("u"<typeof absent);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"semicolons":false}}: code
@@ -86,7 +86,7 @@ console.log("u">typeof absent),console.log("u">typeof absent),console.log("u"<ty
 ## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
 
 ```
-console.log("u">typeof absent),console.log("u">typeof absent),console.log("u"<typeof absent);
+console.log("u">typeof absent);console.log("u">typeof absent);console.log("u"<typeof absent);
 ```
 
 ## prints {"mode":"copy"}: code

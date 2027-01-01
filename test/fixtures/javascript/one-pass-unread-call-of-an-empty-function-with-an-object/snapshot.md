@@ -95,13 +95,13 @@ var c=5;function run(k){function f(){}return function(){k&&f({a:(c=k,0)});k||f([
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var c=5;function run(k){function f(){}return function(){k&&(c=k),k||(c=-k)}}run(0)(),console.log(c),run(2)(),console.log(c);
+var c=5;function run(k){function f(){}return function(){k&&(c=k),k||(c=-k)}}run(0)();console.log(c);run(2)();console.log(c);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var c=5;function run(n){function o(){}return function(){n&&(c=n),n||(c=-n)}}run(0)(),console.log(c),run(2)(),console.log(c);
+var c=5;function run(n){function e(){}return function(){n&&(c=n),n||(c=-n)}}run(0)(),console.log(c),run(2)(),console.log(c);
 ```
 
 ## prints {"mode":"copy"}: code

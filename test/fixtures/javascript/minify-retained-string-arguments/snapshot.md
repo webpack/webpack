@@ -93,7 +93,7 @@ function extract(obj){var a;let b;({a,b}=obj);console.log(b)}extract({get a(){co
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function extract(e){var o;let t;({a:o,b:t}=e),console.log(t)}extract({get a(){return console.log("side effect"),"side effect"},b:4});
+function extract(b){var c;let d;({a:c,b:d}=b),console.log(d)}extract({get a(){return console.log("side effect"),"side effect"},b:4});
 ```
 
 ## prints {"mode":"copy"}: code

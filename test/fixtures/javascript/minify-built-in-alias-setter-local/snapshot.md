@@ -119,7 +119,7 @@ Program[0,430] sourceType="module"
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-!function(){"use strict";var e=[];let n=Function.prototype;Object.defineProperty(n,"minifyLabel",{set:function(n){e.push(n)},configurable:!0}),function(){}.minifyLabel="set",delete n.minifyLabel,console.log(e.join(" "))}();
+!function(){"use strict";var e=[];let t=Function.prototype;Object.defineProperty(t,"minifyLabel",{set:function(t){e.push(t)},configurable:!0}),function(){}.minifyLabel="set",delete t.minifyLabel,console.log(e.join(" "))}();
 ```
 
 ## prints {"mode":"copy"}: code

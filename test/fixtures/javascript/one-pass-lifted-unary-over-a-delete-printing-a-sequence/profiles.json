@@ -123,11 +123,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
+      "first": "console.log(5);",
       "next": "console.log(5);",
-      "plain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamed": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamePlain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);"
+      "plain": "console.log(5);",
+      "renamed": "console.log(5);",
+      "renamePlain": "console.log(5);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -150,11 +150,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "console.log(5);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "console.log(5);",
+      "renamed": "console.log(5);",
+      "renamePlain": "console.log(5);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -177,11 +177,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
+      "first": "console.log(5);",
       "next": "console.log(5);",
-      "plain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamed": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamePlain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);"
+      "plain": "console.log(5);",
+      "renamed": "console.log(5);",
+      "renamePlain": "console.log(5);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -204,11 +204,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "console.log(5);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "console.log(5);",
+      "renamed": "console.log(5);",
+      "renamePlain": "console.log(5);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -231,11 +231,11 @@
     "shared": null,
     "sourceHash": "220ce496687d2a5080bcd31f45af756888acaefa75ea7739c02b6696edaae063",
     "control": {
-      "first": "var a=2;a=4,+!0,a*=2,~!0,console.log(a);",
+      "first": "console.log(8);",
       "next": "console.log(8);",
-      "plain": "var a=2;a=4,+!0,a*=2,~!0,console.log(a);",
-      "renamed": "var a=2;a=4,+!0,a*=2,~!0,console.log(a);",
-      "renamePlain": "var a=2;a=4,+!0,a*=2,~!0,console.log(a);"
+      "plain": "console.log(8);",
+      "renamed": "console.log(8);",
+      "renamePlain": "console.log(8);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -258,11 +258,11 @@
     "shared": null,
     "sourceHash": "220ce496687d2a5080bcd31f45af756888acaefa75ea7739c02b6696edaae063",
     "control": {
-      "first": "var e=2;e=4,+!0,e*=2,~!0,console.log(e);",
+      "first": "console.log(8);",
       "next": "console.log(8);",
-      "plain": "var e=2;e=4,+!0,e*=2,~!0,console.log(e);",
-      "renamed": "var e=2;e=4,+!0,e*=2,~!0,console.log(e);",
-      "renamePlain": "var e=2;e=4,+!0,e*=2,~!0,console.log(e);"
+      "plain": "console.log(8);",
+      "renamed": "console.log(8);",
+      "renamePlain": "console.log(8);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -342,8 +342,8 @@
       "first": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
       "next": "console.log(5);",
       "plain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamed": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamePlain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);"
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -366,11 +366,11 @@
     "shared": null,
     "sourceHash": "3aeeae5083f0c0e55748e1f87d6d7646cbcfb1dc76b15d184727f3a2e74dcd2e",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -393,11 +393,11 @@
     "shared": null,
     "sourceHash": "7ca2de03e6f7d976464d5cfd9095f337f8065a33c27e30e328d6c31f208536c4",
     "control": {
-      "first": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
+      "first": "console.log(5);",
       "next": "console.log(5);",
-      "plain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamed": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamePlain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);"
+      "plain": "console.log(5);",
+      "renamed": "console.log(5);",
+      "renamePlain": "console.log(5);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -420,11 +420,11 @@
     "shared": null,
     "sourceHash": "7ca2de03e6f7d976464d5cfd9095f337f8065a33c27e30e328d6c31f208536c4",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "console.log(5);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "console.log(5);",
+      "renamed": "console.log(5);",
+      "renamePlain": "console.log(5);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -450,8 +450,8 @@
       "first": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
       "next": "console.log(5);",
       "plain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamed": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamePlain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);"
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -474,11 +474,11 @@
     "shared": null,
     "sourceHash": "264c0a9796f2ce01f1008b403394fc5538b95d18ce999091aabd8bcc5fa81369",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -558,8 +558,8 @@
       "first": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
       "next": "console.log(5);",
       "plain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamed": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamePlain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);"
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -582,11 +582,11 @@
     "shared": null,
     "sourceHash": "bf554085b363d05feaf39d849e1b120441a020a7469a4603b99129d192669968",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -636,11 +636,11 @@
     "shared": null,
     "sourceHash": "94a36faf8078227a71a3360bec9958b86b21f1ab3bb235af84a5c40c9e84c240",
     "control": {
-      "first": "try{null(function(){var e=1;e=2,+!0,e+=3,~!0,console.log(e)})}catch(e){console.log(\"body\",e.name,e.message)}",
-      "next": "try{null()}catch(e){console.log(\"body\",e.name,e.message)}",
-      "plain": "try{null(function(){var e=1;e=2,+!0,e+=3,~!0,console.log(e)})}catch(e){console.log(\"body\",e.name,e.message)}",
-      "renamed": "try{null(function(){var e=1;e=2,+!0,e+=3,~!0,console.log(e)})}catch(e){console.log(\"body\",e.name,e.message)}",
-      "renamePlain": "try{null(function(){var e=1;e=2,+!0,e+=3,~!0,console.log(e)})}catch(e){console.log(\"body\",e.name,e.message)}"
+      "first": "try{null(function(){var n=1;n=2,+!0,n+=3,~!0,console.log(n)})}catch(n){console.log(\"body\",n.name,n.message)}",
+      "next": "try{null()}catch(n){console.log(\"body\",n.name,n.message)}",
+      "plain": "try{null(function(){var n=1;n=2,+!0,n+=3,~!0,console.log(n)})}catch(n){console.log(\"body\",n.name,n.message)}",
+      "renamed": "try{null(function(){var n=1;n=2,+!0,n+=3,~!0,console.log(n)})}catch(n){console.log(\"body\",n.name,n.message)}",
+      "renamePlain": "try{null(function(){var n=1;n=2,+!0,n+=3,~!0,console.log(n)})}catch(n){console.log(\"body\",n.name,n.message)}"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -665,9 +665,9 @@
     "control": {
       "first": "var a=1;a=2,a+=3,console.log(a,2);",
       "next": "console.log(5,2);",
-      "plain": "var a=1,seen=0;seen++,a=2,seen++,a+=3,console.log(a,seen);",
-      "renamed": "var e=1,a=0;a++,e=2,a++,e+=3,console.log(e,a);",
-      "renamePlain": "var e=1,a=0;a++,e=2,a++,e+=3,console.log(e,a);"
+      "plain": "var a=1;a=2,a+=3,console.log(a,2);",
+      "renamed": "var a=1;a=2,a+=3,console.log(a,2);",
+      "renamePlain": "var a=1;a=2,a+=3,console.log(a,2);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -692,9 +692,9 @@
     "control": {
       "first": "var e=1;e=2,e+=3,console.log(e,2);",
       "next": "console.log(5,2);",
-      "plain": "var e=1,a=0;a++,e=2,a++,e+=3,console.log(e,a);",
-      "renamed": "var a=1,e=0;e++,a=2,e++,a+=3,console.log(a,e);",
-      "renamePlain": "var a=1,e=0;e++,a=2,e++,a+=3,console.log(a,e);"
+      "plain": "var e=1;e=2,e+=3,console.log(e,2);",
+      "renamed": "var e=1;e=2,e+=3,console.log(e,2);",
+      "renamePlain": "var e=1;e=2,e+=3,console.log(e,2);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -720,8 +720,8 @@
       "first": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
       "next": "console.log(5);",
       "plain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamed": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamePlain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);"
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -744,11 +744,11 @@
     "shared": null,
     "sourceHash": "7709d0b2cb58457ad55a457e8af0ccc6c2b08ee9742e275f61a5a0da4f130a61",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -771,7 +771,7 @@
     "shared": null,
     "sourceHash": "4017ea587be3f969b50e7b32a2f36ff8f4cb876ec748ce2981aabffd995bb3b5",
     "control": {
-      "first": "var object={a:1};console.log(+delete object.a,object.a),delete object.missing,console.log(\"done\");",
+      "first": "var object={a:1};console.log(+delete object.a,object.a);delete object.missing;console.log(\"done\");",
       "next": "var object={a:1};console.log(+delete object.a,object.a),delete object.missing,console.log(\"done\");",
       "plain": "var object={a:1};console.log(+delete object.a,object.a),delete object.missing,console.log(\"done\");",
       "renamed": "var e={a:1};console.log(+delete e.a,e.a),delete e.missing,console.log(\"done\");",
@@ -798,7 +798,7 @@
     "shared": null,
     "sourceHash": "4017ea587be3f969b50e7b32a2f36ff8f4cb876ec748ce2981aabffd995bb3b5",
     "control": {
-      "first": "var e={a:1};console.log(+delete e.a,e.a),delete e.missing,console.log(\"done\");",
+      "first": "var e={a:1};console.log(+delete e.a,e.a);delete e.missing;console.log(\"done\");",
       "next": "var e={a:1};console.log(+delete e.a,e.a),delete e.missing,console.log(\"done\");",
       "plain": "var e={a:1};console.log(+delete e.a,e.a),delete e.missing,console.log(\"done\");",
       "renamed": "var e={a:1};console.log(+delete e.a,e.a),delete e.missing,console.log(\"done\");",
@@ -825,11 +825,11 @@
     "shared": null,
     "sourceHash": "57fea29953bb886593fe813597e1b5e209b4c01e85c00873e59f11886a632522",
     "control": {
-      "first": "var a=1,events=[],object={get value(){return events.push(\"get\"),2}};a=object.value,+!0,a+=3,~!0,console.log(a,events.join());",
+      "first": "var a=1,events=[];a={get value(){return events.push(\"get\"),2}}.value,+!0,a+=3,~!0,console.log(a,events.join());",
       "next": "var a=1,events=[];a={get value(){return events.push(\"get\"),2}}.value,a+=3,console.log(a,events.join());",
-      "plain": "var a=1,events=[],object={get value(){return events.push(\"get\"),2}};a=object.value,+!0,a+=3,~!0,console.log(a,events.join());",
-      "renamed": "var e=1,t=[],a={get value(){return t.push(\"get\"),2}};e=a.value,+!0,e+=3,~!0,console.log(e,t.join());",
-      "renamePlain": "var e=1,t=[],a={get value(){return t.push(\"get\"),2}};e=a.value,+!0,e+=3,~!0,console.log(e,t.join());"
+      "plain": "var a=1,events=[];a={get value(){return events.push(\"get\"),2}}.value,+!0,a+=3,~!0,console.log(a,events.join());",
+      "renamed": "var e=1,a=[];e={get value(){return a.push(\"get\"),2}}.value,+!0,e+=3,~!0,console.log(e,a.join());",
+      "renamePlain": "var e=1,a=[];e={get value(){return a.push(\"get\"),2}}.value,+!0,e+=3,~!0,console.log(e,a.join());"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -852,11 +852,11 @@
     "shared": null,
     "sourceHash": "57fea29953bb886593fe813597e1b5e209b4c01e85c00873e59f11886a632522",
     "control": {
-      "first": "var e=1,t=[],a={get value(){return t.push(\"get\"),2}};e=a.value,+!0,e+=3,~!0,console.log(e,t.join());",
+      "first": "var e=1,t=[];e={get value(){return t.push(\"get\"),2}}.value,+!0,e+=3,~!0,console.log(e,t.join());",
       "next": "var e=1,t=[];e={get value(){return t.push(\"get\"),2}}.value,e+=3,console.log(e,t.join());",
-      "plain": "var e=1,t=[],a={get value(){return t.push(\"get\"),2}};e=a.value,+!0,e+=3,~!0,console.log(e,t.join());",
-      "renamed": "var e=1,t=[],a={get value(){return t.push(\"get\"),2}};e=a.value,+!0,e+=3,~!0,console.log(e,t.join());",
-      "renamePlain": "var e=1,t=[],a={get value(){return t.push(\"get\"),2}};e=a.value,+!0,e+=3,~!0,console.log(e,t.join());"
+      "plain": "var e=1,t=[];e={get value(){return t.push(\"get\"),2}}.value,+!0,e+=3,~!0,console.log(e,t.join());",
+      "renamed": "var e=1,t=[];e={get value(){return t.push(\"get\"),2}}.value,+!0,e+=3,~!0,console.log(e,t.join());",
+      "renamePlain": "var e=1,t=[];e={get value(){return t.push(\"get\"),2}}.value,+!0,e+=3,~!0,console.log(e,t.join());"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -882,8 +882,8 @@
       "first": "var a=1,events=[];a+={valueOf:()=>(events.push(\"convert\"),2)},+!0,a+=3,~!0,console.log(a,events.join());",
       "next": "var a=1,events=[];a+={valueOf:()=>(events.push(\"convert\"),2)},a+=3,console.log(a,events.join());",
       "plain": "var a=1,events=[];a+={valueOf:()=>(events.push(\"convert\"),2)},+!0,a+=3,~!0,console.log(a,events.join());",
-      "renamed": "var e=1,a=[];e+={valueOf:()=>(a.push(\"convert\"),2)},+!0,e+=3,~!0,console.log(e,a.join());",
-      "renamePlain": "var e=1,a=[];e+={valueOf:()=>(a.push(\"convert\"),2)},+!0,e+=3,~!0,console.log(e,a.join());"
+      "renamed": "var c=1,t=[];c+={valueOf:()=>(t.push(\"convert\"),2)},+!0,c+=3,~!0,console.log(c,t.join());",
+      "renamePlain": "var c=1,t=[];c+={valueOf:()=>(t.push(\"convert\"),2)},+!0,c+=3,~!0,console.log(c,t.join());"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -906,11 +906,11 @@
     "shared": null,
     "sourceHash": "f3e2c73927be21265278119cec1b8e87fda11a7d6dab411399c61008b4121707",
     "control": {
-      "first": "var e=1,t=[];e+={valueOf:()=>(t.push(\"convert\"),2)},+!0,e+=3,~!0,console.log(e,t.join());",
-      "next": "var e=1,t=[];e+={valueOf:()=>(t.push(\"convert\"),2)},e+=3,console.log(e,t.join());",
-      "plain": "var e=1,t=[];e+={valueOf:()=>(t.push(\"convert\"),2)},+!0,e+=3,~!0,console.log(e,t.join());",
-      "renamed": "var e=1,o=[];e+={valueOf:()=>(o.push(\"convert\"),2)},+!0,e+=3,~!0,console.log(e,o.join());",
-      "renamePlain": "var e=1,o=[];e+={valueOf:()=>(o.push(\"convert\"),2)},+!0,e+=3,~!0,console.log(e,o.join());"
+      "first": "var c=1,t=[];c+={valueOf:()=>(t.push(\"convert\"),2)},+!0,c+=3,~!0,console.log(c,t.join());",
+      "next": "var c=1,t=[];c+={valueOf:()=>(t.push(\"convert\"),2)},c+=3,console.log(c,t.join());",
+      "plain": "var c=1,t=[];c+={valueOf:()=>(t.push(\"convert\"),2)},+!0,c+=3,~!0,console.log(c,t.join());",
+      "renamed": "var c=1,o=[];c+={valueOf:()=>(o.push(\"convert\"),2)},+!0,c+=3,~!0,console.log(c,o.join());",
+      "renamePlain": "var c=1,o=[];c+={valueOf:()=>(o.push(\"convert\"),2)},+!0,c+=3,~!0,console.log(c,o.join());"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -936,8 +936,8 @@
       "first": "var a=1;a+=1n,+!0,a+=3,~!0,console.log(a);",
       "next": "var a=1;a+=1n,a+=3,console.log(a);",
       "plain": "var a=1;a+=1n,+!0,a+=3,~!0,console.log(a);",
-      "renamed": "var a=1;a+=1n,+!0,a+=3,~!0,console.log(a);",
-      "renamePlain": "var a=1;a+=1n,+!0,a+=3,~!0,console.log(a);"
+      "renamed": "var c=1;c+=1n,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c+=1n,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -960,11 +960,11 @@
     "shared": null,
     "sourceHash": "5ca70f8854716b00b9671fde99f4b74108602411a1dff4e1c3aac555d3f46763",
     "control": {
-      "first": "var e=1;e+=1n,+!0,e+=3,~!0,console.log(e);",
-      "next": "var e=1;e+=1n,e+=3,console.log(e);",
-      "plain": "var e=1;e+=1n,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e+=1n,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e+=1n,+!0,e+=3,~!0,console.log(e);"
+      "first": "var c=1;c+=1n,+!0,c+=3,~!0,console.log(c);",
+      "next": "var c=1;c+=1n,c+=3,console.log(c);",
+      "plain": "var c=1;c+=1n,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c+=1n,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c+=1n,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -990,8 +990,8 @@
       "first": "var a=1;a+=Symbol(\"token\"),+!0,a+=3,~!0,console.log(a);",
       "next": "var a=1;a+=Symbol(\"token\"),a+=3,console.log(a);",
       "plain": "var a=1;a+=Symbol(\"token\"),+!0,a+=3,~!0,console.log(a);",
-      "renamed": "var a=1;a+=Symbol(\"token\"),+!0,a+=3,~!0,console.log(a);",
-      "renamePlain": "var a=1;a+=Symbol(\"token\"),+!0,a+=3,~!0,console.log(a);"
+      "renamed": "var c=1;c+=Symbol(\"token\"),+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c+=Symbol(\"token\"),+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1014,11 +1014,11 @@
     "shared": null,
     "sourceHash": "5ddcf5b8fc152e4cae642a58b89c0dbb08158ad46b3c4aeb5247bd6f4cafad65",
     "control": {
-      "first": "var e=1;e+=Symbol(\"token\"),+!0,e+=3,~!0,console.log(e);",
-      "next": "var e=1;e+=Symbol(\"token\"),e+=3,console.log(e);",
-      "plain": "var e=1;e+=Symbol(\"token\"),+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e+=Symbol(\"token\"),+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e+=Symbol(\"token\"),+!0,e+=3,~!0,console.log(e);"
+      "first": "var c=1;c+=Symbol(\"token\"),+!0,c+=3,~!0,console.log(c);",
+      "next": "var c=1;c+=Symbol(\"token\"),c+=3,console.log(c);",
+      "plain": "var c=1;c+=Symbol(\"token\"),+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c+=Symbol(\"token\"),+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c+=Symbol(\"token\"),+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1041,11 +1041,11 @@
     "shared": null,
     "sourceHash": "fc88677be318cd531c32631b9fe275220e5e66fa4a0ee6b5bd67dbb0235fa418",
     "control": {
-      "first": "var a=1,object={get value(){console.log(\"get\");throw Error(\"authored value\")}};a=object.value,+!0,a+=3,~!0,console.log(a);",
+      "first": "var a=1;a={get value(){console.log(\"get\");throw Error(\"authored value\")}}.value,+!0,a+=3,~!0,console.log(a);",
       "next": "var a=1;a={get value(){console.log(\"get\");throw Error(\"authored value\")}}.value,a+=3,console.log(a);",
-      "plain": "var a=1,object={get value(){console.log(\"get\");throw Error(\"authored value\")}};a=object.value,+!0,a+=3,~!0,console.log(a);",
-      "renamed": "var o=1,e={get value(){console.log(\"get\");throw Error(\"authored value\")}};o=e.value,+!0,o+=3,~!0,console.log(o);",
-      "renamePlain": "var o=1,e={get value(){console.log(\"get\");throw Error(\"authored value\")}};o=e.value,+!0,o+=3,~!0,console.log(o);"
+      "plain": "var a=1;a={get value(){console.log(\"get\");throw Error(\"authored value\")}}.value,+!0,a+=3,~!0,console.log(a);",
+      "renamed": "var c=1;c={get value(){console.log(\"get\");throw Error(\"authored value\")}}.value,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c={get value(){console.log(\"get\");throw Error(\"authored value\")}}.value,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1068,11 +1068,11 @@
     "shared": null,
     "sourceHash": "fc88677be318cd531c32631b9fe275220e5e66fa4a0ee6b5bd67dbb0235fa418",
     "control": {
-      "first": "var e=1,o={get value(){console.log(\"get\");throw Error(\"authored value\")}};e=o.value,+!0,e+=3,~!0,console.log(e);",
-      "next": "var e=1;e={get value(){console.log(\"get\");throw Error(\"authored value\")}}.value,e+=3,console.log(e);",
-      "plain": "var e=1,o={get value(){console.log(\"get\");throw Error(\"authored value\")}};e=o.value,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1,o={get value(){console.log(\"get\");throw Error(\"authored value\")}};e=o.value,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1,o={get value(){console.log(\"get\");throw Error(\"authored value\")}};e=o.value,+!0,e+=3,~!0,console.log(e);"
+      "first": "var c=1;c={get value(){console.log(\"get\");throw Error(\"authored value\")}}.value,+!0,c+=3,~!0,console.log(c);",
+      "next": "var c=1;c={get value(){console.log(\"get\");throw Error(\"authored value\")}}.value,c+=3,console.log(c);",
+      "plain": "var c=1;c={get value(){console.log(\"get\");throw Error(\"authored value\")}}.value,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c={get value(){console.log(\"get\");throw Error(\"authored value\")}}.value,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c={get value(){console.log(\"get\");throw Error(\"authored value\")}}.value,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1095,11 +1095,11 @@
     "shared": null,
     "sourceHash": "e2bc21ef9e350954ab001fb2c617a1cf4aaf95e0f28fcbc3e08ec9437c26978f",
     "control": {
-      "first": "var a=1,object={get value(){throw{name:\"Authored\",get message(){console.log(\"message getter\");return\"authored text\"}}}};a=object.value,+!0,a+=3,~!0,console.log(a);",
-      "next": "var a=1;a={get value(){throw{name:\"Authored\",get message(){console.log(\"message getter\");return\"authored text\"}}}}.value,a+=3,console.log(a);",
-      "plain": "var a=1,object={get value(){throw{name:\"Authored\",get message(){console.log(\"message getter\");return\"authored text\"}}}};a=object.value,+!0,a+=3,~!0,console.log(a);",
-      "renamed": "var e=1,t={get value(){throw{name:\"Authored\",get message(){console.log(\"message getter\");return\"authored text\"}}}};e=t.value,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1,t={get value(){throw{name:\"Authored\",get message(){console.log(\"message getter\");return\"authored text\"}}}};e=t.value,+!0,e+=3,~!0,console.log(e);"
+      "first": "var a=1;a={get value(){throw{name:\"Authored\",get message(){return console.log(\"message getter\"),\"authored text\"}}}}.value,+!0,a+=3,~!0,console.log(a);",
+      "next": "var a=1;a={get value(){throw{name:\"Authored\",get message(){return console.log(\"message getter\"),\"authored text\"}}}}.value,a+=3,console.log(a);",
+      "plain": "var a=1;a={get value(){throw{name:\"Authored\",get message(){return console.log(\"message getter\"),\"authored text\"}}}}.value,+!0,a+=3,~!0,console.log(a);",
+      "renamed": "var e=1;e={get value(){throw{name:\"Authored\",get message(){return console.log(\"message getter\"),\"authored text\"}}}}.value,+!0,e+=3,~!0,console.log(e);",
+      "renamePlain": "var e=1;e={get value(){throw{name:\"Authored\",get message(){return console.log(\"message getter\"),\"authored text\"}}}}.value,+!0,e+=3,~!0,console.log(e);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1122,11 +1122,11 @@
     "shared": null,
     "sourceHash": "e2bc21ef9e350954ab001fb2c617a1cf4aaf95e0f28fcbc3e08ec9437c26978f",
     "control": {
-      "first": "var e=1,t={get value(){throw{name:\"Authored\",get message(){console.log(\"message getter\");return\"authored text\"}}}};e=t.value,+!0,e+=3,~!0,console.log(e);",
-      "next": "var e=1;e={get value(){throw{name:\"Authored\",get message(){console.log(\"message getter\");return\"authored text\"}}}}.value,e+=3,console.log(e);",
-      "plain": "var e=1,t={get value(){throw{name:\"Authored\",get message(){console.log(\"message getter\");return\"authored text\"}}}};e=t.value,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1,t={get value(){throw{name:\"Authored\",get message(){console.log(\"message getter\");return\"authored text\"}}}};e=t.value,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1,t={get value(){throw{name:\"Authored\",get message(){console.log(\"message getter\");return\"authored text\"}}}};e=t.value,+!0,e+=3,~!0,console.log(e);"
+      "first": "var e=1;e={get value(){throw{name:\"Authored\",get message(){return console.log(\"message getter\"),\"authored text\"}}}}.value,+!0,e+=3,~!0,console.log(e);",
+      "next": "var e=1;e={get value(){throw{name:\"Authored\",get message(){return console.log(\"message getter\"),\"authored text\"}}}}.value,e+=3,console.log(e);",
+      "plain": "var e=1;e={get value(){throw{name:\"Authored\",get message(){return console.log(\"message getter\"),\"authored text\"}}}}.value,+!0,e+=3,~!0,console.log(e);",
+      "renamed": "var e=1;e={get value(){throw{name:\"Authored\",get message(){return console.log(\"message getter\"),\"authored text\"}}}}.value,+!0,e+=3,~!0,console.log(e);",
+      "renamePlain": "var e=1;e={get value(){throw{name:\"Authored\",get message(){return console.log(\"message getter\"),\"authored text\"}}}}.value,+!0,e+=3,~!0,console.log(e);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1152,8 +1152,8 @@
       "first": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
       "next": "console.log(5);",
       "plain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamed": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);",
-      "renamePlain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);"
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1176,11 +1176,11 @@
     "shared": null,
     "sourceHash": "692b228884d91214023a8010c938c9d965d0ad26e7fed890c3babf768b4da30d",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1365,11 +1365,11 @@
     "shared": null,
     "sourceHash": "dcc229db6626f28ee1b4561c8380f62715220d9ae2c08f1ab294febdc9abd950",
     "control": {
-      "first": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);try{0(function(p,q,r,s,t,u,v,w){console.log(3,p,q,r,s,t,u,v,w)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "first": "console.log(5);try{0(function(p,q,r,s,t,u,v,w){console.log(3,p,q,r,s,t,u,v,w)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
       "next": "console.log(5);try{0()}catch(error){console.log(\"quoted\",error.name,error.message)}",
-      "plain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);try{0(function(p,q,r,s,t,u,v,w){console.log(3,p,q,r,s,t,u,v,w)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
-      "renamed": "var o=1;o=2,+!0,o+=3,~!0,console.log(o);try{0(function(o,r,e,a,s,c,l,n){console.log(3,o,r,e,a,s,c,l,n)})}catch(o){console.log(\"quoted\",o.name,o.message)}",
-      "renamePlain": "var o=1;o=2,+!0,o+=3,~!0,console.log(o);try{0(function(o,r,e,a,s,c,l,n){console.log(3,o,r,e,a,s,c,l,n)})}catch(o){console.log(\"quoted\",o.name,o.message)}"
+      "plain": "console.log(5);try{0(function(p,q,r,s,t,u,v,w){console.log(3,p,q,r,s,t,u,v,w)})}catch(error){console.log(\"quoted\",error.name,error.message)}",
+      "renamed": "console.log(5);try{0(function(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)})}catch(a){console.log(\"quoted\",a.name,a.message)}",
+      "renamePlain": "console.log(5);try{0(function(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)})}catch(a){console.log(\"quoted\",a.name,a.message)}"
     },
     "sourceType": "module",
     "engineKind": "function",
@@ -1392,11 +1392,11 @@
     "shared": null,
     "sourceHash": "dcc229db6626f28ee1b4561c8380f62715220d9ae2c08f1ab294febdc9abd950",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);try{0(function(e,o,r,l,a,n,t,c){console.log(3,e,o,r,l,a,n,t,c)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
-      "next": "console.log(5);try{0()}catch(e){console.log(\"quoted\",e.name,e.message)}",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);try{0(function(e,o,r,l,a,n,t,c){console.log(3,e,o,r,l,a,n,t,c)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);try{0(function(e,o,c,l,n,a,t,s){console.log(3,e,o,c,l,n,a,t,s)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);try{0(function(e,o,c,l,n,a,t,s){console.log(3,e,o,c,l,n,a,t,s)})}catch(e){console.log(\"quoted\",e.name,e.message)}"
+      "first": "console.log(5);try{0(function(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)})}catch(a){console.log(\"quoted\",a.name,a.message)}",
+      "next": "console.log(5);try{0()}catch(a){console.log(\"quoted\",a.name,a.message)}",
+      "plain": "console.log(5);try{0(function(a,b,c,d,e,f,g,h){console.log(3,a,b,c,d,e,f,g,h)})}catch(a){console.log(\"quoted\",a.name,a.message)}",
+      "renamed": "console.log(5);try{0(function(t,e,a,c,g,l,n,s){console.log(3,t,e,a,c,g,l,n,s)})}catch(t){console.log(\"quoted\",t.name,t.message)}",
+      "renamePlain": "console.log(5);try{0(function(t,e,a,c,g,l,n,s){console.log(3,t,e,a,c,g,l,n,s)})}catch(t){console.log(\"quoted\",t.name,t.message)}"
     },
     "sourceType": "module",
     "engineKind": "function",
@@ -1419,11 +1419,11 @@
     "shared": null,
     "sourceHash": "c4d8633ceebc19c0c6afe0db343df0ccb32f6843ba9afecfa6a3eb87282a14e3",
     "control": {
-      "first": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);try{0(class{method(p,q,r,s,t,u,v,w){console.log(3,p,q,r,s,t,u,v,w)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "first": "console.log(5);try{0(class{method(p,q,r,s,t,u,v,w){console.log(3,p,q,r,s,t,u,v,w)}})}catch(error){console.log(\"class\",error.name,error.message)}",
       "next": "console.log(5);try{0()}catch(error){console.log(\"class\",error.name,error.message)}",
-      "plain": "var a=1;a=2,+!0,a+=3,~!0,console.log(a);try{0(class{method(p,q,r,s,t,u,v,w){console.log(3,p,q,r,s,t,u,v,w)}})}catch(error){console.log(\"class\",error.name,error.message)}",
-      "renamed": "var o=1;o=2,+!0,o+=3,~!0,console.log(o);try{0(class{method(o,r,s,a,e,l,c,t){console.log(3,o,r,s,a,e,l,c,t)}})}catch(o){console.log(\"class\",o.name,o.message)}",
-      "renamePlain": "var o=1;o=2,+!0,o+=3,~!0,console.log(o);try{0(class{method(o,r,s,a,e,l,c,t){console.log(3,o,r,s,a,e,l,c,t)}})}catch(o){console.log(\"class\",o.name,o.message)}"
+      "plain": "console.log(5);try{0(class{method(p,q,r,s,t,u,v,w){console.log(3,p,q,r,s,t,u,v,w)}})}catch(error){console.log(\"class\",error.name,error.message)}",
+      "renamed": "console.log(5);try{0(class{method(o,r,s,e,l,c,a,t){console.log(3,o,r,s,e,l,c,a,t)}})}catch(o){console.log(\"class\",o.name,o.message)}",
+      "renamePlain": "console.log(5);try{0(class{method(o,r,s,e,l,c,a,t){console.log(3,o,r,s,e,l,c,a,t)}})}catch(o){console.log(\"class\",o.name,o.message)}"
     },
     "sourceType": "module",
     "engineKind": "class",
@@ -1446,11 +1446,11 @@
     "shared": null,
     "sourceHash": "c4d8633ceebc19c0c6afe0db343df0ccb32f6843ba9afecfa6a3eb87282a14e3",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);try{0(class{method(e,o,r,l,a,s,c,t){console.log(3,e,o,r,l,a,s,c,t)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "first": "console.log(5);try{0(class{method(e,o,r,l,a,s,c,t){console.log(3,e,o,r,l,a,s,c,t)}})}catch(e){console.log(\"class\",e.name,e.message)}",
       "next": "console.log(5);try{0()}catch(e){console.log(\"class\",e.name,e.message)}",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);try{0(class{method(e,o,r,l,a,s,c,t){console.log(3,e,o,r,l,a,s,c,t)}})}catch(e){console.log(\"class\",e.name,e.message)}",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);try{0(class{method(e,o,s,l,c,a,t,g){console.log(3,e,o,s,l,c,a,t,g)}})}catch(e){console.log(\"class\",e.name,e.message)}",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);try{0(class{method(e,o,s,l,c,a,t,g){console.log(3,e,o,s,l,c,a,t,g)}})}catch(e){console.log(\"class\",e.name,e.message)}"
+      "plain": "console.log(5);try{0(class{method(e,o,r,l,a,s,c,t){console.log(3,e,o,r,l,a,s,c,t)}})}catch(e){console.log(\"class\",e.name,e.message)}",
+      "renamed": "console.log(5);try{0(class{method(t,e,n,r,i,a,o,s){console.log(3,t,e,n,r,i,a,o,s)}})}catch(t){console.log(\"class\",t.name,t.message)}",
+      "renamePlain": "console.log(5);try{0(class{method(t,e,n,r,i,a,o,s){console.log(3,t,e,n,r,i,a,o,s)}})}catch(t){console.log(\"class\",t.name,t.message)}"
     },
     "sourceType": "module",
     "engineKind": "class",
@@ -1475,11 +1475,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1504,11 +1504,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1533,11 +1533,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "next": "var e=1;e=2,e+=3,console.log(e);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "first": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "next": "var c=1;c=2,c+=3,console.log(c);",
+      "plain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1562,7 +1562,7 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;0,e=2,+!0,0,e+=3,~!0,console.log(e);",
+      "first": "var e=1;0;e=2;+!0;0;e+=3;~!0;console.log(e);",
       "next": "0,2,1,0,3,2,console.log(5);",
       "plain": "var e=1;0,e=2,+!0,0,e+=3,~!0,console.log(e);",
       "renamed": "var e=1;0,e=2,+!0,0,e+=3,~!0,console.log(e);",
@@ -1591,11 +1591,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1620,11 +1620,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1703,11 +1703,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0;e+=3,~!0;console.log(e);",
+      "first": "var c=1;c=2,+!0;c+=3,~!0;console.log(c);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0;e+=3,~!0;console.log(e);",
-      "renamed": "var e=1;e=2,+!0;e+=3,~!0;console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0;e+=3,~!0;console.log(e);"
+      "plain": "var c=1;c=2,+!0;c+=3,~!0;console.log(c);",
+      "renamed": "var c=1;c=2,+!0;c+=3,~!0;console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0;c+=3,~!0;console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1732,11 +1732,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "console.log(5);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "console.log(5);",
+      "renamed": "console.log(5);",
+      "renamePlain": "console.log(5);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1761,11 +1761,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "console.log(5);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "console.log(5);",
+      "renamed": "console.log(5);",
+      "renamePlain": "console.log(5);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1790,11 +1790,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "console.log(5);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "console.log(5);",
+      "renamed": "console.log(5);",
+      "renamePlain": "console.log(5);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1819,11 +1819,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "console.log(5);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "console.log(5);",
+      "renamed": "console.log(5);",
+      "renamePlain": "console.log(5);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1848,11 +1848,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "console.log(5);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "console.log(5);",
+      "renamed": "console.log(5);",
+      "renamePlain": "console.log(5);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1877,11 +1877,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1906,11 +1906,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -1937,11 +1937,11 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
+      "first": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
       "next": "console.log(5);",
-      "plain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamed": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=2,+!0,e+=3,~!0,console.log(e);"
+      "plain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamed": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);",
+      "renamePlain": "var c=1;c=2,+!0,c+=3,~!0,console.log(c);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -2025,11 +2025,11 @@
     "shared": "literal-prefix-rhs",
     "sourceHash": "cd2b772f1fc4d31e0d0abb567b819ff0ad4e28cdceb5acc315a1e7a673c2f01e",
     "control": {
-      "first": "var e=1;e=0,+!0,e+=0,~!0,console.log(e);",
+      "first": "console.log(0);",
       "next": "console.log(0);",
-      "plain": "var e=1;e=0,+!0,e+=0,~!0,console.log(e);",
-      "renamed": "var e=1;e=0,+!0,e+=0,~!0,console.log(e);",
-      "renamePlain": "var e=1;e=0,+!0,e+=0,~!0,console.log(e);"
+      "plain": "console.log(0);",
+      "renamed": "console.log(0);",
+      "renamePlain": "console.log(0);"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -2055,8 +2055,8 @@
       "first": "{class Marker{static value=1}var a=1;a=2,+!0,a+=3,~!0,console.log(Marker.value,a)}",
       "next": "{class Marker{static value=1}console.log(Marker.value,5)}",
       "plain": "{class Marker{static value=1}var a=1;a=2,+!0,a+=3,~!0,console.log(Marker.value,a)}",
-      "renamed": "{class e{static value=1}var a=1;a=2,+!0,a+=3,~!0,console.log(e.value,a)}",
-      "renamePlain": "{class e{static value=1}var a=1;a=2,+!0,a+=3,~!0,console.log(e.value,a)}"
+      "renamed": "{class e{static value=1}var c=1;c=2,+!0,c+=3,~!0,console.log(e.value,c)}",
+      "renamePlain": "{class e{static value=1}var c=1;c=2,+!0,c+=3,~!0,console.log(e.value,c)}"
     },
     "sourceType": "module",
     "engineKind": null,
@@ -2079,11 +2079,11 @@
     "shared": null,
     "sourceHash": "c3eeac01aff502493f05c312f6288b31c2ebb608fcc060823d2f4ba3ba345b43",
     "control": {
-      "first": "{class e{static value=1}var a=1;a=2,+!0,a+=3,~!0,console.log(e.value,a)}",
+      "first": "{class e{static value=1}var c=1;c=2,+!0,c+=3,~!0,console.log(e.value,c)}",
       "next": "{class e{static value=1}console.log(e.value,5)}",
-      "plain": "{class e{static value=1}var a=1;a=2,+!0,a+=3,~!0,console.log(e.value,a)}",
-      "renamed": "{class e{static value=1}var a=1;a=2,+!0,a+=3,~!0,console.log(e.value,a)}",
-      "renamePlain": "{class e{static value=1}var a=1;a=2,+!0,a+=3,~!0,console.log(e.value,a)}"
+      "plain": "{class e{static value=1}var c=1;c=2,+!0,c+=3,~!0,console.log(e.value,c)}",
+      "renamed": "{class a{static value=1}var c=1;c=2,+!0,c+=3,~!0,console.log(a.value,c)}",
+      "renamePlain": "{class a{static value=1}var c=1;c=2,+!0,c+=3,~!0,console.log(a.value,c)}"
     },
     "sourceType": "module",
     "engineKind": null,

@@ -1,1 +1,18 @@
-[{"relation":"idempotence","contains":"rename-only","presets":["default"],"why":"known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"}]
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "a!=n?1:0,(a?1:0).toFixed(1))}var n={p:function(o){return o>1}};a(0,0,n",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

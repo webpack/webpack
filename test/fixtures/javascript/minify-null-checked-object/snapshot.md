@@ -190,7 +190,7 @@ Program[0,563] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(42),console.log(!1,1),console.log(2);{let object={value:4};console.log(object===globalThis,object.value)}{let object={value:5,valueOf(){return this.value=6,1}};console.log(object==1,object.value)}
+console.log(42);console.log(!1,1);console.log(2);{let object={value:4};console.log(object===globalThis,object.value)}{let object={value:5,valueOf(){return this.value=6,1}};console.log(object==1,object.value)}
 ```
 
 ## prints {"mode":"copy"}: code

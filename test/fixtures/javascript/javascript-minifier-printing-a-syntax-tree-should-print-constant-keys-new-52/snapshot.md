@@ -190,7 +190,7 @@ export function u(y,r){(function(x){if(x)return 3;r(x)})(y);(()=>{if(r(1))return
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function u(r,n){r||n(r),n(1)||n(2),n(r),n(1),n(),function(r){r||n(r,()=>r)}(r)}export function v(r,n){!function(t){(t=r)||n(t)}(r)}export function w(r,n){!function(t){if(t)return r=1;n(t)}(r)}
+export function u(r,f){r||f(r),f(1)||f(2),f(r),f(1),f(),function(r){r||f(r,()=>r)}(r)}export function v(r,f){!function(t){(t=r)||f(t)}(r)}export function w(r,f){!function(t){if(t)return r=1;f(t)}(r)}
 ```
 
 ## prints {"mode":"copy"}: code

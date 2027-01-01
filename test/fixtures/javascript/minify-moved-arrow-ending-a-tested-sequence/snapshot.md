@@ -146,7 +146,7 @@ var log=[];function note(e){log.push(e)}function picked(){note("picked"),note("y
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function note(value){log.push(value)}note("picked"),note("yes"),note("joined"),note("and"),note("test"),console.log(log.join());
+var log=[];function note(value){log.push(value)}note("picked");note("yes");note("joined");note("and");note("test");console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

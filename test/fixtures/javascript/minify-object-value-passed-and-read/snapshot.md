@@ -163,7 +163,7 @@ var store={a:1,b:{c:2}};const show=o=>(o.c=5,JSON.stringify(o));console.log(stor
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-var o={a:1,b:{c:2}};let e=o=>(o.c=5,JSON.stringify(o));console.log(o.a,e(o.b),o.b.c+1),console.log(e({c:2})),console.log((()=>{let o={c:2};return[e(o),o.c,1].join()})());
+var t={a:1,b:{c:2}};let n=t=>(t.c=5,JSON.stringify(t));console.log(t.a,n(t.b),t.b.c+1);console.log(n({c:2}));console.log((()=>{let t={c:2};return[n(t),t.c,1].join()})());
 ```
 
 ## prints {"mode":"copy"}: code

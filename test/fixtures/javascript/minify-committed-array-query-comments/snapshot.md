@@ -77,19 +77,6 @@ console.log("mapped",5),console.log("comment",[...[
 4,5],2][1]);
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-var direct = [4, 5];
-console.log("mapped", [...direct, 2][1]);
-var values = [
-	/*! KEEP initializer */
-	4, 5
-];
-console.log("comment", [...values, 2][1]);
-
-```
-
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
 
 ```
@@ -175,7 +162,7 @@ var direct=[4,5];console.log("mapped",[...direct,2][1]);var values=[
 ## prints {"mode":"minify","compress":{"toplevel":true,"pristineGlobals":false},"mangle":false,"sourceType":"script","module":false}: code
 
 ```
-console.log("mapped",[...[4,5],2][1]),console.log("comment",[...[
+console.log("mapped",[...[4,5],2][1]);console.log("comment",[...[
 /*! KEEP initializer */
 4,5],2][1]);
 ```
@@ -215,5 +202,18 @@ console.log("mapped",5),console.log("comment",[...[
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"toplevel":true},"mangle":false,"format":{"comments":{"fixture":"noComment"}}}: code
 
 ```
-console.log("mapped",5),console.log("comment",5);
+console.log("mapped",5);console.log("comment",5);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var direct = [4, 5];
+console.log("mapped", [...direct, 2][1]);
+var values = [
+	/*! KEEP initializer */
+	4, 5
+];
+console.log("comment", [...values, 2][1]);
+
 ```

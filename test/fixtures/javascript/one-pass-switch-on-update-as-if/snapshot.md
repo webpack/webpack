@@ -104,7 +104,7 @@ var a=1,b=2;if(b++===b)var c=a;function down(n){return--n===1?"one":"other"}cons
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"switchReturnData"}}: code
 
 ```
-var o=2;if(o++===o)var a=1;function c(n){return--n===1?"one":"other"}console.log(1,o,a),console.log(c(2),c(5));
+var i=2;if(i++===i)var n=1;function r(e){return--e===1?"one":"other"}console.log(1,i,n),console.log(r(2),r(5));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"switchReturnData"}}: check

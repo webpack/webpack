@@ -186,7 +186,7 @@ globalThis.order=[];globalThis.note=function(value){globalThis.order.push(value)
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":false}: code
 
 ```
-globalThis.order=[],globalThis.note=function(value){return globalThis.order.push(value),value},globalThis.check0=function(value){value||globalThis.note("a")&&globalThis.note("b")&&globalThis.note("both")},globalThis.check1=function(value){value||globalThis.note("a")&&globalThis.note("b")&&globalThis.note("c")&&globalThis.note("all")},console.log(JSON.stringify([typeof globalThis.check0(1),globalThis.check0(0),typeof globalThis.check1(1),globalThis.check1(0),globalThis.order]));
+globalThis.order=[];globalThis.note=function(value){return globalThis.order.push(value),value};globalThis.check0=function(value){value||globalThis.note("a")&&globalThis.note("b")&&globalThis.note("both")};globalThis.check1=function(value){value||globalThis.note("a")&&globalThis.note("b")&&globalThis.note("c")&&globalThis.note("all")};console.log(JSON.stringify([typeof globalThis.check0(1),globalThis.check0(0),typeof globalThis.check1(1),globalThis.check1(0),globalThis.order]));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{}}: code

@@ -225,7 +225,7 @@ if("object"==typeof globalThis){let replaced=globalThis.Math.sign;globalThis.Mat
 ## prints {"mode":"minify","compress":{"builtinsEcma":2020}}: code
 
 ```
-if("object"==typeof globalThis){let e=globalThis.Math.sign;globalThis.Math.sign=function(e){return console.log("sign",e),1},globalThis.Math.sign(2),globalThis.Math.sign=e,console.log(typeof globalThis.isNaN,Math.sign(-3))}console.log("done");var escape=function(e){return console.log("escape",e),e};if(unescape=function(e){return console.log("unescape",e),e},"object"==typeof globalThis)globalThis.escape(1),globalThis.unescape(2);
+if("object"==typeof globalThis){let e=globalThis.Math.sign;globalThis.Math.sign=function(e){return console.log("sign",e),1};globalThis.Math.sign(2);globalThis.Math.sign=e;console.log(typeof globalThis.isNaN,Math.sign(-3))}console.log("done");var escape=function(e){return console.log("escape",e),e};if(unescape=function(e){return console.log("unescape",e),e},"object"==typeof globalThis)globalThis.escape(1),globalThis.unescape(2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

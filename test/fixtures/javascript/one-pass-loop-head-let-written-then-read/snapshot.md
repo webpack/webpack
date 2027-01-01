@@ -148,7 +148,7 @@ for(let a of[5,6])console.log(1);for(let a in{x:1})console.log(2);var fns=[];for
 ## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":true}: code
 
 ```
-for(let o of[5,6])console.log(1);for(let o in{x:1})console.log(2);var fns=[];for(let o of[5,6])o+=1,fns.push(()=>o);console.log(fns.map(o=>o()).join());try{for(let o of Object.keys([o]))console.log(o)}catch(o){console.log(o.name)}
+for(let c of[5,6])console.log(1);for(let c in{x:1})console.log(2);var fns=[];for(let c of[5,6])c+=1,fns.push(()=>c);console.log(fns.map(c=>c()).join());try{for(let c of Object.keys([c]))console.log(c)}catch(c){console.log(c.name)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,14 +1,10 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": ["default"],
-		"why": "The next pass ranks names from the already compressed source, changing only local spellings."
-	},
-	{
 		"relation": "second pass",
-		"contains": "var e=0,e=t(1)",
-		"presets": ["default"],
+		"contains": "i,o;n(function(){var n=0,n=r(1);return t.length,n}()),n(function(){var",
+		"presets": [
+			"default"
+		],
 		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

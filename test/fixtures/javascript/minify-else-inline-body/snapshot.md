@@ -141,7 +141,7 @@ function notify(){const key="log";if(console[key])console.log("notify")}function
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-function run(a){if(a)for(let i=0;i<2;i++)console.log("loop");else console.log&&console.log("notify");if(a)console.log("skip");else if(console.log)for(let i=0;i<2;i++)console.log(i)}run(!0),run(!1);
+function run(a){if(a)for(let i=0;i<2;i++)console.log("loop");else console.log&&console.log("notify");if(a)console.log("skip");else if(console.log)for(let i=0;i<2;i++)console.log(i)}run(!0);run(!1);
 ```
 
 ## prints {"mode":"copy"}: code

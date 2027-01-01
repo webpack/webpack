@@ -258,7 +258,7 @@ Program[0,826] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-{let e={setup(e){let t=Math.abs(e);return t>3&&t<9?"in":"out"}},t={t:{compute:e=>e*30},e:{compute:e=>{let n=t.t.compute(e);return n>=100&&n<=199?3:2}}},n=[e=>{let t=e*2;return()=>t+t}],o={run(e){let t=Math.floor(e);return e++,t+e}};console.log(e.setup(5),e.setup(1),t.e.compute(5),t.e.compute(1),n[0](2)(),o.run(2.5))}
+{let e={setup(e){let t=Math.abs(e);return t>3&&t<9?"in":"out"}},t={t:{compute:e=>e*30},e:{compute:e=>{let o=t.t.compute(e);return o>=100&&o<=199?3:2}}},o=[e=>{let t=e*2;return()=>t+t}],n={run(e){let t=Math.floor(e);return e++,t+e}};console.log(e.setup(5),e.setup(1),t.e.compute(5),t.e.compute(1),o[0](2)(),n.run(2.5))}
 ```
 
 ## prints {"mode":"copy"}: code

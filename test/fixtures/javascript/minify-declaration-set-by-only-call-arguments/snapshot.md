@@ -108,5 +108,5 @@ function report(value){console.log(typeof value,value&&value.length)}!function()
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"sourceType":"script"}: code
 
 ```
-function e(e){console.log(typeof e,e&&e.length)}!function(){let arguments;!function(){e(arguments=1)}(),e(arguments)}(5),e(2),e(2);
+function e(e){console.log(typeof e,e&&e.length)}!function(){let arguments;!function(){e(arguments=1)}(),e(arguments)}(5);e(2);e(2);
 ```

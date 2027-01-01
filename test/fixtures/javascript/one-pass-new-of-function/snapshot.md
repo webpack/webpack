@@ -116,7 +116,7 @@ function Made(){console.log("Made constructed")}var pick=()=>{console.log("pick 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function Made(){console.log("Made constructed")}var pick=()=>(console.log("pick ran"),Made);pick(),console.log("built");var made=new function(value){return value}(pick());console.log(typeof made,made===Made);
+function Made(){console.log("Made constructed")}var pick=()=>(console.log("pick ran"),Made);pick();console.log("built");var made=new function(value){return value}(pick());console.log(typeof made,made===Made);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

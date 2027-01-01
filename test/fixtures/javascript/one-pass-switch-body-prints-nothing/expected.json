@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){o.push(\"effect\")}(),o.push(\"chosen\")}for(f(0),f(1);c<2;c++)",
+		"contains": "function(){o.push(\"effect\")}(),o.push(\"chosen\")}for(n(0),n(1);c<2;c++)",
 		"presets": [
 			"default"
 		],

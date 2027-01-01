@@ -90,7 +90,7 @@ const calls=[];const holder={run:()=>calls.push("renamed")};holder["run"]=()=>ca
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","debug":true}}}: code
 
 ```
-const calls=[],holder={run:()=>calls.push("renamed")};holder.run=()=>calls.push("quoted");const pick=l=>l?holder.run():holder.run();pick(!0),pick(!1),console.log(calls.join());
+const calls=[],holder={run:()=>calls.push("renamed")};holder.run=()=>calls.push("quoted");const pick=l=>l?holder.run():holder.run();pick(!0);pick(!1);console.log(calls.join());
 ```
 
 ## prints {"mode":"copy"}: code

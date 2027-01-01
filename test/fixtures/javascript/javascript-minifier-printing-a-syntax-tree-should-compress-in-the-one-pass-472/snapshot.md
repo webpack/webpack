@@ -95,7 +95,7 @@ function f(a){if(a){x();z();return}y()}function g(a){if(a){x();return void 0}ret
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){n?(x(),z()):y()}function g(n){if(!n)return y();x()}function h(n){n?x():b&&c()}
+function f(i){i?(x(),z()):y()}function g(i){if(!i)return y();x()}function h(i){i?x():b&&c()}
 ```
 
 ## prints {"mode":"copy"}: code

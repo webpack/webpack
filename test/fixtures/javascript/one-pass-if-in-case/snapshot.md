@@ -109,13 +109,13 @@ function pick(k){switch(k){case 1:if(1)console.log("one");else console.log("neve
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function pick(k){switch(k){case 1:console.log("one");break;case 2:console.log("two");break;default:console.log(void 0)}}pick(1),pick(2),pick(3);
+function pick(k){switch(k){case 1:console.log("one");break;case 2:console.log("two");break;default:console.log(void 0)}}pick(1);pick(2);pick(3);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function pick(k){switch(k){case 1:console.log("one");break;case 2:console.log("two");break;default:console.log(void 0)}}pick(1),pick(2),pick(3);
+function pick(k){switch(k){case 1:console.log("one");break;case 2:console.log("two");break;default:console.log(void 0)}}pick(1);pick(2);pick(3);
 ```
 
 ## prints {"mode":"copy"}: code

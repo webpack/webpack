@@ -340,7 +340,7 @@ var printTest=function(){console.log("Value after override")};printTest(),consol
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var printTest=function(){console.log("Value after override")};printTest(),console.log("y"),console.log(function(n){function n(){return 1}return typeof arguments[0]}("x")),console.log(function(a){function a(){return 1}return eval("typeof a")}("x")),console.log(function(n,o=n){function n(){return 1}return[typeof n,o]}("x")),console.log(function(n){var n;function n(){return 2}function n(){return 3}return n()}("x")),console.log("string"),console.log(5),console.log(3);
+var printTest=function(){console.log("Value after override")};printTest(),console.log("y"),console.log(function(r){function r(){return 1}return typeof arguments[0]}("x")),console.log(function(a){function a(){return 1}return eval("typeof a")}("x")),console.log(function(r,t=r){function r(){return 1}return[typeof r,t]}("x")),console.log(function(r){var r;function r(){return 2}function r(){return 3}return r()}("x")),console.log("string"),console.log(5),console.log(3);
 ```
 
 ## prints {"mode":"copy"}: code

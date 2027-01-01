@@ -91,7 +91,7 @@ globalThis.check=(first,left,right)=>{if(first)return 1;if(true?left??right:0)re
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-globalThis.check=(l,e,h)=>{if(l||(e??h))return 1},console.log(globalThis.check(!0,0,7),globalThis.check(!1,null,7),globalThis.check(!1,0,7),globalThis.check(!1,null,0));
+globalThis.check=(n,e,r)=>{if(n||(e??r))return 1},console.log(globalThis.check(!0,0,7),globalThis.check(!1,null,7),globalThis.check(!1,0,7),globalThis.check(!1,null,0));
 ```
 
 ## prints {"mode":"copy"}: code

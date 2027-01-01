@@ -193,7 +193,7 @@ if(a){
 if(a){0;
 /*! branch */}for(;run(1);)run(2);if(a)for(;run(3);)/*! body */;else run(4);run(5);
 /*! list */!void 0;run(6);var first=run(7);
-/*! declarations */var second=run(8);run(10),a?(run(11),0):run(12);
+/*! declarations */var second=run(8);run(10);a?(run(11),0):run(12);
 ```
 
 ## prints {"mode":"copy"}: code

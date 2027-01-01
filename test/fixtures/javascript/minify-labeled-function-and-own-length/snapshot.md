@@ -81,5 +81,5 @@ var lengths=[];!function measure(first){lengths.push(measure.length)}();var name
 ## prints {"mode":"minify","compress":{"keep_fargs":false,"toplevel":true}}: code
 
 ```
-var lengths=[];if(function n(e){lengths.push(n.length)}(),lengths.push(function n(e,t){return n.length}()),lengths.length){n:function kept(){}}console.log(lengths.join());
+var lengths=[];if(function e(c){lengths.push(e.length)}(),lengths.push(function e(c,n){return e.length}()),lengths.length){e:function kept(){}}console.log(lengths.join());
 ```

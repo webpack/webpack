@@ -1,1 +1,1 @@
-var e=1,l=[];function a(e){l.push(e)}function n(){}sink(n);sink(n);export function probe(l){try{l(function(l){return l>=0&&(e=0),l||(e=2),l&&(e=3),l&&(a("a"),a("b")),l&&a(l>1?"c":"d"),e})}catch(e){console.log(e.message)}}
+var o=1,r=[];function a(o){r.push(o)}function t(){}sink(t);sink(t);export function probe(r){try{r(function(r){return 0<=r&&(o=0),r||(o=2),r&&(o=3),r&&(a("a"),a("b")),r&&a(1<r?"c":"d"),o})}catch(o){console.log(o.message)}}

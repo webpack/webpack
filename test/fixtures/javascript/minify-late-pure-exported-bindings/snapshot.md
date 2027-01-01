@@ -84,7 +84,7 @@ var trace=[];export var retained=3;export class Exported{static read(){return re
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
 
 ```
-var trace=[];export var retained=3;export class Exported{static read(){return retained}}trace.push("effect"),console.log(Exported.read(),trace.join("|"));
+var trace=[];export var retained=3;export class Exported{static read(){return retained}}trace.push("effect");console.log(Exported.read(),trace.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code

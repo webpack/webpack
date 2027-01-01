@@ -226,7 +226,7 @@ console.log(function(){return console.log(2),(new class{read(){return 1}}).read(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function inBlock(x){return console.log(2),(new class{read(){return x}}).read()}function inCatch(x){class CatchReader{read(){return x}}try{throw 2}catch(x){return(new CatchReader).read()}}function inCase(x){class CaseReader{read(){return x}}switch(x){case 1:let[x]=[7];return(new CaseReader).read()+x}}function unshadowed(x){return(new class{read(){return x}}).read()+2}console.log(inBlock(1)),console.log(inCatch(1)),console.log(inCase(1)),console.log(unshadowed(1));
+function inBlock(x){return console.log(2),(new class{read(){return x}}).read()}function inCatch(x){class CatchReader{read(){return x}}try{throw 2}catch(x){return(new CatchReader).read()}}function inCase(x){class CaseReader{read(){return x}}switch(x){case 1:let[x]=[7];return(new CaseReader).read()+x}}function unshadowed(x){return(new class{read(){return x}}).read()+2}console.log(inBlock(1));console.log(inCatch(1));console.log(inCase(1));console.log(unshadowed(1));
 ```
 
 ## prints {"mode":"copy"}: code

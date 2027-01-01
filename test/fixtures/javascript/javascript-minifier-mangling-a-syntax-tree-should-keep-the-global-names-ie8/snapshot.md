@@ -59,7 +59,7 @@ x=[undefined,Infinity,o.default,"\v"];if(a)do{b()}while(c);else d();async functi
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-if(x=[void 0,1/0,o.default,"\v"],a)do{b()}while(c);else d();async function f(n){return!await n}
+if(x=[void 0,1/0,o.default,"\v"],a)do{b()}while(c);else d();async function f(e){return!await e}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"ie8":true}: code

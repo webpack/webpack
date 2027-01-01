@@ -142,11 +142,11 @@ console.log("PASS"),console.log(7),console.log(2),function(){function k(){return
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(){return"FAIL"}function f(){return"PASS"}console.log(f()),console.log(7),console.log(2),function(){function k(){return 1}if(k){function k(){return 2}}console.log(k());function k(){return 3}}(),function(){var q=1;function q(){}function q(){}console.log(typeof q)}();
+function f(){return"FAIL"}function f(){return"PASS"}console.log(f());console.log(7);console.log(2),function(){function k(){return 1}if(k){function k(){return 2}}console.log(k());function k(){return 3}}(),function(){var q=1;function q(){}function q(){}console.log(typeof q)}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-function f(){return"FAIL"}function f(){return"PASS"}console.log(f()),console.log(7),console.log(2),function(){function n(){return 1}if(n){function n(){return 2}}console.log(n());function n(){return 3}}(),function(){var n=1;function n(){}function n(){}console.log(typeof n)}();
+function f(){return"FAIL"}function f(){return"PASS"}console.log(f());console.log(7);console.log(2),function(){function n(){return 1}if(n){function n(){return 2}}console.log(n());function n(){return 3}}(),function(){var n=1;function n(){}function n(){}console.log(typeof n)}();
 ```

@@ -174,13 +174,13 @@ var log=[],attempt=function(t){try{return t()}catch{return`caught`}finally{log.p
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-var o=[],n=function(n){try{return n()}catch{return`caught`}finally{o.push(`f`)}};console.log(n(function(){throw 1}),n(function(){return 2}),5,15,1e3,`a`,65535);var t=3;do{try{if(t===2)continue;o.push(t)}catch{}}while(--t);console.log(o.join()),console.log(function(o){return`symbol`==typeof o?`symbol`:typeof o}(Symbol()),`object`);
+var o=[],r=function(r){try{return r()}catch{return`caught`}finally{o.push(`f`)}};console.log(r(function(){throw 1}),r(function(){return 2}),5,15,1e3,`a`,65535);var t=3;do{try{if(t===2)continue;o.push(t)}catch{}}while(--t);console.log(o.join());console.log(function(o){return`symbol`==typeof o?`symbol`:typeof o}(Symbol()),`object`);
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code
 
 ```
-var log=[],attempt=function(run){try{return run()}catch(_a){return"caught"}finally{log.push("f")}};console.log(attempt(function(){throw 1}),attempt(function(){return 2}),5,15,1e3,"a",65535);var i=3;do{try{if(i===2)continue;log.push(i)}catch(_a){}}while(--i);console.log(log.join());var typed=function(x){return"symbol"==typeof x?"symbol":typeof x};console.log(typed(Symbol()),typed(null));
+var log=[],attempt=function(run){try{return run()}catch(_a){return"caught"}finally{log.push("f")}};console.log(attempt(function(){throw 1}),attempt(function(){return 2}),5,15,1e3,"a",65535);var i=3;do{try{if(i===2)continue;log.push(i)}catch(_a){}}while(--i);console.log(log.join());var typed=function(x){return"symbol"!=typeof x?typeof x:"symbol"};console.log(typed(Symbol()),typed(null));
 ```
 
 ## prints {"mode":"copy"}: code

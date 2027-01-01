@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "t;try{throw\"FAIL1\"}catch(o){}console.log(\"PASS\"),console.log(function(",
+		"contains": "r;try{throw\"FAIL1\"}catch(e){}console.log(\"PASS\"),console.log(function(",
 		"presets": [
 			"default"
 		],

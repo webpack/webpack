@@ -165,7 +165,7 @@ var log=[];function note(value){log.push(value);return value}function listed(){v
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function note(e){return log.push(e),e}function listed(){var e=note("first");return note("second"),[e,1]}function keyed(){let e=note("id");return note("added"),{id:e,type:"node"}}function nested(){var e=note("nested");return note("after"),[[e,[1],2],3]}console.log(listed().join(),keyed().type,nested().length,log.join());
+var log=[];function note(l){return log.push(l),l}function listed(){var l=note("first");return note("second"),[l,1]}function keyed(){let l=note("id");return note("added"),{id:l,type:"node"}}function nested(){var l=note("nested");return note("after"),[[l,[1],2],3]}console.log(listed().join(),keyed().type,nested().length,log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

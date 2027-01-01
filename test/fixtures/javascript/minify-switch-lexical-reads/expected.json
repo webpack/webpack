@@ -1,18 +1,18 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "switch(c){case 1:}}c(2),c(1);function o(c){switch(c){case 1:let o=6;ca",
-		"presets": [
-			"default"
-		],
-		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
-	},
-	{
 		"relation": "behavior",
 		"contains": "tdz initialized",
 		"presets": [
 			"default"
 		],
 		"why": "by default what nobody reads is taken to throw nothing, as swc and oxc take it; `pure_conversions: false` keeps it"
+	},
+	{
+		"relation": "second pass",
+		"contains": "switch(e){case 1:}}e(2),e(1);function t(e){switch(e){case 1:let t=6;ca",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

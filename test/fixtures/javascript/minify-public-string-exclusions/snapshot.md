@@ -172,7 +172,7 @@ function forEach(obj,iterator,context){var key;if(obj){if(isFunction(obj)){for(k
 ## prints {"mode":"minify","compress":{"defaults":true,"passes":10},"mangle":false}: code
 
 ```
-function forEach(obj,iterator,context){var key;if(obj)if(isFunction(obj))for(key in obj)key!="prototype"&&key!="length"&&key!="name"&&obj.hasOwnProperty(key)&&iterator.call(context,obj[key],key);else if(obj.forEach&&obj.forEach!==forEach)obj.forEach(iterator,context);else if(isArrayLike(obj))for(key=0;key<obj.length;key++)iterator.call(context,obj[key],key);else for(key in obj)obj.hasOwnProperty(key)&&iterator.call(context,obj[key],key);return obj}
+function forEach(obj,iterator,context){var key;if(obj)if(isFunction(obj))for(key in obj)"prototype"!=key&&"length"!=key&&"name"!=key&&obj.hasOwnProperty(key)&&iterator.call(context,obj[key],key);else if(obj.forEach&&obj.forEach!==forEach)obj.forEach(iterator,context);else if(isArrayLike(obj))for(key=0;key<obj.length;key++)iterator.call(context,obj[key],key);else for(key in obj)obj.hasOwnProperty(key)&&iterator.call(context,obj[key],key);return obj}
 ```
 
 ## prints {"mode":"minify","compress":{"comparisons":false},"mangle":false}: code

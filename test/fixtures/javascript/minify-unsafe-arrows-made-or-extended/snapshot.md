@@ -222,7 +222,13 @@ say(typeof new class extends function(){}{});say(typeof new class extends(0,func
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe_arrows":true,"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-say(typeof new class extends function(){}{}),say(typeof new class extends function(){}{}),say(typeof new class extends function(){}{});var Made=function(){};say(typeof new Made,new Made instanceof Made);var Base=function(){},Same=Base;class Named extends Same{}say(typeof new Named);var Set=function(){};say(typeof new Set);var read=function(){return 1};say(typeof read.prototype,typeof function(){}.prototype),say({}instanceof function(){}),say(typeof Reflect.construct(function(){},[]),typeof Reflect.construct(Object,[],function(){}));var called=value=>value+1;say(called(1),called(2),[1,2].map(value=>value*2).join());
+say(typeof new class extends function(){}{});say(typeof new class extends function(){}{});say(typeof new class extends function(){}{});var Made=function(){};say(typeof new Made,new Made instanceof Made);var Base=function(){},Same=Base;class Named extends Same{}say(typeof new Named);var Set=function(){};say(typeof new Set);var read=function(){return 1};say(typeof read.prototype,typeof function(){}.prototype);say({}instanceof function(){});say(typeof Reflect.construct(function(){},[]),typeof Reflect.construct(Object,[],function(){}));var called=value=>value+1;say(called(1),called(2),[1,2].map(value=>value*2).join());
+```
+
+## prints {"mode":"minify","sourceType":"script","compress":{"unsafe_arrows":true,"passes":2,"ecma":2020},"ecma":2020,"mangle":false,"toplevel":true}: code
+
+```
+say(typeof new class extends function(){}{});say(typeof new class extends function(){}{});say(typeof new class extends function(){}{});var Made=function(){};say(typeof new Made,new Made instanceof Made);var Same=function(){};class Named extends Same{}say(typeof new Named);say(typeof new function(){});say(typeof function(){return 1}.prototype,typeof function(){}.prototype);say({}instanceof function(){});say(typeof Reflect.construct(function(){},[]),typeof Reflect.construct(Object,[],function(){}));say(2,3,[1,2].map(value=>value*2).join());
 ```
 
 ## prints {"mode":"copy"}: code
@@ -250,10 +256,4 @@ say(typeof Reflect.construct(function () {}, []), typeof Reflect.construct(Objec
 var called = function (value) { return value + 1; };
 say(called(1), called(2), [1, 2].map(function (value) { return value * 2; }).join());
 
-```
-
-## prints {"mode":"minify","sourceType":"script","compress":{"unsafe_arrows":true,"passes":2,"ecma":2020},"ecma":2020,"mangle":false,"toplevel":true}: code
-
-```
-say(typeof new class extends function(){}{}),say(typeof new class extends function(){}{}),say(typeof new class extends function(){}{});var Made=function(){};say(typeof new Made,new Made instanceof Made);var Same=function(){};class Named extends Same{}say(typeof new Named),say(typeof new function(){}),say(typeof function(){return 1}.prototype,typeof function(){}.prototype),say({}instanceof function(){}),say(typeof Reflect.construct(function(){},[]),typeof Reflect.construct(Object,[],function(){})),say(2,3,[1,2].map(value=>value*2).join());
 ```

@@ -69,7 +69,7 @@ console.log(Number.MAX_VALUE);console.log(Number.MIN_VALUE);console.log(Number.N
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
 
 ```
-console.log(Number.MAX_VALUE),console.log(Number.MIN_VALUE),console.log(NaN),console.log(-1/0),console.log(1/0);
+console.log(Number.MAX_VALUE);console.log(Number.MIN_VALUE);console.log(NaN);console.log(-1/0);console.log(1/0);
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false,"evaluate":true,"unsafe":true},"mangle":false}: code

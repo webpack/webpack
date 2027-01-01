@@ -80,7 +80,7 @@ function isNegativeZero(n){return n===0&&1/n==-1/0}function shadowed(Infinity,x)
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function isNegativeZero(n){return n===0&&1/n==-1/0}function shadowed(n,e){return 1/e===-n}console.log(isNegativeZero(-0),isNegativeZero(0),shadowed(5,.2));
+function isNegativeZero(t){return t===0&&1/t==-1/0}function shadowed(t,e){return 1/e===-t}console.log(isNegativeZero(-0),isNegativeZero(0),shadowed(5,.2));
 ```
 
 ## prints {"mode":"copy"}: code

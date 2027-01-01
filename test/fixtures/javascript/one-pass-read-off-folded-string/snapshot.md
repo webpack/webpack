@@ -103,7 +103,7 @@ var split=1,character=1,nested="b",picked=2;function kept(object){return object.
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-var split=1,character=1,nested="b",picked=2;function kept(e){return e.name.length}console.log(split,character,nested,picked,kept({name:"xyz"}));
+var split=1,character=1,nested="b",picked=2;function kept(t){return t.name.length}console.log(split,character,nested,picked,kept({name:"xyz"}));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code

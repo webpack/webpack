@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var r=function(n){n[0]=9}(arguments);return n+r}(1),function(n){return",
+		"contains": "var n=function(r){r[0]=9}(arguments);return r+n}(1),function(r){return",
 		"presets": [
 			"default"
 		],

@@ -196,7 +196,7 @@ function defined(a){}console.log(2),console.log(0,1),console.log(1,2),console.lo
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function once(a,b,c){}function twice(a){}function defined(a){}console.log(2),console.log(0,1),console.log(1,2),console.log(3),console.log(0),console.log(1,1),Object.defineProperty(defined,"length",{value:7}),console.log(defined.length),console.log(class{constructor(a){}}.length),console.log(delete function(){}.length);
+function once(a,b,c){}function twice(a){}function defined(a){}console.log(2);console.log(0,1);console.log(1,2);console.log(3);console.log(0);console.log(1,1);Object.defineProperty(defined,"length",{value:7});console.log(defined.length);console.log(class{constructor(a){}}.length);console.log(delete function(){}.length);
 ```
 
 ## prints {"mode":"copy"}: code

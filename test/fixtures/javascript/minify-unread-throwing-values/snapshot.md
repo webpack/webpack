@@ -276,13 +276,13 @@ let log=[],attempt=(name,run)=>{try{run(),log.push(name)}catch(error){log.push(`
 ## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false,"module":true}: code
 
 ```
-let log=[],attempt=(name,run)=>{try{run(),log.push(name)}catch(error){log.push(`${name}:${error.name}`)}};attempt("extends",()=>{class Unread extends undefined{}}),attempt("expression",()=>{(class extends(/a/){})}),attempt("arrow",()=>{class Unread extends(()=>{}){}}),attempt("dead zone",()=>{value;let value=1}),attempt("dead zone read",()=>{log.push(value);let value=1}),attempt("dead zone kept",()=>{let kept=value,value=1;log.push(kept,1)});let convert=value=>[value*1,1*value,value/1,value-0].join();attempt("number",()=>{log.push(convert("2"),convert(-0),1/(log.length*0))}),attempt("bigint",()=>{convert(BigInt(1))}),attempt("choice",()=>{log.length?log==1:log!=1}),console.log(log.join());
+let log=[],attempt=(name,run)=>{try{run(),log.push(name)}catch(error){log.push(`${name}:${error.name}`)}};attempt("extends",()=>{class Unread extends undefined{}}),attempt("expression",()=>{(class extends(/a/){})}),attempt("arrow",()=>{class Unread extends(()=>{}){}}),attempt("dead zone",()=>{value;let value=1}),attempt("dead zone read",()=>{log.push(value);let value=1}),attempt("dead zone kept",()=>{let kept=value,value=1;log.push(kept,1)});let convert=value=>[value*1,1*value,value/1,value-0].join();attempt("number",()=>{log.push(convert("2"),convert(-0),1/(log.length*0))}),attempt("bigint",()=>{convert(BigInt(1))}),attempt("choice",()=>{log.length?1==log:1!=log}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-let e=[],t=(t,a)=>{try{a(),e.push(t)}catch(a){e.push(`${t}:${a.name}`)}};t("extends",()=>{}),t("expression",()=>{}),t("arrow",()=>{class e extends(()=>{}){}}),t("dead zone",()=>{}),t("dead zone read",()=>{e.push(t);let t=1}),t("dead zone kept",()=>{let t=a,a=1;e.push(t,1)});let a=e=>[+e,+e,+e,+e].join();t("number",()=>{e.push(a("2"),a(-0),1/(e.length*0))}),t("bigint",()=>{a(BigInt(1))}),t("choice",()=>{e.length}),console.log(e.join());
+let e=[],t=(t,a)=>{try{a();e.push(t)}catch(a){e.push(`${t}:${a.name}`)}};t("extends",()=>{});t("expression",()=>{});t("arrow",()=>{class e extends(()=>{}){}});t("dead zone",()=>{});t("dead zone read",()=>{e.push(t);let t=1});t("dead zone kept",()=>{let t=a,a=1;e.push(t,1)});let a=e=>[+e,+e,+e,+e].join();t("number",()=>{e.push(a("2"),a(-0),1/(e.length*0))});t("bigint",()=>{a(BigInt(1))});t("choice",()=>{e.length});console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

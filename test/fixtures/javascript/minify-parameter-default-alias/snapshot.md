@@ -119,7 +119,7 @@ console.log(function(first,second=first,third=second){return third}(3));console.
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(function(second=3,third=second){return third}()),console.log(function(second=3,third=second){return third}(4)),console.log(function(first,second=first){return[second,arguments.length]}(3)),console.log(function(first,second=first){return eval("first")+second}(3));
+console.log(function(second=3,third=second){return third}());console.log(function(second=3,third=second){return third}(4));console.log(function(first,second=first){return[second,arguments.length]}(3));console.log(function(first,second=first){return eval("first")+second}(3));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
@@ -131,7 +131,7 @@ console.log(function(o=3,t=o){return t}()),console.log(function(o=3,t=o){return 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(second=3,third=second){return third}()),console.log(function(second=3,third=second){return third}(4)),console.log(function(first,second=first){return[second,arguments.length]}(3)),console.log(function(first,second=first){return eval("first")+second}(3));
+console.log(function(second=3,third=second){return third}());console.log(function(second=3,third=second){return third}(4));console.log(function(first,second=first){return[second,arguments.length]}(3));console.log(function(first,second=first){return eval("first")+second}(3));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

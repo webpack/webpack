@@ -82,7 +82,7 @@ function make(value){return console.log("keep",value),function(){return value+1}
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true}: code
 
 ```
-function make(e){return console.log("keep",e),function(){return e+1}}console.log(make(2)(),make(4)());
+function make(c){return console.log("keep",c),function(){return c+1}}console.log(make(2)(),make(4)());
 ```
 
 ## prints {"mode":"copy"}: code

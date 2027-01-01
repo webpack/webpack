@@ -172,5 +172,5 @@ throws: Deleting local variable in strict mode (1:303)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){let t=[1,,g()];return[n.y,t]}function k(n){let t={...n};return[n.y,t]}function m(n){let t={get x(){return 1}};return[n.y,t]}function o(n){let t={[n]:1};return[n.y,t]}function p(n){let t={f(){}};return[n.y,t]}function q(n){let t=[1];return[n.y,/*! c */t]}function r(n){return[n.y,!1]}function s(n){let t=[1];return[n.y,()=>t]}function t(n){return[n.y,[1,,2]]}
+function f(u){let t=[1,,g()];return[u.y,t]}function k(u){let t={...u};return[u.y,t]}function m(u){let t={get x(){return 1}};return[u.y,t]}function o(u){let t={[u]:1};return[u.y,t]}function p(u){let t={f(){}};return[u.y,t]}function q(u){let t=[1];return[u.y,/*! c */t]}function r(u){return[u.y,!1]}function s(u){let t=[1];return[u.y,()=>t]}function t(u){return[u.y,[1,,2]]}
 ```

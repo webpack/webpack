@@ -82,19 +82,19 @@ var b=10;function x(){return 1}var q=function e(){try{--b;throw 0}catch(e){var e
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var b=10;function x(){return 1}var q=function(){try{--b;throw 0}catch(o){var o=x();console.log(o)}}();console.log(b);
+var b=10;function x(){return 1}var q=function(){try{--b;throw 0}catch(n){var n=x();console.log(n)}}();console.log(b);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"toplevel":true}: code
 
 ```
-var o=10;!function(){try{--o;throw 0}catch(e){var e=1;console.log(e)}}(),console.log(o);
+var o=10;!function(){try{--o;throw 0}catch(e){var e=1;console.log(e)}}();console.log(o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"keep_classnames":true},"toplevel":true}: code
 
 ```
-var o=10;!function(){try{--o;throw 0}catch(e){var e=1;console.log(e)}}(),console.log(o);
+var o=10;!function(){try{--o;throw 0}catch(e){var e=1;console.log(e)}}();console.log(o);
 ```
 
 ## prints {"mode":"copy"}: code

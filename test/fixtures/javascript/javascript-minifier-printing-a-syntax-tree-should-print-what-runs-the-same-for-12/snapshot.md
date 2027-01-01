@@ -89,7 +89,7 @@ Program[0,162] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false}: code
 
 ```
-!function(){function*n(n=arguments[2],o=arguments[3],e){yield[n,o,e]}console.log(n(void 0,void 0,"third","fourth").next().value.join(),n().next().value.join())}();
+!function(){function*e(e=arguments[2],t=arguments[3],n){yield[e,t,n]}console.log(e(void 0,void 0,"third","fourth").next().value.join(),e().next().value.join())}();
 ```
 
 ## prints {"mode":"copy"}: code

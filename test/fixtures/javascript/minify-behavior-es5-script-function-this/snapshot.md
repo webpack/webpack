@@ -103,7 +103,7 @@ var leaked=1;function read(){return this.leaked}function has(){return"leaked"in 
 
 ```
 var leaked=1
-function read(){return this.leaked}function has(){return"leaked"in this}function from(e){return e.leaked}console.log(read(),has(),read.call(this),read.apply(this),read.bind(this)())
+function read(){return this.leaked}function has(){return"leaked"in this}function from(s){return s.leaked}console.log(read(),has(),read.call(this),read.apply(this),read.bind(this)())
 console.log(from(this))
 
 ```

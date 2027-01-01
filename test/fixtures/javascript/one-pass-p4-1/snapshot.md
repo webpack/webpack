@@ -237,7 +237,7 @@ function make(name){return function(value){console.log(name,value);return functi
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function make(name){return function(value){return console.log(name,value),function(next){return console.log(name,value,next),next}}}function joins(require){var first=require(1),second=first(2),third=(first(3),first(4));return[second,second,third,third]}function opensApart(require){var first=require(1);first(2);var second=first(3);return[second,second]}function opensNew(require){var first=require(1);new first(2);var[second]=[first(3)];return[second,second]}function lets(require){let first=require(1),second=first(2);return first(3),[second,second]}console.log(joins(make("joins"))),console.log(opensApart(make("opensApart"))),console.log(opensNew(make("opensNew"))),console.log(lets(make("lets")));
+function make(name){return function(value){return console.log(name,value),function(next){return console.log(name,value,next),next}}}function joins(require){var first=require(1),second=first(2),third=(first(3),first(4));return[second,second,third,third]}function opensApart(require){var first=require(1);first(2);var second=first(3);return[second,second]}function opensNew(require){var first=require(1);new first(2);var[second]=[first(3)];return[second,second]}function lets(require){let first=require(1),second=first(2);return first(3),[second,second]}console.log(joins(make("joins")));console.log(opensApart(make("opensApart")));console.log(opensNew(make("opensNew")));console.log(lets(make("lets")));
 ```
 
 ## prints {"mode":"copy"}: code

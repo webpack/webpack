@@ -66,7 +66,7 @@ out.t=new function(){eval("this.n = arguments.length")}(1,2);out.c=new class{con
 ## prints {"mode":"minify","compress":{"ecma":2020,"toplevel":true},"ecma":2020,"mangle":false}: code
 
 ```
-out.t=new function(){eval(`this.n = arguments.length`)}(1,2),out.c=new class{constructor(){eval(`this.n = arguments.length`)}}(1,2);
+out.t=new function(){eval(`this.n = arguments.length`)}(1,2);out.c=new class{constructor(){eval(`this.n = arguments.length`)}}(1,2);
 ```
 
 ## prints {"mode":"copy"}: code

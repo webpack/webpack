@@ -107,6 +107,18 @@ console.log(
 function first(){return{value(a,b){return a+b}}}function second(){return{value(a,b){return a-b}}}console.log(first().value(1,2),second().value(5,3));console.log({value(){return 3}}.value());
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function first(){return{value(a,b){return a+b}}}function second(){return{value(a,b){return a-b}}}console.log(first().value(1,2),second().value(5,3)),console.log(3);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+function first(){return{value(o,r){return o+r}}}function second(){return{value(o,r){return o-r}}}console.log(first().value(1,2),second().value(5,3)),console.log(3);
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -119,16 +131,4 @@ function second() {
 console.log(first().value(1, 2), second().value(5, 3));
 console.log(({ value() { return 3; } }).value());
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function first(){return{value(a,b){return a+b}}}function second(){return{value(a,b){return a-b}}}console.log(first().value(1,2),second().value(5,3)),console.log(3);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true}: code
-
-```
-function first(){return{value(e,n){return e+n}}}function second(){return{value(e,n){return e-n}}}console.log(first().value(1,2),second().value(5,3)),console.log(3);
 ```

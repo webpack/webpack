@@ -65,7 +65,7 @@ const p=Set.prototype;p.add=0;try{new Set([{}]);globalThis.result="ok"}catch{glo
 ## prints {"print":"jsMinify","ecma":2020}: code
 
 ```
-const p=Set.prototype;p.add=0;try{new Set([{}]),globalThis.result=`ok`}catch{globalThis.result=`caught`}
+const p=Set.prototype;p.add=0;try{new Set([{}]);globalThis.result=`ok`}catch{globalThis.result=`caught`}
 ```
 
 ## prints {"mode":"copy"}: code

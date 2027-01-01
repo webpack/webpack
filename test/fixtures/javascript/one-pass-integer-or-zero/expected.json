@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "r=0xfffffff3,f=BigInt(5);function o(n){try{console.log(n())}catch(n){c",
+		"contains": "r=0xfffffff3,s=BigInt(5);function o(n){try{console.log(n())}catch(n){c",
 		"presets": [
 			"default"
 		],

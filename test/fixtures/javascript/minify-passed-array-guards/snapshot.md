@@ -146,7 +146,7 @@ let target=[];var values=[console.log(`first`)||7];target.push(values[0]),consol
 ## prints {"mode":"minify","compress":{"toplevel":true},"ecma":2020}: code
 
 ```
-let target=[];!function(o,n){o.push(n[0])}(target,[console.log(`first`)||7]),console.log(target.join()),function(o){if(o=console.log(`reassigned`))console.log(o[0])}([1]),function(o){arguments[0]=null,o&&console.log(o[0])}([2]);
+let target=[];!function(s,n){s.push(n[0])}(target,[console.log(`first`)||7]),console.log(target.join()),function(s){if(s=console.log(`reassigned`))console.log(s[0])}([1]),function(s){arguments[0]=null,s&&console.log(s[0])}([2]);
 ```
 
 ## prints {"mode":"copy"}: code

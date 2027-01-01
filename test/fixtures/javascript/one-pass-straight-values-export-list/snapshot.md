@@ -91,7 +91,7 @@ var data=[],a=1;data.push(a),a=2,data.push(a),console.log(data.join(),4);export{
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-var t=[],a=1;t.push(a),a=2,t.push(a),console.log(t.join(),4);export{a,t as data};export default 4;
+var t=[],a=1;t.push(a);a=2;t.push(a);console.log(t.join(),4);export{a,t as data};export default 4;
 ```
 
 ## prints {"mode":"copy"}: code

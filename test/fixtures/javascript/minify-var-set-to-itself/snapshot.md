@@ -149,7 +149,7 @@ console.log(void 0,3,function(){var value=value=2;return value}(),function(){let
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"selfInitializerData"}}: code
 
 ```
-console.log(void 0,3,2,function(){let n=[];for(var u=0;u<3;u++){var t=t;n.push(t),t=u}return n}());
+console.log(void 0,3,2,function(){let n=[];for(var i=0;i<3;i++){var t=t;n.push(t),t=i}return n}());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"selfInitializerData"}}: check

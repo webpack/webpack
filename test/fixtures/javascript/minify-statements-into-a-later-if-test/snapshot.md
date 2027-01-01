@@ -194,9 +194,9 @@ const log=[];const note=value=>(log.push(value),value);function run(a,b){note("o
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-const log=[],note=o=>(log.push(o),o);function run(o,t){if(note("one"),note("two"),note("three"),o)for(let n of[o,t])note(n);let n=note(t);if(o===1){var e=note("c");note([e,n].join())}t=note(o+1);if(t===2)for(let o of[n,n])note(o);
+const log=[],note=n=>(log.push(n),n);function run(n,t){if(note("one"),note("two"),note("three"),n)for(let o of[n,t])note(o);let o=note(t);if(n===1){var e=note("c");note([e,o].join())}t=note(n+1);if(t===2)for(let n of[o,o])note(n);
 /*! kept */
-note("four");if(o)for(let o of[n])note(o);return[n,n,t].join()}note(run(0,1)),note(run(1,2)),console.log(log.join());
+note("four");if(n)for(let n of[o])note(n);return[o,o,t].join()}note(run(0,1)),note(run(1,2)),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "d=(e,d)=>!!(e||d);console.log(d(e,0),d(0,e),!0,!0,!0),consol",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e=\"text\",d=(e,d)=>!!(e||d);console.log(d(e,0),d(0,e),!0,!0,!0),console",
+		"contains": "var e=\"text\",d=(e,d)=>!!(e||d);console.log(d(e,0),d(0,e),!0,!0,!0);con",
 		"presets": [
 			"default"
 		],

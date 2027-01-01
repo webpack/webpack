@@ -192,7 +192,7 @@ const events=[];function thenable(value){return{get then(){return events.push("g
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=[];function n(n){return{get then(){return e.push("get then:"+n),function(t,r){throw e.push("call then:"+n),t(n),r(Error("ignored")),Error("ignored")}}}}let t=async function(){try{e.push("start");let t=await n(2);return e.push("await:"+t),n(3)}finally{e.push("finally")}}();e.push("after call"),Promise.resolve().then(()=>e.push("tick")),t.then(n=>console.log(n,e.join("|")));
+let t=[];function e(e){return{get then(){return t.push("get then:"+e),function(n,r){throw t.push("call then:"+e),n(e),r(Error("ignored")),Error("ignored")}}}}let n=async function(){try{t.push("start");let n=await e(2);return t.push("await:"+n),e(3)}finally{t.push("finally")}}();t.push("after call"),Promise.resolve().then(()=>t.push("tick")),n.then(e=>console.log(e,t.join("|")));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
@@ -205,17 +205,17 @@ const events=[];function thenable(value){return{get then(){return events.push("g
 
 ```
 const events=[]
-function thenable(e){return{get then(){events.push("get then:"+e)
-return function(n,t){events.push("call then:"+e)
-n(e)
-t(Error("ignored"))
+function thenable(t){return{get then(){events.push("get then:"+t)
+return function(e,n){events.push("call then:"+t)
+e(t)
+n(Error("ignored"))
 throw Error("ignored")}}}}async function run(){try{events.push("start")
-let e=await thenable(2)
-events.push("await:"+e)
+let t=await thenable(2)
+events.push("await:"+t)
 return thenable(3)}finally{events.push("finally")}}const result=run()
 events.push("after call")
 Promise.resolve().then(()=>events.push("tick"))
-result.then(e=>console.log(e,events.join("|")))
+result.then(t=>console.log(t,events.join("|")))
 
 ```
 

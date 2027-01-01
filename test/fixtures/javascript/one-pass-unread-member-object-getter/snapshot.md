@@ -106,7 +106,7 @@ function key(){return console.log("key"),"answer"}Object.defineProperty(Object.p
 ## prints {"mode":"minify","compress":{"pureGetters":true},"mangle":false}: code
 
 ```
-function key(){return console.log("key"),"answer"}Object.defineProperty(Object.prototype,"answer",{get:()=>(console.log("object getter"),1)}),key(),key();
+function key(){return console.log("key"),"answer"}Object.defineProperty(Object.prototype,"answer",{get:()=>(console.log("object getter"),1)});key();key();
 ```
 
 ## prints {"mode":"copy"}: code

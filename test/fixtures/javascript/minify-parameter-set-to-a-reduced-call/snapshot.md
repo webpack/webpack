@@ -193,7 +193,7 @@ const log=[],note=(...values)=>(log.push(values.join()),values[0]);!function(){v
 ## prints {"mode":"minify","ecma":2020,"compress":{"passes":2},"mangle":true}: code
 
 ```
-const log=[],note=(...n)=>(log.push(n.join()),n[0]);!function(n){String(n)}((note(1),note(2),0)),function(n){let o=note(note(3));String(n).replace(/1/g,`y`),note(n)===o||String(o)}((note(4,5),note(6,`given`)-5)),note(`end`),console.log(log.join(`|`));
+const log=[],note=(...t)=>(log.push(t.join()),t[0]);!function(t){String(t)}((note(1),note(2),0)),function(t){let e=note(note(3));String(t).replace(/1/g,`y`),note(t)===e||String(e)}((note(4,5),note(6,`given`)-5)),note(`end`),console.log(log.join(`|`));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"toplevel":true}: code

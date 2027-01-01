@@ -87,7 +87,7 @@ function visit(entries){for(const key of["key"]){if(available(key))console.log(k
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true}: code
 
 ```
-!function(entries){for(let key of["key"])available(key)&&console.log(key),console.log({}[key]);function available(key){return entries&&entries[key]!==void 0}}({key:42});
+!function(entries){for(let key of["key"])available(key)&&console.log(key),console.log({}[key]);function available(key){return entries&&void 0!==entries[key]}}({key:42});
 ```
 
 ## prints {"mode":"copy"}: code

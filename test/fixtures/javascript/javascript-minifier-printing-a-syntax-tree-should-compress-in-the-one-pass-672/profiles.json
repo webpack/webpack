@@ -97,11 +97,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var stringAlias=String;globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));",
-			"next": "var stringAlias=String;globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));",
-			"plain": "var stringAlias=String;globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));",
-			"renamed": "var stringAlias=String;globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));",
-			"renamePlain": "var stringAlias=String;globalThis.String.prototype.concat=function(o){return\"global:\"+o},console.log(\"a\".concat(\"b\"));"
+			"first": "var stringAlias=String;globalThis.String.prototype.concat=function(t){return\"global:\"+t},console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;globalThis.String.prototype.concat=function(t){return\"global:\"+t},console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;globalThis.String.prototype.concat=function(t){return\"global:\"+t},console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;globalThis.String.prototype.concat=function(t){return\"global:\"+t},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;globalThis.String.prototype.concat=function(t){return\"global:\"+t},console.log(\"a\".concat(\"b\"));"
 		}
 	},
 	{
@@ -223,11 +223,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));",
-			"next": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));",
-			"plain": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));",
-			"renamed": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));",
-			"renamePlain": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(t){return\"reflect:\"+t}),console.log(\"a\".concat(\"b\"));"
+			"first": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(e){return\"reflect:\"+e}),console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(e){return\"reflect:\"+e}),console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(e){return\"reflect:\"+e}),console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(e){return\"reflect:\"+e}),console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;Reflect.set(String.prototype,\"concat\",function(e){return\"reflect:\"+e}),console.log(\"a\".concat(\"b\"));"
 		}
 	},
 	{
@@ -286,11 +286,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));",
-			"next": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));",
-			"plain": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));",
-			"renamed": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));",
-			"renamePlain": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(e){return\"defined:\"+e}}),console.log(\"a\".concat(\"b\"));"
+			"first": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(i){return\"defined:\"+i}}),console.log(\"a\".concat(\"b\"));",
+			"next": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(i){return\"defined:\"+i}}),console.log(\"a\".concat(\"b\"));",
+			"plain": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(i){return\"defined:\"+i}}),console.log(\"a\".concat(\"b\"));",
+			"renamed": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(i){return\"defined:\"+i}}),console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(i){return\"defined:\"+i}}),console.log(\"a\".concat(\"b\"));"
 		}
 	},
 	{
@@ -349,11 +349,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"next": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"plain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"renamed": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"renamePlain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));"
+			"first": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"next": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"plain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"renamed": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"renamePlain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"};console.log([...\"ab\"].join(\"|\"));"
 		}
 	},
 	{
@@ -412,11 +412,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "String.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
-			"next": "String.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
-			"plain": "String.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
-			"renamed": "String.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
-			"renamePlain": "String.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));"
+			"first": "String.prototype.concat=function(e){return console.log(\"patched\",String(this),e),\"owned:\"+e},console.log(\"a\".concat(\"b\"));",
+			"next": "String.prototype.concat=function(e){return console.log(\"patched\",String(this),e),\"owned:\"+e},console.log(\"a\".concat(\"b\"));",
+			"plain": "String.prototype.concat=function(e){return console.log(\"patched\",String(this),e),\"owned:\"+e},console.log(\"a\".concat(\"b\"));",
+			"renamed": "String.prototype.concat=function(e){return console.log(\"patched\",String(this),e),\"owned:\"+e},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "String.prototype.concat=function(e){return console.log(\"patched\",String(this),e),\"owned:\"+e},console.log(\"a\".concat(\"b\"));"
 		}
 	},
 	{
@@ -475,11 +475,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
-			"next": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
-			"plain": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
-			"renamed": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
-			"renamePlain": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));"
+			"first": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\");console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\");console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\");console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\");console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\");console.log(\"a\".concat(\"b\"));"
 		}
 	},
 	{
@@ -496,11 +496,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
-			"next": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
-			"plain": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
-			"renamed": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));",
-			"renamePlain": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\"),console.log(\"a\".concat(\"b\"));"
+			"first": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\");console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\");console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\");console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\");console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;eval(\"stringAlias.prototype.concat = function(value) { return 'eval:' + value; }\");console.log(\"a\".concat(\"b\"));"
 		}
 	},
 	{
@@ -889,11 +889,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var a={};Object.assign(Math,a);function n(a=Number){}var s=String;var u=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(u.join(\"|\"));",
-			"next": "var a={};Object.assign(Math,a);function n(a=Number){}var s=String;var u=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(u.join(\"|\"));",
-			"plain": "var a={};Object.assign(Math,a);function n(a=Number){}var s=String;var u=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(u.join(\"|\"));",
-			"renamed": "var a={};Object.assign(Math,a);function n(a=Number){}var o=String;var r=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(r.join(\"|\"));",
-			"renamePlain": "var a={};Object.assign(Math,a);function n(a=Number){}var o=String;var r=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(r.join(\"|\"));"
+			"first": "var a={};Object.assign(Math,a);function e(a=Number){}var t=String;var n=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(n.join(\"|\"));",
+			"next": "var a={};Object.assign(Math,a);function e(a=Number){}var t=String;var n=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(n.join(\"|\"));",
+			"plain": "var a={};Object.assign(Math,a);function e(a=Number){}var t=String;var n=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(n.join(\"|\"));",
+			"renamed": "var a={};Object.assign(Math,a);function n(a=Number){}var t=String;var o=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(o.join(\"|\"));",
+			"renamePlain": "var a={};Object.assign(Math,a);function n(a=Number){}var t=String;var o=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(o.join(\"|\"));"
 		}
 	},
 	{
@@ -953,11 +953,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "!function(){\"use strict\";let o=Symbol.for;Symbol.for=function(){return\"Math\"};let n=Symbol.for(\"marker\");globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}();",
-			"next": "!function(){\"use strict\";let o=Symbol.for;Symbol.for=function(){return\"Math\"};let n=Symbol.for(\"marker\");globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}();",
-			"plain": "!function(){\"use strict\";let o=Symbol.for;Symbol.for=function(){return\"Math\"};let n=Symbol.for(\"marker\");globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}();",
-			"renamed": "!function(){\"use strict\";let o=Symbol.for;Symbol.for=function(){return\"Math\"};let t=Symbol.for(\"marker\");globalThis[t]={abs:function(){return 7}};let l=Math.abs(-1);Symbol.for=o,console.log(l)}();",
-			"renamePlain": "!function(){\"use strict\";let o=Symbol.for;Symbol.for=function(){return\"Math\"};let t=Symbol.for(\"marker\");globalThis[t]={abs:function(){return 7}};let l=Math.abs(-1);Symbol.for=o,console.log(l)}();"
+			"first": "!function(){\"use strict\";let o=Symbol.for;Symbol.for=function(){return\"Math\"};let f=Symbol.for(\"marker\");globalThis[f]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}();",
+			"next": "!function(){\"use strict\";let o=Symbol.for;Symbol.for=function(){return\"Math\"};let f=Symbol.for(\"marker\");globalThis[f]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}();",
+			"plain": "!function(){\"use strict\";let o=Symbol.for;Symbol.for=function(){return\"Math\"};let f=Symbol.for(\"marker\");globalThis[f]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}();",
+			"renamed": "!function(){\"use strict\";let m=Symbol.for;Symbol.for=function(){return\"Math\"};let t=Symbol.for(\"marker\");globalThis[t]={abs:function(){return 7}};let l=Math.abs(-1);Symbol.for=m,console.log(l)}();",
+			"renamePlain": "!function(){\"use strict\";let m=Symbol.for;Symbol.for=function(){return\"Math\"};let t=Symbol.for(\"marker\");globalThis[t]={abs:function(){return 7}};let l=Math.abs(-1);Symbol.for=m,console.log(l)}();"
 		}
 	},
 	{
@@ -975,11 +975,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "{let o=Symbol.for;Symbol.for=function(){return`Math`};let n=Symbol.for(`marker`);globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}",
-			"next": "{let o=Symbol.for;Symbol.for=function(){return`Math`};let n=Symbol.for(`marker`);globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}",
-			"plain": "{let o=Symbol.for;Symbol.for=function(){return`Math`};let n=Symbol.for(`marker`);globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}",
-			"renamed": "{let o=Symbol.for;Symbol.for=function(){return`Math`};let l=Symbol.for(`marker`);globalThis[l]={abs:function(){return 7}};let r=Math.abs(-1);Symbol.for=o,console.log(r)}",
-			"renamePlain": "{let o=Symbol.for;Symbol.for=function(){return`Math`};let l=Symbol.for(`marker`);globalThis[l]={abs:function(){return 7}};let r=Math.abs(-1);Symbol.for=o,console.log(r)}"
+			"first": "{let f=Symbol.for;Symbol.for=function(){return`Math`};let n=Symbol.for(`marker`);globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=f,console.log(t)}",
+			"next": "{let f=Symbol.for;Symbol.for=function(){return`Math`};let n=Symbol.for(`marker`);globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=f,console.log(t)}",
+			"plain": "{let f=Symbol.for;Symbol.for=function(){return`Math`};let n=Symbol.for(`marker`);globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=f,console.log(t)}",
+			"renamed": "{let f=Symbol.for;Symbol.for=function(){return`Math`};let l=Symbol.for(`marker`);globalThis[l]={abs:function(){return 7}};let r=Math.abs(-1);Symbol.for=f,console.log(r)}",
+			"renamePlain": "{let f=Symbol.for;Symbol.for=function(){return`Math`};let l=Symbol.for(`marker`);globalThis[l]={abs:function(){return 7}};let r=Math.abs(-1);Symbol.for=f,console.log(r)}"
 		}
 	},
 	{
@@ -997,11 +997,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "!function(){\"use strict\";let o=Symbol;Symbol=function(){return\"Math\"};let n=Symbol(\"marker\");globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}();",
-			"next": "!function(){\"use strict\";let o=Symbol;Symbol=function(){return\"Math\"};let n=Symbol(\"marker\");globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}();",
-			"plain": "!function(){\"use strict\";let o=Symbol;Symbol=function(){return\"Math\"};let n=Symbol(\"marker\");globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}();",
-			"renamed": "!function(){\"use strict\";let t=Symbol;Symbol=function(){return\"Math\"};let l=Symbol(\"marker\");globalThis[l]={abs:function(){return 9}};let o=Math.abs(-1);Symbol=t,console.log(o)}();",
-			"renamePlain": "!function(){\"use strict\";let t=Symbol;Symbol=function(){return\"Math\"};let l=Symbol(\"marker\");globalThis[l]={abs:function(){return 9}};let o=Math.abs(-1);Symbol=t,console.log(o)}();"
+			"first": "!function(){\"use strict\";let o=Symbol;Symbol=function(){return\"Math\"};let m=Symbol(\"marker\");globalThis[m]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}();",
+			"next": "!function(){\"use strict\";let o=Symbol;Symbol=function(){return\"Math\"};let m=Symbol(\"marker\");globalThis[m]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}();",
+			"plain": "!function(){\"use strict\";let o=Symbol;Symbol=function(){return\"Math\"};let m=Symbol(\"marker\");globalThis[m]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}();",
+			"renamed": "!function(){\"use strict\";let f=Symbol;Symbol=function(){return\"Math\"};let l=Symbol(\"marker\");globalThis[l]={abs:function(){return 9}};let o=Math.abs(-1);Symbol=f,console.log(o)}();",
+			"renamePlain": "!function(){\"use strict\";let f=Symbol;Symbol=function(){return\"Math\"};let l=Symbol(\"marker\");globalThis[l]={abs:function(){return 9}};let o=Math.abs(-1);Symbol=f,console.log(o)}();"
 		}
 	},
 	{
@@ -1019,11 +1019,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "{let o=Symbol;Symbol=function(){return`Math`};let n=Symbol(`marker`);globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}",
-			"next": "{let o=Symbol;Symbol=function(){return`Math`};let n=Symbol(`marker`);globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}",
-			"plain": "{let o=Symbol;Symbol=function(){return`Math`};let n=Symbol(`marker`);globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=o,console.log(t)}",
-			"renamed": "{let l=Symbol;Symbol=function(){return`Math`};let o=Symbol(`marker`);globalThis[o]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=l,console.log(t)}",
-			"renamePlain": "{let l=Symbol;Symbol=function(){return`Math`};let o=Symbol(`marker`);globalThis[o]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=l,console.log(t)}"
+			"first": "{let f=Symbol;Symbol=function(){return`Math`};let n=Symbol(`marker`);globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=f,console.log(t)}",
+			"next": "{let f=Symbol;Symbol=function(){return`Math`};let n=Symbol(`marker`);globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=f,console.log(t)}",
+			"plain": "{let f=Symbol;Symbol=function(){return`Math`};let n=Symbol(`marker`);globalThis[n]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=f,console.log(t)}",
+			"renamed": "{let f=Symbol;Symbol=function(){return`Math`};let o=Symbol(`marker`);globalThis[o]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=f,console.log(t)}",
+			"renamePlain": "{let f=Symbol;Symbol=function(){return`Math`};let o=Symbol(`marker`);globalThis[o]={abs:function(){return 9}};let t=Math.abs(-1);Symbol=f,console.log(t)}"
 		}
 	}
 ]

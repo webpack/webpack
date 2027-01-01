@@ -134,7 +134,7 @@ function isSet(value){return value!==/(?i:a)b/&&value!==void 0}function readSet(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(e){return e!==/(?i:a)b/&&e!==void 0}var a,u=0;function n(e){return u++,e}console.log(e(n(null)),e(n(void 0)),(a=n(null))!==/(?<a>x)|(?<a>y)/&&a!==void 0,function(e){return e!=/(?i:a)b/&&"object"==typeof e}(n(null)),u);
+function e(e){return e!==/(?i:a)b/&&void 0!==e}var a,u=0;function n(e){return u++,e}console.log(e(n(null)),e(n(void 0)),(a=n(null))!==/(?<a>x)|(?<a>y)/&&void 0!==a,function(e){return e!=/(?i:a)b/&&typeof e=="object"}(n(null)),u);
 ```
 
 ## prints {"mode":"copy"}: code

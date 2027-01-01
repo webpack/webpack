@@ -164,7 +164,13 @@ export function string_create(){return new StringSchema}export class StringSchem
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-export function string_create(){return new StringSchema}export class StringSchema extends BaseSchema{matches(e,t){let s=!1,a,r;return t&&(`object`==typeof t?({excludeEmptyString:s=!1,message:a,name:r}=t):a=t),this.test({name:r||`matches`,message:a||string.matches,params:{regex:e},test:t=>isAbsent(t)||t===``&&s||t.search(e)!==-1})}}string_create.prototype=StringSchema.prototype;
+export function string_create(){return new StringSchema}export class StringSchema extends BaseSchema{matches(t,e){let n=!1,r,i;return e&&(`object`==typeof e?({excludeEmptyString:n=!1,message:r,name:i}=e):r=e),this.test({name:i||`matches`,message:r||string.matches,params:{regex:t},test:e=>isAbsent(e)||e===``&&n||e.search(t)!==-1})}}string_create.prototype=StringSchema.prototype;
+```
+
+## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":{"toplevel":true}}: code
+
+```
+export function string_create(){return new StringSchema}export class StringSchema extends BaseSchema{matches(t,e){let s=!1,m,n;return e&&("object"==typeof e?({excludeEmptyString:s=!1,message:m,name:n}=e):m=e),this.test({name:n||"matches",message:m||string.matches,params:{regex:t},test:e=>isAbsent(e)||e===""&&s||e.search(t)!==-1})}}string_create.prototype=StringSchema.prototype;
 ```
 
 ## prints {"mode":"copy"}: code
@@ -202,10 +208,4 @@ export class StringSchema extends BaseSchema {
 }
 string_create.prototype = StringSchema.prototype;
 
-```
-
-## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":{"toplevel":true}}: code
-
-```
-export function string_create(){return new StringSchema}export class StringSchema extends BaseSchema{matches(e,t){let s=!1,a,n;return t&&("object"==typeof t?({excludeEmptyString:s=!1,message:a,name:n}=t):a=t),this.test({name:n||"matches",message:a||string.matches,params:{regex:e},test:t=>isAbsent(t)||t===""&&s||t.search(e)!==-1})}}string_create.prototype=StringSchema.prototype;
 ```

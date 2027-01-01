@@ -146,7 +146,7 @@ var calls=0;var result="";function take(value){result+=value+","}var key={toStri
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false,"ecma":2020}: code
 
 ```
-var calls=0,result=``;function take(value){result+=value+`,`}var key={toString:function(){return calls+=1,`absent`}};take([][key]),take([][key]);var original=Array.prototype.toString;Array.prototype.toString=function(){return calls+=1,`length`};try{take([][[]]),take([][[]])}finally{Array.prototype.toString=original}console.log(calls,result);
+var calls=0,result=``;function take(value){result+=value+`,`}var key={toString:function(){return calls+=1,`absent`}};take([][key]);take([][key]);var original=Array.prototype.toString;Array.prototype.toString=function(){return calls+=1,`length`};try{take([][[]]);take([][[]])}finally{Array.prototype.toString=original}console.log(calls,result);
 ```
 
 ## prints {"mode":"copy"}: code

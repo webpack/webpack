@@ -50,7 +50,7 @@ v=1-+foo;v=void 0!=foo;function*g(){yield void 0}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false,"format":{"comments":"all"}}: code
 
 ```
-v=1-/*c*/+foo,v=/*d*/void 0!=foo;function*g(){/*e*/yield void 0}
+v=1-/*c*/+foo;v=/*d*/void 0!=foo;function*g(){/*e*/yield void 0}
 ```
 
 ## prints {"mode":"copy"}: code

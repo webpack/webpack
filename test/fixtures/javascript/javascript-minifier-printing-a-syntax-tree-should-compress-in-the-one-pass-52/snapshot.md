@@ -196,7 +196,7 @@ function f(H){var x;x=g();switch(x){}x=g();x?1:2;x=g();h(...x);x=g();delete x.y;
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(x){var e=g();return e=g(),e=g(),h(...e),e=g(),delete e.y,e=g(),e=g(),e=g(),k,e=g(),new x(e=g()),new x(...e=g()),e=g(),new U(e),[...e=g()],`${e=g()}`,-(e=g()),e}
+function f(t){var n=g();return n=g(),n=g(),h(...n),n=g(),delete n.y,n=g(),n=g(),n=g(),k,n=g(),new t(n=g()),new t(...n=g()),n=g(),new U(n),[...n=g()],`${n=g()}`,-(n=g()),n}
 ```
 
 ## prints {"mode":"copy"}: code

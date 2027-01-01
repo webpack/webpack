@@ -415,7 +415,7 @@ var log=[];function single(a,b){switch(a){case 3:if(b)break}}function nested(a,b
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function single(a,b){}function nested(a,b){a===3&&b&&log.push("c")}function branches(a,b){a===3&&log.push(b?"c":"d")}function withDefault(x){x===1?x&&log.push("f"):log.push("g")}function fallsThrough(a,b){for(var i=0;i<2;i++)switch(a){case 1:if(b){log.push("c");break}log.push("d");case 2:if(b)break;log.push("e")}}function labeled(a,b){for(var i=0;i<2;i++){if(a===1)if(log.push("l"),b)break;log.push("m")}}function kept(a,b){switch(a){case 1:
+var log=[];function single(a,b){}function nested(a,b){3===a&&b&&log.push("c")}function branches(a,b){3===a&&log.push(b?"c":"d")}function withDefault(x){1===x?x&&log.push("f"):log.push("g")}function fallsThrough(a,b){for(var i=0;2>i;i++)switch(a){case 1:if(b){log.push("c");break}log.push("d");case 2:if(b)break;log.push("e")}}function labeled(a,b){for(var i=0;2>i;i++){if(1===a)if(log.push("l"),b)break;log.push("m")}}function kept(a,b){switch(a){case 1:
 /*! kept */
 if(b){log.push("k");break}}}function literal(x){log.push(x)}single(3,1),nested(3,1),nested(3,0),branches(3,1),branches(3,0),withDefault(1),withDefault(2),fallsThrough(1,1),fallsThrough(1,0),labeled(1,1),labeled(1,0),kept(1,1),literal(1),console.log(log.join());
 ```

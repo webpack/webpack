@@ -115,34 +115,13 @@ console.checkMixedEdges=function(read){console.log("before");var kept=read(),unu
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"script","module":false}: code
 
 ```
-console.checkMixedEdges=function(read){console.log("before");var kept=read();console.log("var-tail"),console.log(kept,kept),console.log("between"),console.log("let-head");let held=read();console.log(held,held)},console.checkMixedEdges(function(){return console.log("read"),7}),delete console.checkMixedEdges;
+console.checkMixedEdges=function(read){console.log("before");var kept=read();console.log("var-tail"),console.log(kept,kept),console.log("between"),console.log("let-head");let held=read();console.log(held,held)};console.checkMixedEdges(function(){return console.log("read"),7});delete console.checkMixedEdges;
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"sourceType":"module","module":true}: code
 
 ```
 console.checkMixedEdges=function(e){console.log("before");var o=e();console.log("var-tail"),console.log(o,o),console.log("between"),console.log("let-head");let l=e();console.log(l,l)},console.checkMixedEdges(function(){return console.log("read"),7}),delete console.checkMixedEdges;
-```
-
-## prints {"mode":"copy"}: code
-
-```
-console.checkMixedEdges = function (read) {
-	console.log("before");
-	var kept = read(),
-		unused = console.log("var-tail");
-	console.log(kept, kept);
-	console.log("between");
-	let ignored = console.log("let-head"),
-		held = read();
-	console.log(held, held);
-};
-console.checkMixedEdges(function () {
-	console.log("read");
-	return 7;
-});
-delete console.checkMixedEdges;
-
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"sourceType":"script","module":false}: code
@@ -154,13 +133,13 @@ console.checkMixedEdges=function(e){console.log("before");var o=e();console.log(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"module","module":true}: code
 
 ```
-console.checkMixedEdges=function(read){console.log("before");var kept=read();console.log("var-tail"),console.log(kept,kept),console.log("between"),console.log("let-head");let held=read();console.log(held,held)},console.checkMixedEdges(function(){return console.log("read"),7}),delete console.checkMixedEdges;
+console.checkMixedEdges=function(read){console.log("before");var kept=read();console.log("var-tail"),console.log(kept,kept),console.log("between"),console.log("let-head");let held=read();console.log(held,held)};console.checkMixedEdges(function(){return console.log("read"),7});delete console.checkMixedEdges;
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"module","module":true,"map":true}: code
 
 ```
-console.checkMixedEdges=function(read){console.log("before");var kept=read();console.log("var-tail"),console.log(kept,kept),console.log("between"),console.log("let-head");let held=read();console.log(held,held)},console.checkMixedEdges(function(){return console.log("read"),7}),delete console.checkMixedEdges;
+console.checkMixedEdges=function(read){console.log("before");var kept=read();console.log("var-tail"),console.log(kept,kept),console.log("between"),console.log("let-head");let held=read();console.log(held,held)};console.checkMixedEdges(function(){return console.log("read"),7});delete console.checkMixedEdges;
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"sourceType":"module","module":true,"map":true}: map
@@ -188,13 +167,34 @@ console.checkMixedEdges=function(read){console.log("before");var kept=read();con
 1:180 read(); <- 8:9 read
 1:187 console.log( <- 9:1 console
 1:199 held, <- 9:13 held
-1:204 held)}, <- 9:19 held
+1:204 held)}; <- 9:19 held
 1:211 console.checkMixedEdges( <- 11:0 console
 1:235 function(){ <- 11:24
 1:246 return  <- 13:1
 1:253 console.log( <- 12:1 console
 1:265 "read"), <- 12:13
-1:273 7}), <- 13:8
+1:273 7}); <- 13:8
 1:277 delete  <- 15:0
 1:284 console.checkMixedEdges; <- 15:7 console
+```
+
+## prints {"mode":"copy"}: code
+
+```
+console.checkMixedEdges = function (read) {
+	console.log("before");
+	var kept = read(),
+		unused = console.log("var-tail");
+	console.log(kept, kept);
+	console.log("between");
+	let ignored = console.log("let-head"),
+		held = read();
+	console.log(held, held);
+};
+console.checkMixedEdges(function () {
+	console.log("read");
+	return 7;
+});
+delete console.checkMixedEdges;
+
 ```

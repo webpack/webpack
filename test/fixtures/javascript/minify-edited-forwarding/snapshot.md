@@ -199,7 +199,7 @@ function read(objects,show){var output=objects.shift();if(false)console.log("nev
 ## prints {"mode":"minify","compress":{"toplevel":true}}: code
 
 ```
-console.log((0,{get show(){return console.log("lookup"),function(o){"use strict";return console.log(this===void 0,o),9}}}.show)([3].shift())),console.log(void console.log([1])),console.log((o=>o+1).call(null,4));let count=0;!function(o){console.log(o,o)}(++count),console.log(count);
+console.log((0,{get show(){return console.log("lookup"),function(o){"use strict";return console.log(void 0===this,o),9}}}.show)([3].shift()));console.log(void console.log([1]));console.log((o=>o+1).call(null,4));let count=0;!function(o){console.log(o,o)}(++count);console.log(count);
 ```
 
 ## prints {"mode":"copy"}: code

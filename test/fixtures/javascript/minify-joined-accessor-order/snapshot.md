@@ -87,7 +87,7 @@ const trace=[],holder={get value(){trace.push("get");return 2},set value(next){t
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-let e=[];e.push("before"),{get value(){return e.push("get"),2},set value(t){e.push(t)}}.value+=1,console.log(e.join());
+let o=[];o.push("before"),{get value(){return o.push("get"),2},set value(r){o.push(r)}}.value+=1,console.log(o.join());
 ```
 
 ## prints {"mode":"copy"}: code

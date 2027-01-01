@@ -175,13 +175,13 @@ function isRecord(value,kind){return kind!==1&&typeof value==="object"&&value!==
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function isRecord(value,kind){return kind!==1&&"object"==typeof value&&!!value}function isOther(value,kind){return kind===1||"object"!=typeof value||!value}function mixed(value,kind){return(kind||"object"==typeof value)&&value!==null}for(var values=[null,{},0,"s",void 0],log=[],i=0;i<values.length;i++)log.push(isRecord(values[i],0),isOther(values[i],0),mixed(values[i],1)),i>0&&"object"==typeof values[i]&&values[i]!==null&&log.push("record");console.log(log.join());
+function isRecord(value,kind){return 1!==kind&&typeof value=="object"&&!!value}function isOther(value,kind){return 1===kind||typeof value!="object"||!value}function mixed(value,kind){return(kind||typeof value=="object")&&null!==value}for(var values=[null,{},0,"s",void 0],log=[],i=0;i<values.length;i++)log.push(isRecord(values[i],0),isOther(values[i],0),mixed(values[i],1)),0<i&&"object"==typeof values[i]&&null!==values[i]&&log.push("record");console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function isRecord(value,kind){return kind!==1&&`object`==typeof value&&!!value}function isOther(value,kind){return kind===1||`object`!=typeof value||!value}function mixed(value,kind){return(kind||`object`==typeof value)&&value!==null}for(var values=[null,{},0,`s`,void 0],log=[],i=0;i<values.length;i++)log.push(isRecord(values[i],0),isOther(values[i],0),mixed(values[i],1)),i>0&&`object`==typeof values[i]&&values[i]!==null&&log.push(`record`);console.log(log.join());
+function isRecord(value,kind){return 1!==kind&&typeof value==`object`&&!!value}function isOther(value,kind){return 1===kind||typeof value!=`object`||!value}function mixed(value,kind){return(kind||typeof value==`object`)&&null!==value}for(var values=[null,{},0,`s`,void 0],log=[],i=0;i<values.length;i++)log.push(isRecord(values[i],0),isOther(values[i],0),mixed(values[i],1)),0<i&&`object`==typeof values[i]&&null!==values[i]&&log.push(`record`);console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

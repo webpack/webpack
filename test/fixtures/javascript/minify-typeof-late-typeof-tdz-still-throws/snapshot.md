@@ -68,7 +68,13 @@ Program[0,117] sourceType="module"
 ## prints {"compress":{"defaults":true,"passes":2,"pure_getters":false},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-try{console.log(value===void 0);let value}catch(error){console.log(error.name)}
+try{console.log(void 0===value);let value}catch(error){console.log(error.name)}
+```
+
+## prints {"mode":"minify","compress":{"pure_getters":false},"mangle":false,"module":false}: code
+
+```
+try{console.log(void 0===value);let value}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"copy"}: code
@@ -76,10 +82,4 @@ try{console.log(value===void 0);let value}catch(error){console.log(error.name)}
 ```
 (function(){var U="undefined";try{console.log(typeof value===U);let value}catch(error){console.log(error.name)}})();
 
-```
-
-## prints {"mode":"minify","compress":{"pure_getters":false},"mangle":false,"module":false}: code
-
-```
-try{console.log(value===void 0);let value}catch(error){console.log(error.name)}
 ```

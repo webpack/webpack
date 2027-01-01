@@ -56,13 +56,13 @@ function f(a) {
 function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;function b(){}return typeof b}
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;function b(){}return typeof b}
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function f(a){var b=arguments.length>1&&void 0!==arguments[1]?arguments[1]:5;function b(){}return typeof b}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;function b(){}return typeof b}

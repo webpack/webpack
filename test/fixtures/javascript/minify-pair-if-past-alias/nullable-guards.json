@@ -234,11 +234,11 @@
     "sourceType": "module",
     "sourceHash": "fad9b06e7bb91ddb1f2b11bc56f5269c2f64c0963ea9d41c8c23fefb257072d8",
     "control": [
-      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
-      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
-      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
-      "function o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));",
-      "function o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));"
+      "function choose(flag){return 0===flag?null:1===flag?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "function choose(flag){return 0===flag?null:1===flag?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "function choose(flag){return 0===flag?null:1===flag?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "function o(o){return 0===o?null:1===o?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));",
+      "function o(o){return 0===o?null:1===o?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));"
     ],
     "unchanged": true,
     "positiveNull": null,
@@ -260,11 +260,11 @@
     "sourceType": "module",
     "sourceHash": "fad9b06e7bb91ddb1f2b11bc56f5269c2f64c0963ea9d41c8c23fefb257072d8",
     "control": [
-      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
-      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
-      "function choose(flag){return flag===0?null:flag===1?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
-      "function o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));",
-      "function o(o){return o===0?null:o===1?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));"
+      "function choose(flag){return 0===flag?null:1===flag?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "function choose(flag){return 0===flag?null:1===flag?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "function choose(flag){return 0===flag?null:1===flag?\"keep\":7}console.log(\"custom\",choose(0),choose(1),choose(2));",
+      "function o(o){return 0===o?null:1===o?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));",
+      "function o(o){return 0===o?null:1===o?\"keep\":7}console.log(\"custom\",o(0),o(1),o(2));"
     ],
     "unchanged": true,
     "positiveNull": null,

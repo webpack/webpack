@@ -1,18 +1,18 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "var e=(l(),null);console.log(e,o.join())",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: a second pass substitutes the null result while preserving the initializer call and removing its binding."
-	},
-	{
 		"relation": "idempotence",
 		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: character-frequency ranking changes after compression, so remangling selects different names."
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "var n=(t(),null);console.log(n,o.join());console.log(r());console.log(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a second pass substitutes the null result while preserving the initializer call and removing its binding."
 	}
 ]

@@ -135,7 +135,7 @@ export function q(x,o){return[x?o["read"]():o.read(),1+(g(x)?o.read():o.read()),
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function q(o,x){return[x.read(),1+(g(o),x.read()),f((g(o),x.r)),(0,x.f)(),(x.f,!0),typeof(0,y)]}export function s(o,f){f.f(),g(o),f.f()}
+export function q(r,t){return[t.read(),1+(g(r),t.read()),f((g(r),t.r)),(0,t.f)(),(t.f,!0),typeof(0,y)]}export function s(r,f){f.f(),g(r),f.f()}
 ```
 
 ## prints {"mode":"copy"}: code

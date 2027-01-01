@@ -126,7 +126,7 @@ const options=Object.keys(env).reduce((all,key)=>all,{});function useColors(){}f
 ## prints {"mode":"minify","sourceType":"module","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-let t=Object.keys(env).reduce((t,e)=>t,{});function e(){}let n={formatArgs:function(n,r){e||(r[0]=`${t.hideDate?``:`${(new Date).toISOString()} `}${n} ${r[0]}`)},formatters:{O(t){}}};export const create=t=>run(t,n);
+let e=Object.keys(env).reduce((e,t)=>e,{});function t(){}let n={formatArgs:function(n,r){t||(r[0]=`${e.hideDate?``:`${(new Date).toISOString()} `}${n} ${r[0]}`)},formatters:{O(e){}}};export const create=e=>run(e,n);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code

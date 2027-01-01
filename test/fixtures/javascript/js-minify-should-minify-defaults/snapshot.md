@@ -98,7 +98,7 @@ sink(function outer() {
 
 ```
 /*! @license MIT - keep me */
-"use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
+"use strict";function unusedHelper(e,m){return e+m}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
 ```
 
 ## prints {"mode":"minify","format":{"comments":"all"},"mangle":true}: code
@@ -106,13 +106,13 @@ sink(function outer() {
 ```
 /*! @license MIT - keep me */
 // a line comment
-"use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
+"use strict";function unusedHelper(e,n){return e+n}sink(function(){let e=[1,2,3].map(e=>e+1);return e.length>0?console.log(e):console.log("empty"),e});
 ```
 
 ## prints {"mode":"minify","compress":false,"format":{"comments":false}}: code
 
 ```
-"use strict";function unusedHelper(e,l){return e+l}sink(function e(){let l=[1,2,3].map(e=>e+1);if(l.length>0){console.log(l)}else{console.log("empty")}return l});
+"use strict";function unusedHelper(e,t){return e+t}sink(function e(){let t=[1,2,3].map(e=>e+1);if(t.length>0){console.log(t)}else{console.log("empty")}return t});
 ```
 
 ## prints {"mode":"minify","mangle":false,"format":{"comments":false}}: code

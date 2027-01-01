@@ -80,7 +80,7 @@ function guarded(stop,first,second){if(stop)return true;if(first)console.log("fi
 ## prints {"mode":"minify","compress":true,"mangle":false}: code
 
 ```
-function guarded(stop,first,second){return stop||(first&&console.log("first"),second&&console.log("second")),!0}console.log(guarded(!0,!0,!0)),console.log(guarded(!1,!0,!0));
+function guarded(stop,first,second){return stop||(first&&console.log("first"),second&&console.log("second")),!0}console.log(guarded(!0,!0,!0));console.log(guarded(!1,!0,!0));
 ```
 
 ## prints {"mode":"copy"}: code

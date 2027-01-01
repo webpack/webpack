@@ -132,13 +132,19 @@ pure(0|a()?b():c());pure(4294967296|a()?b():c());pure(-0|a()?b():c());pure(a()|1
 ## prints {"mode":"minify","compress":{"pure_funcs":["pure"]},"mangle":false}: code
 
 ```
-0|a()?b():c(),4294967296|a()?b():c(),-0|a()?b():c(),a()|1,b(),-0x80000000|a()?b():c(),1|a()&&b(),1|a()||c(),1|a(),b();
+0|a()?b():c();4294967296|a()?b():c();-0|a()?b():c();a()|1;b();-0x80000000|a()?b():c();1|a()&&b();1|a()||c();1|a();b();
 ```
 
 ## prints {"mode":"minify","compress":{"pure_funcs":["pure"],"side_effects":false},"mangle":false}: code
 
 ```
-pure(0|a()?b():c()),pure(4294967296|a()?b():c()),pure(-0|a()?b():c()),pure(a()|1?b():c()),pure(-0x80000000|a()?b():c()),pure(1|a()&&b()),pure(1|a()||c()),pure(1|a()?b():c());
+pure(0|a()?b():c());pure(4294967296|a()?b():c());pure(-0|a()?b():c());pure(a()|1?b():c());pure(-0x80000000|a()?b():c());pure(1|a()&&b());pure(1|a()||c());pure(1|a()?b():c());
+```
+
+## prints {"mode":"minify","compress":{"pure_funcs":["pure"]},"mangle":false,"format":{"comments":"all"}}: code
+
+```
+0|a()?b():c(),4294967296|a()?b():c(),-0|a()?b():c(),a()|1,b(),-0x80000000|a()?b():c(),1|a()&&b(),1|a()||c(),pure(1|a()?b():/* kept branch */c());
 ```
 
 ## prints {"mode":"copy"}: code
@@ -153,10 +159,4 @@ pure((1 | a()) && b());
 pure((1 | a()) || c());
 pure(1 | a() ? b() : /* kept branch */ c());
 
-```
-
-## prints {"mode":"minify","compress":{"pure_funcs":["pure"]},"mangle":false,"format":{"comments":"all"}}: code
-
-```
-0|a()?b():c(),4294967296|a()?b():c(),-0|a()?b():c(),a()|1,b(),-0x80000000|a()?b():c(),1|a()&&b(),1|a()||c(),pure(1|a()?b():/* kept branch */c());
 ```

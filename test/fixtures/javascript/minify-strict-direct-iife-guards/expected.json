@@ -5,6 +5,6 @@
 		"presets": [
 			"default"
 		],
-		"why": "Compression changes the source character frequencies, so mangling the printed output chooses different names without changing its structure."
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	}
 ]

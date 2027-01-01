@@ -79,9 +79,9 @@ function run(limit){var total=0;unused:for(var i=0;i<limit;i++)total+=i;total++;
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"script"}: code
 
 ```
-function run(t){for(var i=0,l=0;l<t;l++)i+=l;i++;
+function run(n){for(var u=0,e=0;e<n;e++)u+=e;u++;
 /*! keep */
-for(;i<t;)i++;return i}console.log(run(4),run(1));
+for(;u<n;)u++;return u}console.log(run(4),run(1));
 ```
 
 ## prints {"mode":"copy"}: code

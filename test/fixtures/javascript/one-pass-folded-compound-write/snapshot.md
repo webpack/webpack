@@ -402,7 +402,7 @@ var i1;function writtenDead(t){var i;if(t)i=2;return i+"x"}console.log(1,6,"unde
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function plus(x){return x+1}function written(t){var i=plus(t);return(i+="").split(".")}function writtenUnread(t){return"1x"}function writtenDead(t){var i;if(t)i=2;return i+"x"}function power(n){return(-0)**n}console.log(1,6,"undefinedx",function(d){return[1,2].map(function(){return d^=1})}(),function(e){for(var i=0;i<2;i++)e=(e^=1)+1;return e}(),5,function(g){return arguments.length+(g^=1)}(),"n8"),console.log(written(1),writtenUnread(1),writtenDead(1),writtenDead(0),function(){return plus(1)^1}(),4,function(p,q=(p=4)){return p^1}(),function(p){return(p=7)^1}(),2),console.log(1/power(3));
+function plus(x){return x+1}function written(t){var i=plus(t);return(i+="").split(".")}function writtenUnread(t){return"1x"}function writtenDead(t){var i;if(t)i=2;return i+"x"}function power(n){return(-0)**n}console.log(1,6,"undefinedx",function(d){return[1,2].map(function(){return d^=1})}(),function(e){for(var i=0;i<2;i++)e=(e^=1)+1;return e}(),5,function(g){return arguments.length+(g^=1)}(),"n8");console.log(written(1),writtenUnread(1),writtenDead(1),writtenDead(0),function(){return plus(1)^1}(),4,function(p,q=(p=4)){return p^1}(),function(p){return(p=7)^1}(),2);console.log(1/power(3));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":true}}: code

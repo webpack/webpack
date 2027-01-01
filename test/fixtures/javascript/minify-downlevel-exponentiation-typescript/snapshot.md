@@ -172,7 +172,7 @@ var _a,_b,log=[],box={value:3},of=function(o){return log.push(o),o},count=2;coun
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-var a,o,t=[],h={value:3},p=function(a){return t.push(a),a},v=2;v**=3,(a=h)[o=p(`value`)]=Math.pow(a[o],p(2)),console.log(v,h.value,512,4,Math.pow(p(2),p(5)),.5,(v**=2)+1,t.join());
+var o,r,t=[],n={value:3},e=function(o){return t.push(o),o},i=2;i**=3,(o=n)[r=e(`value`)]=Math.pow(o[r],e(2)),console.log(i,n.value,512,4,Math.pow(e(2),e(5)),.5,(i**=2)+1,t.join());
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

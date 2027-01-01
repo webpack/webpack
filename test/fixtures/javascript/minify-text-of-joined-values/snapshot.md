@@ -404,9 +404,9 @@ function list(value){return["listed"]}say(list(2).join());say(Object.keys({...1}
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"passes":3,"pure_getters":true,"unsafe_arrows":true,"unsafe_methods":true},"ecma":2020,"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-function a(a){return[`listed`]}say(a().join()),say(Object.keys({}).join(),1),say(`0,11`,say(2)),say([`a,1`,1]),say(3),say(`a`),given(1)===1&&say(`case runs`),say(`3`),say(`😀😀`.replaceAll(1,1,1,2)),function(n){n!==`0.00001000000000000`&&say(`differs`)}(1e-5.toFixed(17)),function(...a){say(a.length)}(1,say(2),3),say(1,void 0,2),say((a=>a+a+a+a+a)(say(`unit`))),say(Math.pow(Math.SQRT1_2,say instanceof say)),say(Math.sin(1,2)<1),a().join(),say,given===1&&say(`never`),say(0)||[say(1),1].join();`${say(1)}`;
+function a(a){return[`listed`]}say(a().join()),say(Object.keys({}).join(),1),say(`0,11`,say(2)),say([`a,1`,1]),say(3),say(`a`),1===given(1)&&say(`case runs`),say(`3`),say(`😀😀`.replaceAll(1,1,1,2)),function(e){`0.00001000000000000`!==e&&say(`differs`)}(1e-5.toFixed(17)),function(...a){say(a.length)}(1,say(2),3),say(1,void 0,2),say((a=>a+a+a+a+a)(say(`unit`))),say(Math.pow(Math.SQRT1_2,say instanceof say)),say(1>Math.sin(1,2)),a().join(),say,1===given&&say(`never`),say(0)||[say(1),1].join();`${say(1)}`;
 /*! kept */
-function n(){var a=say(1),n=given(2);return a+--n}say(n());switch(1){case say(1):case given(2):}
+function e(){var a=say(1),e=given(2);return a+--e}say(e());switch(1){case say(1):case given(2):}
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"sequences":false,"conditionals":false,"join_vars":false},"mangle":false,"ecma":2021}: code

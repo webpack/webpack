@@ -53,19 +53,19 @@ var value=1;console.log((0,eval)("value"));value=2;console.log((0,eval)("value")
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-var value=1;console.log((0,eval)("value")),value=2,console.log((0,eval)("value"));
+var value=1;console.log((0,eval)("value"));value=2;console.log((0,eval)("value"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var value=1;console.log((0,eval)("value")),value=2,console.log((0,eval)("value"));
+var value=1;console.log((0,eval)("value"));value=2;console.log((0,eval)("value"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-var value=1;console.log((0,eval)("value")),value=2,console.log((0,eval)("value"));
+var value=1;console.log((0,eval)("value"));value=2;console.log((0,eval)("value"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code

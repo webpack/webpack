@@ -217,7 +217,7 @@ var l,u,n;let e=[],a=l=>(e.push(l),l);for(let e of[0,``,!1,null,void 0,`x`]){let
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code
 
 ```
-var _a,_b,_c;const log=[],note=value=>(log.push(value),value),pick=value=>value?"set":value!=null?value:note("default");for(let value of[0,"",!1,null,void 0,"x"]){let{a}={a:value};console.log(pick(value),value!=null?value:"d",(value!=null?value:null)===null,value!=null&&!value,(_b=(_a=note(a))!=null?_a:note("b"))!=null?_b:"c",((_c=value==null?void 0:value.length)!=null?_c:-1)+1),value!=null||note("unread")}console.log(JSON.stringify(log));
+var _a,_b,_c;const log=[],note=value=>(log.push(value),value),pick=value=>value?"set":value==null?note("default"):value;for(let value of[0,"",!1,null,void 0,"x"]){let{a}={a:value};console.log(pick(value),value==null?"d":value,(value!=null?value:null)===null,value!=null&&!value,(_b=(_a=note(a))!=null?_a:note("b"))==null?"c":_b,((_c=value!=null?value.length:void 0)!=null?_c:-1)+1),value!=null||note("unread")}console.log(JSON.stringify(log));
 ```
 
 ## prints {"mode":"copy"}: code

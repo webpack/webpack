@@ -124,13 +124,19 @@ console.a.b.c(console,arguments);console?.a.b?.c(f());console?.log(g());x=consol
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.a.b.c(console,arguments),console?.a.b?.c(f()),console?.log(g()),x=console.log.bind(console),console.a.b.call(h()),console.a.b.c(),y=console.a.b.c(),console.log.bind(console),console.a.b.c(k());
+console.a.b.c(console,arguments);console?.a.b?.c(f());console?.log(g());x=console.log.bind(console);console.a.b.call(h());console.a.b.c();y=console.a.b.c();console.log.bind(console);console.a.b.c(k());
 ```
 
 ## prints {"mode":"minify","compress":{"keep_infinity":true},"mangle":false}: code
 
 ```
-console.a.b.c(console,arguments),console?.a.b?.c(f()),console?.log(g()),x=console.log.bind(console),console.a.b.call(h()),console.a.b.c(),y=console.a.b.c(),console.log.bind(console),console.a.b.c(k());
+console.a.b.c(console,arguments);console?.a.b?.c(f());console?.log(g());x=console.log.bind(console);console.a.b.call(h());console.a.b.c();y=console.a.b.c();console.log.bind(console);console.a.b.c(k());
+```
+
+## prints {"mode":"minify","compress":{"drop_console":true},"mangle":false}: code
+
+```
+x=console.log.bind(console);y=void 0;console.log.bind(console);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -146,10 +152,4 @@ y = console.a.b.c();
 console.log.bind(console);
 console.a["b"].c(k());
 
-```
-
-## prints {"mode":"minify","compress":{"drop_console":true},"mangle":false}: code
-
-```
-x=console.log.bind(console),y=void 0,console.log.bind(console);
 ```

@@ -242,7 +242,7 @@ var log=[];function make(e){return log.push("make"),e?"made":e===0?1:e}function 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var e=[];function u(u){return e.push("make"),u?"made":u===0?1:u}function l(u){return e.push("hit"+String(u)),!0}function a(u){return e.push("other"+String(u)),!1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(t){e.push(String(function(e){(e=u(e))!=null&&e&&l(1)}(t))),e.push(String(function(e){(e=u(e))!==void 0&&e?l(1):a(1)}(t))),e.push(String(function(e){return(e=u(e))!=null&&e?l(1):a(1)}(t)))}),console.log(e.join());
+var e=[];function t(t){return e.push("make"),t?"made":t===0?1:t}function n(t){return e.push("hit"+String(t)),!0}function r(t){return e.push("other"+String(t)),!1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(i){e.push(String(function(e){(e=t(e))!=null&&e&&n(1)}(i))),e.push(String(function(e){(e=t(e))!==void 0&&e?n(1):r(1)}(i))),e.push(String(function(e){return(e=t(e))!=null&&e?n(1):r(1)}(i)))}),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

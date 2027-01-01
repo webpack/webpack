@@ -215,7 +215,7 @@ throws: Deleting local variable in strict mode (22:10)
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var e=[];e.push("argument"),console.log(!0,e.join()),function(e){e("replaced")}(function(n){e.push(n)}),console.log(e.join()),e.push("undefined"),e.push(!1),console.log(e.join()),console.log(function o(e){return e>0?o(e-1):e}(3));var l="FAIL";l="PASS",console.log(l),e.push("live"),e.push("ran"),console.log(e.join());
+var r=[];r.push("argument"),console.log(!0,r.join()),function(r){r("replaced")}(function(t){r.push(t)}),console.log(r.join()),r.push("undefined"),r.push(!1),console.log(r.join()),console.log(function n(r){return r>0?n(r-1):r}(3));var e="FAIL";e="PASS",console.log(e),r.push("live"),r.push("ran"),console.log(r.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -227,11 +227,11 @@ var log=[];function empty(){}empty(),empty(log.push("argument")),console.log((em
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var log=[];function empty(){}log.push("argument"),console.log(!0,log.join());function replaced(replacement){replacement("replaced")}function recurse(n){return n>0?recurse(n-1):n}replaced(function(value){log.push(value)}),console.log(log.join()),log.push("undefined"),log.push(!1),console.log(log.join()),console.log(recurse(3));var result="FAIL";result="PASS",console.log(result),log.push("live"),function(){log.push("ran")}(),console.log(log.join());
+var log=[];function empty(){}log.push("argument");console.log(!0,log.join());function replaced(replacement){replacement("replaced")}function recurse(n){return n>0?recurse(n-1):n}replaced(function(value){log.push(value)});console.log(log.join());log.push("undefined");log.push(!1);console.log(log.join());console.log(recurse(3));var result="FAIL";result="PASS";console.log(result);log.push("live"),function(){log.push("ran")}();console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"ie8":true},"mangle":false}: code
 
 ```
-var log=[];function empty(){}empty(),empty(log.push("argument")),console.log((empty(),!0),log.join());function replaced(replacement){replacement("replaced")}function recurse(n){return n>0?recurse(n-1):n}replaced(function(value){log.push(value)}),console.log(log.join()),function(missing){log.push(String(missing))}(),log.push(!1),console.log(log.join()),console.log(recurse(3));var result="FAIL";result="PASS",console.log(result),log.push("live"),log.push("ran"),console.log(log.join());
+var log=[];function empty(){}empty();empty(log.push("argument"));console.log((empty(),!0),log.join());function replaced(replacement){replacement("replaced")}function recurse(n){return n>0?recurse(n-1):n}replaced(function(value){log.push(value)});console.log(log.join()),function(missing){log.push(String(missing))}();log.push(!1);console.log(log.join());console.log(recurse(3));var result="FAIL";result="PASS";console.log(result);log.push("live");log.push("ran");console.log(log.join());
 ```

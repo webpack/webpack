@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(o){return o.x=1,console.log(\"A\"),o.x}(o)),o.y=2,con",
+		"contains": "function(t){return t.x=1,console.log(\"A\"),t.x}(t)),t.y=2,console.log(\"",
 		"presets": [
 			"default"
 		],

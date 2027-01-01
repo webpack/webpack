@@ -140,7 +140,7 @@ var node={get parent(){console.log("read");return{remove(){console.log(arguments
 ## prints {"mode":"minify","compress":true,"mangle":true,"module":false}: code
 
 ```
-var node={get parent(){return console.log("read"),{remove(){console.log(arguments[0]===node)}}}};node&&node.parent&&node.parent.remove(node),node.before&&node.before(node),node.first&&node.first.detach(node),node.last&&node.last.detach(node),node.parent&&node.parent.remove(node),node.after&&node.after(node);
+var node={get parent(){return console.log("read"),{remove(){console.log(arguments[0]===node)}}}};node&&node.parent&&node.parent.remove(node);node.before&&node.before(node);node.first&&node.first.detach(node);node.last&&node.last.detach(node);node.parent&&node.parent.remove(node);node.after&&node.after(node);
 ```
 
 ## prints {"mode":"copy"}: code

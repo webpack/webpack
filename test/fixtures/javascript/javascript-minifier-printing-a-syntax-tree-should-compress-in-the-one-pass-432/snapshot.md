@@ -48,7 +48,7 @@ function f(){switch(foo()){case g():let x=1;h(x)}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){switch(foo()){case g():let c=1;h(c)}}
+function f(){foo()===g()&&h(1)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -65,7 +65,7 @@ function capture(input){return function(bound){return function(input){return bou
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"script"}: code
 
 ```
-function capture(n){return function(u){return n+u}}console.log(capture(7)(3),capture(2)(5));
+function capture(f){return function(u){return f+u}}console.log(capture(7)(3),capture(2)(5));
 ```
 
 ## prints {"mode":"copy"}: code

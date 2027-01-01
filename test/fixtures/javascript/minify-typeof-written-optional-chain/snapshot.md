@@ -188,7 +188,7 @@ var labelKind=function(categories){return typeof categories[0]?.label},callKind=
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-var labelKind=function(l){return typeof l[0]?.label},callKind=function(l){return typeof l[0]?.label()},keptKind=function(l){return typeof l[0]?.label};console.log(labelKind([{label:`x`}]),labelKind([]),labelKind([null])),console.log(callKind([{label:function(){return 1}}]),callKind([])),console.log(keptKind([{label:`x`}]),keptKind([]));
+var labelKind=function(l){return typeof l[0]?.label},callKind=function(l){return typeof l[0]?.label()},keptKind=function(l){return typeof l[0]?.label};console.log(labelKind([{label:`x`}]),labelKind([]),labelKind([null]));console.log(callKind([{label:function(){return 1}}]),callKind([]));console.log(keptKind([{label:`x`}]),keptKind([]));
 ```
 
 ## prints {"mode":"copy"}: code

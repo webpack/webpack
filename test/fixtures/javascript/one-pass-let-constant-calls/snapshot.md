@@ -180,7 +180,7 @@ console.log(void 0,void 0,"label","label","label",void 0,void 0),console.log("wr
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-let none=()=>{};const label=()=>"label",ignore=function(a){};console.log(none(),none(),label(),label(),label(),ignore(),ignore());let later=()=>{};later=()=>"written",console.log(later(),later());function early(){return kept()}try{console.log(early())}catch(e){console.log(e.name)}const kept=()=>"kept";console.log(kept(),kept());const read=()=>{};console.log(read(),read(),"function"),console.log(void 0,void 0);
+let none=()=>{};const label=()=>"label",ignore=function(a){};console.log(none(),none(),label(),label(),label(),ignore(),ignore());let later=()=>{};later=()=>"written";console.log(later(),later());function early(){return kept()}try{console.log(early())}catch(e){console.log(e.name)}const kept=()=>"kept";console.log(kept(),kept());const read=()=>{};console.log(read(),read(),"function");console.log(void 0,void 0);
 ```
 
 ## prints {"mode":"copy"}: code

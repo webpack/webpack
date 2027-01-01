@@ -1,15 +1,7 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known gap: removing final exits changes the source characters ranked for mangling on another pass"
-	},
-	{
 		"relation": "second pass",
-		"contains": "!function(){r(),+1n}()}catch(r){e.push(r.name)}e.push(r());try{+1n,r()",
+		"contains": "!function(){n(),+1n}()}catch(n){t.push(n.name)}t.push(n());try{+1n,n()",
 		"presets": [
 			"default"
 		],

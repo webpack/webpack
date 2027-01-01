@@ -56,7 +56,7 @@ function f(a,list){a=g(a);if(list){for(const s of list)h(s)}return a}
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-function f(s,t){if(s=g(s),t)for(let s of t)h(s);return s}
+function f(e,t){if(e=g(e),t)for(let e of t)h(e);return e}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"safari10":true}: code

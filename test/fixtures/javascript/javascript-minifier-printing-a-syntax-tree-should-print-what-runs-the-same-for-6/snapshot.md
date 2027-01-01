@@ -67,7 +67,7 @@ var o={get(){return this===o}};function h(t){const y=t.get;return y()}console.lo
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false}: code
 
 ```
-var o={get(){return this===o}};function h(t){return(0,t.get)()}console.log(h(o));
+var o={get(){return this===o}};function h(a){return(0,a.get)()}console.log(h(o));
 ```
 
 ## prints {"mode":"copy"}: code

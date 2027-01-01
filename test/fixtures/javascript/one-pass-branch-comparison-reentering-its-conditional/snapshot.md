@@ -190,7 +190,7 @@ function summed(test,flag,value,size){return(test?function(p){if(flag)return;ret
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function summed(t,n,u,e){return(t?function(t){if(!n)return t}(u):[])*e}function compared(t,n,u,e){return(t?function(t){if(!n)return t}(u):[])<e}function flagged(t,n,u,e){return!!(t?function(t){if(!n)return t}(u):e)}!function(t){console.log(summed(t[0],t[1],t[2],t[3]),compared(t[0],t[1],t[2],t[3]),flagged(t[0],t[1],t[2],t[1]))}([1,0,2,3]);
+function summed(o,r,t,n){return(o?function(o){if(!r)return o}(t):[])*n}function compared(o,r,t,n){return(o?function(o){if(!r)return o}(t):[])<n}function flagged(o,r,t,n){return!!(o?function(o){if(!r)return o}(t):n)}!function(o){console.log(summed(o[0],o[1],o[2],o[3]),compared(o[0],o[1],o[2],o[3]),flagged(o[0],o[1],o[2],o[1]))}([1,0,2,3]);
 ```
 
 ## prints {"mode":"copy"}: code

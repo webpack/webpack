@@ -61,7 +61,7 @@ export class C{#a(){}m(){class D{f(o){return o.#a}}return D}}
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export class C{#r(){}m(){return class{f(r){return r.#r}}}}
+export class C{#r(){}m(){return class{f(c){return c.#r}}}}
 ```
 
 ## prints {"mode":"copy"}: code

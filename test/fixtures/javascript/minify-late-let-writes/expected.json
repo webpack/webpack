@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "let u=1;return u+=e,u",
+		"contains": "let t=1;return t+=e,t},function(){const e=1;return e+=1},function(){e(",
 		"presets": [
 			"default"
 		],

@@ -181,7 +181,7 @@ const log=[];const push=value=>log.push(value);function pick(skip,value){if(skip
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],push=value=>log.push(value);function pick(skip,value){if(!skip)if(push("picked"),value!==0)return 3}function run(skip,value){if(!skip)if(push("run"),value!==0)return push("default"),0}push(pick(!0,0)),push(pick(!1,0)),push(pick(!1,1)),push(run(!0,1)),push(run(!1,0)),push(run(!1,1)),console.log(log.join());
+const log=[],push=value=>log.push(value);function pick(skip,value){if(!skip)if(push("picked"),0!==value)return 3}function run(skip,value){if(!skip)if(push("run"),0!==value)return push("default"),0}push(pick(!0,0)),push(pick(!1,0)),push(pick(!1,1)),push(run(!0,1)),push(run(!1,0)),push(run(!1,1)),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

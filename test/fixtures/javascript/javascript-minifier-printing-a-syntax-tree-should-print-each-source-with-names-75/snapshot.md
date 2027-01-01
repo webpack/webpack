@@ -98,13 +98,13 @@ var { a } = b;
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-({a=1}=b);var{a=1}=b;({a:b=1}=c),({a=1}=c),({a=1}=b),({a}=b),({a:c}=b);var{a}=b;
+({a=1}=b);var{a=1}=b;({a:b=1}=c);({a=1}=c);({a=1}=b);({a}=b);({a:c}=b);var{a}=b;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-({a=1}=b);var{a=1}=b;({a:b=1}=c),({a=1}=c),({a=1}=b),({a}=b),({a:c}=b);var{a}=b;
+({a=1}=b);var{a=1}=b;({a:b=1}=c);({a=1}=c);({a=1}=b);({a}=b);({a:c}=b);var{a}=b;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
@@ -126,13 +126,13 @@ var{a}=b
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-({a=1}=b);var{a=1}=b;({a:b=1}=c),({a=1}=c),({a=1}=b),({a}=b),({a:c}=b);var{a}=b;
+({a=1}=b);var{a=1}=b;({a:b=1}=c);({a=1}=c);({a=1}=b);({a}=b);({a:c}=b);var{a}=b;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-({a=1}=b);var{a=1}=b;({a:b=1}=c),({a=1}=c),({a=1}=b),({a}=b),({a:c}=b);var{a}=b;
+({a=1}=b);var{a=1}=b;({a:b=1}=c);({a=1}=c);({a=1}=b);({a}=b);({a:c}=b);var{a}=b;
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,15 +1,15 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only:",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: known rename-only difference: compression changes the remaining character frequencies, so reparsing chooses another function binding name."
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	},
 	{
 		"relation": "second pass",
-		"contains": "switch(e){case 1:console.log(\"inner\");break;default:",
+		"contains": "switch(r){case 1:console.log(\"inner\");break;default:console.log(\"outer",
 		"presets": [
 			"default"
 		],

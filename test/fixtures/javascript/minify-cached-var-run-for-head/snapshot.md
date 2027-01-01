@@ -101,13 +101,13 @@ export function update(state,input){var words=state.words;var first=words[0];var
 ## prints {"mode":"minify","module":true,"compress":{"passes":10},"mangle":true}: code
 
 ```
-export function update(r,s){for(var t=r.words,d=t[0],n=t[1],e=0;e<s.length;e++)d=s[e]+d,n+=d;return t[0]=d,t[1]=n,t}
+export function update(t,n){for(var r=t.words,e=r[0],i=r[1],o=0;o<n.length;o++)e=n[o]+e,i+=e;return r[0]=e,r[1]=i,r}
 ```
 
 ## prints {"mode":"minify","module":true,"compress":{"passes":10,"join_vars":false},"mangle":true}: code
 
 ```
-export function update(r,s){var t=r.words;var d=t[0];var n=t[1];for(var e=0;e<s.length;e++)d=s[e]+d,n+=d;return t[0]=d,t[1]=n,t}
+export function update(r,o){var t=r.words;var d=t[0];var n=t[1];for(var e=0;e<o.length;e++)d=o[e]+d,n+=d;return t[0]=d,t[1]=n,t}
 ```
 
 ## prints {"mode":"minify","module":true,"compress":{"passes":10},"mangle":false,"format":{"comments":"all"}}: code

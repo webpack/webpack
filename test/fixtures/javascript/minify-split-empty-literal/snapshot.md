@@ -189,7 +189,7 @@ var log=[],tree=[],stack=[tree];tree.push("a"),log.push(stack.length,stack[0][0]
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":true}: code
 
 ```
-var log=[],tree=[],stack=[tree];tree.push(`a`),log.push(stack.length,stack[0][0],tree[0]),log.push(JSON.stringify({}));var shared=[];function add(value){shared.push(value)}add(1),add(2),log.push(shared.join(`+`));var kept={list:[],size:0};kept.list.push(kept.size),log.push(kept.list.length),console.log(log.join());
+var log=[],tree=[],stack=[tree];tree.push(`a`);log.push(stack.length,stack[0][0],tree[0]);log.push(JSON.stringify({}));var shared=[];function add(value){shared.push(value)}add(1);add(2);log.push(shared.join(`+`));var kept={list:[],size:0};kept.list.push(kept.size);log.push(kept.list.length);console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

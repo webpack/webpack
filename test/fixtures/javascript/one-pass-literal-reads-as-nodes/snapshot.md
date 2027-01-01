@@ -267,13 +267,13 @@ var log=[];function track(value){log.push(value);return value}function count(){r
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function track(value){return log.push(value),value}function count(){return arguments.length}console.log(count((track(1),void track(2)))),console.log(void track(3),void track(5));var options={spacing:{type:"boolean",value:!0}};console.log(options.spacing.type,JSON.stringify(options)),console.log({quote:{value:6}}.quote.value),console.log((track(7),()=>8)()),console.log("function",[...[,9]].length,count(void 0,10,11)),console.log("function",Number.EPSILON>0,-Number.MAX_SAFE_INTEGER);try{console.log(typeof[missing][0])}catch(error){console.log(error.name)}console.log(log.join());
+var log=[];function track(value){return log.push(value),value}function count(){return arguments.length}console.log(count((track(1),void track(2))));console.log(void track(3),void track(5));var options={spacing:{type:"boolean",value:!0}};console.log(options.spacing.type,JSON.stringify(options));console.log({quote:{value:6}}.quote.value);console.log((track(7),()=>8)());console.log("function",[...[,9]].length,count(void 0,10,11));console.log("function",Number.EPSILON>0,-Number.MAX_SAFE_INTEGER);try{console.log(typeof[missing][0])}catch(error){console.log(error.name)}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"ecma":2020},"mangle":true,"ecma":2020}: code
 
 ```
-var log=[];function track(o){return log.push(o),o}function count(){return arguments.length}console.log(count((track(1),void track(2)))),console.log(void track(3),void track(5));var options={spacing:{type:`boolean`,value:!0}};console.log(options.spacing.type,JSON.stringify(options)),console.log({quote:{value:6}}.quote.value),console.log((track(7),()=>8)()),console.log(`function`,[...[,9]].length,count(void 0,10,11)),console.log(`function`,2**-52>0,-(2**53-1));try{console.log(typeof[missing][0])}catch(o){console.log(o.name)}console.log(log.join());
+var log=[];function track(o){return log.push(o),o}function count(){return arguments.length}console.log(count((track(1),void track(2))));console.log(void track(3),void track(5));var options={spacing:{type:`boolean`,value:!0}};console.log(options.spacing.type,JSON.stringify(options));console.log({quote:{value:6}}.quote.value);console.log((track(7),()=>8)());console.log(`function`,[...[,9]].length,count(void 0,10,11));console.log(`function`,2**-52>0,-(2**53-1));try{console.log(typeof[missing][0])}catch(o){console.log(o.name)}console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

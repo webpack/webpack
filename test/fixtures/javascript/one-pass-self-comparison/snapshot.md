@@ -134,7 +134,7 @@ console.log(!1,!0,!0,!1),console.log(!0,{});var later={};later=NaN,console.log(l
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function fn(){}var object={},list=[];console.log(fn!=fn,object===object,list==list,fn!==fn);var kept={};console.log(kept===kept,kept);var later={};function setLater(){later=NaN}setLater(),console.log(later===later);try{console.log(early===early)}catch(e){console.log("dead zone")}let early={};
+function fn(){}var object={},list=[];console.log(fn!=fn,object===object,list==list,fn!==fn);var kept={};console.log(kept===kept,kept);var later={};function setLater(){later=NaN}setLater();console.log(later===later);try{console.log(early===early)}catch(e){console.log("dead zone")}let early={};
 ```
 
 ## prints {"mode":"copy"}: code

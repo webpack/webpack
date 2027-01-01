@@ -118,7 +118,7 @@ function f(o){var a={}.x+g();var b=class{}.y||g();var c=function(){}()?g():1;var
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a){({}).x+g(),class{}.y||g(),g(),(function(){})`t${g()}`,{}.p++,++a.p,new X(g()),a.q=g()}
+function f(t){({}).x+g(),class{}.y||g(),g(),(function(){})`t${g()}`,{}.p++,++t.p,new X(g()),t.q=g()}
 ```
 
 ## prints {"mode":"copy"}: code

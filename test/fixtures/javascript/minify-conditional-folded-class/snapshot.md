@@ -195,7 +195,7 @@ function run(input){input?(console.log("yes"),console.log("class")):console.log(
 ## prints {"mode":"minify","compress":{"sequences":false,"unused":false,"passes":2},"mangle":true,"toplevel":true}: code
 
 ```
-function e(e){e?(console.log("yes"),console.log("class")):console.log("no")}e(!0);e(!1);function l(e){e?console.log("yes"):(console.log("prefix"),console.log("alternate"))}l(!0);l(!1);function o(e){e?(console.log("first"),console.log("after")):console.log("no")}o(!0);o(!1);
+function e(e){e?(console.log("yes"),console.log("class")):console.log("no")}e(!0);e(!1);function t(e){e?console.log("yes"):(console.log("prefix"),console.log("alternate"))}t(!0);t(!1);function n(e){e?(console.log("first"),console.log("after")):console.log("no")}n(!0);n(!1);
 ```
 
 ## prints {"mode":"minify","compress":{"sequences":false},"mangle":true,"format":{"semicolons":false}}: code

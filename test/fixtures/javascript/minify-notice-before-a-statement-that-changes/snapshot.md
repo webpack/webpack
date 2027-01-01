@@ -169,19 +169,19 @@ note(1);if(e)/*! as a branch */note(2);else{
 /*! in a block */
 note(3)}}function returned(e,n){if(e)/*! before a return */return note(4);return n}function switched(e){if(e===1)
 /*! in a case */
-note(5);note(6)}declared(0),declared(1),note(returned(0,7)),note(returned(1,7)),switched(1),console.log(log.join());
+note(5);note(6)}declared(0);declared(1);note(returned(0,7));note(returned(1,7));switched(1);console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"toplevel":true}}: code
 
 ```
-const e=[],n=n=>(e.push(n),n);function t(e){
+const e=[],n=n=>(e.push(n),n);function o(e){
 /*! in a function */
 n(1);if(e)/*! as a branch */n(2);else{
 /*! in a block */
-n(3)}}function r(e,t){if(e)/*! before a return */return n(4);return t}function o(e){if(e===1)
+n(3)}}function r(e,o){if(e)/*! before a return */return n(4);return o}function t(e){if(e===1)
 /*! in a case */
-n(5);n(6)}t(0),t(1),n(r(0,7)),n(r(1,7)),o(1),console.log(e.join());
+n(5);n(6)}o(0),o(1),n(r(0,7)),n(r(1,7)),t(1),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

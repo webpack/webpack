@@ -178,7 +178,7 @@ console.log(decodeURI(10n),decodeURIComponent(10n));try{decodeURI("%")}catch(err
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-console.log(decodeURI(10n),decodeURIComponent(10n));try{decodeURI(`%`)}catch(error){console.log(error.name)}try{new decodeURI(10n)}catch(error){console.log(error.name)}decodeURI({toString:()=>(console.log(`convert`),`10`)}),decodeURI(10n,console.log(`extra`)),console.log(`shadowed`,10n);const original=decodeURI;try{decodeURI=function(value){return console.log(`replaced`,value),`replacement`},decodeURI(10n)}finally{decodeURI=original}
+console.log(decodeURI(10n),decodeURIComponent(10n));try{decodeURI(`%`)}catch(error){console.log(error.name)}try{new decodeURI(10n)}catch(error){console.log(error.name)}decodeURI({toString:()=>(console.log(`convert`),`10`)});decodeURI(10n,console.log(`extra`));console.log(`shadowed`,10n);const original=decodeURI;try{decodeURI=function(value){return console.log(`replaced`,value),`replacement`};decodeURI(10n)}finally{decodeURI=original}
 ```
 
 ## prints {"mode":"copy"}: code

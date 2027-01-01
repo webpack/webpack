@@ -81,5 +81,5 @@ throws: 'with' in strict mode (10:2)
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function outer(){var o={kept:1};function n(){with(o)var kept=kept+1;log.push(o.kept)}n()}outer(),console.log(log.join());
+var log=[];function outer(){var l={kept:1};function r(){with(l)var kept=kept+1;log.push(l.kept)}r()}outer(),console.log(log.join());
 ```

@@ -98,7 +98,7 @@ var tail={toString:function(){return console.log("convert"),"object"}};console.l
 ## prints {"mode":"minify","sourceType":"module","compress":{"unsafe":false,"pure_getters":false,"pure_conversions":false},"mangle":true}: code
 
 ```
-var o={toString:function(){return console.log("convert"),"object"}};console.log("prefix"),o+"",console.log("then"),console.log(o);
+var o={toString:function(){return console.log("convert"),"object"}};console.log("prefix");o+"";console.log("then");console.log(o);
 ```
 
 ## prints {"mode":"copy"}: code

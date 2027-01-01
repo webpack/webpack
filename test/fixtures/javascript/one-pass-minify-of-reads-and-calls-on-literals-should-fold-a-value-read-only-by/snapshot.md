@@ -156,12 +156,6 @@ function p() {
 function f(){let a=g();return a!=null?a.b:void 0}function h(){let a=g();return a==null?void 0:a?.b.c[d](e)}function k(a){return a!=undefined?a.b:undefined}function l(){let a=o.m;return a!=null?a():void 0}function n(){let a=g();return null!=a?a(1):void 0}function p(){let a=o.m;return a!=null?a.x():void 0}
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function f(){let a=g();return a!=null?a.b:void 0}function h(){let a=g();return a==null?void 0:a?.b.c[d](e)}function k(a){return a!=undefined?a.b:undefined}function l(){let a=o.m;return a!=null?a():void 0}function n(){let a=g();return null!=a?a(1):void 0}function p(){let a=o.m;return a!=null?a.x():void 0}
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
 
 ```
@@ -171,5 +165,11 @@ function f(){return g()?.b}function h(){return g()?.b.c[d](e)}function k(a){retu
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2019}: code
 
 ```
-function f(){let a=g();return a!=null?a.b:void 0}function h(){let a=g();return a==null?void 0:a?.b.c[d](e)}function k(a){return a!=null?a.b:void 0}function l(){let a=o.m;return a!=null?a():void 0}function n(){let a=g();return a!=null?a(1):void 0}function p(){let a=o.m;return a!=null?a.x():void 0}
+function f(){let a=g();return a==null?void 0:a.b}function h(){let a=g();return a==null?void 0:a?.b.c[d](e)}function k(a){return a==null?void 0:a.b}function l(){let a=o.m;return a==null?void 0:a()}function n(){let a=g();return a==null?void 0:a(1)}function p(){let a=o.m;return a==null?void 0:a.x()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){let a=g();return a!=null?a.b:void 0}function h(){let a=g();return a==null?void 0:a?.b.c[d](e)}function k(a){return a!=undefined?a.b:undefined}function l(){let a=o.m;return a!=null?a():void 0}function n(){let a=g();return null!=a?a(1):void 0}function p(){let a=o.m;return a!=null?a.x():void 0}
 ```

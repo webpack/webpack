@@ -264,7 +264,7 @@ var c=0;function a(){console.log("a",c)}c++,console.log("first",c),c++,c++,funct
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var c=0;function a(){console.log("a",c)}c++,console.log("first",c),c++,c++,function(o){console.log("passed",o,c)}(c),c++,a(),c++,a(),c++,c+=1,console.log("typeof void",c),c||console.log("never"),c++,console.log("sequence",c),c++,c++,console.log("typeof",c),c++,console.log("getter",c),console.log(c);
+var c=0;function a(){console.log("a",c)}c++,console.log("first",c),c++,c++,function(e){console.log("passed",e,c)}(c),c++,a(),c++,a(),c++,c+=1,console.log("typeof void",c),c||console.log("never"),c++,console.log("sequence",c),c++,c++,console.log("typeof",c),c++,console.log("getter",c),console.log(c);
 ```
 
 ## prints {"mode":"copy"}: code

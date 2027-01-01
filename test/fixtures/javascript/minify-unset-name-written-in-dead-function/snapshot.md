@@ -264,7 +264,7 @@ console.log("dead expression"),console.log("dead declaration"),console.log(void 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log("dead expression"),console.log("dead declaration"),console.log(void 0);{let n=!0;n||console.log("never"),console.log(n)}{let e;(n=>n())(function(){e=!0}),console.log(e)}console.log(2);
+console.log("dead expression"),console.log("dead declaration"),console.log(void 0);{let e=!0;e||console.log("never"),console.log(e)}{let t;(e=>e())(function(){t=!0}),console.log(t)}console.log(2);
 ```
 
 ## prints {"mode":"copy"}: code

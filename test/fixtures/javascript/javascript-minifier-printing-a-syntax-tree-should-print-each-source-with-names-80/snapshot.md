@@ -51,13 +51,13 @@ x=class{};x=class A extends B{};x=class{}.name;export default class A{}
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-x=class{},x=class extends B{},x=class{}.name;export default class s{}
+x=class{},x=class extends B{},x=class{}.name;export default class e{}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-x=class{},x=class extends B{},x=class{}.name;export default class s{}
+x=class{},x=class extends B{},x=class{}.name;export default class e{}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
@@ -71,19 +71,19 @@ x=class{},x=class extends B{},x=class{}.name;export default class A{}
 ```
 /* p */
 x=class{},x=class extends B{},x=(class{}).name
-export default class s{}
+export default class e{}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-x=class{},x=class extends B{},x=class{}.name;export default class s{}
+x=class{},x=class extends B{},x=class{}.name;export default class e{}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-x=class{},x=class extends B{},x=class{}.name;export default class s{}
+x=class{},x=class extends B{},x=class{}.name;export default class e{}
 ```
 
 ## prints {"mode":"copy"}: code

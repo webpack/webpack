@@ -96,13 +96,13 @@ var calls=0;function check(){calls++;return calls>1}function run(){var unread;ch
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var calls=0;function check(){return calls++,calls>1}function run(){return check(),check(),check(),check(),calls}console.log(run(),run());
+var calls=0;function check(){return calls++,1<calls}function run(){return check(),check(),check(),check(),calls}console.log(run(),run());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var calls=0;function check(){return calls++,calls>1}function run(){return check(),check(),check(),check(),calls}console.log(run(),run());
+var calls=0;function check(){return calls++,1<calls}function run(){return check(),check(),check(),check(),calls}console.log(run(),run());
 ```
 
 ## prints {"mode":"copy"}: code

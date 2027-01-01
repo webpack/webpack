@@ -339,7 +339,7 @@ Program[0,1190] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-for(var o={v:5},n={v:6},c,f=0;f<2;f++)console.log(o.v+n.v);for(c in{a:1,b:2})console.log(c);!function(){for(var o={v:5},n=0;n<2;n++)!function(o){[1].forEach(function(n){console.log(o.v,n)})}(o)}(),function(){var o={v:5};function n(o){console.log(o.v,arguments.length)}for(var f=0;f<2;f++)n(o),console.log(o.v)}(),function(){for(var o={v:1},n=0;n<2;n++)console.log(o.v,1)}(),function(){for(var o=0;o<2;o++)console.log(void 0)}();
+for(var o={v:5},n={v:6},c,f=0;2>f;f++)console.log(o.v+n.v);for(c in{a:1,b:2})console.log(c);!function(){for(var o={v:5},n=0;2>n;n++)!function(o){[1].forEach(function(n){console.log(o.v,n)})}(o)}(),function(){var o={v:5};function n(o){console.log(o.v,arguments.length)}for(var f=0;2>f;f++)n(o),console.log(o.v)}(),function(){for(var o={v:1},n=0;2>n;n++)console.log(o.v,1)}(),function(){for(var o=0;2>o;o++)console.log(void 0)}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

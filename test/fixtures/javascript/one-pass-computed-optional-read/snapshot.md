@@ -83,7 +83,7 @@ function read(object){return object?.[console.log("key"),"key"]}console.log(42),
 ## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":true}: code
 
 ```
-function read(o){return o?.[console.log("key"),"key"]}console.log(42),console.log(read(null),read({key:7}));
+function read(n){return n?.[console.log("key"),"key"]}console.log(42),console.log(read(null),read({key:7}));
 ```
 
 ## prints {"mode":"copy"}: code

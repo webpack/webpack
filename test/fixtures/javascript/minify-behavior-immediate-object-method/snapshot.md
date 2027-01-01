@@ -106,7 +106,7 @@ const held={add(a,b){return a+b}};console.log(held.add(1,2),{add(a,b){return a+b
 ## prints {"mode":"minify","module":false,"ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-const held={add(a,b){return a+b}};console.log(held.add(1,2),7),console.log({left:1,right:2});
+const held={add(a,b){return a+b}};console.log(held.add(1,2),7);console.log({left:1,right:2});
 ```
 
 ## prints {"mode":"copy"}: code

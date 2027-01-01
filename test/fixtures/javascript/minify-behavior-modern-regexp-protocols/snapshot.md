@@ -178,19 +178,19 @@ const events=[];const pattern=/(?<letter>a)(b)/dg;const result=pattern.exec("zab
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-const events=[],pattern=/(?<letter>a)(b)/dg,result=pattern.exec("zab ab");console.log(result[0],result.groups.letter,JSON.stringify(result.indices),pattern.lastIndex),console.log("ab ab".replace(pattern,(...values)=>(events.push(values[0],values[1],values[2],values[3]),values[1].toUpperCase())),events.join("|"),pattern.lastIndex);try{let set=RegExp("[\\p{ASCII}&&\\p{Letter}]","v");console.log(set.test("a"),set.test("1"),set.test("é"))}catch(error){console.log(error.name)}
+const events=[],pattern=/(?<letter>a)(b)/dg,result=pattern.exec("zab ab");console.log(result[0],result.groups.letter,JSON.stringify(result.indices),pattern.lastIndex);console.log("ab ab".replace(pattern,(...values)=>(events.push(values[0],values[1],values[2],values[3]),values[1].toUpperCase())),events.join("|"),pattern.lastIndex);try{let set=RegExp("[\\p{ASCII}&&\\p{Letter}]","v");console.log(set.test("a"),set.test("1"),set.test("é"))}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=[],t=/(?<letter>a)(b)/dg,s=t.exec("zab ab");console.log(s[0],s.groups.letter,JSON.stringify(s.indices),t.lastIndex),console.log("ab ab".replace(t,(...t)=>(e.push(t[0],t[1],t[2],t[3]),t[1].toUpperCase())),e.join("|"),t.lastIndex);try{let e=RegExp("[\\p{ASCII}&&\\p{Letter}]","v");console.log(e.test("a"),e.test("1"),e.test("é"))}catch(e){console.log(e.name)}
+let e=[],t=/(?<letter>a)(b)/dg,s=t.exec("zab ab");console.log(s[0],s.groups.letter,JSON.stringify(s.indices),t.lastIndex);console.log("ab ab".replace(t,(...t)=>(e.push(t[0],t[1],t[2],t[3]),t[1].toUpperCase())),e.join("|"),t.lastIndex);try{let e=RegExp("[\\p{ASCII}&&\\p{Letter}]","v");console.log(e.test("a"),e.test("1"),e.test("é"))}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-const events=[],pattern=/(?<letter>a)(b)/dg,result=pattern.exec("zab ab");console.log(result[0],result.groups.letter,JSON.stringify(result.indices),pattern.lastIndex),console.log("ab ab".replace(pattern,(...values)=>(events.push(values[0],values[1],values[2],values[3]),values[1].toUpperCase())),events.join("|"),pattern.lastIndex);try{let set=RegExp("[\\p{ASCII}&&\\p{Letter}]","v");console.log(set.test("a"),set.test("1"),set.test("é"))}catch(error){console.log(error.name)}
+const events=[],pattern=/(?<letter>a)(b)/dg,result=pattern.exec("zab ab");console.log(result[0],result.groups.letter,JSON.stringify(result.indices),pattern.lastIndex);console.log("ab ab".replace(pattern,(...values)=>(events.push(values[0],values[1],values[2],values[3]),values[1].toUpperCase())),events.join("|"),pattern.lastIndex);try{let set=RegExp("[\\p{ASCII}&&\\p{Letter}]","v");console.log(set.test("a"),set.test("1"),set.test("é"))}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code

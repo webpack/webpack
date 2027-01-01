@@ -98,19 +98,19 @@ x={["__proto__"]:__proto__};x={__proto__:__proto__};x={__proto__:a};x={__proto__
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-x={["__proto__"]:__proto__},x={__proto__:__proto__},x={__proto__:a},x={__proto__:a},x={["__proto__"]:a},({__proto__}=a),({__proto__:b}=a),x={__proto__(){}},x={get __proto__(){}};
+x={["__proto__"]:__proto__};x={__proto__:__proto__};x={__proto__:a};x={__proto__:a};x={["__proto__"]:a};({__proto__}=a);({__proto__:b}=a);x={__proto__(){}};x={get __proto__(){}};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-x={["__proto__"]:__proto__},x={__proto__:__proto__},x={__proto__:a},x={__proto__:a},x={["__proto__"]:a},({__proto__}=a),({__proto__:b}=a),x={__proto__(){}},x={get __proto__(){}};
+x={["__proto__"]:__proto__};x={__proto__:__proto__};x={__proto__:a};x={__proto__:a};x={["__proto__"]:a};({__proto__}=a);({__proto__:b}=a);x={__proto__(){}};x={get __proto__(){}};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
 
 ```
-x={__proto__},x={__proto__:__proto__},x={'__proto__':a},x={__proto__:a},x={['__proto__']:a},({__proto__}=a),({__proto__:b}=a),x={__proto__(){}},x={get __proto__(){}};
+x={__proto__};x={__proto__:__proto__};x={'__proto__':a};x={__proto__:a};x={['__proto__']:a};({__proto__}=a);({__proto__:b}=a);x={__proto__(){}};x={get __proto__(){}};
 ```
 
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
@@ -124,13 +124,13 @@ x={["__proto__"]:__proto__},x={__proto__:__proto__},x={__proto__:a},x={__proto__
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-x={__proto__},x={__proto__:__proto__},x={__proto__:a},x={__proto__:a},x={[`__proto__`]:a},({__proto__}=a),({__proto__:b}=a),x={__proto__(){}},x={get __proto__(){}};
+x={__proto__};x={__proto__:__proto__};x={__proto__:a};x={__proto__:a};x={[`__proto__`]:a};({__proto__}=a);({__proto__:b}=a);x={__proto__(){}};x={get __proto__(){}};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-x={__proto__},x={__proto__:__proto__},x={__proto__:a},x={__proto__:a},x={[`__proto__`]:a},({__proto__}=a),({__proto__:b}=a),x={__proto__(){}},x={get __proto__(){}};
+x={__proto__};x={__proto__:__proto__};x={__proto__:a};x={__proto__:a};x={[`__proto__`]:a};({__proto__}=a);({__proto__:b}=a);x={__proto__(){}};x={get __proto__(){}};
 ```
 
 ## prints {"mode":"copy"}: code

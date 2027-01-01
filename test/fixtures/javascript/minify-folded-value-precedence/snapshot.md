@@ -125,7 +125,7 @@ function relation(left,value){return(left??16)!==(value===void 0)}console.log((!
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"module":true}: code
 
 ```
-function e(e,n){return(e??16)!==(n===void 0)}console.log((!0).length),console.log(e(16),e(!1),e(!0),!1,!0),console.log(`u`>typeof notDeclared);
+function t(t,e){return(t??16)!==(e===void 0)}console.log((!0).length),console.log(t(16),t(!1),t(!0),!1,!0),console.log(`u`>typeof notDeclared);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"module":true,"compress":{},"mangle":false,"format":{"braces":true}}: code
@@ -143,13 +143,13 @@ function relation(left,value){return(left??16)!==(value===void 0)}console.log((!
 ## prints {"mode":"minify","ecma":2020,"module":true,"compress":{},"mangle":true,"format":{"braces":true}}: code
 
 ```
-function e(e,n){return(e??16)!==(n===void 0)}console.log((!0).length),console.log(e(16),e(!1),e(!0),!1,!0),console.log(`u`>typeof notDeclared);
+function t(t,e){return(t??16)!==(e===void 0)}console.log((!0).length),console.log(t(16),t(!1),t(!0),!1,!0),console.log(`u`>typeof notDeclared);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"module":true,"compress":{},"mangle":true,"format":{"braces":true,"ecma":2020}}: code
 
 ```
-function e(e,n){return(e??16)!==(n===void 0)}console.log((!0).length),console.log(e(16),e(!1),e(!0),!1,!0),console.log(`u`>typeof notDeclared);
+function t(t,e){return(t??16)!==(e===void 0)}console.log((!0).length),console.log(t(16),t(!1),t(!0),!1,!0),console.log(`u`>typeof notDeclared);
 ```
 
 ## prints {"mode":"copy"}: code

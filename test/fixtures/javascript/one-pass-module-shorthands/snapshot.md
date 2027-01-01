@@ -86,7 +86,7 @@ import{make}from"./make";let width=make(1),height=make(2);export function size(d
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":true},"module":true}: code
 
 ```
-import{make as e}from"./make";let t=e(1),h=e(2);export function size(e){return{width:t,height:h,depth:e,area:t*h}}export const named={make:e,size};
+import{make as e}from"./make";let t=e(1),n=e(2);export function size(e){return{width:t,height:n,depth:e,area:t*n}}export const named={make:e,size};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"format":{"shorthand":false}}: code

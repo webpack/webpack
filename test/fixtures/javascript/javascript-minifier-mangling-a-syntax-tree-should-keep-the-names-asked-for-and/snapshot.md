@@ -108,7 +108,7 @@ function outer(){function inner(){}function other(){}class K{}class L{}var keepF
 ## prints {"mode":"minify","compress":false,"mangle":{"keep_fnames":{"regexp":"inner|keepFn"},"keep_classnames":{"regexp":"K"}}}: code
 
 ```
-function outer(){function inner(){}function n(){}class K{}class e{}var keepFn=function(){},s=()=>1,o=function n(){},[r]=[],t;let KCls=class{},c=class{},l=class n{},u=1;return[inner,n,K,e,keepFn,s,o,r,t,KCls,c,l,u]}outer();
+function outer(){function inner(){}function e(){}class K{}class t{}var keepFn=function(){},n=()=>1,r=function e(){},[i]=[],a;let KCls=class{},o=class{},s=class e{},c=1;return[inner,e,K,t,keepFn,n,r,i,a,KCls,o,s,c]}outer();
 ```
 
 ## prints {"mode":"copy"}: code

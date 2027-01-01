@@ -97,13 +97,13 @@ var x=3;var a=0;if(!(false===x));else console.log("false");if(!(true===x));else 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var x=3,a=0;x===!1&&console.log("false"),x===!0&&console.log("true"),!a===x&&console.log("not a"),console.log((x&0)===!1?"returned":void 0);
+var x=3,a=0;!1===x&&console.log("false"),!0===x&&console.log("true"),!a===x&&console.log("not a"),console.log((x&0)===!1?"returned":void 0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var x=3,a=0;x===!1&&console.log("false"),x===!0&&console.log("true"),!a===x&&console.log("not a"),console.log((x&0)===!1?"returned":void 0);
+var x=3,a=0;!1===x&&console.log("false"),!0===x&&console.log("true"),!a===x&&console.log("not a"),console.log((x&0)===!1?"returned":void 0);
 ```
 
 ## prints {"mode":"copy"}: code

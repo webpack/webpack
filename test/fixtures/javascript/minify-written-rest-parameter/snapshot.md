@@ -186,16 +186,16 @@ try {
 ## prints {"mode":"minify","compress":{"unused":false,"passes":2},"mangle":true,"toplevel":true}: code
 
 ```
-"use strict";!function(...e){e=console.log("rest write"),console.log("function")}(),((e,...o)=>{o=e,console.log("arrow")})(1);try{let e=new class{constructor(e,...o){o=e,console.log("constructor")}}(2);console.log(typeof e)}catch(e){console.log(e.name)}!function(e,...o){console.log("read",o=e)}(3),function(...e){console.log("collected",e.length)}(1,2);
+"use strict";!function(...t){t=console.log("rest write"),console.log("function")}();((t,...e)=>{e=t,console.log("arrow")})(1);try{let t=new class{constructor(t,...e){e=t,console.log("constructor")}}(2);console.log(typeof t)}catch(t){console.log(t.name)}!function(t,...e){console.log("read",e=t)}(3),function(...t){console.log("collected",t.length)}(1,2);
 ```
 
 ## prints {"mode":"minify","compress":{"unused":false,"keep_fargs":false},"mangle":true,"format":{"semicolons":false}}: code
 
 ```
 "use strict"
-!function(...e){e=console.log("rest write"),console.log("function")}(),((e,...o)=>{o=e,console.log("arrow")})(1)
-try{let e=new class{constructor(e,...o){o=e,console.log("constructor")}}(2)
-console.log(typeof e)}catch(e){console.log(e.name)}!function(e,...o){console.log("read",o=e)}(3),function(...e){console.log("collected",e.length)}(1,2)
+!function(...t){t=console.log("rest write"),console.log("function")}(),((t,...e)=>{e=t,console.log("arrow")})(1)
+try{let t=new class{constructor(t,...e){e=t,console.log("constructor")}}(2)
+console.log(typeof t)}catch(t){console.log(t.name)}!function(t,...e){console.log("read",e=t)}(3),function(...t){console.log("collected",t.length)}(1,2)
 
 ```
 

@@ -269,7 +269,7 @@ function read(entry,key){var value;if(!entry||entry.expired)return;if(!entry.cac
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function read(entry,key){var value;if(entry&&!entry.expired)return entry.cache||(entry.cache={},entry.create&&entry.create(entry.cache)),entry.active&&(entry.cache.active||(entry.cache.active={}),entry.cache=entry.cache.active),entry.access&&entry.access(key),entry.alias&&(key=entry.alias),key?(value=entry.cache[key])==null?entry.cache.default:value:entry.cache}var entry={create(cache){console.log("create cache"),cache.default=42,cache.zero=0},access(key){console.log("cache access",key)}};console.log(read(entry,"absent")),console.log(read(entry,"zero")),console.log(read(entry)===entry.cache),entry.active=!0,console.log(read(entry)===entry.cache);
+function read(entry,key){var value;if(entry&&!entry.expired)return entry.cache||(entry.cache={},entry.create&&entry.create(entry.cache)),entry.active&&(entry.cache.active||(entry.cache.active={}),entry.cache=entry.cache.active),entry.access&&entry.access(key),entry.alias&&(key=entry.alias),key?(value=entry.cache[key])!=null?value:entry.cache.default:entry.cache}var entry={create(cache){console.log("create cache"),cache.default=42,cache.zero=0},access(key){console.log("cache access",key)}};console.log(read(entry,"absent")),console.log(read(entry,"zero")),console.log(read(entry)===entry.cache),entry.active=!0,console.log(read(entry)===entry.cache);
 ```
 
 ## prints {"mode":"copy"}: code

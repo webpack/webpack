@@ -204,6 +204,12 @@ function spreadClosure(){let value="kept";({...function(){value="lost"}});return
 function spreadClosure(){return"kept"}function prototypeClosure(){return"kept"}function liveClosure(run){let value="before";return run(()=>{value="after"}),value}function evaluatedClosure(){let value="before";return{...(value="after",{})},value}console.saved=change=>change(),console.log(spreadClosure(),prototypeClosure(),liveClosure(console.saved),evaluatedClosure());
 ```
 
+## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
+
+```
+console.saved=change=>change();console.log("kept","kept",function(run){let value="before";return run(()=>{value="after"}),value}(console.saved),function(){let value="before";return{...(value="after",{})},value}());
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -232,10 +238,4 @@ function evaluatedClosure() {
 console.saved = change => change();
 console.log(spreadClosure(), prototypeClosure(), liveClosure(console.saved), evaluatedClosure());
 
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
-
-```
-console.saved=change=>change(),console.log("kept","kept",function(run){let value="before";return run(()=>{value="after"}),value}(console.saved),function(){let value="before";return{...(value="after",{})},value}());
 ```

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "!=null?n.size:10}({size:null}),function(n){return n.a.b==null?\"none\":n",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

@@ -191,7 +191,7 @@ const id=a=>a,undef=a=>{},five=a=>5,nothing=a=>{};function named(a){return funct
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function n(n){return function n(){return n}()}function o(n){return function(){return this}()}var t=1;let e=n=>t;t=2,console.log(1,"x",void 0,void 0,5,5),console.log(void 0,void 0,typeof n(),typeof n()),console.log(typeof o(),typeof o(),e(),e());
+function t(t){return function t(){return t}()}function o(t){return function(){return this}()}var n=1;let e=t=>n;n=2,console.log(1,"x",void 0,void 0,5,5),console.log(void 0,void 0,typeof t(),typeof t()),console.log(typeof o(),typeof o(),e(),e());
 ```
 
 ## prints {"mode":"copy"}: code

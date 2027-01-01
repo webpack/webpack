@@ -95,7 +95,7 @@ function f(o){const S="\\/",T=64;return[`[^${S}]`,`${o}{1,2}(?:[${S}]|$)`,1024*T
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(S){let n="\\/";return["[^\\/]",`${S}{1,2}(?:[\\/]|$)`,65536,65536,S._x,a- -5,"_check",3,String.raw`${n}`,n,n]}
+function f(r){let t="\\/";return["[^\\/]",`${r}{1,2}(?:[\\/]|$)`,65536,65536,r._x,a- -5,"_check",3,String.raw`${t}`,t,t]}
 ```
 
 ## prints {"mode":"copy"}: code

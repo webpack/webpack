@@ -247,7 +247,7 @@ const names=[];function attempt(run){try{run(),names.push("none")}catch(error){n
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let t=[];function a(a){try{a(),t.push("none")}catch(a){t.push(a.name)}}a(()=>{1n>>>1}),a(()=>{1n>>>1n}),a(()=>{1n-1}),a(()=>{1*1n}),a(()=>{+1n}),a(()=>{1n-1}),a(()=>{1n>>>1}),a(()=>{}),a(()=>{}),console.log(t.join());
+let n=[];function e(e){try{e(),n.push("none")}catch(e){n.push(e.name)}}e(()=>{1n>>>1}),e(()=>{1n>>>1n}),e(()=>{1n-1}),e(()=>{1*1n}),e(()=>{+1n}),e(()=>{1n-1}),e(()=>{1n>>>1}),e(()=>{}),e(()=>{}),console.log(n.join());
 ```
 
 ## prints {"mode":"copy"}: code

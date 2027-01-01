@@ -249,7 +249,7 @@ function infiniteInput(){console.log("input");return Infinity}console.log(-infin
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{},"format":{"comments":"all"}}: code
 
 ```
-function infiniteInput(){return console.log("input"),1/0}console.log(-infiniteInput());var holder={get call(){return console.log("getter"),infiniteInput}};console.log(-holder.call()),console.log(-holder[console.log("key"),"call"]()),console.log(-{valueOf:function(){return console.log("valueOf"),3}}/0*2);try{console.log(function(first=-(second/0*2),second=3){return first}())}catch(error){console.log(error.name)}try{console.log(-(console.log("prefix"),3/0)*2);throw Error("sentinel")}catch(error){console.log(error.message)}finally{console.log("finally")}
+function infiniteInput(){return console.log("input"),1/0}console.log(-infiniteInput());var holder={get call(){return console.log("getter"),infiniteInput}};console.log(-holder.call());console.log(-holder[console.log("key"),"call"]());console.log(-{valueOf:function(){return console.log("valueOf"),3}}/0*2);try{console.log(function(first=-(second/0*2),second=3){return first}())}catch(error){console.log(error.name)}try{console.log(-(console.log("prefix"),3/0)*2);throw Error("sentinel")}catch(error){console.log(error.message)}finally{console.log("finally")}
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{"defaults":false},"format":{"comments":"all"}}: code

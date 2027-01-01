@@ -221,13 +221,13 @@ function unread(source){let{a}=Object,b="b";const{c:d,e=console.log("default"),f
 ## prints {"mode":"minify","compress":{"pure_getters":true},"mangle":false}: code
 
 ```
-function unread(source){let{e=console.log("default")}=source;return"b"}function kept(source){let{g,...rest}=source,{[console.log("key")]:h}=source,{j:{}}=source;return rest}function nullish(){try{let{}=null;console.log("no error")}catch(error){console.log(error.name)}}console.log(unread({}),kept({g:1,m:2,j:{}})),nullish();function readsCaller(){let{caller}=Function}function poisoned(){try{readsCaller(),console.log("no error")}catch(error){console.log(error.name)}}poisoned();
+function unread(source){let{e=console.log("default")}=source;return"b"}function kept(source){let{g,...rest}=source,{[console.log("key")]:h}=source,{j:{}}=source;return rest}function nullish(){try{let{}=null;console.log("no error")}catch(error){console.log(error.name)}}console.log(unread({}),kept({g:1,m:2,j:{}}));nullish();function readsCaller(){let{caller}=Function}function poisoned(){try{readsCaller();console.log("no error")}catch(error){console.log(error.name)}}poisoned();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function unread(source){let{a}=Object,{c:d,e=console.log("default"),f}=source;return"b"}function kept(source){let{g,...rest}=source,{[console.log("key")]:h,i}=source,{j:{k}}=source;return rest}function nullish(){try{let{l}=null;console.log("no error")}catch(error){console.log(error.name)}}console.log(unread({}),kept({g:1,m:2,j:{}})),nullish();function readsCaller(){let{caller}=Function}function poisoned(){try{readsCaller(),console.log("no error")}catch(error){console.log(error.name)}}poisoned();
+function unread(source){let{a}=Object,{c:d,e=console.log("default"),f}=source;return"b"}function kept(source){let{g,...rest}=source,{[console.log("key")]:h,i}=source,{j:{k}}=source;return rest}function nullish(){try{let{l}=null;console.log("no error")}catch(error){console.log(error.name)}}console.log(unread({}),kept({g:1,m:2,j:{}}));nullish();function readsCaller(){let{caller}=Function}function poisoned(){try{readsCaller();console.log("no error")}catch(error){console.log(error.name)}}poisoned();
 ```
 
 ## prints {"mode":"copy"}: code

@@ -110,7 +110,7 @@ Program[0,347] sourceType="module"
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-!function(){"use strict";let o=Symbol.for;Symbol.for=function(){return"Math"};let n=Symbol.for("marker");globalThis[n]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}();
+!function(){"use strict";let o=Symbol.for;Symbol.for=function(){return"Math"};let f=Symbol.for("marker");globalThis[f]={abs:function(){return 7}};let t=Math.abs(-1);Symbol.for=o,console.log(t)}();
 ```
 
 ## prints {"mode":"copy"}: code

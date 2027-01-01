@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "typeof n()+\"in \"+n(),\"1 is in 2\",\"1say \\\"it's 2\"),console.lo",
+		"contains": "typeof n()+\"in \"+n(),\"1 is in 2\",\"1say \\\"it's 2\");console.log(\"numberi",
 		"presets": [
 			"default"
 		],

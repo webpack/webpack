@@ -123,7 +123,7 @@ const log=[];function outer(e){e++;log.push(function t(t){var t=e;log.push("run"
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code
 
 ```
-const log=[];function outer(t){t++,log.push(function(o){return log.push("run"),t}())}outer(1);try{throw 5}catch(t){log.push(function(o){return t}())}console.log(log.join());
+const log=[];function outer(r){r++,log.push(function(t){return log.push("run"),r}())}outer(1);try{throw 5}catch(r){log.push(function(t){return r}())}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"keepFnames":true},"mangle":{}}: code
@@ -141,7 +141,7 @@ const log=[];function outer(o){o++,log.push(function t(t){return log.push("run")
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"toplevel":true}}: code
 
 ```
-const t=[];function o(o){o++,t.push(function(e){return t.push("run"),o}())}o(1);try{throw 5}catch(o){t.push(function(t){return o}())}console.log(t.join());
+const t=[];function c(c){c++,t.push(function(e){return t.push("run"),c}())}c(1);try{throw 5}catch(c){t.push(function(t){return c}())}console.log(t.join());
 ```
 
 ## prints {"mode":"copy"}: code

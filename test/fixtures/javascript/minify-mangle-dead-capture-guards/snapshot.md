@@ -255,7 +255,7 @@ function record(n){return{live:function(r){return n+r},dead:function(n){return n
 ## prints {"compress":false,"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-function record(n){return{live:function(r){return n+r},dead:function(r){if(false)return n;return r}}}var result=record("R");console.log(result.live("L"),result.dead("D"));function nested(n){return function(r){if(false)console.log(n);return function(n){return r+n}}}console.log(nested(99)(1)(2));function structural(n){var r;{let t=7;var e=n;r=function(){return t+e}}return r}console.log(structural(3)());function caught(n){try{throw 4}catch(e){var r=e;return function(){return r+n}}}console.log(caught(6)());function pinned(value){return function(arg){return eval("value")+arg}}console.log(pinned(5)(6));
+function record(t){return{live:function(e){return t+e},dead:function(e){if(false)return t;return e}}}var result=record("R");console.log(result.live("L"),result.dead("D"));function nested(t){return function(e){if(false)console.log(t);return function(t){return e+t}}}console.log(nested(99)(1)(2));function structural(t){var e;{let r=7;var n=t;e=function(){return r+n}}return e}console.log(structural(3)());function caught(t){try{throw 4}catch(n){var e=n;return function(){return e+t}}}console.log(caught(6)());function pinned(value){return function(arg){return eval("value")+arg}}console.log(pinned(5)(6));
 ```
 
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code

@@ -136,6 +136,12 @@ console.log("once"),function(callback){callback(),callback()}(()=>{console.log("
 console.log(`once`),function(callback){callback(),callback()}(()=>{console.log(`twice`)}),function(value){value=2,console.log(value,arguments[0])}(1);
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+console.log("once"),function(n){n(),n()}(()=>{console.log("twice")}),function(n){n=2,console.log(n,arguments[0])}(1);
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -165,10 +171,4 @@ console.log(`once`),function(callback){callback(),callback()}(()=>{console.log(`
 	update(1);
 })();
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true}: code
-
-```
-console.log("once"),function(c){c(),c()}(()=>{console.log("twice")}),function(c){c=2,console.log(c,arguments[0])}(1);
 ```

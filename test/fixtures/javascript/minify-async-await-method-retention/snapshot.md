@@ -71,7 +71,19 @@ console.log({*p(){return x()}}.p());console.log({async p(){return await x()}}.p(
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
 
 ```
-console.log({*p(){return x()}}.p()),console.log({async p(){return await x()}}.p());
+console.log({*p(){return x()}}.p());console.log({async p(){return await x()}}.p());
+```
+
+## prints {"mode":"minify","compress":{"unsafe_arrows":true,"ecma":2020},"mangle":false,"ecma":2020}: code
+
+```
+console.log({*p(){return x()}}.p());console.log((async()=>await x())());
+```
+
+## prints {"mode":"minify","compress":{"arrows":false},"mangle":false,"ecma":2020}: code
+
+```
+console.log({*p(){return x()}}.p());console.log({async p(){return await x()}}.p());
 ```
 
 ## prints {"mode":"copy"}: code
@@ -88,16 +100,4 @@ console.log({
             }
         }.p());
 
-```
-
-## prints {"mode":"minify","compress":{"unsafe_arrows":true,"ecma":2020},"mangle":false,"ecma":2020}: code
-
-```
-console.log({*p(){return x()}}.p()),console.log((async()=>await x())());
-```
-
-## prints {"mode":"minify","compress":{"arrows":false},"mangle":false,"ecma":2020}: code
-
-```
-console.log({*p(){return x()}}.p()),console.log({async p(){return await x()}}.p());
 ```

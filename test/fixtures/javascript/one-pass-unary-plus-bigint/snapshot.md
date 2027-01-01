@@ -124,7 +124,7 @@ function product(a,b){return 1+ +(a*b)}if(typeof BigInt==="function"){try{produc
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function product(a,b){return+(a*b)+1}if("function"==typeof BigInt)try{product(BigInt(2),{valueOf:()=>(console.log("coerce"),BigInt(3))})}catch(e){console.log(e.name)}function numericProduct(value){return 1+2*value}console.log(product(2,3)),console.log(numericProduct(3));
+function product(a,b){return+(a*b)+1}if(typeof BigInt=="function")try{product(BigInt(2),{valueOf:()=>(console.log("coerce"),BigInt(3))})}catch(e){console.log(e.name)}function numericProduct(value){return 1+2*value}console.log(product(2,3)),console.log(numericProduct(3));
 ```
 
 ## prints {"mode":"copy"}: code

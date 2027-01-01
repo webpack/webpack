@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(e)break e",
+		"contains": "9>t&&(n(t),t!==e);t++);return t}function a(e){let t=0;for(;(2>t||e)&&(",
 		"presets": [
 			"default"
 		],

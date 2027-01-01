@@ -185,7 +185,7 @@ let t=[],n=n=>(t.push(n),{value:n});n(`after a class`);{let t=n(`after a functio
 ## prints {"mode":"minify","module":true,"ecma":2015,"compress":{"ecma":2015},"mangle":false}: code
 
 ```
-let log=[],note=value=>(log.push(value),{value});note(`after a class`);{let kept=note(`after a function`)}(()=>{({...note(`after a static block`)})})(),note(`after a constant`),console.log(log.join());
+let log=[],note=value=>(log.push(value),{value});note(`after a class`);{let kept=note(`after a function`)}(()=>{({...note(`after a static block`)})})();note(`after a constant`);console.log(log.join());
 ```
 
 ## prints {"mode":"minify","module":true,"compress":{},"mangle":true}: code

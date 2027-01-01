@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n},n=4;return[e,e]}()[1]());",
+		"contains": "e},e=4;return[n,n]}()[1]());",
 		"presets": [
 			"default"
 		],

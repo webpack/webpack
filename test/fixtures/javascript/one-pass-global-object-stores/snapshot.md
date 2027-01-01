@@ -151,13 +151,13 @@ var x={};x.foo=1;x.a=2*x.foo;console.log(x.foo,x.a);var o={foo:1};o.bar=2;o.baz=
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var x={};x.foo=1,x.a=2*x.foo,console.log(x.foo,x.a);var o={foo:1};o.bar=2,o.baz=3,console.log(o.foo,o.bar+o.bar,o.foo*o.bar*o.baz);function local(value){console.log(1,2,value)}local(3);
+var x={};x.foo=1;x.a=2*x.foo;console.log(x.foo,x.a);var o={foo:1};o.bar=2;o.baz=3;console.log(o.foo,o.bar+o.bar,o.foo*o.bar*o.baz);function local(value){console.log(1,2,value)}local(3);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var x={};x.foo=1,x.a=2*x.foo,console.log(x.foo,x.a);var o={foo:1};o.bar=2,o.baz=3,console.log(o.foo,o.bar+o.bar,o.foo*o.bar*o.baz);function local(o){console.log(1,2,o)}local(3);
+var x={};x.foo=1;x.a=2*x.foo;console.log(x.foo,x.a);var o={foo:1};o.bar=2;o.baz=3;console.log(o.foo,o.bar+o.bar,o.foo*o.bar*o.baz);function local(o){console.log(1,2,o)}local(3);
 ```
 
 ## prints {"mode":"copy"}: code

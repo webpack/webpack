@@ -171,7 +171,7 @@ var log=[],step=1,count=0;!function(text){for(var key in text)count++}(step+++"o
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[],step=1,count=0;!function(t){for(var o in t)count++}(step+++"object"),log.push(count),count=0,function(t){for(var o of t)count++}(step+++"object"),log.push(count);var keys="";!function(t){for(var o in t)keys+=o}("x"+step++),log.push(keys),step+++"",log.push(step),console.log(log.join(","));
+var log=[],step=1,count=0;!function(n){for(var l in n)count++}(step+++"object"),log.push(count),count=0,function(n){for(var l of n)count++}(step+++"object"),log.push(count);var keys="";!function(n){for(var l in n)keys+=l}("x"+step++),log.push(keys),step+++"",log.push(step),console.log(log.join(","));
 ```
 
 ## prints {"mode":"copy"}: code

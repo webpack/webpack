@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "    !function(l){o(\"this\",l),o(l)}(l)}t(3),t(4)",
+		"contains": "!function(e){t(\"this\",e),t(e)}(e)}o(3),o(4),console.log(e.join(\";\"));",
 		"presets": [
 			"default"
 		],

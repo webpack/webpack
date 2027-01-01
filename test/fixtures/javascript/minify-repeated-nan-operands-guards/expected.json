@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "Math.max(1,NaN)),console.log(void 0,1/0,NaN);",
+		"contains": "Math.max(1,NaN));console.log(void 0,1/0,NaN);",
 		"presets": [
 			"default"
 		],

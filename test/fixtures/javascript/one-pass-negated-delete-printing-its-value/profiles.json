@@ -250,11 +250,11 @@
     "shared": null,
     "sourceHash": "6249025941c96aeecae5c11c81739e93e2dd9a07845f89190deda4dc179cc361",
     "control": {
-      "first": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,l,n,c,r,a,g){console.log(config,e,o,l,n,c,r,a,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "first": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,t,n,r,i,a,o,s){console.log(config,e,t,n,r,i,a,o,s)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
       "next": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0()}catch(e){console.log(\"quoted\",e.name,e.message)}",
-      "plain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,l,n,c,r,a,g){console.log(config,e,o,l,n,c,r,a,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
-      "renamed": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,n,c,l,g,t,a){console.log(config,e,o,n,c,l,g,t,a)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
-      "renamePlain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,n,c,l,g,t,a){console.log(config,e,o,n,c,l,g,t,a)})}catch(e){console.log(\"quoted\",e.name,e.message)}"
+      "plain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,t,n,r,i,a,o,s){console.log(config,e,t,n,r,i,a,o,s)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "renamed": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,n,c,t,l,s,g){console.log(config,e,o,n,c,t,l,s,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "renamePlain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,n,c,t,l,s,g){console.log(config,e,o,n,c,t,l,s,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}"
     },
     "engineKind": "function",
     "requiresStable": false
@@ -302,11 +302,11 @@
     "shared": null,
     "sourceHash": "6249025941c96aeecae5c11c81739e93e2dd9a07845f89190deda4dc179cc361",
     "control": {
-      "first": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,l,n,c,r,a,g){console.log(config,e,o,l,n,c,r,a,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "first": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,t,n,r,i,a,o,s){console.log(config,e,t,n,r,i,a,o,s)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
       "next": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0()}catch(e){console.log(\"quoted\",e.name,e.message)}",
-      "plain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,l,n,c,r,a,g){console.log(config,e,o,l,n,c,r,a,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
-      "renamed": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,n,c,l,g,t,a){console.log(config,e,o,n,c,l,g,t,a)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
-      "renamePlain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,n,c,l,g,t,a){console.log(config,e,o,n,c,l,g,t,a)})}catch(e){console.log(\"quoted\",e.name,e.message)}"
+      "plain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,t,n,r,i,a,o,s){console.log(config,e,t,n,r,i,a,o,s)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "renamed": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,n,c,t,l,s,g){console.log(config,e,o,n,c,t,l,s,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}",
+      "renamePlain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(function(e,o,n,c,t,l,s,g){console.log(config,e,o,n,c,t,l,s,g)})}catch(e){console.log(\"quoted\",e.name,e.message)}"
     },
     "engineKind": "function",
     "requiresStable": false
@@ -458,11 +458,11 @@
     "shared": null,
     "sourceHash": "00983abd012d55914519d9f39beb4dc3c4eefe68f0098abf1dbc0a61d37332a9",
     "control": {
-      "first": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,l,n,c,a,r,s){console.log(config,e,o,l,n,c,a,r,s)}})}catch(e){console.log(\"class\",e.name,e.message)}",
-      "next": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0()}catch(e){console.log(\"class\",e.name,e.message)}",
-      "plain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,l,n,c,a,r,s){console.log(config,e,o,l,n,c,a,r,s)}})}catch(e){console.log(\"class\",e.name,e.message)}",
-      "renamed": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,c,n,l,s,a,g){console.log(config,e,o,c,n,l,s,a,g)}})}catch(e){console.log(\"class\",e.name,e.message)}",
-      "renamePlain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,c,n,l,s,a,g){console.log(config,e,o,c,n,l,s,a,g)}})}catch(e){console.log(\"class\",e.name,e.message)}"
+      "first": "function run(c){c+=1,console.log(c)}run(1);let config=3;try{0(class{method(c,o,l,n,e,a,r,s){console.log(config,c,o,l,n,e,a,r,s)}})}catch(c){console.log(\"class\",c.name,c.message)}",
+      "next": "function run(c){c+=1,console.log(c)}run(1);let config=3;try{0()}catch(c){console.log(\"class\",c.name,c.message)}",
+      "plain": "function run(c){c+=1,console.log(c)}run(1);let config=3;try{0(class{method(c,o,l,n,e,a,r,s){console.log(config,c,o,l,n,e,a,r,s)}})}catch(c){console.log(\"class\",c.name,c.message)}",
+      "renamed": "function run(c){c+=1,console.log(c)}run(1);let config=3;try{0(class{method(c,o,n,l,s,e,a,g){console.log(config,c,o,n,l,s,e,a,g)}})}catch(c){console.log(\"class\",c.name,c.message)}",
+      "renamePlain": "function run(c){c+=1,console.log(c)}run(1);let config=3;try{0(class{method(c,o,n,l,s,e,a,g){console.log(config,c,o,n,l,s,e,a,g)}})}catch(c){console.log(\"class\",c.name,c.message)}"
     },
     "engineKind": "class",
     "requiresStable": false
@@ -510,11 +510,11 @@
     "shared": null,
     "sourceHash": "00983abd012d55914519d9f39beb4dc3c4eefe68f0098abf1dbc0a61d37332a9",
     "control": {
-      "first": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,l,n,c,a,r,s){console.log(config,e,o,l,n,c,a,r,s)}})}catch(e){console.log(\"class\",e.name,e.message)}",
-      "next": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0()}catch(e){console.log(\"class\",e.name,e.message)}",
-      "plain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,l,n,c,a,r,s){console.log(config,e,o,l,n,c,a,r,s)}})}catch(e){console.log(\"class\",e.name,e.message)}",
-      "renamed": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,c,n,l,s,a,g){console.log(config,e,o,c,n,l,s,a,g)}})}catch(e){console.log(\"class\",e.name,e.message)}",
-      "renamePlain": "function run(e){e+=1,console.log(e)}run(1);let config=3;try{0(class{method(e,o,c,n,l,s,a,g){console.log(config,e,o,c,n,l,s,a,g)}})}catch(e){console.log(\"class\",e.name,e.message)}"
+      "first": "function run(c){c+=1,console.log(c)}run(1);let config=3;try{0(class{method(c,o,l,n,e,a,r,s){console.log(config,c,o,l,n,e,a,r,s)}})}catch(c){console.log(\"class\",c.name,c.message)}",
+      "next": "function run(c){c+=1,console.log(c)}run(1);let config=3;try{0()}catch(c){console.log(\"class\",c.name,c.message)}",
+      "plain": "function run(c){c+=1,console.log(c)}run(1);let config=3;try{0(class{method(c,o,l,n,e,a,r,s){console.log(config,c,o,l,n,e,a,r,s)}})}catch(c){console.log(\"class\",c.name,c.message)}",
+      "renamed": "function run(c){c+=1,console.log(c)}run(1);let config=3;try{0(class{method(c,o,n,l,s,e,a,g){console.log(config,c,o,n,l,s,e,a,g)}})}catch(c){console.log(\"class\",c.name,c.message)}",
+      "renamePlain": "function run(c){c+=1,console.log(c)}run(1);let config=3;try{0(class{method(c,o,n,l,s,e,a,g){console.log(config,c,o,n,l,s,e,a,g)}})}catch(c){console.log(\"class\",c.name,c.message)}"
     },
     "engineKind": "class",
     "requiresStable": false
@@ -2556,11 +2556,11 @@
     "shared": null,
     "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
     "control": {
-      "first": "var e=1;e+=1;console.log(e);",
+      "first": "var c=1;c+=1;console.log(c);",
       "next": "console.log(2);",
-      "plain": "var e=1;e+=1;console.log(e);",
-      "renamed": "var e=1;e+=1;console.log(e);",
-      "renamePlain": "var e=1;e+=1;console.log(e);"
+      "plain": "var c=1;c+=1;console.log(c);",
+      "renamed": "var c=1;c+=1;console.log(c);",
+      "renamePlain": "var c=1;c+=1;console.log(c);"
     },
     "engineKind": null,
     "requiresStable": false

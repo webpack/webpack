@@ -364,13 +364,13 @@ var log=[];var t1=typeof tf1;{function tf1(){}}log.push(t1+typeof tf1);var t2=tf
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],t1=typeof tf1;{function tf1(){}}log.push(t1+typeof tf1);var t2=tf2;{function tf2(){}}log.push(typeof t2+typeof tf2);for(var t3=typeof tf3,z=0;z<1;z++){function tf3(){}}log.push(t3+typeof tf3);var t4=typeof tf4;try{function tf4(){}}catch(e){}log.push(t4+typeof tf4);var t5=typeof tf5;{function tf5(){}}log.push(t5+typeof tf5);var t6=typeof tf6;{function tf6(){}}log.push(t6+typeof tf6);function w(){return typeof tf7}var t7=w();{function tf7(){}}function f(){var b=typeof inner;{function inner(){}}return b+" "+typeof inner}function zz(){var a;return typeof a}function y(){var q;return typeof q+typeof q}function x(){"use strict";return typeof q+typeof q}log.push(t7+w()),console.log(log.join("|")),console.log(f()),console.log(zz()),console.log(y()),console.log(x());
+var log=[],t1=typeof tf1;{function tf1(){}}log.push(t1+typeof tf1);var t2=tf2;{function tf2(){}}log.push(typeof t2+typeof tf2);for(var t3=typeof tf3,z=0;z<1;z++){function tf3(){}}log.push(t3+typeof tf3);var t4=typeof tf4;try{function tf4(){}}catch(e){}log.push(t4+typeof tf4);var t5=typeof tf5;{function tf5(){}}log.push(t5+typeof tf5);var t6=typeof tf6;{function tf6(){}}log.push(t6+typeof tf6);function w(){return typeof tf7}var t7=w();{function tf7(){}}function f(){var b=typeof inner;{function inner(){}}return b+" "+typeof inner}function zz(){var a;return typeof a}function y(){var q;return typeof q+typeof q}function x(){"use strict";return typeof q+typeof q}log.push(t7+w());console.log(log.join("|"));console.log(f());console.log(zz());console.log(y());console.log(x());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var t=[],f=typeof o;{function o(){}}t.push(f+typeof o);var n=e;{function e(){}}t.push(typeof n+typeof e);for(var u=typeof p,r=0;r<1;r++){function p(){}}t.push(u+typeof p);var c=typeof i;try{function i(){}}catch(h){}t.push(c+typeof i);var y=typeof l;{function l(){}}t.push(y+typeof l);var v=typeof a;{function a(){}}t.push(v+typeof a);var g=typeof s;{function s(){}}t.push(g+typeof s),console.log(t.join("|")),console.log(function(){var t=typeof f;{function f(){}}return t+" "+typeof f}()),console.log("undefined"),console.log("undefinedundefined"),console.log(function(){"use strict";return typeof q+typeof q}());
+var t=[],f=typeof o;{function o(){}}t.push(f+typeof o);var n=e;{function e(){}}t.push(typeof n+typeof e);for(var u=typeof p,r=0;r<1;r++){function p(){}}t.push(u+typeof p);var c=typeof i;try{function i(){}}catch(h){}t.push(c+typeof i);var y=typeof l;{function l(){}}t.push(y+typeof l);var v=typeof a;{function a(){}}t.push(v+typeof a);var g=typeof s;{function s(){}}t.push(g+typeof s);console.log(t.join("|"));console.log(function(){var t=typeof f;{function f(){}}return t+" "+typeof f}());console.log("undefined");console.log("undefinedundefined");console.log(function(){"use strict";return typeof q+typeof q}());
 ```
 
 ## prints {"mode":"copy"}: code

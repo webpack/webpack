@@ -191,7 +191,7 @@ function same(value){return value}function sameOfRest(...values){return values[0
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"passes":3,"pure_getters":true,"unsafe_arrows":true,"unsafe_methods":true},"ecma":2020,"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-function n(n){return n}let a=n=>{try{n()}catch(n){say(n.name)}};a(()=>function(...n){return n[0]}(given)()),a(()=>n(function(n){return()=>say(`made`,n)}(say))()),a(()=>n(say)()),a(()=>n(async function(){}(say))()),a(()=>n(say(given,2))()),a(()=>n(n(()=>{})())(say)()),a(()=>n(()=>{})()),a(()=>say((void say)(say))),n(()=>{})();
+function n(n){return n}let a=n=>{try{n()}catch(n){say(n.name)}};a(()=>function(...n){return n[0]}(given)());a(()=>n(function(n){return()=>say(`made`,n)}(say))());a(()=>n(say)());a(()=>n(async function(){}(say))());a(()=>n(say(given,2))());a(()=>n(n(()=>{})())(say)());a(()=>n(()=>{})());a(()=>say((void say)(say)));n(()=>{})();
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2},"mangle":{"toplevel":true},"toplevel":true,"format":{"comments":"all"}}: code
@@ -199,7 +199,7 @@ function n(n){return n}let a=n=>{try{n()}catch(n){say(n.name)}};a(()=>function(.
 ```
 // A function a pure call hands back is called where it stands, but where what
 // it hands back is no plain function, takes a rest or is passed something else.
-function a(a){return a}let e=a=>{try{a()}catch(a){say(a.name)}};e(()=>function(...a){return a[0]}(given)()),e(()=>a(function(a){return()=>say("made",a)}(say))()),e(()=>a(say)()),e(()=>a(async function(){}(say))()),e(()=>a(say(given,2))()),e(()=>a(a(function(){})())(say)()),e(()=>a(function(){})()),e(()=>say((void say)(say))),a(function(){})();
+function a(a){return a}let e=a=>{try{a()}catch(a){say(a.name)}};e(()=>function(...a){return a[0]}(given)());e(()=>a(function(a){return()=>say("made",a)}(say))());e(()=>a(say)());e(()=>a(async function(){}(say))());e(()=>a(say(given,2))());e(()=>a(a(function(){})())(say)());e(()=>a(function(){})());e(()=>say((void say)(say)));a(function(){})();
 ```
 
 ## prints {"mode":"copy"}: code

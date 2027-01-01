@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only",
+		"contains": "a;let e=[],n=l=>(e.push(l),l);for(let e of[0,\"\",!1,null,void 0,\"x\"]){l",
 		"presets": [
 			"default"
 		],

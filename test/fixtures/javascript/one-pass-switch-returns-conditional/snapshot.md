@@ -144,7 +144,7 @@ function called(kind){return kind===1?String(kind):function(){return kind}}conso
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function name(kind){return kind==="bar"?"PASS":"FAIL"}function read(kind,value){return kind===value?kind+1:kind-1}function called(kind){return kind===1?String(kind):function(){return kind}}console.log(name("bar"),name("baz")),console.log(read(1,1),read(1,2)),console.log(called(1),typeof called(2));
+function name(kind){return kind==="bar"?"PASS":"FAIL"}function read(kind,value){return kind===value?kind+1:kind-1}function called(kind){return kind===1?String(kind):function(){return kind}}console.log(name("bar"),name("baz"));console.log(read(1,1),read(1,2));console.log(called(1),typeof called(2));
 ```
 
 ## prints {"mode":"copy"}: code

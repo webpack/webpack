@@ -1,0 +1,34 @@
+[
+	{
+		"relation": "scaling",
+		"contains": "lib/javascript/deflated-size.js huffmanBits",
+		"presets": [
+			"default"
+		],
+		"why": "a program's letters are measured only while it prints as at most 1,500 characters, so this work is bounded, but at these sizes it still starts or grows"
+	},
+	{
+		"relation": "scaling",
+		"contains": "lib/javascript/deflated-size.js countLengths",
+		"presets": [
+			"default"
+		],
+		"why": "a program's letters are measured only while it prints as at most 1,500 characters, so this work is bounded, but at these sizes it still starts or grows"
+	},
+	{
+		"relation": "scaling",
+		"contains": "lib/javascript/deflated-size.js insert",
+		"presets": [
+			"default"
+		],
+		"why": "a program's letters are measured only while it prints as at most 1,500 characters, so this work is bounded, but at these sizes it still starts or grows"
+	},
+	{
+		"relation": "scaling",
+		"contains": "lib/javascript/deflated-size.js deflatedSize",
+		"presets": [
+			"default"
+		],
+		"why": "a program's letters are measured only while it prints as at most 1,500 characters, so this work is bounded, but at these sizes it still starts or grows"
+	}
+]

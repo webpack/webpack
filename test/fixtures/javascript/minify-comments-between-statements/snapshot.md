@@ -221,7 +221,7 @@ class Retained{value(){return say(1)}}const word=given;say((new Retained).value(
 ```
 // A comment that prints stays with the statement, case or call it stands
 // beside, which then joins or drops less.
-class Retained{value(){return say(1)}}const word=given;say/*! kept */((new Retained).value(),2);say(new(// kept
+class Retained{value(){return say(1)}}const word=given;say/*! kept */((new Retained).value(),2),say(new(// kept
 // kept too
 Object(say(1)).constructor)(1));function early(value){switch(say){case say:if(value)break;say(1);// kept
 break}}function earlyOfGiven(value){switch(value){case value:if(say(value))break;;// kept;
@@ -243,7 +243,7 @@ class Retained{value(){return say(1)}}const word=given;say/*! kept */((new Retai
 ```
 // A comment that prints stays with the statement, case or call it stands
 // beside, which then joins or drops less.
-class e{value(){return say(1)}}given;say/*! kept */((new e).value(),2);say(new(// kept
+class e{value(){return say(1)}}given,say/*! kept */((new e).value(),2),say(new(// kept
 // kept too
 Object(say(1)).constructor)(1));function a(e){switch(say){case say:if(e)break;say(1);// kept
 break}}function s(e){if(e)/* kept */say(1);else say(2),say(0)||say(3),say(4)}a(0),a(1),function(e){switch(e){case e:if(say(e))break;;// kept;

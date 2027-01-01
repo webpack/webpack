@@ -62,7 +62,7 @@ function f(){var a=typeof x;let x=1;return a}function g(){return k}const k=2;h(g
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){var n=typeof t;let t=1;return n}function g(){return k}const k=2;h(g());
+function f(){var o=typeof r;let r=1;return o}function g(){return k}const k=2;h(g());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -234,13 +234,13 @@ function attempt(callback){try{return callback()}catch(error){return error.name}
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function attempt(e){try{return e()}catch(e){return e.name}}function broken(e){switch(e){case 0:let t={};break;case 1:return typeof t}}function fallthrough(e){switch(e){case 0:let t={};case 1:return typeof t}}function closure(e){switch(e){case 0:let t={};return function(){return"object"};case 1:return function(){return typeof t}}}function sameCase(e){switch(e){case 0:return"object";case 1:return 1}}console.log(attempt(function(){return broken(1)}),broken(0),fallthrough(0),attempt(function(){return fallthrough(1)}),closure(0)(),attempt(function(){return closure(1)()}),sameCase(0),sameCase(1));
+function attempt(t){try{return t()}catch(t){return t.name}}function broken(t){switch(t){case 0:let e={};break;case 1:return typeof e}}function fallthrough(t){switch(t){case 0:let e={};case 1:return typeof e}}function closure(t){switch(t){case 0:let e={};return function(){return"object"};case 1:return function(){return typeof e}}}function sameCase(t){switch(t){case 0:return"object";case 1:return 1}}console.log(attempt(function(){return broken(1)}),broken(0),fallthrough(0),attempt(function(){return fallthrough(1)}),closure(0)(),attempt(function(){return closure(1)()}),sameCase(0),sameCase(1));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(e){try{return e()}catch(e){return e.name}}function t(e){switch(e){case 0:let t={};break;case 1:return typeof t}}function n(e){switch(e){case 0:let t={};case 1:return typeof t}}function r(e){switch(e){case 0:let t={};return function(){return"object"};case 1:return function(){return typeof t}}}function u(e){switch(e){case 0:return"object";case 1:return 1}}console.log(e(function(){return t(1)}),t(0),n(0),e(function(){return n(1)}),r(0)(),e(function(){return r(1)()}),u(0),u(1));
+function t(t){try{return t()}catch(t){return t.name}}function e(t){switch(t){case 0:let e={};break;case 1:return typeof e}}function n(t){switch(t){case 0:let e={};case 1:return typeof e}}function r(t){switch(t){case 0:let e={};return function(){return"object"};case 1:return function(){return typeof e}}}function i(t){switch(t){case 0:return"object";case 1:return 1}}console.log(t(function(){return e(1)}),e(0),n(0),t(function(){return n(1)}),r(0)(),t(function(){return r(1)()}),i(0),i(1));
 ```
 
 ## prints {"mode":"copy"}: code

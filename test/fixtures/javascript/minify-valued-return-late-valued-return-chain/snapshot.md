@@ -57,26 +57,19 @@ function choose(value){if(value===0)return null;let result;if(value>2)result=4;e
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-function choose(value){return value===0?null:value>2?4:5}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-function choose(value){if(value===0)return null;let result;if(value>2)result=4;else result=5;return result}
-
+function choose(value){return 0===value?null:2<value?4:5}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false}: code
 
 ```
-function choose(value){return value===0?null:value>2?4:5}
+function choose(value){return 0===value?null:2<value?4:5}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"map":true}: code
 
 ```
-function choose(value){return value===0?null:value>2?4:5}
+function choose(value){return 0===value?null:2<value?4:5}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"map":true}: map
@@ -86,11 +79,18 @@ function choose(value){return value===0?null:value>2?4:5}
 1:9 choose( <- 1:9 choose
 1:16 value){ <- 1:16 value
 1:23 return  <- 1:23
-1:30 value=== <- 1:26 value
-1:38 0? <- 1:34
+1:30 0=== <- 1:34
+1:34 value? <- 1:26 value
 1:40 null: <- 1:43
-1:45 value> <- 1:62 value
-1:51 2? <- 1:68
+1:45 2< <- 1:68
+1:47 value? <- 1:62 value
 1:53 4: <- 1:77
 1:55 5} <- 1:91
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function choose(value){if(value===0)return null;let result;if(value>2)result=4;else result=5;return result}
+
 ```

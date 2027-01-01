@@ -217,7 +217,7 @@ console.log("PASS"),console.log(1),console.log(void 0),console.log("undefined"),
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a=1;console.log("PASS"),console.log(a);function hoisted(){console.log(void 0)}function read(){return"undefined"}function shadowed(){return 7}function captured(){return function(){return void 0}}hoisted(),console.log(read()),console.log(shadowed()),console.log(captured()());
+var a=1;console.log("PASS");console.log(a);function hoisted(){console.log(void 0)}function read(){return"undefined"}function shadowed(){return 7}function captured(){return function(){return void 0}}hoisted();console.log(read());console.log(shadowed());console.log(captured()());
 ```
 
 ## prints {"mode":"copy"}: code

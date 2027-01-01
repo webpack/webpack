@@ -323,6 +323,6 @@ function joinsTests(s,e,t){if(s&&e)switch(t){case 1:say("one")}}function joinsSw
 ```
 // With `evaluate`, `dead_code` and `if_return` off, what an `if` or a `switch`
 // around another holds decides which of them joins.
-function s(s,e,t){s&&e&&t===1&&say("one")}function e(s){if(s)/* kept */say("direct");else say("set")||say("never"),say("inner")}for(var t=say("start")in s.stored=nothing,{});s(1,1,1),s(1,0,1),say("both"),say(1);{let s=say("held");given(s,s)}say("unset"),e(0),e(1),function(s){for(;s;s=nothing){e:if(s)for(let e of s)if(e)break e;say("left")}}([1]);switch(1){case 1:if(say("break before the last"))break;say("never");// kept
+function t(t,e,n){t&&e&&n===1&&say("one")}function e(t){if(t)/* kept */say("direct");else say("set")||say("never"),say("inner")}for(var n=say("start")in t.stored=nothing,{});t(1,1,1);t(1,0,1);say("both");say(1);{let t=say("held");given(t,t)}say("unset");e(0);e(1),function(t){for(;t;t=nothing){e:if(t)for(let e of t)if(e)break e;say("left")}}([1]);switch(1){case 1:if(say("break before the last"))break;say("never");// kept
 break}
 ```

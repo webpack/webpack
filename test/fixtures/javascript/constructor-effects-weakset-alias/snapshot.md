@@ -65,7 +65,7 @@ const p=WeakSet.prototype;p.add=0;try{new WeakSet([{}]);globalThis.result="ok"}c
 ## prints {"print":"jsMinify","ecma":2020}: code
 
 ```
-const p=WeakSet.prototype;p.add=0;try{new WeakSet([{}]),globalThis.result=`ok`}catch{globalThis.result=`caught`}
+const p=WeakSet.prototype;p.add=0;try{new WeakSet([{}]);globalThis.result=`ok`}catch{globalThis.result=`caught`}
 ```
 
 ## prints {"mode":"copy"}: code

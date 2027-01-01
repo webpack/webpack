@@ -50,7 +50,7 @@ x=foo(1,...[,2,,],3);x=new foo(1,...[,2,,],3);
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-x=foo(1,void 0,2,void 0,3),x=new foo(1,void 0,2,void 0,3);
+x=foo(1,void 0,2,void 0,3);x=new foo(1,void 0,2,void 0,3);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -61,7 +61,7 @@ function f(a){var x=(0,a.b);x()}function g(s){var e=(0,eval);e(s)}
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
-function f(a){(0,a.b)()}function g(a){(0,eval)(a)}
+function f(e){(0,e.b)()}function g(e){(0,eval)(e)}
 ```
 
 ## prints {"mode":"copy"}: code

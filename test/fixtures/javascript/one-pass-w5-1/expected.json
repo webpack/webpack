@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e=e=>e===1?\"one\":e===2?\"two\":\"many\",n=e=>e?void 0:",
+		"contains": "e=e=>1===e?\"one\":2===e?\"two\":\"many\",n=e=>e?void 0:2,t=e=>({a:e}.a()?1:",
 		"presets": [
 			"default"
 		],

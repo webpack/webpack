@@ -82,7 +82,7 @@ x = [[f()]];
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-f(),f(),g(),h(),x=[[f()]],f(),g();
+f();f();g();h();x=[[f()]];f();g();
 ```
 
 ## prints {"mode":"copy"}: code

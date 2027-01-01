@@ -190,13 +190,13 @@ class P{#x;m(o){#x in(a=b);#x in(a?b:c);#x in(a,b);#x in(()=>1);(#x in o)+1;!(#x
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-class P{#i;m(i){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in i,#i in i,(#i in i).y,(#i in i)(),a,#i in i,#i in i,a,#i in i||a,a in(#i in i),#i in i in a,#i in i,#i in(#i in i),#i in a+b,#i in(a in b),#i in(a||b),#i in i,(#i in i)`t`}*g(){#i in(yield)}}
+class P{#i;m(y){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in y,#i in y,(#i in y).y,(#i in y)(),a,#i in y,#i in y,a,#i in y||a,a in(#i in y),#i in y in a,#i in y,#i in(#i in y),#i in a+b,#i in(a in b),#i in(a||b),#i in y,(#i in y)`t`}*g(){#i in(yield)}}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-class P{#i;m(i){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in i,#i in i,(#i in i).y,(#i in i)(),a,#i in i,#i in i,a,#i in i||a,a in(#i in i),#i in i in a,#i in i,#i in(#i in i),#i in a+b,#i in(a in b),#i in(a||b),#i in i,(#i in i)`t`}*g(){#i in(yield)}}
+class P{#i;m(y){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in y,#i in y,(#i in y).y,(#i in y)(),a,#i in y,#i in y,a,#i in y||a,a in(#i in y),#i in y in a,#i in y,#i in(#i in y),#i in a+b,#i in(a in b),#i in(a||b),#i in y,(#i in y)`t`}*g(){#i in(yield)}}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
@@ -210,19 +210,19 @@ class P{#x;m(o){#x in(a=b),#x in(a?b:c),#x in(a,b),#x in o,#x in o,(#x in o).y,(
 ```
 /* p */
 class P{#i
-m(i){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in i,#i in i,(#i in i).y,(#i in i)(),a,#i in i,#i in i,a,#i in i||a,a in(#i in i),#i in i in a,#i in i,#i in(#i in i),#i in a+b,#i in(a in b),#i in(a||b),#i in i,(#i in i)`t`}*g(){#i in(yield)}}
+m(y){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in y,#i in y,(#i in y).y,(#i in y)(),a,#i in y,#i in y,a,#i in y||a,a in(#i in y),#i in y in a,#i in y,#i in(#i in y),#i in a+b,#i in(a in b),#i in(a||b),#i in y,(#i in y)`t`}*g(){#i in(yield)}}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-class P{#i;m(i){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in i,#i in i,(#i in i).y,(#i in i)(),a,#i in i,#i in i,a,#i in i||a,a in(#i in i),#i in i in a,#i in i,#i in(#i in i),#i in a+b,#i in(a in b),#i in(a||b),#i in i,(#i in i)`t`}*g(){#i in(yield)}}
+class P{#i;m(y){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in y,#i in y,(#i in y).y,(#i in y)(),a,#i in y,#i in y,a,#i in y||a,a in(#i in y),#i in y in a,#i in y,#i in(#i in y),#i in a+b,#i in(a in b),#i in(a||b),#i in y,(#i in y)`t`}*g(){#i in(yield)}}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-class P{#i;m(i){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in i,#i in i,(#i in i).y,(#i in i)(),a,#i in i,#i in i,a,#i in i||a,a in(#i in i),#i in i in a,#i in i,#i in(#i in i),#i in a+b,#i in(a in b),#i in(a||b),#i in i,(#i in i)`t`}*g(){#i in(yield)}}
+class P{#i;m(y){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in y,#i in y,(#i in y).y,(#i in y)(),a,#i in y,#i in y,a,#i in y||a,a in(#i in y),#i in y in a,#i in y,#i in(#i in y),#i in a+b,#i in(a in b),#i in(a||b),#i in y,(#i in y)`t`}*g(){#i in(yield)}}
 ```
 
 ## prints {"mode":"copy"}: code

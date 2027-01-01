@@ -313,7 +313,7 @@ var object = {
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("PASS"),{prop:function(){console.log(typeof this)}}.prop();var fn=function(){return"ab"};console.log(fn().length,fn()[0]),console.log(function(){var count=arguments.length;return function(value){return value+count}}()(2)),(function(strings){console.log(strings[0])})`tagged`;var object={method:function(){console.log(this===object)}};(0,object.method)(),new function(){console.log("constructed",typeof this)},console.log((object.method.length+1).toFixed(1));
+console.log("PASS"),{prop:function(){console.log(typeof this)}}.prop();var fn=function(){return"ab"};console.log(fn().length,fn()[0]);console.log(function(){var count=arguments.length;return function(value){return value+count}}()(2));(function(strings){console.log(strings[0])})`tagged`;var object={method:function(){console.log(this===object)}};(0,object.method)();new function(){console.log("constructed",typeof this)};console.log((object.method.length+1).toFixed(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -236,13 +236,13 @@ var log=[];function hit(value){log.push("hit"+String(value));return true}functio
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function hit(e){return log.push("hit"+String(e)),!0}function other(e){return log.push("other"+String(e)),!1}function defined(e){if(e!==void 0)hit(e),other(e)}function missing(e){if(e===void 0)hit(e),other(e)}function returns(e){if(e===void 0)return hit(e);other(e)}function loops(e){for(;e===void 0;)e=hit(e);return e}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(e){log.push(String(defined(e))),log.push(String(missing(e))),log.push(String(returns(e))),log.push(String(loops(e)))}),console.log(log.join());
+var log=[];function hit(o){return log.push("hit"+String(o)),!0}function other(o){return log.push("other"+String(o)),!1}function defined(o){if(o!==void 0)hit(o),other(o)}function missing(o){if(o===void 0)hit(o),other(o)}function returns(o){if(o===void 0)return hit(o);other(o)}function loops(o){for(;o===void 0;)o=hit(o);return o}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(o){log.push(String(defined(o))),log.push(String(missing(o))),log.push(String(returns(o))),log.push(String(loops(o)))}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var e=[];function u(u){return e.push("hit"+String(u)),!0}function n(u){return e.push("other"+String(u)),!1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(l){e.push(String(function(e){if(e!==void 0)u(e),n(e)}(l))),e.push(String(function(e){if(e===void 0)u(e),n(e)}(l))),e.push(String(function(e){if(e===void 0)return u(e);n(e)}(l))),e.push(String(function(e){for(;e===void 0;)e=u(e);return e}(l)))}),console.log(e.join());
+var t=[];function e(e){return t.push("hit"+String(e)),!0}function n(e){return t.push("other"+String(e)),!1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(r){t.push(String(function(t){if(t!==void 0)e(t),n(t)}(r))),t.push(String(function(t){if(t===void 0)e(t),n(t)}(r))),t.push(String(function(t){if(t===void 0)return e(t);n(t)}(r))),t.push(String(function(t){for(;t===void 0;)t=e(t);return t}(r)))}),console.log(t.join());
 ```
 
 ## prints {"mode":"copy"}: code

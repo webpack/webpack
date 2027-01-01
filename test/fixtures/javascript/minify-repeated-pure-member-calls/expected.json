@@ -1,15 +1,7 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "Removing the unread calls changes the character counts used to name the remaining object binding."
-	},
-	{
 		"relation": "second pass",
-		"contains": "let l=function(){};[...a],[...a]},globalThis.runRealCall=function(a){r",
+		"contains": "let s=function(){};[...l],[...l]},globalThis.runRealCall=function(l){r",
 		"presets": [
 			"default"
 		],

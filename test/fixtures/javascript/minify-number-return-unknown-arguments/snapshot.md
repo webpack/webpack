@@ -60,7 +60,7 @@ Program[0,127] sourceType="module"
 ## prints {"mode":"minify","compress":{"inline":false,"reduce_funcs":false,"reduce_vars":false},"mangle":false}: code
 
 ```
-!function(){function numeric(value){return+value}console.log(numeric(input())==0,numeric(input())!=0)}();
+!function(){function numeric(value){return+value}console.log(0==numeric(input()),0!=numeric(input()))}();
 ```
 
 ## prints {"mode":"copy"}: code

@@ -134,13 +134,13 @@ var c=1;var calls=[];function log(name){calls.push(name)}function run(x){functio
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var c=1,calls=[];function log(name){calls.push(name)}function run(x){function empty(){}return x>=0&&(c=0),x||(c=2),x&&(c=3),x&&(log("a"),log("b")),x&&log(x>1?"c":"d"),c}console.log(run(0),run(2),calls);
+var c=1,calls=[];function log(name){calls.push(name)}function run(x){function empty(){}return 0<=x&&(c=0),x||(c=2),x&&(c=3),x&&(log("a"),log("b")),x&&log(1<x?"c":"d"),c}console.log(run(0),run(2),calls);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"regionalBindings"}}: code
 
 ```
-var c=1,l=[];function n(c){l.push(c)}function o(l){return l>=0&&(c=0),l||(c=2),l&&(c=3),l&&(n("a"),n("b")),l&&n(l>1?"c":"d"),c}console.log(o(0),o(2),l);
+var c=1,r=[];function n(c){r.push(c)}function o(r){return r>=0&&(c=0),r||(c=2),r&&(c=3),r&&(n("a"),n("b")),r&&n(r>1?"c":"d"),c}console.log(o(0),o(2),r);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"regionalBindings"}}: check

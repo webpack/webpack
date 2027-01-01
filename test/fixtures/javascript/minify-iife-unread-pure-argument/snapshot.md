@@ -197,7 +197,7 @@ function load(module,require){module.exports=function(){for(var base=require.bas
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function load(o,e){o.exports=function(){for(var o=e.base,r=0;r<2;r++)console.log(o+r);return o}()}var first={};load(first,{base:1}),console.log(first.exports);function effect(o,e){e(),o.exports=function(){for(var o=0;o<2;o++)console.log(2+o);return 2}()}var second={};effect(second,function(){console.log("read")}),console.log(second.exports);
+function load(o,e){o.exports=function(){for(var o=e.base,r=0;2>r;r++)console.log(o+r);return o}()}var first={};load(first,{base:1}),console.log(first.exports);function effect(o,e){e(),o.exports=function(){for(var o=0;2>o;o++)console.log(2+o);return 2}()}var second={};effect(second,function(){console.log("read")}),console.log(second.exports);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
@@ -209,7 +209,7 @@ var first={};!function(module,require){module.exports=function(){for(var base=re
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var o={};!function(o,e){o.exports=function(){for(var o=e.base,r=0;r<2;r++)console.log(o+r);return o}()}(o,{base:1}),console.log(o.exports);var e={};!function(o){!function(){o.exports=function(){for(var o=0;o<2;o++)console.log(2+o);return 2}()}(function(){console.log("read")}())}(e),console.log(e.exports);
+var o={};!function(o,e){o.exports=function(){for(var o=e.base,r=0;2>r;r++)console.log(o+r);return o}()}(o,{base:1}),console.log(o.exports);var e={};!function(o){!function(){o.exports=function(){for(var o=0;2>o;o++)console.log(2+o);return 2}()}(function(){console.log("read")}())}(e),console.log(e.exports);
 ```
 
 ## prints {"mode":"copy"}: code

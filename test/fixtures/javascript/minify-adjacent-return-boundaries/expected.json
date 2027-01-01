@@ -1,13 +1,5 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: source character frequencies change after compression, so the next pass chooses different mangled names"
-	},
-	{
 		"relation": "second pass",
 		"contains": "!function(e){var t=function(e){console.log(\"before\",e)};e.swap=functio",
 		"presets": [

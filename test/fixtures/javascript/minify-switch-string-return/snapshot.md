@@ -74,7 +74,7 @@ function match(value){switch(value){case"bar":return"hit";default:return"miss"}}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function match(value){return value==="bar"?"hit":"miss"}console.log(["bar",{toString(){throw Error()}}].map(match));
+function match(value){return"bar"===value?"hit":"miss"}console.log(["bar",{toString(){throw Error()}}].map(match));
 ```
 
 ## prints {"mode":"copy"}: code

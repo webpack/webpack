@@ -56,7 +56,7 @@ a();// x
 
 ```
 a();// x
-/* y */b();\u{10400}x.y,\u{10400}.z;
+/* y */b();\u{10400}x.y;\u{10400}.z;
 ```
 
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code

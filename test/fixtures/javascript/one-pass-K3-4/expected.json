@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function e(o){return Math.max(!o+1,o)}o(0,{a:1}),o(\"x\"),console.log(e(",
+		"contains": "function e(n){return Math.max(!n+1,n)}n(0,{a:1}),n(\"x\"),console.log(e(",
 		"presets": [
 			"default"
 		],

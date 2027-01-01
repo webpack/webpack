@@ -200,7 +200,7 @@ console.log(
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-!function(){function e(e){return e+1}function r(e){return e+2}function n(e){return e+3}globalThis.Service=class{read(r=e){return r}static read(e=r){return e}#e(e=n){return e}readPrivate(){return this.#e()}}}();const first=new Service,second=new Service;console.log(first.read()===second.read(),first.read()(1));console.log(Service.read()===Service.read(),Service.read()(1));console.log(first.readPrivate()===second.readPrivate(),first.readPrivate()(1));
+!function(){function t(t){return t+1}function e(t){return t+2}function n(t){return t+3}globalThis.Service=class{read(e=t){return e}static read(t=e){return t}#e(t=n){return t}readPrivate(){return this.#e()}}}();const first=new Service,second=new Service;console.log(first.read()===second.read(),first.read()(1));console.log(Service.read()===Service.read(),Service.read()(1));console.log(first.readPrivate()===second.readPrivate(),first.readPrivate()(1));
 ```
 
 ## prints {"mode":"copy"}: code

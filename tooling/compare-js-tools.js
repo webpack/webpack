@@ -1229,7 +1229,11 @@ const EXPECTED = [
 			'ba:t}=await import("container/a")',
 			"test/configCases/container/circular/index.js"
 		],
-		["a,x:b},b:[c,n]},...[x,f,i]){}", "acorn corpus: tests-harmony.js"]
+		["a,x:b},b:[c,n]},...[x,f,i]){}", "acorn corpus: tests-harmony.js"],
+		[
+			'n from"./esm";import{box}from"./box";let{double:e}=n',
+			"test/configCases/parsing/walk-syntax-tree/destructure.js"
+		]
 	].map(([contains, source]) => ({
 		relation: "idempotence",
 		contains,

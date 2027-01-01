@@ -45,6 +45,12 @@ export const value =
 export const value=function(r){return-r}(0||(globalThis.a,globalThis.b));
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
+
+```
+export const value=-(globalThis.a,globalThis.b);
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -52,10 +58,4 @@ export const value = (function (r) {
 	return -r;
 })(0 || (globalThis.a, globalThis.b));
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
-
-```
-export const value=-(globalThis.a,globalThis.b);
 ```

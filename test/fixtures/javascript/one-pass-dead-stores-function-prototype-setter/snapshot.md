@@ -140,19 +140,19 @@ var hits=0;Object.defineProperty(Function.prototype,"y",{set(value){hits+=value}
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var e=0;Object.defineProperty(Function.prototype,"y",{set(t){e+=t},configurable:!0}),function(){}.y=2,(()=>0).y=3,Object.defineProperty(Function.prototype,"z",{set(t){e+=t},configurable:!0}),function(){}.z=4,console.log(e),delete Function.prototype.y,delete Function.prototype.z;
+var e=0;Object.defineProperty(Function.prototype,"y",{set(t){e+=t},configurable:!0}),function(){}.y=2;(()=>0).y=3;Object.defineProperty(Function.prototype,"z",{set(t){e+=t},configurable:!0}),function(){}.z=4;console.log(e);delete Function.prototype.y;delete Function.prototype.z;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var hits=0;Object.defineProperty(Function.prototype,"y",{set(value){hits+=value},configurable:!0}),function(){}.y=2,(()=>0).y=3,Object.defineProperty(Function.prototype,"z",{set(value){hits+=value},configurable:!0}),function(){}.z=4,console.log(hits),delete Function.prototype.y,delete Function.prototype.z;
+var hits=0;Object.defineProperty(Function.prototype,"y",{set(value){hits+=value},configurable:!0}),function(){}.y=2;(()=>0).y=3;Object.defineProperty(Function.prototype,"z",{set(value){hits+=value},configurable:!0}),function(){}.z=4;console.log(hits);delete Function.prototype.y;delete Function.prototype.z;
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var hits=0;Object.defineProperty(Function.prototype,"y",{set(value){hits+=value},configurable:!0}),function(){}.y=2,(()=>0).y=3,Object.defineProperty(Function.prototype,"z",{set(value){hits+=value},configurable:!0}),function(){}.z=4,console.log(hits),delete Function.prototype.y,delete Function.prototype.z;
+var hits=0;Object.defineProperty(Function.prototype,"y",{set(value){hits+=value},configurable:!0}),function(){}.y=2;(()=>0).y=3;Object.defineProperty(Function.prototype,"z",{set(value){hits+=value},configurable:!0}),function(){}.z=4;console.log(hits);delete Function.prototype.y;delete Function.prototype.z;
 ```
 
 ## prints {"mode":"copy"}: code

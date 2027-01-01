@@ -275,25 +275,25 @@ globalThis.held="global";let log=[],note=value=>log.push(String(value));for(let 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code
 
 ```
-globalThis.held="global";const log=[],note=n=>log.push(String(n));function inSwitch(n){switch(n){case 1:function o(){return 7}note(o())}note(held)}function inBlock(n){note(n);{function o(){return 8}note(o()+o())}note(typeof held)}function inLoop(n){for(let o of n){note(e()+e());function e(){return 9}}note(held)}function inCatch(n){try{throw{held:5}}catch({held:o}){switch(n){case 1:function e(){return 6}note(e())}}note(held)}for(let n of[1,2])inSwitch(n),inBlock(n),inLoop([n]),inCatch(n);console.log(log.join());
+globalThis.held="global";const log=[],note=e=>log.push(String(e));function inSwitch(e){switch(e){case 1:function t(){return 7}note(t())}note(held)}function inBlock(e){note(e);{function t(){return 8}note(t()+t())}note(typeof held)}function inLoop(e){for(let t of e){note(n()+n());function n(){return 9}}note(held)}function inCatch(e){try{throw{held:5}}catch({held:t}){switch(e){case 1:function n(){return 6}note(n())}}note(held)}for(let e of[1,2])inSwitch(e),inBlock(e),inLoop([e]),inCatch(e);console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"keepFnames":true}}: code
 
 ```
-globalThis.held="global";const log=[],note=n=>log.push(String(n));function inSwitch(n){{let held=4;switch(n){case 1:function held(){return 7}note(held())}}note(held)}function inBlock(n){{const held=n;note(held);{function held(){return 8}note(held()+held())}}note(typeof held)}function inLoop(n){for(const held of n){note(held()+held());function held(){return 9}}note(held)}function inCatch(n){try{throw{held:5}}catch({held}){switch(n){case 1:function held(){return 6}note(held())}}note(held)}for(let n of[1,2])inSwitch(n),inBlock(n),inLoop([n]),inCatch(n);console.log(log.join());
+globalThis.held="global";const log=[],note=o=>log.push(String(o));function inSwitch(o){{let held=4;switch(o){case 1:function held(){return 7}note(held())}}note(held)}function inBlock(o){{const held=o;note(held);{function held(){return 8}note(held()+held())}}note(typeof held)}function inLoop(o){for(const held of o){note(held()+held());function held(){return 9}}note(held)}function inCatch(o){try{throw{held:5}}catch({held}){switch(o){case 1:function held(){return 6}note(held())}}note(held)}for(let o of[1,2])inSwitch(o),inBlock(o),inLoop([o]),inCatch(o);console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":{"keepFnames":true}}: code
 
 ```
-globalThis.held="global";const log=[];const note=n=>log.push(String(n));function inSwitch(n){{let held=4;switch(n){case 1:function held(){return 7}note(held())}}note(held)}function inBlock(n){{const held=n;note(held);{function held(){return 8}note(held()+held())}}note(typeof held)}function inLoop(n){for(const held of n){{note(held()+held());function held(){return 9}}}note(held)}function inCatch(n){try{throw{held:5}}catch({held}){switch(n){case 1:function held(){return 6}note(held())}}note(held)}for(const n of[1,2]){inSwitch(n);inBlock(n);inLoop([n]);inCatch(n)}console.log(log.join());
+globalThis.held="global";const log=[];const note=t=>log.push(String(t));function inSwitch(t){{let held=4;switch(t){case 1:function held(){return 7}note(held())}}note(held)}function inBlock(t){{const held=t;note(held);{function held(){return 8}note(held()+held())}}note(typeof held)}function inLoop(t){for(const held of t){{note(held()+held());function held(){return 9}}}note(held)}function inCatch(t){try{throw{held:5}}catch({held}){switch(t){case 1:function held(){return 6}note(held())}}note(held)}for(const t of[1,2]){inSwitch(t);inBlock(t);inLoop([t]);inCatch(t)}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"reserved":["held"]}}: code
 
 ```
-globalThis.held="global";const log=[],note=n=>log.push(String(n));function inSwitch(n){{let held=4;switch(n){case 1:function held(){return 7}note(held())}}note(held)}function inBlock(n){{const held=n;note(held);{function held(){return 8}note(held()+held())}}note(typeof held)}function inLoop(n){for(const held of n){note(held()+held());function held(){return 9}}note(held)}function inCatch(n){try{throw{held:5}}catch({held}){switch(n){case 1:function held(){return 6}note(held())}}note(held)}for(let n of[1,2])inSwitch(n),inBlock(n),inLoop([n]),inCatch(n);console.log(log.join());
+globalThis.held="global";const log=[],note=o=>log.push(String(o));function inSwitch(o){{let held=4;switch(o){case 1:function held(){return 7}note(held())}}note(held)}function inBlock(o){{const held=o;note(held);{function held(){return 8}note(held()+held())}}note(typeof held)}function inLoop(o){for(const held of o){note(held()+held());function held(){return 9}}note(held)}function inCatch(o){try{throw{held:5}}catch({held}){switch(o){case 1:function held(){return 6}note(held())}}note(held)}for(let o of[1,2])inSwitch(o),inBlock(o),inLoop([o]),inCatch(o);console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

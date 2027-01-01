@@ -134,7 +134,7 @@ function missing(value){return typeof value==="undefined"||value===null}function
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function missing(value){return value==null}function present(value){return value!=null}function guarded(value){return value!=null?value.length:-1}function undeclared(){return"u"<typeof notDeclaredAnywhere||notDeclaredAnywhere===null}var values=[void 0,null,0,"","set"];console.log(values.map(missing),values.map(present),values.map(guarded),undeclared());
+function missing(value){return value==null}function present(value){return value!=null}function guarded(value){return value==null?-1:value.length}function undeclared(){return"u"<typeof notDeclaredAnywhere||notDeclaredAnywhere===null}var values=[void 0,null,0,"","set"];console.log(values.map(missing),values.map(present),values.map(guarded),undeclared());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code

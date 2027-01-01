@@ -144,7 +144,7 @@ function constant(){const f=function named(){return named};function check(){retu
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(){let f=function named(){return named};function check(){return f()}return check()===check()}()),console.log(function(){let f=function named(){return named};function check(){return f()}return check()===check()}()),console.log(function(){var f=function named(){return named};function check(){return f()}return check()===check()}());
+console.log(function(){let f=function named(){return named};function check(){return f()}return check()===check()}());console.log(function(){let f=function named(){return named};function check(){return f()}return check()===check()}());console.log(function(){var f=function named(){return named};function check(){return f()}return check()===check()}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

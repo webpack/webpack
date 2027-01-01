@@ -114,7 +114,7 @@ function f(a,b){if(a)return g(b);else return a;function g(x){return x+1}h(g,g)}f
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-function f(a,b){return a&&b+1}function k(a,b){return a===1&&b(g,g);function g(x){return x+1}}function h(){}console.log(f(1,2),f(0,2),k(1,()=>3),k(2));
+function f(a,b){return a&&b+1}function k(a,b){return 1===a&&b(g,g);function g(x){return x+1}}function h(){}console.log(f(1,2),f(0,2),k(1,()=>3),k(2));
 ```
 
 ## prints {"mode":"copy"}: code

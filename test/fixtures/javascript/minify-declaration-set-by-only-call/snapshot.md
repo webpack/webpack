@@ -365,7 +365,7 @@ let top;function setTop(){top="123",console.log(top)}setTop(),console.log(top+=1
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-let top;function setTop(){top="123",console.log(top)}setTop(),console.log(top+=1,top+=2),function(){var o=1;console.log(o),console.log(o)}(),function(){let o;function e(){o=1,console.log(o)}e(),o=2,e(),console.log(o)}(),function(){let o;function e(){o=1}e(),console.log(o,typeof e)}();{let o;console.log(o),o=1,console.log(o)}console.log(1),console.log(void 0);{let o;o=(console.log(o),2),console.log(o)}{let o;!function(e=console.log(o)){o=1,console.log(e,o)}()}
+let top;function setTop(){top="123",console.log(top)}setTop(),console.log(top+=1,top+=2),function(){var t=1;console.log(t),console.log(t)}(),function(){let t;function e(){t=1,console.log(t)}e(),t=2,e(),console.log(t)}(),function(){let t;function e(){t=1}e(),console.log(t,typeof e)}();{let t;console.log(t),t=1,console.log(t)}console.log(1),console.log(void 0);{let t;t=(console.log(t),2),console.log(t)}{let t;!function(e=console.log(t)){t=1,console.log(e,t)}()}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

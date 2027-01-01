@@ -75,14 +75,14 @@ Program[0,148] sourceType="module"
 (function(){init(function(){});var LONG_NAME="transition";function g(a){return a===LONG_NAME?1:a===LONG_NAME+1?2:LONG_NAME}window.g=g;window.h=g})();
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+!function(){init(function(){});function g(a){return"transition"===a?1:"transition1"===a?2:"transition"}window.g=g,window.h=g}();
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 (function(){init(function(){});var LONG_NAME="transition";function g(a){return a===LONG_NAME?1:a===LONG_NAME+1?2:LONG_NAME}window.g=g;window.h=g})()
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-!function(){init(function(){});function g(a){return a==="transition"?1:a==="transition1"?2:"transition"}window.g=g,window.h=g}();
 ```

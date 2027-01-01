@@ -1,10 +1,10 @@
 [
-  {
-    "relation": "second pass",
-    "contains": "if(mark(\"a\"),e)return",
-    "presets": [
-      "default"
-    ],
-    "why": "The implicit terminal return fold is limited to unmangled functions because the broader mangled form increased gzip sizes. Compression alone on the second pass has mangling disabled and joins this pair of guards."
-  }
+	{
+		"relation": "second pass",
+		"contains": "if(mark(\"a\"),f)return mark(\"b\"),1;if(mark(\"c\"),g)return mark(\"d\"),2}fu",
+		"presets": [
+			"default"
+		],
+		"why": "The implicit terminal return fold is limited to unmangled functions because the broader mangled form increased gzip sizes. Compression alone on the second pass has mangling disabled and joins this pair of guards."
+	}
 ]

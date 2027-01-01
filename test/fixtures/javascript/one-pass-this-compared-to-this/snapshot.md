@@ -93,13 +93,13 @@ var o={u:function(){return this===this},v:function(){return this!==this}};consol
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var o={u:function(){return this==this},v:function(){return this!=this}};console.log(o.u(),o.v()),console.log(o.u.call(1),o.v.call("a"),o.u.call(void 0));
+var o={u:function(){return this==this},v:function(){return this!=this}};console.log(o.u(),o.v());console.log(o.u.call(1),o.v.call("a"),o.u.call(void 0));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var o={u:function(){return this==this},v:function(){return this!=this}};console.log(o.u(),o.v()),console.log(o.u.call(1),o.v.call("a"),o.u.call(void 0));
+var o={u:function(){return this==this},v:function(){return this!=this}};console.log(o.u(),o.v());console.log(o.u.call(1),o.v.call("a"),o.u.call(void 0));
 ```
 
 ## prints {"mode":"copy"}: code

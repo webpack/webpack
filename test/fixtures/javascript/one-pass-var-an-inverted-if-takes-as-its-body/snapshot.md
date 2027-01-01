@@ -95,7 +95,7 @@ var seen=[];function y(f){return f(),0}function g(){var p=seen.push.bind(seen);i
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var seen=[];function y(n){return n(),0}function g(){var n=seen.push.bind(seen);if(!y(function(){n(e++)}))var e}g(),console.log(seen);
+var seen=[];function y(s){return s(),0}function g(){var s=seen.push.bind(seen);if(!y(function(){s(e++)}))var e}g(),console.log(seen);
 ```
 
 ## prints {"mode":"copy"}: code

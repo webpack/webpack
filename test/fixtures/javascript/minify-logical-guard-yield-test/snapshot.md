@@ -98,7 +98,7 @@ var log=[];function*tested(){(yield 1)||log.push("ran")}var generator=tested();i
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function*tested(){(yield 1)||log.push(`ran`)}var generator=tested();if(log.push(generator.next().value),generator.next(0),log.length>9)throw Error(`unreached`);console.log(log.join());
+var log=[];function*tested(){(yield 1)||log.push(`ran`)}var generator=tested();if(log.push(generator.next().value),generator.next(0),9<log.length)throw Error(`unreached`);console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

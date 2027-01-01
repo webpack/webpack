@@ -168,7 +168,7 @@ var log=[];log.push(`1000`),function(){function shared(value){return value}funct
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"passedPrimitiveArgumentData"}}: code
 
 ```
-var e=[];function r(e){return e}function n(){return{read:r}}e.push("1000"),e.push(n().read===n().read),console.log(e.join());
+var o=[];function r(o){return o}function n(){return{read:r}}o.push("1000"),o.push(n().read===n().read),console.log(o.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"passedPrimitiveArgumentData"}}: check

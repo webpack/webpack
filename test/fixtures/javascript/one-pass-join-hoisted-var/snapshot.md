@@ -112,7 +112,7 @@ console.log(void 0,void 0,8,void 0,7),console.log(["3",void 0,"undefined"]);
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seven=7,eight=8,a,x,z;function inner(){var hidden;return["3",void 0,typeof hidden]}console.log(a,x,eight,z,seven),console.log(inner());
+var seven=7,eight=8,a,x,z;function inner(){var hidden;return["3",void 0,typeof hidden]}console.log(a,x,eight,z,seven);console.log(inner());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -87,7 +87,7 @@ var calls=[];function finallyNotify(m){calls.push(m)}(function(m){for(var i=0;i<
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var calls=[];function finallyNotify(l){calls.push(l)}!function(l){for(var i=0;i<2&&i<30;i++)finallyNotify(l)}("note {calls.push('block')} end"),console.log(calls);
+var calls=[];function finallyNotify(l){calls.push(l)}!function(l){for(var n=0;n<2&&n<30;n++)finallyNotify(l)}("note {calls.push('block')} end"),console.log(calls);
 ```
 
 ## prints {"mode":"copy"}: code

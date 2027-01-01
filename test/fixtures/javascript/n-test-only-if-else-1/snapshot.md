@@ -116,7 +116,7 @@ var log=[];function f(v){log.push(v);return v}for(var i=0;i<2;i++){if(i)for(var 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function f(v){return log.push(v),v}for(var i=0;i<2;i++)if(i)for(var j=0;j<1;j++)f(1);else f(3);log.length?f(4):f(5),console.log(log.join());
+var log=[];function f(v){return log.push(v),v}for(var i=0;i<2;i++)if(i)for(var j=0;j<1;j++)f(1);else f(3);log.length?f(4):f(5);console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

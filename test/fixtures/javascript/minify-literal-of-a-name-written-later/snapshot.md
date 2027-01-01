@@ -223,7 +223,7 @@ var log=[];function run(callback){callback()}function copied(value){const before
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function run(e){e()}function copied(e){let o={before:e};return run(()=>{e="after"}),log.push(e),o}function counted(e){let o=[e];return e++,log.push(o.join()),e}function joined(e){var o={text:e+""};return e.push("later"),o}function nested(e){let o={before:e};return run(()=>{e="nested"}),log.push(e),o}console.log(copied("copied").before,counted(1),joined(["joined"]).text,nested("first").before,log.join());
+var log=[];function run(r){r()}function copied(r){let t={before:r};return run(()=>{r="after"}),log.push(r),t}function counted(r){let t=[r];return r++,log.push(t.join()),r}function joined(r){var t={text:r+""};return r.push("later"),t}function nested(r){let t={before:r};return run(()=>{r="nested"}),log.push(r),t}console.log(copied("copied").before,counted(1),joined(["joined"]).text,nested("first").before,log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

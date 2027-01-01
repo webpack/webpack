@@ -72,7 +72,7 @@ function select(){const make=key=>data=>data[key];const read=make("item");const 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(100),console.log(100);
+console.log(100);console.log(100);
 ```
 
 ## prints {"mode":"copy"}: code

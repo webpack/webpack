@@ -125,19 +125,19 @@ var leaked=1;var alias=this;var next=alias;console.log(next.leaked,"leaked"in al
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-var leaked=1,alias=this,next=alias,read;console.log(next.leaked,"leaked"in alias),console.log(this.leaked,this.hasOwnProperty("leaked"));var key="leaked";console.log(this[key],Object.keys(this).indexOf("leaked")!==-1);var found=0;for(var name in this)name==="leaked"&&found++;console.log(found),({leaked:read}=this),console.log(read);
+var leaked=1,alias=this,next=alias,read;console.log(next.leaked,"leaked"in alias);console.log(this.leaked,this.hasOwnProperty("leaked"));var key="leaked";console.log(this[key],-1!==Object.keys(this).indexOf("leaked"));var found=0;for(var name in this)name==="leaked"&&found++;console.log(found);({leaked:read}=this);console.log(read);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var leaked=1,alias=this,next=alias,read;console.log(next.leaked,"leaked"in alias),console.log(this.leaked,this.hasOwnProperty("leaked"));var key="leaked";console.log(this[key],Object.keys(this).indexOf("leaked")!==-1);var found=0;for(var name in this)name==="leaked"&&found++;console.log(found),({leaked:read}=this),console.log(read);
+var leaked=1,alias=this,next=alias,read;console.log(next.leaked,"leaked"in alias);console.log(this.leaked,this.hasOwnProperty("leaked"));var key="leaked";console.log(this[key],-1!==Object.keys(this).indexOf("leaked"));var found=0;for(var name in this)name==="leaked"&&found++;console.log(found);({leaked:read}=this);console.log(read);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-var leaked=1,alias=this,next=alias,read;console.log(next.leaked,"leaked"in alias),console.log(this.leaked,this.hasOwnProperty("leaked"));var key="leaked";console.log(this[key],Object.keys(this).indexOf("leaked")!==-1);var found=0;for(var name in this)name==="leaked"&&found++;console.log(found),({leaked:read}=this),console.log(read);
+var leaked=1,alias=this,next=alias,read;console.log(next.leaked,"leaked"in alias);console.log(this.leaked,this.hasOwnProperty("leaked"));var key="leaked";console.log(this[key],-1!==Object.keys(this).indexOf("leaked"));var found=0;for(var name in this)name==="leaked"&&found++;console.log(found);({leaked:read}=this);console.log(read);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code

@@ -310,7 +310,7 @@ const make=e=>{var o=class extends Error{},l;return e(l=class{constructor(e){thi
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-let e=(e=>{var o=class extends Error{},t;return e(t=class{constructor(e){this.value=e||5}fail(){throw new o(this.value)}},o),t})(()=>{});console.log((new e).value,new e(2).value);try{new e(3).fail()}catch(e){console.log(e.message)}console.log((()=>{let e;e=typeof e;let o,t=(o=1)+1,l=()=>l;return[e,o,t,l()===l].join()})()),console.log((e=>{let o=()=>o;for(;e>0;e--);return typeof o()})(2)),console.log(3);
+let e=(e=>{var o=class extends Error{},t;return e(t=class{constructor(e){this.value=e||5}fail(){throw new o(this.value)}},o),t})(()=>{});console.log((new e).value,new e(2).value);try{new e(3).fail()}catch(e){console.log(e.message)}console.log((()=>{let e;e=typeof e;let o,t=(o=1)+1,l=()=>l;return[e,o,t,l()===l].join()})());console.log((e=>{let o=()=>o;for(;e>0;e--);return typeof o()})(2));console.log(3);
 ```
 
 ## prints {"mode":"copy"}: code

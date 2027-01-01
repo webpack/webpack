@@ -145,19 +145,19 @@ function same(value){return[value===undefined?void 0:value,value!==null?value:nu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function same(value){return[value,value,value+"!"]}function kept(value,other){return[value===0?0:value,value===1?2:value,value===other?other:value]}console.log(same(void 0),same(null),same("x"),same(3)),console.log(kept(-0,1),kept(1,1),kept(2,2)),console.log(Object.is(kept(-0,1)[0],0));
+function same(value){return[value,value,value+"!"]}function kept(value,other){return[value!==0?value:0,value!==1?value:2,value!==other?value:other]}console.log(same(void 0),same(null),same("x"),same(3)),console.log(kept(-0,1),kept(1,1),kept(2,2)),console.log(Object.is(kept(-0,1)[0],0));
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function same(e){return[e,e,e+"!"]}function kept(e,l){return[e===0?0:e,e===1?2:e,e===l?l:e]}console.log(same(void 0),same(null),same("x"),same(3)),console.log(kept(-0,1),kept(1,1),kept(2,2)),console.log(Object.is(kept(-0,1)[0],0));
+function same(n){return[n,n,n+"!"]}function kept(n,e){return[n===0?0:n,n===1?2:n,n===e?e:n]}console.log(same(void 0),same(null),same("x"),same(3)),console.log(kept(-0,1),kept(1,1),kept(2,2)),console.log(Object.is(kept(-0,1)[0],0));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-function same(value){return[value,value,value+"!"]}function kept(value,other){return[value===0?0:value,value===1?2:value,value===other?other:value]}console.log(same(void 0),same(null),same("x"),same(3)),console.log(kept(-0,1),kept(1,1),kept(2,2)),console.log(Object.is(kept(-0,1)[0],0));
+function same(value){return[value,value,value+"!"]}function kept(value,other){return[value!==0?value:0,value!==1?value:2,value!==other?value:other]}console.log(same(void 0),same(null),same("x"),same(3)),console.log(kept(-0,1),kept(1,1),kept(2,2)),console.log(Object.is(kept(-0,1)[0],0));
 ```
 
 ## prints {"mode":"copy"}: code

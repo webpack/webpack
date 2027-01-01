@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "!=null?t.handler(2):void 0}var f={count:0,get next(){return{value:++th",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

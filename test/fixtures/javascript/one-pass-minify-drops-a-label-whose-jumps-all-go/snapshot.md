@@ -249,9 +249,9 @@ var log=[];function dead(x){a:{if(false)break a;log.push("dead",x)}}function las
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];log.push("dead",1),log.push("last",1);var x=0;ab:for(;;)for(;;){if(x)break ab;log.push("prefixed"),x=1}log.push("after",x),log.push("break a"),log.push("quoted",1);a:{
+var log=[];log.push("dead",1);log.push("last",1);var x=0;ab:for(;;)for(;;){if(x)break ab;log.push("prefixed");x=1}log.push("after",x);log.push("break a");log.push("quoted",1);a:{
 /*! kept */
-if(0)break a;log.push("commented",1)}log.push("kept",0),console.log(log.join());
+if(0)break a;log.push("commented",1)}log.push("kept",0);console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -265,9 +265,9 @@ if(0)break a;log.push("commented",x)}}function kept(x){x||log.push("kept",x)}dea
 ## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
 
 ```
-var e=[];e.push("dead",1),e.push("last",1),function(a){a:for(;;)for(;;){if(a)break a;e.push("prefixed"),a=1}e.push("after",a)}(0),e.push("break a"),e.push("quoted",1);e:{
+var e=[];e.push("dead",1);e.push("last",1),function(a){a:for(;;)for(;;){if(a)break a;e.push("prefixed");a=1}e.push("after",a)}(0);e.push("break a");e.push("quoted",1);e:{
 /*! kept */
-if(0)break e;e.push("commented",1)}e.push("kept",0),console.log(e.join());
+if(0)break e;e.push("commented",1)}e.push("kept",0);console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

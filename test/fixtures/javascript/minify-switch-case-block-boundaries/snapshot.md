@@ -222,7 +222,7 @@ target(1);
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-"use strict";function lexical(value){switch(value){case 1:console.log("inner");break;default:console.log("outer")}}function nested(value){console.log(value===1?"nested one":"nested default")}function target(value){if(value===1){for(var i=0;i<2;i++){console.log(i);break}console.log("after loop")}else console.log("target default")}this.lexical=lexical,this.nested=nested,this.target=target,lexical(0),lexical(1),nested(0),nested(1),target(0),target(1);
+"use strict";function lexical(value){switch(value){case 1:console.log("inner");break;default:console.log("outer")}}function nested(value){console.log(value===1?"nested one":"nested default")}function target(value){if(value===1){for(var i=0;i<2;i++){console.log(i);break}console.log("after loop")}else console.log("target default")}this.lexical=lexical;this.nested=nested;this.target=target;lexical(0);lexical(1);nested(0);nested(1);target(0);target(1);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code

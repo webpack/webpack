@@ -111,7 +111,7 @@ var target={name:"target",read:function(){return this&&this.name==="target"?this
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var target={name:"target",read:function(){return this&&this.name==="target"?this.name:"unbound"}};function unbound(object){return(0,object.read)()}function bound(object){let method=object.read;return object.read()+","+method()}console.log(unbound(target),bound(target));
+var target={name:"target",read:function(){return this&&"target"===this.name?this.name:"unbound"}};function unbound(object){return(0,object.read)()}function bound(object){let method=object.read;return object.read()+","+method()}console.log(unbound(target),bound(target));
 ```
 
 ## prints {"mode":"copy"}: code

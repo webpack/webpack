@@ -90,7 +90,13 @@ async function foo(x){for await(a of x){}for await(var b of x){}for await(let c 
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify","sourceType":"script","module":false}: code
 
 ```
-async function foo(o){for await(a of o);for await(var f of o);for await(let f of o);for await(let f of o);}const bar=async o=>{for await(a of o);for await(var f of o);for await(let f of o);for await(let f of o);};
+async function foo(f){for await(a of f);for await(var o of f);for await(let o of f);for await(let o of f);}const bar=async f=>{for await(a of f);for await(var o of f);for await(let o of f);for await(let o of f);};
+```
+
+## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
+
+```
+async function foo(f){for await(a of f);for await(var o of f);for await(let o of f);for await(let o of f);}const bar=async f=>{for await(a of f);for await(var o of f);for await(let o of f);for await(let o of f);};
 ```
 
 ## prints {"mode":"copy"}: code
@@ -110,10 +116,4 @@ async function foo(o){for await(a of o);for await(var f of o);for await(let f of
             for await (const d of x) {}
         }
     
-```
-
-## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
-
-```
-async function foo(o){for await(a of o);for await(var f of o);for await(let f of o);for await(let f of o);}const bar=async o=>{for await(a of o);for await(var f of o);for await(let f of o);for await(let f of o);};
 ```

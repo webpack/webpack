@@ -801,6 +801,33 @@ const checkProgram = async ({ code: source, module: isModule }, optionSets) => {
 		}
 		return readsFunctionText;
 	};
+	/**
+	 * By default what only throws goes where nothing reads it, as with swc and
+	 * oxc: fewer errors are printed, all of them where the option keeps those.
+	 * @param {MinifyOptions} options the options it was minified with
+	 * @param {string} printed what the output printed
+	 * @returns {Promise<boolean>} whether that alone is what the output prints otherwise
+	 */
+	const dropsUnreadThrow = async (options, printed) => {
+		const { compress } = options;
+		const errorsIn = (/** @type {string} */ text) =>
+			text.split(/<\w*Error>/).length;
+		if (
+			compress === false ||
+			(typeof compress === "object" && compress.pure_conversions === false) ||
+			errorsIn(printed) >= errorsIn(expected)
+		) {
+			return false;
+		}
+		const kept = await write(source, {
+			...options,
+			compress: {
+				...(typeof compress === "object" && compress),
+				pure_conversions: false
+			}
+		});
+		return (await run(kept, isModule)) === expected;
+	};
 	const tree = parseAcornUnlessDefect(source, isModule, false);
 	const read = tree && normalize(tree);
 	/** @type {Set<string>} */
@@ -865,7 +892,8 @@ const checkProgram = async ({ code: source, module: isModule }, optionSets) => {
 		if (
 			printed !== expected &&
 			!refusedByEngine(code, isModule) &&
-			!(await foldsFunctionText(options))
+			!(await foldsFunctionText(options)) &&
+			!(await dropsUnreadThrow(options, printed))
 		) {
 			return `minify ${label}: prints differently\n\toutput: ${code}\n\texpected:\n${expected}\n\tprinted:\n${printed}`;
 		}
@@ -890,7 +918,11 @@ const checkProgram = async ({ code: source, module: isModule }, optionSets) => {
 			// Minified again, what it prints is still the program's.
 			const again = await write(code, options);
 			const reprinted = await run(again, isModule);
-			if (reprinted !== expected && !(await foldsFunctionText(options))) {
+			if (
+				reprinted !== expected &&
+				!(await foldsFunctionText(options)) &&
+				!(await dropsUnreadThrow(options, reprinted))
+			) {
 				return `minify ${label} twice: prints differently\n\toutput: ${again}\n\texpected:\n${expected}\n\tprinted:\n${reprinted}`;
 			}
 		}

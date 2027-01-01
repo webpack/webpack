@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(n=0){if({})return}else console.log",
+		"contains": "!function(){if(r=0){if({})return}else console.log(\"else\")}(),console.l",
 		"presets": [
 			"default"
 		],
