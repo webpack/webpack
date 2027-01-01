@@ -149,7 +149,7 @@ Stylesheet[63,523]
 ## prints {"mode":"minify"}: code
 
 ```
-:root{--toolbar-theme:{background-color: hsl(120,70%,95%); border-radius: 4px; border: 1px solid var(--theme-color late);};--toolbar-title-theme:{color: green;}}:root{--without-semi:{color:red;}}:root{--like-a-apply-rule:{color:red;}--another-prop: blue}:root{--like-a-apply-rule:{color:red;}--another-one-like-a-apply-rule:{color:red;}}
+:root{--toolbar-theme:{background-color: hsl(120,70%,95%); border-radius: 4px; border: 1px solid var(--theme-color late);};--toolbar-title-theme:{color: green;};--without-semi:{color:red;};--like-a-apply-rule:{color:red;}--another-prop: blue}:root{--like-a-apply-rule:{color:red;}--another-one-like-a-apply-rule:{color:red;}}
 ```
 
 ## prints {"mode":"copy"}: code

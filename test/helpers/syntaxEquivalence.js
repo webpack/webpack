@@ -523,7 +523,8 @@ const installHelpers = (generics) => {
 	 * @returns {string | undefined} the property name, if it reflects
 	 */
 	const reflectionOf = (node, name) => {
-		const key = `${node.localName} ${name}`;
+		// An unknown element of one namespace may be another's, which reflects.
+		const key = `${node.namespaceURI} ${node.localName} ${name}`;
 		if (reflections.has(key)) return reflections.get(key);
 		// `class` and `for` are the two reflections whose IDL name is not the
 		// attribute name with the case put back, and an attribute reflected both
@@ -2188,6 +2189,39 @@ const compareStyles = async ({ pairs, types }) => {
 			else for (const value of values) set.add(value);
 		};
 		/**
+		 * Rewrites each state a rule's selector names into an attribute.
+		 * @param {CSSStyleRule} rule the rule, changed in place
+		 */
+		const spellStates = (rule) => {
+			const mapped = rule.selectorText
+				.replace(STATES, stateAttribute)
+				.replace(/:(dir|lang)\(\s*["']?([\w-]+)["']?\s*\)/gi, "[data-eq-$1-$2]")
+				.replace(DOCUMENT_TYPES, "$1:is(div, $2):where([data-eq-$2])")
+				.replace(/:root(?![\w-])/gi, ":is([data-eq-root], :root)");
+			if (mapped !== rule.selectorText) rule.selectorText = mapped;
+		};
+		/**
+		 * @param {string[]} selectors the selectors of a rule
+		 * @param {string[]} parents those of the rule around it, or the scope root's
+		 * @returns {string[]} what each matches, its nesting resolved
+		 */
+		const nestedIn = (selectors, parents) => {
+			/** @type {string[]} */
+			const own = [];
+			for (const one of selectors) {
+				for (const parent of parents) {
+					if (parent === "") {
+						own.push(one.replace(/:scope|&/g, "").trim() || "*");
+					} else if (/&|:scope/.test(one)) {
+						own.push(one.replace(/&|:scope/g, parent));
+					} else {
+						own.push(`${parent} ${one}`);
+					}
+				}
+			}
+			return own;
+		};
+		/**
 		 * @param {CSSRuleList} rules the rules
 		 * @param {string} context the conditions around them
 		 * @param {string[] | null} parents the selectors of the style rule they nest in
@@ -2207,34 +2241,13 @@ const compareStyles = async ({ pairs, types }) => {
 					let listed = "&";
 					if (kind === "CSSStyleRule") {
 						const styleRule = /** @type {CSSStyleRule} */ (rule);
-						const mapped = styleRule.selectorText
-							.replace(STATES, stateAttribute)
-							.replace(
-								/:(dir|lang)\(\s*["']?([\w-]+)["']?\s*\)/gi,
-								"[data-eq-$1-$2]"
-							)
-							.replace(DOCUMENT_TYPES, "$1:is(div, $2):where([data-eq-$2])")
-							.replace(/:root(?![\w-])/gi, ":is([data-eq-root], :root)");
-						if (mapped !== styleRule.selectorText) {
-							styleRule.selectorText = mapped;
-						}
-						own = [];
+						spellStates(styleRule);
 						const selectors = splitList(styleRule.selectorText);
 						listed =
 							selectors.length > 1
 								? [...selectors].sort().join(", ")
 								: styleRule.selectorText;
-						for (const one of selectors) {
-							for (const parent of parents || [scope]) {
-								if (parent === "") {
-									own.push(one.replace(/:scope|&/g, "").trim() || "*");
-								} else if (/&|:scope/.test(one)) {
-									own.push(one.replace(/&|:scope/g, parent));
-								} else {
-									own.push(`${parent} ${one}`);
-								}
-							}
-						}
+						own = nestedIn(selectors, parents || [scope]);
 					}
 					for (const key of lengths) addAll(out.atLength, key, own);
 					/** @type {CSSStyleDeclaration} */
@@ -2374,25 +2387,34 @@ const compareStyles = async ({ pairs, types }) => {
 					// property since a printer may join or merge the blocks declaring it.
 					const flat = (
 						/** @type {CSSRuleList} */ list,
-						/** @type {string} */ where
+						/** @type {string} */ where,
+						/** @type {string[] | null} */ outer
 					) => {
 						for (const inner of list) {
 							/** @type {Partial<CSSStyleRule>} */
 							const held = inner;
-							if (held.selectorText === undefined) {
+							/** @type {string[]} */
+							let own;
+							if (held.selectorText !== undefined) {
+								spellStates(/** @type {CSSStyleRule} */ (inner));
+								own = nestedIn(splitList(held.selectorText), outer || [scope]);
+							} else if (held.style !== undefined && outer !== null) {
+								own = outer;
+							} else {
 								if (held.cssRules !== undefined) {
 									flat(
 										held.cssRules,
 										`${where}${inner.cssText.slice(
 											0,
 											inner.cssText.indexOf("{")
-										)}`
+										)}`,
+										outer
 									);
 								}
 								continue;
 							}
 							const style = /** @type {CSSStyleDeclaration} */ (held.style);
-							for (const selector of splitList(held.selectorText)) {
+							for (const selector of own) {
 								for (let i = 0; i < style.length; i++) {
 									const name = style.item(i);
 									const key = `${where}${selector} ${name}`;
@@ -2412,11 +2434,16 @@ const compareStyles = async ({ pairs, types }) => {
 									);
 								}
 							}
+							if (held.cssRules !== undefined) flat(held.cssRules, where, own);
 						}
 					};
+					// A printer may lower the nesting, so the rules around it name no key.
+					// eslint-disable-next-line no-control-regex
+					const conditions = context.replace(/\u0001[^@]*/g, "");
 					flat(
 						/** @type {CSSStartingStyleRule} */ (rule).cssRules,
-						`${context}@starting-style `
+						`${conditions}@starting-style `,
+						parents
 					);
 				} else if (kind !== "CSSImportRule") {
 					if (kind === "CSSPropertyRule") {
@@ -2726,7 +2753,11 @@ const compareStyles = async ({ pairs, types }) => {
 			const described = registeredAlike
 				? reading.described.filter((text) => !/@property\b/.test(text))
 				: reading.described;
-			return relax.has("length-units") ? described.map(inPixels) : described;
+			// A query an engine cannot read is echoed, its `=` lowered or not.
+			const queried = described.map((text) =>
+				text.replace(/\((-?[a-z_][-\w]*)=/gi, "($1:")
+			);
+			return relax.has("length-units") ? queried.map(inPixels) : queried;
 		});
 		if (oneDescribed.join("\n") !== otherDescribed.join("\n")) {
 			const at = oneDescribed.findIndex(

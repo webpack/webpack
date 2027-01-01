@@ -241,6 +241,8 @@ const attributesFor = (table, element) => {
 const createDocumentGenerator = (seed, createRandom) => {
 	const random = createRandom(seed);
 	const css = createStylesheetGenerator(seed, createRandom);
+	// How many templates the node being written sits in.
+	let templates = 0;
 	/**
 	 * @param {number} n how many choices
 	 * @returns {number} one of `0` to `n - 1`
@@ -387,6 +389,17 @@ const createDocumentGenerator = (seed, createRandom) => {
 	};
 
 	/**
+	 * @param {number} depth how deep the template sits
+	 * @returns {string} what a template holds
+	 */
+	const templateContent = (depth) => {
+		templates++;
+		const inner = content(depth + 1, "html");
+		templates--;
+		return inner;
+	};
+
+	/**
 	 * @param {string} name the element
 	 * @param {number} depth how deep it sits
 	 * @param {"html" | "svg" | "math"} space the namespace it is written in
@@ -413,6 +426,11 @@ const createDocumentGenerator = (seed, createRandom) => {
 		const close = chance(0.85)
 			? `</${respell(name)}${chance(0.05) ? " x=1" : ""}>`
 			: "";
+		// In a template Chrome reads `</form>` as any other end tag, which an open
+		// special element stops, so there one follows text alone.
+		if (name === "form" && templates > 0 && inner.includes("<")) {
+			return `${open}>${inner}`;
+		}
 		return `${open}>${leading}${inner}${close}`;
 	};
 
@@ -457,15 +475,14 @@ const createDocumentGenerator = (seed, createRandom) => {
 					"math"
 				)}</math>`;
 			case 4:
-				return `<template${attributes("template", "html")}>${content(
-					depth + 1,
-					"html"
+				return `<template${attributes("template", "html")}>${templateContent(
+					depth
 				)}</template>`;
 			case 5:
 				return `<template shadowrootmode=${pick(random, [
 					"open",
 					"closed"
-				])}>${content(depth + 1, "html")}</template>`;
+				])}>${templateContent(depth)}</template>`;
 			case 6:
 				return `<script${pick(random, SCRIPT_TYPES)}>${pick(
 					random,

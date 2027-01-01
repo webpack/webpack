@@ -1,0 +1,7 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[2].value: \"> # Foo\\n> bar\\n> baz\" !== \"> # Foo\"",
+    "why": "Indented lines in a row are one code block (CommonMark §4.4), as in commonmark.js; micromark closes the list at the first and starts a second block after it."
+  }
+]

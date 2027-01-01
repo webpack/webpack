@@ -1,0 +1,4 @@
+@supports (--a:\
+) { a { color: red } }
+@supports (--a:\
+/* b */) { a { color: red } }

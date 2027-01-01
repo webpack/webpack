@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: n -> o, u -> n, o -> c",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks names by character frequencies before compression, which can differ on a second pass"
+	},
+	{
+		"relation": "second pass",
+		"contains": "o&&function(){console.log(1)}()",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the `void 0` passed for a parameter reaches its test only on a second pass, which then drops the dead call"
+	}
+]

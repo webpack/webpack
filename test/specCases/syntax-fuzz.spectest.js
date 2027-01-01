@@ -387,6 +387,33 @@ const closeBlocks = (css) => {
 };
 
 /**
+ * A stylesheet without the `;`s ending no statement, which the spec discards
+ * (CSS Syntax §5.4.5) and Chrome takes into an at-rule's next selector.
+ * @param {string} css a stylesheet
+ * @returns {string} it without each `;` after a `{`, a `}` or another `;`
+ */
+const withoutEmptyStatements = (css) => {
+	const stream = new Tokenizer(css);
+	let out = "";
+	let from = 0;
+	let ended = false;
+	for (;;) {
+		const { type, start, end } = stream.consume();
+		if (type === TokenType.EOF) break;
+		if (type === TokenType.Semicolon && ended) {
+			out += css.slice(from, start);
+			from = end;
+		} else if (type !== TokenType.Whitespace) {
+			ended =
+				type === TokenType.Semicolon ||
+				type === TokenType.LeftCurlyBracket ||
+				type === TokenType.RightCurlyBracket;
+		}
+	}
+	return out + css.slice(from);
+};
+
+/**
  * Runs in the page: each document's facets, as `htmlFacets` reports them.
  * @param {{ source: string, relax: Relaxation[] }[]} documents the documents
  * @returns {Facets[]} one per document
@@ -514,6 +541,17 @@ const ruleTokens = (rule) =>
 		rule
 			.replace(CSS_STRING, '""')
 			.replace(LOOSE_COMMENT, (comment) => (/^\s|\s$/.test(comment) ? " " : ""))
+			// An engine echoes what it cannot read after an import's url.
+			.replace(/^@import.*/, (rule) =>
+				rule.replace(/(?<=\()\s+|\s+(?=\))/g, "")
+			)
+			// An engine echoes a container condition it cannot read, its spaces and
+			// the case of its functions included.
+			.replace(/^@container.*(?= \{\s)/, (prelude) =>
+				prelude
+					.replace(/:\s+/g, ":")
+					.replace(/\b(?:scroll-state|style)\(/gi, (name) => name.toLowerCase())
+			)
 	);
 
 /**
@@ -833,7 +871,14 @@ describe("syntax fuzz in real chrome", () => {
 			relax: set.relax
 		}));
 		/** @type {StyleReport[]} */
-		const reports = await page.evaluate(compareStyles, { pairs, types: [] });
+		let reports = await page.evaluate(compareStyles, { pairs, types: [] });
+		const stated = withoutEmptyStatements(source);
+		if (stated !== source && reports.some((r) => cascadeLines(r).length > 0)) {
+			reports = await page.evaluate(compareStyles, {
+				pairs: pairs.map((pair) => ({ ...pair, before: stated })),
+				types: []
+			});
+		}
 		for (const report of reports) {
 			const lines = cascadeLines(report);
 			if (lines.length > 0) {

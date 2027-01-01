@@ -1,0 +1,14 @@
+a { transition: )NORMaL; color: red }
+b { transition: NORMaL ]; color: #FFAABB ) }
+c { width: F(NORMaL }) }
+d { width: CALC(1px + 2px)); display: block }
+@media E(x) { a { color: red } }
+@media (min-width: CALC(1px + 1em)) { a { color: red } }
+@supports E(x) { a { color: red } }
+@supports SELECTOR(a > b) { a { color: red } }
+@container STYLE(--a: b) and E() { a { color: red } }
+@container style(a/*! one */) { b {} }
+c { /*! two */ }
+@a [b+(c)];
+@a var(--x)*2;
+@container STYLE() { a { color: red } }

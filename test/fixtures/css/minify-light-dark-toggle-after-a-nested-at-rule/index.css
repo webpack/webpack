@@ -1,0 +1,5 @@
+b { color: light-dark(red, blue) }
+a { color-scheme: normal; @a { b: "}"; c: \} } }
+c { color-scheme: normal; --b: {} }
+d { color-scheme: normal; @a {} --b: {} }
+e { color-scheme: normal; --b: {}; @a (;) {} }
