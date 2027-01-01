@@ -85,6 +85,7 @@ const {
 	boolClassOf,
 	boxedOf,
 	boxedPointersIn,
+	entryOf,
 	floatLiteralOf,
 	isBitsAcross,
 	isBoolLiteral,
@@ -19559,13 +19560,16 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							type: "bool"
 						};
 					}
-					// A copied value, a number, string or boolean, is read as `get` reads it.
+					// A copied value, a number, string, boolean or function, is read as `get` reads it.
 					const copied =
 						valueType !== null &&
-						optionalBase(valueType) === null &&
-						(valueType === "string" ||
-							valueType === "bool" ||
-							DOUBLES.has(valueType));
+						(optionalBase(valueType) === null
+							? valueType === "string" ||
+								valueType === "bool" ||
+								DOUBLES.has(valueType) ||
+								boxedOf(valueType) !== null ||
+								functionOf(valueType) !== null
+							: lends === true && !isOwned(valueType));
 					if (lends && valueType !== null && !copied) {
 						const entry = addLocal(binaryen.i32);
 						const at = () => module.local.get(entry, binaryen.i32);
@@ -19579,12 +19583,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						);
 						return {
 							expression: module.block(null, code, binaryen.i32),
-							type: optionalOf(valueType)
+							type: entryOf(valueType)
 						};
 					}
 					if ((property === "get" || lends) && copied) {
 						// A missing key gives `undefined`, as Rust's `get` gives `None`.
-						const optional = optionalOf(valueType);
+						const optional = entryOf(valueType);
 						const entry = addLocal(binaryen.i32);
 						code.push(module.local.set(entry, found()));
 						const present = loadAt(
@@ -20933,7 +20937,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 
 				/**
 				 * `text.split(separator)`: each piece between two separators, a new
-				 * string the array owns; an empty separator stops the program.
+				 * string the array owns; an empty separator gives each code unit.
 				 * @param {ExpressionRef} text the text
 				 * @param {ExpressionRef} separator the separator
 				 * @returns {Lowered} the new array of pieces
@@ -20979,10 +20983,6 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							[
 								module.local.set(whole, text),
 								module.local.set(between, separator),
-								module.if(
-									module.i32.eqz(stringCall("stringLength", [get(between)])),
-									module.unreachable()
-								),
 								module.local.set(
 									array,
 									module.call(
@@ -20992,29 +20992,54 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									)
 								),
 								module.local.set(kept, module.i32.const(0)),
-								next(),
-								module.block(`${label}.done`, [
-									module.loop(
-										`${label}.next`,
+								module.block(`${label}.all`, [
+									module.if(
+										module.i32.eqz(stringCall("stringLength", [get(between)])),
 										module.block(null, [
-											module.br(
-												`${label}.done`,
-												module.i32.eq(get(at), module.i32.const(-1))
-											),
-											push(get(at)),
-											module.local.set(
-												kept,
-												module.i32.add(
-													get(at),
-													stringCall("stringLength", [get(between)])
-												)
-											),
-											next(),
-											module.br(`${label}.next`)
+											module.loop(
+												`${label}.unit`,
+												module.block(null, [
+													module.br(
+														`${label}.all`,
+														module.i32.ge_s(
+															get(kept),
+															stringCall("stringLength", [get(whole)])
+														)
+													),
+													push(module.i32.add(get(kept), module.i32.const(1))),
+													module.local.set(
+														kept,
+														module.i32.add(get(kept), module.i32.const(1))
+													),
+													module.br(`${label}.unit`)
+												])
+											)
 										])
-									)
+									),
+									next(),
+									module.block(`${label}.done`, [
+										module.loop(
+											`${label}.next`,
+											module.block(null, [
+												module.br(
+													`${label}.done`,
+													module.i32.eq(get(at), module.i32.const(-1))
+												),
+												push(get(at)),
+												module.local.set(
+													kept,
+													module.i32.add(
+														get(at),
+														stringCall("stringLength", [get(between)])
+													)
+												),
+												next(),
+												module.br(`${label}.next`)
+											])
+										)
+									]),
+									push(module.i32.const(TO_END))
 								]),
-								push(module.i32.const(TO_END)),
 								get(array)
 							],
 							binaryen.i32
@@ -21446,6 +21471,124 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							module.i32.add(record, module.i32.const(offset)),
 							get()
 						)
+					]);
+				};
+
+				/**
+				 * `{ ...table }` of a dictionary: each entry put in another, its key and its
+				 * value held once more there. One that may be absent gives none.
+				 * @param {() => ExpressionRef} table the dictionary filled
+				 * @param {string} type its type
+				 * @param {number} spread the dictionary spread
+				 * @returns {ExpressionRef} the loop
+				 */
+				const spreadEntries = (table, type, spread) => {
+					const valueType = /** @type {string} */ (tableValueOf(type));
+					const given = typeAt(spread);
+					if ((optionalBase(given) || given) !== type) {
+						throw new Refusal(
+							`a dictionary takes the entries of one of its own type, \`${type}\``,
+							site.start(spread)
+						);
+					}
+					if (
+						isOwned(valueType) &&
+						!isCounted(valueType) &&
+						!isShared(valueType)
+					) {
+						throw new Refusal(
+							"a spread copies a dictionary's numbers, strings and functions: its arrays, records and instances would need a clone",
+							site.start(spread)
+						);
+					}
+					const label = `spread${spreads++}`;
+					const [source, index, entry, key] = [0, 0, 0, 0].map(() =>
+						addLocal(binaryen.i32)
+					);
+					const wasm = wasmType(valueType, binaryen);
+					const value = addLocal(wasm);
+					const read = (/** @type {number} */ local) =>
+						module.local.get(local, binaryen.i32);
+					const held = () => module.local.get(value, wasm);
+					/** @type {ExpressionRef[]} */
+					const hold = [];
+					if (isText(valueType)) {
+						hold.push(module.if(held(), stringCall("stringRetain", [held()])));
+					} else if (isCounted(valueType)) {
+						hold.push(module.local.set(value, heldOnce(held())));
+					} else if (isBoxed(valueType)) {
+						hold.push(holdBoxed(value, valueType));
+					} else if (isShared(valueType)) {
+						const count = holdersAt(valueType);
+						hold.push(
+							module.if(
+								held(),
+								module.i32.store(
+									count,
+									4,
+									held(),
+									module.i32.add(
+										module.i32.load(count, 4, held()),
+										module.i32.const(1)
+									)
+								)
+							)
+						);
+					}
+					return module.block(null, [
+						module.local.set(source, lendValue(spread, given, "borrow", [])),
+						module.local.set(index, module.i32.const(0)),
+						module.block(`${label}.done`, [
+							module.br(`${label}.done`, module.i32.eqz(read(source))),
+							module.loop(
+								`${label}.next`,
+								module.block(null, [
+									module.br(
+										`${label}.done`,
+										module.i32.ge_s(
+											read(index),
+											module.call(
+												`${MAPS_PREFIX}mapUsed`,
+												[read(source)],
+												binaryen.i32
+											)
+										)
+									),
+									module.local.set(
+										entry,
+										module.call(
+											`${MAPS_PREFIX}mapEntryAt`,
+											[read(source), read(index)],
+											binaryen.i32
+										)
+									),
+									module.if(
+										read(entry),
+										module.block(null, [
+											module.local.set(
+												key,
+												module.i32.load(LOW, 4, read(entry))
+											),
+											stringCall("stringRetain", [read(key)]),
+											module.local.set(
+												value,
+												loadAt(
+													valueType,
+													module.i32.add(read(entry), module.i32.const(VALUE))
+												)
+											),
+											...hold,
+											insertEntry(table, type, read(key), 0, held())
+										])
+									),
+									module.local.set(
+										index,
+										module.i32.add(read(index), module.i32.const(1))
+									),
+									module.br(`${label}.next`)
+								])
+							)
+						])
 					]);
 				};
 
@@ -22273,6 +22416,16 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						const properties = site.fieldCount(Field.properties, assigned);
 						for (let i = 0; i < properties; i++) {
 							const property = site.field(i, Field.properties, assigned);
+							if (site.type(property) === NodeType.SpreadElement) {
+								filled.push(
+									spreadEntries(
+										get,
+										type,
+										site.field(0, Field.argument, property)
+									)
+								);
+								continue;
+							}
 							const key = site.field(0, Field.key, property);
 							filled.push(
 								insertEntry(

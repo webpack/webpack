@@ -678,9 +678,9 @@ and freeing the table release what they take out. `get` lends the value. Writes
 need the table `Mutable<T>`. `maps.js`, written in this subset, chains entries by
 hash and doubles them as they fill.
 
-**A missing key differs:** `get` of a key the map does not have gives
-`undefined` on Node.js. Compiled, it stops the program, as Rust's `m[&k]`
-panics; check with `has` first until `T | undefined` lands.
+`get` of a key the map does not have gives `undefined`, as Rust's `m.get(&k)`
+gives `None`. **It differs for an array, a record or an instance** read where no
+`const` keeps it, `map.get(key).size`: that stops the program, as `m[&k]` panics.
 
 A `Record<K, V>` is a dictionary, the same `Map`: `table[key]` reads its entry,
 `undefined` where it has none, and `table[key] = value` writes one.
@@ -689,8 +689,13 @@ A `Record<K, V>` is a dictionary, the same `Map`: `table[key]` reads its entry,
 lists its keys in insertion order. `const value = map.get(key)` of an array or
 instance lends the value while the binding is used, as Rust's `Option<&V>`.
 
+`{ ...table, k: v }` is a new dictionary with the entries of one of its own type,
+as Rust's `table.clone()` and `extend`: its keys and its strings, numbers and
+functions are held once more. One that may be absent spreads none. A value that
+would need a clone, an array or a record, is refused.
+
 `text.split(separator)` gives the pieces between each separator; an empty
-separator, which splits into code units on Node.js, stops the program.
+separator splits into code units.
 
 **A prototype key differs:** an object literal has `Object`'s prototype, so
 `table["constructor"]` finds a function on Node.js. Compiled, a dictionary has

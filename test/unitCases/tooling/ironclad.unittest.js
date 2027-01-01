@@ -4788,9 +4788,7 @@ const read = (tree) => tree.count;`;
 			)
 		).toEqual([
 			// An object literal has a prototype; a dictionary has none.
-			"lookup('constructor'): JavaScript 1003, compiled 3",
-			// An empty separator splits into code units on Node.js; compiled, it stops.
-			"pieces('x', ''): JavaScript '1[x]', compiled threw 'unreachable'"
+			"lookup('constructor'): JavaScript 1003, compiled 3"
 		]);
 		const { checkNumbers } = require("../../../tooling/ironclad/typecheck");
 		expect(
@@ -4807,8 +4805,7 @@ const read = (tree) => tree.count;`;
 			).map(({ line, column, message }) => `${line}:${column} ${message}`)
 		).toEqual([
 			"2:18 a dictionary's entries are an object literal of named or quoted keys",
-			"4:51 a dictionary's entries are an object literal of named or quoted keys",
-			"6:16 a dictionary's entries are an object literal of named or quoted keys"
+			"4:51 a dictionary's entries are an object literal of named or quoted keys"
 		]);
 	});
 

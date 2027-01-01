@@ -67,6 +67,7 @@ const {
 	arrayOrFunctionOf,
 	boolClassOf,
 	boxedOf,
+	entryOf,
 	floatLiteralOf,
 	isLentItem,
 	listElement,
@@ -6317,6 +6318,9 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		// Each object literal's fields, typed, so one takes the record it is stored as.
 		/** @type {Map<number, [string, number, Typed][]>} */
 		const objectItems = new Map();
+		// Each object literal spreading dictionaries, `{ ...table, k: v }`: each of those with its type.
+		/** @type {Map<number, [number, string][]>} */
+		const spreadEntries = new Map();
 		// Each object literal with a key written as a number: a record's, not a dictionary's.
 		/** @type {Set<number>} */
 		const numberKeyed = new Set();
@@ -6373,6 +6377,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		const isShapedLater = (node) =>
 			isAbsentLiteral(node) ||
 			objectItems.has(node) ||
+			spreadEntries.has(node) ||
 			arrayItems.has(node) ||
 			waiting.has(node) ||
 			(site.type(node) === NodeType.ConditionalExpression &&
@@ -6430,9 +6435,21 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					: assigned.get(node);
 			const table = mapTypes(target);
 			if (entries !== undefined && table !== null) {
+				const spreads = spreadEntries.get(entries);
 				const items = numberKeyed.has(entries)
 					? undefined
-					: objectItems.get(entries);
+					: spreads === undefined
+						? objectItems.get(entries)
+						: [];
+				for (const [from, type] of spreads || []) {
+					if (type !== target) {
+						report(
+							"mismatched-types",
+							site.start(from),
+							`a dictionary takes the entries of one of its own type, \`${target}\`, not of \`${type}\``
+						);
+					}
+				}
 				if (items === undefined) {
 					report(
 						"mismatched-types",
@@ -6496,7 +6513,11 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					site.field(0, Field.alternate, node)
 				];
 				const truth = decidedTruth(site.field(0, Field.test, node));
-				if (truth !== undefined && objectItems.has(sides[truth ? 0 : 1])) {
+				if (
+					truth !== undefined &&
+					(objectItems.has(sides[truth ? 0 : 1]) ||
+						spreadEntries.has(sides[truth ? 0 : 1]))
+				) {
 					store(target, value, sides[truth ? 0 : 1]);
 					if (facts) facts.types.set(rangeKey(site, node), target);
 					return;
@@ -6749,6 +6770,28 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				site.start(node),
 				`expected \`${target}\`, found ${describe(value)}`
 			);
+		};
+
+		/**
+		 * `c ? { ...table } : {}`: an object literal beside a dictionary is one of its type.
+		 * @param {number} consequent one side of a choice
+		 * @param {Typed} first its type
+		 * @param {number} alternate the other side
+		 * @param {Typed} second its type
+		 * @returns {Typed | null} the dictionary both are, `null` for any other choice
+		 */
+		const metEntries = (consequent, first, alternate, second) => {
+			for (const [literal, typed, other] of /** @type {const} */ ([
+				[consequent, first, second],
+				[alternate, second, first]
+			])) {
+				if (!objectItems.has(literal) || mapTypes(other.type) === null) {
+					continue;
+				}
+				store(other.type, typed, literal);
+				return of(/** @type {string} */ (other.type));
+			}
+			return null;
 		};
 
 		/**
@@ -7860,7 +7903,9 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 						optionalBase(mapped.value) === null &&
 							(DOUBLES.has(mapped.value) ||
 								mapped.value === "string" ||
-								mapped.value === "bool")
+								mapped.value === "bool" ||
+								boxedOf(mapped.value) !== null ||
+								functionOf(mapped.value) !== null)
 							? optionalOf(mapped.value)
 							: mapped.value
 					);
@@ -8726,7 +8771,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					const entry = mapTypes(array);
 					if (entry !== null) {
 						store(entry.key, typeOf(property), property);
-						return of(optionalOf(entry.value));
+						return of(entryOf(entry.value));
 					}
 					if (namedClasses.has(String(array))) {
 						wantedClasses.add(String(array));
@@ -8845,8 +8890,22 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 						spread !== null && RECORD_SHAPES.has(spread)
 							? classes.get(spread)
 							: undefined;
+					/** @type {[number, string][]} */
+					const spreads = [];
 					for (let i = updated === undefined ? 0 : 1; i < count; i++) {
 						const property = site.field(i, Field.properties, node);
+						if (
+							updated === undefined &&
+							site.type(property) === NodeType.SpreadElement
+						) {
+							const from = site.field(0, Field.argument, property);
+							const { type } = typeOf(from);
+							const table = optionalBase(type) || type;
+							const entries = mapTypes(table);
+							if (entries === null || entries.key !== "string") return UNKNOWN;
+							spreads.push([from, /** @type {string} */ (table)]);
+							continue;
+						}
 						const key = site.field(0, Field.key, property);
 						const value = site.field(0, Field.value, property);
 						if (site.type(property) !== NodeType.Property) return UNKNOWN;
@@ -8878,6 +8937,13 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 							}
 						}
 						return of(/** @type {string} */ (spread));
+					}
+					if (spreads.length > 0) {
+						spreadEntries.set(node, spreads);
+						const [[, type]] = spreads;
+						const { value } = /** @type {{ value: string }} */ (mapTypes(type));
+						for (const [, item, typed] of items) store(value, typed, item);
+						return of(type);
 					}
 					objectItems.set(node, items);
 					if (items.some(([, , typed]) => typed.type === null)) return UNKNOWN;
@@ -8944,7 +9010,10 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 						if (otherwise !== null) scopes.push(otherwise);
 						const second = typeOf(alternate);
 						if (otherwise !== null) scopes.pop();
-						return unify(first, second, node);
+						return (
+							metEntries(consequent, first, alternate, second) ||
+							unify(first, second, node)
+						);
 					}
 					// One branch `undefined` or `null`: Rust's `Option`, `None` on that side.
 					for (const [absent, present] of [
@@ -8989,6 +9058,8 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					}
 					const first = typeOf(consequent);
 					const second = typeOf(alternate);
+					const entries = metEntries(consequent, first, alternate, second);
+					if (entries !== null) return entries;
 					const shared = unify(first, second, node);
 					/**
 					 * @param {number} branch one side

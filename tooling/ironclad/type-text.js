@@ -177,6 +177,13 @@ const optionalOf = (type, absent = " | undefined") =>
 	isFunctionText(type) ? `(${type})${absent}` : `${type}${absent}`;
 
 /**
+ * @param {string} type a map's value type
+ * @returns {string} what a key's value is where the map may have none
+ */
+const entryOf = (type) =>
+	type.endsWith(" | undefined") ? type : optionalOf(type);
+
+/**
  * @param {string} type an array's item type
  * @returns {boolean} whether an array of it is copied to and from a host's
  */
@@ -311,6 +318,7 @@ module.exports = {
 	boolClassOf,
 	boxedOf,
 	boxedPointersIn,
+	entryOf,
 	floatLiteralOf,
 	isBitsAcross,
 	isBoolLiteral,
