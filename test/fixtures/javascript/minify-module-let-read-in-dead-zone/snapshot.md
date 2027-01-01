@@ -33,7 +33,7 @@ x;let x;export{};
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-export{};
+x;let x;export{};
 ```
 
 ## prints {"mode":"copy"}: code

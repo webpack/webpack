@@ -3421,7 +3421,12 @@ describe("released unread relations", () => {
 					);
 				}
 				if (sourceType === "module")
-					expect(minify(js(name), { ...options, compress: {} })).toBe("age;");
+					expect(
+						minify(js(name), {
+							...options,
+							compress: { pure_conversions: true }
+						})
+					).toBe("age;");
 			} finally {
 				runner.close();
 			}
@@ -3475,7 +3480,7 @@ describe("released unread relations", () => {
 		const mapped = new JavascriptMinifier().process(source, {
 			mode: "minify",
 			sourceType: "module",
-			compress: {},
+			compress: { pure_conversions: true },
 			mangle: false,
 			source: "unread-relation.js",
 			content: source

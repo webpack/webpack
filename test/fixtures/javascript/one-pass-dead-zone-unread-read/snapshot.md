@@ -167,7 +167,7 @@ Program[0,580] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-try{console.log("no throw")}catch(e){console.log(e.name)}try{console.log("no throw")}catch(e){console.log(e.name)}console.log("after",1);
+{try{x+1,console.log("no throw")}catch(e){console.log(e.name)}let x=1}{try{y+1,console.log("no throw")}catch(e){console.log(e.name)}let y=1}console.log("after",1);
 ```
 
 ## prints {"mode":"copy"}: code

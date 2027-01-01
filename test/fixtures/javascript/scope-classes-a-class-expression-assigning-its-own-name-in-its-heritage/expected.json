@@ -1,10 +1,10 @@
 [
 	{
-		"relation": "behavior",
-		"contains": "threw <ReferenceError>",
+		"relation": "idempotence",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "by default what nobody reads is taken to throw nothing, as swc and oxc take it; `pure_conversions: false` keeps it"
+		"why": "Known rename-only difference: name frequencies are ranked before compression and the remaining code can rank the bindings differently."
 	}
 ]
