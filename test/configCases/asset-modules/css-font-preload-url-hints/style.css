@@ -1,0 +1,23 @@
+/* No urlHints rule matches this font, so `fontPreload` still preloads it. */
+@font-face {
+	font-family: "On";
+	src: url(./on.woff2) format("woff2");
+}
+
+/* The `urlHints` rule sets `preload: false` for this font, so no link. */
+@font-face {
+	font-family: "Off";
+	src: url(./off.woff2) format("woff2");
+}
+
+/* The `urlHints` rule swaps the seeded preload for a prefetch. */
+@font-face {
+	font-family: "Prefetched";
+	src: url(./prefetched.woff2) format("woff2");
+}
+
+/* A magic comment turns the seeded preload off for this one font. */
+@font-face {
+	font-family: "CommentOff";
+	src: /* webpackPreload: false */ url("./comment-off.woff2") format("woff2");
+}

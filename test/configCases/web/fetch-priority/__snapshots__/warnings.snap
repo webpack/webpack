@@ -2,6 +2,6 @@
 
 exports[`warnings 1`] = `
 Array [
-  "\`webpackFetchPriority\` expected true or \\"low\\", \\"high\\" or \\"auto\\", but received: unknown.",
+  "\`webpackFetchPriority\` expected \\"low\\", \\"high\\", \\"auto\\" or false, but received: unknown.",
 ]
 `;
