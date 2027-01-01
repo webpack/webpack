@@ -423,7 +423,7 @@ const withoutEmptyStatements = (css) => {
  */
 const withKeyframeRulesEnded = (css) => {
 	const stream = new Tokenizer(css);
-	/** @type {{ closer: string, keyframes: boolean }[]} */
+	/** @type {{ closer: string, keyframes: boolean, custom: boolean }[]} */
 	const open = [];
 	let out = "";
 	let from = 0;
@@ -444,11 +444,14 @@ const withKeyframeRulesEnded = (css) => {
 		}
 		const closer = CLOSERS.get(type);
 		if (closer !== undefined) {
-			open.push({ closer, keyframes });
+			open.push({ closer, keyframes, custom });
 			begins = closer === "}";
 		} else if (open.length > 0 && open[open.length - 1].closer === text) {
+			const block = open[open.length - 1];
 			open.pop();
 			if (text !== "}") continue;
+			// A block in a custom property's value ends no statement.
+			custom = block.custom;
 			if (!custom && open.length > 1 && open[open.length - 2].keyframes) {
 				out += `${css.slice(from, end)};`;
 				from = end;
@@ -591,7 +594,11 @@ const ruleTokens = (rule) =>
 			.replace(LOOSE_COMMENT, (comment) => (/^\s|\s$/.test(comment) ? " " : ""))
 			// An engine echoes what it cannot read after an import's url.
 			.replace(/^@import.*/, (rule) =>
-				rule.replace(/(?<=[(>+~])\s+|\s+(?=[)>+~])/g, "")
+				rule
+					.replace(/(?<=\()\s+|\s+(?=\))/g, "")
+					.replace(/selector\([^()]*/gi, (selector) =>
+						selector.replace(/\s*([>+~])\s*/g, "$1")
+					)
 			)
 			// An engine echoes a container condition it cannot read, its spaces and
 			// the case of its functions included.

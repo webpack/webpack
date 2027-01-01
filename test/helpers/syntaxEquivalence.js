@@ -2127,7 +2127,12 @@ const compareStyles = async ({ pairs, types }) => {
 					.getPropertyValue("--eq-held")
 					.trim();
 				root.style.removeProperty("--eq-held");
-				if (held !== "") {
+				// One an element sets for itself is not the root's to answer for.
+				const written = getComputedStyle(root).getPropertyValue(custom);
+				const shared = [...root.querySelectorAll("*")].every(
+					(one) => getComputedStyle(one).getPropertyValue(custom) === written
+				);
+				if (held !== "" && shared) {
 					target.style.setProperty(custom, held.slice(1, -1) || " ");
 				}
 			}
