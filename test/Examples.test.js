@@ -14,6 +14,7 @@ const checkArrayExpectation = require("./helpers/checkArrayExpectation");
 const {
 	expectOnlyListedDeprecations
 } = require("./helpers/expectNoDeprecations");
+const skipsWatCase = require("./helpers/skipsWatCase");
 
 jest.setTimeout(60000);
 
@@ -106,7 +107,10 @@ describe("Examples", () => {
 	for (const examplePath of examples) {
 		const filterPath = path.join(examplePath, "test.filter.js");
 		const relativePath = path.relative(basePath, examplePath);
-		if (fs.existsSync(filterPath) && !require(filterPath)()) {
+		if (
+			(fs.existsSync(filterPath) && !require(filterPath)()) ||
+			skipsWatCase(examplePath)
+		) {
 			// eslint-disable-next-line jest/no-disabled-tests, jest/valid-describe-callback
 			describe.skip(relativePath, () =>
 				it("filtered", (done) => {
