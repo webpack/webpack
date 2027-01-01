@@ -71,6 +71,30 @@ describe("Markdown htmlPlugin", () => {
 		);
 	});
 
+	it("gives every footnote and every call an id of its own", () => {
+		const html = toHtml(fixture("markdown", "html-plugin-footnote-ids"), GFM);
+		const ids = (html.match(/ id="[^"]+"/g) || []).map((id) => id.slice(5, -1));
+		const targets = (html.match(/ href="#[^"]+"/g) || []).map((href) =>
+			href.slice(8, -1)
+		);
+		expect(ids).toEqual([
+			"user-content-fnref-x",
+			"user-content-fnref-x-3",
+			"user-content-fnref-x-2",
+			"user-content-fnref-x-4",
+			"user-content-fnref-a%22b",
+			"user-content-fnref-a%22b-2",
+			"footnote-label",
+			"user-content-fn-x",
+			"user-content-fn-x-2",
+			"user-content-fn-a%22b",
+			"user-content-fn-a%22b-2"
+		]);
+		expect(new Set(ids).size).toBe(ids.length);
+		expect(targets.filter((target) => !ids.includes(target))).toEqual([]);
+		expect(new Set(targets).size).toBe(ids.length - 1);
+	});
+
 	it("replaces a lone surrogate in a URL, and encodes a pair", () => {
 		/**
 		 * @param {string} url a destination
