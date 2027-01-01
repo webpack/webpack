@@ -7,20 +7,20 @@
   "dependencies": {
     "@fortawesome/fontawesome-free": "7.3.1",
     "@prettier/plugin-xml": "3.4.2",
-    "@rgrove/parse-xml": "5.2.0",
+    "@rgrove/parse-xml": "5.2.1",
     "@xmldom/xmldom": "0.9.12",
     "bootstrap-icons": "1.13.2",
     "dom-serializer": "3.2.0",
-    "fast-xml-parser": "5.12.1",
+    "fast-xml-parser": "5.12.2",
     "feather-icons": "4.29.2",
-    "flag-icons": "7.8.0",
+    "flag-icons": "7.10.0",
     "htmlparser2": "12.0.0",
     "minify-xml": "4.5.2",
-    "prettier": "3.10.2",
-    "sax": "1.6.1",
+    "prettier": "3.10.3",
+    "sax": "2.0.1",
     "saxes": "6.0.0",
     "svgo": "4.1.0",
     "txml": "6.0.4",
-    "xml-formatter": "3.7.1"
+    "xml-formatter": "3.8.1"
   }
 }
