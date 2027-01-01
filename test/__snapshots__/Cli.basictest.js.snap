@@ -10710,6 +10710,177 @@ Object {
     "multiple": false,
     "simpleType": "boolean",
   },
+  "module-rules-resolve-cache": Object {
+    "configs": Array [
+      Object {
+        "description": "Enable caching of successfully resolved requests (cache entries are revalidated).",
+        "multiple": true,
+        "path": "module.rules[].resolve.cache",
+        "type": "boolean",
+      },
+    ],
+    "description": "Enable caching of successfully resolved requests (cache entries are revalidated).",
+    "multiple": true,
+    "simpleType": "boolean",
+  },
+  "module-rules-resolve-cache-with-context": Object {
+    "configs": Array [
+      Object {
+        "description": "Include the context information in the cache identifier when caching.",
+        "multiple": true,
+        "path": "module.rules[].resolve.cacheWithContext",
+        "type": "boolean",
+      },
+    ],
+    "description": "Include the context information in the cache identifier when caching.",
+    "multiple": true,
+    "simpleType": "boolean",
+  },
+  "module-rules-resolve-enforce-extension": Object {
+    "configs": Array [
+      Object {
+        "description": "Enforce the resolver to use one of the extensions from the extensions option (User must specify requests without extension).",
+        "multiple": true,
+        "path": "module.rules[].resolve.enforceExtension",
+        "type": "boolean",
+      },
+    ],
+    "description": "Enforce the resolver to use one of the extensions from the extensions option (User must specify requests without extension).",
+    "multiple": true,
+    "simpleType": "boolean",
+  },
+  "module-rules-resolve-fully-specified": Object {
+    "configs": Array [
+      Object {
+        "description": "Treats the request specified by the user as fully specified, meaning no extensions are added and the mainFiles in directories are not resolved (This doesn't affect requests from mainFields, aliasFields or aliases).",
+        "multiple": true,
+        "path": "module.rules[].resolve.fullySpecified",
+        "type": "boolean",
+      },
+    ],
+    "description": "Treats the request specified by the user as fully specified, meaning no extensions are added and the mainFiles in directories are not resolved (This doesn't affect requests from mainFields, aliasFields or aliases).",
+    "multiple": true,
+    "simpleType": "boolean",
+  },
+  "module-rules-resolve-prefer-absolute": Object {
+    "configs": Array [
+      Object {
+        "description": "Prefer to resolve server-relative URLs (starting with '/') as absolute paths before falling back to resolve in 'resolve.roots'.",
+        "multiple": true,
+        "path": "module.rules[].resolve.preferAbsolute",
+        "type": "boolean",
+      },
+    ],
+    "description": "Prefer to resolve server-relative URLs (starting with '/') as absolute paths before falling back to resolve in 'resolve.roots'.",
+    "multiple": true,
+    "simpleType": "boolean",
+  },
+  "module-rules-resolve-prefer-relative": Object {
+    "configs": Array [
+      Object {
+        "description": "Prefer to resolve module requests as relative request and fallback to resolving as module.",
+        "multiple": true,
+        "path": "module.rules[].resolve.preferRelative",
+        "type": "boolean",
+      },
+    ],
+    "description": "Prefer to resolve module requests as relative request and fallback to resolving as module.",
+    "multiple": true,
+    "simpleType": "boolean",
+  },
+  "module-rules-resolve-symlinks": Object {
+    "configs": Array [
+      Object {
+        "description": "Enable resolving symlinks to the original location.",
+        "multiple": true,
+        "path": "module.rules[].resolve.symlinks",
+        "type": "boolean",
+      },
+    ],
+    "description": "Enable resolving symlinks to the original location.",
+    "multiple": true,
+    "simpleType": "boolean",
+  },
+  "module-rules-resolve-tsconfig": Object {
+    "configs": Array [
+      Object {
+        "description": "TypeScript config for paths mapping. Can be \`false\` (disabled), \`true\` (use default \`tsconfig.json\`), a string path to \`tsconfig.json\`, or an object with \`configFile\` and \`references\` options.",
+        "multiple": true,
+        "path": "module.rules[].resolve.tsconfig",
+        "type": "boolean",
+      },
+      Object {
+        "description": "TypeScript config for paths mapping. Can be \`false\` (disabled), \`true\` (use default \`tsconfig.json\`), a string path to \`tsconfig.json\`, or an object with \`configFile\` and \`references\` options.",
+        "multiple": true,
+        "path": "module.rules[].resolve.tsconfig",
+        "type": "string",
+      },
+    ],
+    "description": "TypeScript config for paths mapping. Can be \`false\` (disabled), \`true\` (use default \`tsconfig.json\`), a string path to \`tsconfig.json\`, or an object with \`configFile\` and \`references\` options.",
+    "multiple": true,
+    "simpleType": "string",
+  },
+  "module-rules-resolve-tsconfig-config-file": Object {
+    "configs": Array [
+      Object {
+        "description": "A path to the tsconfig file.",
+        "multiple": true,
+        "path": "module.rules[].resolve.tsconfig.configFile",
+        "type": "string",
+      },
+    ],
+    "description": "A path to the tsconfig file.",
+    "multiple": true,
+    "simpleType": "string",
+  },
+  "module-rules-resolve-tsconfig-references": Object {
+    "configs": Array [
+      Object {
+        "description": "References to other tsconfig files. 'auto' inherits from TypeScript config, or an array of relative/absolute paths.",
+        "multiple": true,
+        "path": "module.rules[].resolve.tsconfig.references",
+        "type": "enum",
+        "values": Array [
+          "auto",
+        ],
+      },
+      Object {
+        "description": "References to other tsconfig files. 'auto' inherits from TypeScript config, or an array of relative/absolute paths.",
+        "multiple": true,
+        "path": "module.rules[].resolve.tsconfig.references",
+        "type": "string",
+      },
+    ],
+    "description": "References to other tsconfig files. 'auto' inherits from TypeScript config, or an array of relative/absolute paths.",
+    "multiple": true,
+    "simpleType": "string",
+  },
+  "module-rules-resolve-unsafe-cache": Object {
+    "configs": Array [
+      Object {
+        "description": "Enable caching of successfully resolved requests (cache entries are not revalidated).",
+        "multiple": true,
+        "path": "module.rules[].resolve.unsafeCache",
+        "type": "boolean",
+      },
+    ],
+    "description": "Enable caching of successfully resolved requests (cache entries are not revalidated).",
+    "multiple": true,
+    "simpleType": "boolean",
+  },
+  "module-rules-resolve-use-sync-file-system-calls": Object {
+    "configs": Array [
+      Object {
+        "description": "Use synchronous filesystem calls for the resolver.",
+        "multiple": true,
+        "path": "module.rules[].resolve.useSyncFileSystemCalls",
+        "type": "boolean",
+      },
+    ],
+    "description": "Use synchronous filesystem calls for the resolver.",
+    "multiple": true,
+    "simpleType": "boolean",
+  },
   "module-rules-resource": Object {
     "configs": Array [
       Object {
