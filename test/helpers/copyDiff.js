@@ -1,6 +1,7 @@
 "use strict";
 
 const path = require("path");
+const { threadId } = require("worker_threads");
 const fs = require("graceful-fs");
 /** @type {{ sync: (p: string) => void }} */
 const rimraf = require("rimraf");
@@ -19,7 +20,11 @@ let staged = 0;
  */
 function writeWhole(file, content) {
 	fs.mkdirSync(STAGING_DIRECTORY, { recursive: true });
-	const staging = path.join(STAGING_DIRECTORY, `${process.pid}-${staged++}`);
+	// Under Bun the suites run as threads of one process, so its id is not enough.
+	const staging = path.join(
+		STAGING_DIRECTORY,
+		`${process.pid}-${threadId}-${staged++}`
+	);
 	fs.writeFileSync(staging, content);
 	try {
 		fs.renameSync(staging, file);
