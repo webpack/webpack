@@ -160,12 +160,14 @@ describe("HttpUriPlugin", () => {
 		const proxy = http.createServer();
 		/** @type {import("stream").Duplex | undefined} */
 		let socket;
-		/** @type {Promise<void>} */
+		/** @type {Promise<boolean>} */
 		const closed = new Promise((resolve) => {
 			proxy.on("connect", (req, connection) => {
 				socket = connection;
-				connection.on("end", () => resolve());
-				connection.on("error", () => resolve());
+				connection.on("end", () => resolve(true));
+				connection.on("error", () => resolve(true));
+				// a connection left open fails the test, which still cleans up
+				setTimeout(() => resolve(false), 5000).unref();
 				// flowing, so the end the other side sends is seen
 				connection.resume();
 				// as a proxy that waits for the same connection to log in
@@ -206,7 +208,7 @@ describe("HttpUriPlugin", () => {
 				"407 Proxy Authentication Required"
 			);
 			// an open connection would keep the process from exiting
-			await closed;
+			expect(await closed).toBe(true);
 		} finally {
 			if (socket) socket.destroy();
 			proxy.close();
