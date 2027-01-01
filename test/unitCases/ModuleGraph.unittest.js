@@ -64,6 +64,46 @@ describe("ModuleGraph", () => {
 		});
 	});
 
+	describe("_forkOutgoingConnections", () => {
+		it("finds forked connections that a condition looked up while forking", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const targetA = createModule();
+			const targetB = createModule();
+			const first = new Dependency();
+			const second = new Dependency();
+			moduleGraph.setParents(first, origin, origin);
+			moduleGraph.setParents(second, origin, origin);
+			previousGraph.setResolvedModule(origin, first, targetA);
+			previousGraph.setResolvedModule(origin, second, targetB);
+			// like a plugin's condition: the first records a missing connection,
+			// the second empties the pending list
+			first.getCondition = (graph) => {
+				if (graph === moduleGraph) graph.getConnection(first);
+				return null;
+			};
+			second.getCondition = (graph) => {
+				if (graph === moduleGraph) graph.getConnection(first);
+				return null;
+			};
+
+			moduleGraph._forkOutgoingConnections(previousGraph, origin);
+
+			const firstConnection =
+				/** @type {import("../../lib/graph/ModuleGraphConnection")} */
+				(moduleGraph.getConnection(first));
+			const secondConnection =
+				/** @type {import("../../lib/graph/ModuleGraphConnection")} */
+				(moduleGraph.getConnection(second));
+			expect(firstConnection.module).toBe(targetA);
+			expect(secondConnection.module).toBe(targetB);
+			expect(
+				[...moduleGraph.getOutgoingConnections(origin)].map((c) => c.module)
+			).toEqual([targetA, targetB]);
+		});
+	});
+
 	describe("_removeModule", () => {
 		it("detaches incoming and outgoing connections of the removed module", () => {
 			const moduleGraph = new ModuleGraph();
