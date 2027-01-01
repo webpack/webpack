@@ -388,7 +388,7 @@ function id(value){return value}function pick(x){switch(x){case id(1):console.lo
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function id(value){return value}console.log("one"),console.log(2);console.log("one");console.log("one");var log=console.log,seen;function swapped(x){x===id((log=id)(3))?log("three"):log("not three"),log=console.log}swapped(3),swapped(4);function listed(x){x===5?console.log("five",x):console.log("other",[x,5])}listed(5),listed(6);function sequenced(x){x===7?(console.log("seven"),console.log(x)):console.log("not seven")}sequenced(7),sequenced(8);function assigned(x){seen=x===9?(console.log("nine"),9):(console.log("not nine"),0)}assigned(9),console.log(seen),assigned(10),console.log(seen);function trailing(x){x===11?console.log("eleven"):(console.log("not eleven"),console.log(x))}trailing(11),trailing(12);
+function id(value){return value}console.log("one"),console.log(2),console.log("one"),console.log("one");var log=console.log,seen;function swapped(x){x===id((log=id)(3))?log("three"):log("not three"),log=console.log}swapped(3),swapped(4);function listed(x){x===5?console.log("five",x):console.log("other",[x,5])}listed(5),listed(6);function sequenced(x){x===7?(console.log("seven"),console.log(x)):console.log("not seven")}sequenced(7),sequenced(8);function assigned(x){seen=x===9?(console.log("nine"),9):(console.log("not nine"),0)}assigned(9),console.log(seen),assigned(10),console.log(seen);function trailing(x){x===11?console.log("eleven"):(console.log("not eleven"),console.log(x))}trailing(11),trailing(12);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -400,7 +400,7 @@ function id(value){return value}function pick(x){x===id(1)?console.log("one"):co
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(e){return e}function o(e){console.log(e===1?"one":e)}o(1),o(2);console.log("one");console.log("one");var n=console.log,s;function l(o){o===e((n=e)(3))?n("three"):n("not three"),n=console.log}l(3),l(4);function c(e){e===5?console.log("five",e):console.log("other",[e,5])}c(5),c(6);function i(e){e===7?(console.log("seven"),console.log(e)):console.log("not seven")}i(7),i(8);function t(e){s=e===9?(console.log("nine"),9):(console.log("not nine"),0)}t(9),console.log(s),t(10),console.log(s);function a(e){e===11?console.log("eleven"):(console.log("not eleven"),console.log(e))}a(11),a(12);
+function e(e){return e}function o(e){console.log(e===1?"one":e)}o(1),o(2),console.log("one"),console.log("one");var n=console.log,s;function l(o){o===e((n=e)(3))?n("three"):n("not three"),n=console.log}l(3),l(4);function c(e){e===5?console.log("five",e):console.log("other",[e,5])}c(5),c(6);function i(e){e===7?(console.log("seven"),console.log(e)):console.log("not seven")}i(7),i(8);function t(e){s=e===9?(console.log("nine"),9):(console.log("not nine"),0)}t(9),console.log(s),t(10),console.log(s);function a(e){e===11?console.log("eleven"):(console.log("not eleven"),console.log(e))}a(11),a(12);
 ```
 
 ## prints {"mode":"copy"}: code

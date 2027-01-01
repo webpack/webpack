@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-	},
-	{
-		"relation": "second pass",
-		"contains": ";var l;console.log(1,l,i),e(),console.log(h,o.join()),e(),console.log(",
-		"presets": [
-			"default"
-		],
-		"why": "A later pass joins declarations exposed by dead-loop removal and folds reads of their undefined values."
 	}
 ]

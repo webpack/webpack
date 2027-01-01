@@ -152,7 +152,7 @@ function divide(count){return 3/count}function declared(value){return value*3}fu
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());
+console.log(3/2,6,function(){var r=2;return(r=r)+r}(),4,function(){var t=2;return[t=5,t]}());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"returnedWriteData"}}: code

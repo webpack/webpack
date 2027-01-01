@@ -238,7 +238,7 @@ var n=0;function next(){return++n}function log(value){console.log(value)}functio
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var n=0;function next(){return++n}function log(value){console.log(value)}next()!==next()?log("changed"):log("same");var value=next();log(value),next(),console.log([].concat(Array.from(function*(){var value=next();yield value,next()}())),n),function(){var value=next();log(value),value++}(),log(function(){var value=next();return log(value),next()}()),function(){var value=next();return log(value),function(){value=7}}()(),console.log(n);
+var n=0;function next(){return++n}function log(value){console.log(value)}next()!==next()?log("changed"):log("same");var value=next();log(value),next(),console.log([].concat(Array.from(function*(){var value=next();yield value,next()}())),n),function(){var value=next();log(value),value++}(),log((log(next()),next())),function(){var value=next();return log(value),function(){value=7}}()(),console.log(n);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

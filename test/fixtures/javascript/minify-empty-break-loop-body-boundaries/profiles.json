@@ -410,11 +410,11 @@
     "sourceEquivalent": false,
     "requiresStable": false,
     "control": {
-      "first": "console.log(\"positive\",0),console.log({x:1}.x);",
+      "first": "console.log(\"positive\",0),console.log(1);",
       "next": "console.log(\"positive\",0),console.log(1);",
-      "plain": "console.log(\"positive\",0),console.log({x:1}.x);",
-      "renamed": "console.log(\"positive\",0),console.log({x:1}.x);",
-      "renamePlain": "console.log(\"positive\",0),console.log({x:1}.x);"
+      "plain": "console.log(\"positive\",0),console.log(1);",
+      "renamed": "console.log(\"positive\",0),console.log(1);",
+      "renamePlain": "console.log(\"positive\",0),console.log(1);"
     }
   },
   {
@@ -432,11 +432,11 @@
     "sourceEquivalent": false,
     "requiresStable": false,
     "control": {
-      "first": "console.log(\"positive\",0),console.log({x:1}.x);",
+      "first": "console.log(\"positive\",0),console.log(1);",
       "next": "console.log(\"positive\",0),console.log(1);",
-      "plain": "console.log(\"positive\",0),console.log({x:1}.x);",
-      "renamed": "console.log(\"positive\",0),console.log({x:1}.x);",
-      "renamePlain": "console.log(\"positive\",0),console.log({x:1}.x);"
+      "plain": "console.log(\"positive\",0),console.log(1);",
+      "renamed": "console.log(\"positive\",0),console.log(1);",
+      "renamePlain": "console.log(\"positive\",0),console.log(1);"
     }
   },
   {

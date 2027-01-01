@@ -174,7 +174,7 @@ function before(){function named(){return"before"}return named()}function after(
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-console.log(function(){function n(){return"before"}return n()}(),function(){function n(){return"after"}return n()+1}(),function(){{function n(){}}return typeof n}(),function(){"use strict";return"undefined"}(),function(){var n=1;function n(){}return n}(),function(){var n;return"function"}());
+console.log(function(){function n(){return"before"}return n()}(),function(){function n(){return"after"}return n()+1}(),function(){{function n(){}}return typeof n}(),function(){"use strict";return"undefined"}(),function(){var n=1;function n(){}return n}(),"function");
 ```
 
 ## prints {"mode":"copy"}: code

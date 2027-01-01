@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){var e=1;return n.push(e),e}()",
+		"contains": "var e,e,e;n.push(String((e=1,n.push(e),e))),n.push(String((e=0,n.push(",
 		"presets": [
 			"default"
 		],

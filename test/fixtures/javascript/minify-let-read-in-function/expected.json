@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "let r=3;function t(){return r*2}return t()+t()}e.push(12,function(){le",
+		"contains": "function r(e){let r=3;function t(){return r*2}return t()+t()}e.push(12",
 		"presets": [
 			"default"
 		],

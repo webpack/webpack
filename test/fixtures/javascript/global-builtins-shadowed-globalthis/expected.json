@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(a){a.Math.abs=function(){return 99},console.log(1,a.Math.abs",
+		"contains": "Math:{}};a.Math.abs=function(){return 99},console.log(1,a.Math.abs(-1)",
 		"presets": [
 			"default"
 		],

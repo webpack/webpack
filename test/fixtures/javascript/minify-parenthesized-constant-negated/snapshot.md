@@ -191,7 +191,7 @@ var log=[];function hit(n){return log.push("hit"+String(n)),!0}function negated(
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var n=[];[1].forEach(function(e){n.push(String(function(){var e=1;return n.push(e),e}())),n.push(String(function(){var e=0;return n.push(e),e}())),n.push(String(function(){var e=1;return n.push(e),e}()))}),console.log(n.join());
+var n=[];[1].forEach(function(e){var e,e,e;n.push(String((e=1,n.push(e),e))),n.push(String((e=0,n.push(e),e))),n.push(String((e=1,n.push(e),e)))}),console.log(n.join());
 ```
 
 ## prints {"mode":"copy"}: code

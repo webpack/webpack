@@ -75,5 +75,5 @@ throws: Identifier 'x' has already been declared (4:9)
 ## prints {"mode":"minify","compress":{},"ecma":2020,"mangle":false}: code
 
 ```
-function x(){return 1}var foo=!(x(),y),y;function f(g){var a,c,b=a;return[a=g(c),b,c]}console.log(foo,y,f(String));
+function x(){return 1}var foo=!(x(),y),y;function f(g){var a,c,b=a;return[g(c),b,c]}console.log(foo,y,f(String));
 ```

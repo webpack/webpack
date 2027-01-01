@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "o(n),a+-n,a-1+-(n+1)]}function o(n){return n*n}function a(n,a){return[",
+		"contains": "(n*n)]}console.log(n(1,10,{n:4}),n(2,20,{n:\"5\"})),console.log(n(\"3\",\"3",
 		"presets": [
 			"default"
 		],

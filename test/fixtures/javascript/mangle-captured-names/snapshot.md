@@ -1114,7 +1114,7 @@ Program[0,4097] sourceType="module"
 ## prints {"mode":"minify","mangle":true}: code
 
 ```
-!function(){var h={},e=[0],a=[1],l=[2],v=[3],u=[4],r=[5],t=[6],n=[7],d=[20],g=[21],s=[22],i=[23],o=[24],c=[25],f=[26],b=[27];console.log(h===0?1:h===2?e:d,h==h?1:h===2?a:g,h===0?1:h===2?l:s,h==h?1:h===2?v:i,h===0?1:h===2?u:o,h==h?1:h===2?r:c,h===0?1:h===2?t:f,h==h?1:h===2?n:b),console.log(e.length,a.length,l.length,v.length,u.length,r.length,t.length,n.length,1,1,1,1,1,1,1,1,1,1,1,1,d.length,g.length,s.length,i.length,o.length,c.length,f.length,b.length,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1),console.log(e[0],a[0],l[0],v[0],u[0],r[0],t[0],n[0],8,9,10,11,12,13,14,15,16,17,18,19,d[0],g[0],s[0],i[0],o[0],c[0],f[0],b[0],28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59)}();
+!function(){var h={},e=[0],a=[1],l=[2],v=[3],u=[4],r=[5],t=[6],n=[7],d=[20],g=[21],s=[22],i=[23],o=[24],c=[25],f=[26],b=[27];console.log(h===0?1:h===2?e:d,1,h===0?1:h===2?l:s,1,h===0?1:h===2?u:o,1,h===0?1:h===2?t:f,1),console.log(e.length,a.length,l.length,v.length,u.length,r.length,t.length,n.length,1,1,1,1,1,1,1,1,1,1,1,1,d.length,g.length,s.length,i.length,o.length,c.length,f.length,b.length,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1),console.log(e[0],a[0],l[0],v[0],u[0],r[0],t[0],n[0],8,9,10,11,12,13,14,15,16,17,18,19,d[0],g[0],s[0],i[0],o[0],c[0],f[0],b[0],28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59)}();
 ```
 
 ## prints {"mode":"copy"}: code

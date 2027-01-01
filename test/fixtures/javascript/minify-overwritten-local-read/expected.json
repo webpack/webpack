@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "e=JSON.stringify([e?\"ok\":\"fail\",e]))}e();e();",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: a second pass folds further what this pass leaves only once it is printed"
+	}
+]

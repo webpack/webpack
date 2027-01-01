@@ -95,7 +95,7 @@ function log(value){console.log(value)}function call(f){return f(1)}function sam
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-!function(n){console.log(n)}(1);
+console.log(1);
 ```
 
 ## prints {"mode":"copy"}: code

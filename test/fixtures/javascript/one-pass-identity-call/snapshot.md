@@ -179,13 +179,13 @@ Program[0,470] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(1,"two"),console.log(3);var o={};console.log(o===o,void 0),console.log(3),console.log(void 0);
+console.log(1,"two"),console.log(3),console.log(!0,void 0),console.log(3),console.log(void 0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(1,"two"),console.log(3),function(){var o={};console.log(o==o,void 0)}(),console.log(3),console.log(void 0);
+console.log(1,"two"),console.log(3),function(){console.log(!0,void 0)}(),console.log(3),console.log(void 0);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code

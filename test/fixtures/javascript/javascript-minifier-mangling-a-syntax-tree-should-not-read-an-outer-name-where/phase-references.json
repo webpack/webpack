@@ -162,9 +162,9 @@
 			"renamePlain": "result=function(t){return console.log(t.toString()),t(1)}(function(t){let e=t;try{throw 2}catch(t){return e}});"
 		},
 		"39": {
-			"first": "result=function(){try{throw 2}catch(e){return 1}}();",
-			"next": "result=function(){try{throw 2}catch(e){return 1}}();",
-			"plain": "result=function(){try{throw 2}catch(e){return 1}}();",
+			"first": "result=function(){try{throw 2}catch(t){return 1}}();",
+			"next": "result=function(){try{throw 2}catch(t){return 1}}();",
+			"plain": "result=function(){try{throw 2}catch(t){return 1}}();",
 			"renamed": "result=function(){try{throw 2}catch(t){return 1}}();",
 			"renamePlain": "result=function(){try{throw 2}catch(t){return 1}}();"
 		},
@@ -507,9 +507,9 @@
 			"renamePlain": "result=function(t){return console.log(t.toString()),t(1)}(function(t){let e=t;try{throw 2}catch(t){return e}});"
 		},
 		"39": {
-			"first": "result=function(){try{throw 2}catch(e){return 1}}();",
-			"next": "result=function(){try{throw 2}catch(e){return 1}}();",
-			"plain": "result=function(){try{throw 2}catch(e){return 1}}();",
+			"first": "result=function(){try{throw 2}catch(t){return 1}}();",
+			"next": "result=function(){try{throw 2}catch(t){return 1}}();",
+			"plain": "result=function(){try{throw 2}catch(t){return 1}}();",
 			"renamed": "result=function(){try{throw 2}catch(t){return 1}}();",
 			"renamePlain": "result=function(){try{throw 2}catch(t){return 1}}();"
 		},

@@ -68,7 +68,7 @@ console.log(held, kept);
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-"use strict";var kept=1,held=kept;!function(e){e=kept,kept=5}(2),console.log(held,kept);
+"use strict";var kept=1,held=kept;!function(){kept=5}(),console.log(held,kept);
 ```
 
 ## prints {"mode":"minify","compress":{"module":true,"passes":2},"mangle":false,"module":true,"sourceType":"module"}: code
