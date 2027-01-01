@@ -254,13 +254,12 @@ const checkModuleState = ({
 		if (known !== undefined) return known;
 		const freeing = placeOf(state);
 		if (freeing === null) return undefined;
-		const direct = grown(new Set(freeing.any), isHanded ? dynamic : []);
+		// A dynamic file's function calls back what is exported, out of reach of
+		// an instance nothing but the calls under way holds.
+		const isApart = isHanded || isConfined(state);
+		const direct = grown(new Set(freeing.any), isApart ? dynamic : []);
 		const through =
-			!isHanded &&
-			!isConfined(state) &&
-			exported.some((name) => direct.has(name))
-				? hosted
-				: [];
+			!isApart && exported.some((name) => direct.has(name)) ? hosted : [];
 		const found = {
 			direct,
 			hosted:

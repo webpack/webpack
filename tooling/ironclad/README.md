@@ -104,8 +104,8 @@ source string, from `css-parser-entry.js`. `js-parser.js` does the same for
 `lib/javascript/syntax-parser.js`: `loadJsParser()` gives its exports with
 `parseProgram` running in WebAssembly, from `js-parser-entry.js`; the tree's
 values are copied once a parse, and the regular expressions and BigInt literals compiled
-code builds none of are built there, as on Node.js. It reads TypeScript with
-`typescript: "strip"` alone and refuses `typescript: true`, whose tree only Node.js writes.
+code builds none of are built there, as on Node.js. It reads
+TypeScript both ways, `typescript: "strip"` and `typescript: true`, as on Node.js.
 
 ```sh
 node tooling/ironclad/compile.js <file> -o <module.wasm>
@@ -243,8 +243,15 @@ handle. A program of strict code alone has no collector in it.
 Types spread along with what they own. A class or variable owned code uses is owned,
 and so is what uses such a variable. A typed function owned code calls is tried as
 owned first, and stays dynamic when the strict compiler refuses it. Each try checks
-all of the owned code again, which takes minutes for a file as large as webpack's
-JavaScript parser: `--strict` needs no try.
+all of the owned code again; `--strict` needs no try.
+
+Owned code that nothing running calls is left out, with the files only it requires.
+`--stubs <name,...>` names functions that may be refused all the same: each is a
+trap when called.
+
+A table of constants both parts use (`const Kind = { … }`) is made once for each.
+Where it may leave its file it is frozen in the dynamic one, so that no write makes
+the two differ. Node.js would take such a write; here it throws in strict mode.
 
 `compile.js --strict` compiles all of a program strict, so that it fails where
 anything would need the collector; `--dynamic` leaves all to the collector.
@@ -406,7 +413,8 @@ module graph and emits nothing, set to resolve as Node.js does, and
 `dynamic/program.js` makes one unit of each module, with what each of its
 requests leads to. What cannot be found throws once it is required.
 
-`programUnits(file, isDynamic, config)` takes a webpack configuration: its
+`programUnits(file, mode, config, stubs)` takes a mode, `"automatic"` by types,
+`"dynamic"`, `"strict"` or a function of a file, and a webpack configuration: its
 `resolve`, its loaders and `DefinePlugin` change what is compiled. A plugin that
 changes code only as webpack writes a chunk, as `ProvidePlugin` does, does not.
 

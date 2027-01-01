@@ -84,4 +84,19 @@ const run = (text, options = {}) => {
  */
 const makeLog = () => new Log();
 
-module.exports = { makeLog, run };
+/**
+ * @param {RunOptions=} options what to log
+ * @returns {boolean} whether the option is truthy
+ */
+const logs = (options = {}) => Boolean(options.log && options.report === undefined);
+
+/**
+ * @param {RunOptions=} options what to log
+ * @returns {string} what a condition makes of the option
+ */
+const told = (options = {}) => {
+	if (!options.log) return "no";
+	return "yes";
+};
+
+module.exports = { logs, makeLog, run, told };

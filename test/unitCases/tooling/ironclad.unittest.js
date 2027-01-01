@@ -1155,7 +1155,7 @@ describe("ironclad/compiled programs", () => {
 	/**
 	 * Fixtures cut short, as a source ending anywhere: a read past the end gives
 	 * JavaScript `NaN`, and stops a compiled program that does not look first.
-	 * @param {"css" | "html" | "javascript" | "xml"} lang which fixtures
+	 * @param {"css" | "html" | "javascript" | "typescript" | "xml"} lang which fixtures
 	 * @param {string} file the file each keeps its input in
 	 * @param {number} every how many fixtures to go on by
 	 * @returns {string[]} the starts and the ends of each short one taken
@@ -1347,6 +1347,12 @@ describe("ironclad/compiled programs", () => {
 		} finally {
 			module.dispose();
 		}
+	});
+
+	it("matches Node.js on a default value made in place and a method picked as a value", async () => {
+		expect(
+			await differences("default-owner", callsOf("run", [[true], [false]]))
+		).toEqual([]);
 	});
 
 	it("matches Node.js on typed arrays: a column of numbers, histograms, loops and switches", async () => {
@@ -2931,7 +2937,7 @@ describe("ironclad/compiled programs", () => {
 		expect(trapped.sort()).toEqual(["enterNode", "exitNode", "walkRun"]);
 	}, 240000);
 
-	it("matches Node.js on the JavaScript parser compiled whole, its comments collected and its regular expressions validated, the full TypeScript parse alone left a trap", async () => {
+	it("matches Node.js on the JavaScript parser compiled whole, its comments collected, its regular expressions validated and its TypeScript trees written", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const { compare } = require("../../../tooling/ironclad/compare");
 		const filename = path.join(
@@ -3010,9 +3016,7 @@ describe("ironclad/compiled programs", () => {
 			),
 			{
 				compile: async (code, file) => {
-					const compiled = await compile(code, file, filename, {
-						stubs: ["parseTypeScript"]
-					});
+					const compiled = await compile(code, file, filename);
 					trapped.push(...compiled.trapped);
 					built = compiled;
 					return compiled;
@@ -3066,7 +3070,24 @@ describe("ironclad/compiled programs", () => {
 				}))
 			);
 		}
-		expect(trapped).toEqual(["parseTypeScript"]);
+		// A full TypeScript tree, its errors and what each parse keeps.
+		const { fixture, fixtures } = require("../../helpers/fixture");
+		const typed = fixtures("typescript").map(({ name }) =>
+			fixture("typescript", name)
+		);
+		/**
+		 * @param {typeof parser | typeof javascript} program the compiled parser or Node.js's
+		 * @returns {unknown[]} each fixture's tree, or the error it throws
+		 */
+		const typedTrees = (program) =>
+			typed.map((input) =>
+				outcome(() => program.parsedWith(input, { typescript: true }))
+			);
+		expect(typedTrees(parser)).toEqual(typedTrees(javascript));
+		const typedLive = parser["ironclad.liveBlocks"]();
+		typedTrees(parser);
+		expect(parser["ironclad.liveBlocks"]()).toBe(typedLive);
+		expect(trapped).toEqual([]);
 	}, 240000);
 
 	it("matches Node.js on the CSS tokenizer compiled whole, its token lent through every lexing function", async () => {
@@ -3534,7 +3555,7 @@ describe("ironclad/compiled programs", () => {
 	it("parses JavaScript through a facade of the parser's own API, its path reading WebAssembly's memory", async () => {
 		const { loadJsParser } = require("../../../tooling/ironclad/js-parser");
 		const real = require("../../../lib/javascript/syntax-parser");
-		const { fixture } = require("../../helpers/fixture");
+		const { fixture, fixtures } = require("../../helpers/fixture");
 		const facade = await loadJsParser();
 		/**
 		 * @param {typeof real} parser the parser
@@ -3686,6 +3707,44 @@ describe("ironclad/compiled programs", () => {
 				);
 				expect([cut, compiled]).toEqual([cut, expected]);
 			}
+		}
+		// A full TypeScript tree of every TypeScript fixture, and of some cut short.
+		/** @type {import("../../../lib/javascript/syntax-parser").JavascriptParseOptions[]} */
+		const typed = [
+			{ typescript: true },
+			{ typescript: true, sourceType: "script" },
+			{ typescript: true, sourceType: "auto" }
+		];
+		/**
+		 * @param {typeof real} parser the parser
+		 * @param {string} source a program
+		 * @param {import("../../../lib/javascript/syntax-parser").JavascriptParseOptions} options what to read it as
+		 * @returns {string} its objects and comments, or its error and where that is
+		 */
+		const typedOutcome = (parser, source, options) =>
+			outcome(() => parses(parser, source, options)) +
+			errorPlace(parser, source, options);
+		const typedFixtures = [
+			...fixtures("typescript").map(({ name }) => fixture("typescript", name)),
+			// `{ await }` a statement starts with, whose place acorn leaves `undefined`.
+			fixture(
+				"javascript",
+				"babel-parser-typescript-tsx-await-in-async-arrow-param-before-recoverable-jsx-error-ts-8bc6ed16f2"
+			)
+		];
+		for (const source of typedFixtures) {
+			for (const options of typed) {
+				expect([source, typedOutcome(facade, source, options)]).toEqual([
+					source,
+					typedOutcome(real, source, options)
+				]);
+			}
+		}
+		for (const cut of cutFixtures("typescript", "index.ts", 20)) {
+			expect([cut, typedOutcome(facade, cut, typed[0])]).toEqual([
+				cut,
+				typedOutcome(real, cut, typed[0])
+			]);
 		}
 		// Comments pushed onto an `onComment` array, in acorn's key order.
 		const commented = fixture("javascript", "minify-string-shift-folds");
@@ -4089,6 +4148,42 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on a subclass's methods read by its base, overrides taking less, and maps keyed by a record's address", async () => {
+		expect(
+			await differences("subclass-readers", [
+				...callsOf("scanned", [["12ab"], ["ab"], [""]]),
+				...callsOf("written", [
+					[1, "open"],
+					[2, "shut"],
+					[7, "no"],
+					[3, "open"]
+				]),
+				...callsOf("ids", [[]]),
+				...callsOf("moved", [
+					[0, 3, 8],
+					[3, 0, 8],
+					[-2, 0, 8],
+					[2, -3, -1],
+					[4, 6, 2]
+				]),
+				...callsOf("bothKinds", [["1"], ["a"]]),
+				...callsOf("summed", [[]]),
+				...callsOf("wrongInstance", [["12"]])
+			])
+		).toEqual([
+			// The instance's class is checked where the method is called.
+			"wrongInstance('12'): JavaScript -1, compiled threw 'unreachable'"
+		]);
+	});
+
+	it("refuses an override dropping a parameter it is given to keep", async () => {
+		await expect(
+			differences("dropped-owner", callsOf("stored", [[true]]))
+		).rejects.toThrow(
+			"`Void.put` overrides `Shelf.put` with another signature"
+		);
+	});
+
 	it("matches Node.js on scanning as the parser does: labeled loops, another file's regular expression and temporaries", async () => {
 		expect(
 			await differences("parser-scanning", [
@@ -4264,7 +4359,12 @@ describe("ironclad/compiled programs", () => {
 				program.run("a b", { log: false }),
 				program.run("a b", {}),
 				program.run("c d e", { log }),
-				program.run("f", { log })
+				program.run("f", { log }),
+				// The option as a condition: `false` is a spare value, no instance.
+				...[{ log: true }, { log: false }, {}, { log }].map((options) => [
+					program.logs(options),
+					program.told(options)
+				])
 			];
 			if (log.release !== undefined) log.release();
 			return results;

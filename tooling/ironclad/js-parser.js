@@ -23,9 +23,6 @@ const { instantiate } = require("./instantiate");
 
 const ENTRY = path.join(__dirname, "js-parser-entry.js");
 const PARSER = path.join(__dirname, "../../lib/javascript/syntax-parser.js");
-// Every function the parser reaches compiles but the full TypeScript parse,
-// whose classes are left out: `parseProgram` refuses that before the trap.
-const STUBS = ["parseTypeScript"];
 // JavaScript's line terminators, `\r\n` one of them.
 const LINE_BREAK_REGEXP = /\r\n?|[\n\u2028\u2029]/g;
 
@@ -84,8 +81,7 @@ const compileJsParser = () =>
 		ENTRY,
 		{
 			// Its constructor keeps a closure over `onToken`: known, so it is built once.
-			counts: ["(Tokenizer) => void"],
-			stubs: STUBS
+			counts: ["(Tokenizer) => void"]
 		}
 	);
 
@@ -351,11 +347,6 @@ const loadJsParser = async (compiled) => {
 					/** @type {number} */ pos = 0,
 					/** @type {import("../../lib/javascript/syntax-parser").JavascriptParseOptions} */ options = {}
 				) => {
-					if (options.typescript === true) {
-						throw new Error(
-							'js-parser: the compiled parser writes no TypeScript tree; read the JavaScript alone with `typescript: "strip"`'
-						);
-					}
 					const collected = options.comments;
 					/** @type {{ type: "Block" | "Line", start: number, end: number, value: string }[]} */
 					const lentComments = [];
@@ -406,33 +397,33 @@ const loadJsParser = async (compiled) => {
 						if (Array.isArray(onToken)) {
 							for (const token of lentTokens) onToken.push(tokenOf(token));
 						}
-					}
-					// Copied back in a record's field order; pushed again in acorn's.
-					if (reported !== undefined) {
-						for (const {
-							type,
-							value,
-							start,
-							end,
-							loc,
-							range
-						} of lentReported) {
-							/** @type {ReportedComment} */
-							const comment = { type, value, start, end };
-							if (loc !== undefined) comment.loc = loc;
-							if (range !== undefined) comment.range = range;
-							reported.push(comment);
+						// Copied back in a record's field order; pushed again in acorn's.
+						if (reported !== undefined) {
+							for (const {
+								type,
+								value,
+								start,
+								end,
+								loc,
+								range
+							} of lentReported) {
+								/** @type {ReportedComment} */
+								const comment = { type, value, start, end };
+								if (loc !== undefined) comment.loc = loc;
+								if (range !== undefined) comment.range = range;
+								reported.push(comment);
+							}
 						}
-					}
-					if (collected !== undefined) {
-						for (const { type, start, end, value } of lentComments) {
-							collected.push(
-								/** @type {CollectedComment} */ (
-									/** @type {unknown} */ (
-										new CopiedComment(type, start, end, value)
+						if (collected !== undefined) {
+							for (const { type, start, end, value } of lentComments) {
+								collected.push(
+									/** @type {CollectedComment} */ (
+										/** @type {unknown} */ (
+											new CopiedComment(type, start, end, value)
+										)
 									)
-								)
-							);
+								);
+							}
 						}
 					}
 					// An error the callback was told of stopped the parse: no tree, as on Node.js.
@@ -440,7 +431,7 @@ const loadJsParser = async (compiled) => {
 					const lent = /** @type {Record<string, unknown>} */ (wasm.tree());
 					// The path reads a tree of its own module whose columns are the compiled
 					// parse's; its values are copied once, as each read of them copies all.
-					const tree = new javascript.SyntaxTree();
+					const tree = new javascript.SyntaxTree(options.typescript === true);
 					if (copyTree === undefined) {
 						copyTree = /** @type {FieldCopier} */ (lent.copier)(copied);
 					}

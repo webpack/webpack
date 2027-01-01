@@ -268,6 +268,20 @@ const nodeUses = (entry) => {
  */
 
 /**
+ * @param {string} code a part of a file
+ * @param {{ request: string, isImport: boolean }} item what the file asks for
+ * @returns {boolean} whether the part still does, a comment that names it left out
+ */
+const isRequested = (code, { request, isImport }) =>
+	isImport
+		? code.includes(request)
+		: ['"', "'", "`"].some((quote) =>
+				new RegExp(
+					`\\brequire\\s*\\(\\s*${quote}${request.replace(/[$()*+.?[\\\]^{|}]/g, "\\$&")}${quote}`
+				).test(code)
+			);
+
+/**
  * The files of one program, as they are found.
  */
 class ProgramUnits {
@@ -510,6 +524,8 @@ class ProgramUnits {
 		for (const item of file.requests) {
 			const { request, target } = item;
 			if (isLibrary && !this.isLinked(request)) continue;
+			// What the program never runs is left out of each part.
+			if (modes !== null && !isRequested(code, item)) continue;
 			if (item.isImport && !isConverted) {
 				imports.set(importKey(request, item.type), this.importPlace(target));
 				continue;
@@ -571,8 +587,10 @@ class ProgramUnits {
 		const { owned } = /** @type {FileModes} */ (this.modesOf(file));
 		/** @type {Map<string, number>} */
 		const requires = new Map();
-		for (const { request, target } of file.requests) {
+		for (const item of file.requests) {
+			const { request, target } = item;
 			if (!request.startsWith(".") || typeof target === "string") continue;
+			if (!isRequested(owned, item)) continue;
 			requires.set(request, this.placeOf("file", target));
 		}
 		// What it takes of its own file is what the dynamic part lends it.
@@ -592,9 +610,15 @@ class ProgramUnits {
  * @param {string} file a program's absolute path
  * @param {ProgramMode=} mode what its files are compiled as, `dynamic` by default
  * @param {Configuration=} config a webpack configuration to find and load its files with
+ * @param {string[]=} stubs the functions, `name` or `Class.method`, that `CompileOptions.stubs` lets stay out of its strict part
  * @returns {Promise<Unit[]>} its files, itself first; what cannot be found throws when it is required
  */
-const programUnits = async (file, mode = "dynamic", config = {}) => {
+const programUnits = async (
+	file,
+	mode = "dynamic",
+	config = {},
+	stubs = []
+) => {
 	const [entry] = await graphOf([file], {
 		config,
 		globals: new Set([
@@ -605,7 +629,7 @@ const programUnits = async (file, mode = "dynamic", config = {}) => {
 	const { isAny, names } = nodeUses(entry);
 	/** @type {Map<GraphFile, FileModes>} */
 	const modes =
-		mode === "automatic" ? await modesOf(filesOf(entry)) : new Map();
+		mode === "automatic" ? await modesOf(filesOf(entry), stubs) : new Map();
 	const units = new ProgramUnits(
 		isAny ? await loadNodeLibrary() : new Map(),
 		(item) =>

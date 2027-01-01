@@ -124,6 +124,7 @@ const {
 	keepsParameter,
 	mapTypes,
 	preludeOf,
+	rawTargetOf,
 	recordShape,
 	rereadFiles,
 	setElement,
@@ -193,6 +194,16 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @typedef {object} Trial
  * @property {Set<string>} files their absolute paths; of any other, only the top-level code is lowered
  * @property {Map<string, FileTrial>} found what was refused in each
+ * @property {TrialCalls=} calls what calls what, set where the trial is given one to fill
+ */
+
+/**
+ * What a program's functions call, each by the name it has in the module.
+ * @typedef {object} TrialCalls
+ * @property {Map<string, string>} files each file's path, by what its functions' names start with
+ * @property {Map<string, string[]>} calls what each function calls
+ * @property {string[]} always those that run whatever else does: the top-level code, and what is called through the table
+ * @property {Map<string, string>} refused each that is refused, with the first thing said of it
  */
 
 /**
@@ -1985,8 +1996,11 @@ const withCompiledBodies = (written) => {
 		const next = after.exec(source);
 		if (next !== null) tagged.set(next.index, value);
 	}
-	/** @type {[number, number, string, boolean][]} */
+	/** @type {[number, number, string, string[] | null, boolean][]} */
 	const bodies = [];
+	// How many parameters each function takes, by its name: one called with more drops the rest.
+	/** @type {Map<string, number>} */
+	const counts = new Map();
 	/**
 	 * @param {JavascriptPath} site the path
 	 * @param {number} owner where the declaration starts
@@ -2005,19 +2019,24 @@ const withCompiledBodies = (written) => {
 				names.push(site.name(param));
 			}
 		}
-		const value = called === null ? tag : `${called[1]}(${names.join(",")})`;
 		const body = site.field(0, Field.body, fn);
 		bodies.push([
 			site.start(body),
 			site.end(body),
-			value,
+			called === null ? tag : called[1],
+			called === null ? null : names,
 			site.type(body) === NodeType.BlockStatement
 		]);
 	};
 	new JavascriptSourceProcessor()
 		.use({
-			[NodeType.FunctionDeclaration]: (site) =>
-				take(site, site.start(site.node), site.node),
+			[NodeType.FunctionDeclaration]: (site) => {
+				counts.set(
+					site.name(site.field(0, Field.id, site.node)),
+					site.fieldCount(Field.params, site.node)
+				);
+				take(site, site.start(site.node), site.node);
+			},
 			[NodeType.MethodDefinition]: (site) =>
 				take(
 					site,
@@ -2030,16 +2049,17 @@ const withCompiledBodies = (written) => {
 					i < site.fieldCount(Field.declarations, site.node);
 					i++
 				) {
-					const init = site.field(
-						0,
-						Field.init,
-						site.field(i, Field.declarations, site.node)
-					);
+					const declarator = site.field(i, Field.declarations, site.node);
+					const id = site.field(0, Field.id, declarator);
+					const init = site.field(0, Field.init, declarator);
 					if (
 						init !== 0 &&
 						(site.type(init) === NodeType.ArrowFunctionExpression ||
 							site.type(init) === NodeType.FunctionExpression)
 					) {
+						if (site.type(id) === NodeType.Identifier) {
+							counts.set(site.name(id), site.fieldCount(Field.params, init));
+						}
 						take(site, site.start(site.node), init);
 					}
 				}
@@ -2047,7 +2067,13 @@ const withCompiledBodies = (written) => {
 		})
 		.process(source, { sourceType: "script" });
 	let out = source;
-	for (const [start, end, value, block] of bodies.sort((a, b) => b[0] - a[0])) {
+	for (const [start, end, tag, names, block] of bodies.sort(
+		(a, b) => b[0] - a[0]
+	)) {
+		const value =
+			names === null
+				? tag
+				: `${tag}(${names.slice(0, counts.get(tag)).join(",")})`;
 		// An expression body is the value itself, its lines kept.
 		if (!block) {
 			const rest = source.slice(start, end).replace(/[^\n]/g, " ");
@@ -2372,6 +2398,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		// Each function of a dynamic file, and each this module exports.
 		/** @type {string[]} */
 		const externalNames = [];
+		// What dynamic files' functions take and return, and what is exported to them returns.
+		/** @type {string[]} */
+		const externalTypes = [];
 		/** @type {string[]} */
 		const exportedNames = [];
 		module.addFunctionExport = (name, exported) => {
@@ -2598,7 +2627,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				for (const type of globals.values()) reach(type);
 			}
 			for (const type of keptTypes) reach(type);
-			let givesCode = exposure !== undefined;
+			// A dynamic file holds what is exposed to it, and what it is given or gives.
+			for (const name of exposure === undefined ? [] : exposure.classes) {
+				reach(name);
+			}
+			for (const type of externalTypes) reach(type);
+			// A function it is given it may call at any time, whatever that captures.
+			let givesCode = externalTypes.some((type) => type.includes("=>"));
 			for (const { type, parameters, returns } of Object.values(hostImports)) {
 				// An instance a host's function is given it only reads, and gives none back.
 				reach(type);
@@ -3940,7 +3975,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		/** @type {{ table: string, calls: string[] }[]} */
 		const tableCalls = [];
 		// Each function that could not be lowered, by its name in the module: why.
-		/** @type {Map<string, { file: string, name: string, found: { start: number, text: string }[] }>} */
+		/** @type {Map<string, { file: string, name: string, own: { start: number, text: string }[], found: { start: number, text: string }[] }>} */
 		const stubs = new Map();
 		// Why each class left out was, by name: code using it refuses.
 		/** @type {Map<string, string>} */
@@ -4070,6 +4105,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				wasmType(/** @type {string} */ (returns), binaryen)
 			);
 			externalNames.push(name);
+			externalTypes.push(...[...parameters, returns].map(String));
 		};
 
 		/**
@@ -5941,11 +5977,20 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					}
 					for (const run of runs) {
 						const other = /** @type {Signature} */ (programMethods.get(run));
+						// One taking fewer parameters drops the rest, which are only lent.
+						const count = other.parameters.length;
 						if (
 							other.mutatesThis !== signature.mutatesThis ||
 							other.returns !== signature.returns ||
-							other.parameters.join(",") !== signature.parameters.join(",") ||
-							other.modes.join(",") !== signature.modes.join(",")
+							count > signature.parameters.length ||
+							signature.parameters.some((type, i) =>
+								i < count
+									? type !== other.parameters[i] ||
+										signature.modes[i] !== other.modes[i]
+									: isOwned(type) &&
+										signature.modes[i] !== "borrow" &&
+										signature.modes[i] !== "borrowMut"
+							)
 						) {
 							throw new Refusal(
 								`\`${run}\` overrides \`${own}\` with another signature: an override takes and returns what it overrides, and borrows \`this\` alike`,
@@ -5962,8 +6007,15 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						)
 					];
 					const returns = wasmType(signature.returns, binaryen);
-					const args = () =>
-						parameters.map((type, index) => module.local.get(index, type));
+					const args = (/** @type {string} */ run) =>
+						parameters
+							.slice(
+								0,
+								1 +
+									/** @type {Signature} */ (programMethods.get(run)).parameters
+										.length
+							)
+							.map((type, index) => module.local.get(index, type));
 					module.addFunction(
 						name,
 						binaryen.createType(parameters),
@@ -5981,11 +6033,19 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									// A `return` takes no value from a call returning nothing.
 									returns === binaryen.none
 										? module.block(null, [
-												module.call(methodName(runs[index]), args(), returns),
+												module.call(
+													methodName(runs[index]),
+													args(runs[index]),
+													returns
+												),
 												module.return()
 											])
 										: module.return(
-												module.call(methodName(runs[index]), args(), returns)
+												module.call(
+													methodName(runs[index]),
+													args(runs[index]),
+													returns
+												)
 											)
 								)
 							),
@@ -6869,6 +6929,8 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 				// An `@overload` copy takes only the parameters it does not decide.
 				const copy = copyNamed(name);
+				// The copy a closure is written in, which chose what it calls too.
+				const within = copyNamed(name.replace(/~[^]*$/, ""));
 				const places =
 					copy !== undefined
 						? copy.positions
@@ -6878,7 +6940,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							);
 				const parameterCount = places.length;
 				// The conditions the copy decides, by range, or a `CompiledAs<T, null>` result does.
-				const folded = copy === undefined ? facts.cfgFolded : copy.folded;
+				const folded = within === undefined ? facts.cfgFolded : within.folded;
 				/**
 				 * @param {Signature} own the function's signature
 				 * @param {number} i a parameter's place
@@ -8458,6 +8520,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							module.i32.const(0)
 						);
 					}
+					// `bool | C`: `undefined` is 0 and `false` 2, any other value is true.
+					if (boolClassOf(type) !== null) {
+						return module.i32.ne(
+							module.i32.or(read(), module.i32.const(2)),
+							module.i32.const(2)
+						);
+					}
 					// An instance, an array or a function: always true.
 					return module.i32.const(1);
 				};
@@ -9823,6 +9892,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					) {
 						return lowerFunctionValue(node, type, false, !calledOnce.has(node));
 					}
+					// A method picked as a value, `c ? this.read : this.skip`.
+					if (functionOf(unwrapped(type)) !== null && isMethodValue(node)) {
+						return lowerFunctionValue(node, type);
+					}
 					// An `FnOnce<F>` read as a value moves, and only to what runs it once.
 					const named =
 						isFunctionType(type) && !tested.has(node) ? namedFunction(node) : 0;
@@ -9848,6 +9921,29 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						(optionalBase(lowered.type) === "NonZeroI32" ||
 							optionalBase(typeAt(node)) === "NonZeroI32")
 					) {
+						// An `i32` that may be absent is no such word: absent is `0` too.
+						if (optionalBase(lowered.type) === "i32") {
+							const wasm = wasmType(lowered.type, binaryen);
+							const held = addLocal(wasm);
+							const get = () => module.local.get(held, wasm);
+							return convert(
+								module.block(
+									null,
+									[
+										module.local.set(held, lowered.expression),
+										module.if(
+											isAbsent(get(), lowered.type),
+											module.i32.const(0),
+											convert(get(), lowered.type, "i32", node)
+										)
+									],
+									binaryen.i32
+								),
+								typeAt(node),
+								type,
+								node
+							);
+						}
 						return convert(lowered.expression, typeAt(node), type, node);
 					}
 					// A new string only read here is released when its statement ends.
@@ -10529,6 +10625,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					}
 					if (operand.type === "f64" || operand.type === "f32") {
 						return callToInt32(operand.emit("f64"));
+					}
+					// An integer a test found there is its value, as arithmetic reads it.
+					const present = optionalBase(operand.type);
+					if (present !== null && SMALL_INTEGER_BITS.has(present)) {
+						return operand.emit(present);
 					}
 					throw new Refusal(
 						`a bitwise operator on \`${operand.type}\` is not supported yet`,
@@ -12172,7 +12273,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					const callee = site.field(0, Field.callee, node);
 					if (site.type(callee) === NodeType.Super) return [];
 					const chosen = facts.calls.get(
-						`${copy === undefined ? "" : `${copy.name}@`}${rangeKey(site, node)}`
+						`${within === undefined ? "" : `${within.name}@`}${rangeKey(site, node)}`
 					);
 					const called =
 						chosen === undefined
@@ -14759,7 +14860,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					consumeStatic(callee);
 					// An `@overload` copy the checker chose: its constants are not passed.
 					const chosen = facts.calls.get(
-						`${copy === undefined ? "" : `${copy.name}@`}${rangeKey(site, node)}`
+						`${within === undefined ? "" : `${within.name}@`}${rangeKey(site, node)}`
 					);
 					if (chosen !== undefined) {
 						const copy = /** @type {Specialization} */ (copyNamed(chosen));
@@ -15169,6 +15270,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						receiver !== null &&
 						(ARRAY_ELEMENTS.has(receiver) || listed !== null) &&
 						(property === "fill" ||
+							property === "copyWithin" ||
 							(property === "set" && ARRAY_ELEMENTS.has(receiver)))
 					) {
 						return lowerFillOrSet(node, object, receiver, property, args);
@@ -18751,12 +18853,25 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						}
 						if (!isOwned(type)) return valueAs(arg, type);
 						// `undefined` where an owner may be left out: the null pointer, `None`.
-						if (optionalBase(type) !== null && isUndefined(arg)) {
+						const mayBeLeftOut =
+							optionalBase(type) === null && i >= called.required;
+						if (
+							(optionalBase(type) !== null || mayBeLeftOut) &&
+							isUndefined(arg)
+						) {
 							return module.i32.const(0);
 						}
 						if (mode === "borrow" || mode === "borrowMut") {
 							const open = openStates.length;
-							const value = lendValue(arg, type, mode, lent);
+							// One that may be `undefined` is passed on as it is, left out there too.
+							const value = lendValue(
+								arg,
+								mayBeLeftOut && optionalBase(typeAt(arg)) !== null
+									? optionalOf(type)
+									: type,
+								mode,
+								lent
+							);
 							// The callee may read an item of a list only lent to it.
 							if (mode === "borrow") {
 								for (const loan of openStates.slice(open)) {
@@ -19475,6 +19590,18 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
+				 * @param {number} node a key a table's method takes
+				 * @param {string} keyType the table's key type
+				 * @param {boolean} kept whether the table keeps it
+				 * @returns {ExpressionRef} the key: a `RawPointer<T>`'s address, which nothing owns, else moved in or read
+				 */
+				const tableKeyOf = (node, keyType, kept) => {
+					const pointed = rawTargetOf(keyType);
+					if (pointed !== null) return lendValue(node, pointed, "borrow", []);
+					return kept ? ownedItem(node, keyType) : valueAs(node, keyType);
+				};
+
+				/**
 				 * @param {number} node a call of a map's or set's method
 				 * @param {number} object its receiver
 				 * @param {string} type the receiver's type
@@ -19525,14 +19652,14 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							insertEntry(
 								table,
 								type,
-								ownedItem(args[0], keyType),
+								tableKeyOf(args[0], keyType, true),
 								property === "set" ? args[1] : 0
 							)
 						);
 						return { expression: module.block(null, code), type: "void" };
 					}
 					if (args.length !== 1) throw notSupported(node);
-					const key = keyWords(valueAs(args[0], keyType), keyType);
+					const key = keyWords(tableKeyOf(args[0], keyType, false), keyType);
 					code.push(key.code);
 					const words = () => [table(), key.low(), key.high()];
 					const found = () =>
@@ -20364,11 +20491,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 * `a.fill(value, start, end)` of a typed array or an array of copied items,
 				 * a string or boxed one released as it is replaced; `a.set(b, at)` of two typed
 				 * arrays of one class, a copy, past `a`'s end stopping the program as
-				 * JavaScript throws a `RangeError`.
+				 * JavaScript throws a `RangeError`; `a.copyWithin(to, from, end)` of a typed array.
 				 * @param {number} node the call
 				 * @param {number} object the array
 				 * @param {string} type its type
-				 * @param {string} property `fill` or `set`
+				 * @param {string} property `fill`, `set` or `copyWithin`
 				 * @param {number[]} args what the call passes
 				 * @returns {Lowered} the call
 				 */
@@ -20433,6 +20560,50 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								module.i32.shl(
 									module.i32.load(0, 4, get(source)),
 									module.i32.const(shift)
+								)
+							)
+						);
+						return { expression: module.block(null, code), type: "void" };
+					}
+					if (property === "copyWithin") {
+						const to = addLocal(binaryen.i32);
+						const from = addLocal(binaryen.i32);
+						const count = addLocal(binaryen.i32);
+						const shift = shiftOf(type);
+						const address = (/** @type {number} */ at) =>
+							module.i32.add(
+								module.i32.add(get(array), module.i32.const(4)),
+								module.i32.shl(get(at), module.i32.const(shiftOf(type)))
+							);
+						code.push(
+							module.local.set(
+								to,
+								relativeIndex(valueAs(args[0], "i32"), length)
+							),
+							module.local.set(
+								from,
+								relativeIndex(valueAs(args[1], "i32"), length)
+							),
+							module.local.set(
+								count,
+								module.i32.sub(
+									args.length > 2
+										? relativeIndex(valueAs(args[2], "i32"), length)
+										: length(),
+									get(from)
+								)
+							),
+							// No more than fit before the array's end.
+							module.if(
+								module.i32.gt_s(get(count), module.i32.sub(length(), get(to))),
+								module.local.set(count, module.i32.sub(length(), get(to)))
+							),
+							module.if(
+								module.i32.gt_s(get(count), module.i32.const(0)),
+								module.memory.copy(
+									address(to),
+									address(from),
+									module.i32.shl(get(count), module.i32.const(shift))
 								)
 							)
 						);
@@ -21954,8 +22125,14 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						const place = placeName(init);
 						for (const [name, key] of names) {
 							if (place === null) break;
-							// A value of several types is held once more by its name.
-							if (isBoxed(facts.types.get(rangeKey(site, name)) || null)) {
+							const bound = facts.types.get(rangeKey(site, name)) || null;
+							// A value of several types is held once more by its name; a number
+							// or boolean is copied, as Rust's `Copy` ones are.
+							if (
+								isBoxed(bound) ||
+								bound === "bool" ||
+								NUMBER_TYPES.has(String(bound))
+							) {
 								continue;
 							}
 							const lentPlace =
@@ -22381,7 +22558,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							  ) === "Object.assign"
 							? site.field(1, Field.arguments, node)
 							: 0;
-					if (assigned !== 0 && keyOf(type) === "string") {
+					// One by number, `{ [Kind.A]: 1 }`, is filled from its keys as from its values.
+					const keyed =
+						assigned !== 0 &&
+						NUMBER_TYPES.has(/** @type {string} */ (tableKey));
+					if (assigned !== 0 && (keyed || tableKey === "string")) {
 						const table = addLocal(binaryen.i32);
 						const get = () => module.local.get(table, binaryen.i32);
 						usesTables = true;
@@ -22396,7 +22577,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 												module.i32.const(
 													slotOf(/** @type {string} */ (tableValueOf(type)))
 												),
-												module.i32.const(STRING)
+												module.i32.const(keyed ? BITS : STRING)
 											],
 											binaryen.i32
 										)
@@ -22421,13 +22602,15 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								insertEntry(
 									get,
 									type,
-									module.i32.const(
-										literalAddress(
-											site.type(key) === NodeType.Identifier
-												? site.name(key)
-												: String(site.value(key))
-										)
-									),
+									keyed
+										? valueAs(key, /** @type {string} */ (tableKey))
+										: module.i32.const(
+												literalAddress(
+													site.type(key) === NodeType.Identifier
+														? site.name(key)
+														: String(site.value(key))
+												)
+											),
 									site.field(0, Field.value, property)
 								)
 							);
@@ -24044,19 +24227,31 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				/**
 				 * @param {string} functionName a top-level function
 				 * @param {Signature} passed its signature
-				 * @param {string[]=} ignored the types of parameters past its own it takes and drops
+				 * @param {{ parameters: string[] } | null} wanted the function type it goes where, `null` for its own
 				 * @param {string=} target the function it calls, a method's or its dispatcher's
+				 * @param {string=} base the class whose method is called, where the method is a subclass's
 				 * @returns {string} a function calling it that takes a frame first, as a closure does
 				 */
 				const trampolineOf = (
 					functionName,
 					passed,
-					ignored = [],
-					target = prefix + functionName
+					wanted,
+					target = prefix + functionName,
+					base = passed.thisType
 				) => {
+					const isDown = base !== undefined && base !== passed.thisType;
+					const own = passed.thisType === undefined ? 0 : 1;
+					const count = passed.parameters.length + own;
+					const taken = wanted === null ? count : wanted.parameters.length;
+					// Where more parameters are taken, the rest are dropped, as JavaScript does.
+					const ignored = wanted === null ? [] : wanted.parameters.slice(count);
 					const trampoline = `${prefix}${functionName}~value${
-						ignored.length === 0 ? "" : `+${ignored.length}`
-					}`;
+						taken === count
+							? ""
+							: taken > count
+								? `+${taken - count}`
+								: `-${count - taken}`
+					}${isDown ? `:${base}` : ""}`;
 					if (!trampolines.has(trampoline)) {
 						trampolines.add(trampoline);
 						// A `@this` function takes its `this` first, as `call` passes it.
@@ -24073,14 +24268,38 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								trampoline,
 								binaryen.createType([
 									binaryen.i32,
-									...types,
+									...types.slice(0, taken),
 									...ignored.map((type) => wasmType(type, binaryen))
 								]),
 								result,
 								[],
-								module.call(
-									target,
-									types.map((type, i) => module.local.get(i + 1, type)),
+								module.block(
+									null,
+									[
+										...(isDown
+											? [
+													module.if(
+														module.i32.eqz(
+															isOneOf(
+																() => module.local.get(1, binaryen.i32),
+																/** @type {string} */ (passed.thisType)
+															)
+														),
+														module.unreachable()
+													)
+												]
+											: []),
+										module.call(
+											target,
+											// One the type has no place for is left out, as in a call.
+											types.map((type, i) =>
+												i < taken
+													? module.local.get(i + 1, type)
+													: leftOutArgument(passed, i - own)
+											),
+											result
+										)
+									],
 									result
 								)
 							)
@@ -24324,18 +24543,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								);
 							}
 							lendsOnly(passed, node);
-							// Where more parameters are taken, the rest are dropped, as JavaScript does.
-							const taken =
-								wanted === undefined ? null : functionOf(unwrapped(wanted));
-							const own =
-								passed.parameters.length +
-								(passed.thisType === undefined ? 0 : 1);
 							return packFunction(
 								tableIndexOf(
 									trampolineOf(
 										valueName,
 										passed,
-										taken === null ? [] : taken.parameters.slice(own),
+										wanted === undefined ? null : functionOf(unwrapped(wanted)),
 										imported
 									)
 								),
@@ -24362,6 +24575,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							.../** @type {Signature} */ (programMethods.get(method)),
 							thisType: receiver
 						};
+						if (passed.parameters.includes(null) || passed.returns === null) {
+							throw new Refusal(
+								`\`${method}\` is left out: it needs a type for each parameter and for what it returns`,
+								site.start(node)
+							);
+						}
 						lendsOnly(passed, node);
 						if (staticReturners.has(method)) {
 							throw new Refusal(
@@ -24376,14 +24595,17 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								trampolineOf(
 									`${receiver}.${site.name(site.field(0, Field.property, node))}`,
 									passed,
-									taken === null
-										? []
-										: taken.parameters.slice(passed.parameters.length + 1),
+									taken,
 									methodTarget(
 										receiver,
 										site.name(site.field(0, Field.property, node)),
 										site.start(node)
-									)
+									),
+									taken !== null &&
+										taken.parameters.length > 0 &&
+										extendsClass(receiver, taken.parameters[0])
+										? taken.parameters[0]
+										: receiver
 								)
 							),
 							module.i32.const(0)
@@ -27527,6 +27749,38 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							// call leaves it out or passes `undefined`, the `0` it passes.
 							const owning = signature.modes[i] === "move";
 							const index = i + shift;
+							// `p = { from: end }` only lent: the function owns it, and drops it.
+							if (
+								!owning &&
+								(site.type(fallback) === NodeType.ObjectExpression ||
+									site.type(fallback) === NodeType.ArrayExpression ||
+									site.type(fallback) === NodeType.NewExpression)
+							) {
+								const held = addLocal(binaryen.i32);
+								current.code.push(
+									module.if(
+										module.i32.eqz(module.local.get(index, binaryen.i32)),
+										module.block(null, [
+											module.local.set(held, ownedValue(fallback, type)),
+											module.local.set(
+												index,
+												module.local.get(held, binaryen.i32)
+											)
+										])
+									)
+								);
+								declare(scopes[0], `#default ${i}`, {
+									index: held,
+									type,
+									global: null,
+									owned: true,
+									mode: "value",
+									mutable: false,
+									name: "",
+									start: site.start(fallback)
+								});
+								continue;
+							}
 							current.code.push(
 								module.if(
 									module.i32.eqz(module.local.get(index, binaryen.i32)),
@@ -28210,35 +28464,36 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							}
 							// Stopped: a stub stands in, refused only if the program reaches it.
 							const signature = facts.signatures.get(name);
-							const types =
-								signature === undefined || signature.returns === null
-									? null
-									: signature.parameters;
-							// With no signature to stand in for, it is left out: a call to it refuses.
-							if (types === null || types.includes(null)) {
+							// With no signature to stand in for, it is left out: a call to it
+							// refuses. One that may stay refused traps whatever it is given.
+							if (
+								(signature === undefined ||
+									signature.returns === null ||
+									signature.parameters.includes(null)) &&
+								(options.stubs === undefined || !options.stubs.includes(name))
+							) {
 								unsigned.set(name, found);
 								continue;
 							}
+							const types = signature === undefined ? [] : signature.parameters;
+							const returns =
+								signature === undefined ? null : signature.returns;
 							module.addFunction(
 								ownName(name, thisType),
 								binaryen.createType([
 									...(thisType === null ? [] : [binaryen.i32]),
 									...types.map((type) =>
-										wasmType(/** @type {string} */ (type), binaryen)
+										type === null ? binaryen.i32 : wasmType(type, binaryen)
 									)
 								]),
-								wasmType(
-									/** @type {string} */ (
-										/** @type {Signature} */ (signature).returns
-									),
-									binaryen
-								),
+								returns === null ? binaryen.i32 : wasmType(returns, binaryen),
 								[],
 								module.unreachable()
 							);
 							stubs.set(ownName(name, thisType), {
 								file,
 								name,
+								own: found,
 								found: stubbed
 							});
 							stubbed.push(...found);
@@ -28684,6 +28939,17 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					text
 				});
 			}
+			const { calls } = options.trial;
+			if (calls !== undefined) {
+				for (const [where, prefix] of filePrefixes) {
+					calls.files.set(prefix, where);
+				}
+				for (const [name, called] of effects) calls.calls.set(name, called);
+				calls.always.push(...starts, ...valueFunctions);
+				for (const [name, { own }] of stubs) {
+					calls.refused.set(name, own.length === 0 ? "" : own[0].text);
+				}
+			}
 			return {
 				binary: new Uint8Array(),
 				exports,
@@ -28702,6 +28968,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			for (const type of signature.parameters) {
 				keptTypes.add(/** @type {string} */ (type));
 				share(/** @type {string} */ (type));
+			}
+			if (exposure !== undefined) {
+				externalTypes.push(String(signature.returns));
 			}
 		}
 		const exposed =
@@ -29332,6 +29601,10 @@ const main = async (args) => {
 	const isDynamic = takes("--dynamic");
 	const isStrict = takes("--strict");
 	const isReporting = takes("--report");
+	// What may stay out of the strict part, a trap when called.
+	const stubsIndex = args.indexOf("--stubs");
+	const stubs =
+		stubsIndex === -1 ? [] : (args.splice(stubsIndex, 2)[1] || "").split(",");
 	const outputIndex = args.indexOf("-o");
 	const input = args.find(
 		(arg, index) => index !== outputIndex + 1 && arg !== "-o"
@@ -29343,7 +29616,7 @@ const main = async (args) => {
 		(isDynamic && isStrict)
 	) {
 		throw new Error(
-			"usage: compile.js [--strict | --dynamic] [--report] <file> -o <module.wasm>"
+			"usage: compile.js [--strict | --dynamic] [--report] [--stubs <name,...>] <file> -o <module.wasm>"
 		);
 	}
 	const file = path.resolve(input);
@@ -29353,12 +29626,14 @@ const main = async (args) => {
 
 	const units = await programUnits(
 		file,
-		isStrict ? "strict" : isDynamic ? "dynamic" : "automatic"
+		isStrict ? "strict" : isDynamic ? "dynamic" : "automatic",
+		{},
+		stubs
 	);
 	/** @type {{ binary: Uint8Array, choices?: import("./dynamic/index.js").DynamicModule["choices"] }} */
 	const { binary, choices } = units.some(({ isStrict }) => isStrict === false)
-		? await require("./dynamic").compileDynamic(units)
-		: await compile(code, input, file);
+		? await require("./dynamic").compileDynamic(units, { stubs })
+		: await compile(code, input, file, { stubs });
 	if (isReporting) {
 		const { formatChoices, formatOwned } = require("./dynamic/report");
 

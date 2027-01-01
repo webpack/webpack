@@ -5,7 +5,6 @@
 
 "use strict";
 
-const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const {
@@ -978,9 +977,7 @@ const linkedSources = new Map();
  * @returns {string} its source, its impl blocks and steps linked; what cannot be read is thrown
  */
 const linkedSourceOf = (filename) => {
-	const written = isTypeScript(filename)
-		? readSource(filename)
-		: fs.readFileSync(filename, "utf8");
+	const written = readSource(filename);
 	const cached = linkedSources.get(filename);
 	if (cached !== undefined && cached.written === written) {
 		return withCopies(cached.source, filename);
@@ -1009,11 +1006,11 @@ const mutatingMethodsOf = (code, filename) => {
 		const [at, source] = /** @type {[string, string]} */ (queue.shift());
 		sources.push(source);
 		// The compiler may hand over a rewritten source, its `require`s blanked:
-		// the file on disk still names them.
+		// the file as the program has it still names them.
 		let requiring = source;
 		if (at === filename && !isTypeScript(at)) {
 			try {
-				requiring += `\n${fs.readFileSync(at, "utf8")}`;
+				requiring += `\n${readSource(at)}`;
 			} catch (_err) {
 				// A source with no file names only its own.
 			}

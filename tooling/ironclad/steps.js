@@ -7,6 +7,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { currentRedirects, redirectKey } = require("./externals");
 
 /**
  * A syntax core's step object, `const parseSteps = {`, holds the functions the
@@ -41,6 +42,9 @@ const texts = new Map();
  * @returns {string} its text, empty when it cannot be read
  */
 const textOf = (filename) => {
+	// A file compiled in two parts is read as its owned one.
+	const part = currentRedirects().get(redirectKey("", filename));
+	if (part !== undefined) return part;
 	let text = texts.get(filename);
 	if (text === undefined) {
 		try {

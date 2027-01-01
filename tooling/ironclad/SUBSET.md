@@ -222,15 +222,15 @@ Rust's `#[cfg]` picks code per target: Node.js runs its body, a fast path
 WebAssembly has no way to write, and compiled code takes the fallback.
 `CompiledAs<T, U>` is `T` to TypeScript and `U` to ironclad: a constant,
 `CompiledAs<boolean, false>`, or an empty array, `CompiledAs<T[], []>`.
-`CompiledAs<T, typeof f>` calls `f` with the function's own arguments, as
-`wordsRegexp` gives `wordList(words)`; `typeof S.reset` names a method. A
+`CompiledAs<T, typeof f>` calls `f` with the function's own arguments, as many
+as `f` takes, as `wordsRegexp` gives `wordList(words)`; `typeof S.reset` names
+a method. A
 module `let` of an object may start as a constant `null`, `NO_CACHE`, and is
 allocated on first use.
 
 A class that is `@implements {NodeOnly}` is left out of the program, as Rust's
 `#[cfg]` leaves out an item, and so is an `@overload` giving
-`CompiledAs<T, never>`: code Node.js alone runs, such as the JavaScript parser's
-`TypeScriptParser`. A function naming such a class is refused.
+`CompiledAs<T, never>`: code Node.js alone runs. A function naming such a class is refused.
 
 Numbers and one string, `3 | 5 | 2015 | "latest"`, are an `f64` whose string
 is a NaN of its own, as `undefined` of `f64 | undefined` is: `=== "latest"`
@@ -299,7 +299,8 @@ holds, Rust's `unwrap()`.
 
 `boolean | C` of a class is one pointer whose spare values are `undefined`
 (0), `true` (1) and `false` (2), as Rust packs `Option<Box<T>>`: `instanceof
-C` tests for an instance and narrows to it, `=== true` for the boolean. A
+C` tests for an instance and narrows to it, `=== true` for the boolean, and a
+condition reads `undefined` and `false` as false. A
 module `let` of a counted class holds its instance, one holder more, and
 lets go of the old one it held.
 
@@ -692,8 +693,14 @@ A `Record<K, V>` is a dictionary, the same `Map`: `table[key]` reads its entry,
 `undefined` where it has none, and `table[key] = value` writes one.
 `Object.create(null)` makes an empty one, `Object.assign(Object.create(null),
 { … })` or an object literal one of those entries, and `Object.keys(table)`
-lists its keys in insertion order. `const value = map.get(key)` of an array or
+lists its keys in insertion order. One keyed by number, `Record<i32, V>`, may be
+a literal of computed constants or numbers, `{ [Kind.word]: 1 }`. `const value = map.get(key)` of an array or
 instance lends the value while the binding is used, as Rust's `Option<&V>`.
+
+A map or set keyed by `RawPointer<T>` finds a record by its address and owns
+none: it lends nothing, a key read back from it cannot be looked into, and the
+program deletes the key before the record goes, as a later record may take the
+address.
 
 `{ ...table, k: v }` is a new dictionary with the entries of one of its own type,
 as Rust's `table.clone()` and `extend`: its keys and its strings, numbers and
@@ -738,7 +745,8 @@ is an `i32` and `length` is an `i32`. A value stored has the element's type, or
 is any integer: an 8- or 16-bit array wraps it as JavaScript does, and as
 `store8` and `store16` do. `fill(value, start, end)` and `set(source, offset)`
 take negative or left-out bounds as JavaScript does, as Rust's `fill` and
-`copy_from_slice` on a slice; a `set` past the end stops the program.
+`copy_from_slice` on a slice, and so does `copyWithin(to, from, end)`, its
+`copy_within`; a `set` past the end stops the program.
 
 A typed array is owned by the `const` its `new` initializes, as a Rust `Vec`
 is: it is released when that binding's scope ends, on every way out of it. A
@@ -1039,7 +1047,8 @@ fields at the same offsets and adds its own; every class that extends or is
 extended keeps its class's id in its first word. A method a subclass overrides
 is called through a dispatch function that chooses by that id, as a vtable
 does; any other call stays direct. An override takes and returns what it
-overrides and borrows `this` alike, as a trait method must. `super(…)` runs the
+overrides and borrows `this` alike, as a trait method must; it may leave out
+the last parameters, unless the caller gives one away. `super(…)` runs the
 base's constructor and `super.method()` the base's own method. A subclass
 instance goes where its base is expected, and an owner typed as the base frees
 the subclass's own fields too, as `Box<dyn Trait>` does.
@@ -1197,7 +1206,9 @@ that may give `null` gives it to the whole.
 
 The JavaScript parser's forms compile as Rust writes them. A method passed
 as a value, `this.scan(this.readWord)`, is a function value taking its
-instance first, called by `read.call(this, …)`. `return (S = value)` lends the
+instance first, called by `read.call(this, …)`. A subclass's goes where its
+base's does, and stops the program when called on an instance of another class,
+as a failed downcast does. `return (S = value)` lends the
 static it fills, as `OnceCell::get_or_init` does. A module's constant record
 where one is owned, `labels.push(LOOP_LABEL)`, is a copy, Rust's `clone()`.
 `Object.keys(Enum)` gives the enum's names in order, and its `length` is a
@@ -1211,7 +1222,8 @@ counted holder bound to a name is written through without `Mutable<T>`, as a
 `RefCell` is. `T | null` goes where `T | null | undefined` does; an array of
 `T | null` cast to one of `T` is the same array; a number that may be absent
 cast to a number is its double as it is, a NaN where absent, which `| 0`
-reads as 0. A boxed value also holds a boolean, and `boolean | string`, as
+reads as 0; one cast to an integer is Rust's `unwrap`, and one cast to
+`NonZeroI32 | null` is 0 where absent. A boxed value also holds a boolean, and `boolean | string`, as
 acorn's `forInit` is, is held boxed; a cast of one to a type it holds, or to
 a boxed type holding less, reads it as that type, unchecked. `instanceof` of a value that may be absent is
 false for `undefined`, and `throw` of one unwraps it. `typeof x !== "object" ||

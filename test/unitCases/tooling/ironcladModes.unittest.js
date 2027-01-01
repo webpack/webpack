@@ -28,7 +28,7 @@ const compileFile = async (name) => {
 };
 
 describeCompiled("ironclad's choice of a mode by types", () => {
-	for (const name of ["index.js", "state.js", "together.js"]) {
+	for (const name of ["index.js", "reached.js", "state.js", "together.js"]) {
 		it(`runs ${name} as Node.js does, the collector at every chance too`, async () => {
 			const {
 				compareDynamic

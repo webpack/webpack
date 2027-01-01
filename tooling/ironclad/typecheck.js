@@ -452,6 +452,7 @@ const isPropertyName = (site) => {
  * @property {number | bigint | null} literal its value, when it is a number literal
  * @property {boolean} float whether that literal is written with a fraction or an exponent
  * @property {string=} text its text, when it is a string literal
+ * @property {number=} required how many leading parameters a call of it must pass, when it is a function's name
  */
 
 /**
@@ -819,6 +820,15 @@ const mapTypes = (type) => {
 const setElement = (type) =>
 	type !== null && type.startsWith("Set<") && type.endsWith(">")
 		? type.slice(4, -1)
+		: null;
+
+/**
+ * @param {string | null} type a table's key type
+ * @returns {string | null} what a key `RawPointer<T>` points to, `null` for any other
+ */
+const rawTargetOf = (type) =>
+	type !== null && type.startsWith("RawPointer<") && type.endsWith(">")
+		? type.slice(11, -1)
 		: null;
 
 /**
@@ -3771,7 +3781,16 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		// A `Record<K, V>` is a dictionary: a `Map`, read and written by its keys.
 		const generic = /^(Map|Set|Record)<(.+)>$/.exec(trimmed);
 		if (generic !== null) {
-			const parts = typeArguments(generic[2]).map(typeIn);
+			const parts = typeArguments(generic[2]).map((part, i) => {
+				// A key or element `RawPointer<T>`: the address of what another owns.
+				const raw =
+					i === 0 && generic[1] !== "Record" ? rawTargetOf(part.trim()) : null;
+				if (raw === null) return typeIn(part);
+				const pointed = typeIn(raw);
+				return pointed !== null && classes.has(pointed)
+					? `RawPointer<${pointed}>`
+					: null;
+			});
 			if (parts.includes(null)) return null;
 			if (generic[1] === "Set") {
 				return parts.length === 1 ? `Set<${parts[0]}>` : null;
@@ -4949,8 +4968,8 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		})
 		.process(code, { sourceType: "script" });
 
-	// An override written with `number` where what it overrides has an integer,
-	// or without its `&mut self`, takes that signature, as a Rust trait's impl does.
+	// An override written with `number` for an integer or without its `&mut self` takes
+	// what it overrides, as a Rust trait's impl does; it may take fewer, as in TypeScript.
 	for (const [name, signature] of signatures) {
 		const dot = name.indexOf(".");
 		if (dot === -1 || name.endsWith(".constructor") || name.includes(":")) {
@@ -4974,7 +4993,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		if (
 			overridden !== undefined &&
 			(!signature.mutatesThis || overridden.mutatesThis) &&
-			overridden.parameters.length === signature.parameters.length &&
+			overridden.parameters.length >= signature.parameters.length &&
 			signature.parameters.every((type, i) =>
 				loose(type, overridden.parameters[i])
 			) &&
@@ -4982,9 +5001,9 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		) {
 			signatures.set(name, {
 				...signature,
-				parameters: overridden.parameters,
+				parameters: overridden.parameters.slice(0, signature.parameters.length),
 				returns: overridden.returns,
-				modes: overridden.modes,
+				modes: overridden.modes.slice(0, signature.parameters.length),
 				mutatesThis: overridden.mutatesThis
 			});
 		}
@@ -6298,6 +6317,10 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		 */
 		const of = (type) => ({ type, literal: null, float: false });
 
+		// Each method read as a value, `this.readWord`, with its instance's class.
+		/** @type {Map<number, string | null>} */
+		const methodReceivers = new Map();
+
 		// Each array literal's items, typed, so one takes the items' type it is stored as.
 		/** @type {Map<number, [number, Typed][]>} */
 		const arrayItems = new Map();
@@ -6316,6 +6339,10 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		// Each object literal with a key written as a number: a record's, not a dictionary's.
 		/** @type {Set<number>} */
 		const numberKeyed = new Set();
+		// Each object literal whose keys are all numbers or computed, `{ [Kind.A]: 1 }`:
+		// each entry's key and value, typed.
+		/** @type {Map<number, [number, Typed, number, Typed][]>} */
+		const keyedItems = new Map();
 
 		// Each comparison with `null` beside one of the same value with `undefined`.
 		/** @type {Set<number>} */
@@ -6427,6 +6454,16 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					: assigned.get(node);
 			const table = mapTypes(target);
 			if (entries !== undefined && table !== null) {
+				const keyed = keyedItems.get(entries);
+				// A dictionary by number takes its keys as it takes its values.
+				if (keyed !== undefined && NUMBER_TYPES.has(table.key)) {
+					for (const [key, typedKey, item, typed] of keyed) {
+						store(table.key, typedKey, key);
+						store(table.value, typed, item);
+					}
+					if (facts) facts.types.set(rangeKey(site, node), target);
+					return;
+				}
 				const spreads = spreadEntries.get(entries);
 				const items = numberKeyed.has(entries)
 					? undefined
@@ -6710,7 +6747,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				if (functionTypeOf(closure) === target) return;
 				value = of(functionTypeOf(closure));
 			}
-			if (fits(target, value)) return;
+			if (fits(target, value) || leavesOut(value, target)) return;
 			// A function taking a base class goes where one taking its subclass is called.
 			const wantedCall = functionOf(unwrapped(target));
 			const givenCall =
@@ -6727,6 +6764,29 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				)
 			) {
 				return;
+			}
+			// A subclass's method goes where one of its base's goes, as in TypeScript:
+			// the instance's class is checked as it is called.
+			if (
+				wantedCall !== null &&
+				givenCall !== null &&
+				wantedCall.parameters.length > 0 &&
+				methodReceivers.get(node) === givenCall.parameters[0] &&
+				extendsClass(givenCall.parameters[0], wantedCall.parameters[0])
+			) {
+				const taken = functionTypeOf({
+					.../** @type {Signature} */ (givenCall),
+					parameters: [
+						wantedCall.parameters[0],
+						...givenCall.parameters.slice(1)
+					]
+				});
+				if (
+					taken === unwrapped(target) ||
+					fits(target, { type: taken, literal: null, float: false })
+				) {
+					return;
+				}
 			}
 			// A number goes where an integer goes, checked when it runs: an exact
 			// integer, or the program stops, as Rust's `try_into().unwrap()` does.
@@ -6784,6 +6844,25 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				return of(/** @type {string} */ (other.type));
 			}
 			return null;
+		};
+
+		/**
+		 * @param {Typed} named a value
+		 * @param {string} target a type
+		 * @returns {boolean} whether it is a function's name, and the target is its type but for last parameters a call may leave out
+		 */
+		const leavesOut = ({ type, required }, target) => {
+			if (required === undefined) return false;
+			const given = functionOf(type);
+			const wanted = functionOf(unwrapped(target));
+			return (
+				given !== null &&
+				wanted !== null &&
+				given.returns === wanted.returns &&
+				given.parameters.length > wanted.parameters.length &&
+				required <= wanted.parameters.length &&
+				wanted.parameters.every((each, i) => each === given.parameters[i])
+			);
 		};
 
 		/**
@@ -6876,7 +6955,17 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			if (left.literal !== null && fits(right.type, left)) {
 				return right;
 			}
-			if (left.type === right.type) return { ...left, literal: null };
+			if (left.type === right.type) {
+				return { type: left.type, literal: null, float: left.float };
+			}
+			// `c ? this.read : this.readWith`, the second with parameters a call may
+			// leave out: one called with what both take.
+			for (const [named, fewer] of [
+				[left, right],
+				[right, left]
+			]) {
+				if (leavesOut(named, fewer.type)) return of(fewer.type);
+			}
 			// An integer widens to a wider integer as it does when stored: same value.
 			for (const [narrow, wide] of [
 				[left, right],
@@ -7752,8 +7841,19 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			}
 			const receiver = unwrapped(typeOf(object).type);
 			const listed = listElement(receiver);
-			// `a.set(b, at)` of a typed array of one class, and `fill` of copied items.
 			const typed = ARRAY_ELEMENTS.get(/** @type {string} */ (receiver));
+			// `a.copyWithin(to, from, end)` of a typed array, its items moved.
+			if (
+				typed !== undefined &&
+				property === "copyWithin" &&
+				(args.length === 2 || args.length === 3)
+			) {
+				for (const [i, arg] of args.entries()) {
+					store("i32", arg, site.field(i, Field.arguments, node));
+				}
+				return of("void");
+			}
+			// `a.set(b, at)` of a typed array of one class, and `fill` of copied items.
 			if (
 				typed !== undefined &&
 				property === "set" &&
@@ -7880,7 +7980,11 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			const key = mapped === null ? setElement(receiver) : mapped.key;
 			if (key !== null) {
 				if (args.length > 0) {
-					store(key, args[0], site.field(0, Field.arguments, node));
+					store(
+						rawTargetOf(key) || key,
+						args[0],
+						site.field(0, Field.arguments, node)
+					);
 				}
 				if (
 					args.length === 1 &&
@@ -8174,7 +8278,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					return of(down);
 				}
 			}
-			// `/** @type {T[]} */ (names)` of a `T[] | null`: Rust's `unwrap`.
+			// `/** @type {T[]} */ (names)` of a `T[] | null`, an integer alike: Rust's `unwrap`.
 			if (
 				value.type !== null &&
 				optionalBase(value.type) !== null &&
@@ -8185,7 +8289,8 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 					listElement(instance) !== null ||
 					mapTypes(instance) !== null ||
 					setElement(instance) !== null ||
-					ARRAY_ELEMENTS.has(instance)) &&
+					ARRAY_ELEMENTS.has(instance) ||
+					SMALL_INTEGERS.has(instance)) &&
 				castOf(node) === instance
 			) {
 				if (facts) facts.types.set(rangeKey(site, node), instance);
@@ -8205,13 +8310,14 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				return of("f64");
 			}
 			// A `NonZeroI32 | null` cast to an `i32`, `0` where absent, or an `i32`
-			// cast to one, absent where `0`, as Rust's `NonZero::new` gives: one word.
+			// perhaps absent cast to one, absent where `0`, as Rust's `NonZero::new` gives.
 			const word = castOf(node);
 			if (
 				value.type !== null &&
 				value.literal === null &&
 				((word === "i32" && optionalBase(value.type) === "NonZeroI32") ||
-					(value.type === "i32" && optionalBase(word) === "NonZeroI32"))
+					((value.type === "i32" || optionalBase(value.type) === "i32") &&
+						optionalBase(word) === "NonZeroI32"))
 			) {
 				if (facts) {
 					facts.types.set(rangeKey(site, node), word);
@@ -8346,19 +8452,19 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 						return of("f64");
 					}
 					const named = type === null ? signatures.get(name) : undefined;
+					if (named === undefined) return of(type);
 					// A function named as a value: its function type, a `@this` one's `this` first.
-					return of(
-						named === undefined
-							? type
-							: functionTypeOf(
-									named.thisType === undefined
-										? named
-										: {
-												...named,
-												parameters: [named.thisType, ...named.parameters]
-											}
-								)
-					);
+					return named.thisType === undefined
+						? { ...of(functionTypeOf(named)), required: named.required }
+						: {
+								...of(
+									functionTypeOf({
+										...named,
+										parameters: [named.thisType, ...named.parameters]
+									})
+								),
+								required: named.required + 1
+							};
 				}
 				case NodeType.UnaryExpression: {
 					const operator = site.textOf(Part.operator, node);
@@ -8793,14 +8899,17 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 						if (setter !== undefined) return of(setter.parameters[0]);
 						// A method as a value, `this.readWord`: its `this` taken first, by `call`.
 						const method = methodOf(array, name);
-						return of(
-							method === undefined
-								? null
-								: functionTypeOf({
-										...method,
-										parameters: [array, ...method.parameters]
-									})
-						);
+						methodReceivers.set(node, array);
+						if (method === undefined) return UNKNOWN;
+						return {
+							...of(
+								functionTypeOf({
+									...method,
+									parameters: [array, ...method.parameters]
+								})
+							),
+							required: method.required + 1
+						};
 					}
 					const element = ARRAY_ELEMENTS.get(/** @type {string} */ (array));
 					if (element === undefined) return UNKNOWN;
@@ -8884,6 +8993,23 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 							: undefined;
 					/** @type {[number, string][]} */
 					const spreads = [];
+					/** @type {[number, Typed, number, Typed][]} */
+					const keyed = [];
+					for (let i = 0; i < count; i++) {
+						const property = site.field(i, Field.properties, node);
+						if (site.type(property) !== NodeType.Property) break;
+						const key = site.field(0, Field.key, property);
+						if (
+							site.textOf(Part.kind, property) !== "init" ||
+							(!site.flag(Flag.computed, property) &&
+								typeof site.value(key) !== "number")
+						) {
+							break;
+						}
+						const value = site.field(0, Field.value, property);
+						keyed.push([key, typeOf(key), value, typeOf(value)]);
+					}
+					if (count > 0 && keyed.length === count) keyedItems.set(node, keyed);
 					for (let i = updated === undefined ? 0 : 1; i < count; i++) {
 						const property = site.field(i, Field.properties, node);
 						if (
@@ -10587,6 +10713,7 @@ module.exports = {
 	mapTypes,
 	overloadsBefore,
 	preludeOf,
+	rawTargetOf,
 	recordShape,
 	rereadFiles,
 	setElement,

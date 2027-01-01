@@ -55,6 +55,7 @@ const { addSites } = require("./sites");
  * @property {boolean=} isSmall whether the program's functions take less room, and run slower outside their loops; false by default
  * @property {boolean=} evaluates whether it is linked with what compiles and runs source text; by default when a file names the global `eval` or `Function`
  * @property {boolean=} tellsCalls whether what it did not catch and what stopped it tell where in its source; false by default
+ * @property {string[]=} stubs functions of its strict files that `CompileOptions.stubs` lets stay refused: each traps when called
  * @property {string[]=} parts the other parts of the library it is linked with, of `PARTS`; by default those a file names
  */
 
@@ -1563,9 +1564,10 @@ const usedParts = (units) => {
  * Compiles a program of plain JavaScript.
  * @param {Unit[]} written its files, the first `commonjs` one required once the others can be; any may be strict
  * @param {DynamicOptions=} options how
+ * @param {Map<string, string>=} refusedFiles the strict files with a method the strict compiler refuses, each with why
  * @returns {Promise<DynamicModule>} the module, for `instantiate` of `host.js`
  */
-const compileDynamic = async (
+const compileProgram = async (
 	written,
 	{
 		optimize = true,
@@ -1577,8 +1579,10 @@ const compileDynamic = async (
 		isSmall = false,
 		evaluates,
 		tellsCalls = false,
-		parts
-	} = {}
+		parts,
+		stubs = []
+	} = {},
+	refusedFiles = undefined
 ) => {
 	const binaryen = await loadBinaryen();
 	const { units: files, choices } = written.some(
@@ -1589,6 +1593,7 @@ const compileDynamic = async (
 	const boundary = files.some(({ isStrict }) => isStrict)
 		? planBoundary(files)
 		: undefined;
+	if (boundary !== undefined) boundary.adapters.push(...stubs);
 	const units = boundary === undefined ? files : boundary.units;
 	const linked = parts === undefined ? usedParts(units) : [...parts];
 	const isEvaluating =
@@ -1759,6 +1764,52 @@ const compileDynamic = async (
 		};
 	} finally {
 		module.dispose();
+	}
+};
+
+/**
+ * @param {Unit[]} units a program's files
+ * @param {ThrownValue} error what compiling them threw
+ * @returns {Map<string, string>} the strict files with a class that the strict compiler refuses something in, each with the first of it
+ */
+const refusedFilesOf = (units, error) => {
+	/** @type {Map<string, string>} */
+	const found = new Map();
+	if (!(error instanceof Error)) return found;
+	const directory = path.dirname(units[0].file);
+	const strict = new Set(
+		units.filter(({ isStrict }) => isStrict).map(({ file }) => file)
+	);
+	for (const line of error.message.split("\n")) {
+		const place = /^(.+?):\d+:\d+: /.exec(line);
+		if (place === null) continue;
+		const file = path.resolve(directory, place[1]);
+		if (!strict.has(file)) return new Map();
+		if (!found.has(file)) {
+			found.set(file, `${path.basename(file)}${line.slice(place[1].length)}`);
+		}
+	}
+	return found;
+};
+
+/**
+ * Compiles a program of plain JavaScript.
+ * @param {Unit[]} written its files, the first `commonjs` one required once the others can be; any may be strict
+ * @param {DynamicOptions=} options how
+ * @returns {Promise<DynamicModule>} the module, for `instantiate` of `host.js`
+ */
+const compileDynamic = async (written, options) => {
+	try {
+		return await compileProgram(written, options);
+	} catch (err) {
+		// Giving dynamic code a method may be all that has it compiled.
+		const refusedFiles = refusedFilesOf(written, err);
+		if (refusedFiles.size === 0) throw err;
+		try {
+			return await compileProgram(written, options, refusedFiles);
+		} catch (_err) {
+			throw err;
+		}
 	}
 };
 
