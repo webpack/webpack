@@ -13,7 +13,7 @@ const NAMES = ["a", "b", "c"];
 const GROUP = new Set(["b", "c"]);
 
 /**
- * @param {Mutable<number[] | undefined>} map the marks so far, none at first
+ * @param {number[] | undefined} map the marks so far, none at first
  * @param {i32} at where a mark is
  * @returns {number[]} the marks, with it
  */

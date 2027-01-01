@@ -22,7 +22,7 @@ class Owner {
 }
 
 /**
- * @param {Mutable<ReferenceCounted<Hooks>>} hooks one of its owners
+ * @param {ReferenceCounted<Hooks>} hooks one of its owners
  * @returns {i32} how many are left
  */
 const cut = (hooks) => {

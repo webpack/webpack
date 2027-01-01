@@ -15,7 +15,7 @@ class Node {
 }
 
 /**
- * @param {Mutable<Node>} node another owner of the shared node
+ * @param {Node} node another owner of the shared node
  */
 const rename = (node) => {
 	node.id = 1;

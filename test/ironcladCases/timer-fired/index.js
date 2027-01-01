@@ -3,7 +3,7 @@
 // A timer holds its callback only until it has run.
 module.exports.run = () =>
 	new Promise((resolve) => {
-		/** @type {Mutable<number>} */
+		/** @type {number} */
 		let pending = 3;
 		for (let i = 0; i < 3; i++) {
 			/** @type {Mutable<{ i: number; }>} */

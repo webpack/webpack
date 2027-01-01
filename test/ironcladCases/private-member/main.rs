@@ -19,6 +19,12 @@ mod store {
     pub fn size(store: &Store) -> usize {
         store.items.len()
     }
+
+    pub mod count {
+        pub fn count(store: &super::Store) -> usize {
+            store.items.len()
+        }
+    }
 }
 
 use store::{size, Store};
@@ -27,5 +33,6 @@ fn main() {
     let mut store = Store::create();
     store.add(1);
     size(&store);
+    store::count::count(&store);
     let _count = store.items.len();
 }

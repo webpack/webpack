@@ -24,8 +24,9 @@ Step 1 settles the annotations' own design before any is added, in this order:
 
 1. Done: no `implements Shared`. A counted value is typed `ReferenceCounted<T>`
    where it is made or kept, as Rust writes `Rc<T>` at the use and not on the struct.
-2. `Mutable<T>` only where a value is written into: `let` already says that the
-   variable is given another one.
+2. Done: `Mutable<T>` only where a variable's value is written into, as `let` already
+   says that it is given another one. Never on a parameter: one is moved, `Borrowed<T>`
+   or `MutablyBorrowed<T>`, as in Rust.
 3. Drop `Unsafe<T>`, `isize` and `usize`, which nothing in `lib/` uses.
 4. Keep `Owned<T>` only for `Owned<T, "static">`, as owning is the default.
 5. Keep `Once<F>`, `Move<F>` and `WeakReference<T>` for the leak fixes.
@@ -132,7 +133,7 @@ have large fixture and spec suites to compare against.
 - Lifetimes: elided by Rust's rules; named as a second argument,
   `Borrowed<T, "a">`, when a result or a struct keeps a borrow, and bounded
   as `Borrowed<T, "a: b">`.
-- Mutability: `Mutable<T>` on bindings and parameters; a method that writes
+- Mutability: `Mutable<T>` on bindings, never on parameters; a method that writes
   `this` takes `&mut self`, inferred.
 - Interior mutability: `Cell<T>` and `RefCell<T>` fields, module-level state
   typed `RefCell<T>` (`Mutex` or a thread-local).

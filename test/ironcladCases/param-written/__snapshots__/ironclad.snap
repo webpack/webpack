@@ -1,24 +1,17 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`ironclad 1`] = `
-"param-written/index.js
-  8:16   error[E0594]  \`entry\` was written through 6 times, but a parameter is immutable unless its type is \`Mutable<T>\`; type it \`@param {Mutable<T>} entry\` in the JSDoc of \`reset\`  mutated-immutable
-  17:16  error[E0384]  \`retries\` was reassigned 3 times, but a parameter is immutable unless its type is \`Mutable<T>\`; type it \`@param {Mutable<T>} retries\` in the JSDoc of \`retry\`   reassigned-immutable
-
-✖ 2 problems (2 errors, 0 warnings)
+"no problems
 
 --details
-mutated immutable [E0594]: 6 objects at 1 binding
-reassigned immutable [E0384]: 3 objects at 1 binding
+no violations
 
-function     parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-8:16 reset   entry      move (default)  3      3       0          -        0          0                -                    released
-17:16 retry  retries    move (default)  3      0       0          -        0          0                -                    released
-
-binding        kind       writes  reassigned  verdict
-8:16 entry     parameter  6       0           mutated immutable
-17:16 retries  parameter  0       3           reassigned immutable
+function     parameter  kind             calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+9:16 reset   entry      move (default)   3      3       0          -        0          0                -                    released
+16:15 grow   list       MutablyBorrowed  3      3       0          -        0          0                -                    ended
+24:16 retry  retries    move (default)   3      0       0          -        0          0                -                    released
 
 site  kind              marker  allocated  alive after run  alive after dispose  verdict
-24:9  ObjectExpression  -       3          0                -                    freed"
+28:9  ObjectExpression  -       3          0                -                    freed
+29:8  ArrayExpression   -       3          0                -                    freed"
 `;

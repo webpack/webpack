@@ -9,7 +9,7 @@
  * @returns {number} what every scope added up
  */
 const scopes = (first, { second }) => {
-	/** @type {Mutable<number>} */
+	/** @type {number} */
 	var total = first + second;
 	{
 		let inner = total;
@@ -83,7 +83,7 @@ const double = (value) => value * 2;
 
 /**
  * The borrow of `holder.items` ends at its last use, so `holder` may then change.
- * @param {Mutable<{ items: number[] }>} holder what to count
+ * @param {{ items: number[] }} holder what to count
  * @returns {number} how many items it holds
  */
 const countItems = (holder) => {
@@ -181,12 +181,12 @@ const capture = (value) => {
 };
 
 /**
- * @param {Mutable<Set<number>>} seen what was visited, copied before it first grows
+ * @param {Set<number>} seen what was visited, copied before it first grows
  * @returns {number} how many were visited: `seen` is set again inside the loop,
  * yet lives across its iterations, as `ExportInfo._getTarget`'s does
  */
 const visit = (seen) => {
-	/** @type {Mutable<boolean>} */
+	/** @type {boolean} */
 	let owned = false;
 	for (let step = 0; ; step++) {
 		if (seen.has(step)) return seen.size;

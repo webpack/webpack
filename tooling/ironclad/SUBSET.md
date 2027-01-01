@@ -762,17 +762,16 @@ Arrays and instances follow Rust's rules, written as types `ironclad.d.ts`
 declares, and the compiler checks them on every path of each function's
 control-flow graph, with rustc's codes:
 
-| Written                                           | Rust        | Means                                          |
-| ------------------------------------------------- | ----------- | ---------------------------------------------- |
-| a parameter that says nothing                     | `x: T`      | taken by move: the callee owns and releases it |
-| `@param {Owned<T>} x`                             | `x: T`      | the same, said                                 |
-| `@param {Borrowed<T>} x`                          | `x: &T`     | lent read-only                                 |
-| `@param {MutablyBorrowed<T>} x`                   | `x: &mut T` | lent writable                                  |
-| `@param {Mutable<T>} x`                           | `mut x: T`  | taken by move, writable                        |
-| a method that writes `this`                       | `&mut self` | inferred; else `&self`                         |
-| `/** @type {Mutable<T>} */ const x = …`           | `let mut x` | what `x` owns can be written                   |
-| `/** @type {MutablyBorrowed<T>} */ const x = a.f` | `&mut`      | the field is lent writable while `x` is used   |
-| `const b = a`, `f(a)`, `return a`                 | a move      | `a` cannot be used after, on any path          |
+| Written                                           | Rust        | Means                                                     |
+| ------------------------------------------------- | ----------- | --------------------------------------------------------- |
+| a parameter that says nothing                     | `x: T`      | taken by move: the callee owns, may write and releases it |
+| `@param {Owned<T>} x`                             | `x: T`      | the same, said                                            |
+| `@param {Borrowed<T>} x`                          | `x: &T`     | lent read-only                                            |
+| `@param {MutablyBorrowed<T>} x`                   | `x: &mut T` | lent writable                                             |
+| a method that writes `this`                       | `&mut self` | inferred; else `&self`                                    |
+| `/** @type {Mutable<T>} */ const x = …`           | `let mut x` | what `x` owns can be written                              |
+| `/** @type {MutablyBorrowed<T>} */ const x = a.f` | `&mut`      | the field is lent writable while `x` is used              |
+| `const b = a`, `f(a)`, `return a`                 | a move      | `a` cannot be used after, on any path                     |
 
 A second argument names a lifetime, `Borrowed<T, "a">` as `&'a T`, and a
 bound, `Borrowed<T, "a: b">` as Rust's `<'a: 'b>`, on a parameter, what

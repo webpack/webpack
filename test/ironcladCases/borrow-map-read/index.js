@@ -7,7 +7,7 @@
  * @returns {number} the total size
  */
 const total = (lookup) => {
-	/** @type {Mutable<number>} */
+	/** @type {number} */
 	let sum = lookup.size;
 	for (const [, value] of lookup) sum += value.size;
 	for (const value of lookup.values()) sum += value.size;

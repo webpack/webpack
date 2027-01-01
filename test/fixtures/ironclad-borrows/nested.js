@@ -68,26 +68,26 @@ function lendNested(b) {
 }
 
 /**
- * @param {Outer} o an outer, owned
  * @returns {void}
  */
-function ownNested(o) {
+function ownNested() {
+	const o = new Outer();
 	o.inner.size = 1;
 }
 
 /**
- * @param {Outer} o an outer, owned
  * @returns {void}
  */
-function ownNestedItem(o) {
+function ownNestedItem() {
+	const o = new Outer();
 	o.list[0] = 1;
 }
 
 /**
- * @param {Outer} o an outer, owned
  * @returns {void}
  */
-function ownNestedLend(o) {
+function ownNestedLend() {
+	const o = new Outer();
 	grow(o.inner);
 }
 
@@ -114,9 +114,9 @@ function readNested(b) {
  * @returns {void}
  */
 function owned() {
-	ownNested(new Outer());
-	ownNestedItem(new Outer());
-	ownNestedLend(new Outer());
+	ownNested();
+	ownNestedItem();
+	ownNestedLend();
 }
 
 module.exports = {

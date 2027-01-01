@@ -2,13 +2,14 @@
 
 exports[`ironclad 1`] = `
 "unused-mut/index.js
-  9:8   warning  \`kept\` is declared \`Mutable<T>\` but never needed it: nothing reassigns it, writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`Mutable\`  unused-mut
-  17:8  warning  \`read\` is declared \`Mutable<T>\` but never needed it: nothing reassigns it, writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`Mutable\`  unused-mut
+  9:8   warning  \`kept\` is declared \`Mutable<T>\` but never needed it: nothing writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`Mutable\`   unused-mut
+  14:6  warning  \`count\` is declared \`Mutable<T>\` but never needed it: nothing writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`Mutable\`  unused-mut
+  17:8  warning  \`read\` is declared \`Mutable<T>\` but never needed it: nothing writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`Mutable\`   unused-mut
 
-✖ 2 problems (0 errors, 2 warnings)
+✖ 3 problems (0 errors, 3 warnings)
 
 --details
-unused mut: 2 objects at 2 bindings
+unused mut: 3 objects at 3 bindings
 
 site   kind             marker  allocated  alive after run  alive after dispose  verdict
 9:15   ArrayExpression  -       1          0                -                    freed

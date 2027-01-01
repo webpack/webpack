@@ -1,8 +1,8 @@
 "use strict";
 
 // Rust's `unused_mut`: a `let mut` nothing needed `mut` for is a warning. A
-// reassignment, a write through it or a method taking `&mut self` needs it; a
-// method taking `&self` does not, which only a run tells.
+// write through it or a method taking `&mut self` needs it. A method taking
+// `&self` does not, which only a run tells, nor does giving a `let` another value.
 
 module.exports.run = () => {
 	/** @type {Mutable<number[]>} */

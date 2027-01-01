@@ -248,8 +248,7 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
 			return;
 		}
 		const said = namedMarkers(doc).some(
-			({ kind: said, name }) =>
-				name === "this" && (said === "mut" || said === "borrowMut")
+			({ kind: said, name }) => name === "this" && said === "borrowMut"
 		);
 		/** @type {MethodFacts} */
 		const facts = {

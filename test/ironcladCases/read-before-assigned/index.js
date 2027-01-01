@@ -1,8 +1,8 @@
 "use strict";
 
 // Rust's `let x;`: a binding declared without a value holds none until it is
-// assigned. A read before that is E0381; the first assignment is no
-// reassignment, and a second one is E0384.
+// assigned. A read before that is E0381; JavaScript's `let` may then be given
+// another value, as Rust's `let mut`.
 
 /**
  * @param {boolean} flag which branch runs
@@ -38,7 +38,7 @@ const count = () => {
 };
 
 /**
- * @returns {number} assigned twice: E0384
+ * @returns {number} assigned twice, which a `let` may be
  */
 const twice = () => {
 	let result;
@@ -48,8 +48,7 @@ const twice = () => {
 };
 
 /**
- * @returns {number} its `@type` allows `undefined`, so it starts as `None`, and
- * setting it later is a reassignment: E0384, not E0381
+ * @returns {number} its `@type` allows `undefined`, so it starts as `None`: no E0381
  */
 const lazy = () => {
 	/** @type {number | undefined} */
@@ -66,7 +65,7 @@ const lazy = () => {
 /**
  * @param {boolean} flag whether a trace is known
  * @returns {string | undefined} an optional property's type allows `undefined`,
- * so it starts as `None`, and setting it is E0384, not E0381
+ * so it starts as `None`: no E0381
  */
 const traced = (flag) => {
 	/** @type {Entry["trace"]} */

@@ -9,7 +9,9 @@ fn main() {
         let (first, mut second): (Vec<i32>, Vec<i32>) = (Vec::new(), Vec::new());
         first.push(i);
         second.push(i);
-        first = Vec::new();
+        // JavaScript's `let` says by itself that `first` may be another list.
+        let first: Vec<i32> = Vec::new();
+        drop(first);
         for (items,) in [(Vec::<i32>::new(),)] {
             items.push(i);
         }

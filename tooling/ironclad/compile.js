@@ -6946,13 +6946,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						index: i + shift,
 						type,
 						global: null,
-						owned: owning && (mode === "move" || mode === "moveMut"),
+						owned: owning && mode === "move",
 						mode: !owning
 							? "value"
 							: mode === "borrow" || mode === "borrowMut"
 								? mode
 								: "own",
-						mutable: mode === "moveMut" || mode === "borrowMut",
+						mutable: mode !== "borrow",
 						name: parameterName,
 						start: site.start(parameter),
 						...(signature.once !== undefined &&
@@ -27525,9 +27525,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						) {
 							// `p = new C(…)` owned, or `t = ts.next()` lent: made here when a
 							// call leaves it out or passes `undefined`, the `0` it passes.
-							const owning =
-								signature.modes[i] === "move" ||
-								signature.modes[i] === "moveMut";
+							const owning = signature.modes[i] === "move";
 							const index = i + shift;
 							current.code.push(
 								module.if(

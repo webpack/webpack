@@ -1,5 +1,5 @@
-// A `let` without a value: a read before it is assigned is E0381, and a
-// second assignment is E0384, as is setting an `Option` that started as `None`.
+// A `let` without a value: a read before it is assigned is E0381.
+// What is given another value is `let mut`, as JavaScript's `let` says by itself.
 
 fn kind(flag: bool) -> &'static str {
     let name;
@@ -26,14 +26,14 @@ fn count() -> i32 {
 }
 
 fn twice() -> i32 {
-    let result;
+    let mut result;
     result = 1;
     result = 2;
     result
 }
 
 fn lazy() -> i32 {
-    let cached: Option<i32> = None;
+    let mut cached: Option<i32> = None;
     if cached.is_none() {
         cached = Some(3);
     }
@@ -45,7 +45,7 @@ struct Entry {
 }
 
 fn traced(flag: bool) -> Option<String> {
-    let trace: Option<String> = None;
+    let mut trace: Option<String> = None;
     if flag {
         trace = Some(String::from("here"));
     }

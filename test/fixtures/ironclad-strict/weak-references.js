@@ -33,7 +33,7 @@ class Module {
 	}
 
 	/**
-	 * @param {Mutable<Module>} child what it holds from here on
+	 * @param {Module} child what it holds from here on
 	 * @returns {void}
 	 */
 	add(child) {

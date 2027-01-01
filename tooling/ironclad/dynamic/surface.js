@@ -441,7 +441,7 @@ class Surface {
 			if (crossing === null) continue;
 			const { element } = /** @type {ListPlan} */ (crossing.list);
 			const taken = `takes \`${type}\` as \`${names[i]}\``;
-			if (modes[i] === "move" || modes[i] === "moveMut") {
+			if (modes[i] === "move") {
 				return `${taken} for its own, a copy: what one side then changes, the other does not see; type it \`Borrowed<T>\``;
 			}
 			if (element.isInstance) {
@@ -629,7 +629,7 @@ class Surface {
 			const type = `(${this.textOf(returns.list.element)})[]`;
 			// Given a parameter that owns it, what is only lent is refused.
 			put = `${name}$give`;
-			end = `/**\n * @param {Mutable<${type}>} list an array\n * @param {i32} put a place\n * @returns {void}\n */\nfunction ${put}(list, put) {\nfor (let i = list.length - 1; i >= 0; i--) strict$call${number}(put, list.pop());\n}\n`;
+			end = `/**\n * @param {${type}} list an array\n * @param {i32} put a place\n * @returns {void}\n */\nfunction ${put}(list, put) {\nfor (let i = list.length - 1; i >= 0; i--) strict$call${number}(put, list.pop());\n}\n`;
 		}
 		const run = (/** @type {number[]} */ left) => {
 			const call = `${callee}(${passed

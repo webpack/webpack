@@ -503,7 +503,6 @@ writes it; a leak has none, since safe Rust may leak:
 | Rule                                                    | rustc                                                                                                                      |
 | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | use after move — `b = a`, `f(a)`, a field — or `FnOnce` | E0382                                                                                                                      |
-| reassigned immutable                                    | E0384                                                                                                                      |
 | read before assigned                                    | E0381                                                                                                                      |
 | private member                                          | E0616 a field, E0624 a method                                                                                              |
 | override signature                                      | E0053                                                                                                                      |
@@ -563,7 +562,7 @@ const counts = new Map();
 | ---------------------- | --------- | --------------------------------------------------------------- |
 | none                   | owned     | still alive at the end (after `dispose()`, if any) — a **leak** |
 | `T, "static"` argument | `static`  | freed; what it holds is never a leak                            |
-| `Mutable<T>`           | `let mut` | — without it, a binding written through or reassigned           |
+| `Mutable<T>`           | `let mut` | — without it, a binding written through                         |
 | `Once<F>`              | `FnOnce`  | the function it declares is called more than once               |
 
 A move is the callee's to declare, in its signature (`Owned<T>` below). A
@@ -579,9 +578,14 @@ every `const`, `let` and `var`, and through one without `Mutable<T>`:
 - a method call is a write when the receiver says so — an array's mutators,
   `Map#set`, `Set#add`, a `Date` setter, … — while a class instance's methods,
   which nothing lists, are not counted;
-- reassigning it is Rust's `cannot assign twice` — except a `for` loop stepping
-  its own variable, which is Rust's `for i in 0..n`;
+- setting a `RegExp`'s `lastIndex` is no write, as where it searches from next is its
+  own state, a `Cell`;
 - passing it to a `MutablyBorrowed<T>` parameter is Rust's "cannot borrow as mutable".
+
+Giving a `let` or a parameter another value needs nothing: `let` already says so, as
+Rust's `let mut`, and `const` allows none. Only a module's own `Mutable<T>` binding,
+Rust's `static mut`, may not be given one outside `Unsafe<T>`. What a file writes to
+its own bindings while it loads builds them, lazily required or not.
 
 So `/** @type {Mutable<T>} */ const b = a;` may write what `a` cannot, as `let mut b = a;`
 does. `const b = a;` and `b = a;` **move** `a`'s value, as
@@ -617,9 +621,11 @@ and functions are `Copy`.
 Ownership is judged per value, so a function called again starts afresh. Each name a pattern binds is a binding of its own —
 `/** @type {{ list: T[], cache: Mutable<C> }} */ const { list, cache } = …` is
 Rust's `let (list, mut cache)`. Wrappers combine, `Mutable<T[], "static">`. A
-parameter is a binding too — Rust's `fn f(p: T)` — so writing it needs
-`@param {Mutable<T>} p` (or `MutablyBorrowed<T>`) in the function's JSDoc; a
-`Borrowed<T>` one is left to its proxy. And a method's `this` is
+parameter is passed in one of Rust's three ways: moved, which says nothing,
+`Borrowed<T>` or `MutablyBorrowed<T>`. What is moved in is the function's own to
+write, as Rust's `mut p: T`, which its caller never sees, so `Mutable<T>` on a
+parameter is refused. What a built-in hands a callback, `list.forEach((item) => …)`,
+stays in the list, so writing it needs `MutablyBorrowed<T>`, as `iter_mut`. And a method's `this` is
 Rust's `&self`, or `&mut self` where it writes `this`, which `mutability.js`
 infers, over the whole program for a base method only an override elsewhere writes;
 a constructor or field initializer builds the value and may, and an arrow
@@ -628,12 +634,11 @@ through an immutable binding, or from a method that only has `&self`.
 
 **Declared without a value.** `let x;` is Rust's `let x;`: it holds no value
 until it is assigned, so a read before that is E0381, and the program still
-reads `undefined`. Its first assignment is no reassignment, so `let x; if (a)
-x = 1; else x = 2;` needs no `Mutable<T>`; a second one is E0384. A value that may
+reads `undefined`. A value that may
 stay unset is Rust's `Option`: `let x = undefined;`, or `let x;` under a
 `@type` that allows `undefined`, followed through imports and optional
 properties (`Entry["trace"]` for a `@property {string=} trace`); either starts
-as `None`, so setting it later is a reassignment.
+as `None`.
 
 **Overrides.** A class's methods are Rust's `impl` of a trait its base class
 declares: an override takes `this` and each parameter as the method it
@@ -649,7 +654,7 @@ is E0004, whether it ran or not. `types.js` follows each `@typedef`, `@import`,
 `import("…")` and indexed type to the union it stands for.
 
 **Unneeded `mut`.** A `Mutable<T>` binding nothing needed it for is a warning,
-as rustc's `unused_mut`: a reassignment, a write through it, passing it on, or a
+as rustc's `unused_mut`: a write through it, passing it on, or a
 callback taking `MutablyBorrowed<T>` (`iter_mut`) needs it, so does a method
 called through it that takes `&mut self`, which the run tells; with none of
 those, or calls that ran and took only `&self`, the `Mutable<T>` can go.
@@ -660,7 +665,7 @@ a warning as rustc's for an unused `Result`. `_err` ignores it on purpose.
 
 **Private members.** A member named `_x` is private by webpack's convention,
 Rust's field or method without `pub`: only the module it is declared in, its
-class's file, may reach it. `x._y` reached from another file is E0616 for a
+class's folder with those inside it, may reach it. `x._y` reached from another folder is E0616 for a
 field (a `this._y = …` or a class field) and E0624 for a method; `this._y` is
 the class's own.
 

@@ -108,11 +108,8 @@ describe("ironclad/instrument", () => {
 		expect(code).toContain("/*let*/;( a = __ironclad.unassigned);");
 		expect(code).toContain("/*let*/;( b = __ironclad.unassigned, c = 1);");
 		expect(code).toContain("for (let d of __ironclad.iterate(list, ");
-		expect(code).toMatch(/\(__ironclad\.rebound\(\d+, a\), a = /);
-		// Its first assignment is told apart before the read turns it `undefined`.
-		expect(code).toMatch(
-			/\(__ironclad\.rebound\(\d+, b\), \(b = __ironclad\.assigned\(b, \d+\), b \+= c\)\)/
-		);
+		expect(code).not.toContain("rebound");
+		expect(code).toMatch(/\(b = __ironclad\.assigned\(b, \d+\), b \+= c\)/);
 		expect(code).toMatch(/\{ a: __ironclad\.assigned\(a, \d+\) \}/);
 	});
 
@@ -467,16 +464,21 @@ describe("ironclad/instrument", () => {
 		expect(code).toMatch(
 			/__ironclad\.called\(__ironclad\.mark\(\), __ironclad\.via\(a\.list, \d+, "push", "list", a\)\.push\(1\)\);/
 		);
-		expect(code).toMatch(/\(__ironclad\.rebound\(\d+\), n\+\+\);/);
+		expect(code).toContain("\nn++;");
 		expect(code).toMatch(
 			/\nb\.x = __ironclad\.storedIn\(b, 1\);\nb\.push\(1\);$/
 		);
 	});
 
-	it("lets a for loop step its own variable, but not its body", () => {
-		const code = wrap("for (let i = 0; i < 3; i++) { i += 1; }");
-		expect(code).toMatch(/i < 3; i\+\+\)/);
-		expect(code).toMatch(/\(__ironclad\.rebound\(\d+\), i \+= 1\)/);
+	it("lets a `let` be given another value, but no `static mut` outside `unsafe`", () => {
+		expect(wrap("for (let i = 0; i < 3; i++) { i += 1; }")).not.toContain(
+			"rebound"
+		);
+		expect(
+			wrap(
+				"/** @type {Mutable<number>} */ let n = 0;\nconst step = () => { n += 1; };"
+			)
+		).toMatch(/\(__ironclad\.rebound\(\d+\), n \+= 1\)/);
 	});
 
 	it("nests wrappers that start where a tracked literal does", () => {
@@ -671,6 +673,25 @@ describeOnNode("ironclad/coverage", () => {
 	const vm = require("vm");
 	const coverage = require("../../../tooling/ironclad/coverage");
 
+	it("gives the program its own copy of a file the checker uses", () => {
+		const root = path.join(__dirname, "../../..");
+		const { stdout } = require("child_process").spawnSync(
+			process.execPath,
+			[
+				"--expose-gc",
+				path.join(root, "tooling/ironclad/instrument.js"),
+				"--run",
+				path.join(root, "test/fixtures/ironclad-own-modules/index.js"),
+				"--include",
+				path.join(root, "lib/util"),
+				"--coverage"
+			],
+			{ encoding: "utf8" }
+		);
+		expect(stdout).toMatch(/LocConverter\.js/);
+		expect(stdout).not.toMatch(/failed to instrument|Error: /);
+	});
+
 	it("reports what ran of what was instrumented", async () => {
 		const filename = path.join(
 			__dirname,
@@ -705,7 +726,7 @@ describeOnNode("ironclad/coverage", () => {
 				"  lines        10 of 14  71.4%",
 				"  statements   11 of 15  73.3%",
 				"  functions    3 of 4    75.0%",
-				"  bindings     6 of 8    75.0%",
+				"  bindings     5 of 7    71.4%",
 				"  borrows      2 of 2    100.0%",
 				"  moves        1 of 1    100.0%",
 				"  allocations  6 of 9    66.7%",
@@ -718,7 +739,7 @@ describeOnNode("ironclad/coverage", () => {
 				"",
 				"never ran, by file:",
 				"  file                        statements  functions  checks",
-				"  ironclad-coverage/index.js  11 of 15    3 of 4     23 of 30"
+				"  ironclad-coverage/index.js  11 of 15    3 of 4     22 of 29"
 			].join("\n")
 		);
 	});

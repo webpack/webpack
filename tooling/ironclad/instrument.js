@@ -124,7 +124,7 @@ const isMethodBody = (site) => {
 };
 
 /** @typedef {{ declared: string | null, lifetime: string | null, mutable: boolean }} Annotation */
-/** @typedef {{ name: string, mutable: Set<string>, borrowed: Set<string>, borrowedMut: Set<string>, mutableSelf: boolean }} FunctionContract what a function's JSDoc says about its parameters and `this` */
+/** @typedef {{ name: string, borrowed: Set<string>, borrowedMut: Set<string>, lentFrom: number | null, mutableSelf: boolean }} FunctionContract what a function's JSDoc says about its parameters and `this`, and where the first parameter a built-in lends its callback starts */
 
 /**
  * @param {string} code source
@@ -410,6 +410,27 @@ const destructuredKey = (code, start, name) => {
 		code.slice(Math.max(0, start - 80), start)
 	);
 	return renamed === null ? name : renamed[1];
+};
+
+/**
+ * @param {FunctionContract | undefined} contract what a function's JSDoc says of its parameters
+ * @param {string | null} written the `@param` type of the pattern the name is in, if any
+ * @param {string} key the field that name takes
+ * @param {number} start where the name starts
+ * @param {string} name a parameter's name, or one its pattern binds
+ * @returns {boolean} whether the caller keeps what it names and lends it only to be read, so a write through it is refused here: a `Borrowed<T>` name is its proxy's to check
+ */
+const isLentParameter = (contract, written, key, start, name) => {
+	if (contract === undefined) return false;
+	if (contract.borrowed.has(name) || contract.borrowedMut.has(name)) {
+		return false;
+	}
+	const own = written === null ? null : typeFieldMarker(written, key);
+	if (own === "borrowMut") return false;
+	const whole = written === null ? null : typeMarker(`@type {${written}}`);
+	if (own === "borrow" || whole === "borrow") return true;
+	if (whole === "borrowMut") return false;
+	return contract.lentFrom !== null && start >= contract.lentFrom;
 };
 
 /**
@@ -779,18 +800,15 @@ const resolveBindings = (
 	/** @type {Map<number, number>} */
 	const byMutable = new Map();
 	/**
-	 * A `Mutable<T>` binding, Rust's `let mut`: unless the source writes it, passes it
-	 * on or calls a method through it, it never needed `mut` (`unused_mut`).
+	 * A `Mutable<T>` binding, Rust's `let mut`: unless the source writes through it, passes
+	 * it on or calls a method through it, it never needed `mut` (`unused_mut`).
 	 * @param {{ start: number }} name where it is declared
 	 * @param {string} bindingName its name
 	 * @param {number[]} references where it is used
 	 */
 	const defineMutable = (name, bindingName, references) => {
 		const evidence = references.some(
-			(start) =>
-				writes.has(start) ||
-				passed.has(start) ||
-				facts.writtenThrough.has(start)
+			(start) => passed.has(start) || facts.writtenThrough.has(start)
 		);
 		const callSites = references.filter((start) =>
 			facts.calledThrough.has(start)
@@ -1063,40 +1081,24 @@ const resolveBindings = (
 				if (after !== null) runtime.defineStaticMove(id, after);
 			}
 
-			// The binding itself: written only with `Mutable<T>`, as Rust's `let mut`.
+			// The binding itself: written only with `Mutable<T>`, as Rust's `let mut`; a
+			// parameter when the function takes its value over, or is lent it to write.
 			if (declaration.kind === "parameter") {
 				const contract = contracts.get(declaration.function);
-				if (
-					contract &&
-					(contract.mutable.has(variable.name) ||
-						contract.borrowed.has(variable.name))
-				) {
-					if (
-						contract.mutable.has(variable.name) &&
-						!contract.borrowedMut.has(variable.name)
-					) {
-						defineMutable(name, variable.name, references);
-					}
-					continue;
-				}
-				// `@param {{ list: T, cache: Mutable<U> }} state` of `({ list, cache })`.
 				const pattern = facts.patternParameters.find(
 					({ start, end }) => start <= name.start && name.start < end
 				);
-				const field =
-					pattern === undefined
-						? null
-						: typeFieldMarker(
-								pattern.type,
-								destructuredKey(code, name.start, variable.name)
-							);
-				const own =
-					annotationAt(code, comments, name.start) ||
-					(field === "mut"
-						? { declared: null, lifetime: null, mutable: true }
-						: null);
-				if (own && own.mutable) {
-					defineMutable(name, variable.name, references);
+				if (
+					!isLentParameter(
+						contract,
+						pattern === undefined ? null : pattern.type,
+						pattern === undefined
+							? ""
+							: destructuredKey(code, name.start, variable.name),
+						name.start,
+						variable.name
+					)
+				) {
 					continue;
 				}
 				const id = runtime.defineBinding({
@@ -1166,7 +1168,6 @@ const resolveBindings = (
 						: declaration.declarationKind,
 				name: variable.name,
 				shared,
-				mayReassign: shared && Boolean(annotation && annotation.mutable),
 				moduleLevel,
 				staticMut
 			});
@@ -1670,7 +1671,20 @@ const COPY_TYPES = new Set([
 	"*",
 	"EXPECTED_ANY",
 	"Function",
-	"EXPECTED_FUNCTION"
+	"EXPECTED_FUNCTION",
+	"i8",
+	"i16",
+	"i32",
+	"i64",
+	"NonZeroI32",
+	"u8",
+	"u16",
+	"u32",
+	"u64",
+	"isize",
+	"usize",
+	"f32",
+	"f64"
 ]);
 
 /**
@@ -1819,19 +1833,18 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		/** @type {FunctionContract} */
 		const contract = {
 			name: functionName(site),
-			mutable: new Set(),
 			borrowed: new Set(),
 			borrowedMut: new Set(),
+			lentFrom: null,
 			mutableSelf: false
 		};
 		if (doc) {
 			for (const { kind, name } of namedMarkers(doc.value)) {
-				// `this` typed `Mutable<T>` is Rust's `&mut self`.
-				if ((kind === "mut" || kind === "borrowMut") && name === "this") {
+				// `this` typed `MutablyBorrowed<T>` is Rust's `&mut self`.
+				if (kind === "borrowMut" && name === "this") {
 					contract.mutableSelf = true;
-				} else if (kind === "mut" || kind === "borrowMut") {
-					contract.mutable.add(name);
-					if (kind === "borrowMut") contract.borrowedMut.add(name);
+				} else if (kind === "borrowMut") {
+					contract.borrowedMut.add(name);
 				} else if (kind === "borrow") {
 					contract.borrowed.add(name);
 				}
@@ -1889,13 +1902,27 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		// `items.forEach(/** @param {MutablyBorrowed<T>} item *\/ …)` is `iter_mut`: it writes through `items`.
 		const call = site.parent;
 		if (
-			contract.borrowedMut.size > 0 &&
 			call !== null &&
 			site.type(call) === NodeType.CallExpression &&
 			isIn(site, call, Field.arguments, site.node)
 		) {
 			const callee = child(site, call, Field.callee);
-			if (site.type(callee) === NodeType.MemberExpression) {
+			const method =
+				site.type(callee) === NodeType.MemberExpression &&
+				!site.flag(Flag.computed, callee)
+					? site.name(child(site, callee, Field.property))
+					: "";
+			// What a built-in hands its callback stays in the list, but for `reduce`'s accumulator.
+			if (CALLBACK_METHODS.has(method)) {
+				const first = listOf(site, site.node, Field.params)[
+					method.startsWith("reduce") ? 1 : 0
+				];
+				if (first !== undefined) contract.lentFrom = site.start(first);
+			}
+			if (
+				contract.borrowedMut.size > 0 &&
+				site.type(callee) === NodeType.MemberExpression
+			) {
 				const base = baseOf(site, child(site, callee, Field.object));
 				if (site.type(base) === NodeType.Identifier) {
 					facts.writtenThrough.add(site.start(base));
@@ -2352,7 +2379,9 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 						recordMove(site, right, site.name(left));
 					} else if (
 						leftType === NodeType.MemberExpression &&
-						site.type(right) === NodeType.Identifier
+						site.type(right) === NodeType.Identifier &&
+						// Exporting is Rust's `pub`: the module still has what it exports.
+						!/^(?:module\s*\.\s*)?exports\b/.test(site.source(left))
 					) {
 						facts.moveSources.set(site.start(right), site.source(left));
 					}
@@ -3252,11 +3281,11 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		const type = site.type(target);
 		if (type === NodeType.Identifier) {
 			const id = bindingOf.get(site.start(target));
-			// A `static mut` may be changed in `unsafe`.
-			if (id !== undefined && runtime.isStaticMut(id) && insideUnsafe(site)) {
+			// A `let` may be given another value, as Rust's `let mut`; only a
+			// `static mut` may not, outside `unsafe`.
+			if (id === undefined || !runtime.isStaticMut(id) || insideUnsafe(site)) {
 				return;
 			}
-			if (id === undefined) return;
 			// Only a run tells a `let x;`'s first assignment from a second one.
 			if (unassigned.writes.has(site.start(target))) {
 				surround(
@@ -3267,9 +3296,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 				);
 				return;
 			}
-			if (insideFunction(site) || !runtime.isStaticMut(id)) {
-				runtime.noteWriteSite(id, true);
-			}
+			if (insideFunction(site)) runtime.noteWriteSite(id, true);
 			surround(site, site.node, `(${RUNTIME_GLOBAL}.rebound(${id}), `, ")");
 			return;
 		}
@@ -3279,8 +3306,10 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			return;
 		}
 		if (id !== undefined) {
-			// Through a `RefCell<T>` field, Rust's `RefCell`, `&self` may write.
 			const field = firstField(site, target);
+			// Where a `RegExp` searches from next is its own state, as a `Cell`.
+			if (field === "lastIndex") return;
+			// Through a `RefCell<T>` field, Rust's `RefCell`, `&self` may write.
 			const base = baseText(site, target);
 			if (field !== null && base === "this" && ownCells(site).has(field)) {
 				return;
@@ -4535,24 +4564,27 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	}
 	if (insertions.length === 0) return { code, plan };
 
-	// Every position is an offset into the original source, so applying them
-	// from the end backwards keeps all the earlier ones valid. Text applied
-	// later at one position lands in front of what is there, so at a shared
-	// position openings go innermost first and closings outermost first, and
-	// closings — which end what came before — land in front of openings.
+	// WHY: every position is an offset into the original source. They sort from
+	// the end backwards and are joined in reverse, so text sorted later at one
+	// position lands in front: at a shared position openings sort innermost first
+	// and closings outermost first, and closings — which end what came before —
+	// land in front of openings.
 	insertions.sort(
 		(a, b) =>
 			b.position - a.position ||
 			Number(b.open) - Number(a.open) ||
 			(a.open ? b.depth - a.depth : a.depth - b.depth)
 	);
-	let output = code;
-	for (const insertion of insertions) {
-		output =
-			output.slice(0, insertion.position) +
-			insertion.text +
-			output.slice(insertion.position);
+	/** @type {string[]} */
+	const pieces = [];
+	let from = 0;
+	for (let index = insertions.length - 1; index >= 0; index--) {
+		const { position, text } = insertions[index];
+		pieces.push(code.slice(from, position), text);
+		from = position;
 	}
+	pieces.push(code.slice(from));
+	const output = pieces.join("");
 	// What the source parsed as must still parse once instrumented.
 	try {
 		parseProgram(output, 0, { sourceType: SOURCE_TYPE });
@@ -4581,6 +4613,77 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 const transform = (code, file) => instrument(code, file).code;
 
 /**
+ * @typedef {object} ModuleLoader
+ * @property {Record<string, NodeModule | undefined>} _cache
+ * @property {NodeJS.RequireExtensions} _extensions
+ * @property {(request: string, parent: NodeModule) => string} _resolveFilename
+ */
+
+/**
+ * Keeps the source files this tool itself loaded to it: the program gets copies
+ * of its own, which are checked and whose state no instrumenting touches.
+ * @param {ModuleLoader} loader Node.js's module loader
+ * @returns {(filename: string) => boolean} whether a file is being loaded for this tool
+ */
+const keepOwnModules = (loader) => {
+	const tool = path.join(__dirname, path.sep);
+	/**
+	 * @param {string} filename a resolved request
+	 * @returns {boolean} whether the tool and the program each have a copy
+	 */
+	const copied = (filename) =>
+		path.isAbsolute(filename) &&
+		!filename.includes(`${path.sep}node_modules${path.sep}`) &&
+		!filename.startsWith(tool);
+	/** @type {Map<string, NodeModule>} */
+	const own = new Map();
+	for (const [filename, loaded] of Object.entries(loader._cache)) {
+		if (loaded === undefined || !copied(filename)) continue;
+		own.set(filename, loaded);
+		delete loader._cache[filename];
+	}
+	const callers = new Set(own.values());
+	/** @type {string | null} */
+	let loadingOwn = null;
+	const { require: original } = Module.prototype;
+	/**
+	 * @this {NodeModule} the module requiring
+	 * @param {string} request what it requires
+	 * @returns {ReturnType<NodeJS.Require>} its exports
+	 */
+	Module.prototype.require = function require(request) {
+		if (
+			!callers.has(this) &&
+			!(this.filename && this.filename.startsWith(tool))
+		) {
+			return original.call(this, request);
+		}
+		const filename = loader._resolveFilename(request, this);
+		const kept = own.get(filename);
+		if (kept !== undefined) return kept.exports;
+		if (!copied(filename)) return original.call(this, request);
+		const programs = loader._cache[filename];
+		const outer = loadingOwn;
+		delete loader._cache[filename];
+		loadingOwn = filename;
+		try {
+			return original.call(this, request);
+		} finally {
+			loadingOwn = outer;
+			if (programs === undefined) delete loader._cache[filename];
+			else loader._cache[filename] = programs;
+		}
+	};
+	return (filename) => {
+		if (loadingOwn !== filename) return false;
+		const loaded = /** @type {NodeModule} */ (loader._cache[filename]);
+		own.set(filename, loaded);
+		callers.add(loaded);
+		return true;
+	};
+};
+
+/**
  * @param {string} directory root whose files get instrumented
  * @returns {void}
  */
@@ -4589,16 +4692,20 @@ const install = (directory) => {
 	const self = path.join(__dirname, path.sep);
 	// WHY: a CommonJS `require` hook, the only way to rewrite a module's source
 	// synchronously before Node compiles it on every supported Node version.
-	const extensions = /** @type {{ _extensions: NodeJS.RequireExtensions }} */ (
-		/** @type {unknown} */ (Module)
-	)._extensions;
+	const loader = /** @type {ModuleLoader} */ (/** @type {unknown} */ (Module));
+	const extensions = loader._extensions;
 	const original = extensions[".js"];
+	/**
+	 * @param {string} filename a file's absolute path
+	 * @returns {boolean} whether it gets instrumented
+	 */
+	const inScope = (filename) =>
+		filename.startsWith(root + path.sep) &&
+		!filename.includes(`${path.sep}node_modules${path.sep}`) &&
+		!filename.startsWith(self);
+	const isOwn = keepOwnModules(loader);
 	extensions[".js"] = (loaded, filename) => {
-		const inScope =
-			filename.startsWith(root + path.sep) &&
-			!filename.includes(`${path.sep}node_modules${path.sep}`) &&
-			!filename.startsWith(self);
-		if (!inScope) {
+		if (isOwn(filename) || !inScope(filename)) {
 			original(loaded, filename);
 			return;
 		}
@@ -4652,7 +4759,8 @@ const main = async () => {
 		RUNTIME_GLOBAL
 	] = runtime;
 
-	const exported = require(resolved);
+	// Required from outside this tool, whose own files are kept apart from the program's.
+	const exported = Module.createRequire(resolved)(resolved);
 
 	/** @type {import("./runtime").Owner} */
 	const owner =

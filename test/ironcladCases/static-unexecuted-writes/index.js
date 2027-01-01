@@ -1,7 +1,7 @@
 "use strict";
 
-// rustc checks every path: writing through, or reassigning, an immutable
-// binding is an error even where no run ever reaches it.
+// rustc checks every path: writing through an immutable binding is
+// an error even where no run ever reaches it. A `let` may be given another value.
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
 		const config = { mode: "development" };

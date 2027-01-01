@@ -6,7 +6,7 @@ struct Config {
 fn main() {
     for i in 0..3 {
         let config = Config { mode: "development".to_string() };
-        let retries = 3;
+        let mut retries = 3;
         if i > 10 {
             config.mode = "production".to_string();
             retries = 0;

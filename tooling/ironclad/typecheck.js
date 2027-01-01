@@ -454,7 +454,7 @@ const isPropertyName = (site) => {
  * @typedef {object} Signature
  * @property {(string | null)[]} parameters each parameter's type
  * @property {string | null} returns its return type
- * @property {ParameterMode[]} modes how each parameter takes an array or object: by move unless `Borrowed<T>` or `MutablyBorrowed<T>` names it, mutable when `Mutable<T>` does
+ * @property {ParameterMode[]} modes how each parameter takes an array or object: by move unless `Borrowed<T>` or `MutablyBorrowed<T>` names it
  * @property {boolean} mutatesThis whether a method's `this` is a mutable borrow: `&mut self`, or a constructor
  * @property {boolean} drops whether a method is its class's `[Symbol.dispose]()`, Rust's `drop(x)`, which consumes the instance
  * @property {number} required how many leading parameters a call must pass, the rest written `{T=}`
@@ -479,7 +479,7 @@ const isPropertyName = (site) => {
  * @property {number} index the argument's place
  */
 
-/** @typedef {"move" | "moveMut" | "borrow" | "borrowMut"} ParameterMode */
+/** @typedef {"move" | "borrow" | "borrowMut"} ParameterMode */
 
 /** @type {Typed} */
 const UNKNOWN = { type: null, literal: null, float: false };
@@ -4232,7 +4232,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			// `@returns {value is T}` tells the caller of a value it still has: lent,
 			// as Rust's `fn is_t(value: &V) -> bool`.
 			if (mode === undefined && guarded === tagged[i]) return "borrow";
-			return mode === "mut" ? "moveMut" : "move";
+			return "move";
 		});
 		const required = rest ? names.length - 1 : requiredCount(doc, names);
 		// A record that may be left out is Rust's `Option<T>`, `None` when it is.
@@ -4284,7 +4284,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				parameters,
 				returns,
 				modes,
-				mutatesThis: marked.get("this") === "mut",
+				mutatesThis: marked.get("this") === "borrowMut",
 				drops: false,
 				required,
 				...(rest && { rest }),

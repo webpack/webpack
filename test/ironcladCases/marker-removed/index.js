@@ -14,6 +14,13 @@ const fill = (input, output) => {
 	output.size = input.size;
 };
 
+/**
+ * @param {Mutable<number[]>} list taken over
+ */
+const empty = (list) => {
+	list.length = 0;
+};
+
 /** @shared @drop */
 class Node {}
 
@@ -23,6 +30,7 @@ module.exports.run = () => {
 		const list = [new Node()];
 		/** @cell @once @m */
 		const done = () => list.length;
+		empty([1]);
 		fill({ size: done() }, { size: i });
 	}
 };

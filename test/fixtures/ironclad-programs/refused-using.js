@@ -52,7 +52,7 @@ function passed() {
 }
 
 /**
- * @param {Mutable<Holder>} holder where it would be kept
+ * @param {Holder} holder where it would be kept
  * @returns {void} rejected: stored in a field
  */
 function stored(holder) {

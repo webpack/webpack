@@ -73,6 +73,42 @@ const OBJECT_SITE_TYPES = new Set([
 ]);
 
 /**
+ * @param {string} text a JSDoc comment's text
+ * @param {number} start where a `{` is
+ * @returns {number} the offset past its `}`, `-1` when it never closes
+ */
+const braceEnd = (text, start) => {
+	let depth = 0;
+	for (let index = start; index < text.length; index++) {
+		if (text[index] === "{") depth++;
+		else if (text[index] === "}" && --depth === 0) return index + 1;
+	}
+	return -1;
+};
+
+/**
+ * @param {string} text a JSDoc comment's text
+ * @returns {{ tag: string, at: number, hint: string }[]} each `Mutable<T>` a `@param` writes: a parameter is moved in or borrowed, as in Rust, and what it moves in is the function's to write
+ */
+const mutableParameters = (text) => {
+	/** @type {{ tag: string, at: number, hint: string }[]} */
+	const found = [];
+	for (const match of text.matchAll(/@param\s*(?=\{)/g)) {
+		const open = match.index + match[0].length;
+		const end = braceEnd(text, open);
+		if (end === -1) continue;
+		for (const mutable of text.slice(open, end).matchAll(/\bMutable\s*</g)) {
+			found.push({
+				tag: "@param {Mutable<T>}",
+				at: open + mutable.index,
+				hint: "drop the `Mutable`, as a function may write what it takes over, or type it `MutablyBorrowed<T>` when the caller keeps it"
+			});
+		}
+	}
+	return found;
+};
+
+/**
  * Each ownership tag a comment still writes, which a type has replaced.
  * @param {string} text a JSDoc comment's text
  * @returns {{ tag: string, at: number, hint: string }[]} each tag as written, where its `@` is, and the type to write instead
@@ -95,7 +131,8 @@ const removedMarkers = (text) => [
 		tag: STATIC_LIFETIME,
 		at: match.index + match[0].indexOf("'"),
 		hint: 'name it as its type\'s second argument, `RefCell<T, "static">`'
-	}))
+	})),
+	...mutableParameters(text)
 ];
 
 // Ownership written as a type, `@param {Borrowed<T>} p`, as Rust writes `&T`:
@@ -319,20 +356,6 @@ const withoutOwnership = (type) => {
 		inner = found.inner;
 	}
 	return inner.replace(TYPED_ARRAY_BUFFER_REGEXP, "$1");
-};
-
-/**
- * @param {string} text a JSDoc comment's text
- * @param {number} start where a `{` is
- * @returns {number} the offset past its `}`, `-1` when it never closes
- */
-const braceEnd = (text, start) => {
-	let depth = 0;
-	for (let index = start; index < text.length; index++) {
-		if (text[index] === "{") depth++;
-		else if (text[index] === "}" && --depth === 0) return index + 1;
-	}
-	return -1;
 };
 
 /**

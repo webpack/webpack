@@ -1,27 +1,32 @@
 "use strict";
 
-// Rust's `fn reset(entry: Entry)` cannot write `entry` without `mut entry`.
+// What a function takes over is its own to write, as Rust's `mut entry: Entry`
+// lets it, and `MutablyBorrowed<T>` is `&mut T`.
 
 /**
- * @param {{ state: string, result: unknown }} entry what to reset
+ * @param {{ state: string }} entry what to reset, taken over
  */
 const reset = (entry) => {
 	entry.state = "idle";
-	entry.result = undefined;
+};
+
+/**
+ * @param {MutablyBorrowed<number[]>} list grown
+ */
+const grow = (list) => {
+	list.push(1);
 };
 
 /**
  * @param {number} retries how many retries are left
  * @returns {number} one fewer
  */
-function retry(retries) {
-	retries--;
-	return retries;
-}
+const retry = (retries) => --retries;
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		reset({ state: "done", result: i });
+		reset({ state: "done" });
+		grow([]);
 		retry(3);
 	}
 };

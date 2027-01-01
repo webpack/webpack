@@ -62,7 +62,6 @@
  * @property {boolean} destructured bound by a pattern, among other names
  * @property {string | null} owner the function, when it is a parameter or `this`
  * @property {boolean} shared declared `ReferenceCounted<T>`, Rust's `Rc`: its data is never written through it
- * @property {boolean} mayReassign `ReferenceCounted<T>` and `Mutable<T>`: the binding itself may be given another value
  * @property {boolean} moduleLevel its module's own binding, Rust's `static`
  * @property {boolean} staticMut a module's own binding declared `Mutable<T>`, Rust's `static mut`
  * @property {number} writes writes made through it
@@ -82,7 +81,6 @@
  * @property {boolean} destructured bound by a pattern, among other names
  * @property {string | null} owner the function, when it is a parameter or `this`
  * @property {boolean=} shared declared `ReferenceCounted<T>`, Rust's `Rc`
- * @property {boolean=} mayReassign `ReferenceCounted<T>` and `Mutable<T>`
  * @property {boolean=} moduleLevel its module's own binding
  * @property {boolean=} staticMut a module's own binding declared `Mutable<T>`
  */
@@ -138,9 +136,9 @@
  * @property {(token: EXPECTED_OBJECT) => void} unregister
  */
 
-/** @typedef {"E0382" | "E0384" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381" | "E0616" | "E0624" | "E0053" | "E0004"} RustCode the rustc error code a rule matches */
+/** @typedef {"E0382" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381" | "E0616" | "E0624" | "E0053" | "E0004"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "reassigned immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "removed marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared" | "override signature" | "unused result" | "unused mut" | "non-exhaustive switch"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "removed marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "unsafe ran" | "read before assigned" | "private member" | "mutated shared" | "override signature" | "unused result" | "unused mut" | "non-exhaustive switch"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -167,7 +165,7 @@
  * @property {(NonExhaustive | null)=} nonExhaustive `switch` missing a member of its union
  * @property {(Unsafe | null)=} unsafe function giving `Unsafe<T>` that ran
  * @property {(Unassigned | null)=} unassigned `let` read before it was assigned
- * @property {(PrivateAccess | null)=} privateAccess `x._y` reached from outside the file its class is declared in
+ * @property {(PrivateAccess | null)=} privateAccess `x._y` reached from outside the folder its class is declared in
  * @property {Rule} rule the Rust rule broken
  * @property {number=} characters for strings held by static, their total length
  * @property {number} objects how many objects break it
@@ -844,6 +842,37 @@ const isStatic = (value) => {
 	);
 };
 
+/** @typedef {Pick<Checkpoint, "writes" | "rebinds" | "mutableCalls">} BindingCounts */
+
+/** @type {BindingCounts | null} what the run being audited started from */
+let runBaseline = null;
+
+/**
+ * @returns {BindingCounts} how often each immutable binding has been written so far
+ */
+const bindingCounts = () => ({
+	writes: bindings.map((binding) => binding.writes),
+	rebinds: bindings.map((binding) => binding.rebinds),
+	mutableCalls: bindings.map((binding) => sum(binding.mutableCalls))
+});
+
+/**
+ * @param {BindingCounts} before the counts when a module began to load during the run
+ * @returns {void}
+ */
+const excludeSince = (before) => {
+	const baseline = /** @type {BindingCounts} */ (runBaseline);
+	const after = bindingCounts();
+	for (const key of /** @type {(keyof BindingCounts)[]} */ (
+		Object.keys(after)
+	)) {
+		for (const [id, count] of after[key].entries()) {
+			baseline[key][id] =
+				(baseline[key][id] || 0) + count - (before[key][id] || 0);
+		}
+	}
+};
+
 /**
  * Runs a module's top-level code. What it allocates — directly, or in what it
  * calls — belongs to the module cache: an implicit `'static`, never a leak.
@@ -852,11 +881,15 @@ const isStatic = (value) => {
  * @returns {T} what that returns
  */
 const evaluate = (evaluateModule) => {
+	// A file the run requires lazily still builds its own state as it loads.
+	const before =
+		runBaseline !== null && evaluating === 0 ? bindingCounts() : null;
 	evaluating++;
 	try {
 		return evaluateModule();
 	} finally {
 		evaluating--;
+		if (before !== null) excludeSince(before);
 		// A module's load-time contents are the module cache's, not the run's.
 		if (evaluating === 0) {
 			for (const holder of loading) {
@@ -1010,6 +1043,13 @@ const createRecordingHandler = (recordWrite, adoptChild, callMethod) => {
 	/** @type {ProxyHandler<EXPECTED_OBJECT>} */
 	const handler = {
 		get(target, key, receiver) {
+			// A value's class is no part of it, and `new` takes no wrapper for one.
+			if (
+				key === "constructor" &&
+				!Object.prototype.hasOwnProperty.call(target, key)
+			) {
+				return Reflect.get(target, key, target);
+			}
 			const kind = lendKind(target);
 			if (kind === "instance") {
 				// Methods and accessors run on the real object, so private fields work.
@@ -2428,7 +2468,7 @@ const inheritedMethod = (type, name) => {
  * @property {number} line 1-based line
  * @property {number} column 1-based column
  * @property {string} name the member
- * @property {number} outside reaches into a class declared in another file
+ * @property {number} outside reaches into a class declared in another folder
  * @property {ClassFacts | null} owner that class, once one was reached
  * @property {"field" | "method"} kind what the member is there
  */
@@ -2512,7 +2552,13 @@ const declaresCell = (value, field) => {
 };
 
 /**
- * The object of `x._y`: whether its class is declared in another file.
+ * @param {string} file a file's reported name
+ * @returns {string} its folder, a module as Rust's `css/mod.rs` is: its files, and folders in it, share what is private
+ */
+const moduleOf = (file) => file.slice(0, file.lastIndexOf("/") + 1);
+
+/**
+ * The object of `x._y`: whether its class is declared in another folder.
  * @template T
  * @param {T} value the object
  * @param {number} id the access
@@ -2521,7 +2567,10 @@ const declaresCell = (value, field) => {
 const reach = (value, id) => {
 	const access = privateAccesses[id];
 	const declared = declaredBy(value, access.name);
-	if (declared !== null && declared.owner.file !== access.file) {
+	if (
+		declared !== null &&
+		!access.file.startsWith(moduleOf(declared.owner.file))
+	) {
 		access.outside++;
 		access.owner = declared.owner;
 		access.kind = declared.kind;
@@ -2668,7 +2717,6 @@ const defineBinding = (descriptor) => {
 		destructured: descriptor.destructured,
 		owner: descriptor.owner,
 		shared: Boolean(descriptor.shared),
-		mayReassign: Boolean(descriptor.mayReassign),
 		moduleLevel: Boolean(descriptor.moduleLevel),
 		staticMut: Boolean(descriptor.staticMut),
 		writes: 0,
@@ -2687,7 +2735,6 @@ const defineBinding = (descriptor) => {
  * @param {boolean} rebind whether it reassigns the binding rather than writes through it
  */
 const noteWriteSite = (id, rebind) => {
-	if (rebind && bindings[id].mayReassign) return;
 	if (rebind) bindings[id].rebindSites++;
 	else bindings[id].writeSites++;
 };
@@ -2736,7 +2783,6 @@ const isStaticMut = (id) => bindings[id].staticMut;
  */
 const rebound = (id, value) => {
 	if (value === unassigned) return;
-	if (bindings[id].mayReassign) return;
 	if (bindings[id].staticMut && evaluating > 0) return;
 	bindings[id].rebinds++;
 };
@@ -3377,16 +3423,6 @@ const violations = (baseline, stage) => {
 					objects: mutableCalls
 				});
 			}
-			const rebinds = binding.rebinds - (baseline.rebinds[id] || 0);
-			if (rebinds > 0 || (binding.rebinds === 0 && binding.rebindSites > 0)) {
-				found.push({
-					site: null,
-					binding,
-					loan: null,
-					rule: "reassigned immutable",
-					objects: rebinds
-				});
-			}
 		}
 		return found;
 	}
@@ -3659,11 +3695,14 @@ const entryOf = (violation) =>
  */
 const audit = async (owner) => {
 	const baseline = checkpoint();
+	runBaseline = baseline;
 	try {
 		await owner.run();
 	} catch (err) {
 		if (owner.dispose) owner.dispose();
 		throw err;
+	} finally {
+		runBaseline = null;
 	}
 	await settle();
 	const afterRun = alive();
@@ -3974,7 +4013,6 @@ const formatAudit = (result) => {
 const RUST_CODES = {
 	"use after move": "E0382",
 	"called more than once": "E0382",
-	"reassigned immutable": "E0384",
 	"closure captures borrow": "E0700",
 	"closure outlives borrowed": "E0373",
 	"read before assigned": "E0381",
@@ -4115,7 +4153,7 @@ const describeViolation = ({
 		return `\`switch (${switchStatement.name})\` handles no case for ${missing} of the \`${switchStatement.declared}\` its JSDoc declares, and has no \`default\`; Rust's \`match\` must cover every value — add the cases, or a \`default\``;
 	}
 	if (mutable) {
-		return `\`${mutable.name}\` is declared \`Mutable<T>\` but never needed it: nothing reassigns it, writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`Mutable\``;
+		return `\`${mutable.name}\` is declared \`Mutable<T>\` but never needed it: nothing writes through it or calls a method through it that takes \`&mut self\`, which rustc warns about (\`unused_mut\`); drop the \`Mutable\``;
 	}
 	if (ignoredError) {
 		return `\`${ignoredError.name}\` is never read: the error this callback is handed is dropped unseen, as an unused \`Result\` Rust warns about; handle it, or name it \`_${ignoredError.name}\` to ignore it on purpose`;
@@ -4145,7 +4183,7 @@ const describeViolation = ({
 			owner.name
 		}\`, declared in ${owner.file}, and was reached from here ${times(
 			objects
-		)}, but Rust lets only its own module reach it; make it public — drop the \`_\` and document it — or move this use into ${
+		)}, but Rust lets only its own module, here its folder, reach it; make it public — drop the \`_\` and document it — or move this use beside ${
 			owner.file
 		}`;
 	}
@@ -4397,9 +4435,9 @@ const times = (count) =>
 const immutable = (binding) =>
 	binding.moduleLevel
 		? "a module's own binding is Rust's `static`, changed only behind `RefCell<T>`"
-		: `${
-				binding.kind === "parameter" ? "a parameter" : "a binding"
-			} is immutable unless its type is \`Mutable<T>\``;
+		: binding.kind === "parameter"
+			? "what a parameter is lent is immutable unless its type is `MutablyBorrowed<T>`"
+			: "a binding is immutable unless its type is `Mutable<T>`";
 
 /**
  * @param {Binding} binding the binding
@@ -4418,7 +4456,7 @@ const describeBinding = (binding, rule, count) => {
 	const methods = [...binding.mutableCalls.keys()]
 		.map((method) => `\`${method}\``)
 		.join(", ");
-	if (binding.shared && rule !== "reassigned immutable") {
+	if (binding.shared) {
 		const how =
 			rule === "mutable call on immutable"
 				? `was used to call ${methods}, which ${
@@ -4433,7 +4471,7 @@ const describeBinding = (binding, rule, count) => {
 	if (rule === "mutable call on immutable") {
 		const fix =
 			binding.kind === "parameter"
-				? `type it \`@param {Mutable<T>} ${binding.name}\` in the JSDoc of \`${binding.owner}\``
+				? `type it \`@param {MutablyBorrowed<T>} ${binding.name}\` in the JSDoc of \`${binding.owner}\``
 				: binding.destructured
 					? `wrap the type of \`${binding.name}\` in \`Mutable<T>\` in the pattern's \`@type\``
 					: `declare \`/** @type {${binding.moduleLevel ? "RefCell" : "Mutable"}<T>} */ ${binding.kind} ${binding.name}\``;
@@ -4460,17 +4498,13 @@ const describeBinding = (binding, rule, count) => {
 	// A module's own binding is Rust's `static`: safely changed only behind a `Mutex`.
 	let fix = `declare \`/** @type {${binding.moduleLevel ? "RefCell" : "Mutable"}<T>} */ ${binding.kind} ${binding.name}\``;
 	if (binding.kind === "parameter") {
-		fix = `type it \`@param {Mutable<T>} ${binding.name}\` in the JSDoc of \`${binding.owner}\``;
+		fix = `type it \`@param {MutablyBorrowed<T>} ${binding.name}\` in the JSDoc of \`${binding.owner}\``;
 	} else if (binding.destructured) {
 		fix = `wrap the type of \`${binding.name}\` in \`Mutable<T>\` in the pattern's \`@type\``;
 	}
 	switch (rule) {
 		case "mutated immutable":
 			return `${name} was written through ${times(
-				count
-			)}, but ${immutable(binding)}; ${fix}`;
-		case "reassigned immutable":
-			return `${name} was reassigned ${times(
 				count
 			)}, but ${immutable(binding)}; ${fix}`;
 		default:

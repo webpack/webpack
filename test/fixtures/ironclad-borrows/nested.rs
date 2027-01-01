@@ -36,15 +36,18 @@ fn lend_nested(b: &Outer) {
     grow(&mut b.inner);
 }
 
-fn own_nested(o: Outer) {
+fn own_nested() {
+    let o = outer();
     o.inner.size = 1;
 }
 
-fn own_nested_item(o: Outer) {
+fn own_nested_item() {
+    let o = outer();
     o.list[0] = 1;
 }
 
-fn own_nested_lend(o: Outer) {
+fn own_nested_lend() {
+    let o = outer();
     grow(&mut o.inner);
 }
 
@@ -57,6 +60,10 @@ fn all_mut(b: &mut Outer) {
 
 fn read_nested(b: &Outer) -> i32 {
     b.inner.size + b.list.len() as i32
+}
+
+fn outer() -> Outer {
+    Outer { inner: Inner { size: 0 }, list: vec![0] }
 }
 
 fn main() {}
