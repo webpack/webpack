@@ -118,6 +118,41 @@ function recordOf(value) {
 }
 
 /**
+ * @param {i64} value any value
+ * @returns {i32} its class's number, `-1` for what is no handle
+ */
+function kindOf(value) {
+	const record = recordOf(value);
+	return record === 0 ? -1 : load32(record + RECORD_KIND);
+}
+
+/**
+ * Borrows an instance strict code reads off an object of dynamic code's.
+ * @param {i64} handle its handle
+ * @returns {i32} where it is, `0` when it is in use
+ */
+function lendInstance(handle) {
+	const record = recordOf(handle);
+	return acquireInstance(record, true) ? load32(record + RECORD_ADDRESS) : 0;
+}
+
+/**
+ * @param {i64} handle a handle
+ * @returns {i32} where its instance is
+ */
+function addressOfInstance(handle) {
+	return load32(recordOf(handle) + RECORD_ADDRESS);
+}
+
+/**
+ * @param {i64} handle what `lendInstance` borrowed
+ * @returns {void}
+ */
+function returnInstance(handle) {
+	releaseInstance(recordOf(handle));
+}
+
+/**
  * Makes room for twice as many records.
  * @returns {void}
  */
@@ -418,15 +453,19 @@ function writeField(value, field, held) {
 module.exports = {
 	acquireInstance,
 	addField,
+	addressOfInstance,
 	closeInstance,
 	failField,
 	giveInstance,
 	handleOf,
 	keepInstance,
+	kindOf,
+	lendInstance,
 	openInstance,
 	readField,
 	recordOf,
 	releaseInstance,
+	returnInstance,
 	takeInstance,
 	writeField
 };

@@ -97,6 +97,7 @@ const FREES_ITEMS = "frees an item of ";
  * @property {string[]} hosted the functions the host gives, which may call an export
  * @property {string[]} exported the functions the host may call
  * @property {string[]} dynamic the functions of dynamic files
+ * @property {boolean=} isAlone whether no function of the host or a dynamic file calls back
  */
 
 /**
@@ -109,7 +110,7 @@ const FREES_ITEMS = "frees an item of ";
 
 /**
  * @param {StateProgram} program what the program does with its module state
- * @returns {{ conflicts: StateConflict[], nested: Set<string> }} each borrow a replacement ends, and the globals only a call back from the host may replace under one
+ * @returns {{ conflicts: StateConflict[], nested: Set<string>, writersOf: (conflict: StateConflict) => string[] }} each borrow a replacement ends, the globals only a call back from the host may replace under one, and the functions that end a borrow
  */
 const checkModuleState = ({
 	fills,
@@ -122,10 +123,12 @@ const checkModuleState = ({
 	itemsOfPlace,
 	isConfined,
 	effects,
-	hosted,
+	hosted: hostedNames,
 	exported,
-	dynamic
+	dynamic,
+	isAlone = false
 }) => {
+	const hosted = isAlone ? [] : hostedNames;
 	/** @type {StateConflict[]} */
 	const conflicts = [];
 	/** @type {Set<string>} */
@@ -170,6 +173,7 @@ const checkModuleState = ({
 	/** @type {Map<string, Set<string>>} */
 	const callers = new Map();
 	for (const [name, events] of effects) {
+		if (isAlone && dynamic.includes(name)) continue;
 		for (const event of events) {
 			let from = callers.get(event);
 			if (from === undefined) {
@@ -315,7 +319,16 @@ const checkModuleState = ({
 			}
 		}
 	}
-	return { conflicts, nested };
+	return {
+		conflicts,
+		nested,
+		writersOf: ({ state, loan }) => {
+			const found = replacedBy(state, loan.isHanded);
+			return found === undefined
+				? []
+				: [...found.direct, ...(loan.mutable ? found.borrowing : [])];
+		}
+	};
 };
 
 /**

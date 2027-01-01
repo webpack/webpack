@@ -22,9 +22,14 @@ const path = require("path");
 const {
 	ABSENT_BOOL,
 	ABSENT_FLOAT_BITS,
-	ABSENT_INTEGER
+	ABSENT_INTEGER,
+	isBitsAcross,
+	isBoolLiteral,
+	literalFloatBits,
+	optionalBase
 } = require("../type-text");
 const { INTRINSICS } = require("./intrinsics");
+const { INTEGERS } = require("./surface");
 
 /** @typedef {import("binaryen").default.Module} BinaryenModule */
 /** @typedef {number} ExpressionRef */
@@ -36,6 +41,7 @@ const { INTRINSICS } = require("./intrinsics");
 
 const ERROR_TAG = "ironclad.error";
 const EXTERNAL_MODULE = "ironclad.external";
+const HOST_MODULE = "ironclad.host";
 const MATH_MODULE = "ironclad.math";
 const TEXT_MODULE = "ironclad.text";
 
@@ -46,19 +52,6 @@ const TEXT_FUNCTIONS = new Map([
 	["toUpperCase", "upperText"]
 ]);
 
-// Each integer type that crosses, by the least and greatest value it holds.
-/** @type {Map<string, [number, number]>} */
-const INTEGERS = new Map([
-	["i8", [-128, 127]],
-	["i16", [-32768, 32767]],
-	["i32", [-2147483648, 2147483647]],
-	["isize", [-2147483648, 2147483647]],
-	["NonZeroI32", [-2147483648, 2147483647]],
-	["u8", [0, 255]],
-	["u16", [0, 65535]],
-	["u32", [0, 4294967295]],
-	["usize", [0, 4294967295]]
-]);
 const FULL_WIDTH = 4294967295;
 // Those whose `undefined` takes a word of its own, past an integer's 32 bits.
 const WIDENED = new Set(["i8", "i16", "i32", "u8", "u16", "u32"]);
@@ -99,7 +92,7 @@ const ABSENT_FUNCTION = BigInt(-1);
 // The functions strict code passes as values.
 const VALUES = "ironclad.table";
 // A closure an adapter of `surface.js` makes, and what calls a top-level function.
-const ADAPTED_REGEXP = /(?:^|:)strict\$\d+~callback@/;
+const ADAPTED_REGEXP = /(?:^|:)strict\$(?:read)?\d+~callback@/;
 const TOP_LEVEL_REGEXP = /^[^@]*~value(?:\+\d+)?$/;
 // Whether a closure is only asked which dynamic function it calls, and the answer.
 const IS_ASKING = "strict$isAsking";
@@ -108,8 +101,11 @@ const ASKED = "strict$asked";
 const IS_BORROWED = 0;
 const IS_MOVED = 1;
 const IS_REFUSED = 2;
+const IS_HELD = 3;
 const LAST = -1;
 const KNOWN = -2;
+// Whether a strict function that borrows what another may change still runs.
+const HOLDING = "strict$holding";
 // What `library/strict.js` tells of an error.
 const NAME = 0;
 const MESSAGE = 1;
@@ -139,7 +135,14 @@ class CrossingWriter {
 		this.tag = tag;
 		/** @type {string | null} */
 		this.strictTag = strictTag;
-		const { exposed, trapped } = compiled;
+		const { exposed, trapped, imports, guarded } = compiled;
+		// The exports that borrow what one that a dynamic function calls may change.
+		/** @type {Set<string>} */
+		this.holders = new Set(guarded.holders);
+		/** @type {Set<string>} */
+		this.writers = new Set(guarded.writers);
+		/** @type {CompiledModule["imports"]} */
+		this.imports = imports;
 		/** @type {Exposed} */
 		this.exposed = /** @type {Exposed} */ (exposed);
 		// The adapters the strict compiler refused.
@@ -399,6 +402,19 @@ class CrossingWriter {
 						: module.i32.wrap(given())
 				)
 			]);
+		}
+		if (crossing.literal !== undefined) {
+			// The library gives `true` for it: see `STRICT_HOST_VALUE`.
+			step = module.if(
+				module.i64.eq(given(), this.word(FALSE | BigInt(1))),
+				module.local.set(
+					into,
+					module.f64.reinterpret(
+						this.word(BigInt.asIntN(64, literalFloatBits(crossing.literal)))
+					)
+				),
+				step
+			);
 		}
 		if (!isOptional) return step;
 		const isNothing = [
@@ -698,6 +714,7 @@ class CrossingWriter {
 					module.unreachable()
 				]);
 			if (isRefused) return [busy(0, IS_REFUSED)];
+			const holding = () => module.global.get(HOLDING, i32);
 			const held = parameters.map((crossing) =>
 				this.addLocal(this.typeOf(crossing))
 			);
@@ -722,6 +739,9 @@ class CrossingWriter {
 					records[i]
 				)
 			);
+			if (this.writers.has(name)) {
+				steps.unshift(module.if(holding(), busy(0, IS_HELD)));
+			}
 			/** @type {(() => ExpressionRef)[]} */
 			const undo = [];
 			const undone = () => [...undo].reverse().map((step) => step());
@@ -826,6 +846,16 @@ class CrossingWriter {
 						this.int(STRICT_DEPTH),
 						module.local.get(depth, i32)
 					)
+				);
+			}
+			if (this.holders.has(name)) {
+				const before = this.addLocal(i32);
+				steps.push(
+					module.local.set(before, holding()),
+					module.global.set(HOLDING, this.int(1))
+				);
+				after.push(() =>
+					module.global.set(HOLDING, module.local.get(before, i32))
 				);
 			}
 			const releases = () => [...after].reverse().map((step) => step());
@@ -1164,13 +1194,21 @@ class CrossingWriter {
 				binaryen.createType([i32, ...types]),
 				result
 			);
+			const run = result === binaryen.none ? ask : module.drop(ask);
 			made = module.if(
 				isOneOf(adapted),
 				module.block(
 					null,
 					[
 						module.global.set(IS_ASKING, this.int(1)),
-						result === binaryen.none ? ask : module.drop(ask),
+						this.strictTag === null
+							? run
+							: module.try(
+									"",
+									run,
+									[this.strictTag],
+									[module.drop(module.i32.pop())]
+								),
 						module.global.set(IS_ASKING, this.int(0)),
 						module.global.get(ASKED, i64)
 					],
@@ -1329,16 +1367,153 @@ class CrossingWriter {
 	}
 
 	/**
+	 * Gives the module what a closure is asked by which dynamic function it
+	 * calls: it leaves the closure at once, before that reads an argument.
+	 * @param {string} own the import it takes the place of
+	 * @param {boolean} isKept whether the function is one strict code keeps
+	 * @returns {void}
+	 */
+	addAsk(own, isKept) {
+		const { module, binaryen } = this;
+		const { i32, none } = binaryen;
+		const at = () => module.local.get(0, i32);
+		this.addFunction(own, [i32], none, () => [
+			module.if(
+				module.global.get(IS_ASKING, i32),
+				module.block(null, [
+					module.global.set(IS_ASKING, this.int(0)),
+					module.global.set(
+						ASKED,
+						isKept
+							? this.callHook("STRICT_KEEP", [
+									module.i64.reinterpret(module.f64.convert_u.i32(at())),
+									this.numberValue(1)
+								])
+							: module.i64.load(0, 8, at())
+					),
+					module.throw(/** @type {string} */ (this.strictTag), [this.int(0)])
+				])
+			)
+		]);
+	}
+
+	/**
+	 * @param {string} base what reads a member, as `compile.js` names it
+	 * @param {number} result what that gives
+	 * @returns {ExpressionRef} what stands for a member that is not there
+	 */
+	hostAbsent(base, result) {
+		const type = String(this.imports[base].type);
+		const { i64 } = this.binaryen;
+		if (base.startsWith("has:")) return this.int(0);
+		if (result === i64) {
+			return this.word(
+				isBitsAcross(type)
+					? BigInt.asIntN(64, ABSENT_FLOAT_BITS)
+					: ABSENT_INTEGER
+			);
+		}
+		return result === this.binaryen.i32 &&
+			(optionalBase(type) === "bool" || isBoolLiteral(type))
+			? this.int(ABSENT_BOOL)
+			: this.zero(result);
+	}
+
+	/**
+	 * Gives the module what reads or calls a member of an object strict code is
+	 * lent, as `compile.js` declares it: an optional number is its bits there.
+	 * @param {string} own the import it takes the place of
+	 * @param {string} base what it does, as `compile.js` names it
+	 * @returns {void}
+	 */
+	addHost(own, base) {
+		const { module, binaryen, boundary } = this;
+		const { f64, i64 } = binaryen;
+		const number = boundary.imported.findIndex(({ host }) => host === base);
+		const info = binaryen.getFunctionInfo(module.getFunction(own));
+		const params = binaryen.expandType(info.params);
+		const crosser = number === -1 ? undefined : boundary.imported[number];
+		if (crosser === undefined || crosser.isRefused === true) {
+			module.removeFunction(own);
+			const refusing = `${own}~refused`;
+			if (crosser !== undefined) {
+				// Strict code unwinds as from any call that throws.
+				module.addFunctionImport(
+					refusing,
+					HOST_MODULE,
+					base,
+					binaryen.i32,
+					binaryen.none
+				);
+				this.addImported(crosser, number, refusing);
+			}
+			this.addFunction(own, params, info.results, () => [
+				...(crosser === undefined
+					? []
+					: [
+							module.call(
+								refusing,
+								[module.local.get(0, binaryen.i32)],
+								binaryen.none
+							)
+						]),
+				// No dynamic file gives one: it is the empty one strict code writes itself.
+				base.startsWith("call:")
+					? module.unreachable()
+					: this.hostAbsent(base, info.results)
+			]);
+			return;
+		}
+		const inner = `${own}~member`;
+		module.addFunctionImport(
+			inner,
+			HOST_MODULE,
+			base,
+			info.params,
+			info.results
+		);
+		this.addImported(crosser, number, inner);
+		const made = binaryen.getFunctionInfo(module.getFunction(inner));
+		const call = module.call(
+			inner,
+			binaryen
+				.expandType(made.params)
+				.map((type, i) =>
+					type === f64 && params[i] === i64
+						? module.f64.reinterpret(module.local.get(i, i64))
+						: module.local.get(i, params[i])
+				),
+			made.results
+		);
+		module.removeFunction(own);
+		module.addFunction(
+			own,
+			info.params,
+			info.results,
+			[],
+			made.results === f64 && info.results === i64
+				? module.i64.reinterpret(call)
+				: call
+		);
+	}
+
+	/**
 	 * Gives the module a dynamic function a strict file calls.
 	 * @param {Crosser} crosser the function
 	 * @param {number} number its number
 	 * @param {string} own the import it takes the place of
 	 * @returns {void}
 	 */
-	addImported({ parameters, returns, isCallback }, number, own) {
+	addImported({ parameters, returns, isCallback, hasGlue, asks }, number, own) {
 		const { module, binaryen } = this;
 		const { i32, i64, none } = binaryen;
 		module.removeFunction(own);
+		if (asks !== undefined) {
+			this.addAsk(own, asks === "kept");
+			return;
+		}
+		// What is on a tape the library reads and writes, and calls the function itself.
+		const before = hasGlue ? 1 : 0;
 		// Where the function is on the stack comes before what a closure passes it.
 		const first = isCallback ? 1 : 0;
 		this.addFunction(
@@ -1443,11 +1618,12 @@ class CrossingWriter {
 				const pass = (/** @type {number} */ i) => {
 					const crossing = parameters[i];
 					const at = i + first;
+					const slot = (i + before) * 8;
 					const loan = loans.find((each) => each.i === i);
 					if (crossing.shape !== undefined) {
 						return [
 							module.i64.store(
-								i * 8,
+								slot,
 								8,
 								frame(),
 								this.leaveFunction(crossing, at, lent)
@@ -1457,21 +1633,16 @@ class CrossingWriter {
 					if (loan === undefined) {
 						return [
 							...(crossing.type === "string" ? [this.retain(at)] : []),
-							module.i64.store(i * 8, 8, frame(), this.leave(crossing, at))
+							module.i64.store(slot, 8, frame(), this.leave(crossing, at))
 						];
 					}
 					const { handle, saved } = loan;
 					return [
-						module.i64.store(
-							i * 8,
-							8,
-							frame(),
-							this.leave(crossing, at, false)
-						),
+						module.i64.store(slot, 8, frame(), this.leave(crossing, at, false)),
 						module.if(
 							module.local.get(at, i32),
 							module.block(null, [
-								module.local.set(handle, module.i64.load(i * 8, 8, frame())),
+								module.local.set(handle, module.i64.load(slot, 8, frame())),
 								module.local.set(
 									saved,
 									this.call(
@@ -1490,16 +1661,27 @@ class CrossingWriter {
 				};
 				const attempt = module.block(null, [
 					// The arguments are the frame: what it calls keeps them alive.
+					...(hasGlue
+						? [
+								module.i64.store(
+									0,
+									8,
+									frame(),
+									module.i64.load(0, 8, module.local.get(0, i32))
+								),
+								setTop(8)
+							]
+						: []),
 					...parameters.flatMap((_crossing, i) => [
 						...pass(i),
-						setTop((i + 1) * 8)
+						setTop((i + before + 1) * 8)
 					]),
 					module.local.set(
 						value,
 						this.call(
 							"call",
 							[
-								isCallback
+								isCallback && !hasGlue
 									? module.i64.load(0, 8, module.local.get(0, i32))
 									: this.call(
 											"elementAt",
@@ -1514,7 +1696,7 @@ class CrossingWriter {
 											i64
 										),
 								this.word(UNDEFINED),
-								this.int(parameters.length),
+								this.int(parameters.length + before),
 								frame()
 							],
 							i64
@@ -1681,9 +1863,22 @@ const linkBoundary = (module, binaryen, boundary, tag, compiled) => {
 			`${writer.fileOf(file)}: \`${name}\` does not enter a dynamic file: the strict compiler refuses the function written to call it, as it does where \`${name}\` returns an array it only lends, or an instance it lends and takes a function or an array`
 		);
 	}
-	if (boundary.imported.some(({ isCallback }) => isCallback)) {
+	if (boundary.imported.some(({ isCallback, asks }) => isCallback || asks)) {
 		module.addGlobal(IS_ASKING, binaryen.i32, true, module.i32.const(0));
 		module.addGlobal(ASKED, binaryen.i64, true, module.i64.const(BigInt(0)));
+	}
+	const twin = boundary.exported.find(
+		({ name, watched }) =>
+			watched !== undefined &&
+			(writer.holders.has(name) || writer.writers.has(name))
+	);
+	if (twin !== undefined) {
+		throw new Error(
+			`\`${twin.name}\` borrows or changes what a dynamic function it calls may use`
+		);
+	}
+	if (writer.holders.size > 0) {
+		module.addGlobal(HOLDING, binaryen.i32, true, module.i32.const(0));
 	}
 	if (strictTag !== null) writer.addErrorExit();
 	for (const { from, base, name } of imports) {
@@ -1696,7 +1891,9 @@ const linkBoundary = (module, binaryen, boundary, tag, compiled) => {
 				continue;
 			}
 			const number = boundary.imported.findIndex((crosser) =>
-				crosser.isCallback ? crosser.name === declared : crosser.name === base
+				/^strict\$(?:call|tape)\d/.test(crosser.name)
+					? crosser.name === declared
+					: crosser.name === base
 			);
 			writer.addImported(boundary.imported[number], number, name);
 			continue;
@@ -1704,6 +1901,10 @@ const linkBoundary = (module, binaryen, boundary, tag, compiled) => {
 		const mapped = from === TEXT_MODULE ? TEXT_FUNCTIONS.get(base) : undefined;
 		if (mapped !== undefined) {
 			writer.addText(name, mapped);
+			continue;
+		}
+		if (from === HOST_MODULE) {
+			writer.addHost(name, base);
 			continue;
 		}
 		if (from !== MATH_MODULE && !from.startsWith("ironclad.")) continue;

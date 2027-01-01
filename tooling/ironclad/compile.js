@@ -2403,8 +2403,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		const externalTypes = [];
 		/** @type {string[]} */
 		const exportedNames = [];
+		// The function each export is, by the export's name.
+		/** @type {Map<string, string>} */
+		const exportNames = new Map();
 		module.addFunctionExport = (name, exported) => {
 			exportedNames.push(name);
+			exportNames.set(exported, name);
 			// The host takes a reference of its own.
 			textLenders.delete(name);
 			return addFunctionExport(name, exported);
@@ -2659,15 +2663,17 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		 * Checks each borrow of module state against what replaces it, now that every
 		 * function is lowered, and says which states only a nested call replaces.
 		 * @param {(owner: string) => boolean} runs whether the program reaches a function
-		 * @returns {{ found: { owner: string, file: string, at: number, text: string }[], nested: Set<string> }} what is refused, by the function it is in, and those states
+		 * @param {boolean=} isAlone whether no dynamic function calls back
+		 * @returns {{ found: { owner: string, file: string, at: number, text: string }[], nested: Set<string>, conflicts: import("./module-state").StateConflict[], writersOf: (conflict: import("./module-state").StateConflict) => string[] }} what is refused, by the function it is in, those states, and what `checkModuleState` says of each borrow
 		 */
-		const checkStates = (runs) => {
+		const checkStates = (runs, isAlone = false) => {
 			const owned = new Set(
 				[...stateStores]
 					.filter(([, { owns }]) => [...owns].some(runs))
 					.map(([name]) => name)
 			);
-			const { conflicts, nested } = checkModuleState({
+			const { conflicts, nested, writersOf } = checkModuleState({
+				isAlone,
 				fills: stateFills,
 				loans: stateLoans.filter(({ owner }) => runs(owner)),
 				returns: stateReturns,
@@ -2788,7 +2794,24 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					);
 				}
 			}
-			return { found: [...found.values()], nested };
+			return { found: [...found.values()], nested, conflicts, writersOf };
+		};
+		/**
+		 * @param {Iterable<string>} names functions
+		 * @returns {string[]} the exports that run one before any dynamic function does
+		 */
+		const exportsRunning = (names) => {
+			const reaching = new Set(names);
+			for (let size = 0; size !== reaching.size;) {
+				size = reaching.size;
+				for (const [name, called] of effects) {
+					if (reaching.has(name) || externalNames.includes(name)) continue;
+					if (called.some((each) => reaching.has(each))) reaching.add(name);
+				}
+			}
+			return [...exportNames].flatMap(([exported, name]) =>
+				reaching.has(name) ? exported : []
+			);
 		};
 		// Each `RefCell<T>` field by the class declaring it, a record as its shape has
 		// it, and how many were known when that was worked out.
@@ -4104,7 +4127,8 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				),
 				wasmType(/** @type {string} */ (returns), binaryen)
 			);
-			externalNames.push(name);
+			// What `surface.js` reads and writes an item by calls nothing back.
+			if (!/strict\$tape\d+$/.test(name)) externalNames.push(name);
 			externalTypes.push(...[...parameters, returns].map(String));
 		};
 
@@ -21977,6 +22001,39 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
+				 * @param {number} init what a pattern takes apart, `0` for a parameter
+				 * @param {string} type its type
+				 * @param {string} key the field a name of it takes, `""` for an item
+				 * @param {string} bound the name's type
+				 * @returns {string[]} the state of each field the name borrows, as `borrowsField` tells of `init.key`
+				 */
+				const borrowsTaken = (init, type, key, bound) => {
+					if (!isFreed(bound) || isShared(bound)) return [];
+					let root = init;
+					while (root !== 0) {
+						const node = liveOf(root);
+						const receiver = tableReceiver(node);
+						if (receiver !== node) {
+							root = receiver;
+						} else if (site.type(node) === NodeType.MemberExpression) {
+							root = site.field(0, Field.object, node);
+						} else {
+							root = node;
+							break;
+						}
+					}
+					if (root !== 0 && site.type(root) === NodeType.Identifier) {
+						const scope = scopeOf(site.name(root));
+						const binding =
+							scope === null ? undefined : scope.get(site.name(root));
+						// An owning local's field is checked where it is declared.
+						if (binding !== undefined && binding.mode === "own") return [];
+					}
+					const places = init === 0 ? [] : placesOf(init, key === "" ? 1 : 0);
+					return key === "" ? places : [...places, ...placesIn(type, key)];
+				};
+
+				/**
 				 * `const [a, b] = f()` or `const { a, b: c } = record`: Rust's
 				 * `let (a, b) = f();` or `let R { a, b: c, .. } = &record;`. What is taken
 				 * apart is held once, owned when new, else lent; each name binds a field
@@ -22229,6 +22286,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						}
 						const owned = isOwned(bound);
 						const mode = changed.has(name) ? "borrowMut" : "borrow";
+						const open = openStates.length;
+						const from = fresh
+							? []
+							: borrowsTaken(init, type, field === undefined ? "" : key, bound);
+						for (const place of from) openState(place, null, site.start(name));
 						const cells = named.get(name);
 						for (const cell of cells || []) {
 							openCell(cell + CELL_ITSELF, site.start(name));
@@ -22257,6 +22319,21 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							name: site.name(name),
 							start: site.start(name)
 						});
+						if (from.length > 0) {
+							const origin = originOf(
+								/** @type {Binding} */ (
+									scopes[scopes.length - 1].get(site.name(name))
+								)
+							);
+							for (const places of [boundPlaces, boundOwn]) {
+								places.set(
+									origin,
+									new Set([...(places.get(origin) || []), ...from])
+								);
+							}
+							// No other name borrows it.
+							closeStates(0, open);
+						}
 						if (fieldMarker(doc, key) === "once") markOnce(site.name(name));
 					}
 					flushTemps();
@@ -28959,7 +29036,8 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				imports: hostImports,
 				hostTypes: [],
 				classes: sharedClasses,
-				trapped: []
+				trapped: [],
+				guarded: { holders: [], writers: [] }
 			};
 		}
 		// An export's types are known: the checker refuses one that is not.
@@ -29230,7 +29308,22 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		// A borrow a replacement ends, where the function holding it is reached.
 		const runs = (/** @type {string} */ owner) =>
 			module.getFunction(owner) !== 0;
-		for (const { file: where, at, text } of checkStates(runs).found) {
+		let borrows = checkStates(runs);
+		/** @type {CompiledModule["guarded"]} */
+		const guarded = { holders: [], writers: [] };
+		if (borrows.found.length > 0 && externalNames.length > 0) {
+			// A borrow only a dynamic function calling back ends is checked as it runs.
+			const alone = checkStates(runs, true);
+			const ended = borrows.conflicts.filter(({ event }) => event !== -1);
+			const writers = exportsRunning(ended.flatMap(alone.writersOf));
+			// What the collector runs cannot be refused.
+			if (writers.every((name) => !name.startsWith("ironclad."))) {
+				guarded.holders = exportsRunning(ended.map(({ loan }) => loan.owner));
+				guarded.writers = writers;
+				borrows = alone;
+			}
+		}
+		for (const { file: where, at, text } of borrows.found) {
 			const shown = /** @type {(at: number) => string} */ (placesOf.get(where))(
 				0
 			).replace(/:\d+:\d+$/, "");
@@ -29358,6 +29451,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			hostTypes: [...hostTypes],
 			classes: sharedClasses,
 			trapped,
+			guarded,
 			...(exposed !== undefined && { exposed })
 		};
 	} finally {

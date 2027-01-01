@@ -480,6 +480,8 @@ const describeFailure = (what, first, second) => {
 		case 170:
 			return `Cannot delete or redefine property '${showKey(first)}' of ${show(second)}, a field of a strict class`;
 		default:
+			// What strict code has says so itself: see `lockObject`.
+			if (typeof second === "string") return second;
 			return `Cannot perform '${first === 0 ? "IsArray" : "get"}' on a proxy that has been revoked`;
 	}
 };

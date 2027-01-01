@@ -41,4 +41,4 @@ function decode(text) {
 	return decodeURIComponent(text);
 }
 
-module.exports = { decode, fail, positive };
+module.exports = { ParseError, decode, fail, positive };

@@ -16,15 +16,18 @@ class Point {
 class Failure extends Error {
 	/**
 	 * @param {string} message what went wrong
+	 * @param {i32} at where
 	 */
-	constructor(message) {
+	constructor(message, at) {
 		super(message);
 		this.name = "Failure";
+		/** @type {i32} */
+		this.at = at;
 	}
 }
 
 /**
- * @param {string[]} items texts
+ * @param {Int32Array} items numbers
  * @returns {i32} how many
  */
 function owns(items) {
@@ -32,15 +35,15 @@ function owns(items) {
 }
 
 /**
- * @param {Borrowed<Point[]>} points points
- * @returns {i32} how many
+ * @param {Borrowed<Map<i32[], i32>>} table a table
+ * @returns {i32} how large it is
  */
-function count(points) {
-	return points.length;
+function keyed(table) {
+	return table.size;
 }
 
 /**
- * @param {MutablyBorrowed<i32[]>} items numbers
+ * @param {MutablyBorrowed<Int32Array>} items numbers
  * @param {(value: i32) => i32} change what each becomes
  * @returns {void}
  */
@@ -49,26 +52,27 @@ function update(items, change) {
 }
 
 /**
- * @param {(items: Borrowed<i32[]>) => void} run a function
+ * @param {(items: Borrowed<Int32Array>) => void} run a function
  * @returns {void}
  */
 function lend(run) {
-	run([1]);
+	run(new Int32Array(1));
 }
 
 /**
- * @param {Borrowed<Map<string, i32>>} table a table
- * @returns {i32} how large it is
+ * @param {MutablyBorrowed<{ point: Point }>} holder what holds a point
+ * @returns {void}
  */
-function size(table) {
-	return table.size;
+function replace(holder) {
+	holder.point = new Point(2);
 }
 
 /**
- * @returns {Int32Array} a new typed array
+ * @param {i32} by a number
+ * @returns {{ add: (value: i32) => i32 }} what adds it
  */
-function typed() {
-	return new Int32Array(2);
+function adder(by) {
+	return { add: (value) => value + by };
 }
 
 /**
@@ -79,17 +83,29 @@ function fine(value) {
 	return value;
 }
 
+const origin = new Point(0);
+/** @type {Mutable<string[]>} */
 const names = ["a", "b"];
+
+/**
+ * @param {string} name a name
+ * @returns {void}
+ */
+function addName(name) {
+	names.push(name);
+}
 
 module.exports = {
 	Failure,
 	Point,
-	count,
+	addName,
+	adder,
 	fine,
+	keyed,
 	lend,
 	names,
+	origin,
 	owns,
-	size,
-	typed,
+	replace,
 	update
 };

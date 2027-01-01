@@ -652,5 +652,7 @@ module.exports = {
 	defineOrThrow,
 	describe,
 	describeFound,
+	enumerableOf,
+	setIntegrity,
 	toDescriptor
 };

@@ -28,7 +28,13 @@ const compileFile = async (name) => {
 };
 
 describeCompiled("ironclad's choice of a mode by types", () => {
-	for (const name of ["index.js", "reached.js", "state.js", "together.js"]) {
+	for (const name of [
+		"effects.js",
+		"index.js",
+		"reached.js",
+		"state.js",
+		"together.js"
+	]) {
 		it(`runs ${name} as Node.js does, the collector at every chance too`, async () => {
 			const {
 				compareDynamic
@@ -45,6 +51,39 @@ describeCompiled("ironclad's choice of a mode by types", () => {
 				).toEqual([]);
 			}
 		}, 240000);
+	}
+
+	/** @type {[string, string[]][]} */
+	const parsers = [
+		[
+			"css.js",
+			[
+				"heldForLayerGather",
+				"streamActivate",
+				"streamFinishBlock",
+				"streamKeepsDeclarations",
+				"streamOnNode"
+			]
+		],
+		["html.js", ["enterNode", "exitNode", "walkRun"]],
+		["javascript.js", []],
+		["markdown.js", []]
+	];
+	for (const [name, stubs] of parsers) {
+		it(`builds the trees Node.js does with the parser of parsers/${name}`, async () => {
+			const {
+				compareDynamic
+			} = require("../../../tooling/ironclad/dynamic/compare");
+
+			expect(
+				await compareDynamic(
+					path.join(FIXTURES, "parsers", name),
+					{ optimize: false, isSplit: true, stubs },
+					{},
+					"automatic"
+				)
+			).toEqual([]);
+		}, 480000);
 	}
 
 	it("splits each file into what is typed with ownership and the rest", async () => {

@@ -1591,7 +1591,7 @@ const compileProgram = async (
 		? await splitAutomatic(written)
 		: { units: written, choices: undefined };
 	const boundary = files.some(({ isStrict }) => isStrict)
-		? planBoundary(files)
+		? planBoundary(files, refusedFiles)
 		: undefined;
 	if (boundary !== undefined) boundary.adapters.push(...stubs);
 	const units = boundary === undefined ? files : boundary.units;

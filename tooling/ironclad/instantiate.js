@@ -48,6 +48,7 @@ const {
  * @property {Record<string, ParameterDefault[]>} defaults each exported function's parameter defaults, by its exported name
  * @property {{ name: string, reason: string }[]} unexported each export left out of the module, a table, an enum or a class, and why
  * @property {Record<string, SharedClass>} classes each class an export takes or returns, or a field of one reaches, by name
+ * @property {{ holders: string[], writers: string[] }} guarded the exports that hold a borrow while a dynamic function runs, and those that may end one, which may not run until then
  * @property {string[]} trapped each function `CompileOptions.stubs` let stay refused that the program reaches, a trap when called
  * @property {{ classes: Record<string, import("./compile.js").ExposedClass>, methods: Record<string, import("./compile.js").ExposedReceiver>, lenders: Map<string, Set<string>>, values: string[] }=} exposed with `CompileOptions.exposure`, what a dynamic file reaches: its classes, its methods, each file's functions that lend what they return, and the functions passed as values, by their index
  * @property {string=} sourceMap with `CompileOptions.sourceMap`, the source map from the module's offsets to the lines of its files

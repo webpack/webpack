@@ -1634,6 +1634,10 @@ class FileParts {
 			}
 			return changes;
 		}
+		if (site.type(value) === NodeType.Identifier && taken.size === 0) {
+			// What it names may be left out as well.
+			changes.push({ start: item.start, to: item.to, text: "" });
+		}
 		if (site.type(value) !== NodeType.ObjectExpression) return changes;
 		const properties = listOf(site, Field.properties, value);
 		for (const [i, property] of properties.entries()) {
@@ -2447,6 +2451,21 @@ class ProgramModes {
 
 	/**
 	 * @param {FileParts} parts a file
+	 * @param {string} name a name it imports
+	 * @returns {boolean} whether the file it is of still exports it
+	 */
+	isExported(parts, name) {
+		const from = parts.imports.get(name);
+		const at = from && this.files.get(from.file);
+		return (
+			from !== undefined &&
+			at !== undefined &&
+			this.exportsOf(at).some(([exported]) => exported === from.name)
+		);
+	}
+
+	/**
+	 * @param {FileParts} parts a file
 	 * @param {string} name one of its names
 	 * @returns {boolean} whether what it names is owned
 	 */
@@ -3239,8 +3258,9 @@ class ProgramModes {
 				let text = this.writeRequire(parts, item, usedByOwned);
 				if (!isMixed && text === "" && !this.isIdleFile(parts, item)) {
 					// It runs the file: any name of it will do.
-					const local = item.names.find((each) =>
-						this.isOwnedName(parts, each)
+					const local = item.names.find(
+						(each) =>
+							this.isOwnedName(parts, each) && this.isExported(parts, each)
 					);
 					text =
 						local === undefined

@@ -4176,6 +4176,12 @@ describe("ironclad/compiled programs", () => {
 		]);
 	});
 
+	it("compiles beside a table typed by a file it does not require", async () => {
+		expect(await differences("foreign-host", callsOf("twice", [[3]]))).toEqual(
+			[]
+		);
+	});
+
 	it("refuses an override dropping a parameter it is given to keep", async () => {
 		await expect(
 			differences("dropped-owner", callsOf("stored", [[true]]))

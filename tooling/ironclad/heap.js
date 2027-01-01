@@ -33,6 +33,8 @@ const HEAP_START = 640;
 // block keep their size above that bit, and a free huge one the next after it.
 const HEADER = 8;
 const ALLOCATED = 1;
+// No size has it: a large block's is a multiple of 8, doubled.
+const MARKED = 2;
 // A region's chunk: its live count and bump pointer, then its blocks.
 const CHUNK_SIZE = 65536;
 const CHUNK_HEADER = 8;
@@ -336,6 +338,25 @@ function blockSize(address) {
 }
 
 /**
+ * Marks a block until it is given back: one that takes its place has no mark.
+ * @param {i32} address what `allocate` returned, no more than `CLASS_LIMIT` bytes
+ * @returns {void}
+ */
+function markBlock(address) {
+	const word = address - HEADER + 4;
+	store32(word, load32(word) | MARKED);
+}
+
+/**
+ * @param {i32} address where a block `markBlock` marked was
+ * @returns {boolean} whether that one is still there
+ */
+function isMarked(address) {
+	const word = load32(address - HEADER + 4);
+	return (word & (ALLOCATED | MARKED)) === (ALLOCATED | MARKED);
+}
+
+/**
  * @returns {i32} how many blocks are allocated and not yet released
  */
 function liveBlocks() {
@@ -350,6 +371,8 @@ module.exports = {
 	allocateInRegion,
 	allocatePermanent,
 	blockSize,
+	isMarked,
 	liveBlocks,
+	markBlock,
 	release
 };

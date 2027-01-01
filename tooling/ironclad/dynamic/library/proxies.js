@@ -68,6 +68,8 @@ const failure = (name, what) => new TypeError(`'${name}' on proxy: ${what}`);
  */
 const trapOf = (proxy, name) => {
 	const handler = runtime.proxyHandler(proxy);
+	// What strict code has is no proxy, but locked as a revoked one is.
+	if (typeof handler === "string") throw new TypeError(handler);
 	if (handler === null) {
 		throw new TypeError(
 			`Cannot perform '${name}' on a proxy that has been revoked`

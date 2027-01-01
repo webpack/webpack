@@ -19,8 +19,8 @@ const {
 	URIError,
 	showPlain
 } = require("./errors");
+const { refuseInstance } = require("./strict-values");
 
-const CLASS_ARRAY = 1;
 const CLASS_ERROR = 3;
 
 // A strict class's instance: see `instances.js`.
@@ -32,12 +32,9 @@ const NAME = 0;
 // What `STRICT_BUSY` tells of, and what `STRICT_LEND` is asked beside a loan.
 const IS_MOVED = 1;
 const IS_REFUSED = 2;
+const IS_HELD = 3;
 const LAST = -1;
 const KNOWN = -2;
-// What `STRICT_LIST` is asked beside whether an array is a typed one of a class.
-const IS_ARRAY = 0;
-const IS_UNCHANGED = -1;
-const IS_APART = -2;
 
 // By its number, what each strict function a dynamic file calls is.
 const known = [];
@@ -53,6 +50,8 @@ const refused = [];
 const invokers = [];
 // By its place in the table, each top-level strict function a dynamic one was given.
 const given = [];
+// The classes of errors dynamic code has too, each with the name of its errors.
+const thrown = [];
 // What strict functions lend dynamic ones, the last on top.
 const lent = [];
 let lentCount = 0;
@@ -110,6 +109,7 @@ runtime.STRICT_REFUSE((message) => {
 
 runtime.STRICT_BUSY((place, index, what) => {
 	if (index === -1) {
+		if (declared[place].isTape) refuseInstance();
 		throw new TypeError(
 			`${declared[place].name} returned an instance that strict code owns already, or that is in use`
 		);
@@ -120,44 +120,16 @@ runtime.STRICT_BUSY((place, index, what) => {
 			`${name} does not enter a dynamic file: the strict compiler refuses what would call it`
 		);
 	}
+	if (what === IS_HELD) {
+		throw new TypeError(
+			`${name} cannot run now: it may change what a strict function that still runs is using`
+		);
+	}
 	throw new TypeError(
 		what === IS_MOVED
 			? `${name} cannot take \`${parameters[index]}\` over: strict code owns it already, or it is in use`
 			: `${name} cannot use \`${parameters[index]}\`: a strict function that still runs is using it`
 	);
-});
-
-runtime.STRICT_LIST((value, owner, name, what, other) => {
-	if (what === IS_APART) {
-		const isView = runtime.classOf(value) !== CLASS_ARRAY;
-		const isSame =
-			value === other ||
-			(isView &&
-				runtime.classOf(other) !== CLASS_ARRAY &&
-				runtime.dataOf(value) === runtime.dataOf(other));
-		if (!isSame) return;
-		throw new TypeError(
-			`${owner} is given \`${name}\` twice, and writes one of the two copies it reads`
-		);
-	}
-	if (what === IS_UNCHANGED) {
-		let isSame = value.length === other.length;
-		for (let i = 0; isSame && i < other.length; i++) {
-			isSame = runtime.sameValueZero(value[i], other[i]);
-		}
-		if (isSame) return;
-		throw new TypeError(
-			`\`${name}\` was changed while ${owner} read a copy of it`
-		);
-	}
-	if (
-		!runtime.isObject(value) ||
-		runtime.classOf(value) !== (what === IS_ARRAY ? CLASS_ARRAY : what)
-	) {
-		throw new TypeError(
-			`${owner} takes ${what === IS_ARRAY ? "an array" : `${other[0] === "I" ? "an" : "a"} ${other}`} as \`${name}\`, not ${typeof value === "string" ? `"${value}"` : showPlain(value)}`
-		);
-	}
 });
 
 runtime.STRICT_INVOKER((place, make) => {
@@ -190,20 +162,15 @@ runtime.STRICT_LEND((kind, index, frame) => {
 	return made;
 });
 
-runtime.STRICT_IMPORT((place, name, type, value, owner) => {
+runtime.STRICT_IMPORT((place, name, type, value, isTape) => {
 	put(imported, place, value);
-	put(declared, place, { name, type, owner });
+	put(declared, place, { name, type, isTape: isTape === true });
 });
 
 runtime.STRICT_MISMATCH((place, index, value) => {
 	const shown = typeof value === "string" ? `"${value}"` : showPlain(value);
 	if (index === -1) {
-		const { name, type, owner } = declared[place];
-		if (owner !== undefined) {
-			throw new TypeError(
-				`${owner} takes ${type} as each item of \`${name}\`, not ${shown}`
-			);
-		}
+		const { name, type } = declared[place];
 		throw new TypeError(
 			`${name} returned ${shown}, not ${type} as its strict caller declares`
 		);
@@ -212,6 +179,10 @@ runtime.STRICT_MISMATCH((place, index, value) => {
 	throw new TypeError(
 		`${name} takes ${types[index]} as \`${parameters[index]}\`, not ${shown}`
 	);
+});
+
+runtime.STRICT_THROWN((name, made) => {
+	runtime.push(thrown, { name, made });
 });
 
 runtime.STRICT_ERROR((name, message) => {
@@ -229,6 +200,11 @@ runtime.STRICT_ERROR((name, message) => {
 		default: {
 			const error = new Error(message);
 			error.name = name;
+			for (let i = 0; i < thrown.length; i++) {
+				if (thrown[i].name === name) {
+					runtime.setPrototype(error, thrown[i].made.prototype);
+				}
+			}
 			return error;
 		}
 	}

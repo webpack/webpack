@@ -174,6 +174,8 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 const LONGEST_CHAIN = 64;
 // The runtime's flags for a function: see `objects.js`.
 const IS_CONSTRUCTOR = 4;
+// Of an array this is `LENGTH_READONLY`: strict code keeps no function that has it.
+const READS_THIS = 64;
 const IS_CLASS = 128;
 // The expressions that always give an object.
 /** @type {Set<number>} */
@@ -1499,6 +1501,7 @@ class FunctionLowering {
 			length,
 			(makes ? IS_CONSTRUCTOR : 0) |
 				(isClass ? IS_CLASS : 0) |
+				(info.scope.variables.has("this") || info.hasEval ? READS_THIS : 0) |
 				(info.kind === "derived" ? MAKES_THIS : 0) |
 				(makes && !info.strict ? IS_SLOPPY : 0) |
 				(info.isGenerator ? IS_GENERATOR : 0) |

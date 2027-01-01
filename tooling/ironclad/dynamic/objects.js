@@ -186,6 +186,14 @@ const CLASS_SYMBOL = 7;
 const CLASS_BIGINT = 8;
 const CLASS_ARGUMENTS = 9;
 const CLASS_PROXY = 40;
+// The place in the table of intrinsics `library/strict-values.js` fills.
+const STRICT_CONSTANTS = 410;
+// What a locked object keeps, after the two slots a proxy has.
+const LOCK_COUNT = 6;
+const LOCKED_DATA = 32;
+const LOCKED_EXTRA = 40;
+const LOCKED_CLASS = 48;
+const LOCKED_FLAGS = 56;
 // A `DataView`, then the typed arrays.
 const CLASS_DATA_VIEW = 92;
 const CLASS_BIGUINT64_ARRAY = 104;
@@ -1037,7 +1045,8 @@ function addProperty(object, key, flags, value) {
 	let shape = load32(object + OBJECT_SHAPE);
 	const count = load32(shape + SHAPE_COUNT);
 	if (
-		count >= SHAPE_LIMIT ||
+		// A strict class has the fields it has, and one object adds them.
+		(count >= SHAPE_LIMIT && (flags & FIELD) === 0) ||
 		isNumber(key) ||
 		(flagsOf(shape) & IS_DICTIONARY) !== 0
 	) {
@@ -2436,7 +2445,10 @@ function setFrom(value, key, held, receiver) {
 function set(value, key, held, strict) {
 	if (isObject(value)) {
 		const top = protect(value);
-		if (!setFrom(value, key, held, value) && strict !== 0) {
+		if (
+			!setFrom(value, key, held, value) &&
+			(strict !== 0 || isConstant(value))
+		) {
 			failToSet(value, key);
 		}
 		unprotect(top);
@@ -2450,6 +2462,26 @@ function set(value, key, held, strict) {
 			: false;
 	if (!done && strict !== 0) failToSet(value, key);
 	unprotect(top);
+}
+
+/**
+ * @param {i64} value an object that refused a change
+ * @returns {boolean} whether it is a copy of a constant of strict code, whose change Node.js would see there: never done in silence
+ */
+function isConstant(value) {
+	return (
+		isObject(intrinsic(STRICT_CONSTANTS)) &&
+		isTrue(
+			callHook(
+				STRICT_CONSTANTS,
+				1,
+				value,
+				undefinedValue(),
+				undefinedValue(),
+				undefinedValue()
+			)
+		)
+	);
 }
 
 /**
@@ -2780,7 +2812,9 @@ function removeOwn(value, key) {
 function deleteProperty(value, key, strict) {
 	if (isNullish(value)) fail(FAIL_TO_OBJECT, value, undefinedValue());
 	const done = remove(toObject(value), key);
-	if (!done && strict !== 0) fail(FAIL_DELETE, keyValue(key), value);
+	if (!done && (strict !== 0 || (isObject(value) && isConstant(value)))) {
+		fail(FAIL_DELETE, keyValue(key), value);
+	}
 	return done;
 }
 
@@ -3542,6 +3576,54 @@ function revokeProxy(proxy) {
 }
 
 /**
+ * Has every operation on an object throw, as one on a revoked proxy does:
+ * strict code has it. What it holds stays, for `unlockObject`.
+ * @param {i64} value an object, no function and no proxy
+ * @param {i64} message what the error says, a string
+ * @returns {void}
+ */
+function lockObject(value, message) {
+	const object = low32(value);
+	const record = newScope(0, LOCK_COUNT, nullValue());
+	store64(record + SCOPE_SLOTS + 8, message);
+	store64(record + LOCKED_DATA, load64(object + OBJECT_DATA));
+	store64(record + LOCKED_EXTRA, load64(object + OBJECT_EXTRA));
+	store64(record + LOCKED_CLASS, fromInt(load32(object + OBJECT_CLASS)));
+	store64(record + LOCKED_FLAGS, fromInt(flagsOf(object)));
+	// So that no cached access fits it.
+	ownShape(object);
+	addFlags(object, HAS_HOOKS);
+	touch(object);
+	store32(object + OBJECT_CLASS, CLASS_PROXY);
+	store64(object + OBJECT_DATA, nullValue());
+	store64(object + OBJECT_EXTRA, pack(TAG_INTERNAL, record));
+}
+
+/**
+ * @param {i64} value what `lockObject` locked
+ * @returns {void}
+ */
+function unlockObject(value) {
+	const object = low32(value);
+	const record = low32(extraOf(value));
+	touch(object);
+	store32(object + OBJECT_CLASS, numberOf(load64(record + LOCKED_CLASS)) | 0);
+	store16(object + FLAGS, numberOf(load64(record + LOCKED_FLAGS)) | 0);
+	store64(object + OBJECT_DATA, load64(record + LOCKED_DATA));
+	store64(object + OBJECT_EXTRA, load64(record + LOCKED_EXTRA));
+}
+
+/**
+ * @param {i64} value any value
+ * @returns {i64} what an operation on it says, `undefined` for what is not locked
+ */
+function lockOf(value) {
+	if (classOf(value) !== CLASS_PROXY) return undefinedValue();
+	const handler = proxyHandler(value);
+	return isString(handler) ? handler : undefinedValue();
+}
+
+/**
  * `IsArray`.
  * @param {i64} value any value
  * @returns {boolean} whether it is an array, or a proxy of one
@@ -3549,8 +3631,9 @@ function revokeProxy(proxy) {
 function isArray(value) {
 	let at = value;
 	while (classOf(at) === CLASS_PROXY) {
-		at = proxyTarget(at);
-		if (!isObject(at)) fail(FAIL_REVOKED, fromInt(0), undefinedValue());
+		const target = proxyTarget(at);
+		if (!isObject(target)) fail(FAIL_REVOKED, fromInt(0), lockOf(at));
+		at = target;
 	}
 	return classOf(at) === CLASS_ARRAY;
 }
@@ -3632,6 +3715,8 @@ module.exports = {
 	keyValue,
 	linkClass,
 	listsAlone,
+	lockObject,
+	lockOf,
 	mapArgument,
 	moveElements,
 	newAccessor,
@@ -3677,5 +3762,6 @@ module.exports = {
 	toKey,
 	toObject,
 	touchPlace,
+	unlockObject,
 	unprotect
 };

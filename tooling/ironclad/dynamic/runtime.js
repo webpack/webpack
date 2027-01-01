@@ -13,7 +13,7 @@
 
 /** @import { i32, i64 } from "../ironclad.d.ts" */
 
-const { allocatePermanent, release } = require("../heap");
+const { allocatePermanent, isMarked, markBlock, release } = require("../heap");
 const {
 	callFunction,
 	load32,
@@ -161,12 +161,16 @@ const {
 const {
 	acquireInstance,
 	addField,
+	addressOfInstance,
 	closeInstance,
 	giveInstance,
 	handleOf,
+	kindOf,
+	lendInstance,
 	openInstance,
 	recordOf,
 	releaseInstance,
+	returnInstance,
 	takeInstance
 } = require("./instances");
 const {
@@ -285,6 +289,8 @@ const {
 	keyValue,
 	linkClass,
 	listsAlone,
+	lockObject,
+	lockOf,
 	mapArgument,
 	moveElements,
 	newAccessor,
@@ -326,6 +332,7 @@ const {
 	startObjects,
 	toKey,
 	toObject,
+	unlockObject,
 	unprotect
 } = require("./objects");
 const {
@@ -1541,6 +1548,23 @@ function removePrototype(value) {
 	removeOwn(value, intrinsic(KEY_PROTOTYPE));
 }
 
+/**
+ * Marks what strict code has a copy in, until it frees that.
+ * @param {i32} address where the copy is
+ * @returns {void}
+ */
+function markCopy(address) {
+	markBlock(address);
+}
+
+/**
+ * @param {i32} address where `markCopy` marked a copy
+ * @returns {boolean} whether strict code still has it
+ */
+function isKept(address) {
+	return isMarked(address);
+}
+
 module.exports = {
 	acos,
 	acosh,
@@ -1551,6 +1575,7 @@ module.exports = {
 	addPrivate,
 	addPrivateAccessor,
 	addRoots,
+	addressOfInstance,
 	appendElements,
 	arithmetic,
 	asin,
@@ -1695,6 +1720,7 @@ module.exports = {
 	isImmutable,
 	isIn,
 	isInternal,
+	isKept,
 	isNullish,
 	isObject,
 	isPlainRegExp,
@@ -1717,11 +1743,15 @@ module.exports = {
 	jsonPlace,
 	keyFor,
 	keyValue,
+	kindOf,
 	lastPlaceOf,
+	lendInstance,
 	lengthOfObject,
 	linkClass,
 	listsAlone,
 	liveCells,
+	lockObject,
+	lockOf,
 	log10,
 	log1p,
 	log2,
@@ -1731,6 +1761,7 @@ module.exports = {
 	makeImmutable,
 	makeLiterals,
 	mapArgument,
+	markCopy,
 	markSet,
 	matchAllTexts,
 	matchEdge,
@@ -1830,6 +1861,7 @@ module.exports = {
 	restArray,
 	restOf,
 	resume,
+	returnInstance,
 	returnOf,
 	reverseElements,
 	revokeProxy,
@@ -1911,6 +1943,7 @@ module.exports = {
 	unary,
 	unitAt,
 	unitTextAt,
+	unlockObject,
 	unprotect,
 	upperText,
 	useStack,

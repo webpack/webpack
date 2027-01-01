@@ -211,8 +211,7 @@ const redirectsOf = (files) => {
 		if (!/\*\/\s*\(\s*require\(/.test(code)) continue;
 		const read = readStrict(code, file);
 		read.requires = read.requires.filter(
-			({ names, type }) =>
-				names !== null && type !== null && type.includes("=>")
+			({ names, type }) => names !== null && type !== null
 		);
 		if (read.requires.length === 0) continue;
 		strict.set(file, read);
@@ -337,6 +336,9 @@ const crossingOf = (files) => {
 		}
 		return facts;
 	});
+	for (const [place, facts] of checked.entries()) {
+		surface.learn(facts, strict.get(files[place]));
+	}
 	const isRefused = (/** @type {string} */ name) =>
 		surface.refusedClass(
 			name,

@@ -544,6 +544,9 @@ const WIDENS_TO = new Map([
 	["f32", ["f64"]]
 ]);
 
+// A field an intersection writes, and whether it is only ever `undefined`.
+const NARROWED_REGEXP =
+	/^(?:readonly\s+)?([A-Za-z_$][\w$]*)(?:(\?\s*:\s*undefined)$|\??\s*:)/;
 // A number or string TypeScript tells apart by a field it never has, `i32 & { readonly treeNode?: T }`.
 const BRANDED = /^(number|string|i32|NonZeroI32)\s*&\s*\{[^]*\}$/;
 
@@ -628,11 +631,34 @@ const TYPES_READ_LIMIT = 20000;
 const DERIVED = new Map();
 
 /**
+ * @param {Map<string, string>} properties a `@typedef {object}`'s, as written
+ * @returns {boolean} whether it is one a host passes in, with a function among them
+ */
+const isHostType = (properties) =>
+	[...properties.values()].some((type) => type.includes("=>"));
+
+/**
+ * @param {Map<string, string> | undefined} properties those of a type a host passes in, `undefined` for any other
+ * @param {string} inner the fields an intersection with it writes
+ * @returns {boolean} whether those only narrow it: a field that is `undefined`, or one such an object has already
+ */
+const narrows = (properties, inner) =>
+	recordMembers(inner).every((member) => {
+		const field = NARROWED_REGEXP.exec(member);
+		return (
+			field !== null &&
+			(field[2] !== undefined ||
+				(properties !== undefined && properties.has(field[1])))
+		);
+	});
+
+/**
  * @param {string} name a `@typedef {object}` name
  * @param {string} filename the file declaring it
+ * @param {Map<string, string>} properties its properties as written there
  * @returns {boolean} whether that file derives a type from it, `Omit<T, …>`, `Partial<T>` or `T & { … }`: a record family
  */
-const derivesIn = (name, filename) => {
+const derivesIn = (name, filename, properties) => {
 	let known = DERIVED.get(filename);
 	if (known === undefined) {
 		known = new Map();
@@ -652,11 +678,9 @@ const derivesIn = (name, filename) => {
 		new RegExp(`(?:Omit|Partial)<\\s*${escaped}\\b`).test(text) ||
 		[
 			...text.matchAll(new RegExp(`\\b${escaped}\\s*&\\s*\\{([^{}]*)\\}`, "g"))
-		].some(([, inner]) =>
-			recordMembers(inner).some(
-				(member) =>
-					!/^(?:readonly\s+)?[A-Za-z_$][\w$]*\?\s*:\s*undefined$/.test(member)
-			)
+		].some(
+			([, inner]) =>
+				!narrows(isHostType(properties) ? properties : undefined, inner)
 		);
 	known.set(name, derived);
 	return derived;
@@ -2207,9 +2231,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			}
 		}
 		typedefProperties.set(named[1], properties);
-		if ([...properties.values()].every((type) => !type.includes("=>"))) {
-			continue;
-		}
+		if (!isHostType(properties)) continue;
 		hostTypes.set(named[1], properties);
 		if (!hosts.has(named[1])) hosts.set(named[1], new Map());
 	}
@@ -2257,13 +2279,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 	for (const [, name, inner] of code.matchAll(
 		/([A-Za-z_$][\w$]*)\s*&\s*\{([^{}]*)\}/g
 	)) {
-		if (
-			typedefProperties.has(name) &&
-			recordMembers(inner).some(
-				(member) =>
-					!/^(?:readonly\s+)?[A-Za-z_$][\w$]*\?\s*:\s*undefined$/.test(member)
-			)
-		) {
+		if (typedefProperties.has(name) && !narrows(hostTypes.get(name), inner)) {
 			familyBases.add(name);
 		}
 	}
@@ -2378,7 +2394,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		if (familyBases.has(name)) return true;
 		if (typedefProperties.has(name)) return false;
 		const found = types.typedefProperties(name, filename);
-		return found !== null && derivesIn(name, found.filename);
+		return found !== null && derivesIn(name, found.filename, found.properties);
 	};
 	// Each `const Base = Class` naming a class by another name, which `extends` may use.
 	/** @type {Map<string, string>} */
@@ -3610,12 +3626,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		}
 		// `A & { p?: undefined }`: `A`, whose `p` reads as `undefined` either way.
 		const narrowed = /^([A-Za-z_$][\w$]*)\s*&\s*\{([^]*)\}$/.exec(trimmed);
-		if (
-			narrowed !== null &&
-			recordMembers(narrowed[2]).every((member) =>
-				/^(?:readonly\s+)?[A-Za-z_$][\w$]*\?\s*:\s*undefined$/.test(member)
-			)
-		) {
+		if (narrowed !== null && narrows(hostTypes.get(narrowed[1]), narrowed[2])) {
 			return typeIn(narrowed[1]);
 		}
 		// `Omit<A, "k">`, `Partial<A>` or either `& { … }`: a record of `A`'s fields,
@@ -3715,6 +3726,19 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			trimmed === MATCH
 		) {
 			return trimmed;
+		}
+		// A host's type of a file this one does not require, told by its own shape.
+		if (/^[A-Za-z_$][\w$]*$/.test(trimmed) && !typedefProperties.has(trimmed)) {
+			const found = types.typedefProperties(trimmed, filename);
+			if (
+				found !== null &&
+				found.filename !== filename &&
+				isHostType(found.properties) &&
+				!isFamily(trimmed)
+			) {
+				hosts.set(trimmed, new Map());
+				return trimmed;
+			}
 		}
 		// `@import { C }` of a class of a file this one does not require.
 		const named = /^[A-Za-z_$][\w$]*$/.test(trimmed)

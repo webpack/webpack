@@ -2,7 +2,7 @@
 
 // What a strict function throws is caught by a dynamic one as any other error.
 
-const { positive, fail, decode } = require("./files/checks");
+const { ParseError, decode, fail, positive } = require("./files/checks");
 
 const caught = (run) => {
 	try {
@@ -29,6 +29,23 @@ exports.thrown = () => [
 	caught(() => fail("")),
 	caught(() => decode("%zz"))
 ];
+exports.classes = () => {
+	const own = new ParseError("made here");
+	class Deep extends ParseError {}
+	const found = [own instanceof Error, String(own), Object.keys(own)];
+	for (const kind of ["own", "type"]) {
+		try {
+			fail(kind);
+		} catch (err) {
+			found.push(
+				err instanceof ParseError,
+				err.constructor === ParseError,
+				Object.keys(err)
+			);
+		}
+	}
+	return [found, new Deep("deep") instanceof ParseError, ParseError.name];
+};
 exports.finally = () => {
 	const seen = [];
 	try {
