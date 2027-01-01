@@ -12,6 +12,8 @@ it("should inline the compilation hash only where a name reads it", () => {
 			"fn-template",
 			"fn-lacks-other-hash",
 			"fn-not-in-hashes",
+			"fn-mixes-hashes",
+			"fn-asks-many-hashes",
 			"fn-lists-hashes",
 			"group-template",
 			"group-fn"

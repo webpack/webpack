@@ -103,5 +103,16 @@ module.exports = [
 				? "k-[name].css.mjs"
 				: "k-[name].mjs",
 		true
+	),
+	// Asks for one content hash the chunk carries and one it does not.
+	base(
+		11,
+		(pathData) => {
+			const { css, other } = /** @type {Record<string, string>} */ (
+				pathData.chunk.contentHash
+			);
+			return css && !other ? "l-[name].css.mjs" : "l-[name].mjs";
+		},
+		true
 	)
 ];

@@ -96,6 +96,21 @@ module.exports = [
 			? "fn-not-in-hashes/[name].js"
 			: "fn-not-in-hashes/[name].[fullhash].js"
 	),
+	// Reads the compilation hash only for a chunk carrying one of them but not the other.
+	byChunkFilename("fn-mixes-hashes", ({ chunk }) => {
+		const { contentHash } = /** @type {import("../../../../").Chunk} */ (chunk);
+		return "css" in contentHash && !("other" in contentHash)
+			? "fn-mixes-hashes/[name].[fullhash].js"
+			: "fn-mixes-hashes/[name].js";
+	}),
+	// Looks for more content hashes than it is asked about one by one.
+	byChunkFilename("fn-asks-many-hashes", ({ chunk }) => {
+		const { contentHash } = /** @type {import("../../../../").Chunk} */ (chunk);
+		return ["a", "b", "c", "d", "e", "f"].filter((type) => type in contentHash)
+			.length === 0
+			? "fn-asks-many-hashes/[name].[fullhash].js"
+			: "fn-asks-many-hashes/[name].js";
+	}),
 	// Looks for a content hash by listing the ones the chunk carries.
 	byChunkFilename("fn-lists-hashes", ({ chunk }) =>
 		Object.keys(

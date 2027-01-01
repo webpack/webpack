@@ -40,6 +40,7 @@ module.exports = [
 	build("looked-up", (hashes) =>
 		Object.keys(hashes).includes("css") ? "a/b/" : ""
 	),
+	build("mixed", (hashes) => (hashes.css && !hashes.other ? "a/b/" : "")),
 	// Carried by every chunk, though not the one the name is read for.
 	build("named", (hashes) => `${hashes.css.slice(0, 4)}/`)
 ];
