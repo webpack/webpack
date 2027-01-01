@@ -782,7 +782,7 @@ describe("WorkerPool", () => {
 			}
 		);
 
-		it("frees a compiler that used the shared pool and was never closed", async () => {
+		it("frees compilers that used the shared pool and were never closed", async () => {
 			if (!WorkerPool.isThreadingAvailable()) return;
 			const webpack = require("../../lib/webpack");
 			/**
@@ -800,8 +800,20 @@ describe("WorkerPool", () => {
 				expect(await worker.run({ method: "add", args: [1, 2] })).toBe(3);
 				return new WeakRef(compiler);
 			};
-			const ref = await useAndDrop();
-			for (let round = 0; round < 10 && ref.deref() !== undefined; round++) {
+			/** @type {WeakRef<import("../../lib/Compiler")>[]} */
+			const refs = [];
+			for (let i = 0; i < 5; i++) refs.push(await useAndDrop());
+			/** @returns {import("../../lib/Compiler")[]} the compilers not freed yet */
+			const survivors = () => {
+				/** @type {import("../../lib/Compiler")[]} */
+				const alive = [];
+				for (const ref of refs) {
+					const compiler = ref.deref();
+					if (compiler !== undefined) alive.push(compiler);
+				}
+				return alive;
+			};
+			for (let round = 0; round < 10 && survivors().length > 0; round++) {
 				// a `WeakRef` keeps its target until the job that read it ends
 				await /** @type {Promise<void>} */ (
 					new Promise((resolve) => {
@@ -810,7 +822,18 @@ describe("WorkerPool", () => {
 				);
 				/** @type {() => void} */ (global.gc)();
 			}
-			expect(ref.deref()).toBeUndefined();
+			const left = survivors();
+			// One left open would keep the shared pool for the tests after this.
+			for (const compiler of left) {
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve, reject) => {
+						compiler.close((err) => (err ? reject(err) : resolve()));
+					})
+				);
+			}
+			// Bun's conservative stack scan may keep any one compiler alive, while a
+			// leak keeps them all.
+			expect(left.length).toBeLessThanOrEqual(process.versions.bun ? 1 : 0);
 		});
 
 		it("keeps the factory after close and refuses new work", async () => {

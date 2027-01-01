@@ -113,6 +113,7 @@ console.log([3],{value(a,b){return a+b}}.value(1,2)),console.log({value:()=>5}.v
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"format":{"comments":"all"}}: code
 
 ```
+// note
 console.log({value(){return[3]}}.value(),{value(/* note */a,b){return a+b}}.value(1,2)),console.log({value(){return 5}}.value.length);
 ```
 

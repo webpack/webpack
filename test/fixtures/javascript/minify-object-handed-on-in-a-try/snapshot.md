@@ -384,7 +384,7 @@ try{say(`after a generator`)}catch{}try{missing({run(){}},say)}catch(n){say(n.na
 ```
 // An object only a `try` hands on folds into the call that takes it, but
 // where what takes it on is a generator, takes more, runs more or is unknown.
-function*e(e){say("generator")}try{e(),say("after a generator")}catch{}try{missing({run(){}},say)}catch(e){say(e.name)}let n={run(){}},r;try{missing(n)}catch(e){say(e.name)}let a=say;try{missing(a)}catch(e){say(e.name)}let t=say;try{missing(t)}catch(e){say(e.name)}try{r??={run(){}}}catch{}say(typeof r);try{say("after a getter")}catch{}let s={run(){}};try{missing(s);do{}while(given(0))}catch(e){say(e.name)}
+function*e(e){say("generator")}try{e(),say("after a generator")}catch{}try{missing({run(){}},say)}catch(e){say(e.name)}/* kept */let n={run(){}},r;try{missing(n)}catch(e){say(e.name)}let a=say;try{missing(a)}catch(e){say(e.name)}let t=say;try{missing(t)}catch(e){say(e.name)}try{r??={run(){}}}catch{}say(typeof r);try{say("after a getter")}catch{}let s={run(){}};try{missing(s);do{}while(given(0))}catch(e){say(e.name)}
 ```
 
 ## prints {"mode":"copy"}: code

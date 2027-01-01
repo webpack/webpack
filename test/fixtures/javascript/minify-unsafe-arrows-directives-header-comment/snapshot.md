@@ -80,7 +80,7 @@ var f=function(x){"use strict";return x};var h=function(x){return x};console.kee
 ## prints {"mode":"minify","module":false,"ecma":2020,"mangle":false,"compress":{"defaults":false,"unsafe_arrows":true},"format":{"comments":"all"}}: code
 
 ```
-var f=function(x){"use strict";return x},h=function(x){return x};console.keep=[f,h];console.log(f(2),h(3),f.prototype!=null,h.prototype!=null);
+/* header */var f=function(x){"use strict";return x},h=function(x){return x};console.keep=[f,h];console.log(f(2),h(3),f.prototype!=null,h.prototype!=null);
 ```
 
 ## prints {"mode":"copy"}: code

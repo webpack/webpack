@@ -1883,7 +1883,7 @@
     "mustChangeFirst": false,
     "control": {
       "first": "console.log({keys(){/* retained ordinary */return[\"custom\"]}}.keys({1:\"x\"}));",
-      "next": "console.log({keys:()=>[\"custom\"]}.keys({1:\"x\"}));",
+      "next": "/* retained ordinary */console.log({keys:()=>[\"custom\"]}.keys({1:\"x\"}));",
       "plain": "console.log({keys(){/* retained ordinary */return[\"custom\"]}}.keys({1:\"x\"}));",
       "renamed": "console.log({keys(){/* retained ordinary */return[\"custom\"]}}.keys({1:\"x\"}));",
       "renamePlain": "console.log({keys(){/* retained ordinary */return[\"custom\"]}}.keys({1:\"x\"}));"

@@ -478,6 +478,29 @@ describe("what a caller's function is told", () => {
 		}
 	});
 
+	it("should ask once about a comment beside an annotation", () => {
+		const source = fixture("javascript", "minify-annotations-after-a-keyword");
+		for (const keep of [false, true]) {
+			/** @type {string[]} */
+			const asked = [];
+			const { code } = onePass(source, {
+				compress: false,
+				mangle: false,
+				module: false,
+				format: {
+					preserveAnnotations: true,
+					comments: (_node, comment) => {
+						asked.push(comment.value);
+						return keep;
+					}
+				}
+			});
+			expect(asked).toEqual(["! a "]);
+			expect(code.split("/*! a */")).toHaveLength(keep ? 2 : 1);
+			expect(code.split("/*#__PURE__*/")).toHaveLength(3);
+		}
+	});
+
 	it("should leave custom identifier callback policies independent", () => {
 		let resets = 0;
 		const { code } = onePass(
