@@ -43,6 +43,7 @@ const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
 const deprecationTracking = require("../helpers/deprecationTracking");
 const filterInfraStructureErrors = require("../helpers/infrastructureLogErrors");
+const { closePages } = require("../helpers/pageTimers");
 const skipsWatCase = require("../helpers/skipsWatCase");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
@@ -386,6 +387,7 @@ const describeCases = (config) => {
 						const cleanups = [];
 
 						afterAll(() => {
+							closePages();
 							// the suite is over: release what the case held
 							options = /** @type {Configuration} */ (
 								/** @type {Configuration | undefined} */ (undefined)

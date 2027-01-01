@@ -54,6 +54,7 @@ const {
 const filterInfraStructureErrors = require("../helpers/infrastructureLogErrors");
 const minimizeInline = require("../helpers/minimizeInline");
 const minimizesCase = require("../helpers/minimizesCase");
+const { closePages } = require("../helpers/pageTimers");
 const prepareOptions = require("../helpers/prepareOptions");
 const skipsWatCase = require("../helpers/skipsWatCase");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
@@ -375,6 +376,7 @@ const describeCases = (config) => {
 						});
 
 						afterAll(async () => {
+							closePages();
 							await require("../helpers/createFakeWorker").terminateAll();
 							// cleanup
 							// the suite is over: release what the case held

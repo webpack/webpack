@@ -45,6 +45,7 @@ const loadWatchConfig = require("../helpers/loadWatchConfig");
 const minimizeInline = require("../helpers/minimizeInline");
 const minimizesCase = require("../helpers/minimizesCase");
 const moduleGraphReuse = require("../helpers/moduleGraphReuse");
+const { closePages } = require("../helpers/pageTimers");
 const prepareOptions = require("../helpers/prepareOptions");
 const recordWatchBuilds = require("../helpers/recordWatchBuilds");
 const { remove } = require("../helpers/remove");
@@ -1430,6 +1431,7 @@ const describeCases = (config) => {
 
 						// eslint-disable-next-line jest/prefer-hooks-on-top
 						afterAll(async () => {
+							closePages();
 							const error = await closeCompiler();
 							watchedCompiler = undefined;
 							if (deprecationTracker) deprecationTracker();

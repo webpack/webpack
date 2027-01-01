@@ -30,6 +30,7 @@ const createLazyTestEnv = require("../helpers/createLazyTestEnv");
 const deprecationTracking = require("../helpers/deprecationTracking");
 const minimizeInline = require("../helpers/minimizeInline");
 const minimizesCase = require("../helpers/minimizesCase");
+const { closePages } = require("../helpers/pageTimers");
 const skipsWatCase = require("../helpers/skipsWatCase");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
@@ -88,6 +89,7 @@ const describeCases = (config) => {
 						let compiler;
 
 						afterAll((callback) => {
+							closePages();
 							compiler.close(callback);
 							// release the compiler once the suite is over
 							compiler = /** @type {Compiler} */ (
