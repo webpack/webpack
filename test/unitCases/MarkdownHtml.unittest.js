@@ -83,12 +83,12 @@ describe("Markdown htmlPlugin", () => {
 			"user-content-fnref-x-2",
 			"user-content-fnref-x-4",
 			"user-content-fnref-a%22b",
-			"user-content-fnref-a%22b-2",
+			"user-content-fnref-a%2522b",
 			"footnote-label",
 			"user-content-fn-x",
 			"user-content-fn-x-2",
 			"user-content-fn-a%22b",
-			"user-content-fn-a%22b-2"
+			"user-content-fn-a%2522b"
 		]);
 		expect(new Set(ids).size).toBe(ids.length);
 		expect(targets.filter((target) => !ids.includes(target))).toEqual([]);
