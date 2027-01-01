@@ -597,7 +597,7 @@ const ruleTokens = (rule) =>
 				rule
 					.replace(/(?<=\()\s+|\s+(?=\))/g, "")
 					.replace(/selector\([^()]*/gi, (selector) =>
-						selector.replace(/\s*([>+~])\s*/g, "$1")
+						selector.replace(/\s*([>+]|~(?!\s*=))\s*/g, "$1")
 					)
 			)
 			// An engine echoes a container condition it cannot read, its spaces and
