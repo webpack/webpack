@@ -222,6 +222,21 @@ module.exports = (env, { testPath }) => [
 		]
 	},
 	{
+		name: "proxy-https-login",
+		...base,
+		entry: "./index.proxy-https-login.js",
+		plugins: [
+			new HttpUriPlugin({
+				allowedUris: ["http://login.test/"],
+				proxy: "https://us%40er:pa%3Ass@localhost:9990",
+				lockfileLocation: path.join(testPath, "proxy-https-login.webpack.lock"),
+				cacheLocation: false,
+				upgrade: false,
+				frozen: false
+			})
+		]
+	},
+	{
 		name: "not-modified",
 		...base,
 		entry: "./index.not-modified.js",
