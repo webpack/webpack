@@ -34,9 +34,9 @@ Such a release carries only the fix and whatever else has already landed; nothin
 
 ### Major releases — only after a roadmap discussion
 
-Major releases are not scheduled. A new major happens only after the roadmap and the other aspects requiring significant changes — breaking changes, the supported Node.js range, migration effort for the ecosystem, and the work needed in loaders, plugins and the documentation — have been discussed publicly and agreed on by the [Core Working Group](./WORKING_GROUP.md).
+Major releases are not scheduled. A new major happens only after the roadmap and the other aspects requiring significant changes — breaking changes, the supported Node.js range, migration effort for the ecosystem, and the work needed in loaders, plugins and the documentation — have been discussed publicly and agreed on by the [Core Working Group](../WORKING_GROUP.md).
 
-If you are proposing a change that requires a major, open a [discussion](https://github.com/webpack/webpack/discussions) first — see [CONTRIBUTING.md](./CONTRIBUTING.md).
+If you are proposing a change that requires a major, open a [discussion](https://github.com/webpack/webpack/discussions) first — see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## What goes into which release
 
@@ -46,15 +46,15 @@ If you are proposing a change that requires a major, open a [discussion](https:/
 | `minor` | New features, new configuration options, new public API — backwards compatible.   |
 | `major` | Breaking changes to the config schema, the public API, or the supported runtimes. |
 
-Every user-facing pull request carries a [changeset](./.changeset/README.md) declaring its bump level; see the "Adding a Changeset" section of [AGENTS.md](./AGENTS.md) for the format.
+Every user-facing pull request carries a [changeset](../.changeset/README.md) declaring its bump level; see the "Adding a Changeset" section of [AGENTS.md](../AGENTS.md) for the format.
 
 A change that does not affect the published package — repository documentation, CI or tests only — needs no changeset: it is not released on its own and does not appear in the changelog.
 
 ## How a release is made
 
-Releases are automated with [changesets](https://github.com/changesets/changesets) — see [`.github/workflows/release.yml`](./.github/workflows/release.yml):
+Releases are automated with [changesets](https://github.com/changesets/changesets) — see [`.github/workflows/release.yml`](../.github/workflows/release.yml):
 
-1. Every push to `main` updates a `chore(release): new release` pull request that consumes the pending changesets, bumps the version in `package.json` and writes [`CHANGELOG.md`](./CHANGELOG.md).
+1. Every push to `main` updates a `chore(release): new release` pull request that consumes the pending changesets, bumps the version in `package.json` and writes [`CHANGELOG.md`](../CHANGELOG.md).
 2. Merging that pull request publishes the new version to npm and creates the matching GitHub release and git tag.
 3. The release is then announced on Discord, and the documentation update on [webpack.js.org](https://webpack.js.org/) is triggered automatically.
 

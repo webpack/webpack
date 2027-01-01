@@ -20,7 +20,7 @@ const { createOptions, variants } = require("./templates/TestCases");
 
 // Every `cases/` case built twice, then closed, under a few of the option sets
 // its suites use: the rebuild must free the build before it, and closing must
-// free everything. How to read a failure: TESTING_DOCS.md#leak-cases.
+// free everything. How to read a failure: docs/testing.md#leak-cases.
 
 const casesPath = path.join(__dirname, "cases");
 

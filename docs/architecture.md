@@ -71,7 +71,7 @@ This is the canonical repository map. **When you add, rename or remove a top-lev
   - `type-coverage.js` (`yarn types:cover`) — how much of `lib/` is precisely typed.
   - `type-coverage-ignore.js` — the `types-coverage-ignore` comments that keep a counted spot from failing it.
   - `type-coverage-walk.js` — `type-coverage.js`'s identifier walk on TypeScript 7.1's API, asking the checker in whole-file batches.
-  - `heap-retainers.js` — why an object is still alive in a V8 heap snapshot: the shortest path that keeps it from a root, a `WeakMap` entry followed only once the path has reached its key and map. Used on what `yarn test:leak` reports ([details](../TESTING_DOCS.md#leak-cases)).
+  - `heap-retainers.js` — why an object is still alive in a V8 heap snapshot: the shortest path that keeps it from a root, a `WeakMap` entry followed only once the path has reached its key and map. Used on what `yarn test:leak` reports ([details](./testing.md#leak-cases)).
   - `find-deep-webpack-imports.js` (`yarn find-deep-imports`) — which `webpack/lib/…` paths published packages import directly; `--check` (offline, run by the `Deep Imports` job) reads `tooling/deep-webpack-imports.json`. How it collects, and its `removed` map: [tooling/DEEP_IMPORTS.md](../tooling/DEEP_IMPORTS.md).
   - `measure-color-agreement.js` (`yarn measure:color-agreement`) — asks a real browser for its own color conversions (not pixels) and prints how far webpack's sit from them; it is the source of the rounding margins in `lib/css/syntax-core.js` and the list of spaces an engine reads through another transfer. Re-run it (seconds; `CHROME_EXECUTABLE_PATH` picks the binary) rather than adjusting either by hand.
   - `dependency-report.js` (`yarn report:dependencies`) — installs `webpack` as this checkout's `package.json` declares its dependencies (a stub, since `npm pack` runs `prepare` even with `--ignore-scripts`) with the latest `webpack-cli` and `webpack-dev-server` into a temporary directory (the packages are listed in its `PACKAGES` array) and prints one table of every package they pull in (devDependencies excluded): its versions, size on disk, parent packages with the range each asks for, and the shortest path to each version, duplicated packages flagged and listed first; `--base <checkout>` adds what changed against another checkout (🔴 added or grew, 🟢 removed or shrank), and `--output` / `--json` / `--comment` write the Markdown / JSON report and the pull request comment. The `Dependency Report` workflow runs it against the base commit when `package.json` or `yarn.lock` changes, puts it in the job summary, uploads both files and `pr-reports.yml` puts the comment in the pull request's one report comment.
@@ -89,7 +89,7 @@ Every schema is derived from the module declaring its options by `generate-schem
 - `schemas/plugins/*.json` — per-plugin options (`BannerPlugin`, `IgnorePlugin`, `ProgressPlugin`, `SourceMapDevToolPlugin`, …).
 - `schemas/**/*.d.json.ts` — hand-written, beside a schema `lib/` passes on whole: TypeScript reads it in place of the JSON, typing the schema as `Schema`, whose literal JSON types it never matches.
 
-**Tests** — structure, naming and running one case: [TESTING_DOCS.md](../TESTING_DOCS.md).
+**Tests** — structure, naming and running one case: [docs/testing.md](./testing.md).
 
 - `test/` — all suites (`unitCases/`, `cases/`, `configCases/`, `specCases/`, `watchCases/`, `hotCases/`, `devServerCases/` (HMR through a real webpack-dev-server in Chrome), `statsCases/`, `typesCases/`, `benchmarkCases/`, `sizeCoreReports/` (whole applications for `yarn test:size`), …).
   - `templates/` — suite drivers (`TestCases.js`, `ConfigTestCases.js`, `HotTestCases.js`, `WatchTestCases.js`, `DevServerTestCases.js`, `Test262Cases.js`); the top-level `*.test.js` / `*.basictest.js` / `*.longtest.js` are thin shims over them. Each exports `describeCases(config)` and resolves case directories against `test/`, never its own. The shims' option sets live together in `templates/variants.js` (re-exported as `variants`) so suite differences read side by side; there's one shim per entry because jest parallelizes per file, not per describe.
@@ -98,9 +98,9 @@ Every schema is derived from the module declaring its options by `generate-schem
   - `fixtures/` — language inputs and shared upstream license metadata. API-specific inputs sit beside their suites in `unitCases/`; shared compiler, watch, build-dependency and CLI projects live in `helpers/`. Generated projects and emitted output go under `test/js/`.
   - `RoundTripConfigCases` re-bundles the output of `configCases` that have a `roundTrip.js`.
   - `external/` — what webpack doesn't maintain: every git submodule (today the five spec corpora below and terser's, swc's and oxc's own tests) — upstream's to change, ours only to pin. `external/wpt/` (web-platform-tests), checked out one commit deep by `spec` and `syntax-equivalence`, holds the HTML tree-construction corpus since html5lib-tests dropped it.
-  - `fixtures/javascript/_shared/acorn-corpus.json` — acorn's test suite, vendored rather than pinned as a submodule ([details](../TESTING_DOCS.md#external-test-corpora)).
+  - `fixtures/javascript/_shared/acorn-corpus.json` — acorn's test suite, vendored rather than pinned as a submodule ([details](./testing.md#external-test-corpora)).
 
-**Git submodules and other external corpora** — what each is, which CI job fetches it and how to update the pins: [TESTING_DOCS.md](../TESTING_DOCS.md#external-test-corpora).
+**Git submodules and other external corpora** — what each is, which CI job fetches it and how to update the pins: [docs/testing.md](./testing.md#external-test-corpora).
 
 **Examples & changesets**
 

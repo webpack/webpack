@@ -191,7 +191,7 @@ knowledge_base:
     filePatterns:
       - "CLAUDE.md"
       - "AGENTS.md"
-      - "TESTING_DOCS.md"
+      - "docs/testing.md"
       - "CONTRIBUTING.md"
   learnings:
     scope: "local"

@@ -800,7 +800,7 @@ const OVERFLOW = "overflows the stack";
  * One entry of a token line, the format every language's runner shares:
  * `kind[start,end|start,end…]flag`, a parse error as `severity[start,end]:code`
  * and, ending the line, `end=<offset>` where reading stopped.
- * @see TESTING_DOCS.md#token-lines for what each pair and flag of a token line means
+ * @see docs/testing.md#token-lines for what each pair and flag of a token line means
  * @param {string} kind the token kind, or the severity of a parse error
  * @param {number[]} ranges offset pairs, `-1` where a part is absent
  * @param {string=} suffix what follows the ranges
@@ -893,7 +893,7 @@ const attributeText = (
  * line: each token's kind and offset ranges, then the offset it returns. Each
  * callback returns the offset the tokenizer would advance to without it; with
  * `log`, each call also writes the text it was handed, read off its own input.
- * @see TESTING_DOCS.md#token-lines for what each pair and flag of a token line means
+ * @see docs/testing.md#token-lines for what each pair and flag of a token line means
  * @param {string} source a document
  * @param {object} reading how to read it
  * @param {(input: string, pos: number, callbacks: HtmlTokenCallbacks) => number} reading.tokenize the language's `tokenize` or `tokenizeXml`
@@ -1490,7 +1490,7 @@ const checkReads = (enums, node, lineStarts) => {
  * Writes a parse's nodes and every node under them, one line each, indented by
  * depth: `field[i]: Type[start,end]`, then `name=`, `value=`, each set flag and
  * each part, read through `A` for every member of the language's enums.
- * @see TESTING_DOCS.md#tree-lines for what each piece of a tree line means
+ * @see docs/testing.md#tree-lines for what each piece of a tree line means
  * @param {SyntaxEnums} enums the language's enums, `A` among them
  * @param {number[]} roots what the entry point returned
  * @param {(piece: string) => void} write takes the text, piece by piece
@@ -2298,7 +2298,7 @@ const repeatsDefault = (snapshot, test, label, value) => {
  * Snapshots each of a test's values under its label in the fixture's
  * `snapshot.md`, leaving out an empty one, which reads as missing, and one
  * repeating a default entry (`repeatsDefault`).
- * @see TESTING_DOCS.md#snapshot-entries for what each label holds
+ * @see docs/testing.md#snapshot-entries for what each label holds
  * @param {string} dir the fixture's directory
  * @param {SnapshotEntry[]} entries the labeled values, in order
  * @returns {void}
