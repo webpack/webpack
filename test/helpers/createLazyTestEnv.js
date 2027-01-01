@@ -1,5 +1,7 @@
 "use strict";
 
+const { closePages } = require("./pageTimers");
+
 /** @import { Circus } from "@jest/types" */
 
 /** @typedef {jest.ProvidesHookCallback} TestFn */
@@ -71,6 +73,7 @@ module.exports = (globalTimeout = 2000, nameSuffix = "") => {
 				runTests++;
 			});
 			afterAll((done) => {
+				closePages();
 				for (const dispose of disposables) {
 					dispose();
 				}
