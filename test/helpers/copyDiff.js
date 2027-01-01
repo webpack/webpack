@@ -1,10 +1,16 @@
 "use strict";
 
 const path = require("path");
-const { threadId } = require("worker_threads");
 const fs = require("graceful-fs");
 /** @type {{ sync: (p: string) => void }} */
 const rimraf = require("rimraf");
+
+let threadId = 0;
+try {
+	({ threadId } = require("worker_threads"));
+} catch (_err) {
+	// Node.js 10 has no threads without a flag
+}
 
 // A step's file lands whole: written in place, a watcher could read it truncated, or
 // see the truncation and the write as two changes and rebuild once more. Staged
