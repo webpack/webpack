@@ -94,6 +94,23 @@ each as `number` (`bigint` for the 64-bit integers); `typecheck.js` reads the
 name each declaration is written with, through `@typedef` and `@import`, and
 reads a plain `number` as `f64`.
 
+As in Rust, a length, offset or index is `usize`, and one that may be `-1` for
+none is `isize`; any other whole number, a node's id, a flag or a character, is
+`i32`. All three are 32 bits wide here, and a native binary may widen the first
+two. `sizes.js` keeps them apart: what may be negative is tested or cast before
+it goes to a `usize`.
+
+```js
+/** @returns {isize} where the first `a` is, -1 for none */
+const find = (text) => text.indexOf("a");
+
+const at = find(text);
+text.charCodeAt(at); // takes any number
+skip(text, at); // refused where `skip` takes a `usize`: `at` may be -1
+if (at !== -1) skip(text, at); // fine
+skip(text, /** @type {usize} */ (at)); // Rust's `at as usize`
+```
+
 `compare.js` tests the compiler against Node.js: `compare(file, calls)` runs
 each call on the program loaded as JavaScript and compiled, and returns every
 call whose result or thrown error differs; `formatMismatch` prints both sides,
@@ -517,7 +534,6 @@ writes it; a leak has none, since safe Rust may leak:
 | mutable static                                          | E0133                                                                                                                      |
 | use after drop, dropped twice                           | E0382                                                                                                                      |
 | missed drop                                             | none: Rust runs `Drop` itself                                                                                              |
-| unsafe ran                                              | warning: Rust's `unsafe` compiles, unchecked                                                                               |
 | unused result                                           | warning: rustc's `unused_must_use` lint                                                                                    |
 | unused mut                                              | warning: rustc's `unused_mut` lint                                                                                         |
 | held by static, strings held by static, leak            | warning: safe Rust rejects no leak                                                                                         |
@@ -584,7 +600,7 @@ every `const`, `let` and `var`, and through one without `Mutable<T>`:
 
 Giving a `let` or a parameter another value needs nothing: `let` already says so, as
 Rust's `let mut`, and `const` allows none. Only a module's own `Mutable<T>` binding,
-Rust's `static mut`, may not be given one outside `Unsafe<T>`. What a file writes to
+Rust's `static mut`, may not be given one. What a file writes to
 its own bindings while it loads builds them, lazily required or not.
 
 So `/** @type {Mutable<T>} */ const b = a;` may write what `a` cannot, as `let mut b = a;`
@@ -710,11 +726,8 @@ new owner.
 **Module-level bindings.** A module's own binding is Rust's `static`: building it
 while the module loads is its initializer, and changing it afterwards needs
 `RefCell<T>` on its declaration — a `static` behind a `Mutex`. `Mutable<T>` on
-it is `static mut`, which Rust lets code change only in `unsafe`: E0133.
-`@returns {Unsafe<T>}` on a function is Rust's `fn f() { unsafe { … } }`:
-inside it, and in the closures it holds, a `static mut` may be changed. Every
-other rule still applies, and each such function that ran is listed as a
-warning, so code nothing checked is never silent.
+it is `static mut`, which Rust lets code change only in an `unsafe` block: E0133,
+as there is none here.
 
 | type of a module's binding | Rust                 | changed after load |
 | -------------------------- | -------------------- | ------------------ |
@@ -894,6 +907,7 @@ How a file becomes WebAssembly, or a native program:
 | `memory.js`, `heap.js`                                                  | linear memory and the allocator                                                                                                         |
 | `strings.js`, `arrays.js`, `maps.js`, `numerals.js`, `errors.js`        | the runtime, of which a program has what it reaches                                                                                     |
 | `regexp-program.js`, `regexps.js`, `matches.js`                         | regular expressions: built as the program compiles, run by a matcher                                                                    |
+| `sizes.js`                                                              | what may be negative and goes to a `usize`, and a `usize` asked whether it is negative                                                  |
 | `impls.js`, `static-methods.js`, `statics.js`, `steps.js`               | drop methods, static methods as functions, classes whose instances live as long as the program, and what one file installs into another |
 | `module-state.js`                                                       | finds the borrows of module state and fields that are live where what they borrow is let go of                                          |
 | `instantiate.js`                                                        | runs a compiled module in Node.js                                                                                                       |

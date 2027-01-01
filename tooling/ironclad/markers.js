@@ -31,10 +31,7 @@ const REMOVED_MARKERS = new Map([
 	["once", "type it `Once<F>`"],
 	["outlives", 'name the bound in the lifetime, `Borrowed<T, "a: b">`'],
 	["shared", "type it `ReferenceCounted<T>`"],
-	[
-		"unsafe",
-		"type a field `RawPointer<T>`, and what a function gives `@returns {Unsafe<T>}`"
-	]
+	["unsafe", "type a field `RawPointer<T>`"]
 ]);
 
 // The tags the compiler reads: `@ironclad strict` and `@ironclad dynamic`, the
@@ -148,8 +145,7 @@ const OWNERSHIP_TYPES = new Map([
 	["RefCell", "cell"],
 	["RawPointer", "unsafe"],
 	["Once", "once"],
-	["Move", "move"],
-	["Unsafe", null]
+	["Move", "move"]
 ]);
 
 const OWNERSHIP_TYPE_REGEXP = new RegExp(
@@ -216,9 +212,6 @@ const isNodeOnlyOverload = (text) => {
 
 // A field that is a raw pointer, Rust's `*mut T`: typed `RawPointer<T>`.
 const RAW_FIELD_REGEXP = /(?:^|[\s*])@type\s*\{\s*RawPointer\s*</;
-
-// A function whose body is Rust's `unsafe`: what it gives is typed `Unsafe<T>`.
-const UNSAFE_FUNCTION_REGEXP = /(?:^|[\s*])@returns?\s*\{\s*Unsafe\s*</;
 
 // A field written through a shared borrow, Rust's `Cell`: typed `Cell<T>` or
 // `RefCell<T>`.
@@ -505,7 +498,6 @@ module.exports = {
 	OBJECT_SITE_TYPES,
 	RAW_FIELD_REGEXP,
 	STATIC_LIFETIME,
-	UNSAFE_FUNCTION_REGEXP,
 	WEAK_FIELD_REGEXP,
 	compiledAsOf,
 	compiledValues,

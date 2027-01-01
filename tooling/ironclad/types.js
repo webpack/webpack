@@ -829,6 +829,7 @@ module.exports = {
 	propertyType,
 	recordType,
 	recursiveRecord,
+	splitTopLevel,
 	tagEnd,
 	tagType,
 	templateNames,

@@ -91,7 +91,13 @@ literal takes the type of what it meets; on its own, `1` is an `i32`, `1.5` an
 | `mixed-types`          | Both operands of an operator have one type                                 | E0277                           |
 | `mismatched-types`     | A value assigned, passed or returned has its target's type                 | E0308                           |
 | `literal-out-of-range` | A literal fits in its type                                                 | `overflowing_literals`          |
+| `negative-usize`       | What may be negative goes to no `usize` before it is tested or cast        | E0308, `usize::try_from`        |
+| `compared-usize`       | A `usize` is not asked whether it is negative                              | `unused_comparisons`            |
 | `condition-not-bool`   | An `if`, loop or `?:` condition gives a value, read as JavaScript reads it | E0308; `if let Some(_)`, `!= 0` |
+
+`usize` and `isize` mix with `i32` without a conversion, as the trees keep their
+offsets in an `Int32Array`. What may be negative is a negative literal, `~x`, what
+`indexOf` and the like give, and an `isize`; subtracting is not followed.
 
 Three allowances, so code written for JavaScript's one number type compiles
 and computes what Node.js does:
@@ -923,9 +929,7 @@ for the statement. A cast to a type without its record, `/** @type {string |
 number} */ (this.value)`, stops the program at one. What a `WeakReference<T>`'s instance
 holds is kept past the statement only once the instance has a name (E0716).
 
-`@returns {Unsafe<T>}` is Rust's `unsafe { … }` around a function's whole body.
-The compiler reads it as `T`; the checker of `README.md`, which refuses changing
-a `static mut` elsewhere, lets that function. `Drop` is a `[Symbol.dispose]()` method (see
+`Drop` is a `[Symbol.dispose]()` method (see
 [Drops](#drops)). Every tag a type or that method replaced, `@borrow` and `@b`,
 `@borrowMut` and `@bm`, `@mut`, `@move` and `@m`, `@once` and `@o`, `@cell`,
 `@shared`, `@outlives`, `@drop` and `@unsafe`, and a lifetime outside a type,

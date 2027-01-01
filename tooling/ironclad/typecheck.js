@@ -56,6 +56,7 @@ const {
 	withoutOwnership
 } = require("./markers");
 const { mutatingMethodsOf } = require("./mutability");
+const { checkSizes } = require("./sizes");
 const {
 	explainStatics,
 	lowerStatics,
@@ -415,6 +416,9 @@ const RULES = {
 	"mismatched-types":
 		"a value assigned, passed or returned needs its target's type",
 	"literal-out-of-range": "a literal needs to fit in its type",
+	"negative-usize": "what may be negative goes to no `usize`",
+	"compared-usize":
+		"a `usize` is never negative, so it is not asked whether it is",
 	"condition-not-bool": "a condition needs a value; `void` has no truth",
 	"static-member":
 		"a static member is a method declared once, named by its class: make a field or an accessor a `const` or a function of the module",
@@ -825,8 +829,8 @@ const setElement = (type) =>
 const valueType = (written, filename) => {
 	if (written === null) return null;
 	const type = types.numberType(written, filename);
-	if (type === "isize") return "i32";
-	if (type === "usize") return "u32";
+	// `sizes.js` tells them apart: each holds what an `i32` does.
+	if (type === "isize" || type === "usize") return "i32";
 	if (type !== null) return type;
 	const trimmed = written.trim();
 	if (ARRAY_ELEMENTS.has(trimmed) || trimmed === "string") return trimmed;
@@ -10332,7 +10336,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
  * @param {Facts=} facts what to record for the compiler, as `checkNumbers` records it
  * @returns {Problem[]} each place it breaks a rule of ironclad's subset, in source order
  */
-const checkLowered = (code, filename, statics, facts) => {
+const checkLowered = (code, filename, statics, facts = emptyFacts()) => {
 	const locations = new LocConverter(code, "javascript");
 	/** @type {Problem[]} */
 	const problems = isTypeScript(filename)
@@ -10361,6 +10365,9 @@ const checkLowered = (code, filename, statics, facts) => {
 	// Checked again once its source holds the copies asked for.
 	if (copies !== null && copies.isChanging(filename)) return found;
 
+	for (const { rule, start, message } of checkSizes(code, filename, facts)) {
+		report(rule, start, message);
+	}
 	for (const declaration of declarationTypes(code, filename)) {
 		if (declaration.written !== null || declaration.kind === "variable") {
 			continue;

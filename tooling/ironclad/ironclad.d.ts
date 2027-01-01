@@ -18,7 +18,9 @@ export type u8 = number;
 export type u16 = number;
 export type u32 = number;
 export type u64 = bigint;
+/** An offset that may be negative, such as `-1` for none. */
 export type isize = number;
+/** A length, offset or index, never negative. */
 export type usize = number;
 export type f32 = number;
 export type f64 = number;
@@ -93,8 +95,6 @@ export type RawPointer<T> = T;
 export type Once<F> = F;
 /** Rust's `move ||`: a closure that owns what it captures, written on its cast. */
 export type Move<F> = F;
-/** Rust's `unsafe { … }` around a whole body: what a function that changes a `static mut` gives, `@returns {Unsafe<void>}`. */
-export type Unsafe<T> = T;
 /** A class only Node.js runs, left out of compiled code as Rust's `#[cfg]` does: `implements NodeOnly`. */
 export interface NodeOnly {}
 /**

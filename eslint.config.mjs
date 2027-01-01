@@ -97,6 +97,30 @@ function hashTypedSources() {
 
 const typedSourcesHash = hashTypedSources();
 
+const unnecessaryTypeAssertion =
+	getSharedConfig("webpack/types").plugins.webpack.rules[
+		"no-unnecessary-type-assertion"
+	];
+
+/**
+ * The shared rule, but for a cast to `usize`: TypeScript reads it as `number`,
+ * while `tooling/ironclad/sizes.js` reads in it that the number is not negative.
+ * @type {import("eslint").Rule.RuleModule}
+ */
+const unnecessaryTypeAssertionRule = {
+	meta: unnecessaryTypeAssertion.meta,
+	create: (context) =>
+		unnecessaryTypeAssertion.create(
+			Object.create(context, {
+				report: {
+					value: (descriptor) => {
+						if (descriptor.data.type !== "usize") context.report(descriptor);
+					}
+				}
+			})
+		)
+};
+
 /**
  * Lints files with the types of a TypeScript project, for the rules that need them.
  * @param {string} project the `tsconfig` file that types the files
@@ -118,8 +142,13 @@ function typedConfig(project, files) {
 				ecmaFeatures: { globalReturn: true }
 			}
 		},
+		plugins: {
+			ironclad: {
+				rules: { "no-unnecessary-type-assertion": unnecessaryTypeAssertionRule }
+			}
+		},
 		rules: {
-			"webpack/no-unnecessary-type-assertion": "error",
+			"ironclad/no-unnecessary-type-assertion": "error",
 			// WORKAROUND(eslint-plugin-unicorn): it types a key as written before its
 			// JSDoc cast, so `[/** @type {number} */ (node)]` reads as an object key
 			"unicorn/no-unsafe-property-key": "off"

@@ -470,7 +470,7 @@ describe("ironclad/instrument", () => {
 		);
 	});
 
-	it("lets a `let` be given another value, but no `static mut` outside `unsafe`", () => {
+	it("lets a `let` be given another value, but no `static mut`", () => {
 		expect(wrap("for (let i = 0; i < 3; i++) { i += 1; }")).not.toContain(
 			"rebound"
 		);
@@ -5671,7 +5671,7 @@ describe("ironclad/subset", () => {
 		).toEqual([
 			"2:4 removed-marker `@borrow` is gone: type it `Borrowed<T>`",
 			"7:5 removed-marker `@cell` is gone: type it `Cell<T>` for a string, number or boolean, else `RefCell<T>`",
-			"9:5 removed-marker `@unsafe` is gone: type a field `RawPointer<T>`, and what a function gives `@returns {Unsafe<T>}`",
+			"9:5 removed-marker `@unsafe` is gone: type a field `RawPointer<T>`",
 			"11:5 removed-marker `'static` is gone: name it as its type's second argument, `RefCell<T, \"static\">`"
 		]);
 	});
@@ -6278,7 +6278,6 @@ describe("ironclad/ownership types", () => {
 			compiled: "number"
 		});
 		expect(markers.compiledAsOf("Borrowed<Node>")).toBeNull();
-		expect(markers.withoutOwnership("Unsafe<number[]>")).toBe("number[]");
 		expect(markers.withoutOwnership("CompiledAs<RegExp | null, null>")).toBe(
 			"RegExp | null"
 		);

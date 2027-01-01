@@ -26,7 +26,6 @@ const { isDisposeSymbol } = require("./impls");
 const {
 	OBJECT_SITE_TYPES,
 	STATIC_LIFETIME,
-	UNSAFE_FUNCTION_REGEXP,
 	fieldMarker,
 	lifetimeOf,
 	namedMarkers,
@@ -718,7 +717,6 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * @property {Map<number, string>} callbacks each function passed straight to a built-in callback method, to that call's range
  * @property {Set<number>} moveClosures where each function marked `Move<F>`, Rust's `move ||`, starts
  * @property {Map<number, string>} dropMethods each class with a `[Symbol.dispose]()` method, by where the class starts, to that method's key
- * @property {Set<number>} unsafeFunctions where each function giving `Unsafe<T>` starts
  * @property {Set<number>} unassigned where each `let` declared without a value starts, Rust's `let x;`
  * @property {Set<number>} compoundWrites where each identifier `x += …` or `x++` both reads and writes starts
  * @property {Map<number, ClassMembers>} classMembers each class declaring a `_` member or a `RefCell<T>` field, by where it starts
@@ -1791,7 +1789,6 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		callbacks: new Map(),
 		moveClosures: new Set(),
 		dropMethods: new Map(),
-		unsafeFunctions: new Set(),
 		unassigned: new Set(),
 		compoundWrites: new Set(),
 		classMembers: new Map(),
@@ -1930,9 +1927,6 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			}
 		}
 		if (doc && hasMoveMarker(doc.value)) facts.moveClosures.add(start);
-		if (doc && UNSAFE_FUNCTION_REGEXP.test(doc.value)) {
-			facts.unsafeFunctions.add(start);
-		}
 		// `[Symbol.dispose]() {…}` is the class's `impl Drop`.
 		const holder = classOfMethod(site);
 		if (holder !== null && holder.method === DISPOSE_KEY) {
@@ -3049,17 +3043,6 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			frameBodies.set(site.start(), site.start(child(site, node, Field.body)));
 		}
 		const frameName = `${RUNTIME_GLOBAL}Frame${site.start()}`;
-		// An `Unsafe<T>` function is listed with how often it ran.
-		if (facts.unsafeFunctions.has(site.start())) {
-			const location = locationOf(site);
-			const id = runtime.defineUnsafe({
-				column: location.column + 1,
-				file,
-				line: location.line,
-				name: functionName(site)
-			});
-			statements.unshift(`${RUNTIME_GLOBAL}.unsafeRan(${id});`);
-		}
 		// A class with a `[Symbol.dispose]()` method, Rust's `impl Drop`: its drop runs once,
 		// and nothing else of it runs after.
 		const holder = classOfMethod(site);
@@ -3212,19 +3195,6 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	};
 
 	/**
-	 * Rust's `unsafe` is lexical: a closure inside an `Unsafe<T>` function is too.
-	 * @param {JavascriptPath} site the path
-	 * @returns {boolean} whether it sits in a function giving `Unsafe<T>`
-	 */
-	const insideUnsafe = (site) => {
-		for (let level = 0; ; level++) {
-			const ancestor = site.ancestor(level);
-			if (!ancestor) return false;
-			if (facts.unsafeFunctions.has(site.start(ancestor))) return true;
-		}
-	};
-
-	/**
 	 * @param {JavascriptPath} site the path
 	 * @returns {boolean} whether it sits in a function, not in its module's top-level code
 	 */
@@ -3282,10 +3252,8 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		if (type === NodeType.Identifier) {
 			const id = bindingOf.get(site.start(target));
 			// A `let` may be given another value, as Rust's `let mut`; only a
-			// `static mut` may not, outside `unsafe`.
-			if (id === undefined || !runtime.isStaticMut(id) || insideUnsafe(site)) {
-				return;
-			}
+			// `static mut` may not.
+			if (id === undefined || !runtime.isStaticMut(id)) return;
 			// Only a run tells a `let x;`'s first assignment from a second one.
 			if (unassigned.writes.has(site.start(target))) {
 				surround(
@@ -3302,9 +3270,6 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		}
 		if (type !== NodeType.MemberExpression) return;
 		const id = immutableBase(site, target);
-		if (id !== undefined && runtime.isStaticMut(id) && insideUnsafe(site)) {
-			return;
-		}
 		if (id !== undefined) {
 			const field = firstField(site, target);
 			// Where a `RegExp` searches from next is its own state, as a `Cell`.
@@ -4249,15 +4214,8 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 					: null;
 			const receiver =
 				method === null ? null : child(site, callee, Field.object);
-			const reachedId =
-				receiver === null ? undefined : immutableBase(site, receiver);
-			// A `static mut` may be changed in `unsafe`.
 			const receiverId =
-				reachedId !== undefined &&
-				runtime.isStaticMut(reachedId) &&
-				insideUnsafe(site)
-					? undefined
-					: reachedId;
+				receiver === null ? undefined : immutableBase(site, receiver);
 			const passes = listOf(site, call, Field.arguments).some((argument) =>
 				moves.passes.has(site.start(argument))
 			);

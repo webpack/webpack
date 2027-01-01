@@ -27,7 +27,9 @@ Step 1 settles the annotations' own design before any is added, in this order:
 2. Done: `Mutable<T>` only where a variable's value is written into, as `let` already
    says that it is given another one. Never on a parameter: one is moved, `Borrowed<T>`
    or `MutablyBorrowed<T>`, as in Rust.
-3. Drop `Unsafe<T>`, `isize` and `usize`, which nothing in `lib/` uses.
+3. Done: no `Unsafe<T>`, as Rust's `unsafe` marks a block or a function, not a type.
+   `usize` for a length, offset or index, `isize` for one that may be `-1`, `i32` for
+   any other whole number: a native binary may then make them 64 bits wide.
 4. Keep `Owned<T>` only for `Owned<T, "static">`, as owning is the default.
 5. Keep `Once<F>`, `Move<F>` and `WeakReference<T>` for the leak fixes.
 
