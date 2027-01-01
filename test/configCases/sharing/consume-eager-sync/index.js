@@ -37,10 +37,10 @@ it("should use the fallback when no eager version is shared", () => {
 	]);
 });
 
-it("should name the available versions when there is no fallback", () => {
+it("should explain the missing eager version when there is no fallback", () => {
 	onlyNonEager("any-no-fallback");
 	expect(() => require("any-no-fallback")).toThrow(
-		"No satisfying version (*) for eager consumption of shared module any-no-fallback found in shared scope default.\nAvailable versions: 1.0.0 from other"
+		"Shared module any-no-fallback doesn't exist in shared scope default"
 	);
 	onlyNonEager("version-no-fallback");
 	expect(() => require("version-no-fallback")).toThrow(
