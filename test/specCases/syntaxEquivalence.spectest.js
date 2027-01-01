@@ -775,6 +775,14 @@ const STYLE_CONTROLS = new Map([
 			"@keyframes k{to{transform:translateY(-6%)}}"
 		]
 	],
+	// The animated element's own value is what the keyframe reads, not the root's.
+	[
+		"bad keyframe over an overridden property",
+		[
+			":root{--c:red}.x{--c:blue;animation:k 1s infinite}@keyframes k{from,to{color:var(--c)}}",
+			":root{--c:red}.x{--c:blue;animation:k 1s infinite}@keyframes k{from,to{color:red}}"
+		]
+	],
 	[
 		"bad rule after a byte order mark",
 		["\uFEFFbody{color:red}", "\uFEFFbody{color:blue}"]

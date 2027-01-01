@@ -2111,9 +2111,10 @@ const compareStyles = async ({ pairs, types }) => {
 	 * @param {string} name the property or descriptor
 	 * @param {string} value its value as written
 	 * @param {HTMLElement=} root the root whose custom properties a `var()` in it reads
+	 * @param {Set<string>=} overridden the custom properties a rule sets below the root
 	 * @returns {string} the value, spelled once
 	 */
-	const computedAs = (name, value, root) => {
+	const computedAs = (name, value, root, overridden = new Set()) => {
 		const target = /^(?:-[a-z]+-)?(?:transition|animation)/.test(name)
 			? motionProbe
 			: probe;
@@ -2121,18 +2122,15 @@ const compareStyles = async ({ pairs, types }) => {
 		target.style.cssText = "width:97px;height:89px";
 		if (root !== undefined) {
 			for (const [custom] of value.matchAll(/(?<=var\(\s*)--[\w-]+/gi)) {
+				// One an element sets for itself is not the root's to answer for.
+				if (overridden.has(custom)) continue;
 				// Bracketed, so one set to nothing reads apart from one not set.
 				root.style.setProperty("--eq-held", `[var(${custom})]`);
 				const held = getComputedStyle(root)
 					.getPropertyValue("--eq-held")
 					.trim();
 				root.style.removeProperty("--eq-held");
-				// One an element sets for itself is not the root's to answer for.
-				const written = getComputedStyle(root).getPropertyValue(custom);
-				const shared = [...root.querySelectorAll("*")].every(
-					(one) => getComputedStyle(one).getPropertyValue(custom) === written
-				);
-				if (held !== "" && shared) {
+				if (held !== "") {
 					target.style.setProperty(custom, held.slice(1, -1) || " ");
 				}
 			}
@@ -2175,12 +2173,36 @@ const compareStyles = async ({ pairs, types }) => {
 	 */
 
 	/**
+	 * @param {CSSRuleList} rules the rules
+	 * @param {Set<string>} out where to add each custom property one sets on anything but the root
+	 */
+	const addOverridden = (rules, out) => {
+		for (const rule of /** @type {Iterable<CSSRule & Partial<Pick<CSSStyleRule, "selectorText" | "style" | "cssRules">>>} */ (
+			rules
+		)) {
+			if (
+				rule.style !== undefined &&
+				!/^(?:html|:root|:where\(:root\))$/i.test(rule.selectorText || "")
+			) {
+				for (let i = 0; i < rule.style.length; i++) {
+					const name = rule.style.item(i);
+					if (name.startsWith("--")) out.add(name);
+				}
+			}
+			if (rule.cssRules !== undefined) addOverridden(rule.cssRules, out);
+		}
+	};
+
+	/**
 	 * Every rule of a sheet, each state it names rewritten into an attribute.
 	 * @param {CSSStyleSheet} sheet the sheet, adopted
 	 * @param {HTMLElement} root the root of the document that adopted it
 	 * @returns {SheetReading} what the comparison needs of it
 	 */
 	const readSheet = (sheet, root) => {
+		/** @type {Set<string>} */
+		const overridden = new Set();
+		addOverridden(sheet.cssRules, overridden);
 		/** @type {SheetReading} */
 		const out = {
 			sequences: new Map(),
@@ -2397,7 +2419,12 @@ const compareStyles = async ({ pairs, types }) => {
 									`${context}@keyframes ${
 										keyframes.name
 									} ${offset.trim()} ${name}`,
-									computedAs(name, style.getPropertyValue(name), root)
+									computedAs(
+										name,
+										style.getPropertyValue(name),
+										root,
+										overridden
+									)
 								);
 							}
 						}
@@ -2448,7 +2475,7 @@ const compareStyles = async ({ pairs, types }) => {
 									}
 									out.unobserved.set(
 										key,
-										`${computedAs(name, style.getPropertyValue(name), root)}${
+										`${computedAs(name, style.getPropertyValue(name), root, overridden)}${
 											important ? "!" : ""
 										}`
 									);
