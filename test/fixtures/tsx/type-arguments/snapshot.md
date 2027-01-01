@@ -127,3 +127,31 @@ const attribute = <a b=<C<D> /> />;
 ```
 const closed=<A<B>/>;const open=<A<B<C>>>it's</A>;const several=<A.B<C,"d",{e:F}>g="h"{...i}>j</A.B>;const functions=<A<(b:C)=>D>/>;const commented=<A<B>c/>;const tight=<A<B>/>;const attribute=<a b=<C<D>/>/>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+const closed = /*#__PURE__*/_jsx(A, {});
+const open = /*#__PURE__*/_jsx(A, { children: "it's" });
+const several = /*#__PURE__*/_jsx(A.B, { g: "h", ...i, children: "j" });
+const functions = /*#__PURE__*/_jsx(A, {});
+const commented =
+  /*#__PURE__*/_jsx(A, {
+    c: true,
+  });
+const tight = /*#__PURE__*/_jsx(A, {});
+const attribute = /*#__PURE__*/_jsx("a", { b: /*#__PURE__*/_jsx(C, {}) });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const closed=/*#__PURE__*/React.createElement(A,null);const open=/*#__PURE__*/React.createElement(A,null,"it's");const several=/*#__PURE__*/React.createElement(A.B,{g:"h",...i},"j");const functions=/*#__PURE__*/React.createElement(A,null);const commented=/*#__PURE__*/React.createElement(A,{c:true});const tight=/*#__PURE__*/React.createElement(A,null);const attribute=/*#__PURE__*/React.createElement("a",{b:/*#__PURE__*/React.createElement(C,null)});
+```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const closed=/*#__PURE__*/_jsxDEV(A,{},void 0,false);const open=/*#__PURE__*/_jsxDEV(A,{children:"it's"},void 0,false);const several=/*#__PURE__*/_jsxDEV(A.B,{g:"h",...i,children:"j"},void 0,false);const functions=/*#__PURE__*/_jsxDEV(A,{},void 0,false);const commented=/*#__PURE__*/_jsxDEV(A,{c:true},void 0,false);const tight=/*#__PURE__*/_jsxDEV(A,{},void 0,false);const attribute=/*#__PURE__*/_jsxDEV("a",{b:/*#__PURE__*/_jsxDEV(C,{},void 0,false)},void 0,false);
+```

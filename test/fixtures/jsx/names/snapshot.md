@@ -118,3 +118,34 @@ const letters = <éa $a _b c />;
 ```
 const members=<a.b.c d/>;const closed=<A.B>text</A.B>;const instance=<this.b/>;const self=<this/>;const namespaced=<a:b c:d="e"></a:b>;const keywords=<class for="a"if><new/></class>;const hyphens=<a-b- c--d/>;const letters=<éa $a _b c/>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+const members = /*#__PURE__*/_jsx(a.b.c, { d: true });
+const closed = /*#__PURE__*/_jsx(A.B, { children: "text" });
+const instance = /*#__PURE__*/_jsx(this.b, {});
+const self = /*#__PURE__*/_jsx(this, {});
+const namespaced = /*#__PURE__*/_jsx("a:b", { "c:d": "e" });
+const keywords =
+  /*#__PURE__*/_jsx("class", {
+    for: "a",
+    if: true,
+    children: /*#__PURE__*/_jsx("new", {}),
+  });
+const hyphens = /*#__PURE__*/_jsx("a-b-", { "c--d": true });
+const letters = /*#__PURE__*/_jsx(éa, { $a: true, _b: true, c: true });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const members=/*#__PURE__*/React.createElement(a.b.c,{d:true});const closed=/*#__PURE__*/React.createElement(A.B,null,"text");const instance=/*#__PURE__*/React.createElement(this.b,null);const self=/*#__PURE__*/React.createElement(this,null);const namespaced=/*#__PURE__*/React.createElement("a:b",{"c:d":"e"});const keywords=/*#__PURE__*/React.createElement("class",{for:"a",if:true},/*#__PURE__*/React.createElement("new",null));const hyphens=/*#__PURE__*/React.createElement("a-b-",{"c--d":true});const letters=/*#__PURE__*/React.createElement(éa,{$a:true,_b:true,c:true});
+```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const members=/*#__PURE__*/_jsxDEV(a.b.c,{d:true},void 0,false);const closed=/*#__PURE__*/_jsxDEV(A.B,{children:"text"},void 0,false);const instance=/*#__PURE__*/_jsxDEV(this.b,{},void 0,false);const self=/*#__PURE__*/_jsxDEV(this,{},void 0,false);const namespaced=/*#__PURE__*/_jsxDEV("a:b",{"c:d":"e"},void 0,false);const keywords=/*#__PURE__*/_jsxDEV("class",{for:"a",if:true,children:/*#__PURE__*/_jsxDEV("new",{},void 0,false)},void 0,false);const hyphens=/*#__PURE__*/_jsxDEV("a-b-",{"c--d":true},void 0,false);const letters=/*#__PURE__*/_jsxDEV(éa,{$a:true,_b:true,c:true},void 0,false);
+```

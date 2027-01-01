@@ -269,3 +269,73 @@ const calls = (
 ```
 const quotes=<a b="'"c='"'d='""&apos;'e="'&quot;"f='"&#39;'g="it's"h="\\"/>;const names=<a b- c- {...d}e-={f}/>;const commas=<a b={(c,d)}{...(e,f)}>{(g,h)}</a>;const long=<Component attribute="a value that is long"another={value}{...properties}last/>;const string=<a className="one attribute that is a string stays on the line of its tag, however long"/>;const closing=<Component attribute={value}another="a value that is long enough">text</Component>;const values=<a b={first&&second&&third&&fourth&&fifth&&sixth&&seventh&&eighth}c={a.b.c}d={x?<b/>:null}/>;const calls=<a b={()=>{call()}}c={function(){call()}}d={[1]}e={{f:f}}g={await h}i={`j`}k={l?.()}m={n`o`}/>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+const quotes =
+  /*#__PURE__*/_jsx("a", {
+    b: "'",
+    c: '"',
+    d: '""\'',
+    e: "'\"",
+    f: "\"'",
+    g: "it's",
+    h: "\\\\",
+  });
+const names = /*#__PURE__*/_jsx("a", { "b-": true, "c-": true, ...d, "e-": f });
+const commas =
+  /*#__PURE__*/_jsx("a", { b: (c, d), ...(e, f), children: (g, h) });
+const long =
+  /*#__PURE__*/_jsx(Component, {
+    attribute: "a value that is long",
+    another: value,
+    ...properties,
+    last: true,
+  });
+const string =
+  /*#__PURE__*/_jsx("a", {
+    className: "one attribute that is a string stays on the line of its tag, however long",
+  });
+const closing =
+  /*#__PURE__*/_jsx(Component, {
+    attribute: value,
+    another: "a value that is long enough",
+    children: "text",
+  });
+const values =
+  /*#__PURE__*/_jsx("a", {
+    b: first && second && third && fourth && fifth && sixth && seventh &&
+      eighth,
+    c: a.b.c,
+    d: x ? /*#__PURE__*/_jsx("b", {}) : null,
+  });
+const calls =
+  /*#__PURE__*/_jsx("a", {
+    b: () => {
+      call();
+    },
+    c: function () {
+      call();
+    },
+    d: [1],
+    e: { f: f },
+    g: await h,
+    i: `j`,
+    k: l?.(),
+    m: n`o`,
+  });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const quotes=/*#__PURE__*/React.createElement("a",{b:"'",c:'"',d:'""\'',e:"'\"",f:"\"'",g:"it's",h:"\\\\"});const names=/*#__PURE__*/React.createElement("a",{"b-":true,"c-":true,...d,"e-":f});const commas=/*#__PURE__*/React.createElement("a",{b:(c,d),...(e,f)},(g,h));const long=/*#__PURE__*/React.createElement(Component,{attribute:"a value that is long",another:value,...properties,last:true});const string=/*#__PURE__*/React.createElement("a",{className:"one attribute that is a string stays on the line of its tag, however long"});const closing=/*#__PURE__*/React.createElement(Component,{attribute:value,another:"a value that is long enough"},"text");const values=/*#__PURE__*/React.createElement("a",{b:first&&second&&third&&fourth&&fifth&&sixth&&seventh&&eighth,c:a.b.c,d:x?/*#__PURE__*/React.createElement("b",null):null});const calls=/*#__PURE__*/React.createElement("a",{b:()=>{call()},c:function(){call()},d:[1],e:{f:f},g:await h,i:`j`,k:l?.(),m:n`o`});
+```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const quotes=/*#__PURE__*/_jsxDEV("a",{b:"'",c:'"',d:'""\'',e:"'\"",f:"\"'",g:"it's",h:"\\\\"},void 0,false);const names=/*#__PURE__*/_jsxDEV("a",{"b-":true,"c-":true,...d,"e-":f},void 0,false);const commas=/*#__PURE__*/_jsxDEV("a",{b:(c,d),...(e,f),children:(g,h)},void 0,false);const long=/*#__PURE__*/_jsxDEV(Component,{attribute:"a value that is long",another:value,...properties,last:true},void 0,false);const string=/*#__PURE__*/_jsxDEV("a",{className:"one attribute that is a string stays on the line of its tag, however long"},void 0,false);const closing=/*#__PURE__*/_jsxDEV(Component,{attribute:value,another:"a value that is long enough",children:"text"},void 0,false);const values=/*#__PURE__*/_jsxDEV("a",{b:first&&second&&third&&fourth&&fifth&&sixth&&seventh&&eighth,c:a.b.c,d:x?/*#__PURE__*/_jsxDEV("b",{},void 0,false):null},void 0,false);const calls=/*#__PURE__*/_jsxDEV("a",{b:()=>{call()},c:function(){call()},d:[1],e:{f:f},g:await h,i:`j`,k:l?.(),m:n`o`},void 0,false);
+```

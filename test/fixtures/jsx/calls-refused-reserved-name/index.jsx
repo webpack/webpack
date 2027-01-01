@@ -1,0 +1,1 @@
+const calls = <await.a />;

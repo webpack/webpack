@@ -260,3 +260,59 @@ const plain = (a = b < c, d = <T,>(e: T) => e): f => a;
 ```
 const grouped=<p>it's (grouped</p>;const colon=a?<b>)</b>:<c>it's :</c>;const arrow=a?(b):c=><d>it's</d>:e;const defaults=(a=<b>)it's</b>):c=>a;const nested=(a,b=[<c d=")">{e}</c>],{f=<g>'</g>}):void=>{};const tags=(a=<b.c<d>e={")"}{...f}g=<h>)</h>>{}<i/>"</b.c>):j=>a;const asynchronous=async(a=<>(</>):Promise<b>=>a;function declared(a=<b>)</b>):c{return<d/>}class A{b=<c>it's;</c>;d(e=<f>)</f>):g{return<h/>}}const plain=(a=b<c,d=<T,>(e:T)=>e):f=>a;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import {
+  jsx as _jsx,
+  jsxs as _jsxs,
+  Fragment as _Fragment
+} from "react/jsx-runtime";
+const grouped = /*#__PURE__*/_jsx("p", { children: "it's (grouped" });
+const colon =
+  a ? /*#__PURE__*/_jsx("b", { children: ")" }) : /*#__PURE__*/_jsx("c", {
+    children: "it's :",
+  });
+const arrow = a ? (b): c => /*#__PURE__*/_jsx("d", { children: "it's" }) : e;
+const defaults = (a = /*#__PURE__*/_jsx("b", { children: ")it's" })): c => a;
+const nested = (
+  a,
+  b = [/*#__PURE__*/_jsx("c", { d: ")", children: e })],
+  { f = /*#__PURE__*/_jsx("g", { children: "'" }) },
+): void => {};
+const tags = (
+  a =
+    /*#__PURE__*/_jsxs(b.c, {
+      e: ")",
+      ...f,
+      g: /*#__PURE__*/_jsx("h", { children: ")" }),
+      children: [/*#__PURE__*/_jsx("i", {}), '"'],
+    }),
+): j => a;
+const asynchronous = async (
+  a = /*#__PURE__*/_jsx(_Fragment, { children: "(" }),
+): Promise<b> => a;
+function declared(a = /*#__PURE__*/_jsx("b", { children: ")" })): c {
+  return /*#__PURE__*/_jsx("d", {});
+}
+class A {
+  b = /*#__PURE__*/_jsx("c", { children: "it's;" });
+  d(e = /*#__PURE__*/_jsx("f", { children: ")" })): g {
+    return /*#__PURE__*/_jsx("h", {});
+  }
+}
+const plain = (a = b < c, d = <T,>(e: T) => e): f => a;
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const grouped=/*#__PURE__*/React.createElement("p",null,"it's (grouped");const colon=a?/*#__PURE__*/React.createElement("b",null,")"):/*#__PURE__*/React.createElement("c",null,"it's :");const arrow=a?(b):c=>/*#__PURE__*/React.createElement("d",null,"it's"):e;const defaults=(a=/*#__PURE__*/React.createElement("b",null,")it's")):c=>a;const nested=(a,b=[/*#__PURE__*/React.createElement("c",{d:")"},e)],{f=/*#__PURE__*/React.createElement("g",null,"'")}):void=>{};const tags=(a=/*#__PURE__*/React.createElement(b.c,{e:")",...f,g:/*#__PURE__*/React.createElement("h",null,")")},/*#__PURE__*/React.createElement("i",null),'"')):j=>a;const asynchronous=async(a=/*#__PURE__*/React.createElement(React.Fragment,null,"(")):Promise<b>=>a;function declared(a=/*#__PURE__*/React.createElement("b",null,")")):c{return/*#__PURE__*/React.createElement("d",null)}class A{b=/*#__PURE__*/React.createElement("c",null,"it's;");d(e=/*#__PURE__*/React.createElement("f",null,")")):g{return/*#__PURE__*/React.createElement("h",null)}}const plain=(a=b<c,d=<T,>(e:T)=>e):f=>a;
+```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV,Fragment as _Fragment}from"react/jsx-dev-runtime";const grouped=/*#__PURE__*/_jsxDEV("p",{children:"it's (grouped"},void 0,false);const colon=a?/*#__PURE__*/_jsxDEV("b",{children:")"},void 0,false):/*#__PURE__*/_jsxDEV("c",{children:"it's :"},void 0,false);const arrow=a?(b):c=>/*#__PURE__*/_jsxDEV("d",{children:"it's"},void 0,false):e;const defaults=(a=/*#__PURE__*/_jsxDEV("b",{children:")it's"},void 0,false)):c=>a;const nested=(a,b=[/*#__PURE__*/_jsxDEV("c",{d:")",children:e},void 0,false)],{f=/*#__PURE__*/_jsxDEV("g",{children:"'"},void 0,false)}):void=>{};const tags=(a=/*#__PURE__*/_jsxDEV(b.c,{e:")",...f,g:/*#__PURE__*/_jsxDEV("h",{children:")"},void 0,false),children:[/*#__PURE__*/_jsxDEV("i",{},void 0,false),'"']},void 0,true)):j=>a;const asynchronous=async(a=/*#__PURE__*/_jsxDEV(_Fragment,{children:"("},void 0,false)):Promise<b>=>a;function declared(a=/*#__PURE__*/_jsxDEV("b",{children:")"},void 0,false)):c{return/*#__PURE__*/_jsxDEV("d",{},void 0,false)}class A{b=/*#__PURE__*/_jsxDEV("c",{children:"it's;"},void 0,false);d(e=/*#__PURE__*/_jsxDEV("f",{children:")"},void 0,false)):g{return/*#__PURE__*/_jsxDEV("h",{},void 0,false)}}const plain=(a=b<c,d=<T,>(e:T)=>e):f=>a;
+```

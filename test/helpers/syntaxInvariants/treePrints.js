@@ -183,6 +183,20 @@ const shownChildren = (children, joins, spelling) => {
 };
 
 /**
+ * @param {JsonObject} property an object's property
+ * @returns {JsonObject} it, `{ __proto__ }` as the `["__proto__"]: __proto__` a print without shorthands says it by
+ */
+const ownPrototype = (property) =>
+	property.shorthand === true &&
+	/** @type {JsonObject} */ (property.key).name === "__proto__"
+		? {
+				...property,
+				computed: true,
+				key: { type: "Literal", value: "__proto__" }
+			}
+		: property;
+
+/**
  * A tree with what every print of it keeps: `() => { return a }` is `() => a`,
  * `(a, b), c` is `a, b, c`, a quoted name is that name, `1e999` is `1/0`, an empty statement nothing.
  * @param {JsonValue} value a plain tree
@@ -221,6 +235,13 @@ const printedTree = (value, joins) => {
 	const printed = {};
 	for (const key of Object.keys(value)) {
 		if (RESPELLED.has(key)) continue;
+		if (type === "ObjectExpression" && key === "properties") {
+			printed[key] = printedTree(
+				/** @type {JsonObject[]} */ (value.properties).map(ownPrototype),
+				joins
+			);
+			continue;
+		}
 		const field = key === "body" ? body : value[key];
 		if (key === "children" && Array.isArray(field)) {
 			printed[key] = printedTree(shownChildren(field, joins, "raw"), joins);
@@ -384,4 +405,4 @@ const treePrinters = (goal) => (source) => {
 	);
 };
 
-module.exports = { FULL_PRINT_RELATION, printTree, treePrinters };
+module.exports = { FULL_PRINT_RELATION, mapAnchors, printTree, treePrinters };

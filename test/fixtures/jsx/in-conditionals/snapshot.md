@@ -78,3 +78,35 @@ const nested = <a>{b ? (c) => <d /> : <e f={g ? h : i} />}</a>;
 ```
 const arrows=a?b=><c>:</c>:d=><e/>;const grouped=a?<b>)</b>:<c>(</c>;const nested=<a>{b?c=><d/>:<e f={g?h:i}/>}</a>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+const arrows =
+  a ? (b) => /*#__PURE__*/_jsx("c", { children: ":" }) : (
+    d
+  ) => /*#__PURE__*/_jsx("e", {});
+const grouped =
+  a ? /*#__PURE__*/_jsx("b", { children: ")" }) : /*#__PURE__*/_jsx("c", {
+    children: "(",
+  });
+const nested =
+  /*#__PURE__*/_jsx("a", {
+    children: b ? (c) => /*#__PURE__*/_jsx("d", {}) : /*#__PURE__*/_jsx("e", {
+      f: g ? h : i,
+    }),
+  });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const arrows=a?b=>/*#__PURE__*/React.createElement("c",null,":"):d=>/*#__PURE__*/React.createElement("e",null);const grouped=a?/*#__PURE__*/React.createElement("b",null,")"):/*#__PURE__*/React.createElement("c",null,"(");const nested=/*#__PURE__*/React.createElement("a",null,b?c=>/*#__PURE__*/React.createElement("d",null):/*#__PURE__*/React.createElement("e",{f:g?h:i}));
+```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const arrows=a?b=>/*#__PURE__*/_jsxDEV("c",{children:":"},void 0,false):d=>/*#__PURE__*/_jsxDEV("e",{},void 0,false);const grouped=a?/*#__PURE__*/_jsxDEV("b",{children:")"},void 0,false):/*#__PURE__*/_jsxDEV("c",{children:"("},void 0,false);const nested=/*#__PURE__*/_jsxDEV("a",{children:b?c=>/*#__PURE__*/_jsxDEV("d",{},void 0,false):/*#__PURE__*/_jsxDEV("e",{f:g?h:i},void 0,false)},void 0,false);
+```

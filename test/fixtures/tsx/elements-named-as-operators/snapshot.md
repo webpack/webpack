@@ -71,3 +71,29 @@ function* c() {
 ```
 async function a(){return<await extends b/>}function*c(){const d=<yield extends/>;const e=<await extends f>(g:await)=>g;yield<yield extends={h}>{d}</yield>}
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+async function a() {
+  return /*#__PURE__*/_jsx("await", { extends: true, b: true });
+}
+function* c() {
+  const d = /*#__PURE__*/_jsx("yield", { extends: true });
+  const e = <await extends f>(g: await) => g;
+  yield /*#__PURE__*/_jsx("yield", { extends: h, children: d });
+}
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+async function a(){return/*#__PURE__*/React.createElement("await",{extends:true,b:true})}function*c(){const d=/*#__PURE__*/React.createElement("yield",{extends:true});const e=<await extends f>(g:await)=>g;yield/*#__PURE__*/React.createElement("yield",{extends:h},d)}
+```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";async function a(){return/*#__PURE__*/_jsxDEV("await",{extends:true,b:true},void 0,false)}function*c(){const d=/*#__PURE__*/_jsxDEV("yield",{extends:true},void 0,false);const e=<await extends f>(g:await)=>g;yield/*#__PURE__*/_jsxDEV("yield",{extends:h,children:d},void 0,false)}
+```

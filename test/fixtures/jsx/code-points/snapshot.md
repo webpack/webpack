@@ -36,3 +36,24 @@ const name = <𠮷a 𠮷 />;
 ```
 const text=<a b="&#x1F600;">&#128512;&#1114111;&#1114112;&__proto__;</a>;const name=<𠮷a 𠮷/>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+const text =
+  /*#__PURE__*/_jsx("a", { b: "😀", children: "😀􏿿&#1114112;&__proto__;" });
+const name = /*#__PURE__*/_jsx(𠮷a, { "𠮷": true });
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const text=/*#__PURE__*/React.createElement("a",{b:"😀"},"😀􏿿&#1114112;&__proto__;");const name=/*#__PURE__*/React.createElement(𠮷a,{"𠮷":true});
+```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const text=/*#__PURE__*/_jsxDEV("a",{b:"😀",children:"😀􏿿&#1114112;&__proto__;"},void 0,false);const name=/*#__PURE__*/_jsxDEV(𠮷a,{"𠮷":true},void 0,false);
+```

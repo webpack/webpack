@@ -118,3 +118,27 @@ const asynchronous = async <T,>(a: T): Promise<T> => <b />;
 ```
 const trailing=<T,>(a:T)=><b>{a}</b>;const several=<T,U>(a:T,b:U):U=>b;const constrained=<T extends U>(a:T)=>a;const assigned=<T=any>(a:T)=>a;const constant=<const T,>(a:T)=>a;const asynchronous=async<T,>(a:T):Promise<T>=><b/>;
 ```
+
+## turns into calls {"mode":"beautify","throwIfNamespace":false}: code
+
+```
+import { jsx as _jsx } from "react/jsx-runtime";
+const trailing = <T,>(a: T) => /*#__PURE__*/_jsx("b", { children: a });
+const several = <T, U>(a: T, b: U): U => b;
+const constrained = <T extends U>(a: T) => a;
+const assigned = <T = any,>(a: T) => a;
+const constant = <const T,>(a: T) => a;
+const asynchronous = async <T,>(a: T): Promise<T> => /*#__PURE__*/_jsx("b", {});
+```
+
+## turns into calls {"mode":"minify","runtime":"classic","throwIfNamespace":false}: code
+
+```
+const trailing=<T,>(a:T)=>/*#__PURE__*/React.createElement("b",null,a);const several=<T,U>(a:T,b:U):U=>b;const constrained=<T extends U>(a:T)=>a;const assigned=<T=any>(a:T)=>a;const constant=<const T,>(a:T)=>a;const asynchronous=async<T,>(a:T):Promise<T>=>/*#__PURE__*/React.createElement("b",null);
+```
+
+## turns into calls {"mode":"minify","development":true,"throwIfNamespace":false}: code
+
+```
+import{jsxDEV as _jsxDEV}from"react/jsx-dev-runtime";const trailing=<T,>(a:T)=>/*#__PURE__*/_jsxDEV("b",{children:a},void 0,false);const several=<T,U>(a:T,b:U):U=>b;const constrained=<T extends U>(a:T)=>a;const assigned=<T=any>(a:T)=>a;const constant=<const T,>(a:T)=>a;const asynchronous=async<T,>(a:T):Promise<T>=>/*#__PURE__*/_jsxDEV("b",{},void 0,false);
+```

@@ -21291,7 +21291,7 @@ type JavascriptParserTag<
 	T = exports.KnownTagDataTypes[keyof exports.KnownTagDataTypes]
 > = symbol & { readonly __tagData?: T };
 type JavascriptPlugin = TreePlugin<never, never> & {
-	option: "compress" | "mangle";
+	option?: "compress" | "mangle";
 };
 type JavascriptProcessOptions = JavascriptReadOptions &
 	Omit<MinifyOptions, "format" | "output" | "sourceMap" | "sourceType">;
@@ -21326,7 +21326,7 @@ declare interface JavascriptReadOptions {
 	typescript?: "strip" | boolean;
 
 	/**
-	 * whether to read JSX, as `parseProgram` does, and print it back as JSX; no `minify` option or plugin goes with it
+	 * whether to read JSX, as `parseProgram` does, and print it back as JSX, or as calls with `jsxPlugin` applied; no `minify` option or other plugin goes with it
 	 */
 	jsx?: boolean;
 
@@ -22512,6 +22512,46 @@ declare class JsonpTemplatePlugin {
 	static getCompilationHooks(
 		compilation: Compilation
 	): JsonpCompilationPluginHooks;
+}
+
+/**
+ * What an element turns into, as `@babel/plugin-transform-react-jsx` names its options.
+ */
+declare interface JsxPluginOptions {
+	/**
+	 * whether calls are to the functions of `<importSource>/jsx-runtime`, imported where one is called (the default), or to `pragma`, which the source brings into scope; a `@jsxRuntime` comment decides for its file
+	 */
+	runtime?: "automatic" | "classic";
+
+	/**
+	 * the package whose `jsx-runtime` the automatic runtime imports ("react" by default); `@jsxImportSource` in a file
+	 */
+	importSource?: string;
+
+	/**
+	 * what the classic runtime calls ("React.createElement" by default); `@jsx` in a file
+	 */
+	pragma?: string;
+
+	/**
+	 * what the classic runtime creates a fragment of ("React.Fragment" by default); `@jsxFrag` in a file
+	 */
+	pragmaFrag?: string;
+
+	/**
+	 * whether the calls are marked as doing nothing but answer (by default, where they are React's own)
+	 */
+	pure?: boolean;
+
+	/**
+	 * whether a name such as `a:b` is refused (the default), as React has none
+	 */
+	throwIfNamespace?: boolean;
+
+	/**
+	 * whether the automatic runtime calls `jsxDEV` of `<importSource>/jsx-dev-runtime`
+	 */
+	development?: boolean;
 }
 
 /**
@@ -45111,16 +45151,17 @@ declare namespace exports {
 					tail: 1024;
 					await: 2048;
 					selfClosing: 4096;
-					override: 8192;
-					readonly: 16384;
-					definite: 32768;
-					declare: 65536;
-					abstract: 131072;
-					const: 262144;
-					global: 524288;
-					in: 1048576;
-					out: 2097152;
-					asserts: 4194304;
+					pure: 8192;
+					override: 16384;
+					readonly: 32768;
+					definite: 65536;
+					declare: 131072;
+					abstract: 262144;
+					const: 524288;
+					global: 1048576;
+					in: 2097152;
+					out: 4194304;
+					asserts: 8388608;
 				}>;
 				export let NodeType: Readonly<{
 					Identifier: 1;
@@ -45304,6 +45345,7 @@ declare namespace exports {
 					source: string,
 					options?: { typescript?: boolean }
 				) => Map<string, boolean>;
+				export let decodeJsxText: (text: string) => string;
 				export namespace defaultOptions {
 					export let ecmaVersion: null;
 					export let sourceType: string;
@@ -45466,6 +45508,15 @@ declare namespace exports {
 				) => string;
 				export let parseProgram: parseProgram;
 				export let parsedTree: () => null | JavascriptSyntaxTree;
+				export let readForPlugins: (
+					input: string | { release: () => void },
+					options: JavascriptReadOptions
+				) => {
+					tree: JavascriptSyntaxTree;
+					program: number;
+					text: string;
+					comments: CollectedComment[];
+				};
 				export let readParsedTree: (
 					tree: JavascriptSyntaxTree,
 					input: string
@@ -45632,6 +45683,9 @@ declare namespace exports {
 			}
 			/** exposed as `webpack.javascript.syntax.compressionPlugin`; unstable API @experimental */ export const compressionPlugin: JavascriptPlugin;
 			/** exposed as `webpack.javascript.syntax.manglePlugin`; unstable API @experimental */ export const manglePlugin: JavascriptPlugin;
+			/** Usage: `new SourceProcessor().use(jsxPlugin({ runtime: "automatic" })) .process(source, { mode: "beautify", jsx: true })`. @experimental exposed as `webpack.javascript.syntax.jsxPlugin`; unstable API */ export const jsxPlugin: (
+				options?: JsxPluginOptions
+			) => JavascriptPlugin;
 			/** exposed as `webpack.javascript.syntax.toEstreeObject`; unstable API @experimental */ export const toEstreeObject: toEstreeObject;
 			/** Usage: `const { analyzeScope } = webpack.javascript.syntax.scopes; analyzeScope(parser.parseProgram(code, 0, { scopes: true }))`. @experimental exposed as `webpack.javascript.syntax.scopes`; unstable API */ export namespace scopes {
 				export let analyzeScope: (
