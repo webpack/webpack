@@ -2110,14 +2110,28 @@ const compareStyles = async ({ pairs, types }) => {
 	 * where the engine takes it as one: `font-weight: normal` is `400` either way.
 	 * @param {string} name the property or descriptor
 	 * @param {string} value its value as written
+	 * @param {HTMLElement=} root the root whose custom properties a `var()` in it reads
 	 * @returns {string} the value, spelled once
 	 */
-	const computedAs = (name, value) => {
+	const computedAs = (name, value, root) => {
 		const target = /^(?:-[a-z]+-)?(?:transition|animation)/.test(name)
 			? motionProbe
 			: probe;
 		// Sized, so a percentage resolves to a length rather than to zero.
 		target.style.cssText = "width:97px;height:89px";
+		if (root !== undefined) {
+			for (const [custom] of value.matchAll(/(?<=var\(\s*)--[\w-]+/gi)) {
+				// Bracketed, so one set to nothing reads apart from one not set.
+				root.style.setProperty("--eq-held", `[var(${custom})]`);
+				const held = getComputedStyle(root)
+					.getPropertyValue("--eq-held")
+					.trim();
+				root.style.removeProperty("--eq-held");
+				if (held !== "") {
+					target.style.setProperty(custom, held.slice(1, -1) || " ");
+				}
+			}
+		}
 		target.style.setProperty(name, value);
 		return target.style.getPropertyValue(name) === ""
 			? value
@@ -2158,9 +2172,10 @@ const compareStyles = async ({ pairs, types }) => {
 	/**
 	 * Every rule of a sheet, each state it names rewritten into an attribute.
 	 * @param {CSSStyleSheet} sheet the sheet, adopted
+	 * @param {HTMLElement} root the root of the document that adopted it
 	 * @returns {SheetReading} what the comparison needs of it
 	 */
-	const readSheet = (sheet) => {
+	const readSheet = (sheet, root) => {
 		/** @type {SheetReading} */
 		const out = {
 			sequences: new Map(),
@@ -2377,7 +2392,7 @@ const compareStyles = async ({ pairs, types }) => {
 									`${context}@keyframes ${
 										keyframes.name
 									} ${offset.trim()} ${name}`,
-									computedAs(name, style.getPropertyValue(name))
+									computedAs(name, style.getPropertyValue(name), root)
 								);
 							}
 						}
@@ -2428,7 +2443,7 @@ const compareStyles = async ({ pairs, types }) => {
 									}
 									out.unobserved.set(
 										key,
-										`${computedAs(name, style.getPropertyValue(name))}${
+										`${computedAs(name, style.getPropertyValue(name), root)}${
 											important ? "!" : ""
 										}`
 									);
@@ -2722,7 +2737,7 @@ const compareStyles = async ({ pairs, types }) => {
 			// `replaceSync` would read as part of the first selector.
 			sheet.replaceSync(text.charCodeAt(0) === 0xfeff ? text.slice(1) : text);
 			docs[at].adoptedStyleSheets = [lineProbes[at], sheet];
-			return readSheet(sheet);
+			return readSheet(sheet, docs[at].documentElement);
 		});
 		const [one, other] = readings;
 		/** @type {StyleDifference[]} */

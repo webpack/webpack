@@ -108,15 +108,16 @@ const joinIndentedCode = (nodes, source) => {
 		) {
 			const end = /** @type {number} */ (before.position.end.offset);
 			const start = /** @type {number} */ (node.position.start.offset);
+			const lineEnding = source.slice(end, start);
 			// Only indented code starts at whitespace; a fence starts at its marker.
 			if (
-				/^(?:\r\n?|\n)$/.test(source.slice(end, start)) &&
+				/^(?:\r\n?|\n)$/.test(lineEnding) &&
 				/^[ \t]/.test(source.slice(before.position.start.offset)) &&
 				/^[ \t]/.test(source.slice(start))
 			) {
 				out[out.length - 1] = {
 					...before,
-					value: `${before.value}\n${node.value}`,
+					value: `${before.value}${lineEnding}${node.value}`,
 					position: { start: before.position.start, end: node.position.end }
 				};
 				continue;
@@ -179,6 +180,7 @@ const normalizeHtml = (html) => {
  * @returns {Promise<{ parse: (source: string, options: MarkdownParseOptions) => import("mdast").Root, parserDifference: (source: string, actual: MdastNode, options: MarkdownParseOptions) => string | null, compare: (source: string, actual: MdastNode, options: MarkdownParseOptions) => MarkdownComparison, render: (source: string, options: MarkdownParseOptions) => string, renderProfile: (source: string, options: MarkdownParseOptions) => string, renderPublished: (testCase: MarkdownCorpusCase) => string, canonicalHtml: (source: string) => string, confirms: (source: string, actual: MdastNode, options: MarkdownParseOptions) => boolean, rendersAlike: (source: string, code: string, options: MarkdownParseOptions) => boolean }>} the reference parsers and renderer
  */
 const loadMarkdownReference = async () => {
+	// One at a time: Jest fails to link a module two parallel imports share.
 	const [
 		mdast,
 		micromark,
@@ -192,20 +194,20 @@ const loadMarkdownReference = async () => {
 		table,
 		tagfilter,
 		task
-	] = await Promise.all([
-		import("mdast-util-from-markdown"),
-		import("micromark"),
-		import("micromark-extension-gfm"),
-		import("mdast-util-gfm"),
-		import("micromark-extension-frontmatter"),
-		import("mdast-util-frontmatter"),
-		Promise.resolve(requireEsmPackage("parse5")),
-		import("micromark-extension-gfm-autolink-literal"),
-		import("micromark-extension-gfm-strikethrough"),
-		import("micromark-extension-gfm-table"),
-		import("micromark-extension-gfm-tagfilter"),
-		import("micromark-extension-gfm-task-list-item")
-	]);
+	] = [
+		await import("mdast-util-from-markdown"),
+		await import("micromark"),
+		await import("micromark-extension-gfm"),
+		await import("mdast-util-gfm"),
+		await import("micromark-extension-frontmatter"),
+		await import("mdast-util-frontmatter"),
+		requireEsmPackage("parse5"),
+		await import("micromark-extension-gfm-autolink-literal"),
+		await import("micromark-extension-gfm-strikethrough"),
+		await import("micromark-extension-gfm-table"),
+		await import("micromark-extension-gfm-tagfilter"),
+		await import("micromark-extension-gfm-task-list-item")
+	];
 	/**
 	 * @param {MarkdownParseOptions} options fixture options
 	 * @returns {import("micromark-util-types").Extension[]} syntax extensions

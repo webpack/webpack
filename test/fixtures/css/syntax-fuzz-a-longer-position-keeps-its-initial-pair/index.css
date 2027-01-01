@@ -1,0 +1,12 @@
+a{background:left 0% top}
+b{background:left 0% top 1px}
+c{background:left 0% bottom}
+d{background:url(a.png) left top 0%/auto no-repeat}
+e{mask:left 0% bottom 2px}
+f{background:left 0% var(--x)}
+g{background:left 0% top calc(1px + 1%)}
+h{background:left 0% --f()}
+i{background:left 0% top -moz-foo(1px)}
+j{background:left 0% linear-gradient(red,blue)}
+k{background:linear-gradient(red,blue) 0% 0% no-repeat}
+l{background:url(a.png) left 0%,url(b.png) left 0% top}

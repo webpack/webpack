@@ -370,6 +370,8 @@ const CLOSERS = new Map([
  * @returns {string} it with every block its end leaves open closed
  */
 const closeBlocks = (css) => {
+	// A `\` the input ends after is an escape of U+FFFD (CSS Syntax §4.3.7).
+	css = css.replace(/(?<!\\)((?:\\\\)*)\\$/, "$1\uFFFD");
 	const stream = new Tokenizer(css);
 	/** @type {string[]} */
 	const open = [];
@@ -408,6 +410,52 @@ const withoutEmptyStatements = (css) => {
 				type === TokenType.Semicolon ||
 				type === TokenType.LeftCurlyBracket ||
 				type === TokenType.RightCurlyBracket;
+		}
+	}
+	return out + css.slice(from);
+};
+
+/**
+ * A stylesheet with each rule a keyframe holds ended by a `;`, as CSS Syntax
+ * §5.5.4 reads one: Chrome drops the declaration after such a rule with it.
+ * @param {string} css a stylesheet
+ * @returns {string} it with a `;` after each such rule
+ */
+const withKeyframeRulesEnded = (css) => {
+	const stream = new Tokenizer(css);
+	/** @type {{ closer: string, keyframes: boolean }[]} */
+	const open = [];
+	let out = "";
+	let from = 0;
+	// Whether the statement being read is an `@keyframes`, or a custom property.
+	let keyframes = false;
+	let custom = false;
+	let begins = true;
+	for (;;) {
+		const { type, start, end } = stream.consume();
+		if (type === TokenType.EOF) break;
+		if (type === TokenType.Whitespace || type === TokenType.Comment) continue;
+		const text = css.slice(start, end);
+		if (begins) {
+			keyframes =
+				type === TokenType.AtKeyword && /^@(?:-\w+-)?keyframes$/i.test(text);
+			custom = text.startsWith("--");
+			begins = false;
+		}
+		const closer = CLOSERS.get(type);
+		if (closer !== undefined) {
+			open.push({ closer, keyframes });
+			begins = closer === "}";
+		} else if (open.length > 0 && open[open.length - 1].closer === text) {
+			open.pop();
+			if (text !== "}") continue;
+			if (!custom && open.length > 1 && open[open.length - 2].keyframes) {
+				out += `${css.slice(from, end)};`;
+				from = end;
+			}
+			begins = !custom;
+		} else if (type === TokenType.Semicolon) {
+			begins = true;
 		}
 	}
 	return out + css.slice(from);
@@ -543,7 +591,7 @@ const ruleTokens = (rule) =>
 			.replace(LOOSE_COMMENT, (comment) => (/^\s|\s$/.test(comment) ? " " : ""))
 			// An engine echoes what it cannot read after an import's url.
 			.replace(/^@import.*/, (rule) =>
-				rule.replace(/(?<=\()\s+|\s+(?=\))/g, "")
+				rule.replace(/(?<=[(>+~])\s+|\s+(?=[)>+~])/g, "")
 			)
 			// An engine echoes a container condition it cannot read, its spaces and
 			// the case of its functions included.
@@ -872,7 +920,7 @@ describe("syntax fuzz in real chrome", () => {
 		}));
 		/** @type {StyleReport[]} */
 		let reports = await page.evaluate(compareStyles, { pairs, types: [] });
-		const stated = withoutEmptyStatements(source);
+		const stated = withKeyframeRulesEnded(withoutEmptyStatements(source));
 		if (stated !== source && reports.some((r) => cascadeLines(r).length > 0)) {
 			reports = await page.evaluate(compareStyles, {
 				pairs: pairs.map((pair) => ({ ...pair, before: stated })),
@@ -1077,10 +1125,8 @@ describe("syntax fuzz in real chrome", () => {
 				} finally {
 					takeCoverage(false);
 				}
-				const smallest =
-					/** @type {{ relation: string, preset: string, what: string }} */ (
-						all.find(same)
-					);
+				// A browser finding may not repeat; it is then reported as first seen.
+				const smallest = all.find(same) || found;
 				out.push({ ...smallest, source: cut, broken: all });
 				reports.push(reportOf(`Seed ${seed}`, cut, smallest));
 			}
