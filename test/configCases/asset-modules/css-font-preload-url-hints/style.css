@@ -9,3 +9,9 @@
 	font-family: "Off";
 	src: url(./off.woff2) format("woff2");
 }
+
+/* The `urlHints` rule swaps the seeded preload for a prefetch. */
+@font-face {
+	font-family: "Prefetched";
+	src: url(./prefetched.woff2) format("woff2");
+}

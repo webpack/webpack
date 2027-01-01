@@ -2,17 +2,42 @@
 
 import "./style.css";
 
-const findLink = (predicate) =>
-	document.head._children.find((el) => el._type === "link" && predicate(el));
+const cleared = new URL("./cleared.png", import.meta.url);
+const plain = new URL("./plain.png", import.meta.url);
+
+const findLink = (file) =>
+	document.head._children.find(
+		(el) => el._type === "link" && el.href.endsWith(`/${file}`)
+	);
 
 it("should still preload a font that no urlHints rule matches", () => {
-	const on = findLink((l) => l.href.endsWith("/on.woff2"));
-	expect(on).toBeDefined();
-	expect(on.rel).toBe("preload");
-	expect(on.as).toBe("font");
+	const link = findLink("on.woff2");
+	expect(link).toBeDefined();
+	expect(link.rel).toBe("preload");
+	expect(link.as).toBe("font");
 });
 
-it("should let a urlHints rule with `preload: false` turn off the fontPreload seed", () => {
-	const off = findLink((l) => l.href.endsWith("/off.woff2"));
-	expect(off).toBeUndefined();
+it("should let a rule with `preload: false` turn off the fontPreload default", () => {
+	expect(findLink("off.woff2")).toBeUndefined();
+});
+
+it("should let a rule turn the fontPreload default into a prefetch", () => {
+	const link = findLink("prefetched.woff2");
+	expect(link).toBeDefined();
+	expect(link.rel).toBe("prefetch");
+	expect(link.as).toBe("font");
+	expect(link.getAttribute("fetchpriority")).toBe("low");
+});
+
+it("should let a later rule turn off `prefetch`", () => {
+	expect(cleared.href).toContain("cleared.png");
+	expect(findLink("cleared.png")).toBeUndefined();
+});
+
+it("should let a later rule turn off `fetchPriority` alone", () => {
+	expect(plain.href).toContain("plain.png");
+	const link = findLink("plain.png");
+	expect(link).toBeDefined();
+	expect(link.rel).toBe("prefetch");
+	expect(link.getAttribute("fetchpriority")).toBeFalsy();
 });
