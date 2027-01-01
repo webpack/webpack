@@ -164,6 +164,28 @@ function createServer() {
 	});
 	// a proxy too: whatever host CONNECT names, the tunnel leads to this server
 	server.on("connect", (req, socket, head) => {
+		const target = /** @type {string} */ (req.url);
+		/**
+		 * Answers the CONNECT request without opening a tunnel.
+		 * @param {string} status status code and message
+		 * @returns {void}
+		 */
+		const refuse = (status) => {
+			socket.end(`HTTP/1.1 ${status}\r\n\r\n`);
+		};
+		// strict, as RFC 9110 asks: CONNECT names a port, and Host the same target
+		if (!/:\d+$/.test(target) || req.headers.host !== target) {
+			return refuse("400 Bad Request");
+		}
+		if (
+			target.startsWith("login.test:") &&
+			req.headers["proxy-authorization"] !==
+				`Basic ${Buffer.from("us@er:pa:ss").toString("base64")}`
+		) {
+			return refuse("407 Proxy Authentication Required");
+		}
+		// this server speaks no TLS, so the status names the target instead
+		if (target.endsWith(":443")) return refuse(`502 No TLS for ${target}`);
 		const port = /** @type {number} */ (req.socket.localPort);
 		const upstream = net.connect(port, "localhost", () => {
 			socket.write("HTTP/1.1 200 Connection Established\r\n\r\n");
