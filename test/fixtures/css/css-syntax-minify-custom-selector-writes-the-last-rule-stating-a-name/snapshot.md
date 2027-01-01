@@ -47,7 +47,7 @@ Stylesheet[0,65]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"customSelectors":true}}: code
 
 ```
-:is(h2){color:red}
+h2{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

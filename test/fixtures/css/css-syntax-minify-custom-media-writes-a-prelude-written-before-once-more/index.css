@@ -1,0 +1,1 @@
+@custom-media --n (width>=100px),print;@custom-media --odd "a" and url(b);@media (--n) and (hover){a{top:0}}b{top:0}@media (--n) and (hover){a{top:1px}}c{top:0}@media (--odd) and (not (--n)){a{top:2px}}d{top:0}@media (--odd) and (not (--n)){a{top:3px}}

@@ -1,0 +1,1 @@
+@custom-selector :--h h1,.x:hover;@custom-selector :--k .k;a:not(:--h){top:0}a:is(:--h,b){top:1px}a:not(:--k){top:2px}@scope (:--h) to (:--k){i{top:0}}.p{&:--k{top:3px}:--h &{top:4px}}

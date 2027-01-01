@@ -1,0 +1,1 @@
+[{"mode": "minify", "environment": {"browsers": ["chrome 120"]}, "transforms": {"customMedia": true, "customSelectors": true}, "visit": {"fixture": "renameNames"}}]

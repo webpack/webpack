@@ -45,7 +45,7 @@ Stylesheet[0,40]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-@media ((1px<=width<=2px)){a{color:red}}
+@media ((min-width:1px) and (max-width:2px)){a{color:red}}
 ```
 
 ## prints {"mode":"copy"}: code

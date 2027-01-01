@@ -85,7 +85,7 @@ Stylesheet[0,162]
 ## prints {"environment":{"browsers":["firefox 40"]},"transforms":{"shortenSelectors":false,"reorderDeclarations":false,"lowerUnsupported":false,"customMedia":true,"customSelectors":true},"mergeDistantRules":true,"mode":"minify"}: code
 
 ```
-.p{@media (--m){:--h{b:c}}}
+.p{@media (--m){:--h{b:c}}@custom-media --(min-width:1pxcustom-selector :--h h1;}.p{@media (--m){:--h{b:c}}@custom-media --(min-width:1pxcustom-selector :--h h1;})})}
 ```
 
 ## prints {"mode":"copy"}: code
