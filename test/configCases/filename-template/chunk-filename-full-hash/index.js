@@ -10,6 +10,7 @@ it("should inline the compilation hash only where a name reads it", () => {
 		[
 			"fn-hash",
 			"fn-template",
+			"fn-content-hash-full",
 			"fn-lacks-other-hash",
 			"fn-not-in-hashes",
 			"fn-mixes-hashes",

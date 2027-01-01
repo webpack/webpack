@@ -114,5 +114,25 @@ module.exports = [
 			return css && !other ? "l-[name].css.mjs" : "l-[name].mjs";
 		},
 		true
+	),
+	// Names nothing for a chunk without a content hash every chunk carries.
+	base(
+		12,
+		(pathData) =>
+			/** @type {Record<string, string>} */ (pathData.chunk.contentHash).css &&
+			"m-[name].mjs",
+		true
+	),
+	// Lists the content hashes for some compilation hashes only.
+	base(
+		13,
+		(pathData) =>
+			/** @type {string} */ (pathData.hash).startsWith("012") ||
+			Object.keys(
+				/** @type {Record<string, string>} */ (pathData.chunk.contentHash)
+			).length === 1
+				? "n-[name].mjs"
+				: "n-[name].many.mjs",
+		true
 	)
 ];

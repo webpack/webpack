@@ -75,15 +75,25 @@ module.exports = [
 				).contentHash.javascript.slice(0, 8)
 			}.js`
 	),
-	// Throws when asked before hashing, which must not fail the build.
+	// Throws for a chunk without that content hash, which must not fail the build.
 	byChunkFilename(
 		"fn-throws-early",
 		({ chunk }) =>
 			`fn-throws-early/lazy.${
 				/** @type {import("../../../../").Chunk} */ (
 					chunk
-				).contentHashFull.javascript.slice(0, 8)
+				).contentHash.css.slice(0, 8)
 			}.js`
+	),
+	// Reads an untruncated content hash, which is not known before hashing either.
+	byChunkFilename(
+		"fn-content-hash-full",
+		({ chunk }) =>
+			`fn-content-hash-full/lazy.${
+				/** @type {import("../../../../").Chunk} */ (
+					chunk
+				).contentHashFull.javascript.slice(0, 8)
+			}.[fullhash].js`
 	),
 	// Read the compilation hash only for a chunk another plugin put no content hash on.
 	byChunkFilename("fn-lacks-other-hash", ({ chunk }) =>
