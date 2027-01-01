@@ -1,5 +1,3 @@
-/** @ironclad dynamic */
-
 "use strict";
 
 // Plain JavaScript a strict file calls, with the types that one gives it.

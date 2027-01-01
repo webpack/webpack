@@ -1,5 +1,3 @@
-/** @ironclad dynamic */
-
 "use strict";
 
 // What strict code cannot allow where Node.js would go on: each throws a

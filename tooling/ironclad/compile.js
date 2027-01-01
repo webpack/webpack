@@ -29320,17 +29320,30 @@ const notSupportedAt = (site, node) =>
  * @returns {Promise<void>} once the module is written
  */
 const main = async (args) => {
-	const flag = args.indexOf("--dynamic");
-	if (flag !== -1) args.splice(flag, 1);
-	const reporting = args.indexOf("--report");
-	if (reporting !== -1) args.splice(reporting, 1);
+	/**
+	 * @param {string} name a flag
+	 * @returns {boolean} whether it was given, which is taken out
+	 */
+	const takes = (name) => {
+		const index = args.indexOf(name);
+		if (index !== -1) args.splice(index, 1);
+		return index !== -1;
+	};
+	const isDynamic = takes("--dynamic");
+	const isStrict = takes("--strict");
+	const isReporting = takes("--report");
 	const outputIndex = args.indexOf("-o");
 	const input = args.find(
 		(arg, index) => index !== outputIndex + 1 && arg !== "-o"
 	);
-	if (!input || outputIndex === -1 || !args[outputIndex + 1]) {
+	if (
+		!input ||
+		outputIndex === -1 ||
+		!args[outputIndex + 1] ||
+		(isDynamic && isStrict)
+	) {
 		throw new Error(
-			"usage: compile.js [--dynamic [--report]] <file> -o <module.wasm>"
+			"usage: compile.js [--strict | --dynamic] [--report] <file> -o <module.wasm>"
 		);
 	}
 	const file = path.resolve(input);
@@ -29338,15 +29351,21 @@ const main = async (args) => {
 
 	const { programUnits } = require("./dynamic/program");
 
-	const units = await programUnits(file, flag !== -1);
+	const units = await programUnits(
+		file,
+		isStrict ? "strict" : isDynamic ? "dynamic" : "automatic"
+	);
 	/** @type {{ binary: Uint8Array, choices?: import("./dynamic/index.js").DynamicModule["choices"] }} */
 	const { binary, choices } = units.some(({ isStrict }) => isStrict === false)
 		? await require("./dynamic").compileDynamic(units)
 		: await compile(code, input, file);
-	if (reporting !== -1 && choices !== undefined) {
-		const { formatChoices } = require("./dynamic/report");
+	if (isReporting) {
+		const { formatChoices, formatOwned } = require("./dynamic/report");
 
-		process.stdout.write(`${formatChoices(choices)}\n`);
+		process.stdout.write(formatOwned(units));
+		if (choices !== undefined) {
+			process.stdout.write(`${formatChoices(choices)}\n`);
+		}
 	}
 	fs.writeFileSync(path.resolve(args[outputIndex + 1]), binary);
 };

@@ -1,5 +1,3 @@
-/** @ironclad dynamic */
-
 "use strict";
 
 // What a strict file gives instances and functions of its own to.

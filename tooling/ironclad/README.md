@@ -189,7 +189,7 @@ TypeScript loads none of it.
 | `any`, `unknown`, `object`, `symbol`, `keyof`, conditional, mapped and template literal types | refused where a parameter, return, variable or field has one (`typescript-type`)           | not read                                         |
 | decorators, JSX                                                                               | refused (`typescript-syntax`)                                                              | refused (`typescript-syntax`)                    |
 
-A JSDoc in a TypeScript file types nothing, as for TypeScript: only `@ironclad`
+A JSDoc in a TypeScript file types nothing, as for TypeScript: nothing
 is read from it. An import that nothing reads as a value is left
 out. `./a`, `./a.js` and `./a.ts` find `a.ts`: first for a TypeScript file, as
 TypeScript does, and after `a.js` for a JavaScript file, as Node.js runs that one.
@@ -198,20 +198,56 @@ where no such script exists, `./a.js`.
 Strict code takes a function of a dynamic TypeScript file with the type it has
 there, when that is made of numbers, strings and booleans.
 
-## Mixing strict and dynamic files
+## Ownership and the collector in one program
 
-A program may be strict files, compiled as above, and dynamic ones, plain
-JavaScript compiled by `dynamic/` with a collector of its own, that `require`
-each other. A file says which it is before its first statement:
+Types choose how each function and class is compiled. Nothing else marks it:
 
-| the file opens with        | `compile.js file` | `compile.js --dynamic file` |
-| -------------------------- | ----------------- | --------------------------- |
-| `/** @ironclad strict */`  | strict            | strict                      |
-| `/** @ironclad dynamic */` | dynamic           | dynamic                     |
-| neither                    | strict            | each function by itself     |
+| what it is typed with                                        | memory                                                                                   | a broken rule                    |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------- | -------------------------------- |
+| an ownership type (`Borrowed<T>`, `Move<T>`, `Rc<T>`, …)     | strict: ownership, no collector                                                          | an error                         |
+| a class that something with an ownership type takes or gives | strict, in every file that uses it                                                       | an error                         |
+| only numbers, strings and booleans                           | strict where no caller can tell, see [below](#functions-of-numbers-strings-and-booleans) | the collector, and a report line |
+| anything else                                                | dynamic: JavaScript as it is, with our own collector                                     | none                             |
 
-A marker decides for all of a file: strict code stops the program where
-JavaScript reads `undefined`, past an array's end, so that is one to ask for.
+```js
+class Counter {
+	constructor() {
+		/** @type {i32} */
+		this.count = 0;
+	}
+}
+
+/**
+ * @param {MutablyBorrowed<Counter>} counter owned by the caller
+ * @returns {void}
+ */
+const tick = (counter) => {
+	counter.count++;
+};
+
+// No ownership type: the collector frees what it makes.
+const describe = (counter) => ({ text: `${counter.count} ticks` });
+```
+
+`Counter` and `tick` are strict, `describe` is dynamic, and it holds a counter by a
+handle. A program of strict code alone has no collector in it.
+
+`dynamic/modes.js` makes two parts of such a file, and says where they cannot be told apart:
+
+- a variable that both would use: one keeps it, the other asks through a function
+  (literal constants and data nothing writes to are shared);
+- a dynamic function strict code calls needs a type for each parameter and its result;
+- something typed with ownership is declared at the top of its file, then exported by
+  name, in CommonJS or TypeScript.
+
+Types spread along with what they own. A class or variable owned code uses is owned,
+and so is what uses such a variable. A typed function owned code calls is tried as
+owned first, and stays dynamic when the strict compiler refuses it. Each try checks
+all of the owned code again, which takes minutes for a file as large as webpack's
+JavaScript parser: `--strict` needs no try.
+
+`compile.js --strict` compiles all of a program strict, so that it fails where
+anything would need the collector; `--dynamic` leaves all to the collector.
 
 **A dynamic file calls a strict one** as any other. Each argument is checked
 against the parameter's type, and one that does not fit throws, such as
@@ -281,14 +317,14 @@ between, `dynamic/instances.js` keeps the handles, and `test/fixtures/ironclad-m
 with Node.js. The strict files are compiled with the runtime, so a change to one
 compiles the library again.
 
-### Files that ask for no mode
+### Functions of numbers, strings and booleans
 
-Under `--dynamic`, `dynamic/automatic.js` compiles a function of such a file
+`dynamic/automatic.js` compiles a dynamic function of those
 strict where no caller can tell, and `--report` prints what became of each, with
 the first thing that keeps it dynamic:
 
 ```sh
-node tooling/ironclad/compile.js --dynamic --report <file> -o <module.wasm>
+node tooling/ironclad/compile.js --report <file> -o <module.wasm>
 ```
 
 A function goes strict when
@@ -944,6 +980,7 @@ How a file becomes WebAssembly, or a native program:
 | `parse.js`, `scopes.js`, `modules.js`                       | the tree, what each name means, and how ES modules link                                 |
 | `lower.js`, `emit.js`, `optimize.js`                        | turn that into a few operations, those into WebAssembly, and optimize it                |
 | `declared.js`, `inline.js`                                  | take what types say as what to try first                                                |
+| `modes.js`                                                  | splits each file by its types: what is owned, and what the collector has                |
 | `automatic.js`, `report.js`                                 | choose a mode for each function, and tell what keeps one dynamic                        |
 | `cells.js`                                                  | the values and the garbage collector                                                    |
 | `objects.js`, `operators.js`, `runtime.js`                  | objects, operators and calls; arrays, texts, buffers and `JSON` have files of their own |

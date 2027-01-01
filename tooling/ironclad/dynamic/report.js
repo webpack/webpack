@@ -637,8 +637,26 @@ const formatReport = ({ files, totals, causes }, isSummary) => {
 };
 
 /**
- * Reports a program as it was compiled: what became of each function of a file
- * that asks for no mode.
+ * Reports what of a program is compiled with ownership, as its types say.
+ * @param {Unit[]} units its files
+ * @returns {string} it as text, `""` for none
+ */
+const formatOwned = (units) => {
+	/** @type {string[]} */
+	const lines = [];
+	for (const { code, file, isStrict } of units) {
+		if (isStrict !== true) continue;
+		lines.push(`${path.relative(process.cwd(), file)}:`);
+		for (const { name } of placesOf(code).functions) {
+			lines.push(`  ${name}: ownership`);
+		}
+	}
+	return lines.map((line) => `${line}\n`).join("");
+};
+
+/**
+ * Reports a program as it was compiled: what became of each function without
+ * ownership types.
  * @param {Map<Unit, Choice[]>} choices what `splitAutomatic` of `automatic.js` chose
  * @returns {string} it as text
  */
@@ -720,7 +738,7 @@ const main = async (args) => {
 	);
 };
 
-module.exports = { formatChoices, formatReport, report };
+module.exports = { formatChoices, formatOwned, formatReport, report };
 
 if (require.main === module) {
 	main(process.argv.slice(2)).catch((err) => {

@@ -40,10 +40,6 @@ const REMOVED_MARKERS = new Map([
 	["unsafe", "type a field `RawPointer<T>`"]
 ]);
 
-// The tags the compiler reads: `@ironclad strict` and `@ironclad dynamic`, the
-// mode of a whole file. Everything else it reads is a type.
-const COMPILER_TAGS = ["ironclad"];
-
 // A JSDoc tag, so `@mut` counts and `docs@mut` does not; longest first, so `borrowMut` is never read as `borrow` followed by `Mut`.
 const REMOVED_MARKER_REGEXP = new RegExp(
 	`(?:^|[\\s*])@(${[...REMOVED_MARKERS.keys()]
@@ -52,9 +48,8 @@ const REMOVED_MARKER_REGEXP = new RegExp(
 	"g"
 );
 
-// `@ironclad` followed by anything but a mode, once what a value compiled as.
-const COMPILED_TAG_REGEXP =
-	/(?:^|[\s*])@ironclad[ \t]+(?!(?:strict|dynamic)\b)([^\s*]+)/g;
+// `@ironclad`, once a file's mode or what a value compiled as.
+const COMPILED_TAG_REGEXP = /(?:^|[\s*])@ironclad[ \t]+([^\s*]+)/g;
 
 // Rust's `'static`: a borrow that outlives the program, so nothing local may
 // satisfy it.
@@ -161,9 +156,11 @@ const removedMarkers = (text) => [
 		tag: `@ironclad ${match[1]}`,
 		at: match.index + match[0].indexOf("@"),
 		hint:
-			match[1] === "never"
-				? "write `@implements {NodeOnly}` on the class, or `@returns {CompiledAs<T, never>}` on the overload"
-				: "type it `CompiledAs<T, U>`, what it is to ironclad second"
+			match[1] === "strict" || match[1] === "dynamic"
+				? "drop it, as types choose: what is typed with ownership is strict, the rest dynamic, and `--strict` or `--dynamic` decides for all"
+				: match[1] === "never"
+					? "write `@implements {NodeOnly}` on the class, or `@returns {CompiledAs<T, never>}` on the overload"
+					: "type it `CompiledAs<T, U>`, what it is to ironclad second"
 	})),
 	...Array.from(text.matchAll(BARE_LIFETIME_REGEXP), (match) => ({
 		tag: STATIC_LIFETIME,
@@ -189,6 +186,11 @@ const OWNERSHIP_TYPES = new Map([
 	["FnOnce", "once"],
 	["Move", "move"]
 ]);
+
+// One of them anywhere in a type: it says who owns something.
+const OWNERSHIP_WRAPPER_REGEXP = new RegExp(
+	`(?<![\\w$.])(?:${[...OWNERSHIP_TYPES.keys()].join("|")})\\s*<`
+);
 
 const OWNERSHIP_TYPE_REGEXP = new RegExp(
 	`^\\s*(${[...OWNERSHIP_TYPES.keys()].join("|")})<([^]*)>\\s*(=?)\\s*$`
@@ -535,12 +537,13 @@ const typeFieldMarker = (written, key) => {
 
 module.exports = {
 	CELL_FIELD_REGEXP,
-	COMPILER_TAGS,
 	NODE_ONLY_CLASS_REGEXP,
 	OBJECT_SITE_TYPES,
+	OWNERSHIP_WRAPPER_REGEXP,
 	RAW_FIELD_REGEXP,
 	STATIC_LIFETIME,
 	WEAK_FIELD_REGEXP,
+	braceEnd,
 	compiledAsOf,
 	compiledValues,
 	countedClasses,

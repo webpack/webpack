@@ -41,7 +41,7 @@ const { addSites } = require("./sites");
  * @typedef {object} DynamicModule
  * @property {Uint8Array<ArrayBuffer>} binary the WebAssembly
  * @property {Uint8Array<ArrayBuffer>=} library the runtime and the library, when the program is a module of its own
- * @property {Map<Unit, Choice[]>=} choices for each file that asks for no mode, what became of its functions
+ * @property {Map<Unit, Choice[]>=} choices for each dynamic file, what became of its functions
  */
 
 /**

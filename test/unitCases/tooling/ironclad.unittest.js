@@ -5746,7 +5746,7 @@ describe("ironclad/subset", () => {
 		]);
 	});
 
-	it("refuses `@ironclad` followed by anything but a file's mode", () => {
+	it("refuses `@ironclad`, which types have replaced", () => {
 		expect(
 			checkSubset(
 				"/** @ironclad strict */\n/** @ironclad never */\nclass Loud {}\n/**\n * @ironclad false\n * @returns {boolean} no\n */\nconst no = () => false;\n",
@@ -5755,6 +5755,7 @@ describe("ironclad/subset", () => {
 				[`${line}:${column}`, rule, message].join(" ")
 			)
 		).toEqual([
+			"1:5 removed-marker `@ironclad strict` is gone: drop it, as types choose: what is typed with ownership is strict, the rest dynamic, and `--strict` or `--dynamic` decides for all",
 			"2:5 removed-marker `@ironclad never` is gone: write `@implements {NodeOnly}` on the class, or `@returns {CompiledAs<T, never>}` on the overload",
 			"5:4 removed-marker `@ironclad false` is gone: type it `CompiledAs<T, U>`, what it is to ironclad second"
 		]);

@@ -18,6 +18,7 @@ const { compileDynamic } = require("./index");
 
 /** @import { HostOptions } from "./host.js" */
 /** @import { DynamicOptions } from "./index.js" */
+/** @import { ProgramMode } from "./program.js" */
 
 /**
  * @param {unknown} exports a program's exports
@@ -46,12 +47,13 @@ const run = async (exports, name) => {
  * @param {string} file a CommonJS program's absolute path, whose exports are functions taking nothing
  * @param {DynamicOptions=} options how it is compiled
  * @param {HostOptions=} hostOptions how it is run
+ * @param {ProgramMode=} mode what its files are compiled as
  * @returns {Promise<string[]>} each function that differs, with both outcomes
  */
-const compareDynamic = async (file, options, hostOptions) => {
+const compareDynamic = async (file, options, hostOptions, mode) => {
 	const javascript = loadFresh(file);
 	const { exports, liveBlocks, liveCells } = instantiate(
-		await compileDynamic(await programUnits(file), options),
+		await compileDynamic(await programUnits(file, mode), options),
 		hostOptions
 	);
 	/** @type {string[]} */

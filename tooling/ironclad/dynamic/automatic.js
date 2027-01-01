@@ -6,7 +6,7 @@
 "use strict";
 
 /**
- * Chooses the mode of each function of a file that asks for none. One goes
+ * Chooses the mode of each function without ownership types. One goes
  * strict when its types are complete, it compiles, and a caller cannot tell:
  * it takes and gives numbers, strings and booleans, and reads and writes
  * nothing of its module but constants and functions chosen with it.
@@ -163,8 +163,7 @@ const NEEDS_TYPES =
 	"give each parameter and the result a type, `@param {number} name` and `@returns {string}`";
 const DECLARES_TYPE = /@(?:typedef|import|callback)\b/;
 // What compiles as something else than it runs as.
-const TRUSTED_TAGS =
-	/@(?:ironclad|overload|this|unsafe|template)\b|\bCompiledAs</;
+const TRUSTED_TAGS = /@(?:overload|this|unsafe|template)\b|\bCompiledAs</;
 // The type before a value in parentheses, which nothing checks.
 const CAST =
 	/\/\*\*[\s*]*@(?:type|satisfies)\b(?:[^*]|\*(?!\/))*\*\/(?=\s*\()/g;
@@ -476,7 +475,7 @@ class FilePlan {
 			if (TRUSTED_TAGS.test(comment) || TRUSTED_TAGS.test(text)) {
 				throw new Stays(
 					from,
-					"it has a tag strict code trusts: only a file marked `@ironclad strict` may"
+					"it has a tag strict code trusts: only a function typed with ownership may"
 				);
 			}
 			new FunctionReader(this, candidate).read(params);
@@ -1279,7 +1278,7 @@ const checkCompiled = async (plans, files) => {
 };
 
 /**
- * Splits the files of a program that ask for no mode.
+ * Splits the dynamic files of a program.
  * @param {Unit[]} units its files
  * @returns {Promise<{ units: Unit[], choices: Map<Unit, Choice[]> }>} them, the strict parts last, and what became of each such file's top-level functions
  */

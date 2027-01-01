@@ -264,15 +264,19 @@ const exportedNames = (filename) => {
 
 /**
  * @param {string} filename a TypeScript file's absolute path
- * @returns {Problem[]} what the strict mode has no way to say of it, each at the declaration it is about
+ * @param {string} compiled what the strict mode compiles of it, blank where plain code is
+ * @returns {Problem[]} what that mode has no way to say of it, each at the declaration it is about
  */
-const problemsOf = (filename) => {
+const problemsOf = (filename, compiled) => {
 	const file = convertedFile(filename, true);
 	if (file === undefined || file.problems.length === 0) return [];
 	const { code, edited, locations } = file;
 	const lines = new LocConverter(code, "javascript");
-	return file.problems.map(({ rule, at, owner, message }) => {
+	const compiledLines = compiled.split("\n");
+	return file.problems.flatMap(({ rule, at, owner, message }) => {
 		const { line, column } = lines.get(edited.placeOf(owner));
+		const text = compiledLines[line - 1];
+		if (text !== undefined && text.trim() === "") return [];
 		const written = locations.get(at);
 		return {
 			rule,

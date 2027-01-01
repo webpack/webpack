@@ -10340,7 +10340,7 @@ const checkLowered = (code, filename, statics, facts = emptyFacts()) => {
 	const locations = new LocConverter(code, "javascript");
 	/** @type {Problem[]} */
 	const problems = isTypeScript(filename)
-		? require("./typescript").problemsOf(filename)
+		? require("./typescript").problemsOf(filename, code)
 		: [];
 
 	/**
@@ -10579,6 +10579,7 @@ module.exports = {
 	foldedTableType,
 	forgetGenerics,
 	functionOf,
+	functionType,
 	importOf,
 	isStackTraceLimit,
 	isValueType,

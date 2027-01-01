@@ -107,7 +107,7 @@ describeCompiled("ironclad's choice of a mode for each function", () => {
 		expect(texts.dashed).toBe("strict");
 	}, 60000);
 
-	it("splits a module, and leaves the types of a file that asks for a mode alone", async () => {
+	it("splits a module", async () => {
 		const { compileDynamic } = require("../../../tooling/ironclad/dynamic");
 		const { instantiate } = require("../../../tooling/ironclad/dynamic/host");
 		const {
@@ -119,7 +119,6 @@ describeCompiled("ironclad's choice of a mode for each function", () => {
 			area: "strict",
 			doubled: "strict"
 		});
-		await expect(chosen("marked.js")).resolves.toEqual({});
 		const { exports } = instantiate(
 			await compileDynamic(
 				await programUnits(path.join(FIXTURES, "modules.js")),

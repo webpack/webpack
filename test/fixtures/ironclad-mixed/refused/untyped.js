@@ -1,5 +1,3 @@
-/** @ironclad strict */
-
 "use strict";
 
 const { format, halved } = require("../files/plain");

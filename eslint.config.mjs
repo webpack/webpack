@@ -7,7 +7,6 @@ import config, { monomorphicCache } from "eslint-config-webpack";
 import configs from "eslint-config-webpack/configs.js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
-import ironcladMarkers from "./tooling/ironclad/markers.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -30,14 +29,12 @@ function getSharedConfig(name) {
 	return sharedConfig;
 }
 
-// The JSDoc tags `eslint-config-webpack` defines, and ironclad's
-// `@ironclad`, a file's mode, which `tooling/ironclad` reads off the same comments.
+// The JSDoc tags `eslint-config-webpack` defines.
 const definedTags = [
 	...config
 		.flat(Infinity)
 		.filter((entry) => entry.rules && entry.rules["jsdoc/check-tag-names"])
-		.flatMap((entry) => entry.rules["jsdoc/check-tag-names"][1].definedTags),
-	...ironcladMarkers.COMPILER_TAGS
+		.flatMap((entry) => entry.rules["jsdoc/check-tag-names"][1].definedTags)
 ];
 
 /**

@@ -88,7 +88,7 @@ describeCompiled("ironclad's programs found by webpack", () => {
 
 		const units = await programUnits(
 			path.join(directory, "main.js"),
-			true,
+			"dynamic",
 			config
 		);
 		return {

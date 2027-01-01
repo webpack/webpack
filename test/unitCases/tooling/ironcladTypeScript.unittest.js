@@ -28,17 +28,17 @@ describeCompiled("ironclad's TypeScript", () => {
 
 	/**
 	 * @param {string} name a fixture
-	 * @param {boolean=} isDynamic whether files without a mode of their own are dynamic
-	 * @returns {Promise<Record<string, () => unknown>>} what it exports, as `--dynamic` compiles it
+	 * @param {"automatic" | "dynamic"=} mode what its files are compiled as
+	 * @returns {Promise<Record<string, () => unknown>>} what it exports
 	 */
-	const runMixed = async (name, isDynamic) => {
+	const runMixed = async (name, mode) => {
 		const { compileDynamic } = require("../../../tooling/ironclad/dynamic");
 		const { instantiate } = require("../../../tooling/ironclad/dynamic/host");
 		const {
 			programUnits
 		} = require("../../../tooling/ironclad/dynamic/program");
 
-		const units = await programUnits(path.join(FIXTURES, name), isDynamic);
+		const units = await programUnits(path.join(FIXTURES, name), mode);
 		const { exports } = instantiate(
 			await compileDynamic(units, { optimize: false, isSplit: true })
 		);
@@ -101,7 +101,7 @@ describeCompiled("ironclad's TypeScript", () => {
 	}, 240000);
 
 	it("mixes strict and dynamic files", async () => {
-		const { run, wrong } = await runMixed("mixed/entry.ts");
+		const { run, wrong } = await runMixed("mixed/entry.ts", "automatic");
 		expect(await run()).toEqual([6, 3, 2, "<5>", 2, 8]);
 		expect(await wrong()).toBe("TypeError");
 	}, 240000);

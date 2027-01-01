@@ -1,5 +1,3 @@
-/** @ironclad strict */
-
 "use strict";
 
 /** @import { NonZeroI32, f64, i32, u8 } from "../../../../tooling/ironclad/ironclad" */

@@ -16,15 +16,14 @@ const path = require("path");
 const { pathToFileURL } = require("url");
 const { isTypeScript, readSource } = require("../externals");
 const { graphOf } = require("./graph");
+const { LENT_REQUEST, OWNED_REQUEST, modesOf } = require("./modes");
 const { importKey, moduleOfText } = require("./modules");
+const { requestFor } = require("./surface");
 
 /** @import { Configuration } from "../../../" */
 /** @import { GraphFile } from "./graph.js" */
 /** @import { Unit } from "./lower.js" */
-
-// A file that asks for a mode itself, before its first statement.
-const PRAGMA =
-	/^(?:#!.*\n)?(?:\s|\/\/.*\n|\/\*(?:[^*]|\*(?!\/))*\*\/)*?\/\*\*\s*@ironclad\s+(dynamic|strict)\b/;
+/** @import { FileModes } from "./modes.js" */
 
 const NODE_LIBRARY = path.join(__dirname, "library", "node");
 
@@ -86,13 +85,10 @@ const OPTIONAL_FILES = new Map([
 ]);
 
 /**
- * @param {string} code a file's source
- * @returns {string} the mode it opens with, `@ironclad dynamic` or `@ironclad strict`, `""` for none
+ * What a program's files are compiled as: `automatic` by their types, `dynamic`
+ * and `strict` all of them, or as a function says of each path.
+ * @typedef {"automatic" | "dynamic" | "strict" | ((file: string) => "dynamic" | "strict")} ProgramMode
  */
-const modeOf = (code) => {
-	const found = PRAGMA.exec(code);
-	return found === null ? "" : found[1];
-};
 
 /**
  * @param {string} name a global of Node.js
@@ -230,21 +226,33 @@ const loadNodeLibrary = () => {
 
 /**
  * @param {GraphFile} entry a program's first file
+ * @returns {Set<GraphFile>} its own files
+ */
+const filesOf = (entry) => {
+	const files = new Set([entry]);
+	// Grows as it is read.
+	for (const { requests } of files) {
+		for (const { target } of requests) {
+			if (typeof target !== "string") files.add(target);
+		}
+	}
+	return files;
+};
+
+/**
+ * @param {GraphFile} entry a program's first file
  * @returns {NodeUses} what its files use
  */
 const nodeUses = (entry) => {
-	const files = new Set([entry]);
 	/** @type {NodeUses} */
 	const uses = { isAny: false, names: new Set() };
-	// The files grow as they are read.
-	for (const { globals, requests } of files) {
+	for (const { globals, requests } of filesOf(entry)) {
 		for (const name of globals) {
 			uses.names.add(name);
 			if (GLOBALS.has(name)) uses.isAny = true;
 		}
 		for (const { target } of requests) {
 			if (typeof target === "string") uses.isAny = true;
-			else files.add(target);
 		}
 	}
 	return uses;
@@ -254,7 +262,7 @@ const nodeUses = (entry) => {
  * What a file is compiled as: itself, what a module imports instead of one that
  * is no module, or what makes a global.
  * @typedef {object} Part
- * @property {"file" | "bridge" | "json" | "missing" | "global"} kind which
+ * @property {"file" | "owned" | "lent" | "bridge" | "json" | "missing" | "global"} kind which, `owned` for the strict part of a file that has both, `lent` for the functions of it that one calls
  * @property {GraphFile | undefined} file the file
  * @property {string} name the module of Node.js there is none of here, or the global
  */
@@ -265,17 +273,17 @@ const nodeUses = (entry) => {
 class ProgramUnits {
 	/**
 	 * @param {Map<string, GraphFile>} library the modules of Node.js the library has
-	 * @param {boolean} isDynamic whether a file that asks for no mode is dynamic
+	 * @param {(file: GraphFile) => FileModes | "dynamic" | "strict"} modeOf what a file is compiled as
 	 * @param {Set<string>} names what the program names of Node.js
 	 */
-	constructor(library, isDynamic, names) {
+	constructor(library, modeOf, names) {
 		/** @type {Map<string, GraphFile>} */
 		this.library = library;
 		/** @type {Map<GraphFile, string>} */
 		this.libraryNames = new Map();
 		for (const [name, file] of library) this.libraryNames.set(file, name);
-		/** @type {boolean} */
-		this.isDynamic = isDynamic;
+		/** @type {(file: GraphFile) => FileModes | "dynamic" | "strict"} */
+		this.modeOf = modeOf;
 		/** @type {Set<string>} */
 		this.names = names;
 		// The place of each part, by its kind and then what it is of.
@@ -311,12 +319,19 @@ class ProgramUnits {
 
 	/**
 	 * @param {GraphFile} file a file of code
-	 * @returns {boolean} whether the strict mode compiles it
+	 * @returns {FileModes | null} its parts, `null` for one that is dynamic as it is written
 	 */
-	isStrict(file) {
-		if (this.libraryNames.has(file)) return false;
-		const mode = modeOf(file.code);
-		return this.isDynamic ? mode === "strict" : mode !== "dynamic";
+	modesOf(file) {
+		if (this.libraryNames.has(file)) return null;
+		const mode = this.modeOf(file);
+		if (mode === "dynamic") return null;
+		if (mode !== "strict") return mode;
+		const isConverted = isTypeScript(file.file);
+		return {
+			mode,
+			owned: isConverted ? readSource(file.file) : file.code,
+			dynamic: ""
+		};
 	}
 
 	/**
@@ -330,7 +345,7 @@ class ProgramUnits {
 		return this.placeOf(
 			file.kind === "json"
 				? "json"
-				: file.kind === "module" && !this.isStrict(file)
+				: file.kind === "module" && this.modesOf(file) === null
 					? "file"
 					: "bridge",
 			file
@@ -414,6 +429,12 @@ class ProgramUnits {
 			};
 		}
 		const { code, file: at, kind: is } = /** @type {GraphFile} */ (file);
+		if (kind === "owned") {
+			return this.ownedUnit(/** @type {GraphFile} */ (file));
+		}
+		if (kind === "lent") {
+			return { code: "module.exports = {};", file: at, goal: "commonjs" };
+		}
 		if (kind === "json") {
 			return {
 				code: moduleOfText(code, "json"),
@@ -467,13 +488,16 @@ class ProgramUnits {
 	fileUnit(file) {
 		const libraryName = this.libraryNames.get(file);
 		const isLibrary = libraryName !== undefined;
-		const mode = modeOf(file.code);
-		const isStrict = this.isStrict(file);
+		const modes = this.modesOf(file);
+		const isStrict = modes !== null && modes.mode === "strict";
 		// Each mode has its own JavaScript for one, a strict one's without modules.
-		const isConverted = isStrict && isTypeScript(file.file);
-		const code = isConverted ? readSource(file.file) : file.code;
+		const isConverted = modes !== null && isTypeScript(file.file);
+		const code =
+			modes === null ? file.code : isStrict ? modes.owned : modes.dynamic;
 		const goal =
-			isLibrary || isStrict || file.kind !== "module" ? "commonjs" : "module";
+			isLibrary || modes !== null || file.kind !== "module"
+				? "commonjs"
+				: "module";
 		if (!isLibrary && !isStrict) {
 			for (const name of file.globals) {
 				if (GLOBALS.has(name)) this.placeOf("global", name);
@@ -502,6 +526,10 @@ class ProgramUnits {
 				requires.set(request, this.placeOf("missing", found));
 			}
 		}
+		if (modes !== null && modes.mode === "mixed") {
+			requires.set(OWNED_REQUEST, this.placeOf("owned", file));
+			requires.set(LENT_REQUEST, this.placeOf("lent", file));
+		}
 		return {
 			code:
 				isLibrary && isBuiltin(libraryName)
@@ -513,11 +541,15 @@ class ProgramUnits {
 			resolves: file.resolves,
 			imports,
 			isLibrary,
-			...(isTypeScript(file.file) && {
-				origin: require("../typescript").originOf(file.file)
-			}),
+			...(isTypeScript(file.file) &&
+				!isConverted && {
+					origin: require("../typescript").originOf(file.file)
+				}),
 			isStrict,
-			isAutomatic: !isLibrary && mode === "" && this.isDynamic,
+			...(isStrict && { isRewritten: modes.isRewritten === true }),
+			isAutomatic: !isLibrary && !isStrict,
+			...(modes !== null &&
+				modes.mode === "mixed" && { owned: this.placeOf("owned", file) }),
 			...(goal === "module" && {
 				meta: path.isAbsolute(file.file)
 					? {
@@ -530,15 +562,39 @@ class ProgramUnits {
 			isImported: this.placeOf("file", file) !== 0
 		};
 	}
+
+	/**
+	 * @param {GraphFile} file a file with both parts
+	 * @returns {Unit} the strict one
+	 */
+	ownedUnit(file) {
+		const { owned } = /** @type {FileModes} */ (this.modesOf(file));
+		/** @type {Map<string, number>} */
+		const requires = new Map();
+		for (const { request, target } of file.requests) {
+			if (!request.startsWith(".") || typeof target === "string") continue;
+			requires.set(request, this.placeOf("file", target));
+		}
+		// What it takes of its own file is what the dynamic part lends it.
+		requires.set(requestFor(file.file, file.file), this.placeOf("lent", file));
+		return {
+			code: owned,
+			file: file.file,
+			goal: "commonjs",
+			requires,
+			isStrict: true,
+			isRewritten: true
+		};
+	}
 }
 
 /**
  * @param {string} file a program's absolute path
- * @param {boolean=} isDynamic whether a file that asks for no mode is dynamic; true by default
+ * @param {ProgramMode=} mode what its files are compiled as, `dynamic` by default
  * @param {Configuration=} config a webpack configuration to find and load its files with
  * @returns {Promise<Unit[]>} its files, itself first; what cannot be found throws when it is required
  */
-const programUnits = async (file, isDynamic = true, config = {}) => {
+const programUnits = async (file, mode = "dynamic", config = {}) => {
 	const [entry] = await graphOf([file], {
 		config,
 		globals: new Set([
@@ -547,9 +603,17 @@ const programUnits = async (file, isDynamic = true, config = {}) => {
 		])
 	});
 	const { isAny, names } = nodeUses(entry);
+	/** @type {Map<GraphFile, FileModes>} */
+	const modes =
+		mode === "automatic" ? await modesOf(filesOf(entry)) : new Map();
 	const units = new ProgramUnits(
 		isAny ? await loadNodeLibrary() : new Map(),
-		isDynamic,
+		(item) =>
+			typeof mode === "function"
+				? mode(item.file)
+				: mode === "automatic"
+					? modes.get(item) || "dynamic"
+					: mode,
 		names
 	);
 	units.placeOf("file", entry);

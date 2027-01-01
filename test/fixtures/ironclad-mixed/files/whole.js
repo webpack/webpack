@@ -1,5 +1,3 @@
-/** @ironclad strict */
-
 /** @import { i32 } from "../../../../tooling/ironclad/ironclad" */
 
 /**

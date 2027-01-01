@@ -1,4 +1,3 @@
-/** @ironclad strict */
 import type {
 	i32,
 	f64,

@@ -1,5 +1,3 @@
-/** @ironclad strict */
-
 "use strict";
 
 /** @import { MutablyBorrowed, Mutable, Weak } from "../../../../tooling/ironclad/ironclad" */

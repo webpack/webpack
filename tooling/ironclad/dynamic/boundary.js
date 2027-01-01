@@ -47,6 +47,7 @@ const {
 
 const { Field, Flag, NodeType, Part } = syntax.parser;
 
+/** @import { SyntaxTree } from "../../../lib/javascript/syntax-core.js" */
 /** @import { JavascriptPath } from "../../../lib/javascript/syntax-parser.js" */
 /** @import { Facts, Signature } from "../typecheck.js" */
 /** @import { Exposure } from "../compile.js" */
@@ -65,7 +66,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {FieldPlan[]} fields their fields, by number
  * @property {Exposure} exposure what the strict compiler is told of them
  * @property {string[]} adapters the functions written for this, which the compiler may refuse
- * @property {Set<string>} careful the strict parts of files that ask for no mode, by path
+ * @property {Set<string>} careful the strict twins of functions in dynamic files, by path
  * @property {number} watched how many built-ins those call
  * @property {string} key what decides all of it
  */
@@ -191,7 +192,7 @@ const membersOf = (site, node) => {
 };
 
 /**
- * @param {JavascriptPath} site the path
+ * @param {JavascriptPath | SyntaxTree} site the path
  * @param {number} node a node
  * @returns {string | null} what it requires, when it is `require` of a literal
  */
@@ -213,7 +214,7 @@ const requestOf = (site, node) => {
 };
 
 /**
- * @param {JavascriptPath} site the path
+ * @param {JavascriptPath | SyntaxTree} site the path
  * @param {number} pattern what a `require` is bound to
  * @returns {[string, string][] | null} each exported name it takes with its local one, `null` when it is no `{ a, b: c }`
  */
@@ -624,7 +625,11 @@ const takeDynamic = (
 ) => {
 	const directory = path.dirname(units[0].file);
 	/** @type {Map<string, string>} */
-	const redirects = new Map();
+	const redirects = new Map(
+		units.flatMap(({ isRewritten, file, code }) =>
+			isRewritten === true ? [[redirectKey("", file), code]] : []
+		)
+	);
 	const { imported } = surface;
 	// What each strict file does for the dynamic side, by its place.
 	/** @type {string[][]} */
@@ -634,8 +639,8 @@ const takeDynamic = (
 	// Each strict file with its classes exported by the names `overlayOf` gives them.
 	/** @type {[string, string][]} */
 	const exportingClasses = [];
-	for (const { file, code } of units) {
-		const read = strict.get(file);
+	for (const { file, code, isStrict } of units) {
+		const read = isStrict ? strict.get(file) : undefined;
 		if (read === undefined || read.classes.size === 0) continue;
 		const names = [...read.classes.keys()].map(
 			(name) => `module.exports.strict$${name} = ${name};`
@@ -787,16 +792,20 @@ const takeDynamic = (
 	};
 
 	for (const [place, unit] of units.entries()) {
-		const file = strict.get(unit.file);
+		const file = unit.isStrict ? strict.get(unit.file) : undefined;
 		if (file === undefined) continue;
 		// By its place, what this file takes of each dynamic one.
 		/** @type {Map<number, Taken>} */
 		const takings = new Map();
 		for (const required of file.requires) {
-			const { request, names, start } = required;
+			const { request, names, type, start } = required;
 			const at = unit.requires && unit.requires.get(request);
 			if (at === undefined) continue;
-			if (units[at].isStrict) {
+			// Without types, what it takes of a file with both parts is owned.
+			if (
+				units[at].isStrict ||
+				(units[at].owned !== undefined && type === null)
+			) {
 				steps[place].push(`require(${JSON.stringify(request)});`);
 				continue;
 			}
@@ -1025,7 +1034,9 @@ const planBoundary = (units) => {
 	 * @returns {void}
 	 */
 	const use = (place, names) => {
-		const file = strict.get(units[place].file);
+		const file = units[place].isStrict
+			? strict.get(units[place].file)
+			: undefined;
 		const before = used[place];
 		if (file === undefined || before === null) return;
 		const after = names === null ? null : new Set([...before, ...names]);
@@ -1038,7 +1049,8 @@ const planBoundary = (units) => {
 			const { requires } = units[place];
 			const at = requires && requires.get(from.request);
 			if (at === undefined) continue;
-			use(at, from.name === MODULE_EXPORT ? null : new Set([from.name]));
+			const { owned = at } = units[at];
+			use(owned, from.name === MODULE_EXPORT ? null : new Set([from.name]));
 		}
 	};
 	// The program's first file gives its exports to whoever runs it.
@@ -1170,7 +1182,9 @@ const finishBoundary = (
 			surface.added[place].length > 0 ||
 			plans.some((plan) => plan.place === place);
 		const added = isChanged ? surface.overlayOf(place, callbacksFile) : "";
-		if (isChanged) redirects.set(redirectKey("", file), `${code}\n${added}`);
+		if (isChanged) {
+			redirects.set(redirectKey("", file), `${code}\n${added}`);
+		}
 		sources.push(file, code, added);
 		const taken = exported.flatMap(({ name, origin, adapter }) =>
 			origin !== undefined && origin.file === file && adapter === undefined
@@ -1290,4 +1304,11 @@ const exportedAs = (file, local) => {
 	return name;
 };
 
-module.exports = { planBoundary, readStrict, takeDynamic };
+module.exports = {
+	CAST_REGEXP,
+	planBoundary,
+	readStrict,
+	requestOf,
+	takeDynamic,
+	takenBy
+};

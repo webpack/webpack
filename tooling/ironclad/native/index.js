@@ -199,16 +199,19 @@ const buildNative = (
 };
 
 /**
- * Builds a program of plain JavaScript.
+ * Builds a program, each part of it as its types say.
  * @param {string} file its first file's absolute path
  * @param {string} output the program
  * @param {NativeOptions=} options how
  * @returns {Promise<void>} once it is built
  */
 const buildProgram = async (file, output, options = {}) => {
-	const { binary } = await compileDynamic(await programUnits(file), {
-		tellsCalls: options.isDebugged
-	});
+	const { binary } = await compileDynamic(
+		await programUnits(file, "automatic"),
+		{
+			tellsCalls: options.isDebugged
+		}
+	);
 	const sources = sourcesOf(binary);
 	buildNative(
 		binary,

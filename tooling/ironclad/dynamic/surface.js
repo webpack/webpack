@@ -312,8 +312,8 @@ class Surface {
 		// Each strict class, by its name, with its file's place.
 		/** @type {Map<string, number>} */
 		this.declared = new Map();
-		for (const [place, { file }] of units.entries()) {
-			const read = strict.get(file);
+		for (const [place, { file, isStrict }] of units.entries()) {
+			const read = isStrict ? strict.get(file) : undefined;
 			if (read === undefined) continue;
 			for (const name of read.classes.keys()) this.declared.set(name, place);
 		}

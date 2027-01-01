@@ -1,5 +1,3 @@
-/** @ironclad dynamic */
-
 "use strict";
 
 // What does not fit a strict type is thrown as a `TypeError`, by a message

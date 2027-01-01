@@ -64,8 +64,6 @@ const BUILT_IN_GENERICS = new Set([
 
 // The types `ironclad.d.ts` declares are known by name in every file.
 const DECLARATIONS = /(?:^|\/)ironclad(?:\.d\.ts)?$/;
-// What the compiler reads of a JSDoc in a TypeScript file: no types.
-const KEPT_TAG = /@ironclad\s+[^\n*]+/g;
 const MODIFIERS_KEPT = new Set(["async", "get", "set", "static"]);
 const WORD = /[\w$]/;
 
@@ -158,8 +156,6 @@ class Converter {
 		this.className = "";
 		/** @type {Set<string>} the file's types and enums, each after the namespaces around it */
 		this.declared = new Set();
-		/** @type {Map<number, number>} where the `export` before a declaration is, by where that starts */
-		this.exportStarts = new Map();
 		/** @type {Map<string, string[]>} the JSDoc of each signature of a function not met yet, by its name */
 		this.overloads = new Map();
 		/** @type {string} the namespace the one visited next is exported from, `""` for none */
@@ -354,38 +350,17 @@ class Converter {
 	/**
 	 * @param {string[]} tags a JSDoc's tags
 	 * @param {boolean} isLine whether it goes on one line, as where no line may end
-	 * @param {number=} at the declaration it is of
 	 * @returns {string} the JSDoc, `""` for no tags
 	 */
-	doc(tags, isLine, at) {
-		const all = [...tags, ...(at === undefined ? [] : this.keptTags(at))];
-		if (all.length === 0) return "";
+	doc(tags, isLine) {
+		if (tags.length === 0) return "";
 		// A string of a type may hold what ends a comment.
-		const safe = all.map((tag) => tag.replace(/\*\//g, "*\\/"));
+		const safe = tags.map((tag) => tag.replace(/\*\//g, "*\\/"));
 		return isLine
 			? `/** ${safe.join(" ")} */ `
 			: safe.length === 1
 				? `/** ${safe[0]} */\n`
 				: `/**\n${safe.map((tag) => ` * ${tag}\n`).join("")} */\n`;
-	}
-
-	/**
-	 * @param {number} at where a declaration starts
-	 * @returns {string[]} the tags for the compiler in the JSDoc right before it
-	 */
-	keptTags(at) {
-		const exported = this.exportStarts.get(at);
-		if (exported !== undefined) at = exported;
-		for (let i = this.comments.length - 1; i >= 0; i--) {
-			const { start, end, type } = this.comments[i];
-			if (end > at) continue;
-			if (this.skip(end) !== at) return [];
-			const text = this.source.slice(start, end);
-			if (type === "Block" && text.startsWith("/**")) {
-				return Array.from(text.matchAll(KEPT_TAG), ([tag]) => tag.trim());
-			}
-		}
-		return [];
 	}
 
 	/**
@@ -436,24 +411,10 @@ class Converter {
 	 * @returns {void}
 	 */
 	convertComments() {
-		const first = this.list(Field.body, this.root)[0];
-		const limit =
-			first === undefined ? this.source.length : this.site.start(first);
 		for (const { start, end, type } of this.comments) {
 			const text = this.source.slice(start, end);
 			if (type !== "Block" || !text.startsWith("/**")) continue;
-			// The mode a file asks for is read before its first statement.
-			const mode =
-				end <= limit ? /@ironclad\s+(?:dynamic|strict)\b/.exec(text) : null;
-			this.replace(
-				start,
-				end,
-				mode !== null
-					? `/** ${mode[0]} */`
-					: text.includes("\n")
-						? "/*\n*/"
-						: "/* */"
-			);
+			this.replace(start, end, text.includes("\n") ? "/*\n*/" : "/* */");
 		}
 	}
 
@@ -698,8 +659,6 @@ class Converter {
 						at: start,
 						isLine: false
 					});
-				} else {
-					this.replace(start, start, this.doc([], false, start));
 				}
 				this.visit(expression);
 				this.end(node);
@@ -1237,11 +1196,7 @@ class Converter {
 				this.replace(
 					place,
 					place,
-					this.doc(
-						[`@type {${this.type(annotation, site.start(id))}}`],
-						isHead,
-						place
-					)
+					this.doc([`@type {${this.type(annotation, site.start(id))}}`], isHead)
 				);
 				this.docPlaces.set(init, { at: -1, isLine: false });
 			} else if (isFunction && !isHead) {
@@ -1252,10 +1207,8 @@ class Converter {
 			) {
 				// JSDoc says it of the variable, which it marks: `@satisfies {Mutable<T>}`.
 				const tag = `@satisfies {${this.printer.print(this.at(Field.typeAnnotation, init))}}`;
-				this.replace(place, place, this.doc([tag], false, place));
+				this.replace(place, place, this.doc([tag], false));
 				this.satisfied.add(init);
-			} else if (!isHead) {
-				this.replace(place, place, this.doc([], false, place));
 			}
 			if (isFunction && !isHead) this.writeFunctionDoc(init);
 			if (isSplit && i > 0) this.replace(place, place, `${kind} `);
@@ -1502,7 +1455,7 @@ class Converter {
 			place.at,
 			place.at,
 			...overloads,
-			this.doc(tags, place.isLine, place.at)
+			this.doc(tags, place.isLine)
 		);
 	}
 
@@ -1608,7 +1561,7 @@ class Converter {
 		if (site.type(node) === NodeType.ClassDeclaration) {
 			const place = this.docPlaces.get(node);
 			const at = place === undefined ? start : place.at;
-			this.replace(at, at, this.doc(tags, false, at));
+			this.replace(at, at, this.doc(tags, false));
 		}
 		this.dropModifiers(start, this.find(start, "class", site.start(body)));
 		this.erase(this.at(Field.typeParameters, node));
@@ -1798,7 +1751,7 @@ class Converter {
 		this.replace(
 			site.start(member),
 			site.end(member),
-			this.doc(this.functionTags(value), false, site.start(member)),
+			this.doc(this.functionTags(value), false),
 			{
 				text: name,
 				at: site.start(this.at(Field.key, member))
@@ -1852,8 +1805,7 @@ class Converter {
 							site.flag(Flag.optional, member) ? `(${type}) | undefined` : type
 						}}`
 					],
-					false,
-					start
+					false
 				)
 			);
 		} else if (FUNCTION_TYPES.has(site.type(value))) {
@@ -1907,8 +1859,7 @@ class Converter {
 				? ""
 				: this.doc(
 						[`@type {${isOptional ? `(${printed}) | undefined` : printed}}`],
-						true,
-						site.start(member)
+						true
 					);
 		if (value !== 0) {
 			this.checkInitializer(member, fn);
@@ -2619,7 +2570,6 @@ class Converter {
 			this.visitExportList(node);
 			return;
 		}
-		this.exportStarts.set(site.start(inner), start);
 		if (
 			this.isAmbient(inner) &&
 			site.type(inner) !== NodeType.TSEnumDeclaration
@@ -2869,7 +2819,6 @@ class Converter {
 		const start = site.start(node);
 		const inner = this.at(Field.declaration, node);
 		const type = site.type(inner);
-		this.exportStarts.set(site.start(inner), start);
 		if (this.isAmbient(inner)) {
 			this.replace(start, site.start(inner));
 			this.visit(inner);

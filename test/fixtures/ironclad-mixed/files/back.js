@@ -1,4 +1,3 @@
-/** @ironclad strict */
 /** @import { i32 } from "../../../../tooling/ironclad/ironclad" */
 
 const { step } = /** @type {{ step: (value: i32) => i32 }} */ (
