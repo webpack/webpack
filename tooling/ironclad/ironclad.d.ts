@@ -83,8 +83,11 @@ export type Borrowed<T, _Lifetime extends string = never> = T extends
 export type MutablyBorrowed<T, _Lifetime extends string = never> = T;
 /** Rust's `let mut`: a variable that is assigned again, or written through. */
 export type Mutable<T, _Lifetime extends string = never> = T;
-/** A parameter that takes the value over, Rust's default, written out. */
-export type Owned<T, _Lifetime extends string = never> = T;
+/**
+ * Rust's `Parser<'a>`: an object that is owned, and borrows what `"a"` names, or
+ * `"static"` for what lives as long as the program. Owning alone is the default: write `T`.
+ */
+export type Owned<T, _Lifetime extends string> = T;
 /** Rust's `Rc<T>`: one of many owners, the last of which frees the value. */
 export type ReferenceCounted<T> = T;
 /** Rust's `Weak<T>`: knows the value and does not keep it alive, a child's `parent`. */

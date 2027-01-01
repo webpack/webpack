@@ -25,7 +25,7 @@ class Watcher {
 const registry = new Set();
 
 /**
- * @param {Owned<Watcher>} watcher owned by the registry from now on
+ * @param {Watcher} watcher owned by the registry from now on
  */
 const register = (watcher) => {
 	registry.add(watcher);

@@ -24,8 +24,14 @@ const REMOVED_MARKERS = new Map([
 		"drop",
 		"write the method as `[Symbol.dispose]() {…}`, run by `x[Symbol.dispose]()` or by `using x = …` at the scope's end"
 	],
-	["m", "type it `Owned<T>`, or cast a closure to `Move<F>`"],
-	["move", "type it `Owned<T>`, or cast a closure to `Move<F>`"],
+	[
+		"m",
+		"drop it, as what says nothing is moved, or cast a closure to `Move<F>`"
+	],
+	[
+		"move",
+		"drop it, as what says nothing is moved, or cast a closure to `Move<F>`"
+	],
 	["mut", "type it `Mutable<T>`"],
 	["o", "type it `Once<F>`"],
 	["once", "type it `Once<F>`"],
@@ -106,6 +112,41 @@ const mutableParameters = (text) => {
 };
 
 /**
+ * @param {string} text a JSDoc comment's text
+ * @returns {{ tag: string, at: number, hint: string }[]} each `Owned<T>` that names no lifetime: owning is what a type says on its own, as in Rust
+ */
+const plainOwned = (text) => {
+	/** @type {{ tag: string, at: number, hint: string }[]} */
+	const found = [];
+	for (const match of text.matchAll(/@[a-z]+\s*(?=\{)/gi)) {
+		const open = match.index + match[0].length;
+		const end = braceEnd(text, open);
+		if (end === -1) continue;
+		const type = text.slice(open, end);
+		for (const owned of type.matchAll(/\bOwned\s*</g)) {
+			let depth = 1;
+			let hasLifetime = false;
+			for (let i = owned.index + owned[0].length; depth > 0; i++) {
+				const char = type[i];
+				if (char === undefined) break;
+				if ("<({[".includes(char)) depth++;
+				// An arrow's `=>` closes no type argument.
+				else if (char === ">" && type[i - 1] === "=") continue;
+				else if (">)}]".includes(char)) depth--;
+				else if (char === "," && depth === 1) hasLifetime = true;
+			}
+			if (hasLifetime) continue;
+			found.push({
+				tag: "Owned<T>",
+				at: open + owned.index,
+				hint: 'write `T` alone, which is owned as in Rust, or name what it borrows, `Owned<T, "a">`'
+			});
+		}
+	}
+	return found;
+};
+
+/**
  * Each ownership tag a comment still writes, which a type has replaced.
  * @param {string} text a JSDoc comment's text
  * @returns {{ tag: string, at: number, hint: string }[]} each tag as written, where its `@` is, and the type to write instead
@@ -129,7 +170,8 @@ const removedMarkers = (text) => [
 		at: match.index + match[0].indexOf("'"),
 		hint: 'name it as its type\'s second argument, `RefCell<T, "static">`'
 	})),
-	...mutableParameters(text)
+	...mutableParameters(text),
+	...plainOwned(text)
 ];
 
 // Ownership written as a type, `@param {Borrowed<T>} p`, as Rust writes `&T`:

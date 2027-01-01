@@ -6,7 +6,7 @@
 const owner = { children: /** @type {{ id: number }[]} */ ([]) };
 
 /**
- * @param {Owned<{ id: number }>} child owned by `owner` from now on
+ * @param {{ id: number }} child owned by `owner` from now on
  */
 const adopt = (child) => {
 	owner.children.push(child);

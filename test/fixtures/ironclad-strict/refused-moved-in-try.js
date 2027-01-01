@@ -4,7 +4,7 @@
 // a use there is E0382, whichever call threw.
 
 /**
- * @param {Owned<i32[]>} list a list, taken
+ * @param {i32[]} list a list, taken
  * @returns {i32} how many it has
  */
 const take = (list) => {

@@ -21,6 +21,12 @@ const empty = (list) => {
 	list.length = 0;
 };
 
+/**
+ * @param {Owned<{ size: number }>} input taken over
+ * @returns {Owned<number[], "a">} a list, with a lifetime
+ */
+const taken = (input) => [input.size];
+
 /** @shared @drop */
 class Node {}
 
@@ -30,7 +36,7 @@ module.exports.run = () => {
 		const list = [new Node()];
 		/** @cell @once @m */
 		const done = () => list.length;
-		empty([1]);
+		empty(taken({ size: 1 }));
 		fill({ size: done() }, { size: i });
 	}
 };

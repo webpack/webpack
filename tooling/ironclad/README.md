@@ -508,7 +508,7 @@ is any:
 ```text
 compiler.js
   13:27  error[E0594]  `normalizeOptions` wrote through `options` in 3 calls, but `Borrowed<T>` is read-only; type it `MutablyBorrowed<T>` or stop writing  mutated-borrow
-  24:18  error[E0521]  `measure` kept 3 objects it only borrowed as `module`; a borrow ends with the call — take it as `Owned<T>` or let go of it   kept-borrow
+  24:18  error[E0521]  `measure` kept 3 objects it only borrowed as `module`; a borrow ends with the call — type it `T`, which takes it over, or let go of it   kept-borrow
   65:18  warning       3 objects of 3 allocated here outlived the run, held by a closure; release them, type what keeps them `Owned<T, "static">`, …  leak
 
 ✖ 3 problems (2 errors, 1 warning)
@@ -559,8 +559,7 @@ outside a type, is refused with what to write instead.
 **Defaults**, when nothing is written, are Rust's:
 
 - a value is owned by whoever made it, so it must be freed by the end;
-- a parameter is taken by value — an implicit `Owned<T>`, reported as
-  `move (default)` — a callback's included, so one handed borrowed values says
+- a parameter is taken by value, reported as `move (default)` — a callback's included, so one handed borrowed values says
   so: `items.forEach(/** @param {Borrowed<Item>} item */ (item) => …)`.
 
 **Declarations.** As in Rust, ownership goes on the declaration — `mut` on the
@@ -581,7 +580,7 @@ const counts = new Map();
 | `Mutable<T>`           | `let mut` | — without it, a binding written through                         |
 | `Once<F>`              | `FnOnce`  | the function it declares is called more than once               |
 
-A move is the callee's to declare, in its signature (`Owned<T>` below). A
+A move is the callee's to declare, in its signature (`T` below). A
 built-in's is known: an array's `push` and `splice`, `Map#set` and `Set#add` take
 their value by value, as `Vec::push(T)` does, so what a module-level container
 still holds after `dispose()` is an unreleased move.
@@ -720,7 +719,7 @@ once, before it is let go of — collected, or still alive after the entry's
 is reported where the instance was made; a method called after the drop, or the
 drop run again, is E0382, as Rust's `drop(x); x.f()` and `drop(x); drop(x)`
 are, reported where it was called: the stack frame of the call is mapped back
-through the inserted text. An `Owned<T>` parameter hands the duty to drop to its
+through the inserted text. A moved-in parameter hands the duty to drop to its
 new owner.
 
 **Module-level bindings.** A module's own binding is Rust's `static`: building it
@@ -744,13 +743,13 @@ class's field, as `RefCell` is one struct's field type: another class's field
 of the same name is not lifted, which the run tells by the object's class.
 
 **Parameters.** Typed in the function's JSDoc — Rust moves on `let b = a` and
-when passing by value, so `Owned<T>` fits both places:
+when passing by value, so what says nothing is moved:
 
 ```js
 /**
  * @param {Borrowed<Input>} input read
  * @param {MutablyBorrowed<Output>} output written
- * @param {Owned<Child>} child kept
+ * @param {Child} child kept
  * @param {Borrowed<Item[], "a">} items handed back
  * @returns {Borrowed<Item, "a">} one of them
  */
@@ -760,7 +759,7 @@ when passing by value, so `Owned<T>` fits both places:
 | ----------------------- | -------- | ------------------------------------------------------------------------------- |
 | `Borrowed<T>`           | `&T`     | the function keeps it, writes to it at any depth, or it is mutably lent         |
 | `MutablyBorrowed<T>`    | `&mut T` | the function keeps it, or anyone else borrows it while it is lent               |
-| `Owned<T>`              | `T`      | still alive after the owner's `dispose()`, or moved while borrowed              |
+| `T`                     | `T`      | still alive after the owner's `dispose()`, or moved while borrowed              |
 | `Once<F>`               | `FnOnce` | called more than once per call — or, on a function value, more than once at all |
 | `Borrowed<T, "static">` |          | may be kept                                                                     |
 | `Borrowed<T, "a">`      |          | may be kept when `@returns` names `'a`: it was handed back                      |

@@ -42,7 +42,7 @@ type Mutable<
 > = import("./tooling/ironclad/ironclad").Mutable<T, _Lifetime>;
 type Owned<
 	T,
-	_Lifetime extends string = never
+	_Lifetime extends string
 > = import("./tooling/ironclad/ironclad").Owned<T, _Lifetime>;
 type ReferenceCounted<T> =
 	import("./tooling/ironclad/ironclad").ReferenceCounted<T>;

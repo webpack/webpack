@@ -30,7 +30,8 @@ Step 1 settles the annotations' own design before any is added, in this order:
 3. Done: no `Unsafe<T>`, as Rust's `unsafe` marks a block or a function, not a type.
    `usize` for a length, offset or index, `isize` for one that may be `-1`, `i32` for
    any other whole number: a native binary may then make them 64 bits wide.
-4. Keep `Owned<T>` only for `Owned<T, "static">`, as owning is the default.
+4. Done: `Owned<T>` needs a lifetime, `Owned<T, "a">` as Rust's `Parser<'a>` and
+   `Owned<T, "static">`; owning alone is the default, so it is written `T`.
 5. Keep `Once<F>`, `Move<F>` and `WeakReference<T>` for the leak fixes.
 
 What the compiler does today:

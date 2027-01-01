@@ -350,7 +350,7 @@ describe("ironclad/instrument", () => {
 
 	it("hands a moved parameter over untouched", () => {
 		const code = wrap(
-			"/** @param {Owned<Node>} child taken */\nfunction adopt(child) {}"
+			"/** @param {Node} child taken */\nfunction adopt(child) {}"
 		);
 		expect(code).toMatch(/child = __ironclad\.take\(child, \d+\);/);
 		const loan = ironcladRuntime.loans[ironcladRuntime.loans.length - 1];
@@ -6454,14 +6454,14 @@ describe("ironclad/ownership types", () => {
 		]);
 		expect([
 			typeMarker("@type {Mutable<number[]>}"),
-			typeMarker("@type {Owned<Node>}"),
+			typeMarker('@type {Owned<Node, "static">}'),
 			typeMarker("@type {number}"),
 			typeMarker("@type {Borrowed<number"),
 			typeMarker("no type")
 		]).toEqual(["mut", "move", null, null, null]);
 		expect([
 			withoutOwnership("Borrowed<Map<string, Node>>"),
-			withoutOwnership("MutablyBorrowed<Owned<T>>="),
+			withoutOwnership('MutablyBorrowed<Owned<T, "a">>='),
 			withoutOwnership("Cell<boolean>"),
 			// Two wrappers in a union are no one wrapper around it.
 			withoutOwnership("Borrowed<A> | Borrowed<B>")

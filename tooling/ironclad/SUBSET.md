@@ -771,7 +771,6 @@ control-flow graph, with rustc's codes:
 | Written                                           | Rust        | Means                                                     |
 | ------------------------------------------------- | ----------- | --------------------------------------------------------- |
 | a parameter that says nothing                     | `x: T`      | taken by move: the callee owns, may write and releases it |
-| `@param {Owned<T>} x`                             | `x: T`      | the same, said                                            |
 | `@param {Borrowed<T>} x`                          | `x: &T`     | lent read-only                                            |
 | `@param {MutablyBorrowed<T>} x`                   | `x: &mut T` | lent writable                                             |
 | a method that writes `this`                       | `&mut self` | inferred; else `&self`                                    |
@@ -1002,8 +1001,8 @@ first, as Rust drops its locals; a throw runs it while it unwinds. It takes a
 new instance, a call's or a local's moved in; any other value would drop what
 another owns, so it is refused. Unlike Rust, JavaScript drops it at the block's
 end whatever holds it then, so it never moves out: returning it, storing it in
-a field or array, giving it to an outer binding or passing it where `Owned<T>`
-is taken is E0505, and so is dropping it by hand, which would drop it twice.
+a field or array, giving it to an outer binding or passing it where it is
+taken over is E0505, and so is dropping it by hand, which would drop it twice.
 Lending it, `Borrowed<T>` or `MutablyBorrowed<T>`, and calling its methods is
 fine. `using` in a `for…of` head is refused; `await using`, `AsyncDisposable`,
 `DisposableStack` and `SuppressedError`, a drop throwing while another error

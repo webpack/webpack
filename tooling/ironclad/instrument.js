@@ -244,7 +244,7 @@ const classOfMethod = (site) => {
 };
 
 /**
- * A type before `const a = {}`, `Owned<T>`, marks the statement, not the
+ * A type before `const a = {}`, `Mutable<T>`, marks the statement, not the
  * expression, so the declaration is where the marker has to be looked for as well.
  * @param {JavascriptPath} site path at an allocation
  * @returns {number} offset of the declaration that introduces it, else its own

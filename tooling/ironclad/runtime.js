@@ -4259,7 +4259,7 @@ const describeViolation = ({
 				return `${callee} kept ${plural(
 					objects,
 					"object"
-				)} it only borrowed as ${parameter}; a borrow ends with the call — type it \`Owned<T>\` or let go of it`;
+				)} it only borrowed as ${parameter}; a borrow ends with the call — type it \`T\`, which takes it over, or let go of it`;
 			case "called more than once":
 				return `${callee} called ${parameter} ${plural(
 					objects,
@@ -4339,9 +4339,7 @@ const describeViolation = ({
 				objects === 1 ? "it" : "them"
 			}, declare what keeps ${
 				objects === 1 ? "it" : "them"
-			} \`/** @type {Owned<T, "static">} */\`, or type ${
-				objects === 1 ? "it" : "them"
-			} \`Owned<T>\` where ${objects === 1 ? "it is" : "they are"} handed over`;
+			} \`/** @type {Owned<T, "static">} */\` if that is intended`;
 		case "unreleased move":
 			return `${plural(objects, "object")} ${where} ${
 				objects === 1 ? "was" : "were"

@@ -32,7 +32,7 @@ class Branch {
 }
 
 /**
- * @param {Owned<Chain>} chain a chain, taken
+ * @param {Chain} chain a chain, taken
  * @returns {number} its first value
  */
 const take = (chain) => chain.value;
@@ -61,7 +61,7 @@ const writtenThroughLent = (chain) => {
 };
 
 /**
- * @param {Owned<Leaf | Branch>} node either, taken
+ * @param {Leaf | Branch} node either, taken
  * @returns {number} a number
  */
 const takeEither = (node) => (node instanceof Leaf ? node.size : 0);
