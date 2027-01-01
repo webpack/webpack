@@ -249,7 +249,7 @@ var list=[read()];function first(){var o=[read()];return o[0]||o}console.log(lis
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var o=[l()];console.log(o[0]||0),console.log(o[0]||0),console.log(o[0]&&2),console.log(o[0]??0),console.log(o[0]?1:2),console.log(o[0]||o[0]),console.log(o.length||0,o.length?1:2),o[0]&&console.log("read"),console.log(function(){var o=[l()];return o[0]||o}());function l(){return Date.now()>0?5:6}var e={name:"holder",who(){return this===e}};console.log((0,e.who)(),(0,e.who)());
+var e,o=[Date.now()>0?5:6];console.log(o[0]||0),console.log(o[0]||0),console.log(o[0]&&2),console.log(o[0]??0),console.log(o[0]?1:2),console.log(o[0]||o[0]),console.log(o.length||0,o.length?1:2),o[0]&&console.log("read"),console.log((e=[Date.now()>0?5:6])[0]||e);var l={name:"holder",who(){return this===l}};console.log((0,l.who)(),(0,l.who)());
 ```
 
 ## prints {"mode":"copy"}: code

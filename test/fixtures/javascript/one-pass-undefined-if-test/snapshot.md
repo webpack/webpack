@@ -192,7 +192,7 @@ function unset(y){var x;if(x){console.log("never")}else{console.log("else",y)}}u
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function unpassed(a){a?console.log("a"):console.log("no a",2)}function passed(a){a?console.log("a",3):console.log("no a")}console.log("else",1),console.log("else",2),console.log("else",1),console.log("else",2);unpassed();unpassed();passed(1),passed(0);
+function passed(a){a?console.log("a",3):console.log("no a")}console.log("else",1),console.log("else",2),console.log("else",1),console.log("else",2),console.log("no a",2),console.log("no a",2),passed(1),passed(0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

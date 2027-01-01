@@ -94,7 +94,7 @@ var e=[];console.log(typeof Promise.withResolvers((e.push("effect"),1)),e.join("
 ## prints {"mode":"minify","compress":{"builtinsEcma":5,"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var e=[];console.log(typeof function(){var o=(e.push("effect"),1);return Promise.withResolvers(o)}(),e.join(","));
+var o,e=[];console.log(typeof(e.push("effect"),o=1,Promise.withResolvers(o)),e.join(","));
 ```
 
 ## prints {"mode":"copy"}: code

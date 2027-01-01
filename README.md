@@ -403,9 +403,9 @@ Contributions go far beyond pull requests and commits. We are also thrilled to r
 - Answers for other users in [GitHub Discussions](https://github.com/webpack/webpack/discussions) and on [Discord](https://discord.gg/webpack)
 - [Blog posts, talks or tutorials](https://github.com/webpack-contrib/awesome-webpack) about one of webpack's many features
 
-To get started, read our [contributing guide](./CONTRIBUTING.md) and [testing guide](./TESTING_DOCS.md).
+To get started, read our [contributing guide](./CONTRIBUTING.md) and [testing guide](./docs/testing.md).
 
-For when your change reaches npm, see [RELEASE_SCHEDULE.md](./RELEASE_SCHEDULE.md) — patch releases go out as soon as possible, minor releases every 4 weeks on Thursday.
+For when your change reaches npm, see [docs/release-schedule.md](./docs/release-schedule.md) — patch releases go out as soon as possible, minor releases every 4 weeks on Thursday.
 
 ### Creating your own plugins and loaders
 

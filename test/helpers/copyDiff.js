@@ -5,6 +5,13 @@ const fs = require("graceful-fs");
 /** @type {{ sync: (p: string) => void }} */
 const rimraf = require("rimraf");
 
+let threadId = 0;
+try {
+	({ threadId } = require("worker_threads"));
+} catch (_err) {
+	// Node.js 10 has no threads without a flag
+}
+
 // A step's file lands whole: written in place, a watcher could read it truncated, or
 // see the truncation and the write as two changes and rebuild once more. Staged
 // beside the suites' sources, on their file system and outside what they watch.
@@ -19,7 +26,11 @@ let staged = 0;
  */
 function writeWhole(file, content) {
 	fs.mkdirSync(STAGING_DIRECTORY, { recursive: true });
-	const staging = path.join(STAGING_DIRECTORY, `${process.pid}-${staged++}`);
+	// Under Bun the suites run as threads of one process, so its id is not enough.
+	const staging = path.join(
+		STAGING_DIRECTORY,
+		`${process.pid}-${threadId}-${staged++}`
+	);
 	fs.writeFileSync(staging, content);
 	try {
 		fs.renameSync(staging, file);

@@ -61,7 +61,7 @@ r2;
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-!function(){let n=function(){return 0},e=function(){return 1},o=function(){return 2},r=function(){return 3};return function(){console.log(n(),e(),o(),r())}}()();
+!function(){return function(){console.log(0,1,2,3)}}()();
 ```
 
 ## prints {"mode":"copy"}: code

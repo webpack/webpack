@@ -13,6 +13,7 @@ const {
 	getTargetProperties,
 	getTargetsProperties
 } = require("../../../lib/config/target");
+const { setPageTimeout } = require("../../helpers/pageTimers");
 
 const {
 	ESModuleStatus,
@@ -26,21 +27,6 @@ const {
 const rewriteImportMeta = require("./rewriteImportMeta");
 
 const [major] = getNodeVersion();
-
-/**
- * `setTimeout` for a page, whose timers never keep the process alive.
- * @template {unknown[]} TArgs
- * @param {(...args: TArgs) => void} fn callback
- * @param {number=} ms delay
- * @param {TArgs} args callback arguments
- * @returns {ReturnType<typeof setTimeout>} the timer
- */
-const unrefTimeout = (fn, ms, ...args) => {
-	const timer = setTimeout(fn, ms, ...args);
-	// Deno's setTimeout returns a number
-	if (typeof timer.unref === "function") timer.unref();
-	return timer;
-};
 
 /**
  * Mirrors the library types `lib/config/defaults.js` turns `output.module` on for.
@@ -487,7 +473,7 @@ class TestRunner {
 			global,
 			process,
 			// spread over the module scope, so a page's timers have to be unref'd here too
-			setTimeout: this.jsDom() ? unrefTimeout : setTimeout,
+			setTimeout: this.jsDom() ? setPageTimeout : setTimeout,
 			clearTimeout,
 			setImmediate,
 			URL,
@@ -1030,7 +1016,7 @@ class TestRunner {
 			/** @type {ModuleScope} */
 			const env = {
 				// the runtime's chunk-load timeout waits 120s on a script never loaded
-				setTimeout: unrefTimeout,
+				setTimeout: setPageTimeout,
 				document,
 				CSSStyleSheet: FakeDocument.CSSStyleSheet,
 				location: {

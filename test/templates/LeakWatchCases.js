@@ -25,7 +25,7 @@ const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
 
 // Every watch case watched through all its steps, then closed: the watching must
 // free each build but the last, and a closed compiler must free everything.
-// `yarn test:leak` runs it; how to read a failure: TESTING_DOCS.md#leak-cases.
+// `yarn test:leak` runs it; how to read a failure: docs/testing.md#leak-cases.
 
 const casesPath = path.join(__dirname, "..", "watchCases");
 

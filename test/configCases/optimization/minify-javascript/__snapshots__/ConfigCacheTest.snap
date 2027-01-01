@@ -26,7 +26,7 @@ exports[`ConfigCacheTestCases optimization minify-javascript exported tests mini
 
 exports[`ConfigCacheTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve getters and shadowed parameters during assignment folding 1`] = `"function read(object,other){var value;return object.value+(value=other.value+other.value,other.value=7,value+other.value)+object.value}"`;
 
-exports[`ConfigCacheTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve getters and shadowed parameters during assignment folding 2`] = `"function e(e,t){return e.value+function(e){var t=e.value+e.value;return e.value=7,t+e.value}(t)+e.value}"`;
+exports[`ConfigCacheTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve getters and shadowed parameters during assignment folding 2`] = `"function e(e,t){var a;return e.value+(a=t.value+t.value,t.value=7,a+t.value)+e.value}"`;
 
 exports[`ConfigCacheTestCases optimization minify-javascript minify-javascript should compile: js-minify-emitted-assets 1`] = `
 Object {

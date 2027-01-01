@@ -1,0 +1,1 @@
+@custom-media --n all and (width>=100px);@custom-media --all all;@custom-media --no not all;@media (--n) or (hover){a{top:0}}@media not (--n){a{top:1px}}@media (--all) and (hover){a{top:2px}}@media (--no) and (hover){a{top:3px}}@media print and (--n){a{top:4px}}

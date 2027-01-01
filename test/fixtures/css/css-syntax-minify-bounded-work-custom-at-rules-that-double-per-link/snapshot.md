@@ -70,10 +70,10 @@ length 2380, sha256 0cadb9abeb42e89a
 ## prints {"print":"cssMinify","customMedia":true,"customSelectors":true}: code
 
 ```
-length 4549, sha256 3ce89e8d047e99c8
-@custom-media --m0 (width>=1px);@custom-media --m1 (width>=1px) and (width>=1px);@custom-media --m2 (width>=1px) and (width>=1px) and (width>=1px) and (width>=1px);@custom-media --m3 (width>=1px) and 
+length 3980, sha256 060cb2f7c0f2ba22
+@custom-media --m0 (width>=1px);@custom-media --m1 (width>=1px);@custom-media --m2 (width>=1px);@custom-media --m3 (width>=1px);@custom-media --m4 (width>=1px);@custom-media --m5 (width>=1px);@custom-
 …
-AAwC,wCAAwC,wCAAwC,wCAAwC,aAAa,eAAe"}
+wC,iCAAwC,iCAAwC,iCAAwC,iDAAa,oBAAe"}
 ── warnings
 CSS minification: writing every @custom-media and @custom-selector name out would grow the stylesheet past its size bound, so some are left as written
 ```

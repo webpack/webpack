@@ -10,7 +10,7 @@ A `> [!REQUIRED]` callout under a heading makes the whole section **mandatory**:
 - **Keep here** what every task needs: "never" rules, conventions touching every edit, gotchas that look safe but aren't. **Move out** workflows for one kind of task, reference material, tool explanations and maps.
 - **Never drop a rule, fact, number or reason to shorten**: move it verbatim, reword or merge.
 - **One fact, one place**: link instead of restating; don't copy what the repo already says (a directory listing, the `package.json` scripts, a signature).
-- **Docs live in `docs/`**, never `lib/` (it is published). Renaming a heading breaks its `#anchor` links, so grep for them.
+- Renaming a heading breaks its `#anchor` links, so grep for them.
 
 ## Working style
 
@@ -84,9 +84,9 @@ Use **yarn**, not npm. A fresh checkout has no `node_modules`: if a script fails
 - `yarn test:base --testPathPatterns="<pattern>"` / `-t "<name>"` — Targeted tests; `-u` updates snapshots (eyeball the diff first).
 - `yarn test` — Full suite — only when asked.
 
-Every other script: [TESTING_DOCS.md](./TESTING_DOCS.md#more-scripts).
+Every other script: [docs/testing.md](./docs/testing.md#more-scripts).
 
-Never run `yarn jest`/`npx jest`: the required `--experimental-vm-modules` flag lives only in `test:base`, and bare jest crashes the ESM/test262 suites. Running a single case: [TESTING_DOCS.md](./TESTING_DOCS.md).
+Never run `yarn jest`/`npx jest`: the required `--experimental-vm-modules` flag lives only in `test:base`, and bare jest crashes the ESM/test262 suites.
 
 **CI must come back fully green** ([details](./docs/pull-requests.md#after-opening-the-pr--every-check-ends-green)); read the job list from `.github/workflows/`, not memory. Watch two unusual jobs when touching hot paths or large fixtures: the benchmark's memory mode is sensitive to fixture size and to which cases share its process, and the Bun job runs under `--smol` and surfaces OOMs Node doesn't. Every job costing more than a few minutes waits on `lint`, `basic`, `unit`, `spec`, `test262` and `invariants` (needed for merge anyway), so while one is red most of the run reports `skipped`. That includes the benchmarks: on a PR `test.yml` calls `benchmarks.yml` behind those six and `integration-first` (`benchmarks / benchmark (1/8)`); on `main` nothing gates them (`benchmark (1/8)`) so CodSpeed always has a baseline.
 
@@ -101,7 +101,8 @@ Rules from the map that apply everywhere:
 - **A plugin never belongs in `lib/` root**: it goes in the directory for what it acts on (asset set → `lib/output/`, module graph → `lib/optimize/`, entry → `lib/entry/`); if none fits, add a directory, with its bullet in the map, in the same commit.
 - **Documentation lives in `docs/`**, never under `lib/` (published via `package.json` `files`); docs about `test/` or `tooling/` may sit there.
 - **Edit an option's declaration, never its schema**: JSDoc typedefs in `lib/` for a plugin, `declarations/WebpackOptions.ts` for the configuration; `generate-schemas.js` derives `schemas/**`.
-- **Git submodules** live under `test/external/`, fetched on demand and always `--depth 1` (`wpt` alone is ~161k files); each is described in [TESTING_DOCS.md](./TESTING_DOCS.md#external-test-corpora).
+- **Visuals** follow [docs/design-system.md](./docs/design-system.md).
+- **Git submodules** live under `test/external/`, fetched on demand and always `--depth 1` (`wpt` alone is ~161k files); each is described in [docs/testing.md](./docs/testing.md#external-test-corpora).
 
 **Adding or renaming a webpack option** touches every layer in order (type, defaults, normalization, implementation, generated output and five snapshot files no `configCases/` pattern matches); skipping one silently breaks the option. Read [docs/options.md](./docs/options.md) first; it also covers the `@since`/`@experimental` JSDoc keywords and what `webpack/valid-schema` rejects.
 
@@ -180,17 +181,21 @@ Code that runs outside webpack's own module graph (tests, examples, tooling, a m
 
 ### Reach each language's syntax through its facade
 
-Outside a language's syntax layer (`lib/{css,html,javascript,markdown}/syntax*.js`, the minifiers, the generated tables, and JavaScript's `regexp.js` and `ScopeAnalyzer.js`), require that language's `syntax.js`, webpack's `css.syntax`, `html.syntax`, `javascript.syntax` or `markdown.syntax`, and read the parser from its `parser` getter (`const { Field, NodeType } = require("./syntax").parser`), never `syntax-parser.js` or `syntax-printer.js` directly, so the internals can move behind it. Type-only `@import`s may name `syntax-parser.js`.
+Outside a language's syntax layer (`lib/{css,html,javascript,markdown}/syntax*.js`, the minifiers, the generated tables, and JavaScript's `regexp.js` and `ScopeAnalyzer.js`), require that language's `syntax.js`, webpack's `<language>.syntax`, and read the parser from its `parser` getter (`const { Field, NodeType } = require("./syntax").parser`), never `syntax-parser.js` or `syntax-printer.js` directly, so the internals can move. Type-only `@import`s may name `syntax-parser.js`.
 
-**Plugins change the AST; the printer only lays it out**, in every language ([policy](./docs/syntax.md#print-modes-and-plugins)):
-
-- **A change to what prints goes in a plugin** (compression, mangling, lowering), never in `syntax-printer.js`, even where the printer still holds old code like it.
-- **A plugin reads and edits nodes, never strings**: no regexp over, slice of or comparison with printed text.
-- **Keep one plugin in one file**: ask before splitting it.
-
-**Read each input once**: never re-tokenize or re-parse text a syntax layer already read or printed; carry the first pass forward. A second pass needs a real cause in a `// WHY:` comment.
+**Read each input once**: never re-tokenize or re-parse text a syntax layer already read or printed; carry the first pass forward. A second pass needs its cause in a `// WHY:` comment.
 
 **Every language's `syntax` facade and the JavaScript parser's `{ path: true }` taps are experimental**: tag each new public name they expose with `@experimental <where it is exposed>; unstable API` ([convention](./docs/options.md)).
+
+### Plugins change the AST, never strings
+
+> [!REQUIRED]
+
+In every language, the printer only lays the AST out ([policy](./docs/syntax.md#print-modes-and-plugins)):
+
+- **A change to what prints goes in a plugin** (compression, mangling, lowering), never in `syntax-printer.js`, whatever old code it holds.
+- **A plugin reads and edits nodes, never strings**: no regexp over, slice of or comparison with printed or source text; a node's or comment's own value is fine.
+- **Keep one plugin in one file**: ask before splitting it.
 
 ### Source file headers
 
@@ -218,18 +223,20 @@ Work waiting for the next breaking release is marked `// TODO in the next major 
 
 When the root cause is in a dependency (`watchpack`, `enhanced-resolve`, `webpack-sources`, …), **fix it there**: a PR to that repository with its own test, never a workaround here, which hides the bug from the package's other users. This repository's PR then only bumps the dependency to the release with the fix, plus a regression test showing the symptom gone. Only if the requester asks for a stopgap, open its comment with `// WORKAROUND(<package>):` naming the gap, so `grep -rn "WORKAROUND(" lib` lists what to remove after the bump.
 
+**Never disclose a vulnerability publicly**: [policy](https://github.com/webpack/.github/blob/main/.github/SECURITY.md).
+
 **Security stopgaps expire with the update that fixes them**: delete each `osv-scanner.toml` and `resolutions` entry it fixed ([how](./docs/code-style.md#security-stopgaps-expire-with-the-update-that-fixes-them)).
 
 ## Testing
 
-Directory structure, naming and running one case: [TESTING_DOCS.md](./TESTING_DOCS.md).
+Structure, naming, running one case: [docs/testing.md](./docs/testing.md).
 
 - **Bug fix: test first**, confirm it fails, then fix and re-run. Features may add tests alongside or after.
 - **Prefer integration tests** (`configCases/`, `watchCases/`, `hotCases/`, `statsCases/`, …) driving a real `webpack()` build whenever the behavior is reachable that way; they catch regressions mocked unit tests miss. `*.unittest.js` is for pure helpers a build can't naturally reach.
-- **Syntax tests are fixtures first.** A tokenizer, parser, printer or minifier input (CSS, HTML, XML, JavaScript) goes in `test/fixtures/<lang>/<name>/`, so its `invariants` suite snapshots its prints and holds it to the invariants. Add a `configCases/` case only when the change can break what a build adds: dependencies, emitted runtime code or another webpack integration. Put a printer-only integration case in its language's merged case (`optimization/minify-javascript/`, `css/minify-css/`, `html/minify-html/`), one directory per case ([how](./TESTING_DOCS.md#configcases)).
-- **An HMR change gets a `hotCases/` case for the default output and a twin under `hotCases/esm-output/`** ([why](./TESTING_DOCS.md#hotcases)).
-- **Behavior across rebuilds is a `watchCases/` case**, never a unit test calling `compiler.run` in a loop ([how](./TESTING_DOCS.md#writing-a-test)).
-- **Snapshot printed code; assert everything else**: never snapshot a value some machine can't produce, and keep control characters out ([details](./TESTING_DOCS.md#writing-a-test)).
+- **Syntax tests are fixtures first.** A tokenizer, parser, printer or minifier input (CSS, HTML, XML, JavaScript) goes in `test/fixtures/<lang>/<name>/`, so its `invariants` suite snapshots its prints and holds it to the invariants. Add a `configCases/` case only when the change can break what a build adds: dependencies, emitted runtime code or another webpack integration. Put a printer-only integration case in its language's merged case (`optimization/minify-javascript/`, `css/minify-css/`, `html/minify-html/`), one directory per case ([how](./docs/testing.md#configcases)).
+- **An HMR change gets a `hotCases/` case for the default output and a twin under `hotCases/esm-output/`** ([why](./docs/testing.md#hotcases)).
+- **Behavior across rebuilds is a `watchCases/` case**, never a unit test calling `compiler.run` in a loop ([how](./docs/testing.md#writing-a-test)).
+- **Snapshot printed code; assert everything else**: never snapshot a value some machine can't produce, and keep control characters out ([details](./docs/testing.md#writing-a-test)).
 - **Run targeted tests only** (`--testPathPatterns` / `-t`) covering the touched code; leave broad suites to CI. Eyeball the diff before `-u`.
 
 > [!REQUIRED] > **Two kinds of change widen the blast radius**: touching `schemas/**`, `lib/config/**` or anything `yarn fix:special` generates. Still don't sweep suites locally: run only the touched `configCases/`, `yarn fix:special` and `yarn lint`, push, and let CI sweep. A red gate job (`lint`, `basic`, `unit`, `spec`, `test262`, `invariants`) stops every integration upload, so a coverage drop then isn't one ([details](./docs/verifying.md#changes-that-widen-the-blast-radius)).
@@ -301,7 +308,7 @@ Re-run `yarn fix:special` **before the next commit** after touching:
 - JSDoc in `lib/**/*.js` reachable from a public export (`types.d.ts`).
 - `tooling/generate-runtime-code.js`, `generate-wasm-code.js`, `generate-css-data.js`, `generate-html-data.js`, `generate-js-data.js`, or anything they consume (incl. the `acorn` / `mdn-data` / `color-name` / `@webref/*` / `@types/estree` versions in `package.json` and `tooling/html-entities.json`).
 
-CI's `lint` job verifies these are current; `yarn fix` is the preferred final step.
+CI's `lint` verifies these.
 
 ## Gotchas
 

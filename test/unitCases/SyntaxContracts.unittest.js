@@ -179,7 +179,7 @@ const FACADES = [
 		() => require("../../lib/markdown/syntax"),
 		require("../../lib/markdown/syntax-parser"),
 		require("../../lib/markdown/syntax-printer"),
-		[]
+		["htmlPlugin", "sanitizePlugin"]
 	]
 ];
 
@@ -244,6 +244,28 @@ describe("what a syntax keeps to itself", () => {
 
 		expect(() => new css.SourceProcessor().process(deep)).toThrow(
 			/^Not enough stack space to parse input \(1:\d+\)$/
+		);
+	});
+
+	it("css names a custom media query whose nesting outran the stack", () => {
+		const deep = fixture(
+			"css",
+			"css-syntax-minify-custom-media-nested-deeper-than-the-stack"
+		);
+		const processor = new css.SourceProcessor();
+		/** @type {{ mode: "minify", transforms: { customMedia: boolean } }} */
+		const options = { mode: "minify", transforms: { customMedia: true } };
+
+		expect(() => processor.process(deep, options)).toThrow(
+			/^Not enough stack space to parse input \(1:\d+\)$/
+		);
+		// The run that failed leaves nothing behind for the next one.
+		const next = fixture(
+			"css",
+			"css-syntax-minify-custom-selector-writes-the-last-rule-stating-a-name"
+		);
+		expect(processor.process(next, options).code).toBe(
+			new css.SourceProcessor().process(next, options).code
 		);
 	});
 });

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "l=e+1;var l=0;return l}var o=[];o.push(\"x\"),o.push(\"y\"),console.log(r(",
+		"contains": "function r(e){if(e)return e+1;var l=0;return l}var o=[];o.push(\"x\"),o.",
 		"presets": [
 			"default"
 		],

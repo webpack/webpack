@@ -61,7 +61,7 @@ Stylesheet[0,78]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"customSelectors":true}}: code
 
 ```
-@custom-media --m (x:1);@media (--m){:is(h1){color:red}}
+@custom-media --m (x:1);@media (--m){h1{color:red}}
 ```
 
 ## prints {"mode":"copy"}: code

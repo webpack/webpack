@@ -55,7 +55,7 @@ function f(){var m=function(){};h(m)}function i(){var n=1;g(n)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"format":{"comments":{"regexp":"keep"}}}: code
 
 ```
-function f(){var n=/* keep */function(){};h(n)}function i(){g(1)}
+function f(){var n=/* keep */function(){};h(n)}/* keep */function i(){g(1)}
 ```
 
 ## prints {"mode":"copy"}: code

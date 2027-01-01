@@ -21,7 +21,7 @@ const loadWatchConfig = require("./helpers/loadWatchConfig");
 
 // Every stats case built and printed twice, then closed: a rebuild must free
 // the build and stats before it, and a closed compiler everything. How to read
-// a failure: TESTING_DOCS.md#leak-cases.
+// a failure: docs/testing.md#leak-cases.
 
 const SUITE = "LeakStatsCases";
 const casesPath = path.join(__dirname, "statsCases");

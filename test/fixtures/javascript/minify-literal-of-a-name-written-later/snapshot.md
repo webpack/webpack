@@ -229,7 +229,7 @@ var log=[];function run(e){e()}function copied(e){let o={before:e};return run(()
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function run(callback){callback()}console.log(function(value){let record={before:value};return run(()=>{value="after"}),log.push(value),record}("copied").before,function(){return log.push([1].join()),2}(),function(list){var record={text:list+""};return list.push("later"),record}(["joined"]).text,function(value){let record={before:value};return run(()=>{value="nested"}),log.push(value),record}("first").before,log.join());
+var log=[];function run(callback){callback()}console.log(function(value){let record={before:value};return run(()=>{value="after"}),log.push(value),record}("copied").before,function(){return log.push("1"),2}(),function(list){var record={text:list+""};return list.push("later"),record}(["joined"]).text,function(value){let record={before:value};return run(()=>{value="nested"}),log.push(value),record}("first").before,log.join());
 ```
 
 ## prints {"mode":"copy"}: code

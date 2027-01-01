@@ -25332,7 +25332,8 @@ declare class MarkdownSourceProcessor<
 	MarkdownPrintOptions,
 	MarkdownParts,
 	TState,
-	MarkdownVisitorMap<TState>
+	MarkdownVisitorMap<TState>,
+	MarkdownTreePlugin
 > {
 	constructor();
 	static EditContext: typeof EditContext;
@@ -25520,6 +25521,23 @@ declare class MarkdownTokenizer {
 		end: number,
 		inlineSearch?: InlineSearch
 	): void;
+}
+
+/**
+ * A plugin `use` applies to rewrite a whole tree at once: run after the parse,
+ * before any visitor fires or anything prints. A language applying them has
+ * its grammar take them, after its path.
+ */
+declare interface MarkdownTreePlugin {
+	/**
+	 * where it runs among the plugins, the lowest first, whatever order `use` took them in
+	 */
+	stage: number;
+
+	/**
+	 * rewrites the tree
+	 */
+	apply: (tree: MarkdownSyntaxTree, options: MarkdownPrintOptions) => void;
 }
 declare interface MarkdownVisitorMap<S = undefined> {
 	"1"?:
@@ -33131,6 +33149,17 @@ declare interface PrintedElement {
 }
 
 /**
+ * A plugin `use` applies to print the tree as something else, such as Markdown
+ * as HTML: its node printer stands in for the language's own.
+ */
+declare interface PrinterPlugin<TPath, TNode, TPrintOptions = PrintOptions> {
+	/**
+	 * the node printer
+	 */
+	printer: NodePrinter<TPath, TNode, TPrintOptions>;
+}
+
+/**
  * Defines the problem type used by this module.
  */
 declare interface Problem {
@@ -38722,10 +38751,30 @@ declare abstract class SourceProcessor<
 	>;
 
 	/**
+	 * Apply a printer plugin, which prints every later run of this processor; the
+	 * last one applied does.
+	 */
+	use(
+		plugin: PrinterPlugin<TPath, TNode, TPrintOptions>
+	): SourceProcessor<
+		TPath,
+		TNode,
+		TValue,
+		TProcessOptions,
+		TPrintOptions,
+		TParts,
+		TState,
+		TVisitors,
+		TPlugin
+	>;
+
+	/**
 	 * Apply several plugins, as a `use` call for each in order would.
 	 */
 	use(
-		plugins: (TPlugin | TVisitors)[]
+		plugins: (
+			TPlugin | TVisitors | PrinterPlugin<TPath, TNode, TPrintOptions>
+		)[]
 	): SourceProcessor<
 		TPath,
 		TNode,
@@ -38742,7 +38791,9 @@ declare abstract class SourceProcessor<
 	 * Apply several plugins, visitor maps built at runtime among them.
 	 */
 	use(
-		plugins: (TPlugin | VisitorMap<TPath>)[]
+		plugins: (
+			TPlugin | PrinterPlugin<TPath, TNode, TPrintOptions> | VisitorMap<TPath>
+		)[]
 	): SourceProcessor<
 		TPath,
 		TNode,
@@ -46571,7 +46622,8 @@ declare namespace exports {
 						| undefined
 						| PrintContext<MarkdownSyntaxPath, number, MarkdownPrintOptions>,
 					options: MarkdownProcessOptions,
-					path?: MarkdownSyntaxPath
+					path?: MarkdownSyntaxPath,
+					plugins?: MarkdownTreePlugin[]
 				) => undefined | MarkdownSyntaxTree;
 				export let parseMarkdown: (
 					input: string,
@@ -46597,6 +46649,14 @@ declare namespace exports {
 			/** exposed as `webpack.markdown.syntax.printer`; unstable API @experimental */ export namespace printer {
 				export let printer: (path: PrintPath, writer: PrintWriter) => string;
 			}
+			/** Usage: `new SourceProcessor().use([sanitizePlugin, htmlPlugin]).process(markdown, { mode: "minify" }).code`. On its own it writes raw HTML and every URL as they are. @experimental exposed as `webpack.markdown.syntax.htmlPlugin`; unstable API */ export namespace htmlPlugin {
+				export let printer: NodePrinter<
+					MarkdownSyntaxPath,
+					number,
+					MarkdownPrintOptions
+				>;
+			}
+			/** What a visitor inserts afterwards is the caller's own and stays as given. @experimental exposed as `webpack.markdown.syntax.sanitizePlugin`; unstable API */ export const sanitizePlugin: MarkdownTreePlugin;
 			export { MarkdownSourceProcessor as SourceProcessor };
 		}
 	}

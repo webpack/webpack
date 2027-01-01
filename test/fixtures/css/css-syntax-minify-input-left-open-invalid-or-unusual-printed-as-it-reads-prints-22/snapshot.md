@@ -54,7 +54,7 @@ Stylesheet[0,79]
 ## prints {"transforms":{"shortenNumbers":false,"shortenColors":false,"customMedia":true,"customSelectors":true},"mode":"minify"}: code
 
 ```
-@media (width>=1pxcustom-selector:--h h1;;){:--h{b:c}}@custom-media --m (width>=1pxcustom-selector:--h h1;);
+@media (width>=1pxcustom-selector:--h h1;){:--h{b:c}}@custom-media --m (width>=1pxcustom-selector:--h h1;);
 ```
 
 ## prints {"mode":"copy"}: code

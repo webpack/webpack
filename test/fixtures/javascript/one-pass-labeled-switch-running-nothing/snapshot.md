@@ -364,7 +364,7 @@ var log=[];function a(x){log.push("a")}function b(x){log.push("b1"),log.push("b"
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var c=[];function o(o){c.push("d")}function s(){return c.push("g"),1}c.push("a"),c.push("b1"),c.push("b"),c.push("cd"),c.push("c"),o(),o(),c.push("e"),s()===2&&1(),c.push("f"),s();for(var n=0;n<2;n++)c.push("h"+n);c.push("undefined"),console.log(c.join());
+var c=[];function o(){return c.push("g"),1}c.push("a"),c.push("b1"),c.push("b"),c.push("cd"),c.push("c"),c.push("d"),c.push("d"),c.push("e"),o()===2&&1(),c.push("f"),o();for(var i=0;i<2;i++)c.push("h"+i);c.push("undefined"),console.log(c.join());
 ```
 
 ## prints {"mode":"copy"}: code
@@ -388,5 +388,5 @@ console.log(log.join());
 ## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
 
 ```
-var c=[];function o(o){c.push("d")}function s(){return c.push("g"),1}c.push("a"),c.push("b1"),c.push("b"),c.push("cd"),c.push("c"),o(),o(),c.push("e"),s()===2&&1(),c.push("f"),s();for(var n=0;n<2;n++)c.push("h"+n);c.push("undefined"),console.log(c.join());
+var c=[];function o(){return c.push("g"),1}c.push("a"),c.push("b1"),c.push("b"),c.push("cd"),c.push("c"),c.push("d"),c.push("d"),c.push("e"),o()===2&&1(),c.push("f"),o();for(var i=0;i<2;i++)c.push("h"+i);c.push("undefined"),console.log(c.join());
 ```

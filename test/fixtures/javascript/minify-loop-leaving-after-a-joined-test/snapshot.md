@@ -168,7 +168,7 @@ var log=[];function step(name,value){log.push(name);return value}function always
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function step(e,a){return log.push(e),a}function always(){step("a",0)}function tested(){step("b",1)&&step("c",0)}function headed(){step("d",1)&&step("e",1)}function assigned(e){return e=step("f",2)}always(),tested(),headed(),log.push(assigned(1)),console.log(log.join());
+var log=[];function step(e,a){return log.push(e),a}function always(){step("a",0)}function tested(){step("b",1)&&step("c",0)}function headed(){step("d",1)&&step("e",1)}function assigned(e){return step("f",2)}always(),tested(),headed(),log.push(assigned(1)),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

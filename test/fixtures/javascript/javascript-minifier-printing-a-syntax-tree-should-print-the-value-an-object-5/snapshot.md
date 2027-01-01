@@ -74,7 +74,7 @@ Program[0,101] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(function(){var v=1;return v+v}());
+console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code

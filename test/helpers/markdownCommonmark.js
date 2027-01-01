@@ -152,7 +152,6 @@ const parseCommonmark = (source) => independentTree(parser.parse(source));
 const renderCommonmark = (source) => renderer.render(parser.parse(source));
 
 module.exports = {
-	independentTree,
 	parseCommonmark,
 	renderCommonmark,
 	semanticTree

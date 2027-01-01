@@ -187,13 +187,13 @@ var c="PASS";(function(b){switch(0){case 0:case b=1:b&&(c="FAIL")}})();console.l
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var c="PASS";function unknownTest(b,k){return b=k===2?1:3}console.log(c),console.log((console.log(5),5),(console.log(5),9),unknownTest(5,2),unknownTest(5,0));
+var c="PASS";function unknownTest(b,k){return k===2?1:3}console.log(c),console.log((console.log(5),5),(console.log(5),9),unknownTest(5,2),unknownTest(5,0));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var c="PASS";function before(b){return console.log(b),b}function fallback(b){return console.log(b),9}function unknownTest(b,k){return b=k===2?1:3}console.log(c),console.log(before(5),fallback(5),unknownTest(5,2),unknownTest(5,0));
+var c="PASS";function before(b){return console.log(b),b}function fallback(b){return console.log(b),9}function unknownTest(b,k){return k===2?1:3}console.log(c),console.log(before(5),fallback(5),unknownTest(5,2),unknownTest(5,0));
 ```
 
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false}: code

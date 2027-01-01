@@ -863,11 +863,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "console.log(function(){var width=1.5;return width*={get value(){return console.log(\"get-right\"),2}}.value,width}());",
-      "next": "console.log(1.5*{get value(){return console.log(\"get-right\"),2}}.value);",
-      "plain": "console.log(function(){var width=1.5;return width*={get value(){return console.log(\"get-right\"),2}}.value,width}());",
-      "renamed": "console.log(function(){var width=1.5;return width*={get value(){return console.log(\"get-right\"),2}}.value,width}());",
-      "renamePlain": "console.log(function(){var width=1.5;return width*={get value(){return console.log(\"get-right\"),2}}.value,width}());"
+      "first": "var width;console.log((width=1.5,width*={get value(){return console.log(\"get-right\"),2}}.value,width));",
+      "next": "var width;console.log((width=1.5,width*={get value(){return console.log(\"get-right\"),2}}.value));",
+      "plain": "var width;console.log((width=1.5,width*={get value(){return console.log(\"get-right\"),2}}.value,width));",
+      "renamed": "var width;console.log((width=1.5,width*={get value(){return console.log(\"get-right\"),2}}.value,width));",
+      "renamePlain": "var width;console.log((width=1.5,width*={get value(){return console.log(\"get-right\"),2}}.value,width));"
     }
   },
   {
@@ -963,11 +963,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "console.log(function(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*=2,width}());",
-      "next": "console.log({valueOf:()=>(console.log(\"coerce-left\"),1.5)}*2);",
-      "plain": "console.log(function(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*=2,width}());",
-      "renamed": "console.log(function(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*=2,width}());",
-      "renamePlain": "console.log(function(){var width={valueOf:()=>(console.log(\"coerce-left\"),1.5)};return width*=2,width}());"
+      "first": "var width;console.log((width={valueOf:()=>(console.log(\"coerce-left\"),1.5)},width*=2,width));",
+      "next": "var width;console.log((width={valueOf:()=>(console.log(\"coerce-left\"),1.5)},width*=2));",
+      "plain": "var width;console.log((width={valueOf:()=>(console.log(\"coerce-left\"),1.5)},width*=2,width));",
+      "renamed": "var width;console.log((width={valueOf:()=>(console.log(\"coerce-left\"),1.5)},width*=2,width));",
+      "renamePlain": "var width;console.log((width={valueOf:()=>(console.log(\"coerce-left\"),1.5)},width*=2,width));"
     }
   },
   {
@@ -1063,11 +1063,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "try{console.log(function(){var width=2n;return width|=0,width}())}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
-      "next": "try{console.log(2n|0)}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
-      "plain": "try{console.log(function(){var width=2n;return width|=0,width}())}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
-      "renamed": "try{console.log(function(){var width=2n;return width|=0,width}())}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
-      "renamePlain": "try{console.log(function(){var width=2n;return width|=0,width}())}catch(error){console.log(\"bigint-left\",error.name,error.message)}"
+      "first": "var width;try{console.log((width=2n,width|=0,width))}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
+      "next": "var width;try{console.log((width=2n,width|=0))}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
+      "plain": "var width;try{console.log((width=2n,width|=0,width))}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
+      "renamed": "var width;try{console.log((width=2n,width|=0,width))}catch(error){console.log(\"bigint-left\",error.name,error.message)}",
+      "renamePlain": "var width;try{console.log((width=2n,width|=0,width))}catch(error){console.log(\"bigint-left\",error.name,error.message)}"
     }
   },
   {
@@ -1163,11 +1163,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "try{console.log(function(){var width=1.5;return width*=2n,width}())}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
-      "next": "try{console.log(1.5*2n)}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
-      "plain": "try{console.log(function(){var width=1.5;return width*=2n,width}())}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
-      "renamed": "try{console.log(function(){var width=1.5;return width*=2n,width}())}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
-      "renamePlain": "try{console.log(function(){var width=1.5;return width*=2n,width}())}catch(error){console.log(\"bigint-right\",error.name,error.message)}"
+      "first": "var width;try{console.log((width=1.5,width*=2n,width))}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
+      "next": "var width;try{console.log((width=1.5,width*=2n))}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
+      "plain": "var width;try{console.log((width=1.5,width*=2n,width))}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
+      "renamed": "var width;try{console.log((width=1.5,width*=2n,width))}catch(error){console.log(\"bigint-right\",error.name,error.message)}",
+      "renamePlain": "var width;try{console.log((width=1.5,width*=2n,width))}catch(error){console.log(\"bigint-right\",error.name,error.message)}"
     }
   },
   {
@@ -1263,11 +1263,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "try{console.log(function(){var width=1.5;return width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width}())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
-      "next": "try{console.log(1.5*function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
-      "plain": "try{console.log(function(){var width=1.5;return width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width}())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
-      "renamed": "try{console.log(function(){var width=1.5;return width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width}())}catch(error){console.log(\"abrupt\",error.name,error.message)}",
-      "renamePlain": "try{console.log(function(){var width=1.5;return width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width}())}catch(error){console.log(\"abrupt\",error.name,error.message)}"
+      "first": "var width;try{console.log((width=1.5,width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width))}catch(error){console.log(\"abrupt\",error.name,error.message)}",
+      "next": "var width;try{console.log((width=1.5,width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}()))}catch(error){console.log(\"abrupt\",error.name,error.message)}",
+      "plain": "var width;try{console.log((width=1.5,width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width))}catch(error){console.log(\"abrupt\",error.name,error.message)}",
+      "renamed": "var width;try{console.log((width=1.5,width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width))}catch(error){console.log(\"abrupt\",error.name,error.message)}",
+      "renamePlain": "var width;try{console.log((width=1.5,width*=function(){console.log(\"rhs-ran\");throw Error(\"owned compound RHS\")}(),width))}catch(error){console.log(\"abrupt\",error.name,error.message)}"
     }
   },
   {
@@ -1363,11 +1363,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "console.log(function(){var width=1.5;return width|=0,console.log(\"later-ran\"),5}());",
-      "next": "console.log((console.log(\"later-ran\"),5));",
-      "plain": "console.log(function(){var width=1.5;return width|=0,console.log(\"later-ran\"),5}());",
-      "renamed": "console.log(function(){var width=1.5;return width|=0,console.log(\"later-ran\"),5}());",
-      "renamePlain": "console.log(function(){var width=1.5;return width|=0,console.log(\"later-ran\"),5}());"
+      "first": "var width;console.log((width=1.5,width|=0,console.log(\"later-ran\"),width=5));",
+      "next": "var width;console.log((width=1.5,width|=0,console.log(\"later-ran\"),5));",
+      "plain": "var width;console.log((width=1.5,width|=0,console.log(\"later-ran\"),width=5));",
+      "renamed": "var width;console.log((width=1.5,width|=0,console.log(\"later-ran\"),width=5));",
+      "renamePlain": "var width;console.log((width=1.5,width|=0,console.log(\"later-ran\"),width=5));"
     }
   },
   {
@@ -2789,11 +2789,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),function(){var width=1.5;return width|=0,width}(),\"1\"),console.log(log.join(\"|\"));",
-      "next": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),1,\"1\"),console.log(log.join(\"|\"));",
-      "plain": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),function(){var width=1.5;return width|=0,width}(),\"1\"),console.log(log.join(\"|\"));",
-      "renamed": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),function(){var width=1.5;return width|=0,width}(),\"1\"),console.log(log.join(\"|\"));",
-      "renamePlain": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),function(){var width=1.5;return width|=0,width}(),\"1\"),console.log(log.join(\"|\"));"
+      "first": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0,width2),\"1\"),console.log(log.join(\"|\"));",
+      "next": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0),\"1\"),console.log(log.join(\"|\"));",
+      "plain": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0,width2),\"1\"),console.log(log.join(\"|\"));",
+      "renamed": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0,width2),\"1\"),console.log(log.join(\"|\"));",
+      "renamePlain": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0,width2),\"1\"),console.log(log.join(\"|\"));"
     }
   },
   {
@@ -3005,11 +3005,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),function(){var width=1.5;return width|=0,width}(),\"1\"),console.log(log.join(\"|\"));",
-      "next": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),1,\"1\"),console.log(log.join(\"|\"));",
-      "plain": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),function(){var width=1.5;return width|=0,width}(),\"1\"),console.log(log.join(\"|\"));",
-      "renamed": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),function(){var width=1.5;return width|=0,width}(),\"1\"),console.log(log.join(\"|\"));",
-      "renamePlain": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),function(){var width=1.5;return width|=0,width}(),\"1\"),console.log(log.join(\"|\"));"
+      "first": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0,width2),\"1\"),console.log(log.join(\"|\"));",
+      "next": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0),\"1\"),console.log(log.join(\"|\"));",
+      "plain": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0,width2),\"1\"),console.log(log.join(\"|\"));",
+      "renamed": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0,width2),\"1\"),console.log(log.join(\"|\"));",
+      "renamePlain": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;return log.push(String(whole)),width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0,width2),\"1\"),console.log(log.join(\"|\"));"
     }
   },
   {
@@ -3221,11 +3221,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;log.push(String(whole));return width}(),(width1=1.5,String(width1*=2)+width1),function(){var width=1.5;width|=0;return width}(),\"1\");console.log(log.join(\"|\"));",
-      "next": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;log.push(String(whole));return width}(),(width1=1.5,String(width1*=2)+width1),1,\"1\");console.log(log.join(\"|\"));",
-      "plain": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;log.push(String(whole));return width}(),(width1=1.5,String(width1*=2)+width1),function(){var width=1.5;width|=0;return width}(),\"1\");console.log(log.join(\"|\"));",
-      "renamed": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;log.push(String(whole));return width}(),(width1=1.5,String(width1*=2)+width1),function(){var width=1.5;width|=0;return width}(),\"1\");console.log(log.join(\"|\"));",
-      "renamePlain": "var width1,log=[];log.push(function(){var width=1.5;let whole=width|=0;log.push(String(whole));return width}(),(width1=1.5,String(width1*=2)+width1),function(){var width=1.5;width|=0;return width}(),\"1\");console.log(log.join(\"|\"));"
+      "first": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;log.push(String(whole));return width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0,width2),\"1\");console.log(log.join(\"|\"));",
+      "next": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;log.push(String(whole));return width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0),\"1\");console.log(log.join(\"|\"));",
+      "plain": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;log.push(String(whole));return width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0,width2),\"1\");console.log(log.join(\"|\"));",
+      "renamed": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;log.push(String(whole));return width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0,width2),\"1\");console.log(log.join(\"|\"));",
+      "renamePlain": "var width1,width2,log=[];log.push(function(){var width=1.5;let whole=width|=0;log.push(String(whole));return width}(),(width1=1.5,String(width1*=2)+width1),(width2=1.5,width2|=0,width2),\"1\");console.log(log.join(\"|\"));"
     }
   },
   {
@@ -3326,11 +3326,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "var width1, log = [];\nlog.push(\n  function () {\n    var width = 1.5;\n    let whole = width |= 0;\n    return log.push(String(whole)), width;\n  }(),\n  (width1 = 1.5, String(width1 *= 2) + width1),\n  function () {\n    var width = 1.5;\n    return width |= 0, width;\n  }(),\n  \"1\"\n),\nconsole.log(log.join(\"|\"));",
-      "next": "var width1, log = [];\nlog.push(\n  function () {\n    var width = 1.5;\n    let whole = width |= 0;\n    return log.push(String(whole)), width;\n  }(),\n  (width1 = 1.5, String(width1 *= 2) + width1),\n  1,\n  \"1\"\n),\nconsole.log(log.join(\"|\"));",
-      "plain": "var width1, log = [];\nlog.push(\n  function () {\n    var width = 1.5;\n    let whole = width |= 0;\n    return log.push(String(whole)), width;\n  }(),\n  (width1 = 1.5, String(width1 *= 2) + width1),\n  function () {\n    var width = 1.5;\n    return width |= 0, width;\n  }(),\n  \"1\"\n),\nconsole.log(log.join(\"|\"));",
-      "renamed": "var width1, log = [];\nlog.push(\n  function () {\n    var width = 1.5;\n    let whole = width |= 0;\n    return log.push(String(whole)), width;\n  }(),\n  (width1 = 1.5, String(width1 *= 2) + width1),\n  function () {\n    var width = 1.5;\n    return width |= 0, width;\n  }(),\n  \"1\"\n),\nconsole.log(log.join(\"|\"));",
-      "renamePlain": "var width1, log = [];\nlog.push(\n  function () {\n    var width = 1.5;\n    let whole = width |= 0;\n    return log.push(String(whole)), width;\n  }(),\n  (width1 = 1.5, String(width1 *= 2) + width1),\n  function () {\n    var width = 1.5;\n    return width |= 0, width;\n  }(),\n  \"1\"\n),\nconsole.log(log.join(\"|\"));"
+      "first": "var width1, width2, log = [];\nlog.push(\n  function () {\n    var width = 1.5;\n    let whole = width |= 0;\n    return log.push(String(whole)), width;\n  }(),\n  (width1 = 1.5, String(width1 *= 2) + width1),\n  (width2 = 1.5, width2 |= 0, width2),\n  \"1\"\n),\nconsole.log(log.join(\"|\"));",
+      "next": "var width1, width2, log = [];\nlog.push(\n  function () {\n    var width = 1.5;\n    let whole = width |= 0;\n    return log.push(String(whole)), width;\n  }(),\n  (width1 = 1.5, String(width1 *= 2) + width1),\n  (width2 = 1.5, width2 |= 0),\n  \"1\"\n),\nconsole.log(log.join(\"|\"));",
+      "plain": "var width1, width2, log = [];\nlog.push(\n  function () {\n    var width = 1.5;\n    let whole = width |= 0;\n    return log.push(String(whole)), width;\n  }(),\n  (width1 = 1.5, String(width1 *= 2) + width1),\n  (width2 = 1.5, width2 |= 0, width2),\n  \"1\"\n),\nconsole.log(log.join(\"|\"));",
+      "renamed": "var width1, width2, log = [];\nlog.push(\n  function () {\n    var width = 1.5;\n    let whole = width |= 0;\n    return log.push(String(whole)), width;\n  }(),\n  (width1 = 1.5, String(width1 *= 2) + width1),\n  (width2 = 1.5, width2 |= 0, width2),\n  \"1\"\n),\nconsole.log(log.join(\"|\"));",
+      "renamePlain": "var width1, width2, log = [];\nlog.push(\n  function () {\n    var width = 1.5;\n    let whole = width |= 0;\n    return log.push(String(whole)), width;\n  }(),\n  (width1 = 1.5, String(width1 *= 2) + width1),\n  (width2 = 1.5, width2 |= 0, width2),\n  \"1\"\n),\nconsole.log(log.join(\"|\"));"
     }
   },
   {

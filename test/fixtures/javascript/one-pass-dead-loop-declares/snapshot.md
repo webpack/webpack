@@ -243,7 +243,7 @@ var log=[];function run(){log.push("run");return 0}while(0){log.push("never");va
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[],second,third,fourth,fifth;function run(){return log.push("run"),0}console.log(void 0),run(),console.log(second,log.join());var other;console.log(1,other,third),run(),console.log(fourth,log.join()),run(),console.log(fifth,log.join()),console.log((log.length+"","undefined")),console.log("done");
+var log=[],second,third,fourth,fifth;function run(){return log.push("run"),0}console.log(void 0),run(),console.log(second,log.join()),console.log(1,void 0,third),run(),console.log(fourth,log.join()),run(),console.log(fifth,log.join()),console.log((log.length+"","undefined")),console.log("done");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

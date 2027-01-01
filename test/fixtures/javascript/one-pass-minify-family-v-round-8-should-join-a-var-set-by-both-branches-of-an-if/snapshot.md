@@ -157,7 +157,7 @@ function f(t){var v;if(t)v=function(){};else v=2;return[v]}function g(t){var v;i
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(t){return[t?function(){}:2]}function g(t){return[t?class{}:()=>{}]}function h(t){var v;return[v=t?"a":typeof v]}function k(t){var v;return[v=v===t?"a":"b"]}function m(t){return[t?function(){}:2]}
+function f(t){return[t?function(){}:2]}function g(t){return[t?class{}:()=>{}]}function h(t){var v;return[t?"a":typeof v]}function k(t){var v;return[v===t?"a":"b"]}function m(t){return[t?function(){}:2]}
 ```
 
 ## prints {"mode":"copy"}: code

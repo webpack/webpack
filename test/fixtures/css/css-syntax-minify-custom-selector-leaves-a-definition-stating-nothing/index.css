@@ -1,0 +1,1 @@
+@custom-selector :--h h1;@custom-selector;@custom-selector :;@custom-selector x;@custom-selector :--e;@custom-selector :--k :is(:--h,:--h .b):not(:--e);@custom-selector :--c :--c;:--k{top:0}:--e{top:1px}:--c{top:2px}:--h{top:3px}

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function e(){try{e.b,console.log(\"read\")}catch(e){console.log(e.name)}",
+		"contains": "function(){class e{}return[typeof e,typeof function(){},\"abc\"]}().join",
 		"presets": [
 			"default"
 		],

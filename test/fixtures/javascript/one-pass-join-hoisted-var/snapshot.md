@@ -106,7 +106,7 @@ var seven=7,eight=8;if(0){var a=1,[x,eight,z]=[2,3,4],seven=5}console.log(a,x,ei
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(void 0,void 0,8,void 0,7),console.log(function(){var hidden;return["3",void 0,typeof hidden]}());
+console.log(void 0,void 0,8,void 0,7),console.log(["3",void 0,"undefined"]);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

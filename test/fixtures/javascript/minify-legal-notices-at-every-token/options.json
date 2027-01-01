@@ -1,0 +1,6 @@
+[
+	{ "mode": "minify", "format": { "comments": "some" } },
+	{ "mode": "minify", "format": { "comments": false } },
+	{ "mode": "minify", "compress": {}, "mangle": false, "module": true },
+	{ "mode": "beautify", "format": { "comments": "some" } }
+]

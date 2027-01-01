@@ -82,3 +82,17 @@ const markdownToRawText = document.createElement("div");
 markdownToRawText.textContent = markdownToString;
 
 toRawContainerUsingString.appendChild(markdownToRawText);
+
+// Render again when a Markdown file changes, without reloading the page
+
+if (import.meta.webpackHot) {
+	import.meta.webpackHot.accept("./file.md", () => {
+		markdownToHTMLText.innerHTML = markdownToHTMLFile;
+	});
+	import.meta.webpackHot.accept("./raw-to-uint8-array.md", () => {
+		markdownToRawTextUsingUint8Array.textContent = decoder.decode(markdownToUint8Array);
+	});
+	import.meta.webpackHot.accept("./raw-to-string.md", () => {
+		markdownToRawText.textContent = markdownToString;
+	});
+}

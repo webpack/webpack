@@ -474,7 +474,7 @@ jobs:
             jest-test262-${{ runner.os }}-
 
       # One file, one part per core of the runner at once, as its memory allows
-      # (`--parts=auto`, TESTING_DOCS.md), where it took two runners one core each.
+      # (`--parts=auto`, docs/testing.md), where it took two runners one core each.
       # Workers inherit the 2560 MB heap of `cover:test262`: 4096 MB each filled the 16 GB runner.
       - run: yarn cover:test262 --parts=auto --maxWorkers=100% --ci --cacheDirectory .jest-cache
 
@@ -489,7 +489,7 @@ jobs:
   # language's upstream corpus, and they differ only in which submodule they
   # check out and which suite they run.
   # Every spec-conformance suite but test262's builds, in one Jest run split
-  # into one part per core (`--parts=auto`, TESTING_DOCS.md), using every core;
+  # into one part per core (`--parts=auto`, docs/testing.md), using every core;
   # one runner per suite left all but one core idle.
   spec:
     runs-on: ubuntu-latest
