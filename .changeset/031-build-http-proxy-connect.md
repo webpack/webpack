@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Send the port and login to the `buildHttp` proxy, and hide the login in errors.
+Fix `buildHttp` proxies that need a port, a login, IPv6 or a timeout.

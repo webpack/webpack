@@ -35,9 +35,6 @@ module.exports = [
 	],
 	[/Failed to connect to proxy server "http:\/\/localhost:9994": /],
 	[
-		/Failed to connect to proxy server "https:\/\/localhost:9990": TLS to the proxy is not supported, so the login was not sent/
-	],
-	[
 		/http:\/\/localhost:9990\/resolve\.js\?not-modified request status code = 304/
 	],
 	[
