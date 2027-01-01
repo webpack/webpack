@@ -16867,6 +16867,8 @@ declare interface InlineSearch {
 	emphasis?: Map<number, { close: number; width: number }>;
 	definitions?: ReadonlySet<string>;
 	containsLink?: (open: number, close: number) => boolean;
+	openBrackets?: number;
+	literalEnd?: (at: number, end: number, bracket: boolean) => number;
 	ticks?: ReadonlyArray<Readonly<{ start: number; length: number }>>;
 	htmlCloses?: Map<string, { from: number; limit: number; close: number }>;
 }
@@ -33015,9 +33017,9 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 
 	/**
 	 * Queue again what {@link takeInserts} took from `start` on, for a printer
-	 * that prints a node anew.
+	 * that prints a node anew or not at all.
 	 */
-	restoreInserts(start: number): void;
+	restoreInserts(start: number): boolean;
 	sourceMap(options: SourceMapOptions, code?: string): SourceMap;
 
 	/**

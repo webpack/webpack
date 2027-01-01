@@ -1,0 +1,5 @@
+a { margin: c(,/**/) }
+a { margin: c(,/* a */,) }
+a { margin: c(b,/* a */) }
+a,/* b */{ color: red }
+a:is(b,/* c */) { color: red }

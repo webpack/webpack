@@ -193,7 +193,7 @@ Stylesheet[0,423]
 ## prints {"mode":"minify"}: code
 
 ```
-@media (width>=1px) and (color){a{color:red}}@media (unknown words){a{color:red}}@media (not (hover)){a{color:red}}@media (1px<width<=9px){a{color:red}}@supports(color RED){a{color:red}}@supports(COLOR:RED){a{color:red}}@container name (width>1px){a{color:red}}@container(unknown words){a{color:red}}@container((a) foo(b)){a{color:red}}
+@media (width>=1px) and (color){a{color:red}}@media (unknown words){a{color:red}}@media (not (hover)){a{color:red}}@media (1px<width<=9px){a{color:red}}@supports(color RED){a{color:red}}@supports(COLOR:RED){a{color:red}}@container name (width>1px){a{color:red}}@container(unknown words){a{color:red}}@container((a) Foo(b)){a{color:red}}
 ```
 
 ## prints {"mode":"copy"}: code

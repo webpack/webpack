@@ -357,6 +357,10 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 	const keyframes = new WeakSet();
 	reference.walk(ast, {
 		enter(node) {
+			// An escape spells the same property, which the grammar knows decoded.
+			if (node.type === "Declaration" && node.property.includes("\\")) {
+				node.property = reference.ident.decode(node.property);
+			}
 			const inIcss = stack.some((parent) => rules.has(parent));
 			const protectedValue = stack.some(
 				(parent) =>
@@ -424,9 +428,11 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 						}
 					}
 				}
-				// Integers and colors alone: no name in it is the author's, valid or not.
+				// Their grammars take no name of the author's, valid or not.
 				if (
-					/^override-colors$/i.test(node.property) &&
+					/^(?:-webkit-border-(?:after|before|end|start)|override-colors|timeline-trigger-(?:activation|active)-range(?:-start|-end)?)$/i.test(
+						node.property
+					) &&
 					node.value.type === "Value"
 				) {
 					for (const part of node.value.children) {
@@ -471,7 +477,9 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 						}
 					});
 				} else if (
-					propertyGrammar &&
+					(propertyGrammar ||
+						// These descriptors take no name of the author's either.
+						/^font-(?:stretch|style|weight)$/i.test(node.property)) &&
 					match.error !== null &&
 					match.error.name === "SyntaxMatchError" &&
 					reference.lexer.getProperty(node.property) !== null
@@ -551,6 +559,13 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 			if (node.value.trim().replace(/;$/, "") === raw) node.value = raw;
 		}
 		if (opaque.has(node)) return;
+		// A function's name has no case, in a selector css-tree cannot read too.
+		if (node.type === "Rule" && node.prelude.type === "Raw") {
+			node.prelude.value = node.prelude.value.replace(
+				/"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|[\w-]+\(/g,
+				(part) => (part.endsWith("(") ? lower(part) : part)
+			);
+		}
 		if (node.type === "Identifier" && keywords.has(node)) {
 			node.name = lower(reference.ident.decode(node.name));
 		}

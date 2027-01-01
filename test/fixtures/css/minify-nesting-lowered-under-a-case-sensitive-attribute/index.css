@@ -1,0 +1,5 @@
+[a=b s], a { b { color: red } }
+[a="b"S], a { b { top: 0 } }
+[a="b" i], a { b { left: 0 } }
+[a=s], a { b { right: 0 } }
+[s], a { b { bottom: 0 } }

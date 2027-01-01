@@ -88,6 +88,46 @@ const asCommonmark = (node) => ({
 });
 
 /**
+ * Join indented code micromark parts at the line that closed a list before it:
+ * indented lines in a row are one block (CommonMark §4.4).
+ * @param {import("mdast").Nodes[]} nodes reference siblings
+ * @param {string} source the Markdown they were read from
+ * @returns {import("mdast").Nodes[]} them with each such block whole
+ */
+const joinIndentedCode = (nodes, source) => {
+	/** @type {import("mdast").Nodes[]} */
+	const out = [];
+	for (const node of nodes) {
+		const before = out[out.length - 1];
+		if (
+			before !== undefined &&
+			before.type === "code" &&
+			node.type === "code" &&
+			before.position !== undefined &&
+			node.position !== undefined
+		) {
+			const end = /** @type {number} */ (before.position.end.offset);
+			const start = /** @type {number} */ (node.position.start.offset);
+			// Only indented code starts at whitespace; a fence starts at its marker.
+			if (
+				/^(?:\r\n?|\n)$/.test(source.slice(end, start)) &&
+				/^[ \t]/.test(source.slice(before.position.start.offset)) &&
+				/^[ \t]/.test(source.slice(start))
+			) {
+				out[out.length - 1] = {
+					...before,
+					value: `${before.value}\n${node.value}`,
+					position: { start: before.position.start, end: node.position.end }
+				};
+				continue;
+			}
+		}
+		out.push(node);
+	}
+	return out;
+};
+
+/**
  * Read each code span again from its source, without the indent micromark keeps
  * at a continuation line. One a container's markers cut stays as it was read.
  * @param {import("mdast").Nodes} node a reference node
@@ -107,7 +147,7 @@ const withoutCodeIndent = (node, source) => {
 		}
 	}
 	if ("children" in node) {
-		out.children = node.children.map((child) =>
+		out.children = joinIndentedCode(node.children, source).map((child) =>
 			withoutCodeIndent(child, source)
 		);
 	}
@@ -441,7 +481,7 @@ const loadMarkdownReference = async () => {
 		 * @param {string} source Markdown
 		 * @param {MdastNode} actual native semantic tree
 		 * @param {MarkdownParseOptions} options fixture options
-		 * @returns {boolean} whether commonmark.js reads it so too, or, for GFM syntax it cannot judge, micromark does but for a code span's continuation indent, an email after an open `[` and a shortcut reference before a `[` that opens no label
+		 * @returns {boolean} whether commonmark.js reads it so too, or, for GFM syntax it cannot judge, micromark does but for a code span's continuation indent, an indented code block it parts after a list, an email after an open `[` and a shortcut reference before a `[` that opens no label
 		 */
 		confirms: (source, actual, options) => {
 			if (

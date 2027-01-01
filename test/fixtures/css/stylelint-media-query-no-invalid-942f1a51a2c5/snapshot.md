@@ -32,7 +32,7 @@ Stylesheet[0,73]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-width: foofunction(300px)), (min-width: theme(screens.md)) {
+@media (min-width: fooFunction(300px)), (min-width: theme(screens.md)) {
 }
 
 ```

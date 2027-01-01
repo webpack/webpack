@@ -1,0 +1,4 @@
+@media (width=(())) { a { color: red } }
+@media (width>=(1px)) { a { top: 0 } }
+@media (1px<=width<=(2px)) { a { left: 0 } }
+@media (width>=1px) { a { right: 0 } }

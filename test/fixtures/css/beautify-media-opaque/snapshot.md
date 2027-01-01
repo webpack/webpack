@@ -1,7 +1,7 @@
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (future-feature : tokenstream(RED, BLUE)) and (future syntax) {
+@media (future-feature : TokenStream(RED, BLUE)) and (future syntax) {
   a {
     color: red;
   }
@@ -48,13 +48,13 @@
 ## prints {"mode":"minify"}: code
 
 ```
-@media (future-feature:tokenstream(RED,BLUE)) and (future syntax){a{color:red}}@media (--MyQuery) and (width>=30em){b{color:blue}}@media screen and/**/(width>=30em),print and (color){c{display:block}}@container Card (width:30em) and style( --Theme : RED  1PX ){d{color:red}}@supports(color:RED) and (--Theme:RED 1px){e{color:blue}}@media (width>=future(1px)),(width>="literal"),(min-width:),(width>=1px 2px){f{color:red}}@media (),(--MyQuery){g{color:red}}@media;@media,print;@custom-media --Empty;
+@media (future-feature:TokenStream(RED,BLUE)) and (future syntax){a{color:red}}@media (--MyQuery) and (width>=30em){b{color:blue}}@media screen and/**/(width>=30em),print and (color){c{display:block}}@container Card (width:30em) and style( --Theme : RED  1PX ){d{color:red}}@supports(color:RED) and (--Theme:RED 1px){e{color:blue}}@media (width>=future(1px)),(width>="literal"),(min-width:),(width>=1px 2px){f{color:red}}@media (),(--MyQuery){g{color:red}}@media;@media,print;@custom-media --Empty;
 ```
 
 ## prints {"mode":"beautify","printWidth":40,"tabWidth":4,"source":"input.css"}: code
 
 ```
-@media (future-feature : tokenstream(RED, BLUE)) and (future syntax) {
+@media (future-feature : TokenStream(RED, BLUE)) and (future syntax) {
     a {
         color: red;
     }
@@ -151,7 +151,7 @@
 ## prints {"mode":"minify","source":"input.css"}: code
 
 ```
-@media (future-feature:tokenstream(RED,BLUE)) and (future syntax){a{color:red}}@media (--MyQuery) and (width>=30em){b{color:blue}}@media screen and/**/(width>=30em),print and (color){c{display:block}}@container Card (width:30em) and style( --Theme : RED  1PX ){d{color:red}}@supports(color:RED) and (--Theme:RED 1px){e{color:blue}}@media (width>=future(1px)),(width>="literal"),(min-width:),(width>=1px 2px){f{color:red}}@media (),(--MyQuery){g{color:red}}@media;@media,print;@custom-media --Empty;
+@media (future-feature:TokenStream(RED,BLUE)) and (future syntax){a{color:red}}@media (--MyQuery) and (width>=30em){b{color:blue}}@media screen and/**/(width>=30em),print and (color){c{display:block}}@container Card (width:30em) and style( --Theme : RED  1PX ){d{color:red}}@supports(color:RED) and (--Theme:RED 1px){e{color:blue}}@media (width>=future(1px)),(width>="literal"),(min-width:),(width>=1px 2px){f{color:red}}@media (),(--MyQuery){g{color:red}}@media;@media,print;@custom-media --Empty;
 ```
 
 ## prints {"mode":"copy"}: code
@@ -173,7 +173,7 @@
 ## prints {"mode":"beautify","printWidth":120,"source":"input.css"}: code
 
 ```
-@media (future-feature : tokenstream(RED, BLUE)) and (future syntax) {
+@media (future-feature : TokenStream(RED, BLUE)) and (future syntax) {
   a {
     color: red;
   }
@@ -412,7 +412,7 @@ Stylesheet[0,644]
 ## prints {"mode":"beautify","printWidth":40,"source":"input.css"}: code
 
 ```
-@media (future-feature : tokenstream(RED, BLUE)) and (future syntax) {
+@media (future-feature : TokenStream(RED, BLUE)) and (future syntax) {
   a {
     color: red;
   }

@@ -1028,10 +1028,10 @@ const sweepRespellings = (minify, html, minified) => {
 };
 
 // Elements an empty, attribute-less one of which renders nothing, so it splits
-// no word: inline ones, and `script` and `style`, which are `display: none`. One
+// no word: inline ones, and the metadata ones, which are `display: none`. One
 // with attributes is kept, and its edges are edges.
 const EMPTY_INLINE_ELEMENTS = new Set(
-	"a abbr b bdi bdo cite code data del dfn em i ins kbd label mark s samp script small span strong style sub sup time u var".split(
+	"a abbr b base bdi bdo cite code data del dfn em i ins kbd label link mark meta s samp script small span strong style sub sup time u var".split(
 		" "
 	)
 );
