@@ -15080,7 +15080,7 @@ declare interface HtmlProcessOptions {
 	mergeStyles?: boolean;
 
 	/**
-	 * print a run of adjacent bare `<script>` elements whose bodies this print writes itself as one, which removes elements, hoists a later body's declarations into the ones before it, and lets a failing body end the whole run (default false)
+	 * print a run of adjacent bare `<script>` elements as one, which removes elements and lets a failing body end the whole run (default false)
 	 */
 	mergeScripts?: boolean;
 
@@ -29896,7 +29896,7 @@ declare interface OptimizationMinimizeHtml {
 		| RegExp;
 
 	/**
-	 * Print a run of adjacent `<script>` elements as one, joined by a newline and a `;`. Only bare ones fold — any attribute at all, a `src`, `type`, `nonce`, `async` or `id` among them, says the two are not interchangeable with one — and only where the print writes the bodies itself, so a `<script>` that `output.html.inline` fills in after the print is left alone. A body is left alone too wherever appending it would change what it means: one still inside a string, template or block comment would swallow the next, and a directive prologue, a hashbang or a leading `-->` mean what they do only at a start the appended body no longer has. Off by default: it removes elements, so `document.scripts`, a `script:nth-child()` selector and `querySelectorAll("script").length` all read a different document; a later body's `var` and `function` declarations become visible to the bodies before it; and a body that throws takes the rest of its run with it rather than only itself, while one that does not parse takes the whole run, its own code included.
+	 * Print a run of adjacent `<script>` elements as one, joined by a newline and a `;`. Only bare ones fold — any attribute at all, a `src`, `type`, `nonce`, `async` or `id` among them, says the two are not interchangeable with one — and a `<script>` that `output.html.inline` fills in after the print is left alone. A body is left alone too wherever appending it would change what it means: one still inside a string, template or block comment would swallow the next, and a directive prologue, a hashbang or a leading `-->` mean what they do only at a start the appended body no longer has. Off by default: it removes elements, so `document.scripts`, a `script:nth-child()` selector and `querySelectorAll("script").length` all read a different document, and a body that throws takes the rest of its run with it rather than only itself. One that does not parse, that redeclares a `let`, `const` or `class` of the run, or that declares one the run already reads, stays its own `<script>`. So does one that declares a top-level `var` or function, or a function in a block, which the bodies before it would see early.
 	 * @since 5.111.0
 	 */
 	mergeScripts?: boolean;

@@ -1,0 +1,14 @@
+<!doctype html>
+<title>Scripts with a function in a block</title>
+<p>An if</p>
+<script>seen.push("f" in this)</script>
+<script>if (seen) { function f() {} }</script>
+<p>A case, in a loop</p>
+<script>seen.push("g" in this)</script>
+<script>for (const x of seen) switch (x) { case 1: function g() {} }</script>
+<p>In a function, no global</p>
+<script>seen.push("h" in this)</script>
+<script>(function () { { function h() {} } })()</script>
+<p>No function</p>
+<script>seen.push("k" in this)</script>
+<script>{ let k = 1; class C {} }</script>

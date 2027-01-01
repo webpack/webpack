@@ -22,6 +22,12 @@ const copyTest = {
 							fs.readFileSync(path.resolve(__dirname, "test.js"))
 						)
 					);
+					compilation.emitAsset(
+						"static.html",
+						new webpack.sources.RawSource(
+							fs.readFileSync(path.resolve(__dirname, "src/static.html"))
+						)
+					);
 				}
 			);
 		});

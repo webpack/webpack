@@ -14,7 +14,7 @@ Document[0,71]
         attributes: Attribute[8,30] name="type" value="text/javascript" name[8,12] value[14,29]
         childNodes: Text[31,38] value="var a=1"
       childNodes[1]: Element[47,71] name="script" name[48,54] content[55,62] startTag[47,55] endTag[62,71]
-        childNodes: Text[55,62] value="var b=2"
+        childNodes: Text[55,62] value="a += 2;"
     childNodes[1]: Element[0,0] name="body"
 ```
 
@@ -27,18 +27,18 @@ warning[0,31]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<script type="text/javascript">var a=1</script><script>var b=2</script>
+<script type="text/javascript">var a=1</script><script>a += 2;</script>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-<script type=text/javascript>var a=1</script><script>var b=2</script>
+<script type=text/javascript>var a=1</script><script>a += 2;</script>
 ```
 
 ## prints {"mode":"minify","removeRedundantAttributes":"all","mergeScripts":true}: code
 
 ```
 <script>var a=1
-;var b=2</script>
+;a += 2;</script>
 ```

@@ -1,0 +1,19 @@
+<!doctype html>
+<title>static</title>
+<script>var order = ["first"];</script>
+<script>order.push("second");</script>
+<p>apart</p>
+<script>let clash = 1;</script>
+<script>let clash = 2;</script>
+<p>Read before function instantiation</p>
+<script>results.push(typeof lateFunction);</script>
+<script>function lateFunction() { return 7; } results.push(lateFunction());</script>
+<p>Global property before var instantiation</p>
+<script>results.push("lateVar" in this);</script>
+<script>var lateVar = 7; results.push(lateVar);</script>
+<p>Function redefinition</p>
+<script>function sameFunction() { return 1; } results.push(sameFunction());</script>
+<script>function sameFunction() { return 2; } results.push(sameFunction());</script>
+<p>Global property before a block's function</p>
+<script>results.push("blockFunction" in this);</script>
+<script>if (results) { function blockFunction() { return 3; } } results.push(blockFunction());</script>

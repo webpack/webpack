@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "meaning",
+		"contains": "<rect width=\"8\"",
+		"why": "the CSS minifier writes the closers the end of the attribute implies, which reads the same but compares as other text"
+	}
+]
