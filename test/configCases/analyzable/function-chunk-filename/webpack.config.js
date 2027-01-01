@@ -72,5 +72,25 @@ module.exports = [
 			).join("-")}.mjs`,
 		true,
 		true
+	),
+	// Asks for a content hash another plugin gives only some chunks, and not this one.
+	base(
+		8,
+		(pathData) =>
+			/** @type {Record<string, string>} */ (pathData.chunk.contentHash).other
+				? "i-[name].other.mjs"
+				: "i-[name].mjs",
+		true
+	),
+	// Builds the name from a content hash every chunk carries, but not its own one.
+	base(
+		9,
+		(pathData) =>
+			`j-[name].${
+				/** @type {Record<string, string>} */ (
+					pathData.chunk.contentHash
+				).css.slice(0, 8)
+			}.mjs`,
+		true
 	)
 ];

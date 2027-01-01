@@ -85,6 +85,17 @@ module.exports = [
 				).contentHashFull.javascript.slice(0, 8)
 			}.js`
 	),
+	// Read the compilation hash only for a chunk another plugin put no content hash on.
+	byChunkFilename("fn-lacks-other-hash", ({ chunk }) =>
+		/** @type {import("../../../../").Chunk} */ (chunk).contentHash.other
+			? "fn-lacks-other-hash/[name].js"
+			: "fn-lacks-other-hash/[name].[fullhash].js"
+	),
+	byChunkFilename("fn-not-in-hashes", ({ chunk }) =>
+		"other" in /** @type {import("../../../../").Chunk} */ (chunk).contentHash
+			? "fn-not-in-hashes/[name].js"
+			: "fn-not-in-hashes/[name].[fullhash].js"
+	),
 	byCacheGroup("group-template", "group-template/[name].[fullhash].js"),
 	byCacheGroup("group-digest", "group-digest/[name].[fullhash:base62].js"),
 	byCacheGroup("group-fn", ({ hash }) => `group-fn/lazy.${hash}.js`)
