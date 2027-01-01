@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Allow missing keys on JSON objects re-exported by CommonJS.
+Allow missing and new keys on JSON and CommonJS objects that modules re-export.
