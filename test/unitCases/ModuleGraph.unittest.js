@@ -104,6 +104,34 @@ describe("ModuleGraph", () => {
 		});
 	});
 
+	describe("_forkOutgoingConnections pending list", () => {
+		it("finds a later forked connection after a condition emptied the pending list", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const targetA = createModule();
+			const targetB = createModule();
+			const first = new Dependency();
+			const second = new Dependency();
+			moduleGraph.setParents(first, origin, origin);
+			moduleGraph.setParents(second, origin, origin);
+			previousGraph.setResolvedModule(origin, first, targetA);
+			previousGraph.setResolvedModule(origin, second, targetB);
+			// looking up the first connection moves the pending list into the map
+			second.getCondition = (graph) => {
+				if (graph === moduleGraph) graph.getConnection(first);
+				return null;
+			};
+
+			moduleGraph._forkOutgoingConnections(previousGraph, origin);
+
+			const secondConnection =
+				/** @type {import("../../lib/graph/ModuleGraphConnection")} */
+				(moduleGraph.getConnection(second));
+			expect(secondConnection.module).toBe(targetB);
+		});
+	});
+
 	describe("_removeModule", () => {
 		it("detaches incoming and outgoing connections of the removed module", () => {
 			const moduleGraph = new ModuleGraph();

@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Speed up watch rebuilds, most of all ones that only change code or follow a late plugin error.
+Speed up watch rebuilds, most of all code-only edits and late plugin errors.
