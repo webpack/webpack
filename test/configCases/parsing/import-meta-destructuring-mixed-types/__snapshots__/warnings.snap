@@ -1,0 +1,14 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`warnings 1`] = `
+Array [
+  "\\"import.meta.dirname\\" has been used, it will be undefined in next major version.
+__dirname is a Node.js feature and isn't available in browsers.",
+  "\\"import.meta.filename\\" has been used, it will be undefined in next major version.
+__filename is a Node.js feature and isn't available in browsers.",
+  "\\"import.meta.dirname\\" has been used, it will be undefined in next major version.
+__dirname is a Node.js feature and isn't available in browsers.",
+  "\\"import.meta.filename\\" has been used, it will be undefined in next major version.
+__filename is a Node.js feature and isn't available in browsers.",
+]
+`;
