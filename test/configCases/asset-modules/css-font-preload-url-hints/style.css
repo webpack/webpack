@@ -15,3 +15,9 @@
 	font-family: "Prefetched";
 	src: url(./prefetched.woff2) format("woff2");
 }
+
+/* A magic comment turns the seeded preload off for this one font. */
+@font-face {
+	font-family: "CommentOff";
+	src: /* webpackPreload: false */ url("./comment-off.woff2") format("woff2");
+}

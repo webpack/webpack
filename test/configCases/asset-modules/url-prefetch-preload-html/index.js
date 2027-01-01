@@ -23,3 +23,7 @@ it("should let an `<!-- webpackPreload: true -->` comment before a tag override 
 	expect(link).toBeDefined();
 	expect(link.rel).toBe("preload");
 });
+
+it("should let an `<!-- webpackPrefetch: false -->` comment turn the rule default off", () => {
+	expect(findLink((l) => l.href.endsWith("/off.png"))).toBeUndefined();
+});
