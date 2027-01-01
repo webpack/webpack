@@ -1,0 +1,262 @@
+## tokenizes: tokens
+
+```
+function[0,8] name[9,20] ([20,21] name[21,25] )[25,26] {[27,28] class[30,35] name[36,37] extends[38,45] name[46,50] {[51,52] }[52,53] }[54,55] function[56,64] name[65,81] ([81,82] name[82,87] )[87,88] {[89,90] name[92,97] ==/!=/===/!==[98,100] num[101,102] ;[102,103] }[104,105] const[106,111] name[112,116] =[117,118] new[119,122] name[123,128] ([128,129] function[129,137] ([138,139] )[139,140] {[141,142] }[142,143] ,[143,144] {[145,146] name[148,151] ([151,152] name[152,158] ,[158,159] name[160,163] )[163,164] {[165,166] if[169,171] ([172,173] name[173,176] ==/!=/===/!==[177,180] string[181,192|182,191]="prototype" )[192,193] name[194,201] .[201,202] name[202,205] ([205,206] string[206,217|207,216]="prototype" )[217,218] ;[218,219] return[222,228] name[229,236] .[236,237] name[237,240] ([240,241] name[241,247] ,[247,248] name[249,252] )[252,253] ;[253,254] }[256,257] }[258,259] )[259,260] ;[260,261] try[262,265] {[266,267] name[269,280] ([280,281] num[281,282] )[282,283] ;[283,284] name[286,293] .[293,294] name[294,297] ([297,298] string[298,308|299,307]="no error" )[308,309] ;[309,310] }[311,312] catch[313,318] ([319,320] name[320,325] )[325,326] {[327,328] name[330,337] .[337,338] name[338,341] ([341,342] name[342,347] .[347,348] name[348,352] )[352,353] ;[353,354] }[355,356] name[357,368] ([368,369] name[369,373] )[373,374] ;[374,375] name[376,392] ([392,393] {[393,394] name[396,403] ([403,404] )[404,405] {[406,407] name[410,417] .[417,418] name[418,421] ([421,422] string[422,431|423,430]="valueOf" )[431,432] ;[432,433] return[436,442] num[443,444] ;[444,445] }[447,448] }[449,450] )[450,451] ;[451,452] try[453,456] {[457,458] ([460,461] ([461,462] )[462,463] =>[464,466] {[467,468] name[471,476] ;[476,477] name[480,483] name[484,489] =[490,491] num[492,493] ;[493,494] }[496,497] )[497,498] ([498,499] )[499,500] ;[500,501] name[503,510] .[510,511] name[511,514] ([514,515] string[515,525|516,524]="no error" )[525,526] ;[526,527] }[528,529] catch[530,535] ([536,537] name[537,542] )[542,543] {[544,545] name[547,554] .[554,555] name[555,558] ([558,559] name[559,564] .[564,565] name[565,569] )[569,570] ;[570,571] }[572,573] function[574,582] name[583,594] ([594,595] name[595,600] )[600,601] {[602,603] return[605,611] typeof[612,618] name[619,624] ==/!=/===/!==[625,628] string[629,640|630,639]="undefined" ;[640,641] }[642,643] name[644,651] .[651,652] name[652,655] ([655,656] name[656,667] ([667,668] void[668,672] num[673,674] )[674,675] ,[675,676] name[677,688] ([688,689] {[689,690] }[690,691] )[691,692] )[692,693] ;[693,694] end=695
+```
+
+## parses: tree
+
+```
+Program[0,695] sourceType="module"
+  body[0]: FunctionDeclaration[0,55]
+    id: Identifier[9,20] name="unusedClass"
+    params: Identifier[21,25] name="base"
+    body: BlockStatement[27,55]
+      body: ClassDeclaration[30,53]
+        id: Identifier[36,37] name="X"
+        superClass: Identifier[46,50] name="base"
+        body: ClassBody[51,53]
+  body[1]: FunctionDeclaration[56,105]
+    id: Identifier[65,81] name="unusedComparison"
+    params: Identifier[82,87] name="value"
+    body: BlockStatement[89,105]
+      body: ExpressionStatement[92,103]
+        expression: BinaryExpression[92,102] operator="=="
+          left: Identifier[92,97] name="value"
+          right: Literal[101,102] value=1 raw="1"
+  body[2]: VariableDeclaration[106,261] kind="const"
+    declarations: VariableDeclarator[112,260]
+      id: Identifier[112,116] name="base"
+      init: NewExpression[119,260]
+        callee: Identifier[123,128] name="Proxy"
+        arguments[0]: FunctionExpression[129,143]
+          body: BlockStatement[141,143]
+        arguments[1]: ObjectExpression[145,259]
+          properties: Property[148,257] method kind="init"
+            key: Identifier[148,151] name="get"
+            value: FunctionExpression[151,257]
+              params[0]: Identifier[152,158] name="target"
+              params[1]: Identifier[160,163] name="key"
+              body: BlockStatement[165,257]
+                body[0]: IfStatement[169,219]
+                  test: BinaryExpression[173,192] operator="==="
+                    left: Identifier[173,176] name="key"
+                    right: Literal[181,192] value="prototype" raw="\"prototype\""
+                  consequent: ExpressionStatement[194,219]
+                    expression: CallExpression[194,218]
+                      callee: MemberExpression[194,205]
+                        object: Identifier[194,201] name="console"
+                        property: Identifier[202,205] name="log"
+                      arguments: Literal[206,217] value="prototype" raw="\"prototype\""
+                body[1]: ReturnStatement[222,254]
+                  argument: CallExpression[229,253]
+                    callee: MemberExpression[229,240]
+                      object: Identifier[229,236] name="Reflect"
+                      property: Identifier[237,240] name="get"
+                    arguments[0]: Identifier[241,247] name="target"
+                    arguments[1]: Identifier[249,252] name="key"
+  body[3]: TryStatement[262,356]
+    block: BlockStatement[266,312]
+      body[0]: ExpressionStatement[269,284]
+        expression: CallExpression[269,283]
+          callee: Identifier[269,280] name="unusedClass"
+          arguments: Literal[281,282] value=1 raw="1"
+      body[1]: ExpressionStatement[286,310]
+        expression: CallExpression[286,309]
+          callee: MemberExpression[286,297]
+            object: Identifier[286,293] name="console"
+            property: Identifier[294,297] name="log"
+          arguments: Literal[298,308] value="no error" raw="\"no error\""
+    handler: CatchClause[313,356]
+      param: Identifier[320,325] name="error"
+      body: BlockStatement[327,356]
+        body: ExpressionStatement[330,354]
+          expression: CallExpression[330,353]
+            callee: MemberExpression[330,341]
+              object: Identifier[330,337] name="console"
+              property: Identifier[338,341] name="log"
+            arguments: MemberExpression[342,352]
+              object: Identifier[342,347] name="error"
+              property: Identifier[348,352] name="name"
+  body[4]: ExpressionStatement[357,375]
+    expression: CallExpression[357,374]
+      callee: Identifier[357,368] name="unusedClass"
+      arguments: Identifier[369,373] name="base"
+  body[5]: ExpressionStatement[376,452]
+    expression: CallExpression[376,451]
+      callee: Identifier[376,392] name="unusedComparison"
+      arguments: ObjectExpression[393,450]
+        properties: Property[396,448] method kind="init"
+          key: Identifier[396,403] name="valueOf"
+          value: FunctionExpression[403,448]
+            body: BlockStatement[406,448]
+              body[0]: ExpressionStatement[410,433]
+                expression: CallExpression[410,432]
+                  callee: MemberExpression[410,421]
+                    object: Identifier[410,417] name="console"
+                    property: Identifier[418,421] name="log"
+                  arguments: Literal[422,431] value="valueOf" raw="\"valueOf\""
+              body[1]: ReturnStatement[436,445]
+                argument: Literal[443,444] value=1 raw="1"
+  body[6]: TryStatement[453,573]
+    block: BlockStatement[457,529]
+      body[0]: ExpressionStatement[460,501]
+        expression: CallExpression[460,500]
+          callee: ArrowFunctionExpression[461,497]
+            body: BlockStatement[467,497]
+              body[0]: ExpressionStatement[471,477]
+                expression: Identifier[471,476] name="value"
+              body[1]: VariableDeclaration[480,494] kind="let"
+                declarations: VariableDeclarator[484,493]
+                  id: Identifier[484,489] name="value"
+                  init: Literal[492,493] value=1 raw="1"
+      body[1]: ExpressionStatement[503,527]
+        expression: CallExpression[503,526]
+          callee: MemberExpression[503,514]
+            object: Identifier[503,510] name="console"
+            property: Identifier[511,514] name="log"
+          arguments: Literal[515,525] value="no error" raw="\"no error\""
+    handler: CatchClause[530,573]
+      param: Identifier[537,542] name="error"
+      body: BlockStatement[544,573]
+        body: ExpressionStatement[547,571]
+          expression: CallExpression[547,570]
+            callee: MemberExpression[547,558]
+              object: Identifier[547,554] name="console"
+              property: Identifier[555,558] name="log"
+            arguments: MemberExpression[559,569]
+              object: Identifier[559,564] name="error"
+              property: Identifier[565,569] name="name"
+  body[7]: FunctionDeclaration[574,643]
+    id: Identifier[583,594] name="isUndefined"
+    params: Identifier[595,600] name="value"
+    body: BlockStatement[602,643]
+      body: ReturnStatement[605,641]
+        argument: BinaryExpression[612,640] operator="==="
+          left: UnaryExpression[612,624] prefix operator="typeof"
+            argument: Identifier[619,624] name="value"
+          right: Literal[629,640] value="undefined" raw="\"undefined\""
+  body[8]: ExpressionStatement[644,694]
+    expression: CallExpression[644,693]
+      callee: MemberExpression[644,655]
+        object: Identifier[644,651] name="console"
+        property: Identifier[652,655] name="log"
+      arguments[0]: CallExpression[656,675]
+        callee: Identifier[656,667] name="isUndefined"
+        arguments: UnaryExpression[668,674] prefix operator="void"
+          argument: Literal[673,674] value=0 raw="0"
+      arguments[1]: CallExpression[677,692]
+        callee: Identifier[677,688] name="isUndefined"
+        arguments: ObjectExpression[689,691]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+function unusedClass(base) {
+  class X extends base {}
+}
+function unusedComparison(value) {
+  value == 1;
+}
+const base =
+  new Proxy(
+    function () {},
+    {
+      get(target, key) {
+        if (key === "prototype") console.log("prototype");
+        return Reflect.get(target, key);
+      },
+    }
+  );
+try {
+  unusedClass(1);
+  console.log("no error");
+} catch (error) {
+  console.log(error.name);
+}
+unusedClass(base);
+unusedComparison({
+  valueOf() {
+    console.log("valueOf");
+    return 1;
+  },
+});
+try {
+  (
+    () => {
+      value;
+      let value = 1;
+    }
+  )();
+  console.log("no error");
+} catch (error) {
+  console.log(error.name);
+}
+function isUndefined(value) {
+  return typeof value === "undefined";
+}
+console.log(isUndefined(void 0), isUndefined({}));
+```
+
+## prints {"mode":"minify"}: code
+
+```
+function unusedClass(base){class X extends base{}}function unusedComparison(value){value==1}const base=new Proxy(function(){},{get(target,key){if(key==="prototype")console.log("prototype");return Reflect.get(target,key)}});try{unusedClass(1);console.log("no error")}catch(error){console.log(error.name)}unusedClass(base);unusedComparison({valueOf(){console.log("valueOf");return 1}});try{(()=>{value;let value=1})();console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return typeof value==="undefined"}console.log(isUndefined(void 0),isUndefined({}));
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function unusedClass(base){class X extends base{}}function unusedComparison(value){value==1}const base=new Proxy(function(){},{get(target,key){return key==="prototype"&&console.log("prototype"),Reflect.get(target,key)}});try{unusedClass(1),console.log("no error")}catch(error){console.log(error.name)}unusedClass(base),unusedComparison({valueOf:()=>(console.log("valueOf"),1)});try{{value;let value=1}console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return"u"<typeof value}console.log(isUndefined(void 0),isUndefined({}));
+```
+
+## prints {"mode":"minify","compress":{"pure_conversions":true,"typeofs":true},"mangle":false}: code
+
+```
+function unusedClass(base){}function unusedComparison(value){}const base=new Proxy(function(){},{get(target,key){return key==="prototype"&&console.log("prototype"),Reflect.get(target,key)}});try{unusedClass(1),console.log("no error")}catch(error){console.log(error.name)}unusedClass(base),unusedComparison({valueOf:()=>(console.log("valueOf"),1)});try{console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return value===void 0}console.log(isUndefined(void 0),isUndefined({}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function unusedClass(base) {
+	class X extends base {}
+}
+function unusedComparison(value) {
+	value == 1;
+}
+const base = new Proxy(function () {}, {
+	get(target, key) {
+		if (key === "prototype") console.log("prototype");
+		return Reflect.get(target, key);
+	}
+});
+try {
+	unusedClass(1);
+	console.log("no error");
+} catch (error) {
+	console.log(error.name);
+}
+unusedClass(base);
+unusedComparison({
+	valueOf() {
+		console.log("valueOf");
+		return 1;
+	}
+});
+try {
+	(() => {
+		value;
+		let value = 1;
+	})();
+	console.log("no error");
+} catch (error) {
+	console.log(error.name);
+}
+function isUndefined(value) {
+	return typeof value === "undefined";
+}
+console.log(isUndefined(void 0), isUndefined({}));
+
+```

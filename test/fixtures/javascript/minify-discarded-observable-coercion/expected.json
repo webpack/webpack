@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "Known rename-only difference: source character frequencies are ranked before the one-pass reductions. Reparsing the emitted code changes that ranking and binding names while leaving the remaining syntax unchanged."
-	},
-	{
-		"relation": "behavior",
-		"contains": "eq,make,neq,make,nested,make,instance,key,static,key,nullish",
-		"presets": [
-			"default"
-		],
-		"why": "by default a conversion nobody reads is taken to run nothing, as swc, oxc and terser take it; `pure_conversions: false` keeps it"
 	}
 ]
