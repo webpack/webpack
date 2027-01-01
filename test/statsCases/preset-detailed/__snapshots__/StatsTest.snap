@@ -98,9 +98,9 @@ LOG from webpack.FileSystemInfo
     0% root snapshot uncached (0 / 0)
     0% children snapshot uncached (0 / 0)
     0 entries tested
-    File info in cache: 6 timestamps 6 hashes 6 timestamp hash combinations
+    File info in cache: 6 hashes 6 timestamp hash combinations
     File timestamp hash combination snapshot optimization: 0% (0/6) entries shared via 0 shared snapshots (0 times referenced)
-    Directory info in cache: 0 timestamps 0 hashes 0 timestamp hash combinations
+    Directory info in cache: 0 hashes 0 timestamp hash combinations
     Managed items info in cache: 0 items
 
 1970-04-20 12:42:42: webpack x.x.x compiled successfully in X ms (XXXXXXXXXXXXXXXXXXXX)"
