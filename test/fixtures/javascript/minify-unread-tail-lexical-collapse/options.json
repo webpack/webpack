@@ -2,7 +2,8 @@
 	{
 		"mode": "minify",
 		"compress": {
-			"toplevel": true
+			"toplevel": true,
+			"pure_conversions": false
 		},
 		"mangle": false,
 		"module": false,
@@ -48,7 +49,8 @@
 			"toplevel": true,
 			"unused": true,
 			"side_effects": true,
-			"collapse_vars": true
+			"collapse_vars": true,
+			"pure_conversions": false
 		},
 		"mangle": false,
 		"module": false,

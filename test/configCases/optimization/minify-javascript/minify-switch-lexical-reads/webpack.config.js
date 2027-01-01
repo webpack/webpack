@@ -14,7 +14,8 @@ module.exports = {
 				minify: jsMinify,
 				minimizerOptions: {
 					compress: {
-						unused: false
+						unused: false,
+						pure_conversions: false
 					}
 				}
 			})

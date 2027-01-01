@@ -68,19 +68,19 @@ result=function(){function k(){var longName=1;try{throw 2}catch(other){var inner
 ## prints {"mode":"minify","compress":{},"mangle":{},"ie8":true}: code
 
 ```
-result=function(){return function(){try{throw 2}catch(n){var r=n+1}return r}()}();
+result=function(){try{throw 2}catch(n){var r=n+1}return r}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"safari10":true}: code
 
 ```
-result=function(){return function(){try{throw 2}catch(n){var r=n+1}return r}()}();
+result=function(){try{throw 2}catch(n){var r=n+1}return r}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"ie8":true,"safari10":true}}: code
 
 ```
-result=function(){return function(){try{throw 2}catch(n){var r=n+1}return r}()}();
+result=function(){try{throw 2}catch(n){var r=n+1}return r}();
 ```
 
 ## prints {"mode":"copy"}: code

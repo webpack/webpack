@@ -289,16 +289,22 @@ Program[0,1337] sourceType="module"
 (function(){function wrap(make){return make(value(1))}const first=wrap(number=>number+1);const unread=wrap(number=>number+2);log("wrapped",first);let flag;const sets=function(){flag=true};log("flag",flag);function chain(){return link()+1}function link(){return value(5)}log("link",link());log("throws",attempt(()=>{var unset=undeclaredName;return"no"}));log("dead zone",attempt(()=>{const unset=[later];const later=1;return"no"}));var a=1;var caught="no";try{throw value(1)}catch(outer){try{throw value(0)}catch(a){if(outer)caught="yes"}}log("caught",caught)})();(function(){function defaulted(first=function(){var unread=[second];log("defaulted","body")}(),second=2){log("defaulted",first,second)}try{defaulted()}catch(error){log("defaulted",error.name)}defaulted(1)})();
 ```
 
-## prints {"mode":"minify","mangle":true}: code
+## prints {"mode":"minify","mangle":true,"compress":{"pure_conversions":false}}: code
 
 ```
 !function(){log("wrapped",(t=>t+1)(value(1))),log("flag",void 0),log("link",value(5)),log("throws",attempt(()=>(undeclaredName,"no"))),log("dead zone",attempt(()=>{t;let t=1;return"no"}));var t="no";try{throw value(1)}catch(e){try{throw value(0)}catch(n){if(e)t="yes"}}log("caught",t)}(),function(){function t(t=void(e,log("defaulted","body")),e=2){log("defaulted",t,e)}try{t()}catch(t){log("defaulted",t.name)}t(1)}();
 ```
 
-## prints {"mode":"minify","mangle":{"keep_fnames":true}}: code
+## prints {"mode":"minify","mangle":{"keep_fnames":true},"compress":{"pure_conversions":false}}: code
 
 ```
 !function(){log("wrapped",(t=>t+1)(value(1))),log("flag",void 0),log("link",value(5)),log("throws",attempt(()=>(undeclaredName,"no"))),log("dead zone",attempt(()=>{t;let t=1;return"no"}));var t="no";try{throw value(1)}catch(e){try{throw value(0)}catch(n){if(e)t="yes"}}log("caught",t)}(),function(){function defaulted(t=void(e,log("defaulted","body")),e=2){log("defaulted",t,e)}try{defaulted()}catch(t){log("defaulted",t.name)}defaulted(1)}();
+```
+
+## prints {"mode":"minify","compress":false,"mangle":true}: code
+
+```
+(function(){function t(t){return t(value(1))}const e=t(t=>t+1);const n=t(t=>t+2);log("wrapped",e);let r;const a=function(){r=true};log("flag",r);function u(){return o()+1}function o(){return value(5)}log("link",o());log("throws",attempt(()=>{var t=undeclaredName;return"no"}));log("dead zone",attempt(()=>{const t=[e];const e=1;return"no"}));var l=1;var c="no";try{throw value(1)}catch(t){try{throw value(0)}catch(l){if(t)c="yes"}}log("caught",c)})();(function(){function t(t=function(){var t=[e];log("defaulted","body")}(),e=2){log("defaulted",t,e)}try{t()}catch(t){log("defaulted",t.name)}t(1)})();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -377,10 +383,4 @@ Program[0,1337] sourceType="module"
 	defaulted(1);
 })();
 
-```
-
-## prints {"mode":"minify","compress":false,"mangle":true}: code
-
-```
-(function(){function t(t){return t(value(1))}const e=t(t=>t+1);const n=t(t=>t+2);log("wrapped",e);let r;const a=function(){r=true};log("flag",r);function u(){return o()+1}function o(){return value(5)}log("link",o());log("throws",attempt(()=>{var t=undeclaredName;return"no"}));log("dead zone",attempt(()=>{const t=[e];const e=1;return"no"}));var l=1;var c="no";try{throw value(1)}catch(t){try{throw value(0)}catch(l){if(t)c="yes"}}log("caught",c)})();(function(){function t(t=function(){var t=[e];log("defaulted","body")}(),e=2){log("defaulted",t,e)}try{t()}catch(t){log("defaulted",t.name)}t(1)})();
 ```

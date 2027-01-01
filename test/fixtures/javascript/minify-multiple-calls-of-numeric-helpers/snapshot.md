@@ -360,13 +360,13 @@ Program[0,1228] sourceType="module"
 (function(){"use strict";function divide(value){return 300/value}function increment(value){return value+1}function next(value){console.log("next",value);return value}console.log(divide(next(2)),divide(next(4)));console.log(increment(next(5)),increment(next(7)))})();(function(){"use strict";function increment(value){return value+1}function exponent(value){return value**2}const object={valueOf(){console.log("convert");return 4}};console.log(increment(object),exponent(-3));try{console.log(increment(1n))}catch(error){console.log(error.name)}console.log(exponent(2)+1,2*exponent(3))})();(function(){function read(value){return value+later}try{read(1)}catch(error){console.log(error.name)}const later=5;console.log(read(2))})();(function(){function add(value){return value+1}const escaped=[add];console.log(escaped[0](2),add(3))})();(function(){function inspect(){return inspect.caller.length}function helper(value){return value+1}console.log(helper({valueOf:inspect}),helper({valueOf:inspect}))})();
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false}: code
 
 ```
 !function(){"use strict";function next(value){return console.log("next",value),value}console.log(300/next(2),300/next(4)),console.log(next(5)+1,next(7)+1)}(),function(){"use strict";console.log({valueOf:()=>(console.log("convert"),4)}+1,9);try{console.log(1n+1)}catch(error){console.log(error.name)}console.log(5,18)}(),function(){function read(value){return value+later}try{read(1)}catch(error){console.log(error.name)}let later=5;console.log(read(2))}(),function(){console.log([function(value){return value+1}][0](2),4)}(),function(){function inspect(){return inspect.caller.length}function helper(value){return value+1}console.log(helper({valueOf:inspect}),helper({valueOf:inspect}))}();
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":true}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":true}: code
 
 ```
 !function(){"use strict";function e(e){return console.log("next",e),e}console.log(300/e(2),300/e(4)),console.log(e(5)+1,e(7)+1)}(),function(){"use strict";console.log({valueOf:()=>(console.log("convert"),4)}+1,9);try{console.log(1n+1)}catch(e){console.log(e.name)}console.log(5,18)}(),function(){function e(e){return e+n}try{e(1)}catch(e){console.log(e.name)}let n=5;console.log(e(2))}(),function(){console.log([function(e){return e+1}][0](2),4)}(),function(){function e(){return e.caller.length}function n(e){return e+1}console.log(n({valueOf:e}),n({valueOf:e}))}();

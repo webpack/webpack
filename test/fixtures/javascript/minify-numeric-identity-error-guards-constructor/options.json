@@ -4,7 +4,9 @@
 		"sourceType": "script",
 		"module": false,
 		"mangle": false,
-		"compress": {},
+		"compress": {
+			"pure_conversions": false
+		},
 		"behavior": true
 	},
 	{
@@ -12,7 +14,9 @@
 		"sourceType": "script",
 		"module": false,
 		"mangle": true,
-		"compress": {},
+		"compress": {
+			"pure_conversions": false
+		},
 		"behavior": true
 	}
 ]

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "behavior",
+		"contains": "threw <ReferenceError>",
+		"presets": [
+			"default"
+		],
+		"why": "by default what nobody reads is taken to throw nothing, as swc and oxc take it; `pure_conversions: false` keeps it"
+	}
+]

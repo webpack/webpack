@@ -157,16 +157,16 @@ say(
 const defines=define=>{try{define();return"defined"}catch(error){return error.name}};say(defines(()=>{class Unread extends(Array(6)){}}));say(defines(()=>{class Unread extends(Object.keys({})){}}));say(defines(()=>{class Unread extends(new Map){}}));say(defines(()=>{class Unread extends(Object(Array)){}}));say(defines(()=>{class Unread extends Array{}}));say(defines(()=>{class Unread extends say{}})!=="");
 ```
 
-## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"ecma":2020},"ecma":2020,"mangle":false}: code
+## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"ecma":2020,"pure_conversions":false},"ecma":2020,"mangle":false}: code
 
 ```
-const defines=define=>{try{return define(),`defined`}catch(error){return error.name}};say(defines(()=>{class Unread extends([,,,,,,]){}})),say(defines(()=>{class Unread extends([]){}})),say(defines(()=>{class Unread extends(new Map){}})),say(defines(()=>{})),say(defines(()=>{})),say(defines(()=>{say})!==``);
+const defines=define=>{try{return define(),`defined`}catch(error){return error.name}};say(defines(()=>{class Unread extends([,,,,,,]){}})),say(defines(()=>{class Unread extends([]){}})),say(defines(()=>{class Unread extends(new Map){}})),say(defines(()=>{class Unread extends(Object(Array)){}})),say(defines(()=>{class Unread extends Array{}})),say(defines(()=>{class Unread extends say{}})!==``);
 ```
 
-## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"passes":2,"ecma":2020},"ecma":2020,"mangle":{"toplevel":true},"toplevel":true}: code
+## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"passes":2,"ecma":2020,"pure_conversions":false},"ecma":2020,"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-let s=s=>{try{return s(),`defined`}catch(s){return s.name}};say(s(()=>{class s extends([,,,,,,]){}})),say(s(()=>{class s extends([]){}})),say(s(()=>{class s extends(new Map){}})),say(s(()=>{})),say(s(()=>{})),say(s(()=>{say})!==``);
+let s=s=>{try{return s(),`defined`}catch(s){return s.name}};say(s(()=>{class s extends([,,,,,,]){}})),say(s(()=>{class s extends([]){}})),say(s(()=>{class s extends(new Map){}})),say(s(()=>{class s extends(Object(Array)){}})),say(s(()=>{class s extends Array{}})),say(s(()=>{class s extends say{}})!==``);
 ```
 
 ## prints {"mode":"copy"}: code

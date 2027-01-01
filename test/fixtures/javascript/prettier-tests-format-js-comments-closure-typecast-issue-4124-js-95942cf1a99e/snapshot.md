@@ -95,6 +95,12 @@ const foo2 = foo;
 myObject.property.someProp=true;myObject.property.someProp=true;const prop=myObject.property.someProp;const test=goog.partial(NewThing.onTemplateChange,rationaleField,typeField);const foo1=goog.partial(NewThing.onTemplateChange,rationaleField,typeField);const model=model;const foo=bar;const foo2=foo;
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+myObject.property.someProp=!0,myObject.property.someProp=!0,myObject.property.someProp,goog.partial(NewThing.onTemplateChange,rationaleField,typeField),goog.partial(NewThing.onTemplateChange,rationaleField,typeField),bar;
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -115,10 +121,4 @@ const foo = /** @type {string} */
 
 const foo2 = /** @type (function (*): ?|undefined) */ (foo);
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
-
-```
-myObject.property.someProp=!0,myObject.property.someProp=!0,myObject.property.someProp,goog.partial(NewThing.onTemplateChange,rationaleField,typeField),goog.partial(NewThing.onTemplateChange,rationaleField,typeField);let o=o;bar;
 ```

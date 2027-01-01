@@ -103,16 +103,16 @@ Program[0,309] sourceType="module"
 (function(){class A extends function(){}{}class B extends class{}{}class C extends class{[console.log("kept")](){}}{}try{class D extends function*(){}{}}catch(e){console.log(e.name)}try{class E extends(()=>1){}}catch(e){console.log(e.name)}})();
 ```
 
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
+## prints {"mode":"minify","compress":{"toplevel":true,"pure_conversions":false},"mangle":false}: code
 
 ```
-console.log("kept");try{class D extends function*(){}{}}catch(e){console.log(e.name)}try{class E extends(()=>1){}}catch(e){console.log(e.name)}
+{class C extends class{[console.log("kept")](){}}{}try{class D extends function*(){}{}}catch(e){console.log(e.name)}try{class E extends(()=>1){}}catch(e){console.log(e.name)}}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log("kept");try{class D extends function*(){}{}}catch(e){console.log(e.name)}try{class E extends(()=>1){}}catch(e){console.log(e.name)}
+console.log("kept");try{class E extends(()=>1){}}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"copy"}: code

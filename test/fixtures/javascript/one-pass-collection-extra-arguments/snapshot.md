@@ -152,7 +152,7 @@ var log=[];log.push(`set first`),log.push(`set extra`),log.push(`map extra`),log
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];new Set(void log.push("set first"),log.push("set extra")),new Map(null,log.push("map extra")),new WeakMap(void 0,log.push("weak map extra")),new WeakSet(void 0,log.push("weak set extra"));try{new Set(log.push("iterated"))}catch(error){log.push(error.name)}new Set(null,log.push("spread"));var kept=new Map(void log.push("kept"),log.push("kept extra"));console.log(log,kept.size);
+var log=[];log.push("set first"),log.push("set extra"),log.push("map extra"),new WeakMap(void 0,log.push("weak map extra")),new WeakSet(void 0,log.push("weak set extra"));try{new Set(log.push("iterated"))}catch(error){log.push(error.name)}log.push("spread");var kept=new Map(void log.push("kept"),log.push("kept extra"));console.log(log,kept.size);
 ```
 
 ## prints {"mode":"copy"}: code

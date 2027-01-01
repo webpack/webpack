@@ -188,13 +188,13 @@ console.log((new Original()).read() === Original);
 (function(){class Widget{render(){var self=Widget;console.log("rendered")}}setTimeout(function(){(new Widget).render()},0)})();try{class Heritage extends(function(){return Heritage}()){method(){}}}catch(error){console.log(error.name)}try{class Key{[function(){return Key}()](){}method(){}}}catch(error){console.log(error.name)}class Changed{read(){var self=Changed;return self}}var Original=Changed;Changed=null;console.log((new Original).read()===Original);
 ```
 
-## prints {"mode":"minify","ecma":2020,"compress":{"ecma":2020},"mangle":false}: code
+## prints {"mode":"minify","ecma":2020,"compress":{"ecma":2020,"pure_conversions":false},"mangle":false}: code
 
 ```
 {class Widget{render(){console.log(`rendered`)}}setTimeout(function(){(new Widget).render()},0)}try{class Heritage extends Heritage{method(){}}}catch(error){console.log(error.name)}try{class Key{[Key](){}method(){}}}catch(error){console.log(error.name)}class Changed{read(){return Changed}}var Original=Changed;Changed=null,console.log((new Original).read()===Original);
 ```
 
-## prints {"mode":"minify","ecma":2020,"compress":{"ecma":2020},"mangle":true}: code
+## prints {"mode":"minify","ecma":2020,"compress":{"ecma":2020,"pure_conversions":false},"mangle":true}: code
 
 ```
 {class n{render(){console.log(`rendered`)}}setTimeout(function(){(new n).render()},0)}try{class n extends n{method(){}}}catch(n){console.log(n.name)}try{class n{[n](){}method(){}}}catch(n){console.log(n.name)}class Changed{read(){return Changed}}var Original=Changed;Changed=null,console.log((new Original).read()===Original);

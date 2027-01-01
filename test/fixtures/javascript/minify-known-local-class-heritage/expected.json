@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function o(){}o.prototype=1;try{class e extends(void 0){}}catch(e){con",
+		"contains": ";try{}catch(e){console.log(\"early\",e.name)}console.log(\"later\",Object.",
 		"presets": [
 			"default"
 		],

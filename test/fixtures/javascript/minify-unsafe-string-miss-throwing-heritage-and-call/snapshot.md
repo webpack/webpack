@@ -71,7 +71,7 @@ try {
 try{class C extends["1234".a][0]{}}catch(e){console.log(e.name)}try{"1234".a()}catch(e){console.log(e.name)}
 ```
 
-## prints {"mode":"minify","module":false,"ecma":2022,"mangle":false,"compress":{"defaults":false,"evaluate":true,"unsafe":true}}: code
+## prints {"mode":"minify","module":false,"ecma":2022,"mangle":false,"compress":{"defaults":false,"evaluate":true,"unsafe":true,"pure_conversions":false}}: code
 
 ```
 try{class C extends(void 0){}}catch(e){console.log(e.name)}try{(void 0)()}catch(e){console.log(e.name)}

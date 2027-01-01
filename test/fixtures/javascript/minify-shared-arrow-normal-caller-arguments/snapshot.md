@@ -108,7 +108,7 @@ function f(x){touch();return x}function touch(){touch.caller.arguments[0]=9}glob
 ## prints {"compress":{"toplevel":true},"mangle":false,"mode":"minify","module":false,"ecma":2020}: code
 
 ```
-function f(x){return touch(),x}function touch(){touch.caller.arguments[0]=9}globalThis.result=[f(2),f(2)],console.log(JSON.stringify(globalThis.result,(key,value)=>`number`==typeof value?Object.is(value,-0)?`-0`:String(value):value));
+function f(x){return function touch(){touch.caller.arguments[0]=9}(),x}globalThis.result=[f(2),f(2)],console.log(JSON.stringify(globalThis.result,(key,value)=>`number`==typeof value?Object.is(value,-0)?`-0`:String(value):value));
 ```
 
 ## prints {"mode":"copy"}: code

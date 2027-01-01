@@ -2,7 +2,17 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "known gap: the mangler ranks the characters it names from by how often the source holds them, so code the one pass drops still counts and a second pass renames"
+	},
+	{
+		"relation": "second pass",
+		"contains": "function e(t){return t===\"a\"?\"1\":\"3\"}console.log(\"1\",\"d\",\"after\",\"stag",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

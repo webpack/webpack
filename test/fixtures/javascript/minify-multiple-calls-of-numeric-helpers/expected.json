@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "Printing the substituted helper operands changes character frequencies and the name chosen for the retained lexical binding."
+	},
+	{
+		"relation": "second pass",
+		"contains": "function(){console.log(7)}(),console.log([function(e){return e+1}][0](",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

@@ -8,7 +8,8 @@
 		"compress": {
 			"defaults": false,
 			"evaluate": true,
-			"unsafe": true
+			"unsafe": true,
+			"pure_conversions": false
 		}
 	}
 ]

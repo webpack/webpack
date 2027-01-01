@@ -1,5 +1,26 @@
 [
-	{ "mode": "minify", "mangle": true, "behavior": true },
-	{ "mode": "minify", "mangle": { "keep_fnames": true }, "behavior": true },
-	{ "mode": "minify", "compress": false, "mangle": true, "behavior": true }
+	{
+		"mode": "minify",
+		"mangle": true,
+		"behavior": true,
+		"compress": {
+			"pure_conversions": false
+		}
+	},
+	{
+		"mode": "minify",
+		"mangle": {
+			"keep_fnames": true
+		},
+		"behavior": true,
+		"compress": {
+			"pure_conversions": false
+		}
+	},
+	{
+		"mode": "minify",
+		"compress": false,
+		"mangle": true,
+		"behavior": true
+	}
 ]

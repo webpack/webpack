@@ -78,19 +78,19 @@ result=function(){var n=4;function h(){var a=1,b=2;try{null.x}catch(err){return 
 ## prints {"mode":"minify","compress":{},"mangle":{},"ie8":true}: code
 
 ```
-result=function(){return function(){try{null.x}catch(r){return typeof r+1+2+4}}()}();
+result=function(){try{null.x}catch(r){return typeof r+1+2+4}}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"safari10":true}: code
 
 ```
-result=function(){return function(){try{null.x}catch(r){return typeof r+1+2+4}}()}();
+result=function(){try{null.x}catch(r){return typeof r+1+2+4}}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"ie8":true,"safari10":true}}: code
 
 ```
-result=function(){return function(){try{null.x}catch(r){return typeof r+1+2+4}}()}();
+result=function(){try{null.x}catch(r){return typeof r+1+2+4}}();
 ```
 
 ## prints {"mode":"copy"}: code

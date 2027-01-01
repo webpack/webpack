@@ -2,7 +2,8 @@
 	{
 		"mode": "minify",
 		"compress": {
-			"unused": false
+			"unused": false,
+			"pure_conversions": false
 		},
 		"behavior": true,
 		"sourceType": "script",
@@ -10,7 +11,9 @@
 	},
 	{
 		"mode": "minify",
-		"compress": {},
+		"compress": {
+			"pure_conversions": false
+		},
 		"behavior": true,
 		"sourceType": "script",
 		"mangle": false

@@ -1,10 +1,1 @@
-[
-	{
-		"relation": "second pass",
-		"contains": "function n(){return g(n),1}x=function(){return g(this),1}(),y=function",
-		"presets": [
-			"default"
-		],
-		"why": "The default mangled print keeps self-reading declarations. Its compression-only second pass enables moving the readonly declaration into a named function expression while retaining its call frame."
-	}
-]
+[]

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ",t={__proto__:o};({__proto__:o}).mark=t.seen;let l={count:0},r={shared",
+		"contains": ";let a={moved:{value:1}};console.log(a.moved.value,e.join());",
 		"presets": [
 			"default"
 		],

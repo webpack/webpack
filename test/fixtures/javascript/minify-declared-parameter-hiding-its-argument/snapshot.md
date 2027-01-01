@@ -105,13 +105,13 @@ function print(){var parts=0;console.log(0)}function call(f){f(1)}function wrap(
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-!function(x){{let value=function(x){return{b:x}}({b:x});value}}(),console.log(0);
+!function(){}(),console.log(0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-!function(n){!function(n,t){let r={b:t};r}(n,{b:n})}(),console.log(0);
+!function(n){!function(n,t){}(n,{b:n})}(),console.log(0);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -499,7 +499,11 @@
 		"goal": "module",
 		"hint": true,
 		"mangle": true,
-		"extra": {},
+		"extra": {
+			"compress": {
+				"pure_conversions": false
+			}
+		},
 		"unchanged": true,
 		"label": "default",
 		"prefix": "setup.js",
@@ -510,7 +514,11 @@
 		"goal": "script",
 		"hint": true,
 		"mangle": true,
-		"extra": {},
+		"extra": {
+			"compress": {
+				"pure_conversions": false
+			}
+		},
 		"unchanged": true,
 		"label": "default",
 		"prefix": "setup.js",

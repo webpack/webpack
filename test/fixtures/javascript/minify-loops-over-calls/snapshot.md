@@ -329,7 +329,7 @@ function walksOther(n){var e=given;while(e(n))return}function walksEmpty(n){whil
 ```
 // A loop testing the call of a local function prints its body, but where the
 // function is another's, declares more or changes between.
-function e(){var t=given;while(t(1))return}say("start"),say(1);var t;for(let e in say(1),{});!function(){for(var e in{own:1})!function(e=say){say(e)}(e)}(),e();while(void 0);for(say("walked"),function(){for(var t=given;t(1);)return}(),async function(){while(void 0);}(),function(n){while(t=n.exec("ab"))say(t[0])}(/b/g);;){if(given(0)||say(1))break;for(let e in given);}say("after"),function(t){while(t.exec(1));}(/b/g);for(var r=say in say,{own:1});for(let e in say,{own:1});
+function e(){for(var t=given;t(1);)return}say("start"),say(1);var t;for(let e in say(1),{});for(function(){for(var e in{own:1})!function(e=say){say(e)}(e)}(),e();void 0;);for(say("walked"),function(){for(var t=given;t(1);)return}(),async function(){for(;void 0;);}(),function(n){for(;t=n.exec("ab");)say(t[0])}(/b/g);;){if(given(0)||say(1))break;for(let e in given);}say("after"),function(t){for(;t.exec(1););}(/b/g);for(var r=say in say,{own:1});for(let e in say,{own:1});
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"ecma":2021,"mangle":false,"format":{"comments":"all"}}: code

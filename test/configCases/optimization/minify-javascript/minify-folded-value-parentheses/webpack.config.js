@@ -12,7 +12,11 @@ module.exports = {
 			new MinimizerPlugin({
 				parallel: false,
 				minify: jsMinify,
-				minimizerOptions: { compress: {}, mangle: false }
+				minimizerOptions: {
+					// What throws unread stays, its parentheses with it.
+					compress: { pure_conversions: false },
+					mangle: false
+				}
 			})
 		]
 	}

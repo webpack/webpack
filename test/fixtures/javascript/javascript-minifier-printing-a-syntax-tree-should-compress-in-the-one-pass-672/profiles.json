@@ -580,11 +580,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"next": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"plain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"renamed": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"renamePlain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));"
+			"first": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"next": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"plain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"renamed": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"renamePlain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));"
 		}
 	},
 	{
@@ -910,11 +910,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"next": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"plain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"renamed": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"renamePlain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));"
+			"first": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"next": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"plain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"renamed": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"renamePlain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));"
 		}
 	},
 	{

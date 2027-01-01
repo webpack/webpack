@@ -11,6 +11,21 @@
 const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
+		"swc moves a local's value past the conversions of what is read before it, which a `valueOf` may see; oxc keeps them in order too.",
+		["swc minifier: fixture/issues/moment/1/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"swc spreads a function called in the middle of an expression into a sequence, its `var` in the function around; oxc keeps the call too.",
+		["swc minifier: fixture/issues/2558/1/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"webpack prints 465 bytes less. The names it gives repeat less than swc's.",
+		["swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js"]
+	],
+	[
+		"SWC_SMALLER",
 		"The same length: swc writes a constant first in a comparison, webpack last, which is smaller in total over real files.",
 		[
 			"swc minifier: fixture/projects/yui/13/input.js",
@@ -125,19 +140,12 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Arithmetic with a Number and an unknown BigInt throws a different TypeError message from unary plus. Webpack preserves the original conversion error.",
-		[
-			"oxc minifier: ecmascript/is_literal_value.rs:test_binary_expressions:216308f1",
-			"oxc minifier: peephole/dead_code_elimination.rs:keeps_numeric_identities:ef934d94",
-			"oxc minifier: ecmascript/value_type.rs:binary_tests:2161f55e"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
 		"An instance exposes its constructor through A.constructor. A later BigInt argument makes multiplication throw a different error from unary plus.",
-		[
-			"swc exec: terser_reduce_vars_iife_new",
-			"terser compress: reduce_vars/iife_new"
-		]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -272,20 +280,17 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"codePointAt came in ECMAScript 2015. Under this source's ECMAScript 5 options webpack keeps the call, as an engine of that edition may not have it.",
-		["swc minifier: fixture/issues/12196/input.js"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
 		"An engine that ignores the final sigma context lowercases the last capital sigma as a small sigma, not a final one, so the call stays.",
-		["oxc minifier: peephole/replace_known_methods.rs:test_to_lower:ff9f4d80"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
 		"Loose equality can call valueOf on an object compared with a primitive. Reading the operands alone skips that conversion.",
-		[
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:91bc3c40",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:c510d843"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -338,7 +343,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"A regular expression is not a constructor. The class declaration throws even when the class is unused.",
-		["terser compress: harmony/class_extends_regex"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -452,11 +457,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"A script can replace Set or Map. Constructing one without an iterable can still run user code.",
-		[
-			"swc minifier: fixture/issues/12204/empty-controls/input.js",
-			"swc minifier: fixture/issues/12204/nullish-arguments/input.js",
-			"swc minifier: fixture/issues/9741_global_objects/input.js"
-		]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -704,7 +705,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"An invalid superclass stops evaluation before the next declaration. Even if the earlier checks succeed, extending true throws.",
-		["terser compress: harmony/class_extends"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -853,9 +854,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"The case reads `x` before its `let` runs. Dropping the switch loses the ReferenceError.",
-		[
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:b9fdf90f"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -874,7 +873,6 @@ const BY_DESIGN = [
 		]
 	]
 ];
-
 /** @type {{ OXC_SMALLER: Record<string, string>, SWC_SMALLER: Record<string, string> }} */
 const RIVAL_SMALLER_BY_DESIGN = { OXC_SMALLER: {}, SWC_SMALLER: {} };
 for (const [table, reason, sources] of BY_DESIGN) {

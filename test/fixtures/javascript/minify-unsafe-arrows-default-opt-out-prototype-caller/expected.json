@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "Inlining and removing unused declarations changes the character frequencies used by the next mangling pass. The executable structure stays the same."
-	},
-	{
-		"relation": "second pass",
-		"contains": "function n(){var t=n.caller;return typeof t.prototype+\":\"+t.",
-		"presets": [
-			"default"
-		],
-		"why": "The default mangled print keeps the self-reading declaration. Its compression-only second pass moves that declaration into a named function expression, retaining the caller frame and arguments observed by the helper."
 	}
 ]

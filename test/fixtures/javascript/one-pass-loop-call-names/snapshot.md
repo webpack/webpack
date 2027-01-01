@@ -339,13 +339,13 @@ Program[0,1190] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var o={v:5},n={v:6},c;for(var f=0;f<2;f++)console.log(o.v+n.v);for(c in{a:1,b:2})console.log(c);!function(){var o={v:5};for(var n=0;n<2;n++)!function(o){[1].forEach(function(n){console.log(o.v,n)})}(o)}(),function(){var o={v:5};function n(o){console.log(o.v,arguments.length)}for(var f=0;f<2;f++)n(o),console.log(o.v)}(),function(){var o={v:1};for(var n=0;n<2;n++)console.log(o.v,1)}(),function(){for(var o=0;o<2;o++)console.log(void 0)}();
+for(var o={v:5},n={v:6},c,f=0;f<2;f++)console.log(o.v+n.v);for(c in{a:1,b:2})console.log(c);!function(){for(var o={v:5},n=0;n<2;n++)!function(o){[1].forEach(function(n){console.log(o.v,n)})}(o)}(),function(){var o={v:5};function n(o){console.log(o.v,arguments.length)}for(var f=0;f<2;f++)n(o),console.log(o.v)}(),function(){for(var o={v:1},n=0;n<2;n++)console.log(o.v,1)}(),function(){for(var o=0;o<2;o++)console.log(void 0)}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){var o={v:5},p={v:6};for(var k=0;k<2;k++)console.log(o.v+p.v)}(),function(){var i;for(i in{a:1,b:2})console.log(i)}(),function(){var o={v:5};for(var k=0;k<2;k++)!function(j){[1].forEach(function(o){console.log(j.v,o)})}(o)}(),function(){var o={v:5};function fn(j){console.log(j.v,arguments.length)}for(var k=0;k<2;k++)fn(o),console.log(o.v)}(),function(){var j1,n={v:1};for(var k=0;k<2;k++)console.log(n.v,1)}(),function(){for(var k=0;k<2;k++)console.log(void 0)}();
+!function(){for(var o={v:5},p={v:6},k=0;k<2;k++)console.log(o.v+p.v)}(),function(){var i;for(i in{a:1,b:2})console.log(i)}(),function(){for(var o={v:5},k=0;k<2;k++)!function(j){[1].forEach(function(o){console.log(j.v,o)})}(o)}(),function(){var o={v:5};function fn(j){console.log(j.v,arguments.length)}for(var k=0;k<2;k++)fn(o),console.log(o.v)}(),function(){for(var j1,n={v:1},k=0;k<2;k++)console.log(n.v,1)}(),function(){for(var k=0;k<2;k++)console.log(void 0)}();
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code

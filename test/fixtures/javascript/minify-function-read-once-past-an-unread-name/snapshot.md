@@ -188,13 +188,13 @@ console.log(log.join());
 var log=[];(function(){var unusedExport;unusedExport=1;unusedExport=strip;var alias=strip;function strip(fn,options){delete options.extra;return fn(options)}globalThis.load=function(fn,options){if(options.skip)return strip(fn,options);return fn(options)}})();log.push(globalThis.load(function(options){return"extra"in options},{skip:true,extra:1}));(function(consume){try{let early=late;const late=()=>1;consume(late)}catch(error){log.push(error.name)}})(fn=>log.push(fn()));console.log(log.join());
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false}: code
 
 ```
 var log=[];globalThis.load=function(fn,options){return options.skip&&delete options.extra,fn(options)},log.push(globalThis.load(function(options){return"extra"in options},{skip:!0,extra:1}));try{late;let late=()=>1;log.push(late())}catch(error){log.push(error.name)}console.log(log.join());
 ```
 
-## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
+## prints {"mode":"minify","ecma":2020,"compress":{"pure_conversions":false},"mangle":false}: code
 
 ```
 var log=[];globalThis.load=function(fn,options){return options.skip&&delete options.extra,fn(options)},log.push(globalThis.load(function(options){return`extra`in options},{skip:!0,extra:1}));try{late;let late=()=>1;log.push(late())}catch(error){log.push(error.name)}console.log(log.join());

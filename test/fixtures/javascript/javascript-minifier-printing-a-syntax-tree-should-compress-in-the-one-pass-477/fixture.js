@@ -24,7 +24,7 @@ module.exports.loopExits = (result, context) => {
 		mode: /** @type {const} */ ("minify"),
 		sourceType: /** @type {const} */ ("module"),
 		module: true,
-		compress: {},
+		compress: { pure_conversions: false },
 		mangle: true
 	};
 	const first = processor.process(context.source, options).code;

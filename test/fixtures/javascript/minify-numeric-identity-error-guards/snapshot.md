@@ -69,7 +69,7 @@ function nestedCall(value) {
 function converted(value){return+value*1}function nested(value){return 1*value/1}function identityOne(){return 1}function nestedCall(value){return value*identityOne()*identityOne()}
 ```
 
-## prints {"mode":"minify","compress":{"toplevel":true,"topRetain":["converted","nested","nestedCall"]},"mangle":false}: code
+## prints {"mode":"minify","compress":{"toplevel":true,"topRetain":["converted","nested","nestedCall"],"pure_conversions":false},"mangle":false}: code
 
 ```
 function converted(value){return+value}function nested(value){return 1*value}function identityOne(){return 1}function nestedCall(value){return value*identityOne()*identityOne()}

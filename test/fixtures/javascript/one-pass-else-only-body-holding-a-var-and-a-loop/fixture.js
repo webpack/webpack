@@ -245,7 +245,7 @@ module.exports.readonlyWrites = (result, context) => {
 						mode: /** @type {const} */ ("minify"),
 						sourceType: /** @type {const} */ ("module"),
 						module,
-						compress: {},
+						compress: { pure_conversions: false },
 						mangle
 					};
 					const first = writer.process(source, options).code;

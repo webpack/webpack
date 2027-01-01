@@ -215,7 +215,7 @@ throws: Deleting local variable in strict mode (22:10)
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var e=[];function o(e){return e>0?o(e-1):e}e.push("argument"),console.log(!0,e.join()),function(e){e("replaced")}(function(n){e.push(n)}),console.log(e.join()),e.push("undefined"),e.push(!1),console.log(e.join()),console.log(o(3));var l="FAIL";l="PASS",console.log(l),e.push("live"),e.push("ran"),console.log(e.join());
+var e=[];e.push("argument"),console.log(!0,e.join()),function(e){e("replaced")}(function(n){e.push(n)}),console.log(e.join()),e.push("undefined"),e.push(!1),console.log(e.join()),console.log(function o(e){return e>0?o(e-1):e}(3));var l="FAIL";l="PASS",console.log(l),e.push("live"),e.push("ran"),console.log(e.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

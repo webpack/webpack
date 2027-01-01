@@ -244,7 +244,7 @@ var log=[];log.push({}==null,[]===void 0,null!=function(){},/a/!==undefined);con
 var log=[];log.push(!1,!1,!0,!0);const options={value:42};log.push(options),log.push(options.value),log.push(options.value);let list=[];log.push(list),log.push(list.length,"set");var held={};log.push(held),log.push(held==null);let changed={};log.push(changed),changed=null,log.push(changed==null);function early(){return late==null}try{early()}catch(error){log.push(error.name)}const late={};log.push(late,early()),log.push({a:log.push("ran")}==null),console.log(log);
 ```
 
-## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
+## prints {"mode":"minify","compress":{"toplevel":true,"passes":2,"pure_conversions":false},"mangle":true}: code
 
 ```
 var log=[];log.push(!1,!1,!0,!0);let options={value:42};log.push(options),log.push(options.value),log.push(options.value);let list=[];log.push(list),log.push(list.length,"set");var held={};log.push(held),log.push(held==null);let changed={};log.push(changed),changed=null,log.push(changed==null);function early(){return late==null}try{early()}catch(l){log.push(l.name)}let late={};log.push(late,early()),log.push({a:log.push("ran")}==null),console.log(log);

@@ -67,13 +67,13 @@ console.log("İ".toLowerCase());console.log("İ".toUpperCase());console.log("�
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log("i̇"),console.log("İ"),console.log("İ"),console.log("ΟΣ".toLowerCase());
+console.log("i̇"),console.log("İ"),console.log("İ"),console.log("ος");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-console.log("i̇"),console.log("İ"),console.log("İ"),console.log("ΟΣ".toLowerCase());
+console.log("i̇"),console.log("İ"),console.log("İ"),console.log("ος");
 ```
 
 ## prints {"mode":"copy"}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "0/0)),console.log(\"NaN\",Number.isNaN(NaN));try{new NaN}catch(e){consol",
+		"contains": "Number.isNaN(0/0)),console.log(\"NaN\",!0);try{new NaN}catch(e){console.",
 		"presets": [
 			"default"
 		],

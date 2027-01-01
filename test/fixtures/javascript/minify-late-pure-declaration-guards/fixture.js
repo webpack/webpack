@@ -273,7 +273,7 @@ module.exports.adjacentMotion = (_result, context) => {
 							mode: /** @type {const} */ ("minify"),
 							sourceType,
 							module,
-							compress: {},
+							compress: { pure_conversions: false },
 							mangle
 						};
 						const first = processor.process(source, options).code;

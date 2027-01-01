@@ -635,7 +635,11 @@
     "goal": "module",
     "hint": true,
     "mangle": true,
-    "extra": {},
+    "extra": {
+      "compress": {
+        "pure_conversions": false
+      }
+    },
     "prefix": null,
     "invoke": "invoke-derived.js",
     "unchanged": true,

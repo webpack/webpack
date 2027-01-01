@@ -55,13 +55,13 @@ var A =
 var A=new function(a,b,c){b++;console.log(a-1,b*1,c+2)}(1,2,3);
 ```
 
-## prints {"mode":"minify","sourceType":"script","module":false,"mangle":false,"compress":{}}: code
+## prints {"mode":"minify","sourceType":"script","module":false,"mangle":false,"compress":{"pure_conversions":false}}: code
 
 ```
 var A=new function(a,b,c){b++,console.log(a-1,b*1,c+2)}(1,2,3);
 ```
 
-## prints {"mode":"minify","sourceType":"script","module":false,"mangle":true,"compress":{}}: code
+## prints {"mode":"minify","sourceType":"script","module":false,"mangle":true,"compress":{"pure_conversions":false}}: code
 
 ```
 var A=new function(c,n,o){n++,console.log(c-1,n*1,o+2)}(1,2,3);

@@ -249,13 +249,13 @@ const log=[];const note=(...values)=>{log.push(values.join("+"))};export functio
 ## prints {"mode":"minify","sourceType":"module","module":true,"toplevel":true,"compress":{"passes":2},"mangle":true}: code
 
 ```
-let e=[],n=(...n)=>{e.push(n.join("+"))};export function second(e){try{e()}catch({name:e,message:o="none"}){n(e,o)}}export function last(e){try{e()}catch({first:e,second:o,third:t}){n(e,o,t)}}export function body(e){try{e()}catch({first:e,second:o}){let t=e;n(t,e,e,o)}}second(()=>{throw{name:1}}),second(()=>{throw{name:1,message:2}}),last(()=>{throw{first:3,second:4,third:5}}),body(()=>{throw{first:6,second:7}}),console.log(e.join());
+let e=[],n=(...n)=>{e.push(n.join("+"))};export function second(e){try{e()}catch({name:e,message:o="none"}){n(e,o)}}export function last(e){try{e()}catch({first:e,second:o,third:t}){n(e,o,t)}}export function body(e){try{e()}catch({first:e,second:o}){n(e,e,e,o)}}second(()=>{throw{name:1}}),second(()=>{throw{name:1,message:2}}),last(()=>{throw{first:3,second:4,third:5}}),body(()=>{throw{first:6,second:7}}),console.log(e.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"toplevel":true,"compress":{"passes":2},"mangle":{"keepFnames":true}}: code
 
 ```
-let e=[],note=(...n)=>{e.push(n.join("+"))};export function second(e){try{e()}catch({name:e,message:n="none"}){note(e,n)}}export function last(e){try{e()}catch({first:e,second:n,third:o}){note(e,n,o)}}export function body(e){try{e()}catch({first:e,second:n}){let o=e;note(o,e,e,n)}}second(()=>{throw{name:1}}),second(()=>{throw{name:1,message:2}}),last(()=>{throw{first:3,second:4,third:5}}),body(()=>{throw{first:6,second:7}}),console.log(e.join());
+let e=[],note=(...n)=>{e.push(n.join("+"))};export function second(e){try{e()}catch({name:e,message:n="none"}){note(e,n)}}export function last(e){try{e()}catch({first:e,second:n,third:o}){note(e,n,o)}}export function body(e){try{e()}catch({first:e,second:n}){note(e,e,e,n)}}second(()=>{throw{name:1}}),second(()=>{throw{name:1,message:2}}),last(()=>{throw{first:3,second:4,third:5}}),body(()=>{throw{first:6,second:7}}),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

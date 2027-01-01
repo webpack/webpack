@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(r){r&&h(2,2),r.t,new Map}(function(){g(r);var r=2});",
+		"contains": "!function(r){r&&h(2,2),r.t}(function(){g(r);var r=2});",
 		"presets": [
 			"default"
 		],

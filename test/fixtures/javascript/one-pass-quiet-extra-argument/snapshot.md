@@ -138,7 +138,7 @@ pass();
 var count=1;function report(){console.log("report")}function run(){report(count)}run();run();function warn(){console.log("warn")}function late(){try{warn(later)}catch(error){console.log("dead zone")}}late();let later=2;late();function counted(){console.log(arguments.length)}function pass(){counted(count)}pass();pass();
 ```
 
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
+## prints {"mode":"minify","compress":{"toplevel":true,"pure_conversions":false},"mangle":false}: code
 
 ```
 console.log("report");console.log("report");function late(){try{later,console.log("warn")}catch(error){console.log("dead zone")}}late();let later=2;late();function counted(){console.log(arguments.length)}counted(1);counted(1);

@@ -42,9 +42,10 @@ it("should yield false against a browser `process` shim without the getter", () 
 		),
 		"utf-8"
 	);
-	// the guarded getter call one binding is initialized with
+	// the guarded getter call one binding is initialized with; a minimizer may
+	// compare `typeof process` from either side
 	const [, expression] = new RegExp(
-		`=\\s*(typeof process[^;]*?${getter.source})`
+		`=\\s*([^=;,]*typeof process[^;]*?${getter.source})`
 	).exec(source);
 	// eslint-disable-next-line no-new-func
 	const evaluate = new Function("process", `return ${expression};`);

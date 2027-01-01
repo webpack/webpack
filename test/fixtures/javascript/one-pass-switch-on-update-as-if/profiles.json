@@ -933,11 +933,11 @@
 		"unchanged": true,
 		"sourceEquivalent": false,
 		"control": {
-			"first": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}try{let x=x}catch(error){console.log(\"tdz\",error.name,error.message)}}",
-			"next": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}try{let x=x}catch(error){console.log(\"tdz\",error.name,error.message)}}",
-			"plain": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}try{let x=x}catch(error){console.log(\"tdz\",error.name,error.message)}}",
-			"renamed": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
-			"renamePlain": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}"
+			"first": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}}",
+			"next": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}}",
+			"plain": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}}",
+			"renamed": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(o){try{o(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}",
+			"renamePlain": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(o){try{o(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}"
 		}
 	},
 	{
@@ -954,11 +954,11 @@
 		"unchanged": true,
 		"sourceEquivalent": false,
 		"control": {
-			"first": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
-			"next": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
-			"plain": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
-			"renamed": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
-			"renamePlain": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}"
+			"first": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}",
+			"next": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}",
+			"plain": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}",
+			"renamed": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}",
+			"renamePlain": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}"
 		}
 	},
 	{
@@ -975,11 +975,11 @@
 		"unchanged": true,
 		"sourceEquivalent": false,
 		"control": {
-			"first": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}try{let x=x}catch(error){console.log(\"tdz\",error.name,error.message)}}",
-			"next": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}try{let x=x}catch(error){console.log(\"tdz\",error.name,error.message)}}",
-			"plain": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}try{let x=x}catch(error){console.log(\"tdz\",error.name,error.message)}}",
-			"renamed": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
-			"renamePlain": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}"
+			"first": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}}",
+			"next": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}}",
+			"plain": "function choose(value){return--value===1?\"hit\":\"miss\"}console.log(choose(2),choose(5));export function probe(handler){try{handler(choose(2))}catch(error){console.log(\"native\",error.constructor.name,error.name,error.message)}try{throw Error(\"authored message\")}catch(error){console.log(\"authored\",error.message)}}",
+			"renamed": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(o){try{o(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}",
+			"renamePlain": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(o){try{o(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}"
 		}
 	},
 	{
@@ -996,11 +996,11 @@
 		"unchanged": true,
 		"sourceEquivalent": false,
 		"control": {
-			"first": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
-			"next": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
-			"plain": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
-			"renamed": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}",
-			"renamePlain": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}try{let r=r}catch(r){console.log(\"tdz\",r.name,r.message)}}"
+			"first": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}",
+			"next": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}",
+			"plain": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}",
+			"renamed": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}",
+			"renamePlain": "function r(r){return--r===1?\"hit\":\"miss\"}console.log(r(2),r(5));export function probe(e){try{e(r(2))}catch(r){console.log(\"native\",r.constructor.name,r.name,r.message)}try{throw Error(\"authored message\")}catch(r){console.log(\"authored\",r.message)}}"
 		}
 	},
 	{

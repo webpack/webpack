@@ -3,7 +3,8 @@
 		"mode": "minify",
 		"ecma": 2022,
 		"compress": {
-			"passes": 2
+			"passes": 2,
+			"pure_conversions": false
 		},
 		"mangle": false,
 		"behavior": true

@@ -5,7 +5,8 @@
 		"module": false,
 		"mangle": false,
 		"compress": {
-			"toplevel": true
+			"toplevel": true,
+			"pure_conversions": false
 		},
 		"behavior": true
 	},
@@ -15,7 +16,8 @@
 		"module": false,
 		"mangle": true,
 		"compress": {
-			"toplevel": true
+			"toplevel": true,
+			"pure_conversions": false
 		},
 		"behavior": true
 	},
@@ -25,7 +27,8 @@
 		"module": false,
 		"mangle": false,
 		"compress": {
-			"toplevel": true
+			"toplevel": true,
+			"pure_conversions": false
 		},
 		"behavior": true
 	},
@@ -35,7 +38,8 @@
 		"module": false,
 		"mangle": true,
 		"compress": {
-			"toplevel": true
+			"toplevel": true,
+			"pure_conversions": false
 		},
 		"behavior": true
 	}

@@ -65,13 +65,13 @@ Object.assign(Math,o);function q(a=Number){}var s=String;x=[Math.abs(-1),Number.
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-Object.assign(Math,o);function q(a=Number){}var s=String;x=[Math.abs(-1),Number.isNaN(1),"a".concat("b")];
+Object.assign(Math,o);function q(a=Number){}var s=String;x=[Math.abs(-1),!1,"a".concat("b")];
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"nativeAliasData"}}: code
 
 ```
-Object.assign(Math,o),x=[Math.abs(-1),Number.isNaN(1),"ab"];
+Object.assign(Math,o),x=[Math.abs(-1),!1,"ab"];
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"nativeAliasData"}}: check

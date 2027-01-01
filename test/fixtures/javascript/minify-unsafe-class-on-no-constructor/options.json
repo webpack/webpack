@@ -4,7 +4,8 @@
 		"sourceType": "script",
 		"compress": {
 			"unsafe": true,
-			"ecma": 2020
+			"ecma": 2020,
+			"pure_conversions": false
 		},
 		"ecma": 2020,
 		"mangle": false,
@@ -16,7 +17,8 @@
 		"compress": {
 			"unsafe": true,
 			"passes": 2,
-			"ecma": 2020
+			"ecma": 2020,
+			"pure_conversions": false
 		},
 		"ecma": 2020,
 		"mangle": {

@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "The next pass ranks names from the already compressed source, changing only local spellings."
-	},
-	{
-		"relation": "second pass",
-		"contains": "let o=t;e(o,t,t)}console.log(t.join());",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]
