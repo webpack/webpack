@@ -225,6 +225,22 @@ it("should define ARRAY[1][0]", function () {
 	expect(ARRAY[1]).toHaveLength(1);
 	expect(ARRAY[1][0]).toBe("six");
 });
+it("should preserve trailing holes in a sparse array", function () {
+	expect(SPARSE_ARRAY.length).toBe(2);
+	expect(SPARSE_ARRAY).toStrictEqual([1, ,]);
+});
+it("should preserve sparse arrays nested in an array", function () {
+	expect(SPARSE_ARRAYS).toStrictEqual([
+		[],
+		[,],
+		[, , ,],
+		[1, , ,],
+		[, 1],
+		[1, , 3],
+		[1, undefined],
+		[[1, ,]]
+	]);
+});
 it("should define process.env.DEFINED_NESTED_KEY", function () {
 	expect(process.env.DEFINED_NESTED_KEY).toBe(5);
 	expect(typeof process.env.DEFINED_NESTED_KEY).toBe("number");
