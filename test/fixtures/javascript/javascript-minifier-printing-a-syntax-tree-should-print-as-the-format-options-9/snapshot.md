@@ -46,7 +46,7 @@ f();g({});h([]);function k(){}class C{}
 ## prints {"mode":"minify","compress":{},"format":{"comments":"all"}}: code
 
 ```
-f(),g({/* b */}),h([]);function k(){/* d */}class C{/* e */}
+/* a */ /* c */f(),g({/* b */}),h([]);function k(){/* d */}class C{/* e */}
 ```
 
 ## prints {"mode":"copy"}: code

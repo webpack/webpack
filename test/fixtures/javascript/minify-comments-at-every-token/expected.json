@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "Merging statements changes the source's letter frequencies, so the following mangling pass picks other names; the same source without comments does so too."
+	}
+]
