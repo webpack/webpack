@@ -163,14 +163,14 @@
     "@webassemblyjs/wasm-parser": "^1.14.1",
     "browserslist": "^4.28.1",
     "chrome-trace-event": "^1.0.2",
-    "enhanced-resolve": "^5.27.2",
+    "enhanced-resolve": "^5.27.3",
     "events": "^3.2.0",
     "graceful-fs": "^4.2.11",
     "mime-db": "^1.54.0",
     "minimizer-webpack-plugin": "^5.16.3",
     "schema-utils": "^4.8.8",
     "tapable": "^2.3.5",
-    "watchpack": "^2.8.0",
+    "watchpack": "^2.9.1",
     "webpack-sources": "^3.8.0"
   },
   "devDependencies": {
