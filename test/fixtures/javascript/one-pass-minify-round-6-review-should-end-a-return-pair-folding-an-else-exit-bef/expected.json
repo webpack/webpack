@@ -1,10 +1,10 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "n(n,r){return n&&r+1}function r(n,r)",
+		"relation": "idempotence",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "Known gap: the first pass substitutes the nested plus helper into the guarded return. A second pass folds f(1,2) and f(0,2), then removes f."
+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
 	}
 ]

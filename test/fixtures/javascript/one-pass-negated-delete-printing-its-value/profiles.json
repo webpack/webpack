@@ -2306,11 +2306,11 @@
     "shared": null,
     "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
     "control": {
-      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "first": "var e=1;e+=1,console.log(e);",
       "next": "console.log(2);",
-      "plain": "!function(e){e+=1,console.log(e)}(1);",
-      "renamed": "!function(e){e+=1,console.log(e)}(1);",
-      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+      "plain": "var e=1;e+=1,console.log(e);",
+      "renamed": "var e=1;e+=1,console.log(e);",
+      "renamePlain": "var e=1;e+=1,console.log(e);"
     },
     "engineKind": null,
     "requiresStable": false
@@ -2334,11 +2334,11 @@
     "shared": null,
     "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
     "control": {
-      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "first": "var e=1;e+=1,console.log(e);",
       "next": "console.log(2);",
-      "plain": "!function(e){e+=1,console.log(e)}(1);",
-      "renamed": "!function(e){e+=1,console.log(e)}(1);",
-      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+      "plain": "var e=1;e+=1,console.log(e);",
+      "renamed": "var e=1;e+=1,console.log(e);",
+      "renamePlain": "var e=1;e+=1,console.log(e);"
     },
     "engineKind": null,
     "requiresStable": false
@@ -2362,11 +2362,11 @@
     "shared": null,
     "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
     "control": {
-      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "first": "var e=1;e+=1,console.log(e);",
       "next": "console.log(2);",
-      "plain": "!function(e){e+=1,console.log(e)}(1);",
-      "renamed": "!function(e){e+=1,console.log(e)}(1);",
-      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+      "plain": "var e=1;e+=1,console.log(e);",
+      "renamed": "var e=1;e+=1,console.log(e);",
+      "renamePlain": "var e=1;e+=1,console.log(e);"
     },
     "engineKind": null,
     "requiresStable": false
@@ -2390,11 +2390,11 @@
     "shared": null,
     "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
     "control": {
-      "first": "!function(e){e+=1,console.log(e)}(1);",
+      "first": "var e=1;e+=1,console.log(e);",
       "next": "console.log(2);",
-      "plain": "!function(e){e+=1,console.log(e)}(1);",
-      "renamed": "!function(e){e+=1,console.log(e)}(1);",
-      "renamePlain": "!function(e){e+=1,console.log(e)}(1);"
+      "plain": "var e=1;e+=1,console.log(e);",
+      "renamed": "var e=1;e+=1,console.log(e);",
+      "renamePlain": "var e=1;e+=1,console.log(e);"
     },
     "engineKind": null,
     "requiresStable": false
@@ -2418,11 +2418,11 @@
     "shared": null,
     "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
     "control": {
-      "first": "!function(e){e+=1,!0,console.log(e)}(1);",
+      "first": "var e=1;e+=1,!0,console.log(e);",
       "next": "1,!0,console.log(2);",
-      "plain": "!function(e){e+=1,!0,console.log(e)}(1);",
-      "renamed": "!function(e){e+=1,!0,console.log(e)}(1);",
-      "renamePlain": "!function(e){e+=1,!0,console.log(e)}(1);"
+      "plain": "var e=1;e+=1,!0,console.log(e);",
+      "renamed": "var e=1;e+=1,!0,console.log(e);",
+      "renamePlain": "var e=1;e+=1,!0,console.log(e);"
     },
     "engineKind": null,
     "requiresStable": false
@@ -2556,11 +2556,11 @@
     "shared": null,
     "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
     "control": {
-      "first": "!function(e){e+=1;console.log(e)}(1);",
+      "first": "var e=1;e+=1;console.log(e);",
       "next": "console.log(2);",
-      "plain": "!function(e){e+=1;console.log(e)}(1);",
-      "renamed": "!function(e){e+=1;console.log(e)}(1);",
-      "renamePlain": "!function(e){e+=1;console.log(e)}(1);"
+      "plain": "var e=1;e+=1;console.log(e);",
+      "renamed": "var e=1;e+=1;console.log(e);",
+      "renamePlain": "var e=1;e+=1;console.log(e);"
     },
     "engineKind": null,
     "requiresStable": false
@@ -2731,11 +2731,11 @@
     "shared": null,
     "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
     "control": {
-      "first": "!function run(e){e+=1,console.log(e)}(1);",
+      "first": "var e=1;e+=1,console.log(e);",
       "next": "console.log(2);",
-      "plain": "!function run(e){e+=1,console.log(e)}(1);",
-      "renamed": "!function run(e){e+=1,console.log(e)}(1);",
-      "renamePlain": "!function run(e){e+=1,console.log(e)}(1);"
+      "plain": "var e=1;e+=1,console.log(e);",
+      "renamed": "var e=1;e+=1,console.log(e);",
+      "renamePlain": "var e=1;e+=1,console.log(e);"
     },
     "engineKind": null,
     "requiresStable": false
@@ -2836,11 +2836,11 @@
     "shared": null,
     "sourceHash": "b20fca074f5e2662abdff5e613ca25836d5f43cf3995a7a2609b0093b9da58bb",
     "control": {
-      "first": "!function (e) {\n  if (!delete (e += 1)) console.log(\"never\");\n  console.log(e);\n}(1);",
+      "first": "var e = 1;\nif (!delete (e += 1)) console.log(\"never\");\nconsole.log(e);",
       "next": "var e = 1;\nif (!delete (e += 1)) console.log(\"never\");\nconsole.log(e);",
-      "plain": "!function (e) {\n  if (!delete (e += 1)) console.log(\"never\");\n  console.log(e);\n}(1);",
-      "renamed": "!function (e) {\n  if (!delete (e += 1)) console.log(\"never\");\n  console.log(e);\n}(1);",
-      "renamePlain": "!function (e) {\n  if (!delete (e += 1)) console.log(\"never\");\n  console.log(e);\n}(1);"
+      "plain": "var e = 1;\nif (!delete (e += 1)) console.log(\"never\");\nconsole.log(e);",
+      "renamed": "var e = 1;\nif (!delete (e += 1)) console.log(\"never\");\nconsole.log(e);",
+      "renamePlain": "var e = 1;\nif (!delete (e += 1)) console.log(\"never\");\nconsole.log(e);"
     },
     "engineKind": null,
     "requiresStable": false

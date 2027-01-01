@@ -92,7 +92,7 @@ throws: Deleting local variable in strict mode (11:8)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function declared(a,b){return typeof b}console.log(declared(0,"x"),declared());try{console.log(typeof(0,notDeclaredAnywhere))}catch(e){console.log(e.name)}console.log(!1);
+console.log("string","undefined");try{console.log(typeof(0,notDeclaredAnywhere))}catch(e){console.log(e.name)}console.log(!1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

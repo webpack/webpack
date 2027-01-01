@@ -444,7 +444,7 @@ var log=[];function run(value){log.push(value);return value}function define(targ
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function run(value){return log.push(value),value}function define(target,list){return target[list[0]]=list[2],target}!function(target){define(target,["A",0,{width:24,body:"path"}]),log.push(JSON.stringify(target))}({});{let made=run("made");log.push(made)}const answer=value=>run(value);answer("first"),answer("second");{let first=[run("item")];log.push(first.length)}run("between"),log.push("1,2");{let other=run("other");log.push(1,other,other)}{let limit=run(2);for(let i=0;run(i)<2;i++)log.push(limit);let unread=run("unread");for(;log.length<3;)log.push(unread)}{let twice=run({});define(twice,["a",0,twice]);log.push(!0)}{let commented={b:run(2)},/*! kept */alias=commented;log.push(commented.b)}console.log(log.map(String).join());
+var log=[];function run(value){return log.push(value),value}function define(target,list){return target[list[0]]=list[2],target}!function(target){define(target,["A",0,{width:24,body:"path"}]),log.push(JSON.stringify(target))}({});{let made=run("made");log.push(made)}const answer=value=>run(value);answer("first"),answer("second");{let first=[run("item")];log.push(first.length)}run("between"),log.push("1,2");{let other=run("other");log.push(1,other,other)}{let limit=run(2);for(let i=0;run(i)<2;i++)log.push(limit);let unread=run("unread");for(;log.length<3;)log.push(unread)}{let twice=run({});define(twice,["a",0,twice]),log.push(!0)}{let commented={b:run(2)},/*! kept */alias=commented;log.push(commented.b)}console.log(log.map(String).join());
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
@@ -462,7 +462,7 @@ var log=[];function run(value){return log.push(value),value}function define(targ
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-var log=[];function run(value){return log.push(value),value}function define(target,list){return target[list[0]]=list[2],target}!function(target){define(target,["A",0,{width:24,body:"path"}]),log.push(JSON.stringify(target))}({});{let made=run("made");log.push(made)}const answer=value=>run(value);answer("first"),answer("second");{let first=[run("item")];log.push(first.length)}run("between"),log.push("1,2");{let other=run("other");log.push(1,other,other)}{let limit=run(2);for(let i=0;run(i)<2;i++)log.push(limit);let unread=run("unread");for(;log.length<3;)log.push(unread)}{let twice=run({});define(twice,["a",0,twice]);log.push(!0)}{let commented={b:run(2)},/*! kept */alias=commented;log.push(commented.b)}console.log(log.map(String).join());
+var log=[];function run(value){return log.push(value),value}function define(target,list){return target[list[0]]=list[2],target}!function(target){define(target,["A",0,{width:24,body:"path"}]),log.push(JSON.stringify(target))}({});{let made=run("made");log.push(made)}const answer=value=>run(value);answer("first"),answer("second");{let first=[run("item")];log.push(first.length)}run("between"),log.push("1,2");{let other=run("other");log.push(1,other,other)}{let limit=run(2);for(let i=0;run(i)<2;i++)log.push(limit);let unread=run("unread");for(;log.length<3;)log.push(unread)}{let twice=run({});define(twice,["a",0,twice]),log.push(!0)}{let commented={b:run(2)},/*! kept */alias=commented;log.push(commented.b)}console.log(log.map(String).join());
 ```
 
 ## prints {"mode":"copy"}: code

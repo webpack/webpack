@@ -62,7 +62,7 @@ function f(a){var y=g();switch(a){case 1:y=y+1;break;default:y=b}return y}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(a){var y=g();return y=a===1?y+1:b}
+function f(a){var y=g();return a===1?y+1:b}
 ```
 
 ## prints {"mode":"copy"}: code

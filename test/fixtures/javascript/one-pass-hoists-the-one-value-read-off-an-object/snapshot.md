@@ -488,7 +488,7 @@ function run(C,n){return new C(n).value}var shapes={Box:class{constructor(n){thi
 ## prints {"mode":"minify","compress":{"toplevel":true,"keep_fnames":true},"mangle":{"toplevel":true}}: code
 
 ```
-var o=class{constructor(o){this.value=o*10}};console.log(o===o,new o(1).value,new o(2).value);var n=function o(n){return"got "+typeof n};console.log(n(n),n(1));var e=/a/g;console.log(e.test("aa"),e.lastIndex,e.source),console.log(function inner(){var o=function o(n){return n+1};return o(3)+o.length}()),console.log(3);var t={f:function o(){return this===t},a:1};console.log(t.f(),t.a),console.log(function anonymous(){return{f:function(){},g:()=>{},a:1}.f.name+1}()),console.log(function twice(){return typeof{f:function o(){return 1},f:function o(){return 2},x:3}.f+",3"}()),console.log("6,function,8");
+var r,o=class{constructor(o){this.value=o*10}};console.log(o===o,new o(1).value,new o(2).value);var n=function o(n){return"got "+typeof n};console.log(n(n),n(1));var e=/a/g;console.log(e.test("aa"),e.lastIndex,e.source),console.log((r=function o(n){return n+1},r(3)+r.length)),console.log(3);var t={f:function o(){return this===t},a:1};console.log(t.f(),t.a),console.log({f:function(){},g:()=>{},a:1}.f.name+1),console.log(typeof{f:function o(){return 1},f:function o(){return 2},x:3}.f+",3"),console.log("6,function,8");
 ```
 
 ## prints {"mode":"copy"}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e=function(e){return console.log(\"load\",\"object\"==typeof e?JSON.string",
+		"contains": "t,e=function(e){return console.log(\"load\",\"object\"==typeof e?JSON.stri",
 		"presets": [
 			"default"
 		],

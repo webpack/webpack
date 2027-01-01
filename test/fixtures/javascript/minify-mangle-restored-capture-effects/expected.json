@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "The first pass removes dead references and unused declarations while retaining the initializer calls and live captures. A reread counts the shortened source and changes only four private names."
-	},
-	{
-		"relation": "second pass",
-		"contains": "=e(\"first\"),r=e(\"second\");console.log(o(\"L\"),o(\"R\"),r(\"S\"));var n=func",
-		"presets": [
-			"default"
-		],
-		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

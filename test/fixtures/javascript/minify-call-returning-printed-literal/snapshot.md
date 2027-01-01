@@ -128,13 +128,13 @@ Program[0,367] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){var returnsFunction=function(){return 1};console.log("5ead",6,returnsFunction())}();
+!function(){console.log("5ead",6,1)}();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-!function(){var returnsFunction=function(){return 1};console.log(`5ead`,6,returnsFunction())}();
+!function(){console.log(`5ead`,6,1)}();
 ```
 
 ## prints {"mode":"copy"}: code

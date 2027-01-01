@@ -461,13 +461,13 @@ const log=[];const note=value=>(log.push(value),value);function setInside(){var 
 ## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"script"}: code
 
 ```
-const log=[],note=value=>(log.push(value),value);function setInside(){return 6}function setAndPassed(target){return target[note(1)]=void 0,Object.keys(target).join()}function memberTwice(){return note(1),[1,"q"].join()}function memberSet(){var object={p:1};return object.p=3,object.p}function memberCalled(){var object={p:1},list=[object];try{list[0].p()}catch(error){note(error.name)}return object.p}function memberMissing(){var object={p:1};return note(typeof object.toString),object.p}function constantSet(){const a=0;return a=2,a+4}function inLoop(){for(var i=0;i<3;i++){var last;note(last=i?last+1:5)}return last}function passedOn(a){var doubled;return a&&(console.log(doubled=a*2),note(doubled)),doubled}const target={};console.log(setInside(),setAndPassed(target),memberTwice(),memberSet()),console.log(memberCalled(),memberMissing(),inLoop(),passedOn(2));try{constantSet()}catch(error){note(error.name)}console.log(log.join());
+const log=[],note=value=>(log.push(value),value);function setInside(){return 6}function setAndPassed(target){return target[note(1)]=void 0,Object.keys(target).join()}function memberTwice(){return note(1),"1,q"}function memberSet(){var object={p:1};return object.p=3,object.p}function memberCalled(){var object={p:1},list=[object];try{list[0].p()}catch(error){note(error.name)}return object.p}function memberMissing(){var object={p:1};return note(typeof object.toString),object.p}function constantSet(){const a=0;return a=2,a+4}function inLoop(){for(var i=0;i<3;i++){var last;note(last=i?last+1:5)}return last}function passedOn(a){var doubled;return a&&(console.log(doubled=a*2),note(doubled)),doubled}const target={};console.log(setInside(),setAndPassed(target),memberTwice(),memberSet()),console.log(memberCalled(),memberMissing(),inLoop(),passedOn(2));try{constantSet()}catch(error){note(error.name)}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-let e=[],t=t=>(e.push(t),t);console.log(6,function(e){return e[t(1)]=void 0,Object.keys(e).join()}({}),(t(1),[1,"q"].join()),function(){var e={p:1};return e.p=3,e.p}()),console.log(function(){var e={p:1},o=[e];try{o[0].p()}catch(e){t(e.name)}return e.p}(),function(){var e={p:1};return t(typeof e.toString),e.p}(),function(){for(var e=0;e<3;e++){var o;t(o=e?o+1:5)}return o}(),function(){var o;return console.log(o=4),t(o),o}());try{const e=0;e=2}catch(e){t(e.name)}console.log(e.join());
+var n,r,s;let e=[],t=t=>(e.push(t),t);console.log(6,function(e){return e[t(1)]=void 0,Object.keys(e).join()}({}),(t((n={p:1,q:"q"}).p),[n.p,n.q].join()),((r={p:1}).p=3,r.p)),console.log(function(){var e={p:1},o=[e];try{o[0].p()}catch(e){t(e.name)}return e.p}(),(t(typeof(s={p:1}).toString),s.p),function(){for(var e=0;e<3;e++){var o;t(o=e?o+1:5)}return o}(),function(){var o;return console.log(o=4),t(o),o}());try{const e=0;e=2}catch(e){t(e.name)}console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

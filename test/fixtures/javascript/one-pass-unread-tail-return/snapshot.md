@@ -379,13 +379,13 @@ var log=[],keep=function(callback){return log.push(callback()),{value:1}};functi
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var n=[],u=function(u){return n.push(u()),{value:1}};function r(){return n.push("run"),2}var e=1;u(function(){return e++}),r(),function(){var n=1;u(function(){return n++}),r()}(),function(){var r=1;u(function(){return r++}),n.push("inner")}(),function(){var n=1;u(function(){return n++}),r()}(),n.push("after");var t=function(){var n=1;return u(function(){return n++}),r()}();n.push(t),function n(){var t=1;return u(function(){return t++}),n.length+r()}(),function(){var n=1;return u(function(){return n++}),arguments.length+r()}(1),async function(){var n=1;return u(function(){return n++}),r()}(),function(){var n=1;u(function(){return n++}),n?r():u(r)}(),console.log(n.join());
+var o,n=[],u=function(u){return n.push(u()),{value:1}};function r(){return n.push("run"),2}var e=1;u(function(){return e++}),r(),function(){var n=1;u(function(){return n++}),r()}(),function(){var r=1;u(function(){return r++}),n.push("inner")}(),function(){var n=1;u(function(){return n++}),r()}(),n.push("after");var t=(o=1,u(function(){return o++}),r());n.push(t),function n(){var t=1;return u(function(){return t++}),n.length+r()}(),function(){var n=1;return u(function(){return n++}),arguments.length+r()}(1),async function(){var n=1;return u(function(){return n++}),r()}(),function(){var n=1;u(function(){return n++}),n?r():u(r)}(),console.log(n.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
 
 ```
-var n=[],u=function(u){return n.push(u()),{value:1}};function r(){return n.push("run"),2}var e=1;u(function(){return e++}),r(),function(){var n=1;u(function(){return n++}),r()}(),function(){var r=1;u(function(){return r++}),n.push("inner")}(),function(){var n=1;u(function(){return n++}),r()}(),n.push("after");var t=function(){var n=1;return u(function(){return n++}),r()}();n.push(t),function n(){var t=1;return u(function(){return t++}),n.length+r()}(),function(){var n=1;return u(function(){return n++}),arguments.length+r()}(1),async function(){var n=1;return u(function(){return n++}),r()}(),function(){var n=1;u(function(){return n++}),n?r():u(r)}(),console.log(n.join());
+var o,n=[],u=function(u){return n.push(u()),{value:1}};function r(){return n.push("run"),2}var e=1;u(function(){return e++}),r(),function(){var n=1;u(function(){return n++}),r()}(),function(){var r=1;u(function(){return r++}),n.push("inner")}(),function(){var n=1;u(function(){return n++}),r()}(),n.push("after");var t=(o=1,u(function(){return o++}),r());n.push(t),function n(){var t=1;return u(function(){return t++}),n.length+r()}(),function(){var n=1;return u(function(){return n++}),arguments.length+r()}(1),async function(){var n=1;return u(function(){return n++}),r()}(),function(){var n=1;u(function(){return n++}),n?r():u(r)}(),console.log(n.join());
 ```
 
 ## prints {"mode":"copy"}: code

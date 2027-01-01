@@ -22,10 +22,10 @@ module.exports = {
 		);
 		expect(code).not.toContain("void(track(`hole`))");
 		expect(code).toContain(
-			"var pattern=/a/,fn=`function`,runs=(track(`made`),`runs`);return[`array`,typeof pattern,fn,`object`,runs,1]"
+			"var pattern=/a/,runs=(track(`made`),`runs`);return[`array`,typeof pattern,`function`,`object`,runs,1]"
 		);
 		expect(code).toContain("return[!0,!0,!0,(object.p,!0),(flag&&object.p,!0)");
-		expect(code).toContain("var first,named,last,rest,key;return");
+		expect(code).toContain("expect([`undefined`,void 0,void 0,void 0,void 0])");
 		expect(code).not.toContain("unread");
 		expect(code).toContain(
 			"if(flag.push(`kept`),flag.push(`on`),flag.length)flag.push(`else`);if(0){"

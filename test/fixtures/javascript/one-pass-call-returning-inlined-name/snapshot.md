@@ -205,7 +205,7 @@ var greeting="PASS";function read(){return greeting}console.log(read(),"FAIL");v
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code
 
 ```
-function e(){return t+"inner"}console.log("PASS","FAIL"),console.log(7,7,7,7,0),console.log(e());var t="set";console.log(e());var r=1;function o(){return r}console.log(o(),2),r=3,console.log(o());
+function n(){return e}console.log("PASS","FAIL"),console.log(7,7,7,7,0),console.log(n()+"inner");var e="set";console.log(n()+"inner");var t=1;console.log(t,2),t=3,console.log(t);
 ```
 
 ## prints {"mode":"copy"}: code

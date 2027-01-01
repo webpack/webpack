@@ -106,7 +106,7 @@ function same(value){return value}function tag(strings){console.log(strings.raw.
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-function tag(strings){console.log(strings.raw.join())}var made;made=class{text=void tag`\${`};console.log((new made).text);
+function tag(strings){console.log(strings.raw.join())}var made;made=class{text=void tag`\${`},console.log((new made).text);
 ```
 
 ## prints {"mode":"copy"}: code

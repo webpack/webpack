@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "o){o.v===\"phrase // with a quote\"&&console.log(\"matched\")}({",
+		"contains": "var o={v:String(Math.random()>2)};o.v===\"phrase // with a quote\"&&cons",
 		"presets": [
 			"default"
 		],

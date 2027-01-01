@@ -111,7 +111,7 @@ Program[0,259] sourceType="module"
 ## prints {"compress":{"defaults":true,"passes":2,"pure_getters":false},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-!function(){var U=`undefined`,seen=[];function check(value){return typeof value===U}console.log(check(void 0)),U=`object`,console.log(check({})),console.log(typeof(U=`number`,seen.push(`change`),1)===U,seen.join(`,`))}();
+!function(){var U=`undefined`,seen=[];console.log(U===`undefined`),U=`object`,console.log(U===`object`),console.log(typeof(U=`number`,seen.push(`change`),1)===U,seen.join(`,`))}();
 ```
 
 ## prints {"mode":"copy"}: code
