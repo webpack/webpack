@@ -27406,6 +27406,11 @@ declare class ModuleNotFoundError extends WebpackError {
 	error: Error & { details?: string };
 
 	/**
+	 * Whether an error is a webpack error rather than any other thrown value.
+	 */
+	static isWebpackError<T>(value: T): boolean;
+
+	/**
 	 * Creates a `.stack` property on `targetObject`, which when accessed returns
 	 * a string representing the location in the code at which
 	 * `Error.captureStackTrace()` was called.
@@ -27457,11 +27462,6 @@ declare class ModuleNotFoundError extends WebpackError {
 	 * not capture any frames.
 	 */
 	static stackTraceLimit: number;
-
-	/**
-	 * Whether an error is a webpack error rather than any other thrown value.
-	 */
-	static isWebpackError<T>(value: T): boolean;
 }
 
 /**
@@ -41858,6 +41858,11 @@ declare class WebpackError extends Error {
 	deserialize(context: ObjectDeserializerContextObjectMiddlewareObject_2): void;
 
 	/**
+	 * Whether an error is a webpack error rather than any other thrown value.
+	 */
+	static isWebpackError<T>(value: T): boolean;
+
+	/**
 	 * Creates a `.stack` property on `targetObject`, which when accessed returns
 	 * a string representing the location in the code at which
 	 * `Error.captureStackTrace()` was called.
@@ -41909,11 +41914,6 @@ declare class WebpackError extends Error {
 	 * not capture any frames.
 	 */
 	static stackTraceLimit: number;
-
-	/**
-	 * Whether an error is a webpack error rather than any other thrown value.
-	 */
-	static isWebpackError<T>(value: T): boolean;
 }
 declare class WebpackOptionsApply extends OptionsApply {
 	constructor();
