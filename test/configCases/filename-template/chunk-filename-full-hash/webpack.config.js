@@ -1,0 +1,91 @@
+"use strict";
+
+/** @import { Configuration } from "../../../../" */
+
+/** @typedef {NonNullable<NonNullable<Configuration["output"]>["chunkFilename"]>} ChunkFilename */
+
+/**
+ * @param {string} name the case, which its files are emitted under
+ * @param {Configuration} options what names the lazy chunk
+ * @returns {Configuration} the configuration
+ */
+const build = (name, options) => ({
+	name,
+	target: "node",
+	mode: "development",
+	devtool: false,
+	entry: "./index.js",
+	...options,
+	output: {
+		filename: `${name}/main.js`,
+		cssChunkFilename: `${name}/[name].css`,
+		...options.output
+	}
+});
+
+/**
+ * @param {string} name the case
+ * @param {ChunkFilename} chunkFilename names every lazy chunk
+ * @returns {Configuration} the configuration
+ */
+const byChunkFilename = (name, chunkFilename) =>
+	build(name, { output: { chunkFilename } });
+
+/**
+ * @param {string} name the case
+ * @param {ChunkFilename} filename names the one chunk of a cache group
+ * @returns {Configuration} the configuration
+ */
+const byCacheGroup = (name, filename) =>
+	build(name, {
+		output: { chunkFilename: `${name}/[id].js` },
+		optimization: {
+			splitChunks: {
+				chunks: "all",
+				cacheGroups: {
+					default: false,
+					defaultVendors: false,
+					lazy: { test: /lazy\.js$/, name: "lazy", enforce: true, filename }
+				}
+			}
+		}
+	});
+
+/** @type {Configuration[]} */
+module.exports = [
+	byChunkFilename("fn-hash", ({ hash }) => `fn-hash/lazy.${hash}.js`),
+	byChunkFilename(
+		"fn-slice",
+		({ hash }) => `fn-slice/lazy.${/** @type {string} */ (hash).slice(0, 6)}.js`
+	),
+	byChunkFilename("fn-template", () => "fn-template/[name].[fullhash].js"),
+	byChunkFilename("fn-length", () => "fn-length/[name].[fullhash:6].js"),
+	byChunkFilename("fn-digest", () => "fn-digest/[name].[fullhash:base62].js"),
+	byChunkFilename(
+		"fn-runtime",
+		({ runtime }) => `fn-runtime/lazy.${runtime}.js`
+	),
+	// Reads no compilation hash, and the hash it reads is not known before hashing.
+	byChunkFilename(
+		"fn-content-hash",
+		({ chunk }) =>
+			`fn-content-hash/lazy.${
+				/** @type {import("../../../../").Chunk} */ (
+					chunk
+				).contentHash.javascript.slice(0, 8)
+			}.js`
+	),
+	// Throws when asked before hashing, which must not fail the build.
+	byChunkFilename(
+		"fn-throws-early",
+		({ chunk }) =>
+			`fn-throws-early/lazy.${
+				/** @type {import("../../../../").Chunk} */ (
+					chunk
+				).contentHashFull.javascript.slice(0, 8)
+			}.js`
+	),
+	byCacheGroup("group-template", "group-template/[name].[fullhash].js"),
+	byCacheGroup("group-digest", "group-digest/[name].[fullhash:base62].js"),
+	byCacheGroup("group-fn", ({ hash }) => `group-fn/lazy.${hash}.js`)
+];
