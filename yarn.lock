@@ -4640,7 +4640,7 @@ encodeurl@^2.0.0:
   resolved "https://registry.yarnpkg.com/encodeurl/-/encodeurl-2.0.0.tgz#7b8ea898077d7e409d3ac45474ea38eaf0857a58"
   integrity sha512-Q0n9HRi4m6JuGIV1eFlmvJB7ZEVxu93IrMyiMsGC0lrMJMWzRgx6WGquyfQgZVb31vhGgXnfmPNNXmxnOkRBrg==
 
-enhanced-resolve@^5.17.1, enhanced-resolve@^5.27.2:
+enhanced-resolve@^5.17.1, enhanced-resolve@^5.27.2, enhanced-resolve@^5.27.3:
   version "5.27.3"
   resolved "https://registry.yarnpkg.com/enhanced-resolve/-/enhanced-resolve-5.27.3.tgz#1ea27cf342dcf89d413d527def7bef09fcaccac6"
   integrity sha512-2NjfiEb9rnQdwYRribMsOKy+XV7pCs4tMw3Irqmdfw6re4dHxGdTkrbdXH54kdkOy2SOPN191ORPDpWN4K9zQQ==
@@ -10267,6 +10267,13 @@ watchpack@^2.8.0:
   version "2.8.1"
   resolved "https://registry.yarnpkg.com/watchpack/-/watchpack-2.8.1.tgz#4df4b519da93a1ba4f6c1d4ad1b7bcdcf85a4cf7"
   integrity sha512-mZ6sbis7A4vftGDR/uoFvAveEMnang//rKk2WB0B34GtXt+p6yMS7lx23s7BozLpFRPlvHoLhjgI6CXns7w5Pg==
+  dependencies:
+    graceful-fs "^4.1.2"
+
+watchpack@^2.9.1:
+  version "2.9.1"
+  resolved "https://registry.yarnpkg.com/watchpack/-/watchpack-2.9.1.tgz#1a6bcedc662bc1edf99d5dca842144829cd4ad0b"
+  integrity sha512-eV2Jj8AnRGWphzL0y2Xfda7Pg/HZOhxPNxkxCmKxNz/DdmjjUk4CN9FDUskCR8DNNDP+zjtnPuW5fwcE8SZnRQ==
   dependencies:
     graceful-fs "^4.1.2"
 
