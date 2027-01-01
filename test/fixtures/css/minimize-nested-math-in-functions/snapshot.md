@@ -1,13 +1,13 @@
 ## tokenizes: tokens
 
 ```
-comment[0,80|2,78|0,2]/* whitespace[80,81] delim[81,82] ident[82,87] whitespace[87,88] left-curly-bracket[88,89] whitespace[89,90] ident[90,99] colon[99,100] whitespace[100,101] function[101,108|101,107] function[108,114|108,113] dimension[114,119|114,116|116,119]integer comma[119,120] whitespace[120,121] dimension[121,125|121,122|122,125]integer comma[125,126] whitespace[126,127] dimension[127,131|127,128|128,131]integer whitespace[131,132] delim[132,133] whitespace[133,134] function[134,148|134,147] right-parenthesis[148,149] right-parenthesis[149,150] right-parenthesis[150,151] semicolon[151,152] whitespace[152,153] right-curly-bracket[153,154] whitespace[154,155] delim[155,156] ident[156,161] whitespace[161,162] left-curly-bracket[162,163] whitespace[163,164] ident[164,173] colon[173,174] whitespace[174,175] function[175,182|175,181] function[182,188|182,187] ident[188,195] comma[195,196] whitespace[196,197] dimension[197,201|197,198|198,201]integer comma[201,202] whitespace[202,203] dimension[203,208|203,205|205,208]integer whitespace[208,209] delim[209,210] whitespace[210,211] function[211,225|211,224] right-parenthesis[225,226] right-parenthesis[226,227] right-parenthesis[227,228] semicolon[228,229] whitespace[229,230] right-curly-bracket[230,231] whitespace[231,232] delim[232,233] ident[233,238] whitespace[238,239] left-curly-bracket[239,240] whitespace[240,241] ident[241,250] colon[250,251] whitespace[251,252] function[252,259|252,258] dimension[259,263|259,260|260,263]integer right-parenthesis[263,264] whitespace[264,265] function[265,270|265,269] dimension[270,274|270,271|271,274]integer comma[274,275] whitespace[275,276] dimension[276,280|276,277|277,280]integer right-parenthesis[280,281] semicolon[281,282] whitespace[282,283] right-curly-bracket[283,284] whitespace[284,286] comment[286,340|288,338|286,288]/* whitespace[340,341] delim[341,342] ident[342,351] whitespace[351,352] left-curly-bracket[352,353] whitespace[353,354] ident[354,363] colon[363,364] whitespace[364,365] function[365,375|365,374] function[375,379|375,378] dimension[379,382|379,380|380,382]integer comma[382,383] whitespace[383,384] dimension[384,387|384,385|385,387]integer right-parenthesis[387,388] comma[388,389] whitespace[389,390] number[390,391]integer right-parenthesis[391,392] semicolon[392,393] whitespace[393,394] right-curly-bracket[394,395] whitespace[395,396] delim[396,397] ident[397,409] whitespace[409,410] left-curly-bracket[410,411] whitespace[411,412] ident[412,421] colon[421,422] whitespace[422,423] function[423,435|423,434] function[435,439|435,438] dimension[439,442|439,440|440,442]integer comma[442,443] whitespace[443,444] dimension[444,447|444,445|445,447]integer right-parenthesis[447,448] comma[448,449] whitespace[449,450] number[450,451]integer comma[451,452] whitespace[452,453] number[453,454]integer right-parenthesis[454,455] semicolon[455,456] whitespace[456,457] right-curly-bracket[457,458] whitespace[458,459] delim[459,460] ident[460,465] whitespace[465,466] left-curly-bracket[466,467] whitespace[467,468] ident[468,477] colon[477,478] whitespace[478,479] function[479,485|479,484] function[485,489|485,488] number[489,490]integer comma[490,491] whitespace[491,492] function[492,506|492,505] right-parenthesis[506,507] right-parenthesis[507,508] comma[508,509] whitespace[509,510] number[510,511]integer right-parenthesis[511,512] semicolon[512,513] whitespace[513,514] right-curly-bracket[514,515] whitespace[515,516] delim[516,517] ident[517,525] whitespace[525,526] left-curly-bracket[526,527] whitespace[527,528] ident[528,537] colon[537,538] whitespace[538,539] function[539,547|539,546] function[547,551|547,550] dimension[551,555|551,552|552,555]integer comma[555,556] whitespace[556,557] dimension[557,561|557,558|558,561]integer whitespace[561,562] delim[562,563] whitespace[563,564] function[564,578|564,577] right-parenthesis[578,579] right-parenthesis[579,580] right-parenthesis[580,581] semicolon[581,582] whitespace[582,583] right-curly-bracket[583,584] whitespace[584,585] delim[585,586] ident[586,592] whitespace[592,593] left-curly-bracket[593,594] whitespace[594,595] ident[595,604] colon[604,605] whitespace[605,606] function[606,612|606,611] function[612,619|612,618] dimension[619,623|619,620|620,623]integer comma[623,624] whitespace[624,625] dimension[625,629|625,626|626,629]integer right-parenthesis[629,630] right-parenthesis[630,631] semicolon[631,632] whitespace[632,633] right-curly-bracket[633,634] whitespace[634,636] comment[636,685|638,683|636,638]/* whitespace[685,686] delim[686,687] ident[687,698] whitespace[698,699] left-curly-bracket[699,700] whitespace[700,701] ident[701,710] colon[710,711] whitespace[711,712] function[712,722|712,721] function[722,726|722,725] dimension[726,729|726,727|727,729]integer comma[729,730] whitespace[730,731] function[731,735|731,734] ident[735,738] right-parenthesis[738,739] right-parenthesis[739,740] comma[740,741] whitespace[741,742] number[742,743]integer right-parenthesis[743,744] whitespace[744,745] function[745,753|745,752] function[753,757|753,756] ident[757,760] right-parenthesis[760,761] right-parenthesis[761,762] semicolon[762,763] whitespace[763,764] right-curly-bracket[764,765] whitespace[765,767] comment[767,822|769,820|767,769]/* whitespace[822,823] delim[823,824] ident[824,830] whitespace[830,831] left-curly-bracket[831,832] whitespace[832,833] ident[833,836] colon[836,837] whitespace[837,838] function[838,848|838,847] function[848,852|848,851] dimension[852,855|852,853|853,855]integer comma[855,856] whitespace[856,857] dimension[857,860|857,858|858,860]integer right-parenthesis[860,861] comma[861,862] whitespace[862,863] number[863,864]integer right-parenthesis[864,865] whitespace[865,866] function[866,873|866,872] dimension[873,877|873,874|874,877]integer right-parenthesis[877,878] semicolon[878,879] whitespace[879,880] right-curly-bracket[880,881] whitespace[881,883] comment[883,958|885,956|883,885]/* whitespace[958,959] delim[959,960] ident[960,965] whitespace[965,966] left-curly-bracket[966,967] whitespace[967,968] ident[968,977] colon[977,978] whitespace[978,979] function[979,985|979,984] function[985,989|985,988] dimension[989,992|989,990|990,992]integer comma[992,993] whitespace[993,994] dimension[994,997|994,995|995,997]integer right-parenthesis[997,998] whitespace[998,999] function[999,1003|999,1002] dimension[1003,1006|1003,1004|1004,1006]integer comma[1006,1007] whitespace[1007,1008] dimension[1008,1011|1008,1009|1009,1011]integer right-parenthesis[1011,1012] right-parenthesis[1012,1013] semicolon[1013,1014] whitespace[1014,1015] right-curly-bracket[1015,1016] whitespace[1016,1017] delim[1017,1018] ident[1018,1030] whitespace[1030,1031] left-curly-bracket[1031,1032] whitespace[1032,1033] ident[1033,1042] colon[1042,1043] whitespace[1043,1044] function[1044,1050|1044,1049] function[1050,1054|1050,1053] dimension[1054,1057|1054,1055|1055,1057]integer comma[1057,1058] whitespace[1058,1059] left-parenthesis[1059,1060] dimension[1060,1063|1060,1061|1061,1063]integer whitespace[1063,1064] delim[1064,1065] whitespace[1065,1066] dimension[1066,1069|1066,1067|1067,1069]integer right-parenthesis[1069,1070] whitespace[1070,1071] delim[1071,1072] whitespace[1072,1073] function[1073,1087|1073,1086] right-parenthesis[1087,1088] right-parenthesis[1088,1089] whitespace[1089,1090] function[1090,1094|1090,1093] dimension[1094,1097|1094,1095|1095,1097]integer comma[1097,1098] whitespace[1098,1099] left-parenthesis[1099,1100] dimension[1100,1103|1100,1101|1101,1103]integer whitespace[1103,1104] delim[1104,1105] whitespace[1105,1106] dimension[1106,1109|1106,1107|1107,1109]integer right-parenthesis[1109,1110] whitespace[1110,1111] delim[1111,1112] whitespace[1112,1113] function[1113,1127|1113,1126] right-parenthesis[1127,1128] right-parenthesis[1128,1129] right-parenthesis[1129,1130] semicolon[1130,1131] whitespace[1131,1132] right-curly-bracket[1132,1133] whitespace[1133,1134] delim[1134,1135] ident[1135,1148] whitespace[1148,1149] left-curly-bracket[1149,1150] whitespace[1150,1151] ident[1151,1160] colon[1160,1161] whitespace[1161,1162] function[1162,1168|1162,1167] function[1168,1172|1168,1171] dimension[1172,1175|1172,1173|1173,1175]integer comma[1175,1176] whitespace[1176,1177] dimension[1177,1180|1177,1178|1178,1180]integer right-parenthesis[1180,1181] whitespace[1181,1182] function[1182,1186|1182,1185] dimension[1186,1189|1186,1187|1187,1189]integer comma[1189,1190] whitespace[1190,1191] dimension[1191,1194|1191,1192|1192,1194]integer right-parenthesis[1194,1195] right-parenthesis[1195,1196] semicolon[1196,1197] whitespace[1197,1198] right-curly-bracket[1198,1199] whitespace[1199,1200] delim[1200,1201] ident[1201,1213] whitespace[1213,1214] left-curly-bracket[1214,1215] whitespace[1215,1216] ident[1216,1225] colon[1225,1226] whitespace[1226,1227] function[1227,1233|1227,1232] function[1233,1240|1233,1239] dimension[1240,1243|1240,1241|1241,1243]integer comma[1243,1244] whitespace[1244,1245] dimension[1245,1248|1245,1246|1246,1248]integer right-parenthesis[1248,1249] whitespace[1249,1250] function[1250,1257|1250,1256] dimension[1257,1260|1257,1258|1258,1260]integer comma[1260,1261] whitespace[1261,1262] dimension[1262,1265|1262,1263|1263,1265]integer right-parenthesis[1265,1266] right-parenthesis[1266,1267] semicolon[1267,1268] whitespace[1268,1269] right-curly-bracket[1269,1270] whitespace[1270,1271] delim[1271,1272] ident[1272,1291] whitespace[1291,1292] left-curly-bracket[1292,1293] whitespace[1293,1294] ident[1294,1303] colon[1303,1304] whitespace[1304,1305] function[1305,1311|1305,1310] function[1311,1315|1311,1314] function[1315,1322|1315,1321] dimension[1322,1325|1322,1323|1323,1325]integer comma[1325,1326] whitespace[1326,1327] dimension[1327,1330|1327,1328|1328,1330]integer right-parenthesis[1330,1331] comma[1331,1332] whitespace[1332,1333] dimension[1333,1336|1333,1334|1334,1336]integer right-parenthesis[1336,1337] whitespace[1337,1338] function[1338,1342|1338,1341] function[1342,1349|1342,1348] dimension[1349,1352|1349,1350|1350,1352]integer comma[1352,1353] whitespace[1353,1354] dimension[1354,1357|1354,1355|1355,1357]integer right-parenthesis[1357,1358] comma[1358,1359] whitespace[1359,1360] dimension[1360,1363|1360,1361|1361,1363]integer right-parenthesis[1363,1364] right-parenthesis[1364,1365] semicolon[1365,1366] whitespace[1366,1367] right-curly-bracket[1367,1368] whitespace[1368,1369] delim[1369,1370] ident[1370,1390] whitespace[1390,1391] left-curly-bracket[1391,1392] whitespace[1392,1393] ident[1393,1402] colon[1402,1403] whitespace[1403,1404] function[1404,1410|1404,1409] function[1410,1414|1410,1413] dimension[1414,1417|1414,1415|1415,1417]integer comma[1417,1418] whitespace[1418,1419] left-parenthesis[1419,1420] function[1420,1427|1420,1426] dimension[1427,1430|1427,1428|1428,1430]integer comma[1430,1431] whitespace[1431,1432] dimension[1432,1435|1432,1433|1433,1435]integer right-parenthesis[1435,1436] whitespace[1436,1437] delim[1437,1438] whitespace[1438,1439] dimension[1439,1442|1439,1440|1440,1442]integer right-parenthesis[1442,1443] whitespace[1443,1444] delim[1444,1445] whitespace[1445,1446] number[1446,1447]integer right-parenthesis[1447,1448] whitespace[1448,1449] function[1449,1453|1449,1452] dimension[1453,1456|1453,1454|1454,1456]integer comma[1456,1457] whitespace[1457,1458] left-parenthesis[1458,1459] function[1459,1466|1459,1465] dimension[1466,1469|1466,1467|1467,1469]integer comma[1469,1470] whitespace[1470,1471] dimension[1471,1474|1471,1472|1472,1474]integer right-parenthesis[1474,1475] whitespace[1475,1476] delim[1476,1477] whitespace[1477,1478] dimension[1478,1481|1478,1479|1479,1481]integer right-parenthesis[1481,1482] whitespace[1482,1483] delim[1483,1484] whitespace[1484,1485] number[1485,1486]integer right-parenthesis[1486,1487] right-parenthesis[1487,1488] semicolon[1488,1489] whitespace[1489,1490] right-curly-bracket[1490,1491] whitespace[1491,1492] delim[1492,1493] ident[1493,1502] whitespace[1502,1503] left-curly-bracket[1503,1504] whitespace[1504,1505] ident[1505,1514] colon[1514,1515] whitespace[1515,1516] function[1516,1522|1516,1521] dimension[1522,1525|1522,1523|1523,1525]integer right-parenthesis[1525,1526] semicolon[1526,1527] whitespace[1527,1528] right-curly-bracket[1528,1529] whitespace[1529,1531] comment[1531,1586|1533,1584|1531,1533]/* whitespace[1586,1587] delim[1587,1588] ident[1588,1596] whitespace[1596,1597] left-curly-bracket[1597,1598] whitespace[1598,1599] ident[1599,1608] colon[1608,1609] whitespace[1609,1610] function[1610,1621|1610,1620] function[1621,1626|1621,1625] percentage[1626,1628|1626,1627]integer whitespace[1628,1629] delim[1629,1630] whitespace[1630,1631] dimension[1631,1635|1631,1633|1633,1635]integer right-parenthesis[1635,1636] right-parenthesis[1636,1637] semicolon[1637,1638] whitespace[1638,1639] right-curly-bracket[1639,1640] whitespace[1640,1641] delim[1641,1642] ident[1642,1650] whitespace[1650,1651] left-curly-bracket[1651,1652] whitespace[1652,1653] ident[1653,1662] colon[1662,1663] whitespace[1663,1664] function[1664,1675|1664,1674] function[1675,1680|1675,1679] percentage[1680,1682|1680,1681]integer whitespace[1682,1683] delim[1683,1684] whitespace[1684,1685] dimension[1685,1689|1685,1687|1687,1689]integer right-parenthesis[1689,1690] right-parenthesis[1690,1691] semicolon[1691,1692] whitespace[1692,1693] right-curly-bracket[1693,1694] whitespace[1694,1695] delim[1695,1696] ident[1696,1709] whitespace[1709,1710] left-curly-bracket[1710,1711] whitespace[1711,1712] ident[1712,1721] colon[1721,1722] whitespace[1722,1723] function[1723,1733|1723,1732] function[1733,1738|1733,1737] percentage[1738,1740|1738,1739]integer whitespace[1740,1741] delim[1741,1742] whitespace[1742,1743] dimension[1743,1746|1743,1745|1745,1746]integer right-parenthesis[1746,1747] comma[1747,1748] whitespace[1748,1749] function[1749,1754|1749,1753] percentage[1754,1756|1754,1755]integer whitespace[1756,1757] delim[1757,1758] whitespace[1758,1759] dimension[1759,1762|1759,1761|1761,1762]integer right-parenthesis[1762,1763] right-parenthesis[1763,1764] whitespace[1764,1765] function[1765,1775|1765,1774] function[1775,1780|1775,1779] percentage[1780,1782|1780,1781]integer whitespace[1782,1783] delim[1783,1784] whitespace[1784,1785] dimension[1785,1789|1785,1786|1786,1789]integer right-parenthesis[1789,1790] comma[1790,1791] whitespace[1791,1792] function[1792,1797|1792,1796] percentage[1797,1799|1797,1798]integer whitespace[1799,1800] delim[1800,1801] whitespace[1801,1802] dimension[1802,1807|1802,1804|1804,1807]integer right-parenthesis[1807,1808] right-parenthesis[1808,1809] semicolon[1809,1810] whitespace[1810,1811] right-curly-bracket[1811,1812] whitespace[1812,1813] delim[1813,1814] ident[1814,1822] whitespace[1822,1823] left-curly-bracket[1823,1824] whitespace[1824,1825] ident[1825,1834] colon[1834,1835] whitespace[1835,1836] function[1836,1847|1836,1846] function[1847,1852|1847,1851] percentage[1852,1854|1852,1853]integer whitespace[1854,1855] delim[1855,1856] whitespace[1856,1857] dimension[1857,1860|1857,1858|1858,1860]integer right-parenthesis[1860,1861] right-parenthesis[1861,1862] semicolon[1862,1863] whitespace[1863,1864] right-curly-bracket[1864,1865] whitespace[1865,1867] comment[1867,1930|1869,1928|1867,1869]/* whitespace[1930,1931] delim[1931,1932] ident[1932,1939] whitespace[1939,1940] left-curly-bracket[1940,1941] whitespace[1941,1942] ident[1942,1951] colon[1951,1952] whitespace[1952,1953] function[1953,1963|1953,1962] dimension[1963,1967|1963,1964|1964,1967]integer right-parenthesis[1967,1968] semicolon[1968,1969] whitespace[1969,1970] right-curly-bracket[1970,1971] whitespace[1971,1972] delim[1972,1973] ident[1973,1989] whitespace[1989,1990] left-curly-bracket[1990,1991] whitespace[1991,1992] ident[1992,2001] colon[2001,2002] whitespace[2002,2003] function[2003,2009|2003,2008] function[2009,2015|2009,2014] dimension[2015,2018|2015,2016|2016,2018]integer comma[2018,2019] whitespace[2019,2020] dimension[2020,2023|2020,2021|2021,2023]integer right-parenthesis[2023,2024] whitespace[2024,2025] function[2025,2029|2025,2028] dimension[2029,2032|2029,2030|2030,2032]integer comma[2032,2033] whitespace[2033,2034] dimension[2034,2037|2034,2035|2035,2037]integer right-parenthesis[2037,2038] right-parenthesis[2038,2039] semicolon[2039,2040] whitespace[2040,2041] right-curly-bracket[2041,2042] whitespace[2042,2043] delim[2043,2044] ident[2044,2052] whitespace[2052,2053] left-curly-bracket[2053,2054] whitespace[2054,2055] ident[2055,2060] colon[2060,2061] whitespace[2061,2062] function[2062,2067|2062,2066] ident[2067,2070] whitespace[2070,2071] delim[2071,2072] whitespace[2072,2073] dimension[2073,2076|2073,2074|2074,2076]integer right-parenthesis[2076,2077] semicolon[2077,2078] whitespace[2078,2079] right-curly-bracket[2079,2080] whitespace[2080,2081] delim[2081,2082] ident[2082,2088] whitespace[2088,2089] left-curly-bracket[2089,2090] whitespace[2090,2091] ident[2091,2100] colon[2100,2101] whitespace[2101,2102] function[2102,2109|2102,2108] function[2109,2114|2109,2113] dimension[2114,2118|2114,2115|2115,2118]integer whitespace[2118,2119] delim[2119,2120] whitespace[2120,2121] dimension[2121,2133|2121,2130|2130,2133]number right-parenthesis[2133,2134] right-parenthesis[2134,2135] semicolon[2135,2136] whitespace[2136,2137] right-curly-bracket[2137,2138] whitespace[2138,2139] delim[2139,2140] ident[2140,2154] whitespace[2154,2155] left-curly-bracket[2155,2156] whitespace[2156,2157] ident[2157,2166] colon[2166,2167] whitespace[2167,2168] function[2168,2175|2168,2174] function[2175,2180|2175,2179] dimension[2180,2184|2180,2181|2181,2184]integer whitespace[2184,2185] delim[2185,2186] whitespace[2186,2187] dimension[2187,2195|2187,2192|2192,2195]number right-parenthesis[2195,2196] right-parenthesis[2196,2197] whitespace[2197,2198] function[2198,2205|2198,2204] function[2205,2210|2205,2209] dimension[2210,2217|2210,2214|2214,2217]number whitespace[2217,2218] delim[2218,2219] whitespace[2219,2220] dimension[2220,2224|2220,2221|2221,2224]integer right-parenthesis[2224,2225] right-parenthesis[2225,2226] semicolon[2226,2227] whitespace[2227,2228] right-curly-bracket[2228,2229] whitespace[2229,2231] comment[2231,2263|2233,2261|2231,2233]/* whitespace[2263,2264] delim[2264,2265] ident[2265,2271] whitespace[2271,2272] left-curly-bracket[2272,2273] whitespace[2273,2274] ident[2274,2280] colon[2280,2281] whitespace[2281,2282] function[2282,2293|2282,2292] number[2293,2294]integer right-parenthesis[2294,2295] whitespace[2295,2296] function[2296,2301|2296,2300] dimension[2301,2304|2301,2302|2302,2304]integer right-parenthesis[2304,2305] whitespace[2305,2306] function[2306,2315|2306,2314] number[2315,2316]integer comma[2316,2317] whitespace[2317,2318] number[2318,2319]integer right-parenthesis[2319,2320] semicolon[2320,2321] whitespace[2321,2322] right-curly-bracket[2322,2323] whitespace[2323,2324] end=2324
+comment[0,80|2,78|0,2]/* whitespace[80,81] delim[81,82] ident[82,87] whitespace[87,88] left-curly-bracket[88,89] whitespace[89,90] ident[90,99] colon[99,100] whitespace[100,101] function[101,108|101,107] function[108,114|108,113] dimension[114,119|114,116|116,119]integer comma[119,120] whitespace[120,121] dimension[121,125|121,122|122,125]integer comma[125,126] whitespace[126,127] dimension[127,131|127,128|128,131]integer whitespace[131,132] delim[132,133] whitespace[133,134] function[134,148|134,147] right-parenthesis[148,149] right-parenthesis[149,150] right-parenthesis[150,151] semicolon[151,152] whitespace[152,153] right-curly-bracket[153,154] whitespace[154,155] delim[155,156] ident[156,161] whitespace[161,162] left-curly-bracket[162,163] whitespace[163,164] ident[164,173] colon[173,174] whitespace[174,175] function[175,182|175,181] function[182,188|182,187] ident[188,195] comma[195,196] whitespace[196,197] dimension[197,201|197,198|198,201]integer comma[201,202] whitespace[202,203] dimension[203,208|203,205|205,208]integer whitespace[208,209] delim[209,210] whitespace[210,211] function[211,225|211,224] right-parenthesis[225,226] right-parenthesis[226,227] right-parenthesis[227,228] semicolon[228,229] whitespace[229,230] right-curly-bracket[230,231] whitespace[231,232] delim[232,233] ident[233,238] whitespace[238,239] left-curly-bracket[239,240] whitespace[240,241] ident[241,250] colon[250,251] whitespace[251,252] function[252,259|252,258] dimension[259,263|259,260|260,263]integer right-parenthesis[263,264] whitespace[264,265] function[265,270|265,269] dimension[270,274|270,271|271,274]integer comma[274,275] whitespace[275,276] dimension[276,280|276,277|277,280]integer right-parenthesis[280,281] semicolon[281,282] whitespace[282,283] right-curly-bracket[283,284] whitespace[284,286] comment[286,340|288,338|286,288]/* whitespace[340,341] delim[341,342] ident[342,351] whitespace[351,352] left-curly-bracket[352,353] whitespace[353,354] ident[354,363] colon[363,364] whitespace[364,365] function[365,375|365,374] function[375,379|375,378] dimension[379,382|379,380|380,382]integer comma[382,383] whitespace[383,384] dimension[384,387|384,385|385,387]integer right-parenthesis[387,388] comma[388,389] whitespace[389,390] number[390,391]integer right-parenthesis[391,392] semicolon[392,393] whitespace[393,394] right-curly-bracket[394,395] whitespace[395,396] delim[396,397] ident[397,409] whitespace[409,410] left-curly-bracket[410,411] whitespace[411,412] ident[412,421] colon[421,422] whitespace[422,423] function[423,435|423,434] function[435,439|435,438] dimension[439,442|439,440|440,442]integer comma[442,443] whitespace[443,444] dimension[444,447|444,445|445,447]integer right-parenthesis[447,448] comma[448,449] whitespace[449,450] number[450,451]integer comma[451,452] whitespace[452,453] number[453,454]integer right-parenthesis[454,455] semicolon[455,456] whitespace[456,457] right-curly-bracket[457,458] whitespace[458,459] delim[459,460] ident[460,465] whitespace[465,466] left-curly-bracket[466,467] whitespace[467,468] ident[468,477] colon[477,478] whitespace[478,479] function[479,485|479,484] function[485,489|485,488] number[489,490]integer comma[490,491] whitespace[491,492] function[492,506|492,505] right-parenthesis[506,507] right-parenthesis[507,508] comma[508,509] whitespace[509,510] number[510,511]integer right-parenthesis[511,512] semicolon[512,513] whitespace[513,514] right-curly-bracket[514,515] whitespace[515,516] delim[516,517] ident[517,525] whitespace[525,526] left-curly-bracket[526,527] whitespace[527,528] ident[528,537] colon[537,538] whitespace[538,539] function[539,547|539,546] function[547,551|547,550] dimension[551,555|551,552|552,555]integer comma[555,556] whitespace[556,557] dimension[557,561|557,558|558,561]integer whitespace[561,562] delim[562,563] whitespace[563,564] function[564,578|564,577] right-parenthesis[578,579] right-parenthesis[579,580] right-parenthesis[580,581] semicolon[581,582] whitespace[582,583] right-curly-bracket[583,584] whitespace[584,585] delim[585,586] ident[586,592] whitespace[592,593] left-curly-bracket[593,594] whitespace[594,595] ident[595,604] colon[604,605] whitespace[605,606] function[606,612|606,611] function[612,619|612,618] dimension[619,623|619,620|620,623]integer comma[623,624] whitespace[624,625] dimension[625,629|625,626|626,629]integer right-parenthesis[629,630] right-parenthesis[630,631] semicolon[631,632] whitespace[632,633] right-curly-bracket[633,634] whitespace[634,636] comment[636,685|638,683|636,638]/* whitespace[685,686] delim[686,687] ident[687,698] whitespace[698,699] left-curly-bracket[699,700] whitespace[700,701] ident[701,710] colon[710,711] whitespace[711,712] function[712,722|712,721] function[722,726|722,725] dimension[726,729|726,727|727,729]integer comma[729,730] whitespace[730,731] function[731,735|731,734] ident[735,738] right-parenthesis[738,739] right-parenthesis[739,740] comma[740,741] whitespace[741,742] number[742,743]integer right-parenthesis[743,744] whitespace[744,745] function[745,753|745,752] function[753,757|753,756] ident[757,760] right-parenthesis[760,761] right-parenthesis[761,762] semicolon[762,763] whitespace[763,764] right-curly-bracket[764,765] whitespace[765,767] comment[767,822|769,820|767,769]/* whitespace[822,823] delim[823,824] ident[824,830] whitespace[830,831] left-curly-bracket[831,832] whitespace[832,833] ident[833,836] colon[836,837] whitespace[837,838] function[838,848|838,847] function[848,852|848,851] dimension[852,855|852,853|853,855]integer comma[855,856] whitespace[856,857] dimension[857,860|857,858|858,860]integer right-parenthesis[860,861] comma[861,862] whitespace[862,863] number[863,864]integer right-parenthesis[864,865] whitespace[865,866] function[866,873|866,872] dimension[873,877|873,874|874,877]integer right-parenthesis[877,878] semicolon[878,879] whitespace[879,880] right-curly-bracket[880,881] whitespace[881,883] comment[883,958|885,956|883,885]/* whitespace[958,959] delim[959,960] ident[960,965] whitespace[965,966] left-curly-bracket[966,967] whitespace[967,968] ident[968,977] colon[977,978] whitespace[978,979] function[979,985|979,984] function[985,989|985,988] dimension[989,992|989,990|990,992]integer comma[992,993] whitespace[993,994] dimension[994,997|994,995|995,997]integer right-parenthesis[997,998] whitespace[998,999] function[999,1003|999,1002] dimension[1003,1006|1003,1004|1004,1006]integer comma[1006,1007] whitespace[1007,1008] dimension[1008,1011|1008,1009|1009,1011]integer right-parenthesis[1011,1012] right-parenthesis[1012,1013] semicolon[1013,1014] whitespace[1014,1015] right-curly-bracket[1015,1016] whitespace[1016,1017] delim[1017,1018] ident[1018,1030] whitespace[1030,1031] left-curly-bracket[1031,1032] whitespace[1032,1033] ident[1033,1042] colon[1042,1043] whitespace[1043,1044] function[1044,1050|1044,1049] function[1050,1054|1050,1053] dimension[1054,1057|1054,1055|1055,1057]integer comma[1057,1058] whitespace[1058,1059] left-parenthesis[1059,1060] dimension[1060,1063|1060,1061|1061,1063]integer whitespace[1063,1064] delim[1064,1065] whitespace[1065,1066] dimension[1066,1069|1066,1067|1067,1069]integer right-parenthesis[1069,1070] whitespace[1070,1071] delim[1071,1072] whitespace[1072,1073] function[1073,1087|1073,1086] right-parenthesis[1087,1088] right-parenthesis[1088,1089] whitespace[1089,1090] function[1090,1094|1090,1093] dimension[1094,1097|1094,1095|1095,1097]integer comma[1097,1098] whitespace[1098,1099] left-parenthesis[1099,1100] dimension[1100,1103|1100,1101|1101,1103]integer whitespace[1103,1104] delim[1104,1105] whitespace[1105,1106] dimension[1106,1109|1106,1107|1107,1109]integer right-parenthesis[1109,1110] whitespace[1110,1111] delim[1111,1112] whitespace[1112,1113] function[1113,1127|1113,1126] right-parenthesis[1127,1128] right-parenthesis[1128,1129] right-parenthesis[1129,1130] semicolon[1130,1131] whitespace[1131,1132] right-curly-bracket[1132,1133] whitespace[1133,1134] delim[1134,1135] ident[1135,1148] whitespace[1148,1149] left-curly-bracket[1149,1150] whitespace[1150,1151] ident[1151,1160] colon[1160,1161] whitespace[1161,1162] function[1162,1168|1162,1167] function[1168,1172|1168,1171] dimension[1172,1175|1172,1173|1173,1175]integer comma[1175,1176] whitespace[1176,1177] dimension[1177,1180|1177,1178|1178,1180]integer right-parenthesis[1180,1181] whitespace[1181,1182] function[1182,1186|1182,1185] dimension[1186,1189|1186,1187|1187,1189]integer comma[1189,1190] whitespace[1190,1191] dimension[1191,1194|1191,1192|1192,1194]integer right-parenthesis[1194,1195] right-parenthesis[1195,1196] semicolon[1196,1197] whitespace[1197,1198] right-curly-bracket[1198,1199] whitespace[1199,1200] delim[1200,1201] ident[1201,1213] whitespace[1213,1214] left-curly-bracket[1214,1215] whitespace[1215,1216] ident[1216,1225] colon[1225,1226] whitespace[1226,1227] function[1227,1233|1227,1232] function[1233,1240|1233,1239] dimension[1240,1243|1240,1241|1241,1243]integer comma[1243,1244] whitespace[1244,1245] dimension[1245,1248|1245,1246|1246,1248]integer right-parenthesis[1248,1249] whitespace[1249,1250] function[1250,1257|1250,1256] dimension[1257,1260|1257,1258|1258,1260]integer comma[1260,1261] whitespace[1261,1262] dimension[1262,1265|1262,1263|1263,1265]integer right-parenthesis[1265,1266] right-parenthesis[1266,1267] semicolon[1267,1268] whitespace[1268,1269] right-curly-bracket[1269,1270] whitespace[1270,1271] delim[1271,1272] ident[1272,1291] whitespace[1291,1292] left-curly-bracket[1292,1293] whitespace[1293,1294] ident[1294,1303] colon[1303,1304] whitespace[1304,1305] function[1305,1311|1305,1310] function[1311,1315|1311,1314] function[1315,1322|1315,1321] dimension[1322,1325|1322,1323|1323,1325]integer comma[1325,1326] whitespace[1326,1327] dimension[1327,1330|1327,1328|1328,1330]integer right-parenthesis[1330,1331] comma[1331,1332] whitespace[1332,1333] dimension[1333,1336|1333,1334|1334,1336]integer right-parenthesis[1336,1337] whitespace[1337,1338] function[1338,1342|1338,1341] function[1342,1349|1342,1348] dimension[1349,1352|1349,1350|1350,1352]integer comma[1352,1353] whitespace[1353,1354] dimension[1354,1357|1354,1355|1355,1357]integer right-parenthesis[1357,1358] comma[1358,1359] whitespace[1359,1360] dimension[1360,1363|1360,1361|1361,1363]integer right-parenthesis[1363,1364] right-parenthesis[1364,1365] semicolon[1365,1366] whitespace[1366,1367] right-curly-bracket[1367,1368] whitespace[1368,1369] delim[1369,1370] ident[1370,1390] whitespace[1390,1391] left-curly-bracket[1391,1392] whitespace[1392,1393] ident[1393,1402] colon[1402,1403] whitespace[1403,1404] function[1404,1410|1404,1409] function[1410,1414|1410,1413] dimension[1414,1417|1414,1415|1415,1417]integer comma[1417,1418] whitespace[1418,1419] left-parenthesis[1419,1420] function[1420,1427|1420,1426] dimension[1427,1430|1427,1428|1428,1430]integer comma[1430,1431] whitespace[1431,1432] dimension[1432,1435|1432,1433|1433,1435]integer right-parenthesis[1435,1436] whitespace[1436,1437] delim[1437,1438] whitespace[1438,1439] dimension[1439,1442|1439,1440|1440,1442]integer right-parenthesis[1442,1443] whitespace[1443,1444] delim[1444,1445] whitespace[1445,1446] number[1446,1447]integer right-parenthesis[1447,1448] whitespace[1448,1449] function[1449,1453|1449,1452] dimension[1453,1456|1453,1454|1454,1456]integer comma[1456,1457] whitespace[1457,1458] left-parenthesis[1458,1459] function[1459,1466|1459,1465] dimension[1466,1469|1466,1467|1467,1469]integer comma[1469,1470] whitespace[1470,1471] dimension[1471,1474|1471,1472|1472,1474]integer right-parenthesis[1474,1475] whitespace[1475,1476] delim[1476,1477] whitespace[1477,1478] dimension[1478,1481|1478,1479|1479,1481]integer right-parenthesis[1481,1482] whitespace[1482,1483] delim[1483,1484] whitespace[1484,1485] number[1485,1486]integer right-parenthesis[1486,1487] right-parenthesis[1487,1488] semicolon[1488,1489] whitespace[1489,1490] right-curly-bracket[1490,1491] whitespace[1491,1492] delim[1492,1493] ident[1493,1505] whitespace[1505,1506] left-curly-bracket[1506,1507] whitespace[1507,1508] ident[1508,1517] colon[1517,1518] whitespace[1518,1519] function[1519,1525|1519,1524] function[1525,1532|1525,1531] number[1532,1533]integer comma[1533,1534] whitespace[1534,1535] number[1535,1536]integer right-parenthesis[1536,1537] comma[1537,1538] whitespace[1538,1539] function[1539,1546|1539,1545] number[1546,1547]integer comma[1547,1548] whitespace[1548,1549] number[1549,1550]integer right-parenthesis[1550,1551] right-parenthesis[1551,1552] whitespace[1552,1553] function[1553,1561|1553,1560] function[1561,1568|1561,1567] number[1568,1569]integer comma[1569,1570] whitespace[1570,1571] number[1571,1572]integer right-parenthesis[1572,1573] comma[1573,1574] whitespace[1574,1575] function[1575,1582|1575,1581] number[1582,1583]integer comma[1583,1584] whitespace[1584,1585] number[1585,1586]integer right-parenthesis[1586,1587] comma[1587,1588] whitespace[1588,1589] number[1589,1590]integer right-parenthesis[1590,1591] semicolon[1591,1592] whitespace[1592,1593] right-curly-bracket[1593,1594] whitespace[1594,1595] delim[1595,1596] ident[1596,1615] whitespace[1615,1616] left-curly-bracket[1616,1617] whitespace[1617,1618] ident[1618,1627] colon[1627,1628] whitespace[1628,1629] function[1629,1635|1629,1634] function[1635,1639|1635,1638] function[1639,1646|1639,1645] number[1646,1647]integer comma[1647,1648] whitespace[1648,1649] number[1649,1650]integer right-parenthesis[1650,1651] comma[1651,1652] whitespace[1652,1653] number[1653,1654]integer right-parenthesis[1654,1655] comma[1655,1656] whitespace[1656,1657] function[1657,1661|1657,1660] function[1661,1668|1661,1667] number[1668,1669]integer comma[1669,1670] whitespace[1670,1671] number[1671,1672]integer right-parenthesis[1672,1673] comma[1673,1674] whitespace[1674,1675] number[1675,1676]integer right-parenthesis[1676,1677] right-parenthesis[1677,1678] semicolon[1678,1679] whitespace[1679,1680] right-curly-bracket[1680,1681] whitespace[1681,1682] delim[1682,1683] ident[1683,1693] whitespace[1693,1694] left-curly-bracket[1694,1695] whitespace[1695,1696] ident[1696,1705] colon[1705,1706] whitespace[1706,1707] function[1707,1713|1707,1712] function[1713,1717|1713,1716] number[1717,1720]number comma[1720,1721] whitespace[1721,1722] function[1722,1736|1722,1735] right-parenthesis[1736,1737] right-parenthesis[1737,1738] comma[1738,1739] whitespace[1739,1740] function[1740,1744|1740,1743] number[1744,1747]number comma[1747,1748] whitespace[1748,1749] function[1749,1763|1749,1762] right-parenthesis[1763,1764] right-parenthesis[1764,1765] right-parenthesis[1765,1766] semicolon[1766,1767] whitespace[1767,1768] right-curly-bracket[1768,1769] whitespace[1769,1770] delim[1770,1771] ident[1771,1786] whitespace[1786,1787] left-curly-bracket[1787,1788] whitespace[1788,1789] ident[1789,1799] colon[1799,1800] whitespace[1800,1801] function[1801,1817|1801,1816] function[1817,1821|1817,1820] function[1821,1828|1821,1827] number[1828,1829]integer comma[1829,1830] whitespace[1830,1831] number[1831,1832]integer right-parenthesis[1832,1833] whitespace[1833,1834] number[1834,1835]integer whitespace[1835,1836] number[1836,1837]integer right-parenthesis[1837,1838] whitespace[1838,1839] percentage[1839,1842|1839,1841]integer comma[1842,1843] whitespace[1843,1844] function[1844,1848|1844,1847] function[1848,1855|1848,1854] number[1855,1856]integer comma[1856,1857] whitespace[1857,1858] number[1858,1859]integer right-parenthesis[1859,1860] whitespace[1860,1861] number[1861,1862]integer whitespace[1862,1863] number[1863,1864]integer right-parenthesis[1864,1865] whitespace[1865,1866] percentage[1866,1869|1866,1868]integer comma[1869,1870] whitespace[1870,1871] ident[1871,1874] right-parenthesis[1874,1875] semicolon[1875,1876] whitespace[1876,1877] right-curly-bracket[1877,1878] whitespace[1878,1879] delim[1879,1880] ident[1880,1889] whitespace[1889,1890] left-curly-bracket[1890,1891] whitespace[1891,1892] ident[1892,1901] colon[1901,1902] whitespace[1902,1903] function[1903,1909|1903,1908] dimension[1909,1912|1909,1910|1910,1912]integer right-parenthesis[1912,1913] semicolon[1913,1914] whitespace[1914,1915] right-curly-bracket[1915,1916] whitespace[1916,1918] comment[1918,1973|1920,1971|1918,1920]/* whitespace[1973,1974] delim[1974,1975] ident[1975,1983] whitespace[1983,1984] left-curly-bracket[1984,1985] whitespace[1985,1986] ident[1986,1995] colon[1995,1996] whitespace[1996,1997] function[1997,2008|1997,2007] function[2008,2013|2008,2012] percentage[2013,2015|2013,2014]integer whitespace[2015,2016] delim[2016,2017] whitespace[2017,2018] dimension[2018,2022|2018,2020|2020,2022]integer right-parenthesis[2022,2023] right-parenthesis[2023,2024] semicolon[2024,2025] whitespace[2025,2026] right-curly-bracket[2026,2027] whitespace[2027,2028] delim[2028,2029] ident[2029,2037] whitespace[2037,2038] left-curly-bracket[2038,2039] whitespace[2039,2040] ident[2040,2049] colon[2049,2050] whitespace[2050,2051] function[2051,2062|2051,2061] function[2062,2067|2062,2066] percentage[2067,2069|2067,2068]integer whitespace[2069,2070] delim[2070,2071] whitespace[2071,2072] dimension[2072,2076|2072,2074|2074,2076]integer right-parenthesis[2076,2077] right-parenthesis[2077,2078] semicolon[2078,2079] whitespace[2079,2080] right-curly-bracket[2080,2081] whitespace[2081,2082] delim[2082,2083] ident[2083,2096] whitespace[2096,2097] left-curly-bracket[2097,2098] whitespace[2098,2099] ident[2099,2108] colon[2108,2109] whitespace[2109,2110] function[2110,2120|2110,2119] function[2120,2125|2120,2124] percentage[2125,2127|2125,2126]integer whitespace[2127,2128] delim[2128,2129] whitespace[2129,2130] dimension[2130,2133|2130,2132|2132,2133]integer right-parenthesis[2133,2134] comma[2134,2135] whitespace[2135,2136] function[2136,2141|2136,2140] percentage[2141,2143|2141,2142]integer whitespace[2143,2144] delim[2144,2145] whitespace[2145,2146] dimension[2146,2149|2146,2148|2148,2149]integer right-parenthesis[2149,2150] right-parenthesis[2150,2151] whitespace[2151,2152] function[2152,2162|2152,2161] function[2162,2167|2162,2166] percentage[2167,2169|2167,2168]integer whitespace[2169,2170] delim[2170,2171] whitespace[2171,2172] dimension[2172,2176|2172,2173|2173,2176]integer right-parenthesis[2176,2177] comma[2177,2178] whitespace[2178,2179] function[2179,2184|2179,2183] percentage[2184,2186|2184,2185]integer whitespace[2186,2187] delim[2187,2188] whitespace[2188,2189] dimension[2189,2194|2189,2191|2191,2194]integer right-parenthesis[2194,2195] right-parenthesis[2195,2196] semicolon[2196,2197] whitespace[2197,2198] right-curly-bracket[2198,2199] whitespace[2199,2200] delim[2200,2201] ident[2201,2209] whitespace[2209,2210] left-curly-bracket[2210,2211] whitespace[2211,2212] ident[2212,2221] colon[2221,2222] whitespace[2222,2223] function[2223,2234|2223,2233] function[2234,2239|2234,2238] percentage[2239,2241|2239,2240]integer whitespace[2241,2242] delim[2242,2243] whitespace[2243,2244] dimension[2244,2247|2244,2245|2245,2247]integer right-parenthesis[2247,2248] right-parenthesis[2248,2249] semicolon[2249,2250] whitespace[2250,2251] right-curly-bracket[2251,2252] whitespace[2252,2254] comment[2254,2317|2256,2315|2254,2256]/* whitespace[2317,2318] delim[2318,2319] ident[2319,2326] whitespace[2326,2327] left-curly-bracket[2327,2328] whitespace[2328,2329] ident[2329,2338] colon[2338,2339] whitespace[2339,2340] function[2340,2350|2340,2349] dimension[2350,2354|2350,2351|2351,2354]integer right-parenthesis[2354,2355] semicolon[2355,2356] whitespace[2356,2357] right-curly-bracket[2357,2358] whitespace[2358,2359] delim[2359,2360] ident[2360,2376] whitespace[2376,2377] left-curly-bracket[2377,2378] whitespace[2378,2379] ident[2379,2388] colon[2388,2389] whitespace[2389,2390] function[2390,2396|2390,2395] function[2396,2402|2396,2401] dimension[2402,2405|2402,2403|2403,2405]integer comma[2405,2406] whitespace[2406,2407] dimension[2407,2410|2407,2408|2408,2410]integer right-parenthesis[2410,2411] whitespace[2411,2412] function[2412,2416|2412,2415] dimension[2416,2419|2416,2417|2417,2419]integer comma[2419,2420] whitespace[2420,2421] dimension[2421,2424|2421,2422|2422,2424]integer right-parenthesis[2424,2425] right-parenthesis[2425,2426] semicolon[2426,2427] whitespace[2427,2428] right-curly-bracket[2428,2429] whitespace[2429,2430] delim[2430,2431] ident[2431,2439] whitespace[2439,2440] left-curly-bracket[2440,2441] whitespace[2441,2442] ident[2442,2447] colon[2447,2448] whitespace[2448,2449] function[2449,2454|2449,2453] ident[2454,2457] whitespace[2457,2458] delim[2458,2459] whitespace[2459,2460] dimension[2460,2463|2460,2461|2461,2463]integer right-parenthesis[2463,2464] semicolon[2464,2465] whitespace[2465,2466] right-curly-bracket[2466,2467] whitespace[2467,2468] delim[2468,2469] ident[2469,2475] whitespace[2475,2476] left-curly-bracket[2476,2477] whitespace[2477,2478] ident[2478,2487] colon[2487,2488] whitespace[2488,2489] function[2489,2496|2489,2495] function[2496,2501|2496,2500] dimension[2501,2505|2501,2502|2502,2505]integer whitespace[2505,2506] delim[2506,2507] whitespace[2507,2508] dimension[2508,2520|2508,2517|2517,2520]number right-parenthesis[2520,2521] right-parenthesis[2521,2522] semicolon[2522,2523] whitespace[2523,2524] right-curly-bracket[2524,2525] whitespace[2525,2526] delim[2526,2527] ident[2527,2541] whitespace[2541,2542] left-curly-bracket[2542,2543] whitespace[2543,2544] ident[2544,2553] colon[2553,2554] whitespace[2554,2555] function[2555,2562|2555,2561] function[2562,2567|2562,2566] dimension[2567,2571|2567,2568|2568,2571]integer whitespace[2571,2572] delim[2572,2573] whitespace[2573,2574] dimension[2574,2582|2574,2579|2579,2582]number right-parenthesis[2582,2583] right-parenthesis[2583,2584] whitespace[2584,2585] function[2585,2592|2585,2591] function[2592,2597|2592,2596] dimension[2597,2604|2597,2601|2601,2604]number whitespace[2604,2605] delim[2605,2606] whitespace[2606,2607] dimension[2607,2611|2607,2608|2608,2611]integer right-parenthesis[2611,2612] right-parenthesis[2612,2613] semicolon[2613,2614] whitespace[2614,2615] right-curly-bracket[2615,2616] whitespace[2616,2618] comment[2618,2650|2620,2648|2618,2620]/* whitespace[2650,2651] delim[2651,2652] ident[2652,2658] whitespace[2658,2659] left-curly-bracket[2659,2660] whitespace[2660,2661] ident[2661,2667] colon[2667,2668] whitespace[2668,2669] function[2669,2680|2669,2679] number[2680,2681]integer right-parenthesis[2681,2682] whitespace[2682,2683] function[2683,2688|2683,2687] dimension[2688,2691|2688,2689|2689,2691]integer right-parenthesis[2691,2692] whitespace[2692,2693] function[2693,2702|2693,2701] number[2702,2703]integer comma[2703,2704] whitespace[2704,2705] number[2705,2706]integer right-parenthesis[2706,2707] semicolon[2707,2708] whitespace[2708,2709] right-curly-bracket[2709,2710] whitespace[2710,2711] end=2711
 ```
 
 ## parses: tree
 
 ```
-Stylesheet[80,2324]
+Stylesheet[80,2711]
   rules[0]: QualifiedRule[81,154] block[88,154]
     prelude[0]: Delim[81,82] value="."
     prelude[1]: Ident[82,87] value="clamp"
@@ -318,168 +318,282 @@ Stylesheet[80,2324]
           value[5]: Delim[1483,1484] value="*"
           value[6]: Whitespace[1484,1485] value=" "
           value[7]: Number[1485,1486] value=2 integer value[1485,1486]
-  rules[16]: QualifiedRule[1492,1529] block[1503,1529]
+  rules[16]: QualifiedRule[1492,1594] block[1506,1594]
     prelude[0]: Delim[1492,1493] value="."
-    prelude[1]: Ident[1493,1502] value="inset-one"
-    prelude[2]: Whitespace[1502,1503] value=" "
-    declarations: Declaration[1505,1526] name="clip-path" name[1505,1514] value[1516,1526]
-      value: Function[1516,1526] name="inset" name[1516,1521]
-        value: Dimension[1522,1525] name="px" value=5 integer name[1523,1525] value[1522,1523]
-  rules[17]: QualifiedRule[1587,1640] block[1597,1640]
-    prelude[0]: Delim[1587,1588] value="."
-    prelude[1]: Ident[1588,1596] value="positive"
-    prelude[2]: Whitespace[1596,1597] value=" "
-    declarations: Declaration[1599,1637] name="transform" name[1599,1608] value[1610,1637]
-      value: Function[1610,1637] name="translateX" name[1610,1620]
-        value: Function[1621,1636] name="calc" name[1621,1625]
-          value[0]: Percentage[1626,1628] value=0 integer value[1626,1627]
-          value[1]: Whitespace[1628,1629] value=" "
-          value[2]: Delim[1629,1630] value="-"
-          value[3]: Whitespace[1630,1631] value=" "
-          value[4]: Dimension[1631,1635] name="px" value=5 integer name[1633,1635] value[1631,1633]
-  rules[18]: QualifiedRule[1641,1694] block[1651,1694]
-    prelude[0]: Delim[1641,1642] value="."
-    prelude[1]: Ident[1642,1650] value="negative"
-    prelude[2]: Whitespace[1650,1651] value=" "
-    declarations: Declaration[1653,1691] name="transform" name[1653,1662] value[1664,1691]
-      value: Function[1664,1691] name="translateX" name[1664,1674]
-        value: Function[1675,1690] name="calc" name[1675,1679]
-          value[0]: Percentage[1680,1682] value=0 integer value[1680,1681]
-          value[1]: Whitespace[1682,1683] value=" "
-          value[2]: Delim[1683,1684] value="-"
-          value[3]: Whitespace[1684,1685] value=" "
-          value[4]: Dimension[1685,1689] name="px" value=-5 integer name[1687,1689] value[1685,1687]
-  rules[19]: QualifiedRule[1695,1812] block[1710,1812]
-    prelude[0]: Delim[1695,1696] value="."
-    prelude[1]: Ident[1696,1709] value="unknown-units"
-    prelude[2]: Whitespace[1709,1710] value=" "
-    declarations: Declaration[1712,1809] name="transform" name[1712,1721] value[1723,1809]
-      value[0]: Function[1723,1764] name="translate" name[1723,1732]
-        value[0]: Function[1733,1747] name="calc" name[1733,1737]
-          value[0]: Percentage[1738,1740] value=0 integer value[1738,1739]
-          value[1]: Whitespace[1740,1741] value=" "
-          value[2]: Delim[1741,1742] value="-"
-          value[3]: Whitespace[1742,1743] value=" "
-          value[4]: Dimension[1743,1746] name="é" value=5 integer name[1745,1746] value[1743,1745]
-        value[1]: Comma[1747,1748] value=","
-        value[2]: Whitespace[1748,1749] value=" "
-        value[3]: Function[1749,1763] name="calc" name[1749,1753]
-          value[0]: Percentage[1754,1756] value=0 integer value[1754,1755]
-          value[1]: Whitespace[1756,1757] value=" "
-          value[2]: Delim[1757,1758] value="-"
-          value[3]: Whitespace[1758,1759] value=" "
-          value[4]: Dimension[1759,1762] name="é" value=-5 integer name[1761,1762] value[1759,1761]
-      value[1]: Whitespace[1764,1765] value=" "
-      value[2]: Function[1765,1809] name="translate" name[1765,1774]
-        value[0]: Function[1775,1790] name="calc" name[1775,1779]
-          value[0]: Percentage[1780,1782] value=0 integer value[1780,1781]
-          value[1]: Whitespace[1782,1783] value=" "
-          value[2]: Delim[1783,1784] value="-"
-          value[3]: Whitespace[1784,1785] value=" "
-          value[4]: Dimension[1785,1789] name="--x" value=5 integer name[1786,1789] value[1785,1786]
-        value[1]: Comma[1790,1791] value=","
-        value[2]: Whitespace[1791,1792] value=" "
-        value[3]: Function[1792,1808] name="calc" name[1792,1796]
-          value[0]: Percentage[1797,1799] value=0 integer value[1797,1798]
-          value[1]: Whitespace[1799,1800] value=" "
-          value[2]: Delim[1800,1801] value="-"
-          value[3]: Whitespace[1801,1802] value=" "
-          value[4]: Dimension[1802,1807] name="--x" value=-5 integer name[1804,1807] value[1802,1804]
-  rules[20]: QualifiedRule[1813,1865] block[1823,1865]
-    prelude[0]: Delim[1813,1814] value="."
-    prelude[1]: Ident[1814,1822] value="unsigned"
-    prelude[2]: Whitespace[1822,1823] value=" "
-    declarations: Declaration[1825,1862] name="transform" name[1825,1834] value[1836,1862]
-      value: Function[1836,1862] name="translateX" name[1836,1846]
-        value: Function[1847,1861] name="calc" name[1847,1851]
-          value[0]: Percentage[1852,1854] value=0 integer value[1852,1853]
-          value[1]: Whitespace[1854,1855] value=" "
-          value[2]: Delim[1855,1856] value="-"
-          value[3]: Whitespace[1856,1857] value=" "
-          value[4]: Dimension[1857,1860] name="px" value=5 integer name[1858,1860] value[1857,1858]
-  rules[21]: QualifiedRule[1931,1971] block[1940,1971]
-    prelude[0]: Delim[1931,1932] value="."
-    prelude[1]: Ident[1932,1939] value="escaped"
-    prelude[2]: Whitespace[1939,1940] value=" "
-    declarations: Declaration[1942,1968] name="transform" name[1942,1951] value[1953,1968]
-      value: Function[1953,1968] name="rotateZ" name[1953,1962]
-        value: Dimension[1963,1967] name="deg" value=0 integer name[1964,1967] value[1963,1964]
-  rules[22]: QualifiedRule[1972,2042] block[1990,2042]
-    prelude[0]: Delim[1972,1973] value="."
-    prelude[1]: Ident[1973,1989] value="escaped-argument"
-    prelude[2]: Whitespace[1989,1990] value=" "
-    declarations: Declaration[1992,2039] name="clip-path" name[1992,2001] value[2003,2039]
-      value: Function[2003,2039] name="inset" name[2003,2008]
-        value[0]: Function[2009,2024] name="min" name[2009,2014]
-          value[0]: Dimension[2015,2018] name="px" value=1 integer name[2016,2018] value[2015,2016]
-          value[1]: Comma[2018,2019] value=","
-          value[2]: Whitespace[2019,2020] value=" "
-          value[3]: Dimension[2020,2023] name="vw" value=2 integer name[2021,2023] value[2020,2021]
-        value[1]: Whitespace[2024,2025] value=" "
-        value[2]: Function[2025,2038] name="min" name[2025,2028]
-          value[0]: Dimension[2029,2032] name="px" value=1 integer name[2030,2032] value[2029,2030]
-          value[1]: Comma[2032,2033] value=","
-          value[2]: Whitespace[2033,2034] value=" "
-          value[3]: Dimension[2034,2037] name="vw" value=2 integer name[2035,2037] value[2034,2035]
-  rules[23]: QualifiedRule[2043,2080] block[2053,2080]
-    prelude[0]: Delim[2043,2044] value="."
-    prelude[1]: Ident[2044,2052] value="constant"
-    prelude[2]: Whitespace[2052,2053] value=" "
-    declarations: Declaration[2055,2077] name="width" name[2055,2060] value[2062,2077]
-      value: Function[2062,2077] name="calc" name[2062,2066]
-        value[0]: Ident[2067,2070] value="-pi"
-        value[1]: Whitespace[2070,2071] value=" "
-        value[2]: Delim[2071,2072] value="*"
-        value[3]: Whitespace[2072,2073] value=" "
-        value[4]: Dimension[2073,2076] name="px" value=1 integer name[2074,2076] value[2073,2074]
-  rules[24]: QualifiedRule[2081,2138] block[2089,2138]
-    prelude[0]: Delim[2081,2082] value="."
-    prelude[1]: Ident[2082,2088] value="angles"
-    prelude[2]: Whitespace[2088,2089] value=" "
-    declarations: Declaration[2091,2135] name="transform" name[2091,2100] value[2102,2135]
-      value: Function[2102,2135] name="rotate" name[2102,2108]
-        value: Function[2109,2134] name="calc" name[2109,2113]
-          value[0]: Dimension[2114,2118] name="deg" value=1 integer name[2115,2118] value[2114,2115]
-          value[1]: Whitespace[2118,2119] value=" "
-          value[2]: Delim[2119,2120] value="+"
-          value[3]: Whitespace[2120,2121] value=" "
-          value[4]: Dimension[2121,2133] name="rad" value=0.0000123 name[2130,2133] value[2121,2130]
-  rules[25]: QualifiedRule[2139,2229] block[2155,2229]
-    prelude[0]: Delim[2139,2140] value="."
-    prelude[1]: Ident[2140,2154] value="angles-rounded"
-    prelude[2]: Whitespace[2154,2155] value=" "
-    declarations: Declaration[2157,2226] name="transform" name[2157,2166] value[2168,2226]
-      value[0]: Function[2168,2197] name="rotate" name[2168,2174]
-        value: Function[2175,2196] name="calc" name[2175,2179]
-          value[0]: Dimension[2180,2184] name="deg" value=1 integer name[2181,2184] value[2180,2181]
-          value[1]: Whitespace[2184,2185] value=" "
-          value[2]: Delim[2185,2186] value="+"
-          value[3]: Whitespace[2186,2187] value=" "
-          value[4]: Dimension[2187,2195] name="rad" value=1e-20 name[2192,2195] value[2187,2192]
-      value[1]: Whitespace[2197,2198] value=" "
-      value[2]: Function[2198,2226] name="rotate" name[2198,2204]
-        value: Function[2205,2225] name="calc" name[2205,2209]
-          value[0]: Dimension[2210,2217] name="deg" value=1e+30 name[2214,2217] value[2210,2214]
-          value[1]: Whitespace[2217,2218] value=" "
-          value[2]: Delim[2218,2219] value="+"
-          value[3]: Whitespace[2219,2220] value=" "
-          value[4]: Dimension[2220,2224] name="rad" value=1 integer name[2221,2224] value[2220,2221]
-  rules[26]: QualifiedRule[2264,2323] block[2272,2323]
-    prelude[0]: Delim[2264,2265] value="."
-    prelude[1]: Ident[2265,2271] value="filter"
-    prelude[2]: Whitespace[2271,2272] value=" "
-    declarations: Declaration[2274,2320] name="filter" name[2274,2280] value[2282,2320]
-      value[0]: Function[2282,2295] name="brightness" name[2282,2292]
-        value: Number[2293,2294] value=1 integer value[2293,2294]
-      value[1]: Whitespace[2295,2296] value=" "
-      value[2]: Function[2296,2305] name="blur" name[2296,2300]
-        value: Dimension[2301,2304] name="px" value=0 integer name[2302,2304] value[2301,2302]
-      value[3]: Whitespace[2305,2306] value=" "
-      value[4]: Function[2306,2320] name="contrast" name[2306,2314]
-        value[0]: Number[2315,2316] value=1 integer value[2315,2316]
-        value[1]: Comma[2316,2317] value=","
-        value[2]: Whitespace[2317,2318] value=" "
-        value[3]: Number[2318,2319] value=2 integer value[2318,2319]
+    prelude[1]: Ident[1493,1505] value="scale-random"
+    prelude[2]: Whitespace[1505,1506] value=" "
+    declarations: Declaration[1508,1591] name="transform" name[1508,1517] value[1519,1591]
+      value[0]: Function[1519,1552] name="scale" name[1519,1524]
+        value[0]: Function[1525,1537] name="random" name[1525,1531]
+          value[0]: Number[1532,1533] value=1 integer value[1532,1533]
+          value[1]: Comma[1533,1534] value=","
+          value[2]: Whitespace[1534,1535] value=" "
+          value[3]: Number[1535,1536] value=2 integer value[1535,1536]
+        value[1]: Comma[1537,1538] value=","
+        value[2]: Whitespace[1538,1539] value=" "
+        value[3]: Function[1539,1551] name="random" name[1539,1545]
+          value[0]: Number[1546,1547] value=1 integer value[1546,1547]
+          value[1]: Comma[1547,1548] value=","
+          value[2]: Whitespace[1548,1549] value=" "
+          value[3]: Number[1549,1550] value=2 integer value[1549,1550]
+      value[1]: Whitespace[1552,1553] value=" "
+      value[2]: Function[1553,1591] name="scale3d" name[1553,1560]
+        value[0]: Function[1561,1573] name="random" name[1561,1567]
+          value[0]: Number[1568,1569] value=1 integer value[1568,1569]
+          value[1]: Comma[1569,1570] value=","
+          value[2]: Whitespace[1570,1571] value=" "
+          value[3]: Number[1571,1572] value=2 integer value[1571,1572]
+        value[1]: Comma[1573,1574] value=","
+        value[2]: Whitespace[1574,1575] value=" "
+        value[3]: Function[1575,1587] name="random" name[1575,1581]
+          value[0]: Number[1582,1583] value=1 integer value[1582,1583]
+          value[1]: Comma[1583,1584] value=","
+          value[2]: Whitespace[1584,1585] value=" "
+          value[3]: Number[1585,1586] value=2 integer value[1585,1586]
+        value[4]: Comma[1587,1588] value=","
+        value[5]: Whitespace[1588,1589] value=" "
+        value[6]: Number[1589,1590] value=1 integer value[1589,1590]
+  rules[17]: QualifiedRule[1595,1681] block[1616,1681]
+    prelude[0]: Delim[1595,1596] value="."
+    prelude[1]: Ident[1596,1615] value="scale-nested-random"
+    prelude[2]: Whitespace[1615,1616] value=" "
+    declarations: Declaration[1618,1678] name="transform" name[1618,1627] value[1629,1678]
+      value: Function[1629,1678] name="scale" name[1629,1634]
+        value[0]: Function[1635,1655] name="min" name[1635,1638]
+          value[0]: Function[1639,1651] name="random" name[1639,1645]
+            value[0]: Number[1646,1647] value=1 integer value[1646,1647]
+            value[1]: Comma[1647,1648] value=","
+            value[2]: Whitespace[1648,1649] value=" "
+            value[3]: Number[1649,1650] value=2 integer value[1649,1650]
+          value[1]: Comma[1651,1652] value=","
+          value[2]: Whitespace[1652,1653] value=" "
+          value[3]: Number[1653,1654] value=3 integer value[1653,1654]
+        value[1]: Comma[1655,1656] value=","
+        value[2]: Whitespace[1656,1657] value=" "
+        value[3]: Function[1657,1677] name="min" name[1657,1660]
+          value[0]: Function[1661,1673] name="random" name[1661,1667]
+            value[0]: Number[1668,1669] value=1 integer value[1668,1669]
+            value[1]: Comma[1669,1670] value=","
+            value[2]: Whitespace[1670,1671] value=" "
+            value[3]: Number[1671,1672] value=2 integer value[1671,1672]
+          value[1]: Comma[1673,1674] value=","
+          value[2]: Whitespace[1674,1675] value=" "
+          value[3]: Number[1675,1676] value=3 integer value[1675,1676]
+  rules[18]: QualifiedRule[1682,1769] block[1694,1769]
+    prelude[0]: Delim[1682,1683] value="."
+    prelude[1]: Ident[1683,1693] value="scale-same"
+    prelude[2]: Whitespace[1693,1694] value=" "
+    declarations: Declaration[1696,1766] name="transform" name[1696,1705] value[1707,1766]
+      value: Function[1707,1766] name="scale" name[1707,1712]
+        value[0]: Function[1713,1738] name="min" name[1713,1716]
+          value[0]: Number[1717,1720] value=1.5 value[1717,1720]
+          value[1]: Comma[1720,1721] value=","
+          value[2]: Whitespace[1721,1722] value=" "
+          value[3]: Function[1722,1737] name="sibling-index" name[1722,1735]
+        value[1]: Comma[1738,1739] value=","
+        value[2]: Whitespace[1739,1740] value=" "
+        value[3]: Function[1740,1765] name="min" name[1740,1743]
+          value[0]: Number[1744,1747] value=1.5 value[1744,1747]
+          value[1]: Comma[1747,1748] value=","
+          value[2]: Whitespace[1748,1749] value=" "
+          value[3]: Function[1749,1764] name="sibling-index" name[1749,1762]
+  rules[19]: QualifiedRule[1770,1878] block[1787,1878]
+    prelude[0]: Delim[1770,1771] value="."
+    prelude[1]: Ident[1771,1786] value="gradient-random"
+    prelude[2]: Whitespace[1786,1787] value=" "
+    declarations: Declaration[1789,1875] name="background" name[1789,1799] value[1801,1875]
+      value: Function[1801,1875] name="linear-gradient" name[1801,1816]
+        value[0]: Function[1817,1838] name="rgb" name[1817,1820]
+          value[0]: Function[1821,1833] name="random" name[1821,1827]
+            value[0]: Number[1828,1829] value=1 integer value[1828,1829]
+            value[1]: Comma[1829,1830] value=","
+            value[2]: Whitespace[1830,1831] value=" "
+            value[3]: Number[1831,1832] value=9 integer value[1831,1832]
+          value[1]: Whitespace[1833,1834] value=" "
+          value[2]: Number[1834,1835] value=0 integer value[1834,1835]
+          value[3]: Whitespace[1835,1836] value=" "
+          value[4]: Number[1836,1837] value=0 integer value[1836,1837]
+        value[1]: Whitespace[1838,1839] value=" "
+        value[2]: Percentage[1839,1842] value=10 integer value[1839,1841]
+        value[3]: Comma[1842,1843] value=","
+        value[4]: Whitespace[1843,1844] value=" "
+        value[5]: Function[1844,1865] name="rgb" name[1844,1847]
+          value[0]: Function[1848,1860] name="random" name[1848,1854]
+            value[0]: Number[1855,1856] value=1 integer value[1855,1856]
+            value[1]: Comma[1856,1857] value=","
+            value[2]: Whitespace[1857,1858] value=" "
+            value[3]: Number[1858,1859] value=9 integer value[1858,1859]
+          value[1]: Whitespace[1860,1861] value=" "
+          value[2]: Number[1861,1862] value=0 integer value[1861,1862]
+          value[3]: Whitespace[1862,1863] value=" "
+          value[4]: Number[1863,1864] value=0 integer value[1863,1864]
+        value[6]: Whitespace[1865,1866] value=" "
+        value[7]: Percentage[1866,1869] value=20 integer value[1866,1868]
+        value[8]: Comma[1869,1870] value=","
+        value[9]: Whitespace[1870,1871] value=" "
+        value[10]: Ident[1871,1874] value="red"
+  rules[20]: QualifiedRule[1879,1916] block[1890,1916]
+    prelude[0]: Delim[1879,1880] value="."
+    prelude[1]: Ident[1880,1889] value="inset-one"
+    prelude[2]: Whitespace[1889,1890] value=" "
+    declarations: Declaration[1892,1913] name="clip-path" name[1892,1901] value[1903,1913]
+      value: Function[1903,1913] name="inset" name[1903,1908]
+        value: Dimension[1909,1912] name="px" value=5 integer name[1910,1912] value[1909,1910]
+  rules[21]: QualifiedRule[1974,2027] block[1984,2027]
+    prelude[0]: Delim[1974,1975] value="."
+    prelude[1]: Ident[1975,1983] value="positive"
+    prelude[2]: Whitespace[1983,1984] value=" "
+    declarations: Declaration[1986,2024] name="transform" name[1986,1995] value[1997,2024]
+      value: Function[1997,2024] name="translateX" name[1997,2007]
+        value: Function[2008,2023] name="calc" name[2008,2012]
+          value[0]: Percentage[2013,2015] value=0 integer value[2013,2014]
+          value[1]: Whitespace[2015,2016] value=" "
+          value[2]: Delim[2016,2017] value="-"
+          value[3]: Whitespace[2017,2018] value=" "
+          value[4]: Dimension[2018,2022] name="px" value=5 integer name[2020,2022] value[2018,2020]
+  rules[22]: QualifiedRule[2028,2081] block[2038,2081]
+    prelude[0]: Delim[2028,2029] value="."
+    prelude[1]: Ident[2029,2037] value="negative"
+    prelude[2]: Whitespace[2037,2038] value=" "
+    declarations: Declaration[2040,2078] name="transform" name[2040,2049] value[2051,2078]
+      value: Function[2051,2078] name="translateX" name[2051,2061]
+        value: Function[2062,2077] name="calc" name[2062,2066]
+          value[0]: Percentage[2067,2069] value=0 integer value[2067,2068]
+          value[1]: Whitespace[2069,2070] value=" "
+          value[2]: Delim[2070,2071] value="-"
+          value[3]: Whitespace[2071,2072] value=" "
+          value[4]: Dimension[2072,2076] name="px" value=-5 integer name[2074,2076] value[2072,2074]
+  rules[23]: QualifiedRule[2082,2199] block[2097,2199]
+    prelude[0]: Delim[2082,2083] value="."
+    prelude[1]: Ident[2083,2096] value="unknown-units"
+    prelude[2]: Whitespace[2096,2097] value=" "
+    declarations: Declaration[2099,2196] name="transform" name[2099,2108] value[2110,2196]
+      value[0]: Function[2110,2151] name="translate" name[2110,2119]
+        value[0]: Function[2120,2134] name="calc" name[2120,2124]
+          value[0]: Percentage[2125,2127] value=0 integer value[2125,2126]
+          value[1]: Whitespace[2127,2128] value=" "
+          value[2]: Delim[2128,2129] value="-"
+          value[3]: Whitespace[2129,2130] value=" "
+          value[4]: Dimension[2130,2133] name="é" value=5 integer name[2132,2133] value[2130,2132]
+        value[1]: Comma[2134,2135] value=","
+        value[2]: Whitespace[2135,2136] value=" "
+        value[3]: Function[2136,2150] name="calc" name[2136,2140]
+          value[0]: Percentage[2141,2143] value=0 integer value[2141,2142]
+          value[1]: Whitespace[2143,2144] value=" "
+          value[2]: Delim[2144,2145] value="-"
+          value[3]: Whitespace[2145,2146] value=" "
+          value[4]: Dimension[2146,2149] name="é" value=-5 integer name[2148,2149] value[2146,2148]
+      value[1]: Whitespace[2151,2152] value=" "
+      value[2]: Function[2152,2196] name="translate" name[2152,2161]
+        value[0]: Function[2162,2177] name="calc" name[2162,2166]
+          value[0]: Percentage[2167,2169] value=0 integer value[2167,2168]
+          value[1]: Whitespace[2169,2170] value=" "
+          value[2]: Delim[2170,2171] value="-"
+          value[3]: Whitespace[2171,2172] value=" "
+          value[4]: Dimension[2172,2176] name="--x" value=5 integer name[2173,2176] value[2172,2173]
+        value[1]: Comma[2177,2178] value=","
+        value[2]: Whitespace[2178,2179] value=" "
+        value[3]: Function[2179,2195] name="calc" name[2179,2183]
+          value[0]: Percentage[2184,2186] value=0 integer value[2184,2185]
+          value[1]: Whitespace[2186,2187] value=" "
+          value[2]: Delim[2187,2188] value="-"
+          value[3]: Whitespace[2188,2189] value=" "
+          value[4]: Dimension[2189,2194] name="--x" value=-5 integer name[2191,2194] value[2189,2191]
+  rules[24]: QualifiedRule[2200,2252] block[2210,2252]
+    prelude[0]: Delim[2200,2201] value="."
+    prelude[1]: Ident[2201,2209] value="unsigned"
+    prelude[2]: Whitespace[2209,2210] value=" "
+    declarations: Declaration[2212,2249] name="transform" name[2212,2221] value[2223,2249]
+      value: Function[2223,2249] name="translateX" name[2223,2233]
+        value: Function[2234,2248] name="calc" name[2234,2238]
+          value[0]: Percentage[2239,2241] value=0 integer value[2239,2240]
+          value[1]: Whitespace[2241,2242] value=" "
+          value[2]: Delim[2242,2243] value="-"
+          value[3]: Whitespace[2243,2244] value=" "
+          value[4]: Dimension[2244,2247] name="px" value=5 integer name[2245,2247] value[2244,2245]
+  rules[25]: QualifiedRule[2318,2358] block[2327,2358]
+    prelude[0]: Delim[2318,2319] value="."
+    prelude[1]: Ident[2319,2326] value="escaped"
+    prelude[2]: Whitespace[2326,2327] value=" "
+    declarations: Declaration[2329,2355] name="transform" name[2329,2338] value[2340,2355]
+      value: Function[2340,2355] name="rotateZ" name[2340,2349]
+        value: Dimension[2350,2354] name="deg" value=0 integer name[2351,2354] value[2350,2351]
+  rules[26]: QualifiedRule[2359,2429] block[2377,2429]
+    prelude[0]: Delim[2359,2360] value="."
+    prelude[1]: Ident[2360,2376] value="escaped-argument"
+    prelude[2]: Whitespace[2376,2377] value=" "
+    declarations: Declaration[2379,2426] name="clip-path" name[2379,2388] value[2390,2426]
+      value: Function[2390,2426] name="inset" name[2390,2395]
+        value[0]: Function[2396,2411] name="min" name[2396,2401]
+          value[0]: Dimension[2402,2405] name="px" value=1 integer name[2403,2405] value[2402,2403]
+          value[1]: Comma[2405,2406] value=","
+          value[2]: Whitespace[2406,2407] value=" "
+          value[3]: Dimension[2407,2410] name="vw" value=2 integer name[2408,2410] value[2407,2408]
+        value[1]: Whitespace[2411,2412] value=" "
+        value[2]: Function[2412,2425] name="min" name[2412,2415]
+          value[0]: Dimension[2416,2419] name="px" value=1 integer name[2417,2419] value[2416,2417]
+          value[1]: Comma[2419,2420] value=","
+          value[2]: Whitespace[2420,2421] value=" "
+          value[3]: Dimension[2421,2424] name="vw" value=2 integer name[2422,2424] value[2421,2422]
+  rules[27]: QualifiedRule[2430,2467] block[2440,2467]
+    prelude[0]: Delim[2430,2431] value="."
+    prelude[1]: Ident[2431,2439] value="constant"
+    prelude[2]: Whitespace[2439,2440] value=" "
+    declarations: Declaration[2442,2464] name="width" name[2442,2447] value[2449,2464]
+      value: Function[2449,2464] name="calc" name[2449,2453]
+        value[0]: Ident[2454,2457] value="-pi"
+        value[1]: Whitespace[2457,2458] value=" "
+        value[2]: Delim[2458,2459] value="*"
+        value[3]: Whitespace[2459,2460] value=" "
+        value[4]: Dimension[2460,2463] name="px" value=1 integer name[2461,2463] value[2460,2461]
+  rules[28]: QualifiedRule[2468,2525] block[2476,2525]
+    prelude[0]: Delim[2468,2469] value="."
+    prelude[1]: Ident[2469,2475] value="angles"
+    prelude[2]: Whitespace[2475,2476] value=" "
+    declarations: Declaration[2478,2522] name="transform" name[2478,2487] value[2489,2522]
+      value: Function[2489,2522] name="rotate" name[2489,2495]
+        value: Function[2496,2521] name="calc" name[2496,2500]
+          value[0]: Dimension[2501,2505] name="deg" value=1 integer name[2502,2505] value[2501,2502]
+          value[1]: Whitespace[2505,2506] value=" "
+          value[2]: Delim[2506,2507] value="+"
+          value[3]: Whitespace[2507,2508] value=" "
+          value[4]: Dimension[2508,2520] name="rad" value=0.0000123 name[2517,2520] value[2508,2517]
+  rules[29]: QualifiedRule[2526,2616] block[2542,2616]
+    prelude[0]: Delim[2526,2527] value="."
+    prelude[1]: Ident[2527,2541] value="angles-rounded"
+    prelude[2]: Whitespace[2541,2542] value=" "
+    declarations: Declaration[2544,2613] name="transform" name[2544,2553] value[2555,2613]
+      value[0]: Function[2555,2584] name="rotate" name[2555,2561]
+        value: Function[2562,2583] name="calc" name[2562,2566]
+          value[0]: Dimension[2567,2571] name="deg" value=1 integer name[2568,2571] value[2567,2568]
+          value[1]: Whitespace[2571,2572] value=" "
+          value[2]: Delim[2572,2573] value="+"
+          value[3]: Whitespace[2573,2574] value=" "
+          value[4]: Dimension[2574,2582] name="rad" value=1e-20 name[2579,2582] value[2574,2579]
+      value[1]: Whitespace[2584,2585] value=" "
+      value[2]: Function[2585,2613] name="rotate" name[2585,2591]
+        value: Function[2592,2612] name="calc" name[2592,2596]
+          value[0]: Dimension[2597,2604] name="deg" value=1e+30 name[2601,2604] value[2597,2601]
+          value[1]: Whitespace[2604,2605] value=" "
+          value[2]: Delim[2605,2606] value="+"
+          value[3]: Whitespace[2606,2607] value=" "
+          value[4]: Dimension[2607,2611] name="rad" value=1 integer name[2608,2611] value[2607,2608]
+  rules[30]: QualifiedRule[2651,2710] block[2659,2710]
+    prelude[0]: Delim[2651,2652] value="."
+    prelude[1]: Ident[2652,2658] value="filter"
+    prelude[2]: Whitespace[2658,2659] value=" "
+    declarations: Declaration[2661,2707] name="filter" name[2661,2667] value[2669,2707]
+      value[0]: Function[2669,2682] name="brightness" name[2669,2679]
+        value: Number[2680,2681] value=1 integer value[2680,2681]
+      value[1]: Whitespace[2682,2683] value=" "
+      value[2]: Function[2683,2692] name="blur" name[2683,2687]
+        value: Dimension[2688,2691] name="px" value=0 integer name[2689,2691] value[2688,2689]
+      value[3]: Whitespace[2692,2693] value=" "
+      value[4]: Function[2693,2707] name="contrast" name[2693,2701]
+        value[0]: Number[2702,2703] value=1 integer value[2702,2703]
+        value[1]: Comma[2703,2704] value=","
+        value[2]: Whitespace[2704,2705] value=" "
+        value[3]: Number[2705,2706] value=2 integer value[2705,2706]
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -548,6 +662,23 @@ Stylesheet[80,2324]
       max(1vw, (random(1px, 2px) + 3vw) * 2)
   );
 }
+.scale-random {
+  transform: scale(random(1, 2), random(1, 2))
+    scale3d(random(1, 2), random(1, 2), 1);
+}
+.scale-nested-random {
+  transform: scale(min(random(1, 2), 3), min(random(1, 2), 3));
+}
+.scale-same {
+  transform: scale(min(1.5, sibling-index()), min(1.5, sibling-index()));
+}
+.gradient-random {
+  background: linear-gradient(
+    rgb(random(1, 9) 0 0) 10%,
+    rgb(random(1, 9) 0 0) 20%,
+    red
+  );
+}
 .inset-one {
   clip-path: inset(5px);
 }
@@ -594,13 +725,13 @@ Stylesheet[80,2324]
 ## prints {"mode":"minify"}: code
 
 ```
-.clamp{transform:rotate(clamp(-9deg,0deg,1deg*sibling-index()))}.round{transform:rotate(round(nearest,0deg,10deg*sibling-index()))}.plain{transform:rotate(0)skew(0,5deg)}.translate,.translate-3d{transform:translate(min(1px,2vw))}.scale{transform:scaleX(min(1,sibling-index()))}.rotate-z{transform:rotate(min(1deg,1deg*sibling-index()))}.skew-x{transform:skew(random(1deg,2deg))}.substituted{transform:translate(min(1px,var(--x)),0)rotateZ(var(--y))}.custom{--x:translate(min(1px,2vw),0)rotate(0deg)}.inset{clip-path:inset(min(1px,2vw))}.inset-groups{clip-path:inset(max(1vw,(2px + 3vw)*sibling-index()))}.inset-differs{clip-path:inset(min(1px,2vw)max(1px,2vw))}.inset-random{clip-path:inset(random(1px,2px) random(1px,2px))}.inset-nested-random{clip-path:inset(min(random(1px,2px),3vw) min(random(1px,2px),3vw))}.inset-grouped-random{clip-path:inset(max(1vw,(random(1px,2px) + 3vw)*2) max(1vw,(random(1px,2px) + 3vw)*2))}.inset-one{clip-path:inset(5px)}.positive{transform:translate(-5px)}.negative{transform:translate(5px)}.unknown-units{transform:translate(-5é,5é)translate(-5--x,5--x)}.unsigned{transform:translate(-5px)}.escaped{transform:rotate(0)}.escaped-argument{clip-path:inset(min(1px,2vw))}.constant{width:calc(-pi*1px)}.angles{transform:rotate(1.0007047deg)}.angles-rounded{transform:rotate(1deg)rotate(calc(1e30deg))}.filter{filter:brightness()blur()contrast(1,2)}
+.clamp{transform:rotate(clamp(-9deg,0deg,1deg*sibling-index()))}.round{transform:rotate(round(nearest,0deg,10deg*sibling-index()))}.plain{transform:rotate(0)skew(0,5deg)}.translate,.translate-3d{transform:translate(min(1px,2vw))}.scale{transform:scaleX(min(1,sibling-index()))}.rotate-z{transform:rotate(min(1deg,1deg*sibling-index()))}.skew-x{transform:skew(random(1deg,2deg))}.substituted{transform:translate(min(1px,var(--x)),0)rotateZ(var(--y))}.custom{--x:translate(min(1px,2vw),0)rotate(0deg)}.inset{clip-path:inset(min(1px,2vw))}.inset-groups{clip-path:inset(max(1vw,(2px + 3vw)*sibling-index()))}.inset-differs{clip-path:inset(min(1px,2vw)max(1px,2vw))}.inset-random{clip-path:inset(random(1px,2px) random(1px,2px))}.inset-nested-random{clip-path:inset(min(random(1px,2px),3vw) min(random(1px,2px),3vw))}.inset-grouped-random{clip-path:inset(max(1vw,(random(1px,2px) + 3vw)*2) max(1vw,(random(1px,2px) + 3vw)*2))}.scale-random{transform:scale(random(1,2),random(1,2))scale(random(1,2),random(1,2))}.scale-nested-random{transform:scale(min(random(1,2),3),min(random(1,2),3))}.scale-same{transform:scale(min(1.5,sibling-index()))}.gradient-random{background:linear-gradient(rgb(random(1,9) 0 0) 10%,rgb(random(1,9) 0 0) 20%,red)}.inset-one{clip-path:inset(5px)}.positive{transform:translate(-5px)}.negative{transform:translate(5px)}.unknown-units{transform:translate(-5é,5é)translate(-5--x,5--x)}.unsigned{transform:translate(-5px)}.escaped{transform:rotate(0)}.escaped-argument{clip-path:inset(min(1px,2vw))}.constant{width:calc(-pi*1px)}.angles{transform:rotate(1.0007047deg)}.angles-rounded{transform:rotate(1deg)rotate(calc(1e30deg))}.filter{filter:brightness()blur()contrast(1,2)}
 ```
 
 ## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
 
 ```
-.clamp{transform:rotate(clamp(-9deg,0deg,1deg*sibling-index()))}.round{transform:rotate(round(nearest,0deg,10deg*sibling-index()))}.plain{transform:rotate(0deg)skew(0deg,5deg)}.translate,.translate-3d{transform:translate(min(1px,2vw))}.scale{transform:scaleX(min(1,sibling-index()))}.rotate-z{transform:rotate(min(1deg,1deg*sibling-index()))}.skew-x{transform:skew(random(1deg,2deg))}.substituted{transform:translate(min(1px,var(--x)),0)rotateZ(var(--y))}.custom{--x:translate(min(1px,2vw),0)rotate(0deg)}.inset{clip-path:inset(min(1px,2vw))}.inset-groups{clip-path:inset(max(1vw,(2px + 3vw)*sibling-index()))}.inset-differs{clip-path:inset(min(1px,2vw)max(1px,2vw))}.inset-random{clip-path:inset(random(1px,2px) random(1px,2px))}.inset-nested-random{clip-path:inset(min(random(1px,2px),3vw) min(random(1px,2px),3vw))}.inset-grouped-random{clip-path:inset(max(1vw,(random(1px,2px) + 3vw)*2) max(1vw,(random(1px,2px) + 3vw)*2))}.inset-one{clip-path:inset(5px)}.positive{transform:translate(-5px)}.negative{transform:translate(5px)}.unknown-units{transform:translate(-5é,5é)translate(-5--x,5--x)}.unsigned{transform:translate(-5px)}.escaped{transform:rotate(0deg)}.escaped-argument{clip-path:inset(min(1px,2vw))}.constant{width:calc(-pi*1px)}.angles{transform:rotate(1.0007047deg)}.angles-rounded{transform:rotate(1deg)rotate(calc(1e30deg))}.filter{filter:brightness()blur(0px)contrast(1,2)}
+.clamp{transform:rotate(clamp(-9deg,0deg,1deg*sibling-index()))}.round{transform:rotate(round(nearest,0deg,10deg*sibling-index()))}.plain{transform:rotate(0deg)skew(0deg,5deg)}.translate,.translate-3d{transform:translate(min(1px,2vw))}.scale{transform:scaleX(min(1,sibling-index()))}.rotate-z{transform:rotate(min(1deg,1deg*sibling-index()))}.skew-x{transform:skew(random(1deg,2deg))}.substituted{transform:translate(min(1px,var(--x)),0)rotateZ(var(--y))}.custom{--x:translate(min(1px,2vw),0)rotate(0deg)}.inset{clip-path:inset(min(1px,2vw))}.inset-groups{clip-path:inset(max(1vw,(2px + 3vw)*sibling-index()))}.inset-differs{clip-path:inset(min(1px,2vw)max(1px,2vw))}.inset-random{clip-path:inset(random(1px,2px) random(1px,2px))}.inset-nested-random{clip-path:inset(min(random(1px,2px),3vw) min(random(1px,2px),3vw))}.inset-grouped-random{clip-path:inset(max(1vw,(random(1px,2px) + 3vw)*2) max(1vw,(random(1px,2px) + 3vw)*2))}.scale-random{transform:scale(random(1,2),random(1,2))scale(random(1,2),random(1,2))}.scale-nested-random{transform:scale(min(random(1,2),3),min(random(1,2),3))}.scale-same{transform:scale(min(1.5,sibling-index()))}.gradient-random{background:linear-gradient(rgb(random(1,9) 0 0) 10%,rgb(random(1,9) 0 0) 20%,red)}.inset-one{clip-path:inset(5px)}.positive{transform:translate(-5px)}.negative{transform:translate(5px)}.unknown-units{transform:translate(-5é,5é)translate(-5--x,5--x)}.unsigned{transform:translate(-5px)}.escaped{transform:rotate(0deg)}.escaped-argument{clip-path:inset(min(1px,2vw))}.constant{width:calc(-pi*1px)}.angles{transform:rotate(1.0007047deg)}.angles-rounded{transform:rotate(1deg)rotate(calc(1e30deg))}.filter{filter:brightness()blur(0px)contrast(1,2)}
 ```
 
 ## prints {"mode":"copy"}: code
@@ -631,6 +762,10 @@ Stylesheet[80,2324]
 .inset-random { clip-path: inset(random(1px, 2px) random(1px, 2px)); }
 .inset-nested-random { clip-path: inset(min(random(1px, 2px), 3vw) min(random(1px, 2px), 3vw)); }
 .inset-grouped-random { clip-path: inset(max(1vw, (random(1px, 2px) + 3vw) * 2) max(1vw, (random(1px, 2px) + 3vw) * 2)); }
+.scale-random { transform: scale(random(1, 2), random(1, 2)) scale3d(random(1, 2), random(1, 2), 1); }
+.scale-nested-random { transform: scale(min(random(1, 2), 3), min(random(1, 2), 3)); }
+.scale-same { transform: scale(min(1.5, sibling-index()), min(1.5, sibling-index())); }
+.gradient-random { background: linear-gradient(rgb(random(1, 9) 0 0) 10%, rgb(random(1, 9) 0 0) 20%, red); }
 .inset-one { clip-path: inset(5px); }
 
 /* The term a zero percentage leaves keeps its sign. */

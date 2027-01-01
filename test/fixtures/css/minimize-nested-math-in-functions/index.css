@@ -23,6 +23,10 @@
 .inset-random { clip-path: inset(random(1px, 2px) random(1px, 2px)); }
 .inset-nested-random { clip-path: inset(min(random(1px, 2px), 3vw) min(random(1px, 2px), 3vw)); }
 .inset-grouped-random { clip-path: inset(max(1vw, (random(1px, 2px) + 3vw) * 2) max(1vw, (random(1px, 2px) + 3vw) * 2)); }
+.scale-random { transform: scale(random(1, 2), random(1, 2)) scale3d(random(1, 2), random(1, 2), 1); }
+.scale-nested-random { transform: scale(min(random(1, 2), 3), min(random(1, 2), 3)); }
+.scale-same { transform: scale(min(1.5, sibling-index()), min(1.5, sibling-index())); }
+.gradient-random { background: linear-gradient(rgb(random(1, 9) 0 0) 10%, rgb(random(1, 9) 0 0) 20%, red); }
 .inset-one { clip-path: inset(5px); }
 
 /* The term a zero percentage leaves keeps its sign. */
