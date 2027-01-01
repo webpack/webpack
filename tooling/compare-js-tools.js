@@ -1195,6 +1195,20 @@ const EXPECTED = [
 		why: "by default a class nobody reads is taken to extend a constructor, as swc and oxc take it; `pure_conversions: false` keeps it"
 	},
 	{
+		relation: "behavior",
+		contains: "threw <ReferenceError>",
+		source: [
+			"test/configCases/side-effects/evaluated-syntax-effects/throws-class-early.js",
+			"test/configCases/side-effects/evaluated-syntax-effects/throws-own-key.js",
+			"test/configCases/side-effects/evaluated-syntax-effects/throws-read-early.js",
+			"test/configCases/side-effects/evaluated-syntax-effects/throws-typeof-early.js",
+			"test/configCases/side-effects/evaluated-syntax-effects/throws-unnamed-class.js",
+			"test/fixtures/javascript/one-pass-minify-of-unread-values-should-drop-a-class-whose-static-blocks-run-9/tdz.js"
+		],
+		presets: ["default"],
+		why: "by default a read before its declaration runs is taken not to throw where nobody reads it, as swc and oxc take it; `pure_conversions: false` keeps it"
+	},
+	{
 		relation: "second pass",
 		contains: "",
 		presets: ["default"],
@@ -1223,13 +1237,19 @@ const EXPECTED = [
 		presets: ["default"],
 		why: "the known mangler bug above, where a second pass renames a pattern's name to its key, which then prints as a shorthand"
 	})),
-	{
+	...[
+		["n,EXPORT5 as e,EXPORT6 as f}", "inner-graph-cases/simple/module.js"],
+		[
+			'as e}from"./a";import t from"./c"',
+			"test/cases/parsing/issues-later/issue-3769/module.js"
+		]
+	].map(([contains, source]) => ({
 		relation: "idempotence",
-		contains: "EXPORT5 as f",
-		source: "inner-graph-cases/simple/module.js",
+		contains,
+		source,
 		presets: ["default"],
 		why: "known mangler bug: names are handed out before the one pass drops code, so an import only dropped code reads keeps its alias, and a second mangling prints it by its own name"
-	}
+	}))
 ];
 
 const wantedPreset = filterFrom("PRESET");
