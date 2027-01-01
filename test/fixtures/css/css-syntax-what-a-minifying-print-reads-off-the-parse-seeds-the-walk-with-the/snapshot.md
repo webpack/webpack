@@ -55,7 +55,7 @@ Stylesheet[0,82]
 ## prints {"mode":"minify","transforms":{"customMedia":true,"customSelectors":true}}: code
 
 ```
-@media (width>=1px){:is(h1){b:c}}@custom-media --m (width>=1px);
+@media (width>=1px){h1{b:c}}@custom-media --m (width>=1px);
 ```
 
 ## prints {"mode":"copy"}: code

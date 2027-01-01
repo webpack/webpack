@@ -1,0 +1,1 @@
+@custom-media --a(width>=100px);@custom-media --b/**/(hover);@custom-selector :--h.a,h1;@media (--a){a{top:0}}@media (--b){a{top:1px}}:--h{top:2px}

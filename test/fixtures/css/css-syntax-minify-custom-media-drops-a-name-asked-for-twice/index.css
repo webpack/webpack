@@ -1,0 +1,1 @@
+@custom-media --t screen;@custom-media --n (width>=100px) and (hover);@custom-media --z not (color);@media (--t) and (--n) and (--t){a{top:0}}@media (--n) and (--n){a{top:1px}}@media (--n) or (--n){a{top:2px}}@media (--n) and/**/(--n){a{top:3px}}@media (--n) and (--z) or (--n){a{top:4px}}@media not (--n) and (--n){a{top:5px}}@media (--z) and (--z){a{top:6px}}

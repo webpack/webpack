@@ -1,0 +1,1 @@
+@custom-media --n (width>=100px);@custom-media --r (100px<=width<=200px);@custom-media --d (color) or (width<=300px);@media not (--n){a{top:0}}@media (--d) and (hover){a{top:1px}}@media not (--r){a{top:2px}}@media (--r) or (hover){a{top:3px}}@container ((width>=100px) or (height>=1px)){a{top:4px}}@media ((width>=100px) or (hover)) and (color){a{top:5px}}
