@@ -3,7 +3,7 @@
 // While an instance keeping a `MutablyBorrowed<T, "a">` is used, itself or what it
 // lends, nothing else reads or writes what it holds. Refused with rustc's codes.
 
-/** @import { Borrowed, i32, Mutable, MutablyBorrowed, ReferenceCounted } from "../../../tooling/ironclad/ironclad" */
+/** @import { Borrowed, i32, Mutable, MutablyBorrowed, Rc } from "../../../tooling/ironclad/ironclad" */
 
 class Scope {
 	constructor() {
@@ -216,7 +216,7 @@ const inFinally = () => {
  * @returns {void}
  */
 const counted = () => {
-	/** @type {Mutable<ReferenceCounted<Shared>>} */
+	/** @type {Mutable<Rc<Shared>>} */
 	const held = new Shared();
 	const writer = new SharedWriter(held); // refused: which only what this function owns or is lent mutably gives
 	writer.held.list = [];

@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "shared-through-alias/index.js
-  26:15  error[E0594][E0596]  the \`ReferenceCounted<T>\` value made here, Rust's \`Rc\`, was changed 2 times through another of its owners — an alias, a parameter or something reached through it — but no owner may change an \`Rc\`'s data; put what changes in a \`RefCell<T>\` field  mutated-shared
+  26:15  error[E0594][E0596]  the \`Rc<T>\` value made here was changed 2 times through another of its owners — an alias, a parameter or something reached through it — but no owner may change an \`Rc\`'s data; put what changes in a \`RefCell<T>\` field  mutated-shared
 
 ✖ 1 problem (1 error, 0 warnings)
 
@@ -12,8 +12,8 @@ mutated shared [E0594] [E0596]: 2 objects at 1 site
 function      parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
 20:17 rename  node       move (default)  1      0       0          -        0          0                -                    released
 
-site   kind             marker            allocated  alive after run  alive after dispose  verdict
-12:15  ArrayExpression  -                 1          0                -                    freed
-13:19  ArrayExpression  -                 1          0                -                    freed
-26:15  NewExpression    ReferenceCounted  1          0                -                    mutated shared"
+site   kind             marker  allocated  alive after run  alive after dispose  verdict
+12:15  ArrayExpression  -       1          0                -                    freed
+13:19  ArrayExpression  -       1          0                -                    freed
+26:15  NewExpression    Rc      1          0                -                    mutated shared"
 `;

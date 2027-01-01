@@ -578,7 +578,7 @@ const counts = new Map();
 | none                   | owned     | still alive at the end (after `dispose()`, if any) — a **leak** |
 | `T, "static"` argument | `static`  | freed; what it holds is never a leak                            |
 | `Mutable<T>`           | `let mut` | — without it, a binding written through                         |
-| `Once<F>`              | `FnOnce`  | the function it declares is called more than once               |
+| `FnOnce<F>`            | `FnOnce`  | the function it declares is called more than once               |
 
 A move is the callee's to declare, in its signature (`T` below). A
 built-in's is known: an array's `push` and `splice`, `Map#set` and `Set#add` take
@@ -616,7 +616,7 @@ rustc does: a use it reaches, in the same function, not on another side of a
 branch, before any `return` or `throw` ends its path and before `a` is given a
 new value, is E0382 whether that path ran or not — for a binding holding an
 object, from `{…}`, `[…]` or `new`, or by its JSDoc type; a `@template` one
-may be anything, and a `ReferenceCounted<T>` one clones.
+may be anything, and an `Rc<T>` one clones.
 `const b = x.f;` moves `f` out of `x`: `x.f` and `x` itself are then unusable,
 `x.g` is not, and `x.f = …` fills it again — Rust's partial move. Out of `this`
 or a borrowed `x` nothing may move (Rust's E0507); `/** @type {Borrowed<T>} */
@@ -694,7 +694,7 @@ function afterwards is a use after move (a number or string is `Copy`). One
 passed to a built-in callback method such as `map` or `forEach` ends with the
 call.
 
-**Shared ownership.** `ReferenceCounted<T>` on a declaration is Rust's `Rc`: its
+**Shared ownership.** `Rc<T>` on a declaration is as in Rust: its
 value has many owners, so `const b = a`, passing it by value or storing it
 clones it instead of moving it, and no owner may change its data — a write is
 E0594 and a writing method E0596, `Mutable<T>` or not, which only lets the binding be
@@ -760,7 +760,7 @@ when passing by value, so what says nothing is moved:
 | `Borrowed<T>`           | `&T`     | the function keeps it, writes to it at any depth, or it is mutably lent         |
 | `MutablyBorrowed<T>`    | `&mut T` | the function keeps it, or anyone else borrows it while it is lent               |
 | `T`                     | `T`      | still alive after the owner's `dispose()`, or moved while borrowed              |
-| `Once<F>`               | `FnOnce` | called more than once per call — or, on a function value, more than once at all |
+| `FnOnce<F>`             | `FnOnce` | called more than once per call — or, on a function value, more than once at all |
 | `Borrowed<T, "static">` |          | may be kept                                                                     |
 | `Borrowed<T, "a">`      |          | may be kept when `@returns` names `'a`: it was handed back                      |
 | `Borrowed<T, "a: b">`   | `'a: 'b` | — what lives for `'a` may also be handed back as `'b`                           |

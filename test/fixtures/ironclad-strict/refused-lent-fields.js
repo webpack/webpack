@@ -3,7 +3,7 @@
 // What is lent of a plain field, by a method, a getter, a function, a map or a
 // counted instance, read once the field, an item or its object is gone.
 
-/** @import { Borrowed, i32, Mutable, MutablyBorrowed, ReferenceCounted, WeakReference } from "../../../tooling/ironclad/ironclad" */
+/** @import { Borrowed, i32, Mutable, MutablyBorrowed, Rc, Weak } from "../../../tooling/ironclad/ironclad" */
 
 class Item {
 	/**
@@ -102,7 +102,7 @@ class Pool {
 
 class Node {
 	constructor() {
-		/** @type {WeakReference<Node> | null} */
+		/** @type {Weak<Node> | null} */
 		this.parent = null;
 		/** @type {i32[]} */
 		this.sizes = [1];
@@ -319,9 +319,9 @@ const nextTurn = () => {
  * @returns {i32} a number
  */
 const byAnotherHolder = () => {
-	/** @type {Mutable<ReferenceCounted<Pool>>} */
+	/** @type {Mutable<Rc<Pool>>} */
 	const pool = new Pool();
-	/** @type {Mutable<ReferenceCounted<Pool>>} */
+	/** @type {Mutable<Rc<Pool>>} */
 	const holder = pool;
 	const first = pool.items[0];
 	holder.items = []; // refused: E0506

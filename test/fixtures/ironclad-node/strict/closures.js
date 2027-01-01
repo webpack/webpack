@@ -2,13 +2,13 @@
 
 "use strict";
 
-/** @import { MutablyBorrowed, Mutable, WeakReference } from "../../../../tooling/ironclad/ironclad" */
+/** @import { MutablyBorrowed, Mutable, Weak } from "../../../../tooling/ironclad/ironclad" */
 
 class Holder {
 	constructor() {
 		/** @type {((n: number) => number) | null} */
 		this.kept = null;
-		/** @type {WeakReference<Holder> | null} */
+		/** @type {Weak<Holder> | null} */
 		this.parent = null;
 	}
 

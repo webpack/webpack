@@ -23,7 +23,7 @@
  * @property {string | null} lifetime lifetime written on it (`'static`), when there is one
  * @property {number} allocated times it ran
  * @property {number} finalized times the collector reclaimed what it produced
- * @property {number} extraCalls calls past the first of a `Once<F>` function made here
+ * @property {number} extraCalls calls past the first of an `FnOnce<F>` function made here
  * @property {number} loadAllocated objects made while a module's top-level code ran
  * @property {number} loadFinalized of those, the ones the collector reclaimed
  * @property {number} promoted objects made during a run that became `'static`, stored into a `'static` container
@@ -36,7 +36,7 @@
  * @property {number} dropsMade instances made during a run that owe their drop
  * @property {number} dropsRan of those, the ones whose drop ran
  * @property {number} dropsMissed of those, the ones freed before it ran
- * @property {number} sharedWrites writes to a `ReferenceCounted<T>` value made here, through an owner other than its declaration
+ * @property {number} sharedWrites writes to an `Rc<T>` value made here, through an owner other than its declaration
  * @property {Set<RustCode>} sharedCodes E0594 for an assignment among them, E0596 for a `&mut self` method
  */
 
@@ -61,7 +61,7 @@
  * @property {"const" | "let" | "var" | "parameter" | "self"} kind how it is declared; `self` is a method's `this`
  * @property {boolean} destructured bound by a pattern, among other names
  * @property {string | null} owner the function, when it is a parameter or `this`
- * @property {boolean} shared declared `ReferenceCounted<T>`, Rust's `Rc`: its data is never written through it
+ * @property {boolean} shared declared `Rc<T>`: its data is never written through it
  * @property {boolean} moduleLevel its module's own binding, Rust's `static`
  * @property {boolean} staticMut a module's own binding declared `Mutable<T>`, Rust's `static mut`
  * @property {number} writes writes made through it
@@ -80,7 +80,7 @@
  * @property {"const" | "let" | "var" | "parameter" | "self"} kind how it is declared; `self` is a method's `this`
  * @property {boolean} destructured bound by a pattern, among other names
  * @property {string | null} owner the function, when it is a parameter or `this`
- * @property {boolean=} shared declared `ReferenceCounted<T>`, Rust's `Rc`
+ * @property {boolean=} shared declared `Rc<T>`
  * @property {boolean=} moduleLevel its module's own binding
  * @property {boolean=} staticMut a module's own binding declared `Mutable<T>`
  */
@@ -111,7 +111,7 @@
  * @property {Set<RustCode>} mutatedCodes rustc's code for each kind of write through a shared borrow
  * @property {number} mutableOfImmutable mutable borrows of an immutable value
  * @property {Set<number>} immutableSources the immutable bindings those values were passed by
- * @property {number} extraCalls calls past the first of a `Once<F>` argument
+ * @property {number} extraCalls calls past the first of an `FnOnce<F>` argument
  */
 
 /**
@@ -181,7 +181,7 @@
  * @property {number[]} sites allocations per site
  * @property {number[]} loans calls per loan
  * @property {number[]} writes writes per immutable binding
- * @property {number[]} extraCalls extra calls per `Once<F>` site
+ * @property {number[]} extraCalls extra calls per `FnOnce<F>` site
  * @property {number[]} rebinds reassignments per immutable binding
  * @property {number[]} mutableCalls `&mut self` calls per immutable binding
  * @property {number[]} usesAfterMove uses after move per moved binding
@@ -200,7 +200,7 @@
  * @property {number[]} privateReaches per `x._y`, reaches from outside its class's file
  * @property {number[]} heldStrings strings each module-level container holds
  * @property {number[]} heldCharacters their length, per container
- * @property {number[]} sharedWrites per site, writes to its `ReferenceCounted<T>` values through another owner
+ * @property {number[]} sharedWrites per site, writes to its `Rc<T>` values through another owner
  */
 
 /**
@@ -431,7 +431,7 @@ const track = (value, id) => {
 /**
  * The object of `other.#x`: a private field is read off the real object, as
  * JavaScript's brand check demands; written through a shared borrow or a
- * `ReferenceCounted<T>` value, it is E0594.
+ * `Rc<T>` value, it is E0594.
  * @template T
  * @param {T} object what `#x` is read off, maybe a proxy
  * @param {boolean} written whether `#x` is assigned
@@ -458,7 +458,7 @@ const privateField = (object, written) => {
 	return target;
 };
 
-// Set by a write through a `ReferenceCounted<T>` value's own declaration, already counted there.
+// Set by a write through an `Rc<T>` value's own declaration, already counted there.
 let ownerWrite = false;
 
 /**
@@ -1258,7 +1258,7 @@ const defineStaticMove = (id, use) => {
 const isMoved = (value) =>
 	value !== null && typeof value === "object" && !sharedValues.has(value);
 
-// Values declared `ReferenceCounted<T>`, Rust's `Rc`: handing one on clones it, never moves it.
+// Values declared `Rc<T>`: handing one on clones it, never moves it.
 /** @type {WeakSet<EXPECTED_OBJECT>} */
 const sharedValues = new WeakSet();
 
@@ -3050,7 +3050,7 @@ const countCalls = (fn, recordExtraCall) => {
 };
 
 /**
- * Called on entry to a function whose JSDoc says `Once<F>` of a parameter: Rust's
+ * Called on entry to a function whose JSDoc says `FnOnce<F>` of a parameter: Rust's
  * `F: FnOnce`, which may be called at most once.
  * @template T
  * @param {T} value the argument, already taken
@@ -3072,7 +3072,7 @@ const once = (value, id) => {
 };
 
 /**
- * `track` for a function marked `Once<F>`: it may be called once.
+ * `track` for a function marked `FnOnce<F>`: it may be called once.
  * @template T
  * @param {T} fn the freshly made function
  * @param {number} id its site
@@ -4046,8 +4046,8 @@ const MARKER_TYPES = new Map([
 	["cell", "RefCell"],
 	["move", "Owned"],
 	["mut", "Mutable"],
-	["once", "Once"],
-	["shared", "ReferenceCounted"],
+	["once", "FnOnce"],
+	["shared", "Rc"],
 	["unsafe", "RawPointer"]
 ]);
 
@@ -4121,7 +4121,7 @@ const describeViolation = ({
 		return `\`${method.name}\` ${difference} in \`${base.name}\` (${base.file}), the class it extends; an override keeps the signature it overrides, as an impl keeps its trait's`;
 	}
 	if (rule === "mutated shared" && site) {
-		return `the \`ReferenceCounted<T>\` value made here, Rust's \`Rc\`, was changed ${times(
+		return `the \`Rc<T>\` value made here was changed ${times(
 			objects
 		)} through another of its owners — an alias, a parameter or something reached through it — but no owner may change an \`Rc\`'s data; put what changes in a \`RefCell<T>\` field`;
 	}
@@ -4264,7 +4264,7 @@ const describeViolation = ({
 				return `${callee} called ${parameter} ${plural(
 					objects,
 					"extra time"
-				)}, but \`Once<F>\` lets it run at most once per call (Rust's \`FnOnce\`)`;
+				)}, but \`FnOnce<F>\` lets it run at most once per call`;
 			case "mutable borrow of immutable": {
 				// Rust's `&mut x` needs `let mut x` where `x` is declared.
 				const sources = [...loan.immutableSources]
@@ -4352,7 +4352,7 @@ const describeViolation = ({
 			return `a function ${where} was called ${plural(
 				objects,
 				"extra time"
-			)}, but \`Once<F>\` lets it run at most once (Rust's \`FnOnce\`)`;
+			)}, but \`FnOnce<F>\` lets it run at most once`;
 		case "freed static":
 			return `${plural(objects, "object")} ${where} ${
 				objects === 1 ? "was" : "were"
@@ -4407,7 +4407,7 @@ const describeBinding = (binding, rule, count) => {
 		return `${name} ${how} ${plural(
 			count,
 			"time"
-		)}, but it holds a \`ReferenceCounted<T>\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in a \`RefCell<T>\` field`;
+		)}, but it holds an \`Rc<T>\` value, whose data no owner may change; put what changes in a \`RefCell<T>\` field`;
 	}
 	if (rule === "mutable call on immutable") {
 		const fix =

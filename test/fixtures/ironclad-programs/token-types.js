@@ -36,7 +36,7 @@ class Reader {
 	}
 }
 
-/** @type {Mutable<Record<string, ReferenceCounted<Kind>>>} */
+/** @type {Mutable<Record<string, Rc<Kind>>>} */
 const keywords = {};
 
 /** @type {KindOptions} */
@@ -54,7 +54,7 @@ const keyword = (name, options) => {
 	return kind;
 };
 
-/** @satisfies {Mutable<Record<string, ReferenceCounted<Kind>>>} */
+/** @satisfies {Mutable<Record<string, Rc<Kind>>>} */
 const kinds = {
 	braceL: new Kind("{", beforeExpr),
 	braceR: new Kind("}"),

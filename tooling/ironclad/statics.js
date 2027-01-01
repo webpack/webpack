@@ -218,7 +218,7 @@ const declaredIn = (site, scope) => {
 };
 
 /**
- * What a file's module-level `Once<F>` functions are, and where each is read:
+ * What a file's module-level `FnOnce<F>` functions are, and where each is read:
  * Rust's `static`, which nothing moves out of but `main`, the top-level code.
  * @typedef {object} OnceStatics
  * @property {Map<string, number>} names each one, with what it is given
@@ -229,13 +229,13 @@ const declaredIn = (site, scope) => {
 /**
  * @param {JavascriptPath} site the path, at the program
  * @param {string} code the file's code
- * @returns {OnceStatics} its `Once<F>` functions
+ * @returns {OnceStatics} its `FnOnce<F>` functions
  */
 const onceStatics = (site, code) => {
 	/** @type {OnceStatics} */
 	const found = { names: new Map(), uses: [], unwrapped: [] };
 	const { names, uses, unwrapped } = found;
-	if (!code.includes("Once<")) return found;
+	if (!code.includes("FnOnce<")) return found;
 	for (const statement of site.children(site.node)) {
 		if (site.type(statement) !== NodeType.VariableDeclaration) continue;
 		const doc = jsdocBefore(code, site.start(statement));

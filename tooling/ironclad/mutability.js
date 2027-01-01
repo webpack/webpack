@@ -80,7 +80,7 @@ const fieldName = (site, node) =>
 
 // Holders whose own type says nothing of the class they hold.
 const HOLDER_REGEXP =
-	/^(?:Borrowed|MutablyBorrowed|Mutable|Owned|RefCell|ReferenceCounted|WeakReference|RawPointer)<\s*(.*?)\s*(?:,\s*"\w+"\s*)?>$/;
+	/^(?:Borrowed|MutablyBorrowed|Mutable|Owned|RefCell|Rc|Weak|RawPointer)<\s*(.*?)\s*(?:,\s*"\w+"\s*)?>$/;
 
 /**
  * @param {string} doc a field's JSDoc
@@ -129,7 +129,7 @@ const docBefore = (code, comments, position, cast = false) => {
  * @property {Map<string, string | null>} parents each class, with the one it extends
  * @property {Map<string, Set<number>>} lentMutably each function's and method's parameters lent as `&mut`, by bare name: a call names the callee, never its class
  * @property {Map<string, string>} aliases each class by another name
- * @property {Set<string>} sharedClasses the ones a `ReferenceCounted<C>` or `WeakReference<C>` names
+ * @property {Set<string>} sharedClasses the ones an `Rc<C>` or `Weak<C>` names
  * @property {Set<string>} interiorFields fields a holder writes through `&self`: `RefCell<T>` and `RawPointer<T>` ones
  * @property {Set<string>} rawFields `RawPointer<T>` ones alone: a raw pointer, whose `&mut` calls still want `&mut self`
  * @property {Map<string, Map<string, ClassField>>} classFields each class's own fields
@@ -182,7 +182,7 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
 		typedFields
 	} = declarations;
 
-	// What a `ReferenceCounted<C>` or `WeakReference<C>` reaches is written through any holder.
+	// What an `Rc<C>` or `Weak<C>` reaches is written through any holder.
 	for (const { name } of countedClasses(code)) sharedClasses.add(name);
 
 	/**

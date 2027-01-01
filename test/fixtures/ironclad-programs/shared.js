@@ -43,7 +43,7 @@ class Reader {
 
 class Keeper {
 	constructor() {
-		/** @type {ReferenceCounted<Lines> | null} */
+		/** @type {Rc<Lines> | null} */
 		this.lines = null;
 	}
 }

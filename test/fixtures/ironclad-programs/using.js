@@ -27,7 +27,7 @@ class Log {
 /** @implements {Disposable} */
 class Guard {
 	/**
-	 * @param {ReferenceCounted<Log>} log where its drop writes, kept
+	 * @param {Rc<Log>} log where its drop writes, kept
 	 * @param {i32} id its digit
 	 */
 	constructor(log, id) {

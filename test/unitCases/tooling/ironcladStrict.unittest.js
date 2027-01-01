@@ -70,7 +70,7 @@ describeCompiled("ironclad's strict mode, by fixture", () => {
 		}, 120000);
 	}
 
-	it("stops the program where what a `WeakReference<T>` points at is gone", async () => {
+	it("stops the program where what a `Weak<T>` points at is gone", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const { instantiate } = require("../../../tooling/ironclad/instantiate");
 
@@ -80,7 +80,7 @@ class Module {
 	constructor(id) {
 		/** @type {number} */
 		this.id = id;
-		/** @type {WeakReference<Module> | null} */
+		/** @type {Weak<Module> | null} */
 		this.parent = null;
 	}
 }

@@ -89,13 +89,13 @@ export type Mutable<T, _Lifetime extends string = never> = T;
  */
 export type Owned<T, _Lifetime extends string> = T;
 /** Rust's `Rc<T>`: one of many owners, the last of which frees the value. */
-export type ReferenceCounted<T> = T;
+export type Rc<T> = T;
 /** Rust's `Weak<T>`: knows the value and does not keep it alive, a child's `parent`. */
-export type WeakReference<T> = T;
+export type Weak<T> = T;
 /** Rust's `*mut T`: what another owns, never freed or checked through it. */
 export type RawPointer<T> = T;
 /** Rust's `FnOnce`: a callback called at most once. */
-export type Once<F> = F;
+export type FnOnce<F> = F;
 /** Rust's `move ||`: a closure that owns what it captures, written on its cast. */
 export type Move<F> = F;
 /** A class only Node.js runs, left out of compiled code as Rust's `#[cfg]` does: `implements NodeOnly`. */

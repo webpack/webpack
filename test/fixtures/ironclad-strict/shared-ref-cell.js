@@ -14,7 +14,7 @@ class Log {
 
 class Writer {
 	/**
-	 * @param {ReferenceCounted<Log>} log one more owner
+	 * @param {Rc<Log>} log one more owner
 	 */
 	constructor(log) {
 		this.log = log;

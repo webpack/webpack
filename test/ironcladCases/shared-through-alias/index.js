@@ -22,7 +22,7 @@ const rename = (node) => {
 };
 
 module.exports.run = () => {
-	/** @type {ReferenceCounted<Node>} */
+	/** @type {Rc<Node>} */
 	const node = new Node();
 	rename(node);
 	/** @type {Mutable<Node>} */

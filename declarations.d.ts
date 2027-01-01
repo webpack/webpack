@@ -44,11 +44,10 @@ type Owned<
 	T,
 	_Lifetime extends string
 > = import("./tooling/ironclad/ironclad").Owned<T, _Lifetime>;
-type ReferenceCounted<T> =
-	import("./tooling/ironclad/ironclad").ReferenceCounted<T>;
-type WeakReference<T> = import("./tooling/ironclad/ironclad").WeakReference<T>;
+type Rc<T> = import("./tooling/ironclad/ironclad").Rc<T>;
+type Weak<T> = import("./tooling/ironclad/ironclad").Weak<T>;
 type RawPointer<T> = import("./tooling/ironclad/ironclad").RawPointer<T>;
-type Once<F> = import("./tooling/ironclad/ironclad").Once<F>;
+type FnOnce<F> = import("./tooling/ironclad/ironclad").FnOnce<F>;
 type Move<F> = import("./tooling/ironclad/ironclad").Move<F>;
 type NodeOnly = import("./tooling/ironclad/ironclad").NodeOnly;
 type CompiledAs<T, _Compiled> =

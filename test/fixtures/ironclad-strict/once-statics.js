@@ -1,9 +1,9 @@
 "use strict";
 
-// A module-level `Once<F>` is Rust's `static`: the top-level code, its `main`,
+// A module-level `FnOnce<F>` is Rust's `static`: the top-level code, its `main`,
 // calls it or hands it on once on each path, and no function does.
 
-/** @import { i32, Mutable, Once } from "../../../tooling/ironclad/ironclad" */
+/** @import { i32, Mutable, FnOnce } from "../../../tooling/ironclad/ironclad" */
 
 /** @type {Mutable<i32[]>} */
 const seen = [];
@@ -15,21 +15,21 @@ const seen = [];
 const next = (by) => by + 1;
 
 /**
- * @param {Once<(by: i32) => i32>} done called once
+ * @param {FnOnce<(by: i32) => i32>} done called once
  * @returns {i32} what it answered
  */
 const finish = (done) => done(4);
 
-/** @type {Once<(by: i32) => i32>} */
+/** @type {FnOnce<(by: i32) => i32>} */
 const written = (by) => by * 2;
-/** @type {Once<(by: i32) => i32>} */
+/** @type {FnOnce<(by: i32) => i32>} */
 const named = next;
-const cast = /** @type {Once<(by: i32) => i32>} */ (next);
-/** @type {Once<(by: i32) => i32>} */
+const cast = /** @type {FnOnce<(by: i32) => i32>} */ (next);
+/** @type {FnOnce<(by: i32) => i32>} */
 const chosen = (by) => by * 3;
-/** @type {Once<(by: i32) => i32>} */
+/** @type {FnOnce<(by: i32) => i32>} */
 const looped = (by) => by * 4;
-/** @type {Once<(by: i32) => i32>} */
+/** @type {FnOnce<(by: i32) => i32>} */
 const first = (by) => by * 5;
 const renamed = first;
 

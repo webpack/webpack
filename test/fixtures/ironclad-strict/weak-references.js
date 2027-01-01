@@ -1,6 +1,6 @@
 "use strict";
 
-// `WeakReference<T>` is Rust's `Weak<T>`: a field pointing back at what holds
+// `Weak<T>` is as in Rust: a field pointing back at what holds
 // its object keeps nothing alive, moves nothing and leaks nothing.
 
 // call: family(3)
@@ -14,7 +14,7 @@
 // call: made(3)
 // call: walked(4)
 
-/** @import { Borrowed, i32, Mutable, RefCell, WeakReference } from "../../../tooling/ironclad/ironclad" */
+/** @import { Borrowed, i32, Mutable, RefCell, Weak } from "../../../tooling/ironclad/ironclad" */
 
 class Module {
 	/**
@@ -26,7 +26,7 @@ class Module {
 		this.id = id;
 		/** @type {string} */
 		this.name = name;
-		/** @type {WeakReference<Module> | null} */
+		/** @type {Weak<Module> | null} */
 		this.parent = null;
 		/** @type {Module[]} */
 		this.children = [];

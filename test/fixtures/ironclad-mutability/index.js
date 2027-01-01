@@ -26,7 +26,7 @@ class Child extends Parent {
 		this.cache = [];
 		/** @type {RawPointer<number[]>} */
 		this.raw = [];
-		/** @type {ReferenceCounted<Words>} */
+		/** @type {Rc<Words>} */
 		this.words = new Words();
 		/** @type {number} */
 		this.cached = 0;

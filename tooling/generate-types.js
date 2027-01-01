@@ -141,7 +141,7 @@ const typeNodes = new Map();
 // Ironclad's ownership aliases of `ironclad.d.ts`, `Borrowed<T>`: what a
 // value's owner does with it, never part of the type webpack's users see.
 const OWNERSHIP_TYPE_REGEXP =
-	/\b(?:Borrowed|MutablyBorrowed|Mutable|Owned|ReferenceCounted|WeakReference|Cell|RefCell|RawPointer|Once|Move|CompiledAs)</g;
+	/\b(?:Borrowed|MutablyBorrowed|Mutable|Owned|Rc|Weak|Cell|RefCell|RawPointer|FnOnce|Move|CompiledAs)</g;
 
 /**
  * @param {string} inner an ownership alias's type arguments

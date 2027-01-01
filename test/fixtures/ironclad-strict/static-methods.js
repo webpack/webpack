@@ -28,7 +28,7 @@
 // call: spilled(-3)
 // call: exported(4)
 
-/** @import { Borrowed, i32, Mutable, MutablyBorrowed, Once } from "../../../tooling/ironclad/ironclad.d.ts" */
+/** @import { Borrowed, i32, Mutable, MutablyBorrowed, FnOnce } from "../../../tooling/ironclad/ironclad.d.ts" */
 
 const Base = require("./files/static-base");
 const { Pair, Square } = require("./files/static-shapes");
@@ -112,7 +112,7 @@ class Point {
 	}
 
 	/**
-	 * @param {Once<(value: i32) => i32>} done what finishes
+	 * @param {FnOnce<(value: i32) => i32>} done what finishes
 	 * @param {i32} value given to it
 	 * @returns {i32} what it answers
 	 */

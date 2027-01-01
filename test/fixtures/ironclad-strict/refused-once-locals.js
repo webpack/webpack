@@ -1,9 +1,9 @@
 "use strict";
 
-// A local `Once<F>` given a function that exists already, called or handed on
+// A local `FnOnce<F>` given a function that exists already, called or handed on
 // where it may have run, or kept where it may be called again.
 
-/** @import { i32, Mutable, Once } from "../../../tooling/ironclad/ironclad" */
+/** @import { i32, Mutable, FnOnce } from "../../../tooling/ironclad/ironclad" */
 
 class Listener {
 	constructor() {
@@ -19,7 +19,7 @@ class Listener {
 const next = (by) => by + 1;
 
 /**
- * @param {Once<(by: i32) => i32>} done called once
+ * @param {FnOnce<(by: i32) => i32>} done called once
  * @returns {i32} what it answered
  */
 const finish = (done) => done(1);
@@ -29,7 +29,7 @@ const finish = (done) => done(1);
  * @returns {i32} a number
  */
 const twice = (each) => {
-	/** @type {Once<(by: i32) => i32>} */
+	/** @type {FnOnce<(by: i32) => i32>} */
 	const once = each;
 	return once(1) + once(2); // refused: error[E0382]: use of moved value: `once`
 };
@@ -38,12 +38,12 @@ const twice = (each) => {
  * @returns {i32} a number
  */
 const ofFunction = () => {
-	const once = /** @type {Once<(by: i32) => i32>} */ (next);
+	const once = /** @type {FnOnce<(by: i32) => i32>} */ (next);
 	return finish(once) + finish(once); // refused: E0382
 };
 
 /**
- * @param {Once<(by: i32) => i32>} done called once
+ * @param {FnOnce<(by: i32) => i32>} done called once
  * @returns {i32} a number
  */
 const renamed = (done) => {
@@ -52,7 +52,7 @@ const renamed = (done) => {
 };
 
 /**
- * @param {Once<(by: i32) => i32>} done called once
+ * @param {FnOnce<(by: i32) => i32>} done called once
  * @param {(by: i32) => i32} each may be called again
  * @returns {i32} a number
  */
@@ -66,7 +66,7 @@ const chosen = (done, each) => {
  * @returns {i32} a number
  */
 const looped = (each) => {
-	/** @type {Once<(by: i32) => i32>} */
+	/** @type {FnOnce<(by: i32) => i32>} */
 	const once = each;
 	let sum = 0;
 	for (let i = 0; i < 2; i++) sum += once(i); // refused: E0382
@@ -78,7 +78,7 @@ const looped = (each) => {
  * @returns {i32} a number
  */
 const caught = (each) => {
-	/** @type {Once<(by: i32) => i32>} */
+	/** @type {FnOnce<(by: i32) => i32>} */
 	const once = each;
 	try {
 		if (once(1) > 0) throw new Error("ran");
@@ -93,7 +93,7 @@ const caught = (each) => {
  * @returns {i32} a number
  */
 const inClosure = (each) => {
-	/** @type {Once<(by: i32) => i32>} */
+	/** @type {FnOnce<(by: i32) => i32>} */
 	const once = each;
 	/** @returns {i32} what it answered */
 	const again = () => once(1);
@@ -101,7 +101,7 @@ const inClosure = (each) => {
 };
 
 /**
- * @param {Once<(by: i32) => i32>} done called once
+ * @param {FnOnce<(by: i32) => i32>} done called once
  * @returns {i32} a number
  */
 const unwrapped = (done) => {
@@ -111,7 +111,7 @@ const unwrapped = (done) => {
 };
 
 /**
- * @param {Once<(by: i32) => i32>} done called once
+ * @param {FnOnce<(by: i32) => i32>} done called once
  * @returns {i32} a number
  */
 const stored = (done) => {
@@ -122,7 +122,7 @@ const stored = (done) => {
 };
 
 /**
- * @param {Once<(by: i32) => i32>} done called once
+ * @param {FnOnce<(by: i32) => i32>} done called once
  * @returns {(by: i32) => i32} it, as one called again
  */
 const returned = (done) => done; // refused: E0525
@@ -133,7 +133,7 @@ const returned = (done) => done; // refused: E0525
  */
 const ofItems = (list) => {
 	let sum = 0;
-	for (/** @type {Once<(by: i32) => i32>} */ const once of list) {
+	for (/** @type {FnOnce<(by: i32) => i32>} */ const once of list) {
 		sum += once(1) + once(2); // refused: E0382
 	}
 	return sum;

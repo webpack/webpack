@@ -4,7 +4,7 @@ import type {
 	Borrowed,
 	Mutable,
 	MutablyBorrowed,
-	ReferenceCounted
+	Rc
 } from "../../../../tooling/ironclad/ironclad";
 
 interface Point {
@@ -61,7 +61,7 @@ export const main = (): f64 => {
 	move(point, 5);
 	const placed: Placed = { x: 1, y: 1, depth: 7 };
 	const square = new Square(1.5);
-	const counter: Mutable<ReferenceCounted<Counter>> = new Counter();
+	const counter: Mutable<Rc<Counter>> = new Counter();
 	counter.add(2).add(3);
 	const scale: Scale = { by: 2 };
 	return (

@@ -44,7 +44,7 @@ class Tree {
  * @property {((count: i32) => void)=} report told how many words were read
  */
 
-/** @type {ReferenceCounted<Log> | null} what the running call records, null without `log` */
+/** @type {Rc<Log> | null} what the running call records, null without `log` */
 let current = null;
 
 /**

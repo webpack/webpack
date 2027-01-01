@@ -1,6 +1,6 @@
 "use strict";
 
-// `ReferenceCounted<T>` of a `@typedef`'s record is Rust's `Rc<T>` of a struct:
+// `Rc<T>` of a `@typedef`'s record is one of a struct in Rust:
 // passed, stored or bound, it is one holder more, and the last frees it.
 
 // call: adopted(4)
@@ -12,10 +12,10 @@
 // call: asForms(2)
 // call: inValues(6)
 
-/** @import { Borrowed, i32, Mutable, Move, RefCell, ReferenceCounted, WeakReference } from "../../../tooling/ironclad/ironclad" */
+/** @import { Borrowed, i32, Mutable, Move, RefCell, Rc, Weak } from "../../../tooling/ironclad/ironclad" */
 
 /** @typedef {{ list: i32[], name: string }} Hooks */
-/** @typedef {{ id: i32, next: ReferenceCounted<Link> | null }} Link */
+/** @typedef {{ id: i32, next: Rc<Link> | null }} Link */
 /** @typedef {{ id: i32, seen: RefCell<i32[]> }} Log */
 /** @typedef {{ size: i32, parts: i32[] }} Base */
 /** @typedef {Partial<Base>} Part */
@@ -23,12 +23,12 @@
 
 class Owner {
 	/**
-	 * @param {ReferenceCounted<Hooks>} hooks what it holds with others
+	 * @param {Rc<Hooks>} hooks what it holds with others
 	 */
 	constructor(hooks) {
-		/** @type {ReferenceCounted<Hooks>} */
+		/** @type {Rc<Hooks>} */
 		this.hooks = hooks;
-		/** @type {WeakReference<Hooks> | null} */
+		/** @type {Weak<Hooks> | null} */
 		this.last = null;
 	}
 }
@@ -45,7 +45,7 @@ const make = (count) => {
 };
 
 /**
- * @param {ReferenceCounted<Hooks>} hooks one of its owners
+ * @param {Rc<Hooks>} hooks one of its owners
  * @returns {i32} how many
  */
 const adopt = (hooks) => hooks.list.length;
@@ -55,7 +55,7 @@ const adopt = (hooks) => hooks.list.length;
  * @returns {i32} a number
  */
 const adopted = (count) => {
-	/** @type {ReferenceCounted<Hooks>} */
+	/** @type {Rc<Hooks>} */
 	const hooks = make(count);
 	return adopt(hooks) * 10 + adopt(hooks) + hooks.list[1];
 };
@@ -65,7 +65,7 @@ const adopted = (count) => {
  * @returns {string} what two owners, a list and a closure of one record read
  */
 const shared = (count) => {
-	/** @type {ReferenceCounted<Hooks>} */
+	/** @type {Rc<Hooks>} */
 	const hooks = { list: [count], name: `the ${count}` };
 	const first = new Owner(hooks);
 	/** @type {Mutable<Owner>} */
@@ -83,7 +83,7 @@ const shared = (count) => {
  * @returns {i32} what is read once an owner is given another, and one was written
  */
 const replaced = (count) => {
-	/** @type {Mutable<ReferenceCounted<Hooks>>} */
+	/** @type {Mutable<Rc<Hooks>>} */
 	const hooks = make(count);
 	/** @type {Mutable<Owner>} */
 	const owner = new Owner(hooks);
@@ -98,10 +98,10 @@ const replaced = (count) => {
  * @returns {i32} how many links it made
  */
 const chained = (count) => {
-	/** @type {ReferenceCounted<Link>} */
+	/** @type {Rc<Link>} */
 	let link = { id: 0, next: null };
 	for (let i = 1; i < count; i++) {
-		/** @type {ReferenceCounted<Link>} */
+		/** @type {Rc<Link>} */
 		const longer = { id: i, next: link };
 		link = longer;
 	}
@@ -112,7 +112,7 @@ const chained = (count) => {
 };
 
 /**
- * @param {ReferenceCounted<Hooks>} hooks some hooks, given back when it throws
+ * @param {Rc<Hooks>} hooks some hooks, given back when it throws
  * @returns {i32} how many
  */
 const few = (hooks) => {
@@ -127,7 +127,7 @@ const few = (hooks) => {
 const thrown = (count) => {
 	let sum = 0;
 	for (let i = 0; i < count; i++) {
-		/** @type {ReferenceCounted<Hooks>} */
+		/** @type {Rc<Hooks>} */
 		const hooks = make(i);
 		try {
 			sum += few(hooks);
@@ -143,7 +143,7 @@ const thrown = (count) => {
  * @returns {i32} what is written through each holder's cell
  */
 const withCells = (count) => {
-	/** @type {ReferenceCounted<Log>} */
+	/** @type {Rc<Log>} */
 	const log = { id: count, seen: [] };
 	const other = log;
 	for (let i = 0; i < count; i++) {
@@ -154,7 +154,7 @@ const withCells = (count) => {
 };
 
 /**
- * @param {ReferenceCounted<Part>} part some of it
+ * @param {Rc<Part>} part some of it
  * @returns {i32} how many parts
  */
 const partsOf = (part) => (part.parts === undefined ? 0 : part.parts.length);
@@ -164,7 +164,7 @@ const partsOf = (part) => (part.parts === undefined ? 0 : part.parts.length);
  * @returns {i32} what a form of the record and the record itself read
  */
 const asForms = (size) => {
-	/** @type {ReferenceCounted<Part>} */
+	/** @type {Rc<Part>} */
 	const part = { size, parts: [size] };
 	const held = [part, part];
 	return partsOf(part) * 10 + partsOf(held[1]);
@@ -184,7 +184,7 @@ const numberOf = (value) => {
  * @returns {i32} what one record held as itself and as a value of several types reads
  */
 const inValues = (count) => {
-	/** @type {ReferenceCounted<Hooks>} */
+	/** @type {Rc<Hooks>} */
 	const hooks = make(count);
 	/** @type {Value} */
 	const value = hooks;

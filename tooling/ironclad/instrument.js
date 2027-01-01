@@ -977,7 +977,7 @@ const resolveBindings = (
 	 */
 	const staticUseAfterMove = (variable, declaration) => {
 		if (!holdsObject(variable, declaration)) return null;
-		// `ReferenceCounted<T>` is Rust's `Rc`: handing it on clones it.
+		// `Rc<T>` is as in Rust: handing it on clones it.
 		const annotation =
 			declaration.kind === "variable"
 				? annotationAt(code, comments, declaration.declaration)
@@ -1128,7 +1128,7 @@ const resolveBindings = (
 						destructuredKey(code, name.start, variable.name)
 					)
 				: null;
-			// `ReferenceCounted<T>` is Rust's `Rc`: no binding may write its data, `mut` only
+			// `Rc<T>` is as in Rust: no binding may write its data, `mut` only
 			// lets the binding itself be given another value.
 			const shared = Boolean(annotation && annotation.declared === "shared");
 			// `RefCell<T>` is Rust's `RefCell`, or a `static` behind a `Mutex`: written freely.
@@ -2776,7 +2776,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			lifetime: annotation.lifetime,
 			line: location.line
 		});
-		// A function made `Once<F>` is handed out behind a call counter.
+		// A function made `FnOnce<F>` is handed out behind a call counter.
 		const wrapper =
 			annotation.declared === "once" &&
 			(type === NodeType.FunctionExpression ||

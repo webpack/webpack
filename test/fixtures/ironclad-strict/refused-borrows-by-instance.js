@@ -3,7 +3,7 @@
 // Two instances are told apart only as `const`s of one function that alone own
 // all they reach: a counted one, a parameter or a callee's write may be the same.
 
-/** @import { Borrowed, i32, Mutable, MutablyBorrowed, ReferenceCounted } from "../../../tooling/ironclad/ironclad" */
+/** @import { Borrowed, i32, Mutable, MutablyBorrowed, Rc } from "../../../tooling/ironclad/ironclad" */
 
 class Box {
 	constructor() {
@@ -78,9 +78,9 @@ const lent = (box, other) => {
  * @returns {i32} a number
  */
 const counted = () => {
-	/** @type {Mutable<ReferenceCounted<Counted>>} */
+	/** @type {Mutable<Rc<Counted>>} */
 	const box = new Counted();
-	/** @type {Mutable<ReferenceCounted<Counted>>} */
+	/** @type {Mutable<Rc<Counted>>} */
 	const other = box;
 	const items = box.all();
 	other.items = []; // refused: E0506

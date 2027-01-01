@@ -2,11 +2,11 @@
 
 // A weak one is a field's whole type: an array of them would not count them.
 
-/** @import { i32, WeakReference } from "../../../tooling/ironclad/ironclad" */
+/** @import { i32, Weak } from "../../../tooling/ironclad/ironclad" */
 
 class Module {
 	constructor() {
-		/** @type {WeakReference<Module>[]} */ // refused: a `WeakReference<T>` is a class's field of its own
+		/** @type {Weak<Module>[]} */ // refused: a `Weak<T>` is a class's field of its own
 		this.reasons = [];
 	}
 }

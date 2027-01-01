@@ -7,11 +7,11 @@ exports[`ironclad 1`] = `
   9:4    error  \`@outlives\` is gone: name the bound in the lifetime, \`Borrowed<T, \\"a: b\\">\`                                                                               removed-marker
   18:12  error  \`@param {Mutable<T>}\` is gone: drop the \`Mutable\`, as a function may write what it takes over, or type it \`MutablyBorrowed<T>\` when the caller keeps it  removed-marker
   25:12  error  \`Owned<T>\` is gone: write \`T\` alone, which is owned as in Rust, or name what it borrows, \`Owned<T, \\"a\\">\`                                                 removed-marker
-  30:5   error  \`@shared\` is gone: type it \`ReferenceCounted<T>\`                                                                                                         removed-marker
+  30:5   error  \`@shared\` is gone: type it \`Rc<T>\`                                                                                                                       removed-marker
   30:13  error  \`@drop\` is gone: write the method as \`[Symbol.dispose]() {…}\`, run by \`x[Symbol.dispose]()\` or by \`using x = …\` at the scope's end                       removed-marker
   35:7   error  \`@mut\` is gone: type it \`Mutable<T>\`                                                                                                                     removed-marker
   37:7   error  \`@cell\` is gone: type it \`Cell<T>\` for a string, number or boolean, else \`RefCell<T>\`                                                                    removed-marker
-  37:13  error  \`@once\` is gone: type it \`Once<F>\`                                                                                                                       removed-marker
+  37:13  error  \`@once\` is gone: type it \`FnOnce<F>\`                                                                                                                     removed-marker
   37:19  error  \`@m\` is gone: drop it, as what says nothing is moved, or cast a closure to \`Move<F>\`                                                                     removed-marker
 
 ✖ 11 problems (11 errors, 0 warnings)

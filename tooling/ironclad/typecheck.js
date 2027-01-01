@@ -472,7 +472,7 @@ const isPropertyName = (site) => {
  * @property {(string | null)[]=} outlives the lifetime each borrowed parameter names, `Borrowed<T, "a">` as `'a`: a constructor may keep that one
  * @property {boolean=} lendsShared whether what it returns is only read, `@returns {Borrowed<T>}` as Rust's `&T`
  * @property {string=} returnsLifetime the lifetime what it returns keeps, `@returns {Owned<Parser, "a">}` as Rust's `Parser<'a>`
- * @property {boolean[]=} once each parameter typed `Once<F>`, Rust's `FnOnce`: called or handed on at most once
+ * @property {boolean[]=} once each parameter typed `FnOnce<F>`, as in Rust: called or handed on at most once
  * @property {(number | boolean | undefined)[]=} defaults each parameter's default written as a number or boolean literal, passed when a call leaves it out
  */
 
@@ -1751,8 +1751,8 @@ const moduleFactsOf = (filename) => {
  * @property {Set<string>} cellFields each field a class types `Cell<T>` or `RefCell<T>`, `Class.field`: written through any borrow
  * @property {Set<string>} borrowFields each field a constructor keeps a `Borrowed<T, "a">` in, `Class.field`: Rust's `&'a T`
  * @property {Set<string>} mutableBorrowFields those keeping a `MutablyBorrowed<T, "a">`: Rust's `&'a mut T`
- * @property {Set<string>} weakFields each field typed `WeakReference<C>`, `Class.field`: Rust's `Weak<C>`
- * @property {(CountedClass & { line: number, column: number, record: string | null })[]} counted each class it types `ReferenceCounted<C>` or `WeakReference<C>`, with the record a `@typedef` of that name is
+ * @property {Set<string>} weakFields each field typed `Weak<C>`, `Class.field`
+ * @property {(CountedClass & { line: number, column: number, record: string | null })[]} counted each class it types `Rc<C>` or `Weak<C>`, with the record a `@typedef` of that name is
  * @property {Map<string, string>} countedRecords each `@typedef` it types so, with the record it is
  * @property {Set<string>} rawFields each field typed `RawPointer<T>`, `Class.field`: a raw pointer to what another owns, Rust's `*mut T`
  * @property {Set<string>} cfgNull each `const` holding a `CompiledAs<T, null>` function's result, by its `start:end` range: never built
@@ -10230,7 +10230,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 	// What it declares is all another file asks of it.
 	if (isDeclared) return problems;
 	isDeclarationRead = true;
-	// `ReferenceCounted<Hooks>` of a `@typedef` counts the record it is.
+	// `Rc<Hooks>` of a `@typedef` counts the record it is.
 	for (const { name } of facts ? countedClasses(code) : []) {
 		const record = classes.has(name) ? null : typeIn(name);
 		if (record !== null && record.startsWith("record#")) {

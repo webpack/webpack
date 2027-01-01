@@ -43,7 +43,7 @@ class WordList {
 	}
 }
 
-/** @type {Mutable<Map<string, ReferenceCounted<WordList>>>} */
+/** @type {Mutable<Map<string, Rc<WordList>>>} */
 const wordLists = new Map();
 
 /**

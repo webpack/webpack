@@ -295,7 +295,7 @@ describe("ironclad/instrument", () => {
 			null
 		]);
 		expect(
-			annotation("/** @type {Once<() => void>} */\nconst d = () => {};")
+			annotation("/** @type {FnOnce<() => void>} */\nconst d = () => {};")
 		).toEqual(["once", null]);
 		// A tag a type replaced means nothing anywhere.
 		expect(annotation("/** @once */\nconst f = () => {};")).toEqual([
@@ -830,7 +830,7 @@ describeOnNode("ironclad/drop uses", () => {
 });
 
 describe("ironclad/private fields", () => {
-	it("reads a #field off a `ReferenceCounted<T>` value's real object, and counts a write", () => {
+	it("reads a #field off an `Rc<T>` value's real object, and counts a write", () => {
 		const id = ironcladRuntime.defineSite({
 			column: 1,
 			declared: "shared",
@@ -4569,7 +4569,7 @@ const read = (tree) => tree.count;`;
 		await expect(
 			compiled(
 				[
-					"/** @type {ReferenceCounted<Held> | null} */",
+					"/** @type {Rc<Held> | null} */",
 					"let held = null;",
 					"class Held {",
 					"	/**",
@@ -4580,7 +4580,7 @@ const read = (tree) => tree.count;`;
 				].join("\n")
 			)
 		).rejects.toThrow(
-			"the class `Held` is counted, by a `ReferenceCounted<T>` or `WeakReference<T>` of it, and has a `[Symbol.dispose]()` method: its last holder frees it"
+			"the class `Held` is counted, by an `Rc<T>` or `Weak<T>` of it, and has a `[Symbol.dispose]()` method: its last holder frees it"
 		);
 	});
 
@@ -6218,7 +6218,7 @@ describe("ironclad/ownership types", () => {
 				[
 					"/**",
 					' * @param {Borrowed<Node, "a">} node lent for `\'a`',
-					" * @param {Once<() => void>} done called once",
+					" * @param {FnOnce<() => void>} done called once",
 					" * @param {Borrowed<A> | Borrowed<B>} either no one wrapper",
 					" */"
 				].join("\n")
@@ -6233,9 +6233,10 @@ describe("ironclad/ownership types", () => {
 		).toEqual([
 			{ kind: "borrow", name: "config", lifetime: "'a", outlives: "'b" }
 		]);
-		expect(
-			markers.typeMarkers("/** @type {Mutable<ReferenceCounted<T>>} */")
-		).toEqual(["mut", "shared"]);
+		expect(markers.typeMarkers("/** @type {Mutable<Rc<T>>} */")).toEqual([
+			"mut",
+			"shared"
+		]);
 		expect(
 			markers.typeLifetime('/** @type {RefCell<number[], "static">} */')
 		).toBe("'static");
@@ -6442,7 +6443,7 @@ describe("ironclad/ownership types", () => {
 					"* @param {Borrowed<Map<string, Node>>} node a node",
 					"* @param {MutablyBorrowed<{ a: number }>=} [options] its options",
 					"* @param {Mutable<number[]>} list a list",
-					"* @param {WeakReference<Node>} parent no marker",
+					"* @param {Weak<Node>} parent no marker",
 					"* @borrow other 'a",
 					"* @mut this"
 				].join("\n")

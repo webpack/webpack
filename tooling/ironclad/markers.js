@@ -33,10 +33,10 @@ const REMOVED_MARKERS = new Map([
 		"drop it, as what says nothing is moved, or cast a closure to `Move<F>`"
 	],
 	["mut", "type it `Mutable<T>`"],
-	["o", "type it `Once<F>`"],
-	["once", "type it `Once<F>`"],
+	["o", "type it `FnOnce<F>`"],
+	["once", "type it `FnOnce<F>`"],
 	["outlives", 'name the bound in the lifetime, `Borrowed<T, "a: b">`'],
-	["shared", "type it `ReferenceCounted<T>`"],
+	["shared", "type it `Rc<T>`"],
 	["unsafe", "type a field `RawPointer<T>`"]
 ]);
 
@@ -181,12 +181,12 @@ const OWNERSHIP_TYPES = new Map([
 	["MutablyBorrowed", "borrowMut"],
 	["Mutable", "mut"],
 	["Owned", "move"],
-	["ReferenceCounted", "shared"],
-	["WeakReference", null],
+	["Rc", "shared"],
+	["Weak", null],
 	["Cell", "cell"],
 	["RefCell", "cell"],
 	["RawPointer", "unsafe"],
-	["Once", "once"],
+	["FnOnce", "once"],
 	["Move", "move"]
 ]);
 
@@ -259,12 +259,12 @@ const RAW_FIELD_REGEXP = /(?:^|[\s*])@type\s*\{\s*RawPointer\s*</;
 // `RefCell<T>`.
 const CELL_FIELD_REGEXP = /(?:^|[\s*])@type\s*\{\s*(?:Ref)?Cell\s*</;
 
-// `WeakReference<C>`, perhaps absent: the whole of a type.
+// `Weak<C>`, perhaps absent: the whole of a type.
 const WEAK_TYPE_REGEXP =
-	/^\s*\(?\s*WeakReference\s*<[^<>{}|]+>\s*\)?\s*(?:\|\s*(?:null|undefined)\s*)*=?\s*$/;
+	/^\s*\(?\s*Weak\s*<[^<>{}|]+>\s*\)?\s*(?:\|\s*(?:null|undefined)\s*)*=?\s*$/;
 
-// A field that is Rust's `Weak`: typed `WeakReference<C>`.
-const WEAK_FIELD_REGEXP = /(?:^|[\s*])@type\s*\{\s*\(?\s*WeakReference\s*</;
+// A field typed `Weak<C>`.
+const WEAK_FIELD_REGEXP = /(?:^|[\s*])@type\s*\{\s*\(?\s*Weak\s*</;
 
 // `Int32Array<ArrayBuffer>`: TypeScript's buffer argument, which wasm's one
 // memory has no use for.
@@ -296,24 +296,24 @@ const compiledAsOf = (type) => {
 };
 
 /**
- * A class typed `ReferenceCounted<C>` or `WeakReference<C>` somewhere: its
+ * A class typed `Rc<C>` or `Weak<C>` somewhere: its
  * instances count their holders, as Rust's `Rc<C>` and `Weak<C>` do.
  * @typedef {object} CountedClass
  * @property {string} name the class
- * @property {boolean} weak whether it is held by a `WeakReference<C>`
- * @property {string} wrapper the type as written, `WeakReference`
- * @property {boolean} misplaced whether it is a `WeakReference<C>` inside another type, or a `@typedef`'s, where no field keeps it alone
+ * @property {boolean} weak whether it is held by a `Weak<C>`
+ * @property {string} wrapper the type as written, `Weak`
+ * @property {boolean} misplaced whether it is a `Weak<C>` inside another type, or a `@typedef`'s, where no field keeps it alone
  * @property {number} at where it is written
  */
 
 /**
  * @param {string} code a source
- * @returns {CountedClass[]} each class it types `ReferenceCounted<C>` or `WeakReference<C>`
+ * @returns {CountedClass[]} each class it types `Rc<C>` or `Weak<C>`
  */
 const countedClasses = (code) => {
 	/** @type {CountedClass[]} */
 	const found = [];
-	if (!/\b(?:ReferenceCounted|WeakReference)\s*</.test(code)) return found;
+	if (!/\b(?:Rc|Weak)\s*</.test(code)) return found;
 	for (const block of code.matchAll(/\/\*\*(?:[^*]|\*(?!\/))*\*\//g)) {
 		for (const tag of block[0].matchAll(
 			/@(type|param|returns?|satisfies|typedef|property)\s*(?=\{)/g
@@ -323,9 +323,9 @@ const countedClasses = (code) => {
 			if (end === -1) continue;
 			const type = block[0].slice(open + 1, end - 1);
 			for (const use of type.matchAll(
-				/\b(ReferenceCounted|WeakReference)\s*<\s*([A-Za-z_$][\w$]*)/g
+				/\b(Rc|Weak)\s*<\s*([A-Za-z_$][\w$]*)/g
 			)) {
-				const weak = use[1] === "WeakReference";
+				const weak = use[1] === "Weak";
 				found.push({
 					name: use[2],
 					weak,
@@ -440,7 +440,7 @@ const typeMarker = (text) => {
 
 /**
  * @param {string} text a binding's JSDoc
- * @returns {string[]} the marker of each wrapper its `@type` nests, outermost first: `Mutable<ReferenceCounted<T>>` is `mut` and `shared`, Rust's `let mut x: Rc<T>`
+ * @returns {string[]} the marker of each wrapper its `@type` nests, outermost first: `Mutable<Rc<T>>` is `mut` and `shared`, Rust's `let mut x: Rc<T>`
  */
 const typeMarkers = (text) => {
 	/** @type {string[]} */

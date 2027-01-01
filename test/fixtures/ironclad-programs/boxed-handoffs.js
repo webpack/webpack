@@ -30,7 +30,7 @@ class Reader {
 		this.value = null;
 		/** @type {Carried[]} */
 		this.kept = [];
-		/** @type {ReferenceCounted<Spot> | undefined} */
+		/** @type {Rc<Spot> | undefined} */
 		this.endLoc = this.here();
 	}
 

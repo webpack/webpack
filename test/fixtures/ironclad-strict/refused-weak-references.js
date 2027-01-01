@@ -1,9 +1,9 @@
 "use strict";
 
-// What a `WeakReference<T>` gives borrows of its instance as any holder does,
+// What a `Weak<T>` gives borrows of its instance as any holder does,
 // and it is given only what something else holds.
 
-/** @import { i32, Mutable, WeakReference } from "../../../tooling/ironclad/ironclad" */
+/** @import { i32, Mutable, Weak } from "../../../tooling/ironclad/ironclad" */
 
 class Module {
 	/**
@@ -12,7 +12,7 @@ class Module {
 	constructor(id) {
 		/** @type {i32[]} */
 		this.sizes = [id];
-		/** @type {WeakReference<Module> | null} */
+		/** @type {Weak<Module> | null} */
 		this.parent = null;
 	}
 }
@@ -23,7 +23,7 @@ class Module {
 const dead = () => {
 	/** @type {Mutable<Module>} */
 	const child = new Module(2);
-	child.parent = new Module(1); // refused: nothing holds what this `WeakReference<T>` is given
+	child.parent = new Module(1); // refused: nothing holds what this `Weak<T>` is given
 	return child.parent === null ? 0 : child.parent.sizes[0];
 };
 

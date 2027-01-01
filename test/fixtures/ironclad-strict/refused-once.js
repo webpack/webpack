@@ -1,15 +1,15 @@
 "use strict";
 
-// `Once<F>`, Rust's `FnOnce`, called or handed on where it may have run: refused with rustc's codes.
+// `FnOnce<F>`, as in Rust, called or handed on where it may have run: refused with rustc's codes.
 
 /**
- * @param {Once<(code: number) => number>} done what finishes
+ * @param {FnOnce<(code: number) => number>} done what finishes
  * @returns {number} what it answered
  */
 const twice = (done) => done(1) + done(2); // refused: E0382
 
 /**
- * @param {Once<(code: number) => number>} done what finishes
+ * @param {FnOnce<(code: number) => number>} done what finishes
  * @param {boolean} failed whether it failed
  * @returns {number} what it answered
  */
@@ -19,7 +19,7 @@ const fallsThrough = (done, failed) => {
 };
 
 /**
- * @param {Once<(code: number) => number>} done what finishes
+ * @param {FnOnce<(code: number) => number>} done what finishes
  * @returns {number} what it answered
  */
 const looped = (done) => {
@@ -29,7 +29,7 @@ const looped = (done) => {
 };
 
 /**
- * @param {Once<(code: number) => number>} done what finishes
+ * @param {FnOnce<(code: number) => number>} done what finishes
  * @returns {number} what it answered
  */
 const handedOn = (done) => twice(done) + done(3); // refused: E0382
@@ -39,13 +39,13 @@ const handedOn = (done) => twice(done) + done(3); // refused: E0382
  * @returns {number} each answer
  */
 const declared = (count) => {
-	/** @type {Once<(n: number) => number>} */
+	/** @type {FnOnce<(n: number) => number>} */
 	const done = (n) => n + count;
 	return done(1) + done(2); // refused: E0382
 };
 
 /**
- * @param {Once<(code: number) => number>} done what finishes
+ * @param {FnOnce<(code: number) => number>} done what finishes
  * @returns {number} what it answered
  */
 const throughClosure = (done) => {
@@ -55,7 +55,7 @@ const throughClosure = (done) => {
 };
 
 /**
- * @param {Once<(code: number) => number>} done what finishes
+ * @param {FnOnce<(code: number) => number>} done what finishes
  * @returns {number} how many are above one
  */
 const eachItem = (done) => {
@@ -71,13 +71,13 @@ const eachItem = (done) => {
 const repeat = (again) => again(1) + again(2);
 
 /**
- * @param {Once<(code: number) => number>} done what finishes
+ * @param {FnOnce<(code: number) => number>} done what finishes
  * @returns {number} what it answered
  */
 const repeated = (done) => repeat(done); // refused: E0525
 
 /**
- * @param {Once<(code: number) => number>} done what finishes
+ * @param {FnOnce<(code: number) => number>} done what finishes
  * @returns {number} what it answered
  */
 const repeatedInside = (done) => repeat((n) => done(n)); // refused: E0525

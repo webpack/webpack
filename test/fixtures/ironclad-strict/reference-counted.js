@@ -1,6 +1,6 @@
 "use strict";
 
-// `ReferenceCounted<T>` of a class is Rust's `Rc<T>`: passed, stored or bound,
+// `Rc<T>` of a class, as in Rust: passed, stored or bound,
 // it is one holder more, and the last frees it.
 
 // call: adopted(4)
@@ -8,7 +8,7 @@
 // call: replaced(2)
 // call: inherited(5)
 
-/** @import { i32, Mutable, ReferenceCounted } from "../../../tooling/ironclad/ironclad" */
+/** @import { i32, Mutable, Rc } from "../../../tooling/ironclad/ironclad" */
 
 class Node {
 	/**
@@ -35,16 +35,16 @@ class Leaf extends Node {
 
 class Owner {
 	/**
-	 * @param {ReferenceCounted<Node>} node what it holds with others
+	 * @param {Rc<Node>} node what it holds with others
 	 */
 	constructor(node) {
-		/** @type {ReferenceCounted<Node>} */
+		/** @type {Rc<Node>} */
 		this.node = node;
 	}
 }
 
 /**
- * @param {ReferenceCounted<Node>} node one of its owners
+ * @param {Rc<Node>} node one of its owners
  * @returns {i32} its id
  */
 const adopt = (node) => node.id;
@@ -54,7 +54,7 @@ const adopt = (node) => node.id;
  * @returns {i32} the id twice
  */
 const adopted = (id) => {
-	/** @type {ReferenceCounted<Node>} */
+	/** @type {Rc<Node>} */
 	const node = new Node(id);
 	return adopt(node) + node.id;
 };
@@ -64,7 +64,7 @@ const adopted = (id) => {
  * @returns {string} what two owners and a list of one node read
  */
 const shared = (id) => {
-	/** @type {ReferenceCounted<Node>} */
+	/** @type {Rc<Node>} */
 	const node = new Node(id);
 	const first = new Owner(node);
 	const second = new Owner(node);
@@ -77,7 +77,7 @@ const shared = (id) => {
  * @returns {i32} what is read once an owner is given another
  */
 const replaced = (id) => {
-	/** @type {ReferenceCounted<Node>} */
+	/** @type {Rc<Node>} */
 	const node = new Node(id);
 	/** @type {Mutable<Owner>} */
 	const owner = new Owner(node);

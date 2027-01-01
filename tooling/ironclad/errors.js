@@ -14,7 +14,7 @@
 /**
  * What `throw` gives a `catch`, Rust's `Rc<T>`: a module's constant error is
  * thrown again and again, and the one caught is still that constant.
- * @typedef {ReferenceCounted<Error>} Thrown
+ * @typedef {Rc<Error>} Thrown
  */
 
 class Error {

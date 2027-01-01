@@ -3,7 +3,7 @@
 // What a static method breaks is refused as in any function, and so is what
 // only its class decides: `this`, a field, an accessor, a value given to its name.
 
-/** @import { Borrowed, i32, Mutable, MutablyBorrowed, Once } from "../../../tooling/ironclad/ironclad.d.ts" */
+/** @import { Borrowed, i32, Mutable, MutablyBorrowed, FnOnce } from "../../../tooling/ironclad/ironclad.d.ts" */
 
 const { Replaced } = require("./files/static-replaced");
 
@@ -89,7 +89,7 @@ class Token {
 	}
 
 	/**
-	 * @param {Once<() => i32>} done what finishes
+	 * @param {FnOnce<() => i32>} done what finishes
 	 * @returns {i32} what it answers
 	 */
 	static finish(done) {

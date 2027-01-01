@@ -237,7 +237,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {string[]=} cells the `RefCell<T>` a pattern named, Rust's `&RefCell<T>`: each use borrows what it holds anew
  * @property {Signature=} names for a `const` given a function by its name, that function's signature, with the lifetimes its type leaves out
  * @property {string=} aliasOf for a `const` given a function lending back a field or a parameter, that function's name: a call of it calls that
- * @property {number=} once for a function value or closure typed `Once<F>`, Rust's `FnOnce`, how deep the function declaring it is: a call moves it
+ * @property {number=} once for a function value or closure typed `FnOnce<F>`, as in Rust, how deep the function declaring it is: a call moves it
  * @property {boolean=} using whether `using` declares it: its `[Symbol.dispose]()` runs at its scope's end, so it never moves out
  */
 
@@ -251,7 +251,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {boolean} isCallback whether no name declares it, so only a function value calls it
  * @property {LiftedClosure[]} closures the closures around it that it names
  * @property {Map<string, Binding>} writes each place it writes of the functions around it, `list` or `scope.items`, with what that starts from
- * @property {Set<Binding>} consumes the `Once<F>` functions around it that it calls or hands on: it may then run once itself
+ * @property {Set<Binding>} consumes the `FnOnce<F>` functions around it that it calls or hands on: it may then run once itself
  * @property {Set<Binding>} taken the owners it takes over, being a `Move<F>`: what it reads of them is its own
  * @property {Map<string, Binding | null>} lends each place of the functions around it that what it returns keeps borrowed, with what that starts from, `null` for `this`
  */
@@ -2868,7 +2868,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		/** @type {Set<number>} */
 		const weakDrops = new Set();
 		let hasMemory = false;
-		// Once, before any load or store: Binaryen ties each to the memory that exists.
+		// FnOnce, before any load or store: Binaryen ties each to the memory that exists.
 		const ensureMemory = () => {
 			if (hasMemory) return;
 			hasMemory = true;
@@ -3421,7 +3421,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		// counted, and none frees one, as Rust's `&'static` is never dropped.
 		/** @type {Set<string>} */
 		const programStatic = new Set();
-		// Each class typed `ReferenceCounted<C>` or `WeakReference<C>`, and where.
+		// Each class typed `Rc<C>` or `Weak<C>`, and where.
 		/** @type {{ name: string, weak: boolean, wrapper: string, misplaced: boolean, place: string }[]} */
 		const programCounted = [];
 		// Each class counted for such a type, its fields checked as a `RefCell<T>`'s.
@@ -3436,11 +3436,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		const mutableBorrowFields = new Set();
 		/** @type {Set<string>} */
 		const borrowingClasses = new Set();
-		// Each class a `WeakReference<C>` may point at, with its family: its instances
+		// Each class a `Weak<C>` may point at, with its family: its instances
 		// count those too, after their holders.
 		/** @type {Set<string>} */
 		const programWeak = new Set();
-		// Each field typed `WeakReference<C>`, `Class.field`.
+		// Each field typed `Weak<C>`, `Class.field`.
 		/** @type {Set<string>} */
 		const weakFields = new Set();
 		// Each field, `Class.field`, its constructor sets to a static: Rust's `&'static`.
@@ -3501,7 +3501,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		/**
 		 * @param {string | null} type what holds a field
 		 * @param {string} field the field
-		 * @returns {boolean} whether it is a `WeakReference<C>`
+		 * @returns {boolean} whether it is a `Weak<C>`
 		 */
 		const isWeakField = (type, field) => isFieldOf(weakFields, type, field);
 		/**
@@ -3636,7 +3636,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			for (const { name, weak, wrapper, misplaced, place } of programCounted) {
 				if (misplaced) {
 					throw new Error(
-						`${place}: a \`WeakReference<T>\` is a class's field of its own, not part of another type or of a \`@typedef\``
+						`${place}: a \`Weak<T>\` is a class's field of its own, not part of another type or of a \`@typedef\``
 					);
 				}
 				if (!programClasses.has(name) || UNION_CLASSES.has(name)) {
@@ -3759,7 +3759,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				if (signature.drops) {
 					if (programShared.has(name.slice(0, dot))) {
 						throw new Error(
-							`the class \`${name.slice(0, dot)}\` is counted, by a \`ReferenceCounted<T>\` or \`WeakReference<T>\` of it, and has a \`[Symbol.dispose]()\` method: its last holder frees it`
+							`the class \`${name.slice(0, dot)}\` is counted, by an \`Rc<T>\` or \`Weak<T>\` of it, and has a \`[Symbol.dispose]()\` method: its last holder frees it`
 						);
 					}
 					dropMethods.add(name.slice(0, dot));
@@ -3876,7 +3876,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			for (const name of layout.fields.keys()) {
 				if (!isWeakField(named, name)) continue;
 				throw new Error(
-					`the class \`${named}\` is given to JavaScript, which cannot tell whether what its \`WeakReference<T>\` \`${name}\` points at is still alive`
+					`the class \`${named}\` is given to JavaScript, which cannot tell whether what its \`Weak<T>\` \`${name}\` points at is still alive`
 				);
 			}
 			// A class's fields are typed: `addClass` refuses one that is not.
@@ -4328,7 +4328,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			/**
 			 * @param {() => ExpressionRef} instance an instance of a class held weakly, never absent
 			 * @param {string} type its class, or `T | null` of it
-			 * @returns {ExpressionRef} one more `WeakReference<C>` counted
+			 * @returns {ExpressionRef} one more `Weak<C>` counted
 			 */
 			const countWeak = (instance, type) =>
 				module.i32.store(
@@ -4343,7 +4343,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 
 			/**
 			 * @param {string} type a class held weakly, or `T | null` of it
-			 * @returns {string} what lets go of a `WeakReference<C>`: the last frees the block of a dead instance
+			 * @returns {string} what lets go of a `Weak<C>`: the last frees the block of a dead instance
 			 */
 			const weakDrop = (type) => {
 				const at = holdersAt(type) + 4;
@@ -4931,7 +4931,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			// The top-level statements the start function runs, tables' declarations among them.
 			/** @type {Set<number>} */
 			const topLevel = new Set();
-			// The module-level `Once<F>` functions, and where top-level code moves one.
+			// The module-level `FnOnce<F>` functions, and where top-level code moves one.
 			/** @type {OnceStatics} */
 			let onceUses = { names: new Map(), uses: [], unwrapped: [] };
 			/** @type {Set<number>} */
@@ -9715,7 +9715,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					}
 				};
 
-				// Each function value given where at most one call is made: to a `Once<F>`.
+				// Each function value given where at most one call is made: to an `FnOnce<F>`.
 				/** @type {Set<number>} */
 				const calledOnce = new Set();
 				/**
@@ -9735,7 +9735,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 
 				/**
 				 * @param {number} given an expression giving a function value
-				 * @returns {boolean} whether it may be one that runs at most once: a `Once<F>`, or a closure calling one
+				 * @returns {boolean} whether it may be one that runs at most once: an `FnOnce<F>`, or a closure calling one
 				 */
 				const isOnce = (given) => {
 					const node = liveOf(given);
@@ -9823,7 +9823,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					) {
 						return lowerFunctionValue(node, type, false, !calledOnce.has(node));
 					}
-					// A `Once<F>` read as a value moves, and only to what runs it once.
+					// An `FnOnce<F>` read as a value moves, and only to what runs it once.
 					const named =
 						isFunctionType(type) && !tested.has(node) ? namedFunction(node) : 0;
 					if (named !== 0) {
@@ -12398,7 +12398,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
-				 * Points a `WeakReference<C>` field at an instance another holds, as
+				 * Points a `Weak<C>` field at an instance another holds, as
 				 * Rust's `Rc::downgrade`: nothing moves, and no holder is counted.
 				 * @param {ExpressionRef} address where the field is
 				 * @param {number} right the instance, perhaps `null`
@@ -12412,7 +12412,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						(site.type(node) === NodeType.CallExpression && !isStaticCall(node))
 					) {
 						throw new Refusal(
-							"nothing holds what this `WeakReference<T>` is given, so it is dead once the statement ends: keep it in a `const` or a field first",
+							"nothing holds what this `Weak<T>` is given, so it is dead once the statement ends: keep it in a `const` or a field first",
 							site.start(node)
 						);
 					}
@@ -12447,7 +12447,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 
 				/**
 				 * @param {number} node an expression
-				 * @returns {boolean} whether it is a `WeakReference<C>` field
+				 * @returns {boolean} whether it is a `Weak<C>` field
 				 */
 				const isWeakRead = (node) =>
 					weakFields.size > 0 &&
@@ -12461,7 +12461,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					);
 
 				/**
-				 * Refuses keeping what a `WeakReference<C>`'s instance holds past the
+				 * Refuses keeping what a `Weak<C>`'s instance holds past the
 				 * statement that reads it, which alone keeps that instance.
 				 * @param {number} given what is kept
 				 * @param {string} type its type
@@ -12483,13 +12483,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					}
 					borrowError(
 						"E0716",
-						"a temporary value is dropped while borrowed: a `WeakReference<T>`'s instance is held until the statement ends, so give it a name first",
+						"a temporary value is dropped while borrowed: a `Weak<T>`'s instance is held until the statement ends, so give it a name first",
 						given
 					);
 				};
 
 				/**
-				 * Reads a `WeakReference<C>` field, as Rust's `upgrade().unwrap()`: held
+				 * Reads a `Weak<C>` field, as Rust's `upgrade().unwrap()`: held
 				 * until the statement ends, one whose instance is gone stopping the program.
 				 * @param {Lowered} read the field read
 				 * @returns {Lowered} the instance, or `null`
@@ -22010,7 +22010,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						}
 						if (isWeakField(type, key)) {
 							throw new Refusal(
-								`\`${key}\` is a \`WeakReference<T>\`: read it by its field, \`x.${key}\``,
+								`\`${key}\` is a \`Weak<T>\`: read it by its field, \`x.${key}\``,
 								site.start(name)
 							);
 						}
@@ -23725,7 +23725,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					);
 
 				/**
-				 * A `Once<F>` called or handed on, which moves it, as Rust's `FnOnce`
+				 * An `FnOnce<F>` called or handed on, which moves it, as Rust's
 				 * takes itself by value: a use on any path after that is E0382.
 				 * @param {Binding} binding what is called or handed on
 				 * @param {number} node where
@@ -23751,7 +23751,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				const docOf = (node) => jsdocBefore(code, site.start(node));
 
 				/**
-				 * Moves a module-level `Once<F>` the top-level code names, once as
+				 * Moves a module-level `FnOnce<F>` the top-level code names, once as
 				 * Rust's `main` does: a use on any path after that is E0382.
 				 * @param {number} node an expression, perhaps that name
 				 */
@@ -23776,7 +23776,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				/**
 				 * @param {number} node a declaration
 				 * @param {number} init what it gives its name, `0` for nothing
-				 * @returns {boolean} whether its name is a `Once<F>`: its JSDoc says so, a cast does, or it says nothing and is given one
+				 * @returns {boolean} whether its name is an `FnOnce<F>`: its JSDoc says so, a cast does, or it says nothing and is given one
 				 */
 				const declaresOnce = (node, init) => {
 					const doc = docOf(node);
@@ -23789,7 +23789,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
-				 * Notes that a `Once<F>` holds a function that has not run.
+				 * Notes that an `FnOnce<F>` holds a function that has not run.
 				 * @param {Binding} binding its binding
 				 * @param {number} start where
 				 */
@@ -23803,7 +23803,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
-				 * Types a function value or closure just declared as a `Once<F>`.
+				 * Types a function value or closure just declared as an `FnOnce<F>`.
 				 * @param {string} declared its name
 				 */
 				const markOnce = (declared) => {
@@ -23821,12 +23821,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				const runsOnce = (node) =>
 					borrowError(
 						"E0525",
-						"expected a closure that implements the `Fn` trait, but this closure only implements `FnOnce`: type the parameter `Once<F>`",
+						"expected a closure that implements the `Fn` trait, but this closure only implements `FnOnce`: type the parameter `FnOnce<F>`",
 						node
 					);
 
 				/**
-				 * Refuses a callback run once an item that calls a `Once<F>` around it.
+				 * Refuses a callback run once an item that calls an `FnOnce<F>` around it.
 				 * @param {LiftedClosure} lifted the callback
 				 * @param {number} node where it is written
 				 */
@@ -24266,7 +24266,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 * @param {number} node what is passed
 				 * @param {string=} wanted the function type it goes where, perhaps `| undefined`
 				 * @param {boolean=} moved whether it outlives its function, stored in a field or module state
-				 * @param {boolean=} repeated whether the parameter it goes to is no `Once<F>`, so may call it again
+				 * @param {boolean=} repeated whether the parameter it goes to is no `FnOnce<F>`, so may call it again
 				 * @returns {ExpressionRef} the function value
 				 */
 				const lowerFunctionValue = (
@@ -28049,7 +28049,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								refused.push(err);
 							}
 						}
-						// A module-level `Once<F>` is a `static` to every function: none moves out of it.
+						// A module-level `FnOnce<F>` is a `static` to every function: none moves out of it.
 						onceUses = onceStatics(site, code);
 						for (const { name, start, isInside } of onceUses.uses) {
 							if (!isInside) continue;
@@ -28062,7 +28062,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						for (const { name, start } of onceUses.unwrapped) {
 							refused.push(
 								new Refusal(
-									`error[E0525]: expected a closure that implements the \`Fn\` trait, but this closure only implements \`FnOnce\`: type what \`${name}\` is given to \`Once<F>\``,
+									`error[E0525]: expected a closure that implements the \`Fn\` trait, but this closure only implements \`FnOnce\`: type what \`${name}\` is given to \`FnOnce<F>\``,
 									start
 								)
 							);
@@ -28091,7 +28091,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							}
 							refused.push(
 								new Refusal(
-									`error[E0507]: cannot move out of static item \`${name}\`: top-level code calls it, or hands it on to a \`Once<F>\`, and nothing else keeps or exports it`,
+									`error[E0507]: cannot move out of static item \`${name}\`: top-level code calls it, or hands it on to an \`FnOnce<F>\`, and nothing else keeps or exports it`,
 									start
 								)
 							);
@@ -29035,7 +29035,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			module.runPasses(["simplify-globals", "precompute-propagate", "vacuum"]);
 			module.optimize();
 			// Folds a field's offset into its load or store, as no pointer is near 2^32
-			// to wrap round. Once, at the end: throughout, compiling takes 1.6 times as long.
+			// to wrap round. FnOnce, at the end: throughout, compiling takes 1.6 times as long.
 			binaryen.setLowMemoryUnused(true);
 			module.runPasses([
 				"optimize-added-constants",

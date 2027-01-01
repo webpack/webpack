@@ -189,7 +189,7 @@ function expression is a function. A `let` of a string or number that may be
 absent starts so where it has no value or `undefined`; a class may extend
 another through a `const` naming it, `const Base = Parser`.
 
-A class some `ReferenceCounted<C>` names is Rust's `Rc<RefCell<T>>`, as the CSS parser's
+A class some `Rc<C>` names is Rust's `Rc<RefCell<T>>`, as the CSS parser's
 `LocConverter` is: its instance counts its holders in its first word.
 Passing, storing or binding one copies it, one holder more, and each holder's
 drop lets go of one; the last frees it. Its fields are written through any
@@ -781,10 +781,10 @@ control-flow graph, with rustc's codes:
 A second argument names a lifetime, `Borrowed<T, "a">` as `&'a T`, and a
 bound, `Borrowed<T, "a: b">` as Rust's `<'a: 'b>`, on a parameter, what
 `@returns` gives or a binding; `RefCell<T, "static">` and `Owned<T, "static">`
-are Rust's `static`. `Once<F>` is Rust's `FnOnce`: calling it or handing it
+are Rust's `static`. `FnOnce<F>` is as in Rust: calling it or handing it
 on moves it, so a second call on any path is E0382, and one inside an array's
 callback E0507; passing it where a plain function goes is E0525. A local typed
-`Once<F>`, or cast to it, is checked so whether it is given a closure, a named
+`FnOnce<F>`, or cast to it, is checked so whether it is given a closure, a named
 function or a parameter; giving it another makes it callable again. A module's own
 is a `static`, and its top-level code Rust's `main`: that calls it or hands it on
 once on each path, a second time is E0382, and a function that names it is E0507,
@@ -792,11 +792,11 @@ as it may run again, whether or not the top-level code calls it. Exporting it is
 E0507 too. A closure cast
 `/** @type {Move<F>} */ (() => …)` is Rust's `move ||`, kept or not: what it takes
 over is not borrowed then (E0505) and not used after (E0382). Wrappers nest,
-`Mutable<ReferenceCounted<T>>` as Rust's `let mut x: Rc<T>`. A field typed
+`Mutable<Rc<T>>` as Rust's `let mut x: Rc<T>`. A field typed
 `RawPointer<T>` is Rust's `*mut T`, and one typed `Cell<T>` (a string, number
 or boolean, replaced whole) or `RefCell<T>` (anything else), in a class or a
-`@typedef`, is written through a shared borrow; `ReferenceCounted<T>`
-is Rust's `Rc`, `WeakReference<T>` Rust's `Weak`: [Counted and shared
+`@typedef`, is written through a shared borrow; `Rc<T>`
+and `Weak<T>` are Rust's own: [Counted and shared
 state](#counted-and-shared-state) says how each is compiled. A
 pattern's own type marks each name by its field, `/** @type {{ taken: Piece,
 span: Mutable<Span> }} */ const { taken, span }` as Rust's `let Rule { taken,
@@ -833,7 +833,7 @@ A pattern names the cell itself, Rust's `&RefCell<T>`: after
 `const { log } = this;`, each `log.push(x)` borrows anew, so `log` is no borrow of
 what it holds between uses, and only replacing `this.log` meanwhile is E0506.
 
-**`ReferenceCounted<C>`** and **`WeakReference<C>`** make each instance of the
+**`Rc<C>`** and **`Weak<C>`** make each instance of the
 class `C`, its bases and its subclasses count its holders, wherever they are
 typed: passing, storing or binding one is one
 holder more. A `@typedef`'s record is counted alike, and so is every record of
@@ -841,7 +841,7 @@ its shape, as types tell records apart by shape alone; a number or an array is
 refused. The fields of what is counted so are checked
 as a `RefCell<T>`'s are, since every holder reads and writes them.
 
-A field typed `WeakReference<C>`, perhaps `| null`, keeps its instance alive no
+A field typed `Weak<C>`, perhaps `| null`, keeps its instance alive no
 longer than its holders do, so a child pointing at its parent leaks neither.
 JavaScript's plain reference never dies, so one read once its instance is gone
 stops the program, `upgrade().unwrap()`, instead of reading `None`. What a read gives is
@@ -925,7 +925,7 @@ use what is lent first. What frees nothing is let be:
 A value of several types, `string | number | Mark`, is held by the local it is
 given, so its field may be written meanwhile; what reads it in place borrows it
 for the statement. A cast to a type without its record, `/** @type {string |
-number} */ (this.value)`, stops the program at one. What a `WeakReference<T>`'s instance
+number} */ (this.value)`, stops the program at one. What a `Weak<T>`'s instance
 holds is kept past the statement only once the instance has a name (E0716).
 
 `Drop` is a `[Symbol.dispose]()` method (see

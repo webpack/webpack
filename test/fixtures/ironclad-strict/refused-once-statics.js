@@ -1,9 +1,9 @@
 "use strict";
 
-// A module-level `Once<F>` called twice by the top-level code, or by a function,
+// A module-level `FnOnce<F>` called twice by the top-level code, or by a function,
 // which may run again: Rust's `static`, which nothing moves out of.
 
-/** @import { i32, Mutable, Once } from "../../../tooling/ironclad/ironclad" */
+/** @import { i32, Mutable, FnOnce } from "../../../tooling/ironclad/ironclad" */
 
 /** @type {Mutable<i32[]>} */
 const seen = [];
@@ -20,17 +20,17 @@ const next = (by) => by + 1;
  */
 const twice = (each) => each(1) + each(2);
 
-/** @type {Once<(by: i32) => i32>} */
+/** @type {FnOnce<(by: i32) => i32>} */
 const again = (by) => by * 2;
-/** @type {Once<(by: i32) => i32>} */
+/** @type {FnOnce<(by: i32) => i32>} */
 const looped = next;
-/** @type {Once<(by: i32) => i32>} */
+/** @type {FnOnce<(by: i32) => i32>} */
 const moved = (by) => by * 3;
-/** @type {Once<(by: i32) => i32>} */
+/** @type {FnOnce<(by: i32) => i32>} */
 const passed = (by) => by * 4;
-/** @type {Once<(by: i32) => i32>} */
+/** @type {FnOnce<(by: i32) => i32>} */
 const kept = (by) => by * 5;
-/** @type {Once<(by: i32) => i32>} */
+/** @type {FnOnce<(by: i32) => i32>} */
 const plain = (by) => by * 6;
 
 seen.push(again(1));

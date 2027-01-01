@@ -3,7 +3,7 @@
 "use strict";
 
 /** @import { f64, i32 } from "../../../../tooling/ironclad/ironclad" */
-/** @import { Borrowed, Mutable, MutablyBorrowed, ReferenceCounted } from "../../../../tooling/ironclad/markers" */
+/** @import { Borrowed, Mutable, MutablyBorrowed, Rc } from "../../../../tooling/ironclad/markers" */
 
 class Point {
 	/**
@@ -195,7 +195,7 @@ class Holder {
 	 * @param {Counter} counter a counter, held by others too
 	 */
 	constructor(counter) {
-		/** @type {ReferenceCounted<Counter>} */
+		/** @type {Rc<Counter>} */
 		this.counter = counter;
 	}
 
