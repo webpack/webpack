@@ -58,6 +58,15 @@ it("should use a non-eager version in an async chunk when there is no fallback",
 	expect(value).toBe("non-eager");
 });
 
+it("should prefer an eager version when there is no fallback", () => {
+	provide("any-no-fallback", {
+		"1.0.0": createEntry("eager", true),
+		"2.0.0": createEntry("non-eager", false)
+	});
+	delete require.cache[require.resolve("any-no-fallback")];
+	expect(require("any-no-fallback")).toBe("eager");
+});
+
 it("should fail when the shared module doesn't exist", () => {
 	provide("other", {});
 	delete require.cache[require.resolve("any-no-fallback")];
