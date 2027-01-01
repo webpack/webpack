@@ -165,9 +165,56 @@ module.exports = (env, { testPath }) => [
 		plugins: [
 			new HttpUriPlugin({
 				// nothing listens on this port: only the proxy reaches the server
-				allowedUris: ["http://localhost:9994/"],
+				allowedUris: ["http://localhost:9994/", "http://default-port.test/"],
 				proxy: "http://localhost:9990",
 				lockfileLocation: path.join(testPath, "proxy.webpack.lock"),
+				cacheLocation: false,
+				upgrade: false,
+				frozen: false
+			})
+		]
+	},
+	{
+		name: "proxy-login",
+		...base,
+		entry: "./index.proxy-login.js",
+		plugins: [
+			new HttpUriPlugin({
+				allowedUris: ["http://login.test/"],
+				proxy: "http://us%40er:pa%3Ass@localhost:9990",
+				lockfileLocation: path.join(testPath, "proxy-login.webpack.lock"),
+				cacheLocation: false,
+				upgrade: false,
+				frozen: false
+			})
+		]
+	},
+	{
+		name: "proxy-errors",
+		...base,
+		entry: "./index.proxy-errors.js",
+		plugins: [
+			new HttpUriPlugin({
+				allowedUris: ["http://login.test/", "https://default-port.test/"],
+				// the lone `%` is not percent-encoding
+				proxy: "http://user:100%@localhost:9990",
+				lockfileLocation: path.join(testPath, "proxy-errors.webpack.lock"),
+				cacheLocation: false,
+				upgrade: false,
+				frozen: false
+			})
+		]
+	},
+	{
+		name: "proxy-unreachable",
+		...base,
+		entry: "./index.proxy-unreachable.js",
+		plugins: [
+			new HttpUriPlugin({
+				allowedUris,
+				// nothing listens on this port
+				proxy: "http://user:secret@localhost:9994",
+				lockfileLocation: path.join(testPath, "proxy-unreachable.webpack.lock"),
 				cacheLocation: false,
 				upgrade: false,
 				frozen: false
