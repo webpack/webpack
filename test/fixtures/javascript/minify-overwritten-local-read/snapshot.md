@@ -72,7 +72,7 @@ function outer(){var value=false;function read(){return value?"ok":"fail"}var va
 ## prints {"mode":"minify","compress":true,"mangle":false,"module":false}: code
 
 ```
-function outer(){var value=!1;value=JSON.stringify([value?"ok":"fail",value]),console.log(value)}outer();outer();
+function outer(){var value=!1;console.log(value=JSON.stringify([value?"ok":"fail",value]))}outer();outer();
 ```
 
 ## prints {"mode":"copy"}: code

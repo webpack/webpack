@@ -283,7 +283,7 @@ module.exports.readonlyWrites = (result, context) => {
 				compress: {},
 				mangle: true
 			}).code;
-			if (first !== "var e=0;console.log(e);")
+			if (first !== "console.log(0);")
 				throw new Error("missing omission discounts became invented facts");
 			profiles++;
 			actualModule++;

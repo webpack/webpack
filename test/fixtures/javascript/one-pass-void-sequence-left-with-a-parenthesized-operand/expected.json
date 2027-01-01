@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "the default `pureConversions` policy drops arithmetic nobody reads, whose `valueOf` does not run then"
-	},
-	{
-		"relation": "second pass",
-		"contains": "var e=0;console.log(e);",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

@@ -11,6 +11,58 @@
 const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
+		"The same length: swc writes a constant first in a comparison, webpack last, which is smaller in total over real files.",
+		[
+			"swc minifier: fixture/projects/yui/13/input.js",
+			"swc minifier: pass-1/4/input.js",
+			"swc minifier: pass-1/5/input.js",
+			"swc minifier: fixture/projects/mootools/3/input.js",
+			"swc minifier: fixture/projects/react/15/input.js",
+			"swc minifier: fixture/issues/3173/1/input.js",
+			"swc minifier: fixture/projects/angular/5/input.js",
+			"swc minifier: fixture/projects/jquery/5/input.js",
+			"terser compress: switch/if_else8"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"The same length: webpack's names or the side of a constant repeat less in so short an input.",
+		[
+			"swc minifier: pass-1/5/input.js",
+			"terser compress: issue-1446/typeof_eq_undefined",
+			"terser compress: issue-1446/typeof_eq_undefined_ie8",
+			"swc minifier: fixture/projects/yui/14/input.js",
+			"terser compress: drop-unused/class_used_within_itself_7_var_expname",
+			"swc minifier: fixture/projects/yui/12/input.js"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"webpack prints 68 bytes less. The names it gives the longer code it leaves out of oxc's repeat less.",
+		["swc minifier: benches-full/react.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"The same length: swc declares `a` before the array and ends statements with `;` where webpack joins them with `,`.",
+		["swc minifier: fixture/issues/8119/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"webpack keeps each function under the license comment before it. Printed without comments its output is smaller.",
+		["swc minifier: fixture/issues/firebase/dist/1/input.js"]
+	],
+	[
+		"OXC_SMALLER",
+		"webpack keeps each function under the license comment before it. Printed without comments its output is smaller.",
+		["swc minifier: fixture/issues/firebase/dist/1/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"`export default(function(){})` keeps its parentheses: without them a module cycle reads the function before the module runs.",
+		["swc minifier: fixture/next/cryptojs/input.js"]
+	],
+	[
+		"SWC_SMALLER",
 		"Another script, or a setter or getter the script runs, can set a script global to a function that reads arguments. swc drops the arguments its declaration does not take.",
 		[
 			"swc minifier: fixture/issues/11645/control-known-arity-drop/input.js",
@@ -158,7 +210,6 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/2262/1/input.js",
 			"terser compress: collapse_vars/collapse_vars_self_reference",
 			"terser compress: conditionals/issue_1645_1",
-			"terser compress: functions/empty_body",
 			"terser compress: functions/issue_1841_2",
 			"terser compress: functions/issue_2620_1",
 			"terser compress: functions/issue_2620_4",

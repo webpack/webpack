@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function t(t){try{throw 0}",
+		"contains": "(function(){try{throw 0}catch(t){console.log(t,1)}})(),console.log(1),",
 		"presets": [
 			"default"
 		],

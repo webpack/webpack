@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n(){console.log(\"y\")}function s(s,l,o){s&&(l||o)?e():n()}s(1,0,1),s(0,",
+		"contains": "function(){console.log(\"y\")}()}s(1,0,1),s(0,1,1),e();",
 		"presets": [
 			"default"
 		],

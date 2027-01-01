@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "String(12).length),function(o){for(let e=0;e<2;e++)o=o||{level:e},cons",
+		"contains": "String(12).length),function(o){for(let e=0;e<2;e++)console.log((o=o||{",
 		"presets": [
 			"default"
 		],

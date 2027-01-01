@@ -118,11 +118,11 @@ var result="pass";console.log(result),function(e,e,e){console.log(e)}(0,console.
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var result="pass";console.log(result),function(value,value,value){console.log(value)}(0,console.log("argument"),7),console.log(8),function(value,value){arguments[0]=9,console.log(value,arguments[0],arguments.length)}(1);
+console.log("pass"),function(value,value,value){console.log(value)}(0,console.log("argument"),7),console.log(8),function(value,value){arguments[0]=9,console.log(value,arguments[0],arguments.length)}(1);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var e="pass";console.log(e),function(e,e,e){console.log(e)}(0,console.log("argument"),7),console.log(8),function(e,e){arguments[0]=9,console.log(e,arguments[0],arguments.length)}(1);
+console.log("pass"),function(e,e,e){console.log(e)}(0,console.log("argument"),7),console.log(8),function(e,e){arguments[0]=9,console.log(e,arguments[0],arguments.length)}(1);
 ```

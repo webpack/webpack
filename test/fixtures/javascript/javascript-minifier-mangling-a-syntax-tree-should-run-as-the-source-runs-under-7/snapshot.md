@@ -68,19 +68,19 @@ result=function(){function k(){let e=1;const g=()=>e;try{throw 2}catch(e){return
 ## prints {"mode":"minify","compress":{},"mangle":{},"ie8":true}: code
 
 ```
-result=function(){function t(){let t=1,e=()=>t;try{throw 2}catch(t){return e()}}return t()}();
+result=function(){return function(){let t=1,e=()=>t;try{throw 2}catch(t){return e()}}()}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"safari10":true}: code
 
 ```
-result=function(){function t(){let t=1,e=()=>t;try{throw 2}catch(t){return e()}}return t()}();
+result=function(){return function(){let t=1,e=()=>t;try{throw 2}catch(t){return e()}}()}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"ie8":true,"safari10":true}}: code
 
 ```
-result=function(){function t(){let t=1,e=()=>t;try{throw 2}catch(t){return e()}}return t()}();
+result=function(){return function(){let t=1,e=()=>t;try{throw 2}catch(t){return e()}}()}();
 ```
 
 ## prints {"mode":"copy"}: code

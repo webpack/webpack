@@ -147,7 +147,7 @@ function x(){y()}function y(){console.log(1)}function z(){function y(){console.l
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function z(){console.log(1),console.log(2)}z();z();var q=g();function a(){b()}function b(){console.log(q)}function c(){a(),console.log(3),console.log(3)}c();c();
+function z(){console.log(1),console.log(2)}z();z();var q=g();function a(){(function(){console.log(q)})()}function c(){a(),console.log(3),console.log(3)}c();c();
 ```
 
 ## prints {"mode":"copy"}: code

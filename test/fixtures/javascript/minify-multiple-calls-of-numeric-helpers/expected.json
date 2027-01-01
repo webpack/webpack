@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "Printing the substituted helper operands changes character frequencies and the name chosen for the retained lexical binding."
-	},
-	{
-		"relation": "second pass",
-		"contains": "n(e){return e+1}function o(){return o.caller.length}console.log(5,18),",
-		"presets": [
-			"default"
-		],
-		"why": "Folding the direct call leaves one escaping reference, so moving the surviving function into the array needs another pass."
 	}
 ]

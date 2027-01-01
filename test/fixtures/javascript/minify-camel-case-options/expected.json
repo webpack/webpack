@@ -26,6 +26,6 @@
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

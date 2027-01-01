@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e=\"a\",n=\"b\",r=\"e\",f=/r/,t=1n;return g(r),[f,-1,t,e,n,\"d\",r]}f();",
+		"contains": "e=\"a\",n=\"b\",r=\"e\",f=/r/;return g(r),[f,-1,1n,e,n,\"d\",r]}f();",
 		"presets": [
 			"default"
 		],

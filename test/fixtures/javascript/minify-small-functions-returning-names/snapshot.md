@@ -143,7 +143,7 @@ function print(){var parts=[];try{for(var i=0;i<arguments.length;i++)parts.push(
 ## prints {"mode":"minify","compress":{},"mangle":true,"safari10":true,"module":true}: code
 
 ```
-function n(){var n=[];try{for(var r=0;r<arguments.length;r++)n.push(arguments[r])}catch(t){}console.log(n.join(0))}function r(...r){n(...r)}function e(n){o(n)}function o(n){r(n)}e(1);
+function r(...r){(function(){var n=[];try{for(var r=0;r<arguments.length;r++)n.push(arguments[r])}catch(t){}console.log(n.join(0))})(...r)}function e(n){(function(n){r(n)})(n)}(function(n){return e(n)})(1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code

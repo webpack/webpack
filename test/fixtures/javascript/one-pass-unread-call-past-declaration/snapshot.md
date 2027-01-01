@@ -301,7 +301,7 @@ var a="outer";(function(x){var b="GOOD"+x,e="BAD",k="!",e=b;console.log(e+k)})("
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var a="outer";console.log("GOOD!!"),console.log("undefined",a),console.log(1),console.log(a);var fns=[];!function(){var f=6;fns.push(function(){return f++})}(),console.log(fns[0](),fns[0]()),console.log("k"),console.log("after l"),console.log("m"),function(){console.log(arguments.length,3)}(1),console.log("n"),console.log([void console.log(1),2]);
+console.log("GOOD!!"),console.log("undefined","outer"),console.log(1),console.log("outer");var fns=[];!function(){var f=6;fns.push(function(){return f++})}(),console.log(fns[0](),fns[0]()),console.log("k"),console.log("after l"),console.log("m"),function(){console.log(arguments.length,3)}(1),console.log("n"),console.log([void console.log(1),2]);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

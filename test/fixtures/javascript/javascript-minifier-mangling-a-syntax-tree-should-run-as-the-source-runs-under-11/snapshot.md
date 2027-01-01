@@ -117,19 +117,19 @@ result=function(){function w(p){var acc=[];for(let i=0;i<p.length;i++){let v=p[i
 ## prints {"mode":"minify","compress":{},"mangle":{},"ie8":true}: code
 
 ```
-result=function(){function t(t){var n=[];for(let r=0;r<t.length;r++){let c=t[r];n.push(function(){return c+r})}try{throw n}catch(r){return r.map(function(t){return t()}).join()}}return t([3,4,5])}();
+result=function(){return function(t){var n=[];for(let r=0;r<t.length;r++){let c=t[r];n.push(function(){return c+r})}try{throw n}catch(r){return r.map(function(t){return t()}).join()}}([3,4,5])}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"safari10":true}: code
 
 ```
-result=function(){function t(t){var n=[];for(let c=0;c<t.length;c++){let r=t[c];n.push(function(){return r+c})}try{throw n}catch(r){return r.map(function(t){return t()}).join()}}return t([3,4,5])}();
+result=function(){return function(t){var n=[];for(let c=0;c<t.length;c++){let r=t[c];n.push(function(){return r+c})}try{throw n}catch(r){return r.map(function(t){return t()}).join()}}([3,4,5])}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"ie8":true,"safari10":true}}: code
 
 ```
-result=function(){function t(t){var n=[];for(let c=0;c<t.length;c++){let r=t[c];n.push(function(){return r+c})}try{throw n}catch(r){return r.map(function(t){return t()}).join()}}return t([3,4,5])}();
+result=function(){return function(t){var n=[];for(let c=0;c<t.length;c++){let r=t[c];n.push(function(){return r+c})}try{throw n}catch(r){return r.map(function(t){return t()}).join()}}([3,4,5])}();
 ```
 
 ## prints {"mode":"copy"}: code

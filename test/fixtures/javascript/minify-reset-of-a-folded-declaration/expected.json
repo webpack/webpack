@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var a={member:1};[null,0,1,\"text\"].forEa",
+		"contains": "String(void 0)),e.push(String(function(l){e.push(\"make\"+String(l)),l||",
 		"presets": [
 			"default"
 		],

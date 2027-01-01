@@ -347,7 +347,7 @@ const log=[];const note=value=>(log.push(value),value);function beside(x){var a;
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-const log=[],note=a=>(log.push(a),a);function beside(a){var n={},t=(n.c=a,n);return[n,t,n===t]}function chain(a){let t,n=[note(1)],e=(t=[note(2)],n.push(t),t.push(a),n);return[n,t,e].join("|")}function itself(a){var n,t=((n=[n,a]).push(a),n);return[n,t].join("|")}function added(a){var n,t=(n+=a,note(n),n);return[n,t].join("|")}function both(a){var n,t,e=(n=t=a,note(n),t);return[n,t,e].join("|")}function past(a){var n,t=note(a),e=((n=[a]).push(t),n);return[n,t,e].join("|")}function named(){var a=function(){},n=(a.c=1,a);return typeof a+n.c}console.log(JSON.stringify(beside(3)),chain(4),itself(5),added(6),both(6),past(7),named(),log.join());
+const log=[],note=a=>(log.push(a),a);function beside(a){var n={},t=(n.c=a,n);return[n,t,n===t]}function chain(a){let t,n=[note(1)],e=(t=[note(2)],n.push(t),t.push(a),n);return[n,t,e].join("|")}function itself(a){var n,t=((n=[n,a]).push(a),n);return[n,t].join("|")}function added(a){var n,t=(n+=a,note(n),n);return[n,t].join("|")}function both(a){var n,t,e=(note(n=t=a),t);return[n,t,e].join("|")}function past(a){var n,t=note(a),e=((n=[a]).push(t),n);return[n,t,e].join("|")}function named(){var a=function(){},n=(a.c=1,a);return typeof a+n.c}console.log(JSON.stringify(beside(3)),chain(4),itself(5),added(6),both(6),past(7),named(),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

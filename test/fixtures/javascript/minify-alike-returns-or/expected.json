@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
-	},
-	{
-		"relation": "second pass",
-		"contains": "s(){return++r}function l(e,n){return e?2:(n||t.push(\"tail\"),",
-		"presets": [
-			"default"
-		],
-		"why": "Known second-pass reduction: reparsing the conditional exit chain lets the shared final read() call become one call after a logical-or prefix."
 	}
 ]

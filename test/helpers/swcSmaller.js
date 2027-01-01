@@ -17,29 +17,11 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than swc's: `,` where swc keeps `;` between statements, operand order, `{0}` for an empty body",
-		[
-			"swc minifier: fixture/issues/react-autowhatever/1/input.js",
-			"swc minifier: fixture/next/cryptojs/input.js",
-			"swc minifier: fixture/projects/jquery/24/input.js",
-			"swc minifier: fixture/projects/yui/13/input.js",
-			"swc minifier: pass-1/4/input.js",
-			"swc minifier: pass-1/5/input.js",
-			"swc minifier: fixture/projects/mootools/3/input.js",
-			"swc minifier: fixture/projects/react/15/input.js",
-			"swc minifier: fixture/issues/3173/1/input.js",
-			"swc minifier: fixture/issues/8119/input.js",
-			"swc minifier: fixture/projects/angular/5/input.js",
-			"swc minifier: fixture/projects/jquery/5/input.js",
-			"swc minifier: fixture/projects/next/.archive-4/266-aee26c928109d49d6151/input.js",
-			"terser compress: switch/if_else8"
-		]
+		["swc minifier: fixture/projects/jquery/24/input.js"]
 	],
 	[
 		"swc inlines a function into its call site, where terser keeps the call: one used once, a small one used a few times, or an IIFE unwrapped into statements",
-		[
-			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
-			"swc minifier: fixture/issues/2011/actual/input.js"
-		]
+		[]
 	],
 	[
 		"swc writes a variable's value at its one read and drops the variable, an alias of another binding or an assignment folded into its next read included",
@@ -105,7 +87,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc turns guarded assignments into short-circuit expressions that combine with following statements or returns; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
-		["swc minifier: fixture/issues/firebase/dist/1/input.js"]
+		[]
 	],
 	[
 		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new` even where no `eval` can bind `Error`; `arguments.length!==2` stays strict, as reading an unwritten `arguments.length` as a number measured +2 B gzip on the 21 bundles",

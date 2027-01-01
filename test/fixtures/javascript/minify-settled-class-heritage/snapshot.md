@@ -106,10 +106,10 @@ try {
 try{var Before=class extends Base{}}catch(error){console.log(error.name)}export var Base=class{};var Unused=class extends Base{};console.log(Base.name);export var Changed=class{};Changed=1;try{var After=class extends Changed{}}catch(error){console.log(error.name)}
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false,"module":true}: code
 
 ```
-export var Base=class{};console.log(Base.name);export var Changed=class{};Changed=1;
+try{(class extends Base{})}catch(error){console.log(error.name)}export var Base=class{};console.log(Base.name);export var Changed=class{};Changed=1;try{(class extends Changed{})}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"mangle":false,"compress":{"pureConversions":false,"pure_getters":false,"keepFnames":true,"keepClassnames":true}}: code
@@ -145,10 +145,4 @@ try {
 	console.log(error.name);
 }
 
-```
-
-## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false,"module":true}: code
-
-```
-try{(class extends Base{})}catch(error){console.log(error.name)}export var Base=class{};console.log(Base.name);export var Changed=class{};Changed=1;try{(class extends Changed{})}catch(error){console.log(error.name)}
 ```

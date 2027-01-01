@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "f(e){return e}function c(n,o){if(n===\"a\"){let e=f(()=>e);console.log(t",
+		"contains": "function(e){return e}(()=>e);console.log(typeof e)}else console.log(\"b",
 		"presets": [
 			"default"
 		],

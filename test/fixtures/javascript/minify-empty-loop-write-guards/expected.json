@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "Reparsing the first pass exposes the removed nonempty loop and dead branch to further variable propagation and unused declaration removal; compression without mangling also chooses for syntax for the guarded assignment loops."
-	},
-	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	}
 ]

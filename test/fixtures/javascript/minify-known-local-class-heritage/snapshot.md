@@ -314,16 +314,16 @@ class GlobalDiscarded extends GlobalBase {}
 function knownLocal(){class LocalBase{}class LocalDiscarded extends LocalBase{}console.log("local",Object.getOwnPropertyDescriptor(LocalBase,"prototype").writable)}knownLocal();function beforeInitialization(){function before(){class EarlyDiscarded extends Later{}}try{before()}catch(error){console.log("early",error.name)}class Later{}console.log("later",Object.getOwnPropertyDescriptor(Later,"prototype").writable)}beforeInitialization();function overwritten(){class Changed{}Changed=undefined;try{class WrittenDiscarded extends Changed{}}catch(error){console.log("written",error.name)}}overwritten();function proxied(){const reads=[];const Wrapped=new Proxy(class{},{get(target,key){reads.push(key);return Reflect.get(target,key)}});class ProxyDiscarded extends Wrapped{}console.log("proxy",reads.join(","))}proxied();function invalidFunction(){function Base(){}Base.prototype=1;try{class InvalidDiscarded extends Base{}}catch(error){console.log("prototype",error.name)}}invalidFunction();try{class MissingDiscarded extends[void 0][0]{}}catch(error){console.log("missing",error.name)}class GlobalBase{}class GlobalDiscarded extends GlobalBase{}
 ```
 
-## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
+## prints {"mode":"minify","ecma":2020,"compress":{"pure_conversions":false},"mangle":false}: code
 
 ```
-function knownLocal(){console.log(`local`,Object.getOwnPropertyDescriptor(class{},`prototype`).writable)}knownLocal();function beforeInitialization(){try{Later}catch(error){console.log(`early`,error.name)}class Later{}console.log(`later`,Object.getOwnPropertyDescriptor(Later,`prototype`).writable)}beforeInitialization();function overwritten(){class Changed{}Changed=void 0}overwritten();function proxied(){let reads=[];new Proxy(class{},{get(target,key){return reads.push(key),Reflect.get(target,key)}}),console.log(`proxy`,reads.join(`,`))}proxied();function invalidFunction(){function Base(){}Base.prototype=1}invalidFunction();try{class MissingDiscarded extends(void 0){}}catch(error){console.log(`missing`,error.name)}class GlobalBase{}class GlobalDiscarded extends GlobalBase{}
+function knownLocal(){console.log(`local`,Object.getOwnPropertyDescriptor(class{},`prototype`).writable)}knownLocal();function beforeInitialization(){try{class EarlyDiscarded extends Later{}}catch(error){console.log(`early`,error.name)}class Later{}console.log(`later`,Object.getOwnPropertyDescriptor(Later,`prototype`).writable)}beforeInitialization();function overwritten(){class Changed{}Changed=void 0;try{class WrittenDiscarded extends Changed{}}catch(error){console.log(`written`,error.name)}}overwritten();function proxied(){let reads=[],Wrapped=new Proxy(class{},{get(target,key){return reads.push(key),Reflect.get(target,key)}});class ProxyDiscarded extends Wrapped{}console.log(`proxy`,reads.join(`,`))}proxied();function invalidFunction(){function Base(){}Base.prototype=1;try{class InvalidDiscarded extends Base{}}catch(error){console.log(`prototype`,error.name)}}invalidFunction();try{class MissingDiscarded extends(void 0){}}catch(error){console.log(`missing`,error.name)}class GlobalBase{}class GlobalDiscarded extends GlobalBase{}
 ```
 
-## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
+## prints {"mode":"minify","ecma":2020,"compress":{"pure_conversions":false},"mangle":true}: code
 
 ```
-function knownLocal(){console.log(`local`,Object.getOwnPropertyDescriptor(class{},`prototype`).writable)}knownLocal();function beforeInitialization(){try{o}catch(o){console.log(`early`,o.name)}class o{}console.log(`later`,Object.getOwnPropertyDescriptor(o,`prototype`).writable)}beforeInitialization();function overwritten(){class o{}o=void 0}overwritten();function proxied(){let o=[];new Proxy(class{},{get(e,n){return o.push(n),Reflect.get(e,n)}}),console.log(`proxy`,o.join(`,`))}proxied();function invalidFunction(){function o(){}o.prototype=1}invalidFunction();try{class o extends(void 0){}}catch(o){console.log(`missing`,o.name)}class GlobalBase{}class GlobalDiscarded extends GlobalBase{}
+function knownLocal(){console.log(`local`,Object.getOwnPropertyDescriptor(class{},`prototype`).writable)}knownLocal();function beforeInitialization(){try{class e extends o{}}catch(o){console.log(`early`,o.name)}class o{}console.log(`later`,Object.getOwnPropertyDescriptor(o,`prototype`).writable)}beforeInitialization();function overwritten(){class o{}o=void 0;try{class e extends o{}}catch(o){console.log(`written`,o.name)}}overwritten();function proxied(){let o=[],e=new Proxy(class{},{get(e,n){return o.push(n),Reflect.get(e,n)}});class n extends e{}console.log(`proxy`,o.join(`,`))}proxied();function invalidFunction(){function o(){}o.prototype=1;try{class e extends o{}}catch(o){console.log(`prototype`,o.name)}}invalidFunction();try{class o extends(void 0){}}catch(o){console.log(`missing`,o.name)}class GlobalBase{}class GlobalDiscarded extends GlobalBase{}
 ```
 
 ## prints {"mode":"copy"}: code
@@ -394,16 +394,4 @@ try {
 class GlobalBase {}
 class GlobalDiscarded extends GlobalBase {}
 
-```
-
-## prints {"mode":"minify","ecma":2020,"compress":{"pure_conversions":false},"mangle":false}: code
-
-```
-function knownLocal(){console.log(`local`,Object.getOwnPropertyDescriptor(class{},`prototype`).writable)}knownLocal();function beforeInitialization(){try{class EarlyDiscarded extends Later{}}catch(error){console.log(`early`,error.name)}class Later{}console.log(`later`,Object.getOwnPropertyDescriptor(Later,`prototype`).writable)}beforeInitialization();function overwritten(){class Changed{}Changed=void 0;try{class WrittenDiscarded extends Changed{}}catch(error){console.log(`written`,error.name)}}overwritten();function proxied(){let reads=[],Wrapped=new Proxy(class{},{get(target,key){return reads.push(key),Reflect.get(target,key)}});class ProxyDiscarded extends Wrapped{}console.log(`proxy`,reads.join(`,`))}proxied();function invalidFunction(){function Base(){}Base.prototype=1;try{class InvalidDiscarded extends Base{}}catch(error){console.log(`prototype`,error.name)}}invalidFunction();try{class MissingDiscarded extends(void 0){}}catch(error){console.log(`missing`,error.name)}class GlobalBase{}class GlobalDiscarded extends GlobalBase{}
-```
-
-## prints {"mode":"minify","ecma":2020,"compress":{"pure_conversions":false},"mangle":true}: code
-
-```
-function knownLocal(){console.log(`local`,Object.getOwnPropertyDescriptor(class{},`prototype`).writable)}knownLocal();function beforeInitialization(){try{class e extends o{}}catch(o){console.log(`early`,o.name)}class o{}console.log(`later`,Object.getOwnPropertyDescriptor(o,`prototype`).writable)}beforeInitialization();function overwritten(){class o{}o=void 0;try{class e extends o{}}catch(o){console.log(`written`,o.name)}}overwritten();function proxied(){let o=[],e=new Proxy(class{},{get(e,n){return o.push(n),Reflect.get(e,n)}});class n extends e{}console.log(`proxy`,o.join(`,`))}proxied();function invalidFunction(){function o(){}o.prototype=1;try{class e extends o{}}catch(o){console.log(`prototype`,o.name)}}invalidFunction();try{class o extends(void 0){}}catch(o){console.log(`missing`,o.name)}class GlobalBase{}class GlobalDiscarded extends GlobalBase{}
 ```

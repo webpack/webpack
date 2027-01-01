@@ -14,7 +14,7 @@ module.exports = {
 		expect(code).toContain("var[first,second=2]=source");
 		expect(code).toContain("{known,renamed:other,given=4}=empty");
 		expect(code).toContain("[kept=/*! keep */void 0]");
-		expect(code).toContain("function length(parameter=void 0)");
+		expect(code).toContain("function(parameter=void 0)");
 		expect(code).toContain("method(parameter=void 0)");
 		// `-1` and `1.5` name no index and no built-in, reading `undefined` too.
 		expect(code).toContain(
@@ -22,7 +22,7 @@ module.exports = {
 		);
 		expect(code).not.toContain("void(track(`hole`))");
 		expect(code).toContain(
-			"var pattern=/a/,fn=`function`,runs=(track(`made`),`runs`),unset=1;return[`array`,typeof pattern,fn,`object`,runs,unset]"
+			"var pattern=/a/,fn=`function`,runs=(track(`made`),`runs`);return[`array`,typeof pattern,fn,`object`,runs,1]"
 		);
 		expect(code).toContain("return[!0,!0,!0,(object.p,!0),(flag&&object.p,!0)");
 		expect(code).toContain("var first,named,last,rest,key;return");

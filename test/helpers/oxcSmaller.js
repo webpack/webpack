@@ -20,11 +20,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
-		[
-			"swc minifier: pass-1/5/input.js",
-			"terser compress: issue-1446/typeof_eq_undefined",
-			"terser compress: issue-1446/typeof_eq_undefined_ie8"
-		]
+		[]
 	],
 	[
 		"oxc drops more unused expressions, as oxc's `peephole/remove_unused_expression.rs` tests show",
@@ -65,12 +61,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc inlines more constants and functions, as oxc's `peephole/inline.rs` tests show",
-		[
-			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:56aac854",
-			"terser compress: block-scope/issue_508",
-			"terser compress: collapse_vars/issue_1631_3",
-			"terser compress: reduce_vars/unsafe_evaluate_side_effect_free_2"
-		]
+		[]
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
@@ -88,21 +79,14 @@ const OXC_SMALLER_BY_REASON = [
 		"mangled-name choice: oxc reuses the same parameter names across three functions",
 		[]
 	],
-	[
-		"oxc's mangler picks shorter or better-compressing names",
-		[
-			"swc minifier: fixture/projects/yui/14/input.js",
-			"terser compress: drop-unused/class_used_within_itself_7_var_expname",
-			"swc minifier: benches-full/react.js"
-		]
-	],
+	["oxc's mangler picks shorter or better-compressing names", []],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, or an alias of another binding",
 		[]
 	],
 	[
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
-		["swc minifier: fixture/issues/firebase/dist/1/input.js"]
+		[]
 	],
 	[
 		"oxc's output is wrong: it drops a write in a `for…of` or `for…in` right side to the loop's own `let`, which throws a ReferenceError there, as its own test keeps it",
@@ -131,7 +115,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc joins nested guarded assignments and the following return into one returned sequence; webpack retains the nested if statements.",
-		["swc minifier: fixture/projects/yui/12/input.js"]
+		[]
 	],
 	[
 		"oxc turns guarded assignments into short-circuit expressions; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",

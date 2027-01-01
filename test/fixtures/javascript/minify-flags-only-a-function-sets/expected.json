@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "typeof arguments)}(1),say(typeof given(3));const own=function e(...n){",
+		"contains": "function arguments(){}say(arguments,typeof arguments)}(1),say(typeof g",
 		"presets": [
 			"default"
 		],

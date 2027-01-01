@@ -85,7 +85,7 @@ function g(a){console.log(1,a)}!function f(a){console.log(f.name.length,f.length
 ## prints {"mode":"minify","compress":{"keep_fargs":false,"toplevel":true},"mangle":false}: code
 
 ```
-function g(a){console.log(1,a)}!function f(a){console.log(f.name.length,f.length)}(),g(1);
+!function f(a){console.log(f.name.length,f.length)}(),function(a){console.log(1,a)}(1);
 ```
 
 ## prints {"mode":"copy"}: code

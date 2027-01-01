@@ -1187,6 +1187,14 @@ const EXPECTED = [
 		why: "the known mangler bug below, where a second mangling pass ranks the names otherwise and renames them, nothing else moving"
 	},
 	{
+		relation: "behavior",
+		contains: "threw <TypeError>",
+		source:
+			"test/configCases/side-effects/evaluated-syntax-effects/throws-extends.js",
+		presets: ["default"],
+		why: "by default a class nobody reads is taken to extend a constructor, as swc and oxc take it; `pure_conversions: false` keeps it"
+	},
+	{
 		relation: "second pass",
 		contains: "",
 		presets: ["default"],

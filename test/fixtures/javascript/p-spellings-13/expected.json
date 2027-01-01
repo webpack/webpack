@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "o=5.7,x=-3.2;console.log(5,x|0,o+x|0,7,7,6,-5,",
+		"contains": ";var l={k:x|0};console.log(5,l.k,\"5\",10);",
 		"presets": [
 			"default"
 		],
