@@ -833,7 +833,7 @@ describe("WorkerPool", () => {
 			}
 			// Bun's conservative stack scan may keep any one compiler alive, while a
 			// leak keeps them all.
-			expect(left.length).toBeLessThan(process.versions.bun ? refs.length : 1);
+			expect(left.length).toBeLessThanOrEqual(process.versions.bun ? 1 : 0);
 		});
 
 		it("keeps the factory after close and refuses new work", async () => {
