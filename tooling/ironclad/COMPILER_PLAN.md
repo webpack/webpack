@@ -20,6 +20,17 @@ annotation says is proven, and its speed, memory and bugs are measured here.
 | 5     | Here, for each of those: compile the same code, compare it with Node.js, measure speed and memory, fix every bug found | Goes with each | The same numbers in each pull request                                                  |
 | 6     | PR: the compiler, if its numbers are worth it                                                                          | Waits for 4    | Strict, dynamic and native mode                                                        |
 
+Step 1 settles the annotations' own design before any is added, in this order:
+
+1. Drop `implements Shared`: a counted value is typed `ReferenceCounted<T>` where
+   it is made or kept, as Rust writes `Rc<T>` at the use and not on the struct.
+   Ten classes in `lib/` have it.
+2. `Mutable<T>` only where a value is written into: `let` already says that the
+   variable is given another one.
+3. Drop `Unsafe<T>`, `isize` and `usize`, which nothing in `lib/` uses.
+4. Keep `Owned<T>` only for `Owned<T, "static">`, as owning is the default.
+5. Keep `Once<F>`, `Move<F>` and `WeakReference<T>` for the leak fixes.
+
 What the compiler does today:
 
 | Part                                                             | State                                                                                                                                                                                                                           | Later                                                                                                        |
