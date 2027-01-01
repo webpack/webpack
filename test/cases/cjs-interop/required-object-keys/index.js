@@ -1,5 +1,5 @@
 import * as barrel from "./barrel.js";
-import { data, settings } from "./lib.cjs";
+import { data, server, settings } from "./lib.cjs";
 import { settings as namespace, skipped } from "./skipped-barrel.js";
 
 it("should allow missing keys on a required object", () => {
@@ -7,6 +7,7 @@ it("should allow missing keys on a required object", () => {
 	expect(settings.host || "localhost").toBe("localhost");
 	expect(settings.hasOwnProperty("port")).toBe(true);
 	expect(data.server.host).toBeUndefined();
+	expect(server.host).toBeUndefined();
 	expect(data.list.length).toBe(2);
 });
 
