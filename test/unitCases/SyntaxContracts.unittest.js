@@ -179,7 +179,7 @@ const FACADES = [
 		() => require("../../lib/markdown/syntax"),
 		require("../../lib/markdown/syntax-parser"),
 		require("../../lib/markdown/syntax-printer"),
-		[]
+		["htmlPlugin", "sanitizePlugin"]
 	]
 ];
 

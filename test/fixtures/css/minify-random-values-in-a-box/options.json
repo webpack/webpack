@@ -1,1 +1,4 @@
-[{ "mode": "minify" }]
+[
+	{ "mode": "minify" },
+	{ "mode": "minify", "transforms": { "rewriteEscapes": false } }
+]
