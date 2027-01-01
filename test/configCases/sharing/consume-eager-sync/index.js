@@ -40,7 +40,7 @@ it("should use the fallback when no eager version is shared", () => {
 it("should explain the missing eager version when there is no fallback", () => {
 	onlyNonEager("any-no-fallback");
 	expect(() => require("any-no-fallback")).toThrow(
-		"Shared module any-no-fallback doesn't exist in shared scope default"
+		"Shared module is not available for eager consumption"
 	);
 	onlyNonEager("version-no-fallback");
 	expect(() => require("version-no-fallback")).toThrow(
@@ -49,6 +49,20 @@ it("should explain the missing eager version when there is no fallback", () => {
 	onlyNonEager("strict-version-no-fallback");
 	expect(() => require("strict-version-no-fallback")).toThrow(
 		"No satisfying version (^1.0.0) for eager consumption of shared module strict-version-no-fallback"
+	);
+});
+
+it("should use a non-eager version in an async chunk when there is no fallback", async () => {
+	onlyNonEager("any-no-fallback-async");
+	const { default: value } = await import("any-no-fallback-async");
+	expect(value).toBe("non-eager");
+});
+
+it("should fail when the shared module doesn't exist", () => {
+	provide("other", {});
+	delete require.cache[require.resolve("any-no-fallback")];
+	expect(() => require("any-no-fallback")).toThrow(
+		"Shared module any-no-fallback doesn't exist in shared scope default"
 	);
 });
 

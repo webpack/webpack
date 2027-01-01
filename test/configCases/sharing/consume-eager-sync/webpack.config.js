@@ -24,6 +24,11 @@ module.exports = {
 					eager: true,
 					requiredVersion: false
 				},
+				"any-no-fallback-async": {
+					import: false,
+					eager: true,
+					requiredVersion: false
+				},
 				"version-no-fallback": {
 					...common,
 					import: false,
