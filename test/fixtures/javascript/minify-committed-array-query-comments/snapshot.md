@@ -162,7 +162,7 @@ var direct=[4,5];console.log("mapped",[...direct,2][1]);var values=[
 ## prints {"mode":"minify","compress":{"toplevel":true,"pristineGlobals":false},"mangle":false,"sourceType":"script","module":false}: code
 
 ```
-console.log("mapped",[...[4,5],2][1]);console.log("comment",[...[
+console.log("mapped",[...[4,5],2][1]),console.log("comment",[...[
 /*! KEEP initializer */
 4,5],2][1]);
 ```

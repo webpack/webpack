@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";a&&fn();a;fn();fn();",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

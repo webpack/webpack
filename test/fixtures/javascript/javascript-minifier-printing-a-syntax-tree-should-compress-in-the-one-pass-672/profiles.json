@@ -97,11 +97,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var stringAlias=String;globalThis.String.prototype.concat=function(t){return\"global:\"+t},console.log(\"a\".concat(\"b\"));",
-			"next": "var stringAlias=String;globalThis.String.prototype.concat=function(t){return\"global:\"+t},console.log(\"a\".concat(\"b\"));",
-			"plain": "var stringAlias=String;globalThis.String.prototype.concat=function(t){return\"global:\"+t},console.log(\"a\".concat(\"b\"));",
-			"renamed": "var stringAlias=String;globalThis.String.prototype.concat=function(t){return\"global:\"+t},console.log(\"a\".concat(\"b\"));",
-			"renamePlain": "var stringAlias=String;globalThis.String.prototype.concat=function(t){return\"global:\"+t},console.log(\"a\".concat(\"b\"));"
+			"first": "var stringAlias=String;globalThis.String.prototype.concat=function(a){return\"global:\"+a},console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;globalThis.String.prototype.concat=function(a){return\"global:\"+a},console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;globalThis.String.prototype.concat=function(a){return\"global:\"+a},console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;globalThis.String.prototype.concat=function(a){return\"global:\"+a},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;globalThis.String.prototype.concat=function(a){return\"global:\"+a},console.log(\"a\".concat(\"b\"));"
 		}
 	},
 	{
@@ -286,11 +286,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(i){return\"defined:\"+i}}),console.log(\"a\".concat(\"b\"));",
-			"next": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(i){return\"defined:\"+i}}),console.log(\"a\".concat(\"b\"));",
-			"plain": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(i){return\"defined:\"+i}}),console.log(\"a\".concat(\"b\"));",
-			"renamed": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(i){return\"defined:\"+i}}),console.log(\"a\".concat(\"b\"));",
-			"renamePlain": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(i){return\"defined:\"+i}}),console.log(\"a\".concat(\"b\"));"
+			"first": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(a){return\"defined:\"+a}}),console.log(\"a\".concat(\"b\"));",
+			"next": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(a){return\"defined:\"+a}}),console.log(\"a\".concat(\"b\"));",
+			"plain": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(a){return\"defined:\"+a}}),console.log(\"a\".concat(\"b\"));",
+			"renamed": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(a){return\"defined:\"+a}}),console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "Reflect.defineProperty(String.prototype,\"concat\",{value:function(a){return\"defined:\"+a}}),console.log(\"a\".concat(\"b\"));"
 		}
 	},
 	{
@@ -349,11 +349,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
-			"next": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
-			"plain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
-			"renamed": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
-			"renamePlain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"};console.log([...\"ab\"].join(\"|\"));"
+			"first": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"next": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"plain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"renamed": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"renamePlain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));"
 		}
 	},
 	{
@@ -370,11 +370,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"next": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"plain": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"renamed": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"renamePlain": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));"
+			"first": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"next": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"plain": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"renamed": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"renamePlain": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));"
 		}
 	},
 	{
@@ -454,11 +454,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var a=String,l={};l.alias=a,l.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));",
-			"next": "var a=String,l={};l.alias=a,l.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));",
-			"plain": "var a=String,l={};l.alias=a,l.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));",
-			"renamed": "var a=String,o={};o.alias=a,o.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));",
-			"renamePlain": "var a=String,o={};o.alias=a,o.alias.prototype.concat=function(a){return\"escaped:\"+a},console.log(\"a\".concat(\"b\"));"
+			"first": "var e=String,t={};t.alias=e,t.alias.prototype.concat=function(e){return\"escaped:\"+e},console.log(\"a\".concat(\"b\"));",
+			"next": "var e=String,t={};t.alias=e,t.alias.prototype.concat=function(e){return\"escaped:\"+e},console.log(\"a\".concat(\"b\"));",
+			"plain": "var e=String,t={};t.alias=e,t.alias.prototype.concat=function(e){return\"escaped:\"+e},console.log(\"a\".concat(\"b\"));",
+			"renamed": "var e=String,t={};t.alias=e,t.alias.prototype.concat=function(e){return\"escaped:\"+e},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var e=String,t={};t.alias=e,t.alias.prototype.concat=function(e){return\"escaped:\"+e},console.log(\"a\".concat(\"b\"));"
 		}
 	},
 	{
@@ -889,11 +889,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var a={};Object.assign(Math,a);function e(a=Number){}var t=String;var n=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(n.join(\"|\"));",
-			"next": "var a={};Object.assign(Math,a);function e(a=Number){}var t=String;var n=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(n.join(\"|\"));",
-			"plain": "var a={};Object.assign(Math,a);function e(a=Number){}var t=String;var n=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(n.join(\"|\"));",
-			"renamed": "var a={};Object.assign(Math,a);function n(a=Number){}var t=String;var o=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(o.join(\"|\"));",
-			"renamePlain": "var a={};Object.assign(Math,a);function n(a=Number){}var t=String;var o=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(o.join(\"|\"));"
+			"first": "var o={};Object.assign(Math,o);function r(o=Number){}var t=String;var n=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(n.join(\"|\"));",
+			"next": "var o={};Object.assign(Math,o);function r(o=Number){}var t=String;var n=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(n.join(\"|\"));",
+			"plain": "var o={};Object.assign(Math,o);function r(o=Number){}var t=String;var n=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(n.join(\"|\"));",
+			"renamed": "var a={};Object.assign(Math,a);function n(a=Number){}var o=String;var r=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(r.join(\"|\"));",
+			"renamePlain": "var a={};Object.assign(Math,a);function n(a=Number){}var o=String;var r=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(r.join(\"|\"));"
 		}
 	},
 	{

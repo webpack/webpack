@@ -97,11 +97,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "async function run(){var u=[];u.push(await async function(){return 3}()),u.push(...function*(){yield 3}()),console.log(u.join(\"|\"))}run();",
-			"next": "async function run(){var u=[];u.push(await async function(){return 3}()),u.push(...function*(){yield 3}()),console.log(u.join(\"|\"))}run();",
-			"plain": "async function run(){var u=[];u.push(await async function(){return 3}()),u.push(...function*(){yield 3}()),console.log(u.join(\"|\"))}run();",
-			"renamed": "async function run(){var e=[];e.push(await async function(){return 3}()),e.push(...function*(){yield 3}()),console.log(e.join(\"|\"))}run();",
-			"renamePlain": "async function run(){var e=[];e.push(await async function(){return 3}()),e.push(...function*(){yield 3}()),console.log(e.join(\"|\"))}run();"
+			"first": "async function run(){var u=[];u.push(await async function(){return 3}());u.push(...function*(){yield 3}());console.log(u.join(\"|\"))}run();",
+			"next": "async function run(){var u=[];u.push(await async function(){return 3}());u.push(...function*(){yield 3}());console.log(u.join(\"|\"))}run();",
+			"plain": "async function run(){var u=[];u.push(await async function(){return 3}());u.push(...function*(){yield 3}());console.log(u.join(\"|\"))}run();",
+			"renamed": "async function run(){var n=[];n.push(await async function(){return 3}());n.push(...function*(){yield 3}());console.log(n.join(\"|\"))}run();",
+			"renamePlain": "async function run(){var n=[];n.push(await async function(){return 3}());n.push(...function*(){yield 3}());console.log(n.join(\"|\"))}run();"
 		}
 	},
 	{
@@ -118,11 +118,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "!async function(){var o=[];o.push(await async function(){return 3}()),o.push(...function*(){yield 3}()),console.log(o.join(\"|\"))}();",
-			"next": "!async function(){var o=[];o.push(await async function(){return 3}()),o.push(...function*(){yield 3}()),console.log(o.join(\"|\"))}();",
-			"plain": "!async function(){var o=[];o.push(await async function(){return 3}()),o.push(...function*(){yield 3}()),console.log(o.join(\"|\"))}();",
-			"renamed": "!async function(){var o=[];o.push(await async function(){return 3}()),o.push(...function*(){yield 3}()),console.log(o.join(\"|\"))}();",
-			"renamePlain": "!async function(){var o=[];o.push(await async function(){return 3}()),o.push(...function*(){yield 3}()),console.log(o.join(\"|\"))}();"
+			"first": "!async function(){var o=[];o.push(await async function(){return 3}());o.push(...function*(){yield 3}());console.log(o.join(\"|\"))}();",
+			"next": "!async function(){var o=[];o.push(await async function(){return 3}());o.push(...function*(){yield 3}());console.log(o.join(\"|\"))}();",
+			"plain": "!async function(){var o=[];o.push(await async function(){return 3}());o.push(...function*(){yield 3}());console.log(o.join(\"|\"))}();",
+			"renamed": "!async function(){var o=[];o.push(await async function(){return 3}());o.push(...function*(){yield 3}());console.log(o.join(\"|\"))}();",
+			"renamePlain": "!async function(){var o=[];o.push(await async function(){return 3}());o.push(...function*(){yield 3}());console.log(o.join(\"|\"))}();"
 		}
 	},
 	{
@@ -352,11 +352,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var o=[];o.push(function(){/*! retained scalar return */return\"1000\"}()),console.log(o.join(\"|\"));",
-			"next": "var o=[];o.push(function(){/*! retained scalar return */return\"1000\"}()),console.log(o.join(\"|\"));",
-			"plain": "var o=[];o.push(function(){/*! retained scalar return */return\"1000\"}()),console.log(o.join(\"|\"));",
-			"renamed": "var o=[];o.push(function(){/*! retained scalar return */return\"1000\"}()),console.log(o.join(\"|\"));",
-			"renamePlain": "var o=[];o.push(function(){/*! retained scalar return */return\"1000\"}()),console.log(o.join(\"|\"));"
+			"first": "var u=[];u.push(function(){/*! retained scalar return */return\"1000\"}()),console.log(u.join(\"|\"));",
+			"next": "var u=[];u.push(function(){/*! retained scalar return */return\"1000\"}()),console.log(u.join(\"|\"));",
+			"plain": "var u=[];u.push(function(){/*! retained scalar return */return\"1000\"}()),console.log(u.join(\"|\"));",
+			"renamed": "var u=[];u.push(function(){/*! retained scalar return */return\"1000\"}()),console.log(u.join(\"|\"));",
+			"renamePlain": "var u=[];u.push(function(){/*! retained scalar return */return\"1000\"}()),console.log(u.join(\"|\"));"
 		}
 	},
 	{

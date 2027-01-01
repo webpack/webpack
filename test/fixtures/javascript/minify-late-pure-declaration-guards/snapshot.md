@@ -330,7 +330,7 @@ var log=[];function record(value){log.push(value)}function effectReturn(){var va
 ```
 var log=[];function record(value){log.push(value)}function effectReturn(){return{get value(){return record("get"),3}}.value}effectReturn();function throwingUnary(){return record("before-bigint"),+1n}try{throwingUnary()}catch(error){record(error.name+":"+error.message)}function lexical(){try{return cell}finally{record("finally")}let cell=1}try{lexical()}catch(error){record(error.name)}function captures(){var cell=0;return cell=2,function(){return cell}}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super(),record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;return eval("log.push(retained)"),retained}pinned();function comments(){
 /*! retained return */
-return 5}comments();console.log(log.join("|"));
+return 5}comments(),console.log(log.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":true}: code
@@ -338,7 +338,7 @@ return 5}comments();console.log(log.join("|"));
 ```
 var log=[];function record(e){log.push(e)}function effectReturn(){return{get value(){return record("get"),3}}.value}effectReturn();function throwingUnary(){return record("before-bigint"),+1n}try{throwingUnary()}catch(e){record(e.name+":"+e.message)}function lexical(){try{return e}finally{record("finally")}let e=1}try{lexical()}catch(e){record(e.name)}function captures(){var e=0;return e=2,function(){return e}}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super(),record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;return eval("log.push(retained)"),retained}pinned();function comments(){
 /*! retained return */
-return 5}comments();console.log(log.join("|"));
+return 5}comments(),console.log(log.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
@@ -346,7 +346,7 @@ return 5}comments();console.log(log.join("|"));
 ```
 var log=[];function record(value){log.push(value)}function effectReturn(){return{get value(){return record("get"),3}}.value}effectReturn();function throwingUnary(){return record("before-bigint"),+1n}try{throwingUnary()}catch(error){record(error.name+":"+error.message)}function lexical(){try{return cell}finally{record("finally")}let cell=1}try{lexical()}catch(error){record(error.name)}function captures(){var cell=0;return cell=2,function(){return cell}}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super(),record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;return eval("log.push(retained)"),retained}pinned();function comments(){
 /*! retained return */
-return 5}comments();console.log(log.join("|"));
+return 5}comments(),console.log(log.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
@@ -354,7 +354,7 @@ return 5}comments();console.log(log.join("|"));
 ```
 var log=[];function record(e){log.push(e)}function effectReturn(){return{get value(){return record("get"),3}}.value}effectReturn();function throwingUnary(){return record("before-bigint"),+1n}try{throwingUnary()}catch(e){record(e.name+":"+e.message)}function lexical(){try{return e}finally{record("finally")}let e=1}try{lexical()}catch(e){record(e.name)}function captures(){var e=0;return e=2,function(){return e}}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super(),record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;return eval("log.push(retained)"),retained}pinned();function comments(){
 /*! retained return */
-return 5}comments();console.log(log.join("|"));
+return 5}comments(),console.log(log.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"unused":false},"mangle":true}: code
@@ -370,7 +370,7 @@ return 5}comments(),console.log(log.join("|"));
 ```
 var log=[];function record(e){log.push(e)}function effectReturn(){return{get value(){return record("get"),3}}.value}effectReturn();function throwingUnary(){return record("before-bigint"),+1n}try{throwingUnary()}catch(e){record(e.name+":"+e.message)}function lexical(){try{return e}finally{record("finally")}let e=1}try{lexical()}catch(e){record(e.name)}function captures(){var e=0;return e=2,function(){return e}}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super(),record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;return eval("log.push(retained)"),retained}pinned();function comments(){
 /*! retained return */
-return 5}comments();console.log(log.join("|"));
+return 5}comments(),console.log(log.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"dead_code":false},"mangle":true}: code
@@ -378,15 +378,15 @@ return 5}comments();console.log(log.join("|"));
 ```
 var log=[];function record(e){log.push(e)}function effectReturn(){return{get value(){return record("get"),3}}.value}effectReturn();function throwingUnary(){return record("before-bigint"),+1n}try{throwingUnary()}catch(e){record(e.name+":"+e.message)}function lexical(){try{return e}finally{record("finally")}let e=1}try{lexical()}catch(e){record(e.name)}function captures(){var e=0;return e=2,function(){return e}}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super(),record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;return eval("log.push(retained)"),retained}pinned();function comments(){
 /*! retained return */
-return 5}comments();console.log(log.join("|"));
+return 5}comments(),console.log(log.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":false,"mangle":true}: code
 
 ```
-var log=[];function record(t){log.push(t)}function effectReturn(){var t={get value(){record("get");return 3}}.value;return t}effectReturn();function throwingUnary(){var t=(record("before-bigint"),+1n);return t}try{throwingUnary()}catch(t){record(t.name+":"+t.message)}function lexical(){try{var t=e;return t}finally{record("finally")}let e=1}try{lexical()}catch(t){record(t.name)}function captures(){var t=0;function e(){return t}t=2;return e}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super();record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;eval("log.push(retained)");return retained}pinned();function comments(){var t=5;
+var log=[];function record(e){log.push(e)}function effectReturn(){var e={get value(){record("get");return 3}}.value;return e}effectReturn();function throwingUnary(){var e=(record("before-bigint"),+1n);return e}try{throwingUnary()}catch(e){record(e.name+":"+e.message)}function lexical(){try{var e=r;return e}finally{record("finally")}let r=1}try{lexical()}catch(e){record(e.name)}function captures(){var e=0;function r(){return e}e=2;return r}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super();record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;eval("log.push(retained)");return retained}pinned();function comments(){var e=5;
 /*! retained return */
-return t}comments();console.log(log.join("|"));
+return e}comments();console.log(log.join("|"));
 ```
 
 ## prints {"mode":"beautify","sourceType":"module","compress":{},"mangle":true}: code
@@ -468,7 +468,7 @@ comments(), console.log(log.join("|"));
 ```
 var log=[];function record(e){log.push(e)}function effectReturn(){return{get value(){return record("get"),3}}.value}effectReturn();function throwingUnary(){return record("before-bigint"),+1n}try{throwingUnary()}catch(e){record(e.name+":"+e.message)}function lexical(){try{return e}finally{record("finally")}let e=1}try{lexical()}catch(e){record(e.name)}function captures(){var e=0;return e=2,function(){return e}}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super(),record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;return eval("log.push(retained)"),retained}pinned();function comments(){
 /*! retained return */
-return 5}comments();console.log(log.join("|"));
+return 5}comments(),console.log(log.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"reuse"}}: code
@@ -476,7 +476,7 @@ return 5}comments();console.log(log.join("|"));
 ```
 var log=[];function record(e){log.push(e)}function effectReturn(){return{get value(){return record("get"),3}}.value}effectReturn();function throwingUnary(){return record("before-bigint"),+1n}try{throwingUnary()}catch(e){record(e.name+":"+e.message)}function lexical(){try{return e}finally{record("finally")}let e=1}try{lexical()}catch(e){record(e.name)}function captures(){var e=0;return e=2,function(){return e}}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super(),record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;return eval("log.push(retained)"),retained}pinned();function comments(){
 /*! retained return */
-return 5}comments();console.log(log.join("|"));
+return 5}comments(),console.log(log.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"reuse"}}: check
@@ -490,7 +490,7 @@ return 5}comments();console.log(log.join("|"));
 ```
 var log=[];function record(e){log.push(e)}function effectReturn(){return{get value(){return record("get"),3}}.value}effectReturn();function throwingUnary(){return record("before-bigint"),+1n}try{throwingUnary()}catch(e){record(e.name+":"+e.message)}function lexical(){try{return e}finally{record("finally")}let e=1}try{lexical()}catch(e){record(e.name)}function captures(){var e=0;return e=2,function(){return e}}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super(),record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;return eval("log.push(retained)"),retained}pinned();function comments(){
 /*! retained return */
-return 5}comments();console.log(log.join("|"));
+return 5}comments(),console.log(log.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"actualReferences"}}: check
@@ -504,7 +504,7 @@ return 5}comments();console.log(log.join("|"));
 ```
 var log=[];function record(e){log.push(e)}function effectReturn(){return{get value(){return record("get"),3}}.value}effectReturn();function throwingUnary(){return record("before-bigint"),+1n}try{throwingUnary()}catch(e){record(e.name+":"+e.message)}function lexical(){try{return e}finally{record("finally")}let e=1}try{lexical()}catch(e){record(e.name)}function captures(){var e=0;return e=2,function(){return e}}record(captures()());class Base{constructor(){record("base")}}class Child extends(record("heritage"),Base){static value=(record("static"),1);constructor(){super(),record("child")}}new Child;class Self{static read=function(){return Self}}record(Self.read()===Self);function pinned(){var retained=4;return eval("log.push(retained)"),retained}pinned();function comments(){
 /*! retained return */
-return 5}comments();console.log(log.join("|"));
+return 5}comments(),console.log(log.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"check":{"fixture":"adjacentMotion"}}: check

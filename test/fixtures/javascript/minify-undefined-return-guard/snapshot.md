@@ -150,7 +150,7 @@ function get(e){if(e.active)return e}function select(e){if(e!==void 0)return e||
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"module"}: code
 
 ```
-function get(value){if(value.active)return value}function select(value){if(void 0!==value)return value||"empty"}console.log(get({get active(){return console.log("get"),!1}}),get({active:!0})),console.log(select(),select(0),select(3),[1,0].map(function(undefined){return undefined||2}));
+function get(value){if(value.active)return value}function select(value){if(value!==void 0)return value||"empty"}console.log(get({get active(){return console.log("get"),!1}}),get({active:!0}));console.log(select(),select(0),select(3),[1,0].map(function(undefined){return undefined||2}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module"}: code

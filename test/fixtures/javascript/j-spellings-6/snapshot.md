@@ -127,7 +127,7 @@ function log2(v){var r,shift;r=(v>65535)<<4;v>>>=r;shift=(v>255)<<3;v>>>=shift;r
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function log2(v){var r=(v>65535)<<4,shift;return v>>>=r,v>>>=shift=(v>255)<<3,r|=shift,r|v>>1}function keep(v){var a=v+1;return[a,a,v,v]}console.log(log2(65536),keep(1));
+function log2(v){var r=(65535<v)<<4,shift;return v>>>=r,v>>>=shift=(255<v)<<3,r|=shift,r|v>>1}function keep(v){var a=v+1;return[a,a,v,v]}console.log(log2(65536),keep(1));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true}: code

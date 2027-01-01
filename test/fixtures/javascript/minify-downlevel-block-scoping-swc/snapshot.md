@@ -373,13 +373,13 @@ function _type_of(o){return o&&o.constructor===Symbol?`symbol`:typeof o}for(var 
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-for(var o=[],r=0,t=3;r<t;r++)!function(r){if(r===1)return;var n=r*2;o.push(function(){return[r,n++,n].join()})}(r,t);console.log(`deep`);console.log(`inner`);console.log(`case`);console.log(`default`);for(var n=0;n<3;)!function(){var r=void 0,t=n++;if(t)r=t;o.push(function(){return String(r)})}();console.log(o.map(function(o){return o()}).join(`|`),function(){for(var o=0;o<5;o++){var r=function(o){var v=function(){return o};if(v()===3)return{v}}(o);if((r&&r.constructor===Symbol?`symbol`:typeof r)===`object`)return r.v}}()());try{throw 1}catch(o){console.log(2,o)}
+for(var r=[],o=0,n=3;o<n;o++)!function(o){if(o===1)return;var e=o*2;r.push(function(){return[o,e++,e].join()})}(o,n);console.log(`deep`);console.log(`inner`);console.log(`case`);console.log(`default`);for(var e=0;e<3;)!function(){var o=void 0,n=e++;if(n)o=n;r.push(function(){return String(o)})}();console.log(r.map(function(r){return r()}).join(`|`),function(){for(var r=0;r<5;r++){var o=function(r){var v=function(){return r};if(v()===3)return{v}}(r);if((o&&o.constructor===Symbol?`symbol`:typeof o)===`object`)return o.v}}()());try{throw 1}catch(r){console.log(2,r)}
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code
 
 ```
-function _type_of(obj){return obj&&typeof Symbol<"u"&&obj.constructor===Symbol?"symbol":typeof obj}for(var _loop=function(i,n){if(i===1)return"continue";var j=i*2;calls.push(function(){return[i,j++,j].join()})},_loop1=function(){var fresh=void 0,k=loop++;if(k)fresh=k;calls.push(function(){return String(fresh)})},calls=[],i=0,n=3;i<n;i++)_loop(i,n);var calls1="inner",calls2="deep";console.log(calls2),console.log(calls1);var find=function(){for(var i=0;i<5;i++){var _ret=function(i){var read=function(){return i};if(read()===3)return{v:read}}(i);if(_type_of(_ret)==="object")return _ret.v}},x="case";console.log(x);var x1="default";console.log(x1);for(var loop=0;loop<3;)_loop1();console.log(calls.map(function(call){return call()}).join("|"),find()());try{throw 1}catch(e){var f=e,_$e=2;console.log(_$e,f)}
+function _type_of(obj){return obj&&"u">typeof Symbol&&obj.constructor===Symbol?"symbol":typeof obj}for(var _loop=function(i,n){if(i===1)return"continue";var j=i*2;calls.push(function(){return[i,j++,j].join()})},_loop1=function(){var fresh=void 0,k=loop++;if(k)fresh=k;calls.push(function(){return String(fresh)})},calls=[],i=0,n=3;i<n;i++)_loop(i,n);var calls1="inner",calls2="deep";console.log(calls2);console.log(calls1);var find=function(){for(var i=0;i<5;i++){var _ret=function(i){var read=function(){return i};if(read()===3)return{v:read}}(i);if(_type_of(_ret)==="object")return _ret.v}},x="case";console.log(x);var x1="default";console.log(x1);for(var loop=0;loop<3;)_loop1();console.log(calls.map(function(call){return call()}).join("|"),find()());try{throw 1}catch(e){var f=e,_$e=2;console.log(_$e,f)}
 ```
 
 ## prints {"mode":"copy"}: code

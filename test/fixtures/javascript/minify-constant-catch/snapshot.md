@@ -191,7 +191,7 @@ function f(t){try{throw 0}catch(t){console.log(t,1)}}f(),console.log(1);function
 ## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"module":false,"ecma":2020}: code
 
 ```
-function f(n){console.log(0,1)}f(),console.log(1);function primitives(value){console.log(null,`object`,arguments.length),console.log(!1,typeof!1),console.log(`x`,`string`)}primitives(7);try{throw 3}catch(caught){console.log(caught)}
+function f(n){console.log(0,1)}f();console.log(1);function primitives(value){console.log(null,`object`,arguments.length);console.log(!1,typeof!1);console.log(`x`,`string`)}primitives(7);try{throw 3}catch(caught){console.log(caught)}
 ```
 
 ## prints {"mode":"copy"}: code

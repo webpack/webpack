@@ -84,7 +84,7 @@ function run(body){body()}run(()=>{let value;({[/a/.source]:value=/b/.source}={}
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-(()=>{let o;({a:o="b"}={}),console.log(o),({E:o}={E:"c"}),console.log(o)})();
+(()=>{let a;({a="b"}={}),console.log(a),({E:a}={E:"c"}),console.log(a)})();
 ```
 
 ## prints {"mode":"copy"}: code

@@ -75,7 +75,7 @@ const object={someprop:"ppppppppp",o:"o"};"someprop"in object;"someprop"in objec
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-const object={someprop:`ppppppppp`,o:`o`};`someprop`in object,`someprop`in object,object.hasOwnProperty(`someprop`),object.hasOwnProperty(`someprop`),console.log(Object.values(object));
+const object={someprop:`ppppppppp`,o:`o`};`someprop`in object;`someprop`in object;object.hasOwnProperty(`someprop`);object.hasOwnProperty(`someprop`);console.log(Object.values(object));
 ```
 
 ## prints {"mode":"copy"}: code

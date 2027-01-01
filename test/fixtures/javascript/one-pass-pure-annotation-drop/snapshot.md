@@ -176,16 +176,16 @@ var log=[];function a(v){return{x:function(){return this},y:v}}function b(){log.
 
 ```
 var log=[];function a(v){return{x:function(){return this},y:v}}function b(){return log.push("b"),2}function K(){}a(3),a(5).x();
-/*@__PURE__*/a(6).y;b();100<log.length;
+/*@__PURE__*/a(6).y;b();log.length>100;
 /*! kept */var kept=/*@__PURE__*/a(10);console.log(log.join(),kept.y,b());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"format":{"preserve_annotations":true,"comments":"all"}}: code
 
 ```
-var t=[];function e(t){return{x:function(){return this},y:t}}function n(){return t.push("b"),2}e(5).x();
-/*@__PURE__*/e(6).y;n();t.length>100;
-/*! kept */var r=/*@__PURE__*/e(10);console.log(t.join(),r.y,n());
+var a=[];function n(a){return{x:function(){return this},y:a}}function o(){return a.push("b"),2}n(5).x();
+/*@__PURE__*/n(6).y;o();a.length>100;
+/*! kept */var t=/*@__PURE__*/n(10);console.log(a.join(),t.y,o());
 ```
 
 ## prints {"mode":"copy"}: code

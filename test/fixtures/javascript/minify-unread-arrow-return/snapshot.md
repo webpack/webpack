@@ -145,13 +145,13 @@ globalThis.order=[];globalThis.track=globalThis.order.push.bind(globalThis.order
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":false}: code
 
 ```
-globalThis.order=[],globalThis.track=globalThis.order.push.bind(globalThis.order),globalThis.unread=function(){globalThis.track("first"),globalThis.track("before"),globalThis.track("after"),globalThis.track("kept")},console.log(JSON.stringify([globalThis.unread(1),globalThis.order]));
+globalThis.order=[];globalThis.track=globalThis.order.push.bind(globalThis.order);globalThis.unread=function(){globalThis.track("first");globalThis.track("before");globalThis.track("after");globalThis.track("kept")};console.log(JSON.stringify([globalThis.unread(1),globalThis.order]));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{}}: code
 
 ```
-globalThis.order=[],globalThis.track=globalThis.order.push.bind(globalThis.order),globalThis.unread=function(){globalThis.track("first"),globalThis.track("before"),globalThis.track("after"),globalThis.track("kept")},console.log(JSON.stringify([globalThis.unread(1),globalThis.order]));
+globalThis.order=[];globalThis.track=globalThis.order.push.bind(globalThis.order);globalThis.unread=function(){globalThis.track("first");globalThis.track("before");globalThis.track("after");globalThis.track("kept")};console.log(JSON.stringify([globalThis.unread(1),globalThis.order]));
 ```
 
 ## prints {"mode":"copy"}: code

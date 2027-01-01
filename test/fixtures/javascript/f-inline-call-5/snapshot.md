@@ -254,7 +254,7 @@ function a(x){(function(y){if(y===1)throw Error()})(x)}function b(x,z){function 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(x){if(x===1)throw Error()}function b(x,z){x&&g(z),h()}function c(x){!function(y){y&&g(()=>y)}(x)}function d(x){let q=x();g(q,q)}function e(x){g(2)}function f(x){x&&g(),h(),k(x)}globalThis.g=console.log;e(0);e(1);var key;for(key in{a:1,b:2})!function(captured){console.log(captured,globalThis.key="changed",captured)}(key);
+function a(x){if(x===1)throw Error()}function b(x,z){x&&g(z);h()}function c(x){!function(y){y&&g(()=>y)}(x)}function d(x){let q=x();g(q,q)}function e(x){g(2)}function f(x){x&&g();h();k(x)}globalThis.g=console.log;e(0);e(1);var key;for(key in{a:1,b:2})!function(captured){console.log(captured,globalThis.key="changed",captured)}(key);
 ```
 
 ## prints {"mode":"copy"}: code

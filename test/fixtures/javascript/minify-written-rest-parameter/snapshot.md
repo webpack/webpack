@@ -180,13 +180,13 @@ try {
 ## prints {"mode":"minify","compress":{"unused":false},"mangle":false}: code
 
 ```
-"use strict";!function(...rest){rest=console.log("rest write"),console.log("function")}(),((value,...rest)=>{rest=value,console.log("arrow")})(1);try{let instance=new class{constructor(value,...rest){rest=value,console.log("constructor")}}(2);console.log(typeof instance)}catch(error){console.log(error.name)}!function(value,...rest){console.log("read",rest=value)}(3),function(...rest){console.log("collected",rest.length)}(1,2);
+"use strict";!function(...rest){rest=console.log("rest write");console.log("function")}();((value,...rest)=>{rest=value;console.log("arrow")})(1);try{let instance=new class{constructor(value,...rest){rest=value;console.log("constructor")}}(2);console.log(typeof instance)}catch(error){console.log(error.name)}!function(value,...rest){console.log("read",rest=value)}(3);(function(...rest){console.log("collected",rest.length)})(1,2);
 ```
 
 ## prints {"mode":"minify","compress":{"unused":false,"passes":2},"mangle":true,"toplevel":true}: code
 
 ```
-"use strict";!function(...t){t=console.log("rest write"),console.log("function")}();((t,...e)=>{e=t,console.log("arrow")})(1);try{let t=new class{constructor(t,...e){e=t,console.log("constructor")}}(2);console.log(typeof t)}catch(t){console.log(t.name)}!function(t,...e){console.log("read",e=t)}(3),function(...t){console.log("collected",t.length)}(1,2);
+"use strict";!function(...t){t=console.log("rest write"),console.log("function")}(),((t,...e)=>{e=t,console.log("arrow")})(1);try{let t=new class{constructor(t,...e){e=t,console.log("constructor")}}(2);console.log(typeof t)}catch(t){console.log(t.name)}!function(t,...e){console.log("read",e=t)}(3),function(...t){console.log("collected",t.length)}(1,2);
 ```
 
 ## prints {"mode":"minify","compress":{"unused":false,"keep_fargs":false},"mangle":true,"format":{"semicolons":false}}: code

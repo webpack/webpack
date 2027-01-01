@@ -178,13 +178,13 @@ var log=[];function fail(){throw new Error("x")}function plain(){try{fail()}catc
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function fail(){throw Error("x")}function plain(){try{fail()}catch(error){log.push(1),log.push(error.message)}}function folded(){try{fail()}catch(error){log.push(2);{let size=log.length;log.push(size)}}}function shadowed(){try{fail()}catch(error){log.push("inner","string"),log.push(error.message)}}plain(),folded(),shadowed(),console.log(log);
+var log=[];function fail(){throw Error("x")}function plain(){try{fail()}catch(error){log.push(1);log.push(error.message)}}function folded(){try{fail()}catch(error){log.push(2);{let size=log.length;log.push(size)}}}function shadowed(){try{fail()}catch(error){log.push("inner","string");log.push(error.message)}}plain();folded();shadowed();console.log(log);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function fail(){throw Error("x")}function plain(){try{fail()}catch(r){log.push(1),log.push(r.message)}}function folded(){try{fail()}catch(r){log.push(2);{let r=log.length;log.push(r)}}}function shadowed(){try{fail()}catch(r){log.push("inner","string"),log.push(r.message)}}plain(),folded(),shadowed(),console.log(log);
+var log=[];function fail(){throw Error("x")}function plain(){try{fail()}catch(r){log.push(1);log.push(r.message)}}function folded(){try{fail()}catch(r){log.push(2);{let r=log.length;log.push(r)}}}function shadowed(){try{fail()}catch(r){log.push("inner","string");log.push(r.message)}}plain();folded();shadowed();console.log(log);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -5,16 +5,8 @@
 		"why": "a `#__NO_SIDE_EFFECTS__` annotation states the calls it marks may be dropped, so the calls the fixture logs are dropped by contract"
 	},
 	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-	},
-	{
 		"relation": "second pass",
-		"contains": "var i=function(e){return r.push(e),e};function o(e){r.push(e)}function",
+		"contains": "var i=function(o){return n.push(o),o};function a(o){n.push(o)}function",
 		"presets": [
 			"default"
 		],

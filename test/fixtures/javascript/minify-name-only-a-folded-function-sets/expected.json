@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(()=>{n=1})(),n?\"set\":\"unset\"))()),e(function(){let n;return function(",
+		"contains": ",e((n=>((()=>{n=1})(),n?\"set\":\"unset\"))()),e(function(){let n;return f",
 		"presets": [
 			"default"
 		],

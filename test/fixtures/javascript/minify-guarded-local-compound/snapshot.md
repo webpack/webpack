@@ -238,19 +238,19 @@ function guarded(value,step,report){if(value)value+=step;report(value)}function 
 ## prints {"compress":{"defaults":false,"conditionals":true,"sequences":true},"mangle":false,"module":false,"sourceType":"script","mode":"minify"}: code
 
 ```
-function guarded(value,step,report){value&&(value+=step),report(value)}function logical(value,step,report){value&&(value+=step),report(value)}function chosen(value,step,report){value?value+=step:value--,report(value)}for(let value of[0,2,"","x",0n,2n]){let step="bigint"==typeof value?3n:3;guarded(value,step,console.log);logical(value,step,console.log);chosen(value,step,console.log)}const converted={valueOf:()=>(console.log("convert"),4)};guarded(converted,3,console.log);logical(converted,3,console.log);for(let value of[Symbol("operand"),{valueOf(){throw Error("stop")}}])try{guarded(value,1,console.log)}catch(error){console.log(error.name)}
+function guarded(value,step,report){value&&(value+=step),report(value)}function logical(value,step,report){value&&(value+=step),report(value)}function chosen(value,step,report){value?value+=step:value--,report(value)}for(let value of[0,2,"","x",0n,2n]){let step="bigint"==typeof value?3n:3;guarded(value,step,console.log),logical(value,step,console.log),chosen(value,step,console.log)}const converted={valueOf:()=>(console.log("convert"),4)};guarded(converted,3,console.log),logical(converted,3,console.log);for(let value of[Symbol("operand"),{valueOf(){throw Error("stop")}}])try{guarded(value,1,console.log)}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"sequences":true},"mangle":false}: code
 
 ```
-function guarded(value,step,report){value&&(value+=step),report(value)}function logical(value,step,report){value&&(value+=step),report(value)}function chosen(value,step,report){value?value+=step:value--,report(value)}for(let value of[0,2,"","x",0n,2n]){let step="bigint"==typeof value?3n:3;guarded(value,step,console.log);logical(value,step,console.log);chosen(value,step,console.log)}const converted={valueOf:()=>(console.log("convert"),4)};guarded(converted,3,console.log);logical(converted,3,console.log);for(let value of[Symbol("operand"),{valueOf(){throw Error("stop")}}])try{guarded(value,1,console.log)}catch(error){console.log(error.name)}
+function guarded(value,step,report){value&&(value+=step),report(value)}function logical(value,step,report){value&&(value+=step),report(value)}function chosen(value,step,report){value?value+=step:value--,report(value)}for(let value of[0,2,"","x",0n,2n]){let step="bigint"==typeof value?3n:3;guarded(value,step,console.log),logical(value,step,console.log),chosen(value,step,console.log)}const converted={valueOf:()=>(console.log("convert"),4)};guarded(converted,3,console.log),logical(converted,3,console.log);for(let value of[Symbol("operand"),{valueOf(){throw Error("stop")}}])try{guarded(value,1,console.log)}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"sequences":true},"mangle":false,"map":true}: code
 
 ```
-function guarded(value,step,report){value&&(value+=step),report(value)}function logical(value,step,report){value&&(value+=step),report(value)}function chosen(value,step,report){value?value+=step:value--,report(value)}for(let value of[0,2,"","x",0n,2n]){let step="bigint"==typeof value?3n:3;guarded(value,step,console.log);logical(value,step,console.log);chosen(value,step,console.log)}const converted={valueOf:()=>(console.log("convert"),4)};guarded(converted,3,console.log);logical(converted,3,console.log);for(let value of[Symbol("operand"),{valueOf(){throw Error("stop")}}])try{guarded(value,1,console.log)}catch(error){console.log(error.name)}
+function guarded(value,step,report){value&&(value+=step),report(value)}function logical(value,step,report){value&&(value+=step),report(value)}function chosen(value,step,report){value?value+=step:value--,report(value)}for(let value of[0,2,"","x",0n,2n]){let step="bigint"==typeof value?3n:3;guarded(value,step,console.log),logical(value,step,console.log),chosen(value,step,console.log)}const converted={valueOf:()=>(console.log("convert"),4)};guarded(converted,3,console.log),logical(converted,3,console.log);for(let value of[Symbol("operand"),{valueOf(){throw Error("stop")}}])try{guarded(value,1,console.log)}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"sequences":true},"mangle":false,"map":true}: map
@@ -310,11 +310,11 @@ function guarded(value,step,report){value&&(value+=step),report(value)}function 
 1:290 guarded( <- 18:1 guarded
 1:298 value, <- 18:9 value
 1:304 step, <- 18:16 step
-1:309 console.log); <- 18:22 console
+1:309 console.log), <- 18:22 console
 1:322 logical( <- 19:1 logical
 1:330 value, <- 19:9 value
 1:336 step, <- 19:16 step
-1:341 console.log); <- 19:22 console
+1:341 console.log), <- 19:22 console
 1:354 chosen( <- 20:1 chosen
 1:361 value, <- 20:8 value
 1:367 step, <- 20:15 step
@@ -331,7 +331,7 @@ function guarded(value,step,report){value&&(value+=step),report(value)}function 
 1:442 guarded( <- 29:0 guarded
 1:450 converted, <- 29:8 converted
 1:460 3, <- 29:19
-1:462 console.log); <- 29:22 console
+1:462 console.log), <- 29:22 console
 1:475 logical( <- 30:0 logical
 1:483 converted, <- 30:8 converted
 1:493 3, <- 30:19

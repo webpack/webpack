@@ -207,7 +207,7 @@ var events=[],object={value:4,get read(){return events.push("get"),function(othe
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var e=[],s={value:4,get read(){return e.push("get"),function(o){"use strict";return e.push(this===s?"object":this===void 0?"none":"other"),o+(this?this.value:0)}}};function o(){return e.push("argument"),2}console.log(s.read(o())),console.log((0,s.read)(o())),console.log(s.read.call({value:8},o()));var n=s.read.bind(s,3);s.value=5,console.log(n(),n.call({value:20})),console.log(e.join("|"));
+var e=[],s={value:4,get read(){return e.push("get"),function(o){"use strict";return e.push(this!==s?this!==void 0?"other":"none":"object"),o+(this?this.value:0)}}};function o(){return e.push("argument"),2}console.log(s.read(o())),console.log((0,s.read)(o())),console.log(s.read.call({value:8},o()));var n=s.read.bind(s,3);s.value=5,console.log(n(),n.call({value:20})),console.log(e.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
@@ -255,7 +255,7 @@ var events=[],object={value:4,get read(){return events.push("get"),function(e){"
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
 
 ```
-var e=[],s={value:4,get read(){return e.push("get"),function(o){return e.push(this===s?"object":this===void 0?"none":"other"),o+(this?this.value:0)}}};function o(){return e.push("argument"),2}console.log(s.read(o())),console.log((0,s.read)(o())),console.log(s.read.call({value:8},o()));var n=s.read.bind(s,3);s.value=5,console.log(n(),n.call({value:20})),console.log(e.join("|"));
+var e=[],s={value:4,get read(){return e.push("get"),function(o){return e.push(this!==s?this!==void 0?"other":"none":"object"),o+(this?this.value:0)}}};function o(){return e.push("argument"),2}console.log(s.read(o()));console.log((0,s.read)(o()));console.log(s.read.call({value:8},o()));var n=s.read.bind(s,3);s.value=5;console.log(n(),n.call({value:20}));console.log(e.join("|"));
 ```
 
 ## prints {"mode":"copy"}: code

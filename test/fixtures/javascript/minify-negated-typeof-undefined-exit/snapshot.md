@@ -242,7 +242,7 @@ var log=[];function hit(o){return log.push("hit"+String(o)),!0}function other(o)
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var t=[];function e(e){return t.push("hit"+String(e)),!0}function n(e){return t.push("other"+String(e)),!1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(r){t.push(String(function(t){if(t!==void 0)e(t),n(t)}(r))),t.push(String(function(t){if(t===void 0)e(t),n(t)}(r))),t.push(String(function(t){if(t===void 0)return e(t);n(t)}(r))),t.push(String(function(t){for(;t===void 0;)t=e(t);return t}(r)))}),console.log(t.join());
+var t=[];function e(e){return t.push("hit"+String(e)),!0}function o(e){return t.push("other"+String(e)),!1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(r){t.push(String(function(t){if(t!==void 0)e(t),o(t)}(r))),t.push(String(function(t){if(t===void 0)e(t),o(t)}(r))),t.push(String(function(t){if(t===void 0)return e(t);o(t)}(r))),t.push(String(function(t){for(;t===void 0;)t=e(t);return t}(r)))}),console.log(t.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";myForm.querySelector(\"input[name=foo]\");obj?.prop;obj?.[expr];func?.(",
+		"contains": "&&a),a=()=>({}.b()&&a),{}.a().b(),{a:1}.entries(),new(foo?.bar),new(fo",
 		"presets": [
 			"default"
 		],

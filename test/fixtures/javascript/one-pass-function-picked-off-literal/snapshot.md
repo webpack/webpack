@@ -244,7 +244,7 @@ function later(run){run()}later(()=>console.log("arrow"));later(function(){conso
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function later(e){e()}later(()=>console.log("arrow"));later(function(){console.log(typeof this)});later(function(){console.log("named")});console.log({read:()=>1}.read.name);var assigned={read:()=>2}.read;function returned(){return()=>3}console.log(assigned(),assigned.name);console.log(returned()());console.log({method(){return this.value},value:5}.method());new function(){console.log("made")};var opened={read:function(){return 6}}.read;console.log(opened());
+function later(f){f()}later(()=>console.log("arrow"));later(function(){console.log(typeof this)});later(function(){console.log("named")});console.log({read:()=>1}.read.name);var assigned={read:()=>2}.read;function returned(){return()=>3}console.log(assigned(),assigned.name);console.log(returned()());console.log({method(){return this.value},value:5}.method());new function(){console.log("made")};var opened={read:function(){return 6}}.read;console.log(opened());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"keep_fnames":true,"keep_classnames":true}: code

@@ -317,7 +317,7 @@ return callback(1)}
 /*! @license return choice middle */
 return callback(other?2:3)}function commentsElse(test,callback){if(test)return callback(4);else{return callback(5);
 /*! @preserve return choice tail */
-}}function callback(value){return console.log("callback",value),value}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver);chain(!1,!0,effect,callback);chain(!1,!1,effect,callback);comments(console.test,console.other,callback);commentsElse(console.test,callback);
+}}function callback(value){return console.log("callback",value),value}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver),chain(!1,!0,effect,callback),chain(!1,!1,effect,callback),comments(console.test,console.other,callback),commentsElse(console.test,callback);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
@@ -329,7 +329,7 @@ return t(1)}
 /*! @license return choice middle */
 return t(c?2:3)}function commentsElse(e,c){if(e)return c(4);else{return c(5);
 /*! @preserve return choice tail */
-}}function callback(e){return console.log("callback",e),e}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver);chain(!1,!0,effect,callback);chain(!1,!1,effect,callback);comments(console.test,console.other,callback);commentsElse(console.test,callback);
+}}function callback(e){return console.log("callback",e),e}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver),chain(!1,!0,effect,callback),chain(!1,!1,effect,callback),comments(console.test,console.other,callback),commentsElse(console.test,callback);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":true}}: code
@@ -341,7 +341,7 @@ return callback(1)}
 /*! @license return choice middle */
 return callback(other?2:3)}function commentsElse(test,callback){if(test)return callback(4);else{return callback(5);
 /*! @preserve return choice tail */
-}}function callback(value){return console.log("callback",value),value}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver);chain(!1,!0,effect,callback);chain(!1,!1,effect,callback);comments(console.test,console.other,callback);commentsElse(console.test,callback);
+}}function callback(value){return console.log("callback",value),value}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver),chain(!1,!0,effect,callback),chain(!1,!1,effect,callback),comments(console.test,console.other,callback),commentsElse(console.test,callback);
 ```
 
 ## prints {"mode":"minify","compress":{"conditionals":false},"mangle":false}: code
@@ -353,7 +353,7 @@ return callback(1)}
 /*! @license return choice middle */
 if(other)return callback(2);return callback(3)}function commentsElse(test,callback){if(test)return callback(4);else{return callback(5);
 /*! @preserve return choice tail */
-}}function callback(value){return console.log("callback",value),value}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver);chain(!1,!0,effect,callback);chain(!1,!1,effect,callback);comments(console.test,console.other,callback);commentsElse(console.test,callback);
+}}function callback(value){return console.log("callback",value),value}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver),chain(!1,!0,effect,callback),chain(!1,!1,effect,callback),comments(console.test,console.other,callback),commentsElse(console.test,callback);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":{"fixture":"everyComment"}}}: code
@@ -365,7 +365,7 @@ return callback(1)}
 /*! @license return choice middle */
 if(other)return callback(2);return callback(3)}function commentsElse(test,callback){if(test)return callback(4);else{return callback(5);
 /*! @preserve return choice tail */
-}}function callback(value){return console.log("callback",value),value}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver);chain(!1,!0,effect,callback);chain(!1,!1,effect,callback);comments(console.test,console.other,callback);commentsElse(console.test,callback);
+}}function callback(value){return console.log("callback",value),value}function effect(){console.log("effect")}console.log(choose(!0,callback,1,2),choose(!1,callback,1,2));var receiver={};console.log(shared.call(receiver,!0,effect)===receiver,shared.call(receiver,!1,effect)===receiver,elseShared.call(receiver,!0,effect)===receiver,elseShared.call(receiver,!1,effect)===receiver),chain(!1,!0,effect,callback),chain(!1,!1,effect,callback),comments(console.test,console.other,callback),commentsElse(console.test,callback);
 ```
 
 ## prints {"mode":"copy"}: code

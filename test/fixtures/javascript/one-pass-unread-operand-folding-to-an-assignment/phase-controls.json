@@ -203,11 +203,11 @@
 			"compress": {},
 			"mangle": false
 		},
-		"first": "var callback=function(){var b=0;b=1,console.log(b)};console.log(callback.toString()),callback();",
+		"first": "var callback=function(){var b=0;b=1;console.log(b)};console.log(callback.toString());callback();",
 		"next": "var callback=function(){console.log(1)};console.log(callback.toString()),callback();",
-		"plain": "var callback=function(){var b=0;b=1,console.log(b)};console.log(callback.toString()),callback();",
-		"renamed": "var l=function(){var l=0;l=1,console.log(l)};console.log(l.toString()),l();",
-		"renamePlain": "var l=function(){var l=0;l=1,console.log(l)};console.log(l.toString()),l();"
+		"plain": "var callback=function(){var b=0;b=1;console.log(b)};console.log(callback.toString());callback();",
+		"renamed": "var l=function(){var l=0;l=1;console.log(l)};console.log(l.toString());l();",
+		"renamePlain": "var l=function(){var l=0;l=1;console.log(l)};console.log(l.toString());l();"
 	},
 	{
 		"name": "quoted-callback",

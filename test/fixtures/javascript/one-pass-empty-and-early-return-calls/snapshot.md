@@ -227,11 +227,11 @@ var log=[];function empty(){}empty(),empty(log.push("argument")),console.log((em
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var log=[];function empty(){}log.push("argument");console.log(!0,log.join());function replaced(replacement){replacement("replaced")}function recurse(n){return n>0?recurse(n-1):n}replaced(function(value){log.push(value)});console.log(log.join());log.push("undefined");log.push(!1);console.log(log.join());console.log(recurse(3));var result="FAIL";result="PASS";console.log(result);log.push("live"),function(){log.push("ran")}();console.log(log.join());
+var log=[];function empty(){}log.push("argument");console.log(!0,log.join());function replaced(replacement){replacement("replaced")}function recurse(n){return n>0?recurse(n-1):n}replaced(function(value){log.push(value)});console.log(log.join());log.push("undefined");log.push(!1);console.log(log.join());console.log(recurse(3));var result="FAIL";result="PASS";console.log(result);log.push("live");(function(){log.push("ran")})();console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"ie8":true},"mangle":false}: code
 
 ```
-var log=[];function empty(){}empty();empty(log.push("argument"));console.log((empty(),!0),log.join());function replaced(replacement){replacement("replaced")}function recurse(n){return n>0?recurse(n-1):n}replaced(function(value){log.push(value)});console.log(log.join()),function(missing){log.push(String(missing))}();log.push(!1);console.log(log.join());console.log(recurse(3));var result="FAIL";result="PASS";console.log(result);log.push("live");log.push("ran");console.log(log.join());
+var log=[];function empty(){}empty();empty(log.push("argument"));console.log((empty(),!0),log.join());function replaced(replacement){replacement("replaced")}function recurse(n){return n>0?recurse(n-1):n}replaced(function(value){log.push(value)});console.log(log.join());(function(missing){log.push(String(missing))})();log.push(!1);console.log(log.join());console.log(recurse(3));var result="FAIL";result="PASS";console.log(result);log.push("live");log.push("ran");console.log(log.join());
 ```

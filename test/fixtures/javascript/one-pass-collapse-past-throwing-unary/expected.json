@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(){n(),+1n}()}catch(n){t.push(n.name)}t.push(n());try{+1n,n()",
+		"contains": ";+1n}catch(n){t.push(n.name)}try{!function(){n();+1n}()}catch(n){t.pus",
 		"presets": [
 			"default"
 		],

@@ -17,7 +17,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";switch(0){case 0:if(say(0))break}t(0),t(1),function*(){ /*! kept */ }",
+		"contains": ";switch(0){case 0:if(say(0))break}s(0),s(1),function*(){ /*! kept */ }",
 		"presets": [
 			"default"
 		],

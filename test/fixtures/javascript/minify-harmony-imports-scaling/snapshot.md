@@ -61,7 +61,7 @@ var log=[];function load(id){return{id:id}}load.n=function(module){return functi
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function load(id){return{id:id}}load.n=function(module){return function(){return module.id}},function(){var module0=load(0),module0Default=load.n(module0);log.push(module0Default());var module1=load(1),module1Default=load.n(module1);log.push(module1Default());var module2=load(2),module2Default=load.n(module2);log.push(module2Default())}();console.log(log.join(","));
+var log=[];function load(id){return{id:id}}load.n=function(module){return function(){return module.id}},function(){var module0=load(0),module0Default=load.n(module0);log.push(module0Default());var module1=load(1),module1Default=load.n(module1);log.push(module1Default());var module2=load(2),module2Default=load.n(module2);log.push(module2Default())}(),console.log(log.join(","));
 ```
 
 ## prints {"mode":"copy"}: code

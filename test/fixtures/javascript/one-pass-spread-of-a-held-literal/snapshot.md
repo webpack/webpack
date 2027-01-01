@@ -148,7 +148,7 @@ var values=[4,5,6],unused=[1,2,...values,7],once=[1,2];[...once];var object={a:1
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"sourceType":"script","module":false}: code
 
 ```
-try{[...later]}catch(n){console.log("unset")}var later=[1];({...{get a(){return console.log("getter"),1}}}),console.log("done");
+try{[...later]}catch(a){console.log("unset")}var later=[1];({...{get a(){return console.log("getter"),1}}}),console.log("done");
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"sourceType":"module","module":true}: code

@@ -234,13 +234,13 @@ const log=[];const attempt=run=>{try{run()}catch(error){log.push(error.name)}};a
 ## prints {"mode":"minify","compress":{"unsafe":true,"pure_conversions":false},"mangle":true}: code
 
 ```
-const log=[],attempt=t=>{try{t()}catch(t){log.push(t.name)}};attempt(()=>{t;let t=0});attempt(()=>{t,log.push(1);let t=0;log.push(0)});attempt(()=>{new function(){t};let t=0});attempt(()=>{new class{constructor(){t}};let t=0});attempt(()=>{t;let t=0});attempt(()=>{log.push(5)});console.log(log.join());
+const log=[],attempt=t=>{try{t()}catch(t){log.push(t.name)}};attempt(()=>{t;let t=0});attempt(()=>{t;log.push(1);let t=0;log.push(0)});attempt(()=>{new function(){t};let t=0});attempt(()=>{new class{constructor(){t}};let t=0});attempt(()=>{t;let t=0});attempt(()=>{log.push(5)});console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":true}: code
 
 ```
-const log=[],attempt=t=>{try{t()}catch(t){log.push(t.name)}};attempt(()=>{t;let t=0});attempt(()=>{t,log.push(1);let t=0;log.push(0)});attempt(()=>{new function(){t};let t=0});attempt(()=>{new class{constructor(){t}};let t=0});attempt(()=>{t;let t=0});attempt(()=>{log.push(5)});console.log(log.join());
+const log=[],attempt=t=>{try{t()}catch(t){log.push(t.name)}};attempt(()=>{t;let t=0});attempt(()=>{t;log.push(1);let t=0;log.push(0)});attempt(()=>{new function(){t};let t=0});attempt(()=>{new class{constructor(){t}};let t=0});attempt(()=>{t;let t=0});attempt(()=>{log.push(5)});console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -263,7 +263,7 @@ function update(tag,payload,state,flags){var next=state;a:switch(tag){case 3:fla
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-function a(a,t,e,l){var s=e;a:switch(a){case 3:l.value=l.value&-65537|128;case 0:if((s="function"==typeof(l=t)?l.call(null,e,s):l)==null)break a;e=Object.assign({},e,s);break a;case 2:e=null}return e}console.log(JSON.stringify(a(0,{a:1},{b:2},{})));console.log(JSON.stringify(a(3,{a:1},{b:2},{value:0})));console.log(JSON.stringify(a(0,function(a){return{c:a.b}},{b:2},{})));console.log(JSON.stringify(a(0,null,{b:2},{})));console.log(JSON.stringify(a(2,{a:1},{b:2},{})));
+function a(a,r,e,l){var s=e;a:switch(a){case 3:l.value=l.value&-65537|128;case 0:if((s="function"==typeof(l=r)?l.call(null,e,s):l)==null)break a;e=Object.assign({},e,s);break a;case 2:e=null}return e}console.log(JSON.stringify(a(0,{a:1},{b:2},{}))),console.log(JSON.stringify(a(3,{a:1},{b:2},{value:0}))),console.log(JSON.stringify(a(0,function(a){return{c:a.b}},{b:2},{}))),console.log(JSON.stringify(a(0,null,{b:2},{}))),console.log(JSON.stringify(a(2,{a:1},{b:2},{})));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

@@ -175,10 +175,10 @@ default:console.log("after notice")}}catch(e){console.log(e.name)}
 for(var selected=0;selected<3;selected++)try{switch(selected){case 0:console.log("zero")
 default:console.log("fallback")
 break
-case 1:console.log("one",selected)}}catch(s){console.log(s.name)}try{switch(0){case 0:console.log("notice")
+case 1:console.log("one",selected)}}catch(e){console.log(e.name)}try{switch(0){case 0:console.log("notice")
 
 ;/* @license retained declaration notice */
-default:console.log("after notice")}}catch(s){console.log(s.name)}
+default:console.log("after notice")}}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"copy"}: code

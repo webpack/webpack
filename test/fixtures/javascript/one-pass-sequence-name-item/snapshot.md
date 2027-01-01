@@ -240,7 +240,7 @@ function log(){console.log.apply(console,arguments)}function pair(a){return log(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function log(){console.log.apply(console,arguments)}function pair(a){return log(a,1),[a,1]}console.log(pair(1),pair(2));function declared(a){log(a,a)}declared(3);declared(4);function written(a){log("set"),log(a,void 0)}written(6);written(7);function closure(a){log(a,8),log(void 0)}closure(9);closure(10);function evaluated(a){var b,c=11;eval("b = 12"),log(a,c,b)}evaluated(13);evaluated(14);
+function log(){console.log.apply(console,arguments)}function pair(a){return log(a,1),[a,1]}console.log(pair(1),pair(2));function declared(a){log(a,a)}declared(3);declared(4);function written(a){log("set");log(a,void 0)}written(6);written(7);function closure(a){log(a,8);log(void 0)}closure(9);closure(10);function evaluated(a){var b,c=11;eval("b = 12");log(a,c,b)}evaluated(13);evaluated(14);
 ```
 
 ## prints {"mode":"copy"}: code

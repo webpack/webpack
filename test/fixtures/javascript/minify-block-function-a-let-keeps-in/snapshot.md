@@ -287,7 +287,7 @@ globalThis.held="global";const log=[],note=o=>log.push(String(o));function inSwi
 ## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":{"keepFnames":true}}: code
 
 ```
-globalThis.held="global";const log=[];const note=t=>log.push(String(t));function inSwitch(t){{let held=4;switch(t){case 1:function held(){return 7}note(held())}}note(held)}function inBlock(t){{const held=t;note(held);{function held(){return 8}note(held()+held())}}note(typeof held)}function inLoop(t){for(const held of t){{note(held()+held());function held(){return 9}}}note(held)}function inCatch(t){try{throw{held:5}}catch({held}){switch(t){case 1:function held(){return 6}note(held())}}note(held)}for(const t of[1,2]){inSwitch(t);inBlock(t);inLoop([t]);inCatch(t)}console.log(log.join());
+globalThis.held="global";const log=[];const note=n=>log.push(String(n));function inSwitch(n){{let held=4;switch(n){case 1:function held(){return 7}note(held())}}note(held)}function inBlock(n){{const held=n;note(held);{function held(){return 8}note(held()+held())}}note(typeof held)}function inLoop(n){for(const held of n){{note(held()+held());function held(){return 9}}}note(held)}function inCatch(n){try{throw{held:5}}catch({held}){switch(n){case 1:function held(){return 6}note(held())}}note(held)}for(const n of[1,2]){inSwitch(n);inBlock(n);inLoop([n]);inCatch(n)}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"reserved":["held"]}}: code

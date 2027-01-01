@@ -249,13 +249,13 @@ function record(value){return{live:function(arg){return value+arg},dead:function
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-function record(n){return{live:function(r){return n+r},dead:function(n){return n}}}var result=record(`R`);function nested(n){return function(n){return function(r){return n+r}}}function structural(n){var r=n;return function(){return 7+r}}function caught(n){try{throw 4}catch(e){var r=e;return function(){return r+n}}}function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(result.live(`L`),result.dead(`D`)),console.log(nested(99)(1)(2)),console.log(structural(3)()),console.log(caught(6)()),console.log(pinned(5)(6));
+function record(a){return{live:function(r){return a+r},dead:function(a){return a}}}var result=record(`R`);function nested(a){return function(a){return function(r){return a+r}}}function structural(a){var r=a;return function(){return 7+r}}function caught(a){try{throw 4}catch(e){var r=e;return function(){return r+a}}}function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(result.live(`L`),result.dead(`D`)),console.log(nested(99)(1)(2)),console.log(structural(3)()),console.log(caught(6)()),console.log(pinned(5)(6));
 ```
 
 ## prints {"compress":false,"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-function record(t){return{live:function(e){return t+e},dead:function(e){if(false)return t;return e}}}var result=record("R");console.log(result.live("L"),result.dead("D"));function nested(t){return function(e){if(false)console.log(t);return function(t){return e+t}}}console.log(nested(99)(1)(2));function structural(t){var e;{let r=7;var n=t;e=function(){return r+n}}return e}console.log(structural(3)());function caught(t){try{throw 4}catch(n){var e=n;return function(){return e+t}}}console.log(caught(6)());function pinned(value){return function(arg){return eval("value")+arg}}console.log(pinned(5)(6));
+function record(r){return{live:function(e){return r+e},dead:function(e){if(false)return r;return e}}}var result=record("R");console.log(result.live("L"),result.dead("D"));function nested(r){return function(e){if(false)console.log(r);return function(r){return e+r}}}console.log(nested(99)(1)(2));function structural(r){var e;{let t=7;var n=r;e=function(){return t+n}}return e}console.log(structural(3)());function caught(r){try{throw 4}catch(n){var e=n;return function(){return e+r}}}console.log(caught(6)());function pinned(value){return function(arg){return eval("value")+arg}}console.log(pinned(5)(6));
 ```
 
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code
@@ -267,7 +267,7 @@ function record(value){return{live:function(arg){return value+arg},dead:function
 ## prints {"mode":"minify","compress":true,"mangle":true,"ecma":2020}: code
 
 ```
-function record(n){return{live:function(r){return n+r},dead:function(n){return n}}}var result=record(`R`);function nested(n){return function(n){return function(r){return n+r}}}function structural(n){var r=n;return function(){return 7+r}}function caught(n){try{throw 4}catch(e){var r=e;return function(){return r+n}}}function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(result.live(`L`),result.dead(`D`)),console.log(nested(99)(1)(2)),console.log(structural(3)()),console.log(caught(6)()),console.log(pinned(5)(6));
+function record(a){return{live:function(r){return a+r},dead:function(a){return a}}}var result=record(`R`);function nested(a){return function(a){return function(r){return a+r}}}function structural(a){var r=a;return function(){return 7+r}}function caught(a){try{throw 4}catch(e){var r=e;return function(){return r+a}}}function pinned(value){return function(arg){return eval(`value`)+arg}}console.log(result.live(`L`),result.dead(`D`)),console.log(nested(99)(1)(2)),console.log(structural(3)()),console.log(caught(6)()),console.log(pinned(5)(6));
 ```
 
 ## prints {"mode":"copy"}: code

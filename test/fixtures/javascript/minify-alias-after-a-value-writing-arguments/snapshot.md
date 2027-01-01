@@ -125,7 +125,7 @@ function use(value){console.log(value)}console.mapped=function(callback,index){v
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function use(value){console.log(value)}console.mapped=function(callback,index){var args=arguments;return index.valueOf=function(){args[0]=use},index};function run(a){use(a),use(a+1),use("shadow")}run(1),run(0<console.mapped(use,{}));
+function use(value){console.log(value)}console.mapped=function(callback,index){var args=arguments;return index.valueOf=function(){args[0]=use},index};function run(a){use(a);use(a+1);use("shadow")}run(1);run(console.mapped(use,{})>0);
 ```
 
 ## prints {"mode":"copy"}: code

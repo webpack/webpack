@@ -977,11 +977,11 @@
     "sourceEquivalent": false,
     "requiresStable": false,
     "control": {
-      "first": "console.log(\"positive\",function(o){\n/* ordinary retained body comment */\nfor(;o<3;o++)break;return o}(0));",
-      "next": "console.log(\"positive\",function(){\n/* ordinary retained body comment */\nfor(;;o++)break;return 0}());",
-      "plain": "console.log(\"positive\",function(o){\n/* ordinary retained body comment */\nfor(;o<3;o++)break;return o}(0));",
-      "renamed": "console.log(\"positive\",function(o){\n/* ordinary retained body comment */\nfor(;o<3;o++)break;return o}(0));",
-      "renamePlain": "console.log(\"positive\",function(o){\n/* ordinary retained body comment */\nfor(;o<3;o++)break;return o}(0));"
+      "first": "console.log(\"positive\",function(n){\n/* ordinary retained body comment */\nfor(;n<3;n++)break;return n}(0));",
+      "next": "console.log(\"positive\",function(){\n/* ordinary retained body comment */\nfor(;;n++)break;return 0}());",
+      "plain": "console.log(\"positive\",function(n){\n/* ordinary retained body comment */\nfor(;n<3;n++)break;return n}(0));",
+      "renamed": "console.log(\"positive\",function(n){\n/* ordinary retained body comment */\nfor(;n<3;n++)break;return n}(0));",
+      "renamePlain": "console.log(\"positive\",function(n){\n/* ordinary retained body comment */\nfor(;n<3;n++)break;return n}(0));"
     }
   },
   {

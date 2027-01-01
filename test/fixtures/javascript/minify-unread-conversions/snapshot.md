@@ -252,13 +252,13 @@ const log=[];const make=(name,value)=>({valueOf(){log.push(name);return value}})
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-const log=[],make=(n,e)=>({valueOf:()=>(log.push(n),e)});function unread(n,e){return log.length}function read(n){let e=log.length;return[n==1,e,log.length].join()}function throws(n){try{n()}catch(n){return n.name}}const undefinedOnes=(n,e)=>[n===void 0,e.c!==void 0,"u"<typeof missing];console.log(unread(1,2),read(make("read",1)),undefinedOnes(void 0,{}).join());console.log(throws(()=>{class n{static["prototype"](){}}}));console.log(throws(()=>{class n{static["prototype"](){}}}));
+const log=[],make=(n,t)=>({valueOf:()=>(log.push(n),t)});function unread(n,t){return log.length}function read(n){let t=log.length;return[n==1,t,log.length].join()}function throws(n){try{n()}catch(n){return n.name}}const undefinedOnes=(n,t)=>[n===void 0,t.c!==void 0,typeof missing>"u"];console.log(unread(1,2),read(make("read",1)),undefinedOnes(void 0,{}).join());console.log(throws(()=>{class n{static["prototype"](){}}}));console.log(throws(()=>{class n{static["prototype"](){}}}));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_conversions":false,"typeofs":false},"mangle":true}: code
 
 ```
-const log=[],make=(n,e)=>({valueOf:()=>(log.push(n),e)});function unread(n,e){1==n,n<e,n-e;class r{[n](){}static[e]=1}return log.length}function read(n){let e=log.length;return[1==n,e,log.length].join()}function throws(n){try{n()}catch(n){return n.name}}const undefinedOnes=(n,e)=>[typeof n>"u",typeof e.c<"u",typeof missing>"u"];console.log(unread(1,2),read(make("read",1)),undefinedOnes(void 0,{}).join());console.log(throws(()=>{class n{static["prototype"](){}}}));console.log(throws(()=>{class n{static["prototype"](){}}}));
+const log=[],make=(n,t)=>({valueOf:()=>(log.push(n),t)});function unread(n,t){n==1,n<t,n-t;class r{[n](){}static[t]=1}return log.length}function read(n){let t=log.length;return[n==1,t,log.length].join()}function throws(n){try{n()}catch(n){return n.name}}const undefinedOnes=(n,t)=>["u"<typeof n,"u">typeof t.c,"u"<typeof missing];console.log(unread(1,2),read(make("read",1)),undefinedOnes(void 0,{}).join()),console.log(throws(()=>{class n{static["prototype"](){}}})),console.log(throws(()=>{class n{static["prototype"](){}}}));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -202,7 +202,7 @@ function show(value){console.log(String(value));return value}function returned()
 ## prints {"mode":"minify","sourceType":"script","ecma":2020,"compress":{"passes":2,"ecma":2020},"mangle":false}: code
 
 ```
-function show(value){return console.log(String(value)),value}function returned(){return show(`first`),show(`inner`),void 0}show(returned());function passed(){show(`second`),show((show(`inner`),void 0))}passed();passed();function alone(){show(`third`),show(void 0)}function held(){show(`fourth`);var count=1;return[(count=show(2),void 0),count]}alone();alone();show(held());show(held());
+function show(value){return console.log(String(value)),value}function returned(){return show(`first`),show(`inner`),void 0}show(returned());function passed(){show(`second`),show((show(`inner`),void 0))}passed();passed();function alone(){show(`third`),show(void 0)}function held(){show(`fourth`);var count=1;return[(count=show(2),void 0),count]}alone();alone();show(held()),show(held());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","ecma":5,"compress":{"passes":2,"ecma":5,"arrows":false},"mangle":true}: code

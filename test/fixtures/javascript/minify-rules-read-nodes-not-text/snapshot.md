@@ -592,7 +592,7 @@ let seen=[],log=(...values)=>seen.push(values.join()),tag=strings=>strings[0];lo
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"sourceType":"module"}: code
 
 ```
-let e=[],t=(...t)=>e.push(t.join()),n=e=>e[0];t(5,5,"go with me","use asm");function r(e,n){e?(t("a"),t(n?.p,[,1],e+1,`a${e}`)):(t("b"),t(n.p,[0,1],e-1,`b${e}`)),e?(t("a"),t([,1])):(t("b"),t([0,1])),e?(t("a"),t(1)):(t("b"),t(1,2)),e?(t("a"),t(`a${e}`)):(t("b"),t(`b${e}`))}for(let e of[!0,!1])t(e?"a":"b"),t(1,2),t(e?"a":"b"),t("p"),t(e?"a":"b"),t("https://a.b"),t(e?"a":"b"),t(`k${e}`),e?(t("a"),t(n`k`)):(t("b"),t(n`k`)),r(e,{p:1}),t(t("x"));let i=[class{href(){return"https://a.b"}}];t((new i[0]).href());function o(e){!function(e){t("this",e),t(e)}(e)}o(3),o(4),console.log(e.join(";"));
+let e=[],t=(...t)=>e.push(t.join()),n=e=>e[0];t(5,5,"go with me","use asm");function r(e,n){e?(t("a"),t(n?.p,[,1],e+1,`a${e}`)):(t("b"),t(n.p,[0,1],e-1,`b${e}`)),e?(t("a"),t([,1])):(t("b"),t([0,1])),e?(t("a"),t(1)):(t("b"),t(1,2)),e?(t("a"),t(`a${e}`)):(t("b"),t(`b${e}`))}for(let e of[!0,!1])t(e?"a":"b"),t(1,2),t(e?"a":"b"),t("p"),t(e?"a":"b"),t("https://a.b"),t(e?"a":"b"),t(`k${e}`),e?(t("a"),t(n`k`)):(t("b"),t(n`k`)),r(e,{p:1}),t(t("x"));let i=[class{href(){return"https://a.b"}}];t((new i[0]).href());function a(e){!function(e){t("this",e),t(e)}(e)}a(3),a(4),console.log(e.join(";"));
 ```
 
 ## prints {"mode":"copy"}: code

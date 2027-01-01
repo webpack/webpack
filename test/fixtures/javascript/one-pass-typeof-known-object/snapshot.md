@@ -221,7 +221,7 @@ console.log("object");var fn=function(){console.log(count)},count=0;count++<2&&f
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const obj={};console.log("object");var fn=function(){console.log(count)},count=0;function declared(){return 1}count++<2&&typeof fn=="function"&&fn(),count++<2&&typeof fn=="function"&&fn(),console.log(typeof declared),console.log(typeof later);var later=[];function changed(){}console.log(typeof later),console.log(typeof changed),changed=1,console.log(typeof changed);function early(){return typeof dead}try{console.log(early())}catch(e){console.log(e.name)}const dead=/x/;console.log(early(),"object");{function inBlock(){}}console.log(typeof inBlock);
+const obj={};console.log("object");var fn=function(){console.log(count)},count=0;function declared(){return 1}count++<2&&"function"==typeof fn&&fn();count++<2&&"function"==typeof fn&&fn();console.log(typeof declared);console.log(typeof later);var later=[];function changed(){}console.log(typeof later);console.log(typeof changed);changed=1;console.log(typeof changed);function early(){return typeof dead}try{console.log(early())}catch(e){console.log(e.name)}const dead=/x/;console.log(early(),"object");{function inBlock(){}}console.log(typeof inBlock);
 ```
 
 ## prints {"mode":"copy"}: code

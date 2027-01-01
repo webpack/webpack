@@ -176,13 +176,13 @@ var count=0;function step(){return count++,"step"}console.log(function(){return 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=0;function step(){return count++,"step"}console.log(function(){return step(),3}(),count);var read=function(){return step(),4};console.log([read()],read.length),function(read){read(),console.log(count)}(function(){return step(),5});var total=1;total+=(total=2,1),console.log(total);
+var count=0;function step(){return count++,"step"}console.log(function(){return step(),3}(),count);var read=function(){return step(),4};console.log([read()],read.length);(function(read){read();console.log(count)})(function(){return step(),5});var total=1;total+=(total=2,1);console.log(total);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var n=0;function t(){return n++,"step"}console.log(function(){return t(),3}(),n),function(n){console.log([n()],n.length)}(function(){return t(),4}),function(t){t(),console.log(n)}(function(){return t(),5});var o=1;o+=(o=2,1),console.log(o);
+var n=0;function t(){return n++,"step"}console.log(function(){return t(),3}(),n);(function(n){console.log([n()],n.length)})(function(){return t(),4});(function(t){t();console.log(n)})(function(){return t(),5});var o=1;o+=(o=2,1);console.log(o);
 ```
 
 ## prints {"mode":"copy"}: code

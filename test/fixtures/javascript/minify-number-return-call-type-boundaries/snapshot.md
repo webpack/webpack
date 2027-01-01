@@ -237,13 +237,13 @@ Program[0,843] sourceType="module"
 ## prints {"mode":"minify","compress":{"inline":false,"collapse_vars":false,"reduce_funcs":false},"mangle":false,"ecma":2020}: code
 
 ```
-!function(){function added(value){return value+0}function bigint(left,right){return left|right}function fallthrough(value){if(value)return 0}function nan(value){return value*0}function signed(value){return+value}let arrow=value=>+value,argumentsFromGetters={get nan(){return console.log(`read-nan`),1/0},get zero(){return console.log(`read-zero`),-0}};console.log(`plus`,added(`0`)===0),console.log(`bigint`,bigint(1n,0n)===1),console.log(`fallthrough`,fallthrough(!1)===null),console.log(`nan`,nan(argumentsFromGetters.nan)==0,nan(argumentsFromGetters.nan)!=0),console.log(`zero`,signed(argumentsFromGetters.zero)==0,1/signed(argumentsFromGetters.zero)==-1/0),console.log(`arrow`,arrow(`2`)==2)}();
+!function(){function added(value){return value+0}function bigint(left,right){return left|right}function fallthrough(value){if(value)return 0}function nan(value){return value*0}function signed(value){return+value}let arrow=value=>+value,argumentsFromGetters={get nan(){return console.log(`read-nan`),1/0},get zero(){return console.log(`read-zero`),-0}};console.log(`plus`,added(`0`)===0);console.log(`bigint`,bigint(1n,0n)===1);console.log(`fallthrough`,fallthrough(!1)===null);console.log(`nan`,nan(argumentsFromGetters.nan)==0,nan(argumentsFromGetters.nan)!=0);console.log(`zero`,signed(argumentsFromGetters.zero)==0,1/signed(argumentsFromGetters.zero)==-1/0);console.log(`arrow`,arrow(`2`)==2)}();
 ```
 
 ## prints {"mode":"minify","compress":{"inline":false,"collapse_vars":false,"reduce_funcs":false},"mangle":true,"ecma":2020}: code
 
 ```
-!function(){function n(n){return n+0}function o(n,o){return n|o}function e(n){if(n)return 0}function r(n){return n*0}function l(n){return+n}let t=n=>+n,c={get nan(){return console.log(`read-nan`),1/0},get zero(){return console.log(`read-zero`),-0}};console.log(`plus`,n(`0`)===0),console.log(`bigint`,o(1n,0n)===1),console.log(`fallthrough`,e(!1)===null),console.log(`nan`,r(c.nan)==0,r(c.nan)!=0),console.log(`zero`,l(c.zero)==0,1/l(c.zero)==-1/0),console.log(`arrow`,t(`2`)==2)}();
+!function(){function t(t){return t+0}function o(t,o){return t|o}function e(t){if(t)return 0}function r(t){return t*0}function l(t){return+t}let n=t=>+t,c={get nan(){return console.log(`read-nan`),1/0},get zero(){return console.log(`read-zero`),-0}};console.log(`plus`,t(`0`)===0),console.log(`bigint`,o(1n,0n)===1),console.log(`fallthrough`,e(!1)===null),console.log(`nan`,r(c.nan)==0,r(c.nan)!=0),console.log(`zero`,l(c.zero)==0,1/l(c.zero)==-1/0),console.log(`arrow`,n(`2`)==2)}();
 ```
 
 ## prints {"mode":"copy"}: code

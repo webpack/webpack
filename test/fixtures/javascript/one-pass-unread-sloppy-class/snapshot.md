@@ -273,7 +273,7 @@ var log=[],NaN;function f(n){return log.push(n),n}function thrown(){var x="FAIL"
 ## prints {"mode":"minify","compress":{"keep_fnames":true},"mangle":{"keep_fnames":true}}: code
 
 ```
-var log=[],NaN;function f(t){return log.push(t),t}function thrown(){var t="FAIL";try{f(1);f(thrown.missing())}catch(n){t="PASS"}return t}function assigned(){var t="FAIL",n=0;return t="PASS",n++,t+n}function kept(){class t{static a=undeclaredName=1;static b=function(){return this}.call()}return typeof undeclaredName}function nested(t){return log.push(t)}try{class t{[NaN=1](){}}}catch(t){console.log(t.name)}console.log(NaN);console.log(thrown(),assigned(),kept(),nested(1),log.join());console.log(thrown(),assigned(),nested(2),log.join());
+var log=[],NaN;function f(t){return log.push(t),t}function thrown(){var t="FAIL";try{f(1),f(thrown.missing())}catch(a){t="PASS"}return t}function assigned(){var t="FAIL",a=0;return t="PASS",a++,t+a}function kept(){class t{static a=undeclaredName=1;static b=function(){return this}.call()}return typeof undeclaredName}function nested(t){return log.push(t)}try{class t{[NaN=1](){}}}catch(t){console.log(t.name)}console.log(NaN),console.log(thrown(),assigned(),kept(),nested(1),log.join()),console.log(thrown(),assigned(),nested(2),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

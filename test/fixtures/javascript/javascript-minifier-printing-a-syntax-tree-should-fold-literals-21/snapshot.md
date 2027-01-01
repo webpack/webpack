@@ -91,7 +91,7 @@ x = "a" + b + "c" + d;
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-""+b+d,a+""+c,""+b+d,f()+""+g(),a+b+""+d,""+(b+"c")+d,x="a"+b+"c"+d;
+""+b+d;a+""+c;""+b+d;f()+""+g();a+b+""+d;""+(b+"c")+d;x="a"+b+"c"+d;
 ```
 
 ## prints {"mode":"copy"}: code

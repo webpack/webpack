@@ -259,13 +259,13 @@ var log=[];function show(x){log.push(x)}(function(a,...b){show(b[0]);show(b[1]+1
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function show(x){log.push(x)}show(2);show("x1");console.log(4,11),function(a,...b){show(b[0]),b[0]=7,show(b[0])}(1,2);show(2);show(2),function(...b){show(b[3])}(1);show(9);show(8);show(-8);console.log(log.join());
+var log=[];function show(x){log.push(x)}show(2),show("x1"),console.log(4,11),function(a,...b){show(b[0]),b[0]=7,show(b[0])}(1,2),show(2),show(2),function(...b){show(b[3])}(1),show(9),show(8),show(-8),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function show(x){log.push(x)}function power(n){return(-2)**n}show(2);show("x1");console.log(4,11),function(a,...b){show(b[0]),b[0]=7,show(b[0])}(1,2);show(2);show(2),function(...b){show(b[3])}(1);show(9);show(8);show(power(3));console.log(log.join());
+var log=[];function show(x){log.push(x)}function power(n){return(-2)**n}show(2),show("x1"),console.log(4,11),function(a,...b){show(b[0]),b[0]=7,show(b[0])}(1,2),show(2),show(2),function(...b){show(b[3])}(1),show(9),show(8),show(power(3)),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"keep_fnames":true},"mangle":{"keep_fnames":true}}: code

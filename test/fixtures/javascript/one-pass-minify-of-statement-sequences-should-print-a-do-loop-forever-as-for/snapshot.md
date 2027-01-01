@@ -202,7 +202,7 @@ var n=0;function c(){if(++n>3)throw n}try{do{c()}while(1)}catch(e){console.log(e
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var n=0;function c(){if(++n>3)throw n}try{for(;;)c()}catch(o){console.log(o)}n=0;try{for(;;)c(),c()}catch(o){console.log(o)}n=0;try{if(1>n)for(;;)c()&&c();else c()}catch(o){console.log(o)}for(n=0;c(),!(n>1););do{c()}while(2>n);console.log(n);function g(){for(;;);do{c()}while(/*! k */1)}
+var n=0;function c(){if(++n>3)throw n}try{for(;;)c()}catch(o){console.log(o)}n=0;try{for(;;)c(),c()}catch(o){console.log(o)}n=0;try{if(n<1)for(;;)c()&&c();else c()}catch(o){console.log(o)}for(n=0;c(),!(n>1););do{c()}while(n<2);console.log(n);function g(){for(;;);do{c()}while(/*! k */1)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -83,7 +83,7 @@ function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;var
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
 
 ```
-function f(a){var b=1<arguments.length&&void 0!==arguments[1]?arguments[1]:5,c=2<arguments.length&&void 0!==arguments[2]?arguments[2]:x,x=b;return[b,c,x]}
+function f(a){var b=1<arguments.length&&arguments[1]!==void 0?arguments[1]:5,c=2<arguments.length&&arguments[2]!==void 0?arguments[2]:x,x=b;return[b,c,x]}
 ```
 
 ## prints {"mode":"copy"}: code

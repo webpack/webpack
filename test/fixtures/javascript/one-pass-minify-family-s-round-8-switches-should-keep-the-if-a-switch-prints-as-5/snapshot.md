@@ -46,7 +46,7 @@ switch(function(){}.x){case 1:f();break;default:g()}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(function(){}).x===1?f():g();
+1===function(){}.x?f():g();
 ```
 
 ## prints {"mode":"copy"}: code

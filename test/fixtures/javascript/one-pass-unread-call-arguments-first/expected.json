@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e=1+e;console.log(e);t(e);t(\"extra\");e++;console.log(e),function(){e+=",
+		"contains": "e=1+e;console.log(e);t(e);t(\"extra\");e++;console.log(e);(function(){e+",
 		"presets": [
 			"default"
 		],

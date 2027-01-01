@@ -185,7 +185,7 @@ console.log("PASS");console.log(void 0);var c,e;console.log(c);console.log(c,2);
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function before(){console.log("PASS")}function matched(){console.log(void 0)}function fallsThrough(){var c;console.log(c),console.log(c,2)}function readTwice(){console.log(e,e);var e}before(),matched(),fallsThrough(),readTwice();
+function before(){console.log("PASS")}function matched(){console.log(void 0)}function fallsThrough(){var c;console.log(c);console.log(c,2)}function readTwice(){console.log(e,e);var e}before();matched();fallsThrough();readTwice();
 ```
 
 ## prints {"mode":"copy"}: code

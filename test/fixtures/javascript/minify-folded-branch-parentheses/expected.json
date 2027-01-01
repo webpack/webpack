@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "o=()=>l,s=e();return s==null?o:s}(o,{size:l})),function(e,n){let l=n.s",
+		"contains": "\"function\"!=typeof e?e:e();for(let n of[void 0,null,0,5])for(let l of[",
 		"presets": [
 			"default"
 		],

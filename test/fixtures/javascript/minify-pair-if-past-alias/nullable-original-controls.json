@@ -30,11 +30,11 @@
     },
     "sourceType": "script",
     "control": [
-      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(1===e)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
-      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(1===e)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
-      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(1===e)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
-      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(1===e)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
-      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(1===e)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));"
+      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));"
     ]
   },
   {
@@ -68,11 +68,11 @@
     },
     "sourceType": "script",
     "control": [
-      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(1===e)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
-      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(1===e)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
-      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(1===e)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
-      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(1===e)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
-      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(1===e)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));"
+      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));",
+      "function useAsService(e,r){return\"serverAuth\"===r?null:r}function check(e){if(e===1)throw Error(\"one\");return e+1}console.log(useAsService(0,\"auth\"),useAsService(0,\"serverAuth\"),check(2));"
     ]
   },
   {

@@ -238,14 +238,14 @@ var events=[];function moved(limit){var count=0;events.push("head");unused:for(;
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var events=[];function moved(limit){var count=0;for(events.push("head");count++<limit&&(events.push(count),count!==limit););return count}console.log(moved(3));events.push("retained");for(var i=0;i<3;i++)i===1||events.push(i);events.push("nested");for(var j=0;j<2;j++)events.push(j);events.push("comment");
+var events=[];function moved(limit){var count=0;for(events.push("head");count++<limit&&(events.push(count),count!==limit););return count}console.log(moved(3)),events.push("retained");for(var i=0;i<3;i++)i===1||events.push(i);events.push("nested");for(var j=0;j<2;j++)events.push(j);events.push("comment");
 /*! keep */comment:for(var k=0;k<1;k++)events.push(k);events.push("declaration");for(var value=0;value<2;value++)events.push(value);events.push("enumeration");for(var key in{first:1})events.push(key);console.log(events.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var events=[];function moved(e){var n=0;for(events.push("head");n++<e&&(events.push(n),n!==e););return n}console.log(moved(3));events.push("retained");for(var i=0;i<3;i++)i===1||events.push(i);events.push("nested");for(var j=0;j<2;j++)events.push(j);events.push("comment");
+var events=[];function moved(e){var n=0;for(events.push("head");n++<e&&(events.push(n),n!==e););return n}console.log(moved(3)),events.push("retained");for(var i=0;i<3;i++)i===1||events.push(i);events.push("nested");for(var j=0;j<2;j++)events.push(j);events.push("comment");
 /*! keep */e:for(var k=0;k<1;k++)events.push(k);events.push("declaration");for(var value=0;value<2;value++)events.push(value);events.push("enumeration");for(var key in{first:1})events.push(key);console.log(events.join("|"));
 ```
 

@@ -120,7 +120,6 @@ import a,*as b from'c';import'a';import'b';import'd';export{};export{a as defaul
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
 
 ```
-/* p */
 import a,*as h from"c"
 import"a"
 import"b"

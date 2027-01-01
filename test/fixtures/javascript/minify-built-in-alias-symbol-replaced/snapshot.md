@@ -104,7 +104,7 @@ Program[0,347] sourceType="module"
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-!function(){"use strict";let symbolFor=Symbol.for;Symbol.for=function(){return"Math"};let key=Symbol.for("marker");globalThis[key]={abs:function(){return 7}};let result=Math.abs(-1);Symbol.for=symbolFor,console.log(result)}();
+!function(){"use strict";let symbolFor=Symbol.for;Symbol.for=function(){return"Math"};let key=Symbol.for("marker");globalThis[key]={abs:function(){return 7}};let result=Math.abs(-1);Symbol.for=symbolFor;console.log(result)}();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code

@@ -1,1 +1,1 @@
-!function(){for(let e of[2,1n,Symbol("native"),{valueOf:function(){return console.log("valueOf"),1n}}])try{console.log(e*1)}catch(n){console.log(n.name,n.message)}}(),function(){try{console.log(1n*1)}catch(n){console.log(n.name,n.message)}}(),console.log("after");
+for(let e of[2,1n,Symbol("native"),{valueOf:function(){return console.log("valueOf"),1n}}])try{console.log(e*1)}catch(n){console.log(n.name,n.message)}try{console.log(1n*1)}catch(n){console.log(n.name,n.message)}console.log("after");

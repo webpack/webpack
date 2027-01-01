@@ -102,13 +102,13 @@ var e=0;Object.defineProperty(globalThis.Function.prototype,"x",{set(t){e+=t},co
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var hits=0;Object.defineProperty(globalThis.Function.prototype,"x",{set(value){hits+=value},configurable:!0}),function(){}.x=1;(()=>0).x=2;console.log(hits);delete globalThis.Function.prototype.x;
+var hits=0;Object.defineProperty(globalThis.Function.prototype,"x",{set(value){hits+=value},configurable:!0}),function(){}.x=1,(()=>0).x=2,console.log(hits),delete globalThis.Function.prototype.x;
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var hits=0;Object.defineProperty(globalThis.Function.prototype,"x",{set(value){hits+=value},configurable:!0}),function(){}.x=1;(()=>0).x=2;console.log(hits);delete globalThis.Function.prototype.x;
+var hits=0;Object.defineProperty(globalThis.Function.prototype,"x",{set(value){hits+=value},configurable:!0}),function(){}.x=1,(()=>0).x=2,console.log(hits),delete globalThis.Function.prototype.x;
 ```
 
 ## prints {"mode":"copy"}: code

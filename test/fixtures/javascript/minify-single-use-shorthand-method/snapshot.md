@@ -261,7 +261,7 @@ Program[0,899] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-!async function({value:e}){try{console.log(e)}catch(e){console.log(e)}}({value:1}),{readReceiver:function(){console.log(this.value)},value:2}.readReceiver();{let e={invoke:function(){console.log("called")},get invoked(){console.log("escaped")}};e.invoke();console.log(e.invoked)}!function(){e=function(){console.log(this.value)};function e(){console.log("original")}({replaceable:e,get value(){return"replacement receiver"}}).replaceable()}();
+!async function({value:e}){try{console.log(e)}catch(e){console.log(e)}}({value:1}),{readReceiver:function(){console.log(this.value)},value:2}.readReceiver();{let e={invoke:function(){console.log("called")},get invoked(){console.log("escaped")}};e.invoke(),console.log(e.invoked)}!function(){e=function(){console.log(this.value)};function e(){console.log("original")}({replaceable:e,get value(){return"replacement receiver"}}).replaceable()}();
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var t=([...e],2);return[t,t]}n([1,2]),n([]),t(a([3])),t(a([\"a\"])),t(r(",
+		"contains": "var t=([...e],2);return[t,t]}n([1,2]),n([]),t(r([3])),t(r([\"a\"])),t(i(",
 		"presets": [
 			"default"
 		],

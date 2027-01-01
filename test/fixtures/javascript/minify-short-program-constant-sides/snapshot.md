@@ -270,13 +270,13 @@ const log=[];const walk=node=>{for(;node.sibling===null;){if(node.return===null)
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-const log=[],walk=e=>{for(;e.sibling===null;){if(e.return===null)return"top";e=e.return}return e.child===null||e.sibling.child===null?"leaf":5!==e.tag&&6!==e.tag?18===e.tag:6>e.tag};log.push(walk({sibling:null,return:null}));log.push(walk({sibling:{child:null},child:{}}));log.push(walk({sibling:{child:{}},child:{},tag:18}));log.push(walk({sibling:{child:{}},child:{},tag:5}));const kinds=(e,t)=>["string"==typeof e,"function"==typeof e.at,t("a)")===void 0,t("a\"b'")===null,/[)"]/.exec(e)===null,new Date(0).getTime()===0,`${e}`=="text",e?.length===4];log.push(kinds("text",e=>e==="a)"?void 0:null).join());module.exports=log;
+const log=[],walk=e=>{for(;null===e.sibling;){if(null===e.return)return"top";e=e.return}return null===e.child||null===e.sibling.child?"leaf":5!==e.tag&&6!==e.tag?18===e.tag:6>e.tag};log.push(walk({sibling:null,return:null}));log.push(walk({sibling:{child:null},child:{}}));log.push(walk({sibling:{child:{}},child:{},tag:18}));log.push(walk({sibling:{child:{}},child:{},tag:5}));const kinds=(e,t)=>[typeof e=="string",typeof e.at=="function",void 0===t("a)"),null===t("a\"b'"),null===/[)"]/.exec(e),0===new Date(0).getTime(),`${e}`=="text",e?.length===4];log.push(kinds("text",e=>"a)"===e?void 0:null).join());module.exports=log;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],walk=node=>{for(;node.sibling===null;){if(node.return===null)return"top";node=node.return}return node.child===null||node.sibling.child===null?"leaf":5!==node.tag&&6!==node.tag?18===node.tag:6>node.tag};log.push(walk({sibling:null,return:null}));log.push(walk({sibling:{child:null},child:{}}));log.push(walk({sibling:{child:{}},child:{},tag:18}));log.push(walk({sibling:{child:{}},child:{},tag:5}));const kinds=(value,find)=>["string"==typeof value,"function"==typeof value.at,find("a)")===void 0,find("a\"b'")===null,/[)"]/.exec(value)===null,new Date(0).getTime()===0,`${value}`=="text",value?.length===4];log.push(kinds("text",key=>key==="a)"?void 0:null).join());module.exports=log;
+const log=[],walk=node=>{for(;null===node.sibling;){if(null===node.return)return"top";node=node.return}return null===node.child||null===node.sibling.child?"leaf":5!==node.tag&&6!==node.tag?18===node.tag:6>node.tag};log.push(walk({sibling:null,return:null})),log.push(walk({sibling:{child:null},child:{}})),log.push(walk({sibling:{child:{}},child:{},tag:18})),log.push(walk({sibling:{child:{}},child:{},tag:5}));const kinds=(value,find)=>["string"==typeof value,"function"==typeof value.at,void 0===find("a)"),null===find("a\"b'"),null===/[)"]/.exec(value),0===new Date(0).getTime(),`${value}`=="text",value?.length===4];log.push(kinds("text",key=>"a)"===key?void 0:null).join()),module.exports=log;
 ```
 
 ## prints {"mode":"minify","compress":{"comparisons":false,"conditionals":false,"sequences":false},"mangle":false}: code

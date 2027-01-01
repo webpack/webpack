@@ -193,7 +193,7 @@ function choose(value,fallback){return typeof value>"u"?"missing":fallback}funct
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function choose(value,fallback){return value!==void 0?fallback:`missing`}function nested(value,fallback){return value!==void 0?value:fallback===void 0?`missing`:fallback}function compare(value,left){return(left??16)!==(value===void 0)}function equalInline(value,left){return left===(value===void 0)}function lessInline(value,right){return(value===void 0)<right}console.log(choose(void 0,0),choose(null,2),nested(void 0,3)),console.log(compare(void 0,!1),compare({},0)),console.log(equalInline(void 0,!0),lessInline(0,1)),globalThis.minifyEqualityCases=[choose,nested,compare,equalInline,lessInline];
+function choose(value,fallback){return value!==void 0?fallback:`missing`}function nested(value,fallback){return value===void 0?fallback===void 0?`missing`:fallback:value}function compare(value,left){return(left??16)!==(value===void 0)}function equalInline(value,left){return left===(value===void 0)}function lessInline(value,right){return(value===void 0)<right}console.log(choose(void 0,0),choose(null,2),nested(void 0,3)),console.log(compare(void 0,!1),compare({},0)),console.log(equalInline(void 0,!0),lessInline(0,1)),globalThis.minifyEqualityCases=[choose,nested,compare,equalInline,lessInline];
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code

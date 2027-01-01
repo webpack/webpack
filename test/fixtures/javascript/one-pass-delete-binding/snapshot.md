@@ -190,5 +190,5 @@ var count=10;function local(){}local(),console.log(count);function bindings(para
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code
 
 ```
-var count=10;function local(){}local(),console.log(count);function bindings(e){try{throw 1}catch(o){console.log(!1,!1)}console.log(!1,2)}bindings(5),console.log(!1),function e(){console.log(!1,typeof e)}();function evaluated(){var kept=1;eval(""),console.log(delete kept,kept)}evaluated();function scoped(){var e={inner:1};with(e)console.log(delete inner);console.log(e.inner)}scoped(),globalThis.loose=1,console.log(delete loose,typeof loose);
+var count=10;function local(){}local(),console.log(count);function bindings(d){try{throw 1}catch(o){console.log(!1,!1)}console.log(!1,2)}bindings(5),console.log(!1),function d(){console.log(!1,typeof d)}();function evaluated(){var kept=1;eval(""),console.log(delete kept,kept)}evaluated();function scoped(){var d={inner:1};with(d)console.log(delete inner);console.log(d.inner)}scoped(),globalThis.loose=1,console.log(delete loose,typeof loose);
 ```

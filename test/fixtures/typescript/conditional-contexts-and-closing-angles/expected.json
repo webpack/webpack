@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";let a=flag?function(){return a=>a}:null;a(x),async(1),module instance",
+		"contains": ";flag;flag;flag&&`${a=>a}`;flag;let a=flag?function(){return a=>a}:nul",
 		"presets": [
 			"default"
 		],

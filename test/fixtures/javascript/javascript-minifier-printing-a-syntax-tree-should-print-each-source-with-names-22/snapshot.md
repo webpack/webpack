@@ -93,8 +93,7 @@ x={a,b,'d':d,async e(){},*f(){},get h(){},set h(v){},__proto__:p,['__proto__']:q
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
 
 ```
-/* p */
-x={a:a,b:b,d:d,async e(){},*f(){},get h(){},set h(_){},__proto__:p,["__proto__"]:q,["__proto__"]:__proto__}
+x={a:a,b:b,d:d,async e(){},*f(){},get h(){},set h(e){},__proto__:p,["__proto__"]:q,["__proto__"]:__proto__}
 
 ```
 

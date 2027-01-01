@@ -89,7 +89,7 @@ var hits=0;Object.defineProperty(Object.prototype,"x",{set(){hits++},configurabl
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var e=0;Object.defineProperty(Object.prototype,"x",{set(){e++},configurable:!0}),{}.x=1,function(){}.x=2;console.log(e);delete Object.prototype.x;
+var e=0;Object.defineProperty(Object.prototype,"x",{set(){e++},configurable:!0}),{}.x=1,function(){}.x=2,console.log(e),delete Object.prototype.x;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

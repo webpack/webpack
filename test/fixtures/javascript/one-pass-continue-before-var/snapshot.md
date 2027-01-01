@@ -219,7 +219,7 @@ for(var i=0;3>i;i++){console.log(i);var z}console.log(z);console.log(void 0);var
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-for(var i=0;3>i;i++){console.log(i);var z}console.log(z),function(){console.log(void 0)}();var k=0;do{k++;var w;3>k||console.log("k",k)}while(5>k);console.log(w);outer:for(var a=0;2>a;a++)for(var c=0;2>c;c++){console.log(a,c);continue outer;var y}console.log(y);for(var n=0;2>n;){n++;console.log(n);continue;function q(){}}
+for(var i=0;3>i;i++){console.log(i);var z}console.log(z),function(){console.log(void 0)}();var k=0;do{k++;var w;3>k||console.log("k",k)}while(5>k);console.log(w);outer:for(var a=0;2>a;a++)for(var c=0;2>c;c++){console.log(a,c);continue outer;var y}console.log(y);for(var n=0;2>n;){n++,console.log(n);continue;function q(){}}
 ```
 
 ## prints {"mode":"copy"}: code

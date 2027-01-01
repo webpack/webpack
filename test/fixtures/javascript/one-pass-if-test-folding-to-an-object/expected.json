@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ",g(\"admin\",()=>console.log(\"grant\"),()=>console.log(\"deny\")),function(",
+		"contains": ",o(\"admin\",()=>console.log(\"grant\"),()=>console.log(\"deny\")),function(",
 		"presets": [
 			"default"
 		],

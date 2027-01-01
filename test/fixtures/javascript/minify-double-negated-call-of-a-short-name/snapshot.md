@@ -254,7 +254,7 @@ var log=[];function hit(e){return log.push("hit"+String(e)),!0}function other(e)
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var o=[];function r(r){return o.push("hit"+String(r)),!0}function t(r){return o.push("a"),r===1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(a){o.push(String(function(o){t(o)&&r(o)}(a))),o.push(String(function(o){t(o)||r(o)}(a))),o.push(String(function(o){if(!t(o))for(var a=0;a<2;a++)r(o)}(a))),o.push(String(function(a){t(a)?r(a):o.push("other"+String(a))}(a)))}),console.log(o.join());
+var o=[];function r(r){return o.push("hit"+String(r)),!0}function i(r){return o.push("a"),r===1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(n){o.push(String(function(o){i(o)&&r(o)}(n))),o.push(String(function(o){i(o)||r(o)}(n))),o.push(String(function(o){if(!i(o))for(var n=0;n<2;n++)r(o)}(n))),o.push(String(function(n){i(n)?r(n):o.push("other"+String(n))}(n)))}),console.log(o.join());
 ```
 
 ## prints {"mode":"copy"}: code

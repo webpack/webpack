@@ -124,6 +124,12 @@ function fd() {}
 "use asm";label:if(a)b();else c();switch(a){case 1:var s=1}try{t()}catch({message}){m()}var{x}=y;let z;({x}=y);a+b;(class C{});a?.b;import("./m");f().g;f().g.h;function fd(){}
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+"use asm";a?b():c(),a;try{t()}catch({message:a}){m()}var{x}=y;({x}=y),a+b,a?.b,import("./m"),f().g,f().g.h;
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -142,10 +148,4 @@ f().g;
 f().g.h;
 function fd() {}
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
-
-```
-"use asm";a?b():c(),a;try{t()}catch({message:a}){m()}var{x:s}=y;({x:s}=y),a+b,a?.b,import("./m"),f().g,f().g.h;
 ```

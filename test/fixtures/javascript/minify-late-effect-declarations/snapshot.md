@@ -108,19 +108,19 @@ var log=[];function run(name){log.push(name);return name}function unread(){var v
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function run(name){return log.push(name),name}function unread(){run("unread"),log.push("after")}function looped(){for(let index=0;index<1&&"function"!=typeof outside;index++);return"looped"}unread();console.log(looped(),log.join());
+var log=[];function run(name){return log.push(name),name}function unread(){run("unread"),log.push("after")}function looped(){for(let index=0;index<1&&"function"!=typeof outside;index++);return"looped"}unread(),console.log(looped(),log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code
 
 ```
-var log=[];function run(name){return log.push(name),name}function unread(){run("unread"),log.push("after")}function looped(){for(let index=0;index<1&&"function"!=typeof outside;index++);return"looped"}unread();console.log(looped(),log.join());
+var log=[];function run(name){return log.push(name),name}function unread(){run("unread"),log.push("after")}function looped(){for(let index=0;index<1&&"function"!=typeof outside;index++);return"looped"}unread(),console.log(looped(),log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"keepClassnames":true,"keepFnames":true},"mangle":false}: code
 
 ```
-var log=[];function run(name){return log.push(name),name}function unread(){run("unread"),log.push("after")}function looped(){for(let index=0;index<1&&"function"!=typeof outside;index++);return"looped"}unread();console.log(looped(),log.join());
+var log=[];function run(name){return log.push(name),name}function unread(){run("unread"),log.push("after")}function looped(){for(let index=0;index<1&&"function"!=typeof outside;index++);return"looped"}unread(),console.log(looped(),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

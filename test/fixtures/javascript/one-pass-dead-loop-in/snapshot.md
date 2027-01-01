@@ -182,7 +182,7 @@ var o={k:1};for(var x=(a=>"k"in a);0;)console.log("never");console.log(x(o));for
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var o={k:1},x=a=>"k"in a;console.log(x(o));var y="k"in o,z="q"in o;console.log(y,z),console.log("k"in o);var v="k"in o;console.log(v);try{"k"in null}catch(e){console.log(e.name)}"k"in o,console.log("end");
+var o={k:1},x=a=>"k"in a;console.log(x(o));var y="k"in o,z="q"in o;console.log(y,z);console.log("k"in o);var v="k"in o;console.log(v);try{"k"in null}catch(e){console.log(e.name)}"k"in o;console.log("end");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

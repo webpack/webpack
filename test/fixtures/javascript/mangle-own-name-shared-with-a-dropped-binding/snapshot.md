@@ -135,7 +135,7 @@ const log=[];function outer(t){t++,log.push(function o(o){return log.push("run")
 ## prints {"mode":"minify","sourceType":"script","compress":{"keepFnames":true},"mangle":{"keepFnames":true}}: code
 
 ```
-const log=[];function outer(o){o++,log.push(function t(t){return log.push("run"),o}())}outer(1);try{throw 5}catch(o){log.push(function e(n){return o}())}console.log(log.join());
+const log=[];function outer(o){o++;log.push(function t(t){return log.push("run"),o}())}outer(1);try{throw 5}catch(o){log.push(function e(n){return o}())}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"toplevel":true}}: code

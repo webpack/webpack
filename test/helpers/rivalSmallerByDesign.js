@@ -526,11 +526,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Only the short names differ. At equal raw size, the rival saves 1 gzip byte.",
-		["terser compress: harmony/format_methods"]
-	],
-	[
-		"OXC_SMALLER",
 		"Keeping braces around the inner if and changing local names costs 2 raw bytes but saves 2 gzip bytes.",
 		[
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:0fdbf8eb"

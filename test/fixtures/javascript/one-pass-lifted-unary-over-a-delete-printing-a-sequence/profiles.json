@@ -1562,7 +1562,7 @@
     "shared": null,
     "sourceHash": "be4c9b7698c1813397cbffce02fca83c98c7f02e451f42c9fc0c2546089b35ad",
     "control": {
-      "first": "var e=1;0;e=2;+!0;0;e+=3;~!0;console.log(e);",
+      "first": "var e=1;0,e=2,+!0,0,e+=3,~!0,console.log(e);",
       "next": "0,2,1,0,3,2,console.log(5);",
       "plain": "var e=1;0,e=2,+!0,0,e+=3,~!0,console.log(e);",
       "renamed": "var e=1;0,e=2,+!0,0,e+=3,~!0,console.log(e);",

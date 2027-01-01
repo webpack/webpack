@@ -339,6 +339,6 @@
 				"comments": "all"
 			}
 		},
-		"first": "// ordinary retained owner token\nvar e=0;e=1;e=2;e=3;console.log(e);"
+		"first": "// ordinary retained owner token\nvar b=0;b=1,b=2,b=3,console.log(b);"
 	}
 ]

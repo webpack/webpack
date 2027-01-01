@@ -66,7 +66,7 @@ function choose(value){if(value===0)return null;let result;result=value>2?4:5;re
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"sourceType":"script","format":{"comments":true,"ecma":2020}}: code
 
 ```
-function choose(value){if(0===value)return null;let result;/*! retained assignment */result=2<value?4:5;return result}console.log(choose(0),choose(3));
+function choose(value){if(value===0)return null;let result;/*! retained assignment */result=value>2?4:5;return result}console.log(choose(0),choose(3));
 ```
 
 ## prints {"mode":"copy"}: code

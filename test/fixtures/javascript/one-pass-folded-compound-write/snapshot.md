@@ -408,7 +408,7 @@ function plus(x){return x+1}function written(t){var i=plus(t);return(i+="").spli
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":true}}: code
 
 ```
-function n(n){return n+1}function r(r){var t=n(r);return(t+="").split(".")}function t(n){return"1x"}function e(n){var r;if(n)r=2;return r+"x"}function u(n){return(-0)**n}console.log(1,6,"undefinedx",function(n){return[1,2].map(function(){return n^=1})}(),function(n){for(var r=0;r<2;r++)n=(n^=1)+1;return n}(),5,function(n){return arguments.length+(n^=1)}(),"n8"),console.log(r(1),t(1),e(1),e(0),function(){return n(1)^1}(),4,function(n,r=(n=4)){return n^1}(),function(n){return(n=7)^1}(),2),console.log(1/u(3));
+function n(n){return n+1}function r(r){var f=n(r);return(f+="").split(".")}function f(n){return"1x"}function e(n){var r;if(n)r=2;return r+"x"}function u(n){return(-0)**n}console.log(1,6,"undefinedx",function(n){return[1,2].map(function(){return n^=1})}(),function(n){for(var r=0;r<2;r++)n=(n^=1)+1;return n}(),5,function(n){return arguments.length+(n^=1)}(),"n8"),console.log(r(1),f(1),e(1),e(0),function(){return n(1)^1}(),4,function(n,r=(n=4)){return n^1}(),function(n){return(n=7)^1}(),2),console.log(1/u(3));
 ```
 
 ## prints {"mode":"copy"}: code

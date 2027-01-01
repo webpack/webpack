@@ -7,7 +7,7 @@
 			"compress": false,
 			"mangle": true
 		},
-		"first": "var n=1,o=2;switch(n){case n:var o;break;case o:break}console.log(n,o);function h(n){var o=n;e();switch(n){case 1:var o}return o}function e(){console.log(\"log\")}console.log(h(1),h(2));"
+		"first": "var n=1,o=2;switch(n){case n:var o;break;case o:break}console.log(n,o);function a(n){var o=n;e();switch(n){case 1:var o}return o}function e(){console.log(\"log\")}console.log(a(1),a(2));"
 	},
 	{
 		"label": "unused-off",

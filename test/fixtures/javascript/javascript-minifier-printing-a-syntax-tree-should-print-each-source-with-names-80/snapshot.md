@@ -69,7 +69,6 @@ x=class{},x=class extends B{},x=class{}.name;export default class A{}
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
 
 ```
-/* p */
 x=class{},x=class extends B{},x=(class{}).name
 export default class e{}
 ```

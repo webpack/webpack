@@ -206,7 +206,7 @@ function format(o){return"a"+("b"+o+"c")}console.checkRotation=format;console.lo
 ## prints {"mode":"minify","compress":{"toplevel":true},"sourceType":"module","module":true,"mangle":true,"format":{"comments":"all"}}: code
 
 ```
-function r(r){return"ab"+r+"c"}console.checkRotation=r,console.log(r===console.checkRotation),console.rotationLeft=function(r){return"a"/*! KEEP left */+"b"+r+"c"},console.rotationFirst=function(r){return"a"+(/*! KEEP first */"b"+r+"c")},console.rotationTail=function(r){return"a"+("b"+r+/*! KEEP tail */"c")},console.rotationOrdinary=function(r){return"a"+(/* ordinary prefix */"b"+r+"c")},console.log(console.checkRotation("X"),console.rotationLeft("X"),console.rotationFirst("X"),console.rotationTail("X"),console.rotationOrdinary("X"));
+function o(o){return"ab"+o+"c"}console.checkRotation=o,console.log(o===console.checkRotation),console.rotationLeft=function(o){return"a"/*! KEEP left */+"b"+o+"c"},console.rotationFirst=function(o){return"a"+(/*! KEEP first */"b"+o+"c")},console.rotationTail=function(o){return"a"+("b"+o+/*! KEEP tail */"c")},console.rotationOrdinary=function(o){return"a"+(/* ordinary prefix */"b"+o+"c")},console.log(console.checkRotation("X"),console.rotationLeft("X"),console.rotationFirst("X"),console.rotationTail("X"),console.rotationOrdinary("X"));
 ```
 
 ## prints {"mode":"minify","compress":false,"sourceType":"module","module":true,"mangle":true,"format":{"comments":"all"}}: code

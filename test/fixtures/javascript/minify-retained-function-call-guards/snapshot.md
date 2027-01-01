@@ -260,41 +260,41 @@ function strictOwner(log){"use strict";log("strict",this===undefined);function i
 ## prints {"mode":"minify","module":false,"compress":{"defaults":true,"reduce_funcs":false,"reduce_vars":false,"toplevel":true},"mangle":false}: code
 
 ```
-function strictOwner(log){"use strict";log("strict",this===void 0),log("receiver",function(){return this}()===void 0)}strictOwner(console.log);strictOwner(console.log);function duplicates(log){log("before",2),log("between",2),log("after",2)}duplicates(console.log);duplicates(console.log);function separated(log){log("first"),log("last",1)}separated(console.log);separated(console.log);function comments(log){log("before comment");
+function strictOwner(log){"use strict";log("strict",this===void 0),log("receiver",function(){return this}()===void 0)}strictOwner(console.log),strictOwner(console.log);function duplicates(log){log("before",2),log("between",2),log("after",2)}duplicates(console.log),duplicates(console.log);function separated(log){log("first"),log("last",1)}separated(console.log),separated(console.log);function comments(log){log("before comment");
 /*! retained function */
-function inner(){return 3}log("after comment",inner())}comments(console.log);comments(console.log);function generatorOwner(log){log("before generator"),log("after generator",function*(){yield 4}().next().value)}generatorOwner(console.log);generatorOwner(console.log);
+function inner(){return 3}log("after comment",inner())}comments(console.log),comments(console.log);function generatorOwner(log){log("before generator"),log("after generator",function*(){yield 4}().next().value)}generatorOwner(console.log),generatorOwner(console.log);
 ```
 
 ## prints {"mode":"minify","module":false,"compress":{"defaults":true,"reduce_funcs":false,"reduce_vars":false,"toplevel":true},"mangle":true}: code
 
 ```
-function strictOwner(e){"use strict";e("strict",void 0===this),e("receiver",void 0===function(){return this}())}strictOwner(console.log);strictOwner(console.log);function duplicates(e){e("before",2),e("between",2),e("after",2)}duplicates(console.log);duplicates(console.log);function separated(e){e("first"),e("last",1)}separated(console.log);separated(console.log);function comments(e){e("before comment");
+function strictOwner(e){"use strict";e("strict",this===void 0),e("receiver",function(){return this}()===void 0)}strictOwner(console.log),strictOwner(console.log);function duplicates(e){e("before",2),e("between",2),e("after",2)}duplicates(console.log),duplicates(console.log);function separated(e){e("first"),e("last",1)}separated(console.log),separated(console.log);function comments(e){e("before comment");
 /*! retained function */
-function n(){return 3}e("after comment",n())}comments(console.log);comments(console.log);function generatorOwner(e){e("before generator"),e("after generator",function*(){yield 4}().next().value)}generatorOwner(console.log);generatorOwner(console.log);
+function n(){return 3}e("after comment",n())}comments(console.log),comments(console.log);function generatorOwner(e){e("before generator"),e("after generator",function*(){yield 4}().next().value)}generatorOwner(console.log),generatorOwner(console.log);
 ```
 
 ## prints {"mode":"minify","module":false,"compress":{"defaults":true,"reduce_funcs":false,"reduce_vars":false,"toplevel":true},"mangle":false,"format":{"comments":true}}: code
 
 ```
-function strictOwner(log){"use strict";log("strict",this===void 0),log("receiver",function(){return this}()===void 0)}strictOwner(console.log);strictOwner(console.log);function duplicates(log){log("before",2),log("between",2),log("after",2)}duplicates(console.log);duplicates(console.log);function separated(log){log("first"),log("last",1)}separated(console.log);separated(console.log);function comments(log){log("before comment");
+function strictOwner(log){"use strict";log("strict",this===void 0),log("receiver",function(){return this}()===void 0)}strictOwner(console.log),strictOwner(console.log);function duplicates(log){log("before",2),log("between",2),log("after",2)}duplicates(console.log),duplicates(console.log);function separated(log){log("first"),log("last",1)}separated(console.log),separated(console.log);function comments(log){log("before comment");
 /*! retained function */
-function inner(){return 3}log("after comment",inner())}comments(console.log);comments(console.log);function generatorOwner(log){log("before generator"),log("after generator",function*(){yield 4}().next().value)}generatorOwner(console.log);generatorOwner(console.log);
+function inner(){return 3}log("after comment",inner())}comments(console.log),comments(console.log);function generatorOwner(log){log("before generator"),log("after generator",function*(){yield 4}().next().value)}generatorOwner(console.log),generatorOwner(console.log);
 ```
 
 ## prints {"mode":"minify","module":false,"compress":{"defaults":false,"sequences":true},"mangle":false}: code
 
 ```
-function strictOwner(log){"use strict";log("strict",this===void 0),log("receiver",function(){return this}()===void 0)}strictOwner(console.log);strictOwner(console.log);function duplicates(log){log("before",2),log("between",2),log("after",2)}duplicates(console.log);duplicates(console.log);function separated(log){log("first"),log("last",1)}separated(console.log);separated(console.log);function comments(log){log("before comment");
+function strictOwner(log){"use strict";log("strict",this===void 0),log("receiver",function(){return this}()===void 0)}strictOwner(console.log),strictOwner(console.log);function duplicates(log){log("before",2),log("between",2),log("after",2)}duplicates(console.log),duplicates(console.log);function separated(log){log("first"),log("last",1)}separated(console.log),separated(console.log);function comments(log){log("before comment");
 /*! retained function */
-function inner(){return 3}log("after comment",inner())}comments(console.log);comments(console.log);function generatorOwner(log){log("before generator"),log("after generator",function*(){yield 4}().next().value)}generatorOwner(console.log);generatorOwner(console.log);
+function inner(){return 3}log("after comment",inner())}comments(console.log),comments(console.log);function generatorOwner(log){log("before generator"),log("after generator",function*(){yield 4}().next().value)}generatorOwner(console.log),generatorOwner(console.log);
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":true,"reduce_funcs":false,"reduce_vars":false,"toplevel":true},"mangle":true,"module":false,"format":{"comments":true}}: code
 
 ```
-function strictOwner(e){"use strict";e("strict",void 0===this),e("receiver",void 0===function(){return this}())}strictOwner(console.log);strictOwner(console.log);function duplicates(e){e("before",2),e("between",2),e("after",2)}duplicates(console.log);duplicates(console.log);function separated(e){e("first"),e("last",1)}separated(console.log);separated(console.log);function comments(e){e("before comment");
+function strictOwner(e){"use strict";e("strict",this===void 0),e("receiver",function(){return this}()===void 0)}strictOwner(console.log),strictOwner(console.log);function duplicates(e){e("before",2),e("between",2),e("after",2)}duplicates(console.log),duplicates(console.log);function separated(e){e("first"),e("last",1)}separated(console.log),separated(console.log);function comments(e){e("before comment");
 /*! retained function */
-function n(){return 3}e("after comment",n())}comments(console.log);comments(console.log);function generatorOwner(e){e("before generator"),e("after generator",function*(){yield 4}().next().value)}generatorOwner(console.log);generatorOwner(console.log);
+function n(){return 3}e("after comment",n())}comments(console.log),comments(console.log);function generatorOwner(e){e("before generator"),e("after generator",function*(){yield 4}().next().value)}generatorOwner(console.log),generatorOwner(console.log);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -307,7 +307,7 @@ var seen=[];function f(v){seen.push(v);return v}function viaSwitch(){const get=(
 ## prints {"mode":"minify","compress":{"passes":10},"mangle":false}: code
 
 ```
-var seen=[];function f(v){return seen.push(v),v}function viaSwitch(){return"1"}function viaDefault(){return"d"}function viaBreak(){return"after"}function viaIfs(env){return"staging"}function runs(){return f("ran"),"1"}function unknown(x){return"a"===x?"1":"3"}function tested(){return f(0)?"0":"1"}console.log(viaSwitch(),viaDefault(),viaBreak(),viaIfs("e"),runs(),unknown("a"),unknown("b"),tested(),seen);
+var seen=[];function f(v){return seen.push(v),v}function viaSwitch(){return"1"}function viaDefault(){return"d"}function viaBreak(){return"after"}function viaIfs(env){return"staging"}function runs(){return f("ran"),"1"}function unknown(x){return"a"!==x?"3":"1"}function tested(){return f(0)?"0":"1"}console.log(viaSwitch(),viaDefault(),viaBreak(),viaIfs("e"),runs(),unknown("a"),unknown("b"),tested(),seen);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code

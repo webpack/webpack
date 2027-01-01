@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{a:a(1)}.b;var t=a({a:1})?.a;console.log(e.join(),t);",
+		"contains": ",a({}),a({unused:{}})?.unused.kept,a(void 0)?.[a(\"key\")],a({});try{a({",
 		"presets": [
 			"default"
 		],

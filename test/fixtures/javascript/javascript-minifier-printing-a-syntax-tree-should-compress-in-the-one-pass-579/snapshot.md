@@ -72,7 +72,7 @@ function k(a,c){x=a===null||c===void 0?b:a;x=a!==void 0&&a!==null?b:a;x=a===null
 ## prints {"mode":"minify","compress":{"toplevel":false,"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-function k(a,c){x=null===a||void 0===c?b:a,x=null!=a?b:a,x=null===a||null===a}
+function k(a,c){x=null===a||c===void 0?b:a,x=null!=a?b:a,x=null===a||null===a}
 ```
 
 ## prints {"mode":"copy"}: code

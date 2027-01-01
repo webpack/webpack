@@ -254,7 +254,7 @@ const log=[],note=n=>log.push(String(n)),run=n=>n();function outer(){note((n=>(r
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
 
 ```
-const log=[],note=value=>log.push(String(value)),run=callback=>callback();function outer(){note((value=>(run(()=>value++),value&&2))()),note((kept=>(run(()=>{kept=1}),kept?"set":"unset"))()),note(function(){let local;return run(function(){local=3}),[local,!local]}()),note(function(){var a;return function(){a=3}(),a}()),note("unset")}outer();outer();console.log(log.join());
+const log=[],note=value=>log.push(String(value)),run=callback=>callback();function outer(){note((value=>(run(()=>value++),value&&2))());note((kept=>(run(()=>{kept=1}),kept?"set":"unset"))());note(function(){let local;return run(function(){local=3}),[local,!local]}());note(function(){var a;return function(){a=3}(),a}());note("unset")}outer();outer();console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

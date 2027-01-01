@@ -183,7 +183,7 @@ function make(source,flags){try{return String(flags!==void 0?new RegExp(source,f
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function t(t,n){try{return String(n===void 0?RegExp(t):new RegExp(t,n))}catch(t){return t.name}}console.log(function(){try{var t=RegExp("(?i:a)"),n=RegExp("(?-i:a)b","i");return[t.test("A"),n.test("aB")].join()}catch(t){return t.name}}()),console.log(t("a/b","ig"),t("[/]x","m"),t("\\d+"));var n=RegExp("a","y"),a=RegExp("\\u{61}","u");console.log(n.sticky,a.test("a"));
+function t(t,n){try{return String(n===void 0?RegExp(t):new RegExp(t,n))}catch(t){return t.name}}console.log(function(){try{var t=RegExp("(?i:a)"),n=RegExp("(?-i:a)b","i");return[t.test("A"),n.test("aB")].join()}catch(t){return t.name}}()),console.log(t("a/b","ig"),t("[/]x","m"),t("\\d+"));var n=RegExp("a","y"),r=RegExp("\\u{61}","u");console.log(n.sticky,r.test("a"));
 ```
 
 ## prints {"mode":"copy"}: code

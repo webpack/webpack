@@ -199,7 +199,7 @@ function n(n){return n}let a=n=>{try{n()}catch(n){say(n.name)}};a(()=>function(.
 ```
 // A function a pure call hands back is called where it stands, but where what
 // it hands back is no plain function, takes a rest or is passed something else.
-function a(a){return a}let e=a=>{try{a()}catch(a){say(a.name)}};e(()=>function(...a){return a[0]}(given)());e(()=>a(function(a){return()=>say("made",a)}(say))());e(()=>a(say)());e(()=>a(async function(){}(say))());e(()=>a(say(given,2))());e(()=>a(a(function(){})())(say)());e(()=>a(function(){})());e(()=>say((void say)(say)));a(function(){})();
+function a(a){return a}let e=a=>{try{a()}catch(a){say(a.name)}};e(()=>function(...a){return a[0]}(given)()),e(()=>a(function(a){return()=>say("made",a)}(say))()),e(()=>a(say)()),e(()=>a(async function(){}(say))()),e(()=>a(say(given,2))()),e(()=>a(a(function(){})())(say)()),e(()=>a(function(){})()),e(()=>say((void say)(say))),a(function(){})();
 ```
 
 ## prints {"mode":"copy"}: code

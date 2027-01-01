@@ -53,7 +53,7 @@ function f(){function g(a,{b}){return a}return[g(1,2),g(3,4)]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){function n(n,{b:r}){return n}return[n(1,2),n(3,4)]}
+function f(){function a(a,{b}){return a}return[a(1,2),a(3,4)]}
 ```
 
 ## prints {"mode":"copy"}: code

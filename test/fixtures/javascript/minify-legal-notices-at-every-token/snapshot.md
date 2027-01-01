@@ -165,7 +165,7 @@ import{join}from"path";function first(){return{method(){return this}}}const seco
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-/*! import */ /*! from */import{join}from"path";/*! body */function first(){/*! method */return{method(){return this}}}/*! arrow */let second=a=>{/*! head */for(;;)/*! loop */{return a}};/*! field */class Third{value=1}/*! catch */try{second()}catch(error){join(error)}/*! if */ /*! switch */if(/* @license inner */first)switch(second){case 1/*! case */:join();break;case 2:first()}console.log(first()),console.log/*! merged */(/*! two */ /*! together */second(2)/*! after */,new Third/*! last */);
+/*! import */ /*! from */import{join}from"path";/*! body */function first(){/*! method */return{method(){return this}}}/*! arrow */let second=a=>{/*! head */for(;;)/*! loop */{return a}};/*! field */class Third{value=1}/*! catch */try{second()}catch(error){join(error)}/*! if */ /*! switch */if(/* @license inner */first)switch(second){case 1/*! case */:join();break;case 2:first()}console.log(first());console.log/*! merged */(/*! two */ /*! together */second(2)/*! after */,new Third/*! last */);
 // @license of a line
 /*! inner */console.log(/*! nested */function(){/*! value */return first()/*! end */});/*! export */ /*! as */export{first/*! name */as renamed};
 ```

@@ -77,7 +77,7 @@ function pick(first,unused){return first}function last(first,...rest){return res
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"script"}: code
 
 ```
-function pick(t,s){return t}function last(t,...s){return s[1]}function inspect(t){return arguments[1]}console.log(pick("a","b"),last("c","d","e"),inspect("f","g"));
+function pick(t,a){return t}function last(t,...a){return a[1]}function inspect(t){return arguments[1]}console.log(pick("a","b"),last("c","d","e"),inspect("f","g"));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -133,13 +133,13 @@ var log=[];function count(a,b,o){log.push(a?1:0,a?0:1,a==b?1:0,o.p(a)?1:0);log.p
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function count(a,b,o){log.push(+!!a,+!a,+(a==b),+!!o.p(a)),log.push(a||b?1:0,a!=b?1:0,(a?1:0).toFixed(1))}var o={p:function(value){return value>1}};count(0,0,o);count(2,1,o);console.log(log.join());
+var log=[];function count(a,b,o){log.push(+!!a,+!a,+(a==b),+!!o.p(a)),log.push(a||b?1:0,a!=b?1:0,(a?1:0).toFixed(1))}var o={p:function(value){return value>1}};count(0,0,o),count(2,1,o),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function count(a,b,o){log.push(+!!a,+!a,+(a==b),+!!o.p(a)),log.push(a||b?1:0,a!=b?1:0,(a?1:0).toFixed(1))}var o={p:function(value){return value>1}};count(0,0,o);count(2,1,o);console.log(log.join());
+var log=[];function count(a,b,o){log.push(+!!a,+!a,+(a==b),+!!o.p(a)),log.push(a||b?1:0,a!=b?1:0,(a?1:0).toFixed(1))}var o={p:function(value){return value>1}};count(0,0,o),count(2,1,o),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

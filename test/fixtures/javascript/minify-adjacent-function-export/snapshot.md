@@ -93,9 +93,9 @@ const development=false;function assertEqual(){if(development)throw Error("unuse
 ## prints {"mode":"minify","module":true,"compress":{},"mangle":true}: code
 
 ```
-export function assertEqual(){}export class Handler{set(){}}function t(){}export{t as renamed};function e(){}
+export function assertEqual(){}export class Handler{set(){}}function e(){}export{e as renamed};function n(){}
 /*! keep this comment */
-export{e as commented};export function second(){}
+export{n as commented};export function second(){}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -212,11 +212,11 @@
 		"file": "../one-pass-pure-conversions-arithmetic/index.js",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function unread(a,b){return 1}function bigint(a){return a+1n,2}function wheel(e){var x=e.x,y=e.y;return null==x||null==y?0:3*Math.abs(0!==y?y:x)*(0<y?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(t,f,a,b){return new(f(t?a:b))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(t,x){return t?x:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
-			"next": "function unread(a,b){return 1}function bigint(a){return a+1n,2}function wheel(e){var x=e.x,y=e.y;return null==x||null==y?0:3*Math.abs(0!==y?y:x)*(0<y?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(t,f,a,b){return new(f(t?a:b))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(t,x){return t?x:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
-			"plain": "function unread(a,b){return 1}function bigint(a){return a+1n,2}function wheel(e){var x=e.x,y=e.y;return null==x||null==y?0:3*Math.abs(0!==y?y:x)*(0<y?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(t,f,a,b){return new(f(t?a:b))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(t,x){return t?x:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
-			"renamed": "function unread(e,n){return 1}function bigint(e){return e+1n,2}function wheel(e){var n=e.x,t=e.y;return null==n||null==t?0:3*Math.abs(0!==t?t:n)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(e,n,t,o){return new(n(e?t:o))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(e,n){return e?n:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
-			"renamePlain": "function unread(e,n){return 1}function bigint(e){return e+1n,2}function wheel(e){var n=e.x,t=e.y;return null==n||null==t?0:3*Math.abs(0!==t?t:n)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(e,n,t,o){return new(n(e?t:o))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(e,n){return e?n:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));"
+			"first": "function unread(a,b){return 1}function bigint(a){return a+1n,2}function wheel(e){var x=e.x,y=e.y;return null==x||null==y?0:3*Math.abs(0===y?x:y)*(0<y?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(t,f,a,b){return new(f(t?a:b))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(t,x){return t?x:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
+			"next": "function unread(a,b){return 1}function bigint(a){return a+1n,2}function wheel(e){var x=e.x,y=e.y;return null==x||null==y?0:3*Math.abs(0===y?x:y)*(0<y?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(t,f,a,b){return new(f(t?a:b))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(t,x){return t?x:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
+			"plain": "function unread(a,b){return 1}function bigint(a){return a+1n,2}function wheel(e){var x=e.x,y=e.y;return null==x||null==y?0:3*Math.abs(0===y?x:y)*(0<y?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(t,f,a,b){return new(f(t?a:b))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(t,x){return t?x:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
+			"renamed": "function unread(n,e){return 1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,t=n.y;return null==e||null==t?0:3*Math.abs(0===t?e:t)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,t,o){return new(e(n?t:o))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
+			"renamePlain": "function unread(n,e){return 1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,t=n.y;return null==e||null==t?0:3*Math.abs(0===t?e:t)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,t,o){return new(e(n?t:o))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));"
 		}
 	},
 	{
@@ -232,11 +232,11 @@
 		"file": "../one-pass-pure-conversions-arithmetic/index.js",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function unread(e,n){return 1}function bigint(e){return e+1n,2}function wheel(e){var n=e.x,t=e.y;return null==n||null==t?0:3*Math.abs(0!==t?t:n)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(e,n,t,a){return new(n(e?t:a))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(e,n){return e?n:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
-			"next": "function unread(e,n){return 1}function bigint(e){return e+1n,2}function wheel(e){var n=e.x,t=e.y;return null==n||null==t?0:3*Math.abs(0!==t?t:n)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(e,n,t,a){return new(n(e?t:a))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(e,n){return e?n:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
-			"plain": "function unread(e,n){return 1}function bigint(e){return e+1n,2}function wheel(e){var n=e.x,t=e.y;return null==n||null==t?0:3*Math.abs(0!==t?t:n)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(e,n,t,a){return new(n(e?t:a))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(e,n){return e?n:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
-			"renamed": "function unread(n,e){return 1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,t=n.y;return null==e||null==t?0:3*Math.abs(0!==t?t:e)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,t,o){return new(e(n?t:o))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
-			"renamePlain": "function unread(n,e){return 1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,t=n.y;return null==e||null==t?0:3*Math.abs(0!==t?t:e)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,t,o){return new(e(n?t:o))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));"
+			"first": "function unread(e,n){return 1}function bigint(e){return e+1n,2}function wheel(e){var n=e.x,t=e.y;return null==n||null==t?0:3*Math.abs(0===t?n:t)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(e,n,t,a){return new(n(e?t:a))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(e,n){return e?n:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
+			"next": "function unread(e,n){return 1}function bigint(e){return e+1n,2}function wheel(e){var n=e.x,t=e.y;return null==n||null==t?0:3*Math.abs(0===t?n:t)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(e,n,t,a){return new(n(e?t:a))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(e,n){return e?n:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
+			"plain": "function unread(e,n){return 1}function bigint(e){return e+1n,2}function wheel(e){var n=e.x,t=e.y;return null==n||null==t?0:3*Math.abs(0===t?n:t)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(e,n,t,a){return new(n(e?t:a))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(e,n){return e?n:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
+			"renamed": "function unread(n,e){return 1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,t=n.y;return null==e||null==t?0:3*Math.abs(0===t?e:t)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,t,o){return new(e(n?t:o))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
+			"renamePlain": "function unread(n,e){return 1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,t=n.y;return null==e||null==t?0:3*Math.abs(0===t?e:t)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,t,o){return new(e(n?t:o))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));"
 		}
 	},
 	{
@@ -892,9 +892,9 @@
 		"file": "comments.mjs",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function kept(e){e||=3;/* ordinary retained named owner */return e}console.log(kept(0),kept(1));",
-			"next": "function kept(e){e||=3;/* ordinary retained named owner */return e}console.log(kept(0),kept(1));",
-			"plain": "function kept(e){e||=3;/* ordinary retained named owner */return e}console.log(kept(0),kept(1));",
+			"first": "function kept(l){l||=3;/* ordinary retained named owner */return l}console.log(kept(0),kept(1));",
+			"next": "function kept(l){l||=3;/* ordinary retained named owner */return l}console.log(kept(0),kept(1));",
+			"plain": "function kept(l){l||=3;/* ordinary retained named owner */return l}console.log(kept(0),kept(1));",
 			"renamed": "function kept(e){e||=3;/* ordinary retained named owner */return e}console.log(kept(0),kept(1));",
 			"renamePlain": "function kept(e){e||=3;/* ordinary retained named owner */return e}console.log(kept(0),kept(1));"
 		}
@@ -938,11 +938,11 @@
 		"file": "comments.mjs",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function e(e){e||=3;/* ordinary retained named owner */return e}console.log(e(0),e(1));",
-			"next": "function e(e){e||=3;/* ordinary retained named owner */return e}console.log(e(0),e(1));",
-			"plain": "function e(e){e||=3;/* ordinary retained named owner */return e}console.log(e(0),e(1));",
-			"renamed": "function e(e){e||=3;/* ordinary retained named owner */return e}console.log(e(0),e(1));",
-			"renamePlain": "function e(e){e||=3;/* ordinary retained named owner */return e}console.log(e(0),e(1));"
+			"first": "function l(l){l||=3;/* ordinary retained named owner */return l}console.log(l(0),l(1));",
+			"next": "function l(l){l||=3;/* ordinary retained named owner */return l}console.log(l(0),l(1));",
+			"plain": "function l(l){l||=3;/* ordinary retained named owner */return l}console.log(l(0),l(1));",
+			"renamed": "function l(l){l||=3;/* ordinary retained named owner */return l}console.log(l(0),l(1));",
+			"renamePlain": "function l(l){l||=3;/* ordinary retained named owner */return l}console.log(l(0),l(1));"
 		}
 	},
 	{

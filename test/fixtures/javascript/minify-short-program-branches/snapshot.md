@@ -199,13 +199,13 @@ const log=[];const pass=value=>log.push(`pass ${value}`);const fail=value=>log.p
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-const log=[],pass=e=>log.push(`pass ${e}`),fail=e=>log.push(`fail ${e}`),check=(e,t)=>{let l=t;e===(l=e)?pass(e):fail(e),t!==l?fail(t):pass(t);let s=t===e?(e,t)=>e-t:(e,t)=>e+t;return log.push(s(3,2),JSON.stringify({key:1===e?{a:":"}:["?",t]})),2===e?/[:)]/.test(":"):`${2===t?"two":e}`};log.push(check(1,1),check(1,2),check(2,2),check(2,NaN)),module.exports=log;
+const log=[],pass=e=>log.push(`pass ${e}`),fail=e=>log.push(`fail ${e}`),check=(e,t)=>{let l=t;e===(l=e)?pass(e):fail(e),t!==l?fail(t):pass(t);let s=t===e?(e,t)=>e-t:(e,t)=>e+t;return log.push(s(3,2),JSON.stringify({key:1!==e?["?",t]:{a:":"}})),2!==e?`${2!==t?e:"two"}`:/[:)]/.test(":")};log.push(check(1,1),check(1,2),check(2,2),check(2,NaN)),module.exports=log;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],pass=value=>log.push(`pass ${value}`),fail=value=>log.push(`fail ${value}`),check=(value,given)=>{let last=given;value===(last=value)?pass(value):fail(value),given!==last?fail(given):pass(given);let pick=given===value?(a,b)=>a-b:(a,b)=>a+b;return log.push(pick(3,2),JSON.stringify({key:1===value?{a:":"}:["?",given]})),2===value?/[:)]/.test(":"):`${2===given?"two":value}`};log.push(check(1,1),check(1,2),check(2,2),check(2,NaN)),module.exports=log;
+const log=[],pass=value=>log.push(`pass ${value}`),fail=value=>log.push(`fail ${value}`),check=(value,given)=>{let last=given;value!==(last=value)?fail(value):pass(value);given===last?pass(given):fail(given);let pick=given!==value?(a,b)=>a+b:(a,b)=>a-b;return log.push(pick(3,2),JSON.stringify({key:1===value?{a:":"}:["?",given]})),2===value?/[:)]/.test(":"):`${2===given?"two":value}`};log.push(check(1,1),check(1,2),check(2,2),check(2,NaN));module.exports=log;
 ```
 
 ## prints {"mode":"minify","compress":{"comparisons":false,"conditionals":false,"sequences":false},"mangle":false}: code

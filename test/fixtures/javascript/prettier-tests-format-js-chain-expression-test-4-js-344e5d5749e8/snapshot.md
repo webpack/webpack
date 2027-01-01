@@ -145,6 +145,12 @@ export default (params) => (
 export default params=>({updateMany:(resource,params)=>{updateLocalStorage(()=>{params.ids.forEach(id=>{const index=data.data.data.data.data[resource]?.findIndex(record=>record.id==id);const index2=data.data.data.data.data[resource].findIndex(record=>record.id==id);data[resource][index]={...data[resource][index],...params.data}})});return baseDataProvider.updateMany(resource,params)}});
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+export default a=>({updateMany:(a,d)=>(updateLocalStorage(()=>{d.ids.forEach(r=>{let e=data.data.data.data.data[a]?.findIndex(a=>a.id==r);data.data.data.data.data[a].findIndex(a=>a.id==r);data[a][e]={...data[a][e],...d.data}})}),baseDataProvider.updateMany(a,d))});
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -171,10 +177,4 @@ export default (params) => {
     }
 }
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
-
-```
-export default a=>({updateMany:(a,d)=>(updateLocalStorage(()=>{d.ids.forEach(r=>{let e=data.data.data.data.data[a]?.findIndex(a=>a.id==r);data.data.data.data.data[a].findIndex(a=>a.id==r),data[a][e]={...data[a][e],...d.data}})}),baseDataProvider.updateMany(a,d))});
 ```

@@ -267,7 +267,7 @@ function guarded(t){try{!function(){var n=t;t&&console.log(""+n,t,t);function n(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function guarded(item){try{!function(){var read=item;item&&console.log(""+read,item,item);function read(){}}(),console.log("after")}catch(error){console.log(error)}}guarded(1),guarded(0);function scoped(item){!function(){function read(){}for(var read=0;read<item;read++)console.log(read)}(),console.log(()=>1),console.log(item,item)}scoped(2),scoped(3);function held(item){var read=item;item&&console.log(""+read,item,item);function read(){}console.log("after")}held(1),held(0);var read=1;if(globalThis.missing)read=2;console.log(""+read,read);function read(){}
+function guarded(item){try{!function(){var read=item;item&&console.log(""+read,item,item);function read(){}}();console.log("after")}catch(error){console.log(error)}}guarded(1);guarded(0);function scoped(item){!function(){function read(){}for(var read=0;read<item;read++)console.log(read)}();console.log(()=>1);console.log(item,item)}scoped(2);scoped(3);function held(item){var read=item;item&&console.log(""+read,item,item);function read(){}console.log("after")}held(1);held(0);var read=1;if(globalThis.missing)read=2;console.log(""+read,read);function read(){}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

@@ -207,7 +207,7 @@ function branches(value){return value>0?value*2:-value}console.log(function(valu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function counts(value,callback){return value=0,callback&&callback(value),value++}function branches(value){return 0<value?value*2:-value}function defaults(value,read=()=>value){var value=2;return[value,read()].join()}function mapped(value){return value=2,arguments[0]}function blocks(value){var other=value+1,value=other*2;return[value,other,value].join()}console.log(counts()),console.log(branches(2),branches(-3)),console.log(defaults(1)),console.log(mapped(1)),console.log(blocks(1));
+function counts(value,callback){return value=0,callback&&callback(value),value++}function branches(value){return value>0?value*2:-value}function defaults(value,read=()=>value){var value=2;return[value,read()].join()}function mapped(value){return value=2,arguments[0]}function blocks(value){var other=value+1,value=other*2;return[value,other,value].join()}console.log(counts());console.log(branches(2),branches(-3));console.log(defaults(1));console.log(mapped(1));console.log(blocks(1));
 ```
 
 ## prints {"mode":"copy"}: code

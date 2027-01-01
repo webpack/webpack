@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e.sibling===null;){if(e.return===null)return\"top\";e=e.return}return e.",
+		"contains": ";e.push(t({sibling:{child:null},child:{}}));e.push(t({sibling:{child:{",
 		"presets": [
 			"default"
 		],

@@ -134,13 +134,13 @@ var{a:b}=c;({a:b}=c);function f({a:b}){}var[{a:b}]=c;var{x:{a:b}}=c;var{a:b=1}=c
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-var{a:b}=c;({a:b}=c);function f({a}){}var[{a:b}]=c,{x:{a:b}}=c,{a:b=1}=c;function g([{a}]=[]){}for(var{a:b}of c);var{...rest}=c;f=(a={b:c})=>a;
+var{a:b}=c;({a:b}=c);function f({a:e}){}var[{a:b}]=c,{x:{a:b}}=c,{a:b=1}=c;function g([{a:e}]=[]){}for(var{a:b}of c);var{...rest}=c;f=(e={b:c})=>e;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-var{a:b}=c;({a:b}=c);function f({a}){}var[{a:b}]=c,{x:{a:b}}=c,{a:b=1}=c;function g([{a}]=[]){}for(var{a:b}of c);var{...rest}=c;f=(a={b:c})=>a;
+var{a:b}=c;({a:b}=c);function f({a:e}){}var[{a:b}]=c,{x:{a:b}}=c,{a:b=1}=c;function g([{a:e}]=[]){}for(var{a:b}of c);var{...rest}=c;f=(e={b:c})=>e;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
@@ -152,24 +152,23 @@ var{"a":b}=c;({'a':b}=c);function f({"a":b}){}var[{"a":b}]=c,{x:{"a":b}}=c,{"a":
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
 
 ```
-/* p */
 var{a:b}=c;({a:b}=c)
-function f({a}){}var[{a:b}]=c,{x:{a:b}}=c,{a:b=1}=c
-function g([{a}]=[]){}for(var{a:b}of c);var{...rest}=c
-f=(a={b:c})=>a
+function f({a:e}){}var[{a:b}]=c,{x:{a:b}}=c,{a:b=1}=c
+function g([{a:e}]=[]){}for(var{a:b}of c);var{...rest}=c
+f=(e={b:c})=>e
 
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-var{a:b}=c;({a:b}=c);function f({a}){}var[{a:b}]=c,{x:{a:b}}=c,{a:b=1}=c;function g([{a}]=[]){}for(var{a:b}of c);var{...rest}=c;f=(a={b:c})=>a;
+var{a:b}=c;({a:b}=c);function f({a:e}){}var[{a:b}]=c,{x:{a:b}}=c,{a:b=1}=c;function g([{a:e}]=[]){}for(var{a:b}of c);var{...rest}=c;f=(e={b:c})=>e;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-var{a:b}=c;({a:b}=c);function f({a}){}var[{a:b}]=c,{x:{a:b}}=c,{a:b=1}=c;function g([{a}]=[]){}for(var{a:b}of c);var{...rest}=c;f=(a={b:c})=>a;
+var{a:b}=c;({a:b}=c);function f({a:e}){}var[{a:b}]=c,{x:{a:b}}=c,{a:b=1}=c;function g([{a:e}]=[]){}for(var{a:b}of c);var{...rest}=c;f=(e={b:c})=>e;
 ```
 
 ## prints {"mode":"copy"}: code

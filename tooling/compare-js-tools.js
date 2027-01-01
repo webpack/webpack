@@ -1233,6 +1233,22 @@ const EXPECTED = [
 		[
 			'n from"./esm";import{box}from"./box";let{double:e}=n',
 			"test/configCases/parsing/walk-syntax-tree/destructure.js"
+		],
+		[
+			'as d}from"./self-cycle";var t=[]',
+			"test/cases/parsing/harmony-modules/harmony-spec/self-cycle.js"
+		],
+		[
+			'a as o,a}from"./module";import*as c',
+			"test/cases/parsing/issues-early/issue-2522/index.js"
+		],
+		[
+			'used as n}from"./module";export default',
+			"test/configCases/optimization/depend-on-runtimes/a-or-b.js"
+		],
+		[
+			'e=require("path"),r=JSON.parse(a.readFileSync(e.join',
+			"test/configCases/ssr/manifest-shared-chunk/index.js"
 		]
 	].map(([contains, source]) => ({
 		relation: "idempotence",

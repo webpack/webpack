@@ -278,7 +278,7 @@ const log=[];const note=value=>{log.push(value);return value};function branches(
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code
 
 ```
-const log=[],note=n=>(log.push(n),n);function branches(n,e){return e?function(e){return note(e)?2:n=2}(n):note(2)}function handled(n){try{return note(n)}finally{note("finally")}}function loops(n){for(;!(n>2);)n++;return n}function mapped(n){if(n)return note(arguments[0]);throw note("thrown")}function several(n,e){return note(n?void 0:e)}note(branches(5,1)),note(branches(6,0)),handled(3),note(loops(0)),mapped(4),note(several(1,7)),note(several(0,7)),console.log(log.join());
+const log=[],note=n=>(log.push(n),n);function branches(n,t){return t?function(t){return note(t)?2:n=2}(n):note(2)}function handled(n){try{return note(n)}finally{note("finally")}}function loops(n){for(;!(n>2);)n++;return n}function mapped(n){if(n)return note(arguments[0]);throw note("thrown")}function several(n,t){return note(n?void 0:t)}note(branches(5,1)),note(branches(6,0)),handled(3),note(loops(0)),mapped(4),note(several(1,7)),note(several(0,7)),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"toplevel":true}}: code

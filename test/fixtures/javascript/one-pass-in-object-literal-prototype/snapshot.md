@@ -131,7 +131,7 @@ let trap=new Proxy({},{has(target,key){return console.log("trap",key),!0}});"x"i
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const trap=new Proxy({},{has(target,key){return console.log("trap",key),!0}});"x"in{__proto__:trap},"y"in{__proto__:trap};let handed={a:1};Object.setPrototypeOf(handed,trap),"z"in handed;let passed={a:1};function give(p){Reflect.setPrototypeOf(p,trap)}give(passed),"w"in passed;
+const trap=new Proxy({},{has(target,key){return console.log("trap",key),!0}});"x"in{__proto__:trap};"y"in{__proto__:trap};let handed={a:1};Object.setPrototypeOf(handed,trap);"z"in handed;let passed={a:1};function give(p){Reflect.setPrototypeOf(p,trap)}give(passed);"w"in passed;
 ```
 
 ## prints {"mode":"copy"}: code

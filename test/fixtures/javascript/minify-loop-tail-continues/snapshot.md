@@ -188,7 +188,7 @@ function actions(values){let out=[];for(let value of values)value===1?out.push("
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function actions(e){let t=[];for(let n of e)n===1?t.push("one"):n===2?t.push("two"):t.push("other");return t.join(",")}console.log(actions([1,2,3,1]));e:for(let e of[1,2])for(let t of[1,2,3]){if(e===t){console.log("outer",e,t);continue e}console.log(t===1?"inner":"tail",e,t)}
+function actions(e){let t=[];for(let n of e)n!==1?n!==2?t.push("other"):t.push("two"):t.push("one");return t.join(",")}console.log(actions([1,2,3,1]));e:for(let e of[1,2])for(let t of[1,2,3]){if(e===t){console.log("outer",e,t);continue e}console.log(t!==1?"tail":"inner",e,t)}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
@@ -200,7 +200,7 @@ console.log(function(values){let out=[];for(let value of values)value===1?out.pu
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(function(o){let t=[];for(let n of o)n===1?t.push("one"):n===2?t.push("two"):t.push("other");return t.join(",")}([1,2,3,1]));o:for(let o of[1,2])for(let t of[1,2,3]){if(o===t){console.log("outer",o,t);continue o}console.log(t===1?"inner":"tail",o,t)}
+console.log(function(o){let t=[];for(let n of o)n!==1?n!==2?t.push("other"):t.push("two"):t.push("one");return t.join(",")}([1,2,3,1]));o:for(let o of[1,2])for(let t of[1,2,3]){if(o===t){console.log("outer",o,t);continue o}console.log(t!==1?"tail":"inner",o,t)}
 ```
 
 ## prints {"mode":"copy"}: code

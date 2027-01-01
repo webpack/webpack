@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(e){debug(\"a\",g(1),e.length),debug(1,2),debug(g(e))}([2,3]);",
+		"contains": "!function(e){debug(\"a\",n(1),e.length),debug(1,2),debug(n(e))}([2,3]);",
 		"presets": [
 			"default"
 		],

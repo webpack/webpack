@@ -209,11 +209,11 @@
 			}
 		},
 		"phases": [
-			"console.log(function(){let/* ordinary storage owner */e=\"1\",t=2;return`${e}${t}`}());",
-			"console.log(function(){let/* ordinary storage owner */e=\"1\";return`${e}2`}());",
-			"console.log(function(){let/* ordinary storage owner */e=\"1\",t=2;return`${e}${t}`}());",
-			"console.log(function(){let/* ordinary storage owner */e=\"1\",t=2;return`${e}${t}`}());",
-			"console.log(function(){let/* ordinary storage owner */e=\"1\",t=2;return`${e}${t}`}());"
+			"console.log(function(){let/* ordinary storage owner */n=\"1\",l=2;return`${n}${l}`}());",
+			"console.log(function(){let/* ordinary storage owner */n=\"1\";return`${n}2`}());",
+			"console.log(function(){let/* ordinary storage owner */n=\"1\",l=2;return`${n}${l}`}());",
+			"console.log(function(){let/* ordinary storage owner */n=\"1\",l=2;return`${n}${l}`}());",
+			"console.log(function(){let/* ordinary storage owner */n=\"1\",l=2;return`${n}${l}`}());"
 		]
 	},
 	{
@@ -362,8 +362,8 @@
 			"var t=[];console.log(function(){let e=\"a\".toUpperCase(),n=\"line 2\".toUpperCase();return`${e}\\n${n}`}(),`${\" b \".trim()}k`,`<${\" c \".trim()}|2>`,function(){let n=1..toString();return`${n}${2}`}()),console.log(function(e){let n=t.length;return`${e}${n}`}({toString:()=>(t.push(\"toString\"),\"counted\")}),t.join());",
 			"var t=[];console.log(function(){let e=\"a\".toUpperCase(),n=\"line 2\".toUpperCase();return`${e}\\n${n}`}(),`${\" b \".trim()}k`,`<${\" c \".trim()}|2>`,`${1..toString()}2`);console.log(function(e){let n=t.length;return`${e}${n}`}({toString:()=>(t.push(\"toString\"),\"counted\")}),t.join());",
 			"var t=[];console.log(function(){let e=\"a\".toUpperCase(),n=\"line 2\".toUpperCase();return`${e}\\n${n}`}(),`${\" b \".trim()}k`,`<${\" c \".trim()}|2>`,function(){let n=1..toString();return`${n}${2}`}()),console.log(function(e){let n=t.length;return`${e}${n}`}({toString:()=>(t.push(\"toString\"),\"counted\")}),t.join());",
-			"var u=[];console.log(function(){let u=\"a\".toUpperCase(),t=\"line 2\".toUpperCase();return`${u}\\n${t}`}(),`${\" b \".trim()}k`,`<${\" c \".trim()}|2>`,function(){let u=1..toString();return`${u}${2}`}()),console.log(function(t){let e=u.length;return`${t}${e}`}({toString:()=>(u.push(\"toString\"),\"counted\")}),u.join());",
-			"var u=[];console.log(function(){let u=\"a\".toUpperCase(),t=\"line 2\".toUpperCase();return`${u}\\n${t}`}(),`${\" b \".trim()}k`,`<${\" c \".trim()}|2>`,function(){let u=1..toString();return`${u}${2}`}()),console.log(function(t){let e=u.length;return`${t}${e}`}({toString:()=>(u.push(\"toString\"),\"counted\")}),u.join());"
+			"var c=[];console.log(function(){let c=\"a\".toUpperCase(),t=\"line 2\".toUpperCase();return`${c}\\n${t}`}(),`${\" b \".trim()}k`,`<${\" c \".trim()}|2>`,function(){let c=1..toString();return`${c}${2}`}()),console.log(function(t){let e=c.length;return`${t}${e}`}({toString:()=>(c.push(\"toString\"),\"counted\")}),c.join());",
+			"var c=[];console.log(function(){let c=\"a\".toUpperCase(),t=\"line 2\".toUpperCase();return`${c}\\n${t}`}(),`${\" b \".trim()}k`,`<${\" c \".trim()}|2>`,function(){let c=1..toString();return`${c}${2}`}()),console.log(function(t){let e=c.length;return`${t}${e}`}({toString:()=>(c.push(\"toString\"),\"counted\")}),c.join());"
 		]
 	},
 	{

@@ -75,11 +75,11 @@ var s="\ud800";call(s,0);call(s,1);call(s,2);call(s,3);call(s,4);call(s,5);call(
 ## prints {"mode":"minify","check":{"fixture":"check"},"mangle":true}: code
 
 ```
-length 460, sha256 523655d5257c440a
+length 460, sha256 808261bac571f53c
 /*! license */
-var s="\ud800";call(s,0);call(s,1);call(s,2);call(s,3);call(s,4);call(s,5);call(s,6);call(s,7);call(s,8);call(s,9);call(s,10);call(s,11);call(s,12);call(s,13);call(s,14);call(s,15);call
+var s="\ud800";call(s,0),call(s,1),call(s,2),call(s,3),call(s,4),call(s,5),call(s,6),call(s,7),call(s,8),call(s,9),call(s,10),call(s,11),call(s,12),call(s,13),call(s,14),call(s,15),call
 …
-);call(s,22);call(s,23);call(s,24);call(s,25);call(s,26);call(s,27);call(s,28);call(s,29);call(s,30);call(s,31);call(s,32);call(s,33);call(s,34);call(s,35);call(s,36);call(s,37);call(s,38);call(s,39);
+),call(s,22),call(s,23),call(s,24),call(s,25),call(s,26),call(s,27),call(s,28),call(s,29),call(s,30),call(s,31),call(s,32),call(s,33),call(s,34),call(s,35),call(s,36),call(s,37),call(s,38),call(s,39);
 ```
 
 ## prints {"mode":"minify","check":{"fixture":"check"},"mangle":true}: check

@@ -107,13 +107,13 @@ var hits=0;var proto=Function.prototype;Object.defineProperty(proto,"prototype",
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var hits=0,proto=Function.prototype;Object.defineProperty(proto,"prototype",{configurable:!0,get:function(){hits++}}),async function(){}.prototype;(()=>{}).prototype;delete proto.prototype;console.log(hits);
+var hits=0,proto=Function.prototype;Object.defineProperty(proto,"prototype",{configurable:!0,get:function(){hits++}});(async function(){}).prototype;(()=>{}).prototype;delete proto.prototype;console.log(hits);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var hits=0,proto=Function.prototype;Object.defineProperty(proto,"prototype",{configurable:!0,get:function(){hits++}}),async function(){}.prototype;(()=>{}).prototype;delete proto.prototype;console.log(hits);
+var hits=0,proto=Function.prototype;Object.defineProperty(proto,"prototype",{configurable:!0,get:function(){hits++}});(async function(){}).prototype;(()=>{}).prototype;delete proto.prototype;console.log(hits);
 ```
 
 ## prints {"mode":"copy"}: code

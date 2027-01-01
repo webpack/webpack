@@ -45661,7 +45661,7 @@ declare namespace exports {
 						program: number;
 						text: string;
 						inlined?: Uint8Array;
-						decide?: () => void;
+						decide?: () => void | ((printTree: () => string) => void);
 					},
 					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
 					writer: undefined | PrintContext<JavascriptSyntaxPath, number>,

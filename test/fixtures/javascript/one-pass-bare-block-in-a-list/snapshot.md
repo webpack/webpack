@@ -194,7 +194,7 @@ var log=[];function run(make,sink){function assigned(){var value;value=make();{s
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function run(make,sink){sink(make()),sink(make()+1),function(){try{throw Error("x")}catch(error){sink(error.message);return}}()}function scoped(){{function inner(){return"inner"}}return typeof inner}run(function(){return log.push("made"),log.length},function(value){log.push(value)}),console.log(scoped(),log);
+var log=[];function run(make,sink){sink(make());sink(make()+1);(function(){try{throw Error("x")}catch(error){sink(error.message);return}})()}function scoped(){{function inner(){return"inner"}}return typeof inner}run(function(){return log.push("made"),log.length},function(value){log.push(value)});console.log(scoped(),log);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code

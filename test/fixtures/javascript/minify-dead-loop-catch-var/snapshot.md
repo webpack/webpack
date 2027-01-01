@@ -145,25 +145,25 @@ function catches(){try{throw 0}catch(value){while(0){try{throw 1}catch(value){va
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function catches(){try{throw 0}catch(value){var value=2;console.log(value)}return value}function liveLoop(flag){try{throw 0}catch(value){for(;flag();){var value=3;console.log(value);break}value=2,console.log(value)}return value}console.log(catches()),console.log(liveLoop(()=>!0));
+function catches(){try{throw 0}catch(value){var value=2;console.log(value)}return value}function liveLoop(flag){try{throw 0}catch(value){for(;flag();){var value=3;console.log(value);break}value=2;console.log(value)}return value}console.log(catches());console.log(liveLoop(()=>!0));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function catches(){try{throw 0}catch(o){var o=2;console.log(o)}return o}function liveLoop(o){try{throw 0}catch(r){for(;o();){var r=3;console.log(r);break}r=2,console.log(r)}return r}console.log(catches()),console.log(liveLoop(()=>!0));
+function catches(){try{throw 0}catch(o){var o=2;console.log(o)}return o}function liveLoop(o){try{throw 0}catch(r){for(;o();){var r=3;console.log(r);break}r=2;console.log(r)}return r}console.log(catches());console.log(liveLoop(()=>!0));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(){try{throw 0}catch(value){var value=2;console.log(value)}return value}()),console.log(function(flag){try{throw 0}catch(value){for(;flag();){var value=3;console.log(value);break}value=2,console.log(value)}return value}(()=>!0));
+console.log(function(){try{throw 0}catch(value){var value=2;console.log(value)}return value}());console.log(function(flag){try{throw 0}catch(value){for(;flag();){var value=3;console.log(value);break}value=2;console.log(value)}return value}(()=>!0));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(function(){try{throw 0}catch(r){var r=2;console.log(r)}return r}()),console.log(function(r){try{throw 0}catch(f){for(;r();){var f=3;console.log(f);break}f=2,console.log(f)}return f}(()=>!0));
+console.log(function(){try{throw 0}catch(r){var r=2;console.log(r)}return r}());console.log(function(r){try{throw 0}catch(f){for(;r();){var f=3;console.log(f);break}f=2;console.log(f)}return f}(()=>!0));
 ```
 
 ## prints {"mode":"copy"}: code

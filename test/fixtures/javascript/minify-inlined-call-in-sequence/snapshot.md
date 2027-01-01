@@ -324,7 +324,7 @@ globalThis.order=[];globalThis.note=function(value){globalThis.order.push(value)
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":false}: code
 
 ```
-globalThis.order=[];globalThis.note=function(value){return globalThis.order.push(value),value};globalThis.check0=function(value){return function(){if(value)return globalThis.note("exit");globalThis.note("item"),globalThis.note("first"),globalThis.note("second")}(),value};globalThis.check1=function(value){return(first=>globalThis.note(first?"taken":"last"))(globalThis.note(value)),value};globalThis.check2=function(value){return globalThis.note("zero"),globalThis.note("one"),globalThis.note("two"),globalThis.note("three"),globalThis.note("four"),value};console.log(JSON.stringify([typeof globalThis.check0(1),globalThis.check0(0),typeof globalThis.check1(1),globalThis.check1(0),typeof globalThis.check2(1),globalThis.check2(0),globalThis.order]));
+globalThis.order=[],globalThis.note=function(value){return globalThis.order.push(value),value},globalThis.check0=function(value){return function(){if(value)return globalThis.note("exit");globalThis.note("item"),globalThis.note("first"),globalThis.note("second")}(),value},globalThis.check1=function(value){return(first=>globalThis.note(first?"taken":"last"))(globalThis.note(value)),value},globalThis.check2=function(value){return globalThis.note("zero"),globalThis.note("one"),globalThis.note("two"),globalThis.note("three"),globalThis.note("four"),value},console.log(JSON.stringify([typeof globalThis.check0(1),globalThis.check0(0),typeof globalThis.check1(1),globalThis.check1(0),typeof globalThis.check2(1),globalThis.check2(0),globalThis.order]));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{}}: code

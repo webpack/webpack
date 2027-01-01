@@ -106,7 +106,7 @@ var result=void(function(){}.prototype.disposable=function(){});console.log(resu
 ```
 var result=function(){function Unused(){
 // constructor details
-}Unused.prototype.disposable=function(){}}();console.log(result);console.log("rhs");
+}Unused.prototype.disposable=function(){}}();console.log(result),console.log("rhs");
 ```
 
 ## prints {"mode":"minify","compress":{"pristineGlobals":false},"mangle":false,"module":false}: code
@@ -120,7 +120,7 @@ var result=void(function(){}.prototype.disposable=function(){});console.log(resu
 ```
 var result=function(){function Unused(){
 // constructor details
-}Unused.prototype.disposable=function(){}}();console.log(result);console.log("rhs");
+}Unused.prototype.disposable=function(){}}();console.log(result),console.log("rhs");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code

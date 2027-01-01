@@ -340,7 +340,7 @@ function n(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function 
 ## prints {"mode":"minify","sourceType":"module","compress":false,"mangle":true}: code
 
 ```
-var n=2;function r(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function e(r=(e?n:n),e=0){return r}function t(r=(r?n:n)){return r}function o(r=(()=>e?n:n)(),e=0){return r}function a(r,e=(r?n:n)){return e}function u(r){r++;console.log("body",r);return r?n:n}r("later",function(){return e()});r("self",function(){return t()});r("nested",function(){return o()});r("earlier",function(){return a(1)});r("written body",function(){return u(1)});r("argument order",function(){return e(void 0,(console.log("argument"),1))});r("argument throw",function(){return e(void 0,function(){console.log("throwing argument");throw new TypeError("argument")}())});
+var n=2;function r(n,r){try{console.log(n,r())}catch(r){console.log(n,r.name)}}function e(r=(e?n:n),e=0){return r}function t(r=(r?n:n)){return r}function o(r=(()=>e?n:n)(),e=0){return r}function a(r,e=(r?n:n)){return e}function h(r){r++;console.log("body",r);return r?n:n}r("later",function(){return e()});r("self",function(){return t()});r("nested",function(){return o()});r("earlier",function(){return a(1)});r("written body",function(){return h(1)});r("argument order",function(){return e(void 0,(console.log("argument"),1))});r("argument throw",function(){return e(void 0,function(){console.log("throwing argument");throw new TypeError("argument")}())});
 ```
 
 ## prints {"mode":"copy"}: code

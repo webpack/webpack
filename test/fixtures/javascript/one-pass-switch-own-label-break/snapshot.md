@@ -222,7 +222,7 @@ function single(value){1===value&&console.log("single")}function idle(value){ret
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function single(e){e===1&&console.log("single")}function idle(e){return"idle"}function looped(e,l){e:switch(e){case 1:for(let e of l){if(e)break e;console.log("item",e)}case 2:console.log("fell",e)}}function partial(e,l){e:switch(e){case 1:if(l)break e;console.log("partial");break;default:console.log("default")}}single(1),single(2),console.log(idle(1)),looped(1,[0,1]),looped(1,[0]),partial(1,!0),partial(1,!1),partial(3);
+function single(l){l===1&&console.log("single")}function idle(l){return"idle"}function looped(l,e){l:switch(l){case 1:for(let l of e){if(l)break l;console.log("item",l)}case 2:console.log("fell",l)}}function partial(l,e){l:switch(l){case 1:if(e)break l;console.log("partial");break;default:console.log("default")}}single(1),single(2),console.log(idle(1)),looped(1,[0,1]),looped(1,[0]),partial(1,!0),partial(1,!1),partial(3);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code

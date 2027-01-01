@@ -83,7 +83,7 @@ function f(){for(let i=0;i<3;i++){var v=i,w=g(i)}}function k(){var b=2,a=f();use
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){for(let i=0;i<3;i++)g(i)}function k(){f(),use(2);var i;use(i=1,i)}
+function f(){for(let i=0;i<3;i++)g(i)}function k(){f();use(2);var i;use(i=1,i)}
 ```
 
 ## prints {"mode":"copy"}: code

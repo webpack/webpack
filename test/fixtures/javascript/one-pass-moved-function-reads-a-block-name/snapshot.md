@@ -283,13 +283,13 @@ var mk=function(tag){return function(s){return tag+":"+s}};function inCallback(i
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var mk=function(tag){return function(s){return tag+":"+s}};function inCallback(items){if(items.length){let esc=mk("escaped");esc("warm");items.forEach(function(item){let raw=mk("raw");raw("x"),console.log(esc(item)+esc(""),raw(item))})}}function inCatch(items){if(items.length){let esc=mk("escaped");esc("warm");try{throw mk("raw")}catch(raw){console.log(esc(items[0])+esc(""),raw(items[0]))}}}function inBlock(items){if(items.length){let esc=mk("escaped");esc("warm");{let raw=mk("raw");raw("x");console.log(esc(items[0])+esc(""),raw(items[0]))}}}inCallback(["<b>"]);inCatch(["<b>"]);inBlock(["<b>"]);
+var mk=function(tag){return function(s){return tag+":"+s}};function inCallback(items){if(items.length){let esc=mk("escaped");esc("warm");items.forEach(function(item){let raw=mk("raw");raw("x");console.log(esc(item)+esc(""),raw(item))})}}function inCatch(items){if(items.length){let esc=mk("escaped");esc("warm");try{throw mk("raw")}catch(raw){console.log(esc(items[0])+esc(""),raw(items[0]))}}}function inBlock(items){if(items.length){let esc=mk("escaped");esc("warm");{let raw=mk("raw");raw("x");console.log(esc(items[0])+esc(""),raw(items[0]))}}}inCallback(["<b>"]);inCatch(["<b>"]);inBlock(["<b>"]);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var mk=function(e){return function(t){return e+":"+t}};function inCallback(e){if(e.length){let t=mk("escaped");t("warm");e.forEach(function(e){let n=mk("raw");n("x"),console.log(t(e)+t(""),n(e))})}}function inCatch(e){if(e.length){let t=mk("escaped");t("warm");try{throw mk("raw")}catch(n){console.log(t(e[0])+t(""),n(e[0]))}}}function inBlock(e){if(e.length){let t=mk("escaped");t("warm");{let n=mk("raw");n("x");console.log(t(e[0])+t(""),n(e[0]))}}}inCallback(["<b>"]);inCatch(["<b>"]);inBlock(["<b>"]);
+var mk=function(c){return function(t){return c+":"+t}};function inCallback(c){if(c.length){let t=mk("escaped");t("warm");c.forEach(function(c){let n=mk("raw");n("x");console.log(t(c)+t(""),n(c))})}}function inCatch(c){if(c.length){let t=mk("escaped");t("warm");try{throw mk("raw")}catch(n){console.log(t(c[0])+t(""),n(c[0]))}}}function inBlock(c){if(c.length){let t=mk("escaped");t("warm");{let n=mk("raw");n("x");console.log(t(c[0])+t(""),n(c[0]))}}}inCallback(["<b>"]);inCatch(["<b>"]);inBlock(["<b>"]);
 ```
 
 ## prints {"mode":"copy"}: code

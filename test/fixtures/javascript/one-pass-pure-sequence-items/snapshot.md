@@ -179,13 +179,13 @@ var log=[];var object={method:function(){log.push(this===object)}};function chec
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var r=[],t={method:function(){r.push(this===t)}};function n(){return r.push("check"),r.length}function e(){return r.push("value"),2}function i(){n()&&e();for(var i=0;i<2&&n();)i++;r.push(5,(0,t.method)(),n()||e()),r.push(`${e()}`,(n(),e())**2)}i();i();console.log(r.join());
+var r=[],t={method:function(){r.push(this===t)}};function n(){return r.push("check"),r.length}function e(){return r.push("value"),2}function i(){n()&&e();for(var i=0;i<2&&n();)i++;r.push(5,(0,t.method)(),n()||e());r.push(`${e()}`,(n(),e())**2)}i();i();console.log(r.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],object={method:function(){log.push(this===object)}};function check(){return log.push("check"),log.length}function value(){return log.push("value"),2}function run(){check()&&value();for(var i=0;i<2&&check();)i++;log.push(5,(0,object.method)(),check()||value()),log.push(`${value()}`,(check(),value())**2)}run();run();console.log(log.join());
+var log=[],object={method:function(){log.push(this===object)}};function check(){return log.push("check"),log.length}function value(){return log.push("value"),2}function run(){check()&&value();for(var i=0;i<2&&check();)i++;log.push(5,(0,object.method)(),check()||value());log.push(`${value()}`,(check(),value())**2)}run();run();console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

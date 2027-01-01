@@ -209,13 +209,13 @@ const log=[];const record={n:1};[record.n]=[2];log.push(record.n);const other={n
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-const log=[],record={n:1};[record.n]=[2];log.push(record.n);const other={n:1};[other.n]=[3];log.push(other.n);const last={n:1,text:"use strict"};[last.n=4]=[],log.push(last.n),({n:last.n}={n:5}),log.push(last.n);function run(o){"use strict";log.push(o),record.n++,log.push(this===void 0);try{log.push(record.n),log.push(missing)}catch(n){log.push(n.name),log.push(o)}}run(6),module.exports=log;
+const log=[],record={n:1};[record.n]=[2];log.push(record.n);const other={n:1};[other.n]=[3];log.push(other.n);const last={n:1,text:"use strict"};[last.n=4]=[];log.push(last.n);({n:last.n}={n:5});log.push(last.n);function run(o){"use strict";log.push(o);record.n++;log.push(this===void 0);try{log.push(record.n);log.push(missing)}catch(n){log.push(n.name);log.push(o)}}run(6);module.exports=log;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],record={n:1};[record.n]=[2],log.push(record.n);const other={n:1};[other.n]=[3],log.push(other.n);const last={n:1,text:"use strict"};[last.n=4]=[],log.push(last.n),({n:last.n}={n:5}),log.push(last.n);function run(value){"use strict";log.push(value),record.n++,log.push(this===void 0);try{log.push(record.n),log.push(missing)}catch(error){log.push(error.name),log.push(value)}}run(6),module.exports=log;
+const log=[],record={n:1};[record.n]=[2];log.push(record.n);const other={n:1};[other.n]=[3];log.push(other.n);const last={n:1,text:"use strict"};[last.n=4]=[];log.push(last.n);({n:last.n}={n:5});log.push(last.n);function run(value){"use strict";log.push(value);record.n++;log.push(void 0===this);try{log.push(record.n);log.push(missing)}catch(error){log.push(error.name);log.push(value)}}run(6);module.exports=log;
 ```
 
 ## prints {"mode":"minify","compress":{"comparisons":false,"conditionals":false,"sequences":false},"mangle":false}: code

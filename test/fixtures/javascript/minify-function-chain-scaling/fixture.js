@@ -2,11 +2,12 @@
 
 module.exports = {
 	/**
-	 * @param {number=} size how many functions the chain holds
+	 * @param {number=} size how many functions the chain holds, four to one
 	 * @returns {string} a function declaring a chain of functions, each calling the one before once
 	 */
 	source(size) {
-		const count = size === undefined ? 3 : size;
+		// More than a program settled by printing it again may hold.
+		const count = size === undefined ? 3 : size * 4;
 		/** @type {string[]} */
 		const functions = [];
 		for (let i = 0; i < count; i++) {

@@ -229,7 +229,7 @@ var log=[];function use(value){log.push(value);return value}function run(param){
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function use(value){return log.push(value),value}function run(param){use("var"),use("set");function viaReadName(){return"read"}var readName=viaReadName;if(param)readName=null;use(readName===viaReadName);function toParam(){return"param"}param=toParam,use("param"),use("called"),use("called"),use(typeof late);var late=function(){return"late"};return use(late()),param===toParam}log.push(run(0)),console.log(log.join(","));
+var log=[];function use(value){return log.push(value),value}function run(param){use("var");use("set");function viaReadName(){return"read"}var readName=viaReadName;if(param)readName=null;use(readName===viaReadName);function toParam(){return"param"}param=toParam;use("param");use("called");use("called");use(typeof late);var late=function(){return"late"};return use(late()),param===toParam}log.push(run(0));console.log(log.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code

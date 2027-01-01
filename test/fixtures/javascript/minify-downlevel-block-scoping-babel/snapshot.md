@@ -351,7 +351,7 @@ for(var calls=[],_loop=function(o){if(o===1)return 1;var r=o*2;calls.push(functi
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-for(var r=[],n=function(n){if(n===1)return 1;var o=n*2;r.push(function(){return[n,o++,o].join()})},o=0,a=3;o<a;o++)n(o);console.log(`deep`);console.log(`inner`);console.log(`case`);console.log(`default`);for(var e=0;e<3;)!function(){var n,o=e++;if(o)n=o;r.push(function(){return String(n)})}();console.log(r.map(function(r){return r()}).join(`|`),function(){for(var r,n=0;n<5;n++)if(r=function(r){var v=function(){return r};if(v()===3)return{v}}(n))return r.v}()());try{throw 1}catch(r){console.log(2,r)}
+for(var r=[],f=function(f){if(f===1)return 1;var o=f*2;r.push(function(){return[f,o++,o].join()})},o=0,a=3;o<a;o++)f(o);console.log(`deep`);console.log(`inner`);console.log(`case`);console.log(`default`);for(var e=0;e<3;)!function(){var f,o=e++;if(o)f=o;r.push(function(){return String(f)})}();console.log(r.map(function(r){return r()}).join(`|`),function(){for(var r,f=0;f<5;f++)if(r=function(r){var v=function(){return r};if(v()===3)return{v}}(f))return r.v}()());try{throw 1}catch(r){console.log(2,r)}
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

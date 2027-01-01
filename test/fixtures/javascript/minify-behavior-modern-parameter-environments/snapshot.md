@@ -242,17 +242,17 @@ console.log(callbacks.map((read) => read()).join("|"));
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
 
 ```
-!function(l=1,a=()=>l){var l
-l++
-console.log("separate",a(),l)}()
-!function({value:l=3}={},a=()=>l){var l=5
-console.log("pattern",a(),l)}()
-try{!function(l=a,a=2){console.log(l,a)}()}catch(l){console.log("later",l.name)}!function(value=eval("2"),read=()=>value){var value
+!function(e=1,a=()=>e){var e
+e++
+console.log("separate",a(),e)}()
+!function({value:e=3}={},a=()=>e){var e=5
+console.log("pattern",a(),e)}()
+try{!function(e=a,a=2){console.log(e,a)}()}catch(e){console.log("later",e.name)}!function(value=eval("2"),read=()=>value){var value
 eval("value = 4")
 console.log("eval",read(),value)}()
 let callbacks=[]
-for(let l of[1,2,3])callbacks.push(()=>l)
-console.log(callbacks.map(l=>l()).join("|"))
+for(let e of[1,2,3])callbacks.push(()=>e)
+console.log(callbacks.map(e=>e()).join("|"))
 
 ```
 

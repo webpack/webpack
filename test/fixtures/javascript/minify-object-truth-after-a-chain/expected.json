@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "typeof t==\"object\"&&!!t}(t[n]),function(t){return typeof t!=\"object\"|",
+		"contains": "function(t){return null!==t}(t[n])),0<n&&\"object\"==typeof t[n]&&null!=",
 		"presets": [
 			"default"
 		],

@@ -198,7 +198,7 @@ var trace=[];function record(){var values=[];for(var index=0;index<arguments.len
 ## prints {"mode":"minify","ecma":2020,"sourceType":"script","module":false,"compress":{"pure_conversions":false},"mangle":false}: code
 
 ```
-var trace=[];function record(){for(var values=[],index=0;index<arguments.length;index++){var value=arguments[index];values.push(typeof value==`object`?JSON.stringify(value):String(value))}trace.push(values.join(`|`))}var probe={valueOf:function(){return trace.push(`valueOf`),NaN}},observedError;try{var se=1,a;0>probe,record(typeof a,se)}catch(error){observedError=error.name+`:`+error.message}var observation={trace};if(void 0!==observedError)observation.error=observedError;console.log(JSON.stringify(observation));
+var trace=[];function record(){for(var values=[],index=0;index<arguments.length;index++){var value=arguments[index];values.push(typeof value==`object`?JSON.stringify(value):String(value))}trace.push(values.join(`|`))}var probe={valueOf:function(){return trace.push(`valueOf`),NaN}},observedError;try{var se=1,a;probe<0,record(typeof a,se)}catch(error){observedError=error.name+`:`+error.message}var observation={trace};if(observedError!==void 0)observation.error=observedError;console.log(JSON.stringify(observation));
 ```
 
 ## prints {"mode":"copy"}: code

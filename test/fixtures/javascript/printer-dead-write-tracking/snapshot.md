@@ -363,7 +363,7 @@ var next=0;function read(){return++next}function plainWrites(input){var value=in
 ## prints {"mode":"minify","compress":{"reduce_vars":false,"collapse_vars":false,"inline":false,"joinVars":false},"mangle":true}: code
 
 ```
-var next=0;function read(){return++next}function plainWrites(e){var t=e();var n=e();var r=e();console.log(t,n,r),e(),console.log(n=e()),e(),e()}function capturedWrites(e){var t=e();var n=e();function r(){return t}return console.log(n),t=e(),e(),r}function lexicalWrites(e){let t=e();let n=e();let r=()=>t;return console.log(n),t=e(),e(),r}function loopWrites(e){var t=e();for(var n=0;n<2;n++)console.log(t),t=e()}function staticWrites(e){return class{static{var t=e();var n=e();console.log(t,n),e(),e()}}}function parameterWrites(e=read()){console.log(e),read()}plainWrites(read);console.log(capturedWrites(read)());console.log(lexicalWrites(read)());loopWrites(read);console.log(typeof staticWrites(read));parameterWrites();
+var next=0;function read(){return++next}function plainWrites(e){var t=e();var n=e();var r=e();console.log(t,n,r),e(),console.log(n=e()),e(),e()}function capturedWrites(e){var t=e();var n=e();function r(){return t}return console.log(n),t=e(),e(),r}function lexicalWrites(e){let t=e();let n=e();let r=()=>t;return console.log(n),t=e(),e(),r}function loopWrites(e){var t=e();for(var n=0;n<2;n++)console.log(t),t=e()}function staticWrites(e){return class{static{var t=e();var n=e();console.log(t,n),e(),e()}}}function parameterWrites(e=read()){console.log(e),read()}plainWrites(read),console.log(capturedWrites(read)()),console.log(lexicalWrites(read)()),loopWrites(read),console.log(typeof staticWrites(read)),parameterWrites();
 ```
 
 ## prints {"mode":"copy"}: code

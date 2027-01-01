@@ -109,7 +109,7 @@ var log=[];function note(name){log.push(name)}function sequence(a){if(note("firs
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function note(name){log.push(name)}function sequence(a){note("first"),a||note("missing")}function sequenceElse(a){note("again"),a&&note("present")}sequence(0),sequence(1),sequenceElse(0),sequenceElse(1),console.log(log.join());
+var log=[];function note(name){log.push(name)}function sequence(a){note("first");a||note("missing")}function sequenceElse(a){note("again");a&&note("present")}sequence(0);sequence(1);sequenceElse(0);sequenceElse(1);console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code

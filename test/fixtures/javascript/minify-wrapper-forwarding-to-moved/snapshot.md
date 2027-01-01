@@ -209,13 +209,13 @@ Program[0,846] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){Buffer.alloc=function(size,fill,encoding){return check(size),0>=size?create(size):void 0!==fill?typeof encoding=="string"?create(size).fill(fill,encoding):create(size).fill(fill):create(size)},Buffer.readsThis=function(value){return function(value){return this.base+value}(value)};function readsArguments(value){if(value)throw Error(arguments.length);return value}Buffer.readsArguments=function(value){return readsArguments(value)},Buffer.swaps=function(first,second){if(second)throw second;return first}}();
+!function(){Buffer.alloc=function(size,fill,encoding){return check(size),0>=size?create(size):fill!==void 0?"string"==typeof encoding?create(size).fill(fill,encoding):create(size).fill(fill):create(size)},Buffer.readsThis=function(value){return function(value){return this.base+value}(value)};function readsArguments(value){if(value)throw Error(arguments.length);return value}Buffer.readsArguments=function(value){return readsArguments(value)},Buffer.swaps=function(first,second){if(second)throw second;return first}}();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-!function(){Buffer.alloc=function(size,fill,encoding){return check(size),0>=size?create(size):void 0!==fill?typeof encoding==`string`?create(size).fill(fill,encoding):create(size).fill(fill):create(size)},Buffer.readsThis=function(value){return function(value){return this.base+value}(value)};function readsArguments(value){if(value)throw Error(arguments.length);return value}Buffer.readsArguments=function(value){return readsArguments(value)},Buffer.swaps=function(first,second){if(second)throw second;return first}}();
+!function(){Buffer.alloc=function(size,fill,encoding){return check(size),0>=size?create(size):fill!==void 0?`string`==typeof encoding?create(size).fill(fill,encoding):create(size).fill(fill):create(size)},Buffer.readsThis=function(value){return function(value){return this.base+value}(value)};function readsArguments(value){if(value)throw Error(arguments.length);return value}Buffer.readsArguments=function(value){return readsArguments(value)},Buffer.swaps=function(first,second){if(second)throw second;return first}}();
 ```
 
 ## prints {"mode":"copy"}: code

@@ -308,7 +308,7 @@ Program[0,847] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-sideEffect();effect(2);(x=>effect(x))({toString:sideEffect()});{let x=sideEffect();effect`${x}`}{let x=getter.value;effect(x)}{let x=[...iterable];effect(x)}{let x=sideEffect();new Effect(x)}Error(sideEffect());effect(function(){return sideEffect()});effect(()=>sideEffect()),async function(){let x=await sideEffect();effect(x)}(),function*(){let x=yield;effect(x)}().next();{let y;effect(y=1,()=>y)}!function(use){use(1,[sideEffect()])}(effect),async function(use){use(await sideEffect())}(effect);
+sideEffect(),effect(2),(x=>effect(x))({toString:sideEffect()});{let x=sideEffect();effect`${x}`}{let x=getter.value;effect(x)}{let x=[...iterable];effect(x)}{let x=sideEffect();new Effect(x)}Error(sideEffect()),effect(function(){return sideEffect()}),effect(()=>sideEffect()),async function(){let x=await sideEffect();effect(x)}(),function*(){let x=yield;effect(x)}().next();{let y;effect(y=1,()=>y)}!function(use){use(1,[sideEffect()])}(effect),async function(use){use(await sideEffect())}(effect);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code

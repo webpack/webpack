@@ -100,7 +100,7 @@ function f(){var x;x=s();g(x);let g=()=>{}}function h(){var x;x=s();new C(x);cla
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){s(),n();let n=()=>{}}function h(){s(),new n;class n{}}function i(){n(s());var n=()=>{}}
+function f(){s();n();let n=()=>{}}function h(){s();new n;class n{}}function i(){n(s());var n=()=>{}}
 ```
 
 ## prints {"mode":"copy"}: code

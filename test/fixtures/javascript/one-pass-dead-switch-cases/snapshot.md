@@ -280,7 +280,7 @@ function first(){console.log(void 0)}first();first();function second(y){console.
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function foo(){return 0}function show(value){console.log(value)}function first(){foo()===1&&console.log("foo"),console.log(void 0)}first();first();function second(y){foo()==="a"?console.log("zero"):show(y+":"+void 0)}second(1),second(2);function lexical(){switch(1){case 0:case foo():}}lexical();lexical();function caught(){try{throw 5}catch(e){switch(!0){case foo()>0:break;default:console.log("caught",e)}}}caught();caught();
+function foo(){return 0}function show(value){console.log(value)}function first(){foo()===1&&console.log("foo");console.log(void 0)}first();first();function second(y){foo()==="a"?console.log("zero"):show(y+":"+void 0)}second(1);second(2);function lexical(){switch(1){case 0:case foo():}}lexical();lexical();function caught(){try{throw 5}catch(e){switch(!0){case foo()>0:break;default:console.log("caught",e)}}}caught();caught();
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

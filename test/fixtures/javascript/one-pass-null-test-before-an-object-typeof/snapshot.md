@@ -189,13 +189,13 @@ function isObject(value){return value!==null&&typeof value==="object"}function l
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function isObject(value){return!!value&&typeof value=="object"}function loose(value){return!!value&&typeof value=="object"}function notObject(value){return!value||typeof value!="object"}function tested(value){return value&&typeof value=="object"?"object":"other"}function read(value){return!!value&&typeof value=="object"&&value.key}function other(value,second){return null!==second&&typeof value=="object"}var values=[null,void 0,0,"",{},{key:1},[],function(){}];console.log(values.map(isObject),values.map(loose),values.map(notObject),values.map(tested),values.map(read),other({},null));
+function isObject(value){return!!value&&typeof value=="object"}function loose(value){return!!value&&typeof value=="object"}function notObject(value){return!value||typeof value!="object"}function tested(value){return value&&typeof value=="object"?"object":"other"}function read(value){return!!value&&typeof value=="object"&&value.key}function other(value,second){return second!==null&&typeof value=="object"}var values=[null,void 0,0,"",{},{key:1},[],function(){}];console.log(values.map(isObject),values.map(loose),values.map(notObject),values.map(tested),values.map(read),other({},null));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function isObject(e){return!!e&&typeof e=="object"}function loose(e){return!!e&&typeof e=="object"}function notObject(e){return!e||typeof e!="object"}function tested(e){return e&&typeof e=="object"?"object":"other"}function read(e){return!!e&&typeof e=="object"&&e.key}function other(e,u){return null!==u&&typeof e=="object"}var values=[null,void 0,0,"",{},{key:1},[],function(){}];console.log(values.map(isObject),values.map(loose),values.map(notObject),values.map(tested),values.map(read),other({},null));
+function isObject(e){return!!e&&"object"==typeof e}function loose(e){return!!e&&"object"==typeof e}function notObject(e){return!e||"object"!=typeof e}function tested(e){return e&&"object"==typeof e?"object":"other"}function read(e){return!!e&&"object"==typeof e&&e.key}function other(e,o){return o!==null&&"object"==typeof e}var values=[null,void 0,0,"",{},{key:1},[],function(){}];console.log(values.map(isObject),values.map(loose),values.map(notObject),values.map(tested),values.map(read),other({},null));
 ```
 
 ## prints {"mode":"copy"}: code

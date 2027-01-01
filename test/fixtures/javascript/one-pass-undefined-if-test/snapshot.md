@@ -204,7 +204,7 @@ function unset(y){console.log("else",y)}unset(1),unset(2);function declared(y){c
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function b(b){b?console.log("a"):console.log("no a",2)}function c(b){b?console.log("a",3):console.log("no a")}console.log("else",1);console.log("else",2);console.log("else",1);console.log("else",2);b();b();c(1);c(0);
+function e(e){e?console.log("a"):console.log("no a",2)}function c(e){e?console.log("a",3):console.log("no a")}console.log("else",1),console.log("else",2),console.log("else",1),console.log("else",2),e(),e(),c(1),c(0);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){let c;return[\"a\"+(c+=\"\")+\"b\"]}()[0]);",
+		"contains": "function(){let n;return[\"a\"+(n+=\"\")+\"b\"]}()[0]);",
 		"presets": [
 			"default"
 		],
