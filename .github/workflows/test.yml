@@ -375,6 +375,29 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  # the same work run again and again, naming each allocation that piles up;
+  # a few minutes, so it waits for no other job
+  allocation-leaks:
+    name: Allocation leaks (Ubuntu, Node 24.x)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.x
+          cache: yarn
+
+      - run: node tooling/retry.js yarn --frozen-lockfile
+
+      - run: yarn link --frozen-lockfile || true
+
+      - run: yarn link webpack --frozen-lockfile
+
+      - run: yarn test:allocation-leaks
+
   unit:
     runs-on: ubuntu-latest
     timeout-minutes: 45

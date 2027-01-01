@@ -537,6 +537,7 @@ Every command is a `package.json` script; `AGENTS.md` lists the few whose use is
 - `yarn test:unit` — All `*.unittest.js`.
 - `yarn test:unit:invariants` — Every language's syntax fixtures, their snapshots and invariants, which `test:unit` leaves out.
 - `yarn test:integration` — Integration suites (`basictest`/`longtest`/`test`).
+- `yarn test:allocation-leaks` — Runs every CSS, HTML, XML, JavaScript and Markdown fixture, and builds of example projects, four times with each allocation in `lib/` counted, and names the line of any that leaves more behind every time ([details](./tooling/ironclad/README.md#finding-leaks)).
 - `yarn test:leak` — Every config case built twice (on the memory and on the filesystem cache), every `cases/` case built twice under five option sets, every watch case watched through its steps and every hot case built through its updates, then closed, checking nothing outlives them ([details](#leak-cases)).
 - `yarn test:test262` / `test:test262-library` / `test:html5lib` / `test:css-parsing` / `test:xmlconf` — Spec-conformance suites.
 - `yarn test:minify-corpora` — webpack's one-pass JS minifier vs the published one it replaces, run for run and size for size, over every JS corpus ([details](./docs/syntax.md#javascript)).

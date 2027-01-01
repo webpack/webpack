@@ -270,6 +270,12 @@ const loanOf = new WeakMap();
 // What each borrowed proxy stands in for, so identity sees through it, as `&T`'s does.
 /** @type {WeakMap<EXPECTED_OBJECT, EXPECTED_OBJECT>} */
 const targetOf = new WeakMap();
+// What each borrow of a borrow was taken from, which lives as long as it does.
+/** @type {WeakMap<EXPECTED_OBJECT, EXPECTED_OBJECT>} */
+const reborrowOf = new WeakMap();
+// Who is told of a write through each borrow.
+/** @type {WeakMap<EXPECTED_OBJECT, RecordWrite | null>} */
+const recorderOf = new WeakMap();
 // Objects a parameter took by value: their release is that parameter's to report.
 /** @type {WeakSet<EXPECTED_OBJECT>} */
 const takenByCallee = new WeakSet();
@@ -426,6 +432,19 @@ const track = (value, id) => {
 	sharedValues.add(proxy);
 	targetOf.set(proxy, object);
 	return /** @type {T} */ (proxy);
+};
+
+/**
+ * All `--leaks` asks of an allocation.
+ * @template T
+ * @param {T} value the freshly allocated object
+ * @param {number} id its site
+ * @returns {T} `value`, untouched
+ */
+const count = (value, id) => {
+	sites[id].allocated++;
+	registry.register(/** @type {EXPECTED_OBJECT} */ (value), id);
+	return value;
 };
 
 /**
@@ -661,6 +680,15 @@ const isObject = (value) =>
 	value !== null && (typeof value === "object" || typeof value === "function");
 
 /**
+ * @param {EXPECTED_OBJECT} borrowed a borrow
+ * @returns {boolean} whether its parameter's lifetime is `'static`
+ */
+const isStaticBorrow = (borrowed) => {
+	const loan = loans[/** @type {number} */ (loanOf.get(borrowed))];
+	return loan !== undefined && loan.lifetime === STATIC_LIFETIME;
+};
+
+/**
  * Stored into a `'static` container, a value is `'static` too, as inserting
  * into a Rust `static` demands — and so is everything it holds.
  * @param {unknown} value what was stored
@@ -673,11 +701,14 @@ const promote = (value, acknowledged) => {
 		const current = pending.pop();
 		if (!isObject(current) || staticObjects.has(current)) continue;
 		if (lentBy.has(current)) {
-			// A `'static` borrow may be kept for good: what it stands for is.
-			const loan = loans[/** @type {number} */ (loanOf.get(current))];
-			if (loan !== undefined && loan.lifetime === STATIC_LIFETIME) {
-				pending.push(targetOf.get(current));
+			// A `'static` borrow may be kept for good: what it stands for is, when
+			// each borrow it was taken from is `'static` too.
+			/** @type {EXPECTED_OBJECT | undefined} */
+			let source = current;
+			while (source !== undefined && isStaticBorrow(source)) {
+				source = reborrowOf.get(source);
 			}
+			if (source === undefined) pending.push(targetOf.get(current));
 			// Any other borrow stored away is a kept borrow, reported as such.
 			continue;
 		}
@@ -1143,22 +1174,27 @@ const createRecordingHandler = (recordWrite, adoptChild, callMethod) => {
 	return handler;
 };
 
+/** @typedef {(target: EXPECTED_OBJECT, method: boolean) => void} RecordWrite called with the object written to, and whether a method wrote it */
+
 /**
  * One handler per call, shared by the argument and everything reached through
  * it, so a borrow is as deep as Rust's.
  * @param {number} id the loan
  * @param {WeakReference} argument what the caller passed, held weakly so the handler keeps it no longer
- * @returns {ProxyHandler<EXPECTED_OBJECT>} handler lending `target` for one call
+ * @param {RecordWrite | null} outer who records a write through the borrow it was taken from
+ * @returns {{ handler: ProxyHandler<EXPECTED_OBJECT>, recorder: RecordWrite | null }} handler lending `target` for one call, and who records a write through it
  */
-const createLoanHandler = (id, argument) => {
+const createLoanHandler = (id, argument, outer) => {
 	const loan = loans[id];
 	const readOnly = loan.kind === "borrow";
+	const recorded = readOnly || outer !== null;
 	let wrote = false;
 	/**
 	 * @param {EXPECTED_OBJECT} target written to
 	 * @param {boolean} method whether a method wrote it
 	 */
 	const recordWrite = (target, method) => {
+		if (outer !== null) outer(target, method);
 		if (!readOnly) return;
 		// A `&self` method's `&mut self` call, or a field's assignment.
 		loan.mutatedCodes.add(method ? "E0596" : "E0594");
@@ -1166,9 +1202,17 @@ const createLoanHandler = (id, argument) => {
 		wrote = true;
 		loan.mutated++;
 	};
-	return createRecordingHandler(
+	const recorder = readOnly ? recordWrite : outer;
+	const handler = createRecordingHandler(
 		recordWrite,
 		(child) => {
+			recorderOf.set(child, recorder);
+			const source = /** @type {EXPECTED_OBJECT | undefined} */ (
+				argument.deref()
+			);
+			if (source !== undefined && lentBy.has(source)) {
+				reborrowOf.set(child, source);
+			}
 			lentBy.set(child, readOnly ? SHARED : MUTABLE);
 			loanOf.set(child, id);
 			argumentOf.set(child, argument);
@@ -1176,7 +1220,7 @@ const createLoanHandler = (id, argument) => {
 			loanRegistry.register(child, id, child);
 		},
 		(target, call) => {
-			if (!readOnly) return call();
+			if (!recorded) return call();
 			// A `&mut self` method entered meanwhile writes through `&self`.
 			sharedReceivers.push({ target, recordWrite });
 			try {
@@ -1186,9 +1230,10 @@ const createLoanHandler = (id, argument) => {
 			}
 		}
 	);
+	return { handler, recorder };
 };
 
-/** @type {{ target: EXPECTED_OBJECT, recordWrite: (target: EXPECTED_OBJECT, method: boolean) => void }[]} the objects a method is running on through a shared borrow */
+/** @type {{ target: EXPECTED_OBJECT, recordWrite: RecordWrite }[]} the objects a method is running on through a shared borrow */
 const sharedReceivers = [];
 
 /**
@@ -1328,7 +1373,7 @@ const moveOut = (value, id, destination) => {
  */
 const pass = (value, id) => {
 	use(value, id);
-	if (isMoved(value)) callArguments.push({ value, id, kind: "pass", what: "" });
+	if (isMoved(value)) pushArgument({ value, id, kind: "pass", what: "" });
 	return value;
 };
 
@@ -1368,7 +1413,7 @@ const into = (value, id, method) => {
 	for (let index = callArguments.length - 1; index >= 0; index--) {
 		const entry = callArguments[index];
 		if (entry.kind !== "pass" || entry.value !== value) continue;
-		callArguments.splice(index, 1);
+		forgetArgument(index);
 		break;
 	}
 	const object = /** @type {EXPECTED_OBJECT} */ (
@@ -1765,7 +1810,7 @@ const borrowedMove = (owner, id, name) => {
  */
 const borrowedPass = (owner, id, name) => {
 	if (isMoved(owner) && isLive(id, owner)) {
-		callArguments.push({ value: owner, id, kind: "borrowedOwner", what: name });
+		pushArgument({ value: owner, id, kind: "borrowedOwner", what: name });
 	}
 	return owner;
 };
@@ -1847,7 +1892,7 @@ const borrowedCall = (owner, id, name, path, method) => {
 		);
 	} else {
 		// Settled once the call returns: whether a `&mut self` method ran.
-		callArguments.push({
+		pushArgument({
 			value: receiver,
 			id,
 			kind: mutable ? "borrowedUse" : "borrowed",
@@ -2328,7 +2373,7 @@ const mutableVia = (object, id, method) => {
 		object !== null &&
 		(typeof object === "object" || typeof object === "function")
 	) {
-		callArguments.push({
+		pushArgument({
 			value: object,
 			id,
 			kind: "mutableReceiver",
@@ -2773,7 +2818,7 @@ const via = (object, id, method, field, base) => {
 		object !== null &&
 		(typeof object === "object" || typeof object === "function")
 	) {
-		callArguments.push({ value: object, id, kind: "receiver", what: method });
+		pushArgument({ value: object, id, kind: "receiver", what: method });
 	}
 	const kind = Array.isArray(object) ? null : lendKind(object);
 	if (
@@ -2796,6 +2841,49 @@ const via = (object, id, method, field, base) => {
 
 /** @type {CallArgument[]} arguments and receivers of the calls running, until each returns */
 const callArguments = [];
+/** @type {Map<unknown, number>} how many of them each value is, as a deep call holds too many to search for every argument */
+const argumentCounts = new Map();
+
+let clearsArguments = false;
+
+/**
+ * No call is running when a microtask is, so what one that threw left goes.
+ */
+const clearArguments = () => {
+	clearsArguments = false;
+	callArguments.length = 0;
+	argumentCounts.clear();
+};
+
+/**
+ * @param {CallArgument} argument an argument or receiver of the call about to run
+ */
+const pushArgument = (argument) => {
+	if (!clearsArguments) {
+		clearsArguments = true;
+		queueMicrotask(clearArguments);
+	}
+	callArguments.push(argument);
+	const { value } = argument;
+	argumentCounts.set(value, (argumentCounts.get(value) || 0) + 1);
+};
+
+/**
+ * @param {CallArgument} argument one that left `callArguments`
+ */
+const uncountArgument = ({ value }) => {
+	const count = /** @type {number} */ (argumentCounts.get(value));
+	if (count === 1) argumentCounts.delete(value);
+	else argumentCounts.set(value, count - 1);
+};
+
+/**
+ * @param {number} index which one the callee took over
+ */
+const forgetArgument = (index) => {
+	uncountArgument(callArguments[index]);
+	callArguments.splice(index, 1);
+};
 
 /**
  * Called on entry to a `&mut self` method: reached through an immutable
@@ -2808,6 +2896,7 @@ const mutableSelf = (self, method) => {
 	for (const receiver of sharedReceivers) {
 		if (receiver.target === self) receiver.recordWrite(receiver.target, true);
 	}
+	if (!argumentCounts.has(self)) return;
 	let counted = false;
 	for (let index = callArguments.length - 1; index >= 0; index--) {
 		const entry = callArguments[index];
@@ -2842,7 +2931,7 @@ const mark = () => callArguments.length;
  */
 const lent = (value, id) => {
 	if (value !== null && typeof value === "object") {
-		callArguments.push({ value, id, kind: "lent", what: "" });
+		pushArgument({ value, id, kind: "lent", what: "" });
 	}
 	return value;
 };
@@ -2857,6 +2946,7 @@ const lent = (value, id) => {
 const called = (start, result) => {
 	for (let index = start; index < callArguments.length; index++) {
 		const entry = callArguments[index];
+		uncountArgument(entry);
 		if (entry.kind === "borrowedUseMutable") {
 			recordBorrowConflict(entry.id, "E0499", `${entry.what} wrote to it`);
 		} else if (entry.kind === "borrowedUse") {
@@ -2873,6 +2963,17 @@ const called = (start, result) => {
 	// Never grows it: a call that threw may have left it shorter than `start`.
 	if (start < callArguments.length) callArguments.length = start;
 	return result;
+};
+
+/**
+ * Drops the arguments of the calls that threw, so none is kept for good.
+ * @param {number} start what `mark` returned where the `try` began
+ */
+const caught = (start) => {
+	for (let index = start; index < callArguments.length; index++) {
+		uncountArgument(callArguments[index]);
+	}
+	if (start < callArguments.length) callArguments.length = start;
 };
 
 /**
@@ -2903,7 +3004,7 @@ const leave = (frame) => {
 const checkAliasing = (value, loan, frame) => {
 	const mutable = loan.kind === "borrowMut";
 	// Rust's "cannot borrow as mutable": the value was never declared `Mutable<T>`.
-	if (mutable) {
+	if (mutable && argumentCounts.has(value)) {
 		const argument = callArguments.find(
 			(candidate) => candidate.kind === "lent" && candidate.value === value
 		);
@@ -2967,11 +3068,23 @@ const borrow = (value, id, frame) => {
 		return value;
 	}
 	const argument = new WeakReference(object);
-	const lent = new Proxy(object, createLoanHandler(id, argument));
+	// A borrow of a borrow stands in for the object itself: recursion would
+	// otherwise read each field through as many proxies as it is deep.
+	const source = lentBy.has(object)
+		? /** @type {EXPECTED_OBJECT} */ (targetOf.get(object))
+		: object;
+	const { handler, recorder } = createLoanHandler(
+		id,
+		argument,
+		recorderOf.get(object) || null
+	);
+	const lent = new Proxy(source, handler);
+	recorderOf.set(lent, recorder);
+	if (source !== object) reborrowOf.set(lent, object);
 	lentBy.set(lent, loan.kind === "borrow" ? SHARED : MUTABLE);
 	loanOf.set(lent, id);
 	argumentOf.set(lent, argument);
-	targetOf.set(lent, object);
+	targetOf.set(lent, source);
 	loan.lent++;
 	loanRegistry.register(lent, id, lent);
 	return /** @type {T} */ (lent);
@@ -3006,27 +3119,29 @@ const take = (value, id) => {
 	} else if (live !== undefined && live.shared + live.mutable > 0) {
 		recordConflict(loan, "E0505");
 	}
-	// A borrowed owner passed by value: "cannot move out because it is borrowed".
-	for (const entry of callArguments) {
-		if (entry.kind === "borrowedOwner" && entry.value === object) {
-			recordBorrowConflict(
-				entry.id,
-				"E0505",
-				`\`${entry.what}\` was moved into \`${loan.callee}\``
-			);
-			entry.kind = "taken";
+	if (argumentCounts.has(object)) {
+		// A borrowed owner passed by value: "cannot move out because it is borrowed".
+		for (const entry of callArguments) {
+			if (entry.kind === "borrowedOwner" && entry.value === object) {
+				recordBorrowConflict(
+					entry.id,
+					"E0505",
+					`\`${entry.what}\` was moved into \`${loan.callee}\``
+				);
+				entry.kind = "taken";
+			}
 		}
-	}
-	// The argument a caller passed by a binding is now the callee's.
-	for (let index = callArguments.length - 1; index >= 0; index--) {
-		const entry = callArguments[index];
-		if (entry.kind !== "pass" || entry.value !== object) continue;
-		callArguments.splice(index, 1);
-		movables[entry.id].moves++;
-		const description = `its value moved into \`${loan.callee}\` as \`${loan.parameter}\``;
-		owners.set(object, description);
-		movedInto.set(object, description);
-		break;
+		// The argument a caller passed by a binding is now the callee's.
+		for (let index = callArguments.length - 1; index >= 0; index--) {
+			const entry = callArguments[index];
+			if (entry.kind !== "pass" || entry.value !== object) continue;
+			forgetArgument(index);
+			movables[entry.id].moves++;
+			const description = `its value moved into \`${loan.callee}\` as \`${loan.parameter}\``;
+			owners.set(object, description);
+			movedInto.set(object, description);
+			break;
+		}
 	}
 	loan.lent++;
 	loanRegistry.register(object, id);
@@ -3684,6 +3799,70 @@ const audit = async (owner) => {
 };
 
 /**
+ * What one allocation gained each time the same work ran again.
+ * @typedef {object} Growth
+ * @property {string} file file it is made in
+ * @property {number} line 1-based line
+ * @property {number} column 1-based column
+ * @property {string} kind what makes it
+ * @property {number[]} gained how many more were left after each run than before it
+ */
+
+/**
+ * Runs the same work again and again: what loads and caches on first use is
+ * there after the first run, so only a leak leaves more behind each time after.
+ * @param {Owner} owner what to run
+ * @param {number} rounds how many runs to compare, after the first
+ * @returns {Promise<Growth[]>} each allocation every one of them left more of
+ */
+const auditGrowth = async (owner, rounds) => {
+	/** @type {number[][]} */
+	const gains = [];
+	/** @type {number[]} */
+	let before = [];
+	for (let round = 0; round <= rounds; round++) {
+		const previous = before;
+		await owner.run();
+		await settle();
+		const now = alive();
+		if (round > 0) {
+			gains.push(now.map((count, id) => count - (previous[id] || 0)));
+		}
+		before = now;
+	}
+	if (owner.dispose) owner.dispose();
+	return sites
+		.map(({ file, line, column, kind }, id) => ({
+			file,
+			line,
+			column,
+			kind,
+			gained: gains.map((gain) => gain[id] || 0)
+		}))
+		.filter(({ gained }) => gained.every((count) => count > 0))
+		.sort(bySource);
+};
+
+/**
+ * @param {Growth[]} growth what `auditGrowth` found
+ * @returns {string} one line for each, empty when nothing leaks
+ */
+const formatGrowth = (growth) => {
+	if (growth.length === 0) return "";
+	const rows = growth.map(({ file, line, column, kind, gained }) => [
+		`${file}:${line}:${column}`,
+		"error",
+		`${kind}: ${gained.join(", ")} more left after each run of the same work; something keeps them`,
+		"leak"
+	]);
+	return [
+		...alignColumns(rows),
+		"",
+		`\u2716 ${plural(growth.length, "leak")}`
+	].join("\n");
+};
+
+/**
  * @param {string[][]} rows header first
  * @returns {string[]} the rows as aligned columns
  */
@@ -3700,8 +3879,8 @@ const alignColumns = (rows) => {
 };
 
 /**
- * @param {Site | Loan} entry what to compare
- * @param {Site | Loan} other what to compare with
+ * @param {{ file: string, line: number, column: number }} entry what to compare
+ * @param {{ file: string, line: number, column: number }} other what to compare with
  * @returns {number} source order
  */
 const bySource = (entry, other) =>
@@ -4551,6 +4730,7 @@ module.exports = {
 	alive,
 	assigned,
 	audit,
+	auditGrowth,
 	bindResult,
 	bindings,
 	borrow,
@@ -4560,10 +4740,12 @@ module.exports = {
 	borrowedRead,
 	borrowedWrite,
 	called,
+	caught,
 	checkLocations,
 	checkpoint,
 	claim,
 	closureCalled,
+	count,
 	defineBinding,
 	defineBorrow,
 	defineCell,
@@ -4591,6 +4773,7 @@ module.exports = {
 	enter,
 	evaluate,
 	formatAudit,
+	formatGrowth,
 	formatProblems,
 	frame,
 	initialized,

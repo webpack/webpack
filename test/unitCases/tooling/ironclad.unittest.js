@@ -157,7 +157,8 @@ describe("ironclad/instrument", () => {
 		expect(code).toContain("} finally { p = c = void 0; }");
 		expect(code).toContain("{ let d; try {");
 		expect(code).toContain("} finally { d = void 0; }");
-		expect(code).toContain("catch (e) { try {  } finally { e = void 0; }}");
+		expect(code).toContain("catch (e) { __ironclad.caught(__ironcladTry0);");
+		expect(code).toContain("try {  } finally { e = void 0; }}");
 		expect(code).toContain("for (/*const*/let x of");
 		expect(code).toContain("} finally { x = void 0; } }");
 		// Nothing captures `i`, so it is declared in front of the loop.
@@ -665,6 +666,75 @@ describeOnNode("ironclad/lifetimes", () => {
 			}
 		);
 	}
+});
+
+describeOnNode("ironclad/leaks", () => {
+	const path = require("path");
+	const root = path.join(__dirname, "../../..");
+
+	/**
+	 * @param {NodeJS.ProcessEnv=} env what the run sees besides this process's own
+	 * @returns {{ status: number | null, stdout: string, stderr: string }} what `--leaks` says of the fixture
+	 */
+	const check = (env) => {
+		const { status, stdout, stderr } = require("child_process").spawnSync(
+			process.execPath,
+			[
+				"--expose-gc",
+				path.join(root, "tooling/ironclad/instrument.js"),
+				"--run",
+				path.join(root, "test/fixtures/ironclad-leaks/index.js"),
+				"--leaks"
+			],
+			{ encoding: "utf8", env: { ...process.env, ...env } }
+		);
+		return { status, stdout, stderr };
+	};
+
+	it("fails on what every run leaves more of, and not on what the first one cached", () => {
+		const { status, stdout, stderr } = check();
+		expect(stderr).toBe("");
+		expect(stdout.replace(/ {2,}/g, "  ")).toBe(
+			[
+				"index.js:20:12  error  ObjectExpression: 1, 1, 1 more left after each run of the same work; something keeps them  leak",
+				"index.js:21:13  error  ArrowFunctionExpression: 1, 1, 1 more left after each run of the same work; something keeps them  leak",
+				"",
+				"\u2716 2 leaks",
+				""
+			].join("\n")
+		);
+		expect(status).toBe(1);
+	});
+
+	it("passes when nothing grows", () => {
+		expect(check({ IRONCLAD_NO_LEAK: "1" })).toEqual({
+			status: 0,
+			stdout: "",
+			stderr: ""
+		});
+	});
+
+	it("counts an allocation where it stands, and a method with its class", () => {
+		/**
+		 * @param {string} code source to instrument
+		 * @returns {string} the source, its site numbers left out
+		 */
+		const counted = (code) =>
+			instrument
+				.instrumentAllocations(code, "fixture.js")
+				.replace(/, \d+\)/g, ", 0)");
+		expect(counted("const a = [{}];")).toBe(
+			"const a = __ironclad.count([__ironclad.count({}, 0)], 0);"
+		);
+		expect(counted("class A { get b() { return 1; } c() {} }")).toBe(
+			"class A { get b() { return 1; } c() {} }"
+		);
+		expect(counted("const a = { get b() { return /c/; } };")).toBe(
+			"const a = __ironclad.count({ get b() { return __ironclad.count(/c/, 0); } }, 0);"
+		);
+		expect(counted("const a = 'b' + 1;")).toBe("const a = 'b' + 1;");
+		expect(() => counted("const = ;")).toThrow(/fixture\.js/);
+	});
 });
 
 describeOnNode("ironclad/coverage", () => {

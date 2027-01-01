@@ -89,6 +89,38 @@ fn generic<T: Copy>(value: T, failed: bool) -> T {
     value
 }
 
+fn counted_down(count: i32) -> i32 {
+    let mut log = Log { last: None };
+    let mut left = Built { code: count };
+    while left.code > 0 {
+        log.last = Some(left);
+        left = Built { code: left.code - 1 };
+    }
+    let _ = &log;
+    count
+}
+
+fn repeated(count: i32) -> i32 {
+    let mut log = Log { last: None };
+    let kept = Built { code: 1 };
+    for _ in 0..count {
+        log.last = Some(kept);
+    }
+    let _ = &log;
+    count
+}
+
+fn refilled(count: i32) -> i32 {
+    let mut log = Log { last: None };
+    let mut left = Built { code: count };
+    while left.code > 0 {
+        log.last = Some(left);
+        left = Built { code: 0 };
+    }
+    let _ = &log;
+    count
+}
+
 fn main() {
     report(Built { code: 0 }, false);
     either(Built { code: 0 }, false);
@@ -97,4 +129,7 @@ fn main() {
     looped(1);
     counted(false);
     generic(1, false);
+    counted_down(0);
+    repeated(0);
+    refilled(0);
 }

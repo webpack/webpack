@@ -97,6 +97,7 @@
     "test:integration": "yarn test:base --testMatch \"<rootDir>/test/*.{basictest,longtest,test}.js\"",
     "test:integration:a": "yarn test:base --parts=2 --testMatch \"<rootDir>/test/*.{basictest,test}.js\"",
     "test:integration:b": "yarn test:base --testMatch \"<rootDir>/test/*.longtest.js\"",
+    "test:allocation-leaks": "node tooling/ironclad/check-leaks.js",
     "test:leak": "yarn test:base --testMatch \"<rootDir>/test/*.leaktest.js\"",
     "test:test262": "yarn test:base --testMatch \"<rootDir>/test/specCases/test262.spectest.js\"",
     "test:test262-library": "node --expose-gc --max-old-space-size=2560 --experimental-vm-modules node_modules/jest-cli/bin/jest --workerIdleMemoryLimit=512MB --logHeapUsage --testMatch \"<rootDir>/test/specCases/test262-library.spectest.js\"",

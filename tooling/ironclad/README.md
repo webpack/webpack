@@ -6,16 +6,40 @@ resolves its bindings with `analyzeScope`, both reached through the
 it with a `FinalizationRegistry`, so a run reports which allocation sites
 produce objects the collector never reclaims.
 
-**Status: experimental.** Not run by CI; covered by `test/unitCases/tooling/ironclad.unittest.js`.
+**Status: experimental.** Covered by `test/unitCases/tooling/ironclad.unittest.js`.
+CI runs its [`--leaks`](#finding-leaks) over `lib/` and nothing else of it.
 
 ```sh
 node tooling/ironclad/instrument.js --run <entry> [--details] [--coverage]   # `--expose-gc` optional
+node tooling/ironclad/instrument.js --run <entry> --leaks   # only what grows
 node tooling/ironclad/instrument.js --emit <file>     # just show the transform
 ```
 
 `--run` hooks `require`, loads the entry, awaits its export when that is a
 function, then collects and prints the table. `--include <dir>` widens which
 files are instrumented; it defaults to the entry's directory.
+
+## Finding leaks
+
+`--leaks` asks one question: does the same work leave more behind each time? It
+runs the entry once, so that what loads or caches on first use is there, then
+three times more, and fails on each allocation every one of those left more of:
+
+```text
+Compilation.js:5927:16  error  ObjectExpression: 1, 1, 1 more left after each run of the same work; something keeps them  leak
+```
+
+It only counts allocations. Borrows and moves are not checked, and annotations
+are not read, so it takes seconds where the full check takes minutes.
+
+`yarn test:allocation-leaks` runs it over `lib/`, as the `allocation-leaks` CI
+job does. Each workload of `test/helpers/leakWorkload.js` gets its own process:
+every CSS, HTML, XML, JavaScript and Markdown fixture, then example projects
+built and closed (`build`) or kept open and rebuilt (`rebuild`). Name one to run
+it alone: `yarn test:allocation-leaks css`.
+
+It misses a leak that no workload reaches, one that grows in only some of the
+runs, and what a worker, a string or a dependency keeps.
 
 ## Compiling to WebAssembly
 

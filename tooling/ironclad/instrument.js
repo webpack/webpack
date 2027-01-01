@@ -701,14 +701,15 @@ const memberKey = (site, node) => `${site.start(node)}:${site.end(node)}`;
  * analysis to be read against.
  * @typedef {object} ProgramFacts
  * @property {Map<number, Declared>} declared what declares each name, by where its identifier starts
- * @property {Set<number>} writes where each identifier an assignment or update writes starts
+ * @property {Map<number, number>} writes where each identifier an assignment or update writes starts, to where the write has happened
+ * @property {[number, number, number][]} updates where each `for` loop's update clause starts and ends, and where the loop does
  * @property {Map<number, [number, number]>} loopUpdates each `for` loop's update clause, by where its declaration starts
  * @property {Map<number, FunctionContract>} contracts each function's JSDoc contract, by where the function starts
  * @property {Map<number, string>} moveSources identifier offset of each `b = a` source, to the name of `b`
  * @property {Map<string, FieldMoveSource>} fieldMoveSources each `b = x.path` source, by member key
  * @property {Set<number>} arguments where each identifier passed as a call's argument starts
  * @property {Map<number, BorrowDeclaration>} borrowDeclarations each `const b = x.path` marked `Borrowed<T>`, and each `b = f(x)`, by where `b` starts
- * @property {[number, number][]} loops where each loop starts and ends
+ * @property {[number, number][]} loops where what each loop repeats starts and ends
  * @property {[number, number, number, number][]} arms each branch arm, `[group, arm, start, end]`: an `if`'s or `?:`'s two sides, a `switch`'s cases
  * @property {[number, number][]} exits where each `return` and `throw` starts and ends
  * @property {[number, number][]} functions where each function starts and ends
@@ -929,6 +930,18 @@ const resolveBindings = (
 		);
 	};
 	/**
+	 * @param {number} position an offset
+	 * @returns {number} one that sorts as it runs: a `for` loop's update after its body, still inside the loop
+	 */
+	const runsAt = (position) => {
+		for (const [start, end, loopEnd] of facts.updates) {
+			if (start <= position && position <= end) {
+				return loopEnd - 1 + (position - start + 1) / (end - start + 2);
+			}
+		}
+		return position;
+	};
+	/**
 	 * @param {number} a an offset
 	 * @param {number} b another
 	 * @returns {boolean} whether they sit on different sides of one branch
@@ -988,21 +1001,28 @@ const resolveBindings = (
 			(reference) => reference.from.variableScope === home
 		);
 		const starts = own.map((reference) => reference.identifier.start);
-		const writeStarts = starts.filter(
-			(start) => writes.has(start) && !moveSources.has(start)
-		);
+		/** @type {number[]} */
+		const written = [];
+		for (const start of starts) {
+			const end = writes.get(start);
+			if (end !== undefined && !moveSources.has(start)) {
+				written.push(runsAt(end));
+			}
+		}
 		const declaredAt = variable.identifiers[0].start;
 		for (const from of starts) {
 			const destination = moveSources.get(from);
 			if (destination === undefined) continue;
 			for (const to of starts) {
-				if (to === from || moveSources.has(to) || writes.has(to)) continue;
+				if (writes.has(to)) continue;
 				let reached = false;
-				if (to > from) {
+				const movedAt = runsAt(from);
+				const usedAt = runsAt(to);
+				if (usedAt > movedAt) {
 					reached =
 						!exclusive(from, to) &&
-						!cutBetween(from, to) &&
-						writeStarts.every((write) => !(write > from && write < to));
+						!cutBetween(from, usedAt) &&
+						written.every((write) => write <= movedAt || write > usedAt);
 				} else {
 					// moved on one turn of a loop, used again on the next
 					const loop = facts.loops.find(
@@ -1011,8 +1031,10 @@ const resolveBindings = (
 					reached =
 						loop !== undefined &&
 						!cutBetween(from, loop[1]) &&
-						writeStarts.every(
-							(write) => !(write >= loop[0] && write < loop[1])
+						written.every(
+							(write) =>
+								(write <= movedAt || write > loop[1]) &&
+								(write < loop[0] || write > usedAt)
 						);
 				}
 				if (reached) return { ...locate(to), destination };
@@ -1260,6 +1282,7 @@ const resolveBorrows = (code, analysis, facts, file) => {
 	const locations = new LocConverter(code, "javascript");
 	/** @type {Set<Variable>} */
 	const lastUseSeen = new Set();
+	const loops = [...facts.loops].sort((a, b) => a[0] - b[0]);
 	for (const [start, borrow] of facts.borrowDeclarations) {
 		const variable = variableAt.get(start);
 		if (variable === undefined) continue;
@@ -1270,13 +1293,19 @@ const resolveBorrows = (code, analysis, facts, file) => {
 		// A borrow set again inside a loop still lives across its iterations
 		// when the binding was declared outside it.
 		const declared = variable.identifiers[0].start;
+		// A loop that starts after the declaration does not hold it.
+		let firstLoop = 0;
+		for (let after = loops.length; firstLoop < after;) {
+			const middle = (firstLoop + after) >> 1;
+			if (loops[middle][0] > declared) after = middle;
+			else firstLoop = middle + 1;
+		}
 		for (const identifier of uses) {
 			let until = identifier.end;
-			for (const [loopStart, loopEnd] of facts.loops) {
-				const usedInLoop =
-					loopStart <= identifier.start && identifier.start < loopEnd;
-				const declaredInLoop = loopStart <= declared && declared < loopEnd;
-				if (usedInLoop && !declaredInLoop) until = Math.max(until, loopEnd);
+			for (let index = firstLoop; index < loops.length; index++) {
+				const [loopStart, loopEnd] = loops[index];
+				if (loopStart > identifier.start) break;
+				if (identifier.start < loopEnd) until = Math.max(until, loopEnd);
 			}
 			end = Math.max(end, until);
 		}
@@ -1744,6 +1773,94 @@ const instrumentationError = (file, err) =>
 	);
 
 /**
+ * @param {string} code a source
+ * @param {Insertion[]} insertions what to put in it, left sorted from its end backwards
+ * @returns {string} the source with each in place
+ */
+const withInsertions = (code, insertions) => {
+	// WHY: every position is an offset into the original source. They sort from
+	// the end backwards and are joined in reverse, so text sorted later at one
+	// position lands in front: at a shared position openings sort innermost first
+	// and closings outermost first, and closings — which end what came before —
+	// land in front of openings.
+	insertions.sort(
+		(a, b) =>
+			b.position - a.position ||
+			Number(b.open) - Number(a.open) ||
+			(a.open ? b.depth - a.depth : a.depth - b.depth)
+	);
+	/** @type {string[]} */
+	const pieces = [];
+	let from = 0;
+	for (let index = insertions.length - 1; index >= 0; index--) {
+		const { position, text } = insertions[index];
+		pieces.push(code.slice(from, position), text);
+		from = position;
+	}
+	pieces.push(code.slice(from));
+	return pieces.join("");
+};
+
+/**
+ * Counts what each allocation makes and nothing else, which `--leaks` needs: one
+ * pass over the file, and the program runs as written, with no borrow stood in for.
+ * @param {string} code source to instrument
+ * @param {string} file name to report sites under
+ * @returns {string} the same program, with each allocation counted
+ */
+const instrumentAllocations = (code, file) => {
+	/** @type {Insertion[]} */
+	const insertions = [];
+	let depth = 0;
+	/**
+	 * @param {JavascriptPath} site path at an allocation
+	 */
+	const count = (site) => {
+		// A method's function is its class's or object literal's.
+		if (site.type() === NodeType.FunctionExpression && isMethodBody(site)) {
+			return;
+		}
+		const [line, column] = site.loc(site.node);
+		const id = runtime.defineSite({
+			column: column + 1,
+			declared: null,
+			file,
+			kind: TYPE_NAMES[site.type()],
+			lifetime: null,
+			line
+		});
+		depth++;
+		insertions.push(
+			{
+				depth,
+				open: true,
+				position: site.start(),
+				text: `${RUNTIME_GLOBAL}.count(`
+			},
+			{ depth, open: false, position: site.end(), text: `, ${id})` }
+		);
+	};
+	/** @type {VisitorMap} */
+	const visitors = {
+		[NodeType.Literal]: (site) => {
+			const raw = site.textOf(Part.raw);
+			if (raw !== null && raw.startsWith("/")) count(site);
+		}
+	};
+	for (const type of OBJECT_SITE_TYPES) {
+		visitors[NodeType[/** @type {keyof typeof NodeType} */ (type)]] = count;
+	}
+	try {
+		new JavascriptSourceProcessor()
+			.use(visitors)
+			.process(code, { sourceType: SOURCE_TYPE });
+	} catch (err) {
+		throw instrumentationError(file, err);
+	}
+	return withInsertions(code, insertions);
+};
+
+/**
  * @param {string} code source to instrument
  * @param {string} file name to report sites under
  * @param {string=} filename its absolute path, which the JSDoc types it imports resolve from
@@ -1773,7 +1890,8 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	/** @type {ProgramFacts} */
 	const facts = {
 		declared: new Map(),
-		writes: new Set(),
+		writes: new Map(),
+		updates: [],
 		loopUpdates: new Map(),
 		contracts: new Map(),
 		moveSources: new Map(),
@@ -1944,10 +2062,11 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	/**
 	 * @param {JavascriptPath} site the path
 	 * @param {number} target what an assignment, update or loop writes
+	 * @param {number=} end where it is written: an assignment's end, as its right side runs first
 	 */
-	const recordWrite = (site, target) => {
+	const recordWrite = (site, target, end = site.end()) => {
 		for (const name of patternNames(site, target)) {
-			facts.writes.add(site.start(name));
+			facts.writes.set(site.start(name), end);
 		}
 		recordWrittenThrough(site, target);
 	};
@@ -1976,9 +2095,10 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	};
 	/**
 	 * @param {JavascriptPath} site path at a loop
+	 * @param {number=} start where what it repeats starts
 	 */
-	const recordLoop = (site) => {
-		facts.loops.push([site.start(), site.end()]);
+	const recordLoop = (site, start = site.start()) => {
+		facts.loops.push([start, site.end()]);
 		recordBlock(site);
 	};
 	/**
@@ -2396,14 +2516,14 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 					recordLoop(site);
 					const left = child(site, site.node, Field.left);
 					if (site.type(left) !== NodeType.VariableDeclaration) {
-						recordWrite(site, left);
+						recordWrite(site, left, site.end(left));
 					}
 				},
 				[NodeType.ForOfStatement]: (site) => {
 					recordLoop(site);
 					const left = child(site, site.node, Field.left);
 					if (site.type(left) !== NodeType.VariableDeclaration) {
-						recordWrite(site, left);
+						recordWrite(site, left, site.end(left));
 					}
 				},
 				[NodeType.ThisExpression]: (site) => {
@@ -2468,8 +2588,8 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 				[NodeType.ThrowStatement]: (site) => {
 					facts.exits.push([site.start(), site.end()]);
 				},
-				[NodeType.WhileStatement]: recordLoop,
-				[NodeType.DoWhileStatement]: recordLoop,
+				[NodeType.WhileStatement]: (site) => recordLoop(site),
+				[NodeType.DoWhileStatement]: (site) => recordLoop(site),
 				[NodeType.BlockStatement]: recordBlock,
 				[NodeType.SwitchStatement]: (site) => {
 					recordBlock(site);
@@ -2500,9 +2620,17 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 				[NodeType.CatchClause]: recordBlock,
 				[NodeType.StaticBlock]: recordBlock,
 				[NodeType.ForStatement]: (site) => {
-					recordLoop(site);
 					const init = child(site, site.node, Field.init);
+					// What its head declares is made once, and lives across every turn.
+					recordLoop(site, init === 0 ? site.start() : site.end(init));
 					const update = child(site, site.node, Field.update);
+					if (update !== 0) {
+						facts.updates.push([
+							site.start(update),
+							site.end(update),
+							site.end()
+						]);
+					}
 					if (init !== 0 && update !== 0) {
 						facts.loopUpdates.set(site.start(init), [
 							site.start(update),
@@ -3891,8 +4019,40 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		surround(site, site.node, `(${parts.join(", ")}, `, ")");
 	};
 
+	let tryCount = 0;
+	/**
+	 * A call that throws never lets go of its arguments, so a `catch` does, back
+	 * to where its `try` began. A generator may resume under other calls.
+	 * @param {JavascriptPath} site path at a `try`
+	 */
+	const forgetThrown = (site) => {
+		const handler = child(site, site.node, Field.handler);
+		if (handler === 0) return;
+		for (let level = 0; ; level++) {
+			const ancestor = site.ancestor(level);
+			if (!ancestor) break;
+			if (!FUNCTION_TYPES.has(TYPE_NAMES[site.type(ancestor)])) continue;
+			if (site.flag(Flag.generator, ancestor)) return;
+			break;
+		}
+		const start = `${RUNTIME_GLOBAL}Try${tryCount++}`;
+		surround(
+			site,
+			site.node,
+			`{ const ${start} = ${RUNTIME_GLOBAL}.mark(); `,
+			" }"
+		);
+		insertions.push({
+			depth,
+			open: true,
+			position: site.start(child(site, handler, Field.body)) + 1,
+			text: ` ${RUNTIME_GLOBAL}.caught(${start});`
+		});
+	};
+
 	/** @type {VisitorMap} */
 	const visitors = {
+		[NodeType.TryStatement]: forgetThrown,
 		[NodeType.BlockStatement]: dropBlock,
 		[NodeType.StaticBlock]: dropStaticBlock,
 		[NodeType.ForStatement]: dropForHead,
@@ -4522,27 +4682,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	}
 	if (insertions.length === 0) return { code, plan };
 
-	// WHY: every position is an offset into the original source. They sort from
-	// the end backwards and are joined in reverse, so text sorted later at one
-	// position lands in front: at a shared position openings sort innermost first
-	// and closings outermost first, and closings — which end what came before —
-	// land in front of openings.
-	insertions.sort(
-		(a, b) =>
-			b.position - a.position ||
-			Number(b.open) - Number(a.open) ||
-			(a.open ? b.depth - a.depth : a.depth - b.depth)
-	);
-	/** @type {string[]} */
-	const pieces = [];
-	let from = 0;
-	for (let index = insertions.length - 1; index >= 0; index--) {
-		const { position, text } = insertions[index];
-		pieces.push(code.slice(from, position), text);
-		from = position;
-	}
-	pieces.push(code.slice(from));
-	const output = pieces.join("");
+	const output = withInsertions(code, insertions);
 	// What the source parsed as must still parse once instrumented.
 	try {
 		parseProgram(output, 0, { sourceType: SOURCE_TYPE });
@@ -4643,9 +4783,10 @@ const keepOwnModules = (loader) => {
 
 /**
  * @param {string} directory root whose files get instrumented
+ * @param {{ allocationsOnly?: boolean }=} options whether to count allocations and check nothing else
  * @returns {void}
  */
-const install = (directory) => {
+const install = (directory, { allocationsOnly = false } = {}) => {
 	const root = path.resolve(directory);
 	const self = path.join(__dirname, path.sep);
 	// WHY: a CommonJS `require` hook, the only way to rewrite a module's source
@@ -4669,6 +4810,13 @@ const install = (directory) => {
 		}
 		const code = fs.readFileSync(filename, "utf8");
 		const relative = path.relative(root, filename);
+		if (allocationsOnly) {
+			/** @type {Compilable} */ (/** @type {unknown} */ (loaded))._compile(
+				instrumentAllocations(code, relative),
+				filename
+			);
+			return;
+		}
 		const { code: instrumented, plan } = instrument(code, relative, filename);
 		if (plan !== null) {
 			coverage.defineScript(relative, filename, code, plan);
@@ -4682,6 +4830,9 @@ const install = (directory) => {
 		);
 	};
 };
+
+// How many runs after the first `--leaks` compares: noise does not grow in each.
+const LEAK_ROUNDS = 3;
 
 /**
  * @returns {Promise<void>} resolves once the report is printed
@@ -4705,14 +4856,16 @@ const main = async () => {
 	const entry = valueOf("--run");
 	if (!entry) {
 		process.stdout.write(
-			"usage: instrument.js --run <entry> [--include <dir>] [--details] [--coverage] | --emit <file>\n"
+			"usage: instrument.js --run <entry> [--include <dir>] [--details] [--coverage] [--leaks] | --emit <file>\n"
 		);
 		process.exitCode = 1;
 		return;
 	}
 	const resolved = path.resolve(entry);
 	if (args.includes("--coverage")) coverage.start();
-	install(valueOf("--include") || path.dirname(resolved));
+	install(valueOf("--include") || path.dirname(resolved), {
+		allocationsOnly: args.includes("--leaks")
+	});
 	/** @type {Record<string, unknown>} */ (/** @type {unknown} */ (globalThis))[
 		RUNTIME_GLOBAL
 	] = runtime;
@@ -4728,6 +4881,14 @@ const main = async () => {
 					run: exported.run || (() => {}),
 					dispose: exported.dispose
 				};
+	if (args.includes("--leaks")) {
+		const growth = await runtime.auditGrowth(owner, LEAK_ROUNDS);
+		if (growth.length > 0) {
+			process.stdout.write(`${runtime.formatGrowth(growth)}\n`);
+			process.exitCode = 1;
+		}
+		return;
+	}
 	const result = await runtime.audit(owner);
 	const problems = runtime.formatProblems({ ...result, file: null });
 	if (problems) process.stdout.write(`${problems}\n`);
@@ -4749,7 +4910,7 @@ const main = async () => {
 	}
 };
 
-module.exports = { install, instrument, transform };
+module.exports = { install, instrument, instrumentAllocations, transform };
 
 if (require.main === module) {
 	main().catch((err) => {

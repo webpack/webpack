@@ -114,6 +114,45 @@ const generic = (value, failed) => {
 	return value;
 };
 
+/**
+ * @param {number} count how many turns, none in the run
+ * @returns {number} the update reads what the body moved: E0382
+ */
+const countedDown = (count) => {
+	/** @type {Mutable<Log>} */
+	const log = { last: null };
+	for (let left = { code: count }; left.code > 0; left = { code: left.code - 1 }) {
+		log.last = left;
+	}
+	return count;
+};
+
+/**
+ * @param {number} count how many turns, none in the run
+ * @returns {number} moved again on each turn: E0382
+ */
+const repeated = (count) => {
+	/** @type {Mutable<Log>} */
+	const log = { last: null };
+	for (let kept = { code: 1 }, turn = 0; turn < count; turn++) {
+		log.last = kept;
+	}
+	return count;
+};
+
+/**
+ * @param {number} count how many turns, none in the run
+ * @returns {number} the update gives it a new value before it is read
+ */
+const refilled = (count) => {
+	/** @type {Mutable<Log>} */
+	const log = { last: null };
+	for (let left = { code: count }; left.code > 0; left = { code: 0 }) {
+		log.last = left;
+	}
+	return count;
+};
+
 module.exports.run = () => {
 	report({ code: 0 }, false);
 	either({ code: 0 }, false);
@@ -122,4 +161,7 @@ module.exports.run = () => {
 	looped(1);
 	counted(false);
 	generic(1, false);
+	countedDown(0);
+	repeated(0);
+	refilled(0);
 };

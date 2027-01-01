@@ -6,14 +6,24 @@ exports[`ironclad 1`] = `
 --details
 no violations
 
-function         parameter  kind      calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-10:20 copyFirst  items      Borrowed  1      2       0          0        0          0                -                    ended
-16:16 first      items      Borrowed  1      2       0          0        0          0                -                    handed back
+function         parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+12:20 copyFirst  items      Borrowed        1      2       0          0        0          0                -                    ended
+18:16 first      items      Borrowed        2      4       0          0        0          0                -                    handed back
+24:20 following  link       Borrowed        3      5       0          0        0          0                -                    handed back
+30:19 lengthOf   head       Borrowed        1      1       0          0        0          0                -                    ended
+42:17 refuse     items      Borrowed        1      1       0          0        0          0                -                    ended
+50:18 consume    items      move (default)  1      1       0          -        0          0                -                    released
 
 site   kind              marker  allocated  alive after run  alive after dispose  verdict
-10:31  ObjectExpression  -       1          0                -                    freed
-20:16  ArrayExpression   -       1          0                -                    freed
-20:17  ObjectExpression  -       1          0                -                    freed
-22:13  ObjectExpression  -       1          0                -                    freed
-26:13  ObjectExpression  -       1          0                -                    freed"
+12:31  ObjectExpression  -       1          0                -                    freed
+43:8   NewExpression     -       1          0                -                    freed
+57:16  ArrayExpression   -       1          0                -                    freed
+57:17  ObjectExpression  -       1          0                -                    freed
+70:16  ArrayExpression   -       1          0                -                    freed
+70:17  ObjectExpression  -       1          0                -                    freed
+72:13  ObjectExpression  -       1          0                -                    freed
+76:13  ObjectExpression  -       1          0                -                    freed
+77:15  ObjectExpression  -       1          0                -                    freed
+78:17  ObjectExpression  -       1          0                -                    freed
+79:15  ObjectExpression  -       1          0                -                    freed"
 `;
