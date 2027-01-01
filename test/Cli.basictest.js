@@ -154,6 +154,24 @@ describe("Cli", () => {
 				expect.objectContaining({ type: "number", path: "pair.1" })
 			]);
 		});
+
+		it("skips array schemas without items", () => {
+			/** @type {Partial<Schema>} */
+			const schema = {
+				type: "object",
+				properties: {
+					tags: { type: "array" },
+					name: { type: "string" }
+				}
+			};
+
+			const args = getArguments(/** @type {Schema} */ (schema));
+
+			expect(Object.keys(args)).toEqual(["name"]);
+			expect(args.name.configs).toEqual([
+				expect.objectContaining({ type: "string", path: "name" })
+			]);
+		});
 	});
 
 	describe("processArguments", () => {
