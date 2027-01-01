@@ -28,6 +28,13 @@ module.exports = [
 		/http:\/\/localhost:9990\/resolve\.js doesn't match the allowedUris policy after redirect/
 	],
 	[
+		/Failed to connect to proxy server "http:\/\/localhost:9990": 407 Proxy Authentication Required/
+	],
+	[
+		/Failed to connect to proxy server "http:\/\/localhost:9990": 502 No TLS for default-port\.test:443/
+	],
+	[/Failed to connect to proxy server "http:\/\/localhost:9994": /],
+	[
 		/http:\/\/localhost:9990\/resolve\.js\?not-modified request status code = 304/
 	],
 	[

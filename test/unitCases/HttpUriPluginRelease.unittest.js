@@ -154,4 +154,63 @@ describe("HttpUriPlugin", () => {
 			}
 		}
 	);
+
+	it("closes the connection to a proxy that refuses the tunnel", async () => {
+		const directory = fs.mkdtempSync(path.join(os.tmpdir(), "http-uri-proxy-"));
+		const proxy = http.createServer();
+		/** @type {import("stream").Duplex | undefined} */
+		let socket;
+		/** @type {Promise<void>} */
+		const closed = new Promise((resolve) => {
+			proxy.on("connect", (req, connection) => {
+				socket = connection;
+				connection.on("end", () => resolve());
+				connection.on("error", () => resolve());
+				// flowing, so the end the other side sends is seen
+				connection.resume();
+				// as a proxy that waits for the same connection to log in
+				connection.write(
+					"HTTP/1.1 407 Proxy Authentication Required\r\nContent-Length: 0\r\n\r\n"
+				);
+			});
+		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				proxy.listen(0, "127.0.0.1", () => resolve());
+			})
+		);
+		const { port } = /** @type {import("net").AddressInfo} */ (proxy.address());
+		fs.writeFileSync(
+			path.join(directory, "index.js"),
+			'require("http://proxied.test/index.js");\n'
+		);
+		const webpack = require("../../");
+
+		const compiler = webpack({
+			mode: "development",
+			context: directory,
+			entry: "./index.js",
+			experiments: {
+				buildHttp: {
+					allowedUris: ["http://proxied.test/"],
+					lockfileLocation: path.join(directory, "webpack.lock"),
+					cacheLocation: false,
+					proxy: `http://127.0.0.1:${port}`
+				}
+			},
+			output: { path: path.join(directory, "dist") },
+			infrastructureLogging: { level: "none" }
+		});
+		try {
+			await expect(run(compiler)).rejects.toThrow(
+				"407 Proxy Authentication Required"
+			);
+			// an open connection would keep the process from exiting
+			await closed;
+		} finally {
+			if (socket) socket.destroy();
+			proxy.close();
+			fs.rmSync(directory, { recursive: true, force: true });
+		}
+	});
 });
