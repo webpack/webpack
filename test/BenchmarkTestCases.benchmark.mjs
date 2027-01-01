@@ -246,6 +246,35 @@ const pickShardTasksByTime = (tasks, getId, timings, shard) => {
 	return tasks.filter((_, index) => picked.has(index));
 };
 
+/**
+ * Groups tasks that must not run at the same time: a case's scenarios share its
+ * files, which some edit between iterations. Unit benches only read, so each stands alone.
+ * @param {BenchmarkTask[]} tasks benchmark tasks
+ * @param {Record<string, number>} timings measured seconds by task id
+ * @returns {BenchmarkTask[][]} the groups, the longest first
+ */
+const groupTasks = (tasks, timings) => {
+	/** @type {Map<string, BenchmarkTask[]>} */
+	const groups = new Map();
+
+	for (const task of tasks) {
+		const key = task.unitTask === undefined ? task.benchmark : task.id;
+		const group = groups.get(key);
+
+		if (group === undefined) groups.set(key, [task]);
+		else group.push(task);
+	}
+
+	/**
+	 * @param {BenchmarkTask[]} group tasks of one group
+	 * @returns {number} their measured seconds
+	 */
+	const getSeconds = (group) =>
+		group.reduce((sum, { id }) => sum + (timings[id] ?? 0), 0);
+
+	return [...groups.values()].sort((a, b) => getSeconds(b) - getSeconds(a));
+};
+
 class BenchmarkRunner {
 	constructor() {
 		/** @type {Scenario[]} */
@@ -613,9 +642,10 @@ class BenchmarkRunner {
 	/**
 	 * Run benchmark tasks across a pool of worker processes.
 	 * @param {BenchmarkTask[]} benchmarkTasks benchmark tasks
+	 * @param {Record<string, number>} timings measured seconds by task id, to start the longest first
 	 * @returns {Promise<void>}
 	 */
-	async runInWorkers(benchmarkTasks) {
+	async runInWorkers(benchmarkTasks, timings) {
 		const cpuCount =
 			typeof os.availableParallelism === "function"
 				? os.availableParallelism()
@@ -632,11 +662,11 @@ class BenchmarkRunner {
 		// and in a fresh process, so earlier tasks leave no JIT or heap state.
 		const walltime = getCodspeedRunnerMode() === "walltime";
 
-		// Bound the pool by RAM, not just cores: a Valgrind build peaks near 11 GiB,
-		// so 16 GiB fits one worker; bigger runners auto-scale.
+		// Bound the pool by RAM, not just cores: a case peaks near 2.5 GiB under
+		// Valgrind, so 16 GiB fits three workers.
 		const totalGiB = os.totalmem() / 1024 ** 3;
 		const reserveGiB = 3;
-		const perWorkerGiB = underValgrind ? 11 : 1.5;
+		const perWorkerGiB = underValgrind ? 4 : 1.5;
 		const memWorkers = Math.max(
 			1,
 			Math.floor((totalGiB - reserveGiB) / perWorkerGiB)
@@ -685,18 +715,54 @@ class BenchmarkRunner {
 		);
 
 		try {
-			const settledResults = await Promise.allSettled(
-				benchmarkTasks.map((task) =>
-					workerPool.run({
-						task,
-						casesPath: this.casesPath,
-						baseOutputPath: this.baseOutputPath,
-						callingFile
-					})
+			/** @type {Map<BenchmarkTask, PromiseSettledResult<BenchmarkResult>>} */
+			const settledResults = new Map();
+			/**
+			 * @param {Iterable<BenchmarkTask[]>} groups groups to run one after another
+			 * @returns {Promise<void>}
+			 */
+			const runGroups = async (groups) => {
+				for (const group of groups) {
+					for (const task of group) {
+						const [settled] = await Promise.allSettled([
+							workerPool.run({
+								task,
+								casesPath: this.casesPath,
+								baseOutputPath: this.baseOutputPath,
+								callingFile
+							})
+						]);
+
+						settledResults.set(task, settled);
+					}
+				}
+			};
+			/** @type {BenchmarkTask[]} */
+			const rebuildTasks = [];
+			/** @type {BenchmarkTask[]} */
+			const otherTasks = [];
+
+			for (const task of benchmarkTasks) {
+				(task.scenario?.watch ? rebuildTasks : otherTasks).push(task);
+			}
+
+			// One iterator for all runners, so each group is taken once.
+			const queue = groupTasks(otherTasks, timings).values();
+
+			await Promise.all(
+				Array.from({ length: numWorkers }, () => runGroups(queue))
+			);
+			// A rebuild's count depends on when the file watcher reports the change,
+			// which a busy machine delays, so each runs alone.
+			await runGroups([rebuildTasks]);
+			this.finalizeResults(
+				benchmarkTasks,
+				benchmarkTasks.map(
+					(task) =>
+						/** @type {PromiseSettledResult<BenchmarkResult>} */
+						(settledResults.get(task))
 				)
 			);
-
-			this.finalizeResults(benchmarkTasks, settledResults);
 		} finally {
 			await workerPool.end();
 		}
@@ -743,22 +809,24 @@ class BenchmarkRunner {
 
 		const splitTasks = await this.splitUnitTasks(benchmarkTasks);
 
+		if (getCodspeedRunnerMode() === "simulation") {
+			/** @type {Record<string, number>} */
+			const timings = JSON.parse(
+				await fs.readFile(path.join(__dirname, "benchmarkTimings.json"), "utf8")
+			);
+
+			await this.runInWorkers(
+				pickShardTasksByTime(splitTasks, (task) => task.id, timings, shard),
+				timings
+			);
+			return;
+		}
+
 		await this.runInWorkers(
-			getCodspeedRunnerMode() === "simulation"
-				? pickShardTasksByTime(
-						splitTasks,
-						(task) => task.id,
-						JSON.parse(
-							await fs.readFile(
-								path.join(__dirname, "benchmarkTimings.json"),
-								"utf8"
-							)
-						),
-						shard
-					)
-				: isRoundRobinMode()
-					? splitTasks.filter((_, index) => index % shard[1] === shard[0] - 1)
-					: splitTasks
+			isRoundRobinMode()
+				? splitTasks.filter((_, index) => index % shard[1] === shard[0] - 1)
+				: splitTasks,
+			{}
 		);
 	}
 }
