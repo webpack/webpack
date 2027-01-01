@@ -96,6 +96,14 @@ module.exports = [
 			? "fn-not-in-hashes/[name].js"
 			: "fn-not-in-hashes/[name].[fullhash].js"
 	),
+	// Looks for a content hash by listing the ones the chunk carries.
+	byChunkFilename("fn-lists-hashes", ({ chunk }) =>
+		Object.keys(
+			/** @type {import("../../../../").Chunk} */ (chunk).contentHash
+		).includes("css")
+			? "fn-lists-hashes/[name].[fullhash].js"
+			: "fn-lists-hashes/[name].js"
+	),
 	byCacheGroup("group-template", "group-template/[name].[fullhash].js"),
 	byCacheGroup("group-digest", "group-digest/[name].[fullhash:base62].js"),
 	byCacheGroup("group-fn", ({ hash }) => `group-fn/lazy.${hash}.js`)

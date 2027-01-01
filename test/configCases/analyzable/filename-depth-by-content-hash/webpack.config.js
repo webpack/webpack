@@ -37,6 +37,9 @@ module.exports = [
 		(hashes) => `${Object.keys(hashes).sort().join("/")}/`,
 		false
 	),
+	build("looked-up", (hashes) =>
+		Object.keys(hashes).includes("css") ? "a/b/" : ""
+	),
 	// Carried by every chunk, though not the one the name is read for.
 	build("named", (hashes) => `${hashes.css.slice(0, 4)}/`)
 ];

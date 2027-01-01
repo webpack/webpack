@@ -12,6 +12,7 @@ it("should inline the compilation hash only where a name reads it", () => {
 			"fn-template",
 			"fn-lacks-other-hash",
 			"fn-not-in-hashes",
+			"fn-lists-hashes",
 			"group-template",
 			"group-fn"
 		].includes(name)

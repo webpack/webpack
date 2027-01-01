@@ -92,5 +92,16 @@ module.exports = [
 				).css.slice(0, 8)
 			}.mjs`,
 		true
+	),
+	// Looks for a content hash by listing the ones the chunk carries.
+	base(
+		10,
+		(pathData) =>
+			Object.keys(
+				/** @type {Record<string, string>} */ (pathData.chunk.contentHash)
+			).includes("css")
+				? "k-[name].css.mjs"
+				: "k-[name].mjs",
+		true
 	)
 ];
