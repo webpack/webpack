@@ -1083,19 +1083,11 @@ async function addWatchBench({ bench, taskName, collectBy, webpack, config }) {
 		}
 	};
 
-	bench.add(
-		taskName,
-		async () => {
-			/** @type {((value?: void) => void)} */
-			let resolve;
-			/** @type {((err: Error | null) => void)} */
-			let reject;
-
-			const promise = new Promise((res, rej) => {
-				resolve = res;
-				reject = rej;
-			});
-
+	/**
+	 * @returns {Promise<void>} settled once the next build is done
+	 */
+	const nextBuild = () =>
+		new Promise((resolve, reject) => {
 			next = (err, stats) => {
 				if (err || !stats) {
 					reject(err);
@@ -1111,30 +1103,35 @@ async function addWatchBench({ bench, taskName, collectBy, webpack, config }) {
 				stats.toString();
 				resolve();
 			};
+		});
 
-			await new Promise(
-				/**
-				 * @param {(value?: void) => void} resolve resolve
-				 * @param {(err: Error) => void} reject reject
-				 */
-				(resolve, reject) => {
-					writeFile(
-						entry,
-						mutateWatchEntryContent(entry, originalEntryContent),
-						OVERWRITE,
-						(err) => {
-							if (err) {
-								reject(err);
-								return;
-							}
+	/**
+	 * @returns {Promise<void>} settled once the entry is written
+	 */
+	const writeEntry = () =>
+		new Promise((resolve, reject) => {
+			writeFile(
+				entry,
+				mutateWatchEntryContent(entry, originalEntryContent),
+				OVERWRITE,
+				(err) => {
+					if (err) {
+						reject(err);
+						return;
+					}
 
-							resolve();
-						}
-					);
+					resolve();
 				}
 			);
+		});
 
-			await promise;
+	bench.add(
+		taskName,
+		async () => {
+			const rebuild = nextBuild();
+
+			await writeEntry();
+			await rebuild;
 		},
 		{
 			beforeEach(mode) {
@@ -1147,31 +1144,7 @@ async function addWatchBench({ bench, taskName, collectBy, webpack, config }) {
 				/** @type {Task} */
 				(this).collectBy = collectBy;
 
-				/** @type {((value?: void) => void)} */
-				let resolve;
-				/** @type {((err: Error | null) => void)} */
-				let reject;
-
-				const promise = new Promise((res, rej) => {
-					resolve = res;
-					reject = rej;
-				});
-
-				next = (err, stats) => {
-					if (err || !stats) {
-						reject(err);
-						return;
-					}
-
-					if (stats.hasWarnings() || stats.hasErrors()) {
-						reject(new Error(stats.toString()));
-						return;
-					}
-
-					// Construct and print stats to be more accurate with real life projects
-					stats.toString();
-					resolve();
-				};
+				const firstBuild = nextBuild();
 
 				if (GENERATE_PROFILE) {
 					await withProfiling(
@@ -1183,31 +1156,14 @@ async function addWatchBench({ bench, taskName, collectBy, webpack, config }) {
 					watching = await runWatch(webpack, config, watchCallback);
 				}
 
-				// Make an extra fs call to warm up filesystem caches
-				// Also wait a first run callback
-				await new Promise(
-					/**
-					 * @param {(value?: void) => void} resolve resolve
-					 * @param {(err: Error) => void} reject reject
-					 */
-					(resolve, reject) => {
-						writeFile(
-							entry,
-							mutateWatchEntryContent(entry, originalEntryContent),
-							OVERWRITE,
-							(err) => {
-								if (err) {
-									reject(err);
-									return;
-								}
+				await firstBuild;
 
-								resolve();
-							}
-						);
-					}
-				);
+				// Written during the first build, it is read by that build or only by the
+				// measured one, whose work then differs from run to run.
+				const rebuild = nextBuild();
 
-				await promise;
+				await writeEntry();
+				await rebuild;
 			},
 			async afterAll() {
 				// Close watching
