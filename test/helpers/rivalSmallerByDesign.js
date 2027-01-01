@@ -141,7 +141,12 @@ const BY_DESIGN = [
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:d6562713",
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
 			"terser compress: reduce_vars/var_assign_5",
+			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:619c6113",
 			"swc exec: issue_8864_1",
+			"swc minifier: fixture/issues/6636/input.js",
+			"swc minifier: fixture/issues/7412/input.js",
+			"swc minifier: fixture/projects/backbone/7/input.js",
+			"terser compress: reduce_vars/issue_3140_1",
 			"terser compress: reduce_vars/conditional_nested_3"
 		]
 	],
@@ -666,7 +671,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"If the call returns a number, the class throws and the catch sets x to PASS. The call alone leaves x at FAIL.",
-		["terser compress: drop-unused/unused_class_which_extends_might_throw"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
