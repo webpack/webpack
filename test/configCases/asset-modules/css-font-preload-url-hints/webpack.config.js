@@ -20,7 +20,7 @@ module.exports = {
 				// A matching rule with `preload: false` must switch the seeded
 				// font preload off again.
 				urlHints: [
-					{ test: /off\.woff2$/, preload: false },
+					{ test: /\/off\.woff2$/, preload: false },
 					{
 						test: /prefetched\.woff2$/,
 						preload: false,
@@ -33,7 +33,7 @@ module.exports = {
 				urlHints: [
 					{ test: /\.png$/, prefetch: true, fetchPriority: "high" },
 					{ test: /cleared\.png$/, prefetch: false },
-					{ test: /plain\.png$/, fetchPriority: false }
+					{ test: /\/plain\.png$/, fetchPriority: false }
 				]
 			}
 		},
