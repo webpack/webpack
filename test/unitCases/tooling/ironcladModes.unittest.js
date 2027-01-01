@@ -138,6 +138,7 @@ describeCompiled("ironclad's choice of a mode by types", () => {
 			expect(made.stderr).toBe("");
 			expect(made.stdout).toContain("  countDigits: ownership\n");
 			expect(made.stdout).toContain("  describeAll: dynamic: ");
+			expect(made.stdout).toContain("together.js: 0 of 2 functions strict\n");
 			// No part of such a program is left to the collector.
 			expect(run("--strict", "together.js").status).toBe(1);
 			expect(run("--strict", "../ironclad-mixed/files/numbers.js").status).toBe(

@@ -24,6 +24,7 @@ const { NEEDS_TYPES, causeOf } = require("./automatic");
 const { readStrict, takeDynamic } = require("./boundary");
 const { lowerProgram } = require("./lower");
 
+const { LENT_REQUEST } = require("./modes");
 const { fieldOf, listOf } = require("./scopes");
 const { Surface } = require("./surface");
 
@@ -670,10 +671,11 @@ const formatChoices = (choices) => {
 	for (const [unit, chosen] of choices) {
 		const { code, file, goal } = unit;
 		const byStart = new Map(chosen.map((choice) => [choice.start, choice]));
-		const { functions } = placesOf(
+		// What `modes.js` wrote to lend a function is no function of the file.
+		const functions = placesOf(
 			code,
 			goal === "module" ? "module" : "script"
-		);
+		).functions.filter(({ name }) => !name.includes(LENT_REQUEST));
 		const strict = chosen.filter(({ mode }) => mode === "strict").length;
 		functionCount += functions.length;
 		strictCount += strict;
