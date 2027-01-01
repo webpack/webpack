@@ -1,5 +1,63 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`Markdown htmlPlugin links back from whatever block a footnote ends with: beautify 1`] = `
+"<p>Text<sup><a href=\\"#user-content-fn-text\\" id=\\"user-content-fnref-text\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup>, twice<sup><a href=\\"#user-content-fn-text\\" id=\\"user-content-fnref-text-2\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup>, list<sup><a href=\\"#user-content-fn-list\\" id=\\"user-content-fnref-list\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">2</a></sup>, HTML<sup><a href=\\"#user-content-fn-html\\" id=\\"user-content-fnref-html\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">3</a></sup>, two<sup><a href=\\"#user-content-fn-two\\" id=\\"user-content-fnref-two\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">4</a></sup> and empty<sup><a href=\\"#user-content-fn-empty\\" id=\\"user-content-fnref-empty\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">5</a></sup>.</p>
+<section data-footnotes=\\"\\" class=\\"footnotes\\"><h2 id=\\"footnote-label\\" class=\\"sr-only\\">Footnotes</h2>
+<ol>
+<li id=\\"user-content-fn-text\\">
+<p>Ends with a paragraph that calls<sup><a href=\\"#user-content-fn-text\\" id=\\"user-content-fnref-text-3\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup>. <a href=\\"#user-content-fnref-text\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1\\" class=\\"data-footnote-backref\\">↩</a> <a href=\\"#user-content-fnref-text-2\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1-2\\" class=\\"data-footnote-backref\\">↩<sup>2</sup></a> <a href=\\"#user-content-fnref-text-3\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1-3\\" class=\\"data-footnote-backref\\">↩<sup>3</sup></a></p>
+</li>
+<li id=\\"user-content-fn-list\\">
+<ul>
+<li>one</li>
+<li>two</li>
+</ul>
+<a href=\\"#user-content-fnref-list\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 2\\" class=\\"data-footnote-backref\\">↩</a>
+</li>
+<li id=\\"user-content-fn-html\\">
+<div>block</div>
+<a href=\\"#user-content-fnref-html\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 3\\" class=\\"data-footnote-backref\\">↩</a>
+</li>
+<li id=\\"user-content-fn-two\\">
+<p>First.</p>
+<p>Second with <em>emphasis</em>. <a href=\\"#user-content-fnref-two\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 4\\" class=\\"data-footnote-backref\\">↩</a></p>
+</li>
+<li id=\\"user-content-fn-empty\\">
+<a href=\\"#user-content-fnref-empty\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 5\\" class=\\"data-footnote-backref\\">↩</a>
+</li>
+</ol>
+</section>"
+`;
+
+exports[`Markdown htmlPlugin links back from whatever block a footnote ends with: minify 1`] = `
+"<p>Text<sup><a href=\\"#user-content-fn-text\\" id=\\"user-content-fnref-text\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup>, twice<sup><a href=\\"#user-content-fn-text\\" id=\\"user-content-fnref-text-2\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup>, list<sup><a href=\\"#user-content-fn-list\\" id=\\"user-content-fnref-list\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">2</a></sup>, HTML<sup><a href=\\"#user-content-fn-html\\" id=\\"user-content-fnref-html\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">3</a></sup>, two<sup><a href=\\"#user-content-fn-two\\" id=\\"user-content-fnref-two\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">4</a></sup> and empty<sup><a href=\\"#user-content-fn-empty\\" id=\\"user-content-fnref-empty\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">5</a></sup>.</p><section data-footnotes=\\"\\" class=\\"footnotes\\"><h2 id=\\"footnote-label\\" class=\\"sr-only\\">Footnotes</h2>
+<ol>
+<li id=\\"user-content-fn-text\\">
+<p>Ends with a paragraph that calls<sup><a href=\\"#user-content-fn-text\\" id=\\"user-content-fnref-text-3\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup>. <a href=\\"#user-content-fnref-text\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1\\" class=\\"data-footnote-backref\\">↩</a> <a href=\\"#user-content-fnref-text-2\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1-2\\" class=\\"data-footnote-backref\\">↩<sup>2</sup></a> <a href=\\"#user-content-fnref-text-3\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1-3\\" class=\\"data-footnote-backref\\">↩<sup>3</sup></a></p>
+</li>
+<li id=\\"user-content-fn-list\\">
+<ul><li>one</li><li>two</li></ul><a href=\\"#user-content-fnref-list\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 2\\" class=\\"data-footnote-backref\\">↩</a>
+</li>
+<li id=\\"user-content-fn-html\\">
+<div>block</div>
+<a href=\\"#user-content-fnref-html\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 3\\" class=\\"data-footnote-backref\\">↩</a>
+</li>
+<li id=\\"user-content-fn-two\\">
+<p>First.</p>
+<p>Second with <em>emphasis</em>. <a href=\\"#user-content-fnref-two\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 4\\" class=\\"data-footnote-backref\\">↩</a></p>
+</li>
+<li id=\\"user-content-fn-empty\\">
+<a href=\\"#user-content-fnref-empty\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 5\\" class=\\"data-footnote-backref\\">↩</a>
+</li>
+</ol>
+</section>"
+`;
+
+exports[`Markdown htmlPlugin links back from whatever block a footnote ends with: sanitized 1`] = `
+"<p>Text<sup><a href=\\"#user-content-fn-text\\" id=\\"user-content-fnref-text\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup>, twice<sup><a href=\\"#user-content-fn-text\\" id=\\"user-content-fnref-text-2\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup>, list<sup><a href=\\"#user-content-fn-list\\" id=\\"user-content-fnref-list\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">2</a></sup>, HTML<sup><a href=\\"#user-content-fn-html\\" id=\\"user-content-fnref-html\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">3</a></sup>, two<sup><a href=\\"#user-content-fn-two\\" id=\\"user-content-fnref-two\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">4</a></sup> and empty<sup><a href=\\"#user-content-fn-empty\\" id=\\"user-content-fnref-empty\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">5</a></sup>.</p><section data-footnotes=\\"\\" class=\\"footnotes\\"><h2 id=\\"footnote-label\\" class=\\"sr-only\\">Footnotes</h2><ol><li id=\\"user-content-fn-text\\"><p>Ends with a paragraph that calls<sup><a href=\\"#user-content-fn-text\\" id=\\"user-content-fnref-text-3\\" data-footnote-ref=\\"\\" aria-describedby=\\"footnote-label\\">1</a></sup>. <a href=\\"#user-content-fnref-text\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1\\" class=\\"data-footnote-backref\\">↩</a> <a href=\\"#user-content-fnref-text-2\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1-2\\" class=\\"data-footnote-backref\\">↩<sup>2</sup></a> <a href=\\"#user-content-fnref-text-3\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 1-3\\" class=\\"data-footnote-backref\\">↩<sup>3</sup></a></p></li><li id=\\"user-content-fn-list\\"><ul><li>one</li><li>two</li></ul><a href=\\"#user-content-fnref-list\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 2\\" class=\\"data-footnote-backref\\">↩</a></li><li id=\\"user-content-fn-html\\">&lt;div&gt;block&lt;/div&gt;
+<a href=\\"#user-content-fnref-html\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 3\\" class=\\"data-footnote-backref\\">↩</a></li><li id=\\"user-content-fn-two\\"><p>First.</p><p>Second with <em>emphasis</em>. <a href=\\"#user-content-fnref-two\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 4\\" class=\\"data-footnote-backref\\">↩</a></p></li><li id=\\"user-content-fn-empty\\"><a href=\\"#user-content-fnref-empty\\" data-footnote-backref=\\"\\" aria-label=\\"Back to reference 5\\" class=\\"data-footnote-backref\\">↩</a></li></ol></section>"
+`;
+
 exports[`Markdown htmlPlugin prints GFM and leaves the frontmatter out: beautify 1`] = `
 "<table>
 <thead>

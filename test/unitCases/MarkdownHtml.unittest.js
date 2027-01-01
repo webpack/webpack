@@ -60,6 +60,17 @@ describe("Markdown htmlPlugin", () => {
 		expect(html).toMatchSnapshot();
 	});
 
+	it("links back from whatever block a footnote ends with", () => {
+		const source = fixture("markdown", "html-plugin-footnote-endings");
+		expect(toHtml(source, GFM)).toMatchSnapshot("beautify");
+		expect(toHtml(source, { ...GFM, mode: "minify" })).toMatchSnapshot(
+			"minify"
+		);
+		expect(toSafeHtml(source, { ...GFM, mode: "minify" })).toMatchSnapshot(
+			"sanitized"
+		);
+	});
+
 	it("replaces a lone surrogate in a URL, and encodes a pair", () => {
 		/**
 		 * @param {string} url a destination
