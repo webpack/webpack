@@ -88,7 +88,7 @@ function f(p){var x={y:g()},s=[h(),1],t=!k();var inFor=p instanceof A||p instanc
 ## prints {"mode":"minify","compress":{"ecma":2020,"toplevel":true},"ecma":2020,"mangle":false}: code
 
 ```
-out.f=function(p){g(),h(),k();if(!(p instanceof A||p instanceof B)||p&&p.init!==this)m()};
+out.f=function(p){if(g(),h(),k(),!(p instanceof A||p instanceof B)||p&&p.init!==this)m()};
 ```
 
 ## prints {"mode":"copy"}: code

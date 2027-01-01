@@ -73,25 +73,25 @@ globalThis.holder={};function key(){console.log("key");return"holder"}globalThis
 ## prints {"mode":"minify","ecma":5,"compress":{},"mangle":false,"sourceType":"script"}: code
 
 ```
-function key(){console.log("key");return"holder"}globalThis.holder={},globalThis[key()].abs=function(){return 99},console.log(1);
+function key(){return console.log("key"),"holder"}globalThis.holder={},globalThis[key()].abs=function(){return 99},console.log(1);
 ```
 
 ## prints {"mode":"minify","ecma":5,"compress":{},"mangle":true,"sourceType":"script"}: code
 
 ```
-function key(){console.log("key");return"holder"}globalThis.holder={},globalThis[key()].abs=function(){return 99},console.log(1);
+function key(){return console.log("key"),"holder"}globalThis.holder={},globalThis[key()].abs=function(){return 99},console.log(1);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"sourceType":"script"}: code
 
 ```
-function key(){console.log(`key`);return`holder`}globalThis.holder={},globalThis[key()].abs=function(){return 99},console.log(1);
+function key(){return console.log(`key`),`holder`}globalThis.holder={},globalThis[key()].abs=function(){return 99},console.log(1);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"sourceType":"script"}: code
 
 ```
-function key(){console.log(`key`);return`holder`}globalThis.holder={},globalThis[key()].abs=function(){return 99},console.log(1);
+function key(){return console.log(`key`),`holder`}globalThis.holder={},globalThis[key()].abs=function(){return 99},console.log(1);
 ```
 
 ## prints {"mode":"copy"}: code

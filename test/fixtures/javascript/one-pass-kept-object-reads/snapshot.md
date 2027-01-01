@@ -420,7 +420,7 @@ var o1,o2,o3,o4;console.log([!0,(o1={p:1,f:function(v){return 10*v}}).f(1),o1.f.
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function called(){var o={p:1,f:function(v){return 10*v}};return[!0,o.f(1),o.f.length,typeof o.f]}function self(){var o={p:1,f:function(){this.p=2}};return o.f(),o.p+o.p}function named(){var o={p:1,f:function(){o.p=3}};return o.f(),o.p+o.p}function nested(){var o={p:1,q:{r:2},f:function(){}};o.q.r=4;return[o.p,o.q.r,o.f.name].join()}function long(){var o={s:"a longer string",f:function(){}};return[o.s,o.s,o.f.name].join()}function early(){try{console.log(o.p)}catch(e){console.log(e.name)}let o={p:1,f:function(){}};return o.p+typeof o.f}function written(){var o={p:1,f:function(){}};for(o.p in{k:1});return[o.f]=[5],o.p+o.f}console.log(called().join()),console.log(self()),console.log(named()),console.log(nested()),console.log(long()),console.log(early()),console.log(written());
+function called(){var o={p:1,f:function(v){return 10*v}};return[!0,o.f(1),o.f.length,typeof o.f]}function self(){var o={p:1,f:function(){this.p=2}};return o.f(),o.p+o.p}function named(){var o={p:1,f:function(){o.p=3}};return o.f(),o.p+o.p}function nested(){var o={p:1,q:{r:2},f:function(){}};return o.q.r=4,[o.p,o.q.r,o.f.name].join()}function long(){var o={s:"a longer string",f:function(){}};return[o.s,o.s,o.f.name].join()}function early(){try{console.log(o.p)}catch(e){console.log(e.name)}let o={p:1,f:function(){}};return o.p+typeof o.f}function written(){var o={p:1,f:function(){}};for(o.p in{k:1});return[o.f]=[5],o.p+o.f}console.log(called().join()),console.log(self()),console.log(named()),console.log(nested()),console.log(long()),console.log(early()),console.log(written());
 ```
 
 ## prints {"mode":"copy"}: code

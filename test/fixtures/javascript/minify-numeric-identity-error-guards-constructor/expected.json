@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "c,n,o){n++,console.log(c-1,n*1,o+2)}(1,2,3);",
+		"contains": "c,n,o){n++,console.log(c-1,+n,o+2)}(1,2,3);",
 		"presets": [
 			"default"
 		],

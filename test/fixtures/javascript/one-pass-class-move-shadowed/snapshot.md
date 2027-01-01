@@ -220,13 +220,13 @@ function inBlock(x){class BlockReader{read(){return x}}{let x=2;console.log(x);r
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(){class BlockReader{read(){return 1}}console.log(2);return(new BlockReader).read()}()),console.log(function(){class CatchReader{read(){return 1}}try{throw 2}catch(x){return(new CatchReader).read()}}()),console.log(function(){class CaseReader{read(){return 1}}{let[x]=[7];return(new CaseReader).read()+x}}()),console.log((new class{read(){return 1}}).read()+2);
+console.log(function(){return console.log(2),(new class{read(){return 1}}).read()}()),console.log(function(){class CatchReader{read(){return 1}}try{throw 2}catch(x){return(new CatchReader).read()}}()),console.log(function(){class CaseReader{read(){return 1}}let[x]=[7];return(new CaseReader).read()+x}()),console.log((new class{read(){return 1}}).read()+2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function inBlock(x){class BlockReader{read(){return x}}console.log(2);return(new BlockReader).read()}function inCatch(x){class CatchReader{read(){return x}}try{throw 2}catch(x){return(new CatchReader).read()}}function inCase(x){class CaseReader{read(){return x}}switch(x){case 1:let[x]=[7];return(new CaseReader).read()+x}}function unshadowed(x){return(new class{read(){return x}}).read()+2}console.log(inBlock(1)),console.log(inCatch(1)),console.log(inCase(1)),console.log(unshadowed(1));
+function inBlock(x){return console.log(2),(new class{read(){return x}}).read()}function inCatch(x){class CatchReader{read(){return x}}try{throw 2}catch(x){return(new CatchReader).read()}}function inCase(x){class CaseReader{read(){return x}}switch(x){case 1:let[x]=[7];return(new CaseReader).read()+x}}function unshadowed(x){return(new class{read(){return x}}).read()+2}console.log(inBlock(1)),console.log(inCatch(1)),console.log(inCase(1)),console.log(unshadowed(1));
 ```
 
 ## prints {"mode":"copy"}: code

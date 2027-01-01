@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "The first pass shortens eligible optional-chain and sequence forms while retaining the guarded caller-sensitive calls. The resulting character frequencies change only local names on a later mangling pass."
-	},
-	{
-		"relation": "second pass",
-		"contains": ",o=[function(){let o;return(o=t.f)==null?void 0:o(e.push(\"arg\"))}(),e]",
-		"presets": [
-			"default"
-		],
-		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

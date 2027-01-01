@@ -71,7 +71,7 @@ function*steps(){(yield)?yield:yield;return"done"}const iterator=steps();console
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function*steps(){yield,yield;return"done"}const iterator=steps();console.log(JSON.stringify([iterator.next(),iterator.next(!0),iterator.next(42)]));
+function*steps(){return yield,yield,"done"}const iterator=steps();console.log(JSON.stringify([iterator.next(),iterator.next(!0),iterator.next(42)]));
 ```
 
 ## prints {"mode":"copy"}: code

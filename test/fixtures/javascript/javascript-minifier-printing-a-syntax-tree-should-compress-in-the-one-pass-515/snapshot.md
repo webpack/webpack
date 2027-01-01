@@ -233,7 +233,7 @@ x(0n??1);x(/./??1);x({}??1);x((()=>{})??1);x(+y??1);x(y<z??1);x(a??b);x=a&&(b&&c
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x(0n),x(/./),x({}),x(()=>{}),x(+y),x(y<z),x(a??b),x=a&&b&&c&&d&&e,x=a||b||c||d||e,x=a??b??c??d??e,x=a&&(b||c);if(a|+b||a&+b||!(a^+b))throw 0;if(!~a)f();x=(a|b)!==0;if(a>>b!==0)g();if(a>>b===0)g();x=(a|b)!==0?1:2,x=(a|b)!==0;if(a+b!==0)h();if(a!==0)k();
+if(x(0n),x(/./),x({}),x(()=>{}),x(+y),x(y<z),x(a??b),x=a&&b&&c&&d&&e,x=a||b||c||d||e,x=a??b??c??d??e,x=a&&(b||c),a|+b||a&+b||!(a^+b))throw 0;if(!~a)f();if(x=(a|b)!==0,a>>b!==0)g();if(a>>b===0)g();if(x=(a|b)!==0?1:2,x=(a|b)!==0,a+b!==0)h();if(a!==0)k();
 ```
 
 ## prints {"mode":"copy"}: code

@@ -322,13 +322,13 @@ console.log(function(){var object={p:1},values=[object];console.log(values[0].p)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(function(){var object={p:1};return console.log(object.p),object.p}()),console.log(function(){var object={p:1};return object.p=7,object.p}()),console.log([function(){return Array.isArray(this)}][0]());try{var missing=[missingElement];console.log(typeof missing[0])}catch(error){console.log(error.name)}console.log(function(){var object={p:1};return[delete[object][0],object.p]}()),console.log([{p:1}][console.log("key"),0].p),console.log([{p:1},console.log("other")][0].p),console.log(function(){var object={p:1},values=[object];object={p:2};return[values[0].p,object.p]}());
+console.log((console.log(1),1)),console.log(function(){var object={p:1};return object.p=7,object.p}()),console.log([function(){return Array.isArray(this)}][0]());try{var missing=[missingElement];console.log(typeof missing[0])}catch(error){console.log(error.name)}console.log(function(){var object={p:1};return[delete[object][0],object.p]}()),console.log([{p:1}][console.log("key"),0].p),console.log([{p:1},console.log("other")][0].p),console.log(function(){var object={p:1},values=[object];return object={p:2},[values[0].p,object.p]}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-console.log(function(){var o={p:1};return console.log(o.p),o.p}()),console.log(function(){var o={p:1};return o.p=7,o.p}()),console.log([function(){return Array.isArray(this)}][0]());try{var missing=[missingElement];console.log(typeof missing[0])}catch(o){console.log(o.name)}console.log(function(){var o={p:1};return[delete[o][0],o.p]}()),console.log([{p:1}][console.log("key"),0].p),console.log([{p:1},console.log("other")][0].p),console.log(function(){var o={p:1},e=[o];o={p:2};return[e[0].p,o.p]}());
+console.log((console.log(1),1)),console.log(function(){var o={p:1};return o.p=7,o.p}()),console.log([function(){return Array.isArray(this)}][0]());try{var missing=[missingElement];console.log(typeof missing[0])}catch(o){console.log(o.name)}console.log(function(){var o={p:1};return[delete[o][0],o.p]}()),console.log([{p:1}][console.log("key"),0].p),console.log([{p:1},console.log("other")][0].p),console.log(function(){var o={p:1},e=[o];return o={p:2},[e[0].p,o.p]}());
 ```
 
 ## prints {"mode":"copy"}: code

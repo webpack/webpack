@@ -57,7 +57,7 @@ export function r(){delete Object["entries"];Object.keys.call;return[Object.keys
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function r(){delete Object.entries,Object.keys.call;return[["0"],Object.entries("a")]}
+export function r(){return delete Object.entries,Object.keys.call,[["0"],Object.entries("a")]}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -110,7 +110,7 @@ globalThis.impossible=value=>"stirng"===typeof value.content&&console.log("unexp
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-globalThis.impossible=value=>(value.content,!1),globalThis.possible=value=>"string"==typeof value.content&&console.log("string");const value={get content(){console.log("getter");return""}};console.log(globalThis.impossible(value)),globalThis.possible(value);
+globalThis.impossible=value=>(value.content,!1),globalThis.possible=value=>"string"==typeof value.content&&console.log("string");const value={get content(){return console.log("getter"),""}};console.log(globalThis.impossible(value)),globalThis.possible(value);
 ```
 
 ## prints {"mode":"copy"}: code

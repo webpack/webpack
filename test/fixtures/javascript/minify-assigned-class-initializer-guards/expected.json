@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ",e=[2,t.name,new t(3).x,new t(4).field];console.log(JSON.stringify(e))",
+		"contains": "var s=1;s++;let t=class{field=typeof t;constructor(e){this.x=e}};conso",
 		"presets": [
 			"default"
 		],

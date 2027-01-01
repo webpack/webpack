@@ -160,7 +160,7 @@ var seen=[];function empty(){}function note(value){seen.push(value);return value
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var seen=[];function empty(){}console.log("declared",void 0),console.log("matched",void 0),empty((seen.push("runs"),"runs"))===3?console.log("not reached"):console.log("third"),console.log(seen.join());
+var seen=[];console.log("declared",void 0),console.log("matched",void 0),function(){}((seen.push("runs"),"runs"))===3?console.log("not reached"):console.log("third"),console.log(seen.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

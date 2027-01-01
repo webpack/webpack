@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e=[];console.log(function(e){return e.next}({next:{id:1}}),function(e)",
+		"contains": "e=[];console.log({next:{id:1}}.next,String(\"a\").toUpperCase(),6,2,1,fu",
 		"presets": [
 			"default"
 		],

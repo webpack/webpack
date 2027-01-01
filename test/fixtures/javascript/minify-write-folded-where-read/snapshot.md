@@ -348,19 +348,19 @@ const run=(props,show)=>{let name;name=props.name;name=(props.pick||String)(name
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const run=(props,show)=>{let name=props.name;show((props.pick||String)(name.default,name.update));let count=1;return show(count+=1),count=2,show(count=3),count=props.zero,show(count=count||4),count};console.log(run({name:{default:"a",update:"b"},pick:(a,b)=>a+b,zero:0},console.log));const states=fresh=>{let first=1,second=2,third=3;fresh?(first=null,second=null,third=null):first=second=0;return[first,second,third]};console.log(states(!0).join(),states(!1).join());const early=()=>{var Early=(Early=1,(Early=2)||{});return Early};console.log(early());const receiver=()=>{let held={self(){return this===held}};return[(0,held.self)(),held.self()].join()};console.log(receiver());
+const run=(props,show)=>{let name=props.name;show((props.pick||String)(name.default,name.update));let count=1;return show(count+=1),count=2,show(count=3),count=props.zero,show(count=count||4),count};console.log(run({name:{default:"a",update:"b"},pick:(a,b)=>a+b,zero:0},console.log));const states=fresh=>{let first=1,second=2,third=3;return fresh?(first=null,second=null,third=null):first=second=0,[first,second,third]};console.log(states(!0).join(),states(!1).join());const early=()=>{var Early=(Early=1,(Early=2)||{});return Early};console.log(early());const receiver=()=>{let held={self(){return this===held}};return[(0,held.self)(),held.self()].join()};console.log(receiver());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"passes":2},"mangle":true}: code
 
 ```
-const run=(e,t)=>{let l=e.name;t((e.pick||String)(l.default,l.update));let n=1;return t(n+=1),n=2,t(n=3),n=e.zero,t(n=n||4),n};console.log(run({name:{default:`a`,update:`b`},pick:(e,t)=>e+t,zero:0},console.log));const states=e=>{let t=1,l=2,n=3;e?(t=null,l=null,n=null):t=l=0;return[t,l,n]};console.log(states(!0).join(),states(!1).join());const early=()=>{var e=(e=1,(e=2)||{});return e};console.log(early());const receiver=()=>{let e={self(){return this===e}};return[(0,e.self)(),e.self()].join()};console.log(receiver());
+const run=(e,t)=>{let l=e.name;t((e.pick||String)(l.default,l.update));let n=1;return t(n+=1),n=2,t(n=3),n=e.zero,t(n=n||4),n};console.log(run({name:{default:`a`,update:`b`},pick:(e,t)=>e+t,zero:0},console.log));const states=e=>{let t=1,l=2,n=3;return e?(t=null,l=null,n=null):t=l=0,[t,l,n]};console.log(states(!0).join(),states(!1).join());const early=()=>{var e=(e=1,(e=2)||{});return e};console.log(early());const receiver=()=>{let e={self(){return this===e}};return[(0,e.self)(),e.self()].join()};console.log(receiver());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-console.log(((e,o)=>{let t=e.name;o((e.pick||String)(t.default,t.update));let r=1;return o(r+=1),r=2,o(r=3),r=e.zero,o(r=r||4),r})({name:{default:"a",update:"b"},pick:(e,o)=>e+o,zero:0},console.log));let e=e=>{let o=1,t=2,r=3;e?(o=null,t=null,r=null):o=t=0;return[o,t,r]};console.log(e(!0).join(),e(!1).join()),console.log((()=>{var e=(e=1,(e=2)||{});return e})()),console.log((()=>{let e={self(){return this===e}};return[(0,e.self)(),e.self()].join()})());
+console.log(((e,o)=>{let t=e.name;o((e.pick||String)(t.default,t.update));let r=1;return o(r+=1),r=2,o(r=3),r=e.zero,o(r=r||4),r})({name:{default:"a",update:"b"},pick:(e,o)=>e+o,zero:0},console.log));let e=e=>{let o=1,t=2,r=3;return e?(o=null,t=null,r=null):o=t=0,[o,t,r]};console.log(e(!0).join(),e(!1).join()),console.log((()=>{var e=(e=1,(e=2)||{});return e})()),console.log((()=>{let e={self(){return this===e}};return[(0,e.self)(),e.self()].join()})());
 ```
 
 ## prints {"mode":"copy"}: code

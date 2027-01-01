@@ -33,7 +33,7 @@ typeof x!=="undefined"?0:x;
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-typeof x<"u"||x;
+"u">typeof x||x;
 ```
 
 ## prints {"mode":"copy"}: code

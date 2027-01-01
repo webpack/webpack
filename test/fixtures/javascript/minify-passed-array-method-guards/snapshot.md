@@ -138,7 +138,7 @@ const events=[];function use(value){events.push(value.keys().join(","))}use({key
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
 
 ```
-const events=[];function use(value){events.push(value.keys().join(`,`))}use({keys(){events.push(`method`);return[`passed`]}}),events.push(`direct`);const value={value:`receiver`,keys(){return[this.value]}};use(value),console.log(events.join(`|`));
+const events=[];function use(value){events.push(value.keys().join(`,`))}use({keys(){return events.push(`method`),[`passed`]}}),events.push(`direct`);const value={value:`receiver`,keys(){return[this.value]}};use(value),console.log(events.join(`|`));
 ```
 
 ## prints {"mode":"minify","compress":{"unsafe_arrows":true},"mangle":false,"ecma":2020}: code

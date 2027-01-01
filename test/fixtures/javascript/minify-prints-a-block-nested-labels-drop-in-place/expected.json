@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";if(!r(a))e.push(\"not looped\")}function s(a){e.push(\"start\")",
+		"contains": "if(r(a)?e.push(\"then\"):e.push(\"else\"),!r(a))e.push(\"not looped\")}funct",
 		"presets": [
 			"default"
 		],

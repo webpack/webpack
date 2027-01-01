@@ -52,7 +52,7 @@ Program[0,248] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-!function(){var u=1,a=2,l=3,v=4;console.log(u,a,l,v)}();
+!function(){console.log(1,2,3,4)}();
 ```
 
 ## prints {"mode":"copy"}: code

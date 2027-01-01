@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(!r)a=!1;if(e.defaultKey)r=e.defaultKe",
+		"contains": "!r)a=!1;if(e.defaultKey)r=e.defaultKey;if(e.normalize)r=e.normalize(r)",
 		"presets": [
 			"default"
 		],

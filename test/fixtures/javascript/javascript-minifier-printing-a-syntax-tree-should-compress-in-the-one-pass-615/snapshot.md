@@ -124,7 +124,7 @@ while(x){if(y)continue;z();w()}function f(){if(x)return;a();if(y)return;b();c()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-for(;x;)if(!y)z(),w();function f(){if(!x){a();if(!y)b(),c()}}function n(){if(!x)for(a();;)b()}function m(){if(!x)a(),b(class{})}function p(){if(!x)a(),b()}
+for(;x;)if(!y)z(),w();function f(){if(!x)if(a(),!y)b(),c()}function n(){if(!x)for(a();;)b()}function m(){if(!x)a(),b(class{})}function p(){if(!x)a(),b()}
 ```
 
 ## prints {"mode":"copy"}: code

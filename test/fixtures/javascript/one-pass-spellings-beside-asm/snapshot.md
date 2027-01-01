@@ -129,7 +129,7 @@ function Module(){"use asm";function add(x,y){x=+x;y=+y;return+(x+y)}return{add:
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function Module(){"use asm";return{add:function(x,y){x=+x;y=+y;return+(x+y)}}}var log=[];function spelled(o,x){o.key=x*=2;return[(log.push("before"),x),o.key-1]}console.log(Module().add(1,2),spelled({},3).join(),log.join());
+function Module(){"use asm";return{add:function(x,y){x=+x;y=+y;return+(x+y)}}}var log=[];function spelled(o,x){return o.key=x*=2,[(log.push("before"),x),o.key-1]}console.log(Module().add(1,2),spelled({},3).join(),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

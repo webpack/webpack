@@ -88,7 +88,8 @@ module.exports.staticEffects = (_result, _context) => {
 							mode: /** @type {const} */ ("minify"),
 							sourceType,
 							module,
-							compress: {},
+							compress:
+								file === "tdz.js" || file === "bad-heritage.js" ? { pure_conversions: false } : {},
 							mangle
 						};
 						const first = processor.process(source, options).code;

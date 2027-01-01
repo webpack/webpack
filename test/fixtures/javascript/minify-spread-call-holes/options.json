@@ -1,16 +1,8 @@
 [
 	{
 		"mode": "minify",
-		"compress": {},
-		"mangle": false,
-		"module": false,
-		"ecma": 2020,
-		"behavior": true
-	},
-	{
-		"mode": "minify",
 		"compress": {
-			"pristineGlobals": false
+			"pure_conversions": false
 		},
 		"mangle": false,
 		"module": false,
@@ -19,7 +11,20 @@
 	},
 	{
 		"mode": "minify",
-		"compress": {},
+		"compress": {
+			"pristineGlobals": false,
+			"pure_conversions": false
+		},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"pure_conversions": false
+		},
 		"mangle": false,
 		"module": false,
 		"ecma": 2020,

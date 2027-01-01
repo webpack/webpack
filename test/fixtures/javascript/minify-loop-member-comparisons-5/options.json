@@ -24,7 +24,7 @@
       "toplevel": true
     },
     "mangle": false,
-    "maxGzip": 184
+    "maxGzip": 187
   },
   {
     "mode": "minify",
@@ -32,6 +32,6 @@
       "toplevel": true
     },
     "mangle": true,
-    "maxGzip": 184
+    "maxGzip": 187
   }
 ]

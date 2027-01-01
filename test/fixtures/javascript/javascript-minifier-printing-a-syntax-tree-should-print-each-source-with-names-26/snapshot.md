@@ -37,7 +37,7 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = 1n + 0x1Fn + 1000n;
+a = 1n + 0x1fn + 1000n;
 b = 1e6;
 c = .5;
 e = 1e-4;
@@ -47,7 +47,7 @@ f = 1e-7;
 ## prints {"mode":"minify"}: code
 
 ```
-a=1n+0x1Fn+1000n;b=1e6;c=.5;e=1e-4;f=1e-7;
+a=1n+31n+1000n;b=1e6;c=.5;e=1e-4;f=1e-7;
 ```
 
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code

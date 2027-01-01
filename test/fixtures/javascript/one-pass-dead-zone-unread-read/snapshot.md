@@ -158,7 +158,7 @@ Program[0,580] sourceType="module"
 (function(){function f(){return x+1}try{f();console.log("no throw")}catch(e){console.log(e.name)}const x=1})();(function(){function f(){return y+1}try{f();console.log("no throw")}catch(e){console.log(e.name)}let y=1})();(function(){function f(){return z+1}const z=1;f();console.log("after",z)})();
 ```
 
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
+## prints {"mode":"minify","compress":{"toplevel":true,"pure_conversions":false},"mangle":false}: code
 
 ```
 {try{x+1,console.log("no throw")}catch(e){console.log(e.name)}let x=1}{try{y+1,console.log("no throw")}catch(e){console.log(e.name)}let y=1}console.log("after",1);
@@ -167,7 +167,7 @@ Program[0,580] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-{try{x+1,console.log("no throw")}catch(e){console.log(e.name)}let x=1}{try{y+1,console.log("no throw")}catch(e){console.log(e.name)}let y=1}console.log("after",1);
+try{console.log("no throw")}catch(e){console.log(e.name)}try{console.log("no throw")}catch(e){console.log(e.name)}console.log("after",1);
 ```
 
 ## prints {"mode":"copy"}: code

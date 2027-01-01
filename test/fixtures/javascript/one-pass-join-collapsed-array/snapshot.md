@@ -136,7 +136,7 @@ console.log("1-2"),console.log(""),console.log(function(parts){return parts.join
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var list=[1,2];function joined(parts){return parts.join()}function later(){sideEffect();return"a"}function sideEffect(){console.log("side")}console.log(list.join("-")),console.log(joined([])),console.log(function(parts){return parts.join("+")+typeof parts}([3,4])),console.log(later());
+var list=[1,2];function joined(parts){return parts.join()}function later(){return sideEffect(),"a"}function sideEffect(){console.log("side")}console.log(list.join("-")),console.log(joined([])),console.log(function(parts){return parts.join("+")+typeof parts}([3,4])),console.log(later());
 ```
 
 ## prints {"mode":"copy"}: code

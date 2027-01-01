@@ -133,7 +133,7 @@ console.log(
 function collapsed(callback){var value;value=typeof callback==="function"?callback():callback;return"stirng"==typeof value&&console.log("unexpected")}function deadZone(){try{typeof later;let later=1;return later}catch(error){return error.name}}function missing(){typeof undeclaredGlobalName;return typeof undeclaredGlobalName,"no throw"}console.log(collapsed(()=>{console.log("called");return"string"}),collapsed(5),deadZone(),missing());
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false}: code
 
 ```
 function collapsed(callback){return"function"==typeof callback&&callback(),!1}function deadZone(){try{later;let later=1;return 1}catch(error){return error.name}}function missing(){return"no throw"}console.log(collapsed(()=>(console.log("called"),"string")),collapsed(5),deadZone(),missing());

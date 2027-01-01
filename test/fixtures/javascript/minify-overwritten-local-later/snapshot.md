@@ -66,7 +66,7 @@ function outer(){console.log("before");var value="first";function read(){return 
 ## prints {"mode":"minify","compress":true,"mangle":false,"module":false}: code
 
 ```
-function outer(){console.log("before");return"second"}console.log(outer());
+function outer(){return console.log("before"),"second"}console.log(outer());
 ```
 
 ## prints {"mode":"copy"}: code

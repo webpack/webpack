@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ",e={toString:function(){t.push(\"toString",
+		"contains": ",e={toString:function(){return t.push(\"toString\"),\"text\"}};function n(",
 		"presets": [
 			"default"
 		],

@@ -249,25 +249,25 @@ globalThis.numericIdentityContexts = {
 function identityOne(){return 1}function identityTwo(){return 2}function identityZero(){return 0}globalThis.numericIdentityContexts={left(value){return value*identityOne()*identityOne()},mirrored(value){return identityOne()*(identityOne()*value)},right(value){return value*(identityOne()*identityOne())},rawOuter(value){return value*identityOne()*1},callOuter(value){return value*1*identityOne()},rawInner(value){return identityOne()*(1*value)},constantInput(){return identityOne()*1},constantTwo(){return identityOne()*2},siblingTwo(){return identityOne()*identityTwo()},publishedTwo(value){return value*identityTwo()/1/1},rawTwo(value){return value*2/1/1},outerCall(value){return identityOne()*(value*identityTwo()/1)},subtraction(value){return value-identityZero()-0}};
 ```
 
-## prints {"mode":"minify","sourceType":"script","module":false,"mangle":false,"compress":{"toplevel":true}}: code
+## prints {"mode":"minify","sourceType":"script","module":false,"mangle":false,"compress":{"toplevel":true,"pure_conversions":false}}: code
 
 ```
 function identityOne(){return 1}globalThis.numericIdentityContexts={left(value){return value*identityOne()*identityOne()},mirrored(value){return identityOne()*(identityOne()*value)},right(value){return identityOne()*identityOne()*value},rawOuter(value){return value*identityOne()*1},callOuter(value){return value*1*identityOne()},rawInner(value){return identityOne()*(1*value)},constantInput(){return identityOne()*1},constantTwo(){return identityOne()*2},siblingTwo(){return identityOne()*2},publishedTwo(value){return value*2},rawTwo(value){return value*2},outerCall(value){return identityOne()*(value*2)},subtraction(value){return value-0}};
 ```
 
-## prints {"mode":"minify","sourceType":"script","module":false,"mangle":true,"compress":{"toplevel":true}}: code
+## prints {"mode":"minify","sourceType":"script","module":false,"mangle":true,"compress":{"toplevel":true,"pure_conversions":false}}: code
 
 ```
 function identityOne(){return 1}globalThis.numericIdentityContexts={left(e){return e*identityOne()*identityOne()},mirrored(e){return identityOne()*(identityOne()*e)},right(e){return identityOne()*identityOne()*e},rawOuter(e){return e*identityOne()*1},callOuter(e){return e*1*identityOne()},rawInner(e){return identityOne()*(1*e)},constantInput(){return identityOne()*1},constantTwo(){return identityOne()*2},siblingTwo(){return identityOne()*2},publishedTwo(e){return e*2},rawTwo(e){return e*2},outerCall(e){return identityOne()*(e*2)},subtraction(e){return e-0}};
 ```
 
-## prints {"mode":"minify","sourceType":"module","module":false,"mangle":false,"compress":{"toplevel":true}}: code
+## prints {"mode":"minify","sourceType":"module","module":false,"mangle":false,"compress":{"toplevel":true,"pure_conversions":false}}: code
 
 ```
 function identityOne(){return 1}globalThis.numericIdentityContexts={left(value){return value*identityOne()*identityOne()},mirrored(value){return identityOne()*(identityOne()*value)},right(value){return identityOne()*identityOne()*value},rawOuter(value){return value*identityOne()*1},callOuter(value){return value*1*identityOne()},rawInner(value){return identityOne()*(1*value)},constantInput(){return identityOne()*1},constantTwo(){return identityOne()*2},siblingTwo(){return identityOne()*2},publishedTwo(value){return value*2},rawTwo(value){return value*2},outerCall(value){return identityOne()*(value*2)},subtraction(value){return value-0}};
 ```
 
-## prints {"mode":"minify","sourceType":"module","module":false,"mangle":true,"compress":{"toplevel":true}}: code
+## prints {"mode":"minify","sourceType":"module","module":false,"mangle":true,"compress":{"toplevel":true,"pure_conversions":false}}: code
 
 ```
 function e(){return 1}globalThis.numericIdentityContexts={left(t){return t*e()*e()},mirrored(t){return e()*(e()*t)},right(t){return e()*e()*t},rawOuter(t){return t*e()*1},callOuter(t){return t*1*e()},rawInner(t){return e()*(1*t)},constantInput(){return e()*1},constantTwo(){return e()*2},siblingTwo(){return e()*2},publishedTwo(e){return e*2},rawTwo(e){return e*2},outerCall(t){return e()*(t*2)},subtraction(e){return e-0}};

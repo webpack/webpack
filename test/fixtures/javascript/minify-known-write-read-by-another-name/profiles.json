@@ -3786,11 +3786,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "function kept(){var width=1.5;width|=0;return[width,arguments.length]}console.log(kept(10,20));",
-      "next": "function kept(){return[1,arguments.length]}console.log(kept(10,20));",
-      "plain": "function kept(){var width=1.5;width|=0;return[width,arguments.length]}console.log(kept(10,20));",
-      "renamed": "function kept(){var width=1.5;width|=0;return[width,arguments.length]}console.log(kept(10,20));",
-      "renamePlain": "function kept(){var width=1.5;width|=0;return[width,arguments.length]}console.log(kept(10,20));"
+      "first": "function kept(){var width=1.5;return width|=0,[width,arguments.length]}console.log(kept(10,20));",
+      "next": "function kept(){var width=1.5;return width|=0,[width,arguments.length]}console.log(kept(10,20));",
+      "plain": "function kept(){var width=1.5;return width|=0,[width,arguments.length]}console.log(kept(10,20));",
+      "renamed": "function kept(){var width=1.5;return width|=0,[width,arguments.length]}console.log(kept(10,20));",
+      "renamePlain": "function kept(){var width=1.5;return width|=0,[width,arguments.length]}console.log(kept(10,20));"
     }
   },
   {
@@ -3811,11 +3811,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "function kept(){var t=1.5;t|=0;return[t,arguments.length]}console.log(kept(10,20));",
-      "next": "function kept(){return[1,arguments.length]}console.log(kept(10,20));",
-      "plain": "function kept(){var t=1.5;t|=0;return[t,arguments.length]}console.log(kept(10,20));",
-      "renamed": "function kept(){var t=1.5;t|=0;return[t,arguments.length]}console.log(kept(10,20));",
-      "renamePlain": "function kept(){var t=1.5;t|=0;return[t,arguments.length]}console.log(kept(10,20));"
+      "first": "function kept(){var t=1.5;return t|=0,[t,arguments.length]}console.log(kept(10,20));",
+      "next": "function kept(){var t=1.5;return t|=0,[t,arguments.length]}console.log(kept(10,20));",
+      "plain": "function kept(){var t=1.5;return t|=0,[t,arguments.length]}console.log(kept(10,20));",
+      "renamed": "function kept(){var t=1.5;return t|=0,[t,arguments.length]}console.log(kept(10,20));",
+      "renamePlain": "function kept(){var t=1.5;return t|=0,[t,arguments.length]}console.log(kept(10,20));"
     }
   },
   {
@@ -3886,11 +3886,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "function kept(){var width=1.5;width|=0;return[width,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
-      "next": "function kept(){return[1,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
-      "plain": "function kept(){var width=1.5;width|=0;return[width,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
-      "renamed": "function kept(){var width=1.5;width|=0;return[width,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
-      "renamePlain": "function kept(){var width=1.5;width|=0;return[width,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());"
+      "first": "function kept(){var width=1.5;return width|=0,[width,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
+      "next": "function kept(){var width=1.5;return width|=0,[width,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
+      "plain": "function kept(){var width=1.5;return width|=0,[width,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
+      "renamed": "function kept(){var width=1.5;return width|=0,[width,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
+      "renamePlain": "function kept(){var width=1.5;return width|=0,[width,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());"
     }
   },
   {
@@ -3911,11 +3911,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "function kept(){var n=1.5;n|=0;return[n,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
-      "next": "function kept(){return[1,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
-      "plain": "function kept(){var n=1.5;n|=0;return[n,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
-      "renamed": "function kept(){var n=1.5;n|=0;return[n,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
-      "renamePlain": "function kept(){var n=1.5;n|=0;return[n,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());"
+      "first": "function kept(){var n=1.5;return n|=0,[n,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
+      "next": "function kept(){var n=1.5;return n|=0,[n,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
+      "plain": "function kept(){var n=1.5;return n|=0,[n,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
+      "renamed": "function kept(){var n=1.5;return n|=0,[n,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());",
+      "renamePlain": "function kept(){var n=1.5;return n|=0,[n,this.flag]}var owner={flag:7,run:kept};console.log(owner.run());"
     }
   },
   {
@@ -3936,11 +3936,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "console.log({flag:7,run:function(){var width=1.5;width|=0;return[width,this.flag]}}.run());",
-      "next": "console.log({flag:7,run:function(){return[1,this.flag]}}.run());",
-      "plain": "console.log({flag:7,run:function(){var width=1.5;width|=0;return[width,this.flag]}}.run());",
-      "renamed": "console.log({flag:7,run:function(){var width=1.5;width|=0;return[width,this.flag]}}.run());",
-      "renamePlain": "console.log({flag:7,run:function(){var width=1.5;width|=0;return[width,this.flag]}}.run());"
+      "first": "console.log({flag:7,run:function(){var width=1.5;return width|=0,[width,this.flag]}}.run());",
+      "next": "console.log({flag:7,run:function(){var width=1.5;return width|=0,[width,this.flag]}}.run());",
+      "plain": "console.log({flag:7,run:function(){var width=1.5;return width|=0,[width,this.flag]}}.run());",
+      "renamed": "console.log({flag:7,run:function(){var width=1.5;return width|=0,[width,this.flag]}}.run());",
+      "renamePlain": "console.log({flag:7,run:function(){var width=1.5;return width|=0,[width,this.flag]}}.run());"
     }
   },
   {
@@ -3961,11 +3961,11 @@
     "requiresStable": false,
     "sharedExpectedFirst": null,
     "control": {
-      "first": "console.log({flag:7,run:function(){var n=1.5;n|=0;return[n,this.flag]}}.run());",
-      "next": "console.log({flag:7,run:function(){return[1,this.flag]}}.run());",
-      "plain": "console.log({flag:7,run:function(){var n=1.5;n|=0;return[n,this.flag]}}.run());",
-      "renamed": "console.log({flag:7,run:function(){var n=1.5;n|=0;return[n,this.flag]}}.run());",
-      "renamePlain": "console.log({flag:7,run:function(){var n=1.5;n|=0;return[n,this.flag]}}.run());"
+      "first": "console.log({flag:7,run:function(){var n=1.5;return n|=0,[n,this.flag]}}.run());",
+      "next": "console.log({flag:7,run:function(){var n=1.5;return n|=0,[n,this.flag]}}.run());",
+      "plain": "console.log({flag:7,run:function(){var n=1.5;return n|=0,[n,this.flag]}}.run());",
+      "renamed": "console.log({flag:7,run:function(){var n=1.5;return n|=0,[n,this.flag]}}.run());",
+      "renamePlain": "console.log({flag:7,run:function(){var n=1.5;return n|=0,[n,this.flag]}}.run());"
     }
   }
 ]

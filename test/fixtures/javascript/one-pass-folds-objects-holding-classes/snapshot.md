@@ -167,13 +167,13 @@ var shapes={Box:class{constructor(n){this.n=n}},size:2,name:"box"};console.log(n
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var o,shapes={Box:class{constructor(n){this.n=n}},size:2,name:"box"};console.log(new shapes.Box(2).n,"box",typeof shapes.Box),console.log({Logged:class{[(console.log("made"),"m")](){}},size:3}.size),console.log((o={K:class extends Object{},x:1}).x+(new o.K instanceof Object?1:0));
+var o,shapes={Box:class{constructor(n){this.n=n}},size:2,name:"box"};console.log(new shapes.Box(2).n,"box",typeof shapes.Box),console.log({Logged:class{[(console.log("made"),"m")](){}},size:3}.size),console.log((o={K:class extends Object{},x:1},1+(new o.K instanceof Object?1:0)));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var shapes={Box:class{constructor(n){this.n=n}},size:2,name:"box"};console.log(new shapes.Box(shapes.size).n,shapes.name,typeof shapes.Box);function key(){console.log("made");return"m"}var made={Logged:class{[key()](){}},size:3};function nested(){var o={K:class extends Object{},x:1};return o.x+(new o.K instanceof Object?1:0)}console.log(made.size),console.log(nested());
+var shapes={Box:class{constructor(n){this.n=n}},size:2,name:"box"};console.log(new shapes.Box(shapes.size).n,shapes.name,typeof shapes.Box);function key(){return console.log("made"),"m"}var made={Logged:class{[key()](){}},size:3};function nested(){var o={K:class extends Object{},x:1};return 1+(new o.K instanceof Object?1:0)}console.log(made.size),console.log(nested());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -143,17 +143,17 @@ throws: Binding arguments in strict mode (21:5)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function spread(){return"spread"}function after(){run("after");return"after"}function replaced(){arguments[Symbol.iterator]=function(){throw Error("replaced")},[...arguments];return"replaced"}function declared(){var arguments={length:1,0:"own"};return[...Array.from(arguments)],[...arguments]}function run(label){return console.log(label),label}console.log(spread(1,2),after(3));for(let test of[replaced,declared])try{console.log(test(4))}catch(error){console.log(error.name,error.message)}
+function spread(){return"spread"}function after(){return run("after"),"after"}function replaced(){return arguments[Symbol.iterator]=function(){throw Error("replaced")},[...arguments],"replaced"}function declared(){var arguments={length:1,0:"own"};return[...Array.from(arguments)],[...arguments]}function run(label){return console.log(label),label}console.log(spread(1,2),after(3));for(let test of[replaced,declared])try{console.log(test(4))}catch(error){console.log(error.name,error.message)}
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function spread(){return"spread"}function after(){run("after");return"after"}function replaced(){arguments[Symbol.iterator]=function(){throw Error("replaced")},[...arguments];return"replaced"}function declared(){var arguments={length:1,0:"own"};return[...Array.from(arguments)],[...arguments]}function run(r){return console.log(r),r}console.log(spread(1,2),after(3));for(let r of[replaced,declared])try{console.log(r(4))}catch(r){console.log(r.name,r.message)}
+function spread(){return"spread"}function after(){return run("after"),"after"}function replaced(){return arguments[Symbol.iterator]=function(){throw Error("replaced")},[...arguments],"replaced"}function declared(){var arguments={length:1,0:"own"};return[...Array.from(arguments)],[...arguments]}function run(r){return console.log(r),r}console.log(spread(1,2),after(3));for(let r of[replaced,declared])try{console.log(r(4))}catch(r){console.log(r.name,r.message)}
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-function spread(){return"spread"}function after(){run("after");return"after"}function replaced(){arguments[Symbol.iterator]=function(){throw Error("replaced")},[...arguments];return"replaced"}function declared(){var arguments={length:1,0:"own"};return[...Array.from(arguments)],[...arguments]}function run(label){return console.log(label),label}console.log(spread(1,2),after(3));for(let test of[replaced,declared])try{console.log(test(4))}catch(error){console.log(error.name,error.message)}
+function spread(){return"spread"}function after(){return run("after"),"after"}function replaced(){return arguments[Symbol.iterator]=function(){throw Error("replaced")},[...arguments],"replaced"}function declared(){var arguments={length:1,0:"own"};return[...Array.from(arguments)],[...arguments]}function run(label){return console.log(label),label}console.log(spread(1,2),after(3));for(let test of[replaced,declared])try{console.log(test(4))}catch(error){console.log(error.name,error.message)}
 ```

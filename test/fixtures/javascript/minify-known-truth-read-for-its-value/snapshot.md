@@ -154,13 +154,13 @@ var log=[];function show(value){log.push(value);return""}function added(value){l
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
 
 ```
-var log=[];function show(value){log.push(value);return""}function added(value){log.push(String("0"+show("added")&&value))}added("kept"),added(0);function either(value){log.push(String((show("either")||"a"+show("or"))&&value))}either("both"),either(null);function negated(value){log.push(String((""+show("negated"),value)))}negated("last"),negated(!1),console.log(log.join("|"));
+var log=[];function show(value){return log.push(value),""}function added(value){log.push(String("0"+show("added")&&value))}added("kept"),added(0);function either(value){log.push(String((show("either")||"a"+show("or"))&&value))}either("both"),either(null);function negated(value){log.push(String((""+show("negated"),value)))}negated("last"),negated(!1),console.log(log.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-var log=[];function show(e){log.push(e);return``}function added(e){log.push(String(`0`+show(`added`)&&e))}added(`kept`),added(0);function either(e){log.push(String((show(`either`)||`a`+show(`or`))&&e))}either(`both`),either(null);function negated(e){log.push(String((``+show(`negated`),e)))}negated(`last`),negated(!1),console.log(log.join(`|`));
+var log=[];function show(e){return log.push(e),``}function added(e){log.push(String(`0`+show(`added`)&&e))}added(`kept`),added(0);function either(e){log.push(String((show(`either`)||`a`+show(`or`))&&e))}either(`both`),either(null);function negated(e){log.push(String((``+show(`negated`),e)))}negated(`last`),negated(!1),console.log(log.join(`|`));
 ```
 
 ## prints {"mode":"copy"}: code

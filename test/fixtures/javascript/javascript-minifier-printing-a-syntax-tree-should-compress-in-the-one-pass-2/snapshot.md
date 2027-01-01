@@ -86,7 +86,7 @@ if(a){if(b)c()}else d();if(a){for(;;)if(b)c()}else d();if(a){if(b)c();else e()}e
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a?b&&c():d();if(a)for(;;)b&&c();else d();a?b?c():e():d();if(a){e:if(b)for(;;)break e}else d();
+if(a?b&&c():d(),a)for(;;)b&&c();else d();if(a?b?c():e():d(),a){e:if(b)for(;;)break e}else d();
 ```
 
 ## prints {"mode":"copy"}: code

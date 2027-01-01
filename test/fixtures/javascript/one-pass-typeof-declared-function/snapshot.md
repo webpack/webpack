@@ -134,7 +134,7 @@ throws: Unexpected token (25:8)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=2;function down(){count--&&down()}function start(){down()}start(),console.log(count),console.log("number"),console.log("function"),console.log(function(){label:function named(){}return typeof named}()),console.log("yes");
+var count=2;!function(){!function down(){count--&&down()}()}(),console.log(count),console.log("number"),console.log("function"),console.log(function(){label:function named(){}return typeof named}()),console.log("yes");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

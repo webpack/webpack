@@ -100,7 +100,7 @@ function f(){var a,b,c;a=g(),c=h(),k();return[a,b,c]}function h2(){var a,b;b=g()
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){var a=g(),c,n=h();k();return[a,c,n]}function h2(){var c=g(),a=h();return[a,c,1,a]}
+function f(){var a=g(),c,n=h();return k(),[a,c,n]}function h2(){var c=g(),a=h();return[a,c,1,a]}
 ```
 
 ## prints {"mode":"copy"}: code

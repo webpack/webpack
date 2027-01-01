@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "(){return e.push(\"method\"),[\"passed\"]}}),e.push(\"direct\"),s({value:\"re",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

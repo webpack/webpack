@@ -1,10 +1,1 @@
-[
-	{
-		"relation": "second pass",
-		"contains": "a,let[0]=1;let[0]=1;);do{}while(let[0]=1);var a=let[0]=1;((l",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: rewritten assignments to the sloppy-mode name let keep their old parentheses and statement boundaries until another pass"
-	}
-]
+[]

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "void 0!==i.selected)for(var e,t=0;t<i.entries.length;t++)if(i.entries[",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

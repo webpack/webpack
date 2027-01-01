@@ -119,7 +119,19 @@ key(false, false);
 function heritage(a,b){a?0:b?class extends[void 0][0]{}:0}function key(a,b){a?0:b?class{static["prototype"](){}}:0}for(var invoke of[()=>heritage(false,true),()=>key(false,true)]){try{invoke()}catch(error){console.log(error.name)}}heritage(true,true);key(false,false);
 ```
 
-## prints {"compress":{"defaults":false,"conditionals":true,"side_effects":true,"if_return":true},"mangle":false,"ecma":2020,"mode":"minify"}: code
+## prints {"compress":{"defaults":false,"conditionals":true,"side_effects":true,"if_return":true,"pure_conversions":false},"mangle":false,"ecma":2020,"mode":"minify"}: code
+
+```
+function heritage(a,b){a||b&&class extends(void 0){}}function key(a,b){a||b&&class{static[`prototype`](){}}}for(var invoke of[()=>heritage(!1,!0),()=>key(!1,!0)])try{invoke()}catch(error){console.log(error.name)}heritage(!0,!0);key(!1,!1);
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"side_effects":true,"if_return":true,"pure_conversions":false},"mangle":false,"ecma":2020,"format":{"comments":false}}: code
+
+```
+function heritage(a,b){a||b&&class extends(void 0){}}function key(a,b){a||b&&class{static[`prototype`](){}}}for(var invoke of[()=>heritage(!1,!0),()=>key(!1,!0)])try{invoke()}catch(error){console.log(error.name)}heritage(!0,!0);key(!1,!1);
+```
+
+## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"side_effects":true,"if_return":true,"pure_conversions":false},"mangle":false,"ecma":2020,"format":{"comments":false,"ecma":2020}}: code
 
 ```
 function heritage(a,b){a||b&&class extends(void 0){}}function key(a,b){a||b&&class{static[`prototype`](){}}}for(var invoke of[()=>heritage(!1,!0),()=>key(!1,!0)])try{invoke()}catch(error){console.log(error.name)}heritage(!0,!0);key(!1,!1);
@@ -146,16 +158,4 @@ for (var invoke of [() => heritage(false, true), () => key(false, true)]) {
 heritage(true, true);
 key(false, false);
 
-```
-
-## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"side_effects":true,"if_return":true},"mangle":false,"ecma":2020,"format":{"comments":false}}: code
-
-```
-function heritage(a,b){a||b&&class extends(void 0){}}function key(a,b){a||b&&class{static[`prototype`](){}}}for(var invoke of[()=>heritage(!1,!0),()=>key(!1,!0)])try{invoke()}catch(error){console.log(error.name)}heritage(!0,!0);key(!1,!1);
-```
-
-## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"side_effects":true,"if_return":true},"mangle":false,"ecma":2020,"format":{"comments":false,"ecma":2020}}: code
-
-```
-function heritage(a,b){a||b&&class extends(void 0){}}function key(a,b){a||b&&class{static[`prototype`](){}}}for(var invoke of[()=>heritage(!1,!0),()=>key(!1,!0)])try{invoke()}catch(error){console.log(error.name)}heritage(!0,!0);key(!1,!1);
 ```

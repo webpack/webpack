@@ -22,7 +22,7 @@ module.exports = ["constants", "effects", "mutated"].map((name, index) => ({
 				minimizerOptions: {
 					ecma: 2018,
 					mangle: false,
-					compress: { passes: 2 },
+					compress: { passes: 2, pure_conversions: false },
 					format: { ascii_only: true }
 				}
 			})

@@ -104,7 +104,7 @@ function f(a){function h(x){return x+a}function k(){return 1}function r(n){retur
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){function r(n){return n?r(n-1):0}for(var t=2+n;;);g(t,r);return[2]}
+function f(n){function r(n){return n?r(n-1):0}for(var t=2+n;;);return g(t,r),[2]}
 ```
 
 ## prints {"mode":"copy"}: code

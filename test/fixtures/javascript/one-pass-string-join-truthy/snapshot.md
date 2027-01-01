@@ -162,13 +162,13 @@ var log=[];function value(v){log.push(v);return v}function pick(anything){consol
 ## prints {"mode":"minify","compress":{"toplevel":true,"pure_conversions":false},"mangle":false}: code
 
 ```
-var log=[],anything={toString:function(){log.push("toString");return""}};console.log((""+anything,"yes")),console.log((anything+"0","Yes")),log.push("x"),log.push("then");try{console.log((""+function(){throw"nope"}(),"yes"))}catch(e){console.log(e)}console.log(log.join());
+var log=[],anything={toString:function(){return log.push("toString"),""}};console.log((""+anything,"yes")),console.log((anything+"0","Yes")),log.push("x"),log.push("then");try{console.log((""+function(){throw"nope"}(),"yes"))}catch(e){console.log(e)}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function value(v){return log.push(v),v}function pick(anything){console.log("yes"),console.log("Yes"),value("x")+"",log.push("then")}pick({toString:function(){log.push("toString");return""}});try{console.log((""+function(){throw"nope"}(),"yes"))}catch(e){console.log(e)}console.log(log.join());
+var log=[];function value(v){return log.push(v),v}function pick(anything){console.log("yes"),console.log("Yes"),value("x")+"",log.push("then")}pick({toString:function(){return log.push("toString"),""}});try{console.log((""+function(){throw"nope"}(),"yes"))}catch(e){console.log(e)}console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

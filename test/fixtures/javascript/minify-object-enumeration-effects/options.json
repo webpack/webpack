@@ -4,7 +4,8 @@
 		"ecma": 2018,
 		"mangle": false,
 		"compress": {
-			"passes": 2
+			"passes": 2,
+			"pure_conversions": false
 		},
 		"format": {
 			"ascii_only": true

@@ -115,16 +115,16 @@ console.log("done");
 RegExp.prototype.valueOf=function(){console.log("regexp value");return 1};/x/<2;delete RegExp.prototype.valueOf;RegExp.prototype.toString=function(){console.log("regexp string");return"1"};/x/<=2;Array.prototype.valueOf=function(){console.log("array value");return 1};[1]>2;console.log("done");
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false}: code
 
 ```
-RegExp.prototype.valueOf=function(){return console.log("regexp value"),1},/x/<2,delete RegExp.prototype.valueOf,RegExp.prototype.toString=function(){console.log("regexp string");return"1"},/x/<2,Array.prototype.valueOf=function(){return console.log("array value"),1},[1]>2,console.log("done");
+RegExp.prototype.valueOf=function(){return console.log("regexp value"),1},/x/<2,delete RegExp.prototype.valueOf,RegExp.prototype.toString=function(){return console.log("regexp string"),"1"},/x/<2,Array.prototype.valueOf=function(){return console.log("array value"),1},[1]>2,console.log("done");
 ```
 
 ## prints {"mode":"minify","compress":{"unsafe":true,"pureConversions":false},"mangle":false}: code
 
 ```
-RegExp.prototype.valueOf=function(){return console.log("regexp value"),1},/x/<2,delete RegExp.prototype.valueOf,RegExp.prototype.toString=function(){console.log("regexp string");return"1"},/x/<2,Array.prototype.valueOf=function(){return console.log("array value"),1},[1]>2,console.log("done");
+RegExp.prototype.valueOf=function(){return console.log("regexp value"),1},/x/<2,delete RegExp.prototype.valueOf,RegExp.prototype.toString=function(){return console.log("regexp string"),"1"},/x/<2,Array.prototype.valueOf=function(){return console.log("array value"),1},[1]>2,console.log("done");
 ```
 
 ## prints {"mode":"copy"}: code

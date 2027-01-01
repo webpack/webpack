@@ -203,7 +203,7 @@ try {
 function moved(){}console.log(typeof moved);console.log(!typeof missing,""==typeof missing,"stirng"!==typeof Math);console.log("number"==typeof missing,"stirng"==typeof String(1));console.log(typeof[function(){}][0],typeof[{},1][0],typeof[1][0]);try{console.log(!typeof late,""==typeof late)}catch(error){console.log(error.name)}let late=1;function beforeParameter(a=!typeof b,b){return a}function comparesBeforeParameter(a=""==typeof b,b){return a}try{console.log(beforeParameter())}catch(e){console.log(e.name)}try{console.log(comparesBeforeParameter())}catch(e){console.log(e.name)}
 ```
 
-## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
+## prints {"mode":"minify","compress":{"toplevel":true,"passes":2,"pure_conversions":false},"mangle":{"toplevel":true}}: code
 
 ```
 console.log("function"),console.log(!1,!1,!0),console.log("number"==typeof missing,!1),console.log("function","object","number");try{console.log(!typeof e,""==typeof e)}catch(e){console.log(e.name)}let e=1;try{console.log(function(e=!typeof o,o){return e}())}catch(e){console.log(e.name)}try{console.log(function(e=""==typeof o,o){return e}())}catch(e){console.log(e.name)}
@@ -212,13 +212,13 @@ console.log("function"),console.log(!1,!1,!0),console.log("number"==typeof missi
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function moved(){}console.log(typeof moved),console.log(!1,!1,!0),console.log("number"==typeof missing,!1),console.log("function","object","number");try{console.log(!typeof late,""==typeof late)}catch(error){console.log(error.name)}let late=1;function beforeParameter(a=!typeof b,b){return a}function comparesBeforeParameter(a=""==typeof b,b){return a}try{console.log(beforeParameter())}catch(e){console.log(e.name)}try{console.log(comparesBeforeParameter())}catch(e){console.log(e.name)}
+function moved(){}console.log(typeof moved),console.log(!1,!1,!0),console.log("number"==typeof missing,!1),console.log("function","object","number");try{console.log(!1,!1)}catch(error){console.log(error.name)}let late=1;function beforeParameter(a=!typeof b,b){return a}function comparesBeforeParameter(a=""==typeof b,b){return a}try{console.log(beforeParameter())}catch(e){console.log(e.name)}try{console.log(comparesBeforeParameter())}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-console.log("function"),console.log(!1,!1,!0),console.log("number"==typeof missing,!1),console.log("function","object","number");try{console.log(!typeof late,""==typeof late)}catch(error){console.log(error.name)}let late=1;function beforeParameter(a=!typeof b,b){return a}function comparesBeforeParameter(a=""==typeof b,b){return a}try{console.log(beforeParameter())}catch(e){console.log(e.name)}try{console.log(comparesBeforeParameter())}catch(e){console.log(e.name)}
+console.log("function"),console.log(!1,!1,!0),console.log("number"==typeof missing,!1),console.log("function","object","number");try{console.log(!1,!1)}catch(error){console.log(error.name)}function beforeParameter(a=!typeof b,b){return a}function comparesBeforeParameter(a=""==typeof b,b){return a}try{console.log(beforeParameter())}catch(e){console.log(e.name)}try{console.log(comparesBeforeParameter())}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"copy"}: code

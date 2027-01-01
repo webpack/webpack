@@ -57,7 +57,7 @@ function f(a){g((a=x(),a));return(a=y(),a).b+(a=z(),a)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a){g(a=x());return(a=y()).b+(a=z())}
+function f(a){return g(a=x()),(a=y()).b+(a=z())}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -60,7 +60,7 @@ console.log("Σ".toLowerCase(),"Σα".toLowerCase(),"σς".toUpperCase());consol
 ## prints {"mode":"minify","mangle":false}: code
 
 ```
-console.log("σ","σα","ΣΣ"),console.log("ΣΣ".toLowerCase(),"ΑΣ Σ".toLowerCase(),"ΟΔΟΣ.".toLowerCase());
+console.log("σ","σα","ΣΣ"),console.log("σς","ας σ","οδος.");
 ```
 
 ## prints {"mode":"copy"}: code

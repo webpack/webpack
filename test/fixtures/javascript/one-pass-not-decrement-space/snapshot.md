@@ -151,7 +151,7 @@ var a=0;var b=3;var x;if(!--b)console.log("zero");x=!--b;console.log(x,b);x=a< !
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var b=3,x;--b||console.log("zero"),x=!--b,console.log(x,b),x=0< !--b,console.log(x,b),x=0<(++b?1:0),console.log(x,b),x=!!--b,console.log(x,b),x=[0< !--b,0<=!--b,- --b,+ ++b,!-b],console.log(x.join());
+var b=3,x;--b||console.log("zero"),x=!--b,console.log(x,b),x=!--b>0,console.log(x,b),x=(++b?1:0)>0,console.log(x,b),x=!!--b,console.log(x,b),x=[!--b>0,!--b>=0,- --b,+ ++b,!-b],console.log(x.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

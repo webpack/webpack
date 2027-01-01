@@ -47,7 +47,7 @@ function f(Infinity){eval("");return[1/0,-1/0,(1/0).x,2*(1/0)]}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(Infinity){eval("");return[1/0,-1/0,(1/0).x,1/0]}
+function f(Infinity){return eval(""),[1/0,-1/0,(1/0).x,1/0]}
 ```
 
 ## prints {"mode":"copy"}: code

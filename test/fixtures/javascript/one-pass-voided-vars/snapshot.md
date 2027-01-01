@@ -189,7 +189,7 @@ throws: Deleting local variable in strict mode (18:8)
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-console.log("PASS"),console.log(JSON.stringify(function(){var e;return[typeof e,{none:e}]}())),console.log("none"in{none:void 0}),console.log(!1),console.log(function(){function e(){}return e()}()),console.log(function(){var e,n,o;return[e]=[1],[!1,e,o,n,n,n]}().join());try{(void 0).x}catch(e){console.log(e instanceof TypeError)}
+console.log("PASS"),console.log(JSON.stringify(function(){var e;return[typeof e,{none:e}]}())),console.log("none"in{none:void 0}),console.log(!1),console.log(function(){return void 0}()),console.log(function(){var e,n,o;return[e]=[1],[!1,e,o,n,n,n]}().join());try{(void 0).x}catch(e){console.log(e instanceof TypeError)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

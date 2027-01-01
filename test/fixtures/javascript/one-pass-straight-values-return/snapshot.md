@@ -208,7 +208,7 @@ var a=2;a=3/a,console.log(a);var c=1;c++,c+=2,console.log(c);function divide(){r
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-console.log(1.5),console.log(4);function e(){return 3/2}var o=function*(){return yield 1,2}();console.log(e(),e(),function(){var e=2;try{return e=3}finally{console.log(e)}}(),o.next().value,o.next().value);try{throw 6}catch(e){console.log(e)}
+console.log(3/2),console.log(4);function o(){return 3/2}var t=function*(){return yield 1,2}();console.log(o(),o(),function(){var e=2;try{return e=3}finally{console.log(e)}}(),t.next().value,t.next().value);try{throw 6}catch(e){console.log(e)}
 ```
 
 ## prints {"mode":"copy"}: code

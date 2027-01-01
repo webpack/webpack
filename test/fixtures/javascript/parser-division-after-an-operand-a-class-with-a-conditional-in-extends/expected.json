@@ -1,13 +1,5 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only:",
-		"presets": [
-			"default"
-		],
-		"why": "Known rename-only difference: character frequencies are ranked from each source before its one-pass reductions. Reparsing the printed code changes that ranking and binding names while leaving the remaining syntax unchanged."
-	},
-	{
 		"relation": "acorn",
 		"contains": "acorn:",
 		"why": "acorn 8 bug: it reads the `/` after this operand as the start of a regular expression, where V8 and the grammar read a division"

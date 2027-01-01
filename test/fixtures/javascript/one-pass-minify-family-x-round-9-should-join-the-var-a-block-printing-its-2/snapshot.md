@@ -57,14 +57,14 @@ function f() {
 function f(){var a=g();{var b=a;h(b)}var c=k();return[a,b,c]}
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(){var a=g();return h(a),[a,a,k()]}
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 function f(){var a=g();{var b=a;h(b)}var c=k();return[a,b,c]}
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function f(){var a=g();h(a);return[a,a,k()]}
 ```

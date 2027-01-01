@@ -192,17 +192,17 @@ buildsNothing();
 const attempt=run=>{try{run()}catch(error){say(error.name)}};class Alpha{num(){}}const word=say;say(1,(new Alpha).num(),2);class Retained{value(){return say("kept")}}say((new Retained).value(),word===say);function build(){let value=say("value");return[class{static made=given("static")},value]}build();attempt(()=>{class Unread extends((()=>1)()){}});attempt(()=>{class Unread extends([say]){}});function buildsNothing(){let value=say;return[class{static made=given()},value]}buildsNothing();
 ```
 
-## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"passes":3,"pure_getters":true,"unsafe_arrows":true,"unsafe_methods":true},"ecma":2020,"mangle":{"toplevel":true},"toplevel":true}: code
+## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"passes":3,"pure_getters":true,"unsafe_arrows":true,"unsafe_methods":true,"pure_conversions":false},"ecma":2020,"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-let s=s=>{try{s()}catch(s){say(s.name)}};class a{num(){}}let e=say;say(1,(new a).num(),2);say/*! kept */((new class{value(){return say(`kept`)}}).value(),e===say);say(`value`),given(`static`),s(()=>{class s extends(1){}}),s(()=>{class s extends([say]){}}),say,given();
+let s=s=>{try{s()}catch(s){say(s.name)}};class a{num(){}}let e=say;say(1,(new a).num(),2);say/*! kept */((new class{value(){return say(`kept`)}}).value(),e===say);(s=>class{static made=given(`static`)})(say(`value`)),s(()=>{class s extends(1){}}),s(()=>{class s extends([say]){}}),(s=>class{static made=given()})(say);
 ```
 
-## prints {"mode":"minify","sourceType":"script","compress":{"passes":2},"mangle":{"toplevel":true},"toplevel":true,"format":{"comments":"all"}}: code
+## prints {"mode":"minify","sourceType":"script","compress":{"passes":2,"pure_conversions":false},"mangle":{"toplevel":true},"toplevel":true,"format":{"comments":"all"}}: code
 
 ```
 // A class runs what it extends, and is made anew by each `new` of it.
-let a=a=>{try{a()}catch(a){say(a.name)}};class e{num(){}}let t=say;say(1,(new e).num(),2);say/*! kept */((new class{value(){return say("kept")}}).value(),t===say);{say("value"),given("static")}a(()=>{class a extends(1){}}),a(()=>{class a extends([say]){}});{say,given()}
+let a=a=>{try{a()}catch(a){say(a.name)}};class e{num(){}}let t=say;say(1,(new e).num(),2);say/*! kept */((new class{value(){return say("kept")}}).value(),t===say);{say("value"),class{static made=given("static")}}a(()=>{class a extends(1){}}),a(()=>{class a extends([say]){}});{say,class{static made=given()}}
 ```
 
 ## prints {"mode":"copy"}: code

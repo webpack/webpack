@@ -184,19 +184,19 @@ function afterReturn(){var a=1,b=0;!function(){b++;return;a=2}();console.log(a)}
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var a1;console.log(1),console.log(void 0),console.log((a1="kept",console.log(a1),a1),3,function(){var a=1;if(Math.random()<2)a=2;return a}());
+console.log(1),console.log(void 0),console.log((console.log("kept"),"kept"),3,function(){var a=1;if(Math.random()<2)a=2;return a}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function afterReturn(){console.log(1)}function deadAnd(){console.log(void 0)}function deadBranch(){var a="kept";return console.log(a),a}function keptTarget(){return 3}function liveWrite(){var a=1;if(Math.random()<2)a=2;return a}afterReturn(),deadAnd(),console.log(deadBranch(),keptTarget(),liveWrite());
+function afterReturn(){console.log(1)}function deadAnd(){console.log(void 0)}function deadBranch(){return console.log("kept"),"kept"}function keptTarget(){return 3}function liveWrite(){var a=1;if(Math.random()<2)a=2;return a}afterReturn(),deadAnd(),console.log(deadBranch(),keptTarget(),liveWrite());
 ```
 
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false}: code
 
 ```
-function afterReturn(){console.log(1)}function deadAnd(){console.log(void 0)}function deadBranch(){var a="kept";return 0?a="never":console.log(a),1?a:"never"}function keptTarget(){return 3}function liveWrite(){var a=1;if(Math.random()<2)a=2;return a}afterReturn(),deadAnd(),console.log(deadBranch(),keptTarget(),liveWrite());
+function afterReturn(){console.log(1)}function deadAnd(){console.log(void 0)}function deadBranch(){return 0||console.log("kept"),1?"kept":"never"}function keptTarget(){return 3}function liveWrite(){var a=1;if(Math.random()<2)a=2;return a}afterReturn(),deadAnd(),console.log(deadBranch(),keptTarget(),liveWrite());
 ```
 
 ## prints {"mode":"copy"}: code

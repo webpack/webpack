@@ -68,7 +68,7 @@ export function r(){Object.keys=()=>["k"];[Object.values]=[()=>1];return[Object.
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function r(){Object.keys=()=>["k"],[Object.values]=[()=>1];return[Object.keys([1]),Object.values("a"),[["0","a"]]]}
+export function r(){return Object.keys=()=>["k"],[Object.values]=[()=>1],[Object.keys([1]),Object.values("a"),[["0","a"]]]}
 ```
 
 ## prints {"mode":"copy"}: code

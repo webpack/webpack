@@ -53,14 +53,14 @@ function f() {
 function f(){g();{var a=1}{var b=g(a)}return[a,b]}
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function f(){return g(),[1,g(1)]}
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 function f(){g();{var a=1}{var b=g(a)}return[a,b]}
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function f(){g();return[1,g(1)]}
 ```

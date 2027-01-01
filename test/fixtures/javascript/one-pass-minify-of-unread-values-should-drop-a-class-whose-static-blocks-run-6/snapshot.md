@@ -36,7 +36,7 @@ Program[0,16] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(class{[a](){}});
+a;
 ```
 
 ## prints {"mode":"copy"}: code

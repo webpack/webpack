@@ -100,13 +100,13 @@ console.log("done");
 !function(){var key=42;(class{[key](){}[key+40](){}})}();!function(){var key={toString(){console.log("converted");return"k"}};(class{[key](){}})}();console.log("done");
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false}: code
 
 ```
 !function(){var key={toString:()=>(console.log("converted"),"k")};(class{[key](){}})}(),console.log("done");
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":true}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":true}: code
 
 ```
 !function(){var e={toString:()=>(console.log("converted"),"k")};(class{[e](){}})}(),console.log("done");

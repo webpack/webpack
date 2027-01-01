@@ -13,14 +13,14 @@
   },
   "written-native-derived": {
     "false": {
-      "first": "var one=1;!function(coefficient){globalThis.product=function(value){return value*coefficient}}(one),console.log(\"after\");",
+      "first": "!function(coefficient){globalThis.product=function(value){return value*coefficient}}(1),console.log(\"after\");",
       "next": "!function(){globalThis.product=function(value){return value*1}}(),console.log(\"after\");",
-      "renamed": "var e=1;!function(e){globalThis.product=function(o){return o*e}}(e),console.log(\"after\");"
+      "renamed": "!function(e){globalThis.product=function(o){return o*e}}(1),console.log(\"after\");"
     },
     "true": {
-      "first": "var e=1;!function(e){globalThis.product=function(n){return n*e}}(e),console.log(\"after\");",
+      "first": "!function(e){globalThis.product=function(n){return n*e}}(1),console.log(\"after\");",
       "next": "!function(){globalThis.product=function(n){return n*1}}(),console.log(\"after\");",
-      "renamed": "var n=1;!function(n){globalThis.product=function(e){return e*n}}(n),console.log(\"after\");"
+      "renamed": "!function(n){globalThis.product=function(o){return o*n}}(1),console.log(\"after\");"
     }
   },
   "native-callers": {

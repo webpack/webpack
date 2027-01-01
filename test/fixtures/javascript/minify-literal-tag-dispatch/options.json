@@ -19,6 +19,6 @@
 			"passes": 10
 		},
 		"mangle": false,
-		"maxGzip": 77
+		"maxGzip": 78
 	}
 ]

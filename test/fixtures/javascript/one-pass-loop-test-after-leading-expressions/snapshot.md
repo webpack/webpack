@@ -295,7 +295,7 @@ var log=[];function step(name,value){log.push(name);return value}function tested
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function step(name,value){return log.push(name),value}function tested(){for(var n=0;step("test",n<3)&&(step("a"),step("b"),!step("exit",n===2));)n++;return n}function forever(){for(var n=0;n++,!(n>2);)step("body");return n}function kept(){for(var n=0;n<5&&(n++,step("keep",n<4));)step("then"),step("rest");return n}function scoped(){for(var n=0;n<3;){let m=n++;if(m>1)break;step("scoped"+m)}return n}function labeled(){for(var n=0;n<9&&(n++,!(n>1));)step("labeled");return n}function emptied(){for(var n=0;n<9;n++){step("emptied");if(n>1)break}return n}console.log(tested(),forever(),kept(),scoped(),labeled(),emptied(),log);
+var log=[];function step(name,value){return log.push(name),value}function tested(){for(var n=0;step("test",n<3)&&(step("a"),step("b"),!step("exit",n===2));)n++;return n}function forever(){for(var n=0;n++,!(n>2);)step("body");return n}function kept(){for(var n=0;n<5&&(n++,step("keep",n<4));)step("then"),step("rest");return n}function scoped(){for(var n=0;n<3;){let m=n++;if(m>1)break;step("scoped"+m)}return n}function labeled(){for(var n=0;n<9&&(n++,!(n>1));)step("labeled");return n}function emptied(){for(var n=0;n<9&&(step("emptied"),!(n>1));n++);return n}console.log(tested(),forever(),kept(),scoped(),labeled(),emptied(),log);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code

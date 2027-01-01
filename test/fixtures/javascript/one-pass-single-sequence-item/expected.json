@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function o(){return n()}function t(){throw Error(\"thrown \"+n())}consol",
+		"contains": "function o(){return n()}console.log(o(),o());try{(function(){throw Err",
 		"presets": [
 			"default"
 		],

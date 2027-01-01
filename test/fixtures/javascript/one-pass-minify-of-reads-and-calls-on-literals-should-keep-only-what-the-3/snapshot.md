@@ -90,14 +90,14 @@ class C {
 (class{[a];static b=f()}),class{[a];static{f()}},class extends B{[a]},class{static[f()]=1},class{static["prototype"](){}},class C{[r(()=>C)](){}};
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+a,f(),a,f(),B,a,f(),class{static["prototype"](){}},class C{[r(()=>C)](){}};
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 (class{[a];static b=f()}),(class{[a];static{f()}}),(class extends B{[a]}),(class{static[f()]=1}),(class{static["prototype"](){}}),(class C{[r(()=>C)](){}});
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-(class{[a];static b=f()}),class{[a];static{f()}},class extends B{[a]},class{static[f()]=1},class{static["prototype"](){}},class C{[r(()=>C)](){}};
 ```

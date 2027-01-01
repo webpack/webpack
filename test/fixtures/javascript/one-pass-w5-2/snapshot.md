@@ -141,7 +141,7 @@ const log=value=>console.log("log",value);const sequence=value=>{log(value);if(v
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=value=>console.log("log",value),sequence=value=>(log(value),!value+1),several=value=>(log(value),value>1?log(value):log(-value),value?1:value===0?0:2),ambiguous=value=>!value+1;console.log(sequence(1),sequence(0),several(2),several(0),ambiguous(1));
+const log=value=>console.log("log",value),sequence=value=>(log(value),!value+1),several=value=>(log(value),log(value>1?value:-value),value?1:value===0?0:2),ambiguous=value=>!value+1;console.log(sequence(1),sequence(0),several(2),several(0),ambiguous(1));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -193,7 +193,7 @@ var seen=[];function emit(value){seen.push(value)}function short(){var x=(emit(x
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[];function emit(value){seen.push(value)}function short(){var x=(emit(x),42);return x}function long(){var value=(emit(value),emit(typeof value),"st");emit(value);return"stst"}function nested(){var value=(emit(function(){return value}),42);return 42+seen[seen.length-1]()}function lexical(){try{let value=(emit(value),42);return 42}catch(error){return error.name}}console.log(short(),long(),nested(),lexical(),seen.length,seen[0],seen[1],seen[2],seen[3]);
+var seen=[];function emit(value){seen.push(value)}function short(){var x=(emit(x),42);return x}function long(){var value=(emit(value),emit(typeof value),"st");return emit(value),"stst"}function nested(){var value=(emit(function(){return value}),42);return 42+seen[seen.length-1]()}function lexical(){try{let value=(emit(value),42);return 42}catch(error){return error.name}}console.log(short(),long(),nested(),lexical(),seen.length,seen[0],seen[1],seen[2],seen[3]);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
@@ -205,7 +205,7 @@ var seen=[];function emit(e){seen.push(e)}function short(){var e=(emit(e),42);re
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var seen=[];function emit(value){seen.push(value)}console.log(function(){var x=(emit(x),42);return x}(),function(){var value=(emit(value),emit(typeof value),"st");emit(value);return"stst"}(),function(){var value=(emit(function(){return value}),42);return 42+seen[seen.length-1]()}(),function(){try{let value=(emit(value),42);return 42}catch(error){return error.name}}(),seen.length,seen[0],seen[1],seen[2],seen[3]);
+var seen=[];function emit(value){seen.push(value)}console.log(function(){var x=(emit(x),42);return x}(),function(){var value=(emit(value),emit(typeof value),"st");return emit(value),"stst"}(),function(){var value=(emit(function(){return value}),42);return 42+seen[seen.length-1]()}(),function(){try{let value=(emit(value),42);return 42}catch(error){return error.name}}(),seen.length,seen[0],seen[1],seen[2],seen[3]);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

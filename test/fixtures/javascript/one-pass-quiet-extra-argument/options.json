@@ -2,7 +2,8 @@
 	{
 		"mode": "minify",
 		"compress": {
-			"toplevel": true
+			"toplevel": true,
+			"pure_conversions": false
 		},
 		"mangle": false,
 		"behavior": true

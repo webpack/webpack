@@ -103,7 +103,7 @@ let o={get ref(){console.log("get",this===o);return{run(){console.log("run",this
 ## prints {"ecma":2020,"compress":{"ecma":2020},"mangle":false,"module":false,"mode":"minify"}: code
 
 ```
-let o={get ref(){console.log(`get`,this===o);return{run(){console.log(`run`,this===o)}}}};function test(o){o.ref?.run()||console.log(`fallback`)}test(o);
+let o={get ref(){return console.log(`get`,this===o),{run(){console.log(`run`,this===o)}}}};function test(o){o.ref?.run()||console.log(`fallback`)}test(o);
 ```
 
 ## prints {"mode":"copy"}: code

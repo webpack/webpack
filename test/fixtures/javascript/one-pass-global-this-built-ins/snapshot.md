@@ -219,19 +219,19 @@ if(typeof globalThis==="object"){const finite=globalThis.isFinite(1234);const li
 ## prints {"mode":"minify","compress":{"builtinsEcma":2020},"mangle":false}: code
 
 ```
-if("object"==typeof globalThis){let replaced=globalThis.Math.sign;globalThis.Math.sign=function(value){return console.log("sign",value),1},globalThis.Math.sign(2),globalThis.Math.sign=replaced,console.log(typeof globalThis.isNaN,Math.sign(-3))}console.log("done");var escape=function(value){return console.log("escape",value),value};unescape=function(value){return console.log("unescape",value),value};if("object"==typeof globalThis)globalThis.escape(1),globalThis.unescape(2);
+if("object"==typeof globalThis){let replaced=globalThis.Math.sign;globalThis.Math.sign=function(value){return console.log("sign",value),1},globalThis.Math.sign(2),globalThis.Math.sign=replaced,console.log(typeof globalThis.isNaN,Math.sign(-3))}console.log("done");var escape=function(value){return console.log("escape",value),value};if(unescape=function(value){return console.log("unescape",value),value},"object"==typeof globalThis)globalThis.escape(1),globalThis.unescape(2);
 ```
 
 ## prints {"mode":"minify","compress":{"builtinsEcma":2020}}: code
 
 ```
-if("object"==typeof globalThis){let e=globalThis.Math.sign;globalThis.Math.sign=function(e){return console.log("sign",e),1},globalThis.Math.sign(2),globalThis.Math.sign=e,console.log(typeof globalThis.isNaN,Math.sign(-3))}console.log("done");var escape=function(e){return console.log("escape",e),e};unescape=function(e){return console.log("unescape",e),e};if("object"==typeof globalThis)globalThis.escape(1),globalThis.unescape(2);
+if("object"==typeof globalThis){let e=globalThis.Math.sign;globalThis.Math.sign=function(e){return console.log("sign",e),1},globalThis.Math.sign(2),globalThis.Math.sign=e,console.log(typeof globalThis.isNaN,Math.sign(-3))}console.log("done");var escape=function(e){return console.log("escape",e),e};if(unescape=function(e){return console.log("unescape",e),e},"object"==typeof globalThis)globalThis.escape(1),globalThis.unescape(2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-if("object"==typeof globalThis){globalThis.isFinite(1234),new globalThis.Array,new globalThis.Map,globalThis.Math.acosh(1),globalThis.Math.abs(-1);let replaced=globalThis.Math.sign;globalThis.Math.sign=function(value){return console.log("sign",value),1},globalThis.Math.sign(2),globalThis.Math.sign=replaced,console.log(typeof globalThis.isNaN,Math.sign(-3))}console.log("done");var escape=function(value){return console.log("escape",value),value};unescape=function(value){return console.log("unescape",value),value};if("object"==typeof globalThis)globalThis.escape(1),globalThis.unescape(2);
+if("object"==typeof globalThis){globalThis.isFinite(1234),new globalThis.Array,new globalThis.Map,globalThis.Math.acosh(1),globalThis.Math.abs(-1);let replaced=globalThis.Math.sign;globalThis.Math.sign=function(value){return console.log("sign",value),1},globalThis.Math.sign(2),globalThis.Math.sign=replaced,console.log(typeof globalThis.isNaN,Math.sign(-3))}console.log("done");var escape=function(value){return console.log("escape",value),value};if(unescape=function(value){return console.log("unescape",value),value},"object"==typeof globalThis)globalThis.escape(1),globalThis.unescape(2);
 ```
 
 ## prints {"mode":"copy"}: code

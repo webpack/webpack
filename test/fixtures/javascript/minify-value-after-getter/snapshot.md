@@ -158,7 +158,7 @@ globalThis.compute=function(){console.log("compute");return 3};globalThis.readKe
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-globalThis.compute=function(){return console.log("compute"),3},globalThis.readKey=function(){console.log("key");return"getter"},globalThis.plain=function(){return{get getter(){return"value"},value:globalThis.compute()}},globalThis.computed=function(){var value=globalThis.compute();return{get[globalThis.readKey()](){return"value"},value:value}},console.log(globalThis.plain().value),console.log(globalThis.computed().value);
+globalThis.compute=function(){return console.log("compute"),3},globalThis.readKey=function(){return console.log("key"),"getter"},globalThis.plain=function(){return{get getter(){return"value"},value:globalThis.compute()}},globalThis.computed=function(){var value=globalThis.compute();return{get[globalThis.readKey()](){return"value"},value:value}},console.log(globalThis.plain().value),console.log(globalThis.computed().value);
 ```
 
 ## prints {"mode":"copy"}: code

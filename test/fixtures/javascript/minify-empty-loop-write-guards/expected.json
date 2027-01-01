@@ -1,18 +1,18 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "while(writeGuard=2);e.push(\"unreached\")}",
-		"presets": [
-			"default"
-		],
-		"why": "Reparsing the first pass exposes the removed nonempty loop and dead branch to further variable propagation and unused declaration removal; compression without mangling also chooses for syntax for the guarded assignment loops."
-	},
-	{
 		"relation": "idempotence",
 		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "var o;e.push(\"before:\"+String(o));throw Error(\"stop\");for(;o=2;);e.pus",
+		"presets": [
+			"default"
+		],
+		"why": "Reparsing the first pass exposes the removed nonempty loop and dead branch to further variable propagation and unused declaration removal; compression without mangling also chooses for syntax for the guarded assignment loops."
 	}
 ]

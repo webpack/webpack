@@ -142,7 +142,7 @@ function f(e,t,s){var i;i=e.indexOf("x",t);if(i===-1||i>s)return 1;let n=g(e);r(
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(i,e,n){var t=i.indexOf("x",e);if(t===-1||t>n)return 1;let a=g(i);for(r(a),t=2;t;)t--;var u=h();q+=u;var f=h();w(f),w=1;return[h(),2]}function r(){}var q,w;
+function f(i,e,n){var t=i.indexOf("x",e);if(t===-1||t>n)return 1;let a=g(i);for(r(a),t=2;t;)t--;var u=h();q+=u;var f=h();return w(f),w=1,[h(),2]}function r(){}var q,w;
 ```
 
 ## prints {"mode":"copy"}: code

@@ -391,11 +391,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var stringAlias=String;stringAlias.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
-			"next": "var stringAlias=String;stringAlias.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
-			"plain": "var stringAlias=String;stringAlias.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
-			"renamed": "var stringAlias=String;stringAlias.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
-			"renamePlain": "var stringAlias=String;stringAlias.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));"
+			"first": "var stringAlias=String;stringAlias.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"next": "var stringAlias=String;stringAlias.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"plain": "var stringAlias=String;stringAlias.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"renamed": "var stringAlias=String;stringAlias.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "var stringAlias=String;stringAlias.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));"
 		}
 	},
 	{
@@ -412,11 +412,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "String.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
-			"next": "String.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
-			"plain": "String.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
-			"renamed": "String.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
-			"renamePlain": "String.prototype.concat=function(n){console.log(\"patched\",String(this),n);return\"owned:\"+n},console.log(\"a\".concat(\"b\"));"
+			"first": "String.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"next": "String.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"plain": "String.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"renamed": "String.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));",
+			"renamePlain": "String.prototype.concat=function(n){return console.log(\"patched\",String(this),n),\"owned:\"+n},console.log(\"a\".concat(\"b\"));"
 		}
 	},
 	{
@@ -580,11 +580,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"next": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"plain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"renamed": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"renamePlain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));"
+			"first": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"next": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"plain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"renamed": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"renamePlain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));"
 		}
 	},
 	{
@@ -910,11 +910,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"next": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"plain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"renamed": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
-			"renamePlain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),Number.isNaN(1),\"a\".concat(\"b\")];console.log(values.join(\"|\"));"
+			"first": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"next": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"plain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"renamed": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));",
+			"renamePlain": "var input={};Object.assign(Math,input);function unused(a=Number){}var stringAlias=String,values=[Math.abs(-1),!1,\"a\".concat(\"b\")];console.log(values.join(\"|\"));"
 		}
 	},
 	{

@@ -3,7 +3,8 @@
 		"mode": "minify",
 		"compress": {
 			"defaults": true,
-			"toplevel": true
+			"toplevel": true,
+			"pure_conversions": false
 		},
 		"mangle": false,
 		"ecma": 2022,
@@ -12,7 +13,8 @@
 	{
 		"mode": "minify",
 		"compress": {
-			"toplevel": true
+			"toplevel": true,
+			"pure_conversions": false
 		},
 		"mangle": false,
 		"behavior": true,

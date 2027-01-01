@@ -67,24 +67,7 @@ try {
 function c(){const a=b,b=a;return a}try{c()}catch(e){console.log(e.name);console.lexicalAliasErrorMessage=e.message}
 ```
 
-## prints {"mode":"copy"}: code
-
-```
-function c() {
-	const a = b,
-		b = a;
-	return a;
-}
-try {
-	c();
-} catch (e) {
-	console.log(e.name);
-	console.lexicalAliasErrorMessage = e.message;
-}
-
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
+## prints {"mode":"minify","compress":{"toplevel":true,"pure_conversions":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
 try{let b=b}catch(e){console.log(e.name),console.lexicalAliasErrorMessage=e.message}
@@ -108,7 +91,7 @@ try{let a=b,b=a}catch(e){console.log(e.name),console.lexicalAliasErrorMessage=e.
 function c(){let a=b,b=a;return a}try{c()}catch(e){console.log(e.name);console.lexicalAliasErrorMessage=e.message}
 ```
 
-## prints {"mode":"minify","compress":{"defaults":false,"toplevel":true,"unused":true,"side_effects":true,"collapse_vars":true},"mangle":false,"module":false,"sourceType":"script"}: code
+## prints {"mode":"minify","compress":{"defaults":false,"toplevel":true,"unused":true,"side_effects":true,"collapse_vars":true,"pure_conversions":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
 try{let b=b}catch(e){console.log(e.name);console.lexicalAliasErrorMessage=e.message}
@@ -136,4 +119,21 @@ function c(){let e=a,a=e;return e}try{c()}catch(e){console.log(e.name),console.l
 
 ```
 try{let e=e}catch(e){console.log(e.name),console.lexicalAliasErrorMessage=e.message}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function c() {
+	const a = b,
+		b = a;
+	return a;
+}
+try {
+	c();
+} catch (e) {
+	console.log(e.name);
+	console.lexicalAliasErrorMessage = e.message;
+}
+
 ```

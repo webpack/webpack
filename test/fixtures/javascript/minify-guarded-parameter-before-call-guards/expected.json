@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "if(t.push(\"before\"),u===\"b\")a=\"changed\";e.accept(a)}(\"b\"),function(t,u",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

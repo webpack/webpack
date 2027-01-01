@@ -245,7 +245,7 @@ module.exports.readonlyWrites = (result, context) => {
 						mode: /** @type {const} */ ("minify"),
 						sourceType: /** @type {const} */ ("module"),
 						module,
-						compress: {},
+						compress: { pure_conversions: false },
 						mangle
 					};
 					const first = writer.process(source, options).code;
@@ -283,7 +283,7 @@ module.exports.readonlyWrites = (result, context) => {
 				compress: {},
 				mangle: true
 			}).code;
-			if (first !== "var e=0;console.log(e);")
+			if (first !== "console.log(0);")
 				throw new Error("missing omission discounts became invented facts");
 			profiles++;
 			actualModule++;

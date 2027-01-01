@@ -116,7 +116,7 @@ globalThis.c=function(){console.log("c");return!0};globalThis.d=function(){conso
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-globalThis.c=function(){console.log("c");return!0},globalThis.d=function(){console.log("d");return!0},c(),d();if(c())d(),c();d(),c(),c(),console.log("test");
+if(globalThis.c=function(){return console.log("c"),!0},globalThis.d=function(){return console.log("d"),!0},c(),d(),c())d(),c();d(),c(),c(),console.log("test");
 ```
 
 ## prints {"mode":"copy"}: code

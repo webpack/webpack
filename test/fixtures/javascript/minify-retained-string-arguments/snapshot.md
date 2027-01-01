@@ -87,13 +87,13 @@ function extract(obj){var a;let b;({a,b}=obj);console.log(b)}extract({get a(){va
 ## prints {"mode":"minify","compress":{"defaults":false,"pure_getters":false,"unused":true},"mangle":false}: code
 
 ```
-function extract(obj){var a;let b;({a,b}=obj);console.log(b)}extract({get a(){var s="side effect";console.log(s);return s},b:4});
+function extract(obj){var a;let b;({a,b}=obj);console.log(b)}extract({get a(){console.log("side effect");return"side effect"},b:4});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function extract(e){var o;let t;({a:o,b:t}=e),console.log(t)}extract({get a(){var e="side effect";return console.log(e),e},b:4});
+function extract(e){var o;let t;({a:o,b:t}=e),console.log(t)}extract({get a(){return console.log("side effect"),"side effect"},b:4});
 ```
 
 ## prints {"mode":"copy"}: code

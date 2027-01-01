@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";let n=()=>typeof t>\"u\",t={};console.log(\"callback\",n());try{console.l",
+		"contains": "{}===void 0);let o=class{field=l===void 0},l={};console.log(\"field\",(n",
 		"presets": [
 			"default"
 		],

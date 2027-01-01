@@ -4,7 +4,8 @@
 			"defaults": false,
 			"conditionals": true,
 			"side_effects": true,
-			"if_return": true
+			"if_return": true,
+			"pure_conversions": false
 		},
 		"mangle": false,
 		"ecma": 2020,
@@ -17,7 +18,8 @@
 			"defaults": false,
 			"conditionals": true,
 			"side_effects": true,
-			"if_return": true
+			"if_return": true,
+			"pure_conversions": false
 		},
 		"mangle": false,
 		"ecma": 2020,
@@ -31,7 +33,8 @@
 			"defaults": false,
 			"conditionals": true,
 			"side_effects": true,
-			"if_return": true
+			"if_return": true,
+			"pure_conversions": false
 		},
 		"mangle": false,
 		"ecma": 2020,

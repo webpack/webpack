@@ -170,7 +170,7 @@ var calls=[],original=console.log,first=(globalThis.console.log=function(o){call
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var calls=[],original=console.log;function dot(){globalThis.console.log=function(value){calls.push("dot:"+value)};return{value:1}}var first=dot();console.log(first.value),globalThis.console.log=original;function computed(){globalThis.console.log=function(value){calls.push("computed:"+value)};return{value:2}}var second=computed();console.log(second.value),globalThis.console.log=original,console.log(calls.join());
+var calls=[],original=console.log;function dot(){return globalThis.console.log=function(value){calls.push("dot:"+value)},{value:1}}var first=dot();console.log(first.value),globalThis.console.log=original;function computed(){return globalThis.console.log=function(value){calls.push("computed:"+value)},{value:2}}var second=computed();console.log(second.value),globalThis.console.log=original,console.log(calls.join());
 ```
 
 ## prints {"mode":"copy"}: code

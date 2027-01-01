@@ -63,7 +63,7 @@ console.log("done");
 +[],""=={};+[],""=={valueOf(){console.log("convert");return 1}};console.log("done");
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false}: code
 
 ```
 ({})=="",{valueOf:()=>(console.log("convert"),1)}=="",console.log("done");

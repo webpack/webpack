@@ -335,19 +335,19 @@ var log=[];function primitives(flag){try{for(var count=1;false;){}log.push(count
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function primitives(flag){try{log.push(1)}catch(error){}flag&&log.push("tail"),log.push(13,"Y7",-2),log.push(void 0),log.push(3),log.push(2)}function kinds(){var big=1n,built=new function(){};log.push("object","function","object",typeof big,typeof built)}function accessors(){log.push({get value(){return log.push("get"),5}}.value)}function classes(){log.push(typeof new class{});class Static{static made=log.push("static")}log.push("after static",new Static instanceof Static);class Keyed{[log.push("key")](){}}log.push("after key","function")}function joined(name){return typeof name+",10"}primitives(!0),kinds(),accessors(),classes(),console.log(log.join(),joined(1));
+var log=[];function primitives(flag){try{log.push(1)}catch(error){}flag&&log.push("tail"),log.push(13,"Y7",-2),log.push(void 0),log.push(3),log.push(2)}function kinds(){var built=new function(){};log.push("object","function","object","bigint",typeof built)}function accessors(){log.push({get value(){return log.push("get"),5}}.value)}function classes(){log.push(typeof new class{});class Static{static made=log.push("static")}log.push("after static",new Static instanceof Static),log.push("key"),log.push("after key","function")}function joined(name){return typeof name+",10"}primitives(!0),kinds(),accessors(),classes(),console.log(log.join(),joined(1));
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code
 
 ```
-var log=[];function primitives(flag){try{log.push(1)}catch(error){}flag&&log.push("tail"),log.push(13,"Y7",-2),log.push(void 0),log.push(3),log.push(2)}function kinds(){var big=1n,built=new function(){};log.push("object","function","object",typeof big,typeof built)}function accessors(){log.push({get value(){return log.push("get"),5}}.value)}function classes(){log.push(typeof new class{});class Static{static made=log.push("static")}log.push("after static",new Static instanceof Static);class Keyed{[log.push("key")](){}}log.push("after key","function")}function joined(name){return typeof name+",10"}primitives(!0),kinds(),accessors(),classes(),console.log(log.join(),joined(1));
+var log=[];function primitives(flag){try{log.push(1)}catch(error){}flag&&log.push("tail"),log.push(13,"Y7",-2),log.push(void 0),log.push(3),log.push(2)}function kinds(){var built=new function(){};log.push("object","function","object","bigint",typeof built)}function accessors(){log.push({get value(){return log.push("get"),5}}.value)}function classes(){log.push(typeof new class{});class Static{static made=log.push("static")}log.push("after static",new Static instanceof Static);class Keyed{[log.push("key")](){}}log.push("after key","function")}function joined(name){return typeof name+",10"}primitives(!0),kinds(),accessors(),classes(),console.log(log.join(),joined(1));
 ```
 
 ## prints {"mode":"minify","compress":{"keepClassnames":true,"keepFnames":true},"mangle":false}: code
 
 ```
-var log=[];function primitives(flag){try{log.push(1)}catch(error){}flag&&log.push("tail"),log.push(13,"Y7",-2),log.push(void 0),log.push(3),log.push(2)}function kinds(){var big=1n,built=new function(){};log.push("object","function","object",typeof big,typeof built)}function accessors(){log.push({get value(){return log.push("get"),5}}.value)}function classes(){{class Plain{}log.push(typeof new Plain)}class Static{static made=log.push("static")}log.push("after static",new Static instanceof Static);class Keyed{[log.push("key")](){}}log.push("after key","function")}function joined(name){return typeof name+",10"}primitives(!0),kinds(),accessors(),classes(),console.log(log.join(),joined(1));
+var log=[];function primitives(flag){try{log.push(1)}catch(error){}flag&&log.push("tail"),log.push(13,"Y7",-2),log.push(void 0),log.push(3),log.push(2)}function kinds(){var built=new function(){};log.push("object","function","object","bigint",typeof built)}function accessors(){log.push({get value(){return log.push("get"),5}}.value)}function classes(){{class Plain{}log.push(typeof new Plain)}class Static{static made=log.push("static")}log.push("after static",new Static instanceof Static),log.push("key"),log.push("after key","function")}function joined(name){return typeof name+",10"}primitives(!0),kinds(),accessors(),classes(),console.log(log.join(),joined(1));
 ```
 
 ## prints {"mode":"copy"}: code

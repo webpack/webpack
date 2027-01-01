@@ -99,7 +99,7 @@ Object.defineProperty(Object.prototype,"01",{configurable:true,get(){delete this
 ## prints {"mode":"minify","compress":{"arguments":true},"mangle":false}: code
 
 ```
-Object.defineProperty(Object.prototype,"01",{configurable:!0,get(){delete this[0];return"getter"}}),function(first,second){console.log([second,arguments["01"],arguments[0]].join(","))}("a","b"),delete Object.prototype["01"];
+Object.defineProperty(Object.prototype,"01",{configurable:!0,get(){return delete this[0],"getter"}}),function(first,second){console.log([second,arguments["01"],arguments[0]].join(","))}("a","b"),delete Object.prototype["01"];
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,18 +1,18 @@
 [
-  {
-    "relation": "idempotence",
-    "contains": "rename-only:",
-    "presets": [
-      "default"
-    ],
-    "why": "Moving declarations changes the character-frequency tie used when their names are mangled on a later parse."
-  },
-  {
-    "relation": "second pass",
-    "contains": "function(){}.name",
-    "presets": [
-      "default"
-    ],
-    "why": "After declaration grouping, a later parse can see both empty functions immediately before their sole metadata reads and inline them."
-  }
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "function a(){}function e(){}console.log(a.name+\":0:\"+e.name+\":0\");",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
 ]

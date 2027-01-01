@@ -8,10 +8,13 @@ const jsMinify = require("../../../../../lib/javascript/js-minify");
 
 /** @type {MinifyOptions[]} */
 const minimizerOptions = [
-	{ compress: { passes: 2 }, mangle: false },
-	{},
-	{ format: { keep_quoted_props: true } },
-	{ compress: { side_effects: false } }
+	{ compress: { passes: 2, pure_conversions: false }, mangle: false },
+	{ compress: { pure_conversions: false } },
+	{
+		compress: { pure_conversions: false },
+		format: { keep_quoted_props: true }
+	},
+	{ compress: { side_effects: false, pure_conversions: false } }
 ];
 
 /** @type {Configuration[]} */

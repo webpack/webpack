@@ -240,7 +240,7 @@ module.exports.closedFormalData = (_result, context) => {
 			line: 1,
 			column: mapped.code.indexOf("0,")
 		});
-		const offset = context.source.indexOf("scoped(0)");
+		const offset = context.source.indexOf("0), targets()");
 		const before = context.source.slice(0, offset);
 		if (
 			position.source !== "index.js" ||

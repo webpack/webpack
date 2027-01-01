@@ -179,19 +179,19 @@ class Passed{}const log=[];const note=value=>{log.push(value);return{value:value
 ## prints {"mode":"minify","module":true,"ecma":2020,"compress":{"ecma":2020},"mangle":true}: code
 
 ```
-class t{}let n=[],a=t=>(n.push(t),{value:t});a(`after a class`);{let t=a(`after a function`)}(()=>{({...a(`after a static block`)})})(),a(`after a constant`),console.log(n.join());
+let t=[],n=n=>(t.push(n),{value:n});n(`after a class`);{let t=n(`after a function`)}(()=>{({...n(`after a static block`)})})(),n(`after a constant`),console.log(t.join());
 ```
 
 ## prints {"mode":"minify","module":true,"ecma":2015,"compress":{"ecma":2015},"mangle":false}: code
 
 ```
-class Passed{}let log=[],note=value=>(log.push(value),{value});note(`after a class`);{let kept=note(`after a function`)}(()=>{({...note(`after a static block`)})})(),note(`after a constant`),console.log(log.join());
+let log=[],note=value=>(log.push(value),{value});note(`after a class`);{let kept=note(`after a function`)}(()=>{({...note(`after a static block`)})})(),note(`after a constant`),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","module":true,"compress":{},"mangle":true}: code
 
 ```
-class t{}let n=[],e=t=>(n.push(t),{value:t});e("after a class");{let t=e("after a function")}(()=>{({...e("after a static block")})})(),e("after a constant"),console.log(n.join());
+let t=[],n=n=>(t.push(n),{value:n});n("after a class");{let t=n("after a function")}(()=>{({...n("after a static block")})})(),n("after a constant"),console.log(t.join());
 ```
 
 ## prints {"mode":"copy"}: code

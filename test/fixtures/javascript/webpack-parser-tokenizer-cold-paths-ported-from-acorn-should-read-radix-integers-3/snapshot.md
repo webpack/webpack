@@ -17,13 +17,13 @@ Program[0,13] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var x = 0x1Fn;
+var x = 0x1fn;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-var x=0x1Fn;
+var x=31n;
 ```
 
 ## prints {"mode":"copy"}: code

@@ -108,13 +108,13 @@ var log=[];function read(object){object?.first;object?.["second"];object?.first.
 ## prints {"mode":"minify","ecma":2020,"compress":{"pure_getters":false},"mangle":false}: code
 
 ```
-var log=[];function read(object){return object?.first,object?.second,object?.first.length,1}read({get first(){log.push(`first`);return``},get second(){log.push(`second`)}}),read(null),console.log(log.join());
+var log=[];function read(object){return object?.first,object?.second,object?.first.length,1}read({get first(){return log.push(`first`),``},get second(){log.push(`second`)}}),read(null),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"pure_getters":false,"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var n=[];function s(n){return n?.first,n?.second,n?.first.length,1}s({get first(){n.push(`first`);return``},get second(){n.push(`second`)}}),s(null),console.log(n.join());
+var n=[];function s(n){return n?.first,n?.second,n?.first.length,1}s({get first(){return n.push(`first`),``},get second(){n.push(`second`)}}),s(null),console.log(n.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,21 +1,31 @@
 [
 	{
 		"mode": "minify",
-		"compress": {},
+		"compress": {
+			"pure_conversions": false
+		},
 		"mangle": false,
 		"behavior": true
 	},
 	{
 		"mode": "minify",
 		"ecma": 2020,
-		"compress": { "passes": 2 },
+		"compress": {
+			"passes": 2,
+			"pure_conversions": false
+		},
 		"mangle": true,
 		"behavior": true
 	},
 	{
 		"mode": "minify",
-		"compress": { "toplevel": true },
-		"mangle": { "toplevel": true },
+		"compress": {
+			"toplevel": true,
+			"pure_conversions": false
+		},
+		"mangle": {
+			"toplevel": true
+		},
 		"toplevel": true,
 		"behavior": true
 	}

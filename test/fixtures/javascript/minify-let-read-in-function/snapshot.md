@@ -191,43 +191,43 @@ console.log(JSON.stringify(log));
 var log=[];function late(){let size=3;function read(){return size*2}return read()+read()}function early(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}function nested(run){function other(){return read()+read()}if(run){try{other()}catch(error){log.push(error.name)}}let size=3;function read(){return size*2}return other()}log.push(late(),early(),nested(false),nested(true));console.log(JSON.stringify(log));
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false}: code
 
 ```
 var log=[];function late(){return 12}function early(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(late(),early(),nested(!1),nested(!0)),console.log(JSON.stringify(log));
 ```
 
-## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
+## prints {"mode":"minify","ecma":2020,"compress":{"pure_conversions":false},"mangle":false}: code
 
 ```
 var log=[];function late(){return 12}function early(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(late(),early(),nested(!1),nested(!0)),console.log(JSON.stringify(log));
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false,"module":true}: code
 
 ```
 var log=[];function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(12,function(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}(),nested(!1),nested(!0)),console.log(JSON.stringify(log));
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":true,"module":true}: code
 
 ```
 var e=[];function r(r){if(r)try{n()+n()}catch(r){e.push(r.name)}let t=3;function n(){return t*2}return n()+n()}e.push(12,function(){try{t()}catch(r){e.push(r.name)}let r=3;function t(){return r*2}return t()+t()}(),r(!1),r(!0)),console.log(JSON.stringify(e));
 ```
 
-## prints {"mode":"minify","compress":{"evaluate":false},"mangle":false,"module":true}: code
+## prints {"mode":"minify","compress":{"evaluate":false,"pure_conversions":false},"mangle":false,"module":true}: code
 
 ```
 var log=[];function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(function(){function read(){return 6}return read()+read()}(),function(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}(),nested(!1),nested(!0)),console.log(JSON.stringify(log));
 ```
 
-## prints {"mode":"minify","compress":{"reduce_vars":false},"mangle":false,"module":true}: code
+## prints {"mode":"minify","compress":{"reduce_vars":false,"pure_conversions":false},"mangle":false,"module":true}: code
 
 ```
 var log=[];function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(function(){function read(){return 6}return read()+read()}(),function(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}(),nested(!1),nested(!0)),console.log(JSON.stringify(log));
 ```
 
-## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"module":true}: code
+## prints {"mode":"minify","compress":{"defaults":false,"pure_conversions":false},"mangle":false,"module":true}: code
 
 ```
 var log=[];function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(function(){function read(){return 6}return read()+read()}(),function(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}(),nested(!1),nested(!0));console.log(JSON.stringify(log));

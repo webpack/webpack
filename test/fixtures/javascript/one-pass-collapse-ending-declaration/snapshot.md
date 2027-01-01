@@ -127,13 +127,13 @@ var seen=[];function load(name){seen.push(name);return{default:name,y:name+"!"}}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[];function load(name){seen.push(name);return{default:name,y:name+"!"}}setTimeout(function(){console.log(e,k,l,seen)});var w=load("w"),z=w.y;seen.push(z);var k=load("k"),l=k.y,mod=load("x"),value=mod.default,e=value;
+var seen=[];function load(name){return seen.push(name),{default:name,y:name+"!"}}setTimeout(function(){console.log(e,k,l,seen)});var w=load("w"),z=w.y;seen.push(z);var k=load("k"),l=k.y,mod=load("x"),value=mod.default,e=value;
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var seen=[];function load(e){seen.push(e);return{default:e,y:e+"!"}}setTimeout(function(){console.log(e,k,l,seen)});var z=load("w").y;seen.push(z);var k=load("k"),l=k.y,e=load("x").default;
+var seen=[];function load(e){return seen.push(e),{default:e,y:e+"!"}}setTimeout(function(){console.log(e,k,l,seen)});var z=load("w").y;seen.push(z);var k=load("k"),l=k.y,e=load("x").default;
 ```
 
 ## prints {"mode":"copy"}: code

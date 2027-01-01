@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function n(...n){!function(){var n=[];try{for(var r=0;r<arguments.leng",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

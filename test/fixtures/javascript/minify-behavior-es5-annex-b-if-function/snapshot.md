@@ -96,19 +96,19 @@ if(false)function skipped(){return 1}console.log(typeof skipped);try{console.log
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-if(0)function skipped(){return 1}console.log(typeof skipped);try{console.log(skipped())}catch(error){console.log("throw")}if(1)function taken(){return 2}console.log(typeof taken,taken()),console.log(typeof later);if(1)function later(){return 3}console.log(typeof later,later());
+if(0)function skipped(){return 1}console.log(typeof skipped);try{console.log(skipped())}catch(error){console.log("throw")}if(1)function taken(){return 2}if(console.log(typeof taken,taken()),console.log(typeof later),1)function later(){return 3}console.log(typeof later,later());
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-if(0)function e(){return 1}console.log(typeof e);try{console.log(e())}catch(n){console.log("throw")}if(1)function o(){return 2}console.log(typeof o,o()),console.log(typeof t);if(1)function t(){return 3}console.log(typeof t,t());
+if(0)function e(){return 1}console.log(typeof e);try{console.log(e())}catch(n){console.log("throw")}if(1)function o(){return 2}if(console.log(typeof o,o()),console.log(typeof t),1)function t(){return 3}console.log(typeof t,t());
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-if(0)function skipped(){return 1}console.log(typeof skipped);try{console.log(skipped())}catch(error){console.log("throw")}if(1)function taken(){return 2}console.log(typeof taken,taken()),console.log(typeof later);if(1)function later(){return 3}console.log(typeof later,later());
+if(0)function skipped(){return 1}console.log(typeof skipped);try{console.log(skipped())}catch(error){console.log("throw")}if(1)function taken(){return 2}if(console.log(typeof taken,taken()),console.log(typeof later),1)function later(){return 3}console.log(typeof later,later());
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code

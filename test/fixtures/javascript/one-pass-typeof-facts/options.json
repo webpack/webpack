@@ -3,7 +3,8 @@
 		"mode": "minify",
 		"compress": {
 			"toplevel": true,
-			"passes": 2
+			"passes": 2,
+			"pure_conversions": false
 		},
 		"mangle": {
 			"toplevel": true

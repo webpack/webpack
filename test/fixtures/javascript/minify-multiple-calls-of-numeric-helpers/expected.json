@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n(e){return e+1}function o(){return o.caller.length}console.log(5,18),",
+		"contains": "function(){console.log(7)}(),console.log([function(e){return e+1}][0](",
 		"presets": [
 			"default"
 		],
-		"why": "Folding the direct call leaves one escaping reference, so moving the surviving function into the array needs another pass."
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

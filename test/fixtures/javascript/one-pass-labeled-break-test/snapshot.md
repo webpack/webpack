@@ -213,13 +213,13 @@ var n=0;function more(){return n++<6}function third(){return n%3===0}out:while(m
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var n=0;function more(){return n++<6}while(more()&&n%3!=0)console.log("a",n);n=0;while(more()&&n%3==0)console.log("b",n),console.log("c",n);n=0;for(var i=0;i<9&&!(i>3);i++)console.log("d",i),console.log("e");n=0;outer:for(;;)for(;;){if(n++>2)break outer;console.log("f",n)}n=0;while(more()&&n%3==0)console.log("g",n),console.log("h",n);
+var n=0;function more(){return n++<6}for(;more()&&n%3!=0;)console.log("a",n);for(n=0;more()&&n%3==0;)console.log("b",n),console.log("c",n);n=0;for(var i=0;i<9&&!(i>3);i++)console.log("d",i),console.log("e");n=0;outer:for(;;)for(;;){if(n++>2)break outer;console.log("f",n)}for(n=0;more()&&n%3==0;)console.log("g",n),console.log("h",n);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var n=0;function more(){return n++<6}function third(){return n%3==0}while(more()&&!third())console.log("a",n);n=0;while(more()&&third())console.log("b",n),console.log("c",n);n=0;for(var i=0;i<9&&!(i>3);i++)console.log("d",i),console.log("e");n=0;outer:for(;;)for(;;){if(n++>2)break outer;console.log("f",n)}n=0;while(more()&&third())console.log("g",n),console.log("h",n);
+var n=0;function more(){return n++<6}function third(){return n%3==0}for(;more()&&!third();)console.log("a",n);for(n=0;more()&&third();)console.log("b",n),console.log("c",n);n=0;for(var i=0;i<9&&!(i>3);i++)console.log("d",i),console.log("e");n=0;outer:for(;;)for(;;){if(n++>2)break outer;console.log("f",n)}for(n=0;more()&&third();)console.log("g",n),console.log("h",n);
 ```
 
 ## prints {"mode":"copy"}: code

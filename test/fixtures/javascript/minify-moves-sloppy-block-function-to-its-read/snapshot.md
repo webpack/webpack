@@ -188,5 +188,5 @@ throws: Deleting local variable in strict mode (66:12)
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var cases={inBlock:function(){{let n={};return n.x=n,n.x===n}},inCatch:function(){try{throw 0}catch(n){return 1+n}},readOutside:function(){{function n(){return 2}}return n()},readBefore:function(){var n=typeof r;{function r(){return 3}}return n+typeof r},declaredTwice:function(){{{var n=r();function r(){return 4}}function r(){return 5}return n+r()}},inLoop:function(){for(var n=[],r=0;r<2;r++)n.push(r);return n.join()}};for(var name in cases)console.log(name,cases[name]());console.log(delete name);
+var cases={inBlock:function(){let n={};return n.x=n,n.x===n},inCatch:function(){try{throw 0}catch(n){return 1+n}},readOutside:function(){{function n(){return 2}}return n()},readBefore:function(){var n=typeof r;{function r(){return 3}}return n+typeof r},declaredTwice:function(){{{var n=r();function r(){return 4}}function r(){return 5}return n+r()}},inLoop:function(){for(var n=[],r=0;r<2;r++)n.push(r);return n.join()}};for(var name in cases)console.log(name,cases[name]());console.log(delete name);
 ```

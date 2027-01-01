@@ -348,13 +348,13 @@ const log=[];const note=value=>log.push(JSON.stringify(value));function outer(fi
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code
 
 ```
-const log=[],note=e=>log.push(JSON.stringify(e));function outer(e,n){var t,o,r;note(function(){return{root:"object"==typeof this?this:{}}}().root===this),note(function(){return{root:this||{}}}().root===this),note(function(){return{held:this&&this.held}}()),note(function(){return{held:this&&this.held}}()),note(function(){return t=arguments.length}()),note(function(){return o=arguments.length}(5)),note(function e(){return r=typeof e}()),note(function(e){return e.seen=1,e}(this).seen),note([this.held,arguments.length]);return[e,n,t,o,r]}function Built(){note(function(){return[new.target===void 0]}())}note(outer.call({held:9},1,2)),new Built,console.log(log.join());
+const log=[],note=e=>log.push(JSON.stringify(e));function outer(e,n){var t,o,r;return note(function(){return{root:"object"==typeof this?this:{}}}().root===this),note(function(){return{root:this||{}}}().root===this),note(function(){return{held:this&&this.held}}()),note(function(){return{held:this&&this.held}}()),note(function(){return t=arguments.length}()),note(function(){return o=arguments.length}(5)),note(function e(){return r=typeof e}()),note(function(e){return e.seen=1,e}(this).seen),note([this.held,arguments.length]),[e,n,t,o,r]}function Built(){note(function(){return[new.target===void 0]}())}note(outer.call({held:9},1,2)),new Built,console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
 
 ```
-const log=[],note=value=>log.push(JSON.stringify(value));function outer(first,second){var none,one,spelled;note(function(){return{root:"object"==typeof this?this:{}}}().root===this),note(function(){return{root:this||{}}}().root===this),note(function(){return{held:this&&this.held}}()),note(function(){return{held:this&&this.held}}()),note(function(){return none=arguments.length}()),note(function(){return one=arguments.length}(5)),note(function own(){return spelled=typeof own}()),note(function(self){return self.seen=1,self}(this).seen),note([this.held,arguments.length]);return[first,second,none,one,spelled]}function Built(){note(function(){return[new.target===void 0]}())}note(outer.call({held:9},1,2)),new Built,console.log(log.join());
+const log=[],note=value=>log.push(JSON.stringify(value));function outer(first,second){var none,one,spelled;return note(function(){return{root:"object"==typeof this?this:{}}}().root===this),note(function(){return{root:this||{}}}().root===this),note(function(){return{held:this&&this.held}}()),note(function(){return{held:this&&this.held}}()),note(function(){return none=arguments.length}()),note(function(){return one=arguments.length}(5)),note(function own(){return spelled=typeof own}()),note(function(self){return self.seen=1,self}(this).seen),note([this.held,arguments.length]),[first,second,none,one,spelled]}function Built(){note(function(){return[new.target===void 0]}())}note(outer.call({held:9},1,2)),new Built,console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":false,"mangle":{}}: code
@@ -366,13 +366,13 @@ const log=[];const note=e=>log.push(JSON.stringify(e));function outer(e,n){var t
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let log=[],note=e=>log.push(JSON.stringify(e));function outer(e,n){var t,o,r;note(function(){return{root:"object"==typeof this?this:{}}}().root===this),note(function(){return{root:this||{}}}().root===this),note(function(){return{held:this&&this.held}}()),note(function(){return{held:this&&this.held}}()),note(function(){return t=arguments.length}()),note(function(){return o=arguments.length}(5)),note(function e(){return r=typeof e}()),note(function(e){return e.seen=1,e}(this).seen),note([this.held,arguments.length]);return[e,n,t,o,r]}function Built(){note(function(){return[new.target===void 0]}())}note(outer.call({held:9},1,2)),new Built,console.log(log.join());
+let log=[],note=e=>log.push(JSON.stringify(e));function outer(e,n){var t,o,r;return note(function(){return{root:"object"==typeof this?this:{}}}().root===this),note(function(){return{root:this||{}}}().root===this),note(function(){return{held:this&&this.held}}()),note(function(){return{held:this&&this.held}}()),note(function(){return t=arguments.length}()),note(function(){return o=arguments.length}(5)),note(function e(){return r=typeof e}()),note(function(e){return e.seen=1,e}(this).seen),note([this.held,arguments.length]),[e,n,t,o,r]}function Built(){note(function(){return[new.target===void 0]}())}note(outer.call({held:9},1,2)),new Built,console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"keepFnames":true}}: code
 
 ```
-const log=[],note=e=>log.push(JSON.stringify(e));function outer(e,n){var t,o,r;note(function(){return{root:"object"==typeof this?this:{}}}().root===this),note(function(){return{root:this||{}}}().root===this),note(function(){return{held:this&&this.held}}()),note(function(){return{held:this&&this.held}}()),note(function(){return t=arguments.length}()),note(function(){return o=arguments.length}(5)),note(function own(){return r=typeof own}()),note(function(e){return e.seen=1,e}(this).seen),note([this.held,arguments.length]);return[e,n,t,o,r]}function Built(){note(function(){return[new.target===void 0]}())}note(outer.call({held:9},1,2)),new Built,console.log(log.join());
+const log=[],note=e=>log.push(JSON.stringify(e));function outer(e,n){var t,o,r;return note(function(){return{root:"object"==typeof this?this:{}}}().root===this),note(function(){return{root:this||{}}}().root===this),note(function(){return{held:this&&this.held}}()),note(function(){return{held:this&&this.held}}()),note(function(){return t=arguments.length}()),note(function(){return o=arguments.length}(5)),note(function own(){return r=typeof own}()),note(function(e){return e.seen=1,e}(this).seen),note([this.held,arguments.length]),[e,n,t,o,r]}function Built(){note(function(){return[new.target===void 0]}())}note(outer.call({held:9},1,2)),new Built,console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

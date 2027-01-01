@@ -172,7 +172,7 @@ function a(){if(false){var x=1}if(false){var x=2}return x}function b(){var x=2;i
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-function a(){if(0)var f;return f}function b(){return 2}function c(){if(0)var f;return f;var f}function d(f){return f}function e(f){g(()=>1);if(f){var r=1;function a(){}}return[2,r,a]}
+function a(){if(0)var f;return f}function b(){return 2}function c(){if(0)var f;return f;var f}function d(f){return f}function e(f){if(g(()=>1),f){var r=1;function a(){}}return[2,r,a]}
 ```
 
 ## prints {"mode":"copy"}: code

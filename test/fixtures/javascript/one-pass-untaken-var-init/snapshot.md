@@ -148,13 +148,13 @@ function use(value){console.log(value)}if(0){var k=1}else use(k);function inside
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function use(value){console.log(value)}use(void 0),console.log(function(){use(d);var d;return[void 0,void 0,void 0,d]}()),use(w);if(0)var w;else w=2;use(w);
+function use(value){console.log(value)}if(use(void 0),console.log(function(){use(d);var d;return[void 0,void 0,void 0,d]}()),use(w),0)var w;else w=2;use(w);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function use(value){console.log(value)}use(k);var k;function inside(){use(d);var d;return[void 0,void 0,void 0,d]}console.log(inside());function written(){use(w);if(0)var w;else w=2;use(w)}written();
+function use(value){console.log(value)}use(k);var k;function inside(){use(d);var d;return[void 0,void 0,void 0,d]}console.log(inside());function written(){if(use(w),0)var w;else w=2;use(w)}written();
 ```
 
 ## prints {"mode":"copy"}: code

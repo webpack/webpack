@@ -191,19 +191,31 @@ var events=[];var a={toString:function(){events.push("a");return"A"}};var b={toS
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-var events=[],a={toString:function(){events.push(`a`);return`A`}},b={toString:function(){events.push(`b`);return`B`}};function c(){events.push(`c`);return{toString:function(){events.push(`result`);return`C`}}}console.log(`\ud800`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`\udc00`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`𐀀`.concat(a).concat(b,c()).length,events.join(`,`));
+var events=[],a={toString:function(){return events.push(`a`),`A`}},b={toString:function(){return events.push(`b`),`B`}};function c(){return events.push(`c`),{toString:function(){return events.push(`result`),`C`}}}console.log(`\ud800`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`\udc00`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`𐀀`.concat(a).concat(b,c()).length,events.join(`,`));
 ```
 
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-var events=[],a={toString:function(){events.push(`a`);return`A`}},b={toString:function(){events.push(`b`);return`B`}};function c(){events.push(`c`);return{toString:function(){events.push(`result`);return`C`}}}console.log(`\ud800`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`\udc00`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`𐀀`.concat(a).concat(b,c()).length,events.join(`,`));
+var events=[],a={toString:function(){return events.push(`a`),`A`}},b={toString:function(){return events.push(`b`),`B`}};function c(){return events.push(`c`),{toString:function(){return events.push(`result`),`C`}}}console.log(`\ud800`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`\udc00`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`𐀀`.concat(a).concat(b,c()).length,events.join(`,`));
 ```
 
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":false,"module":false,"ecma":2020,"mode":"minify","format":{"templateLiteral":false}}: code
 
 ```
-var events=[],a={toString:function(){events.push("a");return"A"}},b={toString:function(){events.push("b");return"B"}};function c(){events.push("c");return{toString:function(){events.push("result");return"C"}}}console.log("\ud800".concat(a).concat(b,c()).length,events.join(",")),events.length=0,console.log("\udc00".concat(a).concat(b,c()).length,events.join(",")),events.length=0,console.log("𐀀".concat(a).concat(b,c()).length,events.join(","));
+var events=[],a={toString:function(){return events.push("a"),"A"}},b={toString:function(){return events.push("b"),"B"}};function c(){return events.push("c"),{toString:function(){return events.push("result"),"C"}}}console.log("\ud800".concat(a).concat(b,c()).length,events.join(",")),events.length=0,console.log("\udc00".concat(a).concat(b,c()).length,events.join(",")),events.length=0,console.log("𐀀".concat(a).concat(b,c()).length,events.join(","));
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"ecma":2020}: code
+
+```
+var events=[],a={toString:function(){return events.push(`a`),`A`}},b={toString:function(){return events.push(`b`),`B`}};function c(){return events.push(`c`),{toString:function(){return events.push(`result`),`C`}}}console.log(`\ud800`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`\udc00`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`𐀀`.concat(a).concat(b,c()).length,events.join(`,`));
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"ecma":2020}: code
+
+```
+var events=[],a={toString:function(){return events.push(`a`),`A`}},b={toString:function(){return events.push(`b`),`B`}};function c(){return events.push(`c`),{toString:function(){return events.push(`result`),`C`}}}console.log(`\ud800`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`\udc00`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`𐀀`.concat(a).concat(b,c()).length,events.join(`,`));
 ```
 
 ## prints {"mode":"copy"}: code
@@ -219,16 +231,4 @@ console.log("\uDC00".concat(a).concat(b, c()).length, events.join(','));
 events.length = 0;
 console.log("\uD800\uDC00".concat(a).concat(b, c()).length, events.join(','));
 
-```
-
-## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"ecma":2020}: code
-
-```
-var events=[],a={toString:function(){events.push(`a`);return`A`}},b={toString:function(){events.push(`b`);return`B`}};function c(){events.push(`c`);return{toString:function(){events.push(`result`);return`C`}}}console.log(`\ud800`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`\udc00`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`𐀀`.concat(a).concat(b,c()).length,events.join(`,`));
-```
-
-## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"ecma":2020}: code
-
-```
-var events=[],a={toString:function(){events.push(`a`);return`A`}},b={toString:function(){events.push(`b`);return`B`}};function c(){events.push(`c`);return{toString:function(){events.push(`result`);return`C`}}}console.log(`\ud800`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`\udc00`.concat(a).concat(b,c()).length,events.join(`,`)),events.length=0,console.log(`𐀀`.concat(a).concat(b,c()).length,events.join(`,`));
 ```

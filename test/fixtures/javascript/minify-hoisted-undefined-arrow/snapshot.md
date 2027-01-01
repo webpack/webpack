@@ -98,13 +98,13 @@ export function f(){use(()=>x);{let a=g();use(a);return a;var x=h()}tail()}expor
 ## prints {"mode":"minify","module":true,"ecma":2020,"compress":{"ecma":2020},"mangle":true}: code
 
 ```
-export function f(){use(()=>e);{let t=g();return use(t),t;var e}}export function longName(){use(()=>e);{let t=g();return use(t),t;var e}}
+export function f(){use(()=>e);let t=g();return use(t),t;var e}export function longName(){use(()=>e);let t=g();return use(t),t;var e}
 ```
 
 ## prints {"mode":"minify","module":true,"ecma":2020,"compress":{"ecma":2020},"mangle":false}: code
 
 ```
-export function f(){use(()=>x);{let a=g();return use(a),a;var x}}export function longName(){use(()=>{});{let a=g();return use(a),a}}
+export function f(){use(()=>x);let a=g();return use(a),a;var x}export function longName(){use(()=>{});let a=g();return use(a),a}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -80,25 +80,25 @@ var tail={toString:function(){console.log("convert");return"object"}};function v
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":false,"pure_getters":false,"pure_conversions":false},"mangle":false}: code
 
 ```
-var tail={toString:function(){console.log("convert");return"object"}};function value(){console.log("prefix");return"known"}value()+"",console.log("then"),console.log(tail);
+var tail={toString:function(){return console.log("convert"),"object"}};function value(){return console.log("prefix"),"known"}value()+"",console.log("then"),console.log(tail);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":false,"pure_getters":false,"pure_conversions":false},"mangle":true}: code
 
 ```
-var tail={toString:function(){console.log("convert");return"object"}};function value(){console.log("prefix");return"known"}value()+"",console.log("then"),console.log(tail);
+var tail={toString:function(){return console.log("convert"),"object"}};function value(){return console.log("prefix"),"known"}value()+"",console.log("then"),console.log(tail);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"unsafe":false,"pure_getters":false,"pure_conversions":false},"mangle":false}: code
 
 ```
-console.log("prefix"),console.log("then"),console.log({toString:function(){console.log("convert");return"object"}});
+console.log("prefix"),console.log("then"),console.log({toString:function(){return console.log("convert"),"object"}});
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"unsafe":false,"pure_getters":false,"pure_conversions":false},"mangle":true}: code
 
 ```
-console.log("prefix"),console.log("then"),console.log({toString:function(){console.log("convert");return"object"}});
+console.log("prefix"),console.log("then"),console.log({toString:function(){return console.log("convert"),"object"}});
 ```
 
 ## prints {"mode":"copy"}: code

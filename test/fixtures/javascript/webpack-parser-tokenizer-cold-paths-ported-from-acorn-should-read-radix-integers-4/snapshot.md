@@ -23,7 +23,7 @@ var x = 0b101n;
 ## prints {"mode":"minify"}: code
 
 ```
-var x=0b101n;
+var x=5n;
 ```
 
 ## prints {"mode":"copy"}: code

@@ -32,7 +32,7 @@ typeof x!=="undefined"&&y;
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-typeof x<"u"&&y;
+"u">typeof x&&y;
 ```
 
 ## prints {"mode":"copy"}: code

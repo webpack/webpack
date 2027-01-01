@@ -1,18 +1,18 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "function(){o+=3,o>10||(o*=2)}(l(1),l(2)),console.log(o),function",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
-	},
-	{
 		"relation": "idempotence",
 		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "o=1+o,console.log(o),l(o),l(\"extra\"),o++,console.log(o),function(){o+=",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

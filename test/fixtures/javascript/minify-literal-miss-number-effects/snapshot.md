@@ -187,7 +187,7 @@ var trace=[];function side(){trace.push("item");return 2}function key(){trace.pu
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var trace=[];function side(){return trace.push("item"),2}function key(){trace.push("key");return"absent"}console.log(void side()+1,[1][trace.push("computed"),"absent"]+1),console.log([1][key()]+1,[1].__proto__===Array.prototype);var proto={valueOf:function(){return trace.push("proto"),5}};console.log({__proto__:proto}.__proto__+1),Array.prototype.present=7,console.log([1].present+1),delete Array.prototype.present,console.log(trace.join(","));
+var trace=[];function side(){return trace.push("item"),2}function key(){return trace.push("key"),"absent"}console.log(void side()+1,[1][trace.push("computed"),"absent"]+1),console.log([1][key()]+1,[1].__proto__===Array.prototype);var proto={valueOf:function(){return trace.push("proto"),5}};console.log({__proto__:proto}.__proto__+1),Array.prototype.present=7,console.log([1].present+1),delete Array.prototype.present,console.log(trace.join(","));
 ```
 
 ## prints {"mode":"copy"}: code

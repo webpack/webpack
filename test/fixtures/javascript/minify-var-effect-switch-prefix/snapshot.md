@@ -201,13 +201,13 @@ var events=[];function effect(){events.push("effect");return 0}var left={valueOf
 ## prints {"mode":"minify","compress":{"inline":false,"reduce_funcs":false},"mangle":false,"ecma":2020}: code
 
 ```
-var events=[];function effect(){return events.push(`effect`),0}var left={valueOf:function(){return events.push(`left`),8}},right={valueOf:function(){return events.push(`right`),4}};function first(){if(effect(),`Bar`+(left+right)/4===0)return missing;return`first`}function second(){var sum=left+right;return effect(),`Bar`+sum/4===0?missing:`second`}console.log(first(),events.join(`,`)),events=[],console.log(second(),events.join(`,`));
+var events=[];function effect(){return events.push(`effect`),0}var left={valueOf:function(){return events.push(`left`),8}},right={valueOf:function(){return events.push(`right`),4}};function first(){return(effect(),`Bar`+(left+right)/4===0)?missing:`first`}function second(){var sum=left+right;return effect(),`Bar`+sum/4===0?missing:`second`}console.log(first(),events.join(`,`)),events=[],console.log(second(),events.join(`,`));
 ```
 
 ## prints {"mode":"minify","compress":{"inline":false,"reduce_funcs":false},"mangle":true,"ecma":2020}: code
 
 ```
-var events=[];function effect(){return events.push(`effect`),0}var left={valueOf:function(){return events.push(`left`),8}},right={valueOf:function(){return events.push(`right`),4}};function first(){if(effect(),`Bar`+(left+right)/4===0)return missing;return`first`}function second(){var e=left+right;return effect(),`Bar`+e/4===0?missing:`second`}console.log(first(),events.join(`,`)),events=[],console.log(second(),events.join(`,`));
+var events=[];function effect(){return events.push(`effect`),0}var left={valueOf:function(){return events.push(`left`),8}},right={valueOf:function(){return events.push(`right`),4}};function first(){return(effect(),`Bar`+(left+right)/4===0)?missing:`first`}function second(){var e=left+right;return effect(),`Bar`+e/4===0?missing:`second`}console.log(first(),events.join(`,`)),events=[],console.log(second(),events.join(`,`));
 ```
 
 ## prints {"mode":"copy"}: code

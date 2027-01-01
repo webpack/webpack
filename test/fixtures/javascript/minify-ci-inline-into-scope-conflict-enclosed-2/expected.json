@@ -1,10 +1,10 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "same_name();return",
+		"relation": "idempotence",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "The first pass exposes a direct call to the retained indirection helper after folding the outer call; the next parse moves the helper loop into that call."
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	}
 ]

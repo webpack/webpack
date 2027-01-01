@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "i){for(var n=0;n<2&&30>n;n++)l.push(\"note {calls.push('block')} ",
+		"contains": "i){for(var n=0;n<2&&n<30;n++)l.push(\"note {calls.push('block')} end\")}",
 		"presets": [
 			"default"
 		],

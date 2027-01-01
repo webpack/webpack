@@ -14,7 +14,7 @@ const expectAnnotation = (compiler) => {
 					// The minifier strips annotations unless the library defaults ask it
 					// not to; asserted on the asset, which needs no `node:module`.
 					expect(assets["bundle0.mjs"].source()).toMatch(
-						/\/\*#__PURE__\*\/\w+\(/
+						/\/\*#__PURE__\*\/(?:function )?\w+\(/
 					);
 				}
 			);

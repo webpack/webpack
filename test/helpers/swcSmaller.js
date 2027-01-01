@@ -10,25 +10,15 @@
 const SWC_SMALLER_BY_REASON = [
 	[
 		"real-world code, where no one transform above accounts for half the gap: several cut opposite ways, or the rival restructures the program too far for a token diff to attribute",
-		[
-			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
-			"swc minifier: fixture/issues/moment/1/input.js"
-		]
+		[]
 	],
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than swc's: `,` where swc keeps `;` between statements, operand order, `{0}` for an empty body",
-		[
-			"swc minifier: fixture/issues/react-autowhatever/1/input.js",
-			"swc minifier: fixture/next/cryptojs/input.js",
-			"swc minifier: fixture/projects/jquery/24/input.js"
-		]
+		[]
 	],
 	[
 		"swc inlines a function into its call site, where terser keeps the call: one used once, a small one used a few times, or an IIFE unwrapped into statements",
-		[
-			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
-			"swc minifier: fixture/issues/2011/actual/input.js"
-		]
+		[]
 	],
 	[
 		"swc writes a variable's value at its one read and drops the variable, an alias of another binding or an assignment folded into its next read included",
@@ -78,7 +68,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"both outputs already remove the caller that supplies three arguments, so reading caller.arguments throws; swc also moves the named callee into its call and gzips one byte smaller",
-		["terser compress: issue-2719/warn"]
+		[]
 	],
 	[
 		"swc prints a parameter for an `arguments` index read after one the call did not pass, whose getter on `Object.prototype` may delete that index; webpack keeps the read",
@@ -94,7 +84,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc turns guarded assignments into short-circuit expressions that combine with following statements or returns; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
-		["swc minifier: fixture/issues/firebase/dist/1/input.js"]
+		[]
 	],
 	[
 		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new` even where no `eval` can bind `Error`; `arguments.length!==2` stays strict, as reading an unwritten `arguments.length` as a number measured +2 B gzip on the 21 bundles",
@@ -102,7 +92,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"webpack's shorter guards print 4 B raw less and gzip 1 to 3 B bigger on its own output before, in both; the edits of that round save 3.8 KB gzip over the packages",
-		["swc minifier: fixture/issues/2558/1/input.js"]
+		[]
 	]
 ];
 

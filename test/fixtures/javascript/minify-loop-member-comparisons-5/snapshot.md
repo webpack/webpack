@@ -155,13 +155,25 @@ export function Nj(a){a:for(;;){for(;null===a.sibling;){if(null===a.return||Mj(a
 ## prints {"compress":{"defaults":true,"toplevel":true,"passes":1},"mangle":false,"mode":"minify"}: code
 
 ```
-export function Nj(a){a:for(;;){for(;null===a.sibling;){if(null===a.return||Mj(a.return))return null;a=a.return}for(a.sibling.return=a.return,a=a.sibling;5!==a.tag&&6!==a.tag&&18!==a.tag;){if(2&a.flags||null===a.child||4===a.tag)continue a;a.child.return=a,a=a.child}if(!(2&a.flags))return a.stateNode}}
+export function Nj(a){a:for(;;){for(;a.sibling===null;){if(a.return===null||Mj(a.return))return null;a=a.return}for(a.sibling.return=a.return,a=a.sibling;a.tag!==5&&a.tag!==6&&a.tag!==18;){if(2&a.flags||a.child===null||a.tag===4)continue a;a.child.return=a,a=a.child}if(!(2&a.flags))return a.stateNode}}
 ```
 
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-export function Nj(r){r:for(;;){for(;null===r.sibling;){if(null===r.return||Mj(r.return))return null;r=r.return}for(r.sibling.return=r.return,r=r.sibling;5!==r.tag&&6!==r.tag&&18!==r.tag;){if(2&r.flags||null===r.child||4===r.tag)continue r;r.child.return=r,r=r.child}if(!(2&r.flags))return r.stateNode}}
+export function Nj(r){r:for(;;){for(;r.sibling===null;){if(r.return===null||Mj(r.return))return null;r=r.return}for(r.sibling.return=r.return,r=r.sibling;r.tag!==5&&r.tag!==6&&r.tag!==18;){if(2&r.flags||r.child===null||r.tag===4)continue r;r.child.return=r,r=r.child}if(!(2&r.flags))return r.stateNode}}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
+
+```
+export function Nj(a){a:for(;;){for(;a.sibling===null;){if(a.return===null||Mj(a.return))return null;a=a.return}for(a.sibling.return=a.return,a=a.sibling;a.tag!==5&&a.tag!==6&&a.tag!==18;){if(2&a.flags||a.child===null||a.tag===4)continue a;a.child.return=a,a=a.child}if(!(2&a.flags))return a.stateNode}}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true}: code
+
+```
+export function Nj(a){a:for(;;){for(;a.sibling===null;){if(a.return===null||Mj(a.return))return null;a=a.return}for(a.sibling.return=a.return,a=a.sibling;a.tag!==5&&a.tag!==6&&a.tag!==18;){if(2&a.flags||a.child===null||a.tag===4)continue a;a.child.return=a,a=a.child}if(!(2&a.flags))return a.stateNode}}
 ```
 
 ## prints {"mode":"copy"}: code
@@ -185,16 +197,4 @@ export function Nj(a) {
     }
 }
 
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
-
-```
-export function Nj(a){a:for(;;){for(;null===a.sibling;){if(null===a.return||Mj(a.return))return null;a=a.return}for(a.sibling.return=a.return,a=a.sibling;5!==a.tag&&6!==a.tag&&18!==a.tag;){if(2&a.flags||null===a.child||4===a.tag)continue a;a.child.return=a,a=a.child}if(!(2&a.flags))return a.stateNode}}
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true}: code
-
-```
-export function Nj(a){a:for(;;){for(;null===a.sibling;){if(null===a.return||Mj(a.return))return null;a=a.return}for(a.sibling.return=a.return,a=a.sibling;5!==a.tag&&6!==a.tag&&18!==a.tag;){if(2&a.flags||null===a.child||4===a.tag)continue a;a.child.return=a,a=a.child}if(!(2&a.flags))return a.stateNode}}
 ```

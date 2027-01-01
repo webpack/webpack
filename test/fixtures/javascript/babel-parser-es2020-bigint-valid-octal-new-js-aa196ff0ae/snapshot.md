@@ -18,6 +18,12 @@ Program[0,9] sourceType="module"
 0o16432n;
 ```
 
+## prints {"mode":"minify"}: code
+
+```
+7450n;
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

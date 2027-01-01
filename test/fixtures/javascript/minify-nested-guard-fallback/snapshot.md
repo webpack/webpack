@@ -79,13 +79,13 @@ function select(a,b){if(a){if(b())return a.value}return null}function check(){co
 ## prints {"mode":"minify","compress":{},"ecma":2020,"mangle":false}: code
 
 ```
-function select(a,b){return a&&b()?a.value:null}function check(){console.log(`check`);return!0}console.log(select(null,check),select({value:3},check));
+function select(a,b){return a&&b()?a.value:null}function check(){return console.log(`check`),!0}console.log(select(null,check),select({value:3},check));
 ```
 
 ## prints {"mode":"minify","compress":{},"ecma":2020}: code
 
 ```
-function select(e,c){return e&&c()?e.value:null}function check(){console.log(`check`);return!0}console.log(select(null,check),select({value:3},check));
+function select(e,c){return e&&c()?e.value:null}function check(){return console.log(`check`),!0}console.log(select(null,check),select({value:3},check));
 ```
 
 ## prints {"mode":"copy"}: code

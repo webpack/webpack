@@ -117,7 +117,7 @@ function walk(item){var more=function(value){var next=value.next;return next&&ne
 ## prints {"mode":"minify","compress":{"defaults":false,"collapse_vars":true,"evaluate":true,"inline":3,"join_vars":true,"loops":true,"reduce_vars":true,"sequences":true,"side_effects":true,"unused":true},"mangle":false}: code
 
 ```
-function walk(item){for(var next;(next=item.next)&&next.start!==next.end;)item=item.next;return item}var root={get next(){console.log("read");return{start:1,end:2}}};console.log(walk(root).start,walk({start:3}).start);
+function walk(item){for(var next;(next=item.next)&&next.start!==next.end;)item=item.next;return item}var root={get next(){return console.log("read"),{start:1,end:2}}};console.log(walk(root).start,walk({start:3}).start);
 ```
 
 ## prints {"mode":"copy"}: code

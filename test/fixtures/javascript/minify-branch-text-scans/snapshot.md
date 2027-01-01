@@ -427,13 +427,13 @@ if(a)b(`x${c}y${d}`,e);else f();if(a)b(`x${{}.p}`,e);else f();if(a)b(/,[/\]]\//g
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-a?b(`x${c}y${d}`,e):f(),a?b(`x${{}.p}`,e):f(),a?b(/,[/\]]\//g,e):f(),a?b(x++/2,e):f(),a?b(x.y/2,e):f(),a?b(g()/2,e):f();if(a)for(b in/x/)b(c,e);else f();a?b("object",e):f(),a?b(++x,e):f(),a?b("s,t"+c):f(),a?b(c,e):f(),a?b(c,e):f();if(x==null)y("a,b","c]");if(x==null)y("t");if(x==null)y([c,d]);if(x==null)y(c?d:e);if(x==null)y=1;if(x==null)y(),z();a?b("it's",e):f(),a?b(function(){if(c)/x/.exec(d)},e):f(),a?(b(),c()):f(),a?(b(),c()):f(),x=(a(),b)?d:c,x=(a("p,q"),e,f,b)?d:c,x=(a("p"),b)?d:c,x=(a(),--b)?d:c,a(),b?d():c();function r(){return a("p,q"),e,f,b?d:c}function s(){return a(),--b?d:c}if(x==null)y("${p}",'"');
+if(a?b(`x${c}y${d}`,e):f(),a?b(`x${{}.p}`,e):f(),a?b(/,[/\]]\//g,e):f(),a?b(x++/2,e):f(),a?b(x.y/2,e):f(),a?b(g()/2,e):f(),a)for(b in/x/)b(c,e);else f();if(a?b("object",e):f(),a?b(++x,e):f(),a?b("s,t"+c):f(),a?b(c,e):f(),a?b(c,e):f(),x==null)y("a,b","c]");if(x==null)y("t");if(x==null)y([c,d]);if(x==null)y(c?d:e);if(x==null)y=1;if(x==null)y(),z();a?b("it's",e):f(),a?b(function(){if(c)/x/.exec(d)},e):f(),a?(b(),c()):f(),a?(b(),c()):f(),x=(a(),b)?d:c,x=(a("p,q"),e,f,b)?d:c,x=(a("p"),b)?d:c,x=(a(),--b)?d:c,a(),b?d():c();function r(){return a("p,q"),e,f,b?d:c}function s(){return a(),--b?d:c}if(x==null)y("${p}",'"');
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
 
 ```
-a?b(`x${c}y${d}`,e):f(),a?b(`x${{}.p}`,e):f(),a?b(/,[/\]]\//g,e):f(),a?b(x++/2,e):f(),a?b(x.y/2,e):f(),a?b(g()/2,e):f();if(a)for(b in/x/)b(c,e);else f();function r(){return a(`p,q`),e,f,b?d:c}function s(){return a(),--b?d:c}a?b(`object`,e):f(),a?b(++x,e):f(),a?b(`s,t`+c):f(),a?b(c,e):f(),a?b(c,e):f(),x??y(`a,b`,`c]`),x??y(`t`),x??y([c,d]),x??y(c?d:e),x??(y=1),x??(y(),z()),a?b(`it's`,e):f(),a?b(function(){if(c)/x/.exec(d)},e):f(),a?(b(),c()):f(),a?(b(),c()):f(),x=(a(),b)?d:c,x=(a(`p,q`),e,f,b)?d:c,x=(a(`p`),b)?d:c,x=(a(),--b)?d:c,a(),b?d():c(),x??y("${p}",`"`);
+if(a?b(`x${c}y${d}`,e):f(),a?b(`x${{}.p}`,e):f(),a?b(/,[/\]]\//g,e):f(),a?b(x++/2,e):f(),a?b(x.y/2,e):f(),a?b(g()/2,e):f(),a)for(b in/x/)b(c,e);else f();function r(){return a(`p,q`),e,f,b?d:c}function s(){return a(),--b?d:c}a?b(`object`,e):f(),a?b(++x,e):f(),a?b(`s,t`+c):f(),a?b(c,e):f(),a?b(c,e):f(),x??y(`a,b`,`c]`),x??y(`t`),x??y([c,d]),x??y(c?d:e),x??(y=1),x??(y(),z()),a?b(`it's`,e):f(),a?b(function(){if(c)/x/.exec(d)},e):f(),a?(b(),c()):f(),a?(b(),c()):f(),x=(a(),b)?d:c,x=(a(`p,q`),e,f,b)?d:c,x=(a(`p`),b)?d:c,x=(a(),--b)?d:c,a(),b?d():c(),x??y("${p}",`"`);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020,"format":{"comments":"all"}}: code
@@ -441,7 +441,7 @@ a?b(`x${c}y${d}`,e):f(),a?b(`x${{}.p}`,e):f(),a?b(/,[/\]]\//g,e):f(),a?b(x++/2,e
 ```
 // A branch printed into `?:` is scanned for a comma outside brackets, past
 // strings, templates, regular expressions and comments.
-if(a)b(`x${c}y${d}`,e);else f();a?b(`x${{}.p}`,e):f(),a?b(/,[/\]]\//g,e):f(),a?b(x++/2,e):f(),a?b(x.y/2,e):f(),a?b(g()/2,e):f();if(a)for(b in/x/)b(c,e);else f();a?b(`object`,e):f(),a?b(++x,e):f(),a?b(`s,t`+c):f(),a?b(/* c */c,e):f();if(a)b(c,// d
+if(a)b(`x${c}y${d}`,e);else f();if(a?b(`x${{}.p}`,e):f(),a?b(/,[/\]]\//g,e):f(),a?b(x++/2,e):f(),a?b(x.y/2,e):f(),a?b(g()/2,e):f(),a)for(b in/x/)b(c,e);else f();a?b(`object`,e):f(),a?b(++x,e):f(),a?b(`s,t`+c):f(),a?b(/* c */c,e):f();if(a)b(c,// d
 e);else f();
 // The nullish form parenthesizes what may bind looser than `??`.
 if(x==null)y(`a,b`,`c]`);x??y(`t`),x??y([c,d]),x??y(c?d:e),x??(y=1),x??(y(),z()),a?b(`it's`,e):f(),a?b(function(){if(c)/x/.exec(d)},e):f(),a?(b(),c()):f();if(a)b(),c();else f();
