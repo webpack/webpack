@@ -140,7 +140,8 @@ describe("ModuleGraph", () => {
 
 			expect(moduleGraph.getIssuer(module)).toBe(issuer);
 			expect(moduleGraph.getProfile(module)).toBe(profile);
-			expect(moduleGraph._moduleMap.has(bare)).toBe(false);
+			expect(moduleGraph.getIssuer(bare)).toBeUndefined();
+			expect(moduleGraph.getProfile(bare)).toBeUndefined();
 		});
 	});
 

@@ -544,13 +544,13 @@ describe("ChunkGraph", () => {
 			previous.setModuleHashes(module, "main", "abcdef", "abc");
 			current._copyModuleHashes(previous, module, undefined);
 			current.setModuleHashes(module, "other", "123456", "123");
-			current.setModuleHashes(module, "main", "fedcba", "fed");
+			current.setModuleHashes(module, "main", "987654", "987");
 			expect(current.getModuleHash(module, "other")).toBe("123456");
-			expect(current.getModuleHash(module, "main")).toBe("fedcba");
+			expect(current.getModuleHash(module, "main")).toBe("987654");
 			expect(previous.hasModuleHashes(module, "other")).toBeFalsy();
 			expect(previous.getModuleHash(module, "main")).toBe("abcdef");
 			previous.setModuleHashes(module, "main", "aaaaaa", "aaa");
-			expect(current.getModuleHash(module, "main")).toBe("fedcba");
+			expect(current.getModuleHash(module, "main")).toBe("987654");
 		});
 	});
 
