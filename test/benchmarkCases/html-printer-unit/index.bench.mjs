@@ -14,6 +14,9 @@
 // walk` is what printing costs on that shape and `minify - beautify` is what the
 // rewrites cost on top of serializing. Visitor cost is
 // `html-parser-unit`'s.
+//
+// A copy prints no node and without an edit costs what `walk` does, so it runs
+// over one document, with a visitor replacing every text.
 
 import { createRequire } from "module";
 
@@ -25,7 +28,8 @@ const require = createRequire(import.meta.url);
 /** @type {typeof syntax} */
 const {
 	SourceProcessor,
-	compressionPlugin
+	compressionPlugin,
+	parser: { NodeType }
 } = require("../../../lib/html/syntax.js");
 
 // No large real-world HTML ships in the repo, so generate a deterministic
@@ -161,8 +165,9 @@ const FIXTURES = [
  * @returns {void}
  */
 export default (bench) => {
-	// Wide sibling lists and disjoint ranges that must stay as written.
+	// A whole document, wide sibling lists and disjoint ranges that must stay as written.
 	for (const [name, source] of [
+		["document", FIXTURES[0][1]],
 		[
 			"sibling comments",
 			`<main>${"<i>x</i><!-- drop -->".repeat(8000)}</main>`
@@ -200,4 +205,11 @@ export default (bench) => {
 			new SourceProcessor().process(source, { ...options, mode: "minify" });
 		});
 	}
+
+	const [, page] = FIXTURES[0];
+	bench.add('unit benchmark "html-printer-unit", copy (document)', () => {
+		new SourceProcessor()
+			.use({ [NodeType.Text]: (path) => path.replaceText("text") })
+			.process(page, { mode: "copy" });
+	});
 };

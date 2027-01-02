@@ -16,18 +16,26 @@
 // printing and the map cost on that shape and `minify - beautify` is what the
 // transforms cost on top of serializing. Visitor cost is
 // `css-parser-unit`'s.
+//
+// A copy prints no node and without an edit costs what `walk` does, so it runs
+// over one stylesheet, with a visitor replacing every declaration. The plugins a print loads for
+// some options only run on sources that give them work.
 
 import fs from "fs";
 import { createRequire } from "module";
 import { fileURLToPath } from "url";
 
 /** @import syntax from "../../../lib/css/syntax.js" */
+/** @import { CssProcessOptions } from "../../../lib/css/syntax-parser.js" */
 /** @import { Bench } from "tinybench" */
 
 const require = createRequire(import.meta.url);
 
 /** @type {typeof syntax} */
-const { SourceProcessor } = require("../../../lib/css/syntax.js");
+const {
+	SourceProcessor,
+	parser: { NodeType }
+} = require("../../../lib/css/syntax.js");
 
 // Real-world ~1.9 MiB minified stylesheet (Tailwind), shared with the
 // `css/large` configCase and the parser benchmark.
@@ -119,6 +127,33 @@ const FIXTURES = [
 	]
 ];
 
+// Values, selectors and properties older browsers need written another way, and
+// the names and queries the other plugins replace.
+const MODERN = (() => {
+	let s =
+		"@custom-media --wide (width >= 600px);@custom-selector :--link a,area;";
+	for (let i = 0; i < 1000; i++) {
+		s += `@keyframes fade-in-${i}{from{opacity:0}to{opacity:1}}`;
+		s += `.m-${i}{inset:0;color:oklch(60% .1 ${
+			i % 360
+		});user-select:none;animation:fade-in-${i} 1s;&:hover{color:rgb(0 0 0/50%)}}`;
+		s += `@media (--wide){.m-${i} :--link{mask-image:none;width:${i}px}}`;
+	}
+	return s;
+})();
+
+/** @type {[string, CssProcessOptions][]} name, options */
+const PLUGIN_RUNS = [
+	["no option", {}],
+	[
+		"lowered and prefixed",
+		{ environment: { browsers: ["chrome 80", "safari 13", "firefox 78"] } }
+	],
+	["custom media", { transforms: { customMedia: true } }],
+	["custom selectors", { transforms: { customSelectors: true } }],
+	["renamed keyframes", { transforms: { renameKeyframes: true } }]
+];
+
 /**
  * @param {Bench} bench bench
  * @returns {void}
@@ -140,5 +175,26 @@ export default (bench) => {
 				source: "in.css"
 			});
 		});
+	}
+
+	bench.add('unit benchmark "css-printer-unit", copy (tailwind)', () => {
+		new SourceProcessor()
+			.use({
+				[NodeType.Declaration]: (path) => path.replaceText("color:red")
+			})
+			.process(TAILWIND, { mode: "copy", source: "in.css" });
+	});
+
+	for (const [name, options] of PLUGIN_RUNS) {
+		bench.add(
+			`unit benchmark "css-printer-unit", minify (modern rules, ${name})`,
+			() => {
+				new SourceProcessor().process(MODERN, {
+					...options,
+					mode: "minify",
+					source: "in.css"
+				});
+			}
+		);
 	}
 };
