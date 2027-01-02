@@ -20,9 +20,8 @@ module.exports = {
 				// Do not read the ordinary size or iterator first: both would fill
 				// an exposed lazy view and hide this compatibility regression.
 				expect(Map.prototype.has.call(timestamps, file)).toBe(true);
-				expect(
-					Map.prototype.get.call(timestamps, file) === timestamps.get(file)
-				).toBe(true);
+				const get = /** @type {typeof timestamps.get} */ (Map.prototype.get);
+				expect(get.call(timestamps, file)).toBe(timestamps.get(file));
 				if (typeof structuredClone === "function") {
 					const clone = structuredClone(timestamps);
 					expect(clone.get(file)).toEqual(timestamps.get(file));
