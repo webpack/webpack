@@ -6574,6 +6574,7 @@ describe("optimization.minimize", () => {
 				).apply(
 					/** @type {Compiler} */ ({
 						options: normalized,
+						platform: {},
 						hooks: { compilation: new SyncHook(["compilation", "params"]) }
 					})
 				);

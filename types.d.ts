@@ -31770,6 +31770,11 @@ declare interface PlatformTargetProperties {
 	 * universal ESM target spanning both web and node (target `"universal"` or `["web", "node"]`)
 	 */
 	universal?: null | boolean;
+
+	/**
+	 * browsers the output is for (`["chrome 120", ...]`), those of browserslist's `defaults` when the target names none
+	 */
+	browsers?: string[];
 }
 declare interface PoolStats {
 	/**
@@ -44695,6 +44700,15 @@ declare namespace exports {
 		export { AssetModulesPlugin };
 	}
 	export namespace json {
+		export function jsonMinify(input: {
+			[index: string]: string | Buffer;
+		}): Promise<{ code: string }>;
+		export namespace jsonMinify {
+			export let supportsWorkerThreads: () => boolean;
+			export let getMinPoolInputSize: () => number;
+			export let getTypes: () => string[];
+			export let filter: (name: string) => boolean;
+		}
 		export { JsonModulesPlugin };
 	}
 	export namespace css {

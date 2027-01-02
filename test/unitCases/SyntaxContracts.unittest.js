@@ -93,7 +93,7 @@ const CONTRACTS = [
 	[
 		"jsonMinify",
 		{
-			minify: require("../../lib/json/json-minify"),
+			minify: webpack.json.jsonMinify,
 			file: "../../lib/json/json-minify",
 			type: "json",
 			threads: true,
