@@ -17,6 +17,7 @@ module.exports = {
 			several: ["pkg/lang", "plain"],
 			mixed: [path.join(__dirname, "node_modules/pkg/cjs"), "plain"],
 			fallback: [path.join(__dirname, "src/lang"), "pkg/lang"],
+			overlapping: [path.join(__dirname, "src/lang"), "overlap/lang"],
 			directory: path.join(__dirname, "node_modules/pkg/cjs")
 		},
 		extensionAlias: { ".js": [".ts", ".js"] }

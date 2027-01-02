@@ -79,6 +79,21 @@ it("should fall back from a directory to a package in an alias", () => {
 	expect(mapped("./b")).toBe("cjs b");
 });
 
+it("should not take a file of the directory the filters reject from the package", async () => {
+	const load = name => import(/* webpackExclude: /src.lang/ */ `overlapping/${name}`);
+	await expect(load("js")).rejects.toThrow(/Cannot find module/);
+	expect((await load("only")).default).toBe("overlap only");
+	const include = name => import(/* webpackInclude: /overlap/ */ `overlapping/${name}`);
+	await expect(include("js")).rejects.toThrow(/Cannot find module/);
+	expect((await include("only")).default).toBe("overlap only");
+});
+
+it("should find a single file the search skips", () => {
+	const context = require.context("hidden", true);
+	expect(context.keys().sort()).toEqual(["./a", "./public"]);
+	expect(context("./public")).toBe("hidden");
+});
+
 it("should apply ContextExclusionPlugin to single files and patterns", () => {
 	expect(require.context("excluded", true).keys()).toEqual(["./kept"]);
 });
