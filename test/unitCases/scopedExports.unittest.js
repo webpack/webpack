@@ -141,18 +141,6 @@ describe("scoped exports", () => {
 		});
 	}
 
-	it("should read the browsers of targets with config.getTargetsBrowsers", () => {
-		const { getTargetsBrowsers } = webpack.config;
-
-		expect(
-			getTargetsBrowsers(
-				["web", "browserslist:chrome 120", "browserslist:ie 11, chrome 120"],
-				__dirname
-			)
-		).toEqual(["chrome 120", "ie 11"]);
-		expect(getTargetsBrowsers(["web"], __dirname)).toBeUndefined();
-	});
-
 	it("should keep the lib root shim pointing at util.RequestShortener", () => {
 		expect(require("../../lib/RequestShortener")).toBe(
 			webpack.util.RequestShortener

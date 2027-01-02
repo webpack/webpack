@@ -32371,6 +32371,11 @@ declare interface PlatformTargetProperties {
 	 * universal ESM target spanning both web and node (target `"universal"` or `["web", "node"]`)
 	 */
 	universal?: null | boolean;
+
+	/**
+	 * browsers the output is for (`["chrome 120", ...]`), those of browserslist's `defaults` when the target names none
+	 */
+	browsers?: string[];
 }
 declare interface PoolStats {
 	/**
@@ -44740,10 +44745,6 @@ declare namespace exports {
 			options: WebpackOptionsNormalized,
 			compilerIndex?: number
 		) => ResolvedOptionsDefaults;
-		export const getTargetsBrowsers: (
-			targets: string[],
-			context: string
-		) => undefined | string[];
 		export { PlatformPlugin, WebpackOptionsApply };
 	}
 	export namespace dependencies {

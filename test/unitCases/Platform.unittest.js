@@ -1,5 +1,8 @@
 "use strict";
 
+const path = require("path");
+const webpack = require("../..");
+
 const { applyWebpackOptionsDefaults, getNormalizedWebpackOptions } =
 	require("../..").config;
 
@@ -41,6 +44,76 @@ describe("platform", () => {
 
 		it("is false for a node-only target", () => {
 			expect(getPlatform("node").universal).toBe(false);
+		});
+	});
+
+	describe("browsers", () => {
+		const fixtures = path.resolve(__dirname, "../fixtures/browserslist");
+
+		/**
+		 * @param {Configuration["target"]} target target option
+		 * @param {string=} context context directory
+		 * @param {Partial<PlatformTargetProperties>=} platform what `PlatformPlugin` sets
+		 * @returns {PlatformTargetProperties} platform of a compiler
+		 */
+		const getCompilerPlatform = (
+			target,
+			context = path.parse(__dirname).root,
+			platform = undefined
+		) =>
+			webpack({
+				context,
+				entry: "./index.js",
+				target,
+				// No target has none to infer these from.
+				output: { chunkFormat: "array-push", chunkLoading: "jsonp" },
+				plugins: platform ? [new webpack.config.PlatformPlugin(platform)] : []
+			}).platform;
+
+		const defaults = expect.arrayContaining([
+			expect.stringMatching(/^chrome /),
+			expect.stringMatching(/^firefox /),
+			expect.stringMatching(/^op_mini /)
+		]);
+
+		it("should be those the target names", () => {
+			expect(
+				getCompilerPlatform([
+					"web",
+					"browserslist:chrome 120",
+					"browserslist:ie 11, chrome 120"
+				]).browsers
+			).toEqual(["chrome 120", "ie 11"]);
+		});
+
+		it("should be those of the project's config when the target names none", () => {
+			expect(
+				getCompilerPlatform("web", path.join(fixtures, "default")).browsers
+			).toEqual(["chrome 120"]);
+		});
+
+		it("should be browserslist's defaults when nothing names any", () => {
+			expect(getCompilerPlatform("web").browsers).toEqual(defaults);
+			expect(getCompilerPlatform(false).browsers).toEqual(defaults);
+			// Names browsers for its environments alone.
+			expect(
+				getCompilerPlatform("web", path.join(fixtures, "environments")).browsers
+			).toEqual(defaults);
+		});
+
+		it("should stay lazy with PlatformPlugin, which may set them", () => {
+			const platform = getCompilerPlatform("web", undefined, { node: true });
+
+			expect(platform.node).toBe(true);
+			expect(
+				typeof (
+					/** @type {PropertyDescriptor} */
+					(Object.getOwnPropertyDescriptor(platform, "browsers")).get
+				)
+			).toBe("function");
+			expect(
+				getCompilerPlatform("web", undefined, { browsers: ["ie 11"] }).browsers
+			).toEqual(["ie 11"]);
 		});
 	});
 });
