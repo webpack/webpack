@@ -98,7 +98,7 @@ myObject.property.someProp=true;myObject.property.someProp=true;const prop=myObj
 ## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
 
 ```
-myObject.property.someProp=!0,myObject.property.someProp=!0,myObject.property.someProp,goog.partial(NewThing.onTemplateChange,rationaleField,typeField),goog.partial(NewThing.onTemplateChange,rationaleField,typeField),bar;
+myObject.property.someProp=!0,myObject.property.someProp=!0,myObject.property.someProp,goog.partial(NewThing.onTemplateChange,rationaleField,typeField),goog.partial(NewThing.onTemplateChange,rationaleField,typeField);let n=n;bar;
 ```
 
 ## prints {"mode":"copy"}: code

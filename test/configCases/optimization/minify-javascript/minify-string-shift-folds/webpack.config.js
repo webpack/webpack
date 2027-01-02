@@ -18,7 +18,11 @@ module.exports = {
 				minify: jsMinify,
 				// `/*!` comments stay where they are, for the minifier to keep.
 				extractComments: false,
-				minimizerOptions: { compress: {}, mangle: false }
+				// `v-0>>>1` names another error for a BigInt than `v>>>1`.
+				minimizerOptions: {
+					compress: { pure_conversions: true },
+					mangle: false
+				}
 			})
 		]
 	}

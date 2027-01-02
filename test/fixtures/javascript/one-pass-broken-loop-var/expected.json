@@ -9,10 +9,18 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "r=0,o,a,e,n;console.log(r,o);console.log(0,a,e);console.log([1,void 0]",
+		"contains": "e=0,t,n,r,i;e<3,console.log(e,t);var a=0;a<3,console.log(a,n,r),consol",
 		"presets": [
 			"default"
 		],
 		"why": "known gap: the joins of ifs are edits made before the print, and this shape only shows once other folds have printed, so a second pass joins or folds it"
+	},
+	{
+		"relation": "residue",
+		"contains": "console.log((!0,[1,void 0]))",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: a comparison of a local folds to a constant only once the conversion it may run is ruled out, after its sequence is joined"
 	}
 ]

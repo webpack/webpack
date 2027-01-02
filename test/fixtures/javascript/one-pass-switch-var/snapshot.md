@@ -199,7 +199,7 @@ var a=100,b=10;function f(){switch(1){case 1:b=a++;return++b;var b}}f();console.
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var u=100;if(function(){return e=u++,++e;var e}(),console.log(u,10),console.log(3),console.log("effect"),console.log(void 0),console.log(Math.random()<2?"kept":3),console.log(void 0),(console.log("labeled"),2)===1)var e;console.log(e);
+var o=100;if(function(){return e=o++,++e;var e}(),console.log(o,10),console.log(3),console.log("effect"),console.log(void 0),Math.random()<2?console.log("kept"):console.log(3),console.log(void 0),(console.log("labeled"),2)===1)var e;console.log(e);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -211,7 +211,7 @@ var a=100,b=10,y;function f(){return b=a++,++b;var b}function h(){return 3}f(),c
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var a=100;function f(){return b=a++,++b;var b}function h(){return 3}if(f(),console.log(a,10),console.log(h()),console.log("effect"),console.log(void 0),console.log(Math.random()<2?"kept":3),console.log(void 0),(console.log("labeled"),2)===1)var w;console.log(w);
+var a=100;function f(){return b=a++,++b;var b}function h(){return 3}if(f(),console.log(a,10),console.log(h()),console.log("effect"),console.log(void 0),Math.random()<2?console.log("kept"):console.log(3),console.log(void 0),(console.log("labeled"),2)===1)var w;console.log(w);
 ```
 
 ## prints {"mode":"copy"}: code

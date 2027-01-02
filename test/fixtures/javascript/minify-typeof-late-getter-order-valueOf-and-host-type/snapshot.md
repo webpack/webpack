@@ -140,13 +140,13 @@ Program[0,373] sourceType="module"
 ## prints {"compress":{"defaults":true,"passes":2,"pure_getters":false},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-!function(){var seen=[],value={valueOf:()=>(seen.push(`bad valueOf`),0)},holder={get item(){return seen.push(`get`),value}};console.log(void 0===holder.item,void 0!==holder.item,seen.join(`,`)),`u`>typeof document&&`all`in document&&console.log(void 0===document.all,void 0!==document.all)}();
+!function(){var seen=[],value={valueOf:()=>(seen.push(`bad valueOf`),0)},holder={get item(){return seen.push(`get`),value}};console.log(`u`<typeof holder.item,`u`>typeof holder.item,seen.join(`,`)),`u`>typeof document&&`all`in document&&console.log(`u`<typeof document.all,`u`>typeof document.all)}();
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false},"mangle":false,"module":false}: code
 
 ```
-!function(){var seen=[],value={valueOf:()=>(seen.push("bad valueOf"),0)},holder={get item(){return seen.push("get"),value}};console.log(holder.item===void 0,holder.item!==void 0,seen.join(",")),"u">typeof document&&"all"in document&&console.log(document.all===void 0,document.all!==void 0)}();
+!function(){var seen=[],value={valueOf:()=>(seen.push("bad valueOf"),0)},holder={get item(){return seen.push("get"),value}};console.log("u"<typeof holder.item,"u">typeof holder.item,seen.join(",")),"u">typeof document&&"all"in document&&console.log("u"<typeof document.all,"u">typeof document.all)}();
 ```
 
 ## prints {"mode":"copy"}: code

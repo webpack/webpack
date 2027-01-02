@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(n=>o.push(n()))(()=>1)}catch(n){o.push(n.name)}console.log(o.join());",
+		"contains": ";e.push(globalThis.load(function(e){return\"extra\"in e},{skip:!0,extra:",
 		"presets": [
 			"default"
 		],

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(e){e(function(){console.log(\"local\")})}(e=>e()),console.log(",
+		"contains": "!function(e){e(function(){console.log(\"local\")})}(e=>e()),{[console.lo",
 		"presets": [
 			"default"
 		],

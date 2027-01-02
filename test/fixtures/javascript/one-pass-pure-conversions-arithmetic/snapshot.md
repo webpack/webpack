@@ -274,7 +274,7 @@ function unread(a,b){a+b;a<b;a==b;return 1}function bigint(a){a+1n;return 2}cons
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function unread(a,b){return 1}function bigint(a){return a+1n,2}function wheel(e){var x=e.x,y=e.y;return null==x||null==y?0:3*Math.abs(0===y?x:y)*(0<y?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(t,f,a,b){return new(f(t?a:b))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(t,x){return t?x:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));
+function unread(a,b){return a+b,a<b,a==b,1}function bigint(a){return a+1n,2}function wheel(e){var x=e.x,y=e.y;if(x==null||y==null)return 0;var delta=Math.abs(y===0?x:y),sign=y>0?-1:1;return 3*delta*sign}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(t,f,a,b){return new(f(t?a:b))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(t,x){return t?x:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":false}: code
@@ -286,7 +286,7 @@ function unread(a,b){return a+b,a<b,a==b,1}function bigint(a){return a+1n,2}func
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function unread(e,n){return 1}function bigint(e){return e+1n,2}function wheel(e){var n=e.x,t=e.y;return null==n||null==t?0:3*Math.abs(0===t?n:t)*(0<t?-1:1)}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(e,n,t,a){return new(n(e?t:a))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(e,n){return e?n:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));
+function unread(n,e){return n+e,n<e,n==e,1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,r=n.y;if(e==null||r==null)return 0;var t=Math.abs(r!==0?r:e),i=r>0?-1:1;return 3*t*i}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,r,t){return new(e(n?r:t))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));
 ```
 
 ## prints {"mode":"copy"}: code

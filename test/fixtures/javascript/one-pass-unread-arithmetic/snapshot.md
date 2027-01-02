@@ -135,7 +135,7 @@ var text="",count=0;function step(){return count++,count}text+="PASS",text+="!",
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var text="",count=0;function step(){return count++,count}text+="PASS",text+="!",step()|0,step()&1,step();var object={valueOf:function(){return count+=10,1}};console.log(text,count,object+0);
+var text="",count=0;function step(){return count++,count}text+="PASS",text+="!",step()|0,step()&1,step();var object={valueOf:function(){return count+=10,1}};object^1,console.log(text,count,object+0);
 ```
 
 ## prints {"mode":"copy"}: code

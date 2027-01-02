@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "The first pass moves the local helper into its call. Reading its changed fixed tokens changes only the mangled names on the next pass."
-	},
-	{
-		"relation": "second pass",
-		"contains": "{}===void 0);let o=class{field=l===void 0},l={};console.log(\"field\",(n",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

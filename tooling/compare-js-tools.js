@@ -1187,28 +1187,6 @@ const EXPECTED = [
 		why: "the known mangler bug below, where a second mangling pass ranks the names otherwise and renames them, nothing else moving"
 	},
 	{
-		relation: "behavior",
-		contains: "threw <TypeError>",
-		source:
-			"test/configCases/side-effects/evaluated-syntax-effects/throws-extends.js",
-		presets: ["default"],
-		why: "by default a class nobody reads is taken to extend a constructor, as swc and oxc take it; `pure_conversions: false` keeps it"
-	},
-	{
-		relation: "behavior",
-		contains: "threw <ReferenceError>",
-		source: [
-			"test/configCases/side-effects/evaluated-syntax-effects/throws-class-early.js",
-			"test/configCases/side-effects/evaluated-syntax-effects/throws-own-key.js",
-			"test/configCases/side-effects/evaluated-syntax-effects/throws-read-early.js",
-			"test/configCases/side-effects/evaluated-syntax-effects/throws-typeof-early.js",
-			"test/configCases/side-effects/evaluated-syntax-effects/throws-unnamed-class.js",
-			"test/fixtures/javascript/one-pass-minify-of-unread-values-should-drop-a-class-whose-static-blocks-run-9/tdz.js"
-		],
-		presets: ["default"],
-		why: "by default a read before its declaration runs is taken not to throw where nobody reads it, as swc and oxc take it; `pure_conversions: false` keeps it"
-	},
-	{
 		relation: "second pass",
 		contains: "",
 		presets: ["default"],
@@ -1249,6 +1227,10 @@ const EXPECTED = [
 		[
 			'e=require("path"),r=JSON.parse(a.readFileSync(e.join',
 			"test/configCases/ssr/manifest-shared-chunk/index.js"
+		],
+		[
+			"{c,D:o,E:e=2}={},[{_:a},...i]=[]",
+			"test/configCases/parsing/no-minimize-parsing/issue-4857/index.js"
 		]
 	].map(([contains, source]) => ({
 		relation: "idempotence",
@@ -1258,10 +1240,9 @@ const EXPECTED = [
 		why: "the known mangler bug above, where a second pass renames a pattern's name to its key, which then prints as a shorthand"
 	})),
 	...[
-		["n,EXPORT5 as e,EXPORT6 as f}", "inner-graph-cases/simple/module.js"],
 		[
-			'as e}from"./a";import t from"./c"',
-			"test/cases/parsing/issues-later/issue-3769/module.js"
+			"EXPORT4 as n,EXPORT5 as e,EXPORT6 as i}",
+			"inner-graph-cases/simple/module.js"
 		]
 	].map(([contains, source]) => ({
 		relation: "idempotence",

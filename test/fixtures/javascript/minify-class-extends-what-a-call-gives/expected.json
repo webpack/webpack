@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "{say(\"value\"),given(\"static\")}a(()=>{}),a(()=>{say});{say,given()}",
+		"contains": "{say(\"value\"),given(\"static\")}a(()=>{class a extends(1){}}),a(()=>{cla",
 		"presets": [
 			"default"
 		],

@@ -43,7 +43,7 @@ Program[0,49] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-g();
+{class C extends(1){}g()}
 ```
 
 ## prints {"mode":"copy"}: code

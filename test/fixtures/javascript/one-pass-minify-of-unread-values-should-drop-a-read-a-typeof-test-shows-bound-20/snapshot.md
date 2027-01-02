@@ -39,7 +39,7 @@ x;typeof y<"u"&&y;let y;
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-x;let y;
+x,"u">typeof y&&y;let y;
 ```
 
 ## prints {"mode":"copy"}: code

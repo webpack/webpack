@@ -63,6 +63,12 @@ Program[0,61] sourceType="module"
 +[],-{},""+{},{}+1,0-[],`${[]}`,+{foo:0},+[1,[2],{}],""=={};
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+({})=="";
+```
+
 ## prints {"mode":"copy"}: code
 
 ```

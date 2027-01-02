@@ -1,10 +1,1 @@
-[
-	{
-		"relation": "second pass",
-		"contains": "function n(){console.log(\"sink\")}try{n()}catch(n){console.log(n.name)}",
-		"presets": [
-			"default"
-		],
-		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
-	}
-]
+[]

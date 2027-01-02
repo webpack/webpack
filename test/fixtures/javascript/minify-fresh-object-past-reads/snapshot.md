@@ -187,7 +187,7 @@ let log=[];let proto={get seen(){log.push("get");return log.length},set mark(val
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let log=[],proto={get seen(){return log.push("get"),log.length},set mark(value){log.push("set "+value)}};({__proto__:proto}).mark={__proto__:proto}.seen;let shared={count:0},holder={shared:shared};shared.count++,console.log(holder.shared.count,holder.shared===shared),console.log({moved:{value:1}}.moved.value,log.join());
+let log=[],proto={get seen(){return log.push("get"),log.length},set mark(value){log.push("set "+value)}},first={__proto__:proto};({__proto__:proto}).mark=first.seen;let shared={count:0},holder={shared:shared};shared.count++,console.log(holder.shared.count,holder.shared===shared),console.log({moved:{value:1}}.moved.value,log.join());
 ```
 
 ## prints {"mode":"copy"}: code

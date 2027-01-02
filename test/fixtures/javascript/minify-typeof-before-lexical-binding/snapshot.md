@@ -102,7 +102,7 @@ try{console.log(typeof late!=="undefined");let late}catch(error){console.log(err
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-try{console.log(n!==void 0);let n}catch(n){console.log(n.name)}function later(n){let l=n||null;return[function(){return l===void 0},l]}console.log(later(null)[0](),later(void 0)[0]());
+try{console.log("u">typeof e);let e}catch(e){console.log(e.name)}function later(e){let l=e||null;return[function(){return"u"<typeof l},l]}console.log(later(null)[0](),later(void 0)[0]());
 ```
 
 ## prints {"mode":"copy"}: code

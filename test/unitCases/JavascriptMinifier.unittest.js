@@ -3908,9 +3908,12 @@ describe("newly singleton console alias declarations", () => {
 		expect(
 			minify(js(name), { ...options, compress: { reduce_vars: false } })
 		).toBe('(0,console.log)("11ab","1a5","6b","1ab3");');
-		expect(minify(read("effect-prefix.js"), { ...options, compress: {} })).toBe(
-			'console.record("before"),(0,console.log)("6b","3z");'
-		);
+		expect(
+			minify(read("effect-prefix.js"), {
+				...options,
+				compress: { pure_conversions: true }
+			})
+		).toBe('console.record("before"),(0,console.log)("6b","3z");');
 		expect(minify(read("args-effect.js"), { ...options, compress: {} })).toBe(
 			"var foo=console.log;foo(console.side(),5);"
 		);
@@ -3966,7 +3969,7 @@ describe("newly singleton console alias declarations", () => {
 			try {
 				const options = {
 					sourceType: /** @type {const} */ ("module"),
-					compress: {},
+					compress: { pure_conversions: true },
 					mangle: false
 				};
 				for (const name of ["authored", "quoted"]) {

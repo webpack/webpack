@@ -107,7 +107,7 @@ class S{}S;function f(){let x=g();x;h(x)}function k(){y;let y=1}function m(a){sw
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-class S{}function f(){let x=g();h(x)}function k(){}function m(a){switch(a){case 1:g()}}function n(){for(;;);}
+class S{}function f(){let x=g();h(x)}function k(){y;let y=1}function m(a){switch(a){case 1:let z=g();break;case 2:z}}function n(){for(;;){w;let w=1}}
 ```
 
 ## prints {"mode":"copy"}: code

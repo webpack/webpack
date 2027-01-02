@@ -136,13 +136,13 @@ function timing(base,startDts,startPts,endDts){var ptsOffset=startPts-startDts;v
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function timing(base,startDts,startPts,endDts){return{start:{dts:base,pts:base+(startPts-startDts)},end:{dts:base+(endDts-startDts)},base:base}}var count=0;function bump(o){var before=o.k++;return{after:o.k,before:before,count:++count}}console.log(JSON.stringify(timing(1,2,5,9)),JSON.stringify(bump({k:1})));
+function timing(base,startDts,startPts,endDts){var ptsOffset=startPts-startDts,decodeDuration=endDts-startDts;return{start:{dts:base,pts:base+ptsOffset},end:{dts:base+decodeDuration},base:base}}var count=0;function bump(o){var before=o.k++;return{after:o.k,before:before,count:++count}}console.log(JSON.stringify(timing(1,2,5,9)),JSON.stringify(bump({k:1})));
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function timing(t,s,e,r){return{start:{dts:t,pts:t+(e-s)},end:{dts:t+(r-s)},base:t}}var count=0;function bump(t){var s=t.k++;return{after:t.k,before:s,count:++count}}console.log(JSON.stringify(timing(1,2,5,9)),JSON.stringify(bump({k:1})));
+function timing(t,s,e,r){var a=e-s,n=r-s;return{start:{dts:t,pts:t+a},end:{dts:t+n},base:t}}var count=0;function bump(t){var s=t.k++;return{after:t.k,before:s,count:++count}}console.log(JSON.stringify(timing(1,2,5,9)),JSON.stringify(bump({k:1})));
 ```
 
 ## prints {"mode":"copy"}: code

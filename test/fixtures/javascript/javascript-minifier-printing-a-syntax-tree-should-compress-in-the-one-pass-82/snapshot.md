@@ -51,7 +51,7 @@ export function h(e){function M(x){return x,x+1}return e*M(0)}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"module":true}: code
 
 ```
-export function h(n){return+n}
+export function h(n){return n*1}
 ```
 
 ## prints {"mode":"copy"}: code

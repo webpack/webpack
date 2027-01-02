@@ -1,10 +1,10 @@
 [
 	{
-		"relation": "behavior",
-		"contains": "1\n      -> 0",
+		"relation": "second pass",
+		"contains": ",n={valueOf:function(){return e++,1}};2|n,console.log(e);",
 		"presets": [
 			"default"
 		],
-		"why": "the default `pureConversions` policy drops arithmetic nobody reads, whose `valueOf` does not run then"
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

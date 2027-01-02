@@ -1,7 +1,15 @@
 [
 	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
 		"relation": "second pass",
-		"contains": "{let t=n(\"after a function\")}(()=>{({...n(\"after a static block\")})})(",
+		"contains": "class t{}let n=[],e=t=>(n.push(t),{value:t});e(\"after a class\");{let t",
 		"presets": [
 			"default"
 		],

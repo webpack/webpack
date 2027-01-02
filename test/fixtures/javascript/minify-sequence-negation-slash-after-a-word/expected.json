@@ -1,10 +1,10 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only",
+		"relation": "second pass",
+		"contains": ",n){e(),n/2,t(),n/2,t()}(function(){},function(){e.push(\"k\")},4),funct",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

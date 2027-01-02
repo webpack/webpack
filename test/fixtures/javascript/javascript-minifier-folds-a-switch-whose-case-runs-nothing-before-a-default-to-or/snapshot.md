@@ -133,7 +133,7 @@ switch(x){case 1:break;default:b()}switch(x){case"a":break;bar();default:b()}swi
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-if(1!==x&&b(),"a"!==x&&b(),1!==x)y=b();if(1!==x)b(),c();b(),1!==x?b():a();
+if(1!==x&&b(),"a"!==x&&b(),1!==x)y=b();if(1!==x)b(),c();b();switch(x){case 1:let y=a();break;default:y=b()}
 ```
 
 ## prints {"mode":"copy"}: code

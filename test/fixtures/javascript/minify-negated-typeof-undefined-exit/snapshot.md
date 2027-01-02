@@ -236,13 +236,13 @@ var log=[];function hit(value){log.push("hit"+String(value));return true}functio
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function hit(o){return log.push("hit"+String(o)),!0}function other(o){return log.push("other"+String(o)),!1}function defined(o){if(o!==void 0)hit(o),other(o)}function missing(o){if(o===void 0)hit(o),other(o)}function returns(o){if(o===void 0)return hit(o);other(o)}function loops(o){for(;o===void 0;)o=hit(o);return o}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(o){log.push(String(defined(o))),log.push(String(missing(o))),log.push(String(returns(o))),log.push(String(loops(o)))}),console.log(log.join());
+var log=[];function hit(l){return log.push("hit"+String(l)),!0}function other(l){return log.push("other"+String(l)),!1}function defined(l){if("u">typeof l)hit(l),other(l)}function missing(l){if("u"<typeof l)hit(l),other(l)}function returns(l){if("u"<typeof l)return hit(l);other(l)}function loops(l){for(;"u"<typeof l;)l=hit(l);return l}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(l){log.push(String(defined(l))),log.push(String(missing(l))),log.push(String(returns(l))),log.push(String(loops(l)))}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var t=[];function e(e){return t.push("hit"+String(e)),!0}function o(e){return t.push("other"+String(e)),!1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(r){t.push(String(function(t){if(t!==void 0)e(t),o(t)}(r))),t.push(String(function(t){if(t===void 0)e(t),o(t)}(r))),t.push(String(function(t){if(t===void 0)return e(t);o(t)}(r))),t.push(String(function(t){for(;t===void 0;)t=e(t);return t}(r)))}),console.log(t.join());
+var n=[];function o(o){return n.push("hit"+String(o)),!0}function r(o){return n.push("other"+String(o)),!1}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(t){n.push(String(function(n){if("u">typeof n)o(n),r(n)}(t))),n.push(String(function(n){if("u"<typeof n)o(n),r(n)}(t))),n.push(String(function(n){if("u"<typeof n)return o(n);r(n)}(t))),n.push(String(function(n){for(;"u"<typeof n;)n=o(n);return n}(t)))}),console.log(n.join());
 ```
 
 ## prints {"mode":"copy"}: code

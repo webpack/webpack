@@ -182,13 +182,13 @@ function logical(a){a&&a.in==1;a||a.out===2;a??a.value!=3;a&&!a.flag;return type
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function logical(a){return a&&a.in,a||a.out,a??a.value,a&&a.flag,typeof void(a&&a.in)}function branches(a,b){a?b.c:console.log("no"),a?console.log("yes"):b.d}function kept(a,b,c){a.in||console.log("left")}console.log(logical({in:1}),logical(0)),branches(!0,{c:1}),branches(!1,{d:2}),kept({in:0},1,2);
+function logical(a){return a&&a.in==1,a||a.out,a??a.value!=3,a&&a.flag,typeof void(a&&a.in==1)}function branches(a,b){a?b.c==1:console.log("no"),a?console.log("yes"):b.d}function kept(a,b,c){a.in||console.log("left")}console.log(logical({in:1}),logical(0)),branches(!0,{c:1}),branches(!1,{d:2}),kept({in:0},1,2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function logical(o){return o&&o.in,o||o.out,o??o.value,o&&o.flag,typeof void(o&&o.in)}function branches(o,r){o?r.c:console.log("no"),o?console.log("yes"):r.d}function kept(o,r,t){o.in||console.log("left")}console.log(logical({in:1}),logical(0)),branches(!0,{c:1}),branches(!1,{d:2}),kept({in:0},1,2);
+function logical(e){return e&&e.in==1,e||e.out,e??e.value!=3,e&&e.flag,typeof void(e&&e.in==1)}function branches(e,o){e?o.c==1:console.log("no"),e?console.log("yes"):o.d}function kept(e,o,n){e.in||console.log("left")}console.log(logical({in:1}),logical(0)),branches(!0,{c:1}),branches(!1,{d:2}),kept({in:0},1,2);
 ```
 
 ## prints {"mode":"copy"}: code

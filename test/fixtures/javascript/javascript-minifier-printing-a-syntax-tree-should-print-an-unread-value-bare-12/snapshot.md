@@ -65,7 +65,7 @@ Program[0,73] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-f(),g(),e(),h;
+f(),g(),e(),{[h]:1};
 ```
 
 ## prints {"mode":"copy"}: code

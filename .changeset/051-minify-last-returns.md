@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix wrongly minified small functions and preserve observable conversions.
+Fix wrongly minified code, keep observable effects and shrink minified output.

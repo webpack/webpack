@@ -10,6 +10,6 @@
 		"mode": "minify",
 		"sourceType": "script",
 		"behavior": true,
-		"maxGzip": 39
+		"maxGzip": 41
 	}
 ]

@@ -80,5 +80,5 @@ throws: 'with' in strict mode (9:1)
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function object(name){return log.push(name),{missing:1}}function local(unread){with(object("local"));}function undeclared(){with(object("undeclared"))missing}local(1),local(2),undeclared(),undeclared(),console.log(log.join());
+var log=[];function object(name){return log.push(name),{missing:1}}function local(unread){with(object("local"))unread}function undeclared(){with(object("undeclared"))missing}local(1),local(2),undeclared(),undeclared(),console.log(log.join());
 ```

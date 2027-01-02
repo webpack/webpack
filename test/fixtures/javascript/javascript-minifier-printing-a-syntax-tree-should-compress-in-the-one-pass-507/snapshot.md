@@ -49,7 +49,7 @@ function g() {
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a,b;var v=a!=b;function g(){return a!==b}
+a==b;var v=a!=b;function g(){return a!==b}
 ```
 
 ## prints {"mode":"copy"}: code

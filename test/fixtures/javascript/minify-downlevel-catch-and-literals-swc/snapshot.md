@@ -213,19 +213,19 @@ function _type_of(obj){"@swc/helpers - typeof";return obj&&typeof Symbol!=="unde
 ## prints {"mode":"minify","module":false,"ecma":2020,"compress":{"ecma":2020}}: code
 
 ```
-function _type_of(t){return t&&t.constructor===Symbol?`symbol`:typeof t}var log=[],attempt=function(t){try{return t()}catch{return`caught`}finally{log.push(`f`)}};console.log(attempt(function(){throw 1}),attempt(function(){return 2}),5,15,1e3,`a`,65535);var i=3;do{try{if(i===2)continue;log.push(i)}catch{}}while(--i);console.log(log.join());var typed=function(t){return(t===void 0?`undefined`:_type_of(t))===`symbol`?`symbol`:t===void 0?`undefined`:_type_of(t)};console.log(typed(Symbol()),typed(null));
+function _type_of(t){return t&&t.constructor===Symbol?`symbol`:typeof t}var log=[],attempt=function(t){try{return t()}catch{return`caught`}finally{log.push(`f`)}};console.log(attempt(function(){throw 1}),attempt(function(){return 2}),5,15,1e3,`a`,65535);var i=3;do{try{if(2===i)continue;log.push(i)}catch{}}while(--i);console.log(log.join());var typed=function(t){return(typeof t>`u`?`undefined`:_type_of(t))===`symbol`?`symbol`:typeof t>`u`?`undefined`:_type_of(t)};console.log(typed(Symbol()),typed(null));
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-function n(n){return n&&n.constructor===Symbol?`symbol`:typeof n}var o=[],e=function(n){try{return n()}catch{return`caught`}finally{o.push(`f`)}};console.log(e(function(){throw 1}),e(function(){return 2}),5,15,1e3,`a`,65535);var t=3;do{try{if(t===2)continue;o.push(t)}catch{}}while(--t);console.log(o.join());var u=function(o){return(o===void 0?`undefined`:n(o))===`symbol`?`symbol`:o===void 0?`undefined`:n(o)};console.log(u(Symbol()),u(null));
+function n(n){return n&&n.constructor===Symbol?`symbol`:typeof n}var o=[],e=function(n){try{return n()}catch{return`caught`}finally{o.push(`f`)}};console.log(e(function(){throw 1}),e(function(){return 2}),5,15,1e3,`a`,65535);var t=3;do{try{if(t===2)continue;o.push(t)}catch{}}while(--t);console.log(o.join());var u=function(o){return(`u`<typeof o?`undefined`:n(o))===`symbol`?`symbol`:`u`<typeof o?`undefined`:n(o)};console.log(u(Symbol()),u(null));
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code
 
 ```
-function _type_of(obj){return obj&&"u">typeof Symbol&&obj.constructor===Symbol?"symbol":typeof obj}var log=[],attempt=function(run){try{return run()}catch(unused){return"caught"}finally{log.push("f")}};console.log(attempt(function(){throw 1}),attempt(function(){return 2}),5,15,1e3,"a",65535);var i=3;do{try{if(i===2)continue;log.push(i)}catch(unused){}}while(--i);console.log(log.join());var typed=function(x){return(x===void 0?"undefined":_type_of(x))==="symbol"?"symbol":x===void 0?"undefined":_type_of(x)};console.log(typed(Symbol()),typed(null));
+function _type_of(obj){return obj&&"u">typeof Symbol&&obj.constructor===Symbol?"symbol":typeof obj}var log=[],attempt=function(run){try{return run()}catch(unused){return"caught"}finally{log.push("f")}};console.log(attempt(function(){throw 1}),attempt(function(){return 2}),5,15,1e3,"a",65535);var i=3;do{try{if(i===2)continue;log.push(i)}catch(unused){}}while(--i);console.log(log.join());var typed=function(x){return("u"<typeof x?"undefined":_type_of(x))==="symbol"?"symbol":"u"<typeof x?"undefined":_type_of(x)};console.log(typed(Symbol()),typed(null));
 ```
 
 ## prints {"mode":"copy"}: code

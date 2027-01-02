@@ -79,19 +79,19 @@ import{writeFileSync as write}from"fs";function doNothing(object){}const{writeFi
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-import{writeFileSync as write}from"fs";let{writeFileSync=write}={};{let{writeFileSync=write}={}}export{writeFileSync};
+import{writeFileSync as write}from"fs";let{writeFileSync=write}={};writeFileSync;{let{writeFileSync=write}={};writeFileSync}export{writeFileSync};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":true},"module":true}: code
 
 ```
-import{writeFileSync as i}from"fs";let{writeFileSync:c=i}={};{let{writeFileSync:c=i}={}}export{c as writeFileSync};
+import{writeFileSync as i}from"fs";let{writeFileSync:c=i}={};c;{let{writeFileSync:c=i}={};c}export{c as writeFileSync};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"format":{"shorthand":false}}: code
 
 ```
-import{writeFileSync as write}from"fs";let{writeFileSync=write}={};{let{writeFileSync=write}={}}export{writeFileSync};
+import{writeFileSync as write}from"fs";let{writeFileSync=write}={};writeFileSync;{let{writeFileSync=write}={};writeFileSync}export{writeFileSync};
 ```
 
 ## prints {"mode":"copy"}: code

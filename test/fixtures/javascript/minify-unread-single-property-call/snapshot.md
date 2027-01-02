@@ -124,25 +124,25 @@ function run(fn){[{3:function(){function local(){console.log("local")}fn(local)}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function run(fn){fn(function(){console.log("local")})}run(callback=>callback()),console.log("key"),console.log("value"),console.log("first"),console.log("second");
+function run(fn){fn(function(){console.log("local")})}run(callback=>callback()),{[console.log("key")]:void console.log("value")},console.log("first"),console.log("second");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function run(e){e(function(){console.log("local")})}run(e=>e()),console.log("key"),console.log("value"),console.log("first"),console.log("second");
+function run(n){n(function(){console.log("local")})}run(n=>n()),{[console.log("key")]:void console.log("value")},console.log("first"),console.log("second");
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-!function(fn){fn(function(){console.log("local")})}(callback=>callback()),console.log("key"),console.log("value"),console.log("first"),console.log("second");
+!function(fn){fn(function(){console.log("local")})}(callback=>callback()),{[console.log("key")]:void console.log("value")},console.log("first"),console.log("second");
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-!function(e){e(function(){console.log("local")})}(e=>e()),console.log("key"),console.log("value"),console.log("first"),console.log("second");
+!function(e){e(function(){console.log("local")})}(e=>e()),{[console.log("key")]:void console.log("value")},console.log("first"),console.log("second");
 ```
 
 ## prints {"mode":"copy"}: code

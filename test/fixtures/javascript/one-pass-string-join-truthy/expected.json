@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";!function(n){console.log((\"\"+n,\"yes\")),console.log((n+\"0\",\"Yes\")),o.p",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

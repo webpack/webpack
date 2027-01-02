@@ -229,7 +229,7 @@ try{(class extends undefined{}),console.log("undefined accepted")}catch(error){c
 ## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
 
 ```
-try{console.log("undefined accepted")}catch(error){console.log("undefined",error.name)}try{console.log("void accepted")}catch(error){console.log("void",error.name)}try{console.log("array accepted")}catch(error){console.log("array",error.name)}try{console.log("number accepted")}catch(error){console.log("number",error.name)}console.log("null accepted");try{console.log("empty accepted")}catch(error){console.log("empty",error.name)}
+try{(class extends undefined{}),console.log("undefined accepted")}catch(error){console.log("undefined",error.name)}try{class Invalid extends(void 0){}console.log("void accepted")}catch(error){console.log("void",error.name)}try{(class extends(void 0){}),console.log("array accepted")}catch(error){console.log("array",error.name)}try{(class extends(1){}),console.log("number accepted")}catch(error){console.log("number",error.name)}console.log("null accepted");try{(class extends(void 0){}),console.log("empty accepted")}catch(error){console.log("empty",error.name)}
 ```
 
 ## prints {"mode":"copy"}: code

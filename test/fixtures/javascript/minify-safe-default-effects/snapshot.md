@@ -208,13 +208,13 @@ function unusedClass(base){class X extends base{}}function unusedComparison(valu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function unusedClass(base){class X extends base{}}function unusedComparison(value){value==1}const base=new Proxy(function(){},{get(target,key){return key==="prototype"&&console.log("prototype"),Reflect.get(target,key)}});try{unusedClass(1),console.log("no error")}catch(error){console.log(error.name)}unusedClass(base),unusedComparison({valueOf:()=>(console.log("valueOf"),1)});try{{value;let value=1}console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return"u"<typeof value}console.log(isUndefined(void 0),isUndefined({}));
+function unusedClass(base){class X extends base{}}function unusedComparison(value){value==1}const base=new Proxy(function(){},{get(target,key){return"prototype"===key&&console.log("prototype"),Reflect.get(target,key)}});try{unusedClass(1),console.log("no error")}catch(error){console.log(error.name)}unusedClass(base),unusedComparison({valueOf:()=>(console.log("valueOf"),1)});try{{value;let value=1}console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return"u"<typeof value}console.log(isUndefined(void 0),isUndefined({}));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_conversions":true,"typeofs":true},"mangle":false}: code
 
 ```
-function unusedClass(base){}function unusedComparison(value){}const base=new Proxy(function(){},{get(target,key){return key==="prototype"&&console.log("prototype"),Reflect.get(target,key)}});try{unusedClass(1),console.log("no error")}catch(error){console.log(error.name)}unusedClass(base),unusedComparison({valueOf:()=>(console.log("valueOf"),1)});try{console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return value===void 0}console.log(isUndefined(void 0),isUndefined({}));
+function unusedClass(base){}function unusedComparison(value){}const base=new Proxy(function(){},{get(target,key){return"prototype"===key&&console.log("prototype"),Reflect.get(target,key)}});try{unusedClass(1),console.log("no error")}catch(error){console.log(error.name)}unusedClass(base),unusedComparison({valueOf:()=>(console.log("valueOf"),1)});try{console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return value===void 0}console.log(isUndefined(void 0),isUndefined({}));
 ```
 
 ## prints {"mode":"copy"}: code

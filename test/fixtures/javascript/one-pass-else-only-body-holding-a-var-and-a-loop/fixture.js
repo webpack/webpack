@@ -280,7 +280,7 @@ module.exports.readonlyWrites = (result, context) => {
 				mode: "minify",
 				sourceType: "module",
 				module,
-				compress: {},
+				compress: { pure_conversions: true },
 				mangle: true
 			}).code;
 			if (first !== "console.log(0);")
