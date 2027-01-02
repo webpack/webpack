@@ -1877,7 +1877,12 @@ describe("class motion with literal string keys", () => {
 							compress: {},
 							mangle: false
 						});
-						expect(first).toContain("class Thing");
+						// Nothing runs between that module's class and its one read.
+						expect(first).toContain(
+							sourceType === "module" && file === "computed-effects.js"
+								? "new class{[key]"
+								: "class Thing"
+						);
 						expect(execute(first)).toBe(expected);
 					}
 					for (const compress of [

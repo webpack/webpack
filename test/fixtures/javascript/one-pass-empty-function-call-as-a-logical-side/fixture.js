@@ -121,9 +121,9 @@ module.exports.regionalBindings = (result, context) => {
 						throw new Error("empty declaration lost its annotation");
 					if (
 						file.startsWith("owner-") &&
-						(first.match(/function empty\(\)\{\}/g) || []).length !== 2
+						(first.match(/function empty\(\)\{\}/g) || []).length !== 1
 					) {
-						throw new Error("an exposed owner lost its empty declaration");
+						throw new Error("an exposed owner kept its emptied declaration");
 					}
 					const anchor = '"after"';
 					const generated = first.indexOf(anchor);

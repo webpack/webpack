@@ -138,7 +138,7 @@ var calls=0;function x(){return calls++%2}function y(){console.log("y",a,typeof 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var calls=0,a,b,c;function x(){return calls++%2}function y(){console.log("y",a,typeof b)}function z(){console.log("z",b)}console.log(typeof a,typeof b),x()?y():z(),x()?y():z(),console.log(a,b,c,calls);
+var calls=0,a,b,c;function y(){console.log("y",a,typeof b)}function z(){console.log("z",b)}console.log(typeof a,typeof b),calls++%2?y():z(),calls++%2?y():z(),console.log(a,b,c,calls);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

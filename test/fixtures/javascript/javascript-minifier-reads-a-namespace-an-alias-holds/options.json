@@ -1,0 +1,1 @@
+[{"mode":"minify","compress":{"toplevel":true},"mangle":false},{"mode":"minify","compress":{"passes":2,"toplevel":true},"mangle":{"toplevel":true}}]

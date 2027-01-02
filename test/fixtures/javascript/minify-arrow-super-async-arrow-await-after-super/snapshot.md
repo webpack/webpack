@@ -185,7 +185,7 @@ Program[0,425] sourceType="module"
 ## prints {"compress":{"passes":2,"ecma":2020,"pure_getters":false},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-{let events=[],pending;class Base{constructor(){events.push(`super`)}set k(value){events.push(`set:`+value)}}class Outer extends Base{constructor(){pending=(async()=>{super(),await 0,events.push(`test`),this.k=2,events.push(`done`)})(),events.push(`constructor`)}}new Outer,pending.then(()=>console.log(events.join(`,`)),error=>console.log(error.name,events.join(`,`)))}
+{let events=[],pending;class Base{constructor(){events.push(`super`)}set k(value){events.push(`set:`+value)}}new class extends Base{constructor(){pending=(async()=>{super(),await 0,events.push(`test`),this.k=2,events.push(`done`)})(),events.push(`constructor`)}},pending.then(()=>console.log(events.join(`,`)),error=>console.log(error.name,events.join(`,`)))}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -98,7 +98,7 @@ var b=10;function outer(){function middle(){function inner(){var count=2;while(c
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-!function(){for(var e=2;console.log(e)&&--e>0;);var o=--o;console.log(o)}();
+!function(){for(var o=2;console.log(o)&&--o>0;);var n=--n;console.log(n)}();
 ```
 
 ## prints {"mode":"copy"}: code
