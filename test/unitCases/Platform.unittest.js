@@ -92,10 +92,36 @@ describe("platform", () => {
 			).toEqual(["chrome 120"]);
 		});
 
+		it.each([
+			["production", ["ie 11"]],
+			["development", ["chrome 120"]]
+		])(
+			"should be those of the config's %s environment",
+			(environment, expected) => {
+				const { BROWSERSLIST_ENV } = process.env;
+				process.env.BROWSERSLIST_ENV = environment;
+				try {
+					// A directory each, as what is read for one is remembered.
+					expect(
+						getCompilerPlatform(
+							"web",
+							path.join(fixtures, "environments", environment)
+						).browsers
+					).toEqual(expected);
+				} finally {
+					if (BROWSERSLIST_ENV === undefined) {
+						delete process.env.BROWSERSLIST_ENV;
+					} else {
+						process.env.BROWSERSLIST_ENV = BROWSERSLIST_ENV;
+					}
+				}
+			}
+		);
+
 		it("should be browserslist's defaults when nothing names any", () => {
 			expect(getCompilerPlatform("web").browsers).toEqual(defaults);
 			expect(getCompilerPlatform(false).browsers).toEqual(defaults);
-			// Names browsers for its environments alone.
+			// Jest's environment, `test`, is not among those the config has.
 			expect(
 				getCompilerPlatform("web", path.join(fixtures, "environments")).browsers
 			).toEqual(defaults);
