@@ -121,6 +121,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {Goal} goal how its own names are bound
  * @property {SourceOrigin=} origin what it was, when it is not compiled as it is written
  * @property {boolean=} isLibrary whether it may call the runtime
+ * @property {boolean=} runsOnce whether nothing can have it run again, so there is one of each of its variables
  * @property {Map<string, number>=} requires the place of each file it requires, by what it writes
  * @property {Map<string, string>=} resolves the path of each file it only asks the path of, by what it writes
  * @property {Map<string, number>=} imports the place of each module it may import, by what it writes
@@ -244,6 +245,9 @@ const STOP_YIELD = 2;
 const STOP_AWAIT = 3;
 const STOP_DELEGATE = 4;
 
+// What goes between a name of the library and its file's, where all its files
+// are one: a function declared so is still called by the first.
+const OWNER_MARK = "$of$";
 // What a call site only tells where each call leaves a record.
 const ASKS_OF_CALLS = new Set(["getFunction", "getThis", "getTypeName"]);
 
@@ -3613,7 +3617,10 @@ class FunctionLowering {
 			}
 			if (site.type(id) === NodeType.Identifier) {
 				const name = site.name(id);
-				let value = this.lowerNamed(init, this.program.string(name), name);
+				const given = this.file.unit.isLibrary
+					? name.split(OWNER_MARK, 1)[0]
+					: name;
+				let value = this.lowerNamed(init, this.program.string(given), given);
 				if (isUsing) {
 					const resource = this.local();
 					steps.push(
@@ -5748,6 +5755,11 @@ const lowerProgram = (
 			}
 		}
 		shareVariables(program, parsed, linked);
+		for (const file of parsed) {
+			if (file !== null && file.unit.runsOnce === true) {
+				placeVariables(program, file.analysis.program.scope);
+			}
+		}
 		const types = readTypes === null ? null : readTypes(parsed);
 		/** @type {(FileLowering | null)[]} */
 		const files = [];
@@ -5960,12 +5972,34 @@ const shareVariables = (program, parsed, linked) => {
 	}
 };
 
+/**
+ * Gives the variables of a file that runs once, which its functions use, places
+ * of the program's: there is one of each, so no scope in the heap needs to keep
+ * them, and no function one.
+ * @param {ProgramLowering} program the program
+ * @param {Scope} scope the file's own scope
+ * @returns {void}
+ */
+const placeVariables = (program, scope) => {
+	const captured = [...scope.variables.values()].filter(
+		(variable) => variable.captured
+	);
+	// What the language keeps, as `this`, stays where it is looked for.
+	if (captured.some(({ kind, isOpen }) => isOpen || kind === "hidden")) return;
+	for (const variable of captured) {
+		variable.isShared = true;
+		variable.slot = program.statics++;
+	}
+	scope.captures = 0;
+};
+
 module.exports = {
 	ACCESSOR,
 	FAIL_CLASS_CALL,
 	FAIL_NOT_DEFINED,
 	FAIL_NO_SUPER,
 	FAIL_UNINITIALIZED,
+	OWNER_MARK,
 	globalsOf,
 	lowerEvaluated,
 	lowerFunctionSource,

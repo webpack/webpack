@@ -74,6 +74,13 @@ const ERRORS = {
 };
 
 /**
+ * @param {string} name a global
+ * @returns {string} what an error says of a value only a program with that can have
+ */
+const missingText = (name) =>
+	`the program names no built-in that brings ${name}: compile it with ${name} among \`globals\``;
+
+/**
  * A class of views of a buffer.
  * @typedef {{ new (buffer: ArrayBufferLike, offset: number, length: number): ArrayBufferView, BYTES_PER_ELEMENT: number }} ViewClass
  */
@@ -444,9 +451,7 @@ const instantiate = (
 	const intrinsicOf = (place, name) => {
 		const value = run.intrinsic(place);
 		if (BigInt.asUintN(64, value) !== UNDEFINED) return value;
-		throw new TypeError(
-			`the program names no built-in that brings ${name}: compile it with ${name} among \`globals\``
-		);
+		throw new TypeError(missingText(name));
 	};
 
 	/**
@@ -518,6 +523,9 @@ const instantiate = (
 		if (typeof value === "boolean") return FALSE + BigInt(value ? 1 : 0);
 		if (typeof value === "string") return writeString(value);
 		if (typeof value === "bigint") {
+			if (run.bigIntOfText === undefined) {
+				throw new TypeError(missingText("BigInt"));
+			}
 			return run.bigIntOfText(writeString(String(value)));
 		}
 		if (Array.isArray(value)) {

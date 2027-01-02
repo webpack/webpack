@@ -24,6 +24,7 @@ const { ProgramTypes } = require("./declared");
 const { ProgramEmitter } = require("./emit");
 const { inlineCalls } = require("./inline");
 const { INTRINSICS } = require("./intrinsics");
+const { callsAcross, dropKinds } = require("./kinds");
 const { globalsOf, lowerProgram } = require("./lower");
 const { optimizeModule, shapesOf } = require("./optimize");
 const { asksForCalls, reach, takeApart, usesOf } = require("./reach");
@@ -53,6 +54,7 @@ const { addSites } = require("./sites");
  * @property {string[]=} globals the globals the program has beside those it reaches, such as those of what its host gives it; it has all of them beside the library's module
  * @property {boolean=} assumesNames whether whatever the program asks of a built-in stands in its source by name, which a name it computes breaks; false by default
  * @property {boolean=} isSmall whether the program's functions take less room, and run slower outside their loops; false by default
+ * @property {boolean=} hasShortMessages whether an error the language throws says only which of them it is, as `Failure 2`: its class stays, and the library's `errors.js` has what each number stands for; false by default
  * @property {boolean=} evaluates whether it is linked with what compiles and runs source text; by default when a file names the global `eval` or `Function`
  * @property {boolean=} tellsCalls whether what it did not catch and what stopped it tell where in its source; false by default
  * @property {string[]=} stubs functions of its strict files that `CompileOptions.stubs` lets stay refused: each traps when called
@@ -1097,6 +1099,7 @@ const heapStart = (binary) => {
  * @property {Uint8Array} runtime its module, its functions named
  * @property {Map<string, RuntimeSignature>} signatures its functions
  * @property {number} base where the library's values in memory start
+ * @property {Set<string>=} across the functions of it that strict files call, themselves or to cross, when there are some
  */
 
 /**
@@ -1234,6 +1237,7 @@ const buildRuntime = async (evaluates, boundary) => {
 			}
 		}
 		return {
+			...(boundary !== undefined && { across: callsAcross(module.emitText()) }),
 			runtime: withSettings(binaryen, { debugInfo: true, optimize: 0 }, () =>
 				module.emitBinary()
 			),
@@ -1589,6 +1593,7 @@ const compileProgram = async (
 		globals = [],
 		assumesNames = false,
 		isSmall = false,
+		hasShortMessages = false,
 		evaluates,
 		tellsCalls = false,
 		parts,
@@ -1644,7 +1649,16 @@ const compileProgram = async (
 					/** @type {LibraryParts} */ (made),
 					program,
 					uses,
-					{ places: placesOf(units, boundary), calls: HOST_FUNCTIONS },
+					{
+						places: placesOf(units, boundary),
+						calls: HOST_FUNCTIONS,
+						across:
+							boundary === undefined
+								? null
+								: (await loadMixedRuntime(boundary)).across || null,
+						hasShortMessages,
+						keepsSource: keepSource
+					},
 					(own) => lowerProgram(own, KEYS)
 				);
 	inlineCalls(program, isSmall ? program.functions.length : 0);
@@ -1679,7 +1693,10 @@ const compileProgram = async (
 				binaryen.none
 			);
 		}
+		/** @type {Set<string>} */
+		let unused = new Set();
 		if (reached !== null) {
+			unused = dropKinds(module, binaryen, reached.missing);
 			base = addLibrary(
 				module,
 				binaryen,
@@ -1741,7 +1758,7 @@ const compileProgram = async (
 			"ironclad.liveBlocks"
 		]);
 		for (const name of exportedFunctions(module, binaryen).keys()) {
-			if (!kept.has(name)) module.removeExport(name);
+			if (!kept.has(name) || unused.has(name)) module.removeExport(name);
 		}
 		if (!module.validate()) {
 			throw new Error("the dynamic program is not valid WebAssembly");

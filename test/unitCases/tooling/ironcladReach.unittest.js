@@ -1,5 +1,8 @@
 "use strict";
 
+const fs = require("fs");
+const path = require("path");
+
 const [major] = process.versions.node.split(".").map(Number);
 
 // The compiler runs on the Node.js versions Binaryen does.
@@ -92,6 +95,15 @@ const SYNTAX = {
 		'["a10", "B", "a9"].sort((a, b) => a.localeCompare(b, "en", { numeric: true }))',
 	"a constructor found":
 		"[(5).constructor.name, [].constructor.name, (() => {}).constructor.name]",
+	"a big integer":
+		"((a) => [a + 2n, -a, a ** 3n, a > 2, typeof a, a == 5].map(String))(5n)",
+	"a power": "((a) => { let b = a; b **= 3; return [a ** 0.5, b]; })(4)",
+	"a big integer of a view":
+		"new DataView(new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]).buffer).getBigInt64(0).toString()",
+	"a big integer of a computed name":
+		'((name) => String(new DataView(new ArrayBuffer(8))["get" + name](0)))("BigInt64")',
+	"default values of a pattern":
+		"(({ a = 1, b: { c = a } = {} }) => [a, c])({ b: {} }).concat(Reflect.ownKeys({ d: 1 }))",
 	"an own error":
 		"(() => { try { null.a; } catch (err) { return err.constructor.name + err; } })()",
 	"an accessor of the prototype": "({}).__proto__ === Object.prototype"
@@ -103,7 +115,7 @@ describeCompiled(
 		/**
 		 * @param {string} code a program
 		 * @param {import("../../../tooling/ironclad/dynamic/index").DynamicOptions=} options how it is compiled
-		 * @returns {Promise<{ binary: Uint8Array, exports: (...values: (string | Uint8Array)[]) => number | string | string[] }>} it, compiled and run
+		 * @returns {Promise<{ binary: Uint8Array, exports: (...values: (string | Uint8Array | bigint)[]) => number | string | string[] }>} it, compiled and run
 		 */
 		const run = async (code, options = {}) => {
 			const { compileDynamic } = require("../../../tooling/ironclad/dynamic");
@@ -116,7 +128,7 @@ describeCompiled(
 			return {
 				binary: compiled.binary,
 				exports:
-					/** @type {(...values: (string | Uint8Array)[]) => number | string | string[]} */ (
+					/** @type {(...values: (string | Uint8Array | bigint)[]) => number | string | string[]} */ (
 						instantiate(compiled).exports
 					)
 			};
@@ -240,7 +252,7 @@ describeCompiled(
 
 		it("leaves out what is not reached", async () => {
 			const { binary } = await run("console.log.name;", { optimize: true });
-			expect(binary.length).toBeLessThan(200000);
+			expect(binary.length).toBeLessThan(100000);
 			expect(
 				WebAssembly.Module.exports(new WebAssembly.Module(binary)).length
 			).toBeGreaterThan(0);
@@ -252,6 +264,86 @@ describeCompiled(
 			const { exports: withIt } = await run(code, { globals: ["Uint8Array"] });
 			expect(() => without(new Uint8Array([5]))).toThrow(/names no built-in/);
 			expect(withIt(new Uint8Array([5]))).toBe(6);
+			const big = "module.exports = (value) => typeof value;";
+			const { exports: withoutBig } = await run(big);
+			const { exports: withBig } = await run(big, { globals: ["BigInt"] });
+			expect(() => withoutBig(BigInt(5))).toThrow(/among `globals`/);
+			expect(withBig(BigInt(5))).toBe("bigint");
+		}, 60000);
+
+		it("has short messages of errors of the same classes", async () => {
+			const code = `module.exports = () => [
+				() => null.a,
+				() => { null.a = 1; },
+				() => missing,
+				() => { const a = 1; a = 2; },
+				() => { a; let a; },
+				() => (5)(),
+				() => new (() => {})(),
+				() => new Array(-1),
+				() => { "use strict"; Object.freeze([1]).push(2); },
+				() => Function.prototype.call.call(5),
+				() => 1n / 0n,
+				() => 1n + 1,
+				() => BigInt("a"),
+				() => [...5],
+				() => { const { a } = null; },
+				() => "a" in 5,
+				() => { const call = () => call() + 1; call(); },
+				() => { throw new SyntaxError("own"); }
+			].map((run) => { try { run(); } catch (err) { return err.constructor.name + ": " + err.message; } return "none"; });`;
+			const { binary, exports: long } = await run(code);
+			const { binary: small, exports: short } = await run(code, {
+				hasShortMessages: true
+			});
+			const longs = /** @type {string[]} */ (long());
+			const classOf = (/** @type {string} */ text) => text.split(":", 1)[0];
+			const shorts = /** @type {string[]} */ (short());
+			expect(shorts.map(classOf)).toEqual(longs.map(classOf));
+			expect(longs[0]).toBe(
+				"TypeError: Cannot read properties of null (reading 'a')"
+			);
+			expect(shorts[0]).toBe("TypeError: Failure 2");
+			expect(shorts[shorts.length - 1]).toBe("SyntaxError: own");
+			expect(small.length).toBeLessThan(binary.length - 10000);
+		}, 60000);
+
+		it("has the class of every short message", () => {
+			const source = fs.readFileSync(
+				path.join(
+					__dirname,
+					"../../../tooling/ironclad/dynamic/library/errors.js"
+				),
+				"utf8"
+			);
+			const [, messages] = /** @type {RegExpExecArray} */ (
+				/const MESSAGES = \{([^]*?)\n\};/.exec(source)
+			);
+			/** @type {Record<string, string>} */
+			const letters = {};
+			for (const [, number, letter] of messages.matchAll(/^\t(\d+): "(\w)/gm)) {
+				if (letter !== "T") letters[number] = letter;
+			}
+			const [, short] = /** @type {RegExpExecArray} */ (
+				/const shortLetterOf = ([^]*?)\n\};/.exec(source)
+			);
+			/** @type {Record<string, string>} */
+			const found = {};
+			for (const [group, letter] of short.matchAll(
+				/(?:\t+case \d+:\n)+\t+return "(\w)"/g
+			)) {
+				for (const [number] of group.matchAll(/\d+/g)) found[number] = letter;
+			}
+			expect(found).toEqual(letters);
+		});
+
+		it("gives the source of a function where a program keeps it", async () => {
+			const code =
+				"module.exports = () => { const named = (a) => a; return String(named); };";
+			const { exports: without } = await run(code);
+			const { exports: withIt } = await run(code, { keepSource: true });
+			expect(without()).toBe("function named() { [native code] }");
+			expect(withIt()).toBe("(a) => a");
 		}, 60000);
 
 		it("takes a program at its word that it names all it asks for", async () => {

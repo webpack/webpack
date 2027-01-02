@@ -184,6 +184,12 @@ const sourceOf = (value) => {
 	}
 	return undefined;
 };
+
+/**
+ * What takes the place of `sourceOf` in a program that keeps no sources.
+ * @returns {undefined} no source
+ */
+const noSource = () => undefined;
 runtime.FUNCTION_SOURCE(sourceOf);
 
 /**
@@ -331,4 +337,4 @@ defineValue(
 	0
 );
 
-module.exports = { listOf };
+module.exports = { listOf, noSource };

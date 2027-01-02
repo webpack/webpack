@@ -523,11 +523,66 @@ const messageOf = (what, first, second) => {
 	}
 };
 
-runtime.HOOK_FAIL((what, first, second) => {
+/**
+ * @param {number} what the number of a failure
+ * @returns {string} the letter of its error's class
+ */
+const letterOf = (what) => {
 	const message = MESSAGES[what];
+	return message === "" || message === undefined ? "T" : message[0];
+};
+
+// What takes the place of those above in a program with short messages: see
+// `SHORT_MESSAGES` of `reach.js`.
+
+/**
+ * @param {number} what the number of a failure
+ * @returns {string} its message
+ */
+const shortMessageOf = (what) => `Failure ${what}`;
+
+/**
+ * @param {number} what the number of a failure
+ * @returns {string} what `letterOf` gives
+ */
+const shortLetterOf = (what) => {
+	switch (what) {
+		case 8:
+		case 9:
+		case 35:
+		case 36:
+		case 39:
+			return "F";
+		case 14:
+		case 15:
+		case 19:
+		case 46:
+		case 60:
+		case 61:
+		case 62:
+			return "R";
+		case 91:
+			return "S";
+		default:
+			return "T";
+	}
+};
+
+/**
+ * @param {unknown} value any value
+ * @returns {string} what says in short which one it is
+ */
+const shortShow = (value) => (typeof value === "string" ? value : typeof value);
+
+/**
+ * @param {string} name the method of functions called on what is none
+ * @returns {string} the message of that error
+ */
+const shortApply = (name) => name;
+
+runtime.HOOK_FAIL((what, first, second) => {
 	const text = messageOf(what, first, second);
-	if (message === "" || message === undefined) return new TypeErrorClass(text);
-	switch (message[0]) {
+	switch (letterOf(what)) {
 		case "F":
 			return new ReferenceErrorClass(text);
 		case "R": {
@@ -553,7 +608,13 @@ module.exports = {
 	TypeError: TypeErrorClass,
 	URIError: URIErrorClass,
 	describeApply,
+	letterOf,
 	makeErrorClass,
+	messageOf,
+	shortApply,
+	shortLetterOf,
+	shortMessageOf,
+	shortShow,
 	show,
 	showCalled,
 	showDigits,

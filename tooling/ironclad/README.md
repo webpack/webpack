@@ -542,6 +542,17 @@ A key that is known to be a number, a literal or a symbol of `Symbol` is no name
 only running tells. `Reflect`, `getOwnPropertyNames`, `hasOwnProperty` and their
 like count as one, and so does the left side of `in`.
 
+The runtime under the library loses what only values need that the program has
+no way to make (`dynamic/kinds.js`):
+
+| the program has no                                            | it has no code for                                   |
+| ------------------------------------------------------------- | ---------------------------------------------------- |
+| `1n`, `BigInt`, `BigInt64Array`, `getBigInt64` and their like | big integers, in `a + b` and everywhere else         |
+| `ArrayBuffer`, typed array or `DataView`                      | them, in `a[i]` and everywhere else                  |
+| `**` or `Math.pow`                                            | powers                                               |
+| strict file                                                   | the fields of instances of its classes               |
+| `keepSource: true`                                            | sources, in `toString` of a function and in messages |
+
 The global object is an object too: once it goes somewhere (`globalThis` passed
 on, `this` of a function outside strict mode that is more than read from), any
 name in the source may be a global's; with a name only running tells, the
@@ -596,11 +607,17 @@ Options of `compileDynamic`:
 - `parts: ["temporal", "intl"]` links these parts and no others. A name only
   running tells (`globalThis[name]`) is not looked for.
 - `globals: ["Uint8Array"]` adds what only the host asks for. A host that gives
-  a program a typed array which names none gets an error that says so.
+  a program a typed array or a big integer, where the program names none, gets
+  an error that says so.
 - `assumesNames: true` takes it that a name a program computes is never a
   built-in's that its source does not have. Most programs only compute names of
   their own objects, and are far smaller with it; one that breaks it reads
   `undefined` where the method was, so it is off by default.
+- `hasShortMessages: true` has the errors the language throws say only which of
+  them it is: `null.a` throws a `TypeError` whose message is `Failure 2`, and
+  `MESSAGES` of `dynamic/library/errors.js` has the text that stands for. It
+  takes 13 KB off any program. What the program and the built-ins throw with a
+  message of their own keep that.
 - `isSmall: true` writes the program's own functions with less code, which runs
   slower outside loops. The library is always written so.
 
@@ -1063,7 +1080,7 @@ How a file becomes WebAssembly, or a native program:
 | `cells.js`                                                  | the values and the garbage collector                                                    |
 | `objects.js`, `operators.js`, `runtime.js`                  | objects, operators and calls; arrays, texts, buffers and `JSON` have files of their own |
 | `library/`                                                  | JavaScript's built-ins, and in `library/node/` the modules of Node.js                   |
-| `reach.js`, `segments.js`                                   | leave out what of the library a program does not use                                    |
+| `reach.js`, `kinds.js`, `segments.js`                       | leave out what of the library a program does not use                                    |
 | `boundary.js`, `surface.js`, `crossings.js`, `instances.js` | join strict files to dynamic ones                                                       |
 | `evaluator.js`, `bytecode.js`, `interpreter.js`             | `eval` and `new Function`                                                               |
 | `sites.js`, `traces.js`                                     | the lines `error.stack` names                                                           |

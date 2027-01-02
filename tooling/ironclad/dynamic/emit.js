@@ -17,6 +17,7 @@ const { TYPED_ARRAYS, typedMethod } = require("./declared");
 const { isShortLoop, visit } = require("./inline");
 const { INTRINSICS } = require("./intrinsics");
 const { FAIL_CLASS_CALL, FAIL_NOT_DEFINED } = require("./lower");
+const { APART } = require("./optimize");
 const { addPassiveData } = require("./segments");
 
 /** @typedef {import("binaryen").default.ExpressionRef} ExpressionRef */
@@ -373,7 +374,12 @@ class ProgramEmitter {
 		/** @type {boolean} */
 		this.hasColdCall = false;
 		/** @type {boolean} */
-		this.hasColdEnter = false;
+		this.hasColdStore = false;
+		/** @type {boolean} */
+		this.hasColdArgument = false;
+		// How many values each of those that give a cold function its frame takes.
+		/** @type {Set<number>} */
+		this.coldEnters = new Set();
 		/** @type {boolean} */
 		this.hasCodeReader = false;
 		/** @type {Set<string>} */
@@ -611,7 +617,8 @@ class ProgramEmitter {
 		}
 		for (const lowered of targets) {
 			const shape =
-				this.isCold(lowered) || this.program.recordsCalls
+				(this.isCold(lowered) && lowered.isEscaping) ||
+				this.program.recordsCalls
 					? null
 					: shapeOf(lowered);
 			if (shape !== null) this.direct.set(lowered, shape);
@@ -758,28 +765,36 @@ class ProgramEmitter {
 	}
 
 	/**
+	 * @param {number} given how many values the frame starts with, which nothing else keeps
 	 * @returns {string} the function that gives a cold function its frame, of a size that is a multiple of 16, as much of it zero as it is told
 	 */
-	coldEnter() {
+	coldEnter(given) {
 		const { module, binaryen, names } = this;
-		const { i32, none } = binaryen;
-		const name = `${names.prefix}enter`;
-		if (this.hasColdEnter) return name;
-		this.hasColdEnter = true;
+		const { i32, i64, none } = binaryen;
+		const name = `${names.prefix}enter${given === 0 ? "" : given}`;
+		if (this.coldEnters.has(given)) return name;
+		this.coldEnters.add(given);
 		const int = (/** @type {number} */ value) => module.i32.const(value);
-		const end = () => module.local.get(2, i32);
-		const at = () => module.local.get(3, i32);
+		const end = () => module.local.get(2 + given, i32);
+		const at = () => module.local.get(3 + given, i32);
 		const frame = () => module.i32.load(0, 4, int(STACK_TOP));
 		module.addFunction(
 			name,
-			binaryen.createType([i32, i32]),
+			binaryen.createType([
+				i32,
+				i32,
+				...Array.from({ length: given }, () => i64)
+			]),
 			i32,
 			[i32, i32],
 			module.block(
 				null,
 				[
-					module.local.set(3, frame()),
-					module.local.set(2, module.i32.add(at(), module.local.get(1, i32))),
+					module.local.set(3 + given, frame()),
+					module.local.set(
+						2 + given,
+						module.i32.add(at(), module.local.get(1, i32))
+					),
 					module.if(
 						module.i32.gt_u(
 							module.i32.add(at(), module.local.get(0, i32)),
@@ -802,14 +817,18 @@ class ProgramEmitter {
 							module.br_if(
 								"clear",
 								module.i32.lt_u(
-									module.local.tee(3, module.i32.add(at(), int(16)), i32),
+									module.local.tee(
+										3 + given,
+										module.i32.add(at(), int(16)),
+										i32
+									),
 									end()
 								)
 							)
 						])
 					),
 					module.local.set(
-						3,
+						3 + given,
 						module.i32.sub(module.local.get(0, i32), module.local.get(1, i32))
 					),
 					// The rest holds nothing: see `leaveGap` of `cells.js`.
@@ -826,6 +845,15 @@ class ProgramEmitter {
 						)
 					),
 					module.i32.store(0, 4, int(STACK_TOP), module.i32.add(end(), at())),
+					// Nothing but the callee's locals has what a call by name gave it.
+					...Array.from({ length: given }, (_item, i) =>
+						module.i64.store(
+							i * 8,
+							8,
+							module.i32.sub(end(), module.local.get(1, i32)),
+							module.local.get(2 + i, i64)
+						)
+					),
 					module.if(
 						module.i32.load(0, 4, int(COLLECT_DUE)),
 						module.call(this.runtime.nameOf("collect"), [], none)
@@ -833,6 +861,68 @@ class ProgramEmitter {
 					module.i32.sub(end(), module.local.get(1, i32))
 				],
 				i32
+			)
+		);
+		return name;
+	}
+
+	/**
+	 * @returns {string} the function that gives a scope's variable a value where that is cold, given the scope and where the variable is in it
+	 */
+	coldStore() {
+		const { module, binaryen, names } = this;
+		const { i32, i64, none } = binaryen;
+		const name = `${names.prefix}store${APART}`;
+		if (this.hasColdStore) return name;
+		this.hasColdStore = true;
+		const cell = () => module.local.get(0, i32);
+		module.addFunction(
+			name,
+			binaryen.createType([i32, i32, i64]),
+			none,
+			[],
+			module.block(null, [
+				module.if(
+					module.i32.load8_u(MARK, 1, cell()),
+					module.call(this.runtime.nameOf("remember"), [cell()], none)
+				),
+				module.i64.store(
+					0,
+					8,
+					module.i32.add(cell(), module.local.get(1, i32)),
+					module.local.get(2, i64)
+				)
+			])
+		);
+		return name;
+	}
+
+	/**
+	 * @returns {string} the function that gives an argument where that is cold: of how many, where they are, and which one
+	 */
+	coldArgument() {
+		const { module, binaryen, names } = this;
+		const { i32, i64 } = binaryen;
+		const name = `${names.prefix}argument${APART}`;
+		if (this.hasColdArgument) return name;
+		this.hasColdArgument = true;
+		const index = () => module.local.get(2, i32);
+		module.addFunction(
+			name,
+			binaryen.createType([i32, i32, i32]),
+			i64,
+			[],
+			module.if(
+				module.i32.gt_s(module.local.get(0, i32), index()),
+				module.i64.load(
+					0,
+					8,
+					module.i32.add(
+						module.local.get(1, i32),
+						module.i32.shl(index(), module.i32.const(3))
+					)
+				),
+				this.word(UNDEFINED)
 			)
 		);
 		return name;
@@ -3388,6 +3478,23 @@ class FunctionEmitter {
 					)
 				);
 			case "setScoped": {
+				if (this.isCold && !isNumeric(this.kindOf(items[0]))) {
+					const held = this.addLocal(binaryen.i64);
+					return none(
+						module.block(null, [
+							module.local.set(held, this.as(items[0], "value")),
+							module.call(
+								program.coldStore(),
+								[
+									this.cell(code),
+									this.int(SCOPE_SLOTS + /** @type {number} */ (code.slot) * 8),
+									this.get(held)
+								],
+								binaryen.none
+							)
+						])
+					);
+				}
 				const held = this.addLocal(binaryen.i64);
 				const cell = this.addLocal(binaryen.i32);
 				return none(
@@ -3435,6 +3542,19 @@ class FunctionEmitter {
 						expression: this.get(DIRECT_PARAMETERS + index, kind),
 						kind
 					};
+				}
+				if (this.isCold) {
+					return value(
+						module.call(
+							program.coldArgument(),
+							[
+								module.local.get(COUNT, binaryen.i32),
+								module.local.get(ARGS, binaryen.i32),
+								this.int(index)
+							],
+							binaryen.i64
+						)
+					);
 				}
 				return value(
 					module.if(
@@ -7031,6 +7151,8 @@ class FunctionEmitter {
 			return;
 		}
 		// At least this much, so the stack in memory ends before the engine's own.
+		const given = this.givenValues();
+		this.slots = Math.max(this.slots, given.length);
 		const bytes = this.isCold
 			? // The one that calls the other has taken as much of the engine's own.
 				Math.max(Math.ceil(this.slots / 2) * 16, SMALLEST_COLD_FRAME) +
@@ -7163,6 +7285,24 @@ class FunctionEmitter {
 	}
 
 	/**
+	 * @returns {number[]} the parameters of a cold function called by name that nothing else keeps as it starts, when it may collect
+	 */
+	givenValues() {
+		const { lowered, shape } = this;
+		if (!this.isCold || this.isOther || shape === undefined) return [];
+		let usesReceiver = false;
+		visit(lowered.code, ({ op }) => {
+			if (op === "receiver") usesReceiver = true;
+		});
+		return [
+			...(usesReceiver ? [RECEIVER] : []),
+			...shape.parameters.flatMap((kind, i) =>
+				kind === "value" ? DIRECT_PARAMETERS + i : []
+			)
+		];
+	}
+
+	/**
 	 * @param {number} bytes how many bytes the frame takes
 	 * @returns {ExpressionRef[]} what sets the frame up
 	 */
@@ -7177,12 +7317,17 @@ class FunctionEmitter {
 			const held = program.program.recordsCalls
 				? bytes
 				: Math.max(Math.ceil(this.slots / 2), 1) * 16;
+			const given = this.givenValues();
 			return [
 				module.local.set(
 					this.frame,
 					module.call(
-						program.coldEnter(),
-						[this.int(bytes), this.int(held)],
+						program.coldEnter(given.length),
+						[
+							this.int(bytes),
+							this.int(held),
+							...given.map((local) => module.local.get(local, binaryen.i64))
+						],
 						i32
 					)
 				),

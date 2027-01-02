@@ -18,11 +18,14 @@ const path = require("path");
 const syntax = require("../../../lib/javascript/syntax");
 const { TYPED_METHODS, typedMethod } = require("./declared");
 const { INTRINSICS } = require("./intrinsics");
+const { BIG_READERS, VALUE_KINDS, missingKinds } = require("./kinds");
+const { OWNER_MARK } = require("./lower");
 const { fieldOf, listOf, namesOf, targetsOf } = require("./scopes");
 
 const { Field, Flag, NodeType, Part } = syntax.parser;
 
 /** @import { SyntaxTree } from "../../../lib/javascript/syntax-core.js" */
+/** @import { Kind } from "./kinds.js" */
 /** @import { Code, LoweredProgram, ParsedUnit, Unit } from "./lower.js" */
 /** @import { Reference, Variable } from "./scopes.js" */
 
@@ -79,6 +82,17 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {Record<string, string>} imports what each imported name is: `file:name` of its declaration
  * @property {Record<string, string>} exports the top-level name of each one it exports
  * @property {string[]} order for the index, the files it requires, by name
+ * @property {NameUse[]} uses where it has each top-level name, in order
+ * @property {Record<string, number>} numbers the numbers among them, which stand for themselves where all files are one
+ */
+
+/**
+ * Where a file has a top-level name, of its own or of a file it imports.
+ * @typedef {object} NameUse
+ * @property {number} start where it starts
+ * @property {number} end where it ends
+ * @property {string} name the name as it is imported or declared there
+ * @property {boolean} isShorthand whether it is a property too, as in `{ name }`
  */
 
 /**
@@ -100,6 +114,9 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  */
 
 const START = "start.js";
+const ERRORS = "errors.js";
+// The one name `start.js` has of it.
+const START_ERROR = "Error";
 // The places only a program with types reads.
 const ASKED_BY_TYPES = new Set(
 	Array.from(TYPED_METHODS.values(), ({ intrinsic }) => intrinsic)
@@ -190,6 +207,21 @@ const FILE_GOES_WITH = {
 	"unhandled.js:RUN_TIMERS": ["promises.js:enqueue"],
 	"weak.js:RUN_JOBS": ["weak.js:kept", "weak.js:registries"]
 };
+// What writes an error's message, each with what writes a short one.
+/** @type {[string, string][]} */
+const SHORT_MESSAGES = [
+	["errors.js:describeApply", "errors.js:shortApply"],
+	["errors.js:letterOf", "errors.js:shortLetterOf"],
+	["errors.js:messageOf", "errors.js:shortMessageOf"],
+	["errors.js:show", "errors.js:shortShow"],
+	["errors.js:showCalled", "errors.js:shortShow"],
+	["errors.js:showPlain", "errors.js:shortShow"]
+];
+// What finds a function's source, with what does where a program keeps none.
+/** @type {[string, string][]} */
+const NO_SOURCES = [["functions.js:sourceOf", "functions.js:noSource"]];
+// The intrinsics that go with a kind of value a program may have none of.
+const KIND_PLACES = new Set(VALUE_KINDS.flatMap(({ places }) => places));
 // The intrinsics whoever reads only goes on from: `start.js` sets them.
 const CHAINED = new Set(["RUN_JOBS", "RUN_TIMERS"]);
 /** @type {Record<string, string[]>} */
@@ -369,6 +401,9 @@ const walkCode = (code, addPlace, addCall) => {
 		case "run":
 			addCall(name);
 			break;
+		case "binary":
+			if (name === "**") addCall(name);
+			break;
 		case "intrinsicCall":
 			if (!(name in INTRINSICS)) addCall(name);
 			else if (items.length === 0 && !CHAINED.has(name)) addPlace(name);
@@ -436,7 +471,9 @@ class FileReader {
 			code: unit.code,
 			imports: {},
 			exports: {},
-			order: []
+			order: [],
+			uses: [],
+			numbers: {}
 		};
 		// What each top-level name holds: an object is what a statement can change.
 		/** @type {Map<string, "function" | "object" | "plain">} */
@@ -710,6 +747,125 @@ class FileReader {
 					this.kinds.set(name, "plain");
 			}
 		}
+	}
+
+	/**
+	 * Finds the top-level names that are always one number.
+	 * @param {Map<string, FileReader>} readers the library's files, by name
+	 * @returns {number} how many are known
+	 */
+	readNumbers(readers) {
+		const { site } = this;
+		const { numbers } = this.file;
+		/**
+		 * @param {number} node an expression
+		 * @returns {number | undefined} what it is, when that is a number known by now
+		 */
+		const evaluate = (node) => {
+			if (node === 0) return undefined;
+			switch (site.type(node)) {
+				case NodeType.Literal: {
+					const value = site.value(node);
+					return typeof value === "number" ? value : undefined;
+				}
+				case NodeType.Identifier: {
+					const name = this.topName(node);
+					if (name === "") return undefined;
+					const [from, local] = this.id(name).split(":", 2);
+					const reader = readers.get(from);
+					return reader && reader.file.numbers[local];
+				}
+				case NodeType.BinaryExpression: {
+					if (site.textOf(Part.operator, node) !== "|") return undefined;
+					const left = evaluate(fieldOf(site, Field.left, node));
+					const right = evaluate(fieldOf(site, Field.right, node));
+					return left === undefined || right === undefined
+						? undefined
+						: left | right;
+				}
+			}
+			return undefined;
+		};
+		for (const statement of listOf(site, Field.body, this.root)) {
+			if (
+				site.type(statement) !== NodeType.VariableDeclaration ||
+				site.textOf(Part.kind, statement) !== "const"
+			) {
+				continue;
+			}
+			const [declarator] = listOf(site, Field.declarations, statement);
+			const name = nameOf(site, fieldOf(site, Field.id, declarator));
+			const number = evaluate(fieldOf(site, Field.init, declarator));
+			if (name !== "" && number !== undefined) numbers[name] = number;
+		}
+		return Object.keys(numbers).length;
+	}
+
+	/**
+	 * Notes where the file has each top-level name.
+	 * @returns {void}
+	 */
+	readUses() {
+		const { site } = this;
+		/** @type {Set<number>} */
+		const seen = new Set();
+		const add = (
+			/** @type {number} */ node,
+			/** @type {boolean} */ isShorthand
+		) => {
+			if (seen.has(node)) return;
+			seen.add(node);
+			this.file.uses.push({
+				start: site.start(node),
+				end: site.end(node),
+				name: site.name(node),
+				isShorthand
+			});
+		};
+		for (const statement of listOf(site, Field.body, this.root)) {
+			if (site.type(statement) !== NodeType.VariableDeclaration) continue;
+			for (const item of listOf(site, Field.declarations, statement)) {
+				const id = fieldOf(site, Field.id, item);
+				if (this.requiredBy(fieldOf(site, Field.init, item)) !== "") continue;
+				/** @type {Set<number>} */
+				const shorthands = new Set();
+				site.findNode(id, (node) => {
+					if (
+						site.type(node) === NodeType.Property &&
+						site.flag(Flag.shorthand, node)
+					) {
+						shorthands.add(site.start(node));
+					}
+					return undefined;
+				});
+				for (const name of namesOf(site, id)) {
+					add(name, shorthands.has(site.start(name)));
+				}
+			}
+		}
+		site.findNode(this.root, (node) => {
+			if (
+				site.type(node) === NodeType.Property &&
+				site.flag(Flag.shorthand, node)
+			) {
+				const value = fieldOf(site, Field.value, node);
+				if (
+					site.type(value) === NodeType.Identifier &&
+					this.topName(value) !== ""
+				) {
+					add(value, true);
+				}
+				if (site.type(value) === NodeType.Identifier) return false;
+			}
+			if (
+				site.type(node) === NodeType.Identifier &&
+				this.topName(node) !== ""
+			) {
+				add(node, false);
+			}
+			return undefined;
+		});
+		this.file.uses.sort((first, second) => first.start - second.start);
 	}
 
 	/**
@@ -1138,7 +1294,16 @@ const takeApart = (parsed, names, program) => {
 		const reader = byName.get(from);
 		return (reader && reader.kinds.get(name)) || "plain";
 	};
-	for (const reader of readers) reader.readParts(kindOf);
+	for (const reader of readers) {
+		reader.readParts(kindOf);
+		reader.readUses();
+	}
+	// One may be made of another that is further on.
+	for (let count = -1, known = 0; count !== known;) {
+		count = known;
+		known = 0;
+		for (const reader of readers) known += reader.readNumbers(byName);
+	}
 	const parts = readers.flatMap((reader) => reader.parts);
 	// What syntax asks for, which only the lowered functions tell.
 	for (const lowered of program.functions) {
@@ -1490,8 +1655,10 @@ class Reaching {
 	/**
 	 * @param {LibraryParts} library the library's parts
 	 * @param {ProgramUses} uses what the program asks for by its source
+	 * @param {boolean} hasStrict whether strict files are linked with it
+	 * @param {Map<string, string>} replaced what takes the place of some top-level names, both as `file:name`
 	 */
-	constructor({ parts, runtime }, uses) {
+	constructor({ parts, runtime }, uses, hasStrict, replaced) {
 		/** @type {LibraryPart[]} */
 		this.parts = parts;
 		/** @type {Record<string, string[]>} */
@@ -1508,6 +1675,49 @@ class Reaching {
 		};
 		/** @type {Set<LibraryPart | Member>} */
 		this.reached = new Set();
+		// The functions of the runtime, and the operators, something uses.
+		/** @type {Set<string>} */
+		this.calls = new Set();
+		// The intrinsics only a kind of value needs that nothing makes yet.
+		/** @type {Set<string>} */
+		this.waiting = new Set();
+		/** @type {boolean} */
+		this.hasStrict = hasStrict;
+		/** @type {Map<string, string>} */
+		this.replaced = replaced;
+	}
+
+	/**
+	 * @param {string} place an intrinsic something reads
+	 * @returns {void}
+	 */
+	addPlace(place) {
+		if (KIND_PLACES.has(place)) this.waiting.add(place);
+		else this.needs.places.add(place);
+	}
+
+	/**
+	 * Adds the intrinsics of the kinds of values that can be made by now.
+	 * @returns {Kind[]} the kinds nothing makes
+	 */
+	settleKinds() {
+		const { calls, needs, waiting } = this;
+		const missing = missingKinds(
+			calls,
+			(name) =>
+				needs.names.has(name) ||
+				needs.globals.has(name) ||
+				// A name only running it tells may be one of a method that is there.
+				(this.isAnyName &&
+					calls.has("readBytes") &&
+					BIG_READERS.includes(name)),
+			this.hasStrict
+		);
+		const places = new Set(missing.flatMap((kind) => kind.places));
+		for (const place of waiting) {
+			if (!places.has(place)) needs.places.add(place);
+		}
+		return missing;
 	}
 
 	/**
@@ -1515,7 +1725,8 @@ class Reaching {
 	 * @returns {void}
 	 */
 	addCall(name) {
-		for (const place of this.runtime[name] || []) this.needs.places.add(place);
+		this.calls.add(name);
+		for (const place of this.runtime[name] || []) this.addPlace(place);
 	}
 
 	/**
@@ -1527,7 +1738,10 @@ class Reaching {
 		for (const kind of /** @type {(keyof Needs)[]} */ (
 			Object.keys(this.needs)
 		)) {
-			for (const need of item.needs[kind]) this.needs[kind].add(need);
+			for (const need of item.needs[kind]) {
+				if (kind === "places") this.addPlace(need);
+				else this.needs[kind].add(this.replaced.get(need) || need);
+			}
 		}
 	}
 
@@ -1599,16 +1813,30 @@ const asksForCalls = ({ strings }) =>
  * @param {LibraryParts} library the library's parts
  * @param {LoweredProgram} program the program
  * @param {ProgramUses} uses what its source asks for
- * @param {{ places: string[], calls: string[] }} around the intrinsics that whoever runs it reads, and the functions of the runtime it calls
+ * @param {{ places: string[], calls: string[], across: Set<string> | null, hasShortMessages: boolean, keepsSource: boolean }} around the intrinsics that whoever runs it reads, the functions of the runtime it calls, those strict files call, `null` without any, and whether errors say little and functions keep their sources
  * @param {(units: Unit[]) => LoweredProgram} lower lowers the files of a library
- * @returns {{ units: Unit[], program: LoweredProgram } | null} the files of a library with that alone, lowered, `null` for all of it
+ * @returns {{ units: Unit[], program: LoweredProgram, missing: Kind[] } | null} the files of a library with that alone, lowered, and the kinds of values nothing makes, `null` for all of it
  */
-const reach = (library, program, uses, { places, calls }, lower) => {
+const reach = (
+	library,
+	program,
+	uses,
+	{ places, calls, across, hasShortMessages, keepsSource },
+	lower
+) => {
 	const isAnyName =
 		!uses.isAssumed &&
 		(uses.isAnyName || program.strings.some((name) => REFLECTION.has(name)));
 	if (isAnyName && uses.isGlobalShared) return null;
-	const reaching = new Reaching(library, { ...uses, isAnyName });
+	const reaching = new Reaching(
+		library,
+		{ ...uses, isAnyName },
+		across !== null,
+		new Map([
+			...(hasShortMessages ? SHORT_MESSAGES : []),
+			...(keepsSource ? [] : NO_SOURCES)
+		])
+	);
 	const { needs } = reaching;
 	for (const name of program.strings) {
 		needs.names.add(name);
@@ -1620,13 +1848,16 @@ const reach = (library, program, uses, { places, calls }, lower) => {
 		needs.places.add("HOOK_TRACE");
 	}
 	for (const name of calls) reaching.addCall(name);
+	// The host gives only what the program can make itself.
+	reaching.calls.clear();
+	for (const name of across || []) reaching.addCall(name);
 	const addFunctions = (
 		/** @type {LoweredProgram["functions"]} */ functions
 	) => {
 		for (const lowered of functions) {
 			walkFunction(
 				lowered,
-				(place) => needs.places.add(place),
+				(place) => reaching.addPlace(place),
 				(name) => reaching.addCall(name)
 			);
 		}
@@ -1640,115 +1871,151 @@ const reach = (library, program, uses, { places, calls }, lower) => {
 		// The syntax at the top of a file may ask for more, which its text hides;
 		// `start.js` only looks whether what it sets is there.
 		addFunctions(lowered.functions.slice(lowered.entries[0] + 1));
+		const missing = reaching.settleKinds();
 		reaching.run();
-		if (reaching.reached.size === size) return { units, program: lowered };
+		if (reaching.reached.size === size) {
+			return { units, program: lowered, missing };
+		}
 	}
 };
 
 /**
- * Writes the files of a library that has only what is reached.
+ * @param {string} id a top-level name of the library, as `file:name`
+ * @returns {string} what it is called where all files are one
+ */
+const joinedName = (id) => {
+	const [from, name] = id.split(":", 2);
+	return `${name}${OWNER_MARK}${from.slice(0, -3).replace(/-/g, "_")}`;
+};
+
+/**
+ * @param {Map<string, LibraryFile>} files the library's files, by name
+ * @param {string} id a top-level name of the library, as `file:name`
+ * @returns {number | undefined} the number it always is, if it is one
+ */
+const numberOf = (files, id) => {
+	const [from, name] = id.split(":", 2);
+	return /** @type {LibraryFile} */ (files.get(from)).numbers[name];
+};
+
+/**
+ * @param {Map<string, LibraryFile>} files the library's files, by name
+ * @param {LibraryFile} file one of them
+ * @param {number} start where some code of it starts
+ * @param {number} end where that ends
+ * @param {Set<string>} used takes the top-level names it has, as `file:name`
+ * @param {Map<string, string>} replaced what takes the place of some of those
+ * @returns {string} the code, each of those called as where all files are one
+ */
+const joinedCode = (files, file, start, end, used, replaced) => {
+	let text = "";
+	let from = start;
+	for (const use of file.uses) {
+		if (use.start < start) continue;
+		if (use.end > end) break;
+		const own = file.imports[use.name] || `${file.name}:${use.name}`;
+		const id = replaced.get(own) || own;
+		used.add(id);
+		const number = numberOf(files, id);
+		text += `${file.code.slice(from, use.start)}${
+			use.isShorthand ? `${use.name}: ` : ""
+		}${number === undefined ? joinedName(id) : `(${number})`}`;
+		from = use.end;
+	}
+	return text + file.code.slice(from, end);
+};
+
+/**
+ * Writes a library that has only what is reached: `start.js`, and one file with
+ * all the others, in the order they would run.
  * @param {LibraryParts} library the library's parts
  * @param {Reaching} reaching what is reached
- * @returns {Unit[]} them, `start.js` and `index.js` the first two
+ * @returns {Unit[]} the two
  */
-const unitsOf = ({ files, parts }, { reached }) => {
+const unitsOf = ({ files, parts }, { reached, replaced }) => {
 	/** @type {string[][]} */
 	const texts = files.map(() => []);
 	/** @type {Set<string>[]} */
 	const used = files.map(() => new Set());
 	/** @type {Set<string>} */
 	const declared = new Set();
+	const byName = new Map(files.map((file) => [file.name, file]));
 	for (const part of parts) {
 		if (!reached.has(part)) continue;
-		const { code } = files[part.file];
+		const file = files[part.file];
+		for (const name of part.declares) declared.add(name);
+		if (
+			part.declares.length === 1 &&
+			part.file !== 0 &&
+			numberOf(byName, part.declares[0]) !== undefined
+		) {
+			continue;
+		}
+		const isStart = file.name === START;
+		const textOfRange = (
+			/** @type {number} */ start,
+			/** @type {number} */ end
+		) =>
+			isStart
+				? file.code.slice(start, end)
+				: joinedCode(byName, file, start, end, used[part.file], replaced);
 		let text = "";
 		let from = part.start;
 		for (const member of part.members) {
-			if (reached.has(member)) {
-				for (const name of member.needs.bindings) used[part.file].add(name);
-				continue;
-			}
-			text += code.slice(from, member.start);
+			if (reached.has(member)) continue;
+			text += textOfRange(from, member.start);
 			from = member.end;
 		}
-		texts[part.file].push(text + code.slice(from, part.end));
-		for (const name of part.needs.bindings) used[part.file].add(name);
-		for (const name of part.declares) declared.add(name);
+		texts[part.file].push(text + textOfRange(from, part.end));
 	}
-	/** @type {{ file: LibraryFile, text: string }[]} */
-	const written = [];
-	for (const [place, file] of files.entries()) {
-		if (texts[place].length === 0) continue;
-		/** @type {string[]} */
-		const exported = [];
-		for (const [key, name] of Object.entries(file.exports)) {
-			if (declared.has(`${file.name}:${name}`)) {
-				exported.push(`${key}: ${name}`);
+	const places = new Map(files.map(({ name }, place) => [name, place]));
+	/** @type {string[]} */
+	const joined = [];
+	/** @type {Set<string>} */
+	const seen = new Set([START]);
+	const join = (/** @type {string} */ name) => {
+		const place = places.get(name);
+		if (seen.has(name) || place === undefined) return;
+		seen.add(name);
+		// It runs once those it imports from have.
+		for (const id of Object.values(files[place].imports)) {
+			if (used[place].has(id)) join(id.split(":", 1)[0]);
+		}
+		joined.push(...texts[place]);
+	};
+	// Then those only an intrinsic brings, which no other file requires.
+	for (const name of files[1].order) join(name);
+	for (const { name } of files) join(name);
+	/** @type {string[]} */
+	const exported = [];
+	for (const { name, exports } of files) {
+		if (name !== ERRORS) continue;
+		for (const [key, local] of Object.entries(exports)) {
+			const id = `${name}:${local}`;
+			if (key === START_ERROR && declared.has(id)) {
+				exported.push(`${key}: ${joinedName(id)}`);
 			}
 		}
-		/** @type {Map<string, string[]>} */
-		const imported = new Map();
-		for (const [name, id] of Object.entries(file.imports)) {
-			if (!used[place].has(id)) continue;
-			const [from, local] = id.split(":", 2);
-			const known = imported.get(from) || [];
-			const key = keyOf(files, from, local);
-			known.push(`${key}: ${name}`);
-			imported.set(from, known);
-		}
-		written.push({
-			file,
-			text: [
-				'"use strict";',
-				...Array.from(
-					imported,
-					([from, names]) =>
-						`const { ${names.join(", ")} } = require("./${from.slice(0, -3)}");`
-				),
-				...texts[place],
-				...(exported.length === 0
-					? []
-					: [`module.exports = { ${exported.join(", ")} };`])
-			].join("\n")
-		});
 	}
-	const names = new Set(written.map(({ file }) => file.name));
-	// Then those only an intrinsic brings, which no other file requires.
-	const order = new Set([...files[1].order, ...names]);
-	order.delete(START);
-	written.splice(1, 0, {
-		file: files[1],
-		text: `"use strict";\n${[...order]
-			.filter((name) => names.has(name))
-			.map((name) => `require("./${name.slice(0, -3)}");`)
-			.join("\n")}`
-	});
-	const requires = new Map(
-		written.map(({ file }, i) => [`./${file.name.slice(0, -3)}`, i])
-	);
-	return written.map(({ file, text }) => ({
+	// `start.js` asks for an error's class there.
+	const requires = new Map([
+		["./index", 1],
+		[`./${ERRORS.slice(0, -3)}`, 1]
+	]);
+	return [
+		{ name: START, text: `"use strict";\n${texts[0].join("\n")}` },
+		{
+			name: files[1].name,
+			text: `"use strict";\n${joined.join("\n")}\nmodule.exports = { ${exported.join(", ")} };`
+		}
+	].map(({ name, text }) => ({
 		code: text,
-		file: `library/${file.name}`,
+		file: `library/${name}`,
 		goal: "commonjs",
 		isLibrary: true,
+		runsOnce: true,
 		requires
 	}));
-};
-
-/**
- * @param {LibraryFile[]} files the library's files
- * @param {string} from one's name
- * @param {string} name a top-level name of it
- * @returns {string} what it is exported as
- */
-const keyOf = (files, from, name) => {
-	const file = /** @type {LibraryFile} */ (
-		files.find((item) => item.name === from)
-	);
-	const [key] = /** @type {[string, string]} */ (
-		Object.entries(file.exports).find(([, local]) => local === name)
-	);
-	return key;
 };
 
 module.exports = { asksForCalls, reach, takeApart, usesOf };

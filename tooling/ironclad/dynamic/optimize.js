@@ -51,6 +51,9 @@ const EACH = [
 	"remove-unused-brs",
 	"vacuum"
 ];
+// What the name of a function ends with that stays out of those it is called in,
+// as it is there to take the room of what it does once.
+const APART = "~";
 // What makes one of calls that stand in two places, whose sites it leaves to
 // chance: of whole functions alike, and of the ends of branches alike.
 const MERGING = new Set(["duplicate-function-elimination", "code-folding"]);
@@ -99,7 +102,7 @@ const optimizeModule = (
 		thrown === undefined ? passes : passes.filter((pass) => !MERGING.has(pass));
 	// What a function seldom goes to as it starts stays out of it: see
 	// `emitAgain` and `otherName` of `emit.js`.
-	const apart = ["*+", "*?"];
+	const apart = ["*+", "*?", `*${APART}`];
 	// Put in the function that calls it, a call would stand nowhere.
 	if (thrown !== undefined) apart.push(...thrown);
 	for (const name of apart) {
@@ -124,4 +127,4 @@ const optimizeModule = (
 	module.runPasses(["optimize-instructions"]);
 };
 
-module.exports = { optimizeModule, shapesOf };
+module.exports = { APART, optimizeModule, shapesOf };
