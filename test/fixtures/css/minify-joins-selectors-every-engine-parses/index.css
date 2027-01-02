@@ -1,0 +1,49 @@
+.type-after-parent { &div { color: red } .ok { color: red } }
+.parent-after-class { .a& { color: red } .ok { color: red } }
+.parent-alone { & { color: red } &.b { color: red } &::before { color: red } &:hover { color: red } > .c { color: red } }
+.parent-typed { & > p { color: red } }
+@keyframes past-the-end { 0% { top: 0 } 150% { top: 0 } }
+@keyframes past-the-end-first { 150% { top: 0 } 50% { top: 0 } }
+@keyframes before-the-start { -5% { top: 0 } 50% { top: 0 } }
+@keyframes joined { from { top: 0 } 50%, 60.5% { top: 0 } TO { top: 0 } }
+@keyframes no-keyframe { 50%.a { top: 0 } .a { top: 0 } 40% { top: 0 } entry 10% { top: 0 } }
+.\31 23 { left: 0 }
+.b { left: 0 }
+.sm\:flex { right: 0 }
+a:\68over { right: 0 }
+#1a { top: 1px } .b { top: 1px }
+..a { top: 2px } .b { top: 2px }
+.a >> .b { top: 3px } .b { top: 3px }
+> .b { top: 4px } .a { top: 4px }
+.a > { top: 5px } .b { top: 5px }
+.a + { top: 5px } .b { top: 5px }
+.a, { top: 6px } .b { top: 6px }
+.a : { top: 7px } .b { top: 7px }
+.a:1 { top: 8px } .b { top: 8px }
+.a { top: 9px } .b* { top: 9px }
+a|b { bottom: 0 } b { bottom: 0 }
+*|b { bottom: 1px } b { bottom: 1px }
+.a::before:hover { bottom: 2px } .b { bottom: 2px }
+.a::before .c { bottom: 3px } .b { bottom: 3px }
+.a::BEFORE { bottom: 4px } .b { bottom: 4px }
+.a:hover::after { bottom: 5px } .b { bottom: 5px }
+.a:after(x) { bottom: 6px } .b { bottom: 6px }
+.a:nth-child(2n + 1) { bottom: 7px } .b { bottom: 7px }
+.a:nth-child(3n + 2 of .b) { bottom: 8px } .b { bottom: 8px }
+.a:nth-child(x) { bottom: 9px } .b { bottom: 9px }
+.a:not(.c) { inset: 0 } .b { inset: 0 }
+.a:--unknown { inset: 1px } .b { inset: 1px }
+[a = "b" i] { inset: 2px } .b { inset: 2px }
+[a = "b" s] { inset: 3px } .b { inset: 3px }
+[n|a ~= b] { inset: 4px } .b { inset: 4px }
+[*|a] { inset: 5px } .b { inset: 5px }
+[|a] { inset: 6px } .b { inset: 6px }
+.a[1] { inset: 7px } .b { inset: 7px }
+.a() { inset: 8px } .b { inset: 8px }
+.a(b) { inset: 9px } .b { inset: 9px }
+* { width: 0 } .b { width: 0 }
+* > p ~ a { width: 1px } .b + B { width: 1px }
+p { width: 2px } q { height: 2px } P:hover { width: 2px }
+p:not(.a) { width: 3px } q { height: 3px } p:not(.a) { width: 3px }
+:root { width: 4px } .b { width: 4px }
+.a! { width: 5px } .b { width: 5px }

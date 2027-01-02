@@ -1,0 +1,1 @@
+.a { z-index: auto } .c { z-index: inherit } .b { z-index: 9; transition: color 1s, , top 1s }

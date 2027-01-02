@@ -130,7 +130,7 @@ Stylesheet[0,184]
 ## prints {"mode":"minify"}: code
 
 ```
-.a{&*,&div{color:red}&|b{color:red}:is(&div,.b){top:0}}[x]{:is(&div,.b){top:0}}*{:is(&div,.b){top:0}& .d,&.c{top:0}}
+.a{&div{color:red}&*{color:red}&|b{color:red}:is(&div,.b){top:0}}[x]{:is(&div,.b){top:0}}*{:is(&div,.b){top:0}& .d,&.c{top:0}}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code

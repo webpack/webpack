@@ -1,0 +1,4 @@
+[
+	{ "mode": "minify", "environment": { "browsers": ["chrome 50", "firefox 50", "safari 10"] } },
+	{ "mode": "minify", "environment": { "browsers": ["safari 12", "firefox 60"] } }
+]
