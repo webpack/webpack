@@ -1,0 +1,8 @@
+[a]:autofill.a,(){flex-basis:content}
+[a]:autofill.a,a(){flex-basis:content}
+:autofill,a (b){color:red}
+:autofill,a\((b){color:red}
+:autofill,.a\:b(c){color:red}
+:autofill,:\69 s(b){color:red}
+:autofill,a:is(b):not(c)::slotted(d){color:red}
+:autofill,:\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa\aaaaaa.b(c){color:red}

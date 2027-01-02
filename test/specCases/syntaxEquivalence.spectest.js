@@ -775,6 +775,64 @@ const STYLE_CONTROLS = new Map([
 			"@keyframes k{to{transform:translateY(-6%)}}"
 		]
 	],
+	// The animated element's own value is what the keyframe reads, not the root's.
+	[
+		"bad keyframe over an overridden property",
+		[
+			":root{--c:red}.x{--c:blue;animation:k 1s infinite}@keyframes k{from,to{color:var(--c)}}",
+			":root{--c:red}.x{--c:blue;animation:k 1s infinite}@keyframes k{from,to{color:red}}"
+		]
+	],
+	// An unset `--v` would leave the initial `1`, the same as the literal.
+	[
+		"bad keyframe at the initial value of an overridden property",
+		[
+			":root{--v:1}.x{--v:0;animation:k 1s infinite}@keyframes k{from,to{opacity:var(--v)}}",
+			":root{--v:1}.x{--v:0;animation:k 1s infinite}@keyframes k{from,to{opacity:1}}"
+		]
+	],
+	[
+		"bad keyframe beside a property only an element sets",
+		[
+			".x{--v:0;animation:k 1s infinite}@keyframes k{from,to{color:rgb(var(--v) 1 2)}}",
+			".x{--v:0;animation:k 1s infinite}@keyframes k{from,to{color:rgb(var(--v) 1 3)}}"
+		]
+	],
+	// Each pair after the first reads a root that no earlier one may leave its stand-in on.
+	[
+		"good stand-in for an unset width",
+		[".a{width:var(--q)}", ".a{width:var(--q)}"]
+	],
+	[
+		"bad keyframe at an earlier pair's stand-in",
+		["@keyframes k{to{width:var(--q)}}", "@keyframes k{to{width:1px}}"]
+	],
+	[
+		"bad keyframe at the initial value of an unset property",
+		["@keyframes k{to{opacity:var(--q)}}", "@keyframes k{to{opacity:1}}"]
+	],
+	// Both read `0` and `1` over the two roots, each where the other reads the opposite.
+	[
+		"bad keyframe trading its values between two roots",
+		[
+			":root{--v:0}@media (min-width:1000px){:root{--v:1}}@keyframes k{to{opacity:var(--v)}}",
+			":root{--v:0}@media (min-width:1000px){:root{--v:1}}@keyframes k{to{opacity:calc(1 - var(--v))}}"
+		]
+	],
+	[
+		"bad keyframe trading two properties",
+		[
+			"@keyframes k{to{color:rgb(var(--r) var(--g) 0)}}",
+			"@keyframes k{to{color:rgb(var(--g) var(--r) 0)}}"
+		]
+	],
+	[
+		"good keyframe over a root without its losing value",
+		[
+			":root{--v:0}:root{--v:1}@keyframes k{to{opacity:var(--v)}}",
+			":root{--v:1}@keyframes k{to{opacity:var(--v)}}"
+		]
+	],
 	[
 		"bad rule after a byte order mark",
 		["\uFEFFbody{color:red}", "\uFEFFbody{color:blue}"]

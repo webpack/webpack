@@ -1,0 +1,3 @@
+@importcalc(a*avar(--x)var(--x));
+@a (a*b(x)c(x));
+@a b(a*c(x)var(--x));

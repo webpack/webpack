@@ -1,0 +1,1 @@
+[{"mode":"beautify","visit":{"types":["Element"],"exit":false,"at":[{"type":"Element","name":"li","do":"setValue","args":["b",{"node":"attributes"}]}]}}]

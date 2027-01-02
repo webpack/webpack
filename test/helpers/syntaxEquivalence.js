@@ -2105,23 +2105,68 @@ const compareStyles = async ({ pairs, types }) => {
 	const motionProbe = document.createElement("div");
 	document.body.append(probe, motionProbe);
 
+	// What a `var()` is read as, `N` a number of its name's own.
+	const STAND_INS = ["0", "0.N", "N", "Npx", "N%", "rgb(N 1 2)"];
+
 	/**
 	 * A declaration no element computes as it stands, read as the property it is
 	 * where the engine takes it as one: `font-weight: normal` is `400` either way.
 	 * @param {string} name the property or descriptor
 	 * @param {string} value its value as written
-	 * @returns {string} the value, spelled once
+	 * @param {HTMLElement=} root the root holding the pair a lowered `light-dark()` reads
+	 * @returns {string} the value, spelled once, over each stand-in where a `var()` is in it
 	 */
-	const computedAs = (name, value) => {
+	const computedAs = (name, value, root) => {
 		const target = /^(?:-[a-z]+-)?(?:transition|animation)/.test(name)
 			? motionProbe
 			: probe;
-		// Sized, so a percentage resolves to a length rather than to zero.
-		target.style.cssText = "width:97px;height:89px";
-		target.style.setProperty(name, value);
-		return target.style.getPropertyValue(name) === ""
-			? value
-			: cascadeValue(name, getComputedStyle(target).getPropertyValue(name));
+		/**
+		 * @param {[string, string][]} customs the custom properties to read it over
+		 * @returns {string} the value
+		 */
+		const over = (customs) => {
+			// Sized, so a percentage resolves to a length rather than to zero.
+			target.style.cssText = "width:97px;height:89px";
+			for (const [custom, held] of customs) {
+				target.style.setProperty(custom, held);
+			}
+			target.style.setProperty(name, value);
+			return target.style.getPropertyValue(name) === ""
+				? value
+				: cascadeValue(name, getComputedStyle(target).getPropertyValue(name));
+		};
+		if (root === undefined) return over([]);
+		/** @type {[string, string][]} */
+		const lowered = [];
+		/** @type {Set<string>} */
+		const names = new Set();
+		for (const [custom] of value.matchAll(/(?<=var\(\s*)--[\w-]+/gi)) {
+			if (!custom.startsWith("--webpack-")) {
+				names.add(custom);
+				continue;
+			}
+			// Bracketed, so one set to nothing reads apart from one not set.
+			root.style.setProperty("--eq-held", `[var(${custom})]`);
+			const held = getComputedStyle(root).getPropertyValue("--eq-held").trim();
+			root.style.removeProperty("--eq-held");
+			if (held !== "") lowered.push([custom, held.slice(1, -1) || " "]);
+		}
+		const out = [over(lowered)];
+		if (names.size === 0) return out[0];
+		// No print resolves a `var()`, and any element may set its own, so both sides
+		// read the same stand-ins, one per name, whatever their sheets set.
+		for (const standIn of STAND_INS) {
+			const customs = [...lowered];
+			for (const custom of names) {
+				let hash = 7;
+				for (const char of custom) {
+					hash = (hash * 31 + char.charCodeAt(0)) % 251;
+				}
+				customs.push([custom, standIn.replace("N", `${hash}`)]);
+			}
+			out.push(over(customs));
+		}
+		return `${out.join(" | ")} over ${[...names].sort().join(" ")}`;
 	};
 
 	/**
@@ -2158,9 +2203,10 @@ const compareStyles = async ({ pairs, types }) => {
 	/**
 	 * Every rule of a sheet, each state it names rewritten into an attribute.
 	 * @param {CSSStyleSheet} sheet the sheet, adopted
+	 * @param {HTMLElement} root the root of the document that adopted it
 	 * @returns {SheetReading} what the comparison needs of it
 	 */
-	const readSheet = (sheet) => {
+	const readSheet = (sheet, root) => {
 		/** @type {SheetReading} */
 		const out = {
 			sequences: new Map(),
@@ -2377,7 +2423,7 @@ const compareStyles = async ({ pairs, types }) => {
 									`${context}@keyframes ${
 										keyframes.name
 									} ${offset.trim()} ${name}`,
-									computedAs(name, style.getPropertyValue(name))
+									computedAs(name, style.getPropertyValue(name), root)
 								);
 							}
 						}
@@ -2428,7 +2474,7 @@ const compareStyles = async ({ pairs, types }) => {
 									}
 									out.unobserved.set(
 										key,
-										`${computedAs(name, style.getPropertyValue(name))}${
+										`${computedAs(name, style.getPropertyValue(name), root)}${
 											important ? "!" : ""
 										}`
 									);
@@ -2722,7 +2768,7 @@ const compareStyles = async ({ pairs, types }) => {
 			// `replaceSync` would read as part of the first selector.
 			sheet.replaceSync(text.charCodeAt(0) === 0xfeff ? text.slice(1) : text);
 			docs[at].adoptedStyleSheets = [lineProbes[at], sheet];
-			return readSheet(sheet);
+			return readSheet(sheet, docs[at].documentElement);
 		});
 		const [one, other] = readings;
 		/** @type {StyleDifference[]} */
@@ -3287,7 +3333,10 @@ const compareStyles = async ({ pairs, types }) => {
 				sampled += 3;
 			}
 		}
-		for (const doc of docs) doc.adoptedStyleSheets = [];
+		for (const doc of docs) {
+			doc.adoptedStyleSheets = [];
+			doc.documentElement.style.cssText = "";
+		}
 		reports.push({
 			name: pair.name,
 			elements: elementCount,
