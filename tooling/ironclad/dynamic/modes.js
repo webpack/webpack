@@ -32,6 +32,7 @@ const {
 	OWNERSHIP_WRAPPER_REGEXP,
 	braceEnd
 } = require("../markers");
+const { tagProblems, taggedFile, withTags } = require("../tags");
 const { MODULE_EXPORT, functionType } = require("../typecheck");
 const {
 	CAST_REGEXP,
@@ -3805,6 +3806,8 @@ const withChanges = (code, changes) => {
 	return result + code.slice(end);
 };
 
+const NODE_MODULES_REGEXP = /[\\/]node_modules[\\/]/;
+
 /**
  * @param {Iterable<GraphFile>} graph a program's own files
  * @param {string[]=} stubs the functions that may be left out of what is owned
@@ -3814,9 +3817,40 @@ const modesOf = async (graph, stubs = []) => {
 	const files = [...graph].filter(({ kind }) => kind !== "json");
 	/** @type {Map<GraphFile, FileModes>} */
 	const modes = new Map();
-	const isOwning = (/** @type {GraphFile} */ { code }) =>
-		OWNERSHIP_WRAPPER_REGEXP.test(code);
-	if (!files.some(isOwning)) return modes;
+	// A package's tags may mean anything: only the program's own files have ours.
+	const sourceOf = (/** @type {GraphFile} */ { code, file }) =>
+		isTypeScript(file) || NODE_MODULES_REGEXP.test(file)
+			? code
+			: withTags(code, file);
+	const isOwning = (/** @type {GraphFile} */ file) =>
+		OWNERSHIP_WRAPPER_REGEXP.test(sourceOf(file));
+	// A JavaScript file's tags are read with it, so this comes first.
+	const owning = new Set(files.filter(isOwning));
+	for (const { file } of files) {
+		const tagged = taggedFile(file);
+		/** @type {{ rule: string, message: string, written?: { line: number, column: number } }[]} */
+		let problems = [];
+		if (isTypeScript(file)) {
+			problems = require("../typescript")
+				.problemsOf(file, readSource(file))
+				.filter(({ rule }) => rule === "removed-marker");
+		} else if (tagged !== undefined) {
+			problems = tagProblems(tagged);
+		}
+		// Nothing would hold to such a tag, and nothing would say so.
+		if (problems.length > 0) {
+			throw new Error(
+				problems
+					.map(({ rule, message, written }) => {
+						const { line, column } =
+							/** @type {{ line: number, column: number }} */ (written);
+						return `${file}:${line}:${column}: ${message} (${rule})`;
+					})
+					.join("\n")
+			);
+		}
+	}
+	if (owning.size === 0) return modes;
 	/** @type {Map<string, FileParts>} */
 	const read = new Map();
 	for (const file of files) {
@@ -3824,7 +3858,7 @@ const modesOf = async (graph, stubs = []) => {
 		if (file.kind === "module" && !isConverted) {
 			if (!isOwning(file)) continue;
 			throw new Error(
-				`${file.file}: a JavaScript module has no ownership types: write it as CommonJS or as TypeScript`
+				`${file.file}: a JavaScript module has no ownership types or tags: write it as CommonJS or as TypeScript`
 			);
 		}
 		/** @type {FileParts} */
@@ -3832,7 +3866,7 @@ const modesOf = async (graph, stubs = []) => {
 		try {
 			parts = new FileParts(
 				file.file,
-				isConverted ? readSource(file.file) : file.code
+				isConverted ? readSource(file.file) : sourceOf(file)
 			);
 		} catch (err) {
 			if (isOwning(file)) throw err;
@@ -3873,7 +3907,7 @@ const modesOf = async (graph, stubs = []) => {
 		if (
 			found !== undefined &&
 			(found.mode !== "dynamic" ||
-				(found.dynamic !== file.code && !isTypeScript(file.file)))
+				(found.dynamic !== sourceOf(file) && !isTypeScript(file.file)))
 		) {
 			modes.set(file, found);
 		}

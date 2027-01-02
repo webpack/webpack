@@ -20,10 +20,10 @@ const fs = require("fs");
 const Module = require("module");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
-const LocConverter = require("../../lib/util/LocConverter");
 const coverage = require("./coverage");
 const { isDisposeSymbol } = require("./impls");
 const {
+	DROP_TAG_REGEXP,
 	OBJECT_SITE_TYPES,
 	STATIC_LIFETIME,
 	fieldMarker,
@@ -38,6 +38,13 @@ const {
 } = require("./markers");
 const { mutatingMethodsOf } = require("./mutability");
 const runtime = require("./runtime");
+const {
+	isTagged,
+	placesOf,
+	tagProblems,
+	taggedFile,
+	withTags
+} = require("./tags");
 const types = require("./types");
 
 const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
@@ -806,8 +813,13 @@ const resolveBindings = (
 	 * @param {number[]} references where it is used
 	 */
 	const defineMutable = (name, bindingName, references) => {
+		// The tag `@mut` is Rust's own `mut`, which giving another value needs too.
+		const isTag = isTagged(code);
 		const evidence = references.some(
-			(start) => passed.has(start) || facts.writtenThrough.has(start)
+			(start) =>
+				passed.has(start) ||
+				facts.writtenThrough.has(start) ||
+				(isTag && writes.has(start))
 		);
 		const callSites = references.filter((start) =>
 			facts.calledThrough.has(start)
@@ -822,7 +834,7 @@ const resolveBindings = (
 		if (evidence) return;
 		for (const start of callSites) byMutable.set(start, id);
 	};
-	const locations = new LocConverter(code, "javascript");
+	const locations = placesOf(code);
 	/**
 	 * @param {number} start an offset
 	 * @returns {{ line: number, column: number }} its 1-based line and column
@@ -1279,7 +1291,7 @@ const resolveBorrows = (code, analysis, facts, file) => {
 		if (list === undefined) map.set(key, [value]);
 		else list.push(value);
 	};
-	const locations = new LocConverter(code, "javascript");
+	const locations = placesOf(code);
 	/** @type {Set<Variable>} */
 	const lastUseSeen = new Set();
 	const loops = [...facts.loops].sort((a, b) => a[0] - b[0]);
@@ -1407,7 +1419,7 @@ const resolveUnassigned = (code, analysis, facts, file) => {
 	/** @type {UnassignedRoles} */
 	const roles = { declared: new Map(), reads: new Map(), writes: new Map() };
 	if (facts.unassigned.size === 0) return roles;
-	const locations = new LocConverter(code, "javascript");
+	const locations = placesOf(code);
 	for (const scope of scopesOf(analysis.globalScope)) {
 		for (const variable of scope.variables) {
 			if (variable.identifiers.length !== 1) continue;
@@ -1467,7 +1479,7 @@ const ERROR_PARAMETER_NAMES = new Set(["err", "error"]);
  */
 const reportIgnoredErrors = (code, analysis, facts, file) => {
 	if (facts.errorParameters.size === 0) return;
-	const locations = new LocConverter(code, "javascript");
+	const locations = placesOf(code);
 	for (const scope of scopesOf(analysis.globalScope)) {
 		for (const variable of scope.variables) {
 			if (
@@ -1666,13 +1678,13 @@ const overlaps = (borrowed, used) =>
  * @param {string} file name to report under
  */
 const reportRemovedMarkers = (code, comments, file) => {
-	/** @type {LocConverter | undefined} */
+	/** @type {ReturnType<typeof placesOf> | undefined} */
 	let locations;
 	for (const comment of comments) {
 		if (!code.startsWith("/**", comment.start)) continue;
 		for (const { tag, at, hint } of removedMarkers(comment.value)) {
 			if (locations === undefined) {
-				locations = new LocConverter(code, "javascript");
+				locations = placesOf(code);
 			}
 			const location = locations.get(comment.start + 2 + at);
 			runtime.defineRemoved({
@@ -1683,6 +1695,25 @@ const reportRemovedMarkers = (code, comments, file) => {
 				marker: tag
 			});
 		}
+	}
+};
+
+/**
+ * Reports each ownership tag that says nothing where it stands.
+ * @param {string} filename the file's absolute path
+ * @param {string} file name to report under
+ */
+const reportMisplacedTags = (filename, file) => {
+	const tagged = taggedFile(filename);
+	if (tagged === undefined) return;
+	for (const { message, written } of tagProblems(tagged)) {
+		runtime.defineRemoved({
+			column: written.column,
+			file,
+			hint: null,
+			line: written.line,
+			marker: message
+		});
 	}
 };
 
@@ -1861,12 +1892,12 @@ const instrumentAllocations = (code, file) => {
 };
 
 /**
- * @param {string} code source to instrument
+ * @param {string} source source to instrument
  * @param {string} file name to report sites under
  * @param {string=} filename its absolute path, which the JSDoc types it imports resolve from
  * @returns {{ code: string, plan: CoveragePlan | null }} the same program, with each allocation registered, and what was instrumented in it, `null` when it was left as written
  */
-const instrument = (code, file, filename = path.resolve(file)) => {
+const instrument = (source, file, filename = path.resolve(file)) => {
 	/** @type {CoveragePlan} */
 	const plan = {
 		statements: [],
@@ -1876,6 +1907,14 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		positions: [],
 		shifts: []
 	};
+	const code = withTags(source, filename);
+	// The file's own places, where its tags were written as types.
+	const places = code === source && !isTagged(code) ? null : placesOf(code);
+	// A field a `@typedef` types `Cell<T>` or `RefCell<T>`, as a class's.
+	for (const record of types.cellRecords(filename)) {
+		runtime.defineCellRecord(record);
+		for (const cell of record.cells) runtime.defineCell(cell);
+	}
 	const mutating = mutatingMethodsOf(code, filename);
 	/** @type {Comment[]} */
 	const comments = [];
@@ -2047,7 +2086,11 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		if (doc && hasMoveMarker(doc.value)) facts.moveClosures.add(start);
 		// `[Symbol.dispose]() {…}` is the class's `impl Drop`.
 		const holder = classOfMethod(site);
-		if (holder !== null && holder.method === DISPOSE_KEY) {
+		if (
+			holder !== null &&
+			(holder.method === DISPOSE_KEY ||
+				(doc && DROP_TAG_REGEXP.test(doc.value)))
+		) {
 			facts.dropMethods.set(holder.start, holder.method);
 		}
 		for (const parameter of listOf(site, site.node, Field.params)) {
@@ -2644,6 +2687,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		throw instrumentationError(file, err);
 	}
 	reportRemovedMarkers(code, comments, file);
+	reportMisplacedTags(filename, file);
 	const { contracts } = facts;
 	/** @type {Map<number, number>} */
 	let bindingOf;
@@ -2770,6 +2814,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 	 * @returns {Location} where it starts, line from 1 and column from 0
 	 */
 	const locationOf = (site, node = site.node) => {
+		if (places !== null) return places.get(site.start(node));
 		const [line, column] = site.loc(node);
 		return { line, column };
 	};
@@ -4808,7 +4853,7 @@ const install = (directory, { allocationsOnly = false } = {}) => {
 			original(loaded, filename);
 			return;
 		}
-		const code = fs.readFileSync(filename, "utf8");
+		const code = withTags(fs.readFileSync(filename, "utf8"), filename);
 		const relative = path.relative(root, filename);
 		if (allocationsOnly) {
 			/** @type {Compilable} */ (/** @type {unknown} */ (loaded))._compile(

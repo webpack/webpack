@@ -15,6 +15,7 @@ const { isBuiltin } = require("module");
 const path = require("path");
 const { pathToFileURL } = require("url");
 const { isTypeScript, readSource } = require("../externals");
+const { withTags } = require("../tags");
 const { graphOf } = require("./graph");
 const { LENT_REQUEST, OWNED_REQUEST, modesOf } = require("./modes");
 const { importKey, moduleOfText } = require("./modules");
@@ -340,10 +341,11 @@ class ProgramUnits {
 		const mode = this.modeOf(file);
 		if (mode === "dynamic") return null;
 		if (mode !== "strict") return mode;
-		const isConverted = isTypeScript(file.file);
 		return {
 			mode,
-			owned: isConverted ? readSource(file.file) : file.code,
+			owned: isTypeScript(file.file)
+				? readSource(file.file)
+				: withTags(file.code, file.file),
 			dynamic: ""
 		};
 	}

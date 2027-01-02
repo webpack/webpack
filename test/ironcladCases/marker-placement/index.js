@@ -2,7 +2,7 @@
 
 // Rust puts `mut` on the binding and `static` on the item, never on the value:
 // the type goes on the declaration's `@type`, or on a cast of its initializer,
-// and a lifetime is that type's second argument, never a comment of its own.
+// and a lifetime is that type's second argument, or a tag beside it.
 
 /** @type {RefCell<Map<string, number>, "static">} */
 const counts = new Map();

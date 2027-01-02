@@ -670,9 +670,27 @@ how many objects it made and how many are alive after `run()` and `dispose()`.
 
 Rust puts ownership on values and borrows in signatures, and so does ironclad,
 as types `ironclad.d.ts` declares; [`SUBSET.md`](./SUBSET.md#ownership)
-lists them. `Drop` is a `[Symbol.dispose]()` method. No comment tag says
-anything of ownership: one such as `@borrow`, `@mut` or `@unsafe`, or a lifetime
-outside a type, is refused with what to write instead.
+lists them. `Drop` is a `[Symbol.dispose]()` method. A JavaScript file may write
+each as a JSDoc tag instead, for a project without TypeScript, and
+[`SUBSET.md`](./SUBSET.md#ownership-tags) lists those too:
+
+```js
+/**
+ * @borrow from
+ * @borrowMut to
+ * @param {string[]} from read, `Borrowed<string[]>` as a type
+ * @param {string[]} to written, `MutablyBorrowed<string[]>` as a type
+ */
+const copy = (from, to) => {
+	/** @mut */
+	const added = [];
+	for (const item of from) added.push(item);
+	to.push(...added);
+};
+```
+
+A tag that says nothing where it stands, a parameter's name misspelled included,
+is an error, and so is any tag in TypeScript.
 
 **Defaults**, when nothing is written, are Rust's:
 
@@ -1010,6 +1028,7 @@ How a file becomes WebAssembly, or a native program:
 | ------------------------ | -------------------------------------------------------------------------- |
 | `ironclad.d.ts`          | every type to write: the numbers and the ownership                         |
 | `types.js`, `markers.js` | read types and ownership from JSDoc, across files                          |
+| `tags.js`                | turns ownership tags, `@borrow x`, into the types that mean the same       |
 | `typescript/`            | turns a TypeScript file into the JavaScript with JSDoc that means the same |
 | `externals.js`           | reads the sources and finds what they import                               |
 
@@ -1072,6 +1091,7 @@ How a file becomes WebAssembly, or a native program:
 | `instrument.js` | `JavascriptSourceProcessor` walks, `analyzeScope` bindings, insertion splicing, `require` hook, CLI |
 | `runtime.js`    | site table, `track()`, the registry, settle loop, report                                            |
 | `markers.js`    | the marker vocabulary and the "is this an object?" predicate                                        |
+| `tags.js`       | turns ownership tags, `@borrow x`, into the types that mean the same                                |
 | `coverage.js`   | V8 block coverage mapped back to the source: what ran of what was instrumented                      |
 
 ## What it cannot do

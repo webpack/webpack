@@ -138,7 +138,7 @@
 
 /** @typedef {"E0382" | "E0499" | "E0502" | "E0505" | "E0506" | "E0507" | "E0521" | "E0594" | "E0596" | "E0597" | "E0106" | "E0700" | "E0373" | "E0133" | "E0621" | "E0381" | "E0616" | "E0624" | "E0053" | "E0004"} RustCode the rustc error code a rule matches */
 
-/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "removed marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "read before assigned" | "private member" | "mutated shared" | "override signature" | "unused result" | "unused mut" | "non-exhaustive switch"} Rule */
+/** @typedef {"leak" | "kept borrow" | "mutated borrow" | "kept mutable borrow" | "conflicting borrow" | "mutable borrow of immutable" | "mutated immutable" | "mutable call on immutable" | "use after move" | "move out of reference" | "unreleased move" | "freed static" | "called more than once" | "mutated while iterated" | "owner changed while borrowed" | "returned borrow without lifetime" | "closure captures borrow" | "held by static" | "strings held by static" | "misplaced tag" | "removed marker" | "closure outlives borrowed" | "mutable static" | "missed drop" | "use after drop" | "dropped twice" | "read before assigned" | "private member" | "mutated shared" | "override signature" | "unused result" | "unused mut" | "non-exhaustive switch"} Rule */
 
 /**
  * The borrows one call of an instrumented function holds, released on return.
@@ -382,7 +382,7 @@ const defineLoan = (descriptor) => {
  * @property {number} line 1-based line of the marker
  * @property {number} column 1-based column of the marker
  * @property {string} marker the marker as written
- * @property {string} hint the type that replaced it
+ * @property {string | null} hint the type that replaced it, `null` when the marker is the whole message
  */
 
 /** @type {RemovedMarker[]} */
@@ -931,6 +931,7 @@ const evaluate = (evaluateModule) => {
 
 // Brand checks, unlike `instanceof`, hold for objects made in another realm.
 const { types } = require("util");
+const { placesOf, withTags } = require("./tags");
 
 /** @typedef {"plain" | "map" | "set" | "weakMap" | "weakSet" | "date" | "typedArray" | "instance"} LendKind */
 
@@ -1141,6 +1142,7 @@ const createRecordingHandler = (recordWrite, adoptChild, callMethod) => {
 				};
 			}
 			if (lendKind(value) === null) return value;
+			if (typeof key === "string" && declaresCell(target, key)) return value;
 			// A proxy may not change what a frozen data property reads as.
 			const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
 			if (descriptor && !descriptor.configurable && !descriptor.writable) {
@@ -1159,7 +1161,9 @@ const createRecordingHandler = (recordWrite, adoptChild, callMethod) => {
 			return Reflect.set(target, key, value, target);
 		},
 		defineProperty(target, key, descriptor) {
-			recordWrite(target, false);
+			if (typeof key !== "string" || !declaresCell(target, key)) {
+				recordWrite(target, false);
+			}
 			return Reflect.defineProperty(target, key, descriptor);
 		},
 		deleteProperty(target, key) {
@@ -2099,7 +2103,7 @@ const dropUseOf = (id, method, entry) => {
  * An instrumented file, to map a stack frame back to the source as written.
  * @typedef {object} Source
  * @property {string} file name sites are reported under
- * @property {number[]} lineStarts offset of each line's first character, as written
+ * @property {ReturnType<typeof placesOf>} places where each offset before instrumenting is in the file as written
  * @property {number[]} instrumentedLineStarts the same, once instrumented
  * @property {number[]} positions where text was inserted, ascending
  * @property {number[]} shifts the length of all text inserted at or before each of `positions`
@@ -2127,7 +2131,7 @@ const lineStartsOf = (code) => {
 /**
  * @param {string} filename the path a stack frame names it by
  * @param {string} file name sites are reported under
- * @param {string} code its source, as written
+ * @param {string} code its source, as written or with types for its ownership tags
  * @param {string} instrumented its source, instrumented
  * @param {{ positions: number[], shifts: number[] }} inserted where text was inserted, and how much
  * @returns {void}
@@ -2135,7 +2139,7 @@ const lineStartsOf = (code) => {
 const defineSource = (filename, file, code, instrumented, inserted) => {
 	sources.set(filename, {
 		file,
-		lineStarts: lineStartsOf(code),
+		places: placesOf(withTags(code)),
 		instrumentedLineStarts: lineStartsOf(instrumented),
 		positions: inserted.positions,
 		shifts: inserted.shifts
@@ -2207,11 +2211,11 @@ const callerLocation = (entry) => {
 			source,
 			source.instrumentedLineStarts[line - 1] + column - 1
 		);
-		const written = lastFitting(source.lineStarts, (start) => start <= offset);
+		const written = source.places.get(offset);
 		return {
 			file: source.file,
-			line: written + 1,
-			column: offset - source.lineStarts[written] + 1
+			line: written.line,
+			column: written.column + 1
 		};
 	}
 	return null;
@@ -2542,13 +2546,41 @@ const declaredBy = (value, name) => {
 	return null;
 };
 
+// Each object type with `Cell<T>` or `RefCell<T>` fields, by its fields: types
+// tell records apart by shape alone.
+/** @type {{ fields: Set<string>, required: string[], cells: Set<string> }[]} */
+const cellRecords = [];
+
 /**
- * @param {unknown} value an instance
+ * @param {{ fields: string[], optional: string[], cells: string[] }} record an object type: its fields, those that may be left out, and those typed `Cell<T>` or `RefCell<T>`
+ * @returns {void}
+ */
+const defineCellRecord = ({ fields, optional, cells }) => {
+	cellRecords.push({
+		fields: new Set(fields),
+		required: fields.filter((field) => !optional.includes(field)),
+		cells: new Set(cells)
+	});
+};
+
+/**
+ * @param {unknown} value an instance or a record
  * @param {string} field one of its fields
- * @returns {boolean} whether its class, or one it extends, declares the field `RefCell<T>`
+ * @returns {boolean} whether its class, or one it extends, or its object type declares the field `RefCell<T>`
  */
 const declaresCell = (value, field) => {
 	if (value === null || typeof value !== "object") return false;
+	const own = Object.getPrototypeOf(value);
+	// `Object.prototype`, of whatever realm made it.
+	if (own === null || Object.getPrototypeOf(own) === null) {
+		const keys = Object.keys(value);
+		return cellRecords.some(
+			({ fields, required, cells }) =>
+				cells.has(field) &&
+				keys.every((key) => fields.has(key)) &&
+				required.every((key) => keys.includes(key))
+		);
+	}
 	for (
 		let prototype = Object.getPrototypeOf(value);
 		prototype !== null;
@@ -3453,7 +3485,7 @@ const violations = (baseline, stage) => {
 				binding: null,
 				loan: null,
 				removed: marker,
-				rule: "removed marker",
+				rule: marker.hint === null ? "misplaced tag" : "removed marker",
 				objects: 1
 			});
 		}
@@ -4000,7 +4032,7 @@ const formatAudit = (result) => {
 			total.objects,
 			rule === "strings held by static"
 				? "string"
-				: rule === "removed marker"
+				: rule === "removed marker" || rule === "misplaced tag"
 					? "marker"
 					: "object"
 		);
@@ -4273,7 +4305,11 @@ const describeViolation = ({
 	objects,
 	characters = 0
 }) => {
-	if (removed) return `\`${removed.marker}\` is gone: ${removed.hint}`;
+	if (removed) {
+		return removed.hint === null
+			? removed.marker
+			: `\`${removed.marker}\` is gone: ${removed.hint}`;
+	}
 	if (switchStatement) {
 		const missing = switchStatement.missing
 			.map((member) => `\`"${member}"\``)
@@ -4323,6 +4359,7 @@ const describeViolation = ({
 	}
 	if (drop) {
 		const what = `\`${drop.method}()\``;
+		const isDispose = drop.method.startsWith("[");
 		if (rule === "use after drop") {
 			const called = dropUse ? `\`${dropUse.method}\` was called on ` : "";
 			return `${called}an instance of \`${drop.className}\` ${
@@ -4341,9 +4378,13 @@ const describeViolation = ({
 			objects === 1 ? "was" : "were"
 		} never dropped: ${what} did not run before ${
 			objects === 1 ? "it was" : "they were"
-		} let go of; call \`x${drop.method}()\` when done with ${
+		} let go of; call \`x${isDispose ? "" : "."}${drop.method}()\` when done with ${
 			objects === 1 ? "it" : "them"
-		}, or declare ${objects === 1 ? "it" : "them"} with \`using\``;
+		}${
+			isDispose
+				? `, or declare ${objects === 1 ? "it" : "them"} with \`using\``
+				: ""
+		}`;
 	}
 	if (closure) {
 		return `a closure made here was called ${plural(
@@ -4749,6 +4790,7 @@ module.exports = {
 	defineBinding,
 	defineBorrow,
 	defineCell,
+	defineCellRecord,
 	defineClass,
 	defineClosure,
 	defineDrop,

@@ -1,0 +1,15 @@
+== misplaced.js
+misplaced.js:6:4: `@borrow` names `other`, which is no parameter (misplaced-tag)
+misplaced.js:12:5: `@ironclad` chooses no mode: what has ownership tags or types is strict, the rest dynamic, and `--strict` or `--dynamic` decides for all (misplaced-tag)
+misplaced.js:15:6: `@drop` marks the method that drops its class (misplaced-tag)
+misplaced.js:19:5: `@unsafe` marks a field that is a raw pointer: no function needs it (misplaced-tag)
+misplaced.js:21:19: `@mut` is not right before a declaration, a field or a parameter, so it says nothing (misplaced-tag)
+misplaced.js:26:4: `@borrow` says what a result is: write its `@returns {T}` (misplaced-tag)
+== rules.js
+rules.js:10:60: error[E0596]: cannot borrow `list` as mutable, as it is behind a `&` reference
+rules.js:19:2: error[E0382]: use of moved value: `done`
+rules.js:39:13: error[E0502]: cannot borrow `list` as immutable because it is also borrowed as mutable
+rules.js:42:31: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet
+rules.js:42:38: an exported function takes and returns numbers, strings and instances only, an instance taken as `Borrowed<T>`: an array or table is not shared with JavaScript yet
+== undropped.js
+undropped.js:15:8: error[drop-missed]: `watcher` is let go on some path without being dropped: JavaScript runs `close()` only where told, so call `watcher.close()`

@@ -40,6 +40,7 @@ const {
 } = require("./impls");
 const {
 	CELL_FIELD_REGEXP,
+	DROP_TAG_REGEXP,
 	RAW_FIELD_REGEXP,
 	STATIC_LIFETIME,
 	WEAK_FIELD_REGEXP,
@@ -63,6 +64,7 @@ const {
 	staticMethodNamed
 } = require("./static-methods");
 const { withLinkedSteps } = require("./steps");
+const { placesOf, tagProblems, taggedFile, withTags } = require("./tags");
 const {
 	arrayOrFunctionOf,
 	boolClassOf,
@@ -424,7 +426,9 @@ const RULES = {
 		"a static member is a method declared once, named by its class: make a field or an accessor a `const` or a function of the module",
 	"generic-types":
 		"a generic is compiled as one copy for each set of types the program gives it",
-	"removed-marker": "an ownership tag a type replaced is refused"
+	"removed-marker":
+		"an ownership tag in TypeScript, or a type that says nothing where it is, is refused",
+	"misplaced-tag": "an ownership tag says what stands right after it"
 };
 
 /** @typedef {keyof typeof RULES} Rule */
@@ -4819,7 +4823,10 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		const { signature } = signatureOf(site, fn, doc, thisType);
 		if (thisType !== null && mutating.has(name)) signature.mutatesThis = true;
 		// `[Symbol.dispose]()` is Rust's `drop(x)`: it takes the instance, returns nothing.
-		if (thisType !== null && name === `${thisType}.${DROP_METHOD}`) {
+		if (
+			thisType !== null &&
+			(name === `${thisType}.${DROP_METHOD}` || DROP_TAG_REGEXP.test(doc))
+		) {
 			signature.drops = true;
 			if (signature.returns === null) signature.returns = "void";
 		}
@@ -10488,10 +10495,13 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
  */
 const checkLowered = (code, filename, statics, facts = emptyFacts()) => {
 	const locations = new LocConverter(code, "javascript");
+	const tagged = taggedFile(filename);
 	/** @type {Problem[]} */
 	const problems = isTypeScript(filename)
 		? require("./typescript").problemsOf(filename, code)
-		: [];
+		: tagged === undefined
+			? []
+			: tagProblems(tagged);
 
 	/**
 	 * @param {Rule} rule the broken rule
@@ -10662,12 +10672,42 @@ const checkLowered = (code, filename, statics, facts = emptyFacts()) => {
 };
 
 /**
+ * @param {string} code a source
+ * @returns {number[]} where each of its lines starts
+ */
+const lineStartsOf = (code) => {
+	const starts = [0];
+	for (
+		let at = code.indexOf("\n");
+		at !== -1;
+		at = code.indexOf("\n", at + 1)
+	) {
+		starts.push(at + 1);
+	}
+	return starts;
+};
+
+/**
  * @param {string} written a JavaScript file's source
  * @param {string} filename its absolute path, to follow `@import` from
  * @param {Facts=} facts what to record for the compiler, as `checkNumbers` records it
  * @returns {Problem[]} each place it breaks a rule of ironclad's subset, in source order
  */
 const checkSubset = (written, filename, facts) => {
+	const typed = isTypeScript(filename) ? written : withTags(written, filename);
+	if (typed !== written) {
+		const locations = placesOf(typed);
+		const lineStarts = lineStartsOf(typed);
+		return checkSubset(typed, filename, facts).map((problem) => {
+			if (problem.written !== undefined) {
+				return { ...problem, ...problem.written };
+			}
+			const { line, column } = locations.get(
+				lineStarts[problem.line - 1] + problem.column - 1
+			);
+			return { ...problem, line, column: column + 1 };
+		});
+	}
 	const source = withDropMethods(written);
 	const generics = programGenerics();
 	const { code, edited, problems } = lowerStatics(
@@ -10678,14 +10718,7 @@ const checkSubset = (written, filename, facts) => {
 	const found = checkLowered(code, filename, problems, facts);
 	if (edited === null) return found;
 	// Each is said where the static method it is in is written.
-	const lines = [0];
-	for (
-		let at = code.indexOf("\n");
-		at !== -1;
-		at = code.indexOf("\n", at + 1)
-	) {
-		lines.push(at + 1);
-	}
+	const lines = lineStartsOf(code);
 	const locations = new LocConverter(source, "javascript");
 	return found
 		.map((problem) => {
@@ -10734,6 +10767,7 @@ module.exports = {
 	isStackTraceLimit,
 	isValueType,
 	keepsParameter,
+	lineStartsOf,
 	mapTypes,
 	overloadsBefore,
 	preludeOf,

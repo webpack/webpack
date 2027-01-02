@@ -141,32 +141,47 @@ const plainOwned = (text) => {
 	return found;
 };
 
+// What stands before a tag on its line: nothing, or other tags.
+const TAG_LINE_REGEXP =
+	/^[\s/*]*(?:(?:@[\w$]+(?:[ \t]+[\w$.]+)?|'[\w$]+)[ \t]+)*$/;
+
 /**
- * Each ownership tag a comment still writes, which a type has replaced.
  * @param {string} text a JSDoc comment's text
- * @returns {{ tag: string, at: number, hint: string }[]} each tag as written, where its `@` is, and the type to write instead
+ * @returns {{ tag: string, at: number, hint: string }[]} each ownership tag and bare lifetime in it, and the type that says the same
+ */
+const writtenTags = (text) =>
+	[
+		...Array.from(text.matchAll(REMOVED_MARKER_REGEXP), (match) => ({
+			tag: `@${match[1]}`,
+			at: match.index + match[0].indexOf("@"),
+			hint: /** @type {string} */ (REMOVED_MARKERS.get(match[1]))
+		})),
+		...Array.from(text.matchAll(COMPILED_TAG_REGEXP), (match) => ({
+			tag: `@ironclad ${match[1]}`,
+			at: match.index + match[0].indexOf("@"),
+			hint:
+				match[1] === "strict" || match[1] === "dynamic"
+					? "drop it, as types choose: what is typed with ownership is strict, the rest dynamic, and `--strict` or `--dynamic` decides for all"
+					: match[1] === "never"
+						? "write `@implements {NodeOnly}` on the class, or `@returns {CompiledAs<T, never>}` on the overload"
+						: "type it `CompiledAs<T, U>`, what it is to ironclad second"
+		})),
+		...Array.from(text.matchAll(BARE_LIFETIME_REGEXP), (match) => ({
+			tag: STATIC_LIFETIME,
+			at: match.index + match[0].indexOf("'"),
+			hint: 'name it as its type\'s second argument, `RefCell<T, "static">`'
+		}))
+	].filter(({ at }) =>
+		// One inside a sentence is prose.
+		TAG_LINE_REGEXP.test(text.slice(text.lastIndexOf("\n", at) + 1, at))
+	);
+
+/**
+ * Each type a comment writes that says no ownership where it is.
+ * @param {string} text a JSDoc comment's text
+ * @returns {{ tag: string, at: number, hint: string }[]} each as written, where it is, and what to write instead
  */
 const removedMarkers = (text) => [
-	...Array.from(text.matchAll(REMOVED_MARKER_REGEXP), (match) => ({
-		tag: `@${match[1]}`,
-		at: match.index + match[0].indexOf("@"),
-		hint: /** @type {string} */ (REMOVED_MARKERS.get(match[1]))
-	})),
-	...Array.from(text.matchAll(COMPILED_TAG_REGEXP), (match) => ({
-		tag: `@ironclad ${match[1]}`,
-		at: match.index + match[0].indexOf("@"),
-		hint:
-			match[1] === "strict" || match[1] === "dynamic"
-				? "drop it, as types choose: what is typed with ownership is strict, the rest dynamic, and `--strict` or `--dynamic` decides for all"
-				: match[1] === "never"
-					? "write `@implements {NodeOnly}` on the class, or `@returns {CompiledAs<T, never>}` on the overload"
-					: "type it `CompiledAs<T, U>`, what it is to ironclad second"
-	})),
-	...Array.from(text.matchAll(BARE_LIFETIME_REGEXP), (match) => ({
-		tag: STATIC_LIFETIME,
-		at: match.index + match[0].indexOf("'"),
-		hint: 'name it as its type\'s second argument, `RefCell<T, "static">`'
-	})),
 	...mutableParameters(text),
 	...plainOwned(text)
 ];
@@ -236,6 +251,10 @@ const ownershipOf = (type) => {
 	};
 };
 
+// The method that drops its class, `/** @drop */ close() {}`, where no
+// `[Symbol.dispose]()` is written.
+const DROP_TAG_REGEXP = /(?:^|[\s*])@drop(?![\w$-])/;
+
 // A class only Node.js runs, which compiled code leaves out: `@implements {NodeOnly}`.
 const NODE_ONLY_CLASS_REGEXP = /(?:^|[\s*])@implements\s*\{\s*NodeOnly\s*\}/;
 
@@ -255,18 +274,20 @@ const isNodeOnlyOverload = (text) => {
 };
 
 // A field that is a raw pointer, Rust's `*mut T`: typed `RawPointer<T>`.
-const RAW_FIELD_REGEXP = /(?:^|[\s*])@type\s*\{\s*RawPointer\s*</;
+const RAW_FIELD_REGEXP = /(?:^|[\s*])@(?:type|satisfies)\s*\{\s*RawPointer\s*</;
 
 // A field written through a shared borrow, Rust's `Cell`: typed `Cell<T>` or
 // `RefCell<T>`.
-const CELL_FIELD_REGEXP = /(?:^|[\s*])@type\s*\{\s*(?:Ref)?Cell\s*</;
+const CELL_FIELD_REGEXP =
+	/(?:^|[\s*])@(?:type|satisfies)\s*\{\s*(?:Ref)?Cell\s*</;
 
 // `Weak<C>`, perhaps absent: the whole of a type.
 const WEAK_TYPE_REGEXP =
 	/^\s*\(?\s*Weak\s*<[^<>{}|]+>\s*\)?\s*(?:\|\s*(?:null|undefined)\s*)*=?\s*$/;
 
 // A field typed `Weak<C>`.
-const WEAK_FIELD_REGEXP = /(?:^|[\s*])@type\s*\{\s*\(?\s*Weak\s*</;
+const WEAK_FIELD_REGEXP =
+	/(?:^|[\s*])@(?:type|satisfies)\s*\{\s*\(?\s*Weak\s*</;
 
 // `Int32Array<ArrayBuffer>`: TypeScript's buffer argument, which wasm's one
 // memory has no use for.
@@ -471,7 +492,7 @@ const typeMarkers = (text) => {
  * @returns {string | null} the lifetime the wrapper of its `@type` names, `Mutable<T, "static">` as `'static`
  */
 const typeLifetime = (text) => {
-	const match = /@type\s*(?=\{)/.exec(text);
+	const match = /@(?:type|satisfies)\s*(?=\{)/.exec(text);
 	if (match === null) return null;
 	const open = match.index + match[0].length;
 	const end = braceEnd(text, open);
@@ -537,6 +558,7 @@ const typeFieldMarker = (written, key) => {
 
 module.exports = {
 	CELL_FIELD_REGEXP,
+	DROP_TAG_REGEXP,
 	NODE_ONLY_CLASS_REGEXP,
 	OBJECT_SITE_TYPES,
 	OWNERSHIP_WRAPPER_REGEXP,
@@ -556,5 +578,6 @@ module.exports = {
 	typeLifetime,
 	typeMarker,
 	typeMarkers,
-	withoutOwnership
+	withoutOwnership,
+	writtenTags
 };

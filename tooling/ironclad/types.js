@@ -786,6 +786,51 @@ const cellFields = (name, filename) => {
 	return target === null ? new Set() : cellFields(imported.name, target);
 };
 
+/**
+ * @param {string} filename a file
+ * @returns {{ fields: string[], optional: string[], cells: string[] }[]} each object type it declares or imports with a `Cell<T>` or `RefCell<T>` field: its fields, those that may be left out, and those
+ */
+const cellRecords = (filename) => {
+	const types = fileTypes(filename);
+	if (types === null) return [];
+	/** @type {{ fields: string[], optional: string[], cells: string[] }[]} */
+	const records = [];
+	const names = new Set(types.cells.keys());
+	for (const name of types.imports.keys()) names.add(name);
+	for (const name of names) {
+		const cells = cellFields(name, filename);
+		if (cells.size === 0) continue;
+		const declared = typedefProperties(name, filename);
+		if (declared !== null) {
+			records.push({
+				fields: [...declared.properties.keys()],
+				optional: [...declared.properties.keys()].filter((key) =>
+					/** @type {string} */ (declared.properties.get(key)).endsWith("=")
+				),
+				cells: [...cells]
+			});
+			continue;
+		}
+		const found = lookup(name, filename);
+		if (found === null) continue;
+		/** @type {string[]} */
+		const fields = [];
+		/** @type {string[]} */
+		const optional = [];
+		for (const field of splitTopLevel(
+			found.type.trim().replace(/^\{|\}$/g, ""),
+			found.type.includes(";") ? ";" : ","
+		)) {
+			const named = /^[\s*]*([A-Za-z_$][\w$]*)(\??)\s*:/.exec(field);
+			if (named === null) continue;
+			fields.push(named[1]);
+			if (named[2] !== "") optional.push(named[1]);
+		}
+		records.push({ fields, optional, cells: [...cells] });
+	}
+	return records;
+};
+
 // Each file's object types that a union of them in the same file holds, with that union.
 /** @type {Map<string, Map<string, string>>} */
 const layoutOwners = new Map();
@@ -814,6 +859,7 @@ module.exports = {
 	aliasOf,
 	allowsUndefined,
 	cellFields,
+	cellRecords,
 	classOf,
 	compiledAs,
 	declarationOf,

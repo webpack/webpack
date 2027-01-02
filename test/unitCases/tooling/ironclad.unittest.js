@@ -290,17 +290,16 @@ describe("ironclad/instrument", () => {
 		expect(
 			annotation('/** @type {Mutable<number[], "static">} */\nconst b = [];')
 		).toEqual([null, "'static"]);
-		// A lifetime outside a type says nothing.
 		expect(annotation("/** 'static */\nconst c = new Map();")).toEqual([
 			null,
-			null
+			"'static"
 		]);
 		expect(
 			annotation("/** @type {FnOnce<() => void>} */\nconst d = () => {};")
 		).toEqual(["once", null]);
-		// A tag a type replaced means nothing anywhere.
+		// A tag says what its type does, and nothing in front of a value.
 		expect(annotation("/** @once */\nconst f = () => {};")).toEqual([
-			null,
+			"once",
 			null
 		]);
 		expect(annotation("list.push(/** @move */ {});")).toEqual([null, null]);
@@ -362,7 +361,7 @@ describe("ironclad/instrument", () => {
 		]);
 	});
 
-	it("reads no ownership from a tag a type replaced, and refuses it", () => {
+	it("lends each parameter a tag borrows, as its type would", () => {
 		wrap(
 			[
 				"/**",
@@ -378,8 +377,8 @@ describe("ironclad/instrument", () => {
 				.slice(-3)
 				.map((loan) => [loan.parameter, loan.kind, loan.implicit])
 		).toEqual([
-			["input", "move", true],
-			["output", "move", true],
+			["input", "borrow", false],
+			["output", "borrowMut", false],
 			["other", "move", true]
 		]);
 	});
@@ -5870,35 +5869,43 @@ describe("ironclad/subset", () => {
 		).toEqual(["5:6 condition-not-bool"]);
 	});
 
-	it("refuses an ownership tag a type replaced, naming the type", () => {
+	it("refuses an ownership tag in TypeScript, naming the type", () => {
+		const typed = path.join(
+			__dirname,
+			"../../fixtures/ironclad-tags/refused/tags.ts"
+		);
+		const { readSource } = require("../../../tooling/ironclad/externals");
+
 		expect(
-			checkSubset(
-				"/**\n * @borrow input\n * @param {number[]} input read\n * @returns {number} its length\n */\nconst size = (input) => input.length;\n/** @cell */\nlet count = size([]);\n/** @unsafe */\nlet raw = 1;\n/** 'static */\nlet kept = 2;\n/** @type {'static'} no lifetime */\n",
-				FIXTURE
-			).map(({ line, column, rule, message }) =>
-				[`${line}:${column}`, rule, message].join(" ")
+			checkSubset(readSource(typed), typed).map(
+				({
+					rule,
+					message,
+					written: { line, column } = { line: 0, column: 0 }
+				}) => `${line}:${column} ${rule} ${message}`
 			)
 		).toEqual([
-			"2:4 removed-marker `@borrow` is gone: type it `Borrowed<T>`",
-			"7:5 removed-marker `@cell` is gone: type it `Cell<T>` for a string, number or boolean, else `RefCell<T>`",
-			"9:5 removed-marker `@unsafe` is gone: type a field `RawPointer<T>`",
-			"11:5 removed-marker `'static` is gone: name it as its type's second argument, `RefCell<T, \"static\">`"
+			"3:5 removed-marker `@borrow` says nothing in TypeScript: type it `Borrowed<T>`",
+			"6:5 removed-marker `@cell` says nothing in TypeScript: type it `Cell<T>` for a string, number or boolean, else `RefCell<T>`",
+			"9:5 removed-marker `'static` says nothing in TypeScript: name it as its type's second argument, `RefCell<T, \"static\">`"
 		]);
 	});
 
-	it("refuses `@ironclad`, which types have replaced", () => {
+	it("reads the same ownership from a tag as from its type", () => {
 		expect(
 			checkSubset(
-				"/** @ironclad strict */\n/** @ironclad never */\nclass Loud {}\n/**\n * @ironclad false\n * @returns {boolean} no\n */\nconst no = () => false;\n",
+				"/**\n * @borrow input\n * @param {number[]} input read\n * @returns {number} its length\n */\nconst size = (input) => input.length;\n/** @cell */\n/** @type {number[]} */\nconst kept = [];\nkept.push(size([1]));\n",
 				FIXTURE
-			).map(({ line, column, rule, message }) =>
-				[`${line}:${column}`, rule, message].join(" ")
 			)
-		).toEqual([
-			"1:5 removed-marker `@ironclad strict` is gone: drop it, as types choose: what is typed with ownership is strict, the rest dynamic, and `--strict` or `--dynamic` decides for all",
-			"2:5 removed-marker `@ironclad never` is gone: write `@implements {NodeOnly}` on the class, or `@returns {CompiledAs<T, never>}` on the overload",
-			"5:4 removed-marker `@ironclad false` is gone: type it `CompiledAs<T, U>`, what it is to ironclad second"
-		]);
+		).toEqual([]);
+	});
+
+	it("refuses a file's mode, which its types and tags choose", () => {
+		expect(
+			checkSubset("/** @ironclad strict */\nconst a = 1;\n", FIXTURE).map(
+				({ line, column, rule }) => `${line}:${column} ${rule}`
+			)
+		).toEqual(["1:5 misplaced-tag"]);
 	});
 
 	it("reports with, which strict mode cannot parse", () => {

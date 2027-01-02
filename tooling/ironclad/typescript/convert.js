@@ -13,6 +13,7 @@
  */
 
 const syntax = require("../../../lib/javascript/syntax");
+const { writtenTags } = require("../markers");
 const { literalOf, membersOf, typeOfMembers } = require("./enums");
 const { TypePrinter } = require("./types");
 
@@ -38,7 +39,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 /**
  * What stands in a file that the mode it is compiled in has no way to say.
  * @typedef {object} TypeScriptProblem
- * @property {"typescript-syntax" | "typescript-type"} rule which kind
+ * @property {"removed-marker" | "typescript-syntax" | "typescript-type"} rule which kind
  * @property {number} at where in the file
  * @property {number} owner where the declaration it is about stands, which the result has too
  * @property {string} message what is wrong
@@ -407,13 +408,21 @@ class Converter {
 	}
 
 	/**
-	 * A JSDoc of a TypeScript file documents: it types nothing.
+	 * A JSDoc of a TypeScript file documents: it types nothing, nor says ownership.
 	 * @returns {void}
 	 */
 	convertComments() {
 		for (const { start, end, type } of this.comments) {
 			const text = this.source.slice(start, end);
 			if (type !== "Block" || !text.startsWith("/**")) continue;
+			for (const { tag, at, hint } of writtenTags(text)) {
+				this.problems.push({
+					rule: "removed-marker",
+					at: start + at,
+					owner: start,
+					message: `\`${tag}\` says nothing in TypeScript: ${hint}`
+				});
+			}
 			this.replace(start, end, text.includes("\n") ? "/*\n*/" : "/* */");
 		}
 	}

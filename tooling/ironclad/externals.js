@@ -15,6 +15,7 @@
 const fs = require("fs");
 const path = require("path");
 const LocConverter = require("../../lib/util/LocConverter");
+const { taggedFile, withTags } = require("./tags");
 
 /** @import { TypeScriptFile } from "./typescript/index.js" */
 
@@ -187,14 +188,16 @@ const readImportedTypes = (code, filename) => {
 
 /**
  * @param {string} filename a file's absolute path
- * @returns {string} its source, of one on disk or of one made for this compilation, a TypeScript file's as the strict mode reads it
+ * @returns {string} its source, of one on disk or of one made for this compilation, a TypeScript file's as the strict mode reads it, a JavaScript file's with types for its ownership tags
  */
 const readSource = (filename) => {
 	const added = redirects.get(redirectKey("", filename));
 	const made = added === undefined ? sources.get(filename) : added;
 	if (made !== undefined) return made;
 	const source = fs.readFileSync(filename, "utf8");
-	return isTypeScript(filename) ? convert(source, filename, true).code : source;
+	return isTypeScript(filename)
+		? convert(source, filename, true).code
+		: withTags(source, filename);
 };
 
 /**
@@ -206,11 +209,20 @@ const readSource = (filename) => {
 const locationsOf = (code, filename, isStrict = true) => {
 	const file = isTypeScript(filename)
 		? require("./typescript").convertedFile(filename, isStrict)
-		: undefined;
-	if (file === undefined) return new LocConverter(code, "javascript");
+		: taggedFile(filename);
+	if (file === undefined || code === file.source) {
+		return new LocConverter(code, "javascript");
+	}
 	const { edited, locations } = file;
 	return { get: (offset) => locations.get(edited.originOf(offset)) };
 };
+
+/**
+ * @param {string} filename a file's absolute path
+ * @returns {boolean} whether what is compiled of it is not what was written: TypeScript, or ownership tags
+ */
+const isRewritten = (filename) =>
+	isTypeScript(filename) || taggedFile(filename) !== undefined;
 
 /**
  * @param {string} filename the absolute path of a file that requires another
@@ -271,6 +283,7 @@ module.exports = {
 	currentRedirects,
 	hasTypes,
 	isExternal,
+	isRewritten,
 	isTypeScript,
 	locationsOf,
 	readImportedTypes,

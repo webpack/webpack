@@ -19,6 +19,7 @@ const { threadBranches } = require("./dynamic/branches");
 const {
 	convert,
 	isExternal,
+	isRewritten,
 	isTypeScript,
 	locationsOf,
 	readImportedTypes,
@@ -71,6 +72,7 @@ const {
 	withLinkedSteps
 } = require("./steps");
 const { CHARACTERS, LITERAL, TO_END } = require("./strings");
+const { withTags } = require("./tags");
 const {
 	ABSENT_BOOL,
 	ABSENT_FLOAT_BITS,
@@ -232,6 +234,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {number} index its local
  * @property {string} name its name, for messages
  * @property {number} start where
+ * @property {string=} drop the method that drops what a `release` lets go of
  */
 
 /**
@@ -1782,6 +1785,13 @@ const movedUses = (blocks, protectedSpans, isEither) => {
 	}
 	return found;
 };
+
+/**
+ * @param {string | undefined} name a method's name, as the compiler has it
+ * @returns {string} it as written
+ */
+const shownMethod = (name) =>
+	name === undefined || name === DROP_METHOD ? "[Symbol.dispose]" : name;
 
 /**
  * The other side of the move check: the bindings moved on every path, so an
@@ -3626,9 +3636,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		// Each class's fields at their offsets, natural alignment, and its size.
 		/** @type {Map<string, { size: number, fields: Map<string, { offset: number, type: string | null }> }>} */
 		const layouts = new Map();
-		// Each class with a `[Symbol.dispose]()` method, Rust's `impl Drop`.
-		/** @type {Set<string>} */
-		const dropMethods = new Set();
+		// The method that drops each class, `[Symbol.dispose]()` or one tagged
+		// `@drop`, Rust's `impl Drop`.
+		/** @type {Map<string, string>} */
+		const dropMethods = new Map();
 		// Each counted class, whose instances count their holders as Rust's `Rc<T>`:
 		// the count is the instance's first word, and the last release frees it.
 		/** @type {Set<string>} */
@@ -3805,6 +3816,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		 * hold, as its strings are: a copy of one is one holder more, Rust's `Rc`.
 		 */
 		const countBoxed = () => {
+			/** @type {Map<string, string>} */
+			const dropping = new Map();
+			for (const [name, { drops }] of programMethods) {
+				if (!drops) continue;
+				const dot = name.indexOf(".");
+				dropping.set(name.slice(0, dot), name.slice(dot + 1));
+			}
 			for (const name of boxedTypes) {
 				if (!programClasses.has(name)) continue;
 				/** @type {Set<string>} */
@@ -3828,13 +3846,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						}
 					}
 				}
-				const reason = [...members].some((member) =>
-					programMethods.has(`${member}.${DROP_METHOD}`)
-				)
-					? "has a `[Symbol.dispose]()` method"
-					: [...members].some((member) => borrowingClasses.has(member))
-						? 'keeps a `Borrowed<T, "a">`'
-						: null;
+				const dropped = [...members].find((member) => dropping.has(member));
+				const reason =
+					dropped !== undefined
+						? `has a \`${shownMethod(dropping.get(dropped))}()\` method`
+						: [...members].some((member) => borrowingClasses.has(member))
+							? 'keeps a `Borrowed<T, "a">`'
+							: null;
 				if (reason !== null) {
 					singleHeld.set(name, reason);
 					continue;
@@ -3984,10 +4002,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				if (signature.drops) {
 					if (programShared.has(name.slice(0, dot))) {
 						throw new Error(
-							`the class \`${name.slice(0, dot)}\` is counted, by an \`Rc<T>\` or \`Weak<T>\` of it, and has a \`[Symbol.dispose]()\` method: its last holder frees it`
+							`the class \`${name.slice(0, dot)}\` is counted, by an \`Rc<T>\` or \`Weak<T>\` of it, and has a \`${shownMethod(name.slice(dot + 1))}()\` method: its last holder frees it`
 						);
 					}
-					dropMethods.add(name.slice(0, dot));
+					dropMethods.set(name.slice(0, dot), name.slice(dot + 1));
 				}
 			}
 		};
@@ -4386,6 +4404,22 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			 */
 			const sourceOf = (start, end) => code.slice(start, end);
 			const { problems, facts } = checked(code, filename, runtime);
+			// A tag that says nothing would be ignored: what it is in is not left out for it.
+			const misplaced = problems.filter(
+				({ rule, written: place }) =>
+					rule === "misplaced-tag" ||
+					(rule === "removed-marker" && place !== undefined)
+			);
+			if (misplaced.length > 0) {
+				throw new Error(
+					misplaced
+						.map(({ line, column, message, rule, written: place }) => {
+							const at = place || { line, column };
+							return `${file}:${at.line}:${at.column}: ${message} (${rule})`;
+						})
+						.join("\n")
+				);
+			}
 			const { trial } = options;
 			// What is found of a file a report is about.
 			/** @type {FileTrial | undefined} */
@@ -4451,7 +4485,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				const start = lineStarts[problem.line - 1] + problem.column - 1;
 				let { line, column } = problem.written || problem;
 				if (
-					(isTypeScript(filename) || written !== null) &&
+					(isRewritten(filename) || written !== null) &&
 					problem.written === undefined
 				) {
 					({ line, column } = locations.get(start));
@@ -17464,7 +17498,8 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									kind: "release",
 									index,
 									name: binding.name,
-									start: binding.start
+									start: binding.start,
+									drop: dropMethods.get(type)
 								});
 							}
 							current.code.push(...releaseBinding(binding));
@@ -17757,7 +17792,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						missed.add(event.index);
 						refused.push(
 							new Refusal(
-								`error[drop-missed]: \`${event.name}\` is let go on some path without being dropped: JavaScript runs \`[Symbol.dispose]()\` only where told, so call \`${event.name}[Symbol.dispose]()\` or declare \`using ${event.name} = …\``,
+								event.drop === undefined || event.drop === DROP_METHOD
+									? `error[drop-missed]: \`${event.name}\` is let go on some path without being dropped: JavaScript runs \`[Symbol.dispose]()\` only where told, so call \`${event.name}[Symbol.dispose]()\` or declare \`using ${event.name} = …\``
+									: `error[drop-missed]: \`${event.name}\` is let go on some path without being dropped: JavaScript runs \`${event.drop}()\` only where told, so call \`${event.name}.${event.drop}()\``,
 								event.start
 							)
 						);
@@ -30218,8 +30255,9 @@ const compile = async (
 			}
 		};
 		if (!isTypeScript(filename)) {
-			readImportedTypes(code, filename);
-			return withGenerics(() => build(code));
+			const typed = withTags(code, filename);
+			readImportedTypes(typed, filename);
+			return withGenerics(() => build(typed));
 		}
 		try {
 			return withGenerics(() => build(convert(code, filename, true).code));

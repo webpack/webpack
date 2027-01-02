@@ -11,7 +11,7 @@
  * looks a frame of WebAssembly's own stack up in. Running code pays nothing.
  */
 
-const { isTypeScript, locationsOf } = require("../externals");
+const { isRewritten, locationsOf } = require("../externals");
 const { asksForCalls } = require("./reach");
 
 /** @import { Site, WrittenProgram } from "./emit.js" */
@@ -565,7 +565,7 @@ const writeProgram = (
 		let line = -1;
 		let column = 0;
 		if (unit !== undefined && at !== -1) {
-			const locations = isTypeScript(unit.file)
+			const locations = isRewritten(unit.file)
 				? locationsOf(unit.code, unit.file, unit.isStrict === true)
 				: null;
 			let unitLines = lines.get(unit);

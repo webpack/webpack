@@ -13,6 +13,7 @@
 
 const { fileURLToPath } = require("url");
 const { alignColumns, checkLocations } = require("./runtime");
+const { placeIn } = require("./tags");
 
 /**
  * @typedef {object} CoveragePlan
@@ -34,6 +35,7 @@ const { alignColumns, checkLocations } = require("./runtime");
 /**
  * @typedef {object} Script
  * @property {string} file name sites are reported under
+ * @property {string} code its source, maybe with types for its ownership tags
  * @property {number[]} lineStarts offset of each line's first character
  * @property {CoveragePlan} plan what was instrumented
  */
@@ -94,7 +96,7 @@ const defineScript = (file, filename, code, plan) => {
 	) {
 		lineStarts.push(index + 1);
 	}
-	scripts.set(filename, { file, lineStarts, plan });
+	scripts.set(filename, { file, code, lineStarts, plan });
 };
 
 /**
@@ -211,7 +213,7 @@ const take = () =>
 					: result.url;
 				const script = scripts.get(filename);
 				if (script === undefined) continue;
-				const { file, lineStarts, plan } = script;
+				const { file, code, lineStarts, plan } = script;
 				/** @type {CoverageRange[]} */
 				const ranges = [];
 				for (const fn of result.functions) ranges.push(...fn.ranges);
@@ -240,8 +242,8 @@ const take = () =>
 					checksByFile.get(file) ||
 					/** @type {Map<string, CheckLocation[]>} */ (new Map());
 				for (const kind of checks.keys()) {
-					const positions = (byKind.get(kind) || []).map(
-						(location) => lineStarts[location.line - 1] + location.column - 1
+					const positions = (byKind.get(kind) || []).map((location) =>
+						placeIn(code, lineStarts, location)
 					);
 					add(tallies, kind, ran(positions));
 				}

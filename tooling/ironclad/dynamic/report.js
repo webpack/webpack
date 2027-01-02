@@ -15,15 +15,15 @@
 const fs = require("fs");
 const path = require("path");
 const syntax = require("../../../lib/javascript/syntax");
-const LocConverter = require("../../../lib/util/LocConverter");
+
 const { compile } = require("../compile");
 const { withoutLeftOut } = require("../impls");
 const { explainStatics } = require("../static-methods");
-const { checkSubset, emptyFacts } = require("../typecheck");
+const { placeIn, placesOf: writtenPlacesOf, withTags } = require("../tags");
+const { checkSubset, emptyFacts, lineStartsOf } = require("../typecheck");
 const { NEEDS_TYPES, causeOf } = require("./automatic");
 const { readStrict, takeDynamic } = require("./boundary");
 const { lowerProgram } = require("./lower");
-
 const { LENT_REQUEST } = require("./modes");
 const { fieldOf, listOf } = require("./scopes");
 const { Surface } = require("./surface");
@@ -206,7 +206,7 @@ const redirectsOf = (files) => {
 	/** @type {Map<string, ReturnType<typeof readStrict>>} */
 	const strict = new Map();
 	for (const file of files) {
-		const code = fs.readFileSync(file, "utf8");
+		const code = withTags(fs.readFileSync(file, "utf8"), file);
 		// A type written before a `require`: most files give none.
 		if (!/\*\/\s*\(\s*require\(/.test(code)) continue;
 		const read = readStrict(code, file);
@@ -316,7 +316,7 @@ const lineAt = (code, start) =>
 const crossingOf = (files) => {
 	/** @type {Unit[]} */
 	const units = files.map((file) => ({
-		code: fs.readFileSync(file, "utf8"),
+		code: withTags(fs.readFileSync(file, "utf8"), file),
 		file,
 		goal: "commonjs",
 		isStrict: true
@@ -390,8 +390,11 @@ const crossingOf = (files) => {
  * @returns {FileReport} its report
  */
 const reportFile = (file, tried, crossing) => {
-	const code = fs.readFileSync(file, "utf8");
-	const locations = new LocConverter(code, "javascript");
+	const written = fs.readFileSync(file, "utf8");
+	// The checker and the compiler tell a place in what its tags became.
+	const code = withTags(written, file);
+	const locations = writtenPlacesOf(code);
+	const lineStarts = lineStartsOf(written);
 	const { functions, classes } = placesOf(code);
 	const failure = tryDynamic(code, file);
 	const other = failure === null ? "dynamic" : "none";
@@ -419,7 +422,7 @@ const reportFile = (file, tried, crossing) => {
 				column: column + 1,
 				rule,
 				message,
-				source: lineAt(code, start)
+				source: lineAt(written, lineStarts[line - 1] + column)
 			}
 		});
 	};
@@ -429,17 +432,9 @@ const reportFile = (file, tried, crossing) => {
 		add(0, tried || "the compiler did not reach it");
 	} else {
 		({ lowered } = tried);
-		/** @type {number[]} */
-		const lines = [0];
-		for (
-			let at = code.indexOf("\n");
-			at !== -1;
-			at = code.indexOf("\n", at + 1)
-		) {
-			lines.push(at + 1);
-		}
+		const lines = lineStartsOf(code);
 		for (const { line, column, message, rule } of tried.problems) {
-			add(lines[line - 1] + column - 1, `${message} (${rule})`);
+			add(placeIn(code, lines, { line, column }), `${message} (${rule})`);
 		}
 		for (const { start, text } of tried.refused) {
 			const located = LOCATED_REGEXP.exec(text);

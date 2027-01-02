@@ -819,6 +819,47 @@ not, but to a field typed `Cell<T>` or `RefCell<T>`; a primitive, function,
 typed array or `RegExp` stays as it is, and `tsc` cannot tell a method that
 writes. The type generator leaves them out of `types.d.ts`.
 
+### Ownership tags
+
+A JavaScript file may write each of these as a JSDoc tag instead, so a project
+without TypeScript needs no type of `ironclad.d.ts`. `tags.js` reads a tag as the
+type beside it, before anything else reads the file, so both obey one set of
+rules, mix in one file and compile to the same bytes; a message names the place the
+file has. A tag starts its line or follows another tag: one inside a sentence is
+prose.
+
+| Tag                                                 | On                                           | Is read as                                          |
+| --------------------------------------------------- | -------------------------------------------- | --------------------------------------------------- |
+| `@borrow x`, `@b x`                                 | a parameter                                  | `@param {Borrowed<T>} x`                            |
+| `@borrowMut x`, `@bm x`                             | a parameter                                  | `@param {MutablyBorrowed<T>} x`                     |
+| `@move x`, `@m x`, `@mut x`                         | a parameter                                  | nothing more: what is taken over is owned           |
+| `@once x`, `@o x`                                   | a parameter                                  | `@param {FnOnce<F>} x`                              |
+| `@rc x`, `@shared x`                                | a parameter                                  | `@param {Rc<T>} x`                                  |
+| `@borrow x 'a`                                      | a parameter                                  | `@param {Borrowed<T, "a">} x`                       |
+| `@outlives 'a 'b`                                   | a function                                   | the bound in `Borrowed<T, "a: b">`                  |
+| `@returns {T} 'a`                                   | a result lent from that parameter            | `@returns {Borrowed<T, "a">}`, or `MutablyBorrowed` |
+| `@borrow return`, `@borrowMut return`, `@rc return` | a result                                     | the same around `@returns`                          |
+| `@move return 'a`                                   | a result that borrows                        | `@returns {Owned<T, "a">}`                          |
+| `@mut`                                              | a variable or a pattern's name               | `Mutable<T>`                                        |
+| `@borrow`, `@borrowMut`                             | the same, or a field                         | `Borrowed<T>`, `MutablyBorrowed<T>`                 |
+| `@cell`                                             | a field or a module's own variable           | `Cell<T>` or `RefCell<T>`, by its type              |
+| `@cell x`                                           | a `@typedef`'s field                         | the same                                            |
+| `'static`                                           | a variable, alone or after a tag             | `Owned<T, "static">`, `RefCell<T, "static">`        |
+| `@rc`, `@shared`                                    | a variable, a field, a class or a `@typedef` | `Rc<T>`                                             |
+| `@weak`                                             | a field                                      | `Weak<T>`                                           |
+| `@unsafe`                                           | a field                                      | `RawPointer<T>`                                     |
+| `@once`                                             | a variable                                   | `FnOnce<F>`                                         |
+| `@move`                                             | a closure, `/** @move */ () => …`            | a cast to `Move<F>`                                 |
+| `@drop`                                             | a method                                     | the class's drop, by the method's own name          |
+| `@ironclad never`                                   | a class                                      | `@implements {NodeOnly}`                            |
+| `@ironclad U`                                       | a function, variable or `@typedef`           | `CompiledAs<T, U>`                                  |
+| `@ironclad x: U`, `@ironclad return: U`             | a parameter, a result                        | the same                                            |
+
+A tag may also stand right before a parameter, `(/** @borrow */ item) => …`.
+Without a type beside it, a tag says only the ownership, and the type is
+inferred as it would be. A method tagged `@drop` is called by name, as `using`
+runs only `[Symbol.dispose]()`.
+
 ### Counted and shared state
 
 **`RefCell<T>`** of an array, map, set, object or string, on a class's field, a
@@ -937,15 +978,14 @@ number} */ (this.value)`, stops the program at one. What a `Weak<T>`'s instance
 holds is kept past the statement only once the instance has a name (E0716).
 
 `Drop` is a `[Symbol.dispose]()` method (see
-[Drops](#drops)). Every tag a type or that method replaced, `@borrow` and `@b`,
-`@borrowMut` and `@bm`, `@mut`, `@move` and `@m`, `@once` and `@o`, `@cell`,
-`@shared`, `@outlives`, `@drop` and `@unsafe`, and a lifetime outside a type,
-`/** 'static */`, is refused wherever it is written, with
-what to write instead:
+[Drops](#drops)). In TypeScript an
+[ownership tag](#ownership-tags) is refused, with the type to write instead; in
+JavaScript, one that says nothing where it stands is:
 
-| Id               | Rule                                  | Rust          |
-| ---------------- | ------------------------------------- | ------------- |
-| `removed-marker` | Ownership is a type, never an old tag | the type says |
+| Id               | Rule                                           | Rust           |
+| ---------------- | ---------------------------------------------- | -------------- |
+| `removed-marker` | TypeScript writes ownership as types, not tags | the type says  |
+| `misplaced-tag`  | A tag stands on what it is about, or names it  | a syntax error |
 
 A method takes `this` as `&mut self` when it writes a field short of a
 `Cell<T>`, `RefCell<T>`, `RawPointer<T>` or counted one, calls a built-in mutator on one

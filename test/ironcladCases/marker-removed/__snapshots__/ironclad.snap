@@ -2,35 +2,19 @@
 
 exports[`ironclad 1`] = `
 "marker-removed/index.js
-  7:4    error  \`@borrow\` is gone: type it \`Borrowed<T>\`                                                                                                                 removed-marker
-  8:4    error  \`@bm\` is gone: type it \`MutablyBorrowed<T>\`                                                                                                              removed-marker
-  9:4    error  \`@outlives\` is gone: name the bound in the lifetime, \`Borrowed<T, \\"a: b\\">\`                                                                               removed-marker
-  18:12  error  \`@param {Mutable<T>}\` is gone: drop the \`Mutable\`, as a function may write what it takes over, or type it \`MutablyBorrowed<T>\` when the caller keeps it  removed-marker
-  25:12  error  \`Owned<T>\` is gone: write \`T\` alone, which is owned as in Rust, or name what it borrows, \`Owned<T, \\"a\\">\`                                                 removed-marker
-  30:5   error  \`@shared\` is gone: type it \`Rc<T>\`                                                                                                                       removed-marker
-  30:13  error  \`@drop\` is gone: write the method as \`[Symbol.dispose]() {…}\`, run by \`x[Symbol.dispose]()\` or by \`using x = …\` at the scope's end                       removed-marker
-  35:7   error  \`@mut\` is gone: type it \`Mutable<T>\`                                                                                                                     removed-marker
-  37:7   error  \`@cell\` is gone: type it \`Cell<T>\` for a string, number or boolean, else \`RefCell<T>\`                                                                    removed-marker
-  37:13  error  \`@once\` is gone: type it \`FnOnce<F>\`                                                                                                                     removed-marker
-  37:19  error  \`@m\` is gone: drop it, as what says nothing is moved, or cast a closure to \`Move<F>\`                                                                     removed-marker
+  7:12   error  \`@param {Mutable<T>}\` is gone: drop the \`Mutable\`, as a function may write what it takes over, or type it \`MutablyBorrowed<T>\` when the caller keeps it  removed-marker
+  14:12  error  \`Owned<T>\` is gone: write \`T\` alone, which is owned as in Rust, or name what it borrows, \`Owned<T, \\"a\\">\`                                                 removed-marker
 
-✖ 11 problems (11 errors, 0 warnings)
+✖ 2 problems (2 errors, 0 warnings)
 
 --details
-removed marker: 11 markers at 11 comments
+removed marker: 2 markers at 2 comments
 
 function     parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-13:15 fill   input      move (default)  3      3       0          -        0          0                -                    released
-13:22 fill   output     move (default)  3      3       0          -        0          0                -                    released
-20:16 empty  list       move (default)  3      3       0          -        0          0                -                    released
-28:16 taken  input      Owned           3      3       0          -        0          0                -                    released
+9:16 empty   list       move (default)  3      3       0          -        0          0                -                    released
+17:16 taken  input      Owned           3      3       0          -        0          0                -                    released
 
-site   kind                     marker  allocated  alive after run  alive after dispose  verdict
-28:26  ArrayExpression          -       3          0                -                    freed
-36:16  ArrayExpression          -       3          0                -                    freed
-36:17  NewExpression            -       3          0                -                    freed
-38:16  ArrowFunctionExpression  -       3          0                -                    freed
-39:15  ObjectExpression         -       3          0                -                    freed
-40:8   ObjectExpression         -       3          0                -                    freed
-40:26  ObjectExpression         -       3          0                -                    freed"
+site   kind              marker  allocated  alive after run  alive after dispose  verdict
+17:26  ArrayExpression   -       3          0                -                    freed
+20:42  ObjectExpression  -       3          0                -                    freed"
 `;
