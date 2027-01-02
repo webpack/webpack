@@ -46,7 +46,7 @@ If you are proposing a change that requires a major, open a [discussion](https:/
 | `minor` | New features, new configuration options, new public API — backwards compatible.   |
 | `major` | Breaking changes to the config schema, the public API, or the supported runtimes. |
 
-Every user-facing pull request carries a [changeset](../.changeset/README.md) declaring its bump level; see the "Adding a Changeset" section of [AGENTS.md](../AGENTS.md) for the format.
+Every user-facing pull request carries a [changeset](../.changeset/README.md) declaring its bump level; see the [Adding a Changeset](./pull-requests.md#adding-a-changeset) section of `docs/pull-requests.md` for the format.
 
 A change that does not affect the published package — repository documentation, CI or tests only — needs no changeset: it is not released on its own and does not appear in the changelog.
 
