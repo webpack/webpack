@@ -1,0 +1,8 @@
+a/**/\a{color:red}
+a/**/\a {color:red}
+a/**/\a  {color:red}
+a/* kept */.\61 {color:red}
+a/**/#\61 ,b/**/\62 {color:red}
+a/**/\a /**/{color:red}
+a/**/\,{color:red}
+@custom-selector :--x a/**/\61 ;
