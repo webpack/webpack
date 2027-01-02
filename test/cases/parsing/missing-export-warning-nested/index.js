@@ -1,4 +1,5 @@
 import * as m from "./a";
+import { ns } from "./f";
 
 if (Math.random() < 0) {
 	m.A;
@@ -9,6 +10,7 @@ if (Math.random() < 0) {
 	m.x.y.z.v.E;
 	m.x.y.Z.v.E;
 	m.p.r.q;
+	ns.B;
 }
 
 it("should emit the correct warnings", () => {});

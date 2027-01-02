@@ -11758,6 +11758,11 @@ declare abstract class ExportInfo {
 	 * false: no such write was seen
 	 */
 	writtenUse: boolean;
+
+	/**
+	 * What a re-export's value is, undefined when its keys are exports or unknown.
+	 */
+	valueKind?: "interop-namespace" | "object";
 	get canMangle(): boolean;
 	canInline(): undefined | InlinedValue;
 

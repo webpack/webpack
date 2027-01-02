@@ -1,0 +1,1 @@
+exports.ns = require("./b");
