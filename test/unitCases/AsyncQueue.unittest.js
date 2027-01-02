@@ -21,6 +21,36 @@ const createQueue = ({ processor } = {}) =>
 	});
 
 describe("AsyncQueue", () => {
+	it("should answer items recorded as done without processing them", (done) => {
+		/** @type {number[]} */
+		const processed = [];
+		const queue = createQueue({
+			processor: (item, callback) => {
+				processed.push(item);
+				callback(null, item * 2);
+			}
+		});
+		queue._setDone(1);
+		queue._setDone(2);
+		queue._setDone(2);
+		expect(queue.isDone(1)).toBe(true);
+		expect(queue.isDone(2)).toBe(true);
+		expect(queue.isQueued(1)).toBe(false);
+		queue.add(1, (err, result) => {
+			expect(err).toBeNull();
+			expect(result).toBeUndefined();
+			queue.waitFor(2, (err, result) => {
+				expect(err).toBeNull();
+				expect(result).toBeUndefined();
+				queue.add(3, (err, result) => {
+					expect(result).toBe(6);
+					expect(processed).toEqual([3]);
+					done();
+				});
+			});
+		});
+	});
+
 	it("should process items without any hooks tapped", (done) => {
 		const queue = createQueue();
 		queue.add(1, (err, result) => {
