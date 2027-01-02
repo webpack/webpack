@@ -15,3 +15,11 @@ p { color: light-dark(red, blue) }
 @media screen { color-scheme: dark }
 .m { @font-face { color-scheme: dark } }
 .n { color-scheme: light dark; @media screen { top: 0 } }
+/* An important scheme wins over a later one. */
+.o { color-scheme: light dark !important; @media screen { color-scheme: light } }
+.q { color-scheme: light dark; @media screen { color-scheme: light !important } }
+.r { color-scheme: dark !important }
+.r { color-scheme: light }
+/* The dark rule keeps the selector, which `&` cannot say of a pseudo-element. */
+.s::before { content: ""; color-scheme: light dark; color: light-dark(red, blue); @media print { color-scheme: light } }
+#t, .t { color-scheme: light dark; top: 0; @media screen { color-scheme: light } left: 0 }
