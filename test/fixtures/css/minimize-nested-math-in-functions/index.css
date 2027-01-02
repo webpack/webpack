@@ -1,0 +1,46 @@
+/* A zero angle keeps its unit inside a math function, where `0` is a number. */
+.clamp { transform: rotate(clamp(-9deg, 0deg, 1deg * sibling-index())); }
+.round { transform: rotate(round(nearest, 0deg, 10deg * sibling-index())); }
+.plain { transform: rotate(0deg) skew(0deg, 5deg); }
+
+/* A comma nested in an argument does not split it. */
+.translate { transform: translate(min(1px, 2vw), 0); }
+.translate-3d { transform: translate3d(min(1px, 2vw), 0, 0); }
+.scale { transform: scale(min(1, sibling-index()), 1); }
+.rotate-z { transform: rotateZ(min(1deg, 1deg * sibling-index())); }
+.skew-x { transform: skewX(random(1deg, 2deg)); }
+
+/* A substitution may bring commas of its own. */
+.substituted { transform: translate(min(1px, var(--x)), 0) rotateZ(var(--y)); }
+
+/* A custom property keeps what it was written with. */
+.custom { --x: translate(min(1px, 2vw), 0) rotate(0deg); }
+
+/* Two sides spelling the same function are one value, `random()` aside. */
+.inset { clip-path: inset(min(1px, 2vw) min(1px, 2vw)); }
+.inset-groups { clip-path: inset(max(1vw, (2px + 3vw) * sibling-index()) max(1vw, (2px + 3vw) * sibling-index())); }
+.inset-differs { clip-path: inset(min(1px, 2vw) max(1px, 2vw)); }
+.inset-random { clip-path: inset(random(1px, 2px) random(1px, 2px)); }
+.inset-nested-random { clip-path: inset(min(random(1px, 2px), 3vw) min(random(1px, 2px), 3vw)); }
+.inset-grouped-random { clip-path: inset(max(1vw, (random(1px, 2px) + 3vw) * 2) max(1vw, (random(1px, 2px) + 3vw) * 2)); }
+.scale-random { transform: scale(random(1, 2), random(1, 2)) scale3d(random(1, 2), random(1, 2), 1); }
+.scale-nested-random { transform: scale(min(random(1, 2), 3), min(random(1, 2), 3)); }
+.scale-same { transform: scale(min(1.5, sibling-index()), min(1.5, sibling-index())); }
+.gradient-random { background: linear-gradient(rgb(random(1, 9) 0 0) 10%, rgb(random(1, 9) 0 0) 20%, red); }
+.inset-one { clip-path: inset(5px); }
+
+/* The term a zero percentage leaves keeps its sign. */
+.positive { transform: translateX(calc(0% - +5px)); }
+.negative { transform: translateX(calc(0% - -5px)); }
+.unknown-units { transform: translate(calc(0% - +5é), calc(0% - -5é)) translate(calc(0% - 5--x), calc(0% - -5--x)); }
+.unsigned { transform: translateX(calc(0% - 5px)); }
+
+/* Names read with their escapes, constants with their sign. */
+.escaped { transform: r\6ftateZ(0deg); }
+.escaped-argument { clip-path: inset(m\69n(1px, 2vw) min(1px, 2vw)); }
+.constant { width: calc(-pi * 1px); }
+.angles { transform: rotate(calc(1deg + 0.0000123rad)); }
+.angles-rounded { transform: rotate(calc(1deg + 1e-20rad)) rotate(calc(1e30deg + 1rad)); }
+
+/* A filter takes one amount. */
+.filter { filter: brightness(1) blur(0px) contrast(1, 2); }
