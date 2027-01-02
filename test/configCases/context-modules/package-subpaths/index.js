@@ -112,6 +112,20 @@ it("should find a file whose name is the text after the wildcard", () => {
 	expect(require.context("#suffix/a", true).keys().sort()).toEqual(["./index.js", "./my-index.js"]);
 });
 
+it("should keep exact mappings that spell the end of a wildcard", async () => {
+	const explicit = require.context("suffix/explicit", false);
+	const hidden = require.context("suffix/hidden", false);
+	expect(explicit.keys().sort()).toEqual(["./index.js", "./my-index.js"]);
+	expect(hidden.keys().sort()).toEqual(["./index.js", "./my-index.js"]);
+	expect(require("suffix/explicit/index.js")).toBe("explicit");
+	expect(require("suffix/hidden/index.js")).toBe("hidden exact");
+	expect(explicit("./index.js")).toBe("explicit");
+	expect(hidden("./index.js")).toBe("hidden exact");
+	const load = name => import(`suffix/explicit/${name}`);
+	expect((await load("index.js")).default).toBe("explicit");
+	expect((await load("my-index.js")).default).toBe("explicit wildcard");
+});
+
 it("should not look for a file named like the extension", () => {
 	// A missing file would be a warning
 	expect(require.context("extension/lang", true).keys().sort()).toEqual(["./$$.js", "./a.js"]);
