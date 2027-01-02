@@ -1,6 +1,7 @@
 // The whole HTML minifier, as `js-minifier-unit` is JavaScript's: the printer
 // with its compression plugin, and each language the page embeds minified by its
-// own minifier. `html-printer-unit` measures the HTML alone.
+// own minifier. CSS and JSON are minified by default, JavaScript and SVG `data:`
+// URLs only when asked for. `html-printer-unit` measures the HTML alone.
 
 import { createRequire } from "module";
 
@@ -38,16 +39,15 @@ image += "</svg>";
  */
 export default (bench) => {
 	bench.add(
-		'unit benchmark "html-minifier-unit", html only (page)',
+		'unit benchmark "html-minifier-unit", default options (page)',
 		async () => {
 			await htmlMinify({ "page.html": page });
 		}
 	);
 	bench.add(
-		'unit benchmark "html-minifier-unit", html with css, javascript and svg (page)',
+		'unit benchmark "html-minifier-unit", with javascript and svg (page)',
 		async () => {
 			await htmlMinify({ "page.html": page }, undefined, {
-				css: {},
 				javascript: {},
 				svg: true
 			});
