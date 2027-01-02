@@ -783,6 +783,21 @@ const STYLE_CONTROLS = new Map([
 			":root{--c:red}.x{--c:blue;animation:k 1s infinite}@keyframes k{from,to{color:red}}"
 		]
 	],
+	// An unset `--v` would leave the initial `1`, the same as the literal.
+	[
+		"bad keyframe at the initial value of an overridden property",
+		[
+			":root{--v:1}.x{--v:0;animation:k 1s infinite}@keyframes k{from,to{opacity:var(--v)}}",
+			":root{--v:1}.x{--v:0;animation:k 1s infinite}@keyframes k{from,to{opacity:1}}"
+		]
+	],
+	[
+		"bad keyframe beside a property only an element sets",
+		[
+			".x{--v:0;animation:k 1s infinite}@keyframes k{from,to{color:rgb(var(--v) 1 2)}}",
+			".x{--v:0;animation:k 1s infinite}@keyframes k{from,to{color:rgb(var(--v) 1 3)}}"
+		]
+	],
 	[
 		"bad rule after a byte order mark",
 		["\uFEFFbody{color:red}", "\uFEFFbody{color:blue}"]

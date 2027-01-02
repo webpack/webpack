@@ -2111,34 +2111,51 @@ const compareStyles = async ({ pairs, types }) => {
 	 * @param {string} name the property or descriptor
 	 * @param {string} value its value as written
 	 * @param {HTMLElement=} root the root whose custom properties a `var()` in it reads
-	 * @param {Set<string>=} overridden the custom properties a rule sets below the root
-	 * @returns {string} the value, spelled once
+	 * @param {Map<string, Set<string>>=} written every value the sheet gives each custom property
+	 * @returns {string} the value, spelled once, or each one it takes over what the sheet gives a `var()`
 	 */
-	const computedAs = (name, value, root, overridden = new Set()) => {
+	const computedAs = (name, value, root, written = new Map()) => {
 		const target = /^(?:-[a-z]+-)?(?:transition|animation)/.test(name)
 			? motionProbe
 			: probe;
-		// Sized, so a percentage resolves to a length rather than to zero.
-		target.style.cssText = "width:97px;height:89px";
-		if (root !== undefined) {
-			for (const [custom] of value.matchAll(/(?<=var\(\s*)--[\w-]+/gi)) {
-				// One an element sets for itself is not the root's to answer for.
-				if (overridden.has(custom)) continue;
-				// Bracketed, so one set to nothing reads apart from one not set.
-				root.style.setProperty("--eq-held", `[var(${custom})]`);
-				const held = getComputedStyle(root)
-					.getPropertyValue("--eq-held")
-					.trim();
-				root.style.removeProperty("--eq-held");
-				if (held !== "") {
-					target.style.setProperty(custom, held.slice(1, -1) || " ");
-				}
+		/**
+		 * @param {Map<string, string>} customs the custom properties to read it over
+		 * @returns {string} the value
+		 */
+		const over = (customs) => {
+			// Sized, so a percentage resolves to a length rather than to zero.
+			target.style.cssText = "width:97px;height:89px";
+			for (const [custom, held] of customs) {
+				target.style.setProperty(custom, held || " ");
+			}
+			target.style.setProperty(name, value);
+			return target.style.getPropertyValue(name) === ""
+				? value
+				: cascadeValue(name, getComputedStyle(target).getPropertyValue(name));
+		};
+		/** @type {Map<string, string>} */
+		const customs = new Map();
+		if (root === undefined) return over(customs);
+		const names = new Set(
+			[...value.matchAll(/(?<=var\(\s*)--[\w-]+/gi)].map(([custom]) => custom)
+		);
+		for (const custom of names) {
+			// Bracketed, so one set to nothing reads apart from one not set.
+			root.style.setProperty("--eq-held", `[var(${custom})]`);
+			const held = getComputedStyle(root).getPropertyValue("--eq-held").trim();
+			root.style.removeProperty("--eq-held");
+			const [first] = written.get(custom) || [];
+			if (held !== "") customs.set(custom, held.slice(1, -1));
+			else if (first !== undefined) customs.set(custom, first);
+		}
+		// The element a keyframe animates may set its own, so each is read in turn.
+		const out = new Set([over(customs)]);
+		for (const custom of names) {
+			for (const one of written.get(custom) || []) {
+				out.add(over(new Map([...customs, [custom, one]])));
 			}
 		}
-		target.style.setProperty(name, value);
-		return target.style.getPropertyValue(name) === ""
-			? value
-			: cascadeValue(name, getComputedStyle(target).getPropertyValue(name));
+		return [...out].sort().join(" | ");
 	};
 
 	/**
@@ -2174,22 +2191,22 @@ const compareStyles = async ({ pairs, types }) => {
 
 	/**
 	 * @param {CSSRuleList} rules the rules
-	 * @param {Set<string>} out where to add each custom property one sets on anything but the root
+	 * @param {Map<string, Set<string>>} out where to add every value they give each custom property
 	 */
-	const addOverridden = (rules, out) => {
-		for (const rule of /** @type {Iterable<CSSRule & Partial<Pick<CSSStyleRule, "selectorText" | "style" | "cssRules">>>} */ (
+	const addWritten = (rules, out) => {
+		for (const rule of /** @type {Iterable<CSSRule & Partial<Pick<CSSStyleRule, "style" | "cssRules">>>} */ (
 			rules
 		)) {
-			if (
-				rule.style !== undefined &&
-				!/^(?:html|:root|:where\(:root\))$/i.test(rule.selectorText || "")
-			) {
+			if (rule.style !== undefined) {
 				for (let i = 0; i < rule.style.length; i++) {
 					const name = rule.style.item(i);
-					if (name.startsWith("--")) out.add(name);
+					// A lowered `light-dark()` switches these where the source switches its color scheme.
+					if (!name.startsWith("--") || name.startsWith("--webpack-")) continue;
+					const values = out.get(name) || new Set();
+					out.set(name, values.add(rule.style.getPropertyValue(name)));
 				}
 			}
-			if (rule.cssRules !== undefined) addOverridden(rule.cssRules, out);
+			if (rule.cssRules !== undefined) addWritten(rule.cssRules, out);
 		}
 	};
 
@@ -2200,9 +2217,9 @@ const compareStyles = async ({ pairs, types }) => {
 	 * @returns {SheetReading} what the comparison needs of it
 	 */
 	const readSheet = (sheet, root) => {
-		/** @type {Set<string>} */
-		const overridden = new Set();
-		addOverridden(sheet.cssRules, overridden);
+		/** @type {Map<string, Set<string>>} */
+		const written = new Map();
+		addWritten(sheet.cssRules, written);
 		/** @type {SheetReading} */
 		const out = {
 			sequences: new Map(),
@@ -2419,12 +2436,7 @@ const compareStyles = async ({ pairs, types }) => {
 									`${context}@keyframes ${
 										keyframes.name
 									} ${offset.trim()} ${name}`,
-									computedAs(
-										name,
-										style.getPropertyValue(name),
-										root,
-										overridden
-									)
+									computedAs(name, style.getPropertyValue(name), root, written)
 								);
 							}
 						}
@@ -2475,7 +2487,7 @@ const compareStyles = async ({ pairs, types }) => {
 									}
 									out.unobserved.set(
 										key,
-										`${computedAs(name, style.getPropertyValue(name), root, overridden)}${
+										`${computedAs(name, style.getPropertyValue(name), root, written)}${
 											important ? "!" : ""
 										}`
 									);
