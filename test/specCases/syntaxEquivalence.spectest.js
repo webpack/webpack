@@ -811,6 +811,28 @@ const STYLE_CONTROLS = new Map([
 		"bad keyframe at the initial value of an unset property",
 		["@keyframes k{to{opacity:var(--q)}}", "@keyframes k{to{opacity:1}}"]
 	],
+	// Both read `0` and `1` over the two roots, each where the other reads the opposite.
+	[
+		"bad keyframe trading its values between two roots",
+		[
+			":root{--v:0}@media (min-width:1000px){:root{--v:1}}@keyframes k{to{opacity:var(--v)}}",
+			":root{--v:0}@media (min-width:1000px){:root{--v:1}}@keyframes k{to{opacity:calc(1 - var(--v))}}"
+		]
+	],
+	[
+		"bad keyframe trading two properties",
+		[
+			"@keyframes k{to{color:rgb(var(--r) var(--g) 0)}}",
+			"@keyframes k{to{color:rgb(var(--g) var(--r) 0)}}"
+		]
+	],
+	[
+		"good keyframe over a root without its losing value",
+		[
+			":root{--v:0}:root{--v:1}@keyframes k{to{opacity:var(--v)}}",
+			":root{--v:1}@keyframes k{to{opacity:var(--v)}}"
+		]
+	],
 	[
 		"bad rule after a byte order mark",
 		["\uFEFFbody{color:red}", "\uFEFFbody{color:blue}"]

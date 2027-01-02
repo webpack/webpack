@@ -2105,61 +2105,68 @@ const compareStyles = async ({ pairs, types }) => {
 	const motionProbe = document.createElement("div");
 	document.body.append(probe, motionProbe);
 
+	// What a `var()` is read as, `N` a number of its name's own.
+	const STAND_INS = ["0", "0.N", "N", "Npx", "N%", "rgb(N 1 2)"];
+
 	/**
 	 * A declaration no element computes as it stands, read as the property it is
 	 * where the engine takes it as one: `font-weight: normal` is `400` either way.
 	 * @param {string} name the property or descriptor
 	 * @param {string} value its value as written
-	 * @param {HTMLElement=} root the root whose custom properties a `var()` in it reads
-	 * @param {Map<string, Set<string>>=} written every value the sheet gives each custom property
-	 * @returns {string} the value, spelled once, or each one it takes over what the sheet gives a `var()`
+	 * @param {HTMLElement=} root the root holding the pair a lowered `light-dark()` reads
+	 * @returns {string} the value, spelled once, over each stand-in where a `var()` is in it
 	 */
-	const computedAs = (name, value, root, written = new Map()) => {
+	const computedAs = (name, value, root) => {
 		const target = /^(?:-[a-z]+-)?(?:transition|animation)/.test(name)
 			? motionProbe
 			: probe;
 		/**
-		 * @param {Map<string, string>} customs the custom properties to read it over
+		 * @param {[string, string][]} customs the custom properties to read it over
 		 * @returns {string} the value
 		 */
 		const over = (customs) => {
 			// Sized, so a percentage resolves to a length rather than to zero.
 			target.style.cssText = "width:97px;height:89px";
 			for (const [custom, held] of customs) {
-				target.style.setProperty(custom, held || " ");
+				target.style.setProperty(custom, held);
 			}
 			target.style.setProperty(name, value);
 			return target.style.getPropertyValue(name) === ""
 				? value
 				: cascadeValue(name, getComputedStyle(target).getPropertyValue(name));
 		};
-		/** @type {Map<string, string>} */
-		const customs = new Map();
-		if (root === undefined) return over(customs);
-		const names = new Set(
-			[...value.matchAll(/(?<=var\(\s*)--[\w-]+/gi)].map(([custom]) => custom)
-		);
-		/** @type {string[]} */
-		const unset = [];
-		for (const custom of names) {
+		if (root === undefined) return over([]);
+		/** @type {[string, string][]} */
+		const lowered = [];
+		/** @type {Set<string>} */
+		const names = new Set();
+		for (const [custom] of value.matchAll(/(?<=var\(\s*)--[\w-]+/gi)) {
+			if (!custom.startsWith("--webpack-")) {
+				names.add(custom);
+				continue;
+			}
 			// Bracketed, so one set to nothing reads apart from one not set.
 			root.style.setProperty("--eq-held", `[var(${custom})]`);
 			const held = getComputedStyle(root).getPropertyValue("--eq-held").trim();
 			root.style.removeProperty("--eq-held");
-			const [first] = written.get(custom) || [];
-			if (held !== "") customs.set(custom, held.slice(1, -1));
-			else if (first !== undefined) customs.set(custom, first);
-			// Nothing sets it, so the initial value it falls back to is no literal's.
-			else if (!custom.startsWith("--webpack-")) unset.push(custom);
+			if (held !== "") lowered.push([custom, held.slice(1, -1) || " "]);
 		}
-		// The element a keyframe animates may set its own, so each is read in turn.
-		const out = new Set([over(customs)]);
-		for (const custom of names) {
-			for (const one of written.get(custom) || []) {
-				out.add(over(new Map([...customs, [custom, one]])));
+		const out = [over(lowered)];
+		if (names.size === 0) return out[0];
+		// No print resolves a `var()`, and any element may set its own, so both sides
+		// read the same stand-ins, one per name, whatever their sheets set.
+		for (const standIn of STAND_INS) {
+			const customs = [...lowered];
+			for (const custom of names) {
+				let hash = 7;
+				for (const char of custom) {
+					hash = (hash * 31 + char.charCodeAt(0)) % 251;
+				}
+				customs.push([custom, standIn.replace("N", `${hash}`)]);
 			}
+			out.push(over(customs));
 		}
-		return [[...out].sort().join(" | "), ...unset].join(" without ");
+		return `${out.join(" | ")} over ${[...names].sort().join(" ")}`;
 	};
 
 	/**
@@ -2194,36 +2201,12 @@ const compareStyles = async ({ pairs, types }) => {
 	 */
 
 	/**
-	 * @param {CSSRuleList} rules the rules
-	 * @param {Map<string, Set<string>>} out where to add every value they give each custom property
-	 */
-	const addWritten = (rules, out) => {
-		for (const rule of /** @type {Iterable<CSSRule & Partial<Pick<CSSStyleRule, "style" | "cssRules">>>} */ (
-			rules
-		)) {
-			if (rule.style !== undefined) {
-				for (let i = 0; i < rule.style.length; i++) {
-					const name = rule.style.item(i);
-					// A lowered `light-dark()` switches these where the source switches its color scheme.
-					if (!name.startsWith("--") || name.startsWith("--webpack-")) continue;
-					const values = out.get(name) || new Set();
-					out.set(name, values.add(rule.style.getPropertyValue(name)));
-				}
-			}
-			if (rule.cssRules !== undefined) addWritten(rule.cssRules, out);
-		}
-	};
-
-	/**
 	 * Every rule of a sheet, each state it names rewritten into an attribute.
 	 * @param {CSSStyleSheet} sheet the sheet, adopted
 	 * @param {HTMLElement} root the root of the document that adopted it
 	 * @returns {SheetReading} what the comparison needs of it
 	 */
 	const readSheet = (sheet, root) => {
-		/** @type {Map<string, Set<string>>} */
-		const written = new Map();
-		addWritten(sheet.cssRules, written);
 		/** @type {SheetReading} */
 		const out = {
 			sequences: new Map(),
@@ -2440,7 +2423,7 @@ const compareStyles = async ({ pairs, types }) => {
 									`${context}@keyframes ${
 										keyframes.name
 									} ${offset.trim()} ${name}`,
-									computedAs(name, style.getPropertyValue(name), root, written)
+									computedAs(name, style.getPropertyValue(name), root)
 								);
 							}
 						}
@@ -2491,7 +2474,7 @@ const compareStyles = async ({ pairs, types }) => {
 									}
 									out.unobserved.set(
 										key,
-										`${computedAs(name, style.getPropertyValue(name), root, written)}${
+										`${computedAs(name, style.getPropertyValue(name), root)}${
 											important ? "!" : ""
 										}`
 									);
