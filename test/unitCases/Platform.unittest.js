@@ -101,12 +101,9 @@ describe("platform", () => {
 				const { BROWSERSLIST_ENV } = process.env;
 				process.env.BROWSERSLIST_ENV = environment;
 				try {
-					// A directory each, as what is read for one is remembered.
 					expect(
-						getCompilerPlatform(
-							"web",
-							path.join(fixtures, "environments", environment)
-						).browsers
+						getCompilerPlatform("web", path.join(fixtures, "environments"))
+							.browsers
 					).toEqual(expected);
 				} finally {
 					if (BROWSERSLIST_ENV === undefined) {
