@@ -15,7 +15,7 @@ let image = '<svg xmlns="http://www.w3.org/2000/svg"><style>';
 for (let i = 0; i < 200; i++) {
 	page +=
 		`<section id="s-${i}"><h2 style="color: #ff0000; margin: 0px">Heading ${i}</h2>` +
-		`<style>.s-${i} > p { color: rgb(255, 0, 0); margin: 0px 0px 0px 0px }</style>` +
+		`<style>.s-${i} > p { color: rgb(255, 0, 0); margin: 0px 0px 0px 0px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3C!-- icon --%3E%3Cpath d='M 0 0 L ${i} 10 Z' /%3E%3C/svg%3E") }</style>` +
 		`<svg viewBox="0 0 10 10"><!-- icon --><path d="M 0 0 L ${i} 10 Z" /></svg>` +
 		`<p onclick="return select( ${i} )">Paragraph ${i}</p>` +
 		`<script>(function () { var total = ${i} + 1; if (total > 2) { console.log(total); } })();</script>` +
