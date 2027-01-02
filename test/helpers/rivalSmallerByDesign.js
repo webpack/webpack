@@ -115,8 +115,6 @@ const BY_DESIGN = [
 			"oxc minifier: peephole/manual_pure_functions.rs:relational:b7ef1faa",
 			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:b9fdf90f",
 			"oxc minifier: peephole/minimize_switch_statements.rs:test_fold_switch_with_default_to_if:424cfbb5",
-			"oxc minifier: peephole/obscure_edge_cases.rs:test_mathematical_expression_edge_cases:cdc6a5ea",
-			"oxc minifier: peephole/obscure_edge_cases.rs:test_mathematical_expression_edge_cases:e7cb440a",
 			"oxc minifier: peephole/remove_dead_code.rs:test_fold_block:737815d1",
 			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_class_identifier_heritage_under_assumptions:f76f0549",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:0afd5ce2",
