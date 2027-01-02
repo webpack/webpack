@@ -1,0 +1,19 @@
+a { background: linear-gradient(red 10% 20%, blue 30% 100%); color: #1234; border-color: #0000 }
+b { background: linear-gradient(ellipse 10% 20%, blue calc(1px) 2px, #fff 30% 40%) }
+c { background: radial-gradient(#fff 10% 20%, url(x) 1px 2px) }
+.d { color: light-dark(red, #fff); background: light-dark([a] b, url(x.png)); border-color: light-dark(red blue, red) }
+.e { color: light-dark(red, 1px); outline-color: light-dark(a, b); fill: light-dark(oklch(50% 0 0), red) }
+.f { background-image: linear-gradient(light-dark(red, blue), light-dark(a(oklch(1 0 0)) b, c)); color: light-dark(red) }
+.g { font-family: system-ui, sans-serif; color: light-dark([ oklch(1 0 0) ], red) }
+.h { font: 12px/1.5 system-ui; color: light-dark(a b, rgb(1 2 3 / 50%) var(--x)) }
+.i { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Noto Sans, Ubuntu, Cantarell, "Helvetica Neue" }
+@media (width >= 1px) and (2px <= height), (width = 3px), (width > 4px), (5px = width), (1px >= width) { a { top: 0 } }
+@media (1px <= width <= 2px), (4px >= height >= 3px), not (1px <= width <= 2px), (1px <= width >= 2px), (1px <= 2px <= width) { a { top: 1px } }
+@media (1px <= width <= 2px) or (hover), ((width >= 1px) and (height <= 2px)), (width >= calc(1px)), (>= 1px), (width >=) { a { top: 2px } }
+@media (1px = width = 2px), (a < b < c < d) { a { top: 3px } }
+@import "a.css" layer(x) (width >= 1px);
+@custom-media --m (width >= 1px);
+@keyframes spinning { to { top: 0 } }
+@keyframes unusedName { to { top: 0 } }
+@keyframes "quoted" { to { top: 0 } }
+.j { animation: spinning 1s }
