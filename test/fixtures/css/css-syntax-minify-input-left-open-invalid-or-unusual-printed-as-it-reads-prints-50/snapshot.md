@@ -49,7 +49,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{!x/* c */}a{b:c}
+a{!x/* c */;b:c}
 ```
 
 ## prints {"mode":"copy"}: code

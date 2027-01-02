@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Shorten more CSS shorthands that hold functions with commas, strings or layers.
+Merge more CSS shorthands and rules, and map each rule a merge keeps.

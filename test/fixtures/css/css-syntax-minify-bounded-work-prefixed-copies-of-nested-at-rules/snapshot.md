@@ -71,10 +71,10 @@ efix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@doc
 ## prints {"print":"cssMinify","environment":{"browsers":["chrome 100","firefox 60"]}}: code
 
 ```
-length 1000516, sha256 e146d23074a466e1
+length 1000629, sha256 918bb61e85202c75
 @document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-pr
 …
-uBAAuB,uBAAuB,uBAAuB,uBAAuB,uBAAuB,uBAAuB,uBAAuB,uBAAuB,uBAAuB"}
+uB,+nPAAuB,+zHAAuB,+5DAAuB,+8BAAuB,ueAAuB,mPAAuB,yHAAuB,4DAAuB"}
 ── warnings
 CSS minification: writing every vendor-prefixed copy would grow the stylesheet past its size bound, so some are not written
 ```

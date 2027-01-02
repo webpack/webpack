@@ -1,0 +1,21 @@
+.r {
+	a { top: 0 !important; top: 1px }
+	a { color: red; top: 0 !important }
+	a { color: red; top: 1px }
+}
+.s {
+	a { left: 0; top: 0 !important }
+	a { top: 0 !important }
+	a { left: 0; top: 0 }
+}
+@media print { .t { top: 0 } }
+@media print { .t { top: 0 !important } }
+.x {
+	a { left: 0 }
+	.y { color: red }
+	a { left: 0; top: 0 }
+}
+.x {
+	a { top: 0 }
+	.y { color: red }
+}

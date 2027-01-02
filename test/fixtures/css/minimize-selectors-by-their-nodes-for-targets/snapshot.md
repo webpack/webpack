@@ -327,7 +327,7 @@ a:hover::after,
 ## prints {"mode":"minify","transforms":{"shortenSelectors":false}}: code
 
 ```
-a:not(.b,.c),:lang(en,"fr"),:not(.a),b:not(.c):is(:lang(de,it)){color:red}a:dir(rtl),::dir(ltr),:dir(),:dir(a b),b:dir("x"){color:red}::-moz-selection,a:is(::-moz-selection){color:red}a:is(:-moz-any-link,b),a:is(:-moz-any-link,:-moz-focusring){color:red}::-moz-selection{color:red}a:not(:-moz-focusring),::-moz-selection{color:red}a:hover,a:not(b:hover),a::before:hover,a:hover::after,*:hover,:hover(x){color:red}@scope(:hover){a:hover{color:red}}.a,.d,#b,.a,#b{color:red}@keyframes k{from,100.0%{color:red}}
+a:not(.b,.c),:lang(en,"fr"),:not(.a),b:not(.c):is(:lang(de,it)){color:red}a:dir(rtl),::dir(ltr),:dir(),:dir(a b),b:dir("x"){color:red}::-moz-selection,a:is(::-moz-selection){color:red}a:is(:-moz-any-link,b),a:is(:-moz-any-link,:-moz-focusring){color:red}::-moz-selection{color:red}a:not(:-moz-focusring),::-moz-selection{color:red}a:hover,a:not(b:hover),a::before:hover,a:hover::after,*:hover,:hover(x){color:red}@scope(:hover){a:hover{color:red}}.a,.d,#b{color:red}@keyframes k{from,100.0%{color:red}}
 ```
 
 ## prints {"mode":"copy"}: code

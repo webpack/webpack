@@ -58,7 +58,7 @@ Stylesheet[0,101]
 ## prints {"mode":"minify"}: code
 
 ```
-{shape-rendering:S ({});a:b}{shape-rendering:S[{}]}{shape-rendering:S a({})}{shape-rendering:S ({})}
+{a:b;shape-rendering:S[{}]}{shape-rendering:S a({})}{shape-rendering:S ({})}
 ```
 
 ## prints {"mode":"copy"}: code

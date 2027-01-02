@@ -57,7 +57,7 @@ Stylesheet[0,51]
 ## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
-.a,.c{color:red}.b{margin:0}.a{color:red}
+.a,.c{color:red}.b{margin:0}
 ```
 
 ## prints {"mode":"copy"}: code

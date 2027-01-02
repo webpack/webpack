@@ -1,0 +1,2 @@
+.p { a { color: red; top } a { color: red } }
+@layer n { top: 0; .w {} }

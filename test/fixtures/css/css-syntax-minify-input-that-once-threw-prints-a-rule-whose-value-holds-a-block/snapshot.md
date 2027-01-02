@@ -38,13 +38,13 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{b:c;b:{b:c}}
+a{b:c}a{b:{b:c}}
 ```
 
 ## prints {"mode":"minify","as":"block-contents"}: code
 
 ```
-a{b:c;b:{b:c}}
+a{b:c}a{b:{b:c}}
 ```
 
 ## prints {"mode":"copy"}: code

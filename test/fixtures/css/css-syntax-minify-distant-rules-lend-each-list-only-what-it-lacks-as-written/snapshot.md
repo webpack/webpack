@@ -135,7 +135,7 @@ Stylesheet[0,211]
 ## prints {"mergeDistantRules":true,"mode":"minify"}: code
 
 ```
-.a,.b,.c{color:red;margin:0;padding:0}.x{top:1px}.y{top:2px}.z{top:3px}.w{top:4px}.b,.c{color:red;margin:0;padding:0}
+.a,.b,.c{color:red;margin:0;padding:0}.x{top:1px}.y{top:2px}.z{top:3px}.w{top:4px}
 ```
 
 ## prints {"mode":"copy"}: code

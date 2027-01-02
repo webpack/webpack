@@ -73,7 +73,7 @@ Stylesheet[0,166]
 ## prints {"mode":"minify"}: code
 
 ```
-.funky{font:{family: fantasy; size: 30em; weight: bold;}}.funky{font: 20px/24px fantasy{weight:bold}}
+.funky{font:{family: fantasy; size: 30em; weight: bold;};font: 20px/24px fantasy{weight:bold}}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -69,10 +69,10 @@ a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:a
 ## prints {"print":"cssMinify","environment":{"browsers":["chrome 100","firefox 60"]}}: code
 
 ```
-length 606774, sha256 63534c23221829f5
+length 606867, sha256 cb42b4be3884d1ab
 a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:-webkit-autofill{a:-webkit-autofill{a:-webkit-autofill{a:-webkit-autofill{a:-webkit-autofill{a:-webkit-autofill{a:-webkit-autofill{a
 …
-}}"],"names":[],"mappings":"AAAA,WAAW,WAAW,WAAW,WAAW,WAAW,WAAW"}
+W,+/kBAAW,+vSAAW,+nJAAW,+zEAAW,+pCAAW,+kBAAW,uSAAW,mJAAW,yEAAW"}
 ── warnings
 CSS minification: writing every vendor-prefixed copy would grow the stylesheet past its size bound, so some are not written
 ```

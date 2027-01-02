@@ -88,7 +88,7 @@ Stylesheet[0,140]
 ## prints {"mode":"minify","mergeDistantRules":true,"transforms":{"rewriteEscapes":false}}: code
 
 ```
-.a{top:0}.b{c\6flor:blue}.a{color:red}.d{color:red!important;left:0}.e{top:0}.d{color:red!important}
+.a,.e{top:0}.b{c\6flor:blue}.a{color:red}.d{color:red!important}.d{color:red!important;left:0}
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
