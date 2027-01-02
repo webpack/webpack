@@ -54,6 +54,19 @@ module.exports = {
 			"OBJECT.SUB2": { a: 1 },
 			"NOT_DEFINED.SUB2": { a: 1 },
 			ARRAY: [2, [JSON.stringify("six")]],
+			/* eslint-disable no-sparse-arrays -- Exercise sparse array serialization. */
+			SPARSE_ARRAY: [1, ,],
+			SPARSE_ARRAYS: [
+				[],
+				[,],
+				[, , ,],
+				[1, , ,],
+				[, 1],
+				[1, , 3],
+				[1, undefined],
+				[[1, ,]]
+			],
+			/* eslint-enable no-sparse-arrays */
 			"process.env.DEFINED_NESTED_KEY": 5,
 			"process.env.DEFINED_NESTED_KEY_STRING": '"string"',
 			"typeof wurst": "typeof suppe",
