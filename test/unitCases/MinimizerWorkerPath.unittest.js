@@ -55,7 +55,7 @@ Module._resolveFilename = function (request, ...args) {
 	if (request === "webpack") throw new Error("resolved webpack by name");
 	return resolve.call(this, request, ...args);
 };
-const [file, name, code] = process.argv.slice(1);
+const [file, name, code] = process.argv.slice(-3);
 const minify = require(file);
 if (minify.getEmbeddedTypes) minify.getEmbeddedTypes();
 minify({ [name]: code }).then((result) => process.stdout.write(result.code));
