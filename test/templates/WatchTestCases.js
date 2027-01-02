@@ -69,14 +69,15 @@ const fillUnset = (options, overrides) => {
 
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
+const { isInPart } = require("../helpers/testParts");
 const testTimeout = require("../helpers/testTimeout");
 
 const testRootDirectory = path.join(__dirname, "..");
 // Waits that keep each step's writes after the build before it started:
 // file times resolve to a millisecond, and a dropped event is re-sent.
-const STEP_DELAY = 50;
-const START_DELAY = 100;
-const AGGREGATE_TIMEOUT = 50;
+const STEP_DELAY = 10;
+const START_DELAY = 20;
+const AGGREGATE_TIMEOUT = 20;
 const RETOUCH_DELAY = 1000;
 const RETOUCH_LIMIT = 5;
 // how often a suspended watching checks whether its watcher received the step
@@ -145,11 +146,14 @@ const describeCases = (config) => {
 					`${config.name}-src`,
 					category.name
 				);
-				if (!fs.existsSync(dest)) fs.mkdirSync(dest);
+				// another part of this suite may create it at the same time
+				fs.mkdirSync(dest, { recursive: true });
 			});
 
 			describe(category.name, () => {
 				for (const testName of category.tests) {
+					if (!isInPart(`${category.name}/${testName}`)) continue;
+
 					describe(testName, () => {
 						const tempDirectory = path.join(
 							testRootDirectory,
@@ -297,6 +301,14 @@ const describeCases = (config) => {
 									/** @type {FileCacheOptions} */ (
 										options.cache
 									).name = `config-${idx}`;
+									// Every compiler would read and hash all of webpack's own code.
+									/** @type {FileCacheOptions} */ (
+										options.cache
+									).buildDependencies = {
+										defaultWebpack: [],
+										.../** @type {FileCacheOptions} */ (options.cache)
+											.buildDependencies
+									};
 								}
 								if (config.experiments) {
 									if (!options.experiments) options.experiments = {};
@@ -559,10 +571,7 @@ const describeCases = (config) => {
 											}
 										})}`;
 									}),
-									// only a case that recovers from errors records what was delivered
-									...(testConfig.watchError
-										? [`delivered: ${JSON.stringify([...receivedChanges])}`]
-										: [])
+									`delivered: ${JSON.stringify([...receivedChanges])}`
 								].join("\n");
 
 							/**
@@ -852,8 +861,8 @@ const describeCases = (config) => {
 											{ name: "WatchTestCasesTest", stage: Infinity },
 											assertModuleGraph
 										);
+										recordReceivedChanges(child);
 										if (testConfig.watchError) {
-											recordReceivedChanges(child);
 											// The failed build took the step's changes, and the recovery build
 											// reads none when the watcher delivered them all to the failed one;
 											// read here, before a MultiCompiler's close clears them.

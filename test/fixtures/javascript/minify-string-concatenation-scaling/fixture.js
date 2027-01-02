@@ -6,5 +6,6 @@
  */
 module.exports.source = (size) => {
 	const count = size === undefined ? 4 : size;
-	return `x=${Array.from({ length: count }, (_, i) => `a${i}+"s${i}"+`).join("")}b;`;
+	const chain = Array.from({ length: count }, (_, i) => `a+"s${i}"+`).join("");
+	return `function join(a,b){return ${chain}b}console.log(join("x","y"),join(1,2));`;
 };
