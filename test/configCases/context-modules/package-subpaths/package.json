@@ -1,0 +1,7 @@
+{
+	"imports": {
+		"#suffix/*index.js": "./src/suffix/*index.js",
+		"#lang/*": "./src/lang/*.js",
+		"#pkg/*": "pkg/*"
+	}
+}
