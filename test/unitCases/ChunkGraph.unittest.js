@@ -521,6 +521,37 @@ describe("ChunkGraph", () => {
 			expect(current._copyModuleHashes(previous, module, "XXXXXX")).toBe(false);
 			expect(current.hasModuleHashes(module, "main")).toBeFalsy();
 		});
+
+		it("shares the hashes where no hashing failed in the build before", () => {
+			const { previous, current, module } = createGraphs();
+			previous.setModuleHashes(module, "main", "abcdef", "abc");
+			expect(current._copyModuleHashes(previous, module, undefined)).toBe(true);
+			expect(current.getModuleHash(module, "main")).toBe("abcdef");
+			expect(current.getRenderedModuleHash(module, "main")).toBe("abc");
+		});
+
+		it("shares nothing where the build before hashed another runtime", () => {
+			const { previous, current, module } = createGraphs();
+			previous.setModuleHashes(module, "other", "abcdef", "abc");
+			expect(current._copyModuleHashes(previous, module, undefined)).toBe(
+				false
+			);
+			expect(current.hasModuleHashes(module, "main")).toBeFalsy();
+		});
+
+		it("copies shared hashes before writing to them, leaving the build before as it was", () => {
+			const { previous, current, module } = createGraphs();
+			previous.setModuleHashes(module, "main", "abcdef", "abc");
+			current._copyModuleHashes(previous, module, undefined);
+			current.setModuleHashes(module, "other", "123456", "123");
+			current.setModuleHashes(module, "main", "987654", "987");
+			expect(current.getModuleHash(module, "other")).toBe("123456");
+			expect(current.getModuleHash(module, "main")).toBe("987654");
+			expect(previous.hasModuleHashes(module, "other")).toBeFalsy();
+			expect(previous.getModuleHash(module, "main")).toBe("abcdef");
+			previous.setModuleHashes(module, "main", "aaaaaa", "aaa");
+			expect(current.getModuleHash(module, "main")).toBe("987654");
+		});
 	});
 
 	describe("keeping a module's graph hashes from the build before", () => {

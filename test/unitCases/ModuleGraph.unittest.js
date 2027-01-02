@@ -4,6 +4,7 @@ const Dependency = require("../../lib/graph/Dependency");
 const ModuleDependency = require("../../lib/dependencies/core/ModuleDependency");
 const Module = require("../../lib/module/Module");
 const ModuleGraph = require("../../lib/graph/ModuleGraph");
+const ModuleProfile = require("../../lib/module/ModuleProfile");
 
 /**
  * @returns {Module} module
@@ -64,7 +65,7 @@ describe("ModuleGraph", () => {
 		});
 	});
 
-	describe("_forkOutgoingConnections", () => {
+	describe("_forkModule", () => {
 		it("finds forked connections that a condition looked up while forking", () => {
 			const previousGraph = new ModuleGraph();
 			const moduleGraph = new ModuleGraph();
@@ -88,7 +89,7 @@ describe("ModuleGraph", () => {
 				return null;
 			};
 
-			moduleGraph._forkOutgoingConnections(previousGraph, origin);
+			moduleGraph._forkModule(previousGraph, origin);
 
 			const firstConnection =
 				/** @type {import("../../lib/graph/ModuleGraphConnection")} */
@@ -113,7 +114,7 @@ describe("ModuleGraph", () => {
 			previousGraph.setResolvedModule(origin, first, target);
 			previousGraph.setResolvedModule(origin, second, target);
 
-			moduleGraph._forkOutgoingConnections(previousGraph, origin);
+			moduleGraph._forkModule(previousGraph, origin);
 
 			expect(
 				[...moduleGraph.getIncomingConnections(target)].map((c) => c.dependency)
@@ -121,7 +122,203 @@ describe("ModuleGraph", () => {
 		});
 	});
 
-	describe("_forkOutgoingConnections pending list", () => {
+	describe("_forkModule records", () => {
+		it("copies the profile and issuer of a module without connections", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const issuer = createModule();
+			const module = createModule();
+			const bare = createModule();
+			const profile = new ModuleProfile();
+			previousGraph.setIssuer(module, issuer);
+			previousGraph.setProfile(module, profile);
+			previousGraph._getModuleGraphModule(bare);
+
+			moduleGraph._forkModule(previousGraph, module);
+			moduleGraph._forkModule(previousGraph, bare);
+			moduleGraph._forkModule(previousGraph, createModule());
+
+			expect(moduleGraph.getIssuer(module)).toBe(issuer);
+			expect(moduleGraph.getProfile(module)).toBe(profile);
+			expect(moduleGraph.getIssuer(bare)).toBeUndefined();
+			expect(moduleGraph.getProfile(bare)).toBeUndefined();
+		});
+	});
+
+	describe("_forkModule incoming connections", () => {
+		/**
+		 * @param {ModuleGraph} graph graph
+		 * @param {Module} module module
+		 * @returns {(Module | null)[]} origins of the incoming connections
+		 */
+		const origins = (graph, module) =>
+			[...graph.getIncomingConnections(module)].map((c) => c.originModule);
+
+		it("keeps the order of connections added between forks of two importers", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const first = createModule();
+			const second = createModule();
+			const third = createModule();
+			const target = createModule();
+			previousGraph.setResolvedModule(first, new Dependency(), target);
+			previousGraph.setResolvedModule(second, new Dependency(), target);
+
+			moduleGraph._forkModule(previousGraph, first);
+			moduleGraph.setResolvedModule(third, new Dependency(), target);
+			moduleGraph._forkModule(previousGraph, second);
+
+			expect(origins(moduleGraph, target)).toEqual([first, third, second]);
+			expect([
+				...moduleGraph.getIncomingConnectionsByOriginModule(target).keys()
+			]).toEqual([first, third, second]);
+		});
+
+		it("adds a forked connection after those a read moved into the set", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const first = createModule();
+			const second = createModule();
+			const target = createModule();
+			previousGraph.setResolvedModule(first, new Dependency(), target);
+			previousGraph.setResolvedModule(second, new Dependency(), target);
+
+			moduleGraph._forkModule(previousGraph, first);
+			expect(origins(moduleGraph, target)).toEqual([first]);
+			moduleGraph._forkModule(previousGraph, second);
+
+			expect(origins(moduleGraph, target)).toEqual([first, second]);
+		});
+
+		it("restores a retargeted connection that was removed from a target not read yet", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const other = createModule();
+			const target = createModule();
+			const replacement = createModule();
+			const dependency = new Dependency();
+			moduleGraph.setParents(dependency, origin, origin);
+			previousGraph.setResolvedModule(origin, dependency, target);
+			previousGraph.setResolvedModule(other, new Dependency(), replacement);
+			moduleGraph._forkModule(previousGraph, origin);
+			moduleGraph._forkModule(previousGraph, other);
+
+			moduleGraph._startMutationJournal();
+			moduleGraph.updateModule(dependency, replacement);
+			moduleGraph.removeConnection(dependency);
+			moduleGraph._restoreFromMutationJournal();
+
+			expect(origins(moduleGraph, replacement)).toEqual([other]);
+			expect(origins(moduleGraph, target)).toEqual([origin]);
+		});
+
+		it("removes a connection whose target has not read its incoming ones", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const target = createModule();
+			const dependency = new Dependency();
+			moduleGraph.setParents(dependency, origin, origin);
+			previousGraph.setResolvedModule(origin, dependency, target);
+			previousGraph.setResolvedModule(origin, new Dependency(), target);
+
+			moduleGraph._forkModule(previousGraph, origin);
+			moduleGraph.removeConnection(dependency);
+
+			expect(origins(moduleGraph, target)).toEqual([origin]);
+		});
+
+		it("moves and removes connections whose target has not read its incoming ones", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const target = createModule();
+			const replacement = createModule();
+			const removed = createModule();
+			previousGraph.setResolvedModule(origin, new Dependency(), target);
+			previousGraph.setResolvedModule(origin, new Dependency(), removed);
+
+			moduleGraph._forkModule(previousGraph, origin);
+			moduleGraph.moveModuleConnections(target, replacement, () => true);
+			moduleGraph._removeModule(removed);
+
+			expect(origins(moduleGraph, target)).toEqual([]);
+			expect(origins(moduleGraph, replacement)).toEqual([origin]);
+			expect(
+				[...moduleGraph.getOutgoingConnections(origin)].map((c) => c.module)
+			).toEqual([replacement]);
+		});
+		it("keeps removing the connections of a target not read yet after many removals", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const target = createModule();
+			/** @type {Dependency[]} */
+			const dependencies = [];
+			for (let i = 0; i < 8; i++) {
+				const dependency = new Dependency();
+				moduleGraph.setParents(dependency, origin, origin);
+				previousGraph.setResolvedModule(origin, dependency, target);
+				dependencies.push(dependency);
+			}
+
+			moduleGraph._forkModule(previousGraph, origin);
+			for (let i = 0; i < 7; i++) moduleGraph.removeConnection(dependencies[i]);
+
+			const connections = [...moduleGraph.getIncomingConnections(target)];
+			expect(connections.map((c) => c.dependency)).toEqual([dependencies[7]]);
+		});
+
+		it("adds forked connections to an empty set a read returned before", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const target = createModule();
+			previousGraph.setResolvedModule(origin, new Dependency(), target);
+			const returned = moduleGraph.getIncomingConnections(target);
+
+			moduleGraph._forkModule(previousGraph, origin);
+
+			expect([...returned].map((c) => c.originModule)).toEqual([origin]);
+		});
+	});
+
+	describe("_forkModule retargeted dependencies", () => {
+		it("copies a dependency retargeted away and back once, to what make resolved", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const target = createModule();
+			const clone = createModule();
+			const other = createModule();
+			const before = new Dependency();
+			const retargeted = new Dependency();
+			const after = new Dependency();
+			previousGraph.setParents(retargeted, origin, origin);
+			previousGraph.setResolvedModule(origin, before, other);
+			previousGraph.setResolvedModule(origin, retargeted, target);
+			previousGraph.setResolvedModule(origin, after, other);
+			previousGraph.updateModule(retargeted, clone);
+			previousGraph.updateModule(retargeted, target);
+
+			moduleGraph._forkModule(previousGraph, origin);
+
+			expect(
+				[...moduleGraph.getOutgoingConnections(origin)].map((c) => [
+					c.dependency,
+					c.module
+				])
+			).toEqual([
+				[before, other],
+				[retargeted, target],
+				[after, other]
+			]);
+			expect([...moduleGraph.getIncomingConnections(clone)]).toHaveLength(0);
+		});
+	});
+
+	describe("_forkModule pending list", () => {
 		it("finds a later forked connection after a condition emptied the pending list", () => {
 			const previousGraph = new ModuleGraph();
 			const moduleGraph = new ModuleGraph();
@@ -140,7 +337,7 @@ describe("ModuleGraph", () => {
 				return null;
 			};
 
-			moduleGraph._forkOutgoingConnections(previousGraph, origin);
+			moduleGraph._forkModule(previousGraph, origin);
 
 			const secondConnection =
 				/** @type {import("../../lib/graph/ModuleGraphConnection")} */
