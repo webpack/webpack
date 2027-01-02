@@ -39,7 +39,7 @@ Stylesheet[0,34]
 ## prints {"mode":"minify"}: code
 
 ```
-[foo| bar=baz i]{color:red}
+[foo | bar=baz i]{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

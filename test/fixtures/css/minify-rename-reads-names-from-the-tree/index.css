@@ -1,0 +1,12 @@
+.a { animation: slide-in 1s }
+@keyframes slide-in { to { left: 0 } }
+@keyframes in-a-condition { to { left: 0 } }
+@keyframes in-a-style-query { to { left: 0 } }
+@keyframes in-a-custom-function { to { left: 0 } }
+@keyframes { to { left: 0 } }
+@keyframes 5 { to { left: 0 } }
+@supports (animation-name: a) and (--x: in-a-condition) and (color: b) { .b { animation: in-a-condition 1s } }
+@container style(animation-name: b) { .c { animation: in-a-style-query 1s } }
+.d { animation: --f(in-a-custom-function) }
+.e { z-index: 10; .f { z-index: 200 } }
+@media print { .g { z-index: +3000 !important; transition: color 1s, } }

@@ -33,7 +33,7 @@ Stylesheet[0,28]
 ## prints {"mode":"minify"}: code
 
 ```
-[foo| bar]{color:red}
+[foo | bar]{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

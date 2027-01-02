@@ -1,0 +1,15 @@
+/* Whitespace splits these, so no browser reads them and none may start to. */
+.p { [x |a] { color: red } .b { color: red } }
+.p { [x| a] { top: 0 } .b { top: 0 } }
+.p { [a ~ =b] { left: 0 } .b { left: 0 } }
+.p { [a| =b] { right: 0 } .b { right: 0 } }
+.p { [a | b] { bottom: 0 } .b { bottom: 0 } }
+.p { [a |] { width: 0 } .b { width: 0 } }
+
+/* A function is no flag and no keyframe. */
+.p { [a=b i()] { height: 0 } .b { height: 0 } }
+@keyframes x { from() { opacity: 0 } to { opacity: 0 } }
+
+/* Whitespace is allowed here. */
+.q { [ x|a ~= b i ] { color: red } .b { color: red } }
+.q { [a |= b] { top: 0 } .b { top: 0 } }

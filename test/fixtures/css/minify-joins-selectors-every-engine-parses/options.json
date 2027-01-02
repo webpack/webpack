@@ -1,0 +1,5 @@
+[
+	{ "mode": "minify" },
+	{ "mode": "minify", "mergeDistantRules": true },
+	{ "mode": "minify", "transforms": { "shortenSelectors": false } }
+]

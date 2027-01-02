@@ -35,7 +35,7 @@ Stylesheet[0,26]
 ## prints {"mode":"minify"}: code
 
 ```
-[ns| href=]{color:red}
+[ns | href=]{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

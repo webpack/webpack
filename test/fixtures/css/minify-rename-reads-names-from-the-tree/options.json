@@ -1,0 +1,6 @@
+[
+	{ "mode": "minify", "transforms": { "renameKeyframes": true } },
+	{ "mode": "minify", "transforms": { "rebaseZIndex": true } },
+	{ "mode": "minify", "transforms": { "renameKeyframes": true, "rebaseZIndex": true } },
+	{ "mode": "beautify", "transforms": { "renameKeyframes": true } }
+]

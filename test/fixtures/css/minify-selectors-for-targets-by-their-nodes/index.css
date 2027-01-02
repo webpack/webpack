@@ -1,0 +1,40 @@
+.a::placeholder { color: red }
+.b:is(.c, [d], :hover)::x { color: red }
+.b:is(.c, [d], :hover) { color: red }
+.b:is(.c .d) { color: red }
+.b:is((c)) { color: red }
+.b:is { color: red }
+.b:dir(rtl), .c:dir(ltr) { color: red }
+input::placeholder, textarea::placeholder { color: red }
+p::selection { color: red }
+p::selection, ..a { color: red }
+p::selection, .a) { color: red }
+p::selection, .a > > b { color: red }
+p::selection, a|, .c { color: red }
+p::selection, n|p, *|*, |p, .a .b::before:hover { color: red }
+p::selection, p(x) { color: red }
+p::selection, [a="
+] { color: red }
+p::selection, .b* { color: red }
+p::selection, .b: { color: red }
+p::selection, 5px { color: red }
+.a { color-scheme: light dark; color: light-dark(red, blue) }
+.a > { color-scheme: light dark; color: light-dark(red, blue) }
+&a { color-scheme: light dark; color: light-dark(red, blue) }
+@keyframes k { 50% { color-scheme: dark; color: light-dark(red, blue) } 5%60% { color-scheme: dark; color: light-dark(red, blue) } }
+.a:-ms-input-placeholder { & b { color: red } }
+:is(:-ms-input-placeholder, .c) { & b { color: red } }
+:is(:-ms-input-placeholder, ::-ms-clear) { & b { color: red } }
+.x:not(:-ms-input-placeholder) { & b { color: red } }
+.x:hover, .y:not(::before) { & b { color: red } }
+.x:hover, .y::-webkit-z { & b { color: red } }
+.x:hover, .y:not(.a:unknown) { & b { color: red } }
+.x:hover, .y:lang(a:unknown) { & b { color: red } }
+.x:hover, .y:before { & b { color: red } }
+.x:hover, .y: { & b { color: red } }
+.x:fullscreen, .y { & b { color: red } }
+p::selection, [x]5% { color: red }
+.p::selection, [x| a] { color: red }
+p::selection, .n::selection { top: 0 }
+p::selection, q::selection { left: 0 }
+@keyframes joined { 0% { top: 0 } 50% { top: 0 } to { left: 0 } }

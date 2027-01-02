@@ -32,7 +32,7 @@ Stylesheet[0,46]
 ## prints {"mode":"minify"}: code
 
 ```
-[href|]{color:red}
+[href |]{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

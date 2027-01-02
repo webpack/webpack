@@ -1,0 +1,2 @@
+/* No @keyframes here. */
+.a { animation: slide-in 1s; z-index: 9; transition: color cubic-bezier(0, 0, 1, 1) 1s }
