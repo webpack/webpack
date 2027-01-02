@@ -1,0 +1,12 @@
+[
+	{ "mode": "minify" },
+	{ "mode": "minify", "convertApproximateColors": true },
+	{
+		"mode": "minify",
+		"environment": { "browsers": ["chrome 60"] }
+	},
+	{
+		"mode": "minify",
+		"environment": { "browsers": ["safari 15", "chrome 105"] }
+	}
+]

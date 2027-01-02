@@ -1,0 +1,80 @@
+/* Only `calc()` is worked out in a relative color; another math function stays. */
+.relative-math { color: rgb(from #102030 sqrt(r) g b); }
+.relative-math-in-calc { color: rgb(from #102030 calc(sqrt(r) + 1) g b); }
+.relative-calc { color: rgb(from #102030 calc(r * 2) calc((g - 2) / 2) calc(b + calc(1 + 1))); }
+.relative-calc-units { color: rgb(from #102030 calc(r + 1px) g b); }
+.relative-calc-percentage { color: rgb(from #102030 calc(r + 1%) g b); }
+.relative-calc-unspaced { color: rgb(from #102030 calc(r+10) g b); }
+.relative-calc-name { color: rgb(from #102030 calc(h * 2) g b); }
+.relative-calc-nested-block { color: rgb(from #102030 calc(([r]) * 2) g b); }
+.relative-calc-block { color: rgb(from #102030 calc([r]) g b); }
+.relative-name { color: rgb(from #102030 h g b); }
+.relative-percentage { color: rgb(from #102030 50% g b); }
+.relative-angle { color: hsl(from #102030 120deg s l); }
+.relative-alpha { color: rgb(from #102030 r g b / calc(alpha / 2)); }
+.relative-alpha-percentage { color: rgb(from #102030 r g b / 50%); }
+.relative-alpha-name { color: rgb(from #102030 r g b / h); }
+.relative-alpha-twice { color: rgb(from #102030 r g b / .5 1); }
+.relative-empty { color: rgb(from); }
+.relative-color-empty { color: color(from #102030); }
+.relative-color { color: color(from #102030 srgb r g b); }
+
+/* Exponents, percentages side by side, escapes and comments. */
+.exponent { color: rgb(1e2 0 0); }
+.side-by-side { color: rgb(100%0%0%); }
+.escaped { color: color-mix(in srgb, r\65 d, blue); }
+.comments { color: rgb(1/**/ 2/**/ 3); }
+.angle { color: hsl(120DEG 100% 50%); }
+.turn { color: hsl(.5turn 100% 50%); }
+
+/* Both grammars, and what is neither. */
+.legacy { color: rgb(255, 0, 0); }
+.legacy-alpha { color: rgba(255, 0, 0, .5); }
+.legacy-slash { color: rgb(255, 0, 0 / .5); }
+.legacy-missing { color: rgb(255, 0 0); }
+.legacy-hsl-numbers { color: hsl(120, 100, 50); }
+.legacy-hwb { color: hwb(120, 0%, 0%); }
+.modern-alpha { color: rgb(255 0 0 / 50%); }
+.modern-comma { color: rgb(255 0 0, .5); }
+.four { color: rgb(255 0 0 1); }
+.alpha-over { color: hsl(120 100% 50% / 2); }
+.alpha-name { color: hsl(120 100% 50% / none); }
+.lab-unit { color: lab(50px 0 0); }
+.lab-percentage { color: lab(50% 0% 0%); }
+.color { color: color(srgb 1 0 0); }
+.color-none { color: color(srgb none 0 100% / 1); }
+.color-slash { color: color(srgb 1 0 0 + 1); }
+.color-alpha { color: color(srgb 1 0 0 / 2); }
+.color-unit { color: color(srgb 1px 0 0); }
+.color-short { color: color(srgb 1 0); }
+.color-number { color: color(1 1 0 0); }
+
+/* Mixes. */
+.mix { color: color-mix(in srgb, #f000 20%, 30% #00f); }
+.mix-hue { color: color-mix(in hsl longer hue, red, rgb(0 0 255)); }
+.mix-hue-word { color: color-mix(in hsl longer way, red, blue); }
+.mix-two { color: color-mix(in srgb, red); }
+.mix-head { color: color-mix(by srgb, red, blue); }
+.mix-space-unit { color: color-mix(in 1srgb, red, red); }
+.mix-space-function { color: color-mix(in srgb(), red, red); }
+.mix-hue-unit { color: color-mix(in hsl 1longer hue, red, blue); }
+.relative-space-unit { color: color(from red 1srgb r g b); }
+.mix-three { color: color-mix(in srgb, red 10% 20%, blue); }
+.mix-number { color: color-mix(in srgb, red 10, blue); }
+.mix-empty { color: color-mix(in srgb, red, ); }
+.mix-over { color: color-mix(in srgb, red 110%, blue); }
+.mix-color { color: color-mix(in srgb, color(srgb 1 0 0), blue); }
+.mix-color-empty { color: color-mix(in srgb, color(), blue); }
+.mix-number-color { color: color-mix(in srgb, 1, blue); }
+.mix-name { color: color-mix(in srgb, brand, blue); }
+.mix-function { color: color-mix(in srgb, brand(1 2 3), blue); }
+.mix-hash { color: color-mix(in srgb, #12, blue); }
+.mix-none { color: color-mix(in srgb, rgb(none 0 0), blue); }
+.mix-current { color: color-mix(in srgb, currentColor, blue); }
+.mix-variable { color: color-mix(in srgb, rgb(var(--red) 0 0), blue); }
+.mix-relative { color: color-mix(in oklab, grey, 1% lab(from rgb(33 79 167) l a b)); }
+.mix-alpha { color: color-mix(in srgb, rgb(255 0 0 / .5), rgb(0 0 255 / .5)); }
+/* A target that reads none of these gets a fallback. */
+.lowered { color: lab(50% /* lightness */ 0 0); }
+.lowered-block { color: lab(from red calc((l - 1) / 2) a b); }
+.custom { --color: rgb(255 0 0 / .5); }
