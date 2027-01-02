@@ -5,17 +5,25 @@
 // on, the first dropping what re-parses the same and the second only
 // re-serializing. So `minify - walk` is what printing costs on that shape and
 // `minify - beautify` what the rewrites cost on top of serializing. Visitor
-// cost is `xml-parser-unit`'s.
+// cost is `xml-parser-unit`'s. A copy prints no node and without
+// an edit costs what `walk` does, so it runs over one document, with a visitor
+// replacing every text. The SVG rewrites, each off unless asked for, run on the
+// kinds of shape they change.
 
 import { createRequire } from "module";
 
 /** @import syntax from "../../../lib/html/syntax.js" */
+/** @import { HtmlProcessOptions } from "../../../lib/html/syntax-printer.js" */
 /** @import { Bench } from "tinybench" */
 
 const require = createRequire(import.meta.url);
 
 /** @type {typeof syntax} */
-const { SourceProcessor } = require("../../../lib/html/syntax.js");
+const {
+	SourceProcessor,
+	compressionPlugin,
+	parser: { NodeType }
+} = require("../../../lib/html/syntax.js");
 
 // No large real-world SVG ships in the repo, so generate a deterministic one
 // with namespaced attributes, entity references, comments, CDATA and the
@@ -77,6 +85,37 @@ const FIXTURES = [
 	]
 ];
 
+// Icons as an editor exports them. No stylesheet: it could match any element, so
+// most rewrites leave a document holding one as written.
+const ICONS = (() => {
+	let s =
+		'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:x="http://example.com/x" viewBox="0 0 10 10"><metadata>made by hand</metadata><defs>';
+	for (let i = 500; i > 0; i--) s += `<linearGradient id="g${i}"/>`;
+	s += "</defs>";
+	for (let i = 1; i <= 500; i++) {
+		s +=
+			`<g><g fill="none"><path d="M ${i}.50 0 L ${i + 10} 10 L ${
+				i + 20
+			} 10 Z"/></g>` +
+			`<polygon points="0,0 ${i},0 ${i},10"/><ellipse cx="1" cy="1" rx="${i}" ry="${i}"/>` +
+			`<use xlink:href="#g${i}"/></g>`;
+	}
+	return `${s}</svg>`;
+})();
+
+/** @type {HtmlProcessOptions} */
+const SVG_REWRITES = {
+	cleanupSvgStructure: true,
+	convertSvgShapes: true,
+	removeSvgMetadata: true,
+	removeSvgXlink: true,
+	removeUnusedSvgNamespaces: true,
+	shortenSvgNumbers: true,
+	shortenSvgPathData: true,
+	sortAttributes: true,
+	sortSvgDefinitions: true
+};
+
 /**
  * @param {Bench} bench bench
  * @returns {void}
@@ -93,4 +132,27 @@ export default (bench) => {
 			new SourceProcessor().process(source, { xml: true, mode: "minify" });
 		});
 	}
+
+	const [, svg] = FIXTURES[0];
+	bench.add('unit benchmark "xml-printer-unit", copy (document)', () => {
+		new SourceProcessor()
+			.use({ [NodeType.Text]: (path) => path.replaceText("text") })
+			.process(svg, { xml: true, mode: "copy" });
+	});
+	bench.add(
+		'unit benchmark "xml-printer-unit", minify with compression (document)',
+		() => {
+			new SourceProcessor()
+				.use(compressionPlugin)
+				.process(svg, { xml: true, mode: "minify" });
+		}
+	);
+	bench.add(
+		'unit benchmark "xml-printer-unit", minify with SVG rewrites (icons)',
+		() => {
+			new SourceProcessor()
+				.use(compressionPlugin)
+				.process(ICONS, { ...SVG_REWRITES, xml: true, mode: "minify" });
+		}
+	);
 };
