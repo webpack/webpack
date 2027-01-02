@@ -10270,10 +10270,10 @@ watchpack@^2.8.0:
   dependencies:
     graceful-fs "^4.1.2"
 
-watchpack@^2.9.1:
-  version "2.9.1"
-  resolved "https://registry.yarnpkg.com/watchpack/-/watchpack-2.9.1.tgz#1a6bcedc662bc1edf99d5dca842144829cd4ad0b"
-  integrity sha512-eV2Jj8AnRGWphzL0y2Xfda7Pg/HZOhxPNxkxCmKxNz/DdmjjUk4CN9FDUskCR8DNNDP+zjtnPuW5fwcE8SZnRQ==
+watchpack@^2.9.2:
+  version "2.9.2"
+  resolved "https://registry.yarnpkg.com/watchpack/-/watchpack-2.9.2.tgz#a623b28b097f673973abfa2ded0cb02296af13fb"
+  integrity sha512-2LsGBaopNTSqfvBaIOif5IIcccNPAKzI6foWNZmmsuVgtE5E2bgvQsAGo2TUPkjCNrYGYAue+Zer3779lyqc4Q==
   dependencies:
     graceful-fs "^4.1.2"
 
