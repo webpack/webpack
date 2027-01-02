@@ -100,6 +100,17 @@ describe("recordWatchBuilds", () => {
 		builds.annotate(bundleError);
 		expect(bundleError.message).toBe(`from a bundle${text}`);
 
+		// A `DOMException`, as `structuredClone` throws, has a getter alone.
+		class ReadOnlyMessageError extends Error {
+			get message() {
+				return "cannot be cloned";
+			}
+		}
+		const readOnlyError = new ReadOnlyMessageError();
+		builds.annotate(readOnlyError);
+		expect(readOnlyError.message).toBe(`cannot be cloned${text}`);
+		expect(readOnlyError.stack).toContain(`cannot be cloned${text}`);
+
 		const thrown = "not an error";
 		builds.annotate(thrown);
 		expect(thrown).toBe("not an error");

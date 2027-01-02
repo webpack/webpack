@@ -207,7 +207,13 @@ const recordWatchBuilds = (compilers) => {
 		annotate(error) {
 			if (!isErrorLike(error)) return;
 			const { stack } = error;
-			error.message += `\n\n${this.describe()}`;
+			// Defined, not assigned: a `DOMException` has only a getter for it.
+			Object.defineProperty(error, "message", {
+				value: `${error.message}\n\n${this.describe()}`,
+				writable: true,
+				enumerable: false,
+				configurable: true
+			});
 			// Jest prints `stack`, which V8 rendered with the old message and
 			// JavaScriptCore (Bun) renders without any message at all.
 			const frames = typeof stack === "string" ? stack.search(/\n\s+at /) : -1;
