@@ -290,6 +290,29 @@ describe("document layout", () => {
 		).toBe("a\n?");
 	});
 
+	it("measures a group apart from what follows it in a group too wide", () => {
+		const document = group([
+			group(["one", softline, "2"]),
+			softline,
+			[group(["four", softline, "five"]), softline, "nine"]
+		]);
+		for (const [printWidth, lines] of /** @type {[number, string[]][]} */ ([
+			[16, [["one2", "four", "five", "nine"].join("")]],
+			[15, ["one2", ["four", "five"].join(""), "nine"]],
+			[7, ["one2", "four", "five", "nine"]],
+			[3, ["one", "2", "four", "five", "nine"]]
+		])) {
+			expect(printDoc(document, { printWidth }).split("\n")).toEqual(lines);
+		}
+	});
+
+	it("breaks a deep nesting of groups from the outside in", () => {
+		/** @type {import("../../lib/util/printDoc").Doc} */
+		let document = "a";
+		for (let i = 0; i < 6; i++) document = group([document, softline, ".b"]);
+		expect(printDoc(document, { printWidth: 9 })).toBe("a.b.b.b.b\n.b\n.b");
+	});
+
 	it("agrees with Prettier on fills, conditional groups and suffix boundaries", () => {
 		const { builders, printer } = require("prettier/doc");
 		const ours = Symbol("ours");

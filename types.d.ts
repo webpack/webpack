@@ -8293,174 +8293,34 @@ declare interface CssTransformOptions {
 	shortenValues?: boolean;
 }
 declare interface CssVisitorMap<S = undefined> {
-	"1"?:
-		| VisitorFn<CssNodePath<1, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<1, S>>;
-				exit?: VisitorFn<CssNodePath<1, S>>;
-		  };
-	"2"?:
-		| VisitorFn<CssNodePath<2, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<2, S>>;
-				exit?: VisitorFn<CssNodePath<2, S>>;
-		  };
-	"3"?:
-		| VisitorFn<CssNodePath<3, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<3, S>>;
-				exit?: VisitorFn<CssNodePath<3, S>>;
-		  };
-	"4"?:
-		| VisitorFn<CssNodePath<4, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<4, S>>;
-				exit?: VisitorFn<CssNodePath<4, S>>;
-		  };
-	"5"?:
-		| VisitorFn<CssNodePath<5, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<5, S>>;
-				exit?: VisitorFn<CssNodePath<5, S>>;
-		  };
-	"6"?:
-		| VisitorFn<CssNodePath<6, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<6, S>>;
-				exit?: VisitorFn<CssNodePath<6, S>>;
-		  };
-	"7"?:
-		| VisitorFn<CssNodePath<7, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<7, S>>;
-				exit?: VisitorFn<CssNodePath<7, S>>;
-		  };
-	"8"?:
-		| VisitorFn<CssNodePath<8, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<8, S>>;
-				exit?: VisitorFn<CssNodePath<8, S>>;
-		  };
-	"9"?:
-		| VisitorFn<CssNodePath<9, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<9, S>>;
-				exit?: VisitorFn<CssNodePath<9, S>>;
-		  };
-	"10"?:
-		| VisitorFn<CssNodePath<10, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<10, S>>;
-				exit?: VisitorFn<CssNodePath<10, S>>;
-		  };
-	"11"?:
-		| VisitorFn<CssNodePath<11, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<11, S>>;
-				exit?: VisitorFn<CssNodePath<11, S>>;
-		  };
-	"12"?:
-		| VisitorFn<CssNodePath<12, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<12, S>>;
-				exit?: VisitorFn<CssNodePath<12, S>>;
-		  };
-	"13"?:
-		| VisitorFn<CssNodePath<13, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<13, S>>;
-				exit?: VisitorFn<CssNodePath<13, S>>;
-		  };
-	"14"?:
-		| VisitorFn<CssNodePath<14, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<14, S>>;
-				exit?: VisitorFn<CssNodePath<14, S>>;
-		  };
-	"15"?:
-		| VisitorFn<CssNodePath<15, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<15, S>>;
-				exit?: VisitorFn<CssNodePath<15, S>>;
-		  };
-	"16"?:
-		| VisitorFn<CssNodePath<16, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<16, S>>;
-				exit?: VisitorFn<CssNodePath<16, S>>;
-		  };
-	"17"?:
-		| VisitorFn<CssNodePath<17, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<17, S>>;
-				exit?: VisitorFn<CssNodePath<17, S>>;
-		  };
-	"18"?:
-		| VisitorFn<CssNodePath<18, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<18, S>>;
-				exit?: VisitorFn<CssNodePath<18, S>>;
-		  };
-	"19"?:
-		| VisitorFn<CssNodePath<19, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<19, S>>;
-				exit?: VisitorFn<CssNodePath<19, S>>;
-		  };
-	"20"?:
-		| VisitorFn<CssNodePath<20, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<20, S>>;
-				exit?: VisitorFn<CssNodePath<20, S>>;
-		  };
-	"21"?:
-		| VisitorFn<CssNodePath<21, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<21, S>>;
-				exit?: VisitorFn<CssNodePath<21, S>>;
-		  };
-	"22"?:
-		| VisitorFn<CssNodePath<22, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<22, S>>;
-				exit?: VisitorFn<CssNodePath<22, S>>;
-		  };
-	"23"?:
-		| VisitorFn<CssNodePath<23, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<23, S>>;
-				exit?: VisitorFn<CssNodePath<23, S>>;
-		  };
-	"24"?:
-		| VisitorFn<CssNodePath<24, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<24, S>>;
-				exit?: VisitorFn<CssNodePath<24, S>>;
-		  };
-	"25"?:
-		| VisitorFn<CssNodePath<25, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<25, S>>;
-				exit?: VisitorFn<CssNodePath<25, S>>;
-		  };
-	"26"?:
-		| VisitorFn<CssNodePath<26, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<26, S>>;
-				exit?: VisitorFn<CssNodePath<26, S>>;
-		  };
-	"27"?:
-		| VisitorFn<CssNodePath<27, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<27, S>>;
-				exit?: VisitorFn<CssNodePath<27, S>>;
-		  };
-	"28"?:
-		| VisitorFn<CssNodePath<28, S>>
-		| {
-				enter?: VisitorFn<CssNodePath<28, S>>;
-				exit?: VisitorFn<CssNodePath<28, S>>;
-		  };
+	"1"?: VisitorFn<CssNodePath<1, S>> | VisitorPhases<CssNodePath<1, S>>;
+	"2"?: VisitorFn<CssNodePath<2, S>> | VisitorPhases<CssNodePath<2, S>>;
+	"3"?: VisitorFn<CssNodePath<3, S>> | VisitorPhases<CssNodePath<3, S>>;
+	"4"?: VisitorFn<CssNodePath<4, S>> | VisitorPhases<CssNodePath<4, S>>;
+	"5"?: VisitorFn<CssNodePath<5, S>> | VisitorPhases<CssNodePath<5, S>>;
+	"6"?: VisitorFn<CssNodePath<6, S>> | VisitorPhases<CssNodePath<6, S>>;
+	"7"?: VisitorFn<CssNodePath<7, S>> | VisitorPhases<CssNodePath<7, S>>;
+	"8"?: VisitorFn<CssNodePath<8, S>> | VisitorPhases<CssNodePath<8, S>>;
+	"9"?: VisitorFn<CssNodePath<9, S>> | VisitorPhases<CssNodePath<9, S>>;
+	"10"?: VisitorFn<CssNodePath<10, S>> | VisitorPhases<CssNodePath<10, S>>;
+	"11"?: VisitorFn<CssNodePath<11, S>> | VisitorPhases<CssNodePath<11, S>>;
+	"12"?: VisitorFn<CssNodePath<12, S>> | VisitorPhases<CssNodePath<12, S>>;
+	"13"?: VisitorFn<CssNodePath<13, S>> | VisitorPhases<CssNodePath<13, S>>;
+	"14"?: VisitorFn<CssNodePath<14, S>> | VisitorPhases<CssNodePath<14, S>>;
+	"15"?: VisitorFn<CssNodePath<15, S>> | VisitorPhases<CssNodePath<15, S>>;
+	"16"?: VisitorFn<CssNodePath<16, S>> | VisitorPhases<CssNodePath<16, S>>;
+	"17"?: VisitorFn<CssNodePath<17, S>> | VisitorPhases<CssNodePath<17, S>>;
+	"18"?: VisitorFn<CssNodePath<18, S>> | VisitorPhases<CssNodePath<18, S>>;
+	"19"?: VisitorFn<CssNodePath<19, S>> | VisitorPhases<CssNodePath<19, S>>;
+	"20"?: VisitorFn<CssNodePath<20, S>> | VisitorPhases<CssNodePath<20, S>>;
+	"21"?: VisitorFn<CssNodePath<21, S>> | VisitorPhases<CssNodePath<21, S>>;
+	"22"?: VisitorFn<CssNodePath<22, S>> | VisitorPhases<CssNodePath<22, S>>;
+	"23"?: VisitorFn<CssNodePath<23, S>> | VisitorPhases<CssNodePath<23, S>>;
+	"24"?: VisitorFn<CssNodePath<24, S>> | VisitorPhases<CssNodePath<24, S>>;
+	"25"?: VisitorFn<CssNodePath<25, S>> | VisitorPhases<CssNodePath<25, S>>;
+	"26"?: VisitorFn<CssNodePath<26, S>> | VisitorPhases<CssNodePath<26, S>>;
+	"27"?: VisitorFn<CssNodePath<27, S>> | VisitorPhases<CssNodePath<27, S>>;
+	"28"?: VisitorFn<CssNodePath<28, S>> | VisitorPhases<CssNodePath<28, S>>;
 }
 type Declaration = ClassDeclaration | FunctionDeclaration | VariableDeclaration;
 declare interface DecodedEntitiesWithMap {
@@ -16033,54 +15893,14 @@ declare interface HtmlTransformTagsContext {
 	html: string;
 }
 declare interface HtmlVisitorMap<S = undefined> {
-	"1"?:
-		| VisitorFn<HtmlNodePath<1, S>>
-		| {
-				enter?: VisitorFn<HtmlNodePath<1, S>>;
-				exit?: VisitorFn<HtmlNodePath<1, S>>;
-		  };
-	"2"?:
-		| VisitorFn<HtmlNodePath<2, S>>
-		| {
-				enter?: VisitorFn<HtmlNodePath<2, S>>;
-				exit?: VisitorFn<HtmlNodePath<2, S>>;
-		  };
-	"3"?:
-		| VisitorFn<HtmlNodePath<3, S>>
-		| {
-				enter?: VisitorFn<HtmlNodePath<3, S>>;
-				exit?: VisitorFn<HtmlNodePath<3, S>>;
-		  };
-	"4"?:
-		| VisitorFn<HtmlNodePath<4, S>>
-		| {
-				enter?: VisitorFn<HtmlNodePath<4, S>>;
-				exit?: VisitorFn<HtmlNodePath<4, S>>;
-		  };
-	"5"?:
-		| VisitorFn<HtmlNodePath<5, S>>
-		| {
-				enter?: VisitorFn<HtmlNodePath<5, S>>;
-				exit?: VisitorFn<HtmlNodePath<5, S>>;
-		  };
-	"6"?:
-		| VisitorFn<HtmlNodePath<6, S>>
-		| {
-				enter?: VisitorFn<HtmlNodePath<6, S>>;
-				exit?: VisitorFn<HtmlNodePath<6, S>>;
-		  };
-	"7"?:
-		| VisitorFn<HtmlNodePath<7, S>>
-		| {
-				enter?: VisitorFn<HtmlNodePath<7, S>>;
-				exit?: VisitorFn<HtmlNodePath<7, S>>;
-		  };
-	"8"?:
-		| VisitorFn<HtmlNodePath<8, S>>
-		| {
-				enter?: VisitorFn<HtmlNodePath<8, S>>;
-				exit?: VisitorFn<HtmlNodePath<8, S>>;
-		  };
+	"1"?: VisitorFn<HtmlNodePath<1, S>> | VisitorPhases<HtmlNodePath<1, S>>;
+	"2"?: VisitorFn<HtmlNodePath<2, S>> | VisitorPhases<HtmlNodePath<2, S>>;
+	"3"?: VisitorFn<HtmlNodePath<3, S>> | VisitorPhases<HtmlNodePath<3, S>>;
+	"4"?: VisitorFn<HtmlNodePath<4, S>> | VisitorPhases<HtmlNodePath<4, S>>;
+	"5"?: VisitorFn<HtmlNodePath<5, S>> | VisitorPhases<HtmlNodePath<5, S>>;
+	"6"?: VisitorFn<HtmlNodePath<6, S>> | VisitorPhases<HtmlNodePath<6, S>>;
+	"7"?: VisitorFn<HtmlNodePath<7, S>> | VisitorPhases<HtmlNodePath<7, S>>;
+	"8"?: VisitorFn<HtmlNodePath<8, S>> | VisitorPhases<HtmlNodePath<8, S>>;
 }
 
 /**
@@ -25546,161 +25366,57 @@ declare interface MarkdownTreePlugin {
 }
 declare interface MarkdownVisitorMap<S = undefined> {
 	"1"?:
-		| VisitorFn<MarkdownNodePath<1, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<1, S>>;
-				exit?: VisitorFn<MarkdownNodePath<1, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<1, S>> | VisitorPhases<MarkdownNodePath<1, S>>;
 	"2"?:
-		| VisitorFn<MarkdownNodePath<2, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<2, S>>;
-				exit?: VisitorFn<MarkdownNodePath<2, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<2, S>> | VisitorPhases<MarkdownNodePath<2, S>>;
 	"3"?:
-		| VisitorFn<MarkdownNodePath<3, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<3, S>>;
-				exit?: VisitorFn<MarkdownNodePath<3, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<3, S>> | VisitorPhases<MarkdownNodePath<3, S>>;
 	"4"?:
-		| VisitorFn<MarkdownNodePath<4, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<4, S>>;
-				exit?: VisitorFn<MarkdownNodePath<4, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<4, S>> | VisitorPhases<MarkdownNodePath<4, S>>;
 	"5"?:
-		| VisitorFn<MarkdownNodePath<5, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<5, S>>;
-				exit?: VisitorFn<MarkdownNodePath<5, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<5, S>> | VisitorPhases<MarkdownNodePath<5, S>>;
 	"6"?:
-		| VisitorFn<MarkdownNodePath<6, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<6, S>>;
-				exit?: VisitorFn<MarkdownNodePath<6, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<6, S>> | VisitorPhases<MarkdownNodePath<6, S>>;
 	"7"?:
-		| VisitorFn<MarkdownNodePath<7, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<7, S>>;
-				exit?: VisitorFn<MarkdownNodePath<7, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<7, S>> | VisitorPhases<MarkdownNodePath<7, S>>;
 	"8"?:
-		| VisitorFn<MarkdownNodePath<8, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<8, S>>;
-				exit?: VisitorFn<MarkdownNodePath<8, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<8, S>> | VisitorPhases<MarkdownNodePath<8, S>>;
 	"9"?:
-		| VisitorFn<MarkdownNodePath<9, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<9, S>>;
-				exit?: VisitorFn<MarkdownNodePath<9, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<9, S>> | VisitorPhases<MarkdownNodePath<9, S>>;
 	"10"?:
-		| VisitorFn<MarkdownNodePath<10, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<10, S>>;
-				exit?: VisitorFn<MarkdownNodePath<10, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<10, S>> | VisitorPhases<MarkdownNodePath<10, S>>;
 	"11"?:
-		| VisitorFn<MarkdownNodePath<11, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<11, S>>;
-				exit?: VisitorFn<MarkdownNodePath<11, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<11, S>> | VisitorPhases<MarkdownNodePath<11, S>>;
 	"12"?:
-		| VisitorFn<MarkdownNodePath<12, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<12, S>>;
-				exit?: VisitorFn<MarkdownNodePath<12, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<12, S>> | VisitorPhases<MarkdownNodePath<12, S>>;
 	"13"?:
-		| VisitorFn<MarkdownNodePath<13, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<13, S>>;
-				exit?: VisitorFn<MarkdownNodePath<13, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<13, S>> | VisitorPhases<MarkdownNodePath<13, S>>;
 	"14"?:
-		| VisitorFn<MarkdownNodePath<14, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<14, S>>;
-				exit?: VisitorFn<MarkdownNodePath<14, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<14, S>> | VisitorPhases<MarkdownNodePath<14, S>>;
 	"15"?:
-		| VisitorFn<MarkdownNodePath<15, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<15, S>>;
-				exit?: VisitorFn<MarkdownNodePath<15, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<15, S>> | VisitorPhases<MarkdownNodePath<15, S>>;
 	"16"?:
-		| VisitorFn<MarkdownNodePath<16, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<16, S>>;
-				exit?: VisitorFn<MarkdownNodePath<16, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<16, S>> | VisitorPhases<MarkdownNodePath<16, S>>;
 	"17"?:
-		| VisitorFn<MarkdownNodePath<17, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<17, S>>;
-				exit?: VisitorFn<MarkdownNodePath<17, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<17, S>> | VisitorPhases<MarkdownNodePath<17, S>>;
 	"18"?:
-		| VisitorFn<MarkdownNodePath<18, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<18, S>>;
-				exit?: VisitorFn<MarkdownNodePath<18, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<18, S>> | VisitorPhases<MarkdownNodePath<18, S>>;
 	"19"?:
-		| VisitorFn<MarkdownNodePath<19, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<19, S>>;
-				exit?: VisitorFn<MarkdownNodePath<19, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<19, S>> | VisitorPhases<MarkdownNodePath<19, S>>;
 	"20"?:
-		| VisitorFn<MarkdownNodePath<20, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<20, S>>;
-				exit?: VisitorFn<MarkdownNodePath<20, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<20, S>> | VisitorPhases<MarkdownNodePath<20, S>>;
 	"21"?:
-		| VisitorFn<MarkdownNodePath<21, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<21, S>>;
-				exit?: VisitorFn<MarkdownNodePath<21, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<21, S>> | VisitorPhases<MarkdownNodePath<21, S>>;
 	"22"?:
-		| VisitorFn<MarkdownNodePath<22, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<22, S>>;
-				exit?: VisitorFn<MarkdownNodePath<22, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<22, S>> | VisitorPhases<MarkdownNodePath<22, S>>;
 	"23"?:
-		| VisitorFn<MarkdownNodePath<23, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<23, S>>;
-				exit?: VisitorFn<MarkdownNodePath<23, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<23, S>> | VisitorPhases<MarkdownNodePath<23, S>>;
 	"24"?:
-		| VisitorFn<MarkdownNodePath<24, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<24, S>>;
-				exit?: VisitorFn<MarkdownNodePath<24, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<24, S>> | VisitorPhases<MarkdownNodePath<24, S>>;
 	"25"?:
-		| VisitorFn<MarkdownNodePath<25, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<25, S>>;
-				exit?: VisitorFn<MarkdownNodePath<25, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<25, S>> | VisitorPhases<MarkdownNodePath<25, S>>;
 	"26"?:
-		| VisitorFn<MarkdownNodePath<26, S>>
-		| {
-				enter?: VisitorFn<MarkdownNodePath<26, S>>;
-				exit?: VisitorFn<MarkdownNodePath<26, S>>;
-		  };
+		VisitorFn<MarkdownNodePath<26, S>> | VisitorPhases<MarkdownNodePath<26, S>>;
 }
 declare interface MatchObject {
 	test?:
@@ -41552,8 +41268,7 @@ declare class VirtualUrlPlugin {
 	getCacheVersion(version: string | true | (() => string)): undefined | string;
 	static DEFAULT_SCHEME: string;
 }
-type VisitorBucket<TPath> =
-	VisitorFn<TPath> | { enter?: VisitorFn<TPath>; exit?: VisitorFn<TPath> };
+type VisitorBucket<TPath> = VisitorFn<TPath> | VisitorPhases<TPath>;
 
 /**
  * Visitor map keyed by a numeric node-type discriminator; a bucket
@@ -41571,6 +41286,10 @@ declare interface VisitorFn<TPath> {
 }
 declare interface VisitorMap<TPath> {
 	[index: number]: VisitorBucket<TPath>;
+}
+declare interface VisitorPhases<TPath> {
+	enter?: VisitorFn<TPath>;
+	exit?: VisitorFn<TPath>;
 }
 type WarningFilterItemTypes =
 	string | RegExp | ((warning: StatsError, warningString: string) => boolean);

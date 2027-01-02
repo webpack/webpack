@@ -214,8 +214,8 @@ const LIB = path.join(__dirname, "..", "..", "..", "lib");
 const SCALING_SIZE = 64;
 
 /**
- * How the work of minifying each source under its first preset grows with its
- * size: each is built at `SCALING_SIZE` and twice that, and every block of
+ * How the work of printing each source under its first preset and `beautify`
+ * grows with its size: each is built at `SCALING_SIZE` and twice that, and every block of
  * `lib/` entered more than three times as often for the larger is a finding.
  * The work is counted, not timed, so it answers alike on every machine.
  * @param {() => SyntaxInvariants} load loads the syntax afresh, as only code compiled once counting has started is counted
@@ -234,16 +234,23 @@ const scalingFindings = (load, sources) => {
 			// The source at its own size first, so what the first use of the
 			// printer sets up lands in no count.
 			const warm = build();
-			const [first] = syntax.printers(warm);
-			if (first === undefined) continue;
-			first.minify(warm);
-			const reports = scalingRelation((size) => {
-				const source = build(size);
-				const [printer] = syntax.printers(source);
-				return counter.count(() => printer.minify(source));
-			}, SCALING_SIZE);
-			for (const report of reports) {
-				findings.push({ label, preset: first.name, report });
+			const printers = syntax
+				.printers(warm)
+				.filter(({ name }, i) => i === 0 || name === "beautify");
+			for (const { name: preset, minify } of printers) {
+				minify(warm);
+				const reports = scalingRelation((size) => {
+					const source = build(size);
+					const printer = syntax
+						.printers(source)
+						.find(({ name }) => name === preset);
+					return counter.count(() =>
+						/** @type {InvariantPrinter} */ (printer).minify(source)
+					);
+				}, SCALING_SIZE);
+				for (const report of reports) {
+					findings.push({ label, preset, report });
+				}
 			}
 		}
 	} finally {
