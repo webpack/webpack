@@ -72,5 +72,67 @@ module.exports = [
 			).join("-")}.mjs`,
 		true,
 		true
+	),
+	// Asks for a content hash another plugin gives only some chunks, and not this one.
+	base(
+		8,
+		(pathData) =>
+			/** @type {Record<string, string>} */ (pathData.chunk.contentHash).other
+				? "i-[name].other.mjs"
+				: "i-[name].mjs",
+		true
+	),
+	// Builds the name from a content hash every chunk carries, but not its own one.
+	base(
+		9,
+		(pathData) =>
+			`j-[name].${
+				/** @type {Record<string, string>} */ (
+					pathData.chunk.contentHash
+				).css.slice(0, 8)
+			}.mjs`,
+		true
+	),
+	// Looks for a content hash by listing the ones the chunk carries.
+	base(
+		10,
+		(pathData) =>
+			Object.keys(
+				/** @type {Record<string, string>} */ (pathData.chunk.contentHash)
+			).includes("css")
+				? "k-[name].css.mjs"
+				: "k-[name].mjs",
+		true
+	),
+	// Asks for one content hash the chunk carries and one it does not.
+	base(
+		11,
+		(pathData) => {
+			const { css, other } = /** @type {Record<string, string>} */ (
+				pathData.chunk.contentHash
+			);
+			return css && !other ? "l-[name].css.mjs" : "l-[name].mjs";
+		},
+		true
+	),
+	// Names nothing for a chunk without a content hash every chunk carries.
+	base(
+		12,
+		(pathData) =>
+			/** @type {Record<string, string>} */ (pathData.chunk.contentHash).css &&
+			"m-[name].mjs",
+		true
+	),
+	// Lists the content hashes for some compilation hashes only.
+	base(
+		13,
+		(pathData) =>
+			/** @type {string} */ (pathData.hash).startsWith("012") ||
+			Object.keys(
+				/** @type {Record<string, string>} */ (pathData.chunk.contentHash)
+			).length === 1
+				? "n-[name].mjs"
+				: "n-[name].many.mjs",
+		true
 	)
 ];
