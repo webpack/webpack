@@ -19,7 +19,12 @@
  */
 
 const { TypeError, showPlain } = require("./errors");
-const { enumerableOf, setIntegrity } = require("./objects");
+const {
+	defineOrThrow,
+	describe,
+	enumerableOf,
+	setIntegrity
+} = require("./objects");
 const { newTyped } = require("./typed-arrays");
 
 const CLASS_ARRAY = 1;
@@ -28,7 +33,10 @@ const CLASS_MAP = 52;
 const CLASS_SET = 53;
 // A strict class's instance: see `instances.js`.
 const CLASS_INSTANCE = 170;
+// What `instances.js` has `STRICT_VIEW` throw.
+const IS_PART = -1;
 
+const ENUMERABLE = 2;
 const PLAIN = 7;
 const ACCESSOR = 8;
 
@@ -43,7 +51,6 @@ const INSTANCE = 7;
 const FUNCTION = 8;
 const EITHER = 9;
 const ARRAY = 20;
-const TYPED = 21;
 const MAP = 22;
 const SET = 23;
 // A record is 24, which no test here asks for by its number.
@@ -57,6 +64,9 @@ const BORROWS = 0;
 const WRITES = 1;
 const TAKES = 2;
 
+// What a record's count of fields has added for one strict code knows no name of.
+const UNKNOWN_FIELDS = 128;
+
 /**
  * A type that crosses.
  * @typedef {object} ValueShape
@@ -67,12 +77,15 @@ const TAKES = 2;
  * @property {number=} greatest the greatest
  * @property {string=} literal the one string a number or boolean may be instead
  * @property {boolean=} isNonZero whether it holds no `0`
- * @property {number=} class a typed array's class
+ * @property {number=} view the number of a typed array's kind
+ * @property {number=} list the number of an array's kind, when dynamic code reads such in place
  * @property {number[]=} classes the numbers of the classes an instance may be of
  * @property {number[]=} items the places of its items' types: an array's one, a map's key and value, a record's fields
  * @property {string[]=} names a record's fields
  * @property {number[] | null=} order the order strict code writes those in, `null` when it is not known
  * @property {boolean[]=} always whether each is there when it is `undefined`
+ * @property {boolean=} isMember whether strict code calls such a function off what holds it
+ * @property {boolean=} isOrdered whether each such record says which fields it has, in which order
  */
 
 /**
@@ -112,6 +125,8 @@ const TAKES = 2;
  * @property {number} known how many of those strict code has made its copy of
  * @property {Where[]} parts where each instance is
  * @property {object[]} handles each instance
+ * @property {object[]} lives the handle of each array of strict code's own it borrows
+ * @property {boolean} isLoan whether strict code lends what is on it
  * @property {number} taken how many of those were read
  * @property {string} owner the function it is for
  * @property {boolean} isReturned whether that one returned it, and takes it if not
@@ -156,7 +171,9 @@ const newTape = (owner, isReturned) => ({
 	name: "",
 	seen: undefined,
 	isCompared: false,
-	before: undefined
+	before: undefined,
+	lives: [],
+	isLoan: false
 });
 
 // What strict code reads next, and what it has written.
@@ -206,6 +223,167 @@ const refuse = (tape, words, value, part, of) => {
 			: `${tape.owner} takes ${words} as ${place}, not ${shown(value)}`
 	);
 };
+
+// The handle of each array that reads one of strict code's own: see `STRICT_LIST`.
+const lives = runtime.newCollection(true);
+// By the place of its type, how each is read and written.
+const listPlans = [];
+
+/**
+ * @param {unknown} name a property's name
+ * @returns {number} the index it is, `-1` when it is none
+ */
+const indexOf = (name) => {
+	if (typeof name !== "string") return -1;
+	const index = runtime.toInteger(name);
+	return index >= 0 && index < 4294967295 && `${index}` === name ? index : -1;
+};
+
+/**
+ * @param {string} message what an array of strict code's cannot do
+ * @returns {never} it throws
+ */
+const refuseList = (message) => {
+	throw new TypeError(
+		`an array strict code has ${message}: it has an item at each place`
+	);
+};
+
+/**
+ * What an array of a strict instance is for dynamic code: a proxy, whose target
+ * is an empty array with what the program adds to it beside its items. Its
+ * handler has the array's `handle`, and how many items at its end are `gone`:
+ * `delete` takes those, as `pop` does before it writes `length`. Strict code
+ * cannot have the array meanwhile.
+ */
+const listTraps = {
+	get(target, name) {
+		const { handle, plan, gone } = this;
+		if (name === "length") return runtime.countItems(handle);
+		const index = indexOf(name);
+		if (index === -1) return target[name];
+		return index < runtime.countItems(handle) - gone
+			? runtime.readItem(handle, plan.field, index)
+			: undefined;
+	},
+	has(target, name) {
+		const index = indexOf(name);
+		return index === -1
+			? name in target
+			: index < runtime.countItems(this.handle) - this.gone;
+	},
+	set(target, name, value, receiver) {
+		const { handle, plan, gone } = this;
+		if (runtime.getHeld(lives, receiver) !== handle) {
+			return refuseList("cannot be what another object inherits from");
+		}
+		const count = runtime.countItems(handle);
+		if (name === "length") {
+			const length = runtime.toNumber(value);
+			if (length !== length >>> 0) throw new RangeError("Invalid array length");
+			if (length > count - gone && (length > count || gone !== 0)) {
+				refuseList("cannot grow so");
+			}
+			if (gone !== 0) {
+				this.gone = 0;
+				runtime.returnInstance(handle);
+			}
+			if (length < count) plan.cut(handle, length);
+			return true;
+		}
+		const index = indexOf(name);
+		if (index === -1) {
+			target[name] = value;
+			return true;
+		}
+		if (index > count || (gone !== 0 && index >= count - gone)) {
+			refuseList("cannot be written past its end");
+		}
+		if (plan.put === undefined) {
+			throw new TypeError(
+				"an array strict code has cannot take another array: the two would be copies of each other"
+			);
+		}
+		if (index === count) plan.add(handle, value);
+		else plan.put(handle, index, value);
+		return true;
+	},
+	deleteProperty(target, name) {
+		const { handle, gone } = this;
+		const index = indexOf(name);
+		if (index === -1) return delete target[name];
+		const count = runtime.countItems(handle) - gone;
+		if (index >= count) return true;
+		if (index !== count - 1) refuseList("cannot lose one within");
+		if (gone === 0 && runtime.lendInstance(handle, true) === 0) {
+			throw new TypeError(
+				"an array strict code has cannot be written: a strict function that still runs is using it"
+			);
+		}
+		this.gone = gone + 1;
+		return true;
+	},
+	defineProperty(target, name, given) {
+		if (name !== "length" && indexOf(name) === -1) {
+			defineOrThrow(target, name, given);
+			return true;
+		}
+		if (
+			!("value" in given) ||
+			(name !== "length" &&
+				!(given.writable && given.enumerable && given.configurable))
+		) {
+			refuseList("has plain properties only");
+		}
+		return this.set(target, name, given.value, this.proxy);
+	},
+	getOwnPropertyDescriptor(target, name) {
+		const isLength = name === "length";
+		if (!isLength && indexOf(name) === -1) {
+			return describe(target, runtime.toKey(name));
+		}
+		if (!isLength && !this.has(target, name)) return undefined;
+		return {
+			value: this.get(target, name),
+			writable: true,
+			enumerable: !isLength,
+			configurable: !isLength
+		};
+	},
+	ownKeys(target) {
+		const count = runtime.countItems(this.handle) - this.gone;
+		const names = [];
+		for (let i = 0; i < count; i++) runtime.push(names, `${i}`);
+		const others = runtime.ownKeys(target);
+		for (let i = 0; i < others.length; i++) runtime.push(names, others[i]);
+		return names;
+	},
+	preventExtensions() {
+		return refuseList("cannot be frozen");
+	}
+};
+
+runtime.STRICT_LIST_PLAN((place, field, put, add, cut) => {
+	while (listPlans.length <= place) runtime.push(listPlans, undefined);
+	listPlans[place] = { field, put, add, cut };
+});
+
+runtime.STRICT_LIST((place) => {
+	const handler = {
+		__proto__: listTraps,
+		handle: undefined,
+		plan: listPlans[place],
+		proxy: undefined,
+		gone: 0
+	};
+	const proxy = runtime.newProxy([], handler, undefined);
+	handler.proxy = proxy;
+	const handle = runtime.newObject(null, CLASS_INSTANCE);
+	runtime.defineData(handle, runtime.toKey("list"), proxy, PLAIN);
+	handler.handle = handle;
+	runtime.setHeld(lives, proxy, handle);
+	return handle;
+});
 
 /**
  * @param {ValueShape} shape a type without items
@@ -273,11 +451,11 @@ const isOfShape = (shape, value) => {
 	const kind = runtime.classOf(value);
 	switch (shape.kind) {
 		case ARRAY:
-			return kind === CLASS_ARRAY;
+			return (
+				kind === CLASS_ARRAY || !runtime.isHole(runtime.getHeld(lives, value))
+			);
 		case TUPLE:
 			return kind === CLASS_ARRAY && value.length === shape.items.length;
-		case TYPED:
-			return kind === shape.class;
 		case MAP:
 			return kind === CLASS_MAP;
 		case SET:
@@ -320,11 +498,9 @@ const fieldOf = (tape, object, name) => {
  */
 const note = (tape, shape, value, part, of) => {
 	if (tape.seen === undefined) return;
-	// Two views of one buffer are one thing.
-	const key = shape.kind === TYPED ? runtime.dataOf(value) : value;
-	const before = runtime.getHeld(tape.seen, key);
+	const before = runtime.getHeld(tape.seen, value);
 	if (runtime.isHole(before)) {
-		runtime.setHeld(tape.seen, key, tape.mode);
+		runtime.setHeld(tape.seen, value, tape.mode);
 		return;
 	}
 	const mode = before > tape.mode ? before : tape.mode;
@@ -345,6 +521,50 @@ const note = (tape, shape, value, part, of) => {
 };
 
 /**
+ * Borrows an array of strict code's own while that has a copy of it.
+ * @param {Tape} tape where it goes
+ * @param {unknown} value an array
+ * @param {string} part what of `of` it is
+ * @param {Where | null} of what it is in
+ * @returns {void}
+ */
+const borrowLive = (tape, value, part, of) => {
+	const handle = runtime.getHeld(lives, value);
+	if (runtime.isHole(handle) || tape.isLoan) return;
+	const { mode, owner, isReturned } = tape;
+	const isWritten = mode === WRITES && of === null;
+	if (isReturned && isWritten) return;
+	const place = placeOf(part, of);
+	if (isReturned) {
+		throw new TypeError(
+			`${owner} returned an array${place === "" ? "" : ` as ${place}`} that strict code owns already, or that is in use`
+		);
+	}
+	if (mode !== BORROWS && !isWritten) {
+		throw new TypeError(
+			`${owner} cannot take ${place} over: strict code owns it already, or it is in use`
+		);
+	}
+	if (runtime.lendInstance(handle, isWritten) === 0) {
+		throw new TypeError(
+			`${owner} cannot use ${place}: a strict function that still runs is using it`
+		);
+	}
+	runtime.push(tape.lives, handle);
+};
+
+/**
+ * @param {Tape} tape a tape whose call is over
+ * @returns {void}
+ */
+const returnLives = ({ lives: borrowed }) => {
+	for (let i = borrowed.length - 1; i >= 0; i--) {
+		runtime.returnInstance(borrowed[i]);
+	}
+	borrowed.length = 0;
+};
+
+/**
  * Writes a value to a tape, once it is known to be of its type.
  * @param {Tape} tape the tape
  * @param {number} place its type's place
@@ -357,6 +577,14 @@ const encode = (tape, place, value, part, of) => {
 	const shape = shapes[place];
 	const { items } = tape;
 	if (shape.kind < ARRAY) {
+		if (shape.view !== undefined && runtime.kindOf(value) === -1) {
+			// One that shows a part of its buffer is copied for a call, and only for that.
+			runtime.lendView(
+				value,
+				shape.view,
+				tape.isReturned || tape.mode !== BORROWS
+			);
+		}
 		if (!fits(shape, value)) refuse(tape, shape.words, value, part, of);
 		if (shape.kind === INTEGER) {
 			// An integer has no `-0`: whether strict code wrote a `0` there cannot be told.
@@ -384,6 +612,7 @@ const encode = (tape, place, value, part, of) => {
 		// Node.js gives it the object it is read off, which strict code has no more.
 		if (
 			shape.kind === FUNCTION &&
+			shape.isMember === true &&
 			(runtime.objectFlags(value) & READS_THIS) !== 0
 		) {
 			throw new TypeError(
@@ -404,11 +633,11 @@ const encode = (tape, place, value, part, of) => {
 	if (lock !== undefined) throw new TypeError(lock);
 	if (!isOfShape(shape, value)) refuse(tape, shape.words, value, part, of);
 	note(tape, shape, value, part, of);
+	if (shape.list !== undefined) borrowLive(tape, value, part, of);
 	const own = { part, of };
 	const types = shape.items;
 	switch (shape.kind) {
-		case ARRAY:
-		case TYPED: {
+		case ARRAY: {
 			const count = value.length;
 			runtime.push(items, count);
 			for (let i = 0; i < count; i++) {
@@ -500,8 +729,7 @@ const isSame = (tape, place, value) => {
 	}
 	const types = shape.items;
 	switch (shape.kind) {
-		case ARRAY:
-		case TYPED: {
+		case ARRAY: {
 			const count = items[tape.at++];
 			if (value.length !== count) return false;
 			for (let i = 0; i < count; i++) {
@@ -625,16 +853,16 @@ const refuseChange = ({ name, owner }) => {
  * @param {Written} from what strict code wrote
  * @param {ValueShape} shape its type
  * @param {Shared} shared the object
+ * @param {number[] | undefined} ranks the fields it has, in their order, where strict code says
  * @returns {void}
  */
-const refill = (from, shape, shared) => {
+const refill = (from, shape, shared, ranks) => {
 	const { object, mode } = shared;
 	const isRead = mode === BORROWS;
 	const types = shape.items;
 	switch (shape.kind) {
 		case ARRAY:
-		case TUPLE:
-		case TYPED: {
+		case TUPLE: {
 			const count = shape.kind === TUPLE ? types.length : from.items[from.at++];
 			for (let i = 0; i < count; i++) {
 				const item = decode(from, types[shape.kind === TUPLE ? i : 0]);
@@ -689,33 +917,48 @@ const refill = (from, shape, shared) => {
 			}
 			break;
 		}
-		default:
+		default: {
+			if (ranks === undefined) {
+				for (let i = 0; i < types.length; i++) {
+					const item = decode(from, types[i]);
+					const name = shape.names[i];
+					if (runtime.sameValue(object[name], item)) continue;
+					if (isRead) refuseChange(shared);
+					object[name] = item;
+				}
+				break;
+			}
+			const values = [];
 			for (let i = 0; i < types.length; i++) {
-				const item = decode(from, types[i]);
-				const name = shape.names[i];
-				if (runtime.sameValue(object[name], item)) continue;
+				runtime.push(values, decode(from, types[i]));
+			}
+			for (let i = 0; i < ranks.length; i++) {
+				if (ranks[i] === -1) continue;
+				const item = values[ranks[i]];
+				const name = shape.names[ranks[i]];
+				if (
+					runtime.sameValue(object[name], item) &&
+					(item !== undefined ||
+						runtime.getOwn(object, runtime.toPropertyKey(name)))
+				) {
+					continue;
+				}
 				if (isRead) refuseChange(shared);
 				object[name] = item;
 			}
+		}
 	}
 };
 
 /**
  * @param {Written} from what strict code wrote
  * @param {ValueShape} shape a type with items
+ * @param {number[] | undefined} ranks the fields it has, in their order, where strict code says
  * @returns {object} a new object of it
  */
-const make = (from, shape) => {
+const make = (from, shape, ranks) => {
 	const types = shape.items;
 	switch (shape.kind) {
-		case TYPED: {
-			const count = from.items[from.at++];
-			const view = newTyped(shape.class, count);
-			for (let i = 0; i < count; i++) {
-				runtime.setViewAt(view, i, from.items[from.at++]);
-			}
-			return view;
-		}
 		case ARRAY:
 		case TUPLE: {
 			const count = shape.kind === TUPLE ? types.length : from.items[from.at++];
@@ -752,7 +995,12 @@ const make = (from, shape) => {
 			for (let i = 0; i < types.length; i++) {
 				runtime.push(values, decode(from, types[i]));
 			}
-			const { order } = shape;
+			const order = ranks === undefined ? shape.order : ranks;
+			if (order !== null && order.length !== 0 && order[0] === -1) {
+				throw new TypeError(
+					`strict code gives a copy of an object with fields ${shape.words} does not have: which, is not known`
+				);
+			}
 			if (order === null) {
 				throw new TypeError(
 					`strict code gives ${shape.words} no object literal of its writes: in which order it has its fields is not known`
@@ -761,7 +1009,13 @@ const make = (from, shape) => {
 			const made = runtime.newObject(runtime.OBJECT_PROTOTYPE(), 0);
 			for (let i = 0; i < order.length; i++) {
 				const at = order[i];
-				if (values[at] === undefined && !shape.always[at]) continue;
+				if (
+					ranks === undefined &&
+					values[at] === undefined &&
+					!shape.always[at]
+				) {
+					continue;
+				}
 				runtime.defineData(
 					made,
 					runtime.toPropertyKey(shape.names[at]),
@@ -793,9 +1047,24 @@ const decode = (from, place) => {
 	}
 	// What it is a copy of, or where strict code has what it made itself.
 	const shared = from.items[from.at++];
+	const ranks = shape.isOrdered === true ? from.items[from.at++] : undefined;
 	const { handed } = from;
+	if (shape.list !== undefined && typeof shared === "number") {
+		const live =
+			handed === undefined
+				? runtime.shownAt(shared)
+				: runtime.handleOf(shared, shape.list, -1, false, 0, 0);
+		if (live !== undefined) {
+			// Read in place, so what the tape has of it is passed over.
+			from.handed = undefined;
+			const count = from.items[from.at++];
+			for (let i = 0; i < count; i++) decode(from, shape.items[0]);
+			from.handed = handed;
+			return live;
+		}
+	}
 	if (typeof shared === "number") {
-		const object = make(from, shape);
+		const object = make(from, shape, ranks);
 		if (handed !== undefined) {
 			const own = {
 				object,
@@ -814,7 +1083,7 @@ const decode = (from, place) => {
 	if (lock !== undefined) runtime.unlockObject(shared.object);
 	if (handed === undefined) shared.isBack = true;
 	else runtime.push(handed, { shared, lock, isNew: false });
-	refill(from, shape, shared);
+	refill(from, shape, shared, ranks);
 	return shared.object;
 };
 
@@ -849,6 +1118,15 @@ const refuseInstance = () => {
 	);
 };
 
+runtime.STRICT_VIEW((what) => {
+	if (what > 0) return newTyped(what, 0);
+	throw new TypeError(
+		what === IS_PART
+			? "strict code cannot take a typed array over that is not all its buffer shows: the two would be copies of each other"
+			: "a typed array strict code has borrowed, which is not all its buffer shows, was changed through another meanwhile"
+	);
+});
+
 runtime.STRICT_PLAN((types, calls) => {
 	for (let i = 0; i < types.length; i++) runtime.push(shapes, types[i]);
 	for (let i = 0; i < calls.length; i++) runtime.push(plans, calls[i]);
@@ -879,6 +1157,62 @@ runtime.STRICT_KNOW((address, isWriting) => {
 	}
 });
 
+/**
+ * What a record strict code may copy, or give fields, is known by: as
+ * `STRICT_KNOW` has it, with the order of its fields.
+ * @param {number} field the number of what says where that is
+ * @param {string[]} names the record's fields
+ * @returns {(address: number, isWriting: number) => void} what strict code calls
+ */
+const noteOrder = (field, names) => (address, isWriting) => {
+	if (isWriting !== 0) {
+		const count = runtime.readOrder(address, field, 0);
+		const order = [];
+		if (count >= UNKNOWN_FIELDS) runtime.push(order, -1);
+		const first = order.length;
+		for (let i = count % UNKNOWN_FIELDS; i > 0; i--) runtime.push(order, 0);
+		for (let i = 0; i < names.length; i++) {
+			const rank = runtime.readOrder(address, field, i + 1);
+			if (rank !== 0) order[first + rank - 1] = i;
+		}
+		runtime.STRICT_KNOW()(address, 1);
+		runtime.push(written, order);
+		return;
+	}
+	const tape = reading;
+	if (tape.known < tape.shared.length) {
+		const { object } = tape.shared[tape.known];
+		// What strict code takes over is locked before it is read.
+		const lock = runtime.lockOf(object);
+		if (lock !== undefined) runtime.unlockObject(object);
+		const keys = runtime.ownKeys(object);
+		let count = 0;
+		let isKnown = true;
+		for (let i = 0; i < names.length; i++) {
+			runtime.writeOrder(address, field, i + 1, 0);
+		}
+		for (let i = 0; i < keys.length; i++) {
+			const key = keys[i];
+			runtime.getOwn(object, runtime.toPropertyKey(key));
+			if ((runtime.foundFlags() & ENUMERABLE) === 0) continue;
+			let at = 0;
+			while (at < names.length && names[at] !== key) at++;
+			if (at === names.length) isKnown = false;
+			else runtime.writeOrder(address, field, at + 1, ++count);
+		}
+		if (lock !== undefined) runtime.lockObject(object, lock);
+		runtime.writeOrder(
+			address,
+			field,
+			0,
+			isKnown ? count : count + UNKNOWN_FIELDS
+		);
+	}
+	runtime.STRICT_KNOW()(address, 0);
+};
+
+runtime.STRICT_ORDER(noteOrder);
+
 runtime.STRICT_KEEP((address, isKept) => {
 	if (isKept !== 0) return recall(address);
 	remember(address, reading.items[reading.at++]);
@@ -901,11 +1235,21 @@ runtime.STRICT_ENTER((number, values) => {
 	const plan = plans[number];
 	const tape = tapeOf(plan, false);
 	const starts = [];
-	for (let i = 0; i < values.length; i++) {
-		tape.mode = plan.modes[i];
-		tape.name = plan.names[i];
-		runtime.push(starts, { at: tape.items.length, known: tape.shared.length });
-		encode(tape, plan.shapes[i], values[i], `\`${tape.name}\``, null);
+	const copies = runtime.lastCopy();
+	try {
+		for (let i = 0; i < values.length; i++) {
+			tape.mode = plan.modes[i];
+			tape.name = plan.names[i];
+			runtime.push(starts, {
+				at: tape.items.length,
+				known: tape.shared.length
+			});
+			encode(tape, plan.shapes[i], values[i], `\`${tape.name}\``, null);
+		}
+	} catch (err) {
+		returnLives(tape);
+		runtime.endCopies(copies);
+		throw err;
 	}
 	const { shared } = tape;
 	for (let i = 0; i < shared.length; i++) {
@@ -924,15 +1268,17 @@ runtime.STRICT_ENTER((number, values) => {
 	}
 	reading = tape;
 	depth++;
-	return { plan, values, tape, starts };
+	return { plan, values, tape, starts, copies };
 });
 
 runtime.STRICT_LEAVE((state, isThrown, given) => {
-	const { plan, values, tape, starts } = state;
+	const { plan, values, tape, starts, copies } = state;
 	const { shared } = tape;
 	const from = takeWritten();
 	depth--;
 	endCopies();
+	returnLives(tape);
+	runtime.endCopies(copies);
 	if (isThrown && tape.at < tape.items.length) {
 		abandon(tape);
 		return undefined;
@@ -974,6 +1320,7 @@ runtime.STRICT_LOAN((number) => {
 	const values = [];
 	const handed = [];
 	const before = newTape(plan.owner, false);
+	before.isLoan = true;
 	const starts = [];
 	for (let i = 0; i < plan.shapes.length; i++) {
 		const isLent = plan.modes[i] !== TAKES;
@@ -988,16 +1335,28 @@ runtime.STRICT_LOAN((number) => {
 	}
 	// An instance in it is lent as one passed alone is.
 	const windows = [];
+	const lists = [];
+	for (let i = 0; i < values.length; i++) {
+		const handle = runtime.getHeld(lives, values[i]);
+		if (plan.modes[i] === TAKES || runtime.isHole(handle)) continue;
+		runtime.push(lists, {
+			handle,
+			saved: runtime.openInstance(handle, plan.modes[i] === WRITES)
+		});
+	}
 	for (let i = 0; i < before.handles.length; i++) {
 		runtime.push(windows, runtime.openInstance(before.handles[i], false));
 	}
-	return { plan, values, handed, before, starts, windows };
+	return { plan, values, handed, before, starts, windows, lists };
 });
 
 runtime.STRICT_REPAY((state, isThrown, given) => {
-	const { plan, values, handed, before, starts, windows } = state;
+	const { plan, values, handed, before, starts, windows, lists } = state;
 	for (let i = windows.length - 1; i >= 0; i--) {
 		runtime.closeInstance(before.handles[i], windows[i]);
+	}
+	for (let i = lists.length - 1; i >= 0; i--) {
+		runtime.closeInstance(lists[i].handle, lists[i].saved);
 	}
 	let failure;
 	const tape = tapeOf(plan, true);
@@ -1037,7 +1396,10 @@ runtime.STRICT_REPAY((state, isThrown, given) => {
 					runtime.push(tape.shared, before.shared[at]);
 				}
 			}
-		} else if (plan.modes[i] === BORROWS) {
+		} else if (
+			plan.modes[i] === BORROWS &&
+			runtime.isHole(runtime.getHeld(lives, values[i]))
+		) {
 			before.at = start.at;
 			before.known = start.known;
 			if (!isSame(before, place, values[i]) && failure === undefined) {
@@ -1265,7 +1627,7 @@ runtime.STRICT_HOST_INSTANCE((at, name, value, place, takesBoolean) => {
 	for (let i = 0; i < host.instances.length; i++) {
 		if (host.instances[i] === value) return runtime.addressOfInstance(value);
 	}
-	const address = runtime.lendInstance(value);
+	const address = runtime.lendInstance(value, true);
 	if (address === 0) {
 		throw new TypeError(
 			`${host.owner} cannot borrow \`${name}\` of \`${host.name}\`: strict code owns it already, or it is in use`
@@ -1298,11 +1660,13 @@ const keepConstant = (value) => {
 		return value;
 	}
 	const kind = runtime.classOf(value);
-	if (
-		kind === CLASS_INSTANCE ||
-		runtime.isCallable(value) ||
-		runtime.isView(value)
-	) {
+	if (kind === CLASS_INSTANCE || runtime.isCallable(value)) {
+		return value;
+	}
+	if (runtime.isView(value)) {
+		// Strict code's own bytes, which the compiler may have read already.
+		runtime.makeImmutable(runtime.dataOf(value));
+		runtime.setHeld(constants, value, value);
 		return value;
 	}
 	runtime.setHeld(constants, value, value);

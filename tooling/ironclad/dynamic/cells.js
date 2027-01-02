@@ -162,6 +162,8 @@ const HELD_SIZE = 24;
 const BUFFER_BYTES = 8;
 const BUFFER_LENGTH = 12;
 const BUFFER_MAXIMUM = 16;
+// The record of `instances.js` that a typed array shared with strict code has.
+const BUFFER_RECORD = 20;
 const BUFFER_SIZE = 24;
 // What a view keeps past its first slots: its buffer's cell, its first byte
 // there, how many elements it has, `-1` as many as there are, and their size's
@@ -257,6 +259,10 @@ const INSTANCE_COUNT = DYNAMIC_STATE + 168;
 // instances are borrowed whose owner is not known.
 const STRICT_DEPTH = DYNAMIC_STATE + 172;
 const LOOSE_COUNT = DYNAMIC_STATE + 176;
+// The typed arrays strict code has a copy of for a call, the last first, and the
+// first of those whose strict function waits for a dynamic one: see `instances.js`.
+const COPIES = DYNAMIC_STATE + 288;
+const PAUSED_COPIES = DYNAMIC_STATE + 292;
 
 // What is kept of a handle: see `instances.js`. The instance, the handle's cell,
 // the class's number.
@@ -276,7 +282,10 @@ const RECORD_PARENT = 28;
 const RECORD_OFFSET = 32;
 const RECORD_NEXT = 36;
 const RECORD_HOLDERS = 40;
-const RECORD_SIZE = 48;
+// For a typed array, its buffer, and how many owners strict code has for it.
+const RECORD_BUFFER = 44;
+const RECORD_OWNERS = 48;
+const RECORD_SIZE = 56;
 
 // What `json.js` keeps between its functions, eight words.
 const JSON_STATE = DYNAMIC_STATE + 240;
@@ -805,6 +814,15 @@ function flagsOf(cell) {
  */
 function addFlags(cell, flags) {
 	store16(cell + FLAGS, load16(cell + FLAGS) | flags);
+}
+
+/**
+ * @param {i32} cell a cell
+ * @param {i32} flags the flags to take away
+ * @returns {void}
+ */
+function removeFlags(cell, flags) {
+	store16(cell + FLAGS, load16(cell + FLAGS) & ~flags);
 }
 
 /**
@@ -1761,7 +1779,11 @@ function markInstances() {
 		let record = load32(load32(INSTANCES) + i * 4);
 		while (record !== 0) {
 			const handle = load32(record + RECORD_HANDLE);
-			if (!isMarked(handle) && isInstanceKept(record)) {
+			const buffer = load32(record + RECORD_BUFFER);
+			if (
+				!isMarked(handle) &&
+				((buffer !== 0 && isMarked(buffer)) || isInstanceKept(record))
+			) {
 				markCell(handle);
 				isFound = true;
 			}
@@ -1782,6 +1804,7 @@ function isInstanceKept(record) {
 	) {
 		return true;
 	}
+	if (load32(record + RECORD_OWNERS) > 1) return true;
 	const holders = load32(record + RECORD_HOLDERS);
 	const isAlone =
 		holders < 0
@@ -1819,6 +1842,11 @@ function forgetInstances() {
 			} else {
 				store32(link, next);
 				store32(INSTANCE_COUNT, load32(INSTANCE_COUNT) - 1);
+				if (load32(record + RECORD_BUFFER) !== 0) {
+					// Its bytes are strict code's, or freed with the record.
+					const view = load32(record + RECORD_HANDLE);
+					store32(load32(view + VIEW_CELL) + BUFFER_BYTES, 0);
+				}
 				if (load32(record + RECORD_IS_OWNED) === 0) {
 					release(record);
 				} else {
@@ -1994,7 +2022,9 @@ function collectCells(isFull) {
 	while (dropped !== 0) {
 		const record = dropped;
 		dropped = load32(record + RECORD_NEXT);
-		dropInstance(load32(record + RECORD_KIND), load32(record + RECORD_ADDRESS));
+		const address = load32(record + RECORD_ADDRESS);
+		if (load32(record + RECORD_BUFFER) !== 0) release(address);
+		else dropInstance(load32(record + RECORD_KIND), address);
 		release(record);
 	}
 	planNext(isFull, before, kept);
@@ -2118,6 +2148,7 @@ module.exports = {
 	BUFFER_BYTES,
 	BUFFER_LENGTH,
 	BUFFER_MAXIMUM,
+	BUFFER_RECORD,
 	BUFFER_SIZE,
 	CALL_RECORD,
 	COLLECTION_CAPACITY,
@@ -2129,6 +2160,7 @@ module.exports = {
 	COLLECTION_SIZE,
 	COLLECTION_USED,
 	COLLECT_DUE,
+	COPIES,
 	CROSSING,
 	ENTRY_LIMIT,
 	ENTRY_SIZE,
@@ -2175,8 +2207,10 @@ module.exports = {
 	OBJECT_SIZE,
 	OBJECT_SLOTS,
 	OBJECT_SLOT_CAPACITY,
+	PAUSED_COPIES,
 	PLAIN_EPOCH,
 	RECORD_ADDRESS,
+	RECORD_BUFFER,
 	RECORD_HANDLE,
 	RECORD_HELD,
 	RECORD_HOLDERS,
@@ -2184,6 +2218,7 @@ module.exports = {
 	RECORD_KIND,
 	RECORD_NEXT,
 	RECORD_OFFSET,
+	RECORD_OWNERS,
 	RECORD_PARENT,
 	RECORD_SIZE,
 	RECORD_STATE,
@@ -2270,6 +2305,7 @@ module.exports = {
 	pack,
 	parentOf,
 	remember,
+	removeFlags,
 	sameBigInt,
 	sameText,
 	startCells,

@@ -1178,6 +1178,21 @@ describe("ironclad/compiled programs", () => {
 		return [...cuts];
 	};
 
+	it("gives a string of module state with a reference of its own", async () => {
+		expect(
+			await differences("state-texts", [
+				["keepText", ["a text that is kept"]],
+				["keepError", ["a message kept too"]],
+				...callsOf("textOf", [[], [], []]),
+				...callsOf("messageOf", [[], [], []]),
+				["keepText", ["another text, as long"]],
+				...callsOf("messageOf", [[], []]),
+				...callsOf("textOf", [[], []]),
+				["clear", []]
+			])
+		).toEqual([]);
+	});
+
 	/**
 	 * @template T
 	 * @param {() => T} run what to run
@@ -4339,6 +4354,23 @@ describe("ironclad/compiled programs", () => {
 		expect(compiled["ironclad.liveBlocks"]()).toBe(kept);
 	});
 
+	it("runs a test that changes something where both branches end alike", async () => {
+		const fs = require("fs");
+
+		const {
+			compile,
+			instantiate
+		} = require("../../../tooling/ironclad/compile");
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/last-test.js"
+		);
+		const compiled = instantiate(
+			await compile(fs.readFileSync(file, "utf8"), "last-test.js", file)
+		);
+		expect(compiled.run()).toBe(require(file).run());
+	}, 120000);
+
 	it("matches Node.js on a `boolean | C` option, one pointer with spare values, its instance shared by its holders", async () => {
 		const fs = require("fs");
 		const {
@@ -5685,6 +5717,7 @@ describe("ironclad/compare", () => {
 				hostTypes: [],
 				classes: {},
 				unexported: [],
+				guarded: { holders: [], writers: [] },
 				trapped: []
 			};
 		} finally {
@@ -5756,6 +5789,7 @@ describe("ironclad/compare", () => {
 					hostTypes: [],
 					classes: {},
 					unexported: [],
+					guarded: { holders: [], writers: [] },
 					trapped: []
 				};
 			} finally {
@@ -6186,20 +6220,20 @@ describe("ironclad/heap", () => {
 	const SCENARIO = [
 		["allocate", [16]],
 		["allocate", [16]],
-		["release", [648]],
+		["release", [664]],
 		["allocate", [10]],
-		["release", [672]],
-		["release", [648]],
+		["release", [688]],
+		["release", [664]],
 		["liveBlocks", []],
-		["release", [648]],
+		["release", [664]],
 		["allocate", [0]],
 		["allocate", [1073741825]],
 		["allocate", [100000]],
 		["allocate", [2000]],
 		["liveBlocks", []],
 		["release", [0]],
-		["release", [696]],
-		["release", [100704]],
+		["release", [712]],
+		["release", [100720]],
 		["liveBlocks", []]
 	];
 
@@ -6216,10 +6250,10 @@ describe("ironclad/heap", () => {
 		heap.release(first);
 		// The released block comes back for a size of the same class.
 		expect(heap.allocate(10)).toBe(first);
-		expect(heap.allocate(100000)).toBe(696);
-		expect(heap.allocate(2000)).toBe(100704);
+		expect(heap.allocate(100000)).toBe(712);
+		expect(heap.allocate(2000)).toBe(100720);
 		expect(heap.liveBlocks()).toBe(4);
-		for (const address of [first, second, 696, 100704]) heap.release(address);
+		for (const address of [first, second, 712, 100720]) heap.release(address);
 		expect(() => heap.release(first)).toThrow("unreachable");
 		expect(heap.liveBlocks()).toBe(0);
 	});
@@ -6236,18 +6270,18 @@ describe("ironclad/heap", () => {
 			}
 		});
 		expect(outcomes).toEqual([
-			648,
-			672,
+			664,
+			688,
 			undefined,
-			648,
+			664,
 			undefined,
 			undefined,
 			0,
 			"unreachable",
 			0,
 			0,
-			696,
-			100704,
+			712,
+			100720,
 			2,
 			undefined,
 			undefined,
@@ -6300,7 +6334,7 @@ describe("ironclad/heap", () => {
 			)
 		);
 		expect(expected).toEqual([
-			664,
+			680,
 			16,
 			2048,
 			true,

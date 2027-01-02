@@ -65,6 +65,7 @@ describeCompiled("ironclad's choice of a mode by types", () => {
 				"streamOnNode"
 			]
 		],
+		["callbacks.js", []],
 		["html.js", ["enterNode", "exitNode", "walkRun"]],
 		["javascript.js", []],
 		["markdown.js", []]

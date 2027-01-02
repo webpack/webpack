@@ -30,9 +30,12 @@ const {
 	setElement
 } = require("../typecheck");
 
+const { BOTH, NULL, NothingFlow } = require("./nothings");
+
 /** @import { ExposedMethod } from "../compile.js" */
 /** @import { Facts, HostMember, ParameterMode, Signature } from "../typecheck.js" */
 /** @import { Unit } from "./lower.js" */
+/** @import { FlowFile } from "./nothings.js" */
 
 /**
  * What a strict file's function is to its callers.
@@ -41,19 +44,49 @@ const {
  * @property {(string | null)[]} defaults each one's default, as the source writes it
  * @property {boolean} isPlain whether each default is a literal and none is a rest parameter
  * @property {boolean} isArrow whether it is an arrow function
+ * @property {{ isHeld: boolean, names: string[] }} returned whether what it returns may be a member of something, and the names it returns
+ */
+
+/**
+ * What a class's constructor does, where that is one statement after another.
+ * @typedef {object} Making
+ * @property {(string | null)[] | null} passed the name it gives `super` at each place, `null` for another value, and for all when it has no such call
+ * @property {{ name: string, from: string | null }[]} sets each field it sets, in order, with the name it is set to, `null` for another value
+ * @property {boolean} isPlain whether nothing else in the class sets one
+ */
+
+/**
+ * A top-level class of a strict file.
+ * @typedef {object} StrictClass
+ * @property {number} start where it is
+ * @property {Map<string, Declared | null>} members its methods, `get:name` for an accessor and `static:name` for a static member, whose value is `null`
+ * @property {string} text its source
+ * @property {Set<string>} names the names that reads
+ * @property {Making | null} making what its constructor does, `null` when it has none
+ */
+
+/**
+ * A class of errors of a strict file, which both sides have.
+ * @typedef {object} ErrorPlan
+ * @property {number} place its file's place
+ * @property {string} name its name
+ * @property {number} depth how many classes of strict code it is made of
+ * @property {string} makes the strict function that makes one dynamic code throws again, `""` when none can
+ * @property {string} tells the strict function that tells the library of one, `""` when nothing calls it
+ * @property {string} why why dynamic code cannot have the class, `""` when it can
  */
 
 /**
  * A strict file as its text says it.
  * @typedef {object} StrictFile
  * @property {Map<string, Declared>} functions its top-level functions
- * @property {Map<string, { start: number, members: Map<string, Declared | null>, text: string, names: Set<string> }>} classes its top-level classes, each with its methods, `get:name` for an accessor and `static:name` for a static member, whose value is `null`, its source and the names that reads
+ * @property {Map<string, StrictClass>} classes its top-level classes
  * @property {Map<string, string>} constants its top-level constants written with literals alone, as written
  * @property {Map<string, { request: string, name: string }>} imports what each name it requires is
  * @property {[string, string | null, number][]} exports each exported name, its local one and where
  * @property {Set<number>} replaced where the first name of each `module.exports = { … }` is, which gives up the object before it
- * @property {{ callee: string, start: number, closures: { place: number, name: string }[] }[]} calls each call by a name that passes closures by theirs
  * @property {{ keys: string[] | null, known: string[], unsure: Map<string, string> }[]} literals each object literal's keys in order, `null` when not all are written, and those whose value may be `undefined` with where that is
+ * @property {Set<string>} called each member it calls as one, `""` for one it computes
  * @property {Set<string>} assigned each field it writes of what is not `this`
  * @property {{ ranges: string[], isSearch: boolean }[]} compared where what each `===` compares is, and the array each `includes` looks through
  * @property {Map<string, string>} variables each `const` at the top level that is no function, with where its name is
@@ -68,10 +101,11 @@ const {
  * @property {boolean} takesNull whether it may be `null`
  * @property {boolean=} isFalseAbsent whether `undefined` is `false` there
  * @property {ParameterMode=} mode how a class's instance is taken, `move` when left out
- * @property {boolean=} isInstance whether it is a class's
+ * @property {boolean=} isInstance whether it is a class's, or a typed array, whose bytes both sides have
  * @property {boolean=} isTouched whether an instance is only written a value to, whoever uses it
  * @property {Shape=} shape what a function takes and returns
  * @property {DataPlan=} data what it holds, when each side has its own copy
+ * @property {boolean=} isTold whether strict code holds `null` and `undefined` of it alike, and can only make the one it says
  * @property {string=} text what strict code declares it as, when that is not its type
  * @property {number=} number of a function, the crosser that calls it
  * @property {boolean=} isHost whether it is an object strict code reads in place, which has functions
@@ -82,7 +116,7 @@ const {
  * An array, a map, a set or a record, which each side has its own copy of, and
  * a function strict code keeps: what `library/strict-values.js` writes on a tape.
  * @typedef {object} DataPlan
- * @property {"array" | "typed" | "map" | "set" | "record" | "tuple" | "function" | "either"} kind what it is, `"either"` a number or boolean that may be one string too
+ * @property {"array" | "map" | "set" | "record" | "tuple" | "function" | "either"} kind what it is, `"either"` a number or boolean that may be one string too
  * @property {string} type it as the checker writes it
  * @property {Crossing[]} items its items' types: an array's one, a map's key and value, a record's fields
  * @property {string[]} names a record's fields, in the order of their names
@@ -114,6 +148,7 @@ const {
  * @property {Crossing[]} parameters what it takes
  * @property {Crossing} returns what it returns
  * @property {string[]} types what it takes and then returns, as the checker writes it
+ * @property {string} type it, as the checker writes it
  */
 
 /**
@@ -150,6 +185,16 @@ const {
  * @property {string} name its name
  * @property {Crossing | null} crossing its type, `null` when it does not cross
  */
+
+const ERRORS = new Set([
+	"Error",
+	"RangeError",
+	"SyntaxError",
+	"TypeError",
+	"URIError"
+]);
+// What a class extends, in its source.
+const EXTENDS_REGEXP = /^class\s+[\w$]+\s+extends\s+([\w$]+)/;
 
 const NUMBER_TYPES = [
 	"NonZeroI32",
@@ -196,16 +241,23 @@ const INTEGERS = new Map([
 	["u32", [0, 4294967295]],
 	["usize", [0, 4294967295]]
 ]);
-// Each typed array that crosses: its items' type and its class in `buffers.js`.
-/** @type {Map<string, [string, number]>} */
-const TYPED_ARRAYS = new Map([
-	["Int8Array", ["i8", 93]],
-	["Uint8Array", ["u8", 94]],
-	["Int16Array", ["i16", 96]],
-	["Uint16Array", ["u16", 97]],
-	["Int32Array", ["i32", 99]],
-	["Uint32Array", ["u32", 100]]
+// Each typed array that crosses, with the number of its kind in `instances.js`.
+const VIEW_KINDS = new Map([
+	["Int8Array", 1093],
+	["Uint8Array", 1094],
+	["Int16Array", 1096],
+	["Uint16Array", 1097],
+	["Int32Array", 1099],
+	["Uint32Array", 1100]
 ]);
+// What the place of an array's type is added to for the number of its kind there.
+const LIST_KINDS = 2000;
+// The field that says where a record notes the order of its own.
+const FIELD_ORDER = "#order";
+// As many as a byte ranks, its highest bit aside.
+const MOST_RANKS = 126;
+// What `finishedSteps` puts in once all is known of a record.
+const KNOW_REGEXP = /KNOW_RECORD\((\d+)\)/;
 // What a type is to `library/strict-values.js`.
 const SHAPE_KINDS = {
 	integer: 1,
@@ -218,7 +270,6 @@ const SHAPE_KINDS = {
 	function: 8,
 	either: 9,
 	array: 20,
-	typed: 21,
 	map: 22,
 	set: 23,
 	record: 24,
@@ -235,7 +286,7 @@ const RECORD_REGEXP = /^record#(?:\d+$|\$)/;
 // A record that holds itself, by its typedef; a number tells two of one name.
 const RECURSIVE_REGEXP = /^record#\$(.+?)(?:\$(\d+))?$/;
 // What each side has its own copy of, for a file that compares two.
-const DATA_TYPE_REGEXP = /^(?:Array<|Map<|Set<|record#|(?:Ui|I)nt\d+Array$)/;
+const DATA_TYPE_REGEXP = /^(?:Array<|Map<|Set<|record#)/;
 const DROP_METHOD = "Symbol$dispose$";
 // How many functions that may be absent one function takes: each doubles its adapter.
 const OPTIONAL_FUNCTIONS = 3;
@@ -260,6 +311,18 @@ const absentOf = ({ takesUndefined, takesNull }) =>
 	(takesUndefined ? 1 : 0) + (takesNull ? 2 : 0);
 
 /**
+ * @param {string} type a parameter's type
+ * @returns {string} a value of it that says nothing, `""` when there is none to write
+ */
+const blankOf = (type) => {
+	if (type === "string") return '""';
+	if (type === "boolean") return "false";
+	if (/^(?:[iu](?:8|16|32)|usize|isize|f32|f64|number)$/.test(type)) return "0";
+	if (/\bnull$|\| null\b/.test(type)) return "null";
+	return /\| undefined\b/.test(type) ? "undefined" : "";
+};
+
+/**
  * @param {Crossing} crossing a type
  * @returns {Crossing} it without `undefined` or `null`
  */
@@ -277,11 +340,24 @@ const isEitherAbsent = (crossing) =>
 	crossing !== null && crossing.takesNull && crossing.takesUndefined;
 
 /**
+ * @param {Crossing} crossing what may be both `null` and `undefined`, which is changed
+ * @param {number} kinds which of them strict code can make it
+ * @returns {boolean} whether it is one of them alone from here on
+ */
+const narrowed = (crossing, kinds) => {
+	if (kinds === BOTH) return false;
+	crossing.isTold = true;
+	if (kinds === NULL) crossing.takesUndefined = false;
+	else crossing.takesNull = false;
+	return true;
+};
+
+/**
  * @param {Crossing} crossing a type that may be absent
  * @returns {string} the strict test of a `value` of it for that; the two absent ones are not told apart
  */
 const missing = (crossing) =>
-	isEitherAbsent(crossing)
+	isEitherAbsent(crossing) || crossing.isTold === true
 		? "!value"
 		: `value === ${crossing.takesNull ? "null" : "undefined"}`;
 
@@ -292,7 +368,8 @@ const missing = (crossing) =>
 const wordsOf = ({ type, data, takesUndefined, takesNull }) =>
 	`${
 		data === undefined
-			? WORDS.get(type) || `${/^[aei]|^[ou]/i.test(type) ? "an" : "a"} ${type}`
+			? WORDS.get(type) ||
+				`${/^(?:[aei]|o|u(?!int))/i.test(type) ? "an" : "a"} ${type}`
 			: dataWords(data)
 	}${takesUndefined ? " or undefined" : ""}${takesNull ? " or null" : ""}`;
 
@@ -457,6 +534,33 @@ class Surface {
 		}
 		/** @type {Map<string, ClassPlan>} */
 		this.classes = new Map();
+		// The typed arrays that cross, by type.
+		/** @type {Set<string>} */
+		this.views = new Set();
+		// The arrays read where an instance has them, by type, each with its place.
+		/** @type {Map<string, number>} */
+		this.lists = new Map();
+		// The records that note in which order they got their fields, by type, each
+		// with the number of the field that says where.
+		/** @type {Map<string, number>} */
+		this.orders = new Map();
+		// Finds which of `null` and `undefined` strict code can make: see `flowOf`.
+		/** @type {InstanceType<typeof NothingFlow> | null} */
+		this.flow = null;
+		/** @type {FlowFile[]} */
+		this.flowFiles = [];
+		// The records on a tape, for `finishedSteps`.
+		/** @type {DataPlan[]} */
+		this.onTapes = [];
+		// The types of the functions strict code gives dynamic code.
+		/** @type {Set<string>} */
+		this.givenFunctions = new Set();
+		this.isLearned = false;
+		/** @type {(() => boolean)[]} */
+		this.untold = [];
+		// Where dynamic code may give either itself, as `NothingFlow` names it.
+		/** @type {string[]} */
+		this.givers = [];
 		/** @type {FieldPlan[]} */
 		this.fields = [];
 		/** @type {ExposedMethod[]} */
@@ -512,6 +616,9 @@ class Surface {
 		this.usedHosts = new Map();
 		/** @type {boolean} */
 		this.isComparing = false;
+		// Each field that holds a function.
+		/** @type {Set<string>} */
+		this.functionFields = new Set();
 		// By an array's type, what reads and writes one such an object has.
 		/** @type {Map<string, string>} */
 		this.hostLists = new Map();
@@ -551,23 +658,67 @@ class Surface {
 				!returns ||
 				returns.shape !== undefined ||
 				crossings.includes(null) ||
-				// Strict code tells the two apart no more, so neither would dynamic code.
-				[...crossings, returns].some(isEitherAbsent)
+				isEitherAbsent(returns)
 			) {
 				return null;
 			}
 			const parameters = /** @type {Crossing[]} */ (crossings);
-			for (const parameter of parameters) parameter.mode = "borrow";
+			for (const [i, parameter] of parameters.entries()) {
+				parameter.mode = "borrow";
+				if (!this.tellAbsent(parameter, fn.parameters[i], i)) return null;
+			}
 			return {
 				type: "function",
 				...optional,
-				shape: { parameters, returns, types }
+				shape: { parameters, returns, types, type: plain }
 			};
+		}
+		if (VIEW_KINDS.has(plain)) {
+			this.views.add(plain);
+			return { type: plain, ...optional, isInstance: true };
 		}
 		const data = this.dataOf(plain);
 		if (data !== null) return { type: "data", ...optional, data };
 		if (!this.planClass(plain)) return null;
 		return { type: plain, ...optional, isInstance: true };
+	}
+
+	/**
+	 * Strict code holds `null` and `undefined` alike in a `T | null | undefined`:
+	 * finds which one a function is given there, if it can only be one.
+	 * @param {Crossing} crossing what a function value takes, which is changed
+	 * @param {string | null} type its type
+	 * @param {number} index its place
+	 * @returns {boolean} whether it is known, or will be once the strict files are
+	 */
+	tellAbsent(crossing, type, index) {
+		if (!isEitherAbsent(crossing)) return true;
+		const base = String(type === null ? null : optionalBase(type));
+		const tell = () =>
+			narrowed(crossing, this.flowOf().kindsGiven(base, index));
+		if (this.isLearned) return tell();
+		this.untold.push(tell);
+		return true;
+	}
+
+	/**
+	 * @returns {InstanceType<typeof NothingFlow>} what may be absent in the strict files
+	 */
+	flowOf() {
+		if (this.flow === null) {
+			this.flow = new NothingFlow(this.flowFiles);
+			for (const giver of this.givers) this.flow.addGiver(giver);
+		}
+		return this.flow;
+	}
+
+	/**
+	 * Told once all strict files are learned.
+	 * @returns {void}
+	 */
+	finishLearning() {
+		this.isLearned = true;
+		for (const tell of this.untold) tell();
 	}
 
 	/**
@@ -763,7 +914,10 @@ class Surface {
 		const either = arrayOrFunctionOf(bare);
 		if (either !== null) {
 			const list = this.crossingOf(`${either.list} | undefined`);
-			if (list === null || this.refusedData(list, {}) !== "") {
+			if (
+				list === null ||
+				this.refusedData(list, { isOut: true, isShared: true }) !== ""
+			) {
 				this.refuseHost(host, name, type);
 				return;
 			}
@@ -823,7 +977,7 @@ class Surface {
 			return;
 		}
 		if (
-			crossing.data.kind !== "array" ||
+			!holdsItems(crossing) ||
 			this.refusedData(crossing, { isOut: true, isShared: true }) !== ""
 		) {
 			this.refuseHost(host, name, type);
@@ -851,14 +1005,18 @@ class Surface {
 		if (
 			result === null ||
 			result.shape !== undefined ||
-			isEitherAbsent(result) ||
 			result.isInstance ||
-			(result.data !== undefined && result.data.kind !== "array") ||
+			(result.data !== undefined && !holdsItems(result)) ||
 			taken.some(
-				(crossing) =>
-					crossing === null ||
-					isEitherAbsent(crossing) ||
-					crossing.data !== undefined
+				(crossing) => crossing === null || crossing.data !== undefined
+			) ||
+			/** @type {Crossing[]} */ (taken).some(
+				(crossing, i) =>
+					!this.tellAbsent(
+						crossing,
+						/** @type {(string | null)[]} */ (parameters)[i],
+						i
+					)
 			) ||
 			(result.data !== undefined &&
 				this.refusedData(result, { isOut: true, isShared: true }) !== "")
@@ -893,11 +1051,6 @@ class Surface {
 	 * @returns {DataPlan | null} what it holds, `null` when each side has no copy of its own, or an item does not cross
 	 */
 	dataOf(type) {
-		const typed = TYPED_ARRAYS.get(type);
-		if (typed !== undefined) {
-			const item = { type: typed[0], takesUndefined: false, takesNull: false };
-			return { kind: "typed", type, items: [item], names: [] };
-		}
 		const known = this.records.get(type);
 		if (known !== undefined) return known;
 		/** @type {DataPlan} */
@@ -941,9 +1094,7 @@ class Surface {
 				crossing === null ||
 				crossing.type === "void" ||
 				isEitherAbsent(crossing) ||
-				(data.kind !== "record" &&
-					data.kind !== "tuple" &&
-					crossing.shape !== undefined)
+				(data.kind === "set" && crossing.shape !== undefined)
 			) {
 				this.records.delete(type);
 				return null;
@@ -969,6 +1120,9 @@ class Surface {
 	 */
 	learn(facts, file) {
 		for (const [name, fields] of facts.classes) {
+			for (const [field, type] of fields) {
+				if (/[=]>/.test(String(type))) this.functionFields.add(field);
+			}
 			if (RECORD_REGEXP.test(name)) this.recordFields.set(name, fields);
 		}
 		for (const [name, members] of facts.hosts) {
@@ -979,6 +1133,11 @@ class Surface {
 			);
 		}
 		if (file === undefined) return;
+		for (const { code, file: filename } of this.units) {
+			if (this.strict.get(filename) === file) {
+				this.flowFiles.push({ code, file: filename, facts });
+			}
+		}
 		for (const { ranges, isSearch } of file.compared) {
 			const types = ranges.map((range) => facts.types.get(range) || null);
 			const compared = isSearch ? types.map(listElement) : types;
@@ -1027,19 +1186,75 @@ class Surface {
 	refusedData(crossing, { isOut = false, isShared = false }) {
 		return findIn(crossing, ({ data }) => {
 			if (data === undefined) return "";
-			if (data.kind === "typed" && isShared) {
-				return `a \`${data.type}\` crosses only as strict code borrows it, or as a new one it gives away: another view of its buffer would not see what the other side writes`;
+			const last = data.items[data.items.length - 1];
+			if (
+				(!isOut || isShared) &&
+				(data.kind === "array" || data.kind === "map") &&
+				last.data !== undefined &&
+				last.data.kind === "function"
+			) {
+				return "strict code keeps no function of dynamic code in an array or a map";
 			}
 			if (data.kind === "function") {
-				return isOut
-					? "strict code lends a function for a call only, and not in what it gives"
-					: this.refusedShape(/** @type {Shape} */ (data.items[0].shape));
+				const shape = /** @type {Shape} */ (data.items[0].shape);
+				return isOut ? this.refusedGiven(shape) : this.refusedShape(shape);
 			}
 			if (!isOut) return "";
-			return data.kind === "record" || data.kind === "tuple"
-				? this.orderOf(data).why
-				: "";
+			if (data.kind === "tuple") return this.orderOf(data).why;
+			return data.kind === "record" ? this.orderIn(data) : "";
 		});
+	}
+
+	/**
+	 * Has a record note the order its fields get, where strict code's text does
+	 * not tell it, or which of them it has.
+	 * @param {DataPlan} data a record strict code gives
+	 * @returns {string} why it cannot, `""` when it does or needs not to
+	 */
+	orderIn(data) {
+		const { type, names, items } = data;
+		if (this.orders.has(type)) return "";
+		const { order, why } = this.orderOf(data);
+		const isGiven = names.some(
+			(name, i) =>
+				items[i].takesUndefined &&
+				[...this.strict.values()].some(({ assigned }) => assigned.has(name))
+		);
+		// `{ ...value }` alone names no field that tells which record it is.
+		const isCopied = [...this.strict.values()].some(({ literals }) =>
+			literals.some(({ keys, known }) => keys === null && known.length === 0)
+		);
+		if (why === "" && order !== null && !isGiven && !isCopied) return "";
+		if (names.length > MOST_RANKS) {
+			return (
+				why || `\`${recordShape(type)}\` has more than ${MOST_RANKS} fields`
+			);
+		}
+		this.orders.set(
+			type,
+			this.fields.push({
+				kind: -1,
+				className: type,
+				name: FIELD_ORDER,
+				crossing: null
+			}) - 1
+		);
+		return "";
+	}
+
+	/**
+	 * @returns {string[]} the steps, what is known of a record with the order of its fields where it notes that
+	 */
+	finishedSteps() {
+		return this.steps.map((step) =>
+			step.replace(KNOW_REGEXP, (_all, /** @type {string} */ place) => {
+				const { type, names } = this.onTapes[Number(place)];
+				const field = this.orders.get(type);
+				return field === undefined
+					? "runtime.STRICT_KNOW()"
+					: `runtime.STRICT_ORDER()(${field}, ${JSON.stringify(names)})`;
+			})
+		);
 	}
 
 	/**
@@ -1137,9 +1352,11 @@ class Surface {
 	 * @param {Signature} signature a function's signature
 	 * @param {Declared} declared what it is to its callers
 	 * @param {number} place its file's place
+	 * @param {string=} name the name it is called by there
 	 * @returns {{ parameters: Crossing[], returns: Crossing } | string} it as both sides know it, or why it does not cross
 	 */
-	shapeOf(signature, { parameters: names, defaults, isPlain }, place) {
+	shapeOf(signature, declared, place, name = "") {
+		const { parameters: names, defaults, isPlain, returned } = declared;
 		const { parameters, returns, required, modes, rest } = signature;
 		const kept = parameters.map((_, i) => keepsParameter(signature, i));
 		const borrowed =
@@ -1149,12 +1366,6 @@ class Surface {
 		if (borrowed !== -1) {
 			return `may keep \`${names[borrowed]}\`, which dynamic code only lends for the call`;
 		}
-		const calls =
-			this.calling.has(place) ||
-			parameters.some(
-				(type) =>
-					functionOf(unwrapped(type)) !== null || this.hostOf(type) !== null
-			);
 		const crossings = parameters.map((type, i) => {
 			let crossing = this.hostOf(type) || this.crossingOf(type);
 			if (crossing === null) return null;
@@ -1171,12 +1382,30 @@ class Surface {
 		if (wrong !== -1) {
 			return notCrossing("takes", parameters[wrong], names[wrong]);
 		}
-		if (
-			result === null ||
-			result.shape !== undefined ||
-			isEitherAbsent(result)
-		) {
+		if (result === null || result.shape !== undefined) {
 			return notCrossing("returns", returns);
+		}
+		if (
+			isEitherAbsent(result) &&
+			(name === "" ||
+				!this.isLearned ||
+				!narrowed(result, this.flowOf().kindsOf([`result:${name}`])))
+		) {
+			return `returns \`${recordShape(String(returns))}\`, which holds both alike, and can be either there`;
+		}
+		for (const [i, crossing] of crossings.entries()) {
+			if (!isEitherAbsent(crossing)) continue;
+			const given = `local:${this.units[place].file}:${names[i]}`;
+			if (this.flow !== null && this.flow.seen.has(given)) {
+				// What was told of it holds while dynamic code gives no other.
+				narrowed(
+					/** @type {Crossing} */ (crossing),
+					this.flow.kindsOf([given])
+				);
+			} else {
+				this.givers.push(given);
+				if (this.flow !== null) this.flow.addGiver(given);
+			}
 		}
 		for (const [i, crossing] of crossings.entries()) {
 			const { data, mode, shape } = /** @type {Crossing} */ (crossing);
@@ -1189,15 +1418,22 @@ class Surface {
 			const why =
 				this.refusedData(/** @type {Crossing} */ (crossing), {
 					isOut: isWritten,
-					isShared:
-						mode === "move" || (isWritten && (calls || data.kind !== "typed"))
+					isShared: mode === "move" || isWritten
 				}) ||
 				(isWritten ? heldInstance(/** @type {Crossing} */ (crossing)) : "");
 			if (why !== "") {
 				return `takes \`${recordShape(String(parameters[i]))}\` as \`${names[i]}\`: ${why}`;
 			}
 		}
-		const why = this.refusedData(result, { isOut: true });
+		const { variables } = /** @type {StrictFile} */ (
+			this.strict.get(this.units[place].file)
+		);
+		// An array something of strict code's holds is read where it is.
+		const list =
+			returned.isHeld || returned.names.some((each) => variables.has(each))
+				? this.listIn(place, result)
+				: null;
+		const why = list === null ? this.refusedData(result, { isOut: true }) : "";
 		if (why !== "") {
 			return `returns \`${recordShape(String(returns))}\`: ${why}`;
 		}
@@ -1216,7 +1452,7 @@ class Surface {
 		}
 		return {
 			parameters: /** @type {Crossing[]} */ (crossings),
-			returns: result
+			returns: list === null ? result : list
 		};
 	}
 
@@ -1226,6 +1462,9 @@ class Surface {
 	 */
 	refusedShape({ parameters, returns }) {
 		for (const parameter of parameters) {
+			if (this.isLearned && isEitherAbsent(parameter)) {
+				return `strict code gives it a \`${recordShape(parameter.type === "data" && parameter.data !== undefined ? parameter.data.type : parameter.type)} | null | undefined\`, which holds both alike, and can be either there`;
+			}
 			const why = this.refusedData(parameter, { isOut: true, isShared: true });
 			if (why !== "") return why;
 			if (parameter.mode !== "borrowMut") continue;
@@ -1236,12 +1475,34 @@ class Surface {
 	}
 
 	/**
+	 * @param {Shape} shape what a function strict code gives away takes and returns
+	 * @returns {string} why dynamic code cannot call one of that type, `""` when it can
+	 */
+	refusedGiven({ parameters, returns }) {
+		for (const parameter of parameters) {
+			const why = this.refusedData(parameter, {
+				isOut: parameter.mode === "borrowMut"
+			});
+			if (why !== "") return why;
+		}
+		return this.refusedData(returns, { isOut: true });
+	}
+
+	/**
 	 * @param {Crossing} crossing a type
 	 * @returns {string} it as a strict file's JSDoc writes it
 	 */
 	textOf(crossing) {
-		const { type, shape, data, mode, isInstance, takesNull } = crossing;
+		const { type, shape, data, mode, isInstance, isTold, takesNull } = crossing;
 		if (crossing.text !== undefined) return crossing.text;
+		if (isTold) {
+			return this.textOf({
+				...crossing,
+				isTold: false,
+				takesUndefined: true,
+				takesNull: true
+			});
+		}
 		let text = type === "bool" ? "boolean" : type;
 		if (data !== undefined) text = this.dataText(data);
 		if (shape !== undefined) {
@@ -1340,6 +1601,10 @@ class Surface {
 			}
 			return false;
 		};
+		// A function called off what holds it has that as its `this`.
+		const isMember = [...this.strict.values()].some(({ called }) =>
+			[...called].some((name) => name === "" || this.functionFields.has(name))
+		);
 		const shapes = this.shapes.map((crossing) => {
 			const { type, data, isInstance } = crossing;
 			const range = INTEGERS.get(type);
@@ -1356,7 +1621,8 @@ class Surface {
 			const shape = {
 				kind: SHAPE_KINDS[kind],
 				absent: absentOf(crossing),
-				words: wordsOf(crossing)
+				words: wordsOf(crossing),
+				...(kind === "function" && { isMember })
 			};
 			if (range !== undefined) {
 				return {
@@ -1372,6 +1638,8 @@ class Surface {
 					: { ...shape, least: 0, greatest: 2 ** 64 };
 			}
 			if (isInstance) {
+				const view = VIEW_KINDS.get(type);
+				if (view !== undefined) return { ...shape, classes: [view], view };
 				return {
 					...shape,
 					classes: [...this.classes.values()].flatMap((plan) =>
@@ -1388,13 +1656,15 @@ class Surface {
 				};
 			}
 			const items = data.items.map((item) => this.placeOf(item));
-			if (data.kind === "typed") {
-				const [, own] = /** @type {[string, number]} */ (
-					TYPED_ARRAYS.get(data.type)
-				);
-				return { ...shape, items, class: own };
+			if (data.kind !== "record") {
+				const list =
+					data.kind === "array" ? this.lists.get(data.type) : undefined;
+				return {
+					...shape,
+					items,
+					...(list !== undefined && { list: LIST_KINDS + list })
+				};
 			}
-			if (data.kind !== "record") return { ...shape, items };
 			const { order, always } = this.orderOf(data);
 			return {
 				...shape,
@@ -1402,7 +1672,8 @@ class Surface {
 				names: data.names,
 				order:
 					order === null ? null : order.map((name) => data.names.indexOf(name)),
-				always: data.names.map((name) => always.has(name))
+				always: data.names.map((name) => always.has(name)),
+				isOrdered: this.orders.has(data.type)
 			};
 		});
 		return `runtime.STRICT_PLAN()(${JSON.stringify(shapes)}, ${JSON.stringify(
@@ -1444,14 +1715,22 @@ class Surface {
 	 * @param {Crossing} returns what it returns
 	 * @param {string} value it, on the dynamic side
 	 * @param {boolean=} isTape whether it is the library's own
+	 * @param {string=} shown what an error calls it
 	 * @returns {string} its name
 	 */
-	hookOf(key, parameters, returns, value, isTape = true) {
+	hookOf(
+		key,
+		parameters,
+		returns,
+		value,
+		isTape = true,
+		shown = isTape ? "an item" : "a function strict code keeps"
+	) {
 		const known = this.hooks.get(key);
 		if (known !== undefined) return known;
 		const number = this.declareCall(
 			{ name: "", parameters, returns, isHook: isTape },
-			isTape ? "an item" : "a function strict code keeps",
+			shown,
 			value,
 			isTape
 		);
@@ -1497,7 +1776,11 @@ class Surface {
 			`know ${isFunction ? "function" : data.type}`,
 			[{ ...INTEGER, text: `Borrowed<${text}>` }, INTEGER],
 			NOTHING,
-			isFunction ? "runtime.STRICT_KEEP()" : "runtime.STRICT_KNOW()"
+			isFunction
+				? "runtime.STRICT_KEEP()"
+				: data.kind === "record"
+					? `KNOW_RECORD(${this.onTapes.push(data) - 1})`
+					: "runtime.STRICT_KNOW()"
 		);
 	}
 
@@ -1549,13 +1832,6 @@ class Surface {
 						`/** @type {Mutable<${text}>} */\nconst made = [];`,
 						count,
 						`${walk} made.push(${items[0]});`
-					];
-					break;
-				case "typed":
-					lines = [
-						count,
-						`/** @type {Mutable<${text}>} */\nconst made = new ${text}(count);`,
-						`${walk} made[i] = ${items[0]};`
 					];
 					break;
 				case "map":
@@ -1741,6 +2017,14 @@ class Surface {
 	writeOf(target, crossing) {
 		const { takesUndefined, takesNull } = crossing;
 		const data = /** @type {DataPlan} */ (crossing.data);
+		if (data.kind === "function") {
+			return this.hookOf(
+				`put ${this.keyOf(crossing)}`,
+				[{ ...data.items[0], takesUndefined, takesNull, mode: "borrow" }],
+				NOTHING,
+				"runtime.STRICT_PUT()"
+			);
+		}
 		return this.helperOf(target, `write ${this.keyOf(crossing)}`, (name) => {
 			const put = this.putOf(INTEGER);
 			const items = data.items.map((item) =>
@@ -1760,7 +2044,6 @@ class Surface {
 			let lines;
 			switch (data.kind) {
 				case "array":
-				case "typed":
 					lines = [
 						`${put}(value.length);`,
 						`for (let i = 0; i < value.length; i++) ${items[0]}(value[i]);`
@@ -2080,6 +2363,7 @@ class Surface {
 			takesUndefined: false
 		});
 		let number = this.invokerOf.get(key);
+		this.givenFunctions.add(shape.type);
 		if (number === undefined) {
 			number = this.exported.length;
 			this.invokerOf.set(key, number);
@@ -2282,24 +2566,39 @@ class Surface {
 		const number = this.exported.length;
 		const own = `strict$${number}`;
 		const { data } = crossing;
+		const isView = VIEW_KINDS.has(crossing.type);
 		this.exported.push({
 			name: own,
 			parameters: [],
-			returns: data === undefined ? crossing : NOTHING,
+			returns: data === undefined && !isView ? crossing : NOTHING,
 			adapter: own
 		});
 		this.addTo(
 			place,
 			own,
-			data === undefined
+			data === undefined && !isView
 				? `/**\n * @returns {${this.textOf(crossing)}} the constant\n */\nfunction ${own}() {\nreturn ${local};\n}`
-				: `/**\n * @returns {void}\n */\nfunction ${own}() {\n${this.writeOf(this.targets[place], crossing)}(${local});\n}`
+				: `/**\n * @returns {void}\n */\nfunction ${own}() {\n${isView ? this.putOf(crossing) : this.writeOf(this.targets[place], crossing)}(${local});\n}`
 		);
 		const call = `(() => { ${this.callOf(number, local, [], [], {
 			parameters: [],
 			returns: crossing,
 			calls: false
 		})} })()`;
+		if (isView) {
+			const plan =
+				this.calls.push({
+					owner: local,
+					names: [],
+					shapes: [],
+					modes: [],
+					result: this.placeOf(crossing),
+					calls: false,
+					isSeen: false,
+					isCompared: false
+				}) - 1;
+			return `runtime.STRICT_CONSTANT()(runtime.STRICT_LEAVE()(runtime.STRICT_ENTER()(${plan}, []), false, runtime.strict${number}()))`;
+		}
 		return data === undefined ? call : `runtime.STRICT_CONSTANT()(${call})`;
 	}
 
@@ -2384,6 +2683,109 @@ class Surface {
 			(_value, i) => parameters[i].data !== undefined
 		);
 		return `const state = runtime.STRICT_ENTER()(${plan}, [${taped.join(", ")}]); let given; try { given = ${call}; } catch (err) { runtime.STRICT_LEAVE()(state, true); throw err; } return runtime.STRICT_LEAVE()(state, false, given);`;
+	}
+
+	/**
+	 * Has dynamic code read an array where an instance has it, through a proxy of
+	 * `library/strict-values.js`, and adds what writes one.
+	 * @param {number} place the place of the file of the instance's class
+	 * @param {Crossing} crossing a type
+	 * @returns {Crossing | null} it as that, `null` when it is no array, or holds what has no such reader
+	 */
+	listIn(place, crossing) {
+		const { data, takesUndefined, takesNull } = crossing;
+		if (data === undefined || data.kind !== "array") return null;
+		const [given] = data.items;
+		const inner = given.data === undefined ? null : this.listIn(place, given);
+		if (
+			given.shape !== undefined ||
+			(given.data !== undefined && inner === null)
+		) {
+			return null;
+		}
+		const { type } = data;
+		/** @type {Crossing} */
+		const shown = { type, takesUndefined, takesNull, isInstance: true };
+		if (this.lists.has(type)) return shown;
+		const number = this.lists.size;
+		this.lists.set(type, number);
+		const item = inner === null ? { ...given, mode: undefined } : inner;
+		const field = this.fields.length;
+		this.fields.push({ kind: -1, className: "", name: "[]", crossing: item });
+		const text = `MutablyBorrowed<${this.dataText(data)}>`;
+		const title = "an array of strict code";
+		/** @type {Crossing} */
+		const self = {
+			type,
+			takesUndefined: false,
+			takesNull: false,
+			isInstance: true,
+			mode: "borrowMut",
+			text
+		};
+		// A number is written whoever reads the array, as one in a field is.
+		const isNumber = item.isInstance !== true && item.type !== "string";
+		const write = (
+			/** @type {[string, Crossing][]} */ parameters,
+			/** @type {string} */ body,
+			/** @type {boolean} */ isTouched
+		) => {
+			const own = `strict$${this.exported.length}`;
+			const crossings = [
+				{ ...self, isTouched },
+				...parameters.map(([, each]) => each)
+			];
+			this.steps.push(
+				this.register(
+					this.exported.length,
+					title,
+					["this", ...parameters.map(([name]) => name)],
+					crossings
+				)
+			);
+			this.exported.push({
+				name: own,
+				parameters: crossings,
+				returns: NOTHING,
+				adapter: own
+			});
+			this.addTo(
+				place,
+				own,
+				`/**\n * @param {${text}} self an array\n${parameters
+					.map(
+						([name, each]) =>
+							` * @param {${this.textOf(each)}} ${name} an argument\n`
+					)
+					.join("")} * @returns {void}\n */\nfunction ${own}(${[
+					"self",
+					...parameters.map(([name]) => name)
+				].join(", ")}) {\n${body}\n}`
+			);
+			return `(...values) => runtime.strict${this.exported.length - 1}(${[
+				"values[0]",
+				...parameters.map((_parameter, i) => `values[${i + 1}]`)
+			].join(", ")})`;
+		};
+		const writers =
+			inner === null
+				? [
+						write(
+							[
+								["at", INTEGER],
+								["value", item]
+							],
+							"self[at] = value;",
+							isNumber
+						),
+						write([["value", item]], "self.push(value);", false)
+					]
+				: ["undefined", "undefined"];
+		const cut = write([["count", INTEGER]], "self.length = count;", false);
+		this.steps.push(
+			`runtime.STRICT_LIST_PLAN()(${number}, ${field}, ${[...writers, cut].join(", ")});`
+		);
+		return shown;
 	}
 
 	/**
@@ -2553,7 +2955,7 @@ class Surface {
 						)
 				};
 			}
-			const shape = this.shapeOf(signature, declared, place);
+			const shape = this.shapeOf(signature, declared, place, method);
 			if (typeof shape === "string") {
 				return { call: () => refusing(`\`${shown}\` ${shape}`) };
 			}
@@ -2674,18 +3076,30 @@ class Surface {
 
 		const base = parent === undefined ? undefined : this.classes.get(parent);
 		const fieldSteps = [...fields].map(([field, type]) => {
-			const number = this.fields.length;
 			const isRaw = [className, ...ancestorsOf(className, facts)].some((each) =>
 				facts.rawFields.has(`${each}.${field}`)
 			);
 			const found = isRaw ? null : this.crossingOf(type);
-			const crossing =
-				found === null ||
-				found.shape !== undefined ||
-				found.data !== undefined ||
-				isEitherAbsent(found)
+			if (isEitherAbsent(found)) {
+				narrowed(
+					/** @type {Crossing} */ (found),
+					this.flowOf().kindsOf([`field:${field}`])
+				);
+			}
+			const list =
+				found === null || isEitherAbsent(found)
 					? null
-					: found;
+					: this.listIn(place, found);
+			const number = this.fields.length;
+			const crossing =
+				list !== null
+					? list
+					: found === null ||
+						  found.shape !== undefined ||
+						  found.data !== undefined ||
+						  isEitherAbsent(found)
+						? null
+						: found;
 			this.fields.push({ kind, className, name: field, crossing });
 			const shown = `\`${field}\` of \`${className}\``;
 			if (crossing === null) {
@@ -2698,7 +3112,7 @@ class Surface {
 							: `\`${recordShape(type)}\``
 					}, and ${
 						found !== null && found.data !== undefined
-							? "a field holding an array, a map, a set or a record is for the class's own methods: what one side wrote there, the other would not see"
+							? "a field holding a map, a set, a record or an array of them is for the class's own methods: what one side wrote there, the other would not see"
 							: `only ${CROSS}`
 					}`
 				)});`;
@@ -2714,6 +3128,46 @@ class Surface {
 				mode: "borrowMut",
 				isTouched: crossing.isInstance !== true
 			};
+			if (list !== null) {
+				const value = /** @type {Crossing} */ (found);
+				value.mode = "move";
+				const why = this.refusedData(value, { isShared: true });
+				const title = `${className}.${field}`;
+				const busy = JSON.stringify(`${shown} is in use by strict code`);
+				if (why !== "") {
+					return `runtime.STRICT_FIELD()(${number}, ${kind}, ${JSON.stringify(field)}, () => { ${refusing(`${shown} cannot be written: ${why}`)} }, ${busy});`;
+				}
+				this.exported.push({
+					name: own,
+					parameters: [self],
+					returns: NOTHING,
+					adapter: own
+				});
+				this.addTo(
+					place,
+					own,
+					this.writeAdapter(own, `self.${field}`, [value], NOTHING, {
+						target: this.targets[place],
+						first: `@param {MutablyBorrowed<${className}>} self an instance`,
+						names: ["value"],
+						access: "set"
+					})
+				);
+				return `runtime.STRICT_FIELD()(${number}, ${kind}, ${JSON.stringify(
+					field
+				)}, (self, value) => { ${this.callOf(
+					writer,
+					title,
+					["value"],
+					["value"],
+					{
+						parameters: [value],
+						returns: NOTHING,
+						calls: false,
+						first: ["self"]
+					}
+				)} }, ${busy});\n${this.register(writer, title, ["this"], [self])}`;
+			}
 			this.exported.push({
 				name: own,
 				parameters: [self, crossing],
@@ -2764,7 +3218,241 @@ class Surface {
 			const own = found && found.members.get("constructor");
 			if (own) return own;
 		}
-		return { parameters: [], defaults: [], isPlain: true, isArrow: false };
+		return {
+			parameters: [],
+			defaults: [],
+			isPlain: true,
+			isArrow: false,
+			returned: { isHeld: false, names: [] }
+		};
+	}
+
+	/**
+	 * @param {number} place a file's place
+	 * @param {string} name a class of it
+	 * @returns {{ place: number, name: string, own: StrictClass }[] | null} it and each strict class it extends, the first one first, `null` when it is no class of errors
+	 */
+	errorChainOf(place, name) {
+		/** @type {{ place: number, name: string, own: StrictClass }[]} */
+		const chain = [];
+		for (;;) {
+			const file = /** @type {StrictFile} */ (
+				this.strict.get(this.units[place].file)
+			);
+			const own = file.classes.get(name);
+			if (own === undefined) {
+				const from = file.imports.get(name);
+				const { requires } = this.units[place];
+				const at = from && requires && requires.get(from.request);
+				if (from === undefined || at === undefined) {
+					return chain.length > 0 && ERRORS.has(name) ? chain : null;
+				}
+				const taken = this.strict.get(this.units[at].file);
+				const exported =
+					taken && taken.exports.find(([each]) => each === from.name);
+				if (!exported || exported[1] === null) return null;
+				place = at;
+				[, name] = exported;
+				continue;
+			}
+			if (chain.some((each) => each.own === own)) return null;
+			chain.unshift({ place, name, own });
+			const extended = EXTENDS_REGEXP.exec(own.text);
+			if (extended === null) return null;
+			[, name] = extended;
+		}
+	}
+
+	/**
+	 * Gives both sides the classes of errors strict code has, where an error's
+	 * name and message do not say all of it.
+	 * @param {(unit: Unit) => Facts} factsOf what the checker knows of a file
+	 * @param {Set<string>} shown those dynamic code has as they are written, by place and name
+	 * @param {string[][]} steps what each file's stand-in does, which is added to
+	 * @returns {ErrorPlan[]} them, by their numbers
+	 */
+	addErrors(factsOf, shown, steps) {
+		const isMade = this.imported.some(({ isHook }) => isHook !== true);
+		const found = this.units.flatMap((unit, place) => {
+			const file = unit.isStrict ? this.strict.get(unit.file) : undefined;
+			if (file === undefined) return [];
+			return [...file.classes.keys()].flatMap((name) => {
+				const chain = this.errorChainOf(place, name);
+				if (chain === null) return [];
+				const facts = factsOf(unit);
+				const types = facts.classes.get(name) || new Map();
+				return shown.has(`${place}:${name}`) ||
+					isMade ||
+					[...types.keys()].some(
+						(field) => field !== "name" && field !== "message"
+					)
+					? { place, name, chain, facts, types }
+					: [];
+			});
+		});
+		/** @type {ErrorPlan[]} */
+		const plans = [];
+		/** @type {Map<number, string[]>} */
+		const stubs = new Map();
+		for (const [
+			number,
+			{ place, name, chain, facts, types }
+		] of found.entries()) {
+			const makings = chain.flatMap(({ own }) => own.making || []);
+			const isPlain = makings.every((making) => making.isPlain);
+			const isBare =
+				makings.length > 0 &&
+				makings[0].passed !== null &&
+				makings[0].passed.length === 0;
+			// A field set again keeps its place.
+			const order = new Set(
+				isPlain
+					? makings.flatMap(({ sets }) => sets.map((set) => set.name))
+					: [...types.keys()].filter((field) => field !== "message")
+			);
+			const fields = [...order].map((field) => {
+				const shownAs = `\`${field}\` of an error of \`${name}\``;
+				const crossing = this.crossingOf(types.get(field) || null);
+				if (isEitherAbsent(crossing)) {
+					narrowed(
+						/** @type {Crossing} */ (crossing),
+						this.flowOf().kindsOf([`field:${field}`])
+					);
+				}
+				const crosses =
+					crossing !== null &&
+					crossing.data === undefined &&
+					crossing.shape === undefined &&
+					crossing.isInstance !== true &&
+					!VIEW_KINDS.has(crossing.type) &&
+					!isEitherAbsent(crossing);
+				const late = !isPlain
+					? "its constructor does not set each field once, one after another"
+					: crosses
+						? undefined
+						: `\`${field}\` of it is no number, string or boolean`;
+				const why = !isPlain
+					? `${shownAs} does not enter a dynamic file: ${late}`
+					: crosses
+						? undefined
+						: `${shownAs} does not enter a dynamic file: only numbers, strings and booleans of an error do`;
+				return { field, shownAs, crossing, late, why };
+			});
+			const unsent = fields.find(({ why }) => why !== undefined);
+			const [maker] = chain.filter(({ own }) => own.making !== null).slice(-1);
+			const signature =
+				maker === undefined
+					? undefined
+					: facts.signatures.get(`${maker.name}.constructor`);
+			const blanks = (signature === undefined ? [] : signature.parameters).map(
+				(type) => blankOf(type || "")
+			);
+			const why = !isMade
+				? ""
+				: unsent !== undefined
+					? `strict code may catch one dynamic code throws, and ${unsent.late}`
+					: signature === undefined || blanks.includes("")
+						? "strict code may catch one dynamic code throws, and its constructor takes what it cannot be given to make it again"
+						: "";
+			/** @type {ErrorPlan} */
+			const plan = {
+				place,
+				name,
+				depth: chain.length,
+				makes: isMade && why === "" ? `strict$make$${number}` : "",
+				tells: `strict$tell$${number}`,
+				why
+			};
+			plans.push(plan);
+			const tellNumber = this.hookOf(
+				"tell a number",
+				[{ ...INTEGER, mode: "borrow" }],
+				NOTHING,
+				"runtime.STRICT_TELL()"
+			);
+			const sent = fields.filter(({ why: each }) => each === undefined);
+			const told = sent.flatMap(({ field, crossing }) =>
+				field === "message"
+					? []
+					: `${this.hookOf(
+							`tell ${this.keyOf(/** @type {Crossing} */ (crossing))}`,
+							[{ .../** @type {Crossing} */ (crossing), mode: "borrow" }],
+							NOTHING,
+							"runtime.STRICT_TELL()"
+						)}(error.${field});`
+			);
+			const code = [
+				`/**\n * @param {Borrowed<Error>} error an error that leaves strict code\n * @returns {boolean} whether it is one of \`${name}\`, which the library is told of\n */\nfunction ${plan.tells}(error) {\nif (error instanceof ${name}) {\n${tellNumber}(${number});\n${told.join("\n")}\nreturn true;\n}\nreturn false;\n}`
+			];
+			if (plan.makes !== "") {
+				const { own } = /** @type {{ own: StrictClass }} */ (maker);
+				const { passed, sets } = /** @type {Making} */ (own.making);
+				const { parameters } = /** @type {Declared} */ (
+					own.members.get("constructor")
+				);
+				const locals = fields.map(({ field, shownAs, crossing }, i) =>
+					field === "message"
+						? `const f${i} = message;`
+						: `const f${i} = ${this.hookOf(
+								`told ${number} ${field}`,
+								[
+									{ ...INTEGER, mode: "borrow" },
+									{ ...INTEGER, mode: "borrow" }
+								],
+								{ .../** @type {Crossing} */ (crossing), mode: "move" },
+								"runtime.STRICT_TOLD()",
+								true,
+								shownAs
+							)}(${i}, ${number});`
+				);
+				const values = parameters.map((parameter, i) => {
+					const set = sets.find(({ from }) => from === parameter);
+					if (set !== undefined) return `f${[...order].indexOf(set.name)}`;
+					return makings.length === 1 &&
+						passed !== null &&
+						passed[0] === parameter
+						? "message"
+						: blanks[i];
+				});
+				code.push(
+					`/**\n * @param {string} message its message\n * @returns {Error} the error\n */\nfunction ${plan.makes}(message) {\n${locals.join("\n")}\n/** @type {Mutable<${name}>} */\nconst error = new ${name}(${values.join(", ")});\nerror.message = message;\n${fields
+						.map(({ field }, i) => `error.${field} = f${i};`)
+						.join(
+							"\n"
+						)}\nreturn error;\n}\nmodule.exports.${plan.makes} = ${plan.makes};`
+				);
+			}
+			this.addTo(place, plan.tells, code.join("\n"));
+			const above = chain.length > 1 ? chain[chain.length - 2] : undefined;
+			const parent =
+				above === undefined || above.place === place
+					? -1
+					: found.findIndex(
+							(each) => each.place === above.place && each.name === above.name
+						);
+			const registered = `runtime.STRICT_THROWN()(${number}, ${name}, ${JSON.stringify(
+				fields.map(({ field, why: each }) => ({ name: field, refused: each }))
+			)}, ${isBare}, ${parent});`;
+			if (shown.has(`${place}:${name}`)) {
+				steps[place].push(registered);
+				continue;
+			}
+			const stub = stubs.get(place) || [];
+			if (stub.length === 0) stubs.set(place, stub);
+			const base =
+				above === undefined
+					? /** @type {RegExpExecArray} */ (
+							EXTENDS_REGEXP.exec(chain[0].own.text)
+						)[1]
+					: above.place === place
+						? above.name
+						: "Error";
+			stub.push(`class ${name} extends ${base} {}`, registered);
+		}
+		for (const [place, stub] of stubs) {
+			steps[place].push(`{\n${stub.join("\n")}\n}`);
+		}
+		return plans;
 	}
 
 	/**
@@ -2922,9 +3610,14 @@ const requestFor = (from, to) => {
 };
 
 module.exports = {
+	ERRORS,
+	EXTENDS_REGEXP,
+	FIELD_ORDER,
 	INTEGERS,
+	LIST_KINDS,
 	NUMBER_TYPES,
 	Surface,
+	VIEW_KINDS,
 	flatNames,
 	flatten,
 	isEitherAbsent,

@@ -126,6 +126,7 @@ const {
 	numberOf,
 	pack,
 	remember,
+	removeFlags,
 	startCells,
 	stress,
 	symbolDescription,
@@ -163,15 +164,29 @@ const {
 	addField,
 	addressOfInstance,
 	closeInstance,
+	countItems,
+	endCopies,
+	freeView,
 	giveInstance,
 	handleOf,
+	holdFunction,
 	kindOf,
+	lastCopy,
 	lendInstance,
+	lendView,
 	openInstance,
+	pauseCopies,
+	readItem,
+	readMark,
+	readOrder,
 	recordOf,
 	releaseInstance,
+	resumeCopies,
 	returnInstance,
-	takeInstance
+	shownAt,
+	takeInstance,
+	writeMark,
+	writeOrder
 } = require("./instances");
 const {
 	callRecords,
@@ -303,6 +318,7 @@ const {
 	newProxy,
 	objectFlags,
 	ownKeys,
+	ownShape,
 	preventExtensions,
 	protect,
 	protectFour,
@@ -464,6 +480,9 @@ const CLASS_SET_ITERATOR = 55;
 const HEADER = 8;
 // An object the library answers for, and a property with a getter or a setter.
 const HAS_HOOKS = 16;
+// What `markBlock` of `heap.js` marks a copy with, and an error.
+const COPY_MARK = 2;
+const ERROR_MARK = 4;
 const ACCESSOR = 8;
 // How much of the stack a realm's library may take as it starts.
 const REALM_STACK = 65536;
@@ -1554,7 +1573,41 @@ function removePrototype(value) {
  * @returns {void}
  */
 function markCopy(address) {
-	markBlock(address);
+	markBlock(address, COPY_MARK);
+}
+
+/**
+ * Marks an error both strict and dynamic code have, until strict code frees it.
+ * @param {i32} address where strict code has it
+ * @returns {void}
+ */
+function markError(address) {
+	markBlock(address, ERROR_MARK);
+}
+
+/**
+ * @param {i32} address where an error `markError` marked was
+ * @returns {boolean} whether strict code still has it
+ */
+function isSharedError(address) {
+	return isMarked(address, ERROR_MARK);
+}
+
+/**
+ * Gives an object hooks, or takes them, which `defineExotic` says the work of.
+ * @param {i64} value an object
+ * @param {boolean} isOn whether it has them from here on
+ * @returns {void}
+ */
+function guard(value, isOn) {
+	const object = low32(value);
+	if (isOn) {
+		addFlags(object, HAS_HOOKS);
+		// So that no cached write goes past them.
+		ownShape(object);
+	} else {
+		removeFlags(object, HAS_HOOKS);
+	}
 }
 
 /**
@@ -1562,7 +1615,7 @@ function markCopy(address) {
  * @returns {boolean} whether strict code still has it
  */
 function isKept(address) {
-	return isMarked(address);
+	return isMarked(address, COPY_MARK);
 }
 
 module.exports = {
@@ -1631,6 +1684,7 @@ module.exports = {
 	cos,
 	cosh,
 	countHeld,
+	countItems,
 	countedTextOf,
 	createFrom,
 	createInstance,
@@ -1650,6 +1704,7 @@ module.exports = {
 	edgeOfCode,
 	elementAt,
 	elementIndexes,
+	endCopies,
 	enterInterpreted,
 	enterRealm,
 	enumerableNames,
@@ -1678,6 +1733,7 @@ module.exports = {
 	foundFlags,
 	foundValue,
 	freeBlock,
+	freeView,
 	fromText,
 	fround,
 	functionIndex,
@@ -1696,11 +1752,13 @@ module.exports = {
 	getValue,
 	getterOf,
 	giveInstance,
+	guard,
 	handleOf,
 	has,
 	hasHeld,
 	hasPlainSpecies,
 	hasPrivate,
+	holdFunction,
 	homeOf,
 	imul,
 	instanceOf,
@@ -1727,6 +1785,7 @@ module.exports = {
 	isPlainlyIterable,
 	isPrivateIn,
 	isRevoked,
+	isSharedError,
 	isStillIn,
 	isSymbol,
 	isTextAt,
@@ -1744,8 +1803,10 @@ module.exports = {
 	keyFor,
 	keyValue,
 	kindOf,
+	lastCopy,
 	lastPlaceOf,
 	lendInstance,
+	lendView,
 	lengthOfObject,
 	linkClass,
 	listsAlone,
@@ -1762,6 +1823,7 @@ module.exports = {
 	makeLiterals,
 	mapArgument,
 	markCopy,
+	markError,
 	markSet,
 	matchAllTexts,
 	matchEdge,
@@ -1808,6 +1870,7 @@ module.exports = {
 	parseIntegerText,
 	parseJson,
 	patternPart,
+	pauseCopies,
 	placeOfStop,
 	placeOfWait,
 	pointAt,
@@ -1843,6 +1906,9 @@ module.exports = {
 	radixText,
 	readBytes,
 	readHexadecimal,
+	readItem,
+	readMark,
+	readOrder,
 	readUnits,
 	readUtf8,
 	realmOf,
@@ -1861,6 +1927,7 @@ module.exports = {
 	restArray,
 	restOf,
 	resume,
+	resumeCopies,
 	returnInstance,
 	returnOf,
 	reverseElements,
@@ -1890,6 +1957,7 @@ module.exports = {
 	setterOf,
 	sharedAt,
 	shiftElement,
+	shownAt,
 	sin,
 	sinh,
 	skipItem,
@@ -1959,6 +2027,8 @@ module.exports = {
 	wrapBigInt,
 	writeBytes,
 	writeJson,
+	writeMark,
+	writeOrder,
 	writeUnits,
 	writeUtf8
 };

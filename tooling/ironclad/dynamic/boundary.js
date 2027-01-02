@@ -33,8 +33,11 @@ const {
 } = require("../typecheck");
 const { fieldOf, listOf } = require("./scopes");
 const {
+	ERRORS,
+	EXTENDS_REGEXP,
 	NUMBER_TYPES,
 	Surface,
+	VIEW_KINDS,
 	flatNames,
 	flatten,
 	isEitherAbsent,
@@ -52,7 +55,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 /** @import { Facts, Signature } from "../typecheck.js" */
 /** @import { Exposure } from "../compile.js" */
 /** @import { CarefulFunction, Unit } from "./lower.js" */
-/** @import { ClassPlan, Crosser, Crossing, Declared, FieldPlan, StrictFile, Target } from "./surface.js" */
+/** @import { ClassPlan, Crosser, Crossing, Declared, ErrorPlan, FieldPlan, Making, StrictClass, StrictFile, Target } from "./surface.js" */
 
 /**
  * @typedef {object} Boundary
@@ -63,6 +66,9 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {Crosser[]} imported each dynamic function a strict file calls, by its number
  * @property {Unit[]} units the program's files, each strict one replaced by what stands for it
  * @property {ClassPlan[]} classes the classes dynamic files hold instances of
+ * @property {boolean} tellsErrors whether strict code has classes of errors both sides know
+ * @property {boolean} sharesErrors whether strict code may have an error still that dynamic code has
+ * @property {string[]} lists the types of the arrays dynamic files read where an instance has them
  * @property {FieldPlan[]} fields their fields, by number
  * @property {Exposure} exposure what the strict compiler is told of them
  * @property {string[]} adapters the functions written for this, which the compiler may refuse
@@ -85,13 +91,6 @@ const WATCHED_OWNERS = new Map([
 	["String.prototype", "runtime.STRING_PROTOTYPE()"]
 ]);
 
-const ERRORS = new Set([
-	"Error",
-	"RangeError",
-	"SyntaxError",
-	"TypeError",
-	"URIError"
-]);
 // What an error's class may name and mean the same in a dynamic file.
 const SHARED_GLOBALS = new Set([
 	...ERRORS,
@@ -104,35 +103,26 @@ const SHARED_GLOBALS = new Set([
 ]);
 
 /**
- * Finds whether a class of errors can be one for dynamic files too. An error
- * goes over as its name and its message, so its class must say no more.
+ * Finds whether dynamic files can have a class of errors as it is written.
  * @param {StrictFile} file a strict file
  * @param {string} name a class of it
- * @param {boolean} isMade whether strict code may get one from dynamic code, and makes it again
- * @returns {{ classes: Map<string, string>, why: string } | null} the classes to declare, each after the one it extends, with the name its errors have, and why it does not cross; `null` when its instances are no errors
+ * @returns {{ classes: string[], why: string } | null} the classes to declare, each after the one it extends, and why it does not cross; `null` when its instances are no errors
  */
-const errorClassOf = (file, name, isMade) => {
+const errorClassOf = (file, name) => {
 	/** @type {string[]} */
-	const chain = [];
+	const classes = [];
 	let at = name;
 	while (!ERRORS.has(at)) {
 		const own = file.classes.get(at);
-		const extended =
-			own === undefined
-				? null
-				: /^class\s+[\w$]+\s+extends\s+([\w$]+)/.exec(own.text);
-		if (extended === null || chain.includes(at)) return null;
-		chain.unshift(at);
+		const extended = own === undefined ? null : EXTENDS_REGEXP.exec(own.text);
+		if (extended === null || classes.includes(at)) return null;
+		classes.unshift(at);
 		[, at] = extended;
 	}
-	/** @type {Map<string, string>} */
-	const classes = new Map();
-	const fail = (/** @type {string} */ why) => ({ classes, why });
-	for (const each of chain) {
-		const { text, names, members } =
-			/** @type {{ text: string, names: Set<string>, members: Map<string, Declared | null> }} */ (
-				file.classes.get(each)
-			);
+	for (const each of classes) {
+		const { names, members } = /** @type {StrictClass} */ (
+			file.classes.get(each)
+		);
 		const known = new Set(
 			[...members.values()].flatMap((member) =>
 				member === null ? [] : member.parameters
@@ -140,34 +130,14 @@ const errorClassOf = (file, name, isMade) => {
 		);
 		const other = [...names].find(
 			(used) =>
-				!known.has(used) && !SHARED_GLOBALS.has(used) && !chain.includes(used)
+				!known.has(used) && !SHARED_GLOBALS.has(used) && !classes.includes(used)
 		);
 		if (other !== undefined) {
-			return fail(
-				`\`${each}\` uses \`${other}\`, which the class dynamic code has does not`
-			);
+			return {
+				classes,
+				why: `\`${each}\` uses \`${other}\`, which the class dynamic code has does not`
+			};
 		}
-		const written = text.match(/\bthis\.[\w$]+\s*[-+*/%&|^?]*=(?!=)/g) || [];
-		const named = /\bthis\.name\s*=\s*(["'])([^"'\\]+)\1\s*;/.exec(text);
-		if (named === null || written.length !== 1) {
-			return fail(
-				`an error goes over as its name and message, and \`${each}\` sets another field, or not its \`name\` once to a text of its own`
-			);
-		}
-		const own = members.get("constructor");
-		const passed = /\bsuper\(\s*([\w$]+)\s*\)/.exec(text);
-		if (
-			isMade &&
-			(!own ||
-				own.parameters.length !== 1 ||
-				passed === null ||
-				passed[1] !== own.parameters[0])
-		) {
-			return fail(
-				`strict code may catch one dynamic code throws, and makes it of its message alone: \`${each}\` takes more`
-			);
-		}
-		classes.set(each, named[2]);
 	}
 	return { classes, why: "" };
 };
@@ -210,6 +180,81 @@ const isWrittenOut = (site, node) => {
 	}
 };
 
+/** @type {Set<number>} */
+const FUNCTIONS = new Set([
+	NodeType.ArrowFunctionExpression,
+	NodeType.FunctionDeclaration,
+	NodeType.FunctionExpression
+]);
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} fn a function
+ * @returns {{ isHeld: boolean, names: string[] }} whether what it returns is a member something else holds, or may be, and the other names it returns
+ */
+const returnedOf = (site, fn) => {
+	/** @type {Set<string>} */
+	const held = new Set();
+	/** @type {Set<string>} */
+	const names = new Set();
+	let isHeld = false;
+	const give = (/** @type {number} */ node) => {
+		switch (site.type(node)) {
+			case NodeType.ParenthesizedExpression:
+				give(fieldOf(site, Field.expression, node));
+				break;
+			case NodeType.ConditionalExpression:
+				give(fieldOf(site, Field.consequent, node));
+				give(fieldOf(site, Field.alternate, node));
+				break;
+			case NodeType.LogicalExpression:
+				give(fieldOf(site, Field.left, node));
+				give(fieldOf(site, Field.right, node));
+				break;
+			case NodeType.MemberExpression:
+				isHeld = true;
+				break;
+			case NodeType.Identifier:
+				names.add(site.name(node));
+				break;
+			default:
+		}
+	};
+	const look = (/** @type {number} */ node) => {
+		if (FUNCTIONS.has(site.type(node))) return;
+		if (site.type(node) === NodeType.ReturnStatement) {
+			const value = fieldOf(site, Field.argument, node);
+			if (value !== 0) give(value);
+		} else if (site.type(node) === NodeType.VariableDeclarator) {
+			const id = fieldOf(site, Field.id, node);
+			const init = fieldOf(site, Field.init, node);
+			if (site.type(id) === NodeType.ObjectPattern) {
+				for (const property of listOf(site, Field.properties, id)) {
+					if (site.type(property) !== NodeType.Property) continue;
+					const value = fieldOf(site, Field.value, property);
+					if (site.type(value) === NodeType.Identifier) {
+						held.add(site.name(value));
+					}
+				}
+			} else if (
+				init !== 0 &&
+				site.type(id) === NodeType.Identifier &&
+				site.type(init) === NodeType.MemberExpression
+			) {
+				held.add(site.name(id));
+			}
+		}
+		for (const child of site.children(node)) if (child !== 0) look(child);
+	};
+	const body = fieldOf(site, Field.body, fn);
+	if (site.type(body) === NodeType.BlockStatement) look(body);
+	else give(body);
+	return {
+		isHeld: isHeld || [...names].some((name) => held.has(name)),
+		names: [...names]
+	};
+};
+
 /**
  * @param {JavascriptPath} site the path
  * @param {number} fn a function
@@ -222,7 +267,8 @@ const declaredOf = (site, fn) => {
 		parameters: [],
 		defaults: [],
 		isPlain: true,
-		isArrow: site.type(fn) === NodeType.ArrowFunctionExpression
+		isArrow: site.type(fn) === NodeType.ArrowFunctionExpression,
+		returned: returnedOf(site, fn)
 	};
 	for (const item of items) {
 		const hasDefault = site.type(item) === NodeType.AssignmentPattern;
@@ -276,6 +322,75 @@ const membersOf = (site, node) => {
 		);
 	}
 	return members;
+};
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} node an expression
+ * @returns {string | null} the name it is, `null` for another
+ */
+const nameIn = (site, node) =>
+	site.type(node) === NodeType.Identifier ? site.name(node) : null;
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a class
+ * @returns {Making | null} what its constructor does, `null` when it has none
+ */
+const makingOf = (site, node) => {
+	const members = listOf(site, Field.body, fieldOf(site, Field.body, node));
+	/** @type {Making} */
+	const making = { passed: null, sets: [], isPlain: true };
+	const own = members.find(
+		(member) =>
+			site.type(member) === NodeType.MethodDefinition &&
+			site.textOf(Part.kind, member) === "constructor"
+	);
+	if (own === undefined) return null;
+	const fn = fieldOf(site, Field.value, own);
+	for (const statement of listOf(
+		site,
+		Field.body,
+		fieldOf(site, Field.body, fn)
+	)) {
+		if (site.type(statement) !== NodeType.ExpressionStatement) continue;
+		const expression = fieldOf(site, Field.expression, statement);
+		if (
+			site.type(expression) === NodeType.CallExpression &&
+			site.type(fieldOf(site, Field.callee, expression)) === NodeType.Super
+		) {
+			making.passed = listOf(site, Field.arguments, expression).map((each) =>
+				nameIn(site, each)
+			);
+		} else if (site.type(expression) === NodeType.AssignmentExpression) {
+			const left = fieldOf(site, Field.left, expression);
+			if (
+				site.textOf(Part.operator, expression) === "=" &&
+				site.type(left) === NodeType.MemberExpression &&
+				!site.flag(Flag.computed, left) &&
+				site.type(fieldOf(site, Field.object, left)) === NodeType.ThisExpression
+			) {
+				making.sets.push({
+					name: site.name(fieldOf(site, Field.property, left)),
+					from: nameIn(site, fieldOf(site, Field.right, expression))
+				});
+			}
+		}
+	}
+	// What a method writes counts where the constructor may run one.
+	const made = site.source(site.start(own), site.end(own));
+	const text = /\bthis\.[\w$]+\s*\(|\bthis\b(?!\s*\.)/.test(made)
+		? site.source(site.start(node), site.end(node))
+		: made;
+	const written =
+		text.match(
+			/(?:\+\+|--)\s*this\b|\bthis\.[\w$]+\s*(?:(?:[-+*/%&|^]|\*\*|<<|>>>?)?=(?![=>])|\+\+|--)/g
+		) || [];
+	making.isPlain =
+		making.passed !== null &&
+		written.length === making.sets.length &&
+		members.every((member) => site.type(member) === NodeType.MethodDefinition);
+	return making;
 };
 
 /**
@@ -337,29 +452,7 @@ const SEARCHES = new Set(["includes", "indexOf", "lastIndexOf"]);
  */
 const rangeOf = (site, node) => `${site.start(node)}:${site.end(node)}`;
 
-/** @type {Set<number>} */
-const ROUNDS = new Set([
-	NodeType.ArrowFunctionExpression,
-	NodeType.DoWhileStatement,
-	NodeType.ForInStatement,
-	NodeType.ForOfStatement,
-	NodeType.ForStatement,
-	NodeType.FunctionDeclaration,
-	NodeType.FunctionExpression,
-	NodeType.WhileStatement
-]);
-
-/**
- * @param {JavascriptPath} site the path
- * @returns {number} where the nearest function or loop around its node starts, `-1` for none
- */
-const roundOf = (site) => {
-	for (let i = 0; ; i++) {
-		const node = site.ancestor(i);
-		if (!node) return -1;
-		if (ROUNDS.has(site.type(node))) return site.start(node);
-	}
-};
+// The type of an error that is of no class of a program.
 
 /**
  * @param {JavascriptPath} site the path
@@ -410,26 +503,13 @@ const readStrict = (code, file) => {
 		imports: new Map(),
 		exports: [],
 		replaced: new Set(),
-		calls: [],
 		literals: [],
 		assigned: new Set(),
+		called: new Set(),
 		compared: [],
 		variables: new Map(),
 		requires: []
 	};
-	// The closures declared inside functions, each with where they are made.
-	/** @type {Map<string, Set<number>>} */
-	const closures = new Map();
-	const addClosure = (
-		/** @type {JavascriptPath} */ site,
-		/** @type {number} */ id
-	) => {
-		const name = site.name(id);
-		const places = closures.get(name) || new Set();
-		closures.set(name, places.add(roundOf(site)));
-	};
-	/** @type {{ callee: string, start: number, round: number, given: string[] }[]} */
-	const calls = [];
 	/** @type {Map<number, { names: [string, string][] | null, type: string | null }>} */
 	const bound = new Map();
 	new syntax.SourceProcessor()
@@ -455,7 +535,8 @@ const readStrict = (code, file) => {
 							start: site.start(statement),
 							members: membersOf(site, statement),
 							text: site.source(site.start(statement), site.end(statement)),
-							names: new Set()
+							names: new Set(),
+							making: makingOf(site, statement)
 						});
 					}
 					if (site.type(statement) !== NodeType.VariableDeclaration) continue;
@@ -504,7 +585,17 @@ const readStrict = (code, file) => {
 				}
 			},
 			[NodeType.CallExpression]: (site) => {
-				const callee = fieldOf(site, Field.callee, site.node);
+				let callee = fieldOf(site, Field.callee, site.node);
+				while (site.type(callee) === NodeType.ParenthesizedExpression) {
+					callee = fieldOf(site, Field.expression, callee);
+				}
+				if (site.type(callee) === NodeType.MemberExpression) {
+					found.called.add(
+						site.flag(Flag.computed, callee)
+							? ""
+							: site.name(fieldOf(site, Field.property, callee))
+					);
+				}
 				if (
 					site.type(callee) === NodeType.MemberExpression &&
 					!site.flag(Flag.computed, callee) &&
@@ -515,18 +606,6 @@ const readStrict = (code, file) => {
 						isSearch: true
 					});
 				}
-				if (site.type(callee) === NodeType.Identifier) {
-					calls.push({
-						callee: site.name(callee),
-						start: site.start(site.node),
-						round: roundOf(site),
-						given: listOf(site, Field.arguments, site.node).map((argument) =>
-							site.type(argument) === NodeType.Identifier
-								? site.name(argument)
-								: ""
-						)
-					});
-				}
 				const request = requestOf(site, site.node);
 				if (request === null) return;
 				found.requires.push({
@@ -534,21 +613,6 @@ const readStrict = (code, file) => {
 					start: site.start(site.node),
 					...(bound.get(site.node) || { names: null, type: null })
 				});
-			},
-			[NodeType.VariableDeclarator]: (site) => {
-				const init = fieldOf(site, Field.init, site.node);
-				const id = fieldOf(site, Field.id, site.node);
-				if (
-					init !== 0 &&
-					site.type(id) === NodeType.Identifier &&
-					(site.type(init) === NodeType.ArrowFunctionExpression ||
-						site.type(init) === NodeType.FunctionExpression)
-				) {
-					addClosure(site, id);
-				}
-			},
-			[NodeType.FunctionDeclaration]: (site) => {
-				addClosure(site, fieldOf(site, Field.id, site.node));
 			},
 			[NodeType.Identifier]: (site) => {
 				const { parent } = site;
@@ -600,29 +664,6 @@ const readStrict = (code, file) => {
 			}
 		})
 		.process(code, { sourceType: "script" });
-	// How often each name is passed, and where.
-	/** @type {Map<string, number>} */
-	const passes = new Map();
-	for (const { round, given } of calls) {
-		for (const name of given) {
-			const key = `${round} ${name}`;
-			passes.set(key, (passes.get(key) || 0) + 1);
-		}
-	}
-	for (const { callee, start, round, given } of calls) {
-		const passed = given.flatMap((name, place) => {
-			const places = closures.get(name);
-			return places !== undefined &&
-				!found.functions.has(name) &&
-				// Passed once each time it is made, it is one function there too.
-				!(places.has(round) && passes.get(`${round} ${name}`) === 1)
-				? { place, name }
-				: [];
-		});
-		if (passed.length > 0) {
-			found.calls.push({ callee, start, closures: passed });
-		}
-	}
 	return found;
 };
 
@@ -816,20 +857,6 @@ const CROSSED = `class strict$Error extends Error {
 	}
 }
 
-/** @type {Error | undefined} */
-let crossed;
-
-/**
- * @param {string} name an error's name
- * @param {string} message its message
- * @returns {void}
- */
-function strict$throw(name, message) {
-	const error = strict$make(name, message);
-	crossed = error;
-	throw error;
-}
-
 /**
  * @param {string} name an error's name
  * @param {string} message its message
@@ -843,17 +870,10 @@ function strict$make(name, message) {
 	return new strict$Error(name, message);
 }
 
-/**
- * @param {Borrowed<Error>} error an error that leaves strict code
- * @returns {boolean} whether it is the one that came in last, which is let go
- */
-function strict$isCrossed(error) {
-	const isLast = crossed === error;
-	if (isLast) crossed = undefined;
-	return isLast;
-}
-
 `;
+
+// A line, other than one of a comment, that throws what may have been there before.
+const THROWS_AGAIN_REGEXP = /^(?!\s*(?:\*|\/[/*])).*\bthrow\b(?!\s+new\b)/m;
 
 /**
  * A strict file that stands for what one takes of a dynamic file.
@@ -1034,13 +1054,12 @@ const takeDynamic = (
 				const crossing = surface.crossingOf(type);
 				if (crossing === null) return null;
 				crossing.mode = i === 0 ? "move" : modes[i - 1];
-				return i > required ? leftOut(crossing) : crossing;
+				const given = i > required ? leftOut(crossing) : crossing;
+				return i === 0 || surface.tellAbsent(given, type, i - 1) ? given : null;
 			});
 			const at = crossings.findIndex(
 				(crossing, i) =>
-					crossing === null ||
-					isEitherAbsent(crossing) ||
-					(i === 0 && crossing.shape !== undefined)
+					crossing === null || (i === 0 && crossing.shape !== undefined)
 			);
 			if (at !== -1) {
 				refuse(
@@ -1090,20 +1109,6 @@ const takeDynamic = (
 			crosser.parameters = rest.map((crossing) =>
 				surface.withInvoker(crossing)
 			);
-			const { calls } = /** @type {StrictFile} */ (strict.get(unit.file));
-			for (const { callee, closures, start: at } of calls) {
-				if (callee !== local) continue;
-				for (const { place: index, name: closure } of closures) {
-					if (rest[index] === undefined || rest[index].shape === undefined) {
-						continue;
-					}
-					refuse(
-						unit,
-						at,
-						`\`${closure}\` does not enter a dynamic file: a closure given twice would be two functions there; write it in place, or declare it at the top level`
-					);
-				}
-			}
 		}
 		if (file.names.length > 0) files.push(file);
 	};
@@ -1241,11 +1246,15 @@ const planBoundary = (units, uncompiled) => {
 	for (const unit of units) {
 		if (unit.isStrict) surface.learn(factsOf(unit), strict.get(unit.file));
 	}
+	surface.finishLearning();
 	for (const check of checks) check();
 
-	// By the name its errors have, each class of errors dynamic code knows.
-	/** @type {Map<string, { place: number, name: string }>} */
-	const errorClasses = new Map();
+	// The classes of errors dynamic code has too, by their places and names.
+	/** @type {Set<string>} */
+	const shownErrors = new Set();
+	// What an export of one becomes once all that crosses is known.
+	/** @type {{ place: number, local: string, refuse: (why: string) => void }[]} */
+	const late = [];
 	/**
 	 * Gives the dynamic side a strict file's exports.
 	 * @param {number} place the file's place
@@ -1307,13 +1316,34 @@ const planBoundary = (units, uncompiled) => {
 				);
 				continue;
 			}
-			const failure = file.classes.has(local) ? giveErrors(place, local) : null;
+			const failure = file.classes.has(local)
+				? errorClassOf(file, local)
+				: null;
 			if (failure !== null) {
-				if (failure === "") {
-					give(local);
-				} else {
-					refuseExport(`\`${name}\` does not enter a dynamic file: ${failure}`);
+				if (failure.why !== "") {
+					refuseExport(
+						`\`${name}\` does not enter a dynamic file: ${failure.why}`
+					);
+					continue;
 				}
+				for (const each of failure.classes) {
+					const key = `${place}:${each}`;
+					if (shownErrors.has(key)) continue;
+					shownErrors.add(key);
+					steps[place].push(
+						/** @type {StrictClass} */ (file.classes.get(each)).text
+					);
+				}
+				give(local);
+				late.push({
+					place,
+					local,
+					refuse: (why) => {
+						const before = given.length;
+						refuseExport(`\`${name}\` does not enter a dynamic file: ${why}`);
+						steps[place].push(...given.slice(before));
+					}
+				});
 				continue;
 			}
 			if (file.classes.has(local)) {
@@ -1334,9 +1364,10 @@ const planBoundary = (units, uncompiled) => {
 				const facts = factsOf(unit);
 				const type = facts.constants.get(local) || null;
 				const crossing = surface.crossingOf(type);
+				const isView = crossing !== null && VIEW_KINDS.has(crossing.type);
 				const why = facts.mutable.has(range)
 					? "strict code may write it, and dynamic code would have a copy"
-					: crossing !== null && crossing.isInstance
+					: crossing !== null && crossing.isInstance && !isView
 						? "it is an instance strict code keeps, and dynamic code would own what it is given"
 						: crossing === null ||
 							  crossing.shape !== undefined ||
@@ -1360,7 +1391,7 @@ const planBoundary = (units, uncompiled) => {
 				);
 				continue;
 			}
-			const shape = surface.shapeOf(signature, declared, place);
+			const shape = surface.shapeOf(signature, declared, place, local);
 			if (typeof shape === "string" || signature.thisType !== undefined) {
 				surface.forgetClasses(planned);
 				refuseExport(
@@ -1396,32 +1427,6 @@ const planBoundary = (units, uncompiled) => {
 		steps[place].push(...given);
 	};
 
-	/**
-	 * Gives the dynamic side a class of errors, one of its own that what strict
-	 * code throws is an instance of there.
-	 * @param {number} place the file's place
-	 * @param {string} local its name there
-	 * @returns {string | null} why it does not cross, `""` when it does, `null` when it is no class of errors
-	 */
-	const giveErrors = (place, local) => {
-		const file = /** @type {StrictFile} */ (strict.get(units[place].file));
-		const found = errorClassOf(file, local, surface.imported.length > 0);
-		if (found === null || found.why !== "") return found && found.why;
-		for (const [name, shown] of found.classes) {
-			const known = errorClasses.get(shown);
-			if (known !== undefined) {
-				if (known.place === place && known.name === name) continue;
-				return `\`${known.name}\` is a class of errors named \`${shown}\` too`;
-			}
-			errorClasses.set(shown, { place, name });
-			const { text } = /** @type {{ text: string }} */ (file.classes.get(name));
-			steps[place].push(
-				`${text}\nruntime.STRICT_THROWN()(${JSON.stringify(shown)}, ${name});`
-			);
-		}
-		return "";
-	};
-
 	// What functions chosen by themselves call of the language, by its number.
 	/** @type {Map<string, number>} */
 	const watched = new Map();
@@ -1441,7 +1446,7 @@ const planBoundary = (units, uncompiled) => {
 		for (const { name, of, start, builtins } of functions) {
 			const declared = /** @type {Declared} */ (file.functions.get(name));
 			const signature = /** @type {Signature} */ (signatures.get(name));
-			const shape = surface.shapeOf(signature, declared, place);
+			const shape = surface.shapeOf(signature, declared, place, name);
 			// Such as an `undefined` that is also a `null`: the function stays as it is.
 			if (typeof shape === "string") continue;
 			// A copy would cost what the twin saves.
@@ -1519,6 +1524,13 @@ const planBoundary = (units, uncompiled) => {
 	const classes = surface.writeClasses(factsOf, refuse);
 	// A method may take one too.
 	surface.addHosts();
+	const errors = surface.addErrors(factsOf, shownErrors, steps);
+	for (const { place, local, refuse: refuseLate } of late) {
+		const own = errors.find(
+			(error) => error.place === place && error.name === local
+		);
+		if (own !== undefined && own.why !== "") refuseLate(own.why);
+	}
 	if (refused.length > 0) throw new Error(refused.join("\n"));
 
 	return finishBoundary(
@@ -1532,11 +1544,11 @@ const planBoundary = (units, uncompiled) => {
 			steps,
 			sources,
 			files,
-			errorClasses,
+			errors,
 			watched: watched.size
 		},
 		[
-			...surface.steps,
+			...surface.finishedSteps(),
 			...classes,
 			...(surface.shapes.length > 0 ? [surface.planStep(surface.parents)] : []),
 			...[...watched].map(([builtin, number]) => {
@@ -1551,12 +1563,12 @@ const planBoundary = (units, uncompiled) => {
 
 /**
  * Writes the files the strict compiler is given beside a program's own.
- * @param {{ units: Unit[], surface: InstanceType<typeof Surface>, redirects: Map<string, string>, steps: string[][], sources: string[], files: TakenFile[], errorClasses: Map<string, { place: number, name: string }>, watched: number }} planned what crosses
+ * @param {{ units: Unit[], surface: InstanceType<typeof Surface>, redirects: Map<string, string>, steps: string[][], sources: string[], files: TakenFile[], errors: ErrorPlan[], watched: number }} planned what crosses
  * @param {string[]} shared what the dynamic side does before any file of the program runs
  * @returns {Boundary} it, for `linkBoundary` too
  */
 const finishBoundary = (
-	{ units, surface, redirects, steps, sources, files, errorClasses, watched },
+	{ units, surface, redirects, steps, sources, files, errors, watched },
 	shared
 ) => {
 	const directory = path.dirname(units[0].file);
@@ -1581,6 +1593,33 @@ const finishBoundary = (
 		sources.push(made, code);
 		return made;
 	};
+	// What is thrown as it is made is not strict code's by the time dynamic code has it.
+	const sharesErrors =
+		imported.length > 0 ||
+		units.some(
+			({ isStrict, code }) => isStrict && THROWS_AGAIN_REGEXP.test(code)
+		);
+	const changes = !sharesErrors
+		? undefined
+		: addFile(
+				"changes",
+				`"use strict";
+
+/** @import { Borrowed, i32 } from "${requestFor(filename, DECLARATIONS_FILE)}" */
+
+/**
+ * @param {Borrowed<Error>} error an error a field of which is written
+ * @param {i32} isWritten whether it has been
+ * @returns {void}
+ */
+function strict$changed(error, isWritten) {
+	throw new Error(error.message.slice(isWritten));
+}
+
+module.exports = { strict$changed };
+`,
+				true
+			);
 	const declared = surface.callbacks.join("\n");
 	const callbacksFile =
 		declared === ""
@@ -1633,7 +1672,13 @@ const finishBoundary = (
 		redirects.set(key, own);
 		if (fillers.length > 0) filled.push([own, fillers]);
 	}
-	if (plans.length > 0) {
+	if (
+		plans.length > 0 ||
+		surface.views.size > 0 ||
+		surface.lists.size > 0 ||
+		surface.orders.size > 0 ||
+		surface.givenFunctions.size > 0
+	) {
 		// Written by `crossings.js`, in place of functions that stop the program.
 		const adapters = addFile(
 			"adapters",
@@ -1652,22 +1697,12 @@ const finishBoundary = (
 	const requires = [];
 	for (const [place, { isStrict, code, file }] of units.entries()) {
 		if (!isStrict) continue;
-		const errors =
-			imported.length === 0
-				? []
-				: [...errorClasses.values()].filter((own) => own.place === place);
+		const own = errors.filter((error) => error.place === place);
 		const isChanged =
-			errors.length > 0 ||
+			own.length > 0 ||
 			surface.added[place].length > 0 ||
 			plans.some((plan) => plan.place === place);
-		const added = isChanged
-			? `${surface.overlayOf(place, callbacksFile)}${errors
-					.map(
-						({ name }) =>
-							`/**\n * @param {string} message its message\n * @returns {Error} the error\n */\nfunction strict$make$${name}(message) {\n\treturn new ${name}(message);\n}\nmodule.exports.strict$make$${name} = strict$make$${name};\n`
-					)
-					.join("")}`
-			: "";
+		const added = isChanged ? surface.overlayOf(place, callbacksFile) : "";
 		if (isChanged) {
 			redirects.set(redirectKey("", file), `${code}\n${added}`);
 		}
@@ -1677,11 +1712,15 @@ const finishBoundary = (
 				? `${exportedAs(/** @type {StrictFile} */ (surface.strict.get(file)), origin.name)}: ${name}`
 				: []
 		);
-		const own = new Set(
+		const adapters = new Set(
 			surface.added[place].join("\n").match(/^module\.exports\.strict\$\d+/gm)
 		);
-		for (const name of own) taken.push(name.slice("module.exports.".length));
-		for (const { name } of errors) taken.push(`strict$make$${name}`);
+		for (const name of adapters) {
+			taken.push(name.slice("module.exports.".length));
+		}
+		for (const { makes, tells } of own) {
+			for (const name of [makes, tells]) if (name !== "") taken.push(name);
+		}
 		if (taken.length === 0 && !isChanged) continue;
 		const whole = taken.filter((name) => name.startsWith(`${MODULE_EXPORT}:`));
 		const request = requestFor(filename, file);
@@ -1704,11 +1743,18 @@ const finishBoundary = (
 			`const { ${invokers.join(", ")} } = require("${requestFor(filename, invokersFile)}");`
 		);
 	}
+	if (changes !== undefined) {
+		requires.push(
+			`const { strict$changed } = require("${requestFor(filename, changes)}");`
+		);
+	}
 	const names = runtimeNames();
 	const helpers =
 		imported.length === 0
 			? ["strict$retain"]
-			: ["strict$throw", "strict$isCrossed", "strict$retain"];
+			: ["strict$make", "strict$retain"];
+	if (sharesErrors) helpers.push("strict$refuse");
+	if (errors.length > 0) helpers.push("strict$tell");
 	const code = `"use strict";
 
 /** @import { i32 } from "${requestFor(filename, DECLARATIONS_FILE)}" */
@@ -1724,13 +1770,40 @@ ${
 		: CROSSED.replace(
 				"	return new strict$Error(",
 				() =>
-					`${[...errorClasses]
+					`${errors
 						.map(
-							([shown, { name }]) =>
-								`	if (name === ${JSON.stringify(shown)}) return strict$make$${name}(message);\n`
+							({ name, makes }, number) =>
+								`	if (name === "\\n${number}") ${
+									makes === ""
+										? `throw new TypeError(${JSON.stringify(`strict code cannot catch a \`${name}\` dynamic code throws: its constructor does not say how to make it again`)});`
+										: `return ${makes}(message);`
+								}\n`
 						)
 						.join("")}	return new strict$Error(`
 			)
+}/**
+ * @param {Borrowed<Error>} error an error that leaves strict code
+ * @returns {void}
+ */
+function strict$tell(error) {
+${errors
+	.filter(({ tells }) => tells !== "")
+	.sort((a, b) => b.depth - a.depth)
+	.map(({ tells }) => `	if (${tells}(error)) return;`)
+	.join("\n")}
+}
+
+${
+	sharesErrors
+		? `/**
+ * @returns {void}
+ */
+function strict$refuse() {
+	throw new TypeError("strict code cannot change an error that dynamic code made read-only");
+}
+
+`
+		: ""
 }/**
  * @param {i32} text a string
  * @returns {void}
@@ -1754,10 +1827,18 @@ module.exports = { ${[
 		exported,
 		imported,
 		classes: plans,
+		tellsErrors: errors.length > 0,
+		sharesErrors,
+		lists: [...surface.lists.keys()],
 		fields: surface.fields,
 		exposure: {
 			classes: plans.map(({ name }) => name),
+			views: [...surface.views],
+			lists: [...surface.lists.keys()],
+			orders: [...surface.orders.keys()],
+			functions: [...surface.givenFunctions],
 			methods: surface.methods,
+			changes,
 			keeper: INSTANCES_FILE
 		},
 		adapters: exported.flatMap(({ adapter }) => adapter || []),

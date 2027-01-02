@@ -3,6 +3,7 @@
 // What strict code cannot allow where Node.js would go on: each throws a
 // `TypeError`, and leaves both sides as they were. Run compiled alone.
 
+const { Columns, eachOf, mapAll } = require("../files/columns");
 const { eachWord, lend, maybe, sumOf } = require("../files/functions");
 const { half, next } = require("../files/drops");
 const { halve, pick, sum, turn } = require("../files/lists");
@@ -15,6 +16,7 @@ const {
 	makeShape,
 	through
 } = require("../files/instances");
+const { Tree, sumMade } = require("../files/views");
 
 const garbage = () => {
 	const kept = [];
@@ -135,6 +137,53 @@ exports.run = () =>
 		() => {
 			const bytes = new Uint8Array(4);
 			turn(bytes, new Int32Array(bytes.buffer));
+			bytes[0] = 1;
+			turn(bytes, new Int32Array(bytes.buffer));
+		},
+		// Arrays of an instance, which both sides have.
+		() => {
+			new Path("a path").points.push(1);
+		},
+		() => {
+			new Path("a path").points[1] = new Point(1);
+		},
+		() => {
+			const { points } = new Path("a path");
+			points.push(new Point(1), new Point(2));
+			delete points[0];
+		},
+		() => {
+			const { points } = new Path("a path");
+			const point = new Point(1);
+			points.push(point, point);
+		},
+		() => Object.freeze(new Path("a path").points),
+		// A typed array taken for good shows all of its buffer, or none of it is shared.
+		() => new Tree(1).adopt(new Int32Array(new ArrayBuffer(16), 4, 2)),
+		() => sumMade(() => new Int32Array(new ArrayBuffer(16), 4, 2)),
+		() => new Tree(1).adopt([1, 2]),
+		() => new Tree(1).adopt(new Uint8Array(4)),
+		() => {
+			new Path("a path").points.length = 3;
+		},
+		() => {
+			new Path("a path").points.length = -1;
+		},
+		() => {
+			const first = new Path("first");
+			new Path("second").points = first.points;
+		},
+		() => {
+			const own = new Columns();
+			own.add("one", 1);
+			mapAll(own.starts, () => own.starts[0]);
+		},
+		() => {
+			const own = new Columns();
+			own.add("one", 1);
+			eachOf(own.names, (name) => {
+				own.names.push(name);
+			});
 		},
 		// And everything still works.
 		() => {

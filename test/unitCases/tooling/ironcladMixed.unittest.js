@@ -14,13 +14,15 @@ const REFUSED = path.join(FIXTURES, "refused");
 // Each fixture's other files are compiled strict, so that what has no ownership
 // type crosses too: types alone would leave it to the dynamic mode.
 const DYNAMIC = new Set([
+	"kept.js",
 	"mismatches.js",
 	"misuse.js",
 	"notes.js",
 	"ownership.js",
 	"plain.js",
 	"steps.js",
-	"tables.js"
+	"tables.js",
+	"told.js"
 ]);
 /**
  * @param {string} file a file's path
@@ -45,6 +47,28 @@ const compileRefused = async (name) => {
 		optimize: false,
 		isSplit: true
 	});
+};
+
+/**
+ * Ended closures and cached values are let go of some runs later, so the least
+ * of ten runs counts: one left behind by each run would add twenty to it.
+ * @param {() => string[]} run what may leave something behind
+ * @param {() => number} liveCells how many values are left
+ * @param {() => number} liveBlocks how many blocks are left
+ * @returns {void}
+ */
+const expectNoneLeft = (run, liveCells, liveBlocks) => {
+	/** @type {[number, number][]} */
+	const least = [];
+	for (let i = 0; i < 40; i++) {
+		run();
+		if (i % 10 === 0) least.push([Infinity, Infinity]);
+		const own = least[least.length - 1];
+		own[0] = Math.min(own[0], liveCells());
+		own[1] = Math.min(own[1], liveBlocks());
+	}
+	expect(least[3][0] - least[1][0]).toBeLessThanOrEqual(5);
+	expect(least[3][1] - least[1][1]).toBeLessThanOrEqual(5);
 };
 
 describeCompiled("ironclad's programs of strict and dynamic files", () => {
@@ -138,9 +162,9 @@ describeCompiled("ironclad's programs of strict and dynamic files", () => {
 				"TypeError: Cannot delete or redefine property 'x' of #<Point>, a field of a strict class",
 				'TypeError: Point.x takes an i32 as `value`, not "a"',
 				"TypeError: Point.x takes an i32 as `value`, not 1.5",
-				"TypeError: `points` of `Path` does not enter a dynamic file: it is `Array<Point>`, and a field holding an array, a map, a set or a record is for the class's own methods: what one side wrote there, the other would not see",
-				"TypeError: `points` of `Path` does not enter a dynamic file: it is `Array<Point>`, and a field holding an array, a map, a set or a record is for the class's own methods: what one side wrote there, the other would not see",
-				"TypeError: `points` of `Path` does not enter a dynamic file: it is `Array<Point>`, and a field holding an array, a map, a set or a record is for the class's own methods: what one side wrote there, the other would not see",
+				"",
+				"undefined",
+				'{"name":"a path","origin":{"x":0,"y":0,"name":"a path origin"},"points":[]}',
 				"TypeError: a dynamic class cannot extend `Point`, a class of a strict file",
 				"TypeError: next takes an i64, a BigInt as `value`, not 1",
 				"TypeError: next takes an i64, a BigInt as `value`, not 9223372036854775808",
@@ -151,18 +175,59 @@ describeCompiled("ironclad's programs of strict and dynamic files", () => {
 				"TypeError: halve takes integers it may write in `values`, not -0",
 				"TypeError: `words` was changed while pick read a copy of it",
 				"TypeError: turn takes a Uint8Array as `bytes`, not [object Array]",
-				"TypeError: turn is given `by` twice, and writes one of the two copies it reads",
+				"TypeError: a typed array strict code has borrowed, which is not all its buffer shows, was changed through another meanwhile",
+				"TypeError: an array of strict code takes a Point as `value`, not 1",
+				"TypeError: an array strict code has cannot be written past its end: it has an item at each place",
+				"TypeError: an array strict code has cannot lose one within: it has an item at each place",
+				"TypeError: an array of strict code cannot take `value` over: strict code owns it already, or it is in use",
+				"TypeError: an array strict code has cannot be frozen: it has an item at each place",
+				"TypeError: strict code cannot take a typed array over that is not all its buffer shows: the two would be copies of each other",
+				"TypeError: strict code cannot take a typed array over that is not all its buffer shows: the two would be copies of each other",
+				"TypeError: adopt takes an Int32Array as `types`, not [object Array]",
+				"TypeError: adopt takes an Int32Array as `types`, not [object Uint8Array]",
+				"TypeError: an array strict code has cannot grow so: it has an item at each place",
+				"RangeError: Invalid array length",
+				"TypeError: Path.points cannot take `value` over: strict code owns it already, or it is in use",
+				"TypeError: `items` is in use by mapAll, a strict function that still runs",
+				"TypeError: an array of strict code cannot use `this`: a strict function that still runs is using it",
 				"point(5, 2) 15 kept origin"
 			]);
-			// Its caches keep the last values, a few more at times, within the same five
-			// over 1500 runs: one left behind by each run would add up to twenty here.
-			const left = [];
-			for (let i = 1; i <= 40; i++) {
-				run();
-				if (i % 10 === 0) left.push([liveCells(), liveBlocks()]);
-			}
-			expect(left[3][0] - left[1][0]).toBeLessThanOrEqual(5);
-			expect(left[3][1] - left[1][1]).toBeLessThanOrEqual(5);
+			expectNoneLeft(run, liveCells, liveBlocks);
+		}
+	}, 240000);
+
+	it("throws a TypeError where dynamic code changes an error strict code has, and leaves nothing behind", async () => {
+		const { instantiate } = require("../../../tooling/ironclad/dynamic/host");
+
+		const compiled = await compileRefused("kept.js");
+		for (const collectsEvery of [0, 1, 7]) {
+			const { exports, liveBlocks, liveCells } = instantiate(compiled, {
+				collectsEvery
+			});
+			const { run } = /** @type {{ run: () => string[] }} */ (exports);
+			expect(run()).toEqual([
+				"TypeError: `message` of an error strict code still has cannot be changed: strict code would not see it",
+				"TypeError: `message` of an error strict code still has cannot be changed: strict code would not see it",
+				"TypeError: `name` of an error strict code still has cannot be changed: strict code would not see it",
+				"TypeError: `message` of an error strict code still has cannot be changed: strict code would not see it",
+				"TypeError: `message` of an error strict code still has cannot be changed: strict code would not see it",
+				"TypeError: `message` of an error strict code still has cannot be changed: strict code would not see it",
+				"TypeError: `message` of an error strict code still has cannot be changed: strict code would not see it",
+				"TypeError: `message` of an error strict code still has cannot be changed: strict code would not see it",
+				"TypeError: the prototype of an error strict code still has cannot be changed: strict code would not see it",
+				"TypeError: `at` of an error strict code still has cannot be changed: strict code would not see it",
+				"TypeError: `at` of an error strict code still has cannot be changed: strict code would not see it",
+				"TypeError: `at` of an error strict code still has cannot be changed: strict code would not see it",
+				"TypeError: `message` of an error strict code still has cannot be changed: strict code would not see it",
+				"gives kept RangeError 7 kept",
+				"gives 1",
+				"TypeError: `message` of an error strict code still has cannot be changed: strict code would not see it",
+				"gives new",
+				"gives new kept",
+				"TypeError: strict code cannot change an error that dynamic code made read-only",
+				"gives kept kept"
+			]);
+			expectNoneLeft(run, liveCells, liveBlocks);
 		}
 	}, 240000);
 
@@ -229,35 +294,41 @@ describeCompiled("ironclad's programs of strict and dynamic files", () => {
 				'TypeError: pair takes "strip" or a boolean as `types`, not 1',
 				'TypeError: scanAll takes "strip" or a boolean or undefined as `types` of `options`, not 5',
 				"a untyped old",
-				"TypeError: ends does not enter a dynamic file: the strict compiler refuses what would call it",
+				"3,5",
 				"TypeError: fill cannot run now: it may change what a strict function that still runs is using",
 				"3",
 				"1 one,two,three none untyped v?"
 			]);
-			// Its caches keep the last values, a few more at times, within the same five
-			// over 1500 runs: one left behind by each run would add up to twenty here.
-			const left = [];
-			for (let i = 1; i <= 40; i++) {
-				run();
-				if (i % 10 === 0) left.push([liveCells(), liveBlocks()]);
-			}
-			expect(left[3][0] - left[1][0]).toBeLessThanOrEqual(5);
-			expect(left[3][1] - left[1][1]).toBeLessThanOrEqual(5);
+			expectNoneLeft(run, liveCells, liveBlocks);
 		}
 	}, 240000);
 
 	it.each([
+		"absent.js",
+		"again.js",
+		"columns.js",
 		"data.js",
 		"drops.js",
 		"errors.js",
+		"failures.js",
 		"functions.js",
+		"getters.js",
 		"instances.js",
+		"kept.js",
 		"lent.js",
 		"links.js",
 		"lists.js",
+		"makers.js",
+		"nested.js",
 		"options.js",
+		"passed.js",
 		"pool.js",
+		"records.js",
+		"rethrown.js",
+		"same.js",
 		"switches.js",
+		"unbound.js",
+		"views.js",
 		"wide.js"
 	])(
 		"runs %s as Node.js does with the collector at every chance",
@@ -281,15 +352,10 @@ describeCompiled("ironclad's programs of strict and dynamic files", () => {
 	it("refuses what cannot cross, with its place", async () => {
 		await expect(compileRefused("shapes.js")).rejects.toThrow(
 			[
-				"shapes.js:99:2: `Failure` does not enter a dynamic file: an error goes over as its name and message, and `Failure` sets another field, or not its `name` once to a text of its own",
-				"shapes.js:102:2: `adder` returns `{ add: (i32) => i32 }`: strict code lends a function for a call only, and not in what it gives",
 				"shapes.js:104:2: `keyed` takes `Map<Array<i32>, i32>` as `table`, and only numbers, strings, booleans, functions and instances of strict classes cross between strict and dynamic files, and arrays, maps, sets and records of them",
-				"shapes.js:105:2: `lend` takes `run`: a `Int32Array` crosses only as strict code borrows it, or as a new one it gives away: another view of its buffer would not see what the other side writes",
 				"shapes.js:106:2: `names` does not enter a dynamic file: strict code may write it, and dynamic code would have a copy",
 				"shapes.js:107:2: `origin` does not enter a dynamic file: it is an instance strict code keeps, and dynamic code would own what it is given",
-				"shapes.js:108:2: `owns` takes `Int32Array` as `items`: a `Int32Array` crosses only as strict code borrows it, or as a new one it gives away: another view of its buffer would not see what the other side writes",
-				"shapes.js:109:2: `replace` takes `{ point: Point }` as `holder`: `{ point: Point }` is lent to be written and always holds an instance: strict code cannot be without that one while it takes another",
-				"shapes.js:110:2: `update` takes `Int32Array` as `items`: a `Int32Array` crosses only as strict code borrows it, or as a new one it gives away: another view of its buffer would not see what the other side writes"
+				"shapes.js:109:2: `replace` takes `{ point: Point }` as `holder`: `{ point: Point }` is lent to be written and always holds an instance: strict code cannot be without that one while it takes another"
 			].join("\n")
 		);
 		await expect(compileRefused("untyped.js")).rejects.toThrow(
@@ -298,11 +364,15 @@ describeCompiled("ironclad's programs of strict and dynamic files", () => {
 		await expect(compileRefused("early.js")).rejects.toThrow(
 			"a strict file's top-level code calls a dynamic file or the host, or throws"
 		);
-		await expect(compileRefused("lending.js")).rejects.toThrow(
-			"lending.js: `kept` does not enter a dynamic file: the strict compiler refuses the function written to call it"
+		await expect(compileRefused("limits.js")).rejects.toThrow(
+			[
+				"limits.js:49:33: `either` returns `Array<i32> | null | undefined`, which holds both alike, and can be either there",
+				"limits.js:49:20: `Odd` does not enter a dynamic file: strict code may catch one dynamic code throws, and its constructor does not set each field once, one after another",
+				"limits.js:49:25: `Placed` does not enter a dynamic file: strict code may catch one dynamic code throws, and `place` of it is no number, string or boolean"
+			].join("\n")
 		);
-		await expect(compileRefused("closures.js")).rejects.toThrow(
-			"closures.js:16:2: `add` does not enter a dynamic file: a closure given twice would be two functions there"
+		await expect(compileRefused("spread.js")).rejects.toThrow(
+			"spread.js:12:33: a spread has its own copy of `place`, which JavaScript shares, and a dynamic file sees it: write `place` after the spread"
 		);
 	}, 240000);
 
@@ -316,12 +386,12 @@ describeCompiled("ironclad's programs of strict and dynamic files", () => {
 		/** @type {import("../../../tooling/ironclad/dynamic/report.js").Report} */
 		const made = JSON.parse(run("--json", "files", "report"));
 		expect(made.totals).toEqual({
-			files: 26,
-			strictFiles: 18,
-			functions: 202,
-			strictFunctions: 168,
-			crossingFunctions: 160,
-			dynamicFunctions: 34
+			files: 41,
+			strictFiles: 32,
+			functions: 295,
+			strictFunctions: 260,
+			crossingFunctions: 251,
+			dynamicFunctions: 35
 		});
 		const file = made.files.find(
 			({ file }) => path.basename(file) === "steps.js"

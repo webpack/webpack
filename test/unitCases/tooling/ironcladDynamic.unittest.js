@@ -202,16 +202,18 @@ exports.run = (name) => {
 					goal: "module",
 					code: `export const make = (i) => { const own = { list: [i] }; return () => own.list.length + i; };
 export const churn = () => { let last; for (let i = 0; i < 200; i++) last = { a: [i] }; return last.a[0]; };
+export { make as again };
 export default class { static name2 = this.name; }`
 				}
 			],
 			{ optimize: false, isSplit: true }
 		);
 		for (const collectsEvery of [1, 7]) {
-			const { make, churn } =
-				/** @type {{ make: (i: number) => () => number, churn: () => number }} */ (
+			const { again, make, churn } =
+				/** @type {{ again: (i: number) => () => number, make: (i: number) => () => number, churn: () => number }} */ (
 					instantiate(compiled, { collectsEvery }).exports
 				);
+			expect(again).toBe(make);
 			const made = [1, 2, 3].map((i) => make(i));
 			expect(churn()).toBe(199);
 			expect(made.map((each) => each())).toEqual([2, 3, 4]);

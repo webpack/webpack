@@ -162,7 +162,12 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * The classes whose instances dynamic files hold: see `dynamic/boundary.js`.
  * @typedef {object} Exposure
  * @property {string[]} classes them, by name
+ * @property {string[]=} views the typed arrays they share the bytes of, by type
+ * @property {string[]=} lists the arrays they read where an instance has them, by type
+ * @property {string[]=} functions the function types of what strict code may give them
+ * @property {string[]=} orders the records they see the order of the fields of, by type
  * @property {ExposedMethod[]} methods the methods the module exports
+ * @property {string=} changes the file whose `strict$changed` is asked before a field of an error is written, and told after
  * @property {string} keeper the file whose `keepInstance` is asked before an instance is freed, and tells whether it stays
  */
 
@@ -985,11 +990,42 @@ const ENTER = "ironclad.enter";
 // What counts one holder of a function value more, and one fewer, the last
 // freeing a kept closure's frame with what it captured.
 const FUNCTION_RETAIN = "ironclad.function.retain";
+// What notes that a record has a field from here on, behind those it has.
+const NOTE_ORDER = "ironclad.order.note";
 const FUNCTION_RELEASE = "ironclad.function.release";
 // What stands for a kept closure in a program not counting function values.
 const KEEPS = "ironclad.function.keeps";
 // Where a kept closure's frame starts in its block, past its count of holders.
 const KEPT_FRAME = 8;
+
+/**
+ * Binaryen's own test reads what a global or a function is, which may not be there yet.
+ * @param {Binaryen} binaryen Binaryen
+ * @param {ExpressionRef} expression an expression
+ * @returns {boolean} whether it may do more than read, so it must run
+ */
+const hasEffects = (binaryen, expression) => {
+	const info =
+		/** @type {{ left: ExpressionRef, right: ExpressionRef, value: ExpressionRef, ptr: ExpressionRef }} */ (
+			/** @type {unknown} */ (binaryen.getExpressionInfo(expression))
+		);
+	switch (binaryen.getExpressionId(expression)) {
+		case binaryen.ConstId:
+		case binaryen.LocalGetId:
+		case binaryen.GlobalGetId:
+			return false;
+		case binaryen.BinaryId:
+			return (
+				hasEffects(binaryen, info.left) || hasEffects(binaryen, info.right)
+			);
+		case binaryen.UnaryId:
+			return hasEffects(binaryen, info.value);
+		case binaryen.LoadId:
+			return hasEffects(binaryen, info.ptr);
+		default:
+			return true;
+	}
+};
 const FLUSH = "ironclad.flush";
 
 /**
@@ -1549,6 +1585,40 @@ const addScanClass = (module, binaryen) => {
 				)
 			],
 			i32
+		)
+	);
+};
+
+/**
+ * Adds what notes a field a record has from here on, behind those it has.
+ * @param {BinaryenModule} module the module
+ * @param {Binaryen} binaryen Binaryen
+ */
+const addOrderNote = (module, binaryen) => {
+	const { i32 } = binaryen;
+	const get = (/** @type {number} */ index) => module.local.get(index, i32);
+	const rank = () => module.i32.add(get(0), get(1));
+	module.addFunction(
+		NOTE_ORDER,
+		binaryen.createType([i32, i32]),
+		binaryen.none,
+		[i32],
+		module.if(
+			module.i32.eqz(module.i32.load8_u(0, 1, rank())),
+			module.block(null, [
+				module.local.set(
+					2,
+					module.i32.add(module.i32.load8_u(0, 1, get(0)), module.i32.const(1))
+				),
+				module.i32.store8(0, 1, get(0), get(2)),
+				// The highest bit tells of fields no strict code knows.
+				module.i32.store8(
+					0,
+					1,
+					rank(),
+					module.i32.and(get(2), module.i32.const(127))
+				)
+			])
 		)
 	);
 };
@@ -2296,6 +2366,28 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					functionOf(type)
 				)
 		);
+		/**
+		 * @param {{ parameters: string[], returns: string }[]} kinds function types
+		 * @param {string} type a function type
+		 * @returns {boolean} whether a value of it may be a closure of one: one taking as much or less
+		 */
+		const isAmong = (kinds, type) => {
+			const { parameters, returns } =
+				/** @type {{ parameters: string[], returns: string }} */ (
+					functionOf(type)
+				);
+			return kinds.some(
+				(kept) =>
+					kept.returns === returns &&
+					kept.parameters.length <= parameters.length &&
+					kept.parameters.every(
+						(parameter, i) =>
+							parameter === parameters[i] ||
+							(programClasses.has(parameter) &&
+								programClasses.has(parameters[i]))
+					)
+			);
+		};
 		/** @type {Map<string, boolean>} */
 		const countedTypes = new Map();
 		/**
@@ -2308,21 +2400,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			if (counted.length === 0) return false;
 			let known = countedTypes.get(type);
 			if (known === undefined) {
-				const { parameters, returns } =
-					/** @type {{ parameters: string[], returns: string }} */ (
-						functionOf(type)
-					);
-				known = counted.some(
-					(kept) =>
-						kept.returns === returns &&
-						kept.parameters.length <= parameters.length &&
-						kept.parameters.every(
-							(parameter, i) =>
-								parameter === parameters[i] ||
-								(programClasses.has(parameter) &&
-									programClasses.has(parameters[i]))
-						)
-				);
+				known = isAmong(counted, type);
 				countedTypes.set(type, known);
 			}
 			return known;
@@ -2580,20 +2658,25 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		const hostImports = {};
 		// Whether a program uses `Map` or `Set`, so `maps.js` is compiled in with it.
 		let usesTables = false;
+		// Whether a record notes the order of its fields, so `NOTE_ORDER` is added.
+		let usesOrders = false;
 		// The table functions added: drop glue and releasing every entry, by name.
 		/** @type {Set<string>} */
 		const tableFunctions = new Set();
 		// Each file's module constants and state, by name, with their types.
 		/** @type {Map<string, string>[]} */
 		const programGlobals = [];
-		// The type of what each closure stored past its function captures, and each export is given.
+		// The type of what each closure stored past its function captures.
 		/** @type {Set<string>} */
 		const keptTypes = new Set();
+		// The type of what each export is given.
+		/** @type {Set<string>} */
+		const givenTypes = new Set();
 		/**
-		 * A class no module object or kept closure holds, and no export is given: a call the host makes back cannot reach an instance made before it.
-		 * @returns {(state: string) => boolean} whether a place is a field of such a class, whose instances only the calls under way hold
+		 * Finds the classes an instance of which something of a type may lead to.
+		 * @returns {{ reached: Set<string>, reach: (type: string | null) => void }} those found, and what adds the ones a type leads to
 		 */
-		const confinedPlaces = () => {
+		const classReach = () => {
 			/** @type {Set<string>} */
 			const reached = new Set();
 			/**
@@ -2627,10 +2710,85 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					}
 				}
 			};
+			return { reached, reach };
+		};
+		/**
+		 * Finds which exports a dynamic function calling back can end a borrow of a
+		 * field by. It has an instance of a class no module object or kept closure
+		 * holds by a handle alone, which an export it gives that to asks first.
+		 * @returns {(state: string, exported: string) => boolean} whether one may, of a place
+		 */
+		const handlePlaces = () => {
+			const held = classReach();
+			for (const globals of programGlobals) {
+				for (const type of globals.values()) held.reach(type);
+			}
+			for (const type of keptTypes) held.reach(type);
+			/** @type {Map<string, Set<string> | null>} */
+			const given = new Map();
+			const givenTo = (/** @type {string} */ exported) => {
+				const known = given.get(exported);
+				if (known !== undefined) return known;
+				const signature = exports[exported];
+				const method =
+					exposure && exposure.methods.find(({ name }) => name === exported);
+				const { reached, reach } = classReach();
+				const types =
+					method !== undefined
+						? [
+								method.className,
+								...(
+									programMethods.get(
+										`${method.className}.${method.method}`
+									) || { parameters: [null] }
+								).parameters
+							]
+						: signature === undefined
+							? [null]
+							: signature.parameters;
+				// One whose types are not known may be given anything.
+				if (
+					types.includes(null) ||
+					types.some((type) => String(type).includes("=>"))
+				) {
+					given.set(exported, null);
+					return null;
+				}
+				for (const type of types) {
+					reach(type);
+					const plain = unwrapped(type) || String(type);
+					if (!hostTypes.has(plain)) continue;
+					for (const { type: read, returns } of Object.values(hostImports)) {
+						reach(read);
+						reach(returns);
+					}
+				}
+				given.set(exported, reached);
+				return reached;
+			};
+			return (state, exported) => {
+				if (!state.startsWith(PLACE)) return true;
+				const owner = state.slice(PLACE.length, state.lastIndexOf("."));
+				if (owner.startsWith("record#") || !programClasses.has(owner)) {
+					return true;
+				}
+				const family = familyOf(owner);
+				if (family.some((member) => held.reached.has(member))) return true;
+				const reached = givenTo(exported);
+				return reached === null || family.some((member) => reached.has(member));
+			};
+		};
+		/**
+		 * A class no module object or kept closure holds, and no export is given: a call the host makes back cannot reach an instance made before it.
+		 * @returns {(state: string) => boolean} whether a place is a field of such a class, whose instances only the calls under way hold
+		 */
+		const confinedPlaces = () => {
+			const { reached, reach } = classReach();
 			for (const globals of programGlobals) {
 				for (const type of globals.values()) reach(type);
 			}
 			for (const type of keptTypes) reach(type);
+			for (const type of givenTypes) reach(type);
 			// A dynamic file holds what is exposed to it, and what it is given or gives.
 			for (const name of exposure === undefined ? [] : exposure.classes) {
 				reach(name);
@@ -3776,6 +3934,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					placed.set(field, { offset: size, type });
 					size += bytes;
 				}
+				if (exposedOrders.has(className)) {
+					fieldOrders.set(className, {
+						offset: size,
+						names: [...fields.keys()]
+					});
+					size += 1 + fields.size;
+				}
 				layouts.set(className, { size: Math.max(size, 4), fields: placed });
 			}
 			// A family's form is laid out as its family, each field typed as it writes it.
@@ -3799,6 +3964,8 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					});
 				}
 				layouts.set(form, { size: base.size, fields: placed });
+				const order = fieldOrders.get(family);
+				if (order !== undefined) fieldOrders.set(form, order);
 			}
 			for (const className of borrowingClasses) {
 				if (!programShared.has(className)) continue;
@@ -3887,6 +4054,31 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 
 		const { exposure } = options;
 		const exposedClasses = new Set(exposure && exposure.classes);
+		const exposedViews = new Set(exposure && exposure.views);
+		const exposedLists = new Set(exposure && exposure.lists);
+		const shownFunctions = ((exposure && exposure.functions) || []).map(
+			(type) =>
+				/** @type {{ parameters: string[], returns: string }} */ (
+					functionOf(type)
+				)
+		);
+		// Where a closure a dynamic file may be lent has, in its definer's frame, what
+		// tells which function that file knows it by: `0` each time it is made.
+		/** @type {Map<string, number>} */
+		const closureMarks = new Map();
+		const exposedOrders = new Set(exposure && exposure.orders);
+		// Where a record notes the order its fields were written in, as `Object.keys`
+		// shows a dynamic file: a byte with their number, then each one's rank.
+		/** @type {Map<string, { offset: number, names: string[] }>} */
+		const fieldOrders = new Map();
+		/**
+		 * @param {string} type a type
+		 * @returns {boolean} whether dynamic code may hold one, which its owner then does not free
+		 */
+		const isExposed = (type) =>
+			exposedClasses.has(type) ||
+			exposedViews.has(type) ||
+			exposedLists.has(type);
 		const keeperName = () =>
 			`${filePrefixes.get(/** @type {Exposure} */ (exposure).keeper)}keepInstance`;
 
@@ -4102,6 +4294,23 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					isStatic: programStatic.has(className),
 					fields: layout.fields
 				};
+			}
+			return exposed;
+		};
+		/**
+		 * Exports what drops an array of each type dynamic files read in place.
+		 * @returns {Record<string, string>} the export's name, by type
+		 */
+		const exposeLists = () => {
+			/** @type {Record<string, string>} */
+			const exposed = {};
+			for (const type of exposedLists) {
+				// Each file has its own, all alike.
+				const drop = [...listGlues].find((name) =>
+					name.endsWith(`ironclad.drop.${type}`)
+				);
+				exposed[type] = `ironclad.expose:${type}`;
+				module.addFunctionExport(/** @type {string} */ (drop), exposed[type]);
 			}
 			return exposed;
 		};
@@ -4488,11 +4697,36 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									? listGlue(type)
 									: keyOf(type) !== null
 										? tableGlue(type)
-										: `${HEAP_PREFIX}release`,
+										: exposedViews.has(type)
+											? viewGlue()
+											: `${HEAP_PREFIX}release`,
 					[value],
 					binaryen.none
 				);
 			};
+
+			/**
+			 * @returns {string} what frees a typed array unless a dynamic file holds it
+			 */
+			const viewGlue = separately(() => {
+				const name = "ironclad.drop.view";
+				if (module.getFunction(name) !== 0) return name;
+				const view = () => module.local.get(0, binaryen.i32);
+				module.addFunction(
+					name,
+					binaryen.i32,
+					binaryen.none,
+					[],
+					module.if(
+						view(),
+						module.if(
+							module.i32.eqz(module.call(keeperName(), [view()], binaryen.i32)),
+							module.call(`${HEAP_PREFIX}release`, [view()], binaryen.none)
+						)
+					)
+				);
+				return name;
+			});
 
 			/**
 			 * A boxed value's drop glue: its string let go, its record freed; a
@@ -4612,6 +4846,15 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						module.return()
 					)
 				];
+				if (exposedLists.has(type)) {
+					// One a dynamic file still holds is that one's from here on.
+					code.push(
+						module.if(
+							module.call(keeperName(), [array()], binaryen.i32),
+							module.return()
+						)
+					);
+				}
 				const box = boxedOf(optionalBase(element) || element);
 				if (isOwned(element) || isText(element) || box !== null) {
 					// A cursor over the items and their end, read once: nothing here grows the array.
@@ -6453,6 +6696,38 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 				/**
 				 * @param {number} node a node
+				 * @returns {string} its source
+				 */
+				const sourceOf = (node) => code.slice(site.start(node), site.end(node));
+				/**
+				 * @param {number} node a statement
+				 * @param {number} next the one after it
+				 * @returns {boolean} whether the two are `const x = this.y; this.y = …;`, which moves `x` out: see `lowerTake`
+				 */
+				const isTaken = (node, next) => {
+					if (
+						site.type(node) !== NodeType.VariableDeclaration ||
+						site.fieldCount(Field.declarations, node) !== 1 ||
+						site.type(next) !== NodeType.ExpressionStatement
+					) {
+						return false;
+					}
+					const declarator = site.field(0, Field.declarations, node);
+					const init = site.field(0, Field.init, declarator);
+					const write = site.field(0, Field.expression, next);
+					return (
+						init !== 0 &&
+						site.type(init) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, init) &&
+						site.type(site.field(0, Field.id, declarator)) ===
+							NodeType.Identifier &&
+						site.type(write) === NodeType.AssignmentExpression &&
+						site.textOf(Part.operator, write) === "=" &&
+						sourceOf(site.field(0, Field.left, write)) === sourceOf(init)
+					);
+				};
+				/**
+				 * @param {number} node a node
 				 * @param {number[]} returned where each `return` it holds gives a value, outside nested functions
 				 * @param {Set<string>} aliases each `const x = S` naming a static
 				 * @param {Set<string>} shadowed each other name it declares, which no static is
@@ -6460,8 +6735,14 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				 * @returns {boolean} whether every `return` gives one
 				 */
 				const collect = (node, returned, aliases, shadowed, bound) => {
-					for (const child of site.children(node)) {
+					const children = [...site.children(node)];
+					for (const [i, child] of children.entries()) {
 						const type = site.type(child);
+						if (i + 1 < children.length && isTaken(child, children[i + 1])) {
+							const declarator = site.field(0, Field.declarations, child);
+							shadowed.add(site.name(site.field(0, Field.id, declarator)));
+							continue;
+						}
 						if (type === NodeType.ReturnStatement) {
 							const argument = site.field(0, Field.argument, child);
 							if (argument === 0) return false;
@@ -6539,6 +6820,13 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						written.returns !== null &&
 						isOwned(optionalBase(written.returns) || written.returns);
 					if (returnsOwned) ownedReturners.add(name);
+					// What is counted is given a reference of its own: its caller lets that go.
+					const returnsCounted =
+						written !== undefined &&
+						written.returns !== null &&
+						(isText(written.returns) ||
+							isCounted(written.returns) ||
+							isBoxed(written.returns));
 					for (let i = 0; i < site.fieldCount(Field.params, fn); i++) {
 						const parameter = site.field(i, Field.params, fn);
 						if (site.type(parameter) !== NodeType.Identifier) continue;
@@ -6556,6 +6844,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					/** @type {Map<string, number>} */
 					const bound = new Map();
 					if (
+						!returnsCounted &&
 						(returned.length > 0 ||
 							collect(body, returned, aliases, shadowed, bound)) &&
 						returned.length > 0
@@ -7212,6 +7501,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				const parentIndex = shift - 1;
 				let frameIndex = -1;
 				let frameSize = level === 0 ? 0 : 8;
+				// Where its frame has those of `closureMarks`.
+				/** @type {number[]} */
+				const marks = [];
 				// Each frame size a closure's frame copy is made with, set once the frame is laid out.
 				/** @type {[ExpressionRef, number][]} */
 				const frameSizes = [];
@@ -8989,7 +9281,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						case NodeType.UnaryExpression:
 							return lowerUnary(node, hint);
 						case NodeType.UpdateExpression:
-							return lowerUpdate(node);
+							return withChange(site.field(0, Field.argument, node), () =>
+								lowerUpdate(node)
+							);
 						case NodeType.BinaryExpression: {
 							const operator = site.textOf(Part.operator, node);
 							const left = site.field(0, Field.left, node);
@@ -11775,7 +12069,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					if (
 						!site.flag(Flag.computed, node) &&
 						site.name(property) === "size" &&
-						keyOf(typeAt(object)) !== null
+						keyOf(optionalBase(typeAt(object)) || typeAt(object)) !== null
 					) {
 						usesTables = true;
 						return {
@@ -13023,14 +13317,141 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
+				 * @param {number} left what is written
+				 * @param {number} node the write
+				 * @param {Lowered} stored its code
+				 * @returns {Lowered} it, a field of a record a dynamic file sees the order of noted
+				 */
+				const withOrder = (left, node, stored) => {
+					if (
+						fieldOrders.size === 0 ||
+						site.type(left) !== NodeType.MemberExpression ||
+						site.flag(Flag.computed, left)
+					) {
+						return stored;
+					}
+					const object = site.field(0, Field.object, left);
+					const held = facts.types.get(rangeKey(site, object)) || "";
+					const type = unwrapped(held) || held;
+					const name = site.name(site.field(0, Field.property, left));
+					const order = fieldOrders.get(type);
+					if (
+						order === undefined ||
+						!order.names.includes(name) ||
+						// One that was there is written, and no other is.
+						site.textOf(Part.operator, node) === "&&="
+					) {
+						return stored;
+					}
+					if (!readsOnly(object)) {
+						throw new Refusal(
+							`a dynamic file sees in which order this object has its fields: name it before \`${name}\` is written`,
+							site.start(left)
+						);
+					}
+					const note = noteOrder(type, () => valueAs(object, held), [name]);
+					if (stored.type === "void") {
+						return {
+							expression: module.block(null, [stored.expression, ...note]),
+							type: "void"
+						};
+					}
+					const wasm = wasmType(stored.type, binaryen);
+					const value = addLocal(wasm);
+					return {
+						...stored,
+						expression: module.block(
+							null,
+							[
+								module.local.set(value, stored.expression),
+								...note,
+								module.local.get(value, wasm)
+							],
+							wasm
+						)
+					};
+				};
+
+				/**
+				 * Writes a field, which a dynamic file sees where it has the same error.
+				 * @param {number} left what is written
+				 * @param {() => Lowered} write lowers the write
+				 * @returns {Lowered} its code and type
+				 */
+				const withChange = (left, write) => {
+					const changes = exposure && exposure.changes;
+					if (
+						changes === undefined ||
+						site.type(left) !== NodeType.MemberExpression ||
+						// What makes one writes it before anything else has it.
+						name.startsWith("strict$")
+					) {
+						return write();
+					}
+					const object = site.field(0, Field.object, left);
+					const held = facts.types.get(rangeKey(site, object)) || "";
+					const type = unwrapped(held) || held;
+					if (
+						(type !== "Error" && !extendsClass(type, "Error")) ||
+						(site.type(object) === NodeType.ThisExpression &&
+							name.endsWith(".constructor"))
+					) {
+						return write();
+					}
+					if (!readsOnly(object)) {
+						throw new Refusal(
+							"a dynamic file may have this error too: name it before a field of it is written",
+							site.start(left)
+						);
+					}
+					const error = addLocal(binaryen.i32);
+					// It runs no code of the program, so no borrow ends by it.
+					const tell = (/** @type {number} */ isWritten) =>
+						callFunction(
+							`${filePrefixes.get(changes)}strict$changed`,
+							[
+								module.local.get(error, binaryen.i32),
+								module.i32.const(isWritten)
+							],
+							binaryen.none
+						);
+					current.code.push(
+						module.local.set(error, valueAs(object, held)),
+						tell(0)
+					);
+					const stored = write();
+					if (stored.type === "void") {
+						return {
+							expression: module.block(null, [stored.expression, tell(1)]),
+							type: "void"
+						};
+					}
+					const wasm = wasmType(stored.type, binaryen);
+					const value = addLocal(wasm);
+					return {
+						...stored,
+						expression: module.block(
+							null,
+							[
+								module.local.set(value, stored.expression),
+								tell(1),
+								module.local.get(value, wasm)
+							],
+							wasm
+						)
+					};
+				};
+
+				/**
 				 * @param {number} node an assignment
 				 * @returns {Lowered} its code and type
 				 */
 				const lowerAssignment = (node) => {
-					const outer = keptBy;
-					const lowered = lowerStore(node);
-					keptBy = outer;
 					const left = site.field(0, Field.left, node);
+					const outer = keptBy;
+					const stored = withChange(left, () => lowerStore(node));
+					keptBy = outer;
+					const lowered = withOrder(left, node, stored);
 					if (
 						site.type(left) === NodeType.Identifier &&
 						lookupLocal(site.name(left))
@@ -18400,6 +18821,47 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				];
 
 				/**
+				 * @param {string} type a record
+				 * @param {() => ExpressionRef} record one
+				 * @param {string[]} names fields written in this order, behind those it has
+				 * @returns {ExpressionRef[]} what notes that, nothing where no dynamic file sees it
+				 */
+				const noteOrder = (type, record, names) => {
+					const order = fieldOrders.get(type);
+					if (order === undefined) return [];
+					usesOrders = true;
+					return names.map((name) =>
+						module.call(
+							NOTE_ORDER,
+							[
+								module.i32.add(record(), module.i32.const(order.offset)),
+								module.i32.const(order.names.indexOf(name) + 1)
+							],
+							binaryen.none
+						)
+					);
+				};
+
+				/**
+				 * @param {string} type a record
+				 * @param {() => ExpressionRef} record a new one
+				 * @param {(() => ExpressionRef) | null} source what it is a copy of, `null` for none
+				 * @returns {ExpressionRef[]} what gives it that one's order, or none
+				 */
+				const startOrder = (type, record, source) => {
+					const order = fieldOrders.get(type);
+					if (order === undefined) return [];
+					const at = (/** @type {() => ExpressionRef} */ of) =>
+						module.i32.add(of(), module.i32.const(order.offset));
+					const bytes = module.i32.const(order.names.length + 1);
+					return [
+						source === null
+							? module.memory.fill(at(record), module.i32.const(0), bytes)
+							: module.memory.copy(at(record), at(source), bytes)
+					];
+				};
+
+				/**
 				 * A counted instance read where it is held, one more holder counted.
 				 * @param {number} node a name or a field holding one, perhaps `null`
 				 * @returns {ExpressionRef} the instance, held once more
@@ -21628,6 +22090,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 											get(made),
 											spread
 										)
+									),
+									...startOrder(
+										base,
+										() => get(made),
+										() => get(held)
 									)
 								])
 							),
@@ -22408,6 +22875,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 											node
 										)
 									),
+								...startOrder(
+									type,
+									() => module.local.get(made, binaryen.i32),
+									() => module.local.get(held, binaryen.i32)
+								),
 								module.local.get(made, binaryen.i32)
 							],
 							binaryen.i32
@@ -22555,6 +23027,16 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 											constant(fieldType, 0)
 								);
 							if (item === undefined && spread !== 0) {
+								if (
+									fieldOrders.has(type) &&
+									isOwned(fieldType) &&
+									!isShared(fieldType)
+								) {
+									throw new Refusal(
+										`a spread has its own copy of \`${name}\`, which JavaScript shares, and a dynamic file sees it: write \`${name}\` after the spread`,
+										site.start(spread)
+									);
+								}
 								const copied = copiedField(
 									fieldType,
 									source,
@@ -22581,6 +23063,27 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 											module.i32.add(get(), module.i32.const(offset)),
 											ownedItem(item, fieldType)
 										)
+							);
+						}
+						if (fieldOrders.has(type)) {
+							const copied = startOrder(
+								type,
+								get,
+								source === -1
+									? null
+									: () => module.local.get(source, binaryen.i32)
+							);
+							code.push(
+								...(absentSource
+									? [
+											module.if(
+												module.local.get(source, binaryen.i32),
+												module.block(null, copied),
+												module.block(null, startOrder(type, get, null))
+											)
+										]
+									: copied),
+								...noteOrder(type, get, [...written.keys()])
 							);
 						}
 						code.push(get());
@@ -22929,6 +23432,20 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							],
 							binaryen.i32
 						);
+					}
+					// What an accessor makes is new, as what a method returns.
+					const getter =
+						site.type(node) === NodeType.MemberExpression
+							? accessorOf(node, "get")
+							: null;
+					const reader =
+						getter === null ? null : methodOf(getter.type, getter.method);
+					if (
+						reader !== null &&
+						!staticReturners.has(reader) &&
+						[...lendersByFile.values()].every((names) => !names.has(reader))
+					) {
+						return lower(node).expression;
 					}
 					const written =
 						site.type(node) === NodeType.NewExpression
@@ -23369,6 +23886,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 										)
 									]
 						);
+						const noted = noteOrder(
+							/** @type {string} */ (writtenType),
+							() => module.local.get(ours, binaryen.i32),
+							[name]
+						);
 						code.push(
 							module.local.set(
 								value,
@@ -23393,7 +23915,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							),
 							optionalBase(given.type) === null
 								? stored
-								: module.if(module.i32.eqz(isAbsent(get(), given.type)), stored)
+								: module.if(
+										module.i32.eqz(isAbsent(get(), given.type)),
+										stored
+									),
+							...noted
 						);
 					}
 					return module.block(null, code);
@@ -23801,6 +24327,24 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
+				 * @param {LiftedClosure} lifted a closure made here
+				 * @returns {ExpressionRef[]} what has it be another function than the last one made here, where a dynamic file may tell
+				 */
+				const newMark = (lifted) => {
+					const at = closureMarks.get(prefix + lifted.name);
+					return at === undefined
+						? []
+						: [
+								module.i32.store(
+									at,
+									4,
+									framePointer(lifted.level),
+									module.i32.const(0)
+								)
+							];
+				};
+
+				/**
 				 * Lifts a closure the function defines to a function of its own,
 				 * which gets the frame; each variable it names declared here gets a slot there.
 				 * @param {number} id its binding, `0` for a callback written in place
@@ -23858,6 +24402,17 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						taken: new Set(),
 						lends: new Map()
 					};
+					if (
+						!name.startsWith("strict$") &&
+						shownFunctions.some(
+							({ parameters }) =>
+								parameters.length >= lifted.signature.parameters.length
+						)
+					) {
+						closureMarks.set(prefix + lifted.name, frameSize);
+						marks.push(frameSize);
+						frameSize += 8;
+					}
 					if (id !== 0) {
 						/** @type {Binding} */
 						const binding = {
@@ -24442,6 +24997,47 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				};
 
 				/**
+				 * @param {number} node where a closure is stored past its function
+				 * @returns {boolean} whether it is by a name that is used as a value again
+				 */
+				const isNamedTwice = (node) => {
+					if (site.type(node) !== NodeType.Identifier) return false;
+					const written = site.name(node);
+					let count = 0;
+					/**
+					 * @param {number} at a node
+					 * @returns {void}
+					 */
+					const search = (at) => {
+						const type = site.type(at);
+						const skipped =
+							type === NodeType.CallExpression
+								? site.field(0, Field.callee, at)
+								: type === NodeType.VariableDeclarator
+									? site.field(0, Field.id, at)
+									: type === NodeType.MemberExpression &&
+										  !site.flag(Flag.computed, at)
+										? site.field(0, Field.property, at)
+										: type === NodeType.Property
+											? site.field(0, Field.key, at)
+											: 0;
+						if (type === NodeType.Identifier && site.name(at) === written) {
+							count++;
+						}
+						for (const child of site.children(at)) {
+							if (
+								child !== 0 &&
+								(child !== skipped || site.type(child) !== NodeType.Identifier)
+							) {
+								search(child);
+							}
+						}
+					};
+					search(site.field(0, Field.body, fn));
+					return count > 1;
+				};
+
+				/**
 				 * What a closure stored past its function captured, made its own, as
 				 * Rust's `move ||` takes it: a string gets a reference of its own, an
 				 * owner moves in when the closure says `Move<F>`; else the closure may
@@ -24716,10 +25312,14 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					if (repeated && lifted.consumes.size > 0) runsOnce(node);
 					useReads(lifted, node);
 					if (!moved) {
-						return packFunction(
+						const given = packFunction(
 							tableIndexOf(valueTarget(lifted, wanted)),
 							framePointer(lifted.level)
 						);
+						const made = lifted.isCallback ? newMark(lifted) : [];
+						return made.length === 0
+							? given
+							: module.block(null, [...made, given], binaryen.i64);
 					}
 					// Stored past its function, as Rust's `move` closure: its own copy of the
 					// frame, what it captured copied in, freed when its last holder lets go.
@@ -24731,7 +25331,21 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					}
 					const usesThis = readsThis(lifted);
 					if (usesThis) checkKeptThis(node);
-					if (lifted.reads.size === 0 && !usesThis) {
+					// One a dynamic file may see is told from another by its frame.
+					const isSeen =
+						shownFunctions.length > 0 &&
+						isAmong(
+							shownFunctions,
+							/** @type {string} */ (unwrapped(wanted || null))
+						);
+					const capturesNothing = lifted.reads.size === 0 && !usesThis;
+					if (isSeen && isNamedTwice(node)) {
+						throw new Refusal(
+							`a dynamic file would see two functions: \`${site.name(node)}\` is used as a value elsewhere too, so write it in place, or declare it at the top level`,
+							site.start(node)
+						);
+					}
+					if (capturesNothing && !isSeen) {
 						return packFunction(
 							tableIndexOf(valueTarget(lifted, wanted)),
 							module.i32.const(0)
@@ -24782,14 +25396,18 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									module.local.get(block, binaryen.i32),
 									module.i32.const(1)
 								),
-								module.memory.copy(
-									module.i32.add(
-										module.local.get(block, binaryen.i32),
-										module.i32.const(KEPT_FRAME)
-									),
-									framePointer(lifted.level),
-									copied
-								),
+								...(capturesNothing
+									? []
+									: [
+											module.memory.copy(
+												module.i32.add(
+													module.local.get(block, binaryen.i32),
+													module.i32.const(KEPT_FRAME)
+												),
+												framePointer(lifted.level),
+												copied
+											)
+										]),
 								...taken,
 								packFunction(
 									index,
@@ -25497,7 +26115,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							(arg, i) =>
 								loan.at >= site.start(arg) &&
 								loan.at < site.end(arg) &&
-								exposedClasses.has(
+								isExposed(
 									unwrapped(calledSignature.parameters[i]) ||
 										String(calledSignature.parameters[i])
 								)
@@ -26810,7 +27428,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						case NodeType.EmptyStatement:
 							break;
 						case NodeType.FunctionDeclaration:
-							lowerClosure(site.field(0, Field.id, node), node);
+							current.code.push(
+								...newMark(lowerClosure(site.field(0, Field.id, node), node))
+							);
 							break;
 						case NodeType.VariableDeclaration: {
 							const count = site.fieldCount(Field.declarations, node);
@@ -26880,7 +27500,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 									site.type(init) === NodeType.ArrowFunctionExpression ||
 									site.type(init) === NodeType.FunctionExpression
 								) {
-									lowerClosure(id, init);
+									current.code.push(...newMark(lowerClosure(id, init)));
 									if (declaresOnce(node, 0)) markOnce(site.name(id));
 									continue;
 								}
@@ -27961,6 +28581,9 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							)
 						),
 						module.if(module.i32.eqz(pointer()), module.unreachable()),
+						...marks.map((at) =>
+							module.i32.store(at, 4, pointer(), module.i32.const(0))
+						),
 						...(level === 0
 							? tree.thisOffset === -1
 								? []
@@ -27986,6 +28609,16 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				const relooperBlocks = blocks.map((block) => {
 					const { terminator } = block;
 					const code = [...block.code];
+					// The relooper joins equal targets and drops the test between them.
+					if (
+						terminator !== null &&
+						terminator.kind === "branch" &&
+						hasEffects(binaryen, terminator.condition)
+					) {
+						const tested = addLocal(binaryen.i32);
+						code.push(module.local.set(tested, terminator.condition));
+						terminator.condition = module.local.get(tested, binaryen.i32);
+					}
 					if (terminator !== null && terminator.kind === "return") {
 						let value = terminator.value;
 						// A closure writes back what it captured; a function frees its frame.
@@ -29044,7 +29677,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		for (const signature of Object.values(exports)) {
 			share(/** @type {string} */ (signature.returns));
 			for (const type of signature.parameters) {
-				keptTypes.add(/** @type {string} */ (type));
+				givenTypes.add(/** @type {string} */ (type));
 				share(/** @type {string} */ (type));
 			}
 			if (exposure !== undefined) {
@@ -29056,6 +29689,11 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				? undefined
 				: {
 						classes: exposeClasses(),
+						lists: exposeLists(),
+						orders: new Map(
+							[...fieldOrders].map(([type, { offset }]) => [type, offset])
+						),
+						marks: closureMarks,
 						methods: exposeMethods(),
 						lenders: lendersByFile,
 						values: valueFunctions
@@ -29158,6 +29796,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		events = [];
 		addTypeOnlyBodies();
 		if (usesToInt32) addToInt32(module, binaryen);
+		if (usesOrders) addOrderNote(module, binaryen);
 		if (usesArrayHelpers) addArrayHelpers(module, binaryen);
 		if (usesFind) addFindHelpers(module, binaryen);
 		if (usesScanClass) addScanClass(module, binaryen);
@@ -29201,6 +29840,51 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 					)
 				);
 				module.addFunctionExport(reader, reader);
+			}
+			// For one that leaves as a dynamic error, and may leave or come back again.
+			if (programShared.has("Error")) {
+				const at = classIds.has("Error") ? 4 : 0;
+				const error = () => module.local.get(0, binaryen.i32);
+				const count = () => module.i32.load(at, 4, error());
+				module.addFunction(
+					"ironclad.error.isKept",
+					binaryen.i32,
+					binaryen.i32,
+					[],
+					module.i32.gt_s(count(), module.i32.const(1))
+				);
+				module.addFunctionExport(
+					"ironclad.error.isKept",
+					"ironclad.error.isKept"
+				);
+				module.addFunction(
+					"ironclad.error.retain",
+					binaryen.i32,
+					binaryen.none,
+					[],
+					module.i32.store(
+						at,
+						4,
+						error(),
+						module.i32.add(count(), module.i32.const(1))
+					)
+				);
+				module.addFunctionExport(
+					"ironclad.error.retain",
+					"ironclad.error.retain"
+				);
+			} else if (programStatic.has("Error")) {
+				module.addFunction(
+					"ironclad.error.isKept",
+					binaryen.i32,
+					binaryen.i32,
+					[],
+					module.i32.const(1)
+				);
+				module.addFunctionExport(
+					"ironclad.error.isKept",
+					"ironclad.error.isKept"
+				);
 			}
 			module.addFunction(
 				"ironclad.error.release",
@@ -29251,6 +29935,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 		events = [];
 		if (counted.length > 0) {
 			addFunctionCounts(module, binaryen, keptClosures);
+			if (shownFunctions.length > 0) {
+				module.addFunctionExport(FUNCTION_RETAIN, FUNCTION_RETAIN);
+				module.addFunctionExport(FUNCTION_RELEASE, FUNCTION_RELEASE);
+			}
 		}
 		if (uncounted.length > 0) {
 			module.addFunction(
@@ -29315,7 +30003,15 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			// A borrow only a dynamic function calling back ends is checked as it runs.
 			const alone = checkStates(runs, true);
 			const ended = borrows.conflicts.filter(({ event }) => event !== -1);
-			const writers = exportsRunning(ended.flatMap(alone.writersOf));
+			const mayEnd = handlePlaces();
+			/** @type {Set<string>} */
+			const ending = new Set();
+			for (const conflict of ended) {
+				for (const name of exportsRunning(alone.writersOf(conflict))) {
+					if (mayEnd(conflict.state, name)) ending.add(name);
+				}
+			}
+			const writers = [...ending];
 			// What the collector runs cannot be refused.
 			if (writers.every((name) => !name.startsWith("ironclad."))) {
 				guarded.holders = exportsRunning(ended.map(({ loan }) => loan.owner));

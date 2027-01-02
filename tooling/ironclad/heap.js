@@ -27,14 +27,14 @@ const UNTOUCHED = 316;
 const REGION = 348;
 // Where the state of `dynamic/cells.js` starts, up to the heap.
 const DYNAMIC_STATE = 352;
-const HEAP_START = 640;
+const HEAP_START = 656;
 // A block's header: its size class, or for a region's block the chunk
 // holding it; then whether it is allocated, the low bit. A region's and a huge
 // block keep their size above that bit, and a free huge one the next after it.
 const HEADER = 8;
 const ALLOCATED = 1;
-// No size has it: a large block's is a multiple of 8, doubled.
-const MARKED = 2;
+// No size has the two bits above it, which `markBlock` sets: a large block's is
+// a multiple of 8, doubled.
 // A region's chunk: its live count and bump pointer, then its blocks.
 const CHUNK_SIZE = 65536;
 const CHUNK_HEADER = 8;
@@ -340,20 +340,22 @@ function blockSize(address) {
 /**
  * Marks a block until it is given back: one that takes its place has no mark.
  * @param {i32} address what `allocate` returned, no more than `CLASS_LIMIT` bytes
+ * @param {i32} mark the bit to mark it with, 2 or 4
  * @returns {void}
  */
-function markBlock(address) {
+function markBlock(address, mark) {
 	const word = address - HEADER + 4;
-	store32(word, load32(word) | MARKED);
+	store32(word, load32(word) | mark);
 }
 
 /**
  * @param {i32} address where a block `markBlock` marked was
+ * @param {i32} mark the mark it has
  * @returns {boolean} whether that one is still there
  */
-function isMarked(address) {
+function isMarked(address, mark) {
 	const word = load32(address - HEADER + 4);
-	return (word & (ALLOCATED | MARKED)) === (ALLOCATED | MARKED);
+	return (word & (ALLOCATED | mark)) === (ALLOCATED | mark);
 }
 
 /**

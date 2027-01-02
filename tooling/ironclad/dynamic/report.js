@@ -339,11 +339,14 @@ const crossingOf = (files) => {
 	for (const [place, facts] of checked.entries()) {
 		surface.learn(facts, strict.get(files[place]));
 	}
-	const isRefused = (/** @type {string} */ name) =>
-		surface.refusedClass(
-			name,
-			checked[/** @type {number} */ (surface.declared.get(name))]
-		) !== "";
+	surface.finishLearning();
+	const isRefused = (/** @type {string} */ name) => {
+		const place = surface.declared.get(name);
+		// An array a strict instance has is of no class a file declares.
+		return (
+			place !== undefined && surface.refusedClass(name, checked[place]) !== ""
+		);
+	};
 	for (const [place, { file }] of units.entries()) {
 		/** @type {Set<string>} */
 		const names = new Set();
@@ -361,7 +364,12 @@ const crossingOf = (files) => {
 		for (const [name, own] of declared) {
 			const signature = facts.signatures.get(name);
 			if (signature === undefined || signature.thisType !== undefined) continue;
-			const shape = surface.shapeOf(signature, own, place);
+			const shape = surface.shapeOf(
+				signature,
+				own,
+				place,
+				name.slice(name.lastIndexOf(".") + 1).replace(/^\w+:/, "")
+			);
 			if (
 				typeof shape !== "string" &&
 				[shape.returns, ...shape.parameters].every(

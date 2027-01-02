@@ -29,7 +29,7 @@ const {
 	optionalBase
 } = require("../type-text");
 const { INTRINSICS } = require("./intrinsics");
-const { INTEGERS } = require("./surface");
+const { FIELD_ORDER, INTEGERS, LIST_KINDS, VIEW_KINDS } = require("./surface");
 
 /** @typedef {import("binaryen").default.Module} BinaryenModule */
 /** @typedef {number} ExpressionRef */
@@ -87,12 +87,26 @@ const UNREADABLE = BigInt("0x7ff4000000000005");
 const STRICT_DEPTH = 524;
 const RECORD_ADDRESS = 0;
 const RECORD_KIND = 8;
+// `PAUSED_COPIES` of `cells.js`.
+const PAUSED_COPIES = 644;
 // `ABSENT_FUNCTION` of `compile.js`.
 const ABSENT_FUNCTION = BigInt(-1);
 // The functions strict code passes as values.
 const VALUES = "ironclad.table";
 // A closure an adapter of `surface.js` makes, and what calls a top-level function.
 const ADAPTED_REGEXP = /(?:^|:)strict\$(?:read)?\d+~callback@/;
+// As `compile.js` names what counts a holder more and one fewer, and a kind of `instances.js`.
+const FUNCTION_RETAIN = "ironclad.function.retain";
+const FUNCTION_RELEASE = "ironclad.function.release";
+const FUNCTION_KINDS = 1000000;
+// What `STRICT_CROSSED` is asked for: see `library/strict.js`.
+const STORED = 2;
+const SETTLED = 3;
+const KEPT = 4;
+// The last error dynamic code threw into strict code, until such code runs again.
+const PENDING = "strict$pending";
+// One strict code keeps, whose frame counts its holders.
+const KEPT_REGEXP = /~kept$/;
 const TOP_LEVEL_REGEXP = /^[^@]*~value(?:\+\d+)?$/;
 // Whether a closure is only asked which dynamic function it calls, and the answer.
 const IS_ASKING = "strict$isAsking";
@@ -135,6 +149,9 @@ class CrossingWriter {
 		this.tag = tag;
 		/** @type {string | null} */
 		this.strictTag = strictTag;
+		// Whether strict code may have an error still that leaves it.
+		this.keepsErrors =
+			boundary.sharesErrors && names.has("ironclad.error.isKept");
 		const { exposed, trapped, imports, guarded } = compiled;
 		// The exports that borrow what one that a dynamic function calls may change.
 		/** @type {Set<string>} */
@@ -223,6 +240,15 @@ class CrossingWriter {
 	 */
 	numberValue(value) {
 		return this.module.i64.reinterpret(this.module.f64.const(value));
+	}
+
+	/**
+	 * @param {ExpressionRef} value an `i32`
+	 * @returns {ExpressionRef} it as a dynamic value
+	 */
+	numberOf(value) {
+		const { module } = this;
+		return module.i64.reinterpret(module.f64.convert_s.i32(value));
 	}
 
 	/**
@@ -383,8 +409,26 @@ class CrossingWriter {
 			const isOther = this.kindsOf(type)
 				.map(([, each]) => module.i32.ne(kind(), this.int(each)))
 				.reduce((left, right) => module.i32.and(left, right));
+			const view = VIEW_KINDS.get(type);
+			const isLent =
+				crossing.mode === "borrow" || crossing.mode === "borrowMut";
 			step = module.block(null, [
 				module.local.set(record, this.call("recordOf", [given()], i32)),
+				...(view === undefined
+					? []
+					: [
+							module.if(
+								module.i32.eqz(held()),
+								module.local.set(
+									record,
+									this.call(
+										"lendView",
+										[given(), this.int(view), this.int(isLent ? 0 : 1)],
+										i32
+									)
+								)
+							)
+						]),
 				module.if(module.if(held(), isOther, this.int(1)), fail),
 				module.local.set(into, module.i32.load(RECORD_ADDRESS, 4, held()))
 			]);
@@ -435,6 +479,23 @@ class CrossingWriter {
 	 * @returns {[number | null, number, ExposedClass][]} it and each class that extends it: what its instances start with, its number, and what the strict compiler says of it
 	 */
 	kindsOf(name) {
+		const { lists } = this.boundary;
+		const number = VIEW_KINDS.get(name) || LIST_KINDS + lists.indexOf(name);
+		if (number >= LIST_KINDS || VIEW_KINDS.has(name)) {
+			return [
+				[
+					null,
+					number,
+					{
+						drop: "",
+						members: [],
+						holders: null,
+						isStatic: false,
+						fields: new Map()
+					}
+				]
+			];
+		}
 		const { classes } = this.exposed;
 		return classes[name].members.map(([member, id]) => [
 			id,
@@ -611,6 +672,114 @@ class CrossingWriter {
 	}
 
 	/**
+	 * Adds what notes the last error dynamic code threw, if strict code has it
+	 * still, as dynamic code runs again.
+	 * @returns {void}
+	 */
+	addSettle() {
+		const { module, binaryen } = this;
+		const { i32, none } = binaryen;
+		module.addGlobal(PENDING, i32, true, this.int(0));
+		this.addFunction("strict$settle", [], none, () => {
+			const at = this.addLocal(i32);
+			return [
+				module.local.set(at, module.global.get(PENDING, i32)),
+				module.global.set(PENDING, this.int(0)),
+				module.if(
+					this.call("isSharedError", [module.local.get(at, i32)], i32),
+					module.drop(
+						this.callHook("STRICT_CROSSED", [
+							this.numberOf(module.local.get(at, i32)),
+							this.numberValue(SETTLED)
+						])
+					)
+				)
+			];
+		});
+	}
+
+	/**
+	 * @returns {ExpressionRef[]} what goes where dynamic code is about to run
+	 */
+	settle() {
+		const { module, binaryen, boundary } = this;
+		return boundary.imported.length === 0
+			? []
+			: [
+					module.if(
+						module.global.get(PENDING, binaryen.i32),
+						module.call("strict$settle", [], binaryen.none)
+					)
+				];
+	}
+
+	/**
+	 * @param {number} text a local
+	 * @param {string} part `name` or `message`
+	 * @returns {ExpressionRef} that of the strict error a function is given first, as a value
+	 */
+	readError(text, part) {
+		const { module, binaryen } = this;
+		const { i32, i64 } = binaryen;
+		return module.block(
+			null,
+			[
+				module.local.set(
+					text,
+					this.call(`ironclad.error.${part}`, [module.local.get(0, i32)], i32)
+				),
+				this.retain(text),
+				this.call("fromText", [module.local.get(text, i32)], i64)
+			],
+			i64
+		);
+	}
+
+	/**
+	 * Adds what is asked before strict code writes a field of an error, and told
+	 * after: dynamic code may have it too.
+	 * @param {string} own the import strict code calls for that
+	 * @returns {void}
+	 */
+	addChanges(own) {
+		const { module, binaryen, boundary } = this;
+		const { i32, none } = binaryen;
+		module.removeFunction(own);
+		this.addFunction(own, [i32, i32], none, () => {
+			const error = () => module.local.get(0, i32);
+			const text = this.addLocal(i32);
+			return [
+				module.if(
+					module.i32.eqz(this.call("isSharedError", [error()], i32)),
+					module.return()
+				),
+				module.if(
+					module.local.get(1, i32),
+					module.block(null, [
+						...(boundary.tellsErrors
+							? [this.call("strict$tell", [error()], none)]
+							: []),
+						module.drop(
+							this.callHook("STRICT_CHANGED", [
+								this.numberOf(error()),
+								this.readError(text, "name"),
+								this.readError(text, "message")
+							])
+						)
+					]),
+					module.if(
+						module.i64.ne(
+							this.callHook("STRICT_CHANGED", [this.numberOf(error())]),
+							this.word(FALSE | BigInt(1))
+						),
+						this.call("strict$refuse", [], none)
+					)
+				)
+			];
+		});
+	}
+
+	/**
 	 * Adds the function that throws a strict error as a dynamic one, and lets it go.
 	 * @returns {void}
 	 */
@@ -623,40 +792,69 @@ class CrossingWriter {
 			const value = this.addLocal(i64);
 			const release = () =>
 				this.call("ironclad.error.release", [error()], none);
-			const read = (/** @type {string} */ part) =>
-				module.block(
-					null,
-					[
-						module.local.set(
-							text,
-							this.call(`ironclad.error.${part}`, [error()], i32)
-						),
-						this.retain(text),
-						this.call("fromText", [module.local.get(text, i32)], i64)
-					],
-					i64
-				);
+			const read = (/** @type {string} */ part) => this.readError(text, part);
 			/** @type {ExpressionRef[]} */
 			const steps = [];
+			const isKept = () =>
+				this.keepsErrors
+					? this.call("ironclad.error.isKept", [error()], i32)
+					: this.int(0);
+			// One that came in has been marked, as has one strict code still has.
+			const isShared = boundary.imported.length > 0 || this.keepsErrors;
 			if (boundary.imported.length > 0) {
-				const place = () => this.int(INTRINSICS.STRICT_CROSSED);
+				// The one that leaves is given back as it is.
 				steps.push(
 					module.if(
-						this.call("strict$isCrossed", [error()], i32),
+						module.i32.eq(module.global.get(PENDING, i32), error()),
+						module.global.set(PENDING, this.int(0))
+					),
+					...this.settle()
+				);
+			}
+			if (isShared) {
+				steps.push(
+					module.if(
+						this.call("isSharedError", [error()], i32),
 						module.block(null, [
-							module.local.set(value, this.call("intrinsic", [place()], i64)),
-							this.call("setIntrinsic", [place(), this.word(UNDEFINED)], none),
+							module.local.set(
+								value,
+								this.callHook("STRICT_CROSSED", [
+									this.numberOf(error()),
+									this.numberOf(isKept())
+								])
+							),
 							release(),
 							module.throw(this.tag, [module.local.get(value, i64)])
 						])
 					)
 				);
 			}
+			if (boundary.tellsErrors) {
+				steps.push(this.call("strict$tell", [error()], none));
+			}
 			steps.push(
 				module.local.set(
 					value,
 					this.callHook("STRICT_ERROR", [read("name"), read("message")])
 				),
+				...(this.keepsErrors
+					? [
+							module.if(
+								isKept(),
+								module.block(null, [
+									this.call("markError", [error()], none),
+									module.local.set(
+										value,
+										this.callHook("STRICT_CROSSED", [
+											this.numberOf(error()),
+											this.numberValue(KEPT),
+											module.local.get(value, i64)
+										])
+									)
+								])
+							)
+						]
+					: []),
 				release(),
 				module.throw(this.tag, [module.local.get(value, i64)])
 			);
@@ -702,8 +900,20 @@ class CrossingWriter {
 		 * @returns {ExpressionRef[]} the function's body
 		 */
 		const write = () => {
+			// A typed array may be a copy for this call, which ends whatever happens.
+			const copied = parameters.some(
+				({ type, mode }) =>
+					VIEW_KINDS.has(type) && (mode === "borrow" || mode === "borrowMut")
+			)
+				? this.addLocal(i32)
+				: -1;
+			const endCopies = () =>
+				copied === -1
+					? []
+					: [this.call("endCopies", [module.local.get(copied, i32)], none)];
 			const busy = (/** @type {number} */ index, /** @type {number} */ what) =>
 				module.block(null, [
+					...endCopies(),
 					module.drop(
 						this.callHook("STRICT_BUSY", [
 							this.numberValue(number),
@@ -729,16 +939,22 @@ class CrossingWriter {
 					crossing,
 					i + first,
 					held[i],
-					module.drop(
-						this.callHook("STRICT_MISMATCH", [
-							this.numberValue(number),
-							this.numberValue(i),
-							module.local.get(i + first, i64)
-						])
-					),
+					module.block(null, [
+						...endCopies(),
+						module.drop(
+							this.callHook("STRICT_MISMATCH", [
+								this.numberValue(number),
+								this.numberValue(i),
+								module.local.get(i + first, i64)
+							])
+						)
+					]),
 					records[i]
 				)
 			);
+			if (copied !== -1) {
+				steps.unshift(module.local.set(copied, this.call("lastCopy", [], i32)));
+			}
 			if (this.writers.has(name)) {
 				steps.unshift(module.if(holding(), busy(0, IS_HELD)));
 			}
@@ -882,14 +1098,23 @@ class CrossingWriter {
 						module.block(null, [
 							module.local.set(error, module.i32.pop()),
 							...releases(),
+							...endCopies(),
 							module.call("strict$exit", [module.local.get(error, i32)], none),
 							module.unreachable()
 						])
 					]
 				);
 			}
-			steps.push(call, ...releases(), this.leave(returns, result, !isLent));
-			return steps;
+			steps.push(call, ...this.settle(), ...releases());
+			const left = this.leave(returns, result, !isLent);
+			if (copied === -1) return [...steps, left];
+			const given = this.addLocal(i64);
+			return [
+				...steps,
+				module.local.set(given, left),
+				...endCopies(),
+				module.local.get(given, i64)
+			];
 		};
 		const taken = Array.from({ length: parameters.length + first }, () => i64);
 		this.addFunction(own, taken, i64, write);
@@ -1134,12 +1359,16 @@ class CrossingWriter {
 		/** @type {number[]} */
 		const adapted = [];
 		/** @type {number[]} */
+		const kept = [];
+		/** @type {number[]} */
 		const topLevel = [];
 		/** @type {[number, number][]} */
 		const declared = [];
 		for (const [i, name] of values.entries()) {
 			if (ADAPTED_REGEXP.test(name)) {
 				adapted.push(i);
+			} else if (KEPT_REGEXP.test(name)) {
+				kept.push(i);
 			} else if (TOP_LEVEL_REGEXP.test(name)) {
 				const own = known.get(name.replace(/~value(?:\+\d+)?$/, ""));
 				if (own === undefined) topLevel.push(i);
@@ -1166,6 +1395,60 @@ class CrossingWriter {
 			],
 			i64
 		);
+		for (const [i, name] of values.entries()) {
+			const at = this.exposed.marks.get(name.replace(/~value(?:\+\d+)?$/, ""));
+			if (at === undefined) continue;
+			made = module.if(
+				module.i32.eq(index(), this.int(i)),
+				module.block(
+					null,
+					[
+						module.local.set(
+							lent,
+							module.i32.add(module.local.get(lent, i32), this.int(1))
+						),
+						this.callHook("STRICT_LEND", [
+							this.numberValue(/** @type {number} */ (number)),
+							asNumber(index()),
+							asNumber(module.i32.wrap(value())),
+							asNumber(module.i32.add(module.i32.wrap(value()), this.int(at)))
+						])
+					],
+					i64
+				),
+				made
+			);
+		}
+		if (kept.length > 0) {
+			const frame = () => module.i32.wrap(value());
+			const shown = this.addLocal(i64);
+			made = module.if(
+				isOneOf(kept),
+				module.block(
+					null,
+					[
+						module.local.set(shown, this.call("shownAt", [frame()], i64)),
+						module.if(
+							module.i64.eq(module.local.get(shown, i64), this.word(UNDEFINED)),
+							module.block(null, [
+								this.call(FUNCTION_RETAIN, [value()], binaryen.none),
+								module.local.set(
+									shown,
+									this.callHook("STRICT_GIVE", [
+										this.numberValue(/** @type {number} */ (number)),
+										asNumber(index()),
+										asNumber(frame())
+									])
+								)
+							])
+						),
+						module.local.get(shown, i64)
+					],
+					i64
+				),
+				made
+			);
+		}
 		if (topLevel.length > 0) {
 			made = module.if(
 				isOneOf(topLevel),
@@ -1268,15 +1551,66 @@ class CrossingWriter {
 						])
 					)
 				),
+				// Only a program that can give one away counts them.
+				...(this.names.has(FUNCTION_RELEASE)
+					? [
+							module.if(
+								module.i32.ge_s(get(0), this.int(FUNCTION_KINDS)),
+								module.block(null, [
+									this.call(
+										FUNCTION_RELEASE,
+										[
+											module.i64.or(
+												module.i64.shl(
+													module.i64.extend_u(
+														module.i32.sub(get(0), this.int(FUNCTION_KINDS))
+													),
+													this.word(BigInt(32))
+												),
+												module.i64.extend_u(get(1))
+											)
+										],
+										none
+									),
+									module.return()
+								])
+							)
+						]
+					: []),
+				...boundary.lists.map((type, place) =>
+					module.if(
+						module.i32.eq(get(0), this.int(LIST_KINDS + place)),
+						module.block(null, [
+							this.call(exposed.lists[type], [get(1)], none),
+							module.return()
+						])
+					)
+				),
 				module.unreachable()
 			]);
 			return;
 		}
 		this.addFunction(own, [i32, i32, i32], i64, () => {
+			const orders = boundary.fields.flatMap(({ className, name }, field) => {
+				const offset =
+					name === FIELD_ORDER ? exposed.orders.get(className) : undefined;
+				return offset === undefined
+					? []
+					: module.if(
+							module.i32.eq(get(0), this.int(field)),
+							module.return(
+								module.i64.extend_u(module.i32.add(get(1), this.int(offset)))
+							)
+						);
+			});
 			const known = boundary.fields.flatMap(
 				({ className, name, crossing }, field) => {
-					const placed = exposed.classes[className].fields.get(name);
-					return crossing === null || placed === undefined
+					if (crossing === null) return [];
+					const placed =
+						className === ""
+							? { offset: 0 }
+							: exposed.classes[className].fields.get(name);
+					return placed === undefined
 						? []
 						: { crossing, field, offset: placed.offset };
 				}
@@ -1328,7 +1662,7 @@ class CrossingWriter {
 					module.return(this.leave(crossing, into, false, [get(2), offset]))
 				]);
 			}
-			return [module.block("other", [body]), this.word(UNREADABLE)];
+			return [module.block("other", [body]), ...orders, this.word(UNREADABLE)];
 		});
 	}
 
@@ -1504,8 +1838,12 @@ class CrossingWriter {
 	 * @param {string} own the import it takes the place of
 	 * @returns {void}
 	 */
-	addImported({ parameters, returns, isCallback, hasGlue, asks }, number, own) {
-		const { module, binaryen } = this;
+	addImported(
+		{ parameters, returns, isCallback, hasGlue, asks, isHook },
+		number,
+		own
+	) {
+		const { module, binaryen, boundary } = this;
 		const { i32, i64, none } = binaryen;
 		module.removeFunction(own);
 		if (asks !== undefined) {
@@ -1528,6 +1866,8 @@ class CrossingWriter {
 				const value = this.addLocal(i64);
 				const name = this.addLocal(i64);
 				const message = this.addLocal(i64);
+				const error = this.addLocal(i32);
+				const strictTag = /** @type {string} */ (this.strictTag);
 				const frame = () => module.local.get(top, i32);
 				const thrown = () => module.local.get(value, i64);
 				const setTop = (/** @type {number} */ bytes) =>
@@ -1659,7 +1999,16 @@ class CrossingWriter {
 						module.local.set(opened, this.int(loans.indexOf(loan) + 1))
 					];
 				};
+				const paused =
+					(boundary.exposure.views || []).length > 0 ? this.addLocal(i32) : -1;
+				const resume = () =>
+					paused === -1
+						? []
+						: [
+								this.call("resumeCopies", [module.local.get(paused, i32)], none)
+							];
 				const attempt = module.block(null, [
+					...(paused === -1 ? [] : [this.call("pauseCopies", [], none)]),
 					// The arguments are the frame: what it calls keeps them alive.
 					...(hasGlue
 						? [
@@ -1707,6 +2056,7 @@ class CrossingWriter {
 					setTop(8),
 					...endLoans(),
 					setTop(0),
+					...resume(),
 					...(result === -1
 						? []
 						: [
@@ -1767,7 +2117,16 @@ class CrossingWriter {
 								)
 							]
 						: []),
+					...(isHook === true ? [] : this.settle()),
 					module.local.set(top, module.i32.load(0, 4, this.int(STACK_TOP))),
+					...(paused === -1
+						? []
+						: [
+								module.local.set(
+									paused,
+									module.i32.load(0, 4, this.int(PAUSED_COPIES))
+								)
+							]),
 					module.try(
 						"",
 						attempt,
@@ -1779,26 +2138,86 @@ class CrossingWriter {
 								setTop(8),
 								...endLoans(),
 								setTop(0),
-								this.call(
-									"setIntrinsic",
-									[this.int(INTRINSICS.STRICT_CROSSED), thrown()],
-									none
-								),
+								...resume(),
 								module.drop(this.call("protect", [thrown()], i32)),
 								describe(name, NAME),
+								...(this.keepsErrors
+									? [
+											// A number is where strict code has it already.
+											module.if(
+												module.f64.eq(
+													module.f64.reinterpret(module.local.get(name, i64)),
+													module.f64.reinterpret(module.local.get(name, i64))
+												),
+												module.block(null, [
+													module.local.set(
+														error,
+														module.i32.trunc_s_sat.f64(
+															module.f64.reinterpret(
+																module.local.get(name, i64)
+															)
+														)
+													),
+													...(this.names.has("ironclad.error.retain")
+														? [
+																this.call(
+																	"ironclad.error.retain",
+																	[module.local.get(error, i32)],
+																	none
+																)
+															]
+														: []),
+													setTop(0),
+													module.throw(strictTag, [
+														module.local.get(error, i32)
+													])
+												])
+											)
+										]
+									: []),
 								describe(message, MESSAGE),
-								setTop(0),
-								this.call(
-									"strict$throw",
-									[name, message].map((text) =>
+								module.local.set(
+									error,
+									module.try(
+										"",
 										this.call(
-											"countedTextOf",
-											[module.local.get(text, i64)],
+											"strict$make",
+											[name, message].map((text) =>
+												this.call(
+													"countedTextOf",
+													[module.local.get(text, i64)],
+													i32
+												)
+											),
 											i32
-										)
-									),
-									none
+										),
+										[strictTag],
+										[
+											module.block(
+												null,
+												[
+													module.local.set(error, module.i32.pop()),
+													setTop(0),
+													module.throw(strictTag, [
+														module.local.get(error, i32)
+													])
+												],
+												i32
+											)
+										]
+									)
 								),
+								this.call("markError", [module.local.get(error, i32)], none),
+								module.global.set(PENDING, module.local.get(error, i32)),
+								module.drop(
+									this.callHook("STRICT_CROSSED", [
+										this.numberOf(module.local.get(error, i32)),
+										this.numberValue(STORED),
+										thrown()
+									])
+								),
+								setTop(0),
+								module.throw(strictTag, [module.local.get(error, i32)]),
 								module.unreachable()
 							])
 						]
@@ -1880,12 +2299,17 @@ const linkBoundary = (module, binaryen, boundary, tag, compiled) => {
 	if (writer.holders.size > 0) {
 		module.addGlobal(HOLDING, binaryen.i32, true, module.i32.const(0));
 	}
+	if (boundary.imported.length > 0) writer.addSettle();
 	if (strictTag !== null) writer.addErrorExit();
 	for (const { from, base, name } of imports) {
 		if (from === EXTERNAL_MODULE) {
 			const [, declared] = /** @type {RegExpExecArray} */ (
 				/([^:]*)$/.exec(base)
 			);
+			if (declared === "strict$changed") {
+				writer.addChanges(name);
+				continue;
+			}
 			if (declared === "dropInstance" || declared === "readInstance") {
 				writer.addAdapter(name, declared === "readInstance");
 				continue;

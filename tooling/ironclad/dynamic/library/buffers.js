@@ -278,6 +278,11 @@ const transfer = (value, length, keepsMaximum, name) => {
 			: toIndex(length, "Invalid array buffer length");
 	checkAttached(buffer, name);
 	checkMutable(buffer, name);
+	if (!runtime.freeView(buffer)) {
+		throw new TypeError(
+			"Cannot detach an ArrayBuffer whose typed array strict code has"
+		);
+	}
 	const maximum = keepsMaximum ? runtime.bufferMaximum(buffer) : -1;
 	if (maximum !== -1 && count > maximum) {
 		throw new RangeError("Invalid array buffer length");

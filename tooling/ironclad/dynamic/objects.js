@@ -3578,7 +3578,7 @@ function revokeProxy(proxy) {
 /**
  * Has every operation on an object throw, as one on a revoked proxy does:
  * strict code has it. What it holds stays, for `unlockObject`.
- * @param {i64} value an object, no function and no proxy
+ * @param {i64} value an object, no function
  * @param {i64} message what the error says, a string
  * @returns {void}
  */
@@ -3730,6 +3730,7 @@ module.exports = {
 	newProxy,
 	objectFlags,
 	ownKeys,
+	ownShape,
 	preventExtensions,
 	protect,
 	protectFour,

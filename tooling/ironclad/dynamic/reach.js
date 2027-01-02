@@ -149,6 +149,9 @@ const OPTIONAL = new Set([
 	"SET_ITERATOR_PROTOTYPE",
 	"SET_SIZE",
 	"SET_VALUES",
+	"STRICT_LIST",
+	"STRICT_ORDER",
+	"STRICT_VIEW",
 	"UNCAUGHT",
 	"VIEW_LENGTH_ACCESSOR",
 	"VIEW_VALUES",
@@ -174,6 +177,9 @@ const PLACE_GOES_WITH = {
 	HOOK_TRACE: "stacks.js:takeStack",
 	REGEXP_METHODS: "regexps.js:prototype",
 	REGEXP_SAMPLE: "regexps.js:prototype",
+	STRICT_LIST: "strict-values.js:listPlans",
+	STRICT_ORDER: "strict-values.js:noteOrder",
+	STRICT_VIEW: "strict-values.js:newTape",
 	WATCH: "promises.js:prototype"
 };
 // The same for those that several files set, each from the name of a file on.
@@ -190,8 +196,13 @@ const CHAINED = new Set(["RUN_JOBS", "RUN_TIMERS"]);
 const NAME_GOES_WITH = {
 	"bytes.js:prototype": ["typed-arrays.js:classes"],
 	"modules.js:namespaceMethods": ["modules.js:namespaceOf"],
-	"proxies.js:exotics": ["proxies.js:createProxy", "modules.js:namespaceOf"],
-	"proxies.js:proxyMethods": ["proxies.js:createProxy"]
+	"proxies.js:exotics": [
+		"proxies.js:createProxy",
+		"modules.js:namespaceOf",
+		"strict.js:places"
+	],
+	"proxies.js:proxyMethods": ["proxies.js:createProxy"],
+	"strict.js:errorMethods": ["strict.js:places"]
 };
 // Where a class goes with its prototype only for a program that asks for a
 // `constructor`: the others are named in what errors say of their objects.

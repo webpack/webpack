@@ -1475,6 +1475,13 @@ const loadMixedRuntime = (boundary) => {
 	return mixedRuntime.runtime;
 };
 
+// Those for errors both sides may have, which most programs have none of.
+const SHARED_ERROR_PLACES = new Set([
+	"STRICT_CHANGED",
+	"STRICT_CROSSED",
+	"STRICT_DESCRIBE"
+]);
+
 /**
  * @param {Unit[]} units a program's files
  * @param {Boundary | undefined} boundary the strict ones among them
@@ -1487,7 +1494,12 @@ const placesOf = (units, boundary) => {
 	}
 	if (boundary !== undefined) {
 		for (const name of Object.keys(INTRINSICS)) {
-			if (name.startsWith("STRICT_")) places.push(name);
+			if (
+				name.startsWith("STRICT_") &&
+				(boundary.sharesErrors || !SHARED_ERROR_PLACES.has(name))
+			) {
+				places.push(name);
+			}
 		}
 	}
 	return places;

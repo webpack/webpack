@@ -22,15 +22,18 @@ const { compileDynamic } = require("./index");
 
 /**
  * @param {unknown} exports a program's exports
- * @param {string} name one of its functions
- * @returns {Promise<string>} what it returned or threw, a promise by what it settled with
+ * @param {string} name one of them
+ * @returns {Promise<string>} what it is, or what it returned or threw when it is a function, a promise by what it settled with
  */
 const run = async (exports, name) => {
-	const fn = /** @type {Record<string, () => unknown>} */ (exports)[name];
+	const own = /** @type {Record<string, string | (() => unknown)>} */ (exports)[
+		name
+	];
 	const show = (/** @type {unknown} */ value) =>
 		util.inspect(value, { depth: 20, maxArrayLength: null });
 	try {
-		const result = await fn();
+		// What is no function is compared as it is.
+		const result = typeof own === "function" ? await own() : own;
 		// What it left to do is done before the next one runs, on Node.js too.
 		await new Promise((resolve) => {
 			setImmediate(resolve);
@@ -44,11 +47,11 @@ const run = async (exports, name) => {
 };
 
 /**
- * @param {string} file a CommonJS program's absolute path, whose exports are functions taking nothing
+ * @param {string} file a CommonJS program's absolute path, whose exports are functions taking nothing, or values
  * @param {DynamicOptions=} options how it is compiled
  * @param {HostOptions=} hostOptions how it is run
  * @param {ProgramMode=} mode what its files are compiled as
- * @returns {Promise<string[]>} each function that differs, with both outcomes
+ * @returns {Promise<string[]>} each export that differs, with both outcomes
  */
 const compareDynamic = async (file, options, hostOptions, mode) => {
 	const javascript = loadFresh(file);

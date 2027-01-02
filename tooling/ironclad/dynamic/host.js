@@ -21,6 +21,8 @@ const { zoneData } = require("./zones");
 
 /** @typedef {(...args: (number | bigint)[]) => EXPECTED_ANY} WasmFunction */
 
+/** @typedef {(...args: unknown[]) => unknown} HostFunction */
+
 /**
  * @typedef {object} HostOptions
  * @property {number=} collectsEvery at every how many chances the collector runs, to find a value nothing kept alive: `1` for what misses a root, a few for what misses `touch`
@@ -49,7 +51,9 @@ const SYMBOL_TAG = 0x7ff5;
 const CLASS_ARRAY = 1;
 const CLASS_FUNCTION = 2;
 const CLASS_ERROR = 3;
+const CLASS_PROXY = 40;
 const CLASS_PROMISE = 70;
+const CLASS_NAMESPACE = 71;
 const CLASS_ARRAY_BUFFER = 90;
 const CLASS_SHARED_ARRAY_BUFFER = 91;
 const CLASS_DATA_VIEW = 92;
@@ -181,13 +185,21 @@ const instantiate = (
 	let places = 0;
 	/** @type {number[]} */
 	const free = [];
-	const { FinalizationRegistry } =
-		/** @type {{ FinalizationRegistry: new (callback: (place: number) => void) => { register: (target: (...args: unknown[]) => unknown, place: number) => void } }} */ (
+	const { FinalizationRegistry, WeakRef } =
+		/** @type {{ FinalizationRegistry: new (callback: (left: { at: number, bits: bigint }) => void) => { register: (target: HostFunction, left: { at: number, bits: bigint }) => void }, WeakRef: new (target: HostFunction) => { deref: () => HostFunction | undefined } }} */ (
 			/** @type {unknown} */ (globalThis)
 		);
-	const dropped = new FinalizationRegistry((place) => {
-		run.defineData(held, keyOf(String(place)), UNDEFINED, PLAIN);
-		free.push(place);
+	// What each of those is on Node.js, so that it is one function there as well.
+	/** @type {Map<bigint, { deref: () => HostFunction | undefined }>} */
+	const wrappers = new Map();
+	const dropped = new FinalizationRegistry(({ at, bits }) => {
+		const wrapper = wrappers.get(bits);
+		// One made since then has a place of its own.
+		if (wrapper !== undefined && wrapper.deref() === undefined) {
+			wrappers.delete(bits);
+		}
+		run.defineData(held, keyOf(String(at)), UNDEFINED, PLAIN);
+		free.push(at);
 	});
 
 	/**
@@ -232,6 +244,70 @@ const instantiate = (
 	const keyOf = (name) => run.toKey(writeString(name));
 
 	/**
+	 * Reads exports where they are, as `export let` and `exports.name = …` may change them later.
+	 * @param {bigint} bits a module's exports, which stay
+	 * @returns {Record<string, unknown>} them on Node.js
+	 */
+	const readLive = (bits) => {
+		const live = {};
+		/** @type {Map<string, { value: bigint, shown: unknown }>} */
+		const last = new Map();
+		const keep = (/** @type {bigint} */ value) => {
+			const at = places++;
+			run.defineData(held, keyOf(String(at)), value, PLAIN);
+			return at;
+		};
+		keep(bits);
+		const keys = run.ownKeys(bits);
+		const top = run.protect(keys);
+		/** @type {string[]} */
+		const names = [];
+		const count = Number(read(run.dataOf(keys)));
+		for (let i = 0; i < count; i++) {
+			const key = run.get(keys, keyOf(String(i)));
+			if (Number(BigInt.asUintN(64, key) >> SHIFT) === STRING_TAG) {
+				names.push(readString(key));
+			}
+		}
+		run.unprotect(top);
+		/**
+		 * @param {string} name an export's name
+		 * @returns {void}
+		 */
+		const define = (name) => {
+			let place = -1;
+			Object.defineProperty(live, name, {
+				get: () =>
+					guarded(() => {
+						const value = BigInt.asUintN(64, run.get(bits, keyOf(name)));
+						const before = last.get(name);
+						if (before !== undefined && before.value === value) {
+							return before.shown;
+						}
+						// What two names export is one object.
+						const shown = read(
+							value,
+							new Map(
+								Array.from(last.values(), (one) => [one.value, one.shown])
+							)
+						);
+						last.set(name, { value, shown });
+						// What is shown stays, so no other value gets its address.
+						if (Number(value >> SHIFT) === OBJECT_TAG) {
+							if (place === -1) place = keep(value);
+							else run.defineData(held, keyOf(String(place)), value, PLAIN);
+						}
+						return shown;
+					}),
+				configurable: true,
+				enumerable: true
+			});
+		};
+		for (const name of names) define(name);
+		return live;
+	};
+
+	/**
 	 * @param {bigint} value a value of the program
 	 * @param {Map<bigint, unknown>=} seen the objects copied already
 	 * @returns {unknown} it on Node.js
@@ -254,6 +330,9 @@ const instantiate = (
 		if (known !== undefined) return known;
 		const type = run.classOf(bits);
 		if (type === CLASS_FUNCTION) {
+			const made = wrappers.get(bits);
+			const earlier = made && made.deref();
+			if (earlier !== undefined) return earlier;
 			/**
 			 * @param {...unknown} args its arguments
 			 * @returns {unknown} what it returned
@@ -262,7 +341,8 @@ const instantiate = (
 			const place = free.pop();
 			const at = place === undefined ? places++ : place;
 			run.defineData(held, keyOf(String(at)), bits, PLAIN);
-			dropped.register(wrapper, at);
+			wrappers.set(bits, new WeakRef(wrapper));
+			dropped.register(wrapper, { at, bits });
 			seen.set(bits, wrapper);
 			return wrapper;
 		}
@@ -284,6 +364,11 @@ const instantiate = (
 				}
 			}
 			return error;
+		}
+		if (type === CLASS_NAMESPACE) {
+			const live = readLive(bits);
+			seen.set(bits, live);
+			return live;
 		}
 		if (type === CLASS_PROMISE) {
 			/** @type {Promise<unknown>} */
@@ -319,8 +404,11 @@ const instantiate = (
 			seen.set(bits, view);
 			return view;
 		}
+		// A proxy of an array is one too.
+		let shown = bits;
+		while (run.classOf(shown) === CLASS_PROXY) shown = run.dataOf(shown);
 		/** @type {Record<string, unknown> | unknown[]} */
-		const copy = type === CLASS_ARRAY ? [] : {};
+		const copy = run.classOf(shown) === CLASS_ARRAY ? [] : {};
 		seen.set(bits, copy);
 		// A getter runs the program, which may collect.
 		const top = run.protect(bits);
@@ -591,7 +679,13 @@ const instantiate = (
 	isStarting = false;
 	guarded(() => run.runJobs(UNDEFINED));
 	schedule(FALSE);
-	const copied = read(run.intrinsic(INTRINSICS.PROGRAM_EXPORTS));
+	const exported = BigInt.asUintN(
+		64,
+		run.intrinsic(INTRINSICS.PROGRAM_EXPORTS)
+	);
+	const isPlain =
+		Number(exported >> SHIFT) === OBJECT_TAG && run.classOf(exported) === 0;
+	const copied = isPlain ? readLive(exported) : read(exported);
 	settle();
 	return {
 		exports: copied,

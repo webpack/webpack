@@ -278,23 +278,39 @@ value again once a dynamic file catches it; strict code sees its name and
 message. A caught error has a type only in a file that names `Error`, in a
 comment too.
 
+**An error strict code keeps** is one object on both sides: thrown twice, it is
+caught as the same one, and thrown back in, it is the one strict code has. What
+strict code writes to it, dynamic code sees. The other way, a write to its
+`message`, its `name`, its prototype or a field of its class throws a `TypeError`
+as long as strict code has it; any other property can be added, changed and deleted.
+
+```js
+const error = caught(fail); // strict: `throw KEEPER.error;`
+error === caught(fail); // true
+error.extra = 1;
+error.message = "new"; // TypeError, as `KEEPER.error.message` would stay
+```
+
 What crosses, checked against the strict type each time, with a `TypeError` where
 it does not fit:
 
-| a value                                              | how it goes over                                                                                    |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| a number, a string, a boolean                        | as itself, `undefined` and `null` too where the type has one of them; `-0` enters an integer as `0` |
-| `boolean \| "strip"`, `number \| "latest"`           | as itself, with one string beside it, in a record too                                               |
-| `i64`, `u64`                                         | a `BigInt` that fits, never a number                                                                |
-| a dynamic function                                   | lent for the call: what it is given and returns is checked, and what it throws passes through       |
-| a strict function                                    | one of the top level is one object for good; a closure throws once the call it was lent for is over |
-| an instance of a strict class                        | itself, held by its _handle_, one object per instance                                               |
-| an array, a `Map`, a `Set`, a record                 | item by item into one of the other side's own, each item as its type goes over, nested ones too     |
-| an options object, a typedef with a function member  | read where it is, member by member, for the call: a getter runs, `this` is the object               |
-| a typed array                                        | borrowed, or a new one a strict function returns                                                    |
-| a function strict code keeps, in a field or a record | itself, unless it reads `this`, which throws: strict code calls it off no object                    |
-| a class that extends `Error` with a name alone       | a class of its own there, for `instanceof` on both sides                                            |
-| a constant of an array, a `Map`, a `Set` or a record | a copy for good, which throws when dynamic code changes it                                          |
+| a value                                                            | how it goes over                                                                                                                               |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| a number, a string, a boolean                                      | as itself, `undefined` and `null` too where the type has one of them; `-0` enters an integer as `0`                                            |
+| `boolean \| "strip"`, `number \| "latest"`                         | as itself, with one string beside it, in a record too                                                                                          |
+| `i64`, `u64`                                                       | a `BigInt` that fits, never a number                                                                                                           |
+| a dynamic function                                                 | lent for the call: what it is given and returns is checked, and what it throws passes through                                                  |
+| a strict function                                                  | one of the top level is one object for good; a closure is one object while its function runs, and throws once the call it was lent for is over |
+| an instance of a strict class                                      | itself, held by its _handle_, one object per instance                                                                                          |
+| an array, a `Map`, a `Set`, a record                               | item by item into one of the other side's own, each item as its type goes over, nested ones too                                                |
+| an options object, a typedef with a function member                | read where it is, member by member: a getter runs, `this` is the object; a strict one crosses as well, nested or returned                      |
+| a typed array                                                      | itself, over the same bytes: each side sees what the other writes                                                                              |
+| an array a strict instance holds, in a field or returned           | itself, read and written where it is: `tree.types[i]`, `.length`, `push`, iteration                                                            |
+| `T \| null \| undefined` of an array, a `Map`, a `Set` or a record | as itself, where the program can make only one of the two nothings                                                                             |
+| a function strict code keeps, in a field or a record               | itself; one that reads `this` has none when strict code calls it by a name, and throws where strict code calls such a field off an object      |
+| a function in what strict code gives away                          | itself, for good, one object however often                                                                                                     |
+| a class that extends `Error`                                       | a class of its own there with its fields, for `instanceof` on both sides                                                                       |
+| a constant of an array, a `Map`, a `Set` or a record               | a copy for good, which throws when dynamic code changes it                                                                                     |
 
 **A handle** has the class's methods, accessors and fields, and works with
 `instanceof`, `Object.keys`, spread and `JSON.stringify`. One side owns the
@@ -313,28 +329,29 @@ dynamic code changes the original meanwhile. The original of one that is
 `MutablyBorrowed<T>` throws when dynamic code uses it before the strict function
 returns, which then writes it back, also when it throws. The original of one
 taken for good (`T`) throws whenever it is used after. What is given back is the
-object it was, so `===` holds. `T | null | undefined` is taken as a parameter, as
-strict code tells the two apart nowhere.
+object it was, so `===` holds.
 
 Refused as the program compiles, with its place, when a dynamic file may read it
 (`const { gcd } = require("./numbers")` reads one export, a `require` passed on
 reads all, where reading what is refused throws):
 
-- a typed array taken for good, lent to a dynamic function or returned by it, or
-  written while dynamic code may run: another view of its buffer would not see it;
 - an array, a `Map`, a `Set` or a record as a key of a `Map` or an item of a `Set`,
   which are found by identity;
-- `T | null | undefined` given to dynamic code, as nothing tells which it is;
-- a function in what strict code gives away, which it only lends for a call;
+- `T | null | undefined` where both can arrive, as strict code keeps one value for
+  the two;
 - a record lent to be written that always holds an instance;
-- a record strict code gives away that is written with its fields in two orders,
-  with a spread, or with an optional field sometimes left out, as dynamic code
-  would see other keys;
-- an options object returned, or held by anything but a parameter;
+- a record strict code gives away made by a spread of a field it owns
+  (`{ ...mark, name }` where `mark.place` is a record), which JavaScript shares;
 - a constant strict code may write, and one that holds an instance;
-- a class extending `Error` with a field of its own, or more than a message taken;
-- a closure given to dynamic code by its name twice, which would be two functions
-  there: write it in place, or declare it at the top level.
+- a class extending `Error` that strict code may catch, when it holds more than
+  numbers, strings and booleans, or its constructor does more than set each field;
+- a closure given to dynamic code by its name that is also stored, which would be
+  two functions there.
+
+An array both sides have has an item at each place: a write past its end, a `delete`
+within and `Object.freeze` throw, where Node.js would leave a hole or freeze it. A
+typed array that shows a part of its buffer is not taken for good. An array, a record
+or an instance in an error throws when dynamic code reads it.
 
 **A dynamic function called while strict code borrows** may call back any export but
 one that may change what is borrowed. That one throws, such as `TypeError: fill cannot
@@ -342,14 +359,13 @@ run now: it may change what a strict function that still runs is using`, where N
 would run it. A strict function the compiler finds such a borrow in without any call
 back is refused as ever (`E0502`).
 
-A field that holds an array, a map, a set or a record throws when dynamic code
-reads it. A class with a method the strict compiler refuses crosses, and its
+A field that holds a map, a set, a record or an array of those throws when dynamic code reads it. A
+class with a method the strict compiler refuses crosses, and its
 methods throw there. A class whose
 constructor does throws when dynamic code makes one. Strict top-level code runs
 as the program compiles, so it calls no dynamic function.
 
-A lent closure's `length` is that of its type. An accessor that returns an array, a
-tuple or a record throws when dynamic code reads it. A member of an options object whose
+A lent closure's `length` is that of its type. A member of an options object whose
 type does not cross throws when strict code reads it, and only if it is there.
 
 `dynamic/boundary.js` finds what crosses, `dynamic/surface.js` writes the strict
