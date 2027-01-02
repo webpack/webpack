@@ -44,3 +44,11 @@ console.log(typeof hook.noop, hook.noop === hook.other);
 	run("g");
 })();
 strict();
+// A helper moved to its one read prints there.
+(target => {
+	function moved(value) {}
+	target.moved = moved;
+	function made(value) {}
+	target.made = [made];
+	console.log(typeof target.moved, typeof target.made[0]);
+})({});
