@@ -4,7 +4,7 @@ const { createColors, getArguments, isColorSupported, processArguments } =
 	require("../").cli;
 
 /** @import { Configuration } from "../" */
-/** @import { Values, Value, Flags, Problem, Schema, SimpleType } from "../lib/config/cli.js" */
+/** @import { Values, Value, Flags, JSONSchema, Problem, Schema, SimpleType } from "../lib/config/cli.js" */
 /** @import { Colors } from "../lib/util/terminalColors.js" */
 
 /**
@@ -153,6 +153,168 @@ describe("Cli", () => {
 			expect(args["pair-1"].configs).toEqual([
 				expect.objectContaining({ type: "number", path: "pair.1" })
 			]);
+		});
+
+		describe("schema shapes", () => {
+			const text = /** @type {const} */ ({ type: "string" });
+			const number = /** @type {const} */ ({ type: "number" });
+
+			/**
+			 * Generates the flags of an option `x` followed by an option `name`.
+			 * @param {JSONSchema} x schema of the option `x`
+			 * @returns {ReturnType<typeof getArguments>} flags
+			 */
+			const getFlags = (x) =>
+				getArguments(
+					/** @type {Schema} */
+					(
+						/** @type {Partial<Schema>} */ ({
+							type: "object",
+							definitions: { list: { type: "array" } },
+							properties: { x, name: text }
+						})
+					)
+				);
+
+			/** @type {[string, JSONSchema, string[]][]} */
+			const cases = [
+				["an array without `items`", { type: "array" }, []],
+				[
+					"a reference to an array without `items`",
+					{ $ref: "#/definitions/list" },
+					[]
+				],
+				[
+					"an array with `items` in `anyOf`",
+					{ type: "array", anyOf: [{ type: "array", items: text }] },
+					["x", "x-reset"]
+				],
+				[
+					"an array with `items` in `then`",
+					{
+						type: "array",
+						if: { minItems: 1 },
+						// eslint-disable-next-line unicorn/no-thenable
+						then: { items: text }
+					},
+					["x", "x-reset"]
+				],
+				[
+					"an object with `properties` in `oneOf`",
+					{ type: "object", oneOf: [{ properties: { a: text } }] },
+					["x-a"]
+				],
+				[
+					"`oneOf`, `anyOf` and `allOf` together",
+					{
+						oneOf: [{ properties: { a: text } }],
+						anyOf: [{ properties: { b: text } }],
+						allOf: [{ properties: { c: text } }]
+					},
+					["x-a", "x-b", "x-c"]
+				],
+				["`properties` without `type`", { properties: { a: text } }, ["x-a"]],
+				["`items` without `type`", { items: text }, ["x", "x-reset"]],
+				[
+					"`prefixItems`",
+					/** @type {JSONSchema} */ ({
+						type: "array",
+						prefixItems: [text, number]
+					}),
+					["x-0", "x-1"]
+				],
+				[
+					"`prefixItems` with `items`",
+					/** @type {JSONSchema} */ ({
+						type: "array",
+						prefixItems: [text],
+						items: number
+					}),
+					["x-0", "x", "x-reset"]
+				],
+				[
+					"a tuple with `additionalItems`",
+					{ type: "array", items: [text], additionalItems: number },
+					["x-0", "x", "x-reset"]
+				],
+				[
+					"a tuple without more items",
+					{ type: "array", items: [text], additionalItems: false },
+					["x-0"]
+				],
+				["a list of types", { type: ["string", "null"] }, ["x"]],
+				[
+					"a list of types with an array",
+					{ type: ["string", "array"], items: text },
+					["x", "x-reset"]
+				],
+				[
+					"a value only tested by `if`",
+					{ type: "object", if: { properties: { a: { const: "b" } } } },
+					[]
+				]
+			];
+
+			for (const [name, schema, expected] of cases) {
+				it(`generates the flags of ${name}`, () => {
+					expect(Object.keys(getFlags(schema))).toEqual([...expected, "name"]);
+				});
+			}
+
+			it("parses a value as the narrowest type of a list", () => {
+				const args = getFlags({ type: ["string", "boolean", "number"] });
+
+				for (const [value, expected] of /** @type {const} */ ([
+					["true", true],
+					["5", 5],
+					["text", "text"]
+				])) {
+					const config = {};
+					expect(
+						processArguments(
+							args,
+							config,
+							/** @type {Values} */ (
+								/** @type {ArgumentValues} */ ({ x: value })
+							)
+						)
+					).toBeNull();
+					expect(config).toEqual({ x: expected });
+				}
+			});
+
+			it("adds more items after those of a tuple", () => {
+				const args = getFlags({
+					type: "array",
+					items: [text],
+					additionalItems: number
+				});
+				const config = {};
+
+				expect(
+					processArguments(
+						args,
+						config,
+						/** @type {Values} */ (
+							/** @type {ArgumentValues} */ ({ "x-0": "a", x: ["1", "2"] })
+						)
+					)
+				).toBeNull();
+				expect(config).toEqual({ x: ["a", 1, 2] });
+			});
+
+			it("sets the resolver options of a rule", () => {
+				const config = {};
+
+				expect(
+					processArguments(getArguments(), config, {
+						"module-rules-resolve-symlinks": [false]
+					})
+				).toBeNull();
+				expect(config).toEqual({
+					module: { rules: [{ resolve: { symlinks: false } }] }
+				});
+			});
 		});
 	});
 
