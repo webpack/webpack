@@ -228,7 +228,7 @@ var originalIterator=Array.prototype[Symbol.iterator];Array.prototype[Symbol.ite
 ## prints {"mode":"minify","compress":{"pristineGlobals":false,"passes":2},"mangle":true,"toplevel":true}: code
 
 ```
-var t=Array.prototype[Symbol.iterator];Array.prototype[Symbol.iterator]=function*(){console.log("iterator");yield 7};class e{constructor(t){console.log("value",t)}}class r extends e{constructor(...t){super(...t)}}new r(1);Array.prototype[Symbol.iterator]=t;var o=Object.getPrototypeOf([][Symbol.iterator]()),a=o.next;o.next=function(){var t=a.call(this);return console.log("next",t.done),t.done||(t.value=9),t};class s extends e{constructor(){super(...arguments)}}new s(2);o.next=a;class l extends e{}new l(3);
+var t=Array.prototype[Symbol.iterator];Array.prototype[Symbol.iterator]=function*(){console.log("iterator");yield 7};class e{constructor(t){console.log("value",t)}}new class extends e{constructor(...t){super(...t)}}(1);Array.prototype[Symbol.iterator]=t;var r=Object.getPrototypeOf([][Symbol.iterator]()),o=r.next;r.next=function(){var t=o.call(this);return console.log("next",t.done),t.done||(t.value=9),t};new class extends e{constructor(){super(...arguments)}}(2);r.next=o;class a extends e{}new a(3);
 ```
 
 ## prints {"mode":"minify","compress":{"pristineGlobals":false},"mangle":true,"format":{"semicolons":false}}: code

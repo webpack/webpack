@@ -17,7 +17,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "t=\"\",e=0;function o(){return++e}t+=\"PASS\",t+=\"!\",o()|0,o()&1",
+		"contains": "t=\"\",e=0;t+=\"PASS\",t+=\"!\",++e|0,++e&1,++e,console.log(t,e,{valueOf:fun",
 		"presets": [
 			"default"
 		],

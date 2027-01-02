@@ -86,7 +86,8 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/11645/control-known-arity-drop/input.js",
 			"swc minifier: fixture/issues/11684/identifier-reduce-vars-only/input.js",
 			"swc minifier: fixture/issues/11684/identifier-unused-only/input.js",
-			"swc minifier: fixture/issues/12212/safe-unused-rest/input.js"
+			"swc minifier: fixture/issues/12212/safe-unused-rest/input.js",
+			"swc minifier: fixture/issues/noop-sequence-calls/empty/input.js"
 		]
 	],
 	[
@@ -489,11 +490,6 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"The in and instanceof checks can trigger a proxy trap, invoke Symbol.hasInstance or throw on an invalid operand.",
-		["terser compress: pure_funcs/relational"]
-	],
-	[
-		"SWC_SMALLER",
 		"The local FOO shadows the configured global. Substituting the global value changes the first log from 0 to a string.",
 		["terser compress: global_defs/mixed"]
 	],
@@ -545,11 +541,6 @@ const BY_DESIGN = [
 		["swc minifier: fixture/issues/12565/if_plain_cons/input.js"]
 	],
 	[
-		"SWC_SMALLER",
-		"With compression defaults disabled, the printer preserves both instanceof statements even after a throwing in expression.",
-		["terser compress: comparing/dont_change_in_or_instanceof_expressions"]
-	],
-	[
 		"OXC_SMALLER",
 		"Keeping braces around the inner if and changing local names costs 2 raw bytes but saves 2 gzip bytes.",
 		[
@@ -583,11 +574,6 @@ const BY_DESIGN = [
 			"terser compress: switch/issue_441_1",
 			"terser compress: switch/issue_441_2"
 		]
-	],
-	[
-		"SWC_SMALLER",
-		"Evaluating the superclass alone skips the constructor check and the read of its prototype. Either can throw even when the class is unused.",
-		["swc minifier: fixture/issues/11730/input.js"]
 	],
 	[
 		"OXC_SMALLER",
@@ -626,11 +612,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"The last addition can invoke valueOf or throw if foo returns a Symbol. Calling foo alone skips that conversion.",
 		["terser compress: typeof/typeof_in_boolean_context"]
-	],
-	[
-		"SWC_SMALLER",
-		"The wrapper captures the imported functions and supplies their receiver. Calling the imports directly changes this and reads the current bindings.",
-		["swc minifier: fixture/next/66378/input.js"]
 	],
 	[
 		"SWC_SMALLER",
@@ -720,6 +701,34 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"webpack prints `f0`'s array as `[][1]=2`, 8 bytes shorter. The `var e=[` it drops repeated the ones `f1` and `f2` keep, so deflate codes 1 or 2 bytes more.",
 		["terser compress: reduce_vars/unsafe_evaluate_array_1"]
+	],
+	[
+		"SWC_SMALLER",
+		"webpack prints 8 bytes less. swc writes a called function's parameters as `var` before its statements.",
+		["swc minifier: fixture/issues/12694/nested-destructuring/input.js"]
+	],
+	[
+		"OXC_SMALLER",
+		"The same length: webpack's names repeat less than oxc's in so short an input.",
+		[
+			"swc minifier: fixture/issues/12735/reserved/input.js",
+			"swc minifier: fixture/issues/12797/sloppy-assign/input.js"
+		]
+	],
+	[
+		"SWC_SMALLER",
+		"The same length: swc declares `let assign,update,loop` before the first `try`, webpack where the source first does.",
+		["swc minifier: fixture/issues/12797/sloppy-assign/input.js"]
+	],
+	[
+		"OXC_SMALLER",
+		"oxc takes `g(()=>C)` out of the class that binds `C`, so calling the function throws, and makes a function of the strict heritage sloppy.",
+		["swc minifier: fixture/issues/12797/class-expression/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"Adding `a.var` to a number converts it, which can run its `valueOf` or throw. swc reads the member alone.",
+		["terser compress: issue-281/drop_fargs"]
 	]
 ];
 /** @type {{ OXC_SMALLER: Record<string, string>, SWC_SMALLER: Record<string, string> }} */

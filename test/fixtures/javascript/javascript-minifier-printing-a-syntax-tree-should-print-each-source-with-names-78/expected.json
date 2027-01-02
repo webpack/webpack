@@ -1,1 +1,10 @@
-[]
+[
+	{
+		"relation": "second pass",
+		"contains": ";class e extends(a?b:c){}e.c,a=b,a(),-a;",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]
