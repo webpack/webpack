@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Preserve trailing holes in arrays defined with DefinePlugin.
+Fix DefinePlugin sparse array serialization and cache invalidation.
