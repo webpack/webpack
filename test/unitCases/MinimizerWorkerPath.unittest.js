@@ -3,6 +3,8 @@
 const { execFileSync } = require("child_process");
 const path = require("path");
 
+/** @typedef {(input: Record<string, string>) => Promise<{ code: string }>} Minify */
+
 /** @type {[string, string, string, string][]} */
 const CASES = [
 	["javascript/js-minify", "a.js", "var first = 1 + 1;", "var first=2;"],
@@ -36,7 +38,9 @@ describe("minimizers in a worker", () => {
 	it.each(CASES)("should run %s by its path", (name, file, code, expected) => {
 		const minifier = path.resolve(__dirname, `../../lib/${name}.js`);
 
-		expect(require(minifier)).toHaveProperty("path", minifier);
+		const minify = /** @type {Minify & { path: string }} */ (require(minifier));
+
+		expect(minify.path).toBe(minifier);
 		expect(
 			execFileSync(process.execPath, ["-e", RUN, minifier, file, code], {
 				encoding: "utf8"
@@ -48,11 +52,12 @@ describe("minimizers in a worker", () => {
 	it.each(CASES.filter(([name]) => name !== "html/xml-minify"))(
 		"should run %s from its source",
 		async (name, file, code, expected) => {
-			const source = require(`../../lib/${name}`).toString();
+			const source = /** @type {Minify} */ (
+				require(`../../lib/${name}`)
+			).toString();
 			// eslint-disable-next-line no-new-func
-			const minify = new Function("require", `"use strict";return ${source}`)(
-				() => require("../../lib")
-			);
+			const load = new Function("require", `"use strict";return ${source}`);
+			const minify = /** @type {Minify} */ (load(() => require("../../lib")));
 
 			await expect(minify({ [file]: code })).resolves.toMatchObject({
 				code: expected
