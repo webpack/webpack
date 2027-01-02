@@ -32562,6 +32562,12 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 	dropStore(): void;
 
 	/**
+	 * Say that a kept tree is printed, its nodes numbered below `count`. A node
+	 * made while it prints is numbered past all of them, so it is cleared apart.
+	 */
+	printsKeptTree(count: number): void;
+
+	/**
 	 * Keep a structured beautify document alongside a node's serialized text.
 	 */
 	printedDocument(node: TNode, text: string, document: Doc): void;

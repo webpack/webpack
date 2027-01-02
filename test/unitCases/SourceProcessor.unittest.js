@@ -288,6 +288,36 @@ describe("SourceProcessor", () => {
 			expect(held(context)).toBe(8);
 		});
 
+		it("lets go of what a kept tree and the nodes made while printing it hold", () => {
+			/** @type {NullPathContext} */
+			const context = new PrintContext({ mode: "minify" }, () => "k".repeat(8));
+			context.printsKeptTree(100);
+			context.reserve(101);
+			for (const node of [3, 4, 100, 101]) context.printNode(node, null);
+			context.printedSource(102, () => "s");
+			expect(held(context)).toBe(4 * 8);
+			context.dropStore();
+			expect(held(context)).toBe(0);
+			expect(context._storeText[102]).toBe("");
+			context.printNode(100, null);
+			context.dropStore();
+			expect(held(context)).toBe(0);
+		});
+
+		it("clears only the slots written, however far past a kept tree they stand", () => {
+			/** @type {NullPathContext} */
+			const context = new PrintContext({ mode: "minify" }, () => "k");
+			context.printsKeptTree(1000);
+			context.printNode(2, null);
+			context.printNode(1000, null);
+			// Stands for the slots between the two, which nothing wrote.
+			context._storeText[500] = "untouched";
+			context.dropStore();
+			expect(context._storeText[2]).toBe("");
+			expect(context._storeText[500]).toBe("untouched");
+			expect(context._storeText[1000]).toBe("");
+		});
+
 		it("lets go of the text when a node is taken", () => {
 			/** @type {NullPathContext} */
 			const context = new PrintContext({ mode: "minify" }, () =>
