@@ -1,0 +1,69 @@
+/* A comma inside a call parts no layer */
+.a1 { transition: opacity 1s cubic-bezier(.1, .2, .3, 1) 0s }
+.a2 { mask: repeat light-dark(red, blue) }
+.a3 { background: none cubic-bezier(1, 2, 3, 4) 0 }
+.a4 { background-position: 10% 50%, calc(1px + 1%) 50% }
+.a5 { background: url("a,b.png") 0% 0%, url("c.png") repeat }
+.a6 { transition: color 1s steps(4, jump-none), all 0s linear(0, .5, 1) }
+/* A string is a name of its own */
+.b1 { animation: "x" 1s 0s }
+.b2 { animation: 'a, b' 1s ease running, c 2s 1 }
+.b3 { list-style: "-" outside none }
+.b4 { text-emphasis: "x" currentcolor }
+/* A component of each class takes its own slot */
+.c1 { list-style: url("a.png") outside }
+.c2 { list-style: src("a.png") outside }
+.c3 { outline: #abcdef none 0 }
+.c4 { border-top: 0 none #ABCDEF }
+.c5 { outline: medium -1px solid }
+.c6 { border-top: 5 none red }
+.c7 { border-top: medium light-dark(red, blue) none }
+/* Two calls are one box value, and a bare number is no length */
+.d1 { margin: calc(1px + 1%) calc(1px + 1%) }
+.d2 { border-image-width: 0 0px 0 0px }
+.d3 { border-image-width: 0px 0em }
+.d4 { margin: random(1px, 2px) random(1px, 2px) }
+.d5 { border-radius: 1px 2px / 1px 2px }
+.d6 { border-radius: 1px 1px / 2px 2px }
+.d7 { margin: 1px / 1px }
+.d8 { border-radius: 1px / 1px / 1px }
+/* Zero lengths of a call beside a call */
+.e1 { transform: translate(0px, calc(1px + 1%)) }
+.e2 { clip-path: circle(0px at 0px 0em) }
+.e3 { transform: translate(0px, var(--a)) }
+/* A rewrite may not make an invalid value valid */
+.f1 { background: none -webkit-gradient(a, b) }
+.f2 { background: none url("a.png") }
+.f3 { grid-auto-flow: 1 row }
+.f4 { grid-auto-flow: row, 1 }
+.f5 { transition: color 1 0s }
+.f6 { transition: color / 0s }
+.f7 { animation: a / 0s }
+.f8 { background: none, , red }
+.f9 { margin: 1px + 1px }
+.f10 { width: calc(1e999px) }
+.f11 { width: calc(5--6px-7px) }
+.f12 { flex: 1 a 1 }
+.f13 { box-shadow: 1px 1px red blue 0 }
+.f14 { grid-template-areas: "a  b" c }
+/* Ranges */
+.g1 { unicode-range: U+0025-00FF, u+4?? }
+.g2 { unicode-range: , U+0026 }
+.g3 { unicode-range: U+/**/0026 }
+/* A custom property is a name to transition */
+.h1 { transition: 1s --a }
+.h2 { scale: 100% 100% 1 }
+.h3 { translate: 10px 0px 0px }
+.h4 { stroke-dasharray: 1px, 2px calc(1px + 1%) }
+.h5 { display: flow inline }
+.h6 { font-stretch: initial }
+.h7 { box-shadow: initial }
+.h8 { aspect-ratio: auto 16 / 1 }
+.h9 { mask-size: calc(1px + 1%) auto, cover auto }
+/* A piece beside the initial position is part of it */
+.i1 { background: left 0% top }
+.i2 { mask: 0% 0% calc(1px + 1%) url("a.png") }
+.i3 { background: var(--a) 0% 0% / auto }
+.i4 { background: 0% 0% calc(1px) }
+.c8 { background: #fff url("a.png") #zzz }
+.c9 { border-top: none #12345 }

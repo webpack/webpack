@@ -215,7 +215,7 @@ c {
 ## prints {"mode":"minify"}: code
 
 ```
-a{color:red;transition:)NORMaL}b{color:#fab);transition:]}c{width:f(NORMaL})}d{width:3px);display:block}@media E(x){a{color:red}}@media (width>=calc(1px + 1em)){a{color:red}}@supports E(x){a{color:red}}@supports SELECTOR(a>b){a{color:red}}@container style(--a: b) and E(){a{color:red}}/*! one *//*! two */@a [b+(c)];@a var(--x)*2;@container style(){a{color:red}}
+a{color:red;transition:)NORMaL}b{color:#fab);transition:NORMaL]}c{width:f(NORMaL})}d{width:3px);display:block}@media E(x){a{color:red}}@media (width>=calc(1px + 1em)){a{color:red}}@supports E(x){a{color:red}}@supports SELECTOR(a>b){a{color:red}}@container style(--a: b) and E(){a{color:red}}/*! one *//*! two */@a [b+(c)];@a var(--x)*2;@container style(){a{color:red}}
 ```
 
 ## prints {"mode":"copy"}: code

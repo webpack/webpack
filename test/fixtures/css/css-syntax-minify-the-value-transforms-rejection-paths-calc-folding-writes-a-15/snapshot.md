@@ -31,7 +31,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{aspect-ratio:var(--a) / 9}
+a{aspect-ratio:var(--a)/9}
 ```
 
 ## prints {"mode":"copy"}: code

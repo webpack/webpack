@@ -44,7 +44,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{padding:1in)0 0}
+a{padding:1in)0 0 0}
 ```
 
 ## prints {"mode":"copy"}: code
