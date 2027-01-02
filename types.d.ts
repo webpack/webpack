@@ -45697,6 +45697,15 @@ declare namespace exports {
 		export { AssetModulesPlugin };
 	}
 	export namespace json {
+		export function jsonMinify(input: {
+			[index: string]: string | Buffer;
+		}): Promise<{ code: string }>;
+		export namespace jsonMinify {
+			export let supportsWorkerThreads: () => boolean;
+			export let getMinPoolInputSize: () => number;
+			export let getTypes: () => string[];
+			export let filter: (name: string) => boolean;
+		}
 		export { JsonModulesPlugin };
 	}
 	export namespace css {
