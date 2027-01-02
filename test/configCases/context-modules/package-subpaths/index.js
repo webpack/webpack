@@ -79,6 +79,21 @@ it("should fall back from a directory to a package in an alias", () => {
 	expect(mapped("./b")).toBe("cjs b");
 });
 
+it("should not take a file of the directory the filters reject from the package", async () => {
+	const load = name => import(/* webpackExclude: /src.lang/ */ `overlapping/${name}`);
+	await expect(load("js")).rejects.toThrow(/Cannot find module/);
+	expect((await load("only")).default).toBe("overlap only");
+	const include = name => import(/* webpackInclude: /overlap/ */ `overlapping/${name}`);
+	await expect(include("js")).rejects.toThrow(/Cannot find module/);
+	expect((await include("only")).default).toBe("overlap only");
+});
+
+it("should find a single file the search skips", () => {
+	const context = require.context("hidden", true);
+	expect(context.keys().sort()).toEqual(["./a", "./public"]);
+	expect(context("./public")).toBe("hidden");
+});
+
 it("should apply ContextExclusionPlugin to single files and patterns", () => {
 	expect(require.context("excluded", true).keys()).toEqual(["./kept"]);
 });
@@ -95,6 +110,20 @@ it("should find a file whose name is the text after the wildcard", () => {
 	const name = "index.js";
 	expect(require(`suffix/a/${name}`)).toBe("suffix a/index");
 	expect(require.context("#suffix/a", true).keys().sort()).toEqual(["./index.js", "./my-index.js"]);
+});
+
+it("should keep exact mappings that spell the end of a wildcard", async () => {
+	const explicit = require.context("suffix/explicit", false);
+	const hidden = require.context("suffix/hidden", false);
+	expect(explicit.keys().sort()).toEqual(["./index.js", "./my-index.js"]);
+	expect(hidden.keys().sort()).toEqual(["./index.js", "./my-index.js"]);
+	expect(require("suffix/explicit/index.js")).toBe("explicit");
+	expect(require("suffix/hidden/index.js")).toBe("hidden exact");
+	expect(explicit("./index.js")).toBe("explicit");
+	expect(hidden("./index.js")).toBe("hidden exact");
+	const load = name => import(`suffix/explicit/${name}`);
+	expect((await load("index.js")).default).toBe("explicit");
+	expect((await load("my-index.js")).default).toBe("explicit wildcard");
 });
 
 it("should not look for a file named like the extension", () => {
