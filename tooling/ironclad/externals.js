@@ -41,16 +41,59 @@ const DECLARATIONS_FILE = path.join("ironclad", "ironclad.d.ts");
 const isTypeScript = (filename) =>
 	/\.[cm]?ts$/.test(filename) && !filename.endsWith(DECLARATIONS_FILE);
 
+// Each file's source and whether a path names a file, once neither is to change.
+/** @type {{ sources: Map<string, string>, found: Map<string, boolean>, read: Set<string> } | null} */
+let kept = null;
+
+/**
+ * Reads each file once from here on, for a program that changes none of its own.
+ * @returns {void}
+ */
+const keepFiles = () => {
+	if (kept === null) {
+		kept = { sources: new Map(), found: new Map(), read: new Set() };
+	}
+};
+
+/**
+ * @returns {boolean} whether each file is read once: see `keepFiles`
+ */
+const keepsFiles = () => kept !== null;
+
+/**
+ * @returns {string[]} each file read since `keepFiles`, by its absolute path
+ */
+const filesRead = () => (kept === null ? [] : [...kept.read]);
+
+/**
+ * @param {string} filename the absolute path of a file about to be read
+ * @returns {void}
+ */
+const noteRead = (filename) => {
+	if (kept !== null) kept.read.add(filename);
+};
+
 /**
  * @param {string} file a path
- * @returns {boolean} whether a file is there
+ * @returns {boolean} whether the disk has a file there
  */
-const isFile = (file) => {
+const findFile = (file) => {
 	try {
 		return fs.statSync(file).isFile();
 	} catch (_err) {
 		return false;
 	}
+};
+
+/**
+ * @param {string} file a path
+ * @returns {boolean} whether a file is there
+ */
+const isFile = (file) => {
+	if (kept === null) return findFile(file);
+	let found = kept.found.get(file);
+	if (found === undefined) kept.found.set(file, (found = findFile(file)));
+	return found;
 };
 
 /**
@@ -197,10 +240,15 @@ const readSource = (filename) => {
 	const added = redirects.get(redirectKey("", filename));
 	const made = added === undefined ? sources.get(filename) : added;
 	if (made !== undefined) return made;
+	const before = kept === null ? undefined : kept.sources.get(filename);
+	if (before !== undefined) return before;
+	noteRead(filename);
 	const source = fs.readFileSync(filename, "utf8");
-	return isTypeScript(filename)
+	const read = isTypeScript(filename)
 		? convert(source, filename, true).code
 		: asStrict(source, filename, true);
+	if (kept !== null) kept.sources.set(filename, read);
+	return read;
 };
 
 // What some code was before a mode's own changes to it, by what it became.
@@ -315,11 +363,16 @@ module.exports = {
 	addSource,
 	convert,
 	currentRedirects,
+	filesRead,
 	hasTypes,
 	isExternal,
+	isFile,
 	isRewritten,
 	isTypeScript,
+	keepFiles,
+	keepsFiles,
 	locationsOf,
+	noteRead,
 	readImportedTypes,
 	readSource,
 	readWantedTypes,

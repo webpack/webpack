@@ -1316,7 +1316,7 @@ const fieldOf = (type, key) => {
 /** @type {Map<string, TaggedFile>} each file with tags, by its source and by what it became */
 const files = new Map();
 
-/** @type {Map<string, TaggedFile>} the same of each ES module the strict mode reads, by its path and source */
+/** @type {Map<string, Map<string, TaggedFile | null>>} the same of each ES module the strict mode reads, by its path and source, `null` for what is none */
 const modules = new Map();
 
 /** @type {Set<string>} the path of each file the strict mode read as an ES module */
@@ -1325,11 +1325,30 @@ const modulePaths = new Set();
 /** @type {Map<string, TaggedFile>} the last of each, by its path */
 const byPath = new Map();
 
+// The sources known to have none to rewrite: many files of a program ask for each.
+/** @type {Set<string>} */
+const untagged = new Set();
+const UNTAGGED_KEPT = 1024;
+
+/**
+ * @param {string} source a source with no tags to rewrite
+ * @returns {void}
+ */
+const addUntagged = (source) => {
+	if (untagged.size === UNTAGGED_KEPT) untagged.clear();
+	untagged.add(source);
+};
+
 /**
  * @param {string} source a JavaScript file's source
  * @returns {boolean} whether it may have tags
  */
-const hasTags = (source) => ANY_TAG_REGEXP.test(source);
+const hasTags = (source) => {
+	if (untagged.has(source)) return false;
+	if (ANY_TAG_REGEXP.test(source)) return true;
+	addUntagged(source);
+	return false;
+};
 
 /**
  * @param {Edit[]} edits what the tags of a module change
@@ -1430,7 +1449,10 @@ const withTags = (source, filename) => {
 		if (filename !== undefined) byPath.delete(filename);
 		if (!hasTags(source)) return source;
 		const made = rewrite(source, filename);
-		if (made === null) return source;
+		if (made === null) {
+			addUntagged(source);
+			return source;
+		}
 		file = made;
 		files.set(source, file);
 		files.set(file.code, file);
@@ -1455,15 +1477,16 @@ const asStrict = (source, filename, isWhole = false) => {
 	// A part of a module, without its `export`s, says nothing of the file.
 	if (isWhole) modulePaths.delete(filename);
 	if (!require("./esm").mayBeModule(source)) return withTags(source, filename);
-	const key = `${filename}\0${source}`;
-	let file = modules.get(key);
+	let bySource = modules.get(filename);
+	if (bySource === undefined) modules.set(filename, (bySource = new Map()));
+	let file = bySource.get(source);
 	if (file === undefined) {
 		const made = rewrite(source, filename, true);
-		if (made === null || made.links === null) return withTags(source, filename);
-		file = made;
-		modules.set(key, file);
-		files.set(file.code, file);
+		file = made === null || made.links === null ? null : made;
+		bySource.set(source, file);
+		if (file !== null) files.set(file.code, file);
 	}
+	if (file === null) return withTags(source, filename);
 	modulePaths.add(filename);
 	byPath.set(filename, file);
 	return file.code;

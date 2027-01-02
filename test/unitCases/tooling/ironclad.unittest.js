@@ -832,6 +832,14 @@ describeOnNode("ironclad/coverage", () => {
 		);
 	});
 
+	it("leaves no id of the file's own in what it writes", () => {
+		const { code } = instrument.instrument(
+			"let a = { n: 9007100000000000 }; a = [() => a]; module.exports = a;",
+			"ids.js"
+		);
+		expect(code.match(/90071\d{11}/g)).toEqual(["9007100000000000"]);
+	});
+
 	it("has no plan for a file left as written", () => {
 		expect(instrument.instrument("const = ;", "broken.js")).toEqual({
 			code: "const = ;",
@@ -5814,6 +5822,113 @@ describe("ironclad/compare", () => {
 	});
 });
 
+describe("ironclad/instrument cache", () => {
+	const fs = require("fs");
+	const os = require("os");
+	const path = require("path");
+
+	/** @type {typeof import("../../../tooling/ironclad/cache")} */
+	let InstrumentCache;
+	/** @type {typeof import("../../../tooling/ironclad/externals")} */
+	let externals;
+	/** @type {string} */
+	let directory;
+	/** @type {string} */
+	let root;
+	/** @type {string} */
+	let place;
+	/** @type {string} */
+	let outside;
+	let made = 0;
+
+	/**
+	 * @returns {number} how many times a run of its own instruments the file
+	 */
+	const run = () => {
+		jest.isolateModules(() => {
+			externals = require("../../../tooling/ironclad/externals");
+			InstrumentCache = require("../../../tooling/ironclad/cache");
+		});
+		externals.keepFiles();
+		const before = made;
+		const cache = new InstrumentCache(root, "all", place);
+		const found = cache.get("a.js", "first();", () => {
+			made++;
+			externals.readSource(outside);
+			return {
+				code: "first();",
+				positions: [0],
+				texts: ["counted, "],
+				isModule: false,
+				plan: null,
+				definitions: []
+			};
+		});
+		expect(found.texts).toEqual(["counted, "]);
+		return made - before;
+	};
+
+	beforeEach(() => {
+		directory = fs.mkdtempSync(path.join(os.tmpdir(), "ironclad-cache-"));
+		root = path.join(directory, "lib");
+		place = path.join(directory, "cache");
+		outside = path.join(directory, "outside.js");
+		fs.mkdirSync(path.join(root, "nested"), { recursive: true });
+		fs.writeFileSync(path.join(root, "a.js"), "first();");
+		fs.writeFileSync(path.join(root, "nested", "b.js"), "second();");
+		fs.writeFileSync(outside, "third();");
+	});
+
+	afterEach(() => {
+		fs.rmSync(directory, { recursive: true, force: true });
+	});
+
+	it("instruments a file once, for every run after it", () => {
+		expect([run(), run(), run()]).toEqual([1, 0, 0]);
+	});
+
+	it("starts over when another source of the directory changes, and finds the old files when that is undone", () => {
+		const other = path.join(root, "nested", "b.js");
+		expect(run()).toBe(1);
+		fs.writeFileSync(other, "changed();");
+		expect([run(), run()]).toEqual([1, 0]);
+		fs.writeFileSync(other, "second();");
+		expect(run()).toBe(0);
+	});
+
+	it("instruments again when a file it read outside the directory changes or goes", () => {
+		expect(run()).toBe(1);
+		fs.writeFileSync(outside, "changed();");
+		expect([run(), run()]).toEqual([1, 0]);
+	});
+
+	it("instruments again what was cut short", () => {
+		expect(run()).toBe(1);
+		const [states] = fs.readdirSync(place);
+		const [state] = fs.readdirSync(path.join(place, states));
+		const [entry] = fs.readdirSync(path.join(place, states, state));
+		fs.writeFileSync(path.join(place, states, state, entry), "");
+		expect([run(), run()]).toEqual([1, 0]);
+	});
+
+	it("keeps the last four states of a directory", () => {
+		for (let i = 0; i < 6; i++) {
+			fs.writeFileSync(path.join(root, "a.js"), `first(${i});`);
+			run();
+		}
+		const [states] = fs.readdirSync(place);
+		expect(fs.readdirSync(path.join(place, states))).toHaveLength(4);
+	});
+
+	it("keeps nothing where it has no place to", () => {
+		jest.isolateModules(() => {
+			InstrumentCache = require("../../../tooling/ironclad/cache");
+		});
+		const cache = new InstrumentCache(root, "all", null);
+		expect(cache.directory).toBeNull();
+	});
+});
+
 describe("ironclad/subset", () => {
 	const fs = require("fs");
 	const path = require("path");
@@ -5859,6 +5974,16 @@ describe("ironclad/subset", () => {
 				"/**\n * @this {Counter}\n */\nfunction a() {}\nfunction b() {\n\treturn this;\n}\n"
 			)
 		).toEqual(["5:10 typed-return", "6:9 no-this"]);
+	});
+
+	it("reads a long chain of calls link by link", () => {
+		// From lib/dependencies/html/HtmlEntryDependency.js: each link more once took twice as long.
+		const chain = ".next()".repeat(200);
+		expect(
+			check(
+				`/**\n * @param {Link} link a link\n * @returns {void}\n */\nfunction f(link) {\n\tlink${chain};\n}\n`
+			)
+		).toEqual([]);
 	});
 
 	it("reports a condition that gives no value", () => {

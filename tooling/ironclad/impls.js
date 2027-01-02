@@ -166,6 +166,11 @@ const withoutLeftOut = (written) => {
 	return applySpans(written, spans);
 };
 
+// What each source became, which many files of a program ask for.
+/** @type {Map<string, string>} */
+const known = new Map();
+const SOURCES_KEPT = 1024;
+
 /**
  * Each top-level `const install = () => { const proto = C.prototype; proto.m =
  * function m() {}; … }` called once, `install();`, becomes `class C$impl { m() {} … }`,
@@ -175,7 +180,7 @@ const withoutLeftOut = (written) => {
  * @param {string} source a file's source
  * @returns {string} it with each such installer rewritten
  */
-const withImplBlocks = (source) => {
+const rewriteBlocks = (source) => {
 	const written = withDropMethods(withoutLeftOut(source));
 	if (!INSTALLER_REGEXP.test(written)) return written;
 	/** @type {{ name: string, header: [number, number, string], installs: [number, number][] }[]} */
@@ -327,6 +332,20 @@ const withImplBlocks = (source) => {
 		spans.push([called[0][0], called[0][1], ""]);
 	}
 	return applySpans(written, spans);
+};
+
+/**
+ * @param {string} source a file's source
+ * @returns {string} it with its impl blocks and drops as the tools read them, and without what only Node.js runs: see `rewriteBlocks`
+ */
+const withImplBlocks = (source) => {
+	let written = known.get(source);
+	if (written === undefined) {
+		written = rewriteBlocks(source);
+		if (known.size === SOURCES_KEPT) known.clear();
+		known.set(source, written);
+	}
+	return written;
 };
 
 module.exports = {

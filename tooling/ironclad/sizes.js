@@ -454,6 +454,12 @@ class SizeChecker {
 		this.className = null;
 		/** @type {Exits[]} */
 		this.exits = [];
+		// What was found of each node while a chain is asked about, and how deep into it.
+		/** @type {Map<number, string>} */
+		this.classesFound = new Map();
+		/** @type {Map<number, Written | null>} */
+		this.typesFound = new Map();
+		this.asking = 0;
 	}
 
 	/**
@@ -518,10 +524,43 @@ class SizeChecker {
 	}
 
 	/**
+	 * A chain of calls asks the same of each link it goes through more than
+	 * once: what a link is found to be stays known until its chain is.
+	 * @template T
+	 * @param {Map<number, T>} answers what was found of each node of the chain
+	 * @param {number} node a node
+	 * @param {() => T} find finds it
+	 * @returns {T} what is found of the node
+	 */
+	answer(answers, node, find) {
+		const known = answers.get(node);
+		if (known !== undefined) return known;
+		this.asking++;
+		try {
+			const found = find();
+			answers.set(node, found);
+			return found;
+		} finally {
+			if (--this.asking === 0) {
+				this.classesFound.clear();
+				this.typesFound.clear();
+			}
+		}
+	}
+
+	/**
 	 * @param {number} node an object
 	 * @returns {string} the class it is an instance of, `""` when not known
 	 */
 	classOf(node) {
+		return this.answer(this.classesFound, node, () => this.findClass(node));
+	}
+
+	/**
+	 * @param {number} node an object
+	 * @returns {string} what `classOf` gives
+	 */
+	findClass(node) {
 		const { tree, facts } = this;
 		const type = tree.type(node);
 		if (type === NodeType.ThisExpression) return this.className || "";
@@ -603,6 +642,14 @@ class SizeChecker {
 	 * @returns {Written | null} its type as it is written, where it is declared
 	 */
 	typeOf(node) {
+		return this.answer(this.typesFound, node, () => this.findType(node));
+	}
+
+	/**
+	 * @param {number} node a value
+	 * @returns {Written | null} what `typeOf` gives
+	 */
+	findType(node) {
 		const { tree } = this;
 		const cast = this.file.castOf(node);
 		if (cast !== null) return cast;
@@ -877,11 +924,25 @@ class SizeChecker {
 		for (const known of this.negative.keys()) {
 			if (known.startsWith(`${place}.`)) this.negative.delete(known);
 		}
-		this.negative.set(
-			place,
-			isNegative && this.declaredSize(target) !== "usize"
-		);
+		this.note(place, isNegative, this.declaredSize(target));
+	}
+
+	/**
+	 * Each branch copies what is known, so what a place's type says already is
+	 * left out: that one no `isize` may be in is not negative.
+	 * @param {string} place a name or a field just given a value
+	 * @param {boolean} isNegative whether that may be negative
+	 * @param {Size | null} size the size type it is declared with
+	 */
+	note(place, isNegative, size) {
 		if (isNegative) this.everNegative.add(place);
+		if (isNegative && size !== "usize") {
+			this.negative.set(place, true);
+		} else if (size === "isize" || this.everNegative.has(place)) {
+			this.negative.set(place, false);
+		} else {
+			this.negative.delete(place);
+		}
 	}
 
 	/**
@@ -1139,11 +1200,7 @@ class SizeChecker {
 			isFixed
 		});
 		const place = `${tree.name(id)}@${declared}`;
-		this.negative.set(
-			place,
-			isNegative && !(isDeclared && sizeOf(type) === "usize")
-		);
-		if (isNegative) this.everNegative.add(place);
+		this.note(place, isNegative, isDeclared ? sizeOf(type) : null);
 	}
 
 	/**

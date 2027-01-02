@@ -107,9 +107,14 @@ const heldType = (doc) => {
  * @returns {string} the text of the block comment right before it, past line comments, or `""`
  */
 const docBefore = (code, comments, position, cast = false) => {
-	for (let index = comments.length - 1; index >= 0; index--) {
+	let index = comments.length;
+	for (let low = 0; low < index;) {
+		const middle = (low + index) >> 1;
+		if (comments[middle].end > position) index = middle;
+		else low = middle + 1;
+	}
+	while (--index >= 0) {
 		const comment = comments[index];
-		if (comment.end > position) continue;
 		if (
 			!(cast ? /^[\s(]*$/ : /^\s*$/).test(code.slice(comment.end, position))
 		) {
@@ -223,8 +228,9 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
 		return names;
 	};
 
-	for (const comment of comments) {
+	for (const comment of code.includes("Cell") ? comments : []) {
 		const text = code.slice(comment.start, comment.end);
+		if (!text.includes("Cell")) continue;
 		for (const cell of text.matchAll(
 			/([A-Za-z_$][\w$]*)\??\s*:\s*(?:Ref)?Cell\s*</g
 		)) {
@@ -407,14 +413,21 @@ const readDeclarations = (code, comments, declarations, visitBody) => {
  * @typedef {object} ReadSource
  * @property {Comment[]} comments its comments
  * @property {Declarations} declarations what it declares
- * @property {Set<string>} words each name in it
- * @property {Map<string, MethodFacts[]>} walks what its methods' bodies were found to do, by what of the program's declarations they name
+ * @property {Walk[]} walks what its methods' bodies were found to do, the last used first
+ */
+
+/**
+ * What a file's methods do in a program that declares what it asks of it alike.
+ * @typedef {object} Walk
+ * @property {Map<string, string>} asked each field and function it asked the program of, with what that said
+ * @property {MethodFacts[]} found what its methods do
  */
 
 // What each source read declares, by its text.
 /** @type {Map<string, ReadSource | null>} */
 const declarationsBySource = new Map();
 const SOURCES_KEPT = 1024;
+const WALKS_KEPT = 8;
 
 /**
  * @param {string} code a source
@@ -432,8 +445,7 @@ const declarationsOf = (code) => {
 			found = {
 				comments,
 				declarations,
-				words: new Set(code.match(/[A-Za-z_$][\w$]*/g)),
-				walks: new Map()
+				walks: []
 			};
 		} catch (_err) {
 			// A source that does not parse declares nothing: its checker says why.
@@ -537,6 +549,10 @@ const mutatingMethods = (sources) => {
 		return undefined;
 	};
 
+	// What the file being walked asked of the program so far.
+	/** @type {Map<string, string>} */
+	let asked = new Map();
+
 	/**
 	 * What a field is where its holder's class is known; elsewhere what any
 	 * field of that name is.
@@ -544,7 +560,7 @@ const mutatingMethods = (sources) => {
 	 * @param {string} name the field's name
 	 * @returns {ClassField & { shared: boolean }} the field
 	 */
-	const fieldFacts = (holder, name) => {
+	const readField = (holder, name) => {
 		const known = holder === "" ? undefined : fieldOf(holder, name);
 		return known === undefined
 			? {
@@ -560,6 +576,52 @@ const mutatingMethods = (sources) => {
 							? sharedFields.has(name)
 							: sharedClasses.has(known.type)
 				};
+	};
+
+	/**
+	 * @param {string} name a function's bare name
+	 * @returns {string} the places of the arguments it is lent `&mut`
+	 */
+	const readLent = (name) => {
+		const places = lentMutably.get(name);
+		return places === undefined ? "" : [...places].sort().join(",");
+	};
+
+	/**
+	 * @param {string} holder a class, `""` when it is not known
+	 * @param {string} name a field's name
+	 * @returns {string} what `readField` says of it, to compare
+	 */
+	const fieldAnswer = (holder, name) => {
+		const { interior, raw, shared, type } = readField(holder, name);
+		return `${interior} ${raw} ${shared} ${type}`;
+	};
+
+	/**
+	 * @param {string} holder the holder's class, `""` when it is not known
+	 * @param {string} name the field's name
+	 * @returns {ClassField & { shared: boolean }} the field, noted as asked for
+	 */
+	const fieldFacts = (holder, name) => {
+		const question = `${holder}.${name}`;
+		if (!asked.has(question)) asked.set(question, fieldAnswer(holder, name));
+		return readField(holder, name);
+	};
+
+	/**
+	 * @param {Walk} walk what a file's methods were found to do before
+	 * @returns {boolean} whether this program says the same of all that depends on
+	 */
+	const isSame = (walk) => {
+		for (const [question, answer] of walk.asked) {
+			const dot = question.indexOf(".");
+			const now =
+				dot === -1
+					? readLent(question)
+					: fieldAnswer(question.slice(0, dot), question.slice(dot + 1));
+			if (now !== answer) return false;
+		}
+		return true;
 	};
 
 	/**
@@ -831,6 +893,9 @@ const mutatingMethods = (sources) => {
 						facts.reached.add(`${field}.${calleeName}`);
 					}
 				}
+				if (calleeName !== null && !asked.has(calleeName)) {
+					asked.set(calleeName, readLent(calleeName));
+				}
 				const lent =
 					calleeName === null ? undefined : lentMutably.get(calleeName);
 				if (lent !== undefined) {
@@ -856,52 +921,26 @@ const mutatingMethods = (sources) => {
 		};
 		visit(body);
 	};
-	// Two files may name one alias or class: the last to declare it stays.
-	const known = { ...program, aliases: new Map(), parents: new Map() };
-	// What each class's fields are, its parents' too, by the field's name.
-	/** @type {[string, string][]} */
-	const fieldLines = [];
-	for (const owner of new Set([...classFields.keys(), ...parents.keys()])) {
-		/** @type {Set<string>} */
-		const names = new Set();
-		for (let at = owner; at !== null && !names.has(`${at}.`);) {
-			names.add(`${at}.`);
-			for (const name of (classFields.get(at) || new Map()).keys()) {
-				names.add(name);
-			}
-			at = /** @type {string} */ (parentOf(at));
-		}
-		for (const name of names) {
-			if (name.endsWith(".")) continue;
-			const { interior, raw, shared, type } = fieldFacts(owner, name);
-			fieldLines.push([name, `${owner} ${interior} ${raw} ${shared} ${type}`]);
-		}
-	}
 	for (const { code, read } of walked) {
-		// What the bodies do depends only on the names in them.
-		const key = JSON.stringify([
-			...[interiorFields, rawFields, sharedFields].map((fields) =>
-				[...fields].filter((name) => read.words.has(name)).sort()
-			),
-			[...lentMutably]
-				.filter(([name]) => read.words.has(name))
-				.map(([name, places]) => `${name} ${[...places].sort()}`)
-				.sort(),
-			fieldLines.filter(([name]) => read.words.has(name))
-		]);
-		let found = read.walks.get(key);
-		if (found === undefined) {
+		let walk = read.walks.find(isSame);
+		if (walk === undefined) {
+			asked = new Map();
 			/** @type {Map<string, MethodFacts>} */
 			const own = new Map();
 			readDeclarations(
 				code,
 				read.comments,
-				{ ...known, methods: own },
+				{ ...noDeclarations(), methods: own },
 				visitBody
 			);
-			found = [...own.values()];
-			read.walks.set(key, found);
+			walk = { asked, found: [...own.values()] };
 		}
+		// Only the last few: what a program says of a name rarely has more answers.
+		read.walks = [walk, ...read.walks.filter((other) => other !== walk)].slice(
+			0,
+			WALKS_KEPT
+		);
+		const { found } = walk;
 		for (const facts of found) methods.set(facts.name, { ...facts });
 	}
 
@@ -921,44 +960,58 @@ const mutatingMethods = (sources) => {
 	// Each bare name some mutating method has, for a call through a field.
 	/** @type {Set<string>} */
 	const mutableNames = new Set();
+	// What decides whether each method left does, found once: who it calls, the
+	// names it calls that no class it knows declares, and who it overrides.
+	/** @type {{ facts: MethodFacts, called: MethodFacts[], names: string[] }[]} */
+	let pending = [];
+	/** @type {[MethodFacts, MethodFacts][]} */
+	let overrides = [];
+	for (const facts of methods.values()) {
+		const bare = facts.name.slice(facts.name.lastIndexOf(".") + 1);
+		if (facts.owner !== null) {
+			const overridden = resolve(parentOf(facts.owner), bare);
+			if (overridden !== undefined) overrides.push([facts, overridden]);
+		}
+		if (facts.mutable) {
+			mutableNames.add(bare);
+			continue;
+		}
+		/** @type {MethodFacts[]} */
+		const called = [];
+		/** @type {string[]} */
+		const names = [];
+		for (const name of facts.calls) {
+			const found = resolve(facts.owner, name);
+			if (found === undefined) names.push(name);
+			else called.push(found);
+		}
+		for (const reached of facts.reached) {
+			const [field, name] = reached.split(".", 2);
+			if (collectionFields.get(field) !== true) names.push(name);
+		}
+		pending.push({ facts, called, names });
+	}
 	for (let changed = true; changed;) {
 		changed = false;
-		for (const facts of methods.values()) {
-			if (facts.mutable) {
-				mutableNames.add(facts.name.slice(facts.name.lastIndexOf(".") + 1));
-				continue;
-			}
-			for (const name of facts.calls) {
-				const called = resolve(facts.owner, name);
-				if (called !== undefined ? called.mutable : mutableNames.has(name)) {
-					facts.mutable = true;
-					break;
-				}
-			}
-			if (!facts.mutable) {
-				for (const reached of facts.reached) {
-					const [field, name] = reached.split(".", 2);
-					if (mutableNames.has(name) && collectionFields.get(field) !== true) {
-						facts.mutable = true;
-						break;
-					}
-				}
-			}
-			if (facts.mutable) changed = true;
-		}
+		pending = pending.filter(({ facts, called, names }) => {
+			facts.mutable =
+				facts.mutable ||
+				called.some((callee) => callee.mutable) ||
+				names.some((name) => mutableNames.has(name));
+			if (!facts.mutable) return true;
+			mutableNames.add(facts.name.slice(facts.name.lastIndexOf(".") + 1));
+			changed = true;
+			return false;
+		});
 		// An override and the method it overrides take `this` alike, as a trait's
 		// implementations match it: one `&mut self` makes the other so too.
-		for (const facts of methods.values()) {
-			if (facts.owner === null) continue;
-			const bare = facts.name.slice(facts.name.lastIndexOf(".") + 1);
-			const overridden = resolve(parentOf(facts.owner), bare);
-			if (overridden === undefined || overridden.mutable === facts.mutable) {
-				continue;
-			}
+		overrides = overrides.filter(([facts, overridden]) => {
+			if (!facts.mutable && !overridden.mutable) return true;
+			if (overridden.mutable !== facts.mutable) changed = true;
 			overridden.mutable = true;
 			facts.mutable = true;
-			changed = true;
-		}
+			return false;
+		});
 	}
 	/** @type {Set<string>} */
 	const mutating = new Set();
@@ -991,6 +1044,29 @@ const linkedSourceOf = (filename) => {
 /** @type {Map<string, { sources: string[], mutating: Set<string> }>} */
 const known = new Map();
 
+// What each source requires by a path at its top level.
+/** @type {Map<string, string[]>} */
+const requests = new Map();
+
+/**
+ * @param {string} source a file's source
+ * @returns {string[]} the paths it requires at its top level, as written
+ */
+const requestsOf = (source) => {
+	let found = requests.get(source);
+	if (found === undefined) {
+		found = Array.from(
+			source.matchAll(
+				/^(?:const|let)\b[^;]*?\brequire\("(\.{1,2}\/[^"]+)"\)/gm
+			),
+			(match) => match[1]
+		);
+		if (requests.size === SOURCES_KEPT) requests.clear();
+		requests.set(source, found);
+	}
+	return found;
+};
+
 /**
  * @param {string} code a file's source
  * @param {string} filename its absolute path
@@ -1007,19 +1083,17 @@ const mutatingMethodsOf = (code, filename) => {
 		sources.push(source);
 		// The compiler may hand over a rewritten source, its `require`s blanked:
 		// the file as the program has it still names them.
-		let requiring = source;
+		let paths = requestsOf(source);
 		if (at === filename && !isTypeScript(at)) {
 			try {
-				requiring += `\n${readSource(at)}`;
+				paths = [...paths, ...requestsOf(readSource(at))];
 			} catch (_err) {
 				// A source with no file names only its own.
 			}
 		}
 		// A top-level `require` only: what a class extends is loaded with it.
-		for (const found of requiring.matchAll(
-			/^(?:const|let)\b[^;]*?\brequire\("(\.{1,2}\/[^"]+)"\)/gm
-		)) {
-			const base = path.resolve(path.dirname(at), found[1]);
+		for (const request of paths) {
+			const base = path.resolve(path.dirname(at), request);
 			const required =
 				resolveSource(at, base) || (base.endsWith(".js") ? base : `${base}.js`);
 			if (seen.has(required) || redirectOf(at, required) !== undefined) {

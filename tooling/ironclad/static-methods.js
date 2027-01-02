@@ -6,7 +6,12 @@
 "use strict";
 
 const syntax = require("../../lib/javascript/syntax");
-const { currentRedirects, isExternal, readSource } = require("./externals");
+const {
+	currentRedirects,
+	isExternal,
+	keepsFiles,
+	readSource
+} = require("./externals");
 const { withImplBlocks } = require("./impls");
 const { assignedStaticsOf, requestOf } = require("./steps");
 const { EditedSource } = require("./typescript/edits");
@@ -810,7 +815,7 @@ const lowerStatics = (code, filename, program) => {
 	const before = known.get(filename) || [];
 	for (const entry of before) {
 		if (entry.source !== code || entry.redirects !== redirects) continue;
-		if (program === 0 || entry.program !== program) {
+		if (!keepsFiles() && (program === 0 || entry.program !== program)) {
 			if ([...entry.sources].some(([name, text]) => sourceOf(name) !== text)) {
 				continue;
 			}

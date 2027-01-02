@@ -11,10 +11,10 @@
  * is followed. Only what the checks need: a member it cannot read stays as written.
  */
 
-const fs = require("fs");
 const path = require("path");
 const {
 	hasTypes,
+	isFile,
 	isTypeScript,
 	readSource,
 	resolveSource,
@@ -108,6 +108,7 @@ const tagEnd = (text, tag) => {
  * @returns {string[]} its parts at the top level, outside every bracket and string
  */
 const splitTopLevel = (type, separator) => {
+	if (!type.includes(separator)) return [type.trim()];
 	/** @type {string[]} */
 	const parts = [];
 	let depth = 0;
@@ -345,8 +346,8 @@ const compiledAs = (name, filename) => {
 	return target === null ? null : compiledAs(imported.name, target);
 };
 
-// Each file a request was found as, by the path it asks for.
-/** @type {Map<string, string>} */
+// Each file a request was found as, by the directory asking for it and the request.
+/** @type {Map<string, Map<string, string>>} */
 const resolved = new Map();
 
 /**
@@ -366,18 +367,25 @@ const readable = (filename) => {
  */
 const resolveRequest = (from, request) => {
 	if (!request.startsWith(".") && !path.isAbsolute(request)) return null;
-	const base = path.resolve(path.dirname(from), request);
-	if (isTypeScript(from)) return readable(resolveSource(from, base));
-	const known = resolved.get(base);
+	const isTyped = isTypeScript(from);
+	const directory = path.dirname(from);
+	let requests = resolved.get(directory);
+	if (requests === undefined) {
+		requests = new Map();
+		resolved.set(directory, requests);
+	}
+	const known = isTyped ? undefined : requests.get(request);
 	if (known !== undefined) return known;
+	const base = path.resolve(directory, request);
+	if (isTyped) return readable(resolveSource(from, base));
 	for (const candidate of [
 		base,
 		`${base}.js`,
 		`${base}.d.ts`,
 		path.join(base, "index.js")
 	]) {
-		if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
-			resolved.set(base, candidate);
+		if (isFile(candidate)) {
+			requests.set(request, candidate);
 			return candidate;
 		}
 	}
@@ -545,24 +553,71 @@ const members = (type, filename, depth = 0) => {
 	return result;
 };
 
+/** @type {Map<string, string[] | null>} */
+const literalUnions = new Map();
+
 /**
  * @param {string} type a JSDoc type
  * @param {string} filename the absolute path of the file it is written in
  * @returns {string[] | null} its members, when it is a union of two or more string literals only
  */
 const literalUnion = (type, filename) => {
-	/** @type {string[]} */
-	const literals = [];
+	const key = `${filename}\0${type}`;
+	const known = literalUnions.get(key);
+	if (known !== undefined) return known;
+	/** @type {Set<string>} */
+	const literals = new Set();
+	let isLiteral = true;
 	for (const member of members(type, filename)) {
 		const match = /^(["'])([^"']*)\1$/.exec(member);
-		if (match === null) return null;
-		if (!literals.includes(match[2])) literals.push(match[2]);
+		if (match === null) {
+			isLiteral = false;
+			break;
+		}
+		literals.add(match[2]);
 	}
-	return literals.length > 1 ? literals : null;
+	const found = isLiteral && literals.size > 1 ? [...literals] : null;
+	literalUnions.set(key, found);
+	return found;
 };
 
 /** @type {Map<string, boolean>} */
 const integerConstants = new Map();
+
+/**
+ * @typedef {object} Constants
+ * @property {string} source the file's source they were read from
+ * @property {Set<string>} integers each top-level constant written as an integer
+ * @property {string[]} requests each file it requires or takes types from, as written
+ */
+
+/** @type {Map<string, Constants>} by the file's absolute path */
+const constantsRead = new Map();
+
+/**
+ * @param {string} filename a file's absolute path
+ * @returns {Constants} what of it tells an integer constant
+ */
+const constantsOf = (filename) => {
+	const source = readSource(filename);
+	const known = constantsRead.get(filename);
+	if (known !== undefined && known.source === source) return known;
+	const read = {
+		source,
+		integers: new Set(
+			Array.from(
+				source.matchAll(/^const ([\w$]+) = -?\d{1,9};/gm),
+				([, name]) => name
+			)
+		),
+		requests: Array.from(
+			source.matchAll(/(?:require\(|^\/\*\* @import .* from )"(\.[^"]+)"/gm),
+			([, request]) => request
+		)
+	};
+	constantsRead.set(filename, read);
+	return read;
+};
 
 /**
  * Forgets what was found of types while one of a file not read yet was missing.
@@ -570,6 +625,7 @@ const integerConstants = new Map();
  */
 const forgetFound = () => {
 	recursiveRecords.clear();
+	literalUnions.clear();
 	integerConstants.clear();
 	importedNames = new WeakMap();
 };
@@ -585,13 +641,10 @@ const isIntegerConstant = (name, filename) => {
 	if (known !== undefined) return known;
 	// A cycle of files finds it in neither.
 	integerConstants.set(key, false);
-	const code = readSource(filename);
-	const word = name.replace(/\$/g, "\\$&");
-	let found = new RegExp(`^const ${word} = -?\\d{1,9};`, "m").test(code);
+	const { integers, requests } = constantsOf(filename);
+	let found = integers.has(name);
 	// Named there by the file it is required from, or one whose types it imports.
-	for (const [, request] of code.matchAll(
-		/(?:require\(|^\/\*\* @import .* from )"(\.[^"]+)"/gm
-	)) {
+	for (const request of requests) {
 		if (found) break;
 		const from = resolveRequest(filename, request);
 		found = from !== null && isIntegerConstant(name, from);

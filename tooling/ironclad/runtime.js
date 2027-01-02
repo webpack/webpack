@@ -131,8 +131,9 @@
 /**
  * `FinalizationRegistry` is declared in an ES2021 lib this repository's
  * `tsconfig` does not include, so it is read off the global.
+ * @template T
  * @typedef {object} Registry
- * @property {(target: EXPECTED_OBJECT, held: number, token?: EXPECTED_OBJECT) => void} register
+ * @property {(target: EXPECTED_OBJECT, held: T, token?: EXPECTED_OBJECT) => void} register
  * @property {(token: EXPECTED_OBJECT) => void} unregister
  */
 
@@ -222,7 +223,7 @@ const loans = [];
 
 const Registry =
 	/**
-	 * @type {{ FinalizationRegistry: new (onFinalize: (held: number) => void) => Registry }}
+	 * @type {{ FinalizationRegistry: new <T>(onFinalize: (held: T) => void) => Registry<T> }}
 	 */
 	(/** @type {unknown} */ (globalThis)).FinalizationRegistry;
 
@@ -234,48 +235,91 @@ const WeakReference =
 	 */
 	(/** @type {unknown} */ (globalThis)).WeakRef;
 
-const registry = new Registry((id) => {
+// How many watched objects were reported freed, and how many probes are still to be.
+let finalized = 0;
+let probes = 0;
+// Every registry, to ask each of them whether it is done.
+/** @type {{ probe: () => void }[]} */
+const registries = [];
+
+/**
+ * @template T
+ * @param {(held: T) => void} onFinalize what to do for each object freed, given what it was registered with
+ * @returns {Registry<T | null>} a registry `settle` waits for
+ */
+const createRegistry = (onFinalize) => {
+	/** @type {Registry<T | null>} */
+	const created = new Registry((/** @type {T | null} */ held) => {
+		if (held === null) {
+			probes--;
+			return;
+		}
+		finalized++;
+		onFinalize(held);
+	});
+	registries.push({
+		probe: () => {
+			probes++;
+			created.register({}, null);
+		}
+	});
+	return created;
+};
+
+const registry = createRegistry((/** @type {number} */ id) => {
 	sites[id].finalized++;
 });
 // What a module allocates while it loads, counted apart from what a run does.
-const loadRegistry = new Registry((id) => {
+const loadRegistry = createRegistry((/** @type {number} */ id) => {
 	sites[id].loadFinalized++;
 });
 // How many modules are running their top-level code right now.
 let evaluating = 0;
-const loanRegistry = new Registry((id) => {
-	loans[id].released++;
+// Told apart from one handed back by what it holds, as unregistering takes a
+// second table of every object watched.
+/** @typedef {{ loan: number, isGivenBack: boolean }} Watched a borrow or a moved value, without what it is */
+const loanRegistry = createRegistry((/** @type {Watched} */ watched) => {
+	if (!watched.isGivenBack) loans[watched.loan].released++;
 });
 // What became `'static` by storage and was freed anyway, once its container let go.
-const promotedRegistry = new Registry((id) => {
+const promotedRegistry = createRegistry((/** @type {number} */ id) => {
 	sites[id].promotedFinalized++;
 });
-const promotedTakenRegistry = new Registry((id) => {
+const promotedTakenRegistry = createRegistry((/** @type {number} */ id) => {
 	sites[id].promotedTakenFinalized++;
 });
-const acknowledgedRegistry = new Registry((id) => {
+const acknowledgedRegistry = createRegistry((/** @type {number} */ id) => {
 	sites[id].acknowledgedFinalized++;
 });
 
-const SHARED = "shared";
-const MUTABLE = "mutable";
-/** @typedef {{ shared: number, mutable: number }} LiveBorrows */
+/** @typedef {{ shared: number, mutable: number, reference: WeakReference | null }} LiveBorrows */
 /** @type {WeakMap<EXPECTED_OBJECT, LiveBorrows>} live borrows per original object */
 const liveBorrows = new WeakMap();
-/** @type {WeakMap<EXPECTED_OBJECT, typeof SHARED | typeof MUTABLE>} which kind of borrow handed out each proxy */
-const lentBy = new WeakMap();
-// The loan each borrowed proxy belongs to.
-/** @type {WeakMap<EXPECTED_OBJECT, number>} */
-const loanOf = new WeakMap();
-// What each borrowed proxy stands in for, so identity sees through it, as `&T`'s does.
-/** @type {WeakMap<EXPECTED_OBJECT, EXPECTED_OBJECT>} */
-const targetOf = new WeakMap();
-// What each borrow of a borrow was taken from, which lives as long as it does.
-/** @type {WeakMap<EXPECTED_OBJECT, EXPECTED_OBJECT>} */
-const reborrowOf = new WeakMap();
-// Who is told of a write through each borrow.
-/** @type {WeakMap<EXPECTED_OBJECT, RecordWrite | null>} */
-const recorderOf = new WeakMap();
+
+/**
+ * What a proxy stands in for, all in one place: a borrow makes one for each
+ * proxy it hands out, and each table of its own would cost as much as the proxy.
+ * @typedef {object} StandIn
+ * @property {EXPECTED_OBJECT} target the object, so identity sees through the proxy, as `&T`'s does
+ * @property {number} loan the loan it belongs to, `-1` for an `Rc<T>` value's, which is none
+ * @property {EXPECTED_OBJECT | undefined} source the borrow it was taken from, which lives as long as it does
+ * @property {LoanHandler | null} handler who knows the argument it was reached from, and is told of a write through it
+ * @property {Watched | null} watched what its release is counted by
+ * @property {WeakReference | null} reference to the proxy itself, once one is asked for
+ */
+
+// The proxies handed out, by themselves.
+/** @type {WeakMap<EXPECTED_OBJECT, StandIn>} */
+const standIns = new WeakMap();
+
+/**
+ * @param {EXPECTED_OBJECT} value a value
+ * @returns {StandIn | undefined} what is known of the borrow it is, `undefined` when it is none
+ */
+const borrowOf = (value) => {
+	const standIn = standIns.get(value);
+	return standIn === undefined || standIn.loan === -1 ? undefined : standIn;
+};
 // Objects a parameter took by value: their release is that parameter's to report.
 /** @type {WeakSet<EXPECTED_OBJECT>} */
 const takenByCallee = new WeakSet();
@@ -293,16 +337,13 @@ const unwrap = (value) => {
 		current !== null &&
 		(typeof current === "object" || typeof current === "function")
 	) {
-		const target = targetOf.get(current);
-		if (target === undefined) break;
-		current = target;
+		const standIn = standIns.get(current);
+		if (standIn === undefined) break;
+		current = standIn.target;
 	}
 	return /** @type {T} */ (current);
 };
 
-// The argument each borrowed proxy was reached from.
-/** @type {WeakMap<EXPECTED_OBJECT, WeakReference>} */
-const argumentOf = new WeakMap();
 // The argument each borrow a function handed back was reached from.
 /** @type {WeakMap<EXPECTED_OBJECT, WeakReference>} */
 const handedBackFrom = new WeakMap();
@@ -410,7 +451,7 @@ const track = (value, id) => {
 	site.allocated++;
 	if (site.declared === "shared") sharedValues.add(object);
 	if (evaluating === 0 && typeof value === "object") watchDrop(object, id);
-	registry.register(object, id, object);
+	registry.register(object, id);
 	siteOf.set(object, id);
 	if (evaluating > 0) {
 		site.loadAllocated++;
@@ -428,9 +469,9 @@ const track = (value, id) => {
 	}
 	if (site.declared !== "shared" || typeof value !== "object") return value;
 	// Every owner of an `Rc` reaches the same data, so all are handed the proxy.
-	const proxy = new Proxy(object, createSharedHandler(site));
-	sharedValues.add(proxy);
-	targetOf.set(proxy, object);
+	const handler = new SharedHandler(site);
+	const proxy = new Proxy(object, handler);
+	handler.adopt(proxy, object);
 	return /** @type {T} */ (proxy);
 };
 
@@ -462,10 +503,10 @@ const privateField = (object, written) => {
 	const proxy = /** @type {EXPECTED_OBJECT} */ (
 		/** @type {unknown} */ (object)
 	);
-	if (lentBy.get(proxy) === SHARED) {
-		const loan = loans[/** @type {number} */ (loanOf.get(proxy))];
-		loan.mutatedCodes.add("E0594");
-		loan.mutated++;
+	const borrowed = borrowOf(proxy);
+	if (borrowed !== undefined && loans[borrowed.loan].kind === "borrow") {
+		loans[borrowed.loan].mutatedCodes.add("E0594");
+		loans[borrowed.loan].mutated++;
 	}
 	const site = siteOf.get(
 		/** @type {EXPECTED_OBJECT} */ (/** @type {unknown} */ (target))
@@ -479,53 +520,6 @@ const privateField = (object, written) => {
 
 // Set by a write through an `Rc<T>` value's own declaration, already counted there.
 let ownerWrite = false;
-
-/**
- * Rust's `Rc`: no owner may change its data, so a write through any of them,
- * or through anything reached from it, is seen, unless through a `RefCell<T>`.
- * @param {Site} site where the value was made
- * @returns {ProxyHandler<EXPECTED_OBJECT>} the handler its proxy uses
- */
-const createSharedHandler = (site) => {
-	/**
-	 * @param {EXPECTED_OBJECT} target written to
-	 * @param {boolean} method whether a method wrote it
-	 */
-	const recordWrite = (target, method) => {
-		if (!method && ownerWrite) {
-			ownerWrite = false;
-			return;
-		}
-		// A method called through the declaration is counted there.
-		if (
-			method &&
-			callArguments.some(
-				(entry) =>
-					entry.kind === "receiver" &&
-					bindings[entry.id].shared &&
-					unwrap(entry.value) === target
-			)
-		) {
-			return;
-		}
-		site.sharedWrites++;
-		site.sharedCodes.add(method ? "E0596" : "E0594");
-	};
-	return createRecordingHandler(
-		recordWrite,
-		(child) => {
-			sharedValues.add(child);
-		},
-		(target, call) => {
-			sharedReceivers.push({ target, recordWrite });
-			try {
-				return call();
-			} finally {
-				sharedReceivers.pop();
-			}
-		}
-	);
-};
 
 // The `'static` objects held on purpose: declared `RefCell<T, "static">`, or stored into one.
 /** @type {WeakSet<EXPECTED_OBJECT>} */
@@ -615,25 +609,34 @@ const heldBefore = new WeakMap();
 const loading = [];
 
 /**
- * @param {EXPECTED_OBJECT} holder a container
- * @returns {[number, number]} the non-literal strings it holds and their length
+ * @param {EXPECTED_OBJECT} holder an object
+ * @returns {unknown[]} what it holds: a collection's entries, or what the data properties of any other are, as a getter could run code
  */
-const countStrings = (holder) => {
-	/** @type {Iterable<unknown>} */
-	let held;
+const heldBy = (holder) => {
+	/** @type {unknown[]} */
+	const held = [];
 	if (types.isMap(holder)) {
-		held = [
-			...Map.prototype.keys.call(holder),
-			...Map.prototype.values.call(holder)
-		];
+		for (const [key, value] of Map.prototype.entries.call(holder)) {
+			held.push(key, value);
+		}
 	} else if (types.isSet(holder)) {
-		held = Set.prototype.values.call(holder);
+		for (const value of Set.prototype.values.call(holder)) held.push(value);
 	} else {
-		// Data properties only: a getter could run code.
-		held = Object.values(Object.getOwnPropertyDescriptors(holder)).map(
-			(descriptor) => descriptor.value
-		);
+		for (const name of Object.getOwnPropertyNames(holder)) {
+			const descriptor = /** @type {PropertyDescriptor} */ (
+				Reflect.getOwnPropertyDescriptor(holder, name)
+			);
+			held.push(descriptor.value);
+		}
 	}
+	return held;
+};
+
+/**
+ * @param {unknown[]} held what a container holds
+ * @returns {[number, number]} the non-literal strings among it and their length
+ */
+const countStrings = (held) => {
 	let strings = 0;
 	let characters = 0;
 	for (const value of held) {
@@ -657,7 +660,7 @@ const heldStrings = () => {
 		);
 		if (holder === undefined || acknowledgedObjects.has(holder)) continue;
 		const id = /** @type {number} */ (siteOf.get(holder));
-		const [count, length] = countStrings(holder);
+		const [count, length] = countStrings(heldBy(holder));
 		const [before, lengthBefore] = heldBefore.get(holder) || [0, 0];
 		strings[id] += Math.max(0, count - before);
 		characters[id] += Math.max(0, length - lengthBefore);
@@ -680,12 +683,14 @@ const isObject = (value) =>
 	value !== null && (typeof value === "object" || typeof value === "function");
 
 /**
- * @param {EXPECTED_OBJECT} borrowed a borrow
- * @returns {boolean} whether its parameter's lifetime is `'static`
+ * @param {EXPECTED_OBJECT} value a value
+ * @returns {boolean} whether it is a borrow whose parameter's lifetime is `'static`
  */
-const isStaticBorrow = (borrowed) => {
-	const loan = loans[/** @type {number} */ (loanOf.get(borrowed))];
-	return loan !== undefined && loan.lifetime === STATIC_LIFETIME;
+const isStaticBorrow = (value) => {
+	const borrowed = borrowOf(value);
+	return (
+		borrowed !== undefined && loans[borrowed.loan].lifetime === STATIC_LIFETIME
+	);
 };
 
 /**
@@ -700,19 +705,26 @@ const promote = (value, acknowledged) => {
 	while (pending.length > 0) {
 		const current = pending.pop();
 		if (!isObject(current) || staticObjects.has(current)) continue;
-		if (lentBy.has(current)) {
+		const borrowed = borrowOf(current);
+		if (borrowed !== undefined) {
 			// A `'static` borrow may be kept for good: what it stands for is, when
 			// each borrow it was taken from is `'static` too.
 			/** @type {EXPECTED_OBJECT | undefined} */
 			let source = current;
 			while (source !== undefined && isStaticBorrow(source)) {
-				source = reborrowOf.get(source);
+				const standIn = /** @type {StandIn} */ (standIns.get(source));
+				({ source } = standIn);
 			}
-			if (source === undefined) pending.push(targetOf.get(current));
+			if (source === undefined) pending.push(borrowed.target);
 			// Any other borrow stored away is a kept borrow, reported as such.
 			continue;
 		}
 		staticObjects.add(current);
+		// What a `WeakMap` or a function has as its properties keeps nothing alive here.
+		const held =
+			typeof current === "object" && !types.isWeakMap(current)
+				? heldBy(current)
+				: [];
 		const id = siteOf.get(current);
 		if (acknowledged) {
 			acknowledgedObjects.add(current);
@@ -729,25 +741,12 @@ const promote = (value, acknowledged) => {
 			}
 			if (typeof current === "object") {
 				// What it holds already is reported with it as held by static.
-				heldBefore.set(current, countStrings(current));
+				heldBefore.set(current, countStrings(held));
 				holders.push(new WeakReference(current));
 			}
 		}
 		guardStatic(current);
-		if (types.isMap(current)) {
-			for (const [key, held] of Map.prototype.entries.call(current)) {
-				pending.push(key, held);
-			}
-		} else if (types.isSet(current)) {
-			for (const held of Set.prototype.values.call(current)) pending.push(held);
-		} else if (typeof current === "object" && !types.isWeakMap(current)) {
-			// Data properties only: a getter could run code.
-			for (const descriptor of Object.values(
-				Object.getOwnPropertyDescriptors(current)
-			)) {
-				if ("value" in descriptor) pending.push(descriptor.value);
-			}
-		}
+		for (const inner of held) pending.push(inner);
 	}
 };
 
@@ -838,10 +837,11 @@ const guardStatic = (container) => {
 const storedIn = (container, value) => {
 	// A constructor keeping a borrow its lifetime names, Rust's `struct P<'a>`:
 	// the instance borrows the caller's value for as long as it is used.
-	if (isObject(container) && isObject(value) && lentBy.has(value)) {
-		const loan = loans[/** @type {number} */ (loanOf.get(value))];
-		const argument = argumentOf.get(value);
-		if (loan.holdsBorrow && argument !== undefined) {
+	const borrowed = isObject(value) ? borrowOf(value) : undefined;
+	if (borrowed !== undefined && isObject(container)) {
+		const { handler, loan } = borrowed;
+		if (loans[loan].holdsBorrow && handler !== null) {
+			const argument = handler.argumentReference();
 			const held = heldBorrows.get(container);
 			if (held === undefined) heldBorrows.set(container, [argument]);
 			else held.push(argument);
@@ -877,33 +877,16 @@ const isStatic = (value) => {
 let runBaseline = null;
 
 /**
- * @returns {BindingCounts} how often each immutable binding has been written so far
- */
-const bindingCounts = () => ({
-	writes: bindings.map((binding) => binding.writes),
-	rebinds: bindings.map((binding) => binding.rebinds),
-	mutableCalls: bindings.map((binding) => sum(binding.mutableCalls))
-});
-
-/**
- * @param {BindingCounts} before the counts when a module began to load during the run
+ * Counts what a module does to a binding as it loads with what was there before the run.
+ * @param {keyof BindingCounts} kind what is done to it
+ * @param {number} id the binding
  * @returns {void}
  */
-const excludeSince = (before) => {
-	const baseline = /** @type {BindingCounts} */ (runBaseline);
-	const after = bindingCounts();
-	for (const key of /** @type {(keyof BindingCounts)[]} */ (
-		Object.keys(after)
-	)) {
-		for (const [id, count] of after[key].entries()) {
-			baseline[key][id] =
-				(baseline[key][id] || 0) + count - (before[key][id] || 0);
-		}
-	}
+const excludeLoading = (kind, id) => {
+	if (evaluating === 0 || runBaseline === null) return;
+	const counts = runBaseline[kind];
+	counts[id] = (counts[id] || 0) + 1;
 };
-
-/** @type {ReturnType<typeof bindingCounts> | null} what there was as the outermost module the run loads began */
-let beforeModule = null;
 
 /**
  * Says that a module's top-level code begins, as an ES module's own first statement does.
@@ -911,9 +894,6 @@ let beforeModule = null;
  */
 const startModule = () => {
 	// A file the run requires lazily still builds its own state as it loads.
-	if (evaluating === 0) {
-		beforeModule = runBaseline === null ? null : bindingCounts();
-	}
 	evaluating++;
 };
 
@@ -924,11 +904,9 @@ const startModule = () => {
 const endModule = () => {
 	evaluating--;
 	if (evaluating !== 0) return;
-	if (beforeModule !== null) excludeSince(beforeModule);
-	beforeModule = null;
 	// A module's load-time contents are the module cache's, not the run's.
 	for (const holder of loading) {
-		heldBefore.set(holder, countStrings(holder));
+		heldBefore.set(holder, countStrings(heldBy(holder)));
 	}
 	loading.length = 0;
 };
@@ -973,6 +951,33 @@ const MUTATING_METHODS = {
 	instance: new Set()
 };
 
+// The prototypes whose instances no built-in makes, asked once for each.
+/** @type {WeakMap<EXPECTED_OBJECT, boolean>} */
+const ownClasses = new WeakMap();
+
+/**
+ * @param {EXPECTED_OBJECT} prototype what an object inherits from
+ * @returns {boolean} whether nothing it inherits from is a built-in's but `Object`'s, so no instance has a built-in's internal slots
+ */
+const isOwnClass = (prototype) => {
+	const known = ownClasses.get(prototype);
+	if (known !== undefined) return known;
+	let isOwn = true;
+	for (
+		let at = prototype, next = Object.getPrototypeOf(at);
+		next !== null && isOwn;
+		at = next, next = Object.getPrototypeOf(at)
+	) {
+		const descriptor = Reflect.getOwnPropertyDescriptor(at, "constructor");
+		const constructor = descriptor === undefined ? undefined : descriptor.value;
+		isOwn =
+			typeof constructor === "function" &&
+			!NATIVE_CODE_REGEXP.test(Function.prototype.toString.call(constructor));
+	}
+	ownClasses.set(prototype, isOwn);
+	return isOwn;
+};
+
 /**
  * @param {unknown} value candidate
  * @returns {LendKind | null} how a `Proxy` can stand in for it, or null for no object
@@ -984,6 +989,7 @@ const lendKind = (value) => {
 	if (prototype === null || Object.getPrototypeOf(prototype) === null) {
 		return "plain";
 	}
+	if (isOwnClass(prototype)) return "instance";
 	if (types.isMap(value)) return "map";
 	if (types.isSet(value)) return "set";
 	if (types.isWeakMap(value)) return "weakMap";
@@ -1006,40 +1012,80 @@ const ARRAY_MUTATORS = new Set([
 	"unshift"
 ]);
 
+/** @typedef {(...args: unknown[]) => unknown} Method */
+
 /**
  * A proxy handler that sees every write — assignment, `delete`, prototype
  * change, or a built-in's writing method — at any depth: what is reached
  * through the proxy comes back behind a proxy of the same handler.
- * @param {(target: EXPECTED_OBJECT, method: boolean) => void} recordWrite called with the object written to, and whether a method wrote it
- * @param {(child: EXPECTED_OBJECT) => void} adoptChild called once for each nested proxy handed out
- * @param {(target: EXPECTED_OBJECT, call: () => unknown) => unknown} callMethod runs a class instance's method on the real object
- * @returns {ProxyHandler<EXPECTED_OBJECT>} the handler
+ * @abstract
+ * @implements {ProxyHandler<EXPECTED_OBJECT>}
  */
-const createRecordingHandler = (recordWrite, adoptChild, callMethod) => {
-	/** @type {WeakMap<EXPECTED_OBJECT, EXPECTED_OBJECT>} */
-	const lentChildren = new WeakMap();
-	/** @type {WeakMap<EXPECTED_OBJECT, Map<string | symbol, unknown>>} */
-	const boundMethods = new WeakMap();
+class RecordingHandler {
+	constructor() {
+		// Made on first use, as most borrows hand out neither.
+		/** @type {WeakMap<EXPECTED_OBJECT, EXPECTED_OBJECT> | null} */
+		this.children = null;
+		/** @type {WeakMap<EXPECTED_OBJECT, Map<string | symbol, unknown>> | null} */
+		this.methods = null;
+	}
+
+	/**
+	 * @abstract
+	 * @param {EXPECTED_OBJECT} target written to
+	 * @param {boolean} isMethod whether a method wrote it
+	 * @returns {void}
+	 */
+	recordWrite(target, isMethod) {
+		throw new Error(`No write of a ${typeof target} is recorded, ${isMethod}`);
+	}
+
+	/**
+	 * @abstract
+	 * @param {EXPECTED_OBJECT} proxy a proxy it is the handler of
+	 * @param {EXPECTED_OBJECT} target what that stands in for
+	 * @returns {void}
+	 */
+	adopt(proxy, target) {
+		throw new Error(`No ${typeof proxy} stands in for a ${typeof target}`);
+	}
+
+	/**
+	 * Runs a class instance's method on the real object.
+	 * @param {EXPECTED_OBJECT} target the object
+	 * @param {Method} method its method
+	 * @param {unknown[]} args what it is given
+	 * @returns {unknown} what that returns
+	 */
+	callMethod(target, method, args) {
+		// A `&mut self` method entered meanwhile writes through this.
+		sharedReceivers.push({ target, handler: this });
+		try {
+			return method.apply(target, args);
+		} finally {
+			sharedReceivers.pop();
+		}
+	}
 
 	/**
 	 * @template T
 	 * @param {T} value something reached through the borrow
 	 * @returns {T} it, lent under the same borrow when a proxy can stand in for it
 	 */
-	const lendChild = (value) => {
+	lendChild(value) {
 		if (lendKind(value) === null) return value;
 		const object = /** @type {EXPECTED_OBJECT} */ (
 			/** @type {unknown} */ (value)
 		);
-		let child = lentChildren.get(object);
+		if (this.children === null) this.children = new WeakMap();
+		let child = this.children.get(object);
 		if (child === undefined) {
-			child = new Proxy(object, handler);
-			lentChildren.set(object, child);
-			targetOf.set(child, object);
-			adoptChild(child);
+			child = new Proxy(object, this);
+			this.children.set(object, child);
+			this.adopt(child, object);
 		}
 		return /** @type {T} */ (child);
-	};
+	}
 
 	/**
 	 * A built-in's methods need the real object as `this`, so they are bound to
@@ -1047,20 +1093,20 @@ const createRecordingHandler = (recordWrite, adoptChild, callMethod) => {
 	 * @param {EXPECTED_OBJECT} target the collection
 	 * @param {Exclude<LendKind, "plain">} kind which built-in it is
 	 * @param {string | symbol} key method name
-	 * @param {(...args: unknown[]) => unknown} method the method
+	 * @param {Method} method the method
 	 * @param {EXPECTED_OBJECT} receiver the proxy
-	 * @returns {(...args: unknown[]) => unknown} what the borrower calls instead
+	 * @returns {Method} what the borrower calls instead
 	 */
-	const bindMethod = (target, kind, key, method, receiver) => {
+	bindMethod(target, kind, key, method, receiver) {
 		const map = /** @type {Map<unknown, unknown>} */ (target);
 		if (MUTATING_METHODS[kind].has(key)) {
 			return (...args) => {
-				recordWrite(target, true);
+				this.recordWrite(target, true);
 				return method.apply(target, args);
 			};
 		}
 		if ((kind === "map" || kind === "weakMap") && key === "get") {
-			return (mapKey) => lendChild(map.get(mapKey));
+			return (mapKey) => this.lendChild(map.get(mapKey));
 		}
 		if (kind === "map") {
 			if (key === "forEach") {
@@ -1070,194 +1116,353 @@ const createRecordingHandler = (recordWrite, adoptChild, callMethod) => {
 							callback
 						);
 					for (const [entryKey, value] of map) {
-						visit.call(thisArg, lendChild(value), entryKey, receiver);
+						visit.call(thisArg, this.lendChild(value), entryKey, receiver);
 					}
 				};
 			}
 			if (key === "values") {
-				return function* values() {
-					for (const value of map.values()) yield lendChild(value);
-				};
+				return () => this.values(map);
 			}
 			if (key === "entries" || key === Symbol.iterator) {
-				return function* entries() {
-					for (const [entryKey, value] of map) {
-						yield [entryKey, lendChild(value)];
-					}
-				};
+				return () => this.entries(map);
 			}
 		}
 		return (...args) => method.apply(target, args);
-	};
+	}
 
-	/** @type {ProxyHandler<EXPECTED_OBJECT>} */
-	const handler = {
-		get(target, key, receiver) {
-			// A value's class is no part of it, and `new` takes no wrapper for one.
-			if (
-				key === "constructor" &&
-				!Object.prototype.hasOwnProperty.call(target, key)
-			) {
-				return Reflect.get(target, key, target);
-			}
-			const kind = lendKind(target);
-			if (kind === "instance") {
-				// Methods and accessors run on the real object, so private fields work.
-				const value = Reflect.get(target, key, target);
-				if (
-					typeof value === "function" &&
-					!Object.prototype.hasOwnProperty.call(target, key)
-				) {
-					/** @type {(...args: unknown[]) => unknown} */
-					const method = value;
-					return (/** @type {unknown[]} */ ...args) =>
-						callMethod(target, () => method.apply(target, args));
-				}
-				if (lendKind(value) === null) return value;
-				// A `RefCell<T>` field is Rust's `RefCell`: written through `&self` freely.
-				if (typeof key === "string" && declaresCell(target, key)) return value;
-				const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
-				if (descriptor && !descriptor.configurable && !descriptor.writable) {
-					return value;
-				}
-				return lendChild(value);
-			}
-			if (kind !== null && kind !== "plain") {
-				// Accessors such as `size` need the real object as `this` too.
-				const value = Reflect.get(target, key, target);
-				if (typeof value !== "function") return value;
-				let methods = boundMethods.get(target);
-				if (methods === undefined) {
-					methods = new Map();
-					boundMethods.set(target, methods);
-				}
-				let bound = methods.get(key);
-				if (bound === undefined) {
-					bound = bindMethod(
-						target,
-						kind,
-						key,
-						/** @type {(...args: unknown[]) => unknown} */ (value),
-						receiver
-					);
-					methods.set(key, bound);
-				}
-				return bound;
-			}
-			const value = Reflect.get(target, key, receiver);
-			// `push`, `sort` and the rest take `&mut self`: one write by a method.
+	/**
+	 * @param {Map<unknown, unknown>} map a map reached through the borrow
+	 * @returns {Generator<unknown>} each of its values, lent
+	 */
+	*values(map) {
+		for (const value of map.values()) yield this.lendChild(value);
+	}
+
+	/**
+	 * @param {Map<unknown, unknown>} map a map reached through the borrow
+	 * @returns {Generator<[unknown, unknown]>} each of its entries, with the value lent
+	 */
+	*entries(map) {
+		for (const [key, value] of map) yield [key, this.lendChild(value)];
+	}
+
+	/**
+	 * @param {EXPECTED_OBJECT} target what is read
+	 * @param {string | symbol} key the property
+	 * @param {EXPECTED_OBJECT} receiver the proxy
+	 * @returns {unknown} its value, lent when it is an object
+	 */
+	get(target, key, receiver) {
+		// A value's class is no part of it, and `new` takes no wrapper for one.
+		if (
+			key === "constructor" &&
+			!Object.prototype.hasOwnProperty.call(target, key)
+		) {
+			return Reflect.get(target, key, target);
+		}
+		const kind = lendKind(target);
+		if (kind === "instance") {
+			// Methods and accessors run on the real object, so private fields work.
+			const value = Reflect.get(target, key, target);
 			if (
 				typeof value === "function" &&
-				typeof key === "string" &&
-				Array.isArray(target) &&
-				ARRAY_MUTATORS.has(key)
+				!Object.prototype.hasOwnProperty.call(target, key)
 			) {
-				return (/** @type {unknown[]} */ ...args) => {
-					recordWrite(target, true);
-					return Reflect.apply(
-						/** @type {(...args: unknown[]) => unknown} */ (value),
-						target,
-						args
-					);
-				};
+				/** @type {(...args: unknown[]) => unknown} */
+				const method = value;
+				return (/** @type {unknown[]} */ ...args) =>
+					this.callMethod(target, method, args);
 			}
 			if (lendKind(value) === null) return value;
+			// A `RefCell<T>` field is Rust's `RefCell`: written through `&self` freely.
 			if (typeof key === "string" && declaresCell(target, key)) return value;
-			// A proxy may not change what a frozen data property reads as.
 			const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
 			if (descriptor && !descriptor.configurable && !descriptor.writable) {
 				return value;
 			}
-			return lendChild(value);
-		},
-		set(target, key, value, receiver) {
-			// A class's setter runs on the real object; anything else assigns as usual.
-			if (lendKind(target) !== "instance") {
-				return Reflect.set(target, key, value, receiver);
-			}
-			if (typeof key !== "string" || !declaresCell(target, key)) {
-				recordWrite(target, false);
-			}
-			return Reflect.set(target, key, value, target);
-		},
-		defineProperty(target, key, descriptor) {
-			if (typeof key !== "string" || !declaresCell(target, key)) {
-				recordWrite(target, false);
-			}
-			return Reflect.defineProperty(target, key, descriptor);
-		},
-		deleteProperty(target, key) {
-			recordWrite(target, false);
-			return Reflect.deleteProperty(target, key);
-		},
-		setPrototypeOf(target, prototype) {
-			recordWrite(target, false);
-			return Reflect.setPrototypeOf(target, prototype);
+			return this.lendChild(value);
 		}
-	};
-	return handler;
-};
+		if (kind !== null && kind !== "plain") {
+			// Accessors such as `size` need the real object as `this` too.
+			const value = Reflect.get(target, key, target);
+			if (typeof value !== "function") return value;
+			if (this.methods === null) this.methods = new WeakMap();
+			let methods = this.methods.get(target);
+			if (methods === undefined) {
+				methods = new Map();
+				this.methods.set(target, methods);
+			}
+			let bound = methods.get(key);
+			if (bound === undefined) {
+				bound = this.bindMethod(
+					target,
+					kind,
+					key,
+					/** @type {(...args: unknown[]) => unknown} */ (value),
+					receiver
+				);
+				methods.set(key, bound);
+			}
+			return bound;
+		}
+		const value = Reflect.get(target, key, receiver);
+		// `push`, `sort` and the rest take `&mut self`: one write by a method.
+		if (
+			typeof value === "function" &&
+			typeof key === "string" &&
+			Array.isArray(target) &&
+			ARRAY_MUTATORS.has(key)
+		) {
+			return (/** @type {unknown[]} */ ...args) => {
+				this.recordWrite(target, true);
+				return Reflect.apply(
+					/** @type {(...args: unknown[]) => unknown} */ (value),
+					target,
+					args
+				);
+			};
+		}
+		if (lendKind(value) === null) return value;
+		if (typeof key === "string" && declaresCell(target, key)) return value;
+		// A proxy may not change what a frozen data property reads as.
+		const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
+		if (descriptor && !descriptor.configurable && !descriptor.writable) {
+			return value;
+		}
+		return this.lendChild(value);
+	}
 
-/** @typedef {(target: EXPECTED_OBJECT, method: boolean) => void} RecordWrite called with the object written to, and whether a method wrote it */
+	/**
+	 * @param {EXPECTED_OBJECT} target what is written to
+	 * @param {string | symbol} key the property
+	 * @param {unknown} value its new value
+	 * @param {EXPECTED_OBJECT} receiver the proxy
+	 * @returns {boolean} whether it was written
+	 */
+	set(target, key, value, receiver) {
+		// A class's setter runs on the real object; anything else assigns as usual.
+		if (lendKind(target) !== "instance") {
+			return Reflect.set(target, key, value, receiver);
+		}
+		if (typeof key !== "string" || !declaresCell(target, key)) {
+			this.recordWrite(target, false);
+		}
+		return Reflect.set(target, key, value, target);
+	}
+
+	/**
+	 * @param {EXPECTED_OBJECT} target what is written to
+	 * @param {string | symbol} key the property
+	 * @param {PropertyDescriptor} descriptor what it becomes
+	 * @returns {boolean} whether it was defined
+	 */
+	defineProperty(target, key, descriptor) {
+		if (typeof key !== "string" || !declaresCell(target, key)) {
+			this.recordWrite(target, false);
+		}
+		return Reflect.defineProperty(target, key, descriptor);
+	}
+
+	/**
+	 * @param {EXPECTED_OBJECT} target what is written to
+	 * @param {string | symbol} key the property
+	 * @returns {boolean} whether it was deleted
+	 */
+	deleteProperty(target, key) {
+		this.recordWrite(target, false);
+		return Reflect.deleteProperty(target, key);
+	}
+
+	/**
+	 * @param {EXPECTED_OBJECT} target what is written to
+	 * @param {EXPECTED_OBJECT | null} prototype its new prototype
+	 * @returns {boolean} whether it was set
+	 */
+	setPrototypeOf(target, prototype) {
+		this.recordWrite(target, false);
+		return Reflect.setPrototypeOf(target, prototype);
+	}
+}
+
+/**
+ * Rust's `Rc`: no owner may change its data, so a write through any of them,
+ * or through anything reached from it, is seen, unless through a `RefCell<T>`.
+ */
+class SharedHandler extends RecordingHandler {
+	/**
+	 * @param {Site} site where the value was made
+	 */
+	constructor(site) {
+		super();
+		/** @type {Site} */
+		this.site = site;
+	}
+
+	/**
+	 * @override
+	 * @param {EXPECTED_OBJECT} target written to
+	 * @param {boolean} isMethod whether a method wrote it
+	 * @returns {void}
+	 */
+	recordWrite(target, isMethod) {
+		if (!isMethod && ownerWrite) {
+			ownerWrite = false;
+			return;
+		}
+		// A method called through the declaration is counted there.
+		if (
+			isMethod &&
+			callArguments.some(
+				(entry) =>
+					entry.kind === "receiver" &&
+					bindings[entry.id].shared &&
+					unwrap(entry.value) === target
+			)
+		) {
+			return;
+		}
+		this.site.sharedWrites++;
+		this.site.sharedCodes.add(isMethod ? "E0596" : "E0594");
+	}
+
+	/**
+	 * @override
+	 * @param {EXPECTED_OBJECT} proxy a proxy it is the handler of
+	 * @param {EXPECTED_OBJECT} target what that stands in for
+	 * @returns {void}
+	 */
+	adopt(proxy, target) {
+		sharedValues.add(proxy);
+		standIns.set(proxy, {
+			target,
+			loan: -1,
+			source: undefined,
+			handler: null,
+			watched: null,
+			reference: null
+		});
+	}
+}
 
 /**
  * One handler per call, shared by the argument and everything reached through
  * it, so a borrow is as deep as Rust's.
- * @param {number} id the loan
- * @param {WeakReference} argument what the caller passed, held weakly so the handler keeps it no longer
- * @param {RecordWrite | null} outer who records a write through the borrow it was taken from
- * @returns {{ handler: ProxyHandler<EXPECTED_OBJECT>, recorder: RecordWrite | null }} handler lending `target` for one call, and who records a write through it
  */
-const createLoanHandler = (id, argument, outer) => {
-	const loan = loans[id];
-	const readOnly = loan.kind === "borrow";
-	const recorded = readOnly || outer !== null;
-	let wrote = false;
+class LoanHandler extends RecordingHandler {
 	/**
-	 * @param {EXPECTED_OBJECT} target written to
-	 * @param {boolean} method whether a method wrote it
+	 * @param {number} id the loan
+	 * @param {EXPECTED_OBJECT} argument what the caller passed
+	 * @param {LoanHandler | null} outer who records a write through the borrow it was taken from
 	 */
-	const recordWrite = (target, method) => {
-		if (outer !== null) outer(target, method);
-		if (!readOnly) return;
-		// A `&self` method's `&mut self` call, or a field's assignment.
-		loan.mutatedCodes.add(method ? "E0596" : "E0594");
-		if (wrote) return;
-		wrote = true;
-		loan.mutated++;
-	};
-	const recorder = readOnly ? recordWrite : outer;
-	const handler = createRecordingHandler(
-		recordWrite,
-		(child) => {
-			recorderOf.set(child, recorder);
-			const source = /** @type {EXPECTED_OBJECT | undefined} */ (
-				argument.deref()
-			);
-			if (source !== undefined && lentBy.has(source)) {
-				reborrowOf.set(child, source);
-			}
-			lentBy.set(child, readOnly ? SHARED : MUTABLE);
-			loanOf.set(child, id);
-			argumentOf.set(child, argument);
-			loan.lent++;
-			loanRegistry.register(child, id, child);
-		},
-		(target, call) => {
-			if (!recorded) return call();
-			// A `&mut self` method entered meanwhile writes through `&self`.
-			sharedReceivers.push({ target, recordWrite });
-			try {
-				return call();
-			} finally {
-				sharedReceivers.pop();
-			}
-		}
-	);
-	return { handler, recorder };
-};
+	constructor(id, argument, outer) {
+		super();
+		/** @type {number} */
+		this.id = id;
+		/** @type {LoanHandler | null} */
+		this.outer = outer;
+		/** @type {boolean} */
+		this.isReadOnly = loans[id].kind === "borrow";
+		/** @type {boolean} */
+		this.hasWritten = false;
+		// The argument itself until something but its own proxy has this handler,
+		// then only a reference: what was reached from it must not keep it.
+		/** @type {EXPECTED_OBJECT | null} */
+		this.argument = argument;
+		/** @type {WeakReference | null} */
+		this.reference = null;
+	}
 
-/** @type {{ target: EXPECTED_OBJECT, recordWrite: RecordWrite }[]} the objects a method is running on through a shared borrow */
+	/**
+	 * @returns {WeakReference} the argument it was made for
+	 */
+	argumentReference() {
+		if (this.reference === null) {
+			this.reference = referenceTo(
+				/** @type {EXPECTED_OBJECT} */ (this.argument)
+			);
+			this.argument = null;
+		}
+		return this.reference;
+	}
+
+	/**
+	 * @returns {LoanHandler | null} who is told of a write through a borrow taken from this one
+	 */
+	recorder() {
+		return this.isReadOnly ? this : this.outer;
+	}
+
+	/**
+	 * @override
+	 * @param {EXPECTED_OBJECT} target written to
+	 * @param {boolean} isMethod whether a method wrote it
+	 * @returns {void}
+	 */
+	recordWrite(target, isMethod) {
+		if (this.outer !== null) this.outer.recordWrite(target, isMethod);
+		if (!this.isReadOnly) return;
+		const loan = loans[this.id];
+		// A `&self` method's `&mut self` call, or a field's assignment.
+		loan.mutatedCodes.add(isMethod ? "E0596" : "E0594");
+		if (this.hasWritten) return;
+		this.hasWritten = true;
+		loan.mutated++;
+	}
+
+	/**
+	 * @override
+	 * @param {EXPECTED_OBJECT} target the object
+	 * @param {Method} method its method
+	 * @param {unknown[]} args what it is given
+	 * @returns {unknown} what that returns
+	 */
+	callMethod(target, method, args) {
+		return this.isReadOnly || this.outer !== null
+			? super.callMethod(target, method, args)
+			: method.apply(target, args);
+	}
+
+	/**
+	 * @override
+	 * @param {EXPECTED_OBJECT} proxy a proxy it is the handler of
+	 * @param {EXPECTED_OBJECT} target what that stands in for
+	 * @returns {void}
+	 */
+	adopt(proxy, target) {
+		const argument = /** @type {EXPECTED_OBJECT | undefined} */ (
+			this.argumentReference().deref()
+		);
+		this.lend(
+			proxy,
+			target,
+			argument !== undefined && borrowOf(argument) !== undefined
+				? argument
+				: undefined
+		);
+	}
+
+	/**
+	 * @param {EXPECTED_OBJECT} proxy a proxy it is the handler of
+	 * @param {EXPECTED_OBJECT} target what that stands in for
+	 * @param {EXPECTED_OBJECT | undefined} source the borrow it is taken from
+	 * @returns {void}
+	 */
+	lend(proxy, target, source) {
+		const watched = { loan: this.id, isGivenBack: false };
+		standIns.set(proxy, {
+			target,
+			loan: this.id,
+			source,
+			handler: this,
+			watched,
+			reference: null
+		});
+		loans[this.id].lent++;
+		loanRegistry.register(proxy, watched);
+	}
+}
+
+/** @type {{ target: EXPECTED_OBJECT, handler: RecordingHandler }[]} the objects a method is running on through a shared borrow */
 const sharedReceivers = [];
 
 /**
@@ -1511,7 +1716,7 @@ const moveFromThis = (value, id) => {
  */
 const moveField = (base, baseId, id, path, value) => {
 	if (!isMoved(value)) return value;
-	if (isMoved(base) && lentBy.has(base)) {
+	if (isMoved(base) && borrowOf(base) !== undefined) {
 		fieldMoves[id].fromReference++;
 		return value;
 	}
@@ -2007,7 +2212,7 @@ const dropTypes = new WeakMap();
 // Instances whose drop ran.
 /** @type {WeakSet<EXPECTED_OBJECT>} */
 const droppedObjects = new WeakSet();
-const dropRegistry = new Registry((id) => {
+const dropRegistry = createRegistry((/** @type {number} */ id) => {
 	sites[id].dropsMissed++;
 });
 // Instances made during a run that owe their drop.
@@ -2705,8 +2910,22 @@ const ownLoanOf = (value, returnSite) => {
 	) {
 		return -1;
 	}
-	const id = loanOf.get(value);
-	return id !== undefined && returnSite.loans.has(id) ? id : -1;
+	const borrowed = borrowOf(value);
+	return borrowed !== undefined && returnSite.loans.has(borrowed.loan)
+		? borrowed.loan
+		: -1;
+};
+
+/**
+ * Leaves a borrow's release uncounted, as it is the borrower's no longer.
+ * @param {EXPECTED_OBJECT} proxy the borrow
+ * @returns {void}
+ */
+const giveBack = (proxy) => {
+	const borrowed = borrowOf(proxy);
+	if (borrowed !== undefined && borrowed.watched !== null) {
+		borrowed.watched.isGivenBack = true;
+	}
 };
 
 /**
@@ -2715,7 +2934,7 @@ const ownLoanOf = (value, returnSite) => {
  */
 const handBack = (proxy, id) => {
 	loans[id].returned++;
-	loanRegistry.unregister(proxy);
+	giveBack(proxy);
 };
 
 /**
@@ -2737,8 +2956,10 @@ const returned = (value, id, captured) => {
 		);
 		handBack(proxy, loan);
 		if (returnSite.allowed.has(loan)) {
-			const argument = argumentOf.get(proxy);
-			if (argument !== undefined) handedBackFrom.set(proxy, argument);
+			const { handler } = /** @type {StandIn} */ (standIns.get(proxy));
+			if (handler !== null) {
+				handedBackFrom.set(proxy, handler.argumentReference());
+			}
 		} else {
 			returnSite.unnamed++;
 		}
@@ -2814,6 +3035,7 @@ const wrote = (id, field, base) => {
 	if (bindings[id].shared) ownerWrite = true;
 	if (bindings[id].staticMut && evaluating > 0) return;
 	bindings[id].writes++;
+	excludeLoading("writes", id);
 };
 
 // Names of fields declared `RefCell<T>`: a write through one may be lifted, so it
@@ -2849,6 +3071,7 @@ const rebound = (id, value) => {
 	if (value === unassigned) return;
 	if (bindings[id].staticMut && evaluating > 0) return;
 	bindings[id].rebinds++;
+	excludeLoading("rebinds", id);
 };
 
 /**
@@ -2880,6 +3103,7 @@ const via = (object, id, method, field, base) => {
 	) {
 		const calls = bindings[id].mutableCalls;
 		calls.set(method, (calls.get(method) || 0) + 1);
+		excludeLoading("mutableCalls", id);
 	}
 	return object;
 };
@@ -2946,7 +3170,9 @@ const forgetArgument = (index) => {
  */
 const mutableSelf = (self, method) => {
 	for (const receiver of sharedReceivers) {
-		if (receiver.target === self) receiver.recordWrite(receiver.target, true);
+		if (receiver.target === self) {
+			receiver.handler.recordWrite(receiver.target, true);
+		}
 	}
 	if (!argumentCounts.has(self)) return;
 	let counted = false;
@@ -2964,6 +3190,7 @@ const mutableSelf = (self, method) => {
 			counted = true;
 			const calls = bindings[entry.id].mutableCalls;
 			calls.set(method, (calls.get(method) || 0) + 1);
+			excludeLoading("mutableCalls", entry.id);
 		}
 	}
 };
@@ -3065,15 +3292,17 @@ const checkAliasing = (value, loan, frame) => {
 			loan.immutableSources.add(argument.id);
 		}
 	}
-	const origin = lentBy.get(value);
+	const origin = borrowOf(value);
 	if (origin !== undefined) {
 		// A reborrow of `&T` as `&mut T` is "cannot borrow as mutable".
-		if (mutable && origin === SHARED) recordConflict(loan, "E0596");
+		if (mutable && loans[origin.loan].kind === "borrow") {
+			recordConflict(loan, "E0596");
+		}
 		return;
 	}
 	let live = liveBorrows.get(value);
 	if (live === undefined) {
-		live = { shared: 0, mutable: 0 };
+		live = { shared: 0, mutable: 0, reference: null };
 		liveBorrows.set(value, live);
 	}
 	if (live.mutable > 0 && mutable) {
@@ -3084,6 +3313,17 @@ const checkAliasing = (value, loan, frame) => {
 	if (mutable) live.mutable++;
 	else live.shared++;
 	frame.push({ target: value, mutable });
+};
+
+/**
+ * @param {EXPECTED_OBJECT} value an argument lent to a call
+ * @returns {WeakReference} the one reference to it every borrow of it shares
+ */
+const referenceTo = (value) => {
+	const held = borrowOf(value) || liveBorrows.get(value);
+	if (held === undefined) return new WeakReference(value);
+	if (held.reference === null) held.reference = new WeakReference(value);
+	return held.reference;
 };
 
 /**
@@ -3119,26 +3359,19 @@ const borrow = (value, id, frame) => {
 		loan.unchecked++;
 		return value;
 	}
-	const argument = new WeakReference(object);
 	// A borrow of a borrow stands in for the object itself: recursion would
 	// otherwise read each field through as many proxies as it is deep.
-	const source = lentBy.has(object)
-		? /** @type {EXPECTED_OBJECT} */ (targetOf.get(object))
-		: object;
-	const { handler, recorder } = createLoanHandler(
+	const outer = borrowOf(object);
+	const source = outer === undefined ? object : outer.target;
+	const handler = new LoanHandler(
 		id,
-		argument,
-		recorderOf.get(object) || null
+		object,
+		outer === undefined || outer.handler === null
+			? null
+			: outer.handler.recorder()
 	);
 	const lent = new Proxy(source, handler);
-	recorderOf.set(lent, recorder);
-	if (source !== object) reborrowOf.set(lent, object);
-	lentBy.set(lent, loan.kind === "borrow" ? SHARED : MUTABLE);
-	loanOf.set(lent, id);
-	argumentOf.set(lent, argument);
-	targetOf.set(lent, source);
-	loan.lent++;
-	loanRegistry.register(lent, id, lent);
+	handler.lend(lent, source, outer === undefined ? undefined : object);
 	return /** @type {T} */ (lent);
 };
 
@@ -3163,11 +3396,12 @@ const take = (value, id) => {
 	if (sharedValues.has(object)) return value;
 	const live = liveBorrows.get(object);
 	// Out from behind a reference, or while a borrow of it is live.
-	if (lentBy.has(object)) {
+	const borrowed = borrowOf(object);
+	if (borrowed !== undefined) {
 		recordConflict(loan, "E0507");
 		// Refused, so it cannot also be kept.
-		loans[/** @type {number} */ (loanOf.get(object))].movedOut++;
-		loanRegistry.unregister(object);
+		loans[borrowed.loan].movedOut++;
+		giveBack(object);
 	} else if (live !== undefined && live.shared + live.mutable > 0) {
 		recordConflict(loan, "E0505");
 	}
@@ -3196,7 +3430,7 @@ const take = (value, id) => {
 		}
 	}
 	loan.lent++;
-	loanRegistry.register(object, id);
+	loanRegistry.register(object, { loan: id, isGivenBack: false });
 	takenByCallee.add(object);
 	return value;
 };
@@ -3262,13 +3496,27 @@ const onceSite = (fn, id) =>
 		id
 	);
 
+// How many passes `settle` makes at most, and how often each looks for its probes.
+const SETTLE_PASSES = 10;
+const PROBE_TURNS = 100;
+// How long V8 gets to finish compiling in the background, which holds what a function last ran on.
+const COMPILE_TIME = 50;
+
 /**
- * A finalization callback is queued, not run, by a collection — so a bare
- * `gc()` reads zero every time.
- * @param {number=} rounds how many collect-and-yield passes
- * @returns {Promise<void>} resolves once the queue has drained
+ * @returns {Promise<void>} resolves in a later task, once this one and its microtasks are over
  */
-const settle = async (rounds = 4) => {
+const nextTask = () =>
+	new Promise((resolve) => {
+		setImmediate(resolve);
+	});
+
+/**
+ * Collects until nothing more is freed. A collection only queues its callbacks,
+ * each registry's in a task of its own, so an object made right before it is
+ * left in every one: once that is reported, all that was freed with it is too.
+ * @returns {Promise<void>} resolves once every callback has run
+ */
+const settle = async () => {
 	// File reads still running hold their callers; let them finish first.
 	const deadline = Date.now() + 2000;
 	while (
@@ -3294,11 +3542,26 @@ const settle = async (rounds = 4) => {
 		require("v8").setFlagsFromString("--expose-gc");
 		collect = require("vm").runInNewContext("gc");
 	}
-	for (let round = 0; round < rounds; round++) {
+	let isQuiet = false;
+	for (let pass = 0; pass < SETTLE_PASSES; pass++) {
+		// What a `WeakRef` was made for, or read from, stays until its task is over.
+		await nextTask();
+		const before = finalized;
+		for (const { probe } of registries) probe();
 		collect();
-		await new Promise((resolve) => {
-			setTimeout(resolve, 0);
-		});
+		for (let turn = 0; turn < PROBE_TURNS; turn++) {
+			if (probes === 0) break;
+			await nextTask();
+		}
+		// What a callback let go of is freed by the next pass.
+		const wasQuiet = isQuiet;
+		isQuiet = probes === 0 && finalized === before;
+		if (isQuiet) {
+			if (wasQuiet) break;
+			await new Promise((resolve) => {
+				setTimeout(resolve, COMPILE_TIME);
+			});
+		}
 	}
 };
 

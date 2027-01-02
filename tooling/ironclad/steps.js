@@ -7,7 +7,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { currentRedirects, redirectKey } = require("./externals");
+const { currentRedirects, noteRead, redirectKey } = require("./externals");
 
 /**
  * A syntax core's step object, `const parseSteps = {`, holds the functions the
@@ -47,6 +47,7 @@ const textOf = (filename) => {
 	if (part !== undefined) return part;
 	let text = texts.get(filename);
 	if (text === undefined) {
+		noteRead(filename);
 		try {
 			text = fs.readFileSync(filename, "utf8");
 		} catch (_err) {
@@ -77,7 +78,9 @@ const requiredBy = (code, filename) => {
  * @returns {Set<string>} the step objects it declares
  */
 const stepObjectsOf = (code) =>
-	new Set(Array.from(code.matchAll(STEP_OBJECT_REGEXP), ([, name]) => name));
+	code.includes("const parseSteps")
+		? new Set(Array.from(code.matchAll(STEP_OBJECT_REGEXP), ([, name]) => name))
+		: new Set();
 
 /**
  * @param {string} from the requiring file's absolute path
@@ -266,7 +269,7 @@ const withLinkedReads = (code, filename) => {
  * @param {string} filename its absolute path
  * @returns {string} it with the steps it installs exported, and what it reads of other files linked
  */
-const withLinkedSteps = (written, filename) => {
+const linkSteps = (written, filename) => {
 	const code = withLinkedReads(
 		withLinkedHalves(withoutStaticAliases(written, filename), filename),
 		filename
@@ -305,6 +308,29 @@ const withLinkedSteps = (written, filename) => {
 		}
 	}
 	return tail === "" ? out : `${out}${tail}\n`;
+};
+
+/** @type {Map<string, { written: string, redirects: Map<string, string>, code: string }>} each file as it was last linked, by its absolute path */
+const linked = new Map();
+
+/**
+ * @param {string} written a file's source
+ * @param {string} filename its absolute path
+ * @returns {string} it as `linkSteps` gives it, linked once while nothing it reads changes
+ */
+const withLinkedSteps = (written, filename) => {
+	const redirects = currentRedirects();
+	const known = linked.get(filename);
+	if (
+		known !== undefined &&
+		known.written === written &&
+		known.redirects === redirects
+	) {
+		return known.code;
+	}
+	const code = linkSteps(written, filename);
+	linked.set(filename, { written, redirects, code });
+	return code;
 };
 
 /**

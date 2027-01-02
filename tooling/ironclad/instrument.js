@@ -21,8 +21,11 @@ const Module = require("module");
 const path = require("path");
 const { fileURLToPath, pathToFileURL } = require("url");
 const syntax = require("../../lib/javascript/syntax");
+const InstrumentCache = require("./cache");
 const coverage = require("./coverage");
+const { Definitions, link } = require("./definitions");
 const { mayBeModule } = require("./esm");
+const { keepFiles } = require("./externals");
 const { isDisposeSymbol } = require("./impls");
 const {
 	DROP_TAG_REGEXP,
@@ -59,6 +62,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
 /** @typedef {Record<number, (site: JavascriptPath) => void>} VisitorMap */
 /** @typedef {{ position: number, text: string, depth: number, open: boolean }} Insertion */
 /** @import { CoveragePlan } from "./coverage.js" */
+/** @import { Instrumented } from "./definitions.js" */
 /** @typedef {{ _compile(code: string, filename: string): void }} Compilable */
 /** @typedef {{ line: number, column: number }} Location */
 
@@ -66,19 +70,30 @@ const RUNTIME_GLOBAL = "__ironclad";
 // Holds the borrows one call takes, so they end when it returns or settles.
 const CALL_FRAME = "__ironcladCall";
 
+// What the last source was read as, which each step of its rewriting asks.
+/** @type {{ code: string, type: "commonjs" | "module" }} */
+let lastType = { code: "", type: "commonjs" };
+
 /**
  * @param {string} code a source
  * @returns {"commonjs" | "module"} what it is read as: an ES module when it is none of the other and has an `import` or `export`
  */
 const sourceTypeOf = (code) => {
 	if (!mayBeModule(code)) return "commonjs";
+	if (lastType.code === code) return lastType.type;
+	/** @type {"commonjs" | "module"} */
+	let type = "commonjs";
 	try {
 		parseProgram(code, 0, { sourceType: "commonjs" });
-		return "commonjs";
 	} catch (_err) {
-		return "module";
+		type = "module";
 	}
+	lastType = { code, type };
+	return type;
 };
+
+// What the file being instrumented is described with.
+let definitions = new Definitions();
 
 /**
  * Each node type's name, by its number.
@@ -838,7 +853,7 @@ const resolveBindings = (
 		const callSites = references.filter((start) =>
 			facts.calledThrough.has(start)
 		);
-		const id = runtime.defineMutable({
+		const id = definitions.add("defineMutable", {
 			...locate(name.start),
 			callSites: callSites.length,
 			file,
@@ -873,7 +888,7 @@ const resolveBindings = (
 	 * @returns {number} its site id
 	 */
 	const defineFieldMove = (source) =>
-		runtime.defineFieldMove({
+		definitions.add("defineFieldMove", {
 			...locate(source.start),
 			destination: source.destination,
 			file,
@@ -1091,7 +1106,7 @@ const resolveBindings = (
 						moveSources.has(start) || fieldBases.has(start) || passed.has(start)
 				)
 			) {
-				const id = runtime.defineMovable({
+				const id = definitions.add("defineMovable", {
 					...locate(name.start),
 					file,
 					name: variable.name
@@ -1124,7 +1139,7 @@ const resolveBindings = (
 					}
 				}
 				const after = staticUseAfterMove(variable, declaration);
-				if (after !== null) runtime.defineStaticMove(id, after);
+				if (after !== null) definitions.add("defineStaticMove", id, after);
 			}
 
 			// The binding itself: written only with `Mutable<T>`, as Rust's `let mut`; a
@@ -1147,7 +1162,7 @@ const resolveBindings = (
 				) {
 					continue;
 				}
-				const id = runtime.defineBinding({
+				const id = definitions.addBinding({
 					...locate(name.start),
 					destructured: false,
 					file,
@@ -1201,7 +1216,7 @@ const resolveBindings = (
 				}
 				continue;
 			}
-			const id = runtime.defineBinding({
+			const id = definitions.addBinding({
 				...locate(name.start),
 				destructured: declaration.destructured,
 				file,
@@ -1365,7 +1380,7 @@ const resolveBorrows = (code, analysis, facts, file) => {
 			if (method === -1 && (owner === undefined || owner === variable)) {
 				continue;
 			}
-			const id = runtime.defineBorrow({
+			const id = definitions.add("defineBorrow", {
 				column: location.column + 1,
 				file,
 				line: location.line,
@@ -1440,7 +1455,7 @@ const resolveUnassigned = (code, analysis, facts, file) => {
 			const declaration = variable.identifiers[0].start;
 			if (!facts.unassigned.has(declaration)) continue;
 			const location = locations.get(declaration);
-			const id = runtime.defineUnassigned({
+			const id = definitions.add("defineUnassigned", {
 				column: location.column + 1,
 				file,
 				line: location.line,
@@ -1507,7 +1522,7 @@ const reportIgnoredErrors = (code, analysis, facts, file) => {
 				continue;
 			}
 			const location = locations.get(variable.identifiers[0].start);
-			runtime.defineIgnoredError({
+			definitions.add("defineIgnoredError", {
 				column: location.column + 1,
 				file,
 				line: location.line,
@@ -1701,7 +1716,7 @@ const reportRemovedMarkers = (code, comments, file) => {
 				locations = placesOf(code);
 			}
 			const location = locations.get(comment.start + 2 + at);
-			runtime.defineRemoved({
+			definitions.add("defineRemoved", {
 				column: location.column + 1,
 				file,
 				hint,
@@ -1721,7 +1736,7 @@ const reportMisplacedTags = (filename, file) => {
 	const tagged = taggedFile(filename);
 	if (tagged === undefined) return;
 	for (const { message, written } of tagProblems(tagged)) {
-		runtime.defineRemoved({
+		definitions.add("defineRemoved", {
 			column: written.column,
 			file,
 			hint: null,
@@ -1818,11 +1833,23 @@ const instrumentationError = (file, err) =>
 	);
 
 /**
- * @param {string} code a source
- * @param {Insertion[]} insertions what to put in it, left sorted from its end backwards
- * @returns {string} the source with each in place
+ * @param {Instrumented} instrumented a file
+ * @param {string} file name to report sites under
+ * @returns {{ code: string, plan: CoveragePlan | null }} the program to run in its place, and what was instrumented in it
  */
-const withInsertions = (code, insertions) => {
+const linked = (instrumented, file) => {
+	try {
+		return link(instrumented);
+	} catch (err) {
+		throw instrumentationError(file, err);
+	}
+};
+
+/**
+ * @param {Insertion[]} insertions what to put into a source, left sorted from its end backwards
+ * @returns {{ positions: number[], texts: string[] }} where text goes into it, ascending, and all that goes there
+ */
+const placedOf = (insertions) => {
 	// WHY: every position is an offset into the original source. They sort from
 	// the end backwards and are joined in reverse, so text sorted later at one
 	// position lands in front: at a shared position openings sort innermost first
@@ -1834,12 +1861,33 @@ const withInsertions = (code, insertions) => {
 			Number(b.open) - Number(a.open) ||
 			(a.open ? b.depth - a.depth : a.depth - b.depth)
 	);
+	/** @type {number[]} */
+	const positions = [];
+	/** @type {string[]} */
+	const texts = [];
+	for (let index = insertions.length - 1; index >= 0; index--) {
+		const { position, text } = insertions[index];
+		if (positions[positions.length - 1] === position) {
+			texts[texts.length - 1] += text;
+		} else {
+			positions.push(position);
+			texts.push(text);
+		}
+	}
+	return { positions, texts };
+};
+
+/**
+ * @param {string} code a source
+ * @param {{ positions: number[], texts: string[] }} placed what to put in it
+ * @returns {string} the source with each in place
+ */
+const withTexts = (code, { positions, texts }) => {
 	/** @type {string[]} */
 	const pieces = [];
 	let from = 0;
-	for (let index = insertions.length - 1; index >= 0; index--) {
-		const { position, text } = insertions[index];
-		pieces.push(code.slice(from, position), text);
+	for (const [index, position] of positions.entries()) {
+		pieces.push(code.slice(from, position), texts[index]);
 		from = position;
 	}
 	pieces.push(code.slice(from));
@@ -1851,9 +1899,10 @@ const withInsertions = (code, insertions) => {
  * pass over the file, and the program runs as written, with no borrow stood in for.
  * @param {string} code source to instrument
  * @param {string} file name to report sites under
- * @returns {string} the same program, with each allocation counted
+ * @returns {Instrumented} the same program, with each allocation counted
  */
-const instrumentAllocations = (code, file) => {
+const readAllocations = (code, file) => {
+	definitions = new Definitions();
 	/** @type {Insertion[]} */
 	const insertions = [];
 	const sourceType = sourceTypeOf(code);
@@ -1867,7 +1916,7 @@ const instrumentAllocations = (code, file) => {
 			return;
 		}
 		const [line, column] = site.loc(site.node);
-		const id = runtime.defineSite({
+		const id = definitions.add("defineSite", {
 			column: column + 1,
 			declared: null,
 			file,
@@ -1901,16 +1950,49 @@ const instrumentAllocations = (code, file) => {
 	} catch (err) {
 		throw instrumentationError(file, err);
 	}
-	return withInsertions(code, insertions);
+	return {
+		code,
+		...placedOf(insertions),
+		isModule: sourceType === "module",
+		plan: null,
+		definitions: definitions.list
+	};
+};
+
+/**
+ * @param {string} code source to instrument
+ * @param {string} file name to report sites under
+ * @returns {string} the same program, with each allocation counted
+ */
+const instrumentAllocations = (code, file) =>
+	linked(readAllocations(code, file), file).code;
+
+/**
+ * @param {string} filename a file's absolute path
+ * @param {string} file name to report sites under
+ * @param {boolean} allocationsOnly whether to count allocations and check nothing else
+ * @param {InstrumentCache | null} cache the files instrumented before, if they are kept
+ * @returns {Instrumented} the file, instrumented
+ */
+const instrumentedOf = (filename, file, allocationsOnly, cache) => {
+	const source = fs.readFileSync(filename, "utf8");
+	const read = () => {
+		const code = withTags(source, filename);
+		return allocationsOnly
+			? readAllocations(code, file)
+			: readFile(code, file, filename);
+	};
+	return cache === null ? read() : cache.get(file, source, read);
 };
 
 /**
  * @param {string} source source to instrument
  * @param {string} file name to report sites under
- * @param {string=} filename its absolute path, which the JSDoc types it imports resolve from
- * @returns {{ code: string, plan: CoveragePlan | null }} the same program, with each allocation registered, and what was instrumented in it, `null` when it was left as written
+ * @param {string} filename its absolute path, which the JSDoc types it imports resolve from
+ * @returns {Instrumented} the same program, with each allocation registered
  */
-const instrument = (source, file, filename = path.resolve(file)) => {
+const readFile = (source, file, filename) => {
+	definitions = new Definitions();
 	/** @type {CoveragePlan} */
 	const plan = {
 		statements: [],
@@ -1925,8 +2007,8 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 	const places = code === source && !isTagged(code) ? null : placesOf(code);
 	// A field a `@typedef` types `Cell<T>` or `RefCell<T>`, as a class's.
 	for (const record of types.cellRecords(filename)) {
-		runtime.defineCellRecord(record);
-		for (const cell of record.cells) runtime.defineCell(cell);
+		definitions.add("defineCellRecord", record);
+		for (const cell of record.cells) definitions.add("defineCell", cell);
 	}
 	const sourceType = sourceTypeOf(code);
 	const mutating = mutatingMethodsOf(code, filename);
@@ -2333,7 +2415,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 		const annotation = annotationAt(code, comments, site.start(statement));
 		if (annotation && annotation.declared === "cell") {
 			const name = site.name(child(site, left, Field.property));
-			runtime.defineCell(name);
+			definitions.add("defineCell", name);
 			const owner = classOfThis(site);
 			if (owner !== null && !owner.isStatic) {
 				membersOf(owner.start).cells.add(name);
@@ -2401,7 +2483,14 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 		parseProgram(code, 0, { sourceType, comments });
 	} catch (_err) {
 		// Not JavaScript the parser reads: left as written.
-		return { code, plan: null };
+		return {
+			code,
+			positions: [],
+			texts: [],
+			isModule: sourceType === "module",
+			plan: null,
+			definitions: definitions.list
+		};
 	}
 	try {
 		new JavascriptSourceProcessor()
@@ -2624,7 +2713,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 						site.type(key) === NodeType.Identifier &&
 						!site.flag(Flag.computed)
 					) {
-						runtime.defineCell(site.name(key));
+						definitions.add("defineCell", site.name(key));
 						const owner = site.ancestor(1);
 						if (owner && !site.flag(Flag.static)) {
 							membersOf(site.start(owner)).cells.add(site.name(key));
@@ -2877,7 +2966,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 						? child(site, holder, Field.key)
 						: ancestor;
 				const location = locationOf(site, named);
-				id = runtime.defineBinding({
+				id = definitions.addBinding({
 					column: location.column + 1,
 					destructured: false,
 					file,
@@ -2955,7 +3044,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 			lifetime: written ? written.lifetime : null
 		};
 		const type = site.type();
-		const id = runtime.defineSite({
+		const id = definitions.add("defineSite", {
 			column: location.column + 1,
 			declared: annotation.declared,
 			file,
@@ -3093,7 +3182,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 			// Reported where the parameter is declared, next to what its JSDoc says.
 			const location = locationOf(site, identifier);
 			const lifetime = contract.lifetime;
-			const id = runtime.defineLoan({
+			const id = definitions.add("defineLoan", {
 				callee: functionName(site),
 				column: location.column + 1,
 				file,
@@ -3178,7 +3267,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 								).slice(1)}: ${named.slice(1)}">\`, or give both one lifetime`
 							};
 			returnsOf.set(site.start(), {
-				id: runtime.defineReturn({
+				id: definitions.add("defineReturn", {
 					allowed: borrowedParameters
 						.filter((parameter) => parameter.named || parameter.id === elided)
 						.map((parameter) => parameter.id),
@@ -3212,7 +3301,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 				// A default parameter's closure is made before the frame exists.
 				if (body === undefined || site.start() < body) continue;
 				const ownerContract = contracts.get(owner);
-				const id = runtime.defineClosure({
+				const id = definitions.add("defineClosure", {
 					captures: [...names],
 					column: location.column + 1,
 					file,
@@ -3241,7 +3330,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 				const location = locationOf(site, holder.node);
 				const classId = child(site, holder.node, Field.id);
 				const className = classId === 0 ? null : site.name(classId);
-				drop = runtime.defineDrop({
+				drop = definitions.add("defineDrop", {
 					className: className || "<anonymous>",
 					column: location.column + 1,
 					file,
@@ -3440,7 +3529,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 			const id = bindingOf.get(site.start(target));
 			// A `let` may be given another value, as Rust's `let mut`; only a
 			// `static mut` may not.
-			if (id === undefined || !runtime.isStaticMut(id)) return;
+			if (id === undefined || !definitions.isStaticMut(id)) return;
 			// Only a run tells a `let x;`'s first assignment from a second one.
 			if (unassigned.writes.has(site.start(target))) {
 				surround(
@@ -3451,7 +3540,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 				);
 				return;
 			}
-			if (insideFunction(site)) runtime.noteWriteSite(id, true);
+			if (insideFunction(site)) definitions.add("noteWriteSite", id, true);
 			surround(site, site.node, `(${RUNTIME_GLOBAL}.rebound(${id}), `, ")");
 			return;
 		}
@@ -3467,11 +3556,8 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 				return;
 			}
 			// A `static mut` is built while its module loads; only later writes count.
-			if (
-				(insideFunction(site) || !runtime.isStaticMut(id)) &&
-				(field === null || !runtime.isCell(field))
-			) {
-				runtime.noteWriteSite(id, false);
+			if (insideFunction(site) || !definitions.isStaticMut(id)) {
+				definitions.addWriteSite(id, field);
 			}
 			surround(
 				site,
@@ -3998,7 +4084,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 		const missing = members.filter((member) => !handled.has(member));
 		if (missing.length === 0) return;
 		const location = locationOf(site);
-		runtime.defineNonExhaustive({
+		definitions.add("defineNonExhaustive", {
 			column: location.column + 1,
 			declared: type,
 			file,
@@ -4118,7 +4204,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 		[NodeType.ForInStatement]: dropLoopHead,
 		[NodeType.Literal]: (site) => {
 			const value = site.value();
-			if (typeof value === "string") runtime.literal(value);
+			if (typeof value === "string") definitions.add("literal", value);
 			const raw = site.textOf(Part.raw);
 			if (raw !== null && raw.startsWith("/")) record(site);
 		},
@@ -4371,7 +4457,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 			if (site.flag(Flag.await)) return;
 			const right = child(site, site.node, Field.right);
 			const location = locationOf(site, right);
-			const id = runtime.defineIteration({
+			const id = definitions.add("defineIteration", {
 				column: location.column + 1,
 				file,
 				line: location.line,
@@ -4552,6 +4638,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 		}
 		return methods;
 	};
+	const described = definitions;
 	// A class with methods, `_` members or `RefCell<T>` fields, registered once it exists.
 	for (const nodeType of [
 		NodeType.ClassDeclaration,
@@ -4568,7 +4655,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 			const classId = child(site, site.node, Field.id);
 			const name = classId === 0 ? null : site.name(classId);
 			const location = locationOf(site);
-			const id = runtime.defineClass({
+			const id = described.add("defineClass", {
 				column: location.column + 1,
 				file,
 				cells: members ? [...members.cells] : [],
@@ -4645,7 +4732,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 			return;
 		}
 		const location = locationOf(site, property);
-		const id = runtime.definePrivateAccess({
+		const id = definitions.add("definePrivateAccess", {
 			column: location.column + 1,
 			file,
 			line: location.line,
@@ -4737,8 +4824,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 	} catch (err) {
 		throw instrumentationError(file, err);
 	}
-	if (insertions.length === 0) return { code, plan };
-	if (sourceType === "module") {
+	if (sourceType === "module" && insertions.length > 0) {
 		// Nothing calls an ES module, so it says itself when its own code runs.
 		const hashbang = /^#![^\n]*\n?/.exec(code);
 		insertions.push(
@@ -4757,26 +4843,30 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 		);
 	}
 
-	const output = withInsertions(code, insertions);
+	const placed = placedOf(insertions);
 	// What the source parsed as must still parse once instrumented.
 	try {
-		parseProgram(output, 0, { sourceType });
+		parseProgram(withTexts(code, placed), 0, { sourceType });
 	} catch (err) {
 		throw instrumentationError(file, err);
 	}
-	let shift = 0;
-	for (let index = insertions.length - 1; index >= 0; index--) {
-		const { position, text } = insertions[index];
-		shift += text.length;
-		if (plan.positions[plan.positions.length - 1] === position) {
-			plan.shifts[plan.shifts.length - 1] = shift;
-		} else {
-			plan.positions.push(position);
-			plan.shifts.push(shift);
-		}
-	}
-	return { code: output, plan };
+	return {
+		code,
+		...placed,
+		isModule: sourceType === "module",
+		plan,
+		definitions: definitions.list
+	};
 };
+
+/**
+ * @param {string} source source to instrument
+ * @param {string} file name to report sites under
+ * @param {string=} filename its absolute path, which the JSDoc types it imports resolve from
+ * @returns {{ code: string, plan: CoveragePlan | null }} the same program, with each allocation registered, and what was instrumented in it, `null` when it was left as written
+ */
+const instrument = (source, file, filename = path.resolve(file)) =>
+	linked(readFile(source, file, filename), file);
 
 /**
  * @param {string} code source to instrument
@@ -4865,9 +4955,10 @@ const keepOwnModules = (loader) => {
  * @param {string} root the directory names are reported from
  * @param {(filename: string) => boolean} inScope whether a file gets instrumented
  * @param {boolean} allocationsOnly whether to count allocations and check nothing else
+ * @param {InstrumentCache | null} cache the files instrumented before, if they are kept
  * @returns {void}
  */
-const installModules = (root, inScope, allocationsOnly) => {
+const installModules = (root, inScope, allocationsOnly, cache) => {
 	const { registerHooks } = /** @type {ModuleHooks} */ (
 		/** @type {unknown} */ (Module)
 	);
@@ -4878,16 +4969,18 @@ const installModules = (root, inScope, allocationsOnly) => {
 			if (loaded.format !== "module" || !url.startsWith("file:")) return loaded;
 			const filename = fileURLToPath(url);
 			if (!inScope(filename)) return loaded;
-			const code = withTags(fs.readFileSync(filename, "utf8"), filename);
-			const relative = path.relative(root, filename);
-			if (allocationsOnly) {
-				return { ...loaded, source: instrumentAllocations(code, relative) };
-			}
-			const { code: source, plan } = instrument(code, relative, filename);
+			const file = path.relative(root, filename);
+			const instrumented = instrumentedOf(
+				filename,
+				file,
+				allocationsOnly,
+				cache
+			);
+			const { code: source, plan } = linked(instrumented, file);
 			if (plan !== null) {
-				coverage.defineScript(relative, filename, code, plan);
+				coverage.defineScript(file, filename, instrumented.code, plan);
 				// A stack names an ES module by its address.
-				runtime.defineSource(url, relative, code, source, plan);
+				runtime.defineSource(url, file, instrumented.code, source, plan);
 			}
 			return { ...loaded, source };
 		}
@@ -4896,11 +4989,17 @@ const installModules = (root, inScope, allocationsOnly) => {
 
 /**
  * @param {string} directory root whose files get instrumented
- * @param {{ allocationsOnly?: boolean }=} options whether to count allocations and check nothing else
+ * @param {{ allocationsOnly?: boolean, isCached?: boolean }=} options whether to count allocations and check nothing else, and whether instrumented files are kept on disk, as by default
  * @returns {void}
  */
-const install = (directory, { allocationsOnly = false } = {}) => {
+const install = (
+	directory,
+	{ allocationsOnly = false, isCached = true } = {}
+) => {
 	const root = path.resolve(directory);
+	const cache = isCached
+		? new InstrumentCache(root, allocationsOnly ? "leaks" : "all")
+		: null;
 	const self = path.join(__dirname, path.sep);
 	// WHY: a CommonJS `require` hook, the only way to rewrite a module's source
 	// synchronously before Node compiles it on every supported Node version.
@@ -4916,39 +5015,39 @@ const install = (directory, { allocationsOnly = false } = {}) => {
 		!filename.includes(`${path.sep}node_modules${path.sep}`) &&
 		!filename.startsWith(self);
 	const isOwn = keepOwnModules(loader);
+	keepFiles();
 	extensions[".js"] = (loaded, filename) => {
 		if (isOwn(filename) || !inScope(filename)) {
 			original(loaded, filename);
 			return;
 		}
-		const source = fs.readFileSync(filename, "utf8");
-		if (sourceTypeOf(source) === "module") {
+		const file = path.relative(root, filename);
+		const instrumented = instrumentedOf(filename, file, allocationsOnly, cache);
+		if (instrumented.isModule) {
 			// Node.js loads it as it does one that is imported: the hook below sees it.
 			original(loaded, filename);
 			return;
 		}
-		const code = withTags(source, filename);
-		const relative = path.relative(root, filename);
+		const { code, plan } = linked(instrumented, file);
 		if (allocationsOnly) {
 			/** @type {Compilable} */ (/** @type {unknown} */ (loaded))._compile(
-				instrumentAllocations(code, relative),
+				code,
 				filename
 			);
 			return;
 		}
-		const { code: instrumented, plan } = instrument(code, relative, filename);
 		if (plan !== null) {
-			coverage.defineScript(relative, filename, code, plan);
-			runtime.defineSource(filename, relative, code, instrumented, plan);
+			coverage.defineScript(file, filename, instrumented.code, plan);
+			runtime.defineSource(filename, file, instrumented.code, code, plan);
 		}
 		runtime.evaluate(() =>
 			/** @type {Compilable} */ (/** @type {unknown} */ (loaded))._compile(
-				instrumented,
+				code,
 				filename
 			)
 		);
 	};
-	installModules(root, inScope, allocationsOnly);
+	installModules(root, inScope, allocationsOnly, cache);
 };
 
 // How many runs after the first `--leaks` compares: noise does not grow in each.
@@ -4976,7 +5075,7 @@ const main = async () => {
 	const entry = valueOf("--run");
 	if (!entry) {
 		process.stdout.write(
-			"usage: instrument.js --run <entry> [--include <dir>] [--details] [--coverage] [--leaks] | --emit <file>\n"
+			"usage: instrument.js --run <entry> [--include <dir>] [--details] [--coverage] [--leaks] [--no-cache] | --emit <file>\n"
 		);
 		process.exitCode = 1;
 		return;
@@ -4984,7 +5083,8 @@ const main = async () => {
 	const resolved = path.resolve(entry);
 	if (args.includes("--coverage")) coverage.start();
 	install(valueOf("--include") || path.dirname(resolved), {
-		allocationsOnly: args.includes("--leaks")
+		allocationsOnly: args.includes("--leaks"),
+		isCached: !args.includes("--no-cache")
 	});
 	/** @type {Record<string, unknown>} */ (/** @type {unknown} */ (globalThis))[
 		RUNTIME_GLOBAL

@@ -1188,6 +1188,7 @@ const isTuple = (type) => {
  * @returns {string[]} its members, split at the `|`s outside brackets
  */
 const unionMembers = (type) => {
+	if (!type.includes("|")) return [type.trim()];
 	/** @type {string[]} */
 	const parts = [];
 	let depth = 0;
@@ -2291,6 +2292,21 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		hostTypes.delete(name);
 		hosts.delete(name);
 	}
+	/** @type {Map<string, string>} */
+	const requests = new Map();
+	/**
+	 * @param {string} declared another file's absolute path
+	 * @returns {string} the request this one would import it by
+	 */
+	const requestTo = (declared) => {
+		let request = requests.get(declared);
+		if (request === undefined) {
+			const relative = path.relative(path.dirname(filename), declared);
+			request = relative.startsWith(".") ? relative : `./${relative}`;
+			requests.set(declared, request);
+		}
+		return request;
+	};
 	// Each type being inlined: one that leads back to itself is named there.
 	/** @type {Set<string>} */
 	const inlined = new Set();
@@ -2304,8 +2320,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 	 */
 	const qualifyFrom = (written, declared, depth) => {
 		if (declared === filename) return written;
-		const relative = path.relative(path.dirname(filename), declared);
-		const request = relative.startsWith(".") ? relative : `./${relative}`;
+		const request = requestTo(declared);
 		return written.replace(
 			// A field's name, `body: string`, is no type's.
 			/(?<![\w$."'])[A-Za-z_$][\w$]*(?![\w$"'(]|\??:)/g,
@@ -4640,6 +4655,7 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 	const readNamespaces = () => {
 		/** @type {Map<string, string>} */
 		const found = new Map();
+		if (!code.includes("Record<string,")) return found;
 		new JavascriptSourceProcessor()
 			.use({
 				[NodeType.Program]: (site) => {

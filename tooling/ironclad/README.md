@@ -12,12 +12,19 @@ CI runs its [`--leaks`](#finding-leaks) over `lib/` and nothing else of it.
 ```sh
 node tooling/ironclad/instrument.js --run <entry> [--details] [--coverage]   # `--expose-gc` optional
 node tooling/ironclad/instrument.js --run <entry> --leaks   # only what grows
+node tooling/ironclad/instrument.js --run <entry> --no-cache   # instrument every file again
 node tooling/ironclad/instrument.js --emit <file>     # just show the transform
 ```
 
 `--run` hooks `require` and `import`, loads the entry, awaits its export when that is a
 function, then collects and prints the table. `--include <dir>` widens which
 files are instrumented; it defaults to the entry's directory.
+
+Each instrumented file is kept in `node_modules/.cache/ironclad/`, so only the
+first run after a change pays for that: checking a build of webpack takes about
+18 seconds then, and 5 from there on. What is found in one file depends on the
+types and methods of others, so a change to any source of the directory, or of
+this tool, starts over. The last four states of each directory are kept.
 
 ## Finding leaks
 
@@ -30,7 +37,7 @@ Compilation.js:5927:16  error  ObjectExpression: 1, 1, 1 more left after each ru
 ```
 
 It only counts allocations. Borrows and moves are not checked, and annotations
-are not read, so it takes seconds where the full check takes minutes.
+are not read, so it takes hardly longer than the work itself.
 
 `yarn test:allocation-leaks` runs it over `lib/`, as the `allocation-leaks` CI
 job does. Each workload of `test/helpers/leakWorkload.js` gets its own process:
@@ -1104,13 +1111,15 @@ How a file becomes WebAssembly, or a native program:
 
 **The run-time checker**, which [What it reports](#what-it-reports) is about
 
-| file            | what it does                                                                                                      |
-| --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `instrument.js` | `JavascriptSourceProcessor` walks, `analyzeScope` bindings, insertion splicing, `require` and `import` hooks, CLI |
-| `runtime.js`    | site table, `track()`, the registry, settle loop, report                                                          |
-| `markers.js`    | the marker vocabulary and the "is this an object?" predicate                                                      |
-| `tags.js`       | turns ownership tags, `@borrow x`, into the types that mean the same                                              |
-| `coverage.js`   | V8 block coverage mapped back to the source: what ran of what was instrumented                                    |
+| file             | what it does                                                                                                      |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `instrument.js`  | `JavascriptSourceProcessor` walks, `analyzeScope` bindings, insertion splicing, `require` and `import` hooks, CLI |
+| `runtime.js`     | site table, `track()`, the registry, settle loop, report                                                          |
+| `definitions.js` | what the runtime is told of a file, with ids of the file's own, and the file written with the runtime's           |
+| `cache.js`       | keeps each instrumented file on disk                                                                              |
+| `markers.js`     | the marker vocabulary and the "is this an object?" predicate                                                      |
+| `tags.js`        | turns ownership tags, `@borrow x`, into the types that mean the same                                              |
+| `coverage.js`    | V8 block coverage mapped back to the source: what ran of what was instrumented                                    |
 
 ## What it cannot do
 
@@ -1130,6 +1139,8 @@ How a file becomes WebAssembly, or a native program:
   after the scope that owned the value has gone — which is what
   `Symbol.dispose` would pin down exactly.
 - **A finalization callback is queued, not run, by a collection.** `settle()`
-  collects and yields several times; a bare `gc()` reads zero every time.
+  collects until nothing more is freed, and waits each time for an object made
+  right before the collection to be reported, so the same run reports the same
+  objects; a bare `gc()` reads zero every time.
 - ES modules are checked through `module.registerHooks`, which Node.js has from
   22.15 and 23.5 on; an older one checks CommonJS only, and refuses a module as the entry.
