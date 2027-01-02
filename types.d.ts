@@ -36072,6 +36072,11 @@ declare class RuntimeSpecSet {
 	 * Returns true, when the runtime exists.
 	 */
 	has(runtime: RuntimeSpec): boolean;
+
+	/**
+	 * Calls a function with each runtime, as `Map#forEach` calls it with each value, without allocating an iterator.
+	 */
+	forEach(fn: (runtime: RuntimeSpec) => void): void;
 	get size(): number;
 
 	/**
