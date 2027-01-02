@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix false reports in the unused configuration and missing source maps hints.
+Fix wrong reports in the unused config, source map, pure annotation and cache hints.
