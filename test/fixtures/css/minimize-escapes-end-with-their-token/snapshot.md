@@ -107,25 +107,25 @@ Stylesheet[72,404]
 ## prints {"mode":"minify"}: code
 
 ```
-.name-before-a-parenthesis{x:var (--q)}.digit-past-an-escape{flex:2 \35 0%}.unit{inset:1p\78  2px}.escaped-argument{corner-end-start-shape:scoop;corner-start-start-shape:superellipse(\33 )}.radius{grid-area:inset(1px round 0px \30 %/0em)}.end{container:inset(1px 2px 1px 2p\000078)!important}
+.name-before-a-parenthesis{x:var (--q)}.digit-past-an-escape{flex:2 1 \35 0%}.unit{inset:1p\78  2px}.escaped-argument{corner-end-start-shape:scoop;corner-start-start-shape:superellipse(\33 )}.radius{grid-area:inset(1px round 0px \30 %/0em)}.end{container:inset(1px 2px 1px 2p\000078)!important}
 ```
 
 ## prints {"mode":"minify","dropOverriddenDeclarations":true}: code
 
 ```
-.name-before-a-parenthesis{x:var (--q)}.digit-past-an-escape{flex:2 \35 0%}.unit{inset:1p\78  2px}.escaped-argument{corner-end-start-shape:scoop;corner-start-start-shape:superellipse(\33 )}.radius{grid-area:inset(1px round 0px \30 %/0em)}.end{container:inset(1px 2px 1px 2p\000078)!important}
+.name-before-a-parenthesis{x:var (--q)}.digit-past-an-escape{flex:2 1 \35 0%}.unit{inset:1p\78  2px}.escaped-argument{corner-end-start-shape:scoop;corner-start-start-shape:superellipse(\33 )}.radius{grid-area:inset(1px round 0px \30 %/0em)}.end{container:inset(1px 2px 1px 2p\000078)!important}
 ```
 
 ## prints {"mode":"minify","transforms":{"rewriteEscapes":false}}: code
 
 ```
-.name-before-a-parenthesis{x:va\72  (--q)}.digit-past-an-escape{flex:2 \35 0%}.unit{inset:1p\78  2px}.escaped-argument{corner-end-start-shape:scoop;corner-start-start-shape:superellipse(\33 )}.radius{grid-area:inset(1px round 0px \30 %/0em)}.end{container:inset(1px 2px 1px 2p\000078)!important}
+.name-before-a-parenthesis{x:va\72  (--q)}.digit-past-an-escape{flex:2 1 \35 0%}.unit{inset:1p\78  2px}.escaped-argument{corner-end-start-shape:scoop;corner-start-start-shape:superellipse(\33 )}.radius{grid-area:inset(1px round 0px \30 %/0em)}.end{container:inset(1px 2px 1px 2p\000078)!important}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 80"]}}: code
 
 ```
-.name-before-a-parenthesis{x:var (--q)}.digit-past-an-escape{flex:2 \35 0%}.unit{top:1p\78;right:2px;bottom:1p\78;left:2px}.escaped-argument{corner-end-start-shape:scoop;corner-start-start-shape:superellipse(\33 )}.radius{grid-area:inset(1px round 0px \30 %/0em)}.end{container:inset(1px 2px 1px 2p\000078)!important}
+.name-before-a-parenthesis{x:var (--q)}.digit-past-an-escape{flex:2 1 \35 0%}.unit{top:1p\78;right:2px;bottom:1p\78;left:2px}.escaped-argument{corner-end-start-shape:scoop;corner-start-start-shape:superellipse(\33 )}.radius{grid-area:inset(1px round 0px \30 %/0em)}.end{container:inset(1px 2px 1px 2p\000078)!important}
 ```
 
 ## prints {"mode":"copy"}: code

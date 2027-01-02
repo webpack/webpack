@@ -46,5 +46,5 @@ Stylesheet[0,19]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-.a||b{color:red}
+:is(.a)||b{color:red}
 ```

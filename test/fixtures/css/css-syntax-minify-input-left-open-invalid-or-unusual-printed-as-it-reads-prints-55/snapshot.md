@@ -44,7 +44,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{widt.5px}a{b:c}
+a{widt.5px;b:c}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,0 +1,9 @@
+[
+	{ "mode": "minify", "environment": { "browsers": ["chrome 88", "safari 14"] } },
+	{ "mode": "minify", "environment": { "browsers": ["chrome 50"] } },
+	{
+		"mode": "minify",
+		"unusedSymbols": ["unusedName"],
+		"transforms": { "renameKeyframes": true }
+	}
+]

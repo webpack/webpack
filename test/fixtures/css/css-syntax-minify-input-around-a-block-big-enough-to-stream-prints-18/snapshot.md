@@ -60,8 +60,8 @@ length 59789, sha256 b788e4632eb21d9e
 ## prints {"mode":"minify"}: code
 
 ```
-length 59703, sha256 9d14fbcaf109937e
-@layer x{a{b:c}a,b{c:1}b{c:1}a{b(:1}a{b:c}a{b:c}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color
+length 59697, sha256 76afb5ddc41a258c
+@layer x{a{b:c}a,b{c:1}a{b(:1}a{b:c}a{b:c}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color:red;m
 …
 1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}a{top:calc(1px + 1%);right:anchor(top);bottom:calc(1px + 1%);left:anchor(top)}})}}
 ```
@@ -78,8 +78,8 @@ in:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:169
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
-length 59703, sha256 9d14fbcaf109937e
-@layer x{a{b:c}a,b{c:1}b{c:1}a{b(:1}a{b:c}a{b:c}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color
+length 59697, sha256 76afb5ddc41a258c
+@layer x{a{b:c}a,b{c:1}a{b(:1}a{b:c}a{b:c}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color:red;m
 …
 1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}a{top:calc(1px + 1%);right:anchor(top);bottom:calc(1px + 1%);left:anchor(top)}})}}
 ```

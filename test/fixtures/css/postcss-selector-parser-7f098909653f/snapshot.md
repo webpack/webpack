@@ -29,7 +29,7 @@ Stylesheet[0,26]
 ## prints {"mode":"minify"}: code
 
 ```
-[x="\\000061\fb"]{color:red}
+[x=ab]{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

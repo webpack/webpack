@@ -1,0 +1,2 @@
+a { color-scheme: light; color-scheme: dark; color: light-dark(white, black) }
+b { color-scheme: dark; color-scheme: light dark; color: light-dark(white, black) }

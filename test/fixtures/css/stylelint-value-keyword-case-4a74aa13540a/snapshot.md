@@ -31,7 +31,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{margin:10px+}
+a{margin:10px+ 10px}
 ```
 
 ## prints {"mode":"copy"}: code

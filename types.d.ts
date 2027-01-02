@@ -8335,6 +8335,15 @@ declare interface DefaultHandlerOptions {
 type DeferredEmbeddedSource = DeferredWrite & EmbeddedPrintInfo;
 
 /**
+ * What a piece written over holds, asked for only once the output is read: its
+ * text, and where each mapping placed in the piece stands in that text.
+ */
+declare interface DeferredPiece {
+	readonly text: string;
+	offsets: () => null | number[];
+}
+
+/**
  * One write the print left a marker for, collected into the `deferEmbeddedSource`
  * print option by whichever grammar offered it - the other half of
  * {@link deferredWrite}. `source` is the text offered, `build` spells what is
@@ -32639,12 +32648,6 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 	retract(index: number): void;
 
 	/**
-	 * Follow a cut out of a retractable piece's text with its mappings: those
-	 * into what went are dropped, those past it move back by its length.
-	 */
-	cutMappings(index: number, from: number, length: number): void;
-
-	/**
 	 * Whether the output after a piece holds a character outside ASCII, the
 	 * comments still waiting to be placed included.
 	 */
@@ -32658,15 +32661,6 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 	emittedStart(length: number): string;
 
 	/**
-	 * Fold `text` into an already-emitted piece, in front of the character it ends
-	 * with - a later sibling whose body belongs inside that piece, as a repeated
-	 * named `@layer` block's does. Mappings are piece-relative and this only grows
-	 * the piece past everything already anchored in it, so they keep their
-	 * positions; the folded text carries none of its own.
-	 */
-	foldIntoRetractable(index: number, text: string): void;
-
-	/**
 	 * Write an already-emitted piece again, shorter - a rule inside it a later
 	 * copy makes dead. Mappings anchored in the piece keep the offsets they were
 	 * given, so one inside what was cut names what now follows it.
@@ -32677,7 +32671,7 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 	 * {@link rewriteRetractable} with text that is asked for only once the output
 	 * is read: a piece rewritten many times over is then built once, not each time.
 	 */
-	deferRetractable(index: number, source: { readonly text: string }): void;
+	deferRetractable(index: number, source: DeferredPiece): void;
 
 	/**
 	 * {@link take} for a top-level node a later sibling may still make dead - the
@@ -45971,6 +45965,10 @@ declare namespace exports {
 				export let foldUnit: (text: string, fallback: boolean) => string;
 				export let foldUrlName: (raw: string) => string;
 				export let foldsPropertyName: (meaning: string) => boolean;
+				export let minifiedCondition: (
+					node: number,
+					writer: PrintContext<CssSyntaxPath, number, CssPrintOptions>
+				) => string;
 				export let minifiedFunctionArguments: (
 					path: CssSyntaxPath,
 					writer: PrintContext<CssSyntaxPath, number, CssPrintOptions>,

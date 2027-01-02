@@ -39,7 +39,7 @@ input::placeholder,
 ## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
 
 ```
-input::-webkit-input-placeholder{color:red}:-webkit-full-screen{color:red}:fullscreen,input::placeholder{color:red}
+:-webkit-full-screen{color:red}input::-webkit-input-placeholder{color:red}:fullscreen,input::placeholder{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -36,7 +36,7 @@ Stylesheet[0,48]
 ## prints {"mode":"minify"}: code
 
 ```
-.a:is([href="),::-ms-x"])::-ms-expand{color:red}
+.a[href="),::-ms-x"]::-ms-expand{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

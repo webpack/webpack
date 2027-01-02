@@ -375,7 +375,7 @@ describe("SourceProcessor", () => {
 
 		it("reads a deferred piece's text once the output is read", () => {
 			const context = pieces();
-			const source = { text: "x" };
+			const source = { text: "x", offsets: () => null };
 			context.deferRetractable(1, source);
 			source.text = "y";
 			// A pass over the pieces reads it first, as the output would.
@@ -384,17 +384,35 @@ describe("SourceProcessor", () => {
 			expect(context.result()).toBe("ayc");
 		});
 
+		it("moves the mappings of a deferred piece to where its parts stand", () => {
+			/** @type {NullPathContext} */
+			const context = new PrintContext(
+				{ mode: "minify", source: "a.css" },
+				() => ""
+			);
+			context.anchorWithin([0, 0, 0, -1, 2, 1, 0, -1, 4, 2, 0, -1], []);
+			const piece = context.takeRetractable(0, 0, 0, 0, "a b c ");
+			context.deferRetractable(piece, {
+				text: "a  c ",
+				offsets: () => [0, -1, 3]
+			});
+			expect(context.result()).toBe("a  c ");
+			expect(context.sourceMap({ source: "a.css" }, "a  c ").mappings).toBe(
+				"AAAA,GAEA"
+			);
+		});
+
 		it("lets a later retract, rewrite or replacement of the piece win", () => {
 			const retracted = pieces();
-			retracted.deferRetractable(1, { text: "x" });
+			retracted.deferRetractable(1, { text: "x", offsets: () => null });
 			retracted.retract(1);
 			expect(retracted.result()).toBe("ac");
 			const rewritten = pieces();
-			rewritten.deferRetractable(1, { text: "x" });
+			rewritten.deferRetractable(1, { text: "x", offsets: () => null });
 			rewritten.rewriteRetractable(1, "z");
 			expect(rewritten.result()).toBe("azc");
 			const replaced = pieces();
-			replaced.deferRetractable(1, { text: "x" });
+			replaced.deferRetractable(1, { text: "x", offsets: () => null });
 			replaced.replaceAll("all");
 			expect(replaced.result()).toBe("all");
 		});

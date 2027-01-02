@@ -136,7 +136,7 @@ Stylesheet[0,184]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
-:is(:is(.a)div,.b){top:0}:is([x]div,.b){top:0}:is(*div,.b){top:0}* .d,.c{top:0}
+:is(:is(.a)div,.b){top:0}:is(:is([x])div,.b){top:0}:is(:is(*)div,.b){top:0}* .d,.c{top:0}
 ```
 
 ## prints {"mode":"copy"}: code

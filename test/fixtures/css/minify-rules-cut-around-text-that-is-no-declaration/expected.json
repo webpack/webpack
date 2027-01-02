@@ -1,0 +1,17 @@
+[
+	{
+		"relation": "respelling escape",
+		"contains": "top\n      -> \\74 op",
+		"why": "a declaration with no colon is no declaration, so its text is written back as authored, escape included"
+	},
+	{
+		"relation": "agreement",
+		"contains": "/.p[1]/a[1]: css-tree unparsed top, tool nothing",
+		"why": "text that ends at a block's `}` and opens no block is a parse error the spec drops (§5.4.3); css-tree keeps it as raw text"
+	},
+	{
+		"relation": "agreement",
+		"contains": "css-tree rule top: 0; .w, tool top: 0",
+		"why": "a layer's block reads declarations too (§5.4.4), so `top: 0` ends at its `;`; css-tree reads it as the next rule's prelude"
+	}
+]

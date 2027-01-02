@@ -51,5 +51,5 @@ k[53,65]
 ## prints {"mode":"minify","environment":{"browsers":["chrome 60"]}}: code
 
 ```
-.b{background:linear-gradient(red,"x,"red 10%,"x,"red 20%)}.e{color:blue}
+.b{background:linear-gradient(red,"x,"red 10% 20%)}.e{color:blue}
 ```

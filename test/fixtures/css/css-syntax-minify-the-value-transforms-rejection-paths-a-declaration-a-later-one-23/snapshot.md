@@ -40,7 +40,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{color:red;top}a{left:0}
+a{color:red;top;left:0}
 ```
 
 ## prints {"mode":"copy"}: code

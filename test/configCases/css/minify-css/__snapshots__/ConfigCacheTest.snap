@@ -2346,7 +2346,7 @@ Array [
   "/*! declined: a vector naming no axis is no single rotation */.t73e{transform:rotate3d(1,1,0,37deg)}",
   "/*! a size's omitted second value is \`auto\`, so writing it says nothing */.t74{background-size:1rem}.t74a{background-size:50%,2px}",
   "/*! declined: the omitted value is \`auto\`, not the first repeated */.t74b{background-size:1rem 1rem}",
-  "/*! declined: a substitution could make the \`auto\` a third value */.t74c{background-size:var(--w) auto}",
+  "/*! declined: a substitution could make the \`auto\` a third value */.t74c{background-size:var(--w)auto}",
   "/*! one reduction uncovers the next, down to the shortest call */.t75{transform:translate(-50%)}.t75a{transform:scale(1)}",
   "/*! declined: a z factor that scales keeps the 3D call */.t75b{transform:scale3d(2,3,4)}",
   "/*! a skew along x is the pair whose second component is the 0 it means */.t76{transform:skew(10deg)}",

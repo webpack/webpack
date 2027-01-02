@@ -1,0 +1,25 @@
+:root { color-scheme: light dark }
+p { color: light-dark(red, blue) }
+/* Each says it where the scheme stands, and not on the rule around it. */
+.a { @scope (.b) { color-scheme: light dark } }
+@scope (.c) { color-scheme: light dark; i { top: 0 } }
+@scope (.d) { color-scheme: dark }
+.e { @media screen { color-scheme: light dark } }
+.f { @layer x { color-scheme: dark } }
+/* What a rule nests comes after what the rule itself says. */
+.g { color-scheme: light dark; @media screen { color-scheme: light } }
+.h { color-scheme: light dark; &.i { color-scheme: dark } }
+.j { @supports (top: 0) { color-scheme: dark } color-scheme: light dark }
+@scope (.k) { color-scheme: light dark; @scope (.l) { color-scheme: dark } }
+/* An engine drops these. */
+@media screen { color-scheme: dark }
+.m { @font-face { color-scheme: dark } }
+.n { color-scheme: light dark; @media screen { top: 0 } }
+/* An important scheme wins over a later one. */
+.o { color-scheme: light dark !important; @media screen { color-scheme: light } }
+.q { color-scheme: light dark; @media screen { color-scheme: light !important } }
+.r { color-scheme: dark !important }
+.r { color-scheme: light }
+/* The dark rule keeps the selector, which `&` cannot say of a pseudo-element. */
+.s::before { content: ""; color-scheme: light dark; color: light-dark(red, blue); @media print { color-scheme: light } }
+#t, .t { color-scheme: light dark; top: 0; @media screen { color-scheme: light } left: 0 }

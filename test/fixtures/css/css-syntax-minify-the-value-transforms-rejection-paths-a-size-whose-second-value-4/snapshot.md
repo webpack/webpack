@@ -29,7 +29,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{background-size:var(--x) auto}
+a{background-size:var(--x)auto}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -48,7 +48,7 @@ warning[13,14]:unexpected-right-curly-bracket
 ## prints {"mode":"minify"}: code
 
 ```
-.p{a{b\:1}a{b:1}}
+.p{a{b\:1;b:1}}
 ```
 
 ## prints {"mode":"copy"}: code

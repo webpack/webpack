@@ -1,0 +1,14 @@
+[
+	{ "mode": "minify" },
+	{ "mode": "minify", "environment": { "browsers": ["chrome 50", "safari 14"] } },
+	{
+		"mode": "minify",
+		"environment": { "browsers": ["safari 14"] },
+		"transforms": { "rewriteEscapes": false }
+	},
+	{
+		"mode": "minify",
+		"unusedSymbols": ["along"],
+		"transforms": { "renameKeyframes": true }
+	}
+]

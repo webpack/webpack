@@ -1,0 +1,41 @@
+[
+	{
+		"mode": "minify",
+		"environment": {
+			"browsers": [
+				"chrome 80"
+			]
+		},
+		"transforms": {
+			"rewriteDirSelector": true
+		}
+	},
+	{
+		"mode": "minify",
+		"environment": {
+			"browsers": [
+				"chrome 125"
+			]
+		}
+	},
+	{
+		"mode": "minify",
+		"pseudoClasses": {
+			"hover": "hovered"
+		}
+	},
+	{
+		"mode": "minify",
+		"unusedSymbols": [
+			"a",
+			"b",
+			"c"
+		]
+	},
+	{
+		"mode": "minify",
+		"transforms": {
+			"shortenSelectors": false
+		}
+	}
+]

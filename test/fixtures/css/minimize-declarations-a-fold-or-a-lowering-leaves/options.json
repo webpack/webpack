@@ -1,0 +1,9 @@
+[
+	{ "mode": "minify" },
+	{ "mode": "minify", "environment": { "browsers": ["safari 12"] } },
+	{ "mode": "minify", "environment": { "browsers": ["chrome 50", "firefox 50", "safari 10"] } },
+	{ "mode": "minify", "environment": { "browsers": ["chrome 100"] } },
+	{ "mode": "minify", "transforms": { "shortenValues": false } },
+	{ "mode": "minify", "transforms": { "reduceFunctions": false } },
+	{ "mode": "minify", "transforms": { "removeDeadRules": false } }
+]
