@@ -313,7 +313,7 @@ const make=()=>{let count=1,bump=()=>(count++,7),log=[],list=(first,second)=>log
 ## prints {"mode":"minify","ecma":2020,"compress":{"passes":2},"mangle":true}: code
 
 ```
-const make=()=>{let n=1,t=()=>(n++,7),o=[],e=(n,t)=>o.push([n,t].join(`/`));return r=>(r&&(((n,t)=>e(n,t))(n,r),((n,t)=>e(t(),n))(n,t),o.push((n=>[t(),n])(n))),o.join())};console.log(make()(1),make()(0),make()(2));const order=()=>{let n=[],t=1,o=2,e=e=>e?(o=(t=e+1)+1,function(t,o){return n.push(o,t),o}(t,o)):(t++,o++,3);return e(1),e(0),e(2),n.join()};console.log(order());
+const make=()=>{let n=1,t=()=>(n++,7),o=[],r=(n,t)=>o.push([n,t].join(`/`));return e=>(e&&(((n,t)=>r(n,t))(n,e),((n,t)=>r(t(),n))(n,t),o.push((n=>[t(),n])(n))),o.join())};console.log(make()(1),make()(0),make()(2));const order=()=>{let n=[],t=1,o=2,r=r=>r?(o=(t=r+1)+1,function(t,o){return n.push(o,t),o}(t,o)):(t++,o++,3);return r(1),r(0),r(2),n.join()};console.log(order());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"toplevel":true}: code

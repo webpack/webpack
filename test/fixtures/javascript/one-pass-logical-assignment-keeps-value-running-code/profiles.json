@@ -75,8 +75,8 @@
 			"first": "try{null(3)}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(r){console.log(r.name,r.message,e.join(\",\"))}",
 			"next": "try{null()}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(r){console.log(r.name,r.message,e.join(\",\"))}",
 			"plain": "try{null(3)}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(r){console.log(r.name,r.message,e.join(\",\"))}",
-			"renamed": "try{null(3)}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(t){console.log(t.name,t.message,e.join(\",\"))}",
-			"renamePlain": "try{null(3)}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(t){console.log(t.name,t.message,e.join(\",\"))}"
+			"renamed": "try{null(3)}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(s){console.log(s.name,s.message,e.join(\",\"))}",
+			"renamePlain": "try{null(3)}catch(e){console.log(\"handler\",e.name,e.message)}var e=[];try{throw{name:\"Authored\",get message(){return e.push(\"message\"),\"exact custom message\"}}}catch(s){console.log(s.name,s.message,e.join(\",\"))}"
 		}
 	},
 	{
@@ -95,8 +95,8 @@
 			"first": "function scalar(value){return value||3}try{console.log(scalar(0)*1n)}catch(error){console.log(\"product\",error.name,error.message)}try{new(scalar(0))}catch(error){console.log(\"new\",error.name,error.message)}try{scalar(0)`tag`}catch(error){console.log(\"tag\",error.name,error.message)}console.log(delete scalar(0).value);",
 			"next": "try{console.log(3*1n)}catch(error){console.log(\"product\",error.name,error.message)}try{new 3}catch(error){console.log(\"new\",error.name,error.message)}try{3`tag`}catch(error){console.log(\"tag\",error.name,error.message)}console.log(delete 3..value);",
 			"plain": "function scalar(value){return value||3}try{console.log(scalar(0)*1n)}catch(error){console.log(\"product\",error.name,error.message)}try{new(scalar(0))}catch(error){console.log(\"new\",error.name,error.message)}try{scalar(0)`tag`}catch(error){console.log(\"tag\",error.name,error.message)}console.log(delete scalar(0).value);",
-			"renamed": "function e(e){return e||3}try{console.log(e(0)*1n)}catch(e){console.log(\"product\",e.name,e.message)}try{new(e(0))}catch(e){console.log(\"new\",e.name,e.message)}try{e(0)`tag`}catch(e){console.log(\"tag\",e.name,e.message)}console.log(delete e(0).value);",
-			"renamePlain": "function e(e){return e||3}try{console.log(e(0)*1n)}catch(e){console.log(\"product\",e.name,e.message)}try{new(e(0))}catch(e){console.log(\"new\",e.name,e.message)}try{e(0)`tag`}catch(e){console.log(\"tag\",e.name,e.message)}console.log(delete e(0).value);"
+			"renamed": "function r(r){return r||3}try{console.log(r(0)*1n)}catch(r){console.log(\"product\",r.name,r.message)}try{new(r(0))}catch(r){console.log(\"new\",r.name,r.message)}try{r(0)`tag`}catch(r){console.log(\"tag\",r.name,r.message)}console.log(delete r(0).value);",
+			"renamePlain": "function r(r){return r||3}try{console.log(r(0)*1n)}catch(r){console.log(\"product\",r.name,r.message)}try{new(r(0))}catch(r){console.log(\"new\",r.name,r.message)}try{r(0)`tag`}catch(r){console.log(\"tag\",r.name,r.message)}console.log(delete r(0).value);"
 		}
 	},
 	{
@@ -112,11 +112,11 @@
 		"file": "value-contexts.mjs",
 		"sourceEquivalent": false,
 		"control": {
-			"first": "function e(e){return e||3}try{console.log(e(0)*1n)}catch(e){console.log(\"product\",e.name,e.message)}try{new(e(0))}catch(e){console.log(\"new\",e.name,e.message)}try{e(0)`tag`}catch(e){console.log(\"tag\",e.name,e.message)}console.log(delete e(0).value);",
-			"next": "try{console.log(3*1n)}catch(e){console.log(\"product\",e.name,e.message)}try{new 3}catch(e){console.log(\"new\",e.name,e.message)}try{3`tag`}catch(e){console.log(\"tag\",e.name,e.message)}console.log(delete 3..value);",
-			"plain": "function e(e){return e||3}try{console.log(e(0)*1n)}catch(e){console.log(\"product\",e.name,e.message)}try{new(e(0))}catch(e){console.log(\"new\",e.name,e.message)}try{e(0)`tag`}catch(e){console.log(\"tag\",e.name,e.message)}console.log(delete e(0).value);",
-			"renamed": "function e(e){return e||3}try{console.log(e(0)*1n)}catch(e){console.log(\"product\",e.name,e.message)}try{new(e(0))}catch(e){console.log(\"new\",e.name,e.message)}try{e(0)`tag`}catch(e){console.log(\"tag\",e.name,e.message)}console.log(delete e(0).value);",
-			"renamePlain": "function e(e){return e||3}try{console.log(e(0)*1n)}catch(e){console.log(\"product\",e.name,e.message)}try{new(e(0))}catch(e){console.log(\"new\",e.name,e.message)}try{e(0)`tag`}catch(e){console.log(\"tag\",e.name,e.message)}console.log(delete e(0).value);"
+			"first": "function r(r){return r||3}try{console.log(r(0)*1n)}catch(r){console.log(\"product\",r.name,r.message)}try{new(r(0))}catch(r){console.log(\"new\",r.name,r.message)}try{r(0)`tag`}catch(r){console.log(\"tag\",r.name,r.message)}console.log(delete r(0).value);",
+			"next": "try{console.log(3*1n)}catch(r){console.log(\"product\",r.name,r.message)}try{new 3}catch(r){console.log(\"new\",r.name,r.message)}try{3`tag`}catch(r){console.log(\"tag\",r.name,r.message)}console.log(delete 3..value);",
+			"plain": "function r(r){return r||3}try{console.log(r(0)*1n)}catch(r){console.log(\"product\",r.name,r.message)}try{new(r(0))}catch(r){console.log(\"new\",r.name,r.message)}try{r(0)`tag`}catch(r){console.log(\"tag\",r.name,r.message)}console.log(delete r(0).value);",
+			"renamed": "function r(r){return r||3}try{console.log(r(0)*1n)}catch(r){console.log(\"product\",r.name,r.message)}try{new(r(0))}catch(r){console.log(\"new\",r.name,r.message)}try{r(0)`tag`}catch(r){console.log(\"tag\",r.name,r.message)}console.log(delete r(0).value);",
+			"renamePlain": "function r(r){return r||3}try{console.log(r(0)*1n)}catch(r){console.log(\"product\",r.name,r.message)}try{new(r(0))}catch(r){console.log(\"new\",r.name,r.message)}try{r(0)`tag`}catch(r){console.log(\"tag\",r.name,r.message)}console.log(delete r(0).value);"
 		}
 	},
 	{
@@ -135,8 +135,8 @@
 			"first": "var log=[];function effect(name){return log.push(name),2}function or(a){var b=effect(\"or\");return a||b}function and(a){var b=effect(\"and\");return a&&b}function nullish(a){var b=effect(\"nullish\");return a??b}function pure(a){return a||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));",
 			"next": "var log=[];function effect(name){return log.push(name),2}function or(a){var b=effect(\"or\");return a||b}function and(a){var b=effect(\"and\");return a&&b}function nullish(a){var b=effect(\"nullish\");return a??b}function pure(a){return a||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));",
 			"plain": "var log=[];function effect(name){return log.push(name),2}function or(a){var b=effect(\"or\");return a||b}function and(a){var b=effect(\"and\");return a&&b}function nullish(a){var b=effect(\"nullish\");return a??b}function pure(a){return a||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));",
-			"renamed": "var log=[];function effect(l){return log.push(l),2}function or(l){var r=effect(\"or\");return l||r}function and(l){var r=effect(\"and\");return l&&r}function nullish(l){var r=effect(\"nullish\");return l??r}function pure(l){return l||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));",
-			"renamePlain": "var log=[];function effect(l){return log.push(l),2}function or(l){var r=effect(\"or\");return l||r}function and(l){var r=effect(\"and\");return l&&r}function nullish(l){var r=effect(\"nullish\");return l??r}function pure(l){return l||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));"
+			"renamed": "var log=[];function effect(n){return log.push(n),2}function or(n){var r=effect(\"or\");return n||r}function and(n){var r=effect(\"and\");return n&&r}function nullish(n){var r=effect(\"nullish\");return n??r}function pure(n){return n||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));",
+			"renamePlain": "var log=[];function effect(n){return log.push(n),2}function or(n){var r=effect(\"or\");return n||r}function and(n){var r=effect(\"and\");return n&&r}function nullish(n){var r=effect(\"nullish\");return n??r}function pure(n){return n||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));"
 		}
 	},
 	{
@@ -152,11 +152,11 @@
 		"file": "index.js",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var log=[];function effect(l){return log.push(l),2}function or(l){var a=effect(\"or\");return l||a}function and(l){var a=effect(\"and\");return l&&a}function nullish(l){var a=effect(\"nullish\");return l??a}function pure(l){return l||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));",
-			"next": "var log=[];function effect(l){return log.push(l),2}function or(l){var a=effect(\"or\");return l||a}function and(l){var a=effect(\"and\");return l&&a}function nullish(l){var a=effect(\"nullish\");return l??a}function pure(l){return l||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));",
-			"plain": "var log=[];function effect(l){return log.push(l),2}function or(l){var a=effect(\"or\");return l||a}function and(l){var a=effect(\"and\");return l&&a}function nullish(l){var a=effect(\"nullish\");return l??a}function pure(l){return l||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));",
-			"renamed": "var log=[];function effect(l){return log.push(l),2}function or(l){var n=effect(\"or\");return l||n}function and(l){var n=effect(\"and\");return l&&n}function nullish(l){var n=effect(\"nullish\");return l??n}function pure(l){return l||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));",
-			"renamePlain": "var log=[];function effect(l){return log.push(l),2}function or(l){var n=effect(\"or\");return l||n}function and(l){var n=effect(\"and\");return l&&n}function nullish(l){var n=effect(\"nullish\");return l??n}function pure(l){return l||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));"
+			"first": "var log=[];function effect(n){return log.push(n),2}function or(n){var a=effect(\"or\");return n||a}function and(n){var a=effect(\"and\");return n&&a}function nullish(n){var a=effect(\"nullish\");return n??a}function pure(n){return n||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));",
+			"next": "var log=[];function effect(n){return log.push(n),2}function or(n){var a=effect(\"or\");return n||a}function and(n){var a=effect(\"and\");return n&&a}function nullish(n){var a=effect(\"nullish\");return n??a}function pure(n){return n||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));",
+			"plain": "var log=[];function effect(n){return log.push(n),2}function or(n){var a=effect(\"or\");return n||a}function and(n){var a=effect(\"and\");return n&&a}function nullish(n){var a=effect(\"nullish\");return n??a}function pure(n){return n||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));",
+			"renamed": "var log=[];function effect(n){return log.push(n),2}function or(n){var r=effect(\"or\");return n||r}function and(n){var r=effect(\"and\");return n&&r}function nullish(n){var r=effect(\"nullish\");return n??r}function pure(n){return n||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));",
+			"renamePlain": "var log=[];function effect(n){return log.push(n),2}function or(n){var r=effect(\"or\");return n||r}function and(n){var r=effect(\"and\");return n&&r}function nullish(n){var r=effect(\"nullish\");return n??r}function pure(n){return n||3}console.log(or(1),or(0),and(1),and(0),nullish(1),nullish(null)),console.log(pure(0),pure(1),log.join(\",\"));"
 		}
 	},
 	{
@@ -232,11 +232,11 @@
 		"file": "../one-pass-pure-conversions-arithmetic/index.js",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function unread(n,e){return n+e,n<e,n==e,1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,r=n.y;if(e==null||r==null)return 0;var t=Math.abs(r!==0?r:e),i=r>0?-1:1;return 3*t*i}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,r,t){return new(e(n?r:t))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
-			"next": "function unread(n,e){return n+e,n<e,n==e,1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,r=n.y;if(e==null||r==null)return 0;var t=Math.abs(r!==0?r:e),i=r>0?-1:1;return 3*t*i}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,r,t){return new(e(n?r:t))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
-			"plain": "function unread(n,e){return n+e,n<e,n==e,1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,r=n.y;if(e==null||r==null)return 0;var t=Math.abs(r!==0?r:e),i=r>0?-1:1;return 3*t*i}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,r,t){return new(e(n?r:t))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
-			"renamed": "function unread(n,e){return n+e,n<e,n==e,1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,r=n.y;if(e==null||r==null)return 0;var t=Math.abs(r!==0?r:e),i=r>0?-1:1;return 3*t*i}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,r,t){return new(e(n?r:t))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
-			"renamePlain": "function unread(n,e){return n+e,n<e,n==e,1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,r=n.y;if(e==null||r==null)return 0;var t=Math.abs(r!==0?r:e),i=r>0?-1:1;return 3*t*i}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,r,t){return new(e(n?r:t))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));"
+			"first": "function unread(e,n){return e+n,e<n,e==n,1}function bigint(e){return e+1n,2}function wheel(e){var n=e.x,t=e.y;if(n==null||t==null)return 0;var a=Math.abs(t===0?n:t),r=t>0?-1:1;return 3*a*r}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(e,n,t,a){return new(n(e?t:a))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(e,n){return e?n:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
+			"next": "function unread(e,n){return e+n,e<n,e==n,1}function bigint(e){return e+1n,2}function wheel(e){var n=e.x,t=e.y;if(n==null||t==null)return 0;var a=Math.abs(t===0?n:t),r=t>0?-1:1;return 3*a*r}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(e,n,t,a){return new(n(e?t:a))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(e,n){return e?n:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
+			"plain": "function unread(e,n){return e+n,e<n,e==n,1}function bigint(e){return e+1n,2}function wheel(e){var n=e.x,t=e.y;if(n==null||t==null)return 0;var a=Math.abs(t===0?n:t),r=t>0?-1:1;return 3*a*r}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(e,n,t,a){return new(n(e?t:a))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(e,n){return e?n:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
+			"renamed": "function unread(n,e){return n+e,n<e,n==e,1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,t=n.y;if(e==null||t==null)return 0;var r=Math.abs(t===0?e:t),o=t>0?-1:1;return 3*r*o}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,t,r){return new(e(n?t:r))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));",
+			"renamePlain": "function unread(n,e){return n+e,n<e,n==e,1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,t=n.y;if(e==null||t==null)return 0;var r=Math.abs(t===0?e:t),o=t>0?-1:1;return 3*r*o}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,t,r){return new(e(n?t:r))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));"
 		}
 	},
 	{
@@ -292,11 +292,11 @@
 		"file": "positive.mjs",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var effects=[];function effect(value){return effects.push(value),value}function or(value){return value||3}function and(value){return value&&4}function nullish(value){return value??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
-			"next": "var effects=[];function effect(value){return effects.push(value),value}function or(value){return value||3}function and(value){return value&&4}function nullish(value){return value??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
-			"plain": "var effects=[];function effect(value){return effects.push(value),value}function or(value){return value||3}function and(value){return value&&4}function nullish(value){return value??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
-			"renamed": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
-			"renamePlain": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));"
+			"first": "var effects=[];function effect(value){return effects.push(value),value}function or(value){return value||3}function and(value){return value&&4}function nullish(value){return value??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));",
+			"next": "var effects=[];function effect(value){return effects.push(value),value}function or(value){return value||3}function and(value){return value&&4}function nullish(value){return value??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));",
+			"plain": "var effects=[];function effect(value){return effects.push(value),value}function or(value){return value||3}function and(value){return value&&4}function nullish(value){return value??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));",
+			"renamed": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));",
+			"renamePlain": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));"
 		}
 	},
 	{
@@ -312,11 +312,11 @@
 		"file": "positive.mjs",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
-			"next": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
-			"plain": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
-			"renamed": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
-			"renamePlain": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));"
+			"first": "var effects=[];function effect(l){return effects.push(l),l}function or(l){return l||3}function and(l){return l&&4}function nullish(l){return l??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));",
+			"next": "var effects=[];function effect(l){return effects.push(l),l}function or(l){return l||3}function and(l){return l&&4}function nullish(l){return l??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));",
+			"plain": "var effects=[];function effect(l){return effects.push(l),l}function or(l){return l||3}function and(l){return l&&4}function nullish(l){return l??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));",
+			"renamed": "var effects=[];function effect(l){return effects.push(l),l}function or(l){return l||3}function and(l){return l&&4}function nullish(l){return l??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));",
+			"renamePlain": "var effects=[];function effect(l){return effects.push(l),l}function or(l){return l||3}function and(l){return l&&4}function nullish(l){return l??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));"
 		}
 	},
 	{
@@ -455,8 +455,8 @@
 			"first": "function mapped(value){return value||=3,[value,arguments[0]].join(\":\")}function written(value){return arguments[0]=value?5:4,value||=3}console.log(mapped(0),mapped(1),written(0),written(1));",
 			"next": "function mapped(value){return value||=3,[value,arguments[0]].join(\":\")}function written(value){return arguments[0]=value?5:4,value||=3}console.log(mapped(0),mapped(1),written(0),written(1));",
 			"plain": "function mapped(value){return value||=3,[value,arguments[0]].join(\":\")}function written(value){return arguments[0]=value?5:4,value||=3}console.log(mapped(0),mapped(1),written(0),written(1));",
-			"renamed": "function n(n){return n||=3,[n,arguments[0]].join(\":\")}function o(n){return arguments[0]=n?5:4,n||=3}console.log(n(0),n(1),o(0),o(1));",
-			"renamePlain": "function n(n){return n||=3,[n,arguments[0]].join(\":\")}function o(n){return arguments[0]=n?5:4,n||=3}console.log(n(0),n(1),o(0),o(1));"
+			"renamed": "function e(e){return e||=3,[e,arguments[0]].join(\":\")}function n(e){return arguments[0]=e?5:4,e||=3}console.log(e(0),e(1),n(0),n(1));",
+			"renamePlain": "function e(e){return e||=3,[e,arguments[0]].join(\":\")}function n(e){return arguments[0]=e?5:4,e||=3}console.log(e(0),e(1),n(0),n(1));"
 		}
 	},
 	{
@@ -475,8 +475,8 @@
 			"first": "function a(a){return a||=3,[a,arguments[0]].join(\":\")}function e(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),e(0),e(1));",
 			"next": "function a(a){return a||=3,[a,arguments[0]].join(\":\")}function e(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),e(0),e(1));",
 			"plain": "function a(a){return a||=3,[a,arguments[0]].join(\":\")}function e(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),e(0),e(1));",
-			"renamed": "function n(n){return n||=3,[n,arguments[0]].join(\":\")}function o(n){return arguments[0]=n?5:4,n||=3}console.log(n(0),n(1),o(0),o(1));",
-			"renamePlain": "function n(n){return n||=3,[n,arguments[0]].join(\":\")}function o(n){return arguments[0]=n?5:4,n||=3}console.log(n(0),n(1),o(0),o(1));"
+			"renamed": "function a(a){return a||=3,[a,arguments[0]].join(\":\")}function n(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),n(0),n(1));",
+			"renamePlain": "function a(a){return a||=3,[a,arguments[0]].join(\":\")}function n(a){return arguments[0]=a?5:4,a||=3}console.log(a(0),a(1),n(0),n(1));"
 		}
 	},
 	{
@@ -501,8 +501,8 @@
 			"first": "var saved;function nested(value){return value||=4,value}console.log(function(value){return value||=3,saved=()=>value,value}(0),saved(),nested(0),nested(2));",
 			"next": "var saved;function nested(value){return value||4}console.log(function(value){return value||=3,saved=()=>value,value}(0),saved(),nested(0),nested(2));",
 			"plain": "var saved;function nested(value){return value||=4,value}console.log(function(value){return value||=3,saved=()=>value,value}(0),saved(),nested(0),nested(2));",
-			"renamed": "var n;function e(n){return n||=4,n}console.log(function(e){return e||=3,n=()=>e,e}(0),n(),e(0),e(2));",
-			"renamePlain": "var n;function e(n){return n||=4,n}console.log(function(e){return e||=3,n=()=>e,e}(0),n(),e(0),e(2));"
+			"renamed": "var e;function a(e){return e||=4,e}console.log(function(a){return a||=3,e=()=>a,a}(0),e(),a(0),a(2));",
+			"renamePlain": "var e;function a(e){return e||=4,e}console.log(function(a){return a||=3,e=()=>a,a}(0),e(),a(0),a(2));"
 		}
 	},
 	{
@@ -524,11 +524,11 @@
 		],
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var n;function e(n){return n||=4,n}console.log(function(e){return e||=3,n=()=>e,e}(0),n(),e(0),e(2));",
+			"first": "var a;function e(a){return a||=4,a}console.log(function(e){return e||=3,a=()=>e,e}(0),a(),e(0),e(2));",
 			"next": "var a;function e(a){return a||4}console.log(function(e){return e||=3,a=()=>e,e}(0),a(),e(0),e(2));",
-			"plain": "var n;function e(n){return n||=4,n}console.log(function(e){return e||=3,n=()=>e,e}(0),n(),e(0),e(2));",
-			"renamed": "var n;function e(n){return n||=4,n}console.log(function(e){return e||=3,n=()=>e,e}(0),n(),e(0),e(2));",
-			"renamePlain": "var n;function e(n){return n||=4,n}console.log(function(e){return e||=3,n=()=>e,e}(0),n(),e(0),e(2));"
+			"plain": "var a;function e(a){return a||=4,a}console.log(function(e){return e||=3,a=()=>e,e}(0),a(),e(0),e(2));",
+			"renamed": "var e;function a(e){return e||=4,e}console.log(function(a){return a||=3,e=()=>a,a}(0),e(),a(0),a(2));",
+			"renamePlain": "var e;function a(e){return e||=4,e}console.log(function(a){return a||=3,e=()=>a,a}(0),e(),a(0),a(2));"
 		}
 	},
 	{
@@ -584,11 +584,11 @@
 		"file": "async-generator.mjs",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "!async function(r){return r||3}(0).then(r=>console.log(\"async\",r)),console.log(\"generator\",function*(r){r||=3,yield r}(0).next().value);",
-			"next": "!async function(){return 3}().then(r=>console.log(\"async\",r)),console.log(\"generator\",function*(r){r||=3,yield r}(0).next().value);",
-			"plain": "!async function(r){return r||3}(0).then(r=>console.log(\"async\",r)),console.log(\"generator\",function*(r){r||=3,yield r}(0).next().value);",
-			"renamed": "!async function(r){return r||3}(0).then(r=>console.log(\"async\",r)),console.log(\"generator\",function*(r){r||=3,yield r}(0).next().value);",
-			"renamePlain": "!async function(r){return r||3}(0).then(r=>console.log(\"async\",r)),console.log(\"generator\",function*(r){r||=3,yield r}(0).next().value);"
+			"first": "!async function(a){return a||3}(0).then(a=>console.log(\"async\",a)),console.log(\"generator\",function*(a){a||=3,yield a}(0).next().value);",
+			"next": "!async function(){return 3}().then(a=>console.log(\"async\",a)),console.log(\"generator\",function*(a){a||=3,yield a}(0).next().value);",
+			"plain": "!async function(a){return a||3}(0).then(a=>console.log(\"async\",a)),console.log(\"generator\",function*(a){a||=3,yield a}(0).next().value);",
+			"renamed": "!async function(n){return n||3}(0).then(n=>console.log(\"async\",n)),console.log(\"generator\",function*(n){n||=3,yield n}(0).next().value);",
+			"renamePlain": "!async function(n){return n||3}(0).then(n=>console.log(\"async\",n)),console.log(\"generator\",function*(n){n||=3,yield n}(0).next().value);"
 		}
 	},
 	{
@@ -605,11 +605,11 @@
 		"file": "positive.mjs",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
-			"next": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
-			"plain": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
-			"renamed": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
-			"renamePlain": "var effects=[];function effect(e){return effects.push(e),e}function or(e){return e||3}function and(e){return e&&4}function nullish(e){return e??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));"
+			"first": "var effects=[];function effect(l){return effects.push(l),l}function or(l){return l||3}function and(l){return l&&4}function nullish(l){return l??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));",
+			"next": "var effects=[];function effect(l){return effects.push(l),l}function or(l){return l||3}function and(l){return l&&4}function nullish(l){return l??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));",
+			"plain": "var effects=[];function effect(l){return effects.push(l),l}function or(l){return l||3}function and(l){return l&&4}function nullish(l){return l??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));",
+			"renamed": "var effects=[];function effect(l){return effects.push(l),l}function or(l){return l||3}function and(l){return l&&4}function nullish(l){return l??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));",
+			"renamePlain": "var effects=[];function effect(l){return effects.push(l),l}function or(l){return l||3}function and(l){return l&&4}function nullish(l){return l??5}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\")),console.log(effects.join(\"|\"));"
 		}
 	},
 	{
@@ -692,11 +692,11 @@
 		"file": "positive.mjs",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var e=[];function t(t){return e.push(t),t}function n(e){return e||3}function r(e){return e&&4}function l(e){return e??5}console.log(t(\"left\"),n(0),t(\"middle\"),n(2),r(0),r(2),l(null),l(3),t(\"right\")),console.log(e.join(\"|\"));",
-			"next": "var e=[];function t(t){return e.push(t),t}function n(e){return e||3}function r(e){return e&&4}function l(e){return e??5}console.log(t(\"left\"),n(0),t(\"middle\"),n(2),r(0),r(2),l(null),l(3),t(\"right\")),console.log(e.join(\"|\"));",
-			"plain": "var e=[];function t(t){return e.push(t),t}function n(e){return e||3}function r(e){return e&&4}function l(e){return e??5}console.log(t(\"left\"),n(0),t(\"middle\"),n(2),r(0),r(2),l(null),l(3),t(\"right\")),console.log(e.join(\"|\"));",
-			"renamed": "var t=[];function e(e){return t.push(e),e}function n(t){return t||3}function r(t){return t&&4}function l(t){return t??5}console.log(e(\"left\"),n(0),e(\"middle\"),n(2),r(0),r(2),l(null),l(3),e(\"right\")),console.log(t.join(\"|\"));",
-			"renamePlain": "var t=[];function e(e){return t.push(e),e}function n(t){return t||3}function r(t){return t&&4}function l(t){return t??5}console.log(e(\"left\"),n(0),e(\"middle\"),n(2),r(0),r(2),l(null),l(3),e(\"right\")),console.log(t.join(\"|\"));"
+			"first": "var l=[];function e(e){return l.push(e),e}function a(l){return l||3}function f(l){return l&&4}function u(l){return l??5}console.log(e(\"left\"),a(0),e(\"middle\"),a(2),f(0),f(2),u(null),u(3),e(\"right\")),console.log(l.join(\"|\"));",
+			"next": "var l=[];function e(e){return l.push(e),e}function a(l){return l||3}function f(l){return l&&4}function u(l){return l??5}console.log(e(\"left\"),a(0),e(\"middle\"),a(2),f(0),f(2),u(null),u(3),e(\"right\")),console.log(l.join(\"|\"));",
+			"plain": "var l=[];function e(e){return l.push(e),e}function a(l){return l||3}function f(l){return l&&4}function u(l){return l??5}console.log(e(\"left\"),a(0),e(\"middle\"),a(2),f(0),f(2),u(null),u(3),e(\"right\")),console.log(l.join(\"|\"));",
+			"renamed": "var l=[];function n(n){return l.push(n),n}function e(l){return l||3}function u(l){return l&&4}function o(l){return l??5}console.log(n(\"left\"),e(0),n(\"middle\"),e(2),u(0),u(2),o(null),o(3),n(\"right\")),console.log(l.join(\"|\"));",
+			"renamePlain": "var l=[];function n(n){return l.push(n),n}function e(l){return l||3}function u(l){return l&&4}function o(l){return l??5}console.log(n(\"left\"),e(0),n(\"middle\"),e(2),u(0),u(2),o(null),o(3),n(\"right\")),console.log(l.join(\"|\"));"
 		}
 	},
 	{
@@ -717,8 +717,8 @@
 			"first": "var l=[];function e(e){return l.push(e),e}function a(l){var e=3;return l||=3}function f(l){var e=4;return l&&=4}function u(l){var e=5;return l??=5}console.log(e(\"left\"),a(0),e(\"middle\"),a(2),f(0),f(2),u(null),u(3),e(\"right\")),console.log(l.join(\"|\"));",
 			"next": "var l=[];function e(e){return l.push(e),e}function a(l){var e=3;return l||=3}function f(l){var e=4;return l&&=4}function u(l){var e=5;return l??=5}console.log(e(\"left\"),a(0),e(\"middle\"),a(2),f(0),f(2),u(null),u(3),e(\"right\")),console.log(l.join(\"|\"));",
 			"plain": "var l=[];function e(e){return l.push(e),e}function a(l){var e=3;return l||=3}function f(l){var e=4;return l&&=4}function u(l){var e=5;return l??=5}console.log(e(\"left\"),a(0),e(\"middle\"),a(2),f(0),f(2),u(null),u(3),e(\"right\")),console.log(l.join(\"|\"));",
-			"renamed": "var n=[];function l(l){return n.push(l),l}function e(n){var l=3;return n||=3}function r(n){var l=4;return n&&=4}function u(n){var l=5;return n??=5}console.log(l(\"left\"),e(0),l(\"middle\"),e(2),r(0),r(2),u(null),u(3),l(\"right\")),console.log(n.join(\"|\"));",
-			"renamePlain": "var n=[];function l(l){return n.push(l),l}function e(n){var l=3;return n||=3}function r(n){var l=4;return n&&=4}function u(n){var l=5;return n??=5}console.log(l(\"left\"),e(0),l(\"middle\"),e(2),r(0),r(2),u(null),u(3),l(\"right\")),console.log(n.join(\"|\"));"
+			"renamed": "var e=[];function l(l){return e.push(l),l}function n(e){var l=3;return e||=3}function r(e){var l=4;return e&&=4}function u(e){var l=5;return e??=5}console.log(l(\"left\"),n(0),l(\"middle\"),n(2),r(0),r(2),u(null),u(3),l(\"right\")),console.log(e.join(\"|\"));",
+			"renamePlain": "var e=[];function l(l){return e.push(l),l}function n(e){var l=3;return e||=3}function r(e){var l=4;return e&&=4}function u(e){var l=5;return e??=5}console.log(l(\"left\"),n(0),l(\"middle\"),n(2),r(0),r(2),u(null),u(3),l(\"right\")),console.log(e.join(\"|\"));"
 		}
 	},
 	{
@@ -802,11 +802,11 @@
 		"file": "positive.mjs",
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var e=[];function t(t){return e.push(t),t}function n(e){return e||3}function r(e){return e&&4}function l(e){return e??5}console.log(t(\"left\"),n(0),t(\"middle\"),n(2),r(0),r(2),l(null),l(3),t(\"right\")),console.log(e.join(\"|\"));",
-			"next": "var e=[];function t(t){return e.push(t),t}console.log(t(\"left\"),3,t(\"middle\"),2,0,4,5,3,t(\"right\")),console.log(e.join(\"|\"));",
-			"plain": "var e=[];function t(t){return e.push(t),t}function n(e){return e||3}function r(e){return e&&4}function l(e){return e??5}console.log(t(\"left\"),n(0),t(\"middle\"),n(2),r(0),r(2),l(null),l(3),t(\"right\")),console.log(e.join(\"|\"));",
-			"renamed": "var t=[];function e(e){return t.push(e),e}function n(t){return t||3}function r(t){return t&&4}function l(t){return t??5}console.log(e(\"left\"),n(0),e(\"middle\"),n(2),r(0),r(2),l(null),l(3),e(\"right\")),console.log(t.join(\"|\"));",
-			"renamePlain": "var t=[];function e(e){return t.push(e),e}function n(t){return t||3}function r(t){return t&&4}function l(t){return t??5}console.log(e(\"left\"),n(0),e(\"middle\"),n(2),r(0),r(2),l(null),l(3),e(\"right\")),console.log(t.join(\"|\"));"
+			"first": "var l=[];function e(e){return l.push(e),e}function a(l){return l||3}function f(l){return l&&4}function u(l){return l??5}console.log(e(\"left\"),a(0),e(\"middle\"),a(2),f(0),f(2),u(null),u(3),e(\"right\")),console.log(l.join(\"|\"));",
+			"next": "var l=[];function e(e){return l.push(e),e}console.log(e(\"left\"),3,e(\"middle\"),2,0,4,5,3,e(\"right\")),console.log(l.join(\"|\"));",
+			"plain": "var l=[];function e(e){return l.push(e),e}function a(l){return l||3}function f(l){return l&&4}function u(l){return l??5}console.log(e(\"left\"),a(0),e(\"middle\"),a(2),f(0),f(2),u(null),u(3),e(\"right\")),console.log(l.join(\"|\"));",
+			"renamed": "var l=[];function n(n){return l.push(n),n}function e(l){return l||3}function u(l){return l&&4}function o(l){return l??5}console.log(n(\"left\"),e(0),n(\"middle\"),e(2),u(0),u(2),o(null),o(3),n(\"right\")),console.log(l.join(\"|\"));",
+			"renamePlain": "var l=[];function n(n){return l.push(n),n}function e(l){return l||3}function u(l){return l&&4}function o(l){return l??5}console.log(n(\"left\"),e(0),n(\"middle\"),e(2),u(0),u(2),o(null),o(3),n(\"right\")),console.log(l.join(\"|\"));"
 		}
 	},
 	{
@@ -981,8 +981,8 @@
 			"first": "var effects=[];function effect(value){effects.push(value);return value}function or(value){var fallback=3;value||=fallback;return value}function and(value){var fallback=4;value&&=fallback;return value}function nullish(value){var fallback=5;value??=fallback;return value}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
 			"next": "var effects=[];function effect(value){effects.push(value);return value}function or(value){var fallback=3;value||=fallback;return value}function and(value){var fallback=4;value&&=fallback;return value}function nullish(value){var fallback=5;value??=fallback;return value}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
 			"plain": "var effects=[];function effect(value){effects.push(value);return value}function or(value){var fallback=3;value||=fallback;return value}function and(value){var fallback=4;value&&=fallback;return value}function nullish(value){var fallback=5;value??=fallback;return value}console.log(effect(\"left\"),or(0),effect(\"middle\"),or(2),and(0),and(2),nullish(null),nullish(3),effect(\"right\"));console.log(effects.join(\"|\"));",
-			"renamed": "var o=[];function r(r){o.push(r);return r}function t(o){var r=3;o||=r;return o}function n(o){var r=4;o&&=r;return o}function e(o){var r=5;o??=r;return o}console.log(r(\"left\"),t(0),r(\"middle\"),t(2),n(0),n(2),e(null),e(3),r(\"right\"));console.log(o.join(\"|\"));",
-			"renamePlain": "var o=[];function r(r){o.push(r);return r}function t(o){var r=3;o||=r;return o}function n(o){var r=4;o&&=r;return o}function e(o){var r=5;o??=r;return o}console.log(r(\"left\"),t(0),r(\"middle\"),t(2),n(0),n(2),e(null),e(3),r(\"right\"));console.log(o.join(\"|\"));"
+			"renamed": "var l=[];function e(e){l.push(e);return e}function a(l){var e=3;l||=e;return l}function f(l){var e=4;l&&=e;return l}function u(l){var e=5;l??=e;return l}console.log(e(\"left\"),a(0),e(\"middle\"),a(2),f(0),f(2),u(null),u(3),e(\"right\"));console.log(l.join(\"|\"));",
+			"renamePlain": "var l=[];function e(e){l.push(e);return e}function a(l){var e=3;l||=e;return l}function f(l){var e=4;l&&=e;return l}function u(l){var e=5;l??=e;return l}console.log(e(\"left\"),a(0),e(\"middle\"),a(2),f(0),f(2),u(null),u(3),e(\"right\"));console.log(l.join(\"|\"));"
 		}
 	}
 ]

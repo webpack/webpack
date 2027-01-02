@@ -144,7 +144,7 @@ for(var values=[3,"4",{valueOf:function(){return 5}},null,void 0],i=0;i<values.l
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
 
 ```
-for(var r=[3,"4",{valueOf:function(){return 5}},null,void 0],t=0;t<r.length;t++){var n=r[t];console.log(n*2,2-n*1,n/1%3,n*1+2,(n*1)**2)}try{console.log(2n*2)}catch(r){console.log(r.constructor.name)}
+for(var r=[3,"4",{valueOf:function(){return 5}},null,void 0],o=0;o<r.length;o++){var e=r[o];console.log(e*2,2-e*1,e/1%3,e*1+2,(e*1)**2)}try{console.log(2n*2)}catch(r){console.log(r.constructor.name)}
 ```
 
 ## prints {"mode":"copy"}: code

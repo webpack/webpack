@@ -201,12 +201,6 @@ await ns.ready;
 import def,{a as b}from"m";import*as ns from"n";export const answer=42;export default class Widget extends ns.Base{static#count=0;#label;static{Widget.#count=0}constructor(){super();this.#label=`w${Widget.#count++}`}get label(){return this.#label}async*walk([x=1,...rest]=[]){lab:for(const item of rest){if(item??x){yield(await item)**2;continue lab}}}}export{answer as"the answer"};async function main(){const res=await(ns.open?.());do{main(res)}while(false)}let{p,q:[r=/re?g/gu]=[]}=ns,s=5+1000n;debugger;await ns.ready;
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
-
-```
-import"m";import*as t from"n";export const answer=42;export default class n extends t.Base{static#e=0;#t;static{n.#e=0}constructor(){super(),this.#t=`w${n.#e++}`}get label(){return this.#t}async*walk([e=1,...t]=[]){for(let n of t)if(n??e)yield(await n)**2}}export{answer as"the answer"};let{p,q:[i=/re?g/gu]=[]}=t;5+1000n,await t.ready;
-```
-
 ## prints {"mode":"copy"}: code
 
 ```
@@ -224,4 +218,11 @@ async function main() { const res = await ns.open?.(); do main(res); while (fals
 let { p, q: [r = /re?g/gu] = [] } = ns, s = 0b101 + 1_000n;
 debugger;
 await ns.ready;
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+#!/usr/bin/env node
+import"m";import*as t from"n";export const answer=42;export default class s extends t.Base{static#e=0;#t;static{s.#e=0}constructor(){super(),this.#t=`w${s.#e++}`}get label(){return this.#t}async*walk([e=1,...t]=[]){for(let s of t)if(s??e)yield(await s)**2}}export{answer as"the answer"};let{p:n,q:[r=/re?g/gu]=[]}=t;5+1000n,await t.ready;
 ```

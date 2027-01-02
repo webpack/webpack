@@ -81,7 +81,7 @@ const seen=[];function repeat(){function keep(){return keep}while(seen.length<2)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const seen=[];function repeat(){function keep(){return keep}for(;seen.length<2;){var current=keep();seen.push(current)}}repeat();console.log(seen[0]===seen[1]);
+const seen=[];function repeat(){function keep(){return keep}for(;seen.length<2;){var current=keep();seen.push(current)}}repeat(),console.log(seen[0]===seen[1]);
 ```
 
 ## prints {"mode":"copy"}: code

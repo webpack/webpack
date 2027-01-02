@@ -291,13 +291,13 @@ var log=[];function make(value){log.push("make"+String(value));return value?0:"m
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function make(e){return log.push("make"+String(e)),e?0:"made"}function hit(e){return log.push("hit"+String(e)),e}function after(e){return e=make(e),hit(1),e}function before(e){return e=make(e),hit(1),e}function declared(e){let t=make(e);return t=make(t),hit(1),t}function looped(e){return e=make(e),hit(1),e}[null,0,1,"text"].forEach(function(e){log.push(String(after(e))),log.push(String(before(e))),log.push(String(declared(e))),log.push(String(looped(e)))}),console.log(log.join());
+var log=[];function make(e){return log.push("make"+String(e)),e?0:"made"}function hit(e){return log.push("hit"+String(e)),e}function after(e){return e=make(e),hit(1),e}function before(e){return e=make(e),hit(1),e}function declared(e){let l=make(e);return l=make(l),hit(1),l}function looped(e){return e=make(e),hit(1),e}[null,0,1,"text"].forEach(function(e){log.push(String(after(e))),log.push(String(before(e))),log.push(String(declared(e))),log.push(String(looped(e)))}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var e=[];function t(t){return e.push("make"+String(t)),t?0:"made"}function n(t){return e.push("hit"+String(t)),t}[null,0,1,"text"].forEach(function(r){e.push(String(function(e){return e=t(e),n(1),e}(r))),e.push(String(function(e){return e=t(e),n(1),e}(r))),e.push(String(function(e){let r=t(e);return r=t(r),n(1),r}(r))),e.push(String(function(e){return e=t(e),n(1),e}(r)))}),console.log(e.join());
+var e=[];function l(l){return e.push("make"+String(l)),l?0:"made"}function u(l){return e.push("hit"+String(l)),l}[null,0,1,"text"].forEach(function(a){e.push(String(function(e){return e=l(e),u(1),e}(a))),e.push(String(function(e){return e=l(e),u(1),e}(a))),e.push(String(function(e){let a=l(e);return a=l(a),u(1),a}(a))),e.push(String(function(e){return e=l(e),u(1),e}(a)))}),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

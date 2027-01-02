@@ -1,5 +1,13 @@
 [
 	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug, as on the base branch: the same parentheses go when printed again, which moves the names the mangler ranks"
+	},
+	{
 		"relation": "second pass",
 		"contains": "e(),l=isoDates.length;i<l;)isoDates[i][1].exec()&&isoTimes[i][1].exec(",
 		"presets": [

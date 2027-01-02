@@ -354,13 +354,13 @@ const run=(props,show)=>{let name=props.name;show((props.pick||String)(name.defa
 ## prints {"mode":"minify","ecma":2020,"compress":{"passes":2},"mangle":true}: code
 
 ```
-const run=(t,e)=>{let n=t.name;e((t.pick||String)(n.default,n.update));let r=1;return e(r+=1),r=2,e(r=3),r=t.zero,e(r=r||4),r};console.log(run({name:{default:`a`,update:`b`},pick:(t,e)=>t+e,zero:0},console.log));const states=t=>{let e=1,n=2,r=3;return t?(e=null,n=null,r=null):e=n=0,[e,n,r]};console.log(states(!0).join(),states(!1).join());const early=()=>{var t=(t=1,(t=2)||{});return t};console.log(early());const receiver=()=>{let t={self(){return this===t}};return[(0,t.self)(),t.self()].join()};console.log(receiver());
+const run=(e,t)=>{let l=e.name;t((e.pick||String)(l.default,l.update));let n=1;return t(n+=1),n=2,t(n=3),n=e.zero,t(n=n||4),n};console.log(run({name:{default:`a`,update:`b`},pick:(e,t)=>e+t,zero:0},console.log));const states=e=>{let t=1,l=2,n=3;return e?(t=null,l=null,n=null):t=l=0,[t,l,n]};console.log(states(!0).join(),states(!1).join());const early=()=>{var e=(e=1,(e=2)||{});return e};console.log(early());const receiver=()=>{let e={self(){return this===e}};return[(0,e.self)(),e.self()].join()};console.log(receiver());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-console.log(((t,n)=>{let r=t.name;n((t.pick||String)(r.default,r.update));let e=1;return n(e+=1),e=2,n(e=3),e=t.zero,n(e=e||4),e})({name:{default:"a",update:"b"},pick:(t,n)=>t+n,zero:0},console.log));let t=t=>{let n=1,r=2,e=3;return t?(n=null,r=null,e=null):n=r=0,[n,r,e]};console.log(t(!0).join(),t(!1).join());console.log((()=>{var t=(t=1,(t=2)||{});return t})());console.log((()=>{let t={self(){return this===t}};return[(0,t.self)(),t.self()].join()})());
+console.log(((e,o)=>{let t=e.name;o((e.pick||String)(t.default,t.update));let r=1;return o(r+=1),r=2,o(r=3),r=e.zero,o(r=r||4),r})({name:{default:"a",update:"b"},pick:(e,o)=>e+o,zero:0},console.log));let e=e=>{let o=1,t=2,r=3;return e?(o=null,t=null,r=null):o=t=0,[o,t,r]};console.log(e(!0).join(),e(!1).join());console.log((()=>{var e=(e=1,(e=2)||{});return e})());console.log((()=>{let e={self(){return this===e}};return[(0,e.self)(),e.self()].join()})());
 ```
 
 ## prints {"mode":"copy"}: code

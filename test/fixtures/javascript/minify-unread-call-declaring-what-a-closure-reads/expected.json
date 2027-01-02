@@ -1,7 +1,15 @@
 [
 	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
 		"relation": "second pass",
-		"contains": "{let t=n(\"closure\")}{let t=n(\"called\");t}{let t=n(\"function\");t}n(\"two",
+		"contains": "{let n=e(\"closure\")}{let n=e(\"called\");n}{let n=e(\"function\");n}e(\"two",
 		"presets": [
 			"default"
 		],

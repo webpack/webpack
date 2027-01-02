@@ -257,7 +257,7 @@ const events=[];class Base{constructor(value){events.push("base:"+value),this.va
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let o=[];class t{constructor(t){o.push("base:"+t),this.value=t}}class u extends t{constructor(){return{value:7}}}class r extends t{constructor(){return 1}}class n extends t{constructor(){}}class c extends t{constructor(){super(2);try{super(3)}catch(t){o.push(t.name)}}}console.log((new u).value,(new c).value);for(let o of[r,n])try{new o}catch(o){console.log(o.name)}function a(){this.alternate=new.target===e}function e(){}let s=Reflect.construct(a,[],e);console.log(s.alternate,s instanceof e,s instanceof a,o.join("|"));
+let e=[];class t{constructor(t){e.push("base:"+t),this.value=t}}class s extends t{constructor(){return{value:7}}}class r extends t{constructor(){return 1}}class n extends t{constructor(){}}class c extends t{constructor(){super(2);try{super(3)}catch(t){e.push(t.name)}}}console.log((new s).value,(new c).value);for(let e of[r,n])try{new e}catch(e){console.log(e.name)}function a(){this.alternate=new.target===o}function o(){}let u=Reflect.construct(a,[],o);console.log(u.alternate,u instanceof o,u instanceof a,e.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

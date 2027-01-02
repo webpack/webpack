@@ -97,7 +97,7 @@ var log=[];function exitThenIf(t,u){if(t)return;if(u)log.push("x")}function exit
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function exitThenIf(i,e){i||e&&log.push("x")}function exitThenAssign(i,e){if(!i&&e)log.length=0}exitThenIf(0,1),exitThenIf(1,1),exitThenAssign(0,0),console.log(log.join());
+var log=[];function exitThenIf(n,e){n||e&&log.push("x")}function exitThenAssign(n,e){if(!n&&e)log.length=0}exitThenIf(0,1),exitThenIf(1,1),exitThenAssign(0,0),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

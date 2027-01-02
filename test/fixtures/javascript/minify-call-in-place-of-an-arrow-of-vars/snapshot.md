@@ -226,7 +226,7 @@ const log=[],note=value=>log.push(JSON.stringify(value)),next=()=>log.length;fun
 ## prints {"mode":"minify","sourceType":"script","ecma":2015,"compress":{"ecma":2015},"mangle":{}}: code
 
 ```
-const log=[],note=t=>log.push(JSON.stringify(t)),next=()=>log.length;function outer(){note(function(){var t={},n=next();return t.first=n,t.second=n,t}()),note((()=>{let t={list:[]};{let{list:n}=t;for(let t=0;t<2;t++)n.push(t+next())}return t})()),note((t=>(t.plain=next(),t))({}))}outer();outer();console.log(log.join());
+const log=[],note=n=>log.push(JSON.stringify(n)),next=()=>log.length;function outer(){note(function(){var n={},t=next();return n.first=t,n.second=t,n}()),note((()=>{let n={list:[]};{let{list:t}=n;for(let n=0;n<2;n++)t.push(n+next())}return n})()),note((n=>(n.plain=next(),n))({}))}outer();outer();console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","ecma":2015,"compress":{"ecma":2015},"mangle":false}: code
@@ -238,7 +238,7 @@ const log=[],note=value=>log.push(JSON.stringify(value)),next=()=>log.length;fun
 ## prints {"mode":"minify","sourceType":"script","ecma":2020,"compress":{"ecma":2020},"mangle":{}}: code
 
 ```
-const log=[],note=t=>log.push(JSON.stringify(t)),next=()=>log.length;function outer(){note(function(){var t={},n=next();return t.first=n,t.second=n,t}()),note((()=>{let t={list:[]};{let{list:n}=t;for(let t=0;t<2;t++)n.push(t+next())}return t})()),note((t=>(t.plain=next(),t))({}))}outer();outer();console.log(log.join());
+const log=[],note=n=>log.push(JSON.stringify(n)),next=()=>log.length;function outer(){note(function(){var n={},t=next();return n.first=t,n.second=t,n}()),note((()=>{let n={list:[]};{let{list:t}=n;for(let n=0;n<2;n++)t.push(n+next())}return n})()),note((n=>(n.plain=next(),n))({}))}outer();outer();console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","ecma":2020,"compress":{"ecma":2020},"mangle":false}: code
@@ -250,7 +250,7 @@ const log=[],note=value=>log.push(JSON.stringify(value)),next=()=>log.length;fun
 ## prints {"mode":"minify","sourceType":"script","ecma":2015,"compress":{"ecma":2015,"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let e=[],t=t=>e.push(JSON.stringify(t));function n(){t(function(){var t={},n=e.length;return t.first=n,t.second=n,t}()),t((()=>{let t={list:[]};{let{list:n}=t;for(let t=0;t<2;t++)n.push(t+e.length)}return t})()),t((t=>(t.plain=e.length,t))({}))}n();n();console.log(e.join());
+let n=[],t=t=>n.push(JSON.stringify(t));function s(){t(function(){var t={},s=n.length;return t.first=s,t.second=s,t}());t((()=>{let t={list:[]};{let{list:s}=t;for(let t=0;2>t;t++)s.push(t+n.length)}return t})());t((t=>(t.plain=n.length,t))({}))}s();s();console.log(n.join());
 ```
 
 ## prints {"mode":"copy"}: code

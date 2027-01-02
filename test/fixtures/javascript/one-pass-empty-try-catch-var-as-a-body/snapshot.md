@@ -122,7 +122,7 @@ var seen=[],a,b;function run(x){if(x)var c;else seen.push(c);return typeof c}see
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var seen=[],a,b;function run(o){if(o)var r;else seen.push(r);return typeof r}seen.push(a,b,run(0),run(1)),console.log(seen);
+var seen=[],a,b;function run(e){if(e)var r;else seen.push(r);return typeof r}seen.push(a,b,run(0),run(1)),console.log(seen);
 ```
 
 ## prints {"mode":"copy"}: code

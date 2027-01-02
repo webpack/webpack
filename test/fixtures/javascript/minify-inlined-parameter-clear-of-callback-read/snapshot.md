@@ -94,7 +94,7 @@ globalThis.run=(value,transform)=>function(value,offset){return transform(value)
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"module"}: code
 
 ```
-globalThis.run=(o,t)=>function(o,n){return t(o)+n}(o,globalThis.offset),globalThis.offset=1,console.log(globalThis.run(2,o=>o*2));
+globalThis.run=(l,a)=>function(l,e){return a(l)+e}(l,globalThis.offset),globalThis.offset=1,console.log(globalThis.run(2,l=>l*2));
 ```
 
 ## prints {"mode":"copy"}: code

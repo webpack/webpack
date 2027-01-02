@@ -270,7 +270,7 @@ function identityOne(){return 1}globalThis.numericIdentityContexts={left(value){
 ## prints {"mode":"minify","sourceType":"module","module":false,"mangle":true,"compress":{"toplevel":true,"pure_conversions":false}}: code
 
 ```
-function r(){return 1}globalThis.numericIdentityContexts={left(t){return t*r()*r()},mirrored(t){return r()*(r()*t)},right(t){return r()*r()*t},rawOuter(t){return t*r()*1},callOuter(t){return t*1*r()},rawInner(t){return r()*(1*t)},constantInput(){return r()*1},constantTwo(){return r()*2},siblingTwo(){return r()*2},publishedTwo(r){return r*2},rawTwo(r){return r*2},outerCall(t){return r()*(t*2)},subtraction(r){return r-0}};
+function e(){return 1}globalThis.numericIdentityContexts={left(t){return t*e()*e()},mirrored(t){return e()*(e()*t)},right(t){return e()*e()*t},rawOuter(t){return t*e()*1},callOuter(t){return t*1*e()},rawInner(t){return e()*(1*t)},constantInput(){return e()*1},constantTwo(){return e()*2},siblingTwo(){return e()*2},publishedTwo(e){return e*2},rawTwo(e){return e*2},outerCall(t){return e()*(t*2)},subtraction(e){return e-0}};
 ```
 
 ## prints {"mode":"copy"}: code

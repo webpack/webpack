@@ -228,7 +228,7 @@ var log=[];function print(level,format,values){log.push([level,format].concat(va
 ## prints {"mode":"minify","ecma":2020,"compress":{"toplevel":true},"mangle":true,"sourceType":"script"}: code
 
 ```
-var log=[];function print(l,r,t){log.push([l,r].concat(t).join())}function warn(l){print(`warn`,l,[...arguments].slice(1))}function copied(l){print(`copied`,l,[...arguments].slice(1))}function all(){var l=[...arguments];print(`all`,l.length,l)}function set(l){var r=[...arguments];print(`set`,l=`changed`,r)}function own(arguments){print(`own`,0,[...arguments].slice(1))}warn(`a`,1,2),copied(`b`,3,4),all(5,6),set(`c`,7),own([8,9]),warn(`d`),copied(`e`),all(),set(),own([]),console.log(log.join(`|`));
+var log=[];function print(n,r,t){log.push([n,r].concat(t).join())}function warn(n){print(`warn`,n,[...arguments].slice(1))}function copied(n){print(`copied`,n,[...arguments].slice(1))}function all(){var n=[...arguments];print(`all`,n.length,n)}function set(n){var r=[...arguments];print(`set`,n=`changed`,r)}function own(arguments){print(`own`,0,[...arguments].slice(1))}warn(`a`,1,2),copied(`b`,3,4),all(5,6),set(`c`,7),own([8,9]),warn(`d`),copied(`e`),all(),set(),own([]),console.log(log.join(`|`));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"pristineGlobals":false},"mangle":false,"sourceType":"script"}: code

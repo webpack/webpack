@@ -68,13 +68,13 @@ function describe(value){return["number"===typeof value,typeof value=="function"
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function describe(value){return[`number`==typeof value,`function`==typeof value]}console.log(describe(4).join(`,`));console.log(describe(function(){}).join(`,`));
+function describe(value){return[`number`==typeof value,`function`==typeof value]}console.log(describe(4).join(`,`)),console.log(describe(function(){}).join(`,`));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-function describe(r){return[`number`==typeof r,`function`==typeof r]}console.log(describe(4).join(`,`)),console.log(describe(function(){}).join(`,`));
+function describe(o){return[typeof o==`number`,typeof o==`function`]}console.log(describe(4).join(`,`)),console.log(describe(function(){}).join(`,`));
 ```
 
 ## prints {"mode":"copy"}: code

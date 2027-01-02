@@ -164,7 +164,7 @@ function run(useDefault,allErrors){useDefault?console.log("default"):(console.lo
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function i(i,c){i?console.log("default"):(console.log("start"),c||console.log("guard"),console.log("end"))}i(!0,!1);i(!1,!1);i(!1,!0);function c(i,c){if(i)console.log("first");else{if(console.log("second"),c)return;console.log("third")}console.log("after")}c(!1,!0);c(!1,!1);
+function e(e,l){e?console.log("default"):(console.log("start"),l||console.log("guard"),console.log("end"))}e(!0,!1);e(!1,!1);e(!1,!0);function l(e,l){if(e)console.log("first");else{if(console.log("second"),l)return;console.log("third")}console.log("after")}l(!1,!0);l(!1,!1);
 ```
 
 ## prints {"mode":"copy"}: code

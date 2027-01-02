@@ -124,7 +124,7 @@ function setup(box){var read=()=>box.value;function make(options={}){return{...o
 ## prints {"mode":"minify","compress":{},"mangle":{"reserved":["read"]}}: code
 
 ```
-function setup(t){var read=()=>t.value;function n(t={}){return{...t,value:read()}}return function(r){let read=t.other;return{...n(r),other:read}}}const use=setup({value:3,other:4});console.log(JSON.stringify(use({flag:!0})),use().value);
+function setup(e){var read=()=>e.value;function o(e={}){return{...e,value:read()}}return function(t){let read=e.other;return{...o(t),other:read}}}const use=setup({value:3,other:4});console.log(JSON.stringify(use({flag:!0})),use().value);
 ```
 
 ## prints {"mode":"copy"}: code

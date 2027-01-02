@@ -241,6 +241,50 @@ function guarded(value,step,report){if(value)value+=step;report(value)}function 
 function guarded(value,step,report){value&&(value+=step),report(value)}function logical(value,step,report){value&&(value+=step),report(value)}function chosen(value,step,report){value?value+=step:value--,report(value)}for(let value of[0,2,"","x",0n,2n]){let step="bigint"==typeof value?3n:3;guarded(value,step,console.log),logical(value,step,console.log),chosen(value,step,console.log)}const converted={valueOf:()=>(console.log("convert"),4)};guarded(converted,3,console.log),logical(converted,3,console.log);for(let value of[Symbol("operand"),{valueOf(){throw Error("stop")}}])try{guarded(value,1,console.log)}catch(error){console.log(error.name)}
 ```
 
+## prints {"mode":"copy"}: code
+
+```
+function guarded(value, step, report) {
+	if (value) value += step;
+	report(value);
+}
+
+function logical(value, step, report) {
+	value && (value += step);
+	report(value);
+}
+
+function chosen(value, step, report) {
+	value ? value += step : value--;
+	report(value);
+}
+
+for (const value of [0, 2, "", "x", 0n, 2n]) {
+	const step = typeof value === "bigint" ? 3n : 3;
+	guarded(value, step, console.log);
+	logical(value, step, console.log);
+	chosen(value, step, console.log);
+}
+
+const converted = {
+	valueOf() {
+		console.log("convert");
+		return 4;
+	}
+};
+guarded(converted, 3, console.log);
+logical(converted, 3, console.log);
+
+for (const value of [Symbol("operand"), { valueOf() { throw Error("stop"); } }]) {
+	try {
+		guarded(value, 1, console.log);
+	} catch (error) {
+		console.log(error.name);
+	}
+}
+
+```
+
 ## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true,"sequences":true},"mangle":false}: code
 
 ```
@@ -357,48 +401,4 @@ function guarded(value,step,report){value&&(value+=step),report(value)}function 
 1:616 error){ <- 35:10 error
 1:623 console.log( <- 36:2 console
 1:635 error.name)} <- 36:14 error
-```
-
-## prints {"mode":"copy"}: code
-
-```
-function guarded(value, step, report) {
-	if (value) value += step;
-	report(value);
-}
-
-function logical(value, step, report) {
-	value && (value += step);
-	report(value);
-}
-
-function chosen(value, step, report) {
-	value ? value += step : value--;
-	report(value);
-}
-
-for (const value of [0, 2, "", "x", 0n, 2n]) {
-	const step = typeof value === "bigint" ? 3n : 3;
-	guarded(value, step, console.log);
-	logical(value, step, console.log);
-	chosen(value, step, console.log);
-}
-
-const converted = {
-	valueOf() {
-		console.log("convert");
-		return 4;
-	}
-};
-guarded(converted, 3, console.log);
-logical(converted, 3, console.log);
-
-for (const value of [Symbol("operand"), { valueOf() { throw Error("stop"); } }]) {
-	try {
-		guarded(value, 1, console.log);
-	} catch (error) {
-		console.log(error.name);
-	}
-}
-
 ```

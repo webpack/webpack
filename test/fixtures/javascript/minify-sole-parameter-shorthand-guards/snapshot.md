@@ -250,13 +250,13 @@ var val=9;const plain=input=>({val:input}),authored=tag=>({tag}),expanded=input=
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-var val=9;const plain=e=>({val:e}),authored=tag=>({tag}),expanded=e=>({doc:e}),collision=e=>({val:e,other:val}),nested=e=>({val:e,read:()=>val}),multiple=(e,l)=>({val:e,other:l}),locals=e=>({val:e,other:val}),written=e=>(e++,{val:e}),pinned=input=>(eval(`input`),{val:input}),reserved=e=>({for:e});console.log(plain(1).val,collision(2).other,nested(3).read(),multiple(4,5).other);console.log(locals(6).val,written(7).val,pinned(8).val,reserved(10).for);console.log(authored(11).tag,expanded(12).doc);
+var val=9;const plain=t=>({val:t}),authored=tag=>({tag}),expanded=t=>({doc:t}),collision=t=>({val:t,other:val}),nested=t=>({val:t,read:()=>val}),multiple=(t,n)=>({val:t,other:n}),locals=t=>({val:t,other:val}),written=t=>(t++,{val:t}),pinned=input=>(eval(`input`),{val:input}),reserved=t=>({for:t});console.log(plain(1).val,collision(2).other,nested(3).read(),multiple(4,5).other);console.log(locals(6).val,written(7).val,pinned(8).val,reserved(10).for);console.log(authored(11).tag,expanded(12).doc);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":{"reserved":["val"]},"module":false,"ecma":2020}: code
 
 ```
-var val=9;const plain=e=>({val:e}),authored=tag=>({tag}),expanded=e=>({doc:e}),collision=e=>({val:e,other:val}),nested=e=>({val:e,read:()=>val}),multiple=(e,l)=>({val:e,other:l}),locals=e=>({val:e,other:val}),written=e=>(e++,{val:e}),pinned=input=>(eval(`input`),{val:input}),reserved=e=>({for:e});console.log(plain(1).val,collision(2).other,nested(3).read(),multiple(4,5).other);console.log(locals(6).val,written(7).val,pinned(8).val,reserved(10).for);console.log(authored(11).tag,expanded(12).doc);
+var val=9;const plain=t=>({val:t}),authored=tag=>({tag}),expanded=t=>({doc:t}),collision=t=>({val:t,other:val}),nested=t=>({val:t,read:()=>val}),multiple=(t,n)=>({val:t,other:n}),locals=t=>({val:t,other:val}),written=t=>(t++,{val:t}),pinned=input=>(eval(`input`),{val:input}),reserved=t=>({for:t});console.log(plain(1).val,collision(2).other,nested(3).read(),multiple(4,5).other);console.log(locals(6).val,written(7).val,pinned(8).val,reserved(10).for);console.log(authored(11).tag,expanded(12).doc);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":{"keep_fnames":true},"module":false,"ecma":2020}: code

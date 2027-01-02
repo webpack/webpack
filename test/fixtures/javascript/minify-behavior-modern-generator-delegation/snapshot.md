@@ -251,7 +251,7 @@ const events=[];function*inner(){try{return yield 1,yield 2,"inner"}finally{even
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let o=[];function*r(){try{return yield*function*(){try{return yield 1,yield 2,"inner"}finally{o.push("inner finally");yield"cleanup"}}()}finally{o.push("outer finally")}}let t=r();console.log(JSON.stringify(t.next()),JSON.stringify(t.return("done")));console.log(JSON.stringify(t.next()),JSON.stringify(t.next()),o.join("|"));o.length=0;t=r();console.log(JSON.stringify(t.next()),JSON.stringify(t.throw(TypeError("body"))));try{console.log(JSON.stringify(t.next()))}catch(o){console.log(o.name)}console.log(o.join("|"),JSON.stringify(t.next()));
+let e=[];function*t(){try{return yield*function*(){try{return yield 1,yield 2,"inner"}finally{e.push("inner finally");yield"cleanup"}}()}finally{e.push("outer finally")}}let r=t();console.log(JSON.stringify(r.next()),JSON.stringify(r.return("done")));console.log(JSON.stringify(r.next()),JSON.stringify(r.next()),e.join("|"));e.length=0;r=t();console.log(JSON.stringify(r.next()),JSON.stringify(r.throw(TypeError("body"))));try{console.log(JSON.stringify(r.next()))}catch(e){console.log(e.name)}console.log(e.join("|"),JSON.stringify(r.next()));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "a={a:\"PASS\"};console.log(a.a),function(){var{a:n}=a;console.log(n)}(),",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],

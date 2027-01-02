@@ -161,7 +161,7 @@ console.log(Boolean(0),Number("3"),String(1),String?.(2),new String("x").valueOf
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020}: code
 
 ```
-console.log(!1,3,`1`,String?.(2),new String(`x`).valueOf(),RegExp(`a`).test(`a`),RegExp(`b`).test(`b`),typeof Symbol(`x`),String(2n),9,Math.max.apply(null,[1,2]),[3],`1-2`,[1,2],`ab`),console.log(function(n,u){return[n(0),u.pow(3,2)]}(String,{pow:Math.min}));
+console.log(!1,3,`1`,String?.(2),new String(`x`).valueOf(),RegExp(`a`).test(`a`),RegExp(`b`).test(`b`),typeof Symbol(`x`),String(2n),9,Math.max.apply(null,[1,2]),[3],`1-2`,[1,2],`ab`),console.log(function(n,o){return[n(0),o.pow(3,2)]}(String,{pow:Math.min}));
 ```
 
 ## prints {"mode":"copy"}: code

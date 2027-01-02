@@ -62,7 +62,7 @@ function f(){var t=g();var e,h=0;for(;h<1;++h)e=k(e);return t+e+t}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){for(var e=g(),o,t=0;t<1;++t)o=k(o);return e+o+e}
+function f(){for(var e=g(),r,t=0;t<1;++t)r=k(r);return e+r+e}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -131,7 +131,7 @@ var log=[];function twice(value){return"string"}function undeclared(){return"str
 ## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":true}: code
 
 ```
-var log=[];function twice(t){return"string"}function undeclared(){return"string"}function joined(t){return typeof(t+"px")}function called(){return typeof(String(log.push(1))+"")}function beforeLet(){try{return typeof typeof t}catch(t){return t.name}let t}console.log(twice(1),undeclared(),joined(2),called(),beforeLet(),log);
+var log=[];function twice(e){return"string"}function undeclared(){return"string"}function joined(e){return typeof(e+"px")}function called(){return typeof(String(log.push(1))+"")}function beforeLet(){try{return typeof typeof e}catch(e){return e.name}let e}console.log(twice(1),undeclared(),joined(2),called(),beforeLet(),log);
 ```
 
 ## prints {"mode":"copy"}: code

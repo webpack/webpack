@@ -286,7 +286,7 @@ function branch(c){if(c)var t=(console.log("c"),1);return t}var out=[];out.push(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function plain(){return console.log("ran"),[4,8]}function pair(){return 6}function early(){function k(){return t}var t=(console.log(k()),4);return[t,k()]}function hoisted(){var t=(console.log("in",t),4);return t+1}function zone(){let t=(function(){try{console.log(t)}catch(e){console.log("tdz")}}(),1);return 2}function loop(){for(var i=0;i<2;i++)var t=(console.log(i),5);return t}function branch(c){if(c)var t=(console.log("c"),1);return t}var out=[];let list=(out.push(0),1);console.log(plain(),pair(),early(),hoisted(),zone());console.log(loop(),branch(0),branch(1),list+list,out);
+function plain(){return console.log("ran"),[4,8]}function pair(){return 6}function early(){function k(){return t}var t=(console.log(k()),4);return[t,k()]}function hoisted(){var t=(console.log("in",t),4);return t+1}function zone(){let t=(function(){try{console.log(t)}catch(e){console.log("tdz")}}(),1);return 2}function loop(){for(var i=0;i<2;i++)var t=(console.log(i),5);return t}function branch(c){if(c)var t=(console.log("c"),1);return t}var out=[];let list=(out.push(0),1);console.log(plain(),pair(),early(),hoisted(),zone()),console.log(loop(),branch(0),branch(1),list+list,out);
 ```
 
 ## prints {"mode":"copy"}: code

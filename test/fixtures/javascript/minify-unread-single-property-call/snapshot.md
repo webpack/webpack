@@ -130,7 +130,7 @@ function run(fn){fn(function(){console.log("local")})}run(callback=>callback()),
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function run(n){n(function(){console.log("local")})}run(n=>n()),{[console.log("key")]:void console.log("value")},console.log("first"),console.log("second");
+function run(o){o(function(){console.log("local")})}run(o=>o()),{[console.log("key")]:void console.log("value")},console.log("first"),console.log("second");
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
@@ -142,7 +142,7 @@ function run(n){n(function(){console.log("local")})}run(n=>n()),{[console.log("k
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-!function(e){e(function(){console.log("local")})}(e=>e()),{[console.log("key")]:void console.log("value")},console.log("first"),console.log("second");
+!function(o){o(function(){console.log("local")})}(o=>o()),{[console.log("key")]:void console.log("value")},console.log("first"),console.log("second");
 ```
 
 ## prints {"mode":"copy"}: code

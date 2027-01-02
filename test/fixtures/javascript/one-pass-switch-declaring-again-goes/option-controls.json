@@ -19,7 +19,7 @@
 			},
 			"mangle": true
 		},
-		"first": "var n=1,e=2,e;function r(n){var e=n;if(t(),n===1)var e;return e}function t(){console.log(\"log\")}console.log(n,e),console.log(r(1),r(2));"
+		"first": "var n=1,o=2,o;function a(n){var o=n;if(e(),n===1)var o;return o}function e(){console.log(\"log\")}console.log(n,o),console.log(a(1),a(2));"
 	},
 	{
 		"label": "expression",
@@ -31,7 +31,7 @@
 			},
 			"mangle": true
 		},
-		"first": "function n(o){var n=o;return console.log(\"log\"),n}console.log(1,2),console.log(n(1),n(2));"
+		"first": "function o(n){var o=n;return console.log(\"log\"),o}console.log(1,2),console.log(o(1),o(2));"
 	},
 	{
 		"label": "pristine-off",
@@ -43,7 +43,7 @@
 			},
 			"mangle": true
 		},
-		"first": "function n(o){var n=o;return console.log(\"log\"),n}console.log(1,2),console.log(n(1),n(2));"
+		"first": "function o(n){var o=n;return console.log(\"log\"),o}console.log(1,2),console.log(o(1),o(2));"
 	},
 	{
 		"label": "global-defs",
@@ -57,7 +57,7 @@
 			},
 			"mangle": true
 		},
-		"first": "function n(o){var n=o;return console.log(\"log\"),n}console.log(1,2),console.log(n(1),n(2));"
+		"first": "function o(n){var o=n;return console.log(\"log\"),o}console.log(1,2),console.log(o(1),o(2));"
 	},
 	{
 		"label": "pure-funcs",
@@ -71,7 +71,7 @@
 			},
 			"mangle": true
 		},
-		"first": "function n(o){var n=o;return console.log(\"log\"),n}console.log(1,2),console.log(n(1),n(2));"
+		"first": "function o(n){var o=n;return console.log(\"log\"),o}console.log(1,2),console.log(o(1),o(2));"
 	},
 	{
 		"label": "unsafe",
@@ -83,7 +83,7 @@
 			},
 			"mangle": true
 		},
-		"first": "function n(o){var n=o;return console.log(\"log\"),n}console.log(1,2),console.log(n(1),n(2));"
+		"first": "function o(n){var o=n;return console.log(\"log\"),o}console.log(1,2),console.log(o(1),o(2));"
 	},
 	{
 		"label": "comments-all",

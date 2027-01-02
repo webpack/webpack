@@ -92,7 +92,7 @@ var log=[];function a(value){log.push("a"+value);return value}function elseIf(t,
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function a(e){return log.push("a"+e),e}function elseIf(e,n){a(e)||a(n)&&log.push("y")}elseIf(0,1),elseIf(1,1),console.log(log.join());
+var log=[];function a(e){return log.push("a"+e),e}function elseIf(e,l){a(e)||a(l)&&log.push("y")}elseIf(0,1),elseIf(1,1),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

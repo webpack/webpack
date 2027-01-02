@@ -91,6 +91,18 @@ console.log(
 "use strict";x,void{a:g()}.b;x,void[g(),,h()][1];x,void[g(),h()][3];x,void{a:g()}.b;console.log(function(){return this===void 0}());
 ```
 
+## prints {"mode":"copy"}: code
+
+```
+"use strict";
+x,void{a:g()}.b;
+x,void[g(),,h()][1];
+x,void[g(),h()][3];
+/*! license1 */x,void{a:g()}.b;
+console.log(function(){return this===void 0}());
+
+```
+
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
@@ -131,16 +143,4 @@ x,g(),x,g(),h();x,void[g(),h()][3];
 ```
 x,g(),x,g(),h();x,g(),h();
 /*! license1 */x,g();console.log(function(){return this===void 0}());
-```
-
-## prints {"mode":"copy"}: code
-
-```
-"use strict";
-x,void{a:g()}.b;
-x,void[g(),,h()][1];
-x,void[g(),h()][3];
-/*! license1 */x,void{a:g()}.b;
-console.log(function(){return this===void 0}());
-
 ```

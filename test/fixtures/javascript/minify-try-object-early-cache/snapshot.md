@@ -104,7 +104,7 @@ let current_component;function set_current_component(component){current_componen
 ## prints {"compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false,"mode":"minify"}: code
 
 ```
-let current_component;try{let parent=current_component;current_component={m(){console.log("call m()")}};parent.m()}catch(e){console.log("PASS")}
+let current_component;try{let parent=current_component;current_component={m(){console.log("call m()")}},parent.m()}catch(e){console.log("PASS")}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -171,13 +171,13 @@ function moved(key,obj){var o={p:function(){return key in obj}};for(var found=o.
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(obj){for(var found=("a"in obj);found;)return 1;return 0}({a:1}));console.log(function(obj){for(var found=("b"in obj);found;)return 1;return 0}({a:1}));var seen;console.log(function(obj){for(var found=(seen="a"in obj,1);found;)return seen;return 0}({a:1}));
+console.log(function(obj){for(var found=("a"in obj);found;)return 1;return 0}({a:1})),console.log(function(obj){for(var found=("b"in obj);found;)return 1;return 0}({a:1}));var seen;console.log(function(obj){for(var found=(seen="a"in obj,1);found;)return seen;return 0}({a:1}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function moved(key,obj){for(var found=(key in obj);found;)return 1;return 0}function invoked(key,obj){for(var found=(key in obj);found;)return 1;return 0}console.log(moved("a",{a:1}));console.log(invoked("b",{a:1}));var seen;function prefixed(key,obj){for(var found=(seen=key in obj,1);found;)return seen;return 0}console.log(prefixed("a",{a:1}));
+function moved(key,obj){for(var found=(key in obj);found;)return 1;return 0}function invoked(key,obj){for(var found=(key in obj);found;)return 1;return 0}console.log(moved("a",{a:1})),console.log(invoked("b",{a:1}));var seen;function prefixed(key,obj){for(var found=(seen=key in obj,1);found;)return seen;return 0}console.log(prefixed("a",{a:1}));
 ```
 
 ## prints {"mode":"copy"}: code

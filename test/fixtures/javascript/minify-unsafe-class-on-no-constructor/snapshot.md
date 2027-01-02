@@ -160,13 +160,13 @@ const defines=define=>{try{define();return"defined"}catch(error){return error.na
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"ecma":2020,"pure_conversions":false},"ecma":2020,"mangle":false}: code
 
 ```
-const defines=define=>{try{return define(),`defined`}catch(error){return error.name}};say(defines(()=>{class Unread extends([,,,,,,]){}})),say(defines(()=>{class Unread extends([]){}})),say(defines(()=>{class Unread extends(new Map){}})),say(defines(()=>{class Unread extends(Object(Array)){}})),say(defines(()=>{class Unread extends Array{}})),say(defines(()=>{class Unread extends say{}})!==``);
+const defines=define=>{try{return define(),`defined`}catch(error){return error.name}};say(defines(()=>{class Unread extends([,,,,,,]){}}));say(defines(()=>{class Unread extends([]){}}));say(defines(()=>{class Unread extends(new Map){}}));say(defines(()=>{class Unread extends(Object(Array)){}}));say(defines(()=>{}));say(``!==defines(()=>{class Unread extends say{}}));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"passes":2,"ecma":2020,"pure_conversions":false},"ecma":2020,"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-let e=e=>{try{return e(),`defined`}catch(e){return e.name}};say(e(()=>{class e extends([,,,,,,]){}})),say(e(()=>{class e extends([]){}})),say(e(()=>{class e extends(new Map){}})),say(e(()=>{class e extends(Object(Array)){}})),say(e(()=>{class e extends Array{}})),say(e(()=>{class e extends say{}})!==``);
+let s=s=>{try{return s(),`defined`}catch(s){return s.name}};say(s(()=>{class s extends([,,,,,,]){}})),say(s(()=>{class s extends([]){}})),say(s(()=>{class s extends(new Map){}})),say(s(()=>{class s extends(Object(Array)){}})),say(s(()=>{})),say(s(()=>{class s extends say{}})!==``);
 ```
 
 ## prints {"mode":"copy"}: code

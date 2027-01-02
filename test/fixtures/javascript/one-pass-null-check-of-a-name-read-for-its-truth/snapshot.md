@@ -197,7 +197,7 @@ var seen=[];function loose(value){value&&seen.push("loose")}function strict(valu
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var seen=[];function loose(n){n&&seen.push("loose")}function strict(n){return n?"set":"unset"}function negated(n){return!n}function joined(n,s){return n&&s?1:2}function looped(n){for(var s=0;n;)s++,n=n.next;return s}var values=[null,void 0,0,"","set",2];values.forEach(loose),console.log(seen,values.map(strict),values.map(negated),values.map(n=>joined(n,1)),looped({next:{next:null}}));
+var seen=[];function loose(e){e&&seen.push("loose")}function strict(e){return e?"set":"unset"}function negated(e){return!e}function joined(e,n){return e&&n?1:2}function looped(e){for(var n=0;e;)n++,e=e.next;return n}var values=[null,void 0,0,"","set",2];values.forEach(loose),console.log(seen,values.map(strict),values.map(negated),values.map(e=>joined(e,1)),looped({next:{next:null}}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code

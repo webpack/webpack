@@ -154,7 +154,7 @@ const log=[];let picked=0;const choose=function(){if(picked)return picked;const 
 ## prints {"mode":"minify","module":true,"ecma":2022,"compress":{"ecma":2022},"mangle":true}: code
 
 ```
-let o=[],r=0,t=function(){return r?r:()=>`made`};function n(){}o.push(t()()),r=2,o.push(t()),o.push([()=>n,0][0]===n),o,o.push(`after`),console.log(o.join());
+let n=[],t=0,u=function(){return t?t:()=>`made`};function o(){}n.push(u()()),t=2,n.push(u()),n.push([()=>o,0][0]===o),n,n.push(`after`),console.log(n.join());
 ```
 
 ## prints {"mode":"minify","module":true,"compress":{},"mangle":true}: code

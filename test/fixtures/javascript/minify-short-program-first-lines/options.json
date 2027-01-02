@@ -1,0 +1,5 @@
+[
+	{ "mode": "minify", "compress": {}, "mangle": true },
+	{ "mode": "minify", "compress": {}, "mangle": true, "format": { "preamble": "/* first */" } },
+	{ "mode": "minify", "compress": {}, "mangle": true, "format": { "shebang": false } }
+]

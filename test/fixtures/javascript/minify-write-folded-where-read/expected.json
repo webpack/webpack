@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(t=2)||{});return t})());console.log((()=>{let t={self(){return this==",
+		"contains": "(e=2)||{});return e})());console.log((()=>{let e={self(){return this==",
 		"presets": [
 			"default"
 		],

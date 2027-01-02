@@ -137,7 +137,7 @@ export function f(condition){{if(condition)return value();function value(){retur
 ## prints {"mode":"minify","module":true,"ecma":2020,"compress":{"ecma":2020},"mangle":true}: code
 
 ```
-export function f(n){return n?1:tail()}export function methods(n,e){return n?e.method():e.tail()}export function lexical(n){{let e=mark();if(n)return e}return tail()}export function finalized(n){try{if(n)return 1}finally{mark()}return tail()}
+export function f(t){return t?1:tail()}export function methods(t,r){return t?r.method():r.tail()}export function lexical(t){{let r=mark();if(t)return r}return tail()}export function finalized(t){try{if(t)return 1}finally{mark()}return tail()}
 ```
 
 ## prints {"mode":"minify","module":true,"ecma":2020,"compress":{"ecma":2020},"mangle":false}: code

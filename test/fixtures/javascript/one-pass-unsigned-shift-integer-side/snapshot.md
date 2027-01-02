@@ -166,7 +166,7 @@ function shift(value,count){return[(value|0)>>>count,value>>>(count|0),(value|0)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function shift(value,count){return[(value|0)>>>count,value>>>(count|0),(value|0)>>>(count|0)]}function kept(value,count){return[(value|0)>>>next(count),(value|0)>>count,(value|0)&count]}function next(count){return console.log("next",count),count+1}console.log(shift(-1,0),shift(4.7,1),shift(2**33+5,33));console.log(kept(-1,0),kept(9,2));try{shift(1n,1)}catch(error){console.log(error.name)}
+function shift(value,count){return[(value|0)>>>count,value>>>(count|0),(value|0)>>>(count|0)]}function kept(value,count){return[(value|0)>>>next(count),(value|0)>>count,(value|0)&count]}function next(count){return console.log("next",count),count+1}console.log(shift(-1,0),shift(4.7,1),shift(2**33+5,33)),console.log(kept(-1,0),kept(9,2));try{shift(1n,1)}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
@@ -178,7 +178,7 @@ function shift(t,n){return[(t|0)>>>n,t>>>(n|0),(t|0)>>>(n|0)]}function kept(t,n)
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-function shift(value,count){return[(value|0)>>>count,value>>>(count|0),(value|0)>>>(count|0)]}function kept(value,count){return[(value|0)>>>next(count),(value|0)>>count,(value|0)&count]}function next(count){return console.log("next",count),count+1}console.log(shift(-1,0),shift(4.7,1),shift(2**33+5,33));console.log(kept(-1,0),kept(9,2));try{shift(1n,1)}catch(error){console.log(error.name)}
+function shift(value,count){return[(value|0)>>>count,value>>>(count|0),(value|0)>>>(count|0)]}function kept(value,count){return[(value|0)>>>next(count),(value|0)>>count,(value|0)&count]}function next(count){return console.log("next",count),count+1}console.log(shift(-1,0),shift(4.7,1),shift(2**33+5,33)),console.log(kept(-1,0),kept(9,2));try{shift(1n,1)}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"copy"}: code

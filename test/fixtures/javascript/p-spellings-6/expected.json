@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ",f=n;return[r(o),f,o]}console.log(foo,y,f(String));",
+		"contains": ",f=n;return[o(r),f,r]}console.log(foo,y,f(String));",
 		"presets": [
 			"default"
 		],

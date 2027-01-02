@@ -301,7 +301,7 @@ for(var log=[],note=function(l){return log.push(l),l},pick=function(l){return l?
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-for(var t=[],n=function(n){return t.push(n),n},r=function(t){return t?`set`:t??n(`default`)},e=0,o=[0,``,!1,null,void 0,`x`];e<o.length;e++){var s,a,c,i=o[e],l=i;console.log(r(i),i??`d`,(i??null)===null,!(i??!0),(s=(a=n(l))!=null?a:n(`b`))!=null?s:`c`,((c=i?.length)!=null?c:-1)+1),i??n(`unread`)}console.log(JSON.stringify(t));
+for(var l=[],u=function(u){return l.push(u),u},v=function(l){return l?`set`:l??u(`default`)},e=0,n=[0,``,!1,null,void 0,`x`];e<n.length;e++){var o,i,r,a=n[e],d=a;console.log(v(a),a??`d`,(a??null)===null,!(a??!0),(o=(i=u(d))==null?u(`b`):i)==null?`c`:o,((r=a?.length)==null?-1:r)+1),a??u(`unread`)}console.log(JSON.stringify(l));
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

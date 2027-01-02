@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only",
+		"contains": "e=e=>console.log(\"log\",e",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+		"why": "known bug: under `toplevel`, the function moved into its one call prints as an arrow called in place, `(()=>1)()`, which a second pass folds to its value"
 	}
 ]

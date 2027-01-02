@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "let e=[],t=t=>(e.push(t),t);console.log(JSON.stringify(function(){var",
+		"contains": "let a=[],n=n=>(a.push(n),n);console.log(JSON.stringify(function(){var",
 		"presets": [
 			"default"
 		],

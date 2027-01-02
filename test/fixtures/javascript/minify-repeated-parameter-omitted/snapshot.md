@@ -112,7 +112,7 @@ var result="pass";console.log(result),function(value,value,value){console.log(va
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var result="pass";console.log(result),function(r,r,r){console.log(r)}(0,console.log("argument"),7),console.log(8),function(r,r){arguments[0]=9,console.log(r,arguments[0],arguments.length)}(1);
+var result="pass";console.log(result),function(e,e,e){console.log(e)}(0,console.log("argument"),7),console.log(8),function(e,e){arguments[0]=9,console.log(e,arguments[0],arguments.length)}(1);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
@@ -124,5 +124,5 @@ console.log("pass"),function(value,value,value){console.log(value)}(0,console.lo
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log("pass"),function(n,n,n){console.log(n)}(0,console.log("argument"),7),console.log(8),function(n,n){arguments[0]=9,console.log(n,arguments[0],arguments.length)}(1);
+console.log("pass"),function(e,e,e){console.log(e)}(0,console.log("argument"),7),console.log(8),function(e,e){arguments[0]=9,console.log(e,arguments[0],arguments.length)}(1);
 ```

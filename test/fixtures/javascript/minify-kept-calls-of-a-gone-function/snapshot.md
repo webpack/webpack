@@ -195,7 +195,7 @@ Program[0,593] sourceType="module"
 ## prints {"mode":"minify","sourceType":"script","ecma":2020,"compress":{"side_effects":false,"sequences":false},"mangle":true}: code
 
 ```
-!function(){0;0;"text";"text";5;var t=[1,2];t.pop()||`text`;for(0;t.pop();0)console.log(t.length);try{0}catch(t){console.log(t.name)}!function(){;"text";console.log(this===void 0)}();!function(){;"use strict";console.log(this===void 0)}();console.log(`last`)}();
+!function(){0;0;"text";"text";5;var n=[1,2];n.pop()||`text`;for(0;n.pop();0)console.log(n.length);try{0}catch(n){console.log(n.name)}!function(){;"text";console.log(this===void 0)}();!function(){;"use strict";console.log(this===void 0)}();console.log(`last`)}();
 ```
 
 ## prints {"mode":"copy"}: code

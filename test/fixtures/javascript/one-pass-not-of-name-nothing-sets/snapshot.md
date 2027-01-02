@@ -128,7 +128,7 @@ function test(){console.log(1),console.log(2)}function param(a,b){return[!b,type
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-function written(e){var t;if(e)t=1;return!t}console.log(1),console.log(2),console.log([!0,"undefined",!1],written(1),written(0),!1);
+function written(n){var r;if(n)r=1;return!r}console.log(1);console.log(2);console.log([!0,"undefined",!1],written(1),written(0),!1);
 ```
 
 ## prints {"mode":"copy"}: code

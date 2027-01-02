@@ -221,7 +221,7 @@ var A=1;(function(){var b=typeof C!=="undefined";var c=4;if(b){return"yes"}else{
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var held={get x(){return console.log("get"),1}};held.x;held.x;try{missing}catch(e){console.log(e.name)}try{!function(){var{a}=null}()}catch(e){console.log(e.name)}console.log(1,2);
+var held={get x(){return console.log("get"),1}};held.x,held.x;try{missing}catch(e){console.log(e.name)}try{!function(){var{a}=null}()}catch(e){console.log(e.name)}console.log(1,2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "idempotence",
-		"contains": "rename-only",
+		"contains": "rename-only: item -> e",
 		"presets": [
 			"default"
 		],

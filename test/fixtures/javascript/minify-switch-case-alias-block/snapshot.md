@@ -138,13 +138,13 @@ function nameOf(type){switch(type.kind){case 1:return nameOf(type.inner);case 2:
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function nameOf(type){switch(type.kind){case 1:return nameOf(type.inner);case 2:var payload=type.payload,init=type.init;try{return nameOf(init(payload))}catch{return null}}return type.name||null}console.log(nameOf({kind:2,payload:{name:`inner`},init:value=>value}));console.log(nameOf({kind:1,inner:{name:`wrapped`}}));
+function nameOf(type){switch(type.kind){case 1:return nameOf(type.inner);case 2:var payload=type.payload,init=type.init;try{return nameOf(init(payload))}catch{return null}}return type.name||null}console.log(nameOf({kind:2,payload:{name:`inner`},init:value=>value})),console.log(nameOf({kind:1,inner:{name:`wrapped`}}));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-function nameOf(n){switch(n.kind){case 1:return nameOf(n.inner);case 2:var e=n.payload,a=n.init;try{return nameOf(a(e))}catch{return null}}return n.name||null}console.log(nameOf({kind:2,payload:{name:`inner`},init:n=>n}));console.log(nameOf({kind:1,inner:{name:`wrapped`}}));
+function nameOf(n){switch(n.kind){case 1:return nameOf(n.inner);case 2:var e=n.payload,a=n.init;try{return nameOf(a(e))}catch{return null}}return n.name||null}console.log(nameOf({kind:2,payload:{name:`inner`},init:n=>n})),console.log(nameOf({kind:1,inner:{name:`wrapped`}}));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -51,7 +51,7 @@ var x=f();g(x);x=x;h(x);
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":false}}: code
 
 ```
-var x=f();g(x);h(x);
+var x=f();g(x),h(x);
 ```
 
 ## prints {"mode":"copy"}: code

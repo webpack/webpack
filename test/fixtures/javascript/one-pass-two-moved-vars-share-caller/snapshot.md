@@ -117,13 +117,13 @@ function f(){var q=String(Math.random()<2);console.log(q,q)}function h(){var r=S
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function n(n){var e=String(Math.random()<2);console.log(e,e);var r=String(Math.random()>2);return console.log(r,r),console.log(n,n),n}console.log(n("A")),console.log(n("B"));
+function o(o){var n=String(2>Math.random());console.log(n,n);var r=String(2<Math.random());return console.log(r,r),console.log(o,o),o}console.log(o("A")),console.log(o("B"));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-function n(n){var e=String(Math.random()<2);console.log(e,e);var r=String(Math.random()>2);return console.log(r,r),console.log(n,n),n}console.log(n("A")),console.log(n("B"));
+function o(o){var n=String(2>Math.random());console.log(n,n);var r=String(2<Math.random());return console.log(r,r),console.log(o,o),o}console.log(o("A")),console.log(o("B"));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -94,7 +94,7 @@ function f(e,t){if(e===7)t+="a";else if(e===8)t+="b";else t+=e;if(e())t+=1;else 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(t,n){return n+=7===t?"a":8===t?"b":t,t()?n+=1:n+=2,[n,n=!t+1,t?n=1:n+=2,t?1:o.t=2]}
+function f(e,t){return t+=7===e?"a":8===e?"b":e,e()?t+=1:t+=2,[t,t=!e+1,e?t=1:t+=2,e?1:o.t=2]}
 ```
 
 ## prints {"mode":"copy"}: code

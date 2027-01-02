@@ -223,7 +223,7 @@ const log=[];const note=value=>log.push(String(value));var kept;function outer(f
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code
 
 ```
-const log=[],note=n=>log.push(String(n));var kept;function outer(n,e){return note(function(){return kept=arguments.length}()),note(function(){return kept=[arguments[0]]}(7).length+kept[0]),note(function(){return[this===void 0||this===globalThis]}()[0]),note(function n(){return kept=typeof n}()),note(function(n){return n.held=1,n}(this).held),note(kept=arguments.length),n+e}note(outer.call({},1,2)),console.log(log.join());
+const log=[],note=t=>log.push(String(t));var kept;function outer(t,e){return note(function(){return kept=arguments.length}()),note(function(){return kept=[arguments[0]]}(7).length+kept[0]),note(function(){return[this===void 0||this===globalThis]}()[0]),note(function t(){return kept=typeof t}()),note(function(t){return t.held=1,t}(this).held),note(kept=arguments.length),t+e}note(outer.call({},1,2)),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code

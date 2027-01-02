@@ -104,7 +104,7 @@ export function cells(){var callbacks=[];for(var index=0;index<2;index++){try{th
 ## prints {"mode":"minify","ecma":2020,"module":true,"compress":{"ecma":2020},"mangle":true}: code
 
 ```
-export function cells(){for(var t=[],n=0;2>n;n++){let n=1;t.push(()=>++n)}return t}export function write(){return 3}
+export function cells(){for(var r=[],t=0;t<2;t++){let t=1;r.push(()=>++t)}return r}export function write(){return 3}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"module":true,"compress":{"ecma":2020},"mangle":false}: code

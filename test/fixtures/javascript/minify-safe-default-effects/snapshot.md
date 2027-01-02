@@ -1,13 +1,13 @@
 ## tokenizes: tokens
 
 ```
-function[0,8] name[9,20] ([20,21] name[21,25] )[25,26] {[27,28] class[30,35] name[36,37] extends[38,45] name[46,50] {[51,52] }[52,53] }[54,55] function[56,64] name[65,81] ([81,82] name[82,87] )[87,88] {[89,90] name[92,97] ==/!=/===/!==[98,100] num[101,102] ;[102,103] }[104,105] const[106,111] name[112,116] =[117,118] new[119,122] name[123,128] ([128,129] function[129,137] ([138,139] )[139,140] {[141,142] }[142,143] ,[143,144] {[145,146] name[148,151] ([151,152] name[152,158] ,[158,159] name[160,163] )[163,164] {[165,166] if[169,171] ([172,173] name[173,176] ==/!=/===/!==[177,180] string[181,192|182,191]="prototype" )[192,193] name[194,201] .[201,202] name[202,205] ([205,206] string[206,217|207,216]="prototype" )[217,218] ;[218,219] return[222,228] name[229,236] .[236,237] name[237,240] ([240,241] name[241,247] ,[247,248] name[249,252] )[252,253] ;[253,254] }[256,257] }[258,259] )[259,260] ;[260,261] try[262,265] {[266,267] name[269,280] ([280,281] num[281,282] )[282,283] ;[283,284] name[286,293] .[293,294] name[294,297] ([297,298] string[298,308|299,307]="no error" )[308,309] ;[309,310] }[311,312] catch[313,318] ([319,320] name[320,325] )[325,326] {[327,328] name[330,337] .[337,338] name[338,341] ([341,342] name[342,347] .[347,348] name[348,352] )[352,353] ;[353,354] }[355,356] name[357,368] ([368,369] name[369,373] )[373,374] ;[374,375] name[376,392] ([392,393] {[393,394] name[396,403] ([403,404] )[404,405] {[406,407] name[410,417] .[417,418] name[418,421] ([421,422] string[422,431|423,430]="valueOf" )[431,432] ;[432,433] return[436,442] num[443,444] ;[444,445] }[447,448] }[449,450] )[450,451] ;[451,452] try[453,456] {[457,458] ([460,461] ([461,462] )[462,463] =>[464,466] {[467,468] name[471,476] ;[476,477] name[480,483] name[484,489] =[490,491] num[492,493] ;[493,494] }[496,497] )[497,498] ([498,499] )[499,500] ;[500,501] name[503,510] .[510,511] name[511,514] ([514,515] string[515,525|516,524]="no error" )[525,526] ;[526,527] }[528,529] catch[530,535] ([536,537] name[537,542] )[542,543] {[544,545] name[547,554] .[554,555] name[555,558] ([558,559] name[559,564] .[564,565] name[565,569] )[569,570] ;[570,571] }[572,573] function[574,582] name[583,594] ([594,595] name[595,600] )[600,601] {[602,603] return[605,611] typeof[612,618] name[619,624] ==/!=/===/!==[625,628] string[629,640|630,639]="undefined" ;[640,641] }[642,643] name[644,651] .[651,652] name[652,655] ([655,656] name[656,667] ([667,668] void[668,672] num[673,674] )[674,675] ,[675,676] name[677,688] ([688,689] {[689,690] }[690,691] )[691,692] )[692,693] ;[693,694] end=695
+function[0,8] name[9,20] ([20,21] name[21,25] )[25,26] {[27,28] class[30,35] name[36,37] extends[38,45] name[46,50] {[51,52] }[52,53] }[54,55] function[56,64] name[65,81] ([81,82] name[82,87] )[87,88] {[89,90] name[92,97] ==/!=/===/!==[98,100] num[101,102] ;[102,103] }[104,105] const[106,111] name[112,116] =[117,118] new[119,122] name[123,128] ([128,129] function[129,137] ([138,139] )[139,140] {[141,142] }[142,143] ,[143,144] {[145,146] name[148,151] ([151,152] name[152,158] ,[158,159] name[160,163] )[163,164] {[165,166] if[169,171] ([172,173] name[173,176] ==/!=/===/!==[177,180] string[181,192|182,191]="prototype" )[192,193] name[194,201] .[201,202] name[202,205] ([205,206] string[206,217|207,216]="prototype" )[217,218] ;[218,219] return[222,228] name[229,236] .[236,237] name[237,240] ([240,241] name[241,247] ,[247,248] name[249,252] )[252,253] ;[253,254] }[256,257] }[258,259] )[259,260] ;[260,261] try[262,265] {[266,267] name[269,280] ([280,281] num[281,282] )[282,283] ;[283,284] name[286,293] .[293,294] name[294,297] ([297,298] string[298,308|299,307]="no error" )[308,309] ;[309,310] }[311,312] catch[313,318] ([319,320] name[320,325] )[325,326] {[327,328] name[330,337] .[337,338] name[338,341] ([341,342] name[342,347] .[347,348] name[348,352] )[352,353] ;[353,354] }[355,356] name[357,368] ([368,369] name[369,373] )[373,374] ;[374,375] name[376,392] ([392,393] {[393,394] name[396,403] ([403,404] )[404,405] {[406,407] name[410,417] .[417,418] name[418,421] ([421,422] string[422,431|423,430]="valueOf" )[431,432] ;[432,433] return[436,442] num[443,444] ;[444,445] }[447,448] }[449,450] )[450,451] ;[451,452] try[453,456] {[457,458] ([460,461] ([461,462] )[462,463] =>[464,466] {[467,468] name[471,476] ;[476,477] name[480,483] name[484,489] =[490,491] num[492,493] ;[493,494] }[496,497] )[497,498] ([498,499] )[499,500] ;[500,501] name[503,510] .[510,511] name[511,514] ([514,515] string[515,525|516,524]="no error" )[525,526] ;[526,527] }[528,529] catch[530,535] ([536,537] name[537,542] )[542,543] {[544,545] name[547,554] .[554,555] name[555,558] ([558,559] name[559,564] .[564,565] name[565,569] )[569,570] ;[570,571] }[572,573] function[574,582] name[583,594] ([594,595] name[595,600] )[600,601] {[602,603] return[605,611] typeof[612,618] name[619,624] ==/!=/===/!==[625,628] string[629,640|630,639]="undefined" ;[640,641] }[642,643] name[644,651] .[651,652] name[652,655] ([655,656] name[656,667] ([667,668] void[668,672] num[673,674] )[674,675] ,[675,676] name[677,688] ([688,689] {[689,690] }[690,691] )[691,692] )[692,693] ;[693,694] comment[695,773|697,773|695,697]// comment[774,830|776,830|774,776]// function[831,839] name[840,851] ([851,852] name[852,858] )[858,859] {[860,861] class[863,868] name[869,877] extends[878,885] name[886,891] {[892,893] }[893,894] class[896,901] name[902,907] {[908,909] name[912,917] *[918,919] [[919,920] name[920,926] .[926,927] name[927,940] ][940,941] ([941,942] )[942,943] {[944,945] }[945,946] }[948,949] name[951,954] {[955,956] name[957,960] ,[960,961] name[962,966] :[966,967] [[968,969] name[969,974] ][974,975] =[976,977] [[978,979] ][979,980] }[981,982] =[983,984] name[985,991] ;[991,992] name[994,997] ;[997,998] name[1000,1005] ;[1005,1006] }[1007,1008] name[1009,1020] ([1020,1021] {[1021,1022] name[1023,1026] :[1026,1027] num[1028,1029] ,[1029,1030] name[1031,1035] :[1035,1036] [[1037,1038] num[1038,1039] ][1039,1040] }[1041,1042] )[1042,1043] ;[1043,1044] end=1045
 ```
 
 ## parses: tree
 
 ```
-Program[0,695] sourceType="module"
+Program[0,1045] sourceType="module"
   body[0]: FunctionDeclaration[0,55]
     id: Identifier[9,20] name="unusedClass"
     params: Identifier[21,25] name="base"
@@ -148,6 +148,51 @@ Program[0,695] sourceType="module"
       arguments[1]: CallExpression[677,692]
         callee: Identifier[677,688] name="isUndefined"
         arguments: ObjectExpression[689,691]
+  body[9]: FunctionDeclaration[831,1008]
+    id: Identifier[840,851] name="runsNothing"
+    params: Identifier[852,858] name="source"
+    body: BlockStatement[860,1008]
+      body[0]: ClassDeclaration[863,894]
+        id: Identifier[869,877] name="Extended"
+        superClass: Identifier[886,891] name="Error"
+        body: ClassBody[892,894]
+      body[1]: ClassDeclaration[896,949]
+        id: Identifier[902,907] name="Keyed"
+        body: ClassBody[908,949]
+          body: MethodDefinition[912,946] computed kind="method"
+            key: MemberExpression[920,940]
+              object: Identifier[920,926] name="Symbol"
+              property: Identifier[927,940] name="asyncIterator"
+            value: FunctionExpression[941,946] generator async
+              body: BlockStatement[944,946]
+      body[2]: VariableDeclaration[951,992] kind="let"
+        declarations: VariableDeclarator[955,991]
+          id: ObjectPattern[955,982]
+            properties[0]: Property[957,960] shorthand kind="init"
+              key: Identifier[957,960] name="env"
+              value: Identifier[957,960] name="env"
+            properties[1]: Property[962,980] kind="init"
+              key: Identifier[962,966] name="list"
+              value: AssignmentPattern[968,980]
+                left: ArrayPattern[968,975]
+                  elements: Identifier[969,974] name="first"
+                right: ArrayExpression[978,980]
+          init: Identifier[985,991] name="source"
+      body[3]: ExpressionStatement[994,998]
+        expression: Identifier[994,997] name="env"
+      body[4]: ExpressionStatement[1000,1006]
+        expression: Identifier[1000,1005] name="first"
+  body[10]: ExpressionStatement[1009,1044]
+    expression: CallExpression[1009,1043]
+      callee: Identifier[1009,1020] name="runsNothing"
+      arguments: ObjectExpression[1021,1042]
+        properties[0]: Property[1023,1029] kind="init"
+          key: Identifier[1023,1026] name="env"
+          value: Literal[1028,1029] value=1 raw="1"
+        properties[1]: Property[1031,1040] kind="init"
+          key: Identifier[1031,1035] name="list"
+          value: ArrayExpression[1037,1040]
+            elements: Literal[1038,1039] value=2 raw="2"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -197,24 +242,34 @@ function isUndefined(value) {
   return typeof value === "undefined";
 }
 console.log(isUndefined(void 0), isUndefined({}));
+function runsNothing(source) {
+  class Extended extends Error {}
+  class Keyed {
+    async *[Symbol.asyncIterator]() {}
+  }
+  let { env, list: [first] = [] } = source;
+  env;
+  first;
+}
+runsNothing({ env: 1, list: [2] });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-function unusedClass(base){class X extends base{}}function unusedComparison(value){value==1}const base=new Proxy(function(){},{get(target,key){if(key==="prototype")console.log("prototype");return Reflect.get(target,key)}});try{unusedClass(1);console.log("no error")}catch(error){console.log(error.name)}unusedClass(base);unusedComparison({valueOf(){console.log("valueOf");return 1}});try{(()=>{value;let value=1})();console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return typeof value==="undefined"}console.log(isUndefined(void 0),isUndefined({}));
+function unusedClass(base){class X extends base{}}function unusedComparison(value){value==1}const base=new Proxy(function(){},{get(target,key){if(key==="prototype")console.log("prototype");return Reflect.get(target,key)}});try{unusedClass(1);console.log("no error")}catch(error){console.log(error.name)}unusedClass(base);unusedComparison({valueOf(){console.log("valueOf");return 1}});try{(()=>{value;let value=1})();console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return typeof value==="undefined"}console.log(isUndefined(void 0),isUndefined({}));function runsNothing(source){class Extended extends Error{}class Keyed{async*[Symbol.asyncIterator](){}}let{env,list:[first]=[]}=source;env;first}runsNothing({env:1,list:[2]});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function unusedClass(base){class X extends base{}}function unusedComparison(value){value==1}const base=new Proxy(function(){},{get(target,key){return"prototype"===key&&console.log("prototype"),Reflect.get(target,key)}});try{unusedClass(1),console.log("no error")}catch(error){console.log(error.name)}unusedClass(base),unusedComparison({valueOf:()=>(console.log("valueOf"),1)});try{{value;let value=1}console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return"u"<typeof value}console.log(isUndefined(void 0),isUndefined({}));
+function unusedClass(base){class X extends base{}}function unusedComparison(value){value==1}const base=new Proxy(function(){},{get(target,key){return"prototype"===key&&console.log("prototype"),Reflect.get(target,key)}});try{unusedClass(1),console.log("no error")}catch(error){console.log(error.name)}unusedClass(base),unusedComparison({valueOf:()=>(console.log("valueOf"),1)});try{{value;let value=1}console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return"u"<typeof value}console.log(isUndefined(void 0),isUndefined({}));function runsNothing(source){let{env,list:[first]=[]}=source}runsNothing({env:1,list:[2]});
 ```
 
 ## prints {"mode":"minify","compress":{"pure_conversions":true,"typeofs":true},"mangle":false}: code
 
 ```
-function unusedClass(base){}function unusedComparison(value){}const base=new Proxy(function(){},{get(target,key){return"prototype"===key&&console.log("prototype"),Reflect.get(target,key)}});try{unusedClass(1),console.log("no error")}catch(error){console.log(error.name)}unusedClass(base),unusedComparison({valueOf:()=>(console.log("valueOf"),1)});try{console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return value===void 0}console.log(isUndefined(void 0),isUndefined({}));
+function unusedClass(base){}function unusedComparison(value){}const base=new Proxy(function(){},{get(target,key){return"prototype"===key&&console.log("prototype"),Reflect.get(target,key)}});try{unusedClass(1),console.log("no error")}catch(error){console.log(error.name)}unusedClass(base),unusedComparison({valueOf:()=>(console.log("valueOf"),1)});try{console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return value===void 0}console.log(isUndefined(void 0),isUndefined({}));function runsNothing(source){let{env,list:[first]=[]}=source}runsNothing({env:1,list:[2]});
 ```
 
 ## prints {"mode":"copy"}: code
@@ -258,5 +313,17 @@ function isUndefined(value) {
 	return typeof value === "undefined";
 }
 console.log(isUndefined(void 0), isUndefined({}));
+// A native constructor and a well-known symbol run nothing in a class unread,
+// and a name a pattern sets is read past its dead zone.
+function runsNothing(source) {
+	class Extended extends Error {}
+	class Keyed {
+		async *[Symbol.asyncIterator]() {}
+	}
+	let { env, list: [first] = [] } = source;
+	env;
+	first;
+}
+runsNothing({ env: 1, list: [2] });
 
 ```

@@ -168,8 +168,9 @@ class A extends B{[function(){}](){}static[function(){}](){}#m(){}static#x=1;get
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
 
 ```
+/* p */
 class A extends B{[function(){}](){}static[function(){}](){}#t(){}static#s=1
-get#c(){}set#c(r){}static async*[k](){}a=1
+get#c(){}set#c(t){}static async*[k](){}a=1
 static b;[k]=1
 x=1
 #i=1

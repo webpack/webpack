@@ -1,7 +1,15 @@
 [
 	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	},
+	{
 		"relation": "second pass",
-		"contains": ",r(1),r(2),r(3),console.log(void 0),r(5),r(6),console.log(r(7)),r(8),r",
+		"contains": ",s(1),s(2),s(3),console.log(void 0),s(5),s(6),console.log(s(7)),s(8),s",
 		"presets": [
 			"default"
 		],

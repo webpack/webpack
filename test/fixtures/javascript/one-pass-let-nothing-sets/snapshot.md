@@ -274,7 +274,7 @@ function chain(){return 1}function member(){return(void 0).NaN}let u;console.log
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-function chain(){return 1}function member(){return(void 0).NaN}let u;console.log(u,void 0);function hoisted(){try{return b?.a}catch(b){return b.name}let b}function before(){try{return b?.a}catch(b){return b.name}let b}function jumped(b){try{switch(b){case 0:let c;case 1:return c?.a}}catch(b){return b.name}}function written(){return 1}function evaluated(){let v;return eval("v?.a")}try{member()}catch(b){console.log(b.name)}console.log(chain(),hoisted(),before(),jumped(1),jumped(0),written(),evaluated());
+function chain(){return 1}function member(){return(void 0).NaN}let u;console.log(u,void 0);function hoisted(){try{return e?.a}catch(e){return e.name}let e}function before(){try{return e?.a}catch(e){return e.name}let e}function jumped(e){try{switch(e){case 0:let t;case 1:return t?.a}}catch(e){return e.name}}function written(){return 1}function evaluated(){let v;return eval("v?.a")}try{member()}catch(e){console.log(e.name)}console.log(chain(),hoisted(),before(),jumped(1),jumped(0),written(),evaluated());
 ```
 
 ## prints {"mode":"copy"}: code

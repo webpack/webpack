@@ -141,7 +141,7 @@ function f(a,b,o){(()=>o.x=b)();(()=>({a:g()}))();g((()=>a+b)());new G((()=>a-b)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(t,n,r){return r.x=n,g(),g(t+n),new G(t-n),r.y=t*n,r[t+n]=1,[`${t+n}`,t,{p:t+n,[t|n]:1},"s",`t${t}`,-t]}
+function f(a,b,o){return o.x=b,g(),g(a+b),new G(a-b),o.y=a*b,o[a+b]=1,[`${a+b}`,a,{p:a+b,[a|b]:1},"s",`t${a}`,-a]}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -82,7 +82,7 @@ throws: 'with' in strict mode (10:0)
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"script","ecma":2020}: code
 
 ```
-function shadow(undefined){console.log(`shadow `+undefined)}shadow({toString:()=>(console.log(`convert`),`local`)});with({undefined:`inside`})console.log(`with `+undefined);console.log(`effect `+void console.log(`effect`));console.log(undefined+` reversed`);
+function shadow(undefined){console.log(`shadow `+undefined)}shadow({toString:()=>(console.log(`convert`),`local`)});with({undefined:`inside`})console.log(`with `+undefined);console.log(`effect `+void console.log(`effect`)),console.log(undefined+` reversed`);
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":false,"module":false,"sourceType":"script","ecma":2020}: code
@@ -94,5 +94,5 @@ function shadow(undefined){console.log("shadow "+undefined)}shadow({toString(){c
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"ecma":2020}: code
 
 ```
-function shadow(undefined){console.log(`shadow `+undefined)}shadow({toString:()=>(console.log(`convert`),`local`)});with({undefined:`inside`})console.log(`with `+undefined);console.log(`effect `+void console.log(`effect`));console.log(undefined+` reversed`);
+function shadow(undefined){console.log(`shadow `+undefined)}shadow({toString:()=>(console.log(`convert`),`local`)});with({undefined:`inside`})console.log(`with `+undefined);console.log(`effect `+void console.log(`effect`)),console.log(undefined+` reversed`);
 ```

@@ -5,11 +5,11 @@
 		"presets": [
 			"default"
 		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
 	},
 	{
 		"relation": "second pass",
-		"contains": "n(){l(1)}function r(){l(2)}function i(){l(4)}function a(n){for(l(7);2>",
+		"contains": "i(){n(1)}function f(){n(2)}function l(){n(4)}function e(i){for(n(7);2>",
 		"presets": [
 			"default"
 		],

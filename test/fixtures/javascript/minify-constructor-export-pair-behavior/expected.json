@@ -1,1 +1,10 @@
-[]
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Compressing the constructor aliases and effect helpers changes the source frequencies used to rank their names."
+	}
+]

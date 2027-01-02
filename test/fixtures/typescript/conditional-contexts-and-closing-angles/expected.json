@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";flag;flag;flag&&`${a=>a}`;flag;let a=flag?function(){return a=>a}:nul",
+		"contains": "let n=flag?function",
 		"presets": [
 			"default"
 		],

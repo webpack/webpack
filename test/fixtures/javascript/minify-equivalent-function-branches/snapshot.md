@@ -296,7 +296,7 @@ let tests=0;function choose(test){return test(),function(){return 1}}function ch
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-let tests=0;function choose(t){return t(),function(){return 1}}function chooseArrow(t){return t(),()=>2}function named(t){return function(){}.name}function keyed(t){return t===`delete`||t===`has`?function(){return 7}:function(){return 8}}const first=choose(()=>++tests),second=choose(()=>++tests);this.chooseArrow=chooseArrow,this.named=named,console.log(tests,first===second,first(),second()),console.log(chooseArrow(()=>++tests)(),tests,named(!0)),console.log(keyed(`delete`)(),keyed(`has`)(),keyed(`set`)());const sites=[];function tag(t){let e=sites.indexOf(t);return e<0&&(e=sites.length,sites.push(t)),e}function template(t){return t?function(){return tag`x`}:function(){return tag`x`}}console.log(template(!0)(),template(!1)());
+let tests=0;function choose(e){return e(),function(){return 1}}function chooseArrow(e){return e(),()=>2}function named(e){return function(){}.name}function keyed(e){return e===`delete`||e===`has`?function(){return 7}:function(){return 8}}const first=choose(()=>++tests),second=choose(()=>++tests);this.chooseArrow=chooseArrow;this.named=named;console.log(tests,first===second,first(),second());console.log(chooseArrow(()=>++tests)(),tests,named(!0));console.log(keyed(`delete`)(),keyed(`has`)(),keyed(`set`)());const sites=[];function tag(e){let t=sites.indexOf(e);return 0>t&&(t=sites.length,sites.push(e)),t}function template(e){return e?function(){return tag`x`}:function(){return tag`x`}}console.log(template(!0)(),template(!1)());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"keepFnames":true},"mangle":false}: code

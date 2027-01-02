@@ -58,13 +58,13 @@ function tried(log){L:{try{log("try")}finally{}}log("after")}tried(console.log);
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function tried(c){c("try"),c("after")}tried(console.log);
+function tried(l){l("try"),l("after")}tried(console.log);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
 
 ```
-var l=console.log;l("try");l("after");
+var l=console.log;l("try"),l("after");
 ```
 
 ## prints {"mode":"copy"}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";e.push(t({sibling:{child:null},child:{}}));e.push(t({sibling:{child:{",
+		"contains": "4===\"text\".length])(l=>\"a)\"===l?void 0:null).join()),module.exports=l;",
 		"presets": [
 			"default"
 		],

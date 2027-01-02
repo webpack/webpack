@@ -2,17 +2,13 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
+		"presets": ["default"],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
 	},
 	{
 		"relation": "second pass",
-		"contains": "(t(),o)?\"t\":\"f\"}t(),o.push(\"x\"),console.log(1+(t(),2),n(0),n(1),(0,r.b",
-		"presets": [
-			"default"
-		],
+		"contains": "(n(),t)?\"t\":\"f\"}n(),t.push(\"x\"),console.log(1+(n()",
+		"presets": ["default"],
 		"why": "The remaining sequence-returning function is joined differently on a later pass, which also consumes a callback call."
 	}
 ]

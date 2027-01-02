@@ -184,7 +184,7 @@ function member(o){return({["x"]:o.result}=o),o.result}function name(o){let valu
 ## prints {"mode":"minify","compress":{"computedProps":false,"deadCode":false},"mangle":true}: code
 
 ```
-function member(e){return({["x"]:e.result}=e),e.result;key=1}function name(e){let t=0;return({["x"]:t}=e),t;key=1}function forOf(e){for({["x"]:e.result}of[e]);return e.result;key=1}function shorthand(e){return 1}console.log(member({x:5}),name({x:7}),forOf({x:8}),shorthand({a:2}));
+function member(e){return({["x"]:e.result}=e),e.result;key=1}function name(e){let o=0;return({["x"]:o}=e),o;key=1}function forOf(e){for({["x"]:e.result}of[e]);return e.result;key=1}function shorthand(e){return 1}console.log(member({x:5}),name({x:7}),forOf({x:8}),shorthand({a:2}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -196,7 +196,7 @@ function member(o){return({x:o.result}=o),o.result}function name(o){let value=0;
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(function(e){return({x:e.result}=e),e.result}({x:5}),function(){let t=0;return({x:t}={x:7}),t}(),function(e){for({x:e.result}of[e]);return e.result}({x:8}),1);
+console.log(function(e){return({x:e.result}=e),e.result}({x:5}),function(){let o=0;return({x:o}={x:7}),o}(),function(e){for({x:e.result}of[e]);return e.result}({x:8}),1);
 ```
 
 ## prints {"mode":"copy"}: code

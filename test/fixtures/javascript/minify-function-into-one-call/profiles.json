@@ -55,11 +55,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function collect(t){console.log(\"value\",t)}function obtain(){return console.log(\"obtain\"),3}collect(function(t=3){return t+1}()),collect(4),collect(function({value:t}){return t+1}({value:3})),collect(function(t){return++t}(3)),collect(4),collect(function(t){return arguments[0]+t}(3)),collect(function(value){return eval(\"value = 8\"),value+1}(3)),collect(obtain()+1);var outside=obtain();collect(3+outside),collect(3);try{collect(1n+1)}catch(t){console.log(\"bigint\",t.name)}",
-			"next": "function collect(t){console.log(\"value\",t)}function obtain(){return console.log(\"obtain\"),3}collect(function(t=3){return t+1}()),collect(4),collect(function({value:t}){return t+1}({value:3})),collect(function(t){return++t}(3)),collect(4),collect(function(t){return arguments[0]+t}(3)),collect(function(value){return eval(\"value = 8\"),value+1}(3)),collect(obtain()+1);var outside=obtain();collect(3+outside),collect(3);try{collect(1n+1)}catch(t){console.log(\"bigint\",t.name)}",
-			"plain": "function collect(t){console.log(\"value\",t)}function obtain(){return console.log(\"obtain\"),3}collect(function(t=3){return t+1}()),collect(4),collect(function({value:t}){return t+1}({value:3})),collect(function(t){return++t}(3)),collect(4),collect(function(t){return arguments[0]+t}(3)),collect(function(value){return eval(\"value = 8\"),value+1}(3)),collect(obtain()+1);var outside=obtain();collect(3+outside),collect(3);try{collect(1n+1)}catch(t){console.log(\"bigint\",t.name)}",
-			"renamed": "function collect(t){console.log(\"value\",t)}function obtain(){return console.log(\"obtain\"),3}collect(function(t=3){return t+1}()),collect(4),collect(function({value:t}){return t+1}({value:3})),collect(function(t){return++t}(3)),collect(4),collect(function(t){return arguments[0]+t}(3)),collect(function(value){return eval(\"value = 8\"),value+1}(3)),collect(obtain()+1);var outside=obtain();collect(3+outside),collect(3);try{collect(1n+1)}catch(t){console.log(\"bigint\",t.name)}",
-			"renamePlain": "function collect(t){console.log(\"value\",t)}function obtain(){return console.log(\"obtain\"),3}collect(function(t=3){return t+1}()),collect(4),collect(function({value:t}){return t+1}({value:3})),collect(function(t){return++t}(3)),collect(4),collect(function(t){return arguments[0]+t}(3)),collect(function(value){return eval(\"value = 8\"),value+1}(3)),collect(obtain()+1);var outside=obtain();collect(3+outside),collect(3);try{collect(1n+1)}catch(t){console.log(\"bigint\",t.name)}"
+			"first": "function collect(e){console.log(\"value\",e)}function obtain(){return console.log(\"obtain\"),3}collect(function(e=3){return e+1}());collect(4);collect(function({value:e}){return e+1}({value:3}));collect(function(e){return++e}(3));collect(4);collect(function(e){return arguments[0]+e}(3));collect(function(value){return eval(\"value = 8\"),value+1}(3));collect(obtain()+1);var outside=obtain();collect(3+outside);collect(3);try{collect(1n+1)}catch(e){console.log(\"bigint\",e.name)}",
+			"next": "function collect(e){console.log(\"value\",e)}function obtain(){return console.log(\"obtain\"),3}collect(function(e=3){return e+1}());collect(4);collect(function({value:e}){return e+1}({value:3}));collect(function(e){return++e}(3));collect(4);collect(function(e){return arguments[0]+e}(3));collect(function(value){return eval(\"value = 8\"),value+1}(3));collect(obtain()+1);var outside=obtain();collect(3+outside);collect(3);try{collect(1n+1)}catch(e){console.log(\"bigint\",e.name)}",
+			"plain": "function collect(e){console.log(\"value\",e)}function obtain(){return console.log(\"obtain\"),3}collect(function(e=3){return e+1}());collect(4);collect(function({value:e}){return e+1}({value:3}));collect(function(e){return++e}(3));collect(4);collect(function(e){return arguments[0]+e}(3));collect(function(value){return eval(\"value = 8\"),value+1}(3));collect(obtain()+1);var outside=obtain();collect(3+outside);collect(3);try{collect(1n+1)}catch(e){console.log(\"bigint\",e.name)}",
+			"renamed": "function collect(e){console.log(\"value\",e)}function obtain(){return console.log(\"obtain\"),3}collect(function(e=3){return e+1}());collect(4);collect(function({value:e}){return e+1}({value:3}));collect(function(e){return++e}(3));collect(4);collect(function(e){return arguments[0]+e}(3));collect(function(value){return eval(\"value = 8\"),value+1}(3));collect(obtain()+1);var outside=obtain();collect(3+outside);collect(3);try{collect(1n+1)}catch(e){console.log(\"bigint\",e.name)}",
+			"renamePlain": "function collect(e){console.log(\"value\",e)}function obtain(){return console.log(\"obtain\"),3}collect(function(e=3){return e+1}());collect(4);collect(function({value:e}){return e+1}({value:3}));collect(function(e){return++e}(3));collect(4);collect(function(e){return arguments[0]+e}(3));collect(function(value){return eval(\"value = 8\"),value+1}(3));collect(obtain()+1);var outside=obtain();collect(3+outside);collect(3);try{collect(1n+1)}catch(e){console.log(\"bigint\",e.name)}"
 		}
 	},
 	{
@@ -76,11 +76,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function collect(t){console.log(\"value\",t)}function obtain(){return console.log(\"obtain\"),3}collect(function(t=3){return t+1}()),collect(4),collect(function({value:t}){return t+1}({value:3})),collect(function(t){return++t}(3)),collect(4),collect(function(t){return arguments[0]+t}(3)),collect(function(value){return eval(\"value = 8\"),value+1}(3)),collect(obtain()+1);var outside=obtain();collect(3+outside),collect(3);try{collect(1n+1)}catch(t){console.log(\"bigint\",t.name)}",
-			"next": "function collect(t){console.log(\"value\",t)}function obtain(){return console.log(\"obtain\"),3}collect(function(t=3){return t+1}()),collect(4),collect(function({value:t}){return t+1}({value:3})),collect(function(t){return++t}(3)),collect(4),collect(function(t){return arguments[0]+t}(3)),collect(function(value){return eval(\"value = 8\"),value+1}(3)),collect(obtain()+1);var outside=obtain();collect(3+outside),collect(3);try{collect(1n+1)}catch(t){console.log(\"bigint\",t.name)}",
-			"plain": "function collect(t){console.log(\"value\",t)}function obtain(){return console.log(\"obtain\"),3}collect(function(t=3){return t+1}()),collect(4),collect(function({value:t}){return t+1}({value:3})),collect(function(t){return++t}(3)),collect(4),collect(function(t){return arguments[0]+t}(3)),collect(function(value){return eval(\"value = 8\"),value+1}(3)),collect(obtain()+1);var outside=obtain();collect(3+outside),collect(3);try{collect(1n+1)}catch(t){console.log(\"bigint\",t.name)}",
-			"renamed": "function collect(t){console.log(\"value\",t)}function obtain(){return console.log(\"obtain\"),3}collect(function(t=3){return t+1}()),collect(4),collect(function({value:t}){return t+1}({value:3})),collect(function(t){return++t}(3)),collect(4),collect(function(t){return arguments[0]+t}(3)),collect(function(value){return eval(\"value = 8\"),value+1}(3)),collect(obtain()+1);var outside=obtain();collect(3+outside),collect(3);try{collect(1n+1)}catch(t){console.log(\"bigint\",t.name)}",
-			"renamePlain": "function collect(t){console.log(\"value\",t)}function obtain(){return console.log(\"obtain\"),3}collect(function(t=3){return t+1}()),collect(4),collect(function({value:t}){return t+1}({value:3})),collect(function(t){return++t}(3)),collect(4),collect(function(t){return arguments[0]+t}(3)),collect(function(value){return eval(\"value = 8\"),value+1}(3)),collect(obtain()+1);var outside=obtain();collect(3+outside),collect(3);try{collect(1n+1)}catch(t){console.log(\"bigint\",t.name)}"
+			"first": "function collect(e){console.log(\"value\",e)}function obtain(){return console.log(\"obtain\"),3}collect(function(e=3){return e+1}());collect(4);collect(function({value:e}){return e+1}({value:3}));collect(function(e){return++e}(3));collect(4);collect(function(e){return arguments[0]+e}(3));collect(function(value){return eval(\"value = 8\"),value+1}(3));collect(obtain()+1);var outside=obtain();collect(3+outside);collect(3);try{collect(1n+1)}catch(e){console.log(\"bigint\",e.name)}",
+			"next": "function collect(e){console.log(\"value\",e)}function obtain(){return console.log(\"obtain\"),3}collect(function(e=3){return e+1}());collect(4);collect(function({value:e}){return e+1}({value:3}));collect(function(e){return++e}(3));collect(4);collect(function(e){return arguments[0]+e}(3));collect(function(value){return eval(\"value = 8\"),value+1}(3));collect(obtain()+1);var outside=obtain();collect(3+outside);collect(3);try{collect(1n+1)}catch(e){console.log(\"bigint\",e.name)}",
+			"plain": "function collect(e){console.log(\"value\",e)}function obtain(){return console.log(\"obtain\"),3}collect(function(e=3){return e+1}());collect(4);collect(function({value:e}){return e+1}({value:3}));collect(function(e){return++e}(3));collect(4);collect(function(e){return arguments[0]+e}(3));collect(function(value){return eval(\"value = 8\"),value+1}(3));collect(obtain()+1);var outside=obtain();collect(3+outside);collect(3);try{collect(1n+1)}catch(e){console.log(\"bigint\",e.name)}",
+			"renamed": "function collect(e){console.log(\"value\",e)}function obtain(){return console.log(\"obtain\"),3}collect(function(e=3){return e+1}());collect(4);collect(function({value:e}){return e+1}({value:3}));collect(function(e){return++e}(3));collect(4);collect(function(e){return arguments[0]+e}(3));collect(function(value){return eval(\"value = 8\"),value+1}(3));collect(obtain()+1);var outside=obtain();collect(3+outside);collect(3);try{collect(1n+1)}catch(e){console.log(\"bigint\",e.name)}",
+			"renamePlain": "function collect(e){console.log(\"value\",e)}function obtain(){return console.log(\"obtain\"),3}collect(function(e=3){return e+1}());collect(4);collect(function({value:e}){return e+1}({value:3}));collect(function(e){return++e}(3));collect(4);collect(function(e){return arguments[0]+e}(3));collect(function(value){return eval(\"value = 8\"),value+1}(3));collect(obtain()+1);var outside=obtain();collect(3+outside);collect(3);try{collect(1n+1)}catch(e){console.log(\"bigint\",e.name)}"
 		}
 	},
 	{
@@ -118,11 +118,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "!async function(){var o=[];o.push(await async function(){return 3}());o.push(...function*(){yield 3}());console.log(o.join(\"|\"))}();",
-			"next": "!async function(){var o=[];o.push(await async function(){return 3}());o.push(...function*(){yield 3}());console.log(o.join(\"|\"))}();",
-			"plain": "!async function(){var o=[];o.push(await async function(){return 3}());o.push(...function*(){yield 3}());console.log(o.join(\"|\"))}();",
-			"renamed": "!async function(){var o=[];o.push(await async function(){return 3}());o.push(...function*(){yield 3}());console.log(o.join(\"|\"))}();",
-			"renamePlain": "!async function(){var o=[];o.push(await async function(){return 3}());o.push(...function*(){yield 3}());console.log(o.join(\"|\"))}();"
+			"first": "!async function(){var u=[];u.push(await async function(){return 3}());u.push(...function*(){yield 3}());console.log(u.join(\"|\"))}();",
+			"next": "!async function(){var u=[];u.push(await async function(){return 3}());u.push(...function*(){yield 3}());console.log(u.join(\"|\"))}();",
+			"plain": "!async function(){var u=[];u.push(await async function(){return 3}());u.push(...function*(){yield 3}());console.log(u.join(\"|\"))}();",
+			"renamed": "!async function(){var n=[];n.push(await async function(){return 3}());n.push(...function*(){yield 3}());console.log(n.join(\"|\"))}();",
+			"renamePlain": "!async function(){var n=[];n.push(await async function(){return 3}());n.push(...function*(){yield 3}());console.log(n.join(\"|\"))}();"
 		}
 	},
 	{
@@ -181,11 +181,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function n(){return{read:e}}log.push(n().read===n().read)}(),console.log(log.join());",
-			"next": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function n(){return{read:e}}log.push(n().read===n().read)}(),console.log(log.join());",
-			"plain": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function n(){return{read:e}}log.push(n().read===n().read)}(),console.log(log.join());",
-			"renamed": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function n(){return{read:e}}log.push(n().read===n().read)}(),console.log(log.join());",
-			"renamePlain": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function n(){return{read:e}}log.push(n().read===n().read)}(),console.log(log.join());"
+			"first": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function r(){return{read:e}}log.push(r().read===r().read)}(),console.log(log.join());",
+			"next": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function r(){return{read:e}}log.push(r().read===r().read)}(),console.log(log.join());",
+			"plain": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function r(){return{read:e}}log.push(r().read===r().read)}(),console.log(log.join());",
+			"renamed": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function o(){return{read:e}}log.push(o().read===o().read)}(),console.log(log.join());",
+			"renamePlain": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function o(){return{read:e}}log.push(o().read===o().read)}(),console.log(log.join());"
 		}
 	},
 	{
@@ -436,11 +436,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "function fail(n){var e=Error(\"written:\"+n);Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"fixed-custom:\"+n)});throw e}try{fail(\"1000\")}catch(n){console.log(\"caught\",n.constructor===Error,n.name,n.message)}",
-			"next": "function fail(n){var e=Error(\"written:\"+n);Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"fixed-custom:\"+n)});throw e}try{fail(\"1000\")}catch(n){console.log(\"caught\",n.constructor===Error,n.name,n.message)}",
-			"plain": "function fail(n){var e=Error(\"written:\"+n);Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"fixed-custom:\"+n)});throw e}try{fail(\"1000\")}catch(n){console.log(\"caught\",n.constructor===Error,n.name,n.message)}",
-			"renamed": "function fail(n){var e=Error(\"written:\"+n);Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"fixed-custom:\"+n)});throw e}try{fail(\"1000\")}catch(n){console.log(\"caught\",n.constructor===Error,n.name,n.message)}",
-			"renamePlain": "function fail(n){var e=Error(\"written:\"+n);Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"fixed-custom:\"+n)});throw e}try{fail(\"1000\")}catch(n){console.log(\"caught\",n.constructor===Error,n.name,n.message)}"
+			"first": "function fail(r){var e=Error(\"written:\"+r);Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"fixed-custom:\"+r)});throw e}try{fail(\"1000\")}catch(r){console.log(\"caught\",r.constructor===Error,r.name,r.message)}",
+			"next": "function fail(r){var e=Error(\"written:\"+r);Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"fixed-custom:\"+r)});throw e}try{fail(\"1000\")}catch(r){console.log(\"caught\",r.constructor===Error,r.name,r.message)}",
+			"plain": "function fail(r){var e=Error(\"written:\"+r);Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"fixed-custom:\"+r)});throw e}try{fail(\"1000\")}catch(r){console.log(\"caught\",r.constructor===Error,r.name,r.message)}",
+			"renamed": "function fail(r){var e=Error(\"written:\"+r);Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"fixed-custom:\"+r)});throw e}try{fail(\"1000\")}catch(r){console.log(\"caught\",r.constructor===Error,r.name,r.message)}",
+			"renamePlain": "function fail(r){var e=Error(\"written:\"+r);Object.defineProperty(e,\"message\",{get:()=>(console.log(\"message-read\"),\"fixed-custom:\"+r)});throw e}try{fail(\"1000\")}catch(r){console.log(\"caught\",r.constructor===Error,r.name,r.message)}"
 		}
 	},
 	{
@@ -524,11 +524,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var e=[];function r(e){return e}function f(){return{read:r}}e.push(function(e){return e+\"000\"}(1));e.push(f().read===f().read);console.log(e.join());",
-			"next": "var e=[];function r(e){return e}function f(){return{read:r}}e.push(\"1000\"),e.push(f().read===f().read),console.log(e.join());",
-			"plain": "var e=[];function r(e){return e}function f(){return{read:r}}e.push(function(e){return e+\"000\"}(1));e.push(f().read===f().read);console.log(e.join());",
-			"renamed": "var e=[];function t(e){return e}function n(){return{read:t}}e.push(function(e){return e+\"000\"}(1));e.push(n().read===n().read);console.log(e.join());",
-			"renamePlain": "var e=[];function t(e){return e}function n(){return{read:t}}e.push(function(e){return e+\"000\"}(1));e.push(n().read===n().read);console.log(e.join());"
+			"first": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(function(e){return e+\"000\"}(1)),e.push(n().read===n().read),console.log(e.join());",
+			"next": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(\"1000\");e.push(n().read===n().read);console.log(e.join());",
+			"plain": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(function(e){return e+\"000\"}(1)),e.push(n().read===n().read),console.log(e.join());",
+			"renamed": "var e=[];function n(e){return e}function r(){return{read:n}}e.push(function(e){return e+\"000\"}(1)),e.push(r().read===r().read),console.log(e.join());",
+			"renamePlain": "var e=[];function n(e){return e}function r(){return{read:n}}e.push(function(e){return e+\"000\"}(1)),e.push(r().read===r().read),console.log(e.join());"
 		}
 	},
 	{
@@ -570,11 +570,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var e=[];e.push(function(e){return e+\"000\"}(1));function t(e){return e}function n(){return{read:t}}e.push(n().read===n().read);console.log(e.join());",
-			"next": "var e=[];e.push(\"1000\");function t(e){return e}function n(){return{read:t}}e.push(n().read===n().read);console.log(e.join());",
-			"plain": "var e=[];e.push(function(e){return e+\"000\"}(1));function t(e){return e}function n(){return{read:t}}e.push(n().read===n().read);console.log(e.join());",
-			"renamed": "var o=[];o.push(function(o){return o+\"000\"}(1));function n(o){return o}function f(){return{read:n}}o.push(f().read===f().read);console.log(o.join());",
-			"renamePlain": "var o=[];o.push(function(o){return o+\"000\"}(1));function n(o){return o}function f(){return{read:n}}o.push(f().read===f().read);console.log(o.join());"
+			"first": "var e=[];e.push(function(e){return e+\"000\"}(1));function r(e){return e}function n(){return{read:r}}e.push(n().read===n().read);console.log(e.join());",
+			"next": "var e=[];e.push(\"1000\");function r(e){return e}function n(){return{read:r}}e.push(n().read===n().read);console.log(e.join());",
+			"plain": "var e=[];e.push(function(e){return e+\"000\"}(1));function r(e){return e}function n(){return{read:r}}e.push(n().read===n().read);console.log(e.join());",
+			"renamed": "var e=[];e.push(function(e){return e+\"000\"}(1));function n(e){return e}function r(){return{read:n}}e.push(r().read===r().read);console.log(e.join());",
+			"renamePlain": "var e=[];e.push(function(e){return e+\"000\"}(1));function n(e){return e}function r(){return{read:n}}e.push(r().read===r().read);console.log(e.join());"
 		}
 	},
 	{
@@ -593,11 +593,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var o=[];function r(o){return o}function n(){return{read:r}}o.push(\"1000\"),o.push(n().read===n().read),console.log(o.join());",
-			"next": "var o=[];function r(o){return o}function n(){return{read:r}}o.push(\"1000\"),o.push(n().read===n().read),console.log(o.join());",
-			"plain": "var o=[];function r(o){return o}function n(){return{read:r}}o.push(\"1000\"),o.push(n().read===n().read),console.log(o.join());",
-			"renamed": "var o=[];function n(o){return o}function r(){return{read:n}}o.push(\"1000\"),o.push(r().read===r().read),console.log(o.join());",
-			"renamePlain": "var o=[];function n(o){return o}function r(){return{read:n}}o.push(\"1000\"),o.push(r().read===r().read),console.log(o.join());"
+			"first": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(\"1000\");e.push(n().read===n().read);console.log(e.join());",
+			"next": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(\"1000\");e.push(n().read===n().read);console.log(e.join());",
+			"plain": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(\"1000\");e.push(n().read===n().read);console.log(e.join());",
+			"renamed": "var e=[];function n(e){return e}function r(){return{read:n}}e.push(\"1000\");e.push(r().read===r().read);console.log(e.join());",
+			"renamePlain": "var e=[];function n(e){return e}function r(){return{read:n}}e.push(\"1000\");e.push(r().read===r().read);console.log(e.join());"
 		}
 	},
 	{
@@ -618,11 +618,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var o=[];function r(o){return o}function n(){return{read:r}}o.push(\"1000\"),o.push(n().read===n().read),console.log(o.join());",
-			"next": "var o=[];function r(o){return o}function n(){return{read:r}}o.push(\"1000\"),o.push(n().read===n().read),console.log(o.join());",
-			"plain": "var o=[];function r(o){return o}function n(){return{read:r}}o.push(\"1000\"),o.push(n().read===n().read),console.log(o.join());",
-			"renamed": "var o=[];function n(o){return o}function r(){return{read:n}}o.push(\"1000\"),o.push(r().read===r().read),console.log(o.join());",
-			"renamePlain": "var o=[];function n(o){return o}function r(){return{read:n}}o.push(\"1000\"),o.push(r().read===r().read),console.log(o.join());"
+			"first": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(\"1000\");e.push(n().read===n().read);console.log(e.join());",
+			"next": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(\"1000\");e.push(n().read===n().read);console.log(e.join());",
+			"plain": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(\"1000\");e.push(n().read===n().read);console.log(e.join());",
+			"renamed": "var e=[];function n(e){return e}function r(){return{read:n}}e.push(\"1000\");e.push(r().read===r().read);console.log(e.join());",
+			"renamePlain": "var e=[];function n(e){return e}function r(){return{read:n}}e.push(\"1000\");e.push(r().read===r().read);console.log(e.join());"
 		}
 	},
 	{
@@ -643,11 +643,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var o=[];function r(o){return o}function n(){return{read:r}}o.push(\"1000\"),o.push(n().read===n().read),console.log(o.join());",
-			"next": "var o=[];function r(o){return o}function n(){return{read:r}}o.push(\"1000\"),o.push(n().read===n().read),console.log(o.join());",
-			"plain": "var o=[];function r(o){return o}function n(){return{read:r}}o.push(\"1000\"),o.push(n().read===n().read),console.log(o.join());",
-			"renamed": "var o=[];function n(o){return o}function r(){return{read:n}}o.push(\"1000\"),o.push(r().read===r().read),console.log(o.join());",
-			"renamePlain": "var o=[];function n(o){return o}function r(){return{read:n}}o.push(\"1000\"),o.push(r().read===r().read),console.log(o.join());"
+			"first": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(\"1000\");e.push(n().read===n().read);console.log(e.join());",
+			"next": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(\"1000\");e.push(n().read===n().read);console.log(e.join());",
+			"plain": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(\"1000\");e.push(n().read===n().read);console.log(e.join());",
+			"renamed": "var e=[];function n(e){return e}function r(){return{read:n}}e.push(\"1000\");e.push(r().read===r().read);console.log(e.join());",
+			"renamePlain": "var e=[];function n(e){return e}function r(){return{read:n}}e.push(\"1000\");e.push(r().read===r().read);console.log(e.join());"
 		}
 	},
 	{
@@ -666,11 +666,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var o=[];function r(o){return o}function n(){return{read:r}}o.push(\"1000\"),o.push(n().read===n().read),console.log(o.join());",
-			"next": "var o=[];function r(o){return o}function n(){return{read:r}}o.push(\"1000\"),o.push(n().read===n().read),console.log(o.join());",
-			"plain": "var o=[];function r(o){return o}function n(){return{read:r}}o.push(\"1000\"),o.push(n().read===n().read),console.log(o.join());",
-			"renamed": "var o=[];function n(o){return o}function r(){return{read:n}}o.push(\"1000\"),o.push(r().read===r().read),console.log(o.join());",
-			"renamePlain": "var o=[];function n(o){return o}function r(){return{read:n}}o.push(\"1000\"),o.push(r().read===r().read),console.log(o.join());"
+			"first": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(\"1000\");e.push(n().read===n().read);console.log(e.join());",
+			"next": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(\"1000\");e.push(n().read===n().read);console.log(e.join());",
+			"plain": "var e=[];function r(e){return e}function n(){return{read:r}}e.push(\"1000\");e.push(n().read===n().read);console.log(e.join());",
+			"renamed": "var e=[];function n(e){return e}function r(){return{read:n}}e.push(\"1000\");e.push(r().read===r().read);console.log(e.join());",
+			"renamePlain": "var e=[];function n(e){return e}function r(){return{read:n}}e.push(\"1000\");e.push(r().read===r().read);console.log(e.join());"
 		}
 	},
 	{
@@ -710,11 +710,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function n(){return{read:e}}log.push(n().read===n().read)}(),console.log(log.join());",
-			"next": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function n(){return{read:e}}log.push(n().read===n().read)}(),console.log(log.join());",
-			"plain": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function n(){return{read:e}}log.push(n().read===n().read)}(),console.log(log.join());",
-			"renamed": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function n(){return{read:e}}log.push(n().read===n().read)}(),console.log(log.join());",
-			"renamePlain": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function n(){return{read:e}}log.push(n().read===n().read)}(),console.log(log.join());"
+			"first": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function r(){return{read:e}}log.push(r().read===r().read)}(),console.log(log.join());",
+			"next": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function r(){return{read:e}}log.push(r().read===r().read)}(),console.log(log.join());",
+			"plain": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function r(){return{read:e}}log.push(r().read===r().read)}(),console.log(log.join());",
+			"renamed": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function o(){return{read:e}}log.push(o().read===o().read)}(),console.log(log.join());",
+			"renamePlain": "var log=[];log.push(\"1000\"),function(){function e(e){return e}function o(){return{read:e}}log.push(o().read===o().read)}(),console.log(log.join());"
 		}
 	},
 	{

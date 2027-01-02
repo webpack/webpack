@@ -47,33 +47,33 @@ console.log("A".toLowerCase());
 globalThis["String"]["prototype"].toLowerCase=function(){return"patched"};console.log("A".toLowerCase());
 ```
 
-## prints {"mode":"minify","ecma":5,"compress":{},"mangle":false,"sourceType":"script"}: code
-
-```
-globalThis.String.prototype.toLowerCase=function(){return"patched"};console.log("A".toLowerCase());
-```
-
-## prints {"mode":"minify","ecma":5,"compress":{},"mangle":true,"sourceType":"script"}: code
-
-```
-globalThis.String.prototype.toLowerCase=function(){return"patched"};console.log("A".toLowerCase());
-```
-
-## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"sourceType":"script"}: code
-
-```
-globalThis.String.prototype.toLowerCase=function(){return`patched`};console.log(`A`.toLowerCase());
-```
-
-## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"sourceType":"script"}: code
-
-```
-globalThis.String.prototype.toLowerCase=function(){return`patched`};console.log(`A`.toLowerCase());
-```
-
 ## prints {"mode":"copy"}: code
 
 ```
 globalThis['String']['prototype'].toLowerCase = function () { return 'patched'; }; console.log('A'.toLowerCase());
 
+```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+globalThis.String.prototype.toLowerCase=function(){return"patched"},console.log("A".toLowerCase());
+```
+
+## prints {"mode":"minify","ecma":5,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+globalThis.String.prototype.toLowerCase=function(){return"patched"},console.log("A".toLowerCase());
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"sourceType":"script"}: code
+
+```
+globalThis.String.prototype.toLowerCase=function(){return`patched`},console.log(`A`.toLowerCase());
+```
+
+## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"sourceType":"script"}: code
+
+```
+globalThis.String.prototype.toLowerCase=function(){return`patched`},console.log(`A`.toLowerCase());
 ```

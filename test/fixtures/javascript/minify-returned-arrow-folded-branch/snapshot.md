@@ -130,7 +130,7 @@ function unset(value){return()=>value}function set(value){var hook=number=>numbe
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function unset(e){return()=>e}function set(e){var t=e=>e+1;return()=>t?t(e):e}function localEffect(e){return()=>(console.log("test"),e)}console.log(unset(3)()),console.log(set(4)()),console.log(localEffect(5)());
+function unset(o){return()=>o}function set(o){var e=o=>o+1;return()=>e?e(o):o}function localEffect(o){return()=>(console.log("test"),o)}console.log(unset(3)());console.log(set(4)());console.log(localEffect(5)());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

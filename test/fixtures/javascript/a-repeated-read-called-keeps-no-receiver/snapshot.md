@@ -132,7 +132,7 @@ const owner={method(){console.log(this===owner)}};function call(){var value=owne
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-let e={method(){console.log(this===e)}};(0,e.method)();(0,e.method)`text`;try{console.log(typeof(0,missing))}catch(e){console.log(e.name)}
+let e={method(){console.log(this===e)}};(0,e.method)(),(0,e.method)`text`;try{console.log(typeof(0,missing))}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"copy"}: code

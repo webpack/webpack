@@ -65,7 +65,7 @@ import{mult}from"a";f(()=>{(x()||x())&&false&&mult()});f(()=>{if(x()&&false)mult
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-import"a";f(()=>{x()||x()});f(()=>{x()});
+import"a";f(()=>{x()||x()}),f(()=>{x()});
 ```
 
 ## prints {"mode":"copy"}: code

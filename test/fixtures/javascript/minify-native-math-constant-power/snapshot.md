@@ -218,7 +218,7 @@ function shadow(Math){return Math.pow(Math.PI,Math.E)}function unknown(value){re
 ## prints {"mode":"minify","ecma":2020,"compress":{"inline":false},"mangle":true}: code
 
 ```
-function shadow(n){return n.pow(n.PI,n.E)}function unknown(n){return Math.pow(n(),Math.PI)}console.log((Math.PI**(Math.E-Math.LN10)).toFixed(15));console.log(Math.SQRT2**(Math.LOG2E+Math.LN2));console.log(Math.SQRT1_2**(Math.LOG10E+Math.LN10));console.log(shadow({PI:`p`,E:`e`,pow:function(n,e){return n+e}}));console.log(unknown(function(){return console.log(`called`),2}));try{console.log(unknown(function(){return 1n}))}catch(n){console.log(n.name)}
+function shadow(o){return o.pow(o.PI,o.E)}function unknown(o){return Math.pow(o(),Math.PI)}console.log((Math.PI**(Math.E-Math.LN10)).toFixed(15));console.log(Math.SQRT2**(Math.LOG2E+Math.LN2));console.log(Math.SQRT1_2**(Math.LOG10E+Math.LN10));console.log(shadow({PI:`p`,E:`e`,pow:function(o,n){return o+n}}));console.log(unknown(function(){return console.log(`called`),2}));try{console.log(unknown(function(){return 1n}))}catch(o){console.log(o.name)}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"inline":false,"pristineGlobals":false},"mangle":false}: code

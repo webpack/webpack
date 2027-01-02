@@ -116,7 +116,7 @@ function kept(value){return value??void 0}function swapped(value){return value??
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020}: code
 
 ```
-function kept(n){return n??void 0}function swapped(n){return n??void 0}function member(n){return n?.length}console.log(kept(null),kept(void 0),kept(0),kept(``),swapped(null),swapped(!1),member(`ab`),member(null));
+function kept(e){return e??void 0}function swapped(e){return e??void 0}function member(e){return e?.length}console.log(kept(null),kept(void 0),kept(0),kept(``),swapped(null),swapped(!1),member(`ab`),member(null));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

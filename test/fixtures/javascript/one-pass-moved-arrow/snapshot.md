@@ -347,7 +347,7 @@ var log=[],each=function(callback){callback();callback()},counter={count:0},bump
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var e=[],t=function(e){e();e()},n={count:0};t(()=>{n.count++});t(function(){e.push("say")});e.push(n.count);new function(){this.value=1;t(()=>{e.push(this.value)});let n=()=>{e.push(this===void 0||this.value)};t(function(){n()})};(function(){let n=()=>{e.push(arguments[0])};t(function(){n()})})("arg");class r{m(){return"base"}}class i extends r{m(){let n=()=>{e.push(super.m())};t(function(){n()})}}(new i).m();function a(){let n=()=>{e.push(new.target===void 0)};t(function(){n()})}a();new a;console.log(e.join());
+var e=[],n=function(e){e();e()},a={count:0};n(()=>{a.count++});n(function(){e.push("say")});e.push(a.count);new function(){this.value=1;n(()=>{e.push(this.value)});let a=()=>{e.push(this===void 0||this.value)};n(function(){a()})};(function(){let a=()=>{e.push(arguments[0])};n(function(){a()})})("arg");class t{m(){return"base"}}class c extends t{m(){let a=()=>{e.push(super.m())};n(function(){a()})}}(new c).m();function o(){let a=()=>{e.push(new.target===void 0)};n(function(){a()})}o();new o;console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

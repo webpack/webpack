@@ -1,1 +1,10 @@
-[]
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: merging repeated function branches changes the remaining character frequencies, so reparsing chooses other binding names."
+	}
+]

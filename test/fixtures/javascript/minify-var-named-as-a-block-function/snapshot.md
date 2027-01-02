@@ -178,7 +178,7 @@ const log=[];const note=value=>log.push(typeof value);function dead(){var named;
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code
 
 ```
-const log=[],note=o=>log.push(typeof o);function dead(){var o;note(o)}function maybe(o){var t;if(note(t),o){function t(){return 2}}note(t)}function body(){note(o);function o(){return 3}}function looped(){var o;return o}dead();maybe(0);maybe(1);body();note(looped());console.log(log.join());
+const log=[],note=n=>log.push(typeof n);function dead(){var n;note(n)}function maybe(n){var e;if(note(e),n){function e(){return 2}}note(e)}function body(){note(n);function n(){return 3}}function looped(){var n;return n}dead();maybe(0);maybe(1);body();note(looped());console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
@@ -190,7 +190,7 @@ const log=[],note=value=>log.push(typeof value);function dead(){var named;note(n
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let o=[],r=r=>o.push(typeof r);function t(o){var t;if(r(t),o){function t(){return 2}}r(t)}!function(){var o;r(o)}();function n(){return 3}t(0),t(1),r(n),r(void 0),console.log(o.join());
+let n=[],e=e=>n.push(typeof e);function o(n){var o;if(e(o),n){function o(){return 2}}e(o)}!function(){var n;e(n)}();function a(){return 3}o(0);o(1);e(a);e(void 0);console.log(n.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","ecma":2020,"compress":{"ecma":2020,"passes":2},"mangle":{}}: code

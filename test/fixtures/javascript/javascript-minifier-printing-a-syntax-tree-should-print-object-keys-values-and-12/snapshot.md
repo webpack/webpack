@@ -93,7 +93,7 @@ var o={[Object.keys]:1};console.log(Object.keys(o).length);console.log(Object.ke
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var o={[Object.keys]:1};console.log(Object.keys(o).length);console.log("a,b",Object.values({a:3}).join(),Object.entries({c:4}).join());
+var o={[Object.keys]:1};console.log(Object.keys(o).length),console.log("a,b",Object.values({a:3}).join(),Object.entries({c:4}).join());
 ```
 
 ## prints {"mode":"copy"}: code

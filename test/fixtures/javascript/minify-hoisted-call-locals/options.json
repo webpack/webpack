@@ -1,0 +1,12 @@
+[
+	{ "mode": "minify", "compress": {}, "mangle": false, "behavior": true },
+	{ "mode": "minify", "compress": {}, "mangle": true, "behavior": true },
+	{ "mode": "minify", "compress": { "pure_conversions": true }, "mangle": true, "behavior": true },
+	{
+		"mode": "minify",
+		"toplevel": true,
+		"compress": { "passes": 2, "toplevel": true },
+		"mangle": true,
+		"behavior": true
+	}
+]

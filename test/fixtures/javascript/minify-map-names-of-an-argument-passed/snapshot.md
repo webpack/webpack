@@ -101,13 +101,13 @@ function outer(value,other){const wrap=item=>({item:item,twice:[item,item]});con
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code
 
 ```
-function outer(r,t){return[{a:r,b:r},{item:t,twice:[t,t]}]}console.log(JSON.stringify(outer(1,2)),JSON.stringify(outer(3,4)));
+function outer(e,t){return[{a:e,b:e},{item:t,twice:[t,t]}]}console.log(JSON.stringify(outer(1,2)),JSON.stringify(outer(3,4)));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{},"map":true}: code
 
 ```
-function outer(r,t){return[{a:r,b:r},{item:t,twice:[t,t]}]}console.log(JSON.stringify(outer(1,2)),JSON.stringify(outer(3,4)));
+function outer(e,t){return[{a:e,b:e},{item:t,twice:[t,t]}]}console.log(JSON.stringify(outer(1,2)),JSON.stringify(outer(3,4)));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{},"map":true}: map
@@ -115,15 +115,15 @@ function outer(r,t){return[{a:r,b:r},{item:t,twice:[t,t]}]}console.log(JSON.stri
 ```
 1:0 function  <- 3:0
 1:9 outer( <- 3:9 outer
-1:15 r, <- 3:15 value
+1:15 e, <- 3:15 value
 1:17 t){ <- 3:22 other
 1:20 return <- 6:1
 1:26 [ <- 6:8
 1:27 { <- 8:10
 1:28 a: <- 8:12
-1:30 r, <- 8:15 key
+1:30 e, <- 8:15 key
 1:32 b: <- 8:20
-1:34 r}, <- 8:23 key
+1:34 e}, <- 8:23 key
 1:37 { <- 4:25
 1:38 item: <- 4:27
 1:43 t, <- 4:27 item

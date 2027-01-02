@@ -81,7 +81,7 @@ Program[0,195] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"script"}: code
 
 ```
-!function(r){r.run=function(r){return r*3+1},console.log(r.run(4))}({});
+!function(u){u.run=function(u){return u*3+1},console.log(u.run(4))}({});
 ```
 
 ## prints {"mode":"copy"}: code

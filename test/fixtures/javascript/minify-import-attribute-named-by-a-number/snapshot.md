@@ -58,7 +58,7 @@ import data from"./data.json"with{"0":"a",type:"json"};export*from"./other.json"
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":{}}: code
 
 ```
-import e from"./data.json"with{"0":"a",type:"json"};export*from"./other.json"with{"1":"b",type:"json"};console.log(e,{0:1,type:2});
+import o from"./data.json"with{"0":"a",type:"json"};export*from"./other.json"with{"1":"b",type:"json"};console.log(o,{0:1,type:2});
 ```
 
 ## prints {"mode":"copy"}: code

@@ -185,7 +185,7 @@ const names=[],big=()=>(names.push("big"),BigInt(1));function attempt(t){try{t()
 ## prints {"mode":"minify","module":true,"ecma":2020,"compress":{"ecma":2020},"mangle":true}: code
 
 ```
-let a=[],n=()=>(a.push(`big`),BigInt(1));function c(n){try{n(),a.push(`none`)}catch(n){a.push(n.name)}}c(()=>{n()}),c(()=>{a.push(`before`),n()}),c(()=>{+n()}),c(()=>{}),console.log(a.join());
+let n=[],t=()=>(n.push(`big`),BigInt(1));function o(t){try{t(),n.push(`none`)}catch(t){n.push(t.name)}}o(()=>{t()}),o(()=>{n.push(`before`),t()}),o(()=>{+t()}),o(()=>{}),console.log(n.join());
 ```
 
 ## prints {"mode":"copy"}: code

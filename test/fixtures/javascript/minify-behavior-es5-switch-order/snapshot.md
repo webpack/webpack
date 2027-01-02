@@ -189,7 +189,7 @@ var events=[];function test(value){return events.push(value),value}for(var input
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var o=[];function r(r){return o.push(r),r}for(var t=0;t<4;t++)switch(r(t)){case r(1):o.push("one");break;default:o.push("default");case r(2):o.push("two");break;case r(3):o.push("three")}console.log(o.join("|"));var n=0;o:for(var e=0;e<3;e++)switch(e){case 0:n++;continue;case 1:n+=2;break o}console.log(n,e);
+var e=[];function t(t){return e.push(t),t}for(var s=0;s<4;s++)switch(t(s)){case t(1):e.push("one");break;default:e.push("default");case t(2):e.push("two");break;case t(3):e.push("three")}console.log(e.join("|"));var n=0;e:for(var u=0;u<3;u++)switch(u){case 0:n++;continue;case 1:n+=2;break e}console.log(n,u);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

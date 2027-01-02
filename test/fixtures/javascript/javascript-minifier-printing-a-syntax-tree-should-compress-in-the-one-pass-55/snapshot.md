@@ -56,7 +56,7 @@ function f(o){let{a}=o,[b,,c]=o;a=1;return a+b+c}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(o){let{a}=o,[c,,n]=o;return(a=1)+c+n}
+function f(o){let{a}=o,[c,,n]=o;return 1+c+n}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -199,7 +199,7 @@ const pick=value=>{if(value){return"yes"}else{return"no"}};const chain=value=>{i
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const pick=value=>value?"yes":"no",chain=value=>1===value?"one":2===value?"two":"many",object=value=>!value+1,hoisted=value=>value?void 0:2,folded=value=>({a:value}.a()?1:2);console.log(pick(1),pick(0),chain(1),chain(2),chain(3));console.log(object(1),object(0),hoisted(1),hoisted(0),folded(()=>1),folded(()=>0));
+const pick=value=>value?"yes":"no",chain=value=>1===value?"one":2===value?"two":"many",object=value=>!value+1,hoisted=value=>value?void 0:2,folded=value=>({a:value}.a()?1:2);console.log(pick(1),pick(0),chain(1),chain(2),chain(3)),console.log(object(1),object(0),hoisted(1),hoisted(0),folded(()=>1),folded(()=>0));
 ```
 
 ## prints {"mode":"copy"}: code

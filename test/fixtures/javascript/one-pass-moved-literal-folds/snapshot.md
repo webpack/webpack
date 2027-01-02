@@ -211,7 +211,7 @@ var kind="test";if(kind==="test"){var meat="beef";if(meat==="pork")console.log("
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-function e(){this.x=1}console.log("reached"),console.log("ab"),new e,console.log((new e).x);var o=[];function c(e){return o.push(e),e}console.log((c("first"),c("second")),o.join()),console.log(!0);
+function e(){this.x=1}console.log("reached"),console.log("ab"),new e,console.log((new e).x);var o=[];function l(e){return o.push(e),e}console.log((l("first"),l("second")),o.join()),console.log(!0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

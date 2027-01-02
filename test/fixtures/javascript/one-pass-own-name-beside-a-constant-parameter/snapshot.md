@@ -137,7 +137,7 @@ const kept=function value(value){const copy=value;try{throw value}catch(error){c
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code
 
 ```
-const kept=function(){try{throw 1}catch(t){console.log(1,t)}let{first:t,bar:e=1}={first:1};return[1,t,e]}();console.log(kept.join());const again=function(){try{throw 2}catch(t){console.log(t)}return 2}();console.log(again);
+const kept=function(){try{throw 1}catch(o){console.log(1,o)}let{first:o,bar:r=1}={first:1};return[1,o,r]}();console.log(kept.join());const again=function(){try{throw 2}catch(o){console.log(o)}return 2}();console.log(again);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"keepFnames":true},"mangle":false}: code

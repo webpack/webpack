@@ -161,7 +161,7 @@ export function keys(t){let{_foo:k}=t;return[{_foo:t._foo,k},class{_foo(){return
 ## prints {"mode":"minify","compress":{"ecma":2022,"computed_props":false},"ecma":2022,"module":true}: code
 
 ```
-export function keys(c){let n=`_foo`,{[n]:k}=c;return[{[n]:c[n],k},class{[n](){return c[n]}static[n]=1},c[1],c[1],c[`a-b`],c[`a-b`],{[`a-b`]:1},{[`a-b`]:2},c.x]}export function plain(c){return[c._bar,c._bar,{[c.x]:`_bar`,k:`_bar`},`_bar`.big,`_bar`[c.i]]}
+export function keys(t){let n=`_foo`,{[n]:k}=t;return[{[n]:t[n],k},class{[n](){return t[n]}static[n]=1},t[1],t[1],t[`a-b`],t[`a-b`],{[`a-b`]:1},{[`a-b`]:2},t.x]}export function plain(t){return[t._bar,t._bar,{[t.x]:`_bar`,k:`_bar`},`_bar`.big,`_bar`[t.i]]}
 ```
 
 ## prints {"mode":"minify","compress":{"ecma":2022},"ecma":2022,"module":true,"mangle":{"properties":{"regex":{"regexp":"^_"}}}}: code

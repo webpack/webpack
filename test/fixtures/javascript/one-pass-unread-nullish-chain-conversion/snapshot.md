@@ -212,7 +212,7 @@ var log=[];try{void 0-1n}catch(error){log.push(error.name)}+{get a(){return log.
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];try{void 0-1n}catch(error){log.push(error.name)}var held={get a(){return log.push("get"),{valueOf:function(){return log.push("valueOf"),1}}}};+held?.a;console.log(log.join());
+var log=[];try{void 0-1n}catch(error){log.push(error.name)}var held={get a(){return log.push("get"),{valueOf:function(){return log.push("valueOf"),1}}}};+held?.a,console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -144,7 +144,7 @@ export function a(p){var o=p.x;for(let q=h(o);q;q--)g(q,q)}export function b(p){
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"module":true}: code
 
 ```
-export function a(o){var r=o.x;for(let o=h(r);o;o--)g(o,o)}export function b(o){var r=[o];for(let o=h(r);o;o--)g(o,o)}export function c(o){var r=e(t);for(let n=h(r);n;n--)g(n,n,o)}export function d(o){for(var r=o.x,n=h(r);n;n--)g(n,n)}
+export function a(o){var q=o.x;for(let o=h(q);o;o--)g(o,o)}export function b(o){var q=[o];for(let o=h(q);o;o--)g(o,o)}export function c(o){var q=e(t);for(let r=h(q);r;r--)g(r,r,o)}export function d(o){for(var q=o.x,r=h(q);r;r--)g(r,r)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -140,5 +140,5 @@ function declared(){return"function"}function read(a){return[function(){}[0],a]}
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-function defaulted(t=arguments){function arguments(){}return t.length}console.log("function",function(t){return[function(){}[0],t]}(1),function(arguments){function arguments(){}return typeof arguments}(1),function(){arguments=2;function arguments(){}return typeof arguments}(),function(){var arguments;function arguments(){}return typeof arguments}(),function(){{function arguments(){}}return typeof arguments}()),console.log(defaulted(),defaulted(void 0,2));
+function defaulted(n=arguments){function arguments(){}return n.length}console.log("function",function(n){return[function(){}[0],n]}(1),function(arguments){function arguments(){}return typeof arguments}(1),function(){arguments=2;function arguments(){}return typeof arguments}(),function(){var arguments;function arguments(){}return typeof arguments}(),function(){{function arguments(){}}return typeof arguments}()),console.log(defaulted(),defaulted(void 0,2));
 ```

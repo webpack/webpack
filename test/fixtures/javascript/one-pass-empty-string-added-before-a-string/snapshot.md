@@ -178,7 +178,7 @@ var log=[],object={valueOf(){return log.push("valueOf"),2},toString(){return log
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[],object={valueOf(){return log.push("valueOf"),2},toString(){return log.push("toString"),"text"}};function size(l){return l+"px"}function call(l){return l()+"!"}function kept(l,t){return[""+l+t,""+l+1,l+"",l+t+"c",!l+1+"c"]}console.log(size(3),size(object),call(()=>4),kept(1,2),kept(object,1),log);
+var log=[],object={valueOf(){return log.push("valueOf"),2},toString(){return log.push("toString"),"text"}};function size(e){return e+"px"}function call(e){return e()+"!"}function kept(e,t){return[""+e+t,""+e+1,e+"",e+t+"c",!e+1+"c"]}console.log(size(3),size(object),call(()=>4),kept(1,2),kept(object,1),log);
 ```
 
 ## prints {"mode":"copy"}: code

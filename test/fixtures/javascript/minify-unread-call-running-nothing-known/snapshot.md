@@ -180,7 +180,7 @@ var log=[];function note(value){log.push(value);return value}note("first"),funct
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function note(t){return log.push(t),t}note("first"),note("second"),note("third");var held=(note("fourth"),note("value"));note(held),console.log(held,log.join());
+var log=[];function note(e){return log.push(e),e}note("first");note("second");note("third");var held=(note("fourth"),note("value"));note(held);console.log(held,log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":false}: code

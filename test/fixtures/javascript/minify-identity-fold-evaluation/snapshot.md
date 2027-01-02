@@ -247,7 +247,7 @@ function id(value){return value}var calls=0;function effect(){return calls++,cal
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true,"toplevel":true}: code
 
 ```
-function t(t){return t}var n=0;function r(){return n++,n}console.log("known",2,2),console.log("extra",t(2,r()),n),console.log("literal extra",t(2,r()),n),console.log("unknown",r(),n),console.log("none",void 0),console.log("nested",2);
+function i(i){return i}var d=0;function e(){return d++,d}console.log("known",2,2),console.log("extra",i(2,e()),d),console.log("literal extra",i(2,e()),d),console.log("unknown",e(),d),console.log("none",void 0),console.log("nested",2);
 ```
 
 ## prints {"mode":"copy"}: code

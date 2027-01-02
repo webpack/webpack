@@ -289,7 +289,7 @@ var log=[];function note(first,second){log.push(JSON.stringify(first),first===se
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var log=[];!function(o){log.push(JSON.stringify(o),o==o)}({twice:1}),function(o){log.push(JSON.stringify(o),o==o)}([2]),function(o){for(var r=0;r<2;r++)log.push(o)}({loop:3}),log.push(log[log.length-1]===log[log.length-2]),function(o){o.count=4,o.count+o.other}({other:5}),log.push({once:6}),console.log(log.map(function(o){return"object"==typeof o?JSON.stringify(o):o}).join());
+var log=[];!function(n){log.push(JSON.stringify(n),n==n)}({twice:1}),function(n){log.push(JSON.stringify(n),n==n)}([2]),function(n){for(var o=0;o<2;o++)log.push(n)}({loop:3}),log.push(log[log.length-1]===log[log.length-2]),function(n){n.count=4,n.count+n.other}({other:5}),log.push({once:6}),console.log(log.map(function(n){return"object"==typeof n?JSON.stringify(n):n}).join());
 ```
 
 ## prints {"mode":"copy"}: code

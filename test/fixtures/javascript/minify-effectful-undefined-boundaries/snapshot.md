@@ -258,7 +258,7 @@ function captured(){try{let value=void console.log(value);console.log(value)}cat
 ## prints {"mode":"minify","ecma":2020,"module":false,"mangle":true,"compress":{"pure_conversions":false}}: code
 
 ```
-function captured(){try{let e=void console.log(e);console.log(e)}catch(t){console.log(t.name)}}function commentedDelete(){return console.log(`delete`),!1}function pinned(){const value=void console.log(`eval`);return eval(`value`)}function reassigned(){var e=void(e=`during`,console.log(e));console.log(e),e=`after`,console.log(e)}captured(),console.log(commentedDelete(),pinned()),reassigned();const operand={valueOf:()=>(console.log(`convert`),1)};console.log(void(operand<2));try{(class extends(void 0){}),console.log(void 0)}catch(e){console.log(e.name)}try{let e={toString:()=>(console.log(`key`),`prototype`)};(class{static[e](){}}),console.log(void 0)}catch(e){console.log(e.name)}
+function captured(){try{let o=void console.log(o);console.log(o)}catch(e){console.log(e.name)}}function commentedDelete(){return console.log(`delete`),!1}function pinned(){const value=void console.log(`eval`);return eval(`value`)}function reassigned(){var o=void(o=`during`,console.log(o));console.log(o),o=`after`,console.log(o)}captured(),console.log(commentedDelete(),pinned()),reassigned();const operand={valueOf:()=>(console.log(`convert`),1)};console.log(void(operand<2));try{(class extends(void 0){}),console.log(void 0)}catch(o){console.log(o.name)}try{let o={toString:()=>(console.log(`key`),`prototype`)};(class{static[o](){}}),console.log(void 0)}catch(o){console.log(o.name)}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"module":false,"mangle":false,"format":{"comments":true},"compress":{"pure_conversions":false}}: code

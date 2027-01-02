@@ -251,7 +251,7 @@ function numbers(value,other){return[value|0,value>>>0,(value&1)+other,3*(value|
 ## prints {"mode":"minify","compress":{"inline":false},"mangle":true}: code
 
 ```
-function numbers(t,e){return[t|0,t>>>0,(t&1)+e,3*(t|0),(t|0).toFixed(1),(+t)**2]}console.log(numbers(-3,7));console.log(numbers({valueOf:function(){return console.log("convert"),4}},2));try{console.log(numbers(1n,2))}catch(t){console.log(t.name)}function converted(t){return+t}function nested(t){return 1*t}console.log(typeof converted("3"),converted("3"));console.log(typeof converted({valueOf:function(){return 4}}));console.log(typeof nested("3"),nested("3"));console.log(typeof nested({valueOf:function(){return 4}}));
+function numbers(e,o){return[e|0,e>>>0,(e&1)+o,3*(e|0),(e|0).toFixed(1),(+e)**2]}console.log(numbers(-3,7));console.log(numbers({valueOf:function(){return console.log("convert"),4}},2));try{console.log(numbers(1n,2))}catch(e){console.log(e.name)}function converted(e){return+e}function nested(e){return 1*e}console.log(typeof converted("3"),converted("3"));console.log(typeof converted({valueOf:function(){return 4}}));console.log(typeof nested("3"),nested("3"));console.log(typeof nested({valueOf:function(){return 4}}));
 ```
 
 ## prints {"mode":"copy"}: code

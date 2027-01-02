@@ -69,7 +69,7 @@ try{new ArrayBuffer(4,{get maxByteLength(){throw new Error("get")}});globalThis.
 ## prints {"print":"jsMinify","ecma":2020}: code
 
 ```
-try{new ArrayBuffer(4,{get maxByteLength(){throw Error(`get`)}}),globalThis.result=`ok`}catch(a){globalThis.result=a.name}
+try{new ArrayBuffer(4,{get maxByteLength(){throw Error(`get`)}}),globalThis.result=`ok`}catch(e){globalThis.result=e.name}
 ```
 
 ## prints {"mode":"copy"}: code

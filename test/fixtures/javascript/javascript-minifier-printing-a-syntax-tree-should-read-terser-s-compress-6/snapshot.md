@@ -40,7 +40,7 @@ console[m](1);c.console.log(1);
 ## prints {"mode":"minify","compress":{"drop_console":true},"mangle":false}: code
 
 ```
-console[m](1);c.console.log(1);
+console[m](1),c.console.log(1);
 ```
 
 ## prints {"mode":"copy"}: code

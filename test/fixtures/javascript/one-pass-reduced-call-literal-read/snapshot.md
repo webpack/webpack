@@ -135,7 +135,7 @@ var seen=[];function f(v){return seen.push(v),v}function name(){return"abc"}cons
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var seen=[];function f(e){return seen.push(e),e}console.log(2,"y",3),console.log((f(1),"ab").length),console.log((f(2),"ab").length,seen);
+var seen=[];function f(n){return seen.push(n),n}console.log(2,"y",3),console.log((f(1),"ab").length),console.log((f(2),"ab").length,seen);
 ```
 
 ## prints {"mode":"copy"}: code

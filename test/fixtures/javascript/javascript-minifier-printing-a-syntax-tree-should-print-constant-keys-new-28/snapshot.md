@@ -48,7 +48,7 @@ Program[0,29] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
-{let a=g();h(a);h(a)}
+{let a=g();h(a),h(a)}
 ```
 
 ## prints {"mode":"copy"}: code

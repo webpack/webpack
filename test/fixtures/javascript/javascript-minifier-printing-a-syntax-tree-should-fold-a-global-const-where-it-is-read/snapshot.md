@@ -103,7 +103,7 @@ const MODE="production";const ENABLED=MODE==="foo"||MODE==="bar";if(ENABLED)long
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-const MODE="production",ENABLED=!1,name="web";log(name,"web page");let later=1;log(later+1);var some=1;log(some+1);f();const early=2;function f(){return early+1}
+const MODE="production",ENABLED=!1,name="web";log(name,"web page");let later=1;log(later+1);var some=1;log(some+1),f();const early=2;function f(){return early+1}
 ```
 
 ## prints {"mode":"copy"}: code

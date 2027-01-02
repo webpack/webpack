@@ -92,7 +92,7 @@ function s(x){switch(1){case 1:{for(;;)break;while(x)break;do{break}while(x);for
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function s(f){for(k in f)break;for(k of f)break;f()}
+function s(e){for(k in e)break;for(k of e)break;e()}
 ```
 
 ## prints {"mode":"copy"}: code

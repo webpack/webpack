@@ -348,7 +348,7 @@ var log=[];function g(value){log.push(value)}function h(value){return log.push("
 ## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
 
 ```
-var n=[];function o(o){n.push(o)}function i(o){return n.push("h"+o),o}function r(){return n.push("side"),2}for(var e=0;2>e;e++)for(var u=0;2>u;u++)!function(n,r){o(1);i(n)||i(r)||(o(2),o(3))}(e,u),function(n,i){n<i||1<i||(o(4),o(5))}(e,u),function(n,r){if(i(n)||i(r))return;o(7);for(var e=0;2>e;e++)o(e)}(e,u);r();r();o(6);o(r());(function(){var n=r();i(8);o(n+r())})();console.log(n.join());
+var n=[];function a(a){n.push(a)}function i(a){return n.push("h"+a),a}function r(){return n.push("side"),2}for(var e=0;2>e;e++)for(var u=0;2>u;u++)!function(n,r){a(1);i(n)||i(r)||(a(2),a(3))}(e,u),function(n,i){n<i||1<i||(a(4),a(5))}(e,u),function(n,r){if(i(n)||i(r))return;a(7);for(var e=0;2>e;e++)a(e)}(e,u);r();r();a(6);a(r());(function(){var n=r();i(8);a(n+r())})();console.log(n.join());
 ```
 
 ## prints {"mode":"copy"}: code

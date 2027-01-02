@@ -148,7 +148,7 @@ globalThis.update=function(isInit,option,items){var list=isInit?[]:option.list;r
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"module"}: code
 
 ```
-globalThis.update=function(e,t,n){var r=e?[]:t.list;return n.forEach(function(e,t){if(e){var i=Object.assign({},e),a=r[t];a?Object.assign(a,i):r[t]=i}}),r},console.log(JSON.stringify(globalThis.update(!0,{},[{a:1}])));
+globalThis.update=function(i,t,e){var n=i?[]:t.list;return e.forEach(function(i,t){if(i){var s=Object.assign({},i),o=n[t];o?Object.assign(o,s):n[t]=s}}),n},console.log(JSON.stringify(globalThis.update(!0,{},[{a:1}])));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,7 +1,15 @@
 [
 	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "Expanding the spreads changes the character frequencies used by a later mangling pass."
+	},
+	{
 		"relation": "second pass",
-		"contains": "String(void 0),Number(void 0)",
+		"contains": ",console.log(new function(){this.value=o.apply(null,arguments)}(1,void",
 		"presets": [
 			"default"
 		],

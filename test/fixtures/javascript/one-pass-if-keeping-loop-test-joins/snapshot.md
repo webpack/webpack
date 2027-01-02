@@ -151,7 +151,7 @@ var log=[];function check(){return log.push("check"),log.length>1}function kept(
 ## prints {"mode":"minify","compress":{"passes":1},"mangle":{}}: code
 
 ```
-var log=[];function check(){return log.push("check"),log.length>1}function kept(l){log.push("kept"),l.z,log.push("after")}function tested(l){log.push("tested"),check()||log.push("else"),log.push("after")}kept({z:1}),kept({z:0}),tested(1),tested(0),console.log(log.join());
+var log=[];function check(){return log.push("check"),log.length>1}function kept(e){log.push("kept"),e.z,log.push("after")}function tested(e){log.push("tested"),check()||log.push("else"),log.push("after")}kept({z:1}),kept({z:0}),tested(1),tested(0),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -54,12 +54,6 @@ k(h());
 function h(){if(g(),f(),null)return x();return a,b}k(h());k(h());
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
-
-```
-function n(){return g(),f(),a,b}k(n());k(n());
-```
-
 ## prints {"mode":"copy"}: code
 
 ```
@@ -70,4 +64,10 @@ function h() {
 k(h());
 k(h());
 
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+function n(){return g(),f(),a,b}k(n()),k(n());
 ```

@@ -129,7 +129,7 @@ let id=x=>x;console.log((console.log(2),1),3);console.log((console.log("first"),
 ## prints {"mode":"minify","compress":{"defaults":false,"inline":true,"reduce_vars":true,"unused":true,"toplevel":true},"mangle":true}: code
 
 ```
-let id=e=>e;console.log((console.log(2),1),3);console.log((console.log("first"),console.log("second"),7));let value=8;console.log(id(value,value=9),value);function spread(e){return id(...e)}console.log(spread([10,console.log("spread")]));console.log(spread([11]));
+let id=o=>o;console.log((console.log(2),1),3);console.log((console.log("first"),console.log("second"),7));let value=8;console.log(id(value,value=9),value);function spread(o){return id(...o)}console.log(spread([10,console.log("spread")]));console.log(spread([11]));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -126,7 +126,7 @@ function call(f){return f(1)}console.log(function(e){!function(item){let e=Strin
 ## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"script"}: code
 
 ```
-function call(e){return e(1)}console.log(function(c){!function(e){let c=String(console.log(e)).replace(/s/g,"y");call(e=>call(e=>c))}(c===4?1:c)}([5,4]));
+function call(e){return e(1)}console.log(function(n){!function(e){let n=String(console.log(e)).replace(/s/g,"y");call(e=>call(e=>n))}(n===4?1:n)}([5,4]));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -89,13 +89,13 @@ function outer(value){function around(x){return console.log(x===x,called(x))}fun
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code
 
 ```
-function outer(t){console.log(!0,null),console.log(t)}console.log(typeof outer(1)),console.log(typeof outer(2));
+function outer(o){console.log(!0,null),console.log(o)}console.log(typeof outer(1)),console.log(typeof outer(2));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{},"map":true}: code
 
 ```
-function outer(t){console.log(!0,null),console.log(t)}console.log(typeof outer(1)),console.log(typeof outer(2));
+function outer(o){console.log(!0,null),console.log(o)}console.log(typeof outer(1)),console.log(typeof outer(2));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{},"map":true}: map
@@ -103,12 +103,12 @@ function outer(t){console.log(!0,null),console.log(t)}console.log(typeof outer(1
 ```
 1:0 function  <- 3:0
 1:9 outer( <- 3:9 outer
-1:15 t){ <- 3:15 value
+1:15 o){ <- 3:15 value
 1:18 console.log( <- 5:9 console
 1:30 !0, <- 5:21
 1:33 null), <- 10:8
 1:39 console.log( <- 11:1 console
-1:51 t)} <- 11:13 value
+1:51 o)} <- 11:13 value
 1:54 console.log( <- 13:0 console
 1:66 typeof  <- 13:12
 1:73 outer( <- 13:19 outer

@@ -150,13 +150,13 @@ function get(e){if(e.active)return e}function select(e){if(e!==void 0)return e||
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true,"sourceType":"module"}: code
 
 ```
-function get(value){if(value.active)return value}function select(value){if(value!==void 0)return value||"empty"}console.log(get({get active(){return console.log("get"),!1}}),get({active:!0}));console.log(select(),select(0),select(3),[1,0].map(function(undefined){return undefined||2}));
+function get(value){if(value.active)return value}function select(value){if(void 0!==value)return value||"empty"}console.log(get({get active(){return console.log("get"),!1}}),get({active:!0})),console.log(select(),select(0),select(3),[1,0].map(function(undefined){return undefined||2}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module"}: code
 
 ```
-function e(e){if(e.active)return e}function t(e){if(e!==void 0)return e||"empty"}console.log(e({get active(){return console.log("get"),!1}}),e({active:!0})),console.log(t(),t(0),t(3),[1,0].map(function(e){return e||2}));
+function e(e){if(e.active)return e}function n(e){if(void 0!==e)return e||"empty"}console.log(e({get active(){return console.log("get"),!1}}),e({active:!0})),console.log(n(),n(0),n(3),[1,0].map(function(e){return e||2}));
 ```
 
 ## prints {"mode":"copy"}: code

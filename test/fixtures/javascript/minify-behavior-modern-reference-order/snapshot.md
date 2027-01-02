@@ -263,7 +263,7 @@ let events=[],stored;const object={get value(){return events.push("get"),stored}
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=[],t,s={get value(){return e.push("get"),t},set value(s){e.push("set:"+s);t=s}},n={[Symbol.toPrimitive]:t=>(e.push("key:"+t),"value")};function o(){return e.push("base"),s}function r(){return e.push("right"),7}for(let s of[void 0,null,!1,0,1])t=s,e=[],o()[n]??=r(),console.log("nullish",String(s),t,e.join("|")),t=s,e=[],o()[n]||=r(),console.log("or",String(s),t,e.join("|")),t=s,e=[],o()[n]&&=r(),console.log("and",String(s),t,e.join("|"));
+let e=[],t,s={get value(){return e.push("get"),t},set value(s){e.push("set:"+s),t=s}},n={[Symbol.toPrimitive]:t=>(e.push("key:"+t),"value")};function o(){return e.push("base"),s}function r(){return e.push("right"),7}for(let s of[void 0,null,!1,0,1])t=s,e=[],o()[n]??=r(),console.log("nullish",String(s),t,e.join("|")),t=s,e=[],o()[n]||=r(),console.log("or",String(s),t,e.join("|")),t=s,e=[],o()[n]&&=r(),console.log("and",String(s),t,e.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

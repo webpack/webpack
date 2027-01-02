@@ -1,7 +1,15 @@
 [
 	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The folds change character frequencies used to choose the remaining binding names."
+	},
+	{
 		"relation": "second pass",
-		"contains": "function h(n){return n^1n|0}console.log(n(0),n(2**31),-1),console.log(",
+		"contains": "function e(o){return o^1n|0}console.log(o(0),o(2**31),-1),console.log(",
 		"presets": [
 			"default"
 		],

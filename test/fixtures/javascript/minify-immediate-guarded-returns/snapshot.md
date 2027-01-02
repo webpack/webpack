@@ -180,7 +180,7 @@ function values(first,second,firstValue,secondValue){return first?firstValue:sec
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function i(i,n,t,s){return i?t:n?s:void 0}function n(i,n){return function(){if(i)return this;if(n)return arguments}()}console.log(i(!0,!0,"first","second"),i(!1,!0,"first","second"),i(!1,!1,"first","second")),console.log(n.call({},!0,!1)===globalThis),console.log(n(!1,!0).length),console.log(3);
+function e(e,n,t,s){return e?t:n?s:void 0}function n(e,n){return function(){if(e)return this;if(n)return arguments}()}console.log(e(!0,!0,"first","second"),e(!1,!0,"first","second"),e(!1,!1,"first","second")),console.log(n.call({},!0,!1)===globalThis),console.log(n(!1,!0).length),console.log(3);
 ```
 
 ## prints {"mode":"copy"}: code

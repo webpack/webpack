@@ -62,7 +62,7 @@ function tag(parts){return parts.raw[0]}console.log("You'll","You'll"),console.l
 ## prints {"mode":"minify","ecma":2015,"compress":{},"mangle":false}: code
 
 ```
-function tag(parts){return parts.raw[0]}console.log(`You'll`,`You'll`);console.log(tag`You'll`);
+function tag(parts){return parts.raw[0]}console.log(`You'll`,`You'll`),console.log(tag`You'll`);
 ```
 
 ## prints {"mode":"copy"}: code

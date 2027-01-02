@@ -95,7 +95,7 @@ globalThis.findPackage=(visit,find)=>{let result;visit(name=>{if(name==="node_mo
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-globalThis.findPackage=(e,n)=>{let o;return e(e=>{if(e==="node_modules"||(o=n(e)))return!0}),o},console.log(globalThis.findPackage(e=>e("project"),e=>e+"/package.json"));
+globalThis.findPackage=(e,n)=>{let a;return e(e=>{if(e==="node_modules"||(a=n(e)))return!0}),a},console.log(globalThis.findPackage(e=>e("project"),e=>e+"/package.json"));
 ```
 
 ## prints {"mode":"copy"}: code

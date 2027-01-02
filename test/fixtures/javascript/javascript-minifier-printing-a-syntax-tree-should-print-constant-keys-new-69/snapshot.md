@@ -92,7 +92,7 @@ export function f(r){var t;t={d:x=>x*2,e:[function(){return 1}]};r.add(t)}export
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function f(e){e.add({d:e=>e*2,e:[function(){return 1}]})}export function g(e){for(var t={a:()=>1};;)e.add(t)}
+export function f(r){r.add({d:r=>r*2,e:[function(){return 1}]})}export function g(r){for(var t={a:()=>1};;)r.add(t)}
 ```
 
 ## prints {"mode":"copy"}: code

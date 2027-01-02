@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "unction n(){console.log(\"x\")}for(let o of[0,1])for(let l of[0,1])for(l",
+		"contains": "unction n(){console.log(\"x\")}for(let o of[0,1])for(let c of[0,1])for(l",
 		"presets": [
 			"default"
 		],

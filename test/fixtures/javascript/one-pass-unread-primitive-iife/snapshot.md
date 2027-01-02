@@ -269,7 +269,7 @@ var log=[];var b={valueOf:function(){log.push("valueOf");return 1}};+function(){
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var n=[],r={valueOf:function(){return n.push("valueOf"),1}};n.push(1);n.push(2);n.push(3);+n.push(4);n.push(5);+r;n.push(6);+r;try{n.push(7);+1n}catch(r){n.push(r.name)}+function*(){return 1}(n.push(8));+async function(){return 1}(n.push(9));console.log(n.join());var o=[];+{valueOf:()=>(o.push("valueOf"),2)};console.log(o.join());
+var n=[],u={valueOf:function(){return n.push("valueOf"),1}};n.push(1);n.push(2);n.push(3);+n.push(4);n.push(5);+u;n.push(6);+u;try{n.push(7);+1n}catch(u){n.push(u.name)}+function*(){return 1}(n.push(8));+async function(){return 1}(n.push(9));console.log(n.join());var o=[];+{valueOf:()=>(o.push("valueOf"),2)};console.log(o.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

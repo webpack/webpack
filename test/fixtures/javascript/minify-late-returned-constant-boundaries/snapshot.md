@@ -260,7 +260,7 @@ console.log(`initializer`),console.log(2,function(){try{console.log(value)}catch
 ## prints {"mode":"minify","ecma":2020,"compress":{"toplevel":true},"mangle":true}: code
 
 ```
-console.log(`initializer`),console.log(2,function(){try{console.log(n)}catch(n){console.log(n.name)}let n=1;return n}(),function(){function n(){return e}try{console.log(n())}catch(n){console.log(n.name)}let e=1;return n()}());try{missingArgument,console.log(3)}catch(n){console.log(n.name)}console.log((console.log(`callee`),()=>4)()),console.log(!1);try{let n=(console.log(n),1)}catch(n){console.log(n.name)}
+console.log(`initializer`),console.log(2,function(){try{console.log(e)}catch(e){console.log(e.name)}let e=1;return e}(),function(){function e(){return n}try{console.log(e())}catch(e){console.log(e.name)}let n=1;return e()}());try{missingArgument,console.log(3)}catch(e){console.log(e.name)}console.log((console.log(`callee`),()=>4)()),console.log(!1);try{let e=(console.log(e),1)}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"toplevel":true},"mangle":false,"format":{"comments":true}}: code

@@ -207,7 +207,7 @@ var log=[];function check(value){for(value&&log.push("if"),log.push(!value+1,!va
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function check(o){for(o&&log.push("if"),log.push(!o+1,!o);o;)o=0;do{o++}while(o<2);log.push(o&&!!o,o?!!(o-2):3),!o&&log||log.push("or")}function shadowed(o,i){return o(i)?1:2}function spread(o){return Boolean(...o)?1:2}check(""),check("a"),log.push(shadowed(function(){return 0},1),shadowed(String,0),spread([]),spread([1])),console.log(log.join());
+var log=[];function check(e){for(e&&log.push("if"),log.push(!e+1,!e);e;)e=0;do{e++}while(e<2);log.push(e&&!!e,e?!!(e-2):3),!e&&log||log.push("or")}function shadowed(e,o){return e(o)?1:2}function spread(e){return Boolean(...e)?1:2}check(""),check("a"),log.push(shadowed(function(){return 0},1),shadowed(String,0),spread([]),spread([1])),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

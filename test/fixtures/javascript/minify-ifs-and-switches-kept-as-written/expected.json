@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "t:for(let t of e)if(e)break t}",
+		"contains": "e:for(let e of s)if(s)break e}",
 		"presets": [
 			"default"
 		],

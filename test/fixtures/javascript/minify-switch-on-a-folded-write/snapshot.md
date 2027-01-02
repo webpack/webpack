@@ -98,7 +98,7 @@ var log=[];function pick(value){function next(){value=value+1;return value}switc
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function pick(o){switch(o+=1){case 2:log.push("two",o);break;default:log.push("other",o)}}pick(1),pick(5),console.log(log.join());
+var log=[];function pick(e){switch(e+=1){case 2:log.push("two",e);break;default:log.push("other",e)}}pick(1),pick(5),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"module":true,"passes":2},"mangle":false,"module":true,"sourceType":"module"}: code

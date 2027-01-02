@@ -208,7 +208,7 @@ function show(value){return console.log(String(value)),value}function returned()
 ## prints {"mode":"minify","sourceType":"script","ecma":5,"compress":{"passes":2,"ecma":5,"arrows":false},"mangle":true}: code
 
 ```
-function show(n){return console.log(String(n)),n}function returned(){return show("first"),show("inner"),void 0}show(returned());function passed(){show("second"),show((show("inner"),void 0))}passed(),passed();function alone(){show("third"),show(void 0)}function held(){show("fourth");var n=1;return[(n=show(2),void 0),n]}alone(),alone(),show(held()),show(held());
+function show(n){return console.log(String(n)),n}function returned(){return show("first"),show("inner"),void 0}show(returned());function passed(){show("second"),show((show("inner"),void 0))}passed();passed();function alone(){show("third"),show(void 0)}function held(){show("fourth");var n=1;return[(n=show(2),void 0),n]}alone();alone();show(held()),show(held());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "o,r,t,n){return o instanceof r&&!t?console.log(\"baz\"):n=null,n}({},Obj",
+		"contains": "e,a,l,n){return e instanceof a&&!l?console.log(\"baz\"):n=null,n}({},Obj",
 		"presets": [
 			"default"
 		],

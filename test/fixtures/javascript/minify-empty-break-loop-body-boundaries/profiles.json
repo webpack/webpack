@@ -237,8 +237,8 @@
       "first": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(a,b,c,d,e,f,g,h){return[a,b,c,d,e,f,g,h]});",
       "next": "console.log(\"positive\",0),(0,globalThis.handler)(function(a,b,c,d,e,f,g,h){return[a,b,c,d,e,f,g,h]});",
       "plain": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(a,b,c,d,e,f,g,h){return[a,b,c,d,e,f,g,h]});",
-      "renamed": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(l,t,n,r,i,a,o,s){return[l,t,n,r,i,a,o,s]});",
-      "renamePlain": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(l,t,n,r,i,a,o,s){return[l,t,n,r,i,a,o,s]});"
+      "renamed": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(e,o,l,n,a,c,g,h){return[e,o,l,n,a,c,g,h]});",
+      "renamePlain": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(e,o,l,n,a,c,g,h){return[e,o,l,n,a,c,g,h]});"
     }
   },
   {
@@ -256,11 +256,11 @@
     "sourceEquivalent": false,
     "requiresStable": false,
     "control": {
-      "first": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(n,t,o,i,r,d,c,f){return[n,t,o,i,r,d,c,f]});",
-      "next": "console.log(\"positive\",0),(0,globalThis.handler)(function(n,t,o,i,r,d,c,f){return[n,t,o,i,r,d,c,f]});",
-      "plain": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(n,t,o,i,r,d,c,f){return[n,t,o,i,r,d,c,f]});",
-      "renamed": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(o,n,s,l,r,t,c,e){return[o,n,s,l,r,t,c,e]});",
-      "renamePlain": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(o,n,s,l,r,t,c,e){return[o,n,s,l,r,t,c,e]});"
+      "first": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(n,e,o,i,r,d,c,f){return[n,e,o,i,r,d,c,f]});",
+      "next": "console.log(\"positive\",0),(0,globalThis.handler)(function(n,e,o,i,r,d,c,f){return[n,e,o,i,r,d,c,f]});",
+      "plain": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(n,e,o,i,r,d,c,f){return[n,e,o,i,r,d,c,f]});",
+      "renamed": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(o,n,e,i,l,r,c,d){return[o,n,e,i,l,r,c,d]});",
+      "renamePlain": "console.log(\"positive\",(!0,0)),(0,globalThis.handler)(function(o,n,e,i,l,r,c,d){return[o,n,e,i,l,r,c,d]});"
     }
   },
   {
@@ -501,8 +501,8 @@
       "first": "console.log(\"positive\",0);try{(void 0)((!0,0))}catch(error){console.log(\"authored\",error.name,error.message)}",
       "next": "console.log(\"positive\",0);try{(void 0)(0)}catch(error){console.log(\"authored\",error.name,error.message)}",
       "plain": "console.log(\"positive\",0);try{(void 0)((!0,0))}catch(error){console.log(\"authored\",error.name,error.message)}",
-      "renamed": "console.log(\"positive\",0);try{(void 0)((!0,0))}catch(a){console.log(\"authored\",a.name,a.message)}",
-      "renamePlain": "console.log(\"positive\",0);try{(void 0)((!0,0))}catch(a){console.log(\"authored\",a.name,a.message)}"
+      "renamed": "console.log(\"positive\",0);try{(void 0)((!0,0))}catch(o){console.log(\"authored\",o.name,o.message)}",
+      "renamePlain": "console.log(\"positive\",0);try{(void 0)((!0,0))}catch(o){console.log(\"authored\",o.name,o.message)}"
     }
   },
   {
@@ -545,8 +545,8 @@
       "first": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(error){console.log(\"custom\",error.message)}",
       "next": "console.log(\"positive\",0);try{throw Error(\"kept-message\")}catch(error){console.log(\"custom\",error.message)}",
       "plain": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(error){console.log(\"custom\",error.message)}",
-      "renamed": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(e){console.log(\"custom\",e.message)}",
-      "renamePlain": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(e){console.log(\"custom\",e.message)}"
+      "renamed": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(o){console.log(\"custom\",o.message)}",
+      "renamePlain": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(o){console.log(\"custom\",o.message)}"
     }
   },
   {
@@ -564,11 +564,11 @@
     "sourceEquivalent": false,
     "requiresStable": false,
     "control": {
-      "first": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(e){console.log(\"custom\",e.message)}",
-      "next": "console.log(\"positive\",0);try{throw Error(\"kept-message\")}catch(e){console.log(\"custom\",e.message)}",
-      "plain": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(e){console.log(\"custom\",e.message)}",
-      "renamed": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(e){console.log(\"custom\",e.message)}",
-      "renamePlain": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(e){console.log(\"custom\",e.message)}"
+      "first": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(o){console.log(\"custom\",o.message)}",
+      "next": "console.log(\"positive\",0);try{throw Error(\"kept-message\")}catch(o){console.log(\"custom\",o.message)}",
+      "plain": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(o){console.log(\"custom\",o.message)}",
+      "renamed": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(o){console.log(\"custom\",o.message)}",
+      "renamePlain": "console.log(\"positive\",(!0,0));try{throw Error(\"kept-message\")}catch(o){console.log(\"custom\",o.message)}"
     }
   },
   {
@@ -652,9 +652,9 @@
     "sourceEquivalent": false,
     "requiresStable": false,
     "control": {
-      "first": "function scoped(e){return e<3,e}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
-      "next": "function scoped(e){return e<3,e}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
-      "plain": "function scoped(e){return e<3,e}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
+      "first": "function scoped(n){return n<3,n}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
+      "next": "function scoped(n){return n<3,n}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
+      "plain": "function scoped(n){return n<3,n}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
       "renamed": "function scoped(e){return e<3,e}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));",
       "renamePlain": "function scoped(e){return e<3,e}function probe(value){return eval(\"value\")}console.log(\"positive\",scoped(0)),console.log(\"eval\",probe(2));"
     }
@@ -1002,8 +1002,8 @@
       "first": "console.log((!0,0),function(){let count=0;outer:for(let n=0;n<3;n++)for(;;){if(console.log(\"target\",n),++count===2)break outer;break}return count}());export function probe(handler){try{handler(function(a,b,c,d,e,f,g,h){return[a,b,c,d,e,f,g,h].join(\"|\")})}catch(error){console.log(\"caught\",error.message)}}",
       "next": "console.log(0,function(){let count=0;outer:for(let n=0;n<3;n++)for(;;){if(console.log(\"target\",n),++count===2)break outer;break}return count}());export function probe(handler){try{handler(function(a,b,c,d,e,f,g,h){return[a,b,c,d,e,f,g,h].join(\"|\")})}catch(error){console.log(\"caught\",error.message)}}",
       "plain": "console.log((!0,0),function(){let count=0;outer:for(let n=0;n<3;n++)for(;;){if(console.log(\"target\",n),++count===2)break outer;break}return count}());export function probe(handler){try{handler(function(a,b,c,d,e,f,g,h){return[a,b,c,d,e,f,g,h].join(\"|\")})}catch(error){console.log(\"caught\",error.message)}}",
-      "renamed": "console.log((!0,0),function(){let o=0;o:for(let u=0;u<3;u++)for(;;){if(console.log(\"target\",u),++o===2)break o;break}return o}());export function probe(o){try{o(function(o,u,r,n,t,c,e,a){return[o,u,r,n,t,c,e,a].join(\"|\")})}catch(o){console.log(\"caught\",o.message)}}",
-      "renamePlain": "console.log((!0,0),function(){let o=0;o:for(let u=0;u<3;u++)for(;;){if(console.log(\"target\",u),++o===2)break o;break}return o}());export function probe(o){try{o(function(o,u,r,n,t,c,e,a){return[o,u,r,n,t,c,e,a].join(\"|\")})}catch(o){console.log(\"caught\",o.message)}}"
+      "renamed": "console.log((!0,0),function(){let o=0;o:for(let e=0;e<3;e++)for(;;){if(console.log(\"target\",e),++o===2)break o;break}return o}());export function probe(o){try{o(function(o,e,r,n,t,c,u,a){return[o,e,r,n,t,c,u,a].join(\"|\")})}catch(o){console.log(\"caught\",o.message)}}",
+      "renamePlain": "console.log((!0,0),function(){let o=0;o:for(let e=0;e<3;e++)for(;;){if(console.log(\"target\",e),++o===2)break o;break}return o}());export function probe(o){try{o(function(o,e,r,n,t,c,u,a){return[o,e,r,n,t,c,u,a].join(\"|\")})}catch(o){console.log(\"caught\",o.message)}}"
     }
   },
   {
@@ -1046,8 +1046,8 @@
       "first": "console.log((!0,0),function(){let count=0;outer:for(let n=0;n<3;n++)for(;;){if(console.log(\"target\",n),++count===2)break outer;break}return count}());export function probe(handler){try{handler(function(a,b,c,d,e,f,g,h){return[a,b,c,d,e,f,g,h].join(\"|\")})}catch(error){console.log(\"caught\",error.message)}}",
       "next": "console.log(0,function(){let count=0;outer:for(let n=0;n<3;n++)for(;;){if(console.log(\"target\",n),++count===2)break outer;break}return count}());export function probe(handler){try{handler(function(a,b,c,d,e,f,g,h){return[a,b,c,d,e,f,g,h].join(\"|\")})}catch(error){console.log(\"caught\",error.message)}}",
       "plain": "console.log((!0,0),function(){let count=0;outer:for(let n=0;n<3;n++)for(;;){if(console.log(\"target\",n),++count===2)break outer;break}return count}());export function probe(handler){try{handler(function(a,b,c,d,e,f,g,h){return[a,b,c,d,e,f,g,h].join(\"|\")})}catch(error){console.log(\"caught\",error.message)}}",
-      "renamed": "console.log((!0,0),function(){let o=0;o:for(let u=0;u<3;u++)for(;;){if(console.log(\"target\",u),++o===2)break o;break}return o}());export function probe(o){try{o(function(o,u,r,n,t,c,e,a){return[o,u,r,n,t,c,e,a].join(\"|\")})}catch(o){console.log(\"caught\",o.message)}}",
-      "renamePlain": "console.log((!0,0),function(){let o=0;o:for(let u=0;u<3;u++)for(;;){if(console.log(\"target\",u),++o===2)break o;break}return o}());export function probe(o){try{o(function(o,u,r,n,t,c,e,a){return[o,u,r,n,t,c,e,a].join(\"|\")})}catch(o){console.log(\"caught\",o.message)}}"
+      "renamed": "console.log((!0,0),function(){let o=0;o:for(let e=0;e<3;e++)for(;;){if(console.log(\"target\",e),++o===2)break o;break}return o}());export function probe(o){try{o(function(o,e,r,n,t,c,u,a){return[o,e,r,n,t,c,u,a].join(\"|\")})}catch(o){console.log(\"caught\",o.message)}}",
+      "renamePlain": "console.log((!0,0),function(){let o=0;o:for(let e=0;e<3;e++)for(;;){if(console.log(\"target\",e),++o===2)break o;break}return o}());export function probe(o){try{o(function(o,e,r,n,t,c,u,a){return[o,e,r,n,t,c,u,a].join(\"|\")})}catch(o){console.log(\"caught\",o.message)}}"
     }
   },
   {

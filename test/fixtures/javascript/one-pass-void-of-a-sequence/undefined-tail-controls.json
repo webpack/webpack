@@ -26,11 +26,11 @@
 			"module": false
 		},
 		"phases": [
-			"var e=[];function h(h){return e.push(h),h}console.log(void h(\"a\"),void h(\"b\"),e);",
-			"var e=[];function h(h){return e.push(h),h}console.log(void h(\"a\"),void h(\"b\"),e);",
-			"var e=[];function h(h){return e.push(h),h}console.log(void h(\"a\"),void h(\"b\"),e);",
-			"var o=[];function h(h){return o.push(h),h}console.log(void h(\"a\"),void h(\"b\"),o);",
-			"var o=[];function h(h){return o.push(h),h}console.log(void h(\"a\"),void h(\"b\"),o);"
+			"var e=[];function a(a){return e.push(a),a}console.log(void a(\"a\"),void a(\"b\"),e);",
+			"var e=[];function a(a){return e.push(a),a}console.log(void a(\"a\"),void a(\"b\"),e);",
+			"var e=[];function a(a){return e.push(a),a}console.log(void a(\"a\"),void a(\"b\"),e);",
+			"var a=[];function o(o){return a.push(o),o}console.log(void o(\"a\"),void o(\"b\"),a);",
+			"var a=[];function o(o){return a.push(o),o}console.log(void o(\"a\"),void o(\"b\"),a);"
 		]
 	},
 	{
@@ -43,11 +43,11 @@
 			"module": false
 		},
 		"phases": [
-			"var e=[];function h(h){return e.push(h),h}console.log(void h(\"a\"),void h(\"b\"),e);",
-			"var e=[];function h(h){return e.push(h),h}console.log(void h(\"a\"),void h(\"b\"),e);",
-			"var e=[];function h(h){return e.push(h),h}console.log(void h(\"a\"),void h(\"b\"),e);",
-			"var o=[];function h(h){return o.push(h),h}console.log(void h(\"a\"),void h(\"b\"),o);",
-			"var o=[];function h(h){return o.push(h),h}console.log(void h(\"a\"),void h(\"b\"),o);"
+			"var e=[];function n(n){return e.push(n),n}console.log(void n(\"a\"),void n(\"b\"),e);",
+			"var e=[];function n(n){return e.push(n),n}console.log(void n(\"a\"),void n(\"b\"),e);",
+			"var e=[];function n(n){return e.push(n),n}console.log(void n(\"a\"),void n(\"b\"),e);",
+			"var n=[];function o(o){return n.push(o),o}console.log(void o(\"a\"),void o(\"b\"),n);",
+			"var n=[];function o(o){return n.push(o),o}console.log(void o(\"a\"),void o(\"b\"),n);"
 		]
 	},
 	{
@@ -63,8 +63,8 @@
 			"var e=[];let n=void function(n){return e.push(n),n}(typeof a),a=1;console.log(n,1,e);",
 			"var e=[];let n=void function(n){return e.push(n),n}(typeof a),a=1;console.log(n,1,e);",
 			"var e=[];let n=void function(n){return e.push(n),n}(typeof a),a=1;console.log(n,1,e);",
-			"var t=[];let e=void function(e){return t.push(e),e}(typeof o),o=1;console.log(e,1,t);",
-			"var t=[];let e=void function(e){return t.push(e),e}(typeof o),o=1;console.log(e,1,t);"
+			"var n=[];let e=void function(e){return n.push(e),e}(typeof o),o=1;console.log(e,1,n);",
+			"var n=[];let e=void function(e){return n.push(e),e}(typeof o),o=1;console.log(e,1,n);"
 		]
 	},
 	{
@@ -79,11 +79,11 @@
 			"module": false
 		},
 		"phases": [
-			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\")),o=void(n(\"test\")||n(\"other\"));function*h(){a.push(void(yield 1))}var d=h();d.next(),d.next(\"sent\"),console.log(r,s,t,i,e,o,a);",
-			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\")),o=void(n(\"test\")||n(\"other\"));function*h(){a.push(void(yield 1))}var d=h();d.next(),d.next(\"sent\"),console.log(r,s,t,i,e,o,a);",
-			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\")),o=void(n(\"test\")||n(\"other\"));function*h(){a.push(void(yield 1))}var d=h();d.next(),d.next(\"sent\"),console.log(r,s,t,i,e,o,a);",
-			"var n=[];function e(e){return n.push(e),e}var o={b:1},i=void e(\"plain\"),t=typeof void(o&&o.b),h=void(e(\"first\"),e(\"second\")),s=void(o=e(\"assigned\")),a=void(e(\"test\")||e(\"other\"));function*r(){n.push(void(yield 1))}var v=r();v.next(),v.next(\"sent\"),console.log(i,t,h,s,o,a,n);",
-			"var n=[];function e(e){return n.push(e),e}var o={b:1},i=void e(\"plain\"),t=typeof void(o&&o.b),h=void(e(\"first\"),e(\"second\")),s=void(o=e(\"assigned\")),a=void(e(\"test\")||e(\"other\"));function*r(){n.push(void(yield 1))}var v=r();v.next(),v.next(\"sent\"),console.log(i,t,h,s,o,a,n);"
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\")),o=void(n(\"test\")||n(\"other\"));function*l(){a.push(void(yield 1))}var d=l();d.next(),d.next(\"sent\"),console.log(r,s,t,i,e,o,a);",
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\")),o=void(n(\"test\")||n(\"other\"));function*l(){a.push(void(yield 1))}var d=l();d.next(),d.next(\"sent\"),console.log(r,s,t,i,e,o,a);",
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\")),o=void(n(\"test\")||n(\"other\"));function*l(){a.push(void(yield 1))}var d=l();d.next(),d.next(\"sent\"),console.log(r,s,t,i,e,o,a);",
+			"var n=[];function e(e){return n.push(e),e}var o={b:1},i=void e(\"plain\"),t=typeof void(o&&o.b),d=void(e(\"first\"),e(\"second\")),s=void(o=e(\"assigned\")),a=void(e(\"test\")||e(\"other\"));function*r(){n.push(void(yield 1))}var v=r();v.next(),v.next(\"sent\"),console.log(i,t,d,s,o,a,n);",
+			"var n=[];function e(e){return n.push(e),e}var o={b:1},i=void e(\"plain\"),t=typeof void(o&&o.b),d=void(e(\"first\"),e(\"second\")),s=void(o=e(\"assigned\")),a=void(e(\"test\")||e(\"other\"));function*r(){n.push(void(yield 1))}var v=r();v.next(),v.next(\"sent\"),console.log(i,t,d,s,o,a,n);"
 		]
 	},
 	{
@@ -101,8 +101,8 @@
 			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void(n(\"plain\"),0),s=typeof void(e&&e.b,0),t=void(n(\"first\"),n(\"second\"),\"last\"),i=void(e=n(\"assigned\"),1);n(\"test\")?1:n(\"other\"),null;var o=function*(){a.push(void(yield 1,2))}();o.next(),o.next(\"sent\"),console.log(r,s,t,i,e,void 0,a);",
 			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void(n(\"plain\"),0),s=typeof void(e&&e.b,0),t=void(n(\"first\"),n(\"second\"),\"last\");e=n(\"assigned\"),1,n(\"test\")?1:n(\"other\"),null;var o=function*(){a.push(void(yield 1,2))}();o.next(),o.next(\"sent\"),console.log(r,s,t,void 0,e,void 0,a);",
 			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void(n(\"plain\"),0),s=typeof void(e&&e.b,0),t=void(n(\"first\"),n(\"second\"),\"last\"),i=void(e=n(\"assigned\"),1);n(\"test\")?1:n(\"other\"),null;var o=function*(){a.push(void(yield 1,2))}();o.next(),o.next(\"sent\"),console.log(r,s,t,i,e,void 0,a);",
-			"var e=[];function t(t){return e.push(t),t}var n={b:1},r=void(t(\"plain\"),0),i=typeof void(n&&n.b,0),a=void(t(\"first\"),t(\"second\"),\"last\"),o=void(n=t(\"assigned\"),1);t(\"test\")?1:t(\"other\"),null;var s=function*(){e.push(void(yield 1,2))}();s.next(),s.next(\"sent\"),console.log(r,i,a,o,n,void 0,e);",
-			"var e=[];function t(t){return e.push(t),t}var n={b:1},r=void(t(\"plain\"),0),i=typeof void(n&&n.b,0),a=void(t(\"first\"),t(\"second\"),\"last\"),o=void(n=t(\"assigned\"),1);t(\"test\")?1:t(\"other\"),null;var s=function*(){e.push(void(yield 1,2))}();s.next(),s.next(\"sent\"),console.log(r,i,a,o,n,void 0,e);"
+			"var n=[];function o(o){return n.push(o),o}var e={b:1},i=void(o(\"plain\"),0),t=typeof void(e&&e.b,0),s=void(o(\"first\"),o(\"second\"),\"last\"),a=void(e=o(\"assigned\"),1);o(\"test\")?1:o(\"other\"),null;var d=function*(){n.push(void(yield 1,2))}();d.next(),d.next(\"sent\"),console.log(i,t,s,a,e,void 0,n);",
+			"var n=[];function o(o){return n.push(o),o}var e={b:1},i=void(o(\"plain\"),0),t=typeof void(e&&e.b,0),s=void(o(\"first\"),o(\"second\"),\"last\"),a=void(e=o(\"assigned\"),1);o(\"test\")?1:o(\"other\"),null;var d=function*(){n.push(void(yield 1,2))}();d.next(),d.next(\"sent\"),console.log(i,t,s,a,e,void 0,n);"
 		]
 	},
 	{
@@ -117,11 +117,11 @@
 			"module": false
 		},
 		"phases": [
-			"var o=[];function n(n){return o.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var a=function*(){o.push(void(yield 1))}();a.next(),a.next(\"sent\"),console.log(r,s,t,i,e,void 0,o);",
-			"var o=[];function n(n){return o.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\"));e=n(\"assigned\"),n(\"test\")||n(\"other\");var a=function*(){o.push(void(yield 1))}();a.next(),a.next(\"sent\"),console.log(r,s,t,void 0,e,void 0,o);",
-			"var o=[];function n(n){return o.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var a=function*(){o.push(void(yield 1))}();a.next(),a.next(\"sent\"),console.log(r,s,t,i,e,void 0,o);",
-			"var a=[];function o(o){return a.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),d=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var r=function*(){a.push(void(yield 1))}();r.next(),r.next(\"sent\"),console.log(i,t,s,d,e,void 0,a);",
-			"var a=[];function o(o){return a.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),d=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var r=function*(){a.push(void(yield 1))}();r.next(),r.next(\"sent\"),console.log(i,t,s,d,e,void 0,a);"
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var o=function*(){a.push(void(yield 1))}();o.next();o.next(\"sent\");console.log(r,s,t,i,e,void 0,a);",
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\"));e=n(\"assigned\"),n(\"test\")||n(\"other\");var o=function*(){a.push(void(yield 1))}();o.next(),o.next(\"sent\"),console.log(r,s,t,void 0,e,void 0,a);",
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var o=function*(){a.push(void(yield 1))}();o.next();o.next(\"sent\");console.log(r,s,t,i,e,void 0,a);",
+			"var n=[];function o(o){return n.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),a=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var d=function*(){n.push(void(yield 1))}();d.next();d.next(\"sent\");console.log(i,t,s,a,e,void 0,n);",
+			"var n=[];function o(o){return n.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),a=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var d=function*(){n.push(void(yield 1))}();d.next();d.next(\"sent\");console.log(i,t,s,a,e,void 0,n);"
 		]
 	},
 	{
@@ -138,11 +138,11 @@
 			"module": false
 		},
 		"phases": [
-			"var o=[];function n(n){return o.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var a=function*(){o.push(void(yield 1))}();a.next(),a.next(\"sent\"),console.log(r,s,t,i,e,void 0,o);",
-			"var o=[];function n(n){return o.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\"));e=n(\"assigned\"),n(\"test\")||n(\"other\");var a=function*(){o.push(void(yield 1))}();a.next(),a.next(\"sent\"),console.log(r,s,t,void 0,e,void 0,o);",
-			"var o=[];function n(n){return o.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var a=function*(){o.push(void(yield 1))}();a.next(),a.next(\"sent\"),console.log(r,s,t,i,e,void 0,o);",
-			"var a=[];function o(o){return a.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),d=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var r=function*(){a.push(void(yield 1))}();r.next(),r.next(\"sent\"),console.log(i,t,s,d,e,void 0,a);",
-			"var a=[];function o(o){return a.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),d=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var r=function*(){a.push(void(yield 1))}();r.next(),r.next(\"sent\"),console.log(i,t,s,d,e,void 0,a);"
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var o=function*(){a.push(void(yield 1))}();o.next();o.next(\"sent\");console.log(r,s,t,i,e,void 0,a);",
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\"));e=n(\"assigned\"),n(\"test\")||n(\"other\");var o=function*(){a.push(void(yield 1))}();o.next(),o.next(\"sent\"),console.log(r,s,t,void 0,e,void 0,a);",
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var o=function*(){a.push(void(yield 1))}();o.next();o.next(\"sent\");console.log(r,s,t,i,e,void 0,a);",
+			"var n=[];function o(o){return n.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),a=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var d=function*(){n.push(void(yield 1))}();d.next();d.next(\"sent\");console.log(i,t,s,a,e,void 0,n);",
+			"var n=[];function o(o){return n.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),a=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var d=function*(){n.push(void(yield 1))}();d.next();d.next(\"sent\");console.log(i,t,s,a,e,void 0,n);"
 		]
 	},
 	{
@@ -159,11 +159,11 @@
 			"module": false
 		},
 		"phases": [
-			"var o=[];function n(n){return o.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var a=function*(){o.push(void(yield 1))}();a.next(),a.next(\"sent\"),console.log(r,s,t,i,e,void 0,o);",
-			"var o=[];function n(n){return o.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\"));e=n(\"assigned\"),n(\"test\")||n(\"other\");var a=function*(){o.push(void(yield 1))}();a.next(),a.next(\"sent\"),console.log(r,s,t,void 0,e,void 0,o);",
-			"var o=[];function n(n){return o.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var a=function*(){o.push(void(yield 1))}();a.next(),a.next(\"sent\"),console.log(r,s,t,i,e,void 0,o);",
-			"var a=[];function o(o){return a.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),d=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var r=function*(){a.push(void(yield 1))}();r.next(),r.next(\"sent\"),console.log(i,t,s,d,e,void 0,a);",
-			"var a=[];function o(o){return a.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),d=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var r=function*(){a.push(void(yield 1))}();r.next(),r.next(\"sent\"),console.log(i,t,s,d,e,void 0,a);"
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var o=function*(){a.push(void(yield 1))}();o.next();o.next(\"sent\");console.log(r,s,t,i,e,void 0,a);",
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\"));e=n(\"assigned\"),n(\"test\")||n(\"other\");var o=function*(){a.push(void(yield 1))}();o.next(),o.next(\"sent\"),console.log(r,s,t,void 0,e,void 0,a);",
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var o=function*(){a.push(void(yield 1))}();o.next();o.next(\"sent\");console.log(r,s,t,i,e,void 0,a);",
+			"var n=[];function o(o){return n.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),a=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var d=function*(){n.push(void(yield 1))}();d.next();d.next(\"sent\");console.log(i,t,s,a,e,void 0,n);",
+			"var n=[];function o(o){return n.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),a=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var d=function*(){n.push(void(yield 1))}();d.next();d.next(\"sent\");console.log(i,t,s,a,e,void 0,n);"
 		]
 	},
 	{
@@ -178,11 +178,11 @@
 			"module": false
 		},
 		"phases": [
-			"var o=[];function n(n){return o.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var a=function*(){o.push(void(yield 1))}();a.next(),a.next(\"sent\"),console.log(r,s,t,i,e,void 0,o);",
-			"var o=[];function n(n){return o.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\"));e=n(\"assigned\"),n(\"test\")||n(\"other\");var a=function*(){o.push(void(yield 1))}();a.next(),a.next(\"sent\"),console.log(r,s,t,void 0,e,void 0,o);",
-			"var o=[];function n(n){return o.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var a=function*(){o.push(void(yield 1))}();a.next(),a.next(\"sent\"),console.log(r,s,t,i,e,void 0,o);",
-			"var a=[];function o(o){return a.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),d=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var r=function*(){a.push(void(yield 1))}();r.next(),r.next(\"sent\"),console.log(i,t,s,d,e,void 0,a);",
-			"var a=[];function o(o){return a.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),d=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var r=function*(){a.push(void(yield 1))}();r.next(),r.next(\"sent\"),console.log(i,t,s,d,e,void 0,a);"
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var o=function*(){a.push(void(yield 1))}();o.next();o.next(\"sent\");console.log(r,s,t,i,e,void 0,a);",
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\"));e=n(\"assigned\"),n(\"test\")||n(\"other\");var o=function*(){a.push(void(yield 1))}();o.next(),o.next(\"sent\"),console.log(r,s,t,void 0,e,void 0,a);",
+			"var a=[];function n(n){return a.push(n),n}var e={b:1},r=void n(\"plain\"),s=typeof void(e&&e.b),t=void(n(\"first\"),n(\"second\")),i=void(e=n(\"assigned\"));n(\"test\")||n(\"other\");var o=function*(){a.push(void(yield 1))}();o.next();o.next(\"sent\");console.log(r,s,t,i,e,void 0,a);",
+			"var n=[];function o(o){return n.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),a=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var d=function*(){n.push(void(yield 1))}();d.next();d.next(\"sent\");console.log(i,t,s,a,e,void 0,n);",
+			"var n=[];function o(o){return n.push(o),o}var e={b:1},i=void o(\"plain\"),t=typeof void(e&&e.b),s=void(o(\"first\"),o(\"second\")),a=void(e=o(\"assigned\"));o(\"test\")||o(\"other\");var d=function*(){n.push(void(yield 1))}();d.next();d.next(\"sent\");console.log(i,t,s,a,e,void 0,n);"
 		]
 	},
 	{

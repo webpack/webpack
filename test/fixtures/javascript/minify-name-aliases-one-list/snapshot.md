@@ -169,11 +169,11 @@ var log=[];function use(value){return log.push(value),value}function run(a,c,d,e
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function use(o){return log.push(o),o}function run(o,l,u,a,r){use(o);use(o+1);log.push(!1);use(s);use(s);var s=u;if(o){var n=a;use(n)}return use(n),l&&use(r),use("shadow"),[o,l,s,n]}log.push(run(1,2,3,4,5).join("|"));log.push(run(0,0,3,4,5).join("|"));console.log(log.join(","));
+var log=[];function use(e){return log.push(e),e}function run(e,l,u,a,r){use(e);use(e+1);log.push(!1);use(s);use(s);var s=u;if(e){var n=a;use(n)}return use(n),l&&use(r),use("shadow"),[e,l,s,n]}log.push(run(1,2,3,4,5).join("|"));log.push(run(0,0,3,4,5).join("|"));console.log(log.join(","));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"sourceType":"script"}: code
 
 ```
-var log=[];function use(o){return log.push(o),o}function run(o,l,u,a,r){use(o);use(o+1);log.push(!1);use(s);use(s);var s=u;if(o){var n=a;use(n)}return use(n),l&&use(r),use("shadow"),[o,l,s,n]}log.push(run(1,2,3,4,5).join("|"));log.push(run(0,0,3,4,5).join("|"));console.log(log.join(","));
+var log=[];function use(e){return log.push(e),e}function run(e,l,u,a,r){use(e);use(e+1);log.push(!1);use(s);use(s);var s=u;if(e){var n=a;use(n)}return use(n),l&&use(r),use("shadow"),[e,l,s,n]}log.push(run(1,2,3,4,5).join("|"));log.push(run(0,0,3,4,5).join("|"));console.log(log.join(","));
 ```

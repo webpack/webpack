@@ -185,7 +185,7 @@ function set(value){var a;return a=value(),a}console.log(set(function(){return"P
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-console.log("PASS"),console.log(0);var n,e;console.log(function(){var e=1;return n=function(){return e},e=2}(),n()),console.log(function(){var n;try{return n="set"}finally{console.log(n)}}()),console.log(e=4,e);
+console.log("PASS");console.log(0);var e,o;console.log(function(){var o=1;return e=function(){return o},o=2}(),e());console.log(function(){var e;try{return e="set"}finally{console.log(e)}}());console.log(o=4,o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

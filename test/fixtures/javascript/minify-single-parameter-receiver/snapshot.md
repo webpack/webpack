@@ -64,7 +64,7 @@ Program[0,133] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-!function(s){s.read=function(){return this.value},console.log(s.read(),s.value)}({value:4});
+!function(t){t.read=function(){return this.value},console.log(t.read(),t.value)}({value:4});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

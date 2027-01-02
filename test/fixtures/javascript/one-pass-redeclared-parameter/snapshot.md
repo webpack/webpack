@@ -175,7 +175,7 @@ console.log(function(b){return b+"ING";var b}("PASS"));console.log(function(c){v
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-console.log("PASSING");console.log(3);console.log("1!");console.log(function(a){for(var a in{x:1});return a}("kept"));console.log(3);console.log(function(a){return arguments[0]="set",a}("kept"));
+console.log("PASSING");console.log(3);console.log("1!");console.log(function(n){for(var n in{x:1});return n}("kept"));console.log(3);console.log(function(n){return arguments[0]="set",n}("kept"));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

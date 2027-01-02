@@ -136,7 +136,7 @@ var log=[];function foo(){log.push("foo");return 1}({[{foo:foo()}]:0});({[[foo()
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var o=[];function n(){return o.push("foo"),1}({[{foo:n()}]:0}),{[[n(),2]]:0},{[{a:n()}]:n(),b:n()},n(),{...{get g(){o.push("get")}}};var e={[{foo:n()}]:0};console.log(o.join(),Object.keys(e).join());
+var o=[];function f(){return o.push("foo"),1}({[{foo:f()}]:0}),{[[f(),2]]:0},{[{a:f()}]:f(),b:f()},f(),{...{get g(){o.push("get")}}};var e={[{foo:f()}]:0};console.log(o.join(),Object.keys(e).join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

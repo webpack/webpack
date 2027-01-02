@@ -313,7 +313,7 @@ var seen=[];function f(v){return seen.push(v),v}function viaSwitch(){return"1"}f
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var seen=[];function f(n){return seen.push(n),n}function unknown(n){return"a"===n?"1":"3"}console.log("1","d","after","staging",(f("ran"),"1"),unknown("a"),unknown("b"),f(0)?"0":"1",seen);
+var seen=[];function f(t){return seen.push(t),t}function unknown(t){return"a"===t?"1":"3"}console.log("1","d","after","staging",(f("ran"),"1"),unknown("a"),unknown("b"),f(0)?"0":"1",seen);
 ```
 
 ## prints {"mode":"copy"}: code

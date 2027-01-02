@@ -235,7 +235,7 @@ var log=[];var side=function(name){log.push(name);return name};(class{static foo
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var s=[],t=function(t){return s.push(t),t};(class{static foo=t("value");[t("method")](){}[t("field")]=4}),{}[t("object")],class{static foo=this.name},class s{static foo=s.name},class{static foo=s.written=1},console.log(s.join());try{!function(s){(class{#e=1;[+s.#e](){}})}({})}catch(s){console.log(s.name)}try{!function(s){"use strict";class t{#e=1;[+s.#e](){}}}({})}catch(s){console.log(s.name)}
+var e=[],a=function(a){return e.push(a),a};(class{static foo=a("value");[a("method")](){}[a("field")]=4}),{}[a("object")],class{static foo=this.name},class e{static foo=e.name},class{static foo=e.written=1},console.log(e.join());try{!function(e){(class{#e=1;[+e.#e](){}})}({})}catch(e){console.log(e.name)}try{!function(e){"use strict";class a{#e=1;[+e.#e](){}}}({})}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

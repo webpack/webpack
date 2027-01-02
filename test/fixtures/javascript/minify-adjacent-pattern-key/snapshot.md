@@ -84,13 +84,13 @@ let four=4;let{[7-four]:value}={[1+2]:42};console.log(value);let target;let seco
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-let four=4,{3:value}={3:42};console.log(value);let target,second=4;({3:target}={3:43});console.log(target);
+let four=4,{3:value}={3:42};console.log(value);let target,second=4;({3:target}={3:43}),console.log(target);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-let four=4,{3:value}={3:42};console.log(value);let target,second=4;({3:target}={3:43});console.log(target);
+let four=4,{3:value}={3:42};console.log(value);let target,second=4;({3:target}={3:43}),console.log(target);
 ```
 
 ## prints {"mode":"copy"}: code

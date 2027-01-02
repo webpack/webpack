@@ -235,7 +235,7 @@ function each(list,callback){var i=0;while(i<list.length){callback(list[i++])}}f
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function each(n,e){for(var r=0;r<n.length;)e(n[r++])}function eachOrOne(n,e){if(Array.isArray(n))for(var r=0;r<n.length;)e(n[r++]);else e(n)}function countDown(n){for(n--;n>0;)console.log(n--)}function lastFirst(n){for(var e=n.length;e--;)console.log(n[e])}function countPositive(n){for(var e=0;e<n.filter(function(n){return n-- >0}).length;)e++;return e}each([1,2],console.log),eachOrOne([3,4],console.log),eachOrOne(5,console.log),countDown(3),lastFirst([6,7]),console.log(countPositive([1,0,2]));
+function each(l,n){for(var i=0;i<l.length;)n(l[i++])}function eachOrOne(l,n){if(Array.isArray(l))for(var i=0;i<l.length;)n(l[i++]);else n(l)}function countDown(l){for(l--;l>0;)console.log(l--)}function lastFirst(l){for(var n=l.length;n--;)console.log(l[n])}function countPositive(l){for(var n=0;n<l.filter(function(l){return l-- >0}).length;)n++;return n}each([1,2],console.log),eachOrOne([3,4],console.log),eachOrOne(5,console.log),countDown(3),lastFirst([6,7]),console.log(countPositive([1,0,2]));
 ```
 
 ## prints {"mode":"copy"}: code

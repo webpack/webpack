@@ -169,7 +169,7 @@ var log=[];function lowered(value){if(value){let make2=function(){return value};
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function lowered(e){if(e){let n=function(){return e};var t=n;log.push(n())}function t(){return"outer"}return t()}function redeclared(e){var t=function(){return e},n=t;return log.push(t()),n}function unread(e){log.push(e)}unread("unread"),console.log(lowered(0),lowered("inner"),redeclared(2)(),log.join());
+var log=[];function lowered(e){if(e){let r=function(){return e};var a=r;log.push(r())}function a(){return"outer"}return a()}function redeclared(e){var a=function(){return e},r=a;return log.push(a()),r}function unread(e){log.push(e)}unread("unread"),console.log(lowered(0),lowered("inner"),redeclared(2)(),log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

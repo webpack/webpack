@@ -467,7 +467,7 @@ const log=[],note=value=>(log.push(value),value);function setInside(){return 6}f
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-var n,e,i;let o=[],r=r=>(o.push(r),r);console.log(6,function(o){return o[r(1)]=void 0,Object.keys(o).join()}({}),(r((n={p:1,q:"q"}).p),[n.p,n.q].join()),((e={p:1}).p=3,e.p)),console.log(function(){var o={p:1},t=[o];try{t[0].p()}catch(o){r(o.name)}return o.p}(),(r(typeof(i={p:1}).toString),i.p),function(){for(var o=0;o<3;o++){var t;r(t=o?t+1:5)}return t}(),function(){var t;return console.log(t=4),r(t),t}());try{const o=0;o=2,o+4}catch(o){r(o.name)}console.log(o.join());
+var n,r,s;let e=[],t=t=>(e.push(t),t);console.log(6,function(e){return e[t(1)]=void 0,Object.keys(e).join()}({}),(t((n={p:1,q:"q"}).p),[n.p,n.q].join()),((r={p:1}).p=3,r.p)),console.log(function(){var e={p:1},o=[e];try{o[0].p()}catch(e){t(e.name)}return e.p}(),(t(typeof(s={p:1}).toString),s.p),function(){for(var e=0;e<3;e++){var o;t(o=e?o+1:5)}return o}(),function(){var o;return console.log(o=4),t(o),o}());try{const e=0;e=2,e+4}catch(e){t(e.name)}console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

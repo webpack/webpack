@@ -66,7 +66,7 @@ function mapped(value){for(var saved;saved=value,Reflect.set(arguments,0,5)&&sav
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function mapped(r){for(var t;t=r,Reflect.set(arguments,0,5)&&t!==r;)return!0;return!1}console.log(mapped(1));
+function mapped(e){for(var a;a=e,Reflect.set(arguments,0,5)&&a!==e;)return!0;return!1}console.log(mapped(1));
 ```
 
 ## prints {"mode":"copy"}: code

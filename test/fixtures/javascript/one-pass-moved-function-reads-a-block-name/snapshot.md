@@ -289,7 +289,7 @@ var mk=function(tag){return function(s){return tag+":"+s}};function inCallback(i
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var mk=function(c){return function(t){return c+":"+t}};function inCallback(c){if(c.length){let t=mk("escaped");t("warm");c.forEach(function(c){let n=mk("raw");n("x");console.log(t(c)+t(""),n(c))})}}function inCatch(c){if(c.length){let t=mk("escaped");t("warm");try{throw mk("raw")}catch(n){console.log(t(c[0])+t(""),n(c[0]))}}}function inBlock(c){if(c.length){let t=mk("escaped");t("warm");{let n=mk("raw");n("x");console.log(t(c[0])+t(""),n(c[0]))}}}inCallback(["<b>"]);inCatch(["<b>"]);inBlock(["<b>"]);
+var mk=function(t){return function(e){return t+":"+e}};function inCallback(t){if(t.length){let e=mk("escaped");e("warm");t.forEach(function(t){let s=mk("raw");s("x");console.log(e(t)+e(""),s(t))})}}function inCatch(t){if(t.length){let e=mk("escaped");e("warm");try{throw mk("raw")}catch(s){console.log(e(t[0])+e(""),s(t[0]))}}}function inBlock(t){if(t.length){let e=mk("escaped");e("warm");{let s=mk("raw");s("x");console.log(e(t[0])+e(""),s(t[0]))}}}inCallback(["<b>"]);inCatch(["<b>"]);inBlock(["<b>"]);
 ```
 
 ## prints {"mode":"copy"}: code

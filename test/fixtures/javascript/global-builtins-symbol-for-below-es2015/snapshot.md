@@ -75,13 +75,13 @@ var log=[];function read(record){var key=record();return Symbol.for(key)}read(fu
 ## prints {"mode":"minify","compress":{"builtinsEcma":5}}: code
 
 ```
-var log=[];function read(f){var o=f();return Symbol.for(o)}read(function(){return log.push("record"),"key"}),console.log(log.join());
+var log=[];function read(r){var o=r();return Symbol.for(o)}read(function(){return log.push("record"),"key"}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"builtinsEcma":2015}}: code
 
 ```
-var log=[];function read(r){return Symbol.for(r())}read(function(){return log.push("record"),"key"});console.log(log.join());
+var log=[];function read(r){return Symbol.for(r())}read(function(){return log.push("record"),"key"}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":5,"compress":{},"mangle":false,"sourceType":"script"}: code
@@ -93,13 +93,13 @@ var log=[];function read(record){var key=record();return Symbol.for(key)}read(fu
 ## prints {"mode":"minify","ecma":5,"compress":{},"mangle":true,"sourceType":"script"}: code
 
 ```
-var log=[];function read(f){var o=f();return Symbol.for(o)}read(function(){return log.push("record"),"key"}),console.log(log.join());
+var log=[];function read(r){var o=r();return Symbol.for(o)}read(function(){return log.push("record"),"key"}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"sourceType":"script"}: code
 
 ```
-var log=[];function read(record){return Symbol.for(record())}read(function(){return log.push(`record`),`key`});console.log(log.join());
+var log=[];function read(record){return Symbol.for(record())}read(function(){return log.push(`record`),`key`}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true,"sourceType":"script"}: code

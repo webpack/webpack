@@ -376,7 +376,7 @@ function*yields(value){say("generator")}const yielded={run(){}};try{handsToGener
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"passes":3,"pure_getters":true,"unsafe_arrows":true,"unsafe_methods":true},"ecma":2020,"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-try{say(`after a generator`)}catch{}try{missing({run(){}},say)}catch(t){say(t.name)}try{missing({run(){}})}catch(t){say(t.name)}let t=say,n;try{missing(t)}catch(t){say(t.name)}let e=say;try{missing(e)}catch(t){say(t.name)}try{n??={run(){}}}catch{}say(typeof n);try{say(`after a getter`)}catch{}let r={run(){}};try{missing(r);do{}while(given(0))}catch(t){say(t.name)}
+try{say(`after a generator`)}catch{}try{missing({run(){}},say)}catch(n){say(n.name)}try{missing({run(){}})}catch(n){say(n.name)}let n=say,c;try{missing(n)}catch(n){say(n.name)}let t=say;try{missing(t)}catch(n){say(n.name)}try{c??={run(){}}}catch{}say(typeof c);try{say(`after a getter`)}catch{}let a={run(){}};try{missing(a);do{}while(given(0))}catch(n){say(n.name)}
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2},"mangle":{"toplevel":true},"toplevel":true,"format":{"comments":"all"}}: code

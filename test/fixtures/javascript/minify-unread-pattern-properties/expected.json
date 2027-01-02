@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "l){let{g:a,...n}=l,{[console.log(\"key\")]:e,i}=l,{j:{k:t}}=l;return n}(",
+		"contains": "e}=Object,{e:n=console.log(\"default\")}={};return\"b\"}(),function(o){let",
 		"presets": [
 			"default"
 		],

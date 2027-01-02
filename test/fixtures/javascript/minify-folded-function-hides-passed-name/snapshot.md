@@ -155,7 +155,7 @@ let seen=[];function note(value){return seen.push(value),{seen:seen}}globalThis.
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{}}: code
 
 ```
-let seen=[];function note(e){return seen.push(e),{seen:seen}}globalThis.folded=function(e){return(t=>(e=>t)(note(e)).name)(e)},globalThis.moved=function(e){return(t=>(e=>t)(note(e)).name)(e)},console.log(globalThis.folded({name:"folded"}),globalThis.moved({name:"moved"}),seen.length);
+let seen=[];function note(e){return seen.push(e),{seen:seen}}globalThis.folded=function(e){return(n=>(e=>n)(note(e)).name)(e)},globalThis.moved=function(e){return(n=>(e=>n)(note(e)).name)(e)},console.log(globalThis.folded({name:"folded"}),globalThis.moved({name:"moved"}),seen.length);
 ```
 
 ## prints {"mode":"copy"}: code

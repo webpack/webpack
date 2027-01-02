@@ -79,7 +79,7 @@ var enabled=!1;console.firstLoopConditional=function(){if(enabled)for(var value=
 ## prints {"mode":"minify","sourceType":"script","mangle":true,"compress":{}}: code
 
 ```
-var enabled=!1;console.firstLoopConditional=function(){if(enabled)for(var e=5;0;);console.log("conditional",e)};console.firstLoopConditional();enabled=!0;console.firstLoopConditional();
+var enabled=!1;console.firstLoopConditional=function(){if(enabled)for(var o=5;0;);console.log("conditional",o)};console.firstLoopConditional();enabled=!0;console.firstLoopConditional();
 ```
 
 ## prints {"mode":"minify","sourceType":"module","mangle":false,"compress":{}}: code

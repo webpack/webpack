@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if((yield 9)&&0)t.push(\"yielded\"),t.push(!1)}().next().value);e([[7,8]",
+		"contains": "if((yield 9)&&0)e.push(\"yielded\"),e.push(!1)}().next().value",
 		"presets": [
 			"default"
 		],

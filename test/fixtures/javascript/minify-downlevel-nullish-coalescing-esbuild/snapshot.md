@@ -211,7 +211,7 @@ var _a,_b,_c;const log=[],note=l=>(log.push(l),l),pick=l=>l?`set`:l??note(`defau
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-var e,t,n;let l=[],i=e=>(l.push(e),e);for(let l of[0,``,!1,null,void 0,`x`]){let{a}={a:l};console.log(l?`set`:l??i(`default`),l??`d`,(l??null)===null,!(l??!0),(t=(e=i(a))==null?i(`b`):e)==null?`c`:t,((n=l?.length)==null?-1:n)+1),l??i(`unread`)}console.log(JSON.stringify(l));
+var l,u,n;let e=[],a=l=>(e.push(l),l);for(let e of[0,``,!1,null,void 0,`x`]){let{a:v}={a:e};console.log(e?`set`:e??a(`default`),e??`d`,(e??null)===null,!(e??!0),(u=(l=a(v))==null?a(`b`):l)==null?`c`:u,((n=e?.length)==null?-1:n)+1),e??a(`unread`)}console.log(JSON.stringify(e));
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

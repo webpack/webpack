@@ -188,7 +188,7 @@ function logical(a){return a&&a.in==1,a||a.out,a??a.value!=3,a&&a.flag,typeof vo
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function logical(e){return e&&e.in==1,e||e.out,e??e.value!=3,e&&e.flag,typeof void(e&&e.in==1)}function branches(e,o){e?o.c==1:console.log("no"),e?console.log("yes"):o.d}function kept(e,o,n){e.in||console.log("left")}console.log(logical({in:1}),logical(0)),branches(!0,{c:1}),branches(!1,{d:2}),kept({in:0},1,2);
+function logical(a){return a&&a.in==1,a||a.out,a??a.value!=3,a&&a.flag,typeof void(a&&a.in==1)}function branches(a,o){a?o.c==1:console.log("no"),a?console.log("yes"):o.d}function kept(a,o,n){a.in||console.log("left")}console.log(logical({in:1}),logical(0)),branches(!0,{c:1}),branches(!1,{d:2}),kept({in:0},1,2);
 ```
 
 ## prints {"mode":"copy"}: code

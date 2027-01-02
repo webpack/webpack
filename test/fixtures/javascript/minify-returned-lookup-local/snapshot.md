@@ -184,7 +184,7 @@ function lookup(record,lookupKey){var result;if(lookupKey){result=record.key;if(
 ## prints {"mode":"minify","compress":true,"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-function lookup(e,l){return l?e.key??e.fallback:e}function observe(e,l){var o;return e.read=()=>o,l?(o=e.key)??(o=e.fallback):o=e,o}function check(e,l){console.log(lookup(e,l)===observe(e,l),observe(e,l)===e.read())}check({key:0},!0),check({key:null,fallback:42},!0),check({fallback:1},!1);
+function lookup(e,l){return l?e.key??e.fallback:e}function observe(e,l){var c;return e.read=()=>c,l?(c=e.key)??(c=e.fallback):c=e,c}function check(e,l){console.log(lookup(e,l)===observe(e,l),observe(e,l)===e.read())}check({key:0},!0),check({key:null,fallback:42},!0),check({fallback:1},!1);
 ```
 
 ## prints {"mode":"copy"}: code

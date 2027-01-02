@@ -325,7 +325,7 @@ let one=1;function applyOne(read){const delta=read();one+=delta}function seedOne
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false}: code
 
 ```
-let one=1;!function(read){let delta=read();one+=delta}(function(){return one=2,1});let two=1;!function(read){let[delta]=read();two+=delta}(function(){return two=2,[1]});let three=1;!function(read){let delta=read();one+=delta}(function(){return three=2,1});let four=1;!function(read){let delta=read();four-=delta}(function(){return four=2,5});let five=1;function applyFive(read){let delta=read();five+=delta}function seedFive(){return five=2,1}applyFive(seedFive),applyFive(seedFive);let six=1;!function(read){six=read()-six}(function(){return six=2,5});let seven=1;!function(read){let delta=read();seven+=delta}(function(){return seven=2,"1"}),console.log(one,two,three,four,five,six,seven);
+let one=1;!function(read){let delta=read();one+=delta}(function(){return one=2,1});let two=1;!function(read){let[delta]=read();two+=delta}(function(){return two=2,[1]});let three=1;!function(read){let delta=read();one+=delta}(function(){return three=2,1});let four=1;!function(read){let delta=read();four-=delta}(function(){return four=2,5});let five=1;function applyFive(read){let delta=read();five+=delta}function seedFive(){return five=2,1}applyFive(seedFive);applyFive(seedFive);let six=1;!function(read){six=read()-six}(function(){return six=2,5});let seven=1;!function(read){let delta=read();seven+=delta}(function(){return seven=2,"1"}),console.log(one,two,three,four,five,six,seven);
 ```
 
 ## prints {"mode":"copy"}: code

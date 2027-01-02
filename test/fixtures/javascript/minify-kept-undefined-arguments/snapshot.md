@@ -38,7 +38,7 @@ const foo=undefined;log(foo),log(foo);
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-const foo=void 0;log(void 0);log(void 0);
+const foo=void 0;log(void 0),log(void 0);
 ```
 
 ## prints {"mode":"copy"}: code

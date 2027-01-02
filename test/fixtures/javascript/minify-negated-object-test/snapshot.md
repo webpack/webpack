@@ -290,7 +290,7 @@ var log=[];function hit(e){return log.push("hit"+String(e)),!0}function other(e)
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var e=[];function t(t){return e.push("hit"+String(t)),!0}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(n){e.push(String("object"!=typeof n||!n)),e.push(String("object"==typeof n&&!!n)),e.push(String("object"==typeof n&&!!n)),e.push(String("object"==typeof n&&!!n)),e.push(String(function(e){e&&"object"==typeof e||t(e)}(n))),e.push(String(function(n){if(n&&"object"==typeof n)t(n),e.push("other"+String(n))}(n)))}),console.log(e.join());
+var e=[];function u(u){return e.push("hit"+String(u)),!0}[null,void 0,0,1,"","text",{a:1},!0].forEach(function(l){e.push(String("object"!=typeof l||!l)),e.push(String("object"==typeof l&&!!l)),e.push(String("object"==typeof l&&!!l)),e.push(String("object"==typeof l&&!!l)),e.push(String(function(e){e&&"object"==typeof e||u(e)}(l))),e.push(String(function(l){if(l&&"object"==typeof l)u(l),e.push("other"+String(l))}(l)))}),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

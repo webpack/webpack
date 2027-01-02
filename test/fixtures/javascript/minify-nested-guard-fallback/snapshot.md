@@ -85,7 +85,7 @@ function select(a,b){return a&&b()?a.value:null}function check(){return console.
 ## prints {"mode":"minify","compress":{},"ecma":2020}: code
 
 ```
-function select(n,e){return n&&e()?n.value:null}function check(){return console.log(`check`),!0}console.log(select(null,check),select({value:3},check));
+function select(e,c){return e&&c()?e.value:null}function check(){return console.log(`check`),!0}console.log(select(null,check),select({value:3},check));
 ```
 
 ## prints {"mode":"copy"}: code

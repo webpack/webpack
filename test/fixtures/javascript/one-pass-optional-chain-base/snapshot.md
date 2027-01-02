@@ -122,7 +122,7 @@ var i=0;(i++,null)?.unused;(i++,null)?.a.b,(i++,void 0)?.(i++);(i++,null)?.[i++]
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var n=0;n++,n++,n++,n++;var e=(n++,null)?.d;(n++,{}).e,console.log(n,e,"42");
+var i=0;i++,i++,i++,i++;var l=(i++,null)?.d;(i++,{}).e,console.log(i,l,"42");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

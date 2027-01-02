@@ -85,24 +85,6 @@ var target={};(function(exports){exports.add=function(value){return value+1}})(t
 var target={};(target.math={}).add=function(value){return value+1},console.log(target.math.add(1));
 ```
 
-## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
-
-```
-var target={};(target.math={}).add=function(value){return value+1};(()=>{"use strict";console.log(target.math.add(1))})();
-```
-
-## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true}: code
-
-```
-var target={};(target.math={}).add=function(e){return e+1},(()=>{"use strict";console.log(target.math.add(1))})();
-```
-
-## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
-
-```
-var h={};(h.math={}).add=function(h){return h+1},console.log(h.math.add(1));
-```
-
 ## prints {"mode":"copy"}: code
 
 ```
@@ -117,4 +99,22 @@ var target = {};
 	console.log(target.math.add(1));
 })();
 
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false}: code
+
+```
+var target={};(target.math={}).add=function(value){return value+1},(()=>{"use strict";console.log(target.math.add(1))})();
+```
+
+## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":true}: code
+
+```
+var target={};(target.math={}).add=function(t){return t+1},(()=>{"use strict";console.log(target.math.add(1))})();
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
+
+```
+var t={};(t.math={}).add=function(t){return t+1},console.log(t.math.add(1));
 ```

@@ -121,7 +121,7 @@ var array=Array(6);console.log(array.length,0 in array,5 in array);console.log(n
 ## prints {"mode":"minify","ecma":2015,"compress":{},"mangle":false}: code
 
 ```
-var array=[,,,,,,];console.log(array.length,0 in array,5 in array);console.log(6,Array(7).length);function shadowed(Array){console.log(Array(6))}shadowed(function(value){return value+1});try{class Invalid extends([,,,,,,]){}console.log(Invalid)}catch(error){console.log(error.name)}
+var array=[,,,,,,];console.log(array.length,0 in array,5 in array),console.log(6,Array(7).length);function shadowed(Array){console.log(Array(6))}shadowed(function(value){return value+1});try{class Invalid extends([,,,,,,]){}console.log(Invalid)}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"minify","ecma":2015,"compress":{},"mangle":true}: code

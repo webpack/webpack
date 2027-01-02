@@ -78,7 +78,7 @@ var firstName=1;var lastName=2;var part="g";var method="getOwnPropertyDescriptor
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"toplevel":true}}: code
 
 ```
-var firstName=1,lastName=2,part="g",method="getOwnPropertyDescriptor";console.log(Reflect[part+"et"](this,"firstName"));console.log(Object[method](this,"lastName").value);
+var firstName=1,lastName=2,part="g",method="getOwnPropertyDescriptor";console.log(Reflect[part+"et"](this,"firstName")),console.log(Object[method](this,"lastName").value);
 ```
 
 ## prints {"mode":"copy"}: code

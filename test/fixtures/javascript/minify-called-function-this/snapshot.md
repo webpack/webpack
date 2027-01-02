@@ -366,7 +366,7 @@ const log=[];const note=e=>log.push(JSON.stringify(e));function outer(e,n){var t
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let log=[],note=t=>log.push(JSON.stringify(t));function outer(t,e){var n,r,i;return note(function(){return{root:"object"==typeof this?this:{}}}().root===this),note(function(){return{root:this||{}}}().root===this),note(function(){return{held:this&&this.held}}()),note(function(){return{held:this&&this.held}}()),note(function(){return n=arguments.length}()),note(function(){return r=arguments.length}(5)),note(function t(){return i=typeof t}()),note(function(t){return t.seen=1,t}(this).seen),note([this.held,arguments.length]),[t,e,n,r,i]}function Built(){note(function(){return[new.target===void 0]}())}note(outer.call({held:9},1,2)),new Built,console.log(log.join());
+let log=[],note=e=>log.push(JSON.stringify(e));function outer(e,n){var t,o,r;return note(function(){return{root:"object"==typeof this?this:{}}}().root===this),note(function(){return{root:this||{}}}().root===this),note(function(){return{held:this&&this.held}}()),note(function(){return{held:this&&this.held}}()),note(function(){return t=arguments.length}()),note(function(){return o=arguments.length}(5)),note(function e(){return r=typeof e}()),note(function(e){return e.seen=1,e}(this).seen),note([this.held,arguments.length]),[e,n,t,o,r]}function Built(){note(function(){return[new.target===void 0]}())}note(outer.call({held:9},1,2)),new Built,console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{"keepFnames":true}}: code

@@ -350,13 +350,13 @@ var log=[];function hit(value){log.push("hit"+String(value));return true}functio
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var log=[];function hit(r){return log.push("hit"+String(r)),!0}function clamp(r){return r-10}function destructures(r){(r=clamp(r))<0&&(r=5+r)<0&&(r=0);let{constructor:t}=Object(r);return t.name+r}function branches(r){if((r=clamp(r))<0&&(r=5+r)<0&&(r=0),r)for(var t=0;t<2;t++)hit(r);return r}function loops(r){(r=clamp(r))<0&&(r=5+r)<0&&(r=0);for(var t=0;t<2;t++)hit(r)}function cases(r){switch(typeof r){case"number":(r=clamp(r))<0&&(r=5+r)<0&&(r=0);case"string":for(var t=0;t<2;t++)hit(r)}}[1,7,12,20].forEach(function(r){log.push(String(destructures(r))),log.push(String(branches(r))),log.push(String(loops(r))),log.push(String(cases(r)))}),console.log(log.join());
+var log=[];function hit(u){return log.push("hit"+String(u)),!0}function clamp(u){return u-10}function destructures(u){(u=clamp(u))<0&&(u=5+u)<0&&(u=0);let{constructor:e}=Object(u);return e.name+u}function branches(u){if((u=clamp(u))<0&&(u=5+u)<0&&(u=0),u)for(var e=0;e<2;e++)hit(u);return u}function loops(u){(u=clamp(u))<0&&(u=5+u)<0&&(u=0);for(var e=0;e<2;e++)hit(u)}function cases(u){switch(typeof u){case"number":(u=clamp(u))<0&&(u=5+u)<0&&(u=0);case"string":for(var e=0;e<2;e++)hit(u)}}[1,7,12,20].forEach(function(u){log.push(String(destructures(u))),log.push(String(branches(u))),log.push(String(loops(u))),log.push(String(cases(u)))}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"passes":2},"mangle":{}}: code
 
 ```
-var e=[];function t(t){return e.push("hit"+String(t)),!0}[1,7,12,20].forEach(function(n){e.push(String(function(e){(e-=10)<0&&(e=5+e)<0&&(e=0);let{constructor:t}=Object(e);return t.name+e}(n))),e.push(String(function(e){if((e-=10)<0&&(e=5+e)<0&&(e=0),e)for(var n=0;n<2;n++)t(e);return e}(n))),e.push(String(function(e){(e-=10)<0&&(e=5+e)<0&&(e=0);for(var n=0;n<2;n++)t(e)}(n))),e.push(String(function(e){switch(typeof e){case"number":(e-=10)<0&&(e=5+e)<0&&(e=0);case"string":for(var n=0;n<2;n++)t(e)}}(n)))}),console.log(e.join());
+var u=[];function e(e){return u.push("hit"+String(e)),!0}[1,7,12,20].forEach(function(a){u.push(String(function(u){(u-=10)<0&&(u=5+u)<0&&(u=0);let{constructor:e}=Object(u);return e.name+u}(a))),u.push(String(function(u){if((u-=10)<0&&(u=5+u)<0&&(u=0),u)for(var a=0;a<2;a++)e(u);return u}(a))),u.push(String(function(u){(u-=10)<0&&(u=5+u)<0&&(u=0);for(var a=0;a<2;a++)e(u)}(a))),u.push(String(function(u){switch(typeof u){case"number":(u-=10)<0&&(u=5+u)<0&&(u=0);case"string":for(var a=0;a<2;a++)e(u)}}(a)))}),console.log(u.join());
 ```
 
 ## prints {"mode":"copy"}: code

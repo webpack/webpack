@@ -93,13 +93,7 @@ function report(error){let detail=function(){try{return String(error)}catch(othe
 ## prints {"mode":"minify","mangle":true}: code
 
 ```
-function report(t){let e=function(){try{return String(t)}catch(t){return t.name}}();console.log("failure",e)}report({toString(){throw Error("conversion")}}),report("text");
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
-
-```
-function report(error){let detail=function(){try{return String(error)}catch(other){return other.name}}();console.log("failure",detail)}report({toString(){throw Error("conversion")}}),report("text");
+function report(r){let t=function(){try{return String(r)}catch(r){return r.name}}();console.log("failure",t)}report({toString(){throw Error("conversion")}}),report("text");
 ```
 
 ## prints {"mode":"copy"}: code
@@ -118,4 +112,10 @@ function report(error) {
 report({ toString() { throw new Error("conversion"); } });
 report("text");
 
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
+
+```
+function report(error){let detail=function(){try{return String(error)}catch(other){return other.name}}();console.log("failure",detail)}report({toString(){throw Error("conversion")}}),report("text");
 ```

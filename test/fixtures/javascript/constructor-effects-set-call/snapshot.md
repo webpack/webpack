@@ -67,7 +67,7 @@ Set.prototype.add=function(){throw new Error("call")};try{new Set([{}]);globalTh
 ## prints {"print":"jsMinify","ecma":2020}: code
 
 ```
-Set.prototype.add=function(){throw Error(`call`)};try{new Set([{}]);globalThis.result=`ok`}catch{globalThis.result=`caught`}
+Set.prototype.add=function(){throw Error(`call`)};try{new Set([{}]),globalThis.result=`ok`}catch{globalThis.result=`caught`}
 ```
 
 ## prints {"mode":"copy"}: code

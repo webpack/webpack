@@ -275,7 +275,7 @@ var log=[];function next(node){return node.next}function transform(value){return
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function next(t){return t.next}function transform(t){return String(t).toUpperCase()}function written(t){return t*2}function branch(t,n){return n?t+1:t}function finalized(t){try{return t+=1}finally{log.push(t)}}function captured(t){return t+=1,log.push(t),t}function lazy(t){return t||String(log.length)}function summed(t,n){return t||n+1}function local(){var t=log.length;return log.push(t),t+10}console.log(next({next:{id:1}}),transform("a"),written(3),branch(1,!0),branch(1,!1),finalized(5),captured(7),local(),lazy(""),summed(0,2),log);
+var log=[];function next(e){return e.next}function transform(e){return String(e).toUpperCase()}function written(e){return e*2}function branch(e,u){return u?e+1:e}function finalized(e){try{return e+=1}finally{log.push(e)}}function captured(e){return e+=1,log.push(e),e}function lazy(e){return e||String(log.length)}function summed(e,u){return e||u+1}function local(){var e=log.length;return log.push(e),e+10}console.log(next({next:{id:1}}),transform("a"),written(3),branch(1,!0),branch(1,!1),finalized(5),captured(7),local(),lazy(""),summed(0,2),log);
 ```
 
 ## prints {"mode":"copy"}: code

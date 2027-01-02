@@ -71,7 +71,7 @@ class Made{static size=1}var later;function make(){return function e(e){return n
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-class a{static size=1}console.log(function(e){return new a}.call(null,void 0)instanceof a,a.size);
+class e{static size=1}console.log(function(a){return new e}.call(null,void 0)instanceof e,e.size);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -133,7 +133,7 @@ Program[0,348] sourceType="module"
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":true}: code
 
 ```
-!function(){var e={get p(){return console.log("get-callee"),function(){return{a:1}}}};try{new(e.p().a)(console.log("argument"))}catch(e){console.log(e.name)}try{e.p().a`tag${console.log("substitution")}`}catch(e){console.log(e.name)}}();
+!function(){var o={get p(){return console.log("get-callee"),function(){return{a:1}}}};try{new(o.p().a)(console.log("argument"))}catch(o){console.log(o.name)}try{o.p().a`tag${console.log("substitution")}`}catch(o){console.log(o.name)}}();
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
@@ -145,7 +145,7 @@ var object={get p(){return console.log("get-callee"),function(){return{a:1}}}};t
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
 
 ```
-var e={get p(){return console.log("get-callee"),function(){return{a:1}}}};try{new(e.p().a)(console.log("argument"))}catch(e){console.log(e.name)}try{e.p().a`tag${console.log("substitution")}`}catch(e){console.log(e.name)}
+var o={get p(){return console.log("get-callee"),function(){return{a:1}}}};try{new(o.p().a)(console.log("argument"))}catch(o){console.log(o.name)}try{o.p().a`tag${console.log("substitution")}`}catch(o){console.log(o.name)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -336,7 +336,7 @@ function k1(c){if(c){if([])a();else b()}else b()}function k2(c){if(c){if(x(),[])
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function k1(r){r?a():b()}function k2(r){r?(x(),a()):b()}function k3(){a()}function k4(){a()}function k5(){x(),a()}function n1(r){return r==null}function n2(r){return r!=null}function n3(){var r;return(r=g())==null?0:r.p}function n4(r){return c()||r==null}function n5(r){return(r.p=g())===null||r===void 0}function n6(r){return(r+=g())===null||r===void 0}function n7(r,e){return r===null||e===void 0}function e1(r,e){r?e&&a():b()}function e2(r,n){if(r)for(;x();)n&&a();else e()}function e3(r,n){r?n||n()?a():b():e()}
+function k1(n){n?a():b()}function k2(n){n?(x(),a()):b()}function k3(){a()}function k4(){a()}function k5(){x(),a()}function n1(n){return n==null}function n2(n){return n!=null}function n3(){var n;return(n=g())==null?0:n.p}function n4(n){return c()||n==null}function n5(n){return(n.p=g())===null||n===void 0}function n6(n){return(n+=g())===null||n===void 0}function n7(n,e){return n===null||e===void 0}function e1(n,e){n?e&&a():b()}function e2(n,t){if(n)for(;x();)t&&a();else e()}function e3(n,t){n?t||t()?a():b():e()}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

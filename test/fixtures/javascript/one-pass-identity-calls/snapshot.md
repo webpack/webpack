@@ -179,7 +179,7 @@ let id=x=>x;var o={m:function(){return this===o}},count=0;function side(){return
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const id=x=>x;var o={m:function(){return this===o}},count=0;function side(){return count++,count}console.log(id(side()),id(),id(void 0),id(count),id(o)===o);console.log(id(o.m)(),id(side)(),id(o.m)());const named=id(function(){});console.log(named.name,id(count)+1,id(()=>2)(),typeof id(function(){}));try{id()()}catch(error){console.log(error.name)}
+const id=x=>x;var o={m:function(){return this===o}},count=0;function side(){return count++,count}console.log(id(side()),id(),id(void 0),id(count),id(o)===o),console.log(id(o.m)(),id(side)(),id(o.m)());const named=id(function(){});console.log(named.name,id(count)+1,id(()=>2)(),typeof id(function(){}));try{id()()}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"copy"}: code

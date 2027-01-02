@@ -350,7 +350,7 @@ function select(test,left,right,key){var target;console.log(target),(target=test
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function select(n,e,r,t){var i;console.log(i),(i=n()?e():r())[t()]="set",console.log(i.value)}function independentWrite(n,e,r,t){var i;console.log(i),i=n()?e():r(),t.value="other",console.log(i.value)}function run(n){let e={get value(){return"first"},set value(n){console.log("first",n)}},r={get value(){return"second"},set value(n){console.log("second",n)}},t=()=>(console.log("test"),n),i=()=>(console.log("left"),e),a=()=>(console.log("right"),r);select(t,i,a,()=>(console.log("key"),"value")),independentWrite(t,i,a,r)}run(!0),run(!1),function(){var n;this.Registry,(n="u">typeof exports?exports:this.Registry={}).version="updated",console.log(n.version)}();
+function select(e,t,o,r){var s;console.log(s),(s=e()?t():o())[r()]="set",console.log(s.value)}function independentWrite(e,t,o,r){var s;console.log(s),s=e()?t():o(),r.value="other",console.log(s.value)}function run(e){let t={get value(){return"first"},set value(e){console.log("first",e)}},o={get value(){return"second"},set value(e){console.log("second",e)}},r=()=>(console.log("test"),e),s=()=>(console.log("left"),t),l=()=>(console.log("right"),o);select(r,s,l,()=>(console.log("key"),"value")),independentWrite(r,s,l,o)}run(!0),run(!1),function(){var e;this.Registry,(e="u">typeof exports?exports:this.Registry={}).version="updated",console.log(e.version)}();
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

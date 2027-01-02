@@ -185,7 +185,7 @@ let previous;const events=[],holder={value:4,tag(strings,value){events.push(this
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let n,e=[],r={value:4,tag(t,i){e.push(this===r,Object.isFrozen(t),Object.isFrozen(t.raw)),e.push(t[0],t.raw[0],i);let a=t===n;return n=t,a}};function t(n){return r.tag`a\n${n}b`}console.log(t(1),t(2)),(function(n){console.log(void 0===n[0],n.raw[0])})`\unicode`,console.log(e.join("|"));
+let s,e=[],n={value:4,tag(t,i){e.push(this===n,Object.isFrozen(t),Object.isFrozen(t.raw)),e.push(t[0],t.raw[0],i);let r=t===s;return s=t,r}};function t(s){return n.tag`a\n${s}b`}console.log(t(1),t(2)),(function(s){console.log(void 0===s[0],s.raw[0])})`\unicode`,console.log(e.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

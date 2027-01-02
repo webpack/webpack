@@ -1,18 +1,18 @@
 [
 	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: source character frequencies change after compression, so the next pass chooses different mangled names"
+	},
+	{
 		"relation": "second pass",
 		"contains": "!function(e){var t=function(e){console.log(\"before\",e)};e.swap=functio",
 		"presets": [
 			"default"
 		],
 		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
-	},
-	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	}
 ]

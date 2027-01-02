@@ -110,7 +110,7 @@ function guarded(n){for(;n++<4&&2!==n;);return n}function leading(n){for(;consol
 ## prints {"mode":"minify","ecma":2020,"mangle":true}: code
 
 ```
-function guarded(d){for(;d++<4&&d!==2;);return d}function leading(d){for(;console.log(`visit`,d),++d!==3;);return d}console.log(guarded(0),leading(0));
+function guarded(e){for(;e++<4&&2!==e;);return e}function leading(e){for(;console.log(`visit`,e),++e!==3;);return e}console.log(guarded(0),leading(0));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code

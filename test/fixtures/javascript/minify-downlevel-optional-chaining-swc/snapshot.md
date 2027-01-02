@@ -554,7 +554,7 @@ function _type_of(e){return e&&e.constructor===Symbol?`symbol`:typeof e}for(var 
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-for(var t=[],e={n:0,deep:{list:[1,2],call:function(n){return t.push(n),this===e.deep}},get got(){return t.push(`get`),this.deep}},n=0,r=[e,null,void 0,{deep:null}];n<r.length;n++){var i=r[n],a,o,s,c,l,u;i!=null&&(o=i.deep)!=null&&(a=o.call)!=null&&a.call(o,`tested`)?t.push(`then`):t.push(`else`),i==null||(s=i.got)==null||s.call(`unread`),t.push(i==null||(l=i.deep)==null||(c=l.list)==null?void 0:c[1],i==null||delete i.n,function(t){return t&&t.constructor===Symbol?`symbol`:typeof t}(i?.deep),!i?.deep,i==null||(u=i.deep)==null?void 0:u.list.length)}var d=function(e){return e!=null&&e.deep?.list?`early`:(e==null||e.missing?.call(e,t.push(`never`)),`late`)};console.log(d(e),d(null),JSON.stringify(t));
+for(var l=[],e={n:0,deep:{list:[1,2],call:function(d){return l.push(d),this===e.deep}},get got(){return l.push(`get`),this.deep}},d=0,i=[e,null,void 0,{deep:null}];d<i.length;d++){var o=i[d],n,v,u,t,r,s;o!=null&&(v=o.deep)!=null&&(n=v.call)!=null&&n.call(v,`tested`)?l.push(`then`):l.push(`else`),o==null||(u=o.got)==null||u.call(`unread`),l.push(o==null||(r=o.deep)==null||(t=r.list)==null?void 0:t[1],o==null||delete o.n,function(l){return l&&l.constructor===Symbol?`symbol`:typeof l}(o?.deep),!o?.deep,o==null||(s=o.deep)==null?void 0:s.list.length)}var p=function(e){return e!=null&&e.deep?.list?`early`:(e==null||e.missing?.call(e,l.push(`never`)),`late`)};console.log(p(e),p(null),JSON.stringify(l));
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code

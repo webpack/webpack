@@ -206,7 +206,7 @@ function moved(){}console.log(typeof moved);console.log(!typeof missing,""==type
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2,"pure_conversions":false},"mangle":{"toplevel":true}}: code
 
 ```
-console.log("function"),console.log(!1,!1,!0),console.log("number"==typeof missing,!1),console.log("function","object","number");try{console.log(!typeof r,""==typeof r)}catch(r){console.log(r.name)}let r=1;try{console.log(function(r=!typeof o,o){return r}())}catch(r){console.log(r.name)}try{console.log(function(r=""==typeof o,o){return r}())}catch(r){console.log(r.name)}
+console.log("function"),console.log(!1,!1,!0),console.log("number"==typeof missing,!1),console.log("function","object","number");try{console.log(!typeof e,""==typeof e)}catch(e){console.log(e.name)}let e=1;try{console.log(function(e=!typeof o,o){return e}())}catch(e){console.log(e.name)}try{console.log(function(e=""==typeof o,o){return e}())}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

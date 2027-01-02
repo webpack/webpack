@@ -49,12 +49,6 @@ k(h());
 function h(){if(g(),1)return 1;return 2}k(h());k(h());
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
-
-```
-function n(){return g(),1}k(n());k(n());
-```
-
 ## prints {"mode":"copy"}: code
 
 ```
@@ -65,4 +59,10 @@ function h() {
 k(h());
 k(h());
 
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+function n(){return g(),1}k(n()),k(n());
 ```

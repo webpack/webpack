@@ -286,7 +286,7 @@ function unread(a,b){return a+b,a<b,a==b,1}function bigint(a){return a+1n,2}func
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function unread(n,e){return n+e,n<e,n==e,1}function bigint(n){return n+1n,2}function wheel(n){var e=n.x,r=n.y;if(e==null||r==null)return 0;var t=Math.abs(r!==0?r:e),i=r>0?-1:1;return 3*t*i}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(n,e,r,t){return new(e(n?r:t))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(n,e){return n?e:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));
+function unread(e,n){return e+n,e<n,e==n,1}function bigint(e){return e+1n,2}function wheel(e){var n=e.x,t=e.y;if(n==null||t==null)return 0;var a=Math.abs(t===0?n:t),r=t>0?-1:1;return 3*a*r}console.log(unread(1,2),bigint(1n)),console.log(wheel({x:1,y:0}),wheel({x:1,y:2}),wheel({y:1}));function make(e,n,t,a){return new(n(e?t:a))}class Made{constructor(){this.k=1}}function nine(){return 9}function keep(e,n){return e?n:nine()}console.log(make(1,()=>Made,1,2).k),console.log(keep(1,5),keep(0,5));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -208,8 +208,9 @@ class P{#x;m(o){#x in(a=b),#x in(a?b:c),#x in(a,b),#x in o,#x in o,(#x in o).y,(
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
 
 ```
+/* p */
 class P{#i
-m(e){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in e,#i in e,(#i in e).y,(#i in e)(),a<(#i in e),#i in e<a,#i in e||a,a in(#i in e),#i in e in a,#i in e,#i in(#i in e),#i in a+b,#i in(a in b),#i in(a||b),#i in e,(#i in e)`t`}*g(){#i in(yield)}}
+m(i){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in i,#i in i,(#i in i).y,(#i in i)(),a<(#i in i),#i in i<a,#i in i||a,a in(#i in i),#i in i in a,#i in i,#i in(#i in i),#i in a+b,#i in(a in b),#i in(a||b),#i in i,(#i in i)`t`}*g(){#i in(yield)}}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code

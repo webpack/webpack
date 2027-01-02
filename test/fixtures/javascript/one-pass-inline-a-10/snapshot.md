@@ -64,7 +64,7 @@ let o={a:1,b:2};let k="b";console.log(o.a,o.c);console.log(o[k],o[0]);
 ## prints {"mode":"minify","compress":{"toplevel":true},"ecma":2020,"mangle":false}: code
 
 ```
-let o={a:1,b:2};console.log(o.a,o.c);console.log(o.b,o[0]);
+let o={a:1,b:2};console.log(o.a,o.c),console.log(o.b,o[0]);
 ```
 
 ## prints {"mode":"copy"}: code

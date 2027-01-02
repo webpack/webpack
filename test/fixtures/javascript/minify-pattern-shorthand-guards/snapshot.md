@@ -234,7 +234,7 @@ function owner({q:longName}){return[{q:longName},longName]}function pair({b:firs
 ## prints {"mode":"minify","compress":{"defaults":false},"mangle":{"toplevel":true},"format":{"shorthand":false}}: code
 
 ```
-function owner({q:t}){return[{q:t},t]}function pair({b},{b:n}){return[b,n]}function free({w:n}){return[n,typeof w]}function defaults({x=7,nested:{b=8}}){return[x,b]}var key="dynamic";function special({__proto__:n,default:e,[key]:o}){return[n,e,o]}function pinned({r:longName}){eval("longName");return longName}console.log(JSON.stringify(owner({q:7})),JSON.stringify(pair({b:1},{b:2})));console.log(JSON.stringify(free({w:3})),JSON.stringify(defaults({nested:{}})));console.log(JSON.stringify(special(JSON.parse('{"__proto__":4,"default":5,"dynamic":6}'))));console.log(pinned({r:9}));
+function owner({q}){return[{q:q},q]}function pair({b},{b:n}){return[b,n]}function free({w:n}){return[n,typeof w]}function defaults({x=7,nested:{b=8}}){return[x,b]}var key="dynamic";function special({__proto__:n,default:e,[key]:o}){return[n,e,o]}function pinned({r:longName}){eval("longName");return longName}console.log(JSON.stringify(owner({q:7})),JSON.stringify(pair({b:1},{b:2})));console.log(JSON.stringify(free({w:3})),JSON.stringify(defaults({nested:{}})));console.log(JSON.stringify(special(JSON.parse('{"__proto__":4,"default":5,"dynamic":6}'))));console.log(pinned({r:9}));
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false},"mangle":{"toplevel":true},"format":{"shorthand":true}}: code
@@ -246,19 +246,19 @@ function owner({q}){return[{q},q]}function pair({b},{b:n}){return[b,n]}function 
 ## prints {"mode":"minify","compress":{"defaults":false},"mangle":{"toplevel":true},"format":{"shorthand":false,"quoteKeys":true}}: code
 
 ```
-function owner({"q":i}){return[{"q":i},i]}function pair({"b":r},{"b":e}){return[r,e]}function free({"w":e}){return[e,typeof w]}function defaults({"x":a=7,"nested":{"b":r=8}}){return[a,r]}var key="dynamic";function special({"__proto__":e,"default":t,[key]:n}){return[e,t,n]}function pinned({"r":longName}){eval("longName");return longName}console.log(JSON.stringify(owner({"q":7})),JSON.stringify(pair({"b":1},{"b":2})));console.log(JSON.stringify(free({"w":3})),JSON.stringify(defaults({"nested":{}})));console.log(JSON.stringify(special(JSON.parse('{"__proto__":4,"default":5,"dynamic":6}'))));console.log(pinned({"r":9}));
+function owner({"q":q}){return[{"q":q},q]}function pair({"b":b},{"b":n}){return[b,n]}function free({"w":n}){return[n,typeof w]}function defaults({"x":x=7,"nested":{"b":b=8}}){return[x,b]}var key="dynamic";function special({"__proto__":n,"default":e,[key]:o}){return[n,e,o]}function pinned({"r":longName}){eval("longName");return longName}console.log(JSON.stringify(owner({"q":7})),JSON.stringify(pair({"b":1},{"b":2})));console.log(JSON.stringify(free({"w":3})),JSON.stringify(defaults({"nested":{}})));console.log(JSON.stringify(special(JSON.parse('{"__proto__":4,"default":5,"dynamic":6}'))));console.log(pinned({"r":9}));
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false},"mangle":{"toplevel":true},"format":{"shorthand":false,"keepQuotedProps":true}}: code
 
 ```
-function owner({q:t}){return[{q:t},t]}function pair({b},{b:n}){return[b,n]}function free({w:n}){return[n,typeof w]}function defaults({x=7,nested:{b=8}}){return[x,b]}var key="dynamic";function special({__proto__:n,default:e,[key]:o}){return[n,e,o]}function pinned({r:longName}){eval("longName");return longName}console.log(JSON.stringify(owner({q:7})),JSON.stringify(pair({b:1},{b:2})));console.log(JSON.stringify(free({w:3})),JSON.stringify(defaults({nested:{}})));console.log(JSON.stringify(special(JSON.parse('{"__proto__":4,"default":5,"dynamic":6}'))));console.log(pinned({r:9}));
+function owner({q}){return[{q:q},q]}function pair({b},{b:n}){return[b,n]}function free({w:n}){return[n,typeof w]}function defaults({x=7,nested:{b=8}}){return[x,b]}var key="dynamic";function special({__proto__:n,default:e,[key]:o}){return[n,e,o]}function pinned({r:longName}){eval("longName");return longName}console.log(JSON.stringify(owner({q:7})),JSON.stringify(pair({b:1},{b:2})));console.log(JSON.stringify(free({w:3})),JSON.stringify(defaults({nested:{}})));console.log(JSON.stringify(special(JSON.parse('{"__proto__":4,"default":5,"dynamic":6}'))));console.log(pinned({r:9}));
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false},"mangle":{"toplevel":true,"keep_fnames":true},"format":{"shorthand":false}}: code
 
 ```
-function owner({q:n}){return[{q:n},n]}function pair({b:n},{b}){return[n,b]}function free({w:n}){return[n,typeof w]}function defaults({x:n=7,nested:{b=8}}){return[n,b]}var key="dynamic";function special({__proto__:n,default:b,[key]:e}){return[n,b,e]}function pinned({r:longName}){eval("longName");return longName}console.log(JSON.stringify(owner({q:7})),JSON.stringify(pair({b:1},{b:2})));console.log(JSON.stringify(free({w:3})),JSON.stringify(defaults({nested:{}})));console.log(JSON.stringify(special(JSON.parse('{"__proto__":4,"default":5,"dynamic":6}'))));console.log(pinned({r:9}));
+function owner({q:n}){return[{q:n},n]}function pair({b:n},{b:e}){return[n,e]}function free({w:n}){return[n,typeof w]}function defaults({x:n=7,nested:{b:e=8}}){return[n,e]}var key="dynamic";function special({__proto__:n,default:e,[key]:o}){return[n,e,o]}function pinned({r:longName}){eval("longName");return longName}console.log(JSON.stringify(owner({q:7})),JSON.stringify(pair({b:1},{b:2})));console.log(JSON.stringify(free({w:3})),JSON.stringify(defaults({nested:{}})));console.log(JSON.stringify(special(JSON.parse('{"__proto__":4,"default":5,"dynamic":6}'))));console.log(pinned({r:9}));
 ```
 
 ## prints {"mode":"copy"}: code

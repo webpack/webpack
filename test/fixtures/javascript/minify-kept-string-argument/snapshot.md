@@ -71,13 +71,13 @@ function read(){var s="side effect";console.log(s);return s}console.log(read());
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function read(){return console.log("side effect"),"side effect"}console.log(read());const msg="string";console.log(msg);console.log(msg);
+function read(){return console.log("side effect"),"side effect"}console.log(read());const msg="string";console.log(msg),console.log(msg);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function read(){return console.log("side effect"),"side effect"}console.log(read());const msg="string";console.log(msg);console.log(msg);
+function read(){return console.log("side effect"),"side effect"}console.log(read());const msg="string";console.log(msg),console.log(msg);
 ```
 
 ## prints {"mode":"copy"}: code

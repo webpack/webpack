@@ -132,7 +132,7 @@ var log=[];function picked(flag){flag&&log.push("one");flag||log.push("empty")}f
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function picked(o){o&&log.push("one");o||log.push("empty")}function looped(o){for(;o>0;)o--;return o}function called(o){o&&log.push("ran")&&log.push("after")}picked(!0);picked(0);called(!0);console.log(looped(3),log);
+var log=[];function picked(o){o&&log.push("one"),o||log.push("empty")}function looped(o){for(;0<o;)o--;return o}function called(o){o&&log.push("ran")&&log.push("after")}picked(!0),picked(0),called(!0),console.log(looped(3),log);
 ```
 
 ## prints {"mode":"copy"}: code

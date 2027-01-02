@@ -234,7 +234,7 @@ var log=console.log;var c=0;function missing(){(function(unused){(function(n){lo
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=console.log,c=0,getter;function missing(){c++,log(NaN,c)}missing(),missing();function constant(){c++,log(0,c)}constant(),constant(),log("extra"),log("extra");function nested(v){!function(p){getter=function(){return p=(p||0)+1}}(),log(getter(),v)}nested(1),nested(2),log(1),log(1);
+var log=console.log,c=0,getter;function missing(){c++;log(NaN,c)}missing();missing();function constant(){c++;log(0,c)}constant();constant();log("extra");log("extra");function nested(v){!function(p){getter=function(){return p=(p||0)+1}}();log(getter(),v)}nested(1);nested(2);log(1);log(1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

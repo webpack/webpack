@@ -171,7 +171,7 @@ var log=[];function note(value){log.push(JSON.stringify(value));return value}fun
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function note(n){return log.push(JSON.stringify(n)),n}function updated(n){var e={value:n};return note("updated"),n++,note([e,1]),n}function assigned(n){let e={value:n};return[(n=5,note({held:e})),n]}function member(n){var e=n.key;return n.key="after",note([e,1]),n.key}updated(1),assigned(2),member({key:"before"}),console.log(log.join());
+var log=[];function note(e){return log.push(JSON.stringify(e)),e}function updated(e){var l={value:e};return note("updated"),e++,note([l,1]),e}function assigned(e){let l={value:e};return[(e=5,note({held:l})),e]}function member(e){var l=e.key;return e.key="after",note([l,1]),e.key}updated(1),assigned(2),member({key:"before"}),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

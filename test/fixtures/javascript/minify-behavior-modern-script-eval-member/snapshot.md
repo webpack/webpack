@@ -93,19 +93,19 @@ var value=1;console.log(this.eval("value"),globalThis.eval("value"));console.log
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-var value=1;console.log(this.eval("value"),globalThis.eval("value"));console.log(Reflect.has(globalThis,"value"),Object.getOwnPropertyDescriptor(this,"value").value);let lexicalValue=1;var body="return lexicalValue";console.log(Function(body)());var café=2;console.log(Function("return café")());
+var value=1;console.log(this.eval("value"),globalThis.eval("value")),console.log(Reflect.has(globalThis,"value"),Object.getOwnPropertyDescriptor(this,"value").value);let lexicalValue=1;var body="return lexicalValue";console.log(Function(body)());var café=2;console.log(Function("return café")());
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var value=1;console.log(this.eval("value"),globalThis.eval("value"));console.log(Reflect.has(globalThis,"value"),Object.getOwnPropertyDescriptor(this,"value").value);let lexicalValue=1;var body="return lexicalValue";console.log(Function(body)());var café=2;console.log(Function("return café")());
+var value=1;console.log(this.eval("value"),globalThis.eval("value")),console.log(Reflect.has(globalThis,"value"),Object.getOwnPropertyDescriptor(this,"value").value);let lexicalValue=1;var body="return lexicalValue";console.log(Function(body)());var café=2;console.log(Function("return café")());
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-var value=1;console.log(this.eval("value"),globalThis.eval("value"));console.log(Reflect.has(globalThis,"value"),Object.getOwnPropertyDescriptor(this,"value").value);let lexicalValue=1;var body="return lexicalValue";console.log(Function(body)());var café=2;console.log(Function("return café")());
+var value=1;console.log(this.eval("value"),globalThis.eval("value")),console.log(Reflect.has(globalThis,"value"),Object.getOwnPropertyDescriptor(this,"value").value);let lexicalValue=1;var body="return lexicalValue";console.log(Function(body)());var café=2;console.log(Function("return café")());
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code

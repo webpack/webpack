@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "?e=n.read():0,console.log(\"after\"),{value:e}):e}({get enabled(){return",
+		"contains": "?l=c.read():0,console.log(\"after\"),{value:l}):l}({get enabled(){return",
 		"presets": [
 			"default"
 		],

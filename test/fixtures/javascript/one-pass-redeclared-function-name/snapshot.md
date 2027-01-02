@@ -146,7 +146,7 @@ console.log(1,2,"function",3);var x=9;console.log(typeof function x(a=x){var x;r
 ## prints {"mode":"minify","compress":{"keep_fnames":true},"mangle":{"keep_fnames":true}}: code
 
 ```
-console.log(1,2,"function",3);var x=9;console.log(typeof function x(t=x){var x;return t}(),function x(){"use strict";return 4}());
+console.log(1,2,"function",3);var x=9;console.log(typeof function x(n=x){var x;return n}(),function x(){"use strict";return 4}());
 ```
 
 ## prints {"mode":"copy"}: code

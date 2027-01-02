@@ -178,7 +178,7 @@ var b=7,y=8;if(0){var a=1,[x,y,z]=[2,3,4],b=5}console.log(a,x,y,z,b);function na
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var f;console.log(void 0,void 0,8,void 0,7);console.log(1,3,"ss",(f=1,++f));
+var f;console.log(void 0,void 0,8,void 0,7),console.log(1,3,"ss",(f=1,++f));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -36,3 +36,15 @@ function isUndefined(value) {
 	return typeof value === "undefined";
 }
 console.log(isUndefined(void 0), isUndefined({}));
+// A native constructor and a well-known symbol run nothing in a class unread,
+// and a name a pattern sets is read past its dead zone.
+function runsNothing(source) {
+	class Extended extends Error {}
+	class Keyed {
+		async *[Symbol.asyncIterator]() {}
+	}
+	let { env, list: [first] = [] } = source;
+	env;
+	first;
+}
+runsNothing({ env: 1, list: [2] });

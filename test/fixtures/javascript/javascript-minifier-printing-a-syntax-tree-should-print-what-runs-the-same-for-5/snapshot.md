@@ -69,7 +69,7 @@ let count=0;function invoke(){count+=1}function id(v){return v}id(invoke)();id(i
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false}: code
 
 ```
-let count=0;function invoke(){count+=1}function id(i){return i}id(invoke)(),id(invoke).call(),console.log(count);
+let count=0;function invoke(){count+=1}function id(n){return n}id(invoke)(),id(invoke).call(),console.log(count);
 ```
 
 ## prints {"mode":"copy"}: code

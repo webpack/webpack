@@ -74,7 +74,7 @@ function noop(){return}function read(load){let value=load();if(value!==undefined
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function noop(){}function read(e){let o=e();o!==void 0&&noop(o.key)}read(()=>({key:1})),read(()=>{});
+function noop(){}function read(e){let n=e();n!==void 0&&noop(n.key)}read(()=>({key:1})),read(()=>{});
 ```
 
 ## prints {"mode":"copy"}: code

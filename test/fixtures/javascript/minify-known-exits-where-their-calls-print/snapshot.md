@@ -114,12 +114,6 @@ console.log(returned(), other(), chained(), log.join());
 const log=[];function run(value){log.push(value)}function returned(){if(run("returned"),1)return 1;return 2}function other(){if(run("other"),0)return"a";else return"b"}function chained(){if(run("first"),0)return"a";if(run("second"),1)return"b";return"c"}console.log(returned(),other(),chained(),log.join());
 ```
 
-## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"format":{"comments":{"fixture":"dropsComments"}}}: code
-
-```
-let n=[];function o(o){n.push(o)}console.log((o("returned"),1),(o("other"),"b"),(o("first"),o("second"),"b"),n.join());
-```
-
 ## prints {"mode":"copy"}: code
 
 ```
@@ -143,4 +137,10 @@ function chained() {
 }
 console.log(returned(), other(), chained(), log.join());
 
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true,"format":{"comments":{"fixture":"dropsComments"}}}: code
+
+```
+let n=[];function r(r){n.push(r)}console.log((r("returned"),1),(r("other"),"b"),(r("first"),r("second"),"b"),n.join());
 ```

@@ -143,7 +143,7 @@ function same(value){return value!==1&&console.log("default"),value}function dif
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function same(t){return t!==1&&console.log("default"),t}function different(t){return t!==1?(console.log("default"),t):2}function changes(t){if(t!==1)t=4;return t}console.log(same(1),same(3),different(1),different(3),changes(1),changes(3));
+function same(e){return e!==1&&console.log("default"),e}function different(e){return e!==1?(console.log("default"),e):2}function changes(e){if(e!==1)e=4;return e}console.log(same(1),same(3),different(1),different(3),changes(1),changes(3));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
@@ -155,7 +155,7 @@ function same(value){return value!==1&&console.log("default"),value}function dif
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function a(a){return a!==1&&console.log("default"),a}function e(a){return a!==1?(console.log("default"),a):2}function u(a){if(a!==1)a=4;return a}console.log(a(1),a(3),e(1),e(3),u(1),u(3));
+function e(e){return e!==1&&console.log("default"),e}function a(e){return e!==1?(console.log("default"),e):2}function u(e){if(e!==1)e=4;return e}console.log(e(1),e(3),a(1),a(3),u(1),u(3));
 ```
 
 ## prints {"mode":"copy"}: code

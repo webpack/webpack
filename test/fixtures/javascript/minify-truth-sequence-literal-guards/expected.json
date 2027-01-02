@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ",s=(e.push(\"left\"),!1),n=(e.push(\"right\"),!1);console.log(JSON.stringi",
+		"contains": "s=(e.push(\"left\"),!1),n=(e.push(\"right\"),!1)",
 		"presets": [
 			"default"
 		],

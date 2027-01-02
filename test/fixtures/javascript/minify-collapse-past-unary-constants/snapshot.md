@@ -164,7 +164,7 @@ Program[0,501] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-!function(){var e=[];function t(t){return e.push(t),t.length>3}function n(t){e.push(JSON.stringify(t))}n({target:"Array",stat:!0,forced:!t("from")}),n({offset:-1,missing:void 0,kind:"number",forced:t("of")}),n({flag:!1,forced:t("keys")}),console.log(e.join())}();
+!function(){var e=[];function n(n){return e.push(n),n.length>3}function o(n){e.push(JSON.stringify(n))}o({target:"Array",stat:!0,forced:!n("from")}),o({offset:-1,missing:void 0,kind:"number",forced:n("of")}),o({flag:!1,forced:n("keys")}),console.log(e.join())}();
 ```
 
 ## prints {"mode":"copy"}: code

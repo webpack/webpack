@@ -244,7 +244,7 @@ var log=[];try{early()}catch(error){log.push(error.name)}let first=function(){lo
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var s=[];try{n()}catch(r){s.push(r.name)}let r=function(){s.push("first")};function n(){r()}n();try{e()}catch(r){s.push(r.name)}let t=()=>{s.push("second")};function e(){t()}e();function c(r){switch(r){case 0:let t=function(){s.push("third")};function n(){t()}case 1:try{n()}catch(e){s.push(e.name)}}}c(1);c(0);s.push("fourth");console.log(s.join());
+var o=[];try{n()}catch(r){o.push(r.name)}let r=function(){o.push("first")};function n(){r()}n();try{e()}catch(r){o.push(r.name)}let t=()=>{o.push("second")};function e(){t()}e();function c(r){switch(r){case 0:let t=function(){o.push("third")};function n(){t()}case 1:try{n()}catch(e){o.push(e.name)}}}c(1);c(0);o.push("fourth");console.log(o.join());
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"module":false,"sourceType":"module"}: code

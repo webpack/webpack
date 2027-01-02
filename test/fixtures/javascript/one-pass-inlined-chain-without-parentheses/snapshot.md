@@ -175,7 +175,7 @@ var box={inner:{size:2,read:function(){return this===box.inner}}},empty=null;fun
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var box={inner:{size:2,read:function(){return this===box.inner}}},empty=null;function get(t){return t?.inner}function sized(t){return t?.inner?.size}function withDefault(t,e=t?.inner?.size){return e}console.log(sized(box)+1,sized(empty)+1,get(box)?.size,get(empty)?.size,get(box).read(),withDefault(box),withDefault(empty),box?.inner?.size,!empty?.inner);
+var box={inner:{size:2,read:function(){return this===box.inner}}},empty=null;function get(e){return e?.inner}function sized(e){return e?.inner?.size}function withDefault(e,n=e?.inner?.size){return n}console.log(sized(box)+1,sized(empty)+1,get(box)?.size,get(empty)?.size,get(box).read(),withDefault(box),withDefault(empty),box?.inner?.size,!empty?.inner);
 ```
 
 ## prints {"mode":"copy"}: code

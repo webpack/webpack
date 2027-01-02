@@ -59,7 +59,7 @@ var a;(function setup(){a=function(){};console.log(typeof a)})();console.log(typ
 ## prints {"mode":"minify","compress":true,"mangle":false,"module":false}: code
 
 ```
-var a=function(){};console.log(typeof a);console.log(typeof a);
+var a=function(){};console.log(typeof a),console.log(typeof a);
 ```
 
 ## prints {"mode":"copy"}: code

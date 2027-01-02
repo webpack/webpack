@@ -29,5 +29,5 @@ throws: The keyword 'let' is reserved (1:0)
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"script"}: code
 
 ```
-let+"";(let)[0]+"";
+let+"",let[0]+"";
 ```

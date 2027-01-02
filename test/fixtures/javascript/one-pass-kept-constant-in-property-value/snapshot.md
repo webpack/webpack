@@ -72,13 +72,13 @@ const name=1,foo={name:name};const flag=!0,bar={a:flag};var pattern;({a:pattern}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const name=1,foo={name:1},flag=!0,bar={a:!0};var pattern;({a:pattern}=bar);console.log(foo.name,bar.a,pattern);
+const name=1,foo={name:1},flag=!0,bar={a:!0};var pattern;({a:pattern}=bar),console.log(foo.name,bar.a,pattern);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-const name=1,foo={name:1},flag=!0,bar={a:!0};var pattern;({a:pattern}=bar);console.log(foo.name,bar.a,pattern);
+const name=1,foo={name:1},flag=!0,bar={a:!0};var pattern;({a:pattern}=bar),console.log(foo.name,bar.a,pattern);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

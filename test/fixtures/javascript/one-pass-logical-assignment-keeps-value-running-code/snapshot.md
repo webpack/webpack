@@ -174,13 +174,13 @@ var log=[];function effect(name){return log.push(name),2}function or(a){var b=ef
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var n=[];function l(l){return n.push(l),2}function r(n){var r=l("or");return n||r}function e(n){var r=l("and");return n&&r}function o(n){var r=l("nullish");return n??r}function u(n){return n||3}console.log(r(1),r(0),e(1),e(0),o(1),o(null)),console.log(u(0),u(1),n.join(","));
+var n=[];function a(a){return n.push(a),2}function r(n){var r=a("or");return n||r}function e(n){var r=a("and");return n&&r}function o(n){var r=a("nullish");return n??r}function u(n){return n||3}console.log(r(1),r(0),e(1),e(0),o(1),o(null)),console.log(u(0),u(1),n.join(","));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"namedCurrentReturnData"}}: code
 
 ```
-var n=[];function l(l){return n.push(l),2}function r(n){var r=l("or");return n||r}function e(n){var r=l("and");return n&&r}function o(n){var r=l("nullish");return n??r}console.log(r(1),r(0),e(1),e(0),o(1),o(null)),console.log(3,1,n.join(","));
+var n=[];function a(a){return n.push(a),2}function r(n){var r=a("or");return n||r}function e(n){var r=a("and");return n&&r}function o(n){var r=a("nullish");return n??r}console.log(r(1),r(0),e(1),e(0),o(1),o(null)),console.log(3,1,n.join(","));
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"namedCurrentReturnData"}}: check

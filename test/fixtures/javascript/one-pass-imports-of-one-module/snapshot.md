@@ -121,7 +121,7 @@ import{first,second as renamed}from"./a.js";import base,{default as other,named}
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
-import{first as e,second as t}from"./a.js";import n,{default as r,named as i}from"./b.js";import o,*as a from"./c.js";import{listed as s}from"./c.js";import c from"./d.json"with{type:"json"};import{more}from"./d.json";console.log(e,t,n,r,i,a,o,s,c,more);
+import{first as o,second as r}from"./a.js";import m,{default as s,named as e}from"./b.js";import i,*as t from"./c.js";import{listed as a}from"./c.js";import j from"./d.json"with{type:"json"};import{more}from"./d.json";console.log(o,r,m,s,e,t,i,a,j,more);
 ```
 
 ## prints {"mode":"copy"}: code

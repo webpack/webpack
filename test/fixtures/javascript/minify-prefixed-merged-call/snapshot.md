@@ -76,13 +76,7 @@ function test(a,b){let wrapper=e=>e;return wrapper=e=>[`not`,e],wrapper(a?b:1)}c
 ## prints {"mode":"minify","module":false,"ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-function test(c,t){let n=c=>c;return n=c=>[`not`,c],n(c?t:1)}console.log(test(!0,`bad`),test(!1,`unused`));
-```
-
-## prints {"mode":"minify","module":false,"ecma":2020,"compress":false,"mangle":false}: code
-
-```
-function test(a,b){let wrapper=e=>e;return(wrapper=e=>["not",e],a)?wrapper(b):wrapper(1)}console.log(test(true,"bad"),test(false,"unused"));
+function test(t,e){let n=t=>t;return n=t=>[`not`,t],n(t?e:1)}console.log(test(!0,`bad`),test(!1,`unused`));
 ```
 
 ## prints {"mode":"copy"}: code
@@ -94,4 +88,10 @@ function test(a, b) {
 }
 console.log(test(true, "bad"), test(false, "unused"));
 
+```
+
+## prints {"mode":"minify","module":false,"ecma":2020,"compress":false,"mangle":false}: code
+
+```
+function test(a,b){let wrapper=e=>e;return(wrapper=e=>["not",e],a)?wrapper(b):wrapper(1)}console.log(test(true,"bad"),test(false,"unused"));
 ```

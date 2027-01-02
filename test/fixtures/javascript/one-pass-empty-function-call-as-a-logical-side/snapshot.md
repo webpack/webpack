@@ -140,7 +140,7 @@ var c=1,calls=[];function log(name){calls.push(name)}function run(x){function em
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"regionalBindings"}}: code
 
 ```
-var c=1,r=[];function n(c){r.push(c)}function o(r){return r>=0&&(c=0),r||(c=2),r&&(c=3),r&&(n("a"),n("b")),r&&(r>1?n("c"):n("d")),c}console.log(o(0),o(2),r);
+var c=1,l=[];function n(c){l.push(c)}function o(l){return 0<=l&&(c=0),l||(c=2),l&&(c=3),l&&(n("a"),n("b")),l&&(1<l?n("c"):n("d")),c}console.log(o(0),o(2),l);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"check":{"fixture":"regionalBindings"}}: check

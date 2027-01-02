@@ -90,7 +90,7 @@ var{c,d=1}={},[x]=[];function f(o=void 0,{b:d}={}){return[o,d]}console.log(c,d,x
 ## prints {"mode":"minify","ecma":2015,"compress":{},"mangle":{}}: code
 
 ```
-var{c,d=1}={},[x]=[];function f(a=void 0,{b}={}){return[a,b]}console.log(c,d,x,0,f());
+var{c,d=1}={},[x]=[];function f(o=void 0,{b}={}){return[o,b]}console.log(c,d,x,0,f());
 ```
 
 ## prints {"mode":"copy"}: code

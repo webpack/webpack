@@ -43,7 +43,7 @@ x=undefined;undefined=1;for(undefined in o);undefined++;
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=undefined;undefined=1;for(undefined in o);undefined++;
+x=undefined,undefined=1;for(undefined in o);undefined++;
 ```
 
 ## prints {"mode":"copy"}: code

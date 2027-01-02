@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e=0,t,n,r,i;e<3,console.log(e,t);var a=0;a<3,console.log(a,n,r),consol",
+		"contains": "r=0,o,a,e,n;r<3,console.log(r,o);var s=0;s<3,console.log(s,a,e),consol",
 		"presets": [
 			"default"
 		],
@@ -21,6 +21,6 @@
 		"presets": [
 			"default"
 		],
-		"why": "known gap: a comparison of a local folds to a constant only once the conversion it may run is ruled out, after its sequence is joined"
+		"why": "known gap: a comparison of a local stays by default, as converting an object may run code, and one left of a loop that always breaks only becomes a constant once another fold has printed"
 	}
 ]

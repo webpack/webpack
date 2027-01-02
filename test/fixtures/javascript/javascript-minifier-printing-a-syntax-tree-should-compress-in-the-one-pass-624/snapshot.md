@@ -105,7 +105,7 @@ function f(fn){var frame=c.get(fn);if(frame!==void 0)return frame;var control;g(
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(e){var t=c.get(e),n;return t===void 0?(g(n=h()),n):t}function k(){var e=g(),t;h(e,t);var n,r,[f]=e,i;use(n,r,f,i)}
+function f(r){var a=c.get(r),n;return a===void 0?(g(n=h()),n):a}function k(){var r=g(),a;h(r,a);var n,e,[f]=r,o;use(n,e,f,o)}
 ```
 
 ## prints {"mode":"copy"}: code

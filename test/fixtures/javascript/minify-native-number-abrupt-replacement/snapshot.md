@@ -90,18 +90,6 @@ var original=Number.prototype.toFixed;try{Number.prototype.toFixed=function(){re
 var original=Number.prototype.toFixed;try{Number.prototype.toFixed=function(){return`custom`},console.log(1.23.toFixed(-1)),console.log(`after-replacement`)}finally{Number.prototype.toFixed=original}
 ```
 
-## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":false,"module":false,"sourceType":"script"}: code
-
-```
-var original=Number.prototype.toFixed;try{Number.prototype.toFixed=function(){return"custom"},console.log(1.23.toFixed(-1)),console.log("after-replacement")}finally{Number.prototype.toFixed=original}
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":true,"module":true,"sourceType":"module"}: code
-
-```
-var f=Number.prototype.toFixed;try{Number.prototype.toFixed=function(){return"custom"},console.log(1.23.toFixed(-1)),console.log("after-replacement")}finally{Number.prototype.toFixed=f}
-```
-
 ## prints {"mode":"copy"}: code
 
 ```
@@ -112,4 +100,16 @@ try {
  console.log("after-replacement");
 } finally { Number.prototype.toFixed = original; }
 
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":false,"module":false,"sourceType":"script"}: code
+
+```
+var original=Number.prototype.toFixed;try{Number.prototype.toFixed=function(){return"custom"},console.log(1.23.toFixed(-1)),console.log("after-replacement")}finally{Number.prototype.toFixed=original}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":false},"mangle":true,"module":true,"sourceType":"module"}: code
+
+```
+var o=Number.prototype.toFixed;try{Number.prototype.toFixed=function(){return"custom"},console.log(1.23.toFixed(-1)),console.log("after-replacement")}finally{Number.prototype.toFixed=o}
 ```

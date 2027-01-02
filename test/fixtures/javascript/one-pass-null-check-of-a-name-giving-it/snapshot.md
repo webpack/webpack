@@ -182,7 +182,7 @@ function defined(value){return value??!1}function missing(value){return value??!
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020}: code
 
 ```
-function defined(s){return s??!1}function missing(s){return s??!0}function written(s){return s??!1}function strict(s){return s??!1}function nested(s,e){return e||s!=null&&s}function tested(s){return s?`yes`:`no`}var values=[null,void 0,0,``,`set`,2];console.log(values.map(defined),values.map(missing),values.map(written),values.map(strict),values.map(s=>nested(s,0)),values.map(tested));
+function defined(n){return n??!1}function missing(n){return n??!0}function written(n){return n??!1}function strict(n){return n??!1}function nested(n,e){return e||n!=null&&n}function tested(n){return n?`yes`:`no`}var values=[null,void 0,0,``,`set`,2];console.log(values.map(defined),values.map(missing),values.map(written),values.map(strict),values.map(n=>nested(n,0)),values.map(tested));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

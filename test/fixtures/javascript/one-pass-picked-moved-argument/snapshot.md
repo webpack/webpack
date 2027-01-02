@@ -272,7 +272,7 @@ function pick(obj){return obj.bar()}console.log(pick({bar:function(){return 2}})
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code
 
 ```
-console.log(2);var e=0;console.log(e++,e);console.log((console.log("first"),3));console.log({get:function(){return this.value},value:4}.get());console.log({get bar(){return console.log("getter"),function(){return 5}}}.bar());console.log({__proto__:{bar:function(){return 6}}}.bar());
+console.log(2);var n=0;console.log(n++,n);console.log((console.log("first"),3));console.log({get:function(){return this.value},value:4}.get());console.log({get bar(){return console.log("getter"),function(){return 5}}}.bar());console.log({__proto__:{bar:function(){return 6}}}.bar());
 ```
 
 ## prints {"mode":"copy"}: code

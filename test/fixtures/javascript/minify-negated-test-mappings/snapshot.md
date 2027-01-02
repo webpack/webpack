@@ -160,7 +160,7 @@ function select(key,isProto,hasOwnProperty,object){if(key!="constructor"||!isPro
 ## prints {"mode":"minify","mangle":true}: code
 
 ```
-function select(e,t,o,h){if(e!="constructor"||!t&&o.call(h,e))for(var r=0;r<2;r++)console.log(e,r)}function repeat(e,t){if(e&&!e(t))for(var o=0;o<2;o++)console.log(t,o)}select("name",!1,Object.prototype.hasOwnProperty,{}),select("constructor",!1,Object.prototype.hasOwnProperty,{}),repeat(function(e){return e<2},0),repeat(null,0);
+function select(e,t,o,n){if("constructor"!=e||!t&&o.call(n,e))for(var r=0;2>r;r++)console.log(e,r)}function repeat(e,t){if(e&&!e(t))for(var o=0;2>o;o++)console.log(t,o)}select("name",!1,Object.prototype.hasOwnProperty,{});select("constructor",!1,Object.prototype.hasOwnProperty,{});repeat(function(e){return 2>e},0);repeat(null,0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

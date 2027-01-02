@@ -213,7 +213,7 @@ for(var i=0;i<3;i++){console.log(i);continue;var z=i}console.log(z);(function(){
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-for(var i=0;3>i;i++){console.log(i);var z}console.log(z);console.log(void 0);var k=0;do{k++;var w;3>k||console.log("k",k)}while(5>k);console.log(w);outer:for(var a=0;2>a;a++)for(var c=0;2>c;c++){console.log(a,c);continue outer;var y}console.log(y);for(var n=0;2>n;)n++,console.log(n);
+for(var i=0;3>i;i++){console.log(i);var z}console.log(z),console.log(void 0);var k=0;do{k++;var w;3>k||console.log("k",k)}while(5>k);console.log(w);outer:for(var a=0;2>a;a++)for(var c=0;2>c;c++){console.log(a,c);continue outer;var y}console.log(y);for(var n=0;2>n;)n++,console.log(n);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

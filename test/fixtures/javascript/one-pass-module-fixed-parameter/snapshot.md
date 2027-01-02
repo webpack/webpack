@@ -187,7 +187,7 @@ let obj={eq:function(jqLite,index){return jqLite(index>=0?this[index]:this[this.
 ## prints {"mode":"minify","module":false,"compress":{},"mangle":true}: code
 
 ```
-let c={eq:function(c,n){return c(n>=0?this[n]:this[this.length+n])}};function n(c,n){return arguments[0]=function(){console.log("replacement")},c(n>=0?1:2)}console.log(c.eq(function(c){return console.log("call",c),c},{valueOf:function(){return console.log("convert"),0}})),console.log(n(function(c){return console.log("parameter",c),c},console.index));export{c as obj,n as moduleArguments};
+let e={eq:function(e,n){return e(n>=0?this[n]:this[this.length+n])}};function n(e,n){return arguments[0]=function(){console.log("replacement")},e(n>=0?1:2)}console.log(e.eq(function(e){return console.log("call",e),e},{valueOf:function(){return console.log("convert"),0}})),console.log(n(function(e){return console.log("parameter",e),e},console.index));export{e as obj,n as moduleArguments};
 ```
 
 ## prints {"mode":"copy"}: code

@@ -173,7 +173,7 @@ console.log(known(), log);
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-"use strict";var log=[];log.push("default"),log.push("two"),function(){switch(1){case e:function e(){}break;default:log.push(typeof e)}}(),console.log(1,log);
+"use strict";var log=[];log.push("default"),log.push("two"),function(){switch(1){case a:function a(){}break;default:log.push(typeof a)}}(),console.log(1,log);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -5,11 +5,11 @@
 		"presets": [
 			"default"
 		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+		"why": "known bug: character-frequency ranking changes after compression, so remangling selects different names."
 	},
 	{
 		"relation": "second pass",
-		"contains": "var n=(t(),null);console.log(n,s.join());console.log(r());console.log(",
+		"contains": ";console.log((n(),\"x\"));console.log((n(),l(),!0));var e=(l(),null);con",
 		"presets": [
 			"default"
 		],

@@ -121,7 +121,7 @@ Program[0,393] sourceType="module"
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-!function(){"use strict";var e=[];Object.defineProperty(Function.prototype,"minifyTag",{set:function(t){e.push(t)},configurable:!0}),function(){}.minifyTag="set",delete Function.prototype.minifyTag,console.log(e.join(" "))}();
+!function(){"use strict";var n=[];Object.defineProperty(Function.prototype,"minifyTag",{set:function(e){n.push(e)},configurable:!0}),function(){}.minifyTag="set",delete Function.prototype.minifyTag,console.log(n.join(" "))}();
 ```
 
 ## prints {"mode":"copy"}: code

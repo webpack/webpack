@@ -132,25 +132,25 @@ var values=["value"];function index(value){return values.indexOf(value)}function
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var values=["value"];function index(value){return values.indexOf(value)}function unused(value){return index(value)}function search(value){return index(value)}function read(index){return values[index]}function lookup(value){return read(search(value))}function visible(value){return values.includes(value)}function kept(value){return visible(value)}console.log(lookup("value"));console.log(kept("missing"));
+var values=["value"];function index(value){return values.indexOf(value)}function unused(value){return index(value)}function search(value){return index(value)}function read(index){return values[index]}function lookup(value){return read(search(value))}function visible(value){return values.includes(value)}function kept(value){return visible(value)}console.log(lookup("value")),console.log(kept("missing"));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var values=["value"];function index(o){return values.indexOf(o)}function unused(o){return index(o)}function search(o){return index(o)}function read(o){return values[o]}function lookup(o){return read(search(o))}function visible(o){return values.includes(o)}function kept(o){return visible(o)}console.log(lookup("value"));console.log(kept("missing"));
+var values=["value"];function index(e){return values.indexOf(e)}function unused(e){return index(e)}function search(e){return index(e)}function read(e){return values[e]}function lookup(e){return read(search(e))}function visible(e){return values.includes(e)}function kept(e){return visible(e)}console.log(lookup("value")),console.log(kept("missing"));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var values=["value"];console.log(values[values.indexOf("value")]);console.log(values.includes("missing"));
+var values=["value"];console.log(values[values.indexOf("value")]),console.log(values.includes("missing"));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var e=["value"];console.log(e[e.indexOf("value")]);console.log(e.includes("missing"));
+var e=["value"];console.log(e[e.indexOf("value")]),console.log(e.includes("missing"));
 ```
 
 ## prints {"mode":"copy"}: code

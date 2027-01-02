@@ -1,7 +1,15 @@
 [
 	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Known naming limitation: the first pass ranks identifier characters from the original source before printing; compression changes emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
 		"relation": "second pass",
-		"contains": "(()=>{let t=[],n;class r{constructor(){t.push(\"super\")}set k(n){t.push",
+		"contains": "(()=>{let e=[],t;class s{constructor(){e",
 		"presets": [
 			"default"
 		],

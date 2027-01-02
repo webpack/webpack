@@ -360,7 +360,7 @@ var object={a:1,b:2};console.log(object.a,object.b);console.log(object.b);consol
 ## prints {"mode":"minify","compress":{"defaults":false,"hoist_props":true,"reduce_funcs":true,"reduce_vars":true,"toplevel":true,"unused":true},"mangle":true}: code
 
 ```
-var object={a:1,b:2};console.log(object.a,object.b);console.log(object.b);console.log(object[{toString:()=>(console.log("key"),"a")}]);try{let e=object[t],t="a";console.log(e,t)}catch(e){console.log(e.name)}var mutable={a:4};console.log((console.log(mutable.a++),console.log(delete mutable.a),mutable.a));var accessor={get a(){console.log("get");return 5}};console.log(accessor.a);var inherited={};Object.prototype.a="inherited";console.log(inherited.a);delete Object.prototype.a;try{console.log(e.a)}catch(e){console.log(e.name)}var e={a:6};console.log(e.a);
+var object={a:1,b:2};console.log(object.a,object.b);console.log(object.b);console.log(object[{toString:()=>(console.log("key"),"a")}]);try{let e=object[o],o="a";console.log(e,o)}catch(e){console.log(e.name)}var mutable={a:4};console.log((console.log(mutable.a++),console.log(delete mutable.a),mutable.a));var accessor={get a(){console.log("get");return 5}};console.log(accessor.a);var inherited={};Object.prototype.a="inherited";console.log(inherited.a);delete Object.prototype.a;try{console.log(e.a)}catch(e){console.log(e.name)}var e={a:6};console.log(e.a);
 ```
 
 ## prints {"mode":"copy"}: code

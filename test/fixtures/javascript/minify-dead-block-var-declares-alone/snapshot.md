@@ -358,7 +358,7 @@ if(console.log(2,2,void 0,3,3,4),0)var readFirst;if(console.log(readFirst),readF
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-if(console.log(2,2,void 0,3,3,4),0)var o;if(console.log(o),o=2,0)var r;if(r+=2,console.log(o,r,void 0),0){var t;function n(){return t}}t=2,console.log(t,typeof n),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(e){var e=3;console.log(e)}console.log(typeof e),console.log(2);
+if(console.log(2,2,void 0,3,3,4),0)var e;if(console.log(e),e=2,0)var o;if(o+=2,console.log(e,o,void 0),0){var r;function l(){return r}}r=2,console.log(r,typeof l),console.log("else"),console.log(2,2),console.log("runs"),console.log(2);try{throw 1}catch(s){var s=3;console.log(s)}console.log(typeof s),console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{},"mangle":false,"map":true}: code
@@ -867,13 +867,13 @@ if(console.log(2,2,void 0,3,3,4),0)var readFirst;if(console.log(readFirst),readF
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
 
 ```
-if(console.log(2,2,void 0,3,3,4),0)var t;if(console.log(t),t=2,0)var e;e+=2;console.log(t,e,void 0);console.log(2,typeof declared);console.log("else");console.log(2,2);console.log("runs");console.log(2);try{throw 1}catch(d){var d=3;console.log(d)}console.log(typeof d);console.log(2);
+if(console.log(2,2,void 0,3,3,4),0)var e;if(console.log(e),e=2,0)var o;o+=2;console.log(e,o,void 0);console.log(2,typeof declared);console.log("else");console.log(2,2);console.log("runs");console.log(2);try{throw 1}catch(f){var f=3;console.log(f)}console.log(typeof f);console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true,"map":true}: code
 
 ```
-if(console.log(2,2,void 0,3,3,4),0)var t;if(console.log(t),t=2,0)var e;e+=2;console.log(t,e,void 0);console.log(2,typeof declared);console.log("else");console.log(2,2);console.log("runs");console.log(2);try{throw 1}catch(d){var d=3;console.log(d)}console.log(typeof d);console.log(2);
+if(console.log(2,2,void 0,3,3,4),0)var e;if(console.log(e),e=2,0)var o;o+=2;console.log(e,o,void 0);console.log(2,typeof declared);console.log("else");console.log(2,2);console.log("runs");console.log(2);try{throw 1}catch(f){var f=3;console.log(f)}console.log(typeof f);console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true,"map":true}: map
@@ -889,20 +889,20 @@ if(console.log(2,2,void 0,3,3,4),0)var t;if(console.log(t),t=2,0)var e;e+=2;cons
 1:30 4), <- 18:12
 1:33 0) <- 20:4
 1:35 var  <- 20:7
-1:39 t; <- 20:11 readFirst
+1:39 e; <- 20:11 readFirst
 1:41 if( <- 23:0
 1:44 console.log( <- 21:0 console
-1:56 t), <- 21:12 readFirst
-1:59 t= <- 22:0 readFirst
+1:56 e), <- 21:12 readFirst
+1:59 e= <- 22:0 readFirst
 1:61 2, <- 22:12
 1:63 0) <- 23:4
 1:65 var  <- 23:7
-1:69 e; <- 23:11 added
-1:71 e+= <- 24:0 added
+1:69 o; <- 23:11 added
+1:71 o+= <- 24:0 added
 1:74 2; <- 24:9
 1:76 console.log( <- 26:0 console
-1:88 t, <- 26:12 readFirst
-1:90 e, <- 26:23 added
+1:88 e, <- 26:12 readFirst
+1:90 o, <- 26:23 added
 1:92 void 0); <- 26:30
 1:100 console.log( <- 35:0 console
 1:112 2, <- 34:9
@@ -922,15 +922,15 @@ if(console.log(2,2,void 0,3,3,4),0)var t;if(console.log(t),t=2,0)var e;e+=2;cons
 1:207 throw  <- 55:1
 1:213 1} <- 55:7
 1:215 catch( <- 56:2
-1:221 d){ <- 56:9 caught
+1:221 f){ <- 56:9 caught
 1:224 var  <- 57:8
-1:228 d= <- 57:12 caught
+1:228 f= <- 57:12 caught
 1:230 3; <- 58:10
 1:232 console.log( <- 59:1 console
-1:244 d)} <- 59:13 caught
+1:244 f)} <- 59:13 caught
 1:247 console.log( <- 61:0 console
 1:259 typeof  <- 61:12
-1:266 d); <- 61:19 caught
+1:266 f); <- 61:19 caught
 1:269 console.log( <- 65:1 console
 1:281 2); <- 64:9
 ```
@@ -1003,7 +1003,7 @@ if(console.log(2,2,void 0,3,3,4),0)var readFirst;if(console.log(readFirst),readF
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"map":true}: code
 
 ```
-if(console.log(2,2,void 0,3,3,4),0)var t;if(console.log(t),t=2,0)var e;e+=2;console.log(t,e,void 0);console.log(2,typeof declared);console.log("else");console.log(2,2);console.log("runs");console.log(2);try{throw 1}catch(d){var d=3;console.log(d)}console.log(typeof d);console.log(2);
+if(console.log(2,2,void 0,3,3,4),0)var e;if(console.log(e),e=2,0)var o;o+=2;console.log(e,o,void 0);console.log(2,typeof declared);console.log("else");console.log(2,2);console.log("runs");console.log(2);try{throw 1}catch(f){var f=3;console.log(f)}console.log(typeof f);console.log(2);
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":true,"compress":{},"mangle":true,"map":true}: map
@@ -1019,20 +1019,20 @@ if(console.log(2,2,void 0,3,3,4),0)var t;if(console.log(t),t=2,0)var e;e+=2;cons
 1:30 4), <- 18:12
 1:33 0) <- 20:4
 1:35 var  <- 20:7
-1:39 t; <- 20:11 readFirst
+1:39 e; <- 20:11 readFirst
 1:41 if( <- 23:0
 1:44 console.log( <- 21:0 console
-1:56 t), <- 21:12 readFirst
-1:59 t= <- 22:0 readFirst
+1:56 e), <- 21:12 readFirst
+1:59 e= <- 22:0 readFirst
 1:61 2, <- 22:12
 1:63 0) <- 23:4
 1:65 var  <- 23:7
-1:69 e; <- 23:11 added
-1:71 e+= <- 24:0 added
+1:69 o; <- 23:11 added
+1:71 o+= <- 24:0 added
 1:74 2; <- 24:9
 1:76 console.log( <- 26:0 console
-1:88 t, <- 26:12 readFirst
-1:90 e, <- 26:23 added
+1:88 e, <- 26:12 readFirst
+1:90 o, <- 26:23 added
 1:92 void 0); <- 26:30
 1:100 console.log( <- 35:0 console
 1:112 2, <- 34:9
@@ -1052,15 +1052,15 @@ if(console.log(2,2,void 0,3,3,4),0)var t;if(console.log(t),t=2,0)var e;e+=2;cons
 1:207 throw  <- 55:1
 1:213 1} <- 55:7
 1:215 catch( <- 56:2
-1:221 d){ <- 56:9 caught
+1:221 f){ <- 56:9 caught
 1:224 var  <- 57:8
-1:228 d= <- 57:12 caught
+1:228 f= <- 57:12 caught
 1:230 3; <- 58:10
 1:232 console.log( <- 59:1 console
-1:244 d)} <- 59:13 caught
+1:244 f)} <- 59:13 caught
 1:247 console.log( <- 61:0 console
 1:259 typeof  <- 61:12
-1:266 d); <- 61:19 caught
+1:266 f); <- 61:19 caught
 1:269 console.log( <- 65:1 console
 1:281 2); <- 64:9
 ```

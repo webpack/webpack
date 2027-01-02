@@ -66,7 +66,7 @@ function f(Math){Math.abs=g;h(Math)}Math.prototype.abs=k;y=1;x=Math.abs(-1);
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(e){e.abs=g,h(e)}Math.prototype.abs=k,y=1,x=1;
+function f(a){a.abs=g,h(a)}Math.prototype.abs=k,y=1,x=1;
 ```
 
 ## prints {"mode":"copy"}: code

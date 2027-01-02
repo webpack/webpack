@@ -99,6 +99,26 @@ let a=1;export{a};let b=2;export{b};let c=3;export{c};export function bump(){a++
 let a=1;export{a,b,c};let b=2,c=3;export function bump(){a++,b+=2,c+=3}console.log(a,b,c),bump(),console.log(a,b,c);
 ```
 
+## prints {"mode":"copy"}: code
+
+```
+let a = 1;
+export { a };
+let b = 2;
+export { b };
+let c = 3;
+export { c };
+export function bump() {
+	a++;
+	b += 2;
+	c += 3;
+}
+console.log(a, b, c);
+bump();
+console.log(a, b, c);
+
+```
+
 ## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"module","module":true,"ecma":2015,"map":true}: code
 
 ```
@@ -137,24 +157,4 @@ let a=1;export{a,b,c};let b=2,c=3;export function bump(){a++,b+=2,c+=3}console.l
 1:109 a, <- 14:12 a
 1:111 b, <- 14:15 b
 1:113 c); <- 14:18 c
-```
-
-## prints {"mode":"copy"}: code
-
-```
-let a = 1;
-export { a };
-let b = 2;
-export { b };
-let c = 3;
-export { c };
-export function bump() {
-	a++;
-	b += 2;
-	c += 3;
-}
-console.log(a, b, c);
-bump();
-console.log(a, b, c);
-
 ```

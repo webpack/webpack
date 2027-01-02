@@ -1,15 +1,15 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only",
+		"contains": "rename-only:",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+		"why": "Known rename-only difference: character frequencies are ranked from each source before its one-pass reductions. Reparsing the printed code changes that ranking and binding names while leaving the remaining syntax unchanged."
 	},
 	{
 		"relation": "second pass",
-		"contains": "o,e){return typeof e}()instanceof Promise),console.log(\"generator\",fun",
+		"contains": "o,e){return typeof e}()instanceof Promise),console.log(\"gene",
 		"presets": [
 			"default"
 		],

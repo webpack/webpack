@@ -351,13 +351,13 @@ for(var calls=[],_loop=function(o){if(o===1)return 1;var r=o*2;calls.push(functi
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-for(var r=[],f=function(f){if(f===1)return 1;var o=f*2;r.push(function(){return[f,o++,o].join()})},o=0,a=3;o<a;o++)f(o);console.log(`deep`);console.log(`inner`);console.log(`case`);console.log(`default`);for(var e=0;e<3;)!function(){var f,o=e++;if(o)f=o;r.push(function(){return String(f)})}();console.log(r.map(function(r){return r()}).join(`|`),function(){for(var r,f=0;f<5;f++)if(r=function(r){var v=function(){return r};if(v()===3)return{v}}(f))return r.v}()());try{throw 1}catch(r){console.log(2,r)}
+for(var r=[],n=function(n){if(n===1)return 1;var o=n*2;r.push(function(){return[n,o++,o].join()})},o=0,a=3;o<a;o++)n(o);console.log(`deep`);console.log(`inner`);console.log(`case`);console.log(`default`);for(var e=0;e<3;)!function(){var n,o=e++;if(o)n=o;r.push(function(){return String(n)})}();console.log(r.map(function(r){return r()}).join(`|`),function(){for(var r,n=0;n<5;n++)if(r=function(r){var v=function(){return r};if(v()===3)return{v}}(n))return r.v}()());try{throw 1}catch(r){console.log(2,r)}
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code
 
 ```
-for(var calls=[],_loop=function(i){if(i===1)return 1;var j=i*2;calls.push(function(){return[i,j++,j].join()})},i=0,n=3;i<n;i++)_loop(i);var _calls="inner",_calls2="deep";console.log(_calls2);console.log(_calls);var find=function(){for(var _ret,_i=0;_i<5;_i++)if(_ret=function(_i){var read=function(){return _i};if(read()===3)return{v:read}}(_i))return _ret.v},_x="case";console.log(_x);var x="default";console.log(x);for(var loop=0,_loop3=function(){var fresh,k=loop++;if(k)fresh=k;calls.push(function(){return String(fresh)})};loop<3;)_loop3();console.log(calls.map(function(call){return call()}).join("|"),find()());try{throw 1}catch(e){var f=e,_e=2;console.log(_e,f)}
+for(var calls=[],_loop=function(i){if(i===1)return 1;var j=i*2;calls.push(function(){return[i,j++,j].join()})},i=0,n=3;i<n;i++)_loop(i);var _calls="inner",_calls2="deep";console.log(_calls2),console.log(_calls);var find=function(){for(var _ret,_i=0;_i<5;_i++)if(_ret=function(_i){var read=function(){return _i};if(read()===3)return{v:read}}(_i))return _ret.v},_x="case";console.log(_x);var x="default";console.log(x);for(var loop=0,_loop3=function(){var fresh,k=loop++;if(k)fresh=k;calls.push(function(){return String(fresh)})};loop<3;)_loop3();console.log(calls.map(function(call){return call()}).join("|"),find()());try{throw 1}catch(e){var f=e,_e=2;console.log(_e,f)}
 ```
 
 ## prints {"mode":"copy"}: code

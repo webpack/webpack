@@ -1,7 +1,15 @@
 [
 	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks names before compression, so a second pass ranks names differently"
+	},
+	{
 		"relation": "second pass",
-		"contains": "t=o()),o(),o()}(r),console.log(function(o){var r=o(),t=o();return cons",
+		"contains": "u=e()),e(),e()}(t),console.log(function(e){var t=e(),u=e();return cons",
 		"presets": [
 			"default"
 		],

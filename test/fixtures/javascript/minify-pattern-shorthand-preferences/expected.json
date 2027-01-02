@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "c,...n}={w:8,x:3,y:4},a;console.log(c,n);let{w,...e}={w:9,x:5,y:6};con",
+		"contains": "w}={w:8,x:3,y:4},s;console.log(c,w);let{w:n,...e}={w:9,x:5,y:6};consol",
 		"presets": [
 			"default"
 		],

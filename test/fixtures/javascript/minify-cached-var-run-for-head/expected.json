@@ -1,7 +1,15 @@
 [
 	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Joining the cached declarations into the loop removes fixed var keywords. The next mangling pass ranks those changed character frequencies differently."
+	},
+	{
 		"relation": "second pass",
-		"contains": "e=n[o]+e,i+=e;return r[0]=e,r[1]=i,r}",
+		"contains": "d=s[e]+d,n+=d;return t[0]=d,t[1]=n,t}",
 		"presets": [
 			"default"
 		],

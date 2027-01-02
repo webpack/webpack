@@ -99,6 +99,27 @@ function check(){var calls=0;if(++calls,false){if(calls)var unused=console.log("
 function check(){var calls=0,unused;return++calls,[calls,unused]}function live(){var calls=0;if(++calls,1)if(calls)var used="live";return used}console.log(check(),live());
 ```
 
+## prints {"mode":"copy"}: code
+
+```
+function check() {
+	var calls = 0;
+	if ((++calls, false)) {
+		if (calls) var unused = console.log("unreachable");
+	}
+	return [calls, unused];
+}
+function live() {
+	var calls = 0;
+	if ((++calls, true)) {
+		if (calls) var used = "live";
+	}
+	return used;
+}
+console.log(check(), live());
+
+```
+
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
@@ -120,7 +141,7 @@ console.log(function(){var calls=0,unused;return++calls,[calls,unused]}(),functi
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module"}: code
 
 ```
-console.log(function(){var n=0,e;return++n,[n,e]}(),function(){var n=0;if(++n,1)if(n)var e="live";return e}());
+console.log(function(){var l=0,e;return++l,[l,e]}(),function(){var l=0;if(++l,1)if(l)var e="live";return e}());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"compress":{"dead_code":false},"mangle":false}: code
@@ -133,25 +154,4 @@ function check(){var calls=0;if(++calls,0)if(calls)var unused=console.log("unrea
 
 ```
 console.log(function(){var calls=0;if(++calls,0)if(calls)var unused=console.log("unreachable");return[calls,unused]}(),function(){var calls=0;if(++calls,1)if(calls)var used="live";return used}());
-```
-
-## prints {"mode":"copy"}: code
-
-```
-function check() {
-	var calls = 0;
-	if ((++calls, false)) {
-		if (calls) var unused = console.log("unreachable");
-	}
-	return [calls, unused];
-}
-function live() {
-	var calls = 0;
-	if ((++calls, true)) {
-		if (calls) var used = "live";
-	}
-	return used;
-}
-console.log(check(), live());
-
 ```

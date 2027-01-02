@@ -92,7 +92,7 @@ var result=function(){function Unused(){}Unused.prototype.disposable=function(){
 ## prints {"compress":{},"mangle":false,"module":false,"sourceType":"script","mode":"minify"}: code
 
 ```
-var result;console.log(result);console.log("rhs");
+var result;console.log(result),console.log("rhs");
 ```
 
 ## prints {"compress":{"pristineGlobals":false},"mangle":false,"module":false,"sourceType":"script","mode":"minify"}: code
@@ -126,7 +126,7 @@ var result=function(){function Unused(){
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
 
 ```
-var result;console.log(result);console.log("rhs");
+var result;console.log(result),console.log("rhs");
 ```
 
 ## prints {"mode":"copy"}: code

@@ -228,7 +228,7 @@ var object={p:1,nan:NaN,f:function(value){return value*10}};console.log(!0,!0,ob
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var object={p:1,nan:NaN,f:function(value){return value*10}};console.log(object.p===object.p,object.nan!==object.nan,object.f===object.f,object.f(2));var calls=0,tricky={get p(){return calls++%2?1:"1"}};console.log(tricky.p===tricky.p,tricky.p!==tricky.p);var unset;try{console.log(later.p===later.p)}catch(e){console.log(e.name)}var later={p:2};function read(value){return value.p===value.p}console.log(later.p===later.p,unset===unset);console.log(read({p:3}));
+var object={p:1,nan:NaN,f:function(value){return value*10}};console.log(object.p===object.p,object.nan!==object.nan,object.f===object.f,object.f(2));var calls=0,tricky={get p(){return calls++%2?1:"1"}};console.log(tricky.p===tricky.p,tricky.p!==tricky.p);var unset;try{console.log(later.p===later.p)}catch(e){console.log(e.name)}var later={p:2};function read(value){return value.p===value.p}console.log(later.p===later.p,unset===unset),console.log(read({p:3}));
 ```
 
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code

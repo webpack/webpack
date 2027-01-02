@@ -302,7 +302,7 @@ function read(source){return source.inner?.value}function called(source){return 
 ## prints {"mode":"minify","compress":{},"format":{"ecma":2020}}: code
 
 ```
-function read(l){return l.inner?.value}function called(l){return l.make()?.call(l)}function loose(l){return l.inner?.value}function argument(l){console.log(`argument`,l.inner?.value)}function again(l){var e;return[(e=l.inner)?.value,e]}function method(l){return(0,l.method)?.()}var full={inner:{value:1},make(){return function(){return this===full}},method(){return this}},empty={inner:null,make:()=>{},method:void 0};for(let l of[full,empty])argument(l),console.log(read(l),called(l),loose(l)),console.log(again(l),method(l)===full);
+function read(n){return n.inner?.value}function called(n){return n.make()?.call(n)}function loose(n){return n.inner?.value}function argument(n){console.log(`argument`,n.inner?.value)}function again(n){var e;return[(e=n.inner)?.value,e]}function method(n){return(0,n.method)?.()}var full={inner:{value:1},make(){return function(){return this===full}},method(){return this}},empty={inner:null,make:()=>{},method:void 0};for(let n of[full,empty])argument(n),console.log(read(n),called(n),loose(n)),console.log(again(n),method(n)===full);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"format":{"ecma":2020},"mangle":false}: code

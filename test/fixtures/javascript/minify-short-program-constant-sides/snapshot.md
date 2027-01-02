@@ -276,7 +276,7 @@ const log=[],walk=l=>{for(;null===l.sibling;){if(null===l.return)return"top";l=l
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],walk=node=>{for(;null===node.sibling;){if(null===node.return)return"top";node=node.return}return null===node.child||null===node.sibling.child?"leaf":node.tag!==5&&node.tag!==6?node.tag===18:node.tag<6};log.push(walk({sibling:null,return:null}));log.push(walk({sibling:{child:null},child:{}}));log.push(walk({sibling:{child:{}},child:{},tag:18}));log.push(walk({sibling:{child:{}},child:{},tag:5}));const kinds=(value,find)=>["string"==typeof value,"function"==typeof value.at,"u"<typeof find("a)"),null===find("a\"b'"),null===/[)"]/.exec(value),new Date(0).getTime()===0,`${value}`=="text",value?.length===4];log.push(kinds("text",key=>key==="a)"?void 0:null).join());module.exports=log;
+const log=[],walk=node=>{for(;null===node.sibling;){if(null===node.return)return"top";node=node.return}return null===node.child||null===node.sibling.child?"leaf":5!==node.tag&&6!==node.tag?18===node.tag:6>node.tag};log.push(walk({sibling:null,return:null})),log.push(walk({sibling:{child:null},child:{}})),log.push(walk({sibling:{child:{}},child:{},tag:18})),log.push(walk({sibling:{child:{}},child:{},tag:5}));const kinds=(value,find)=>["string"==typeof value,"function"==typeof value.at,"u"<typeof find("a)"),null===find("a\"b'"),null===/[)"]/.exec(value),0===new Date(0).getTime(),`${value}`=="text",value?.length===4];log.push(kinds("text",key=>key==="a)"?void 0:null).join()),module.exports=log;
 ```
 
 ## prints {"mode":"minify","compress":{"comparisons":false,"conditionals":false,"sequences":false},"mangle":false}: code

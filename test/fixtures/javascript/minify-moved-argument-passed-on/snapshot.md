@@ -272,7 +272,7 @@ function track(value){return order.push(value),{value:value}}var order=[];global
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{}}: code
 
 ```
-function track(r){return order.push(r),{value:r}}var order=[];globalThis.place=function(r,i){return[i.corner,r]},globalThis.collapsed=function(r){return[[[r.x]]]},globalThis.wrapped=function(r){return(r=>[{x:r,y:r}])(track(r))},globalThis.later=function(r){return function(r){return track({x:r,y:r})}(track(r.x))},console.log(JSON.stringify([globalThis.place(1,{corner:2}),globalThis.collapsed({x:4}),globalThis.wrapped(5),globalThis.later({x:6}),order]));
+function track(r){return order.push(r),{value:r}}var order=[];globalThis.place=function(r,o){return[o.corner,r]},globalThis.collapsed=function(r){return[[[r.x]]]},globalThis.wrapped=function(r){return(r=>[{x:r,y:r}])(track(r))},globalThis.later=function(r){return function(r){return track({x:r,y:r})}(track(r.x))},console.log(JSON.stringify([globalThis.place(1,{corner:2}),globalThis.collapsed({x:4}),globalThis.wrapped(5),globalThis.later({x:6}),order]));
 ```
 
 ## prints {"mode":"copy"}: code

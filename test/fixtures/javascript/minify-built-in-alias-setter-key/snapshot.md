@@ -69,13 +69,13 @@ Program[0,294] sourceType="module"
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-!function(){"use strict";let objectProto=Object.prototype;objectProto.minifyNote="inherited";let note={}.minifyNote;delete objectProto.minifyNote;console.log(note)}();
+!function(){"use strict";let objectProto=Object.prototype;objectProto.minifyNote="inherited";let note={}.minifyNote;delete objectProto.minifyNote,console.log(note)}();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-!function(){"use strict";let t=Object.prototype;t.minifyNote="inherited";let e={}.minifyNote;delete t.minifyNote;console.log(e)}();
+!function(){"use strict";let t=Object.prototype;t.minifyNote="inherited";let e={}.minifyNote;delete t.minifyNote,console.log(e)}();
 ```
 
 ## prints {"mode":"copy"}: code

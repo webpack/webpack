@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only",
+		"contains": "rename-only: o",
 		"presets": [
 			"default"
 		],
@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(h){console.log(1,h)}(1);",
+		"contains": "function(o){console.log(1,o)}(1);",
 		"presets": [
 			"default"
 		],

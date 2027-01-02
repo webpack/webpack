@@ -69,12 +69,6 @@ f(
 function m(){g();h();return 1}f(!m()?a:b);f((()=>{g();return 0})()?a:b);
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
-
-```
-f((g(),h(),b));f((g(),b));
-```
-
 ## prints {"mode":"copy"}: code
 
 ```
@@ -93,4 +87,10 @@ f(
 		: b
 );
 
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"sourceType":"module","toplevel":true}: code
+
+```
+f((g(),h(),b)),f((g(),b));
 ```

@@ -237,13 +237,13 @@ g(),h(),function(){throw g(),h()}();
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":false,"mangle":true}: code
 
 ```
-function f(){var f=(g(),h());return f}function t(){var f=(g(),h());throw f}f(),t();
+function a(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}a(),t();
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"compress":{"inline":false},"mangle":true}: code
 
 ```
-function f(){return g(),h()}function t(){throw g(),h()}f(),t();
+function a(){return g(),h()}function t(){throw g(),h()}a(),t();
 ```
 
 ## prints {"mode":"copy"}: code

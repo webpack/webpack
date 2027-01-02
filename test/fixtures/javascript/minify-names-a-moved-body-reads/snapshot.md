@@ -460,7 +460,7 @@ const outer=(o,n)=>(n=>[n,n,o])(n());function apply(o,n,t){return t(o)+n}console
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-let n=(n,e)=>(e=>[e,e,n])(e());console.log(n(1,()=>2).join(),n(3,()=>4).join()),globalThis.run=(n,e)=>function(n,r){return e(n)+r}(n,globalThis.offset),globalThis.offset=1,console.log(globalThis.run(2,n=>n*2));let e=0;console.log((n=>{var e=n();{let e=n();console.log(e);try{throw 1}catch(r){var r=n();console.log(r,e)}}return e})(()=>++e)),((e,r)=>{let n=e(1);var t=e(n);r(t,t),r(n,n)})(n=>n+1,console.log),console.log((n=>{let r=[];for(let e of n){if(r.length===1)break;r.push(e)}return r})([1,2,3]).join(),(n=>{let e=[];for(let r of n){if(e.length===2)break;e.push(r)}return e})([1,2,3]).join());let r=(n,e)=>{let r=[];for(let t of n){if(t===e)return;r.push(t)}return r};console.log(r([1,2],2),r([1],2).join());
+let e=(e,t)=>(t=>[t,t,e])(t());console.log(e(1,()=>2).join(),e(3,()=>4).join()),globalThis.run=(e,t)=>function(e,o){return t(e)+o}(e,globalThis.offset),globalThis.offset=1,console.log(globalThis.run(2,e=>e*2));let t=0;console.log((e=>{var t=e();{let t=e();console.log(t);try{throw 1}catch(o){var o=e();console.log(o,t)}}return t})(()=>++t)),((t,o)=>{let e=t(1);var n=t(e);o(n,n),o(e,e)})(e=>e+1,console.log),console.log((e=>{let o=[];for(let t of e){if(1===o.length)break;o.push(t)}return o})([1,2,3]).join(),(e=>{let t=[];for(let o of e){if(2===t.length)break;t.push(o)}return t})([1,2,3]).join());let o=(e,t)=>{let o=[];for(let n of e){if(n===t)return;o.push(n)}return o};console.log(o([1,2],2),o([1],2).join());
 ```
 
 ## prints {"mode":"copy"}: code

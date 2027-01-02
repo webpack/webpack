@@ -312,7 +312,7 @@ globalThis.order=[],globalThis.note=function(value){return globalThis.order.push
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{}}: code
 
 ```
-globalThis.order=[],globalThis.note=function(n){return globalThis.order.push(n),n},globalThis.callFirst=function(n){return function(e){e?(globalThis.note(n)&&globalThis.note("guarded"),globalThis.note("after")):globalThis.note("else")}},globalThis.callBeforeIf=function(n){return function(e){e?(globalThis.note(n)&&globalThis.note("guarded"),globalThis.note(0)||globalThis.note(n))&&globalThis.note("after"):globalThis.note("else")}},globalThis.callAfterIf=function(n){return function(e){e?globalThis.note("then"):(globalThis.note(n)&&globalThis.note("before"),globalThis.note(n))}};for(let n of[globalThis.callFirst,globalThis.callBeforeIf,globalThis.callAfterIf])for(let e of[0,1]){let r=n(e);r(!0),r(!1)}console.log(globalThis.order.join());
+globalThis.order=[],globalThis.note=function(l){return globalThis.order.push(l),l},globalThis.callFirst=function(l){return function(e){e?(globalThis.note(l)&&globalThis.note("guarded"),globalThis.note("after")):globalThis.note("else")}},globalThis.callBeforeIf=function(l){return function(e){e?(globalThis.note(l)&&globalThis.note("guarded"),globalThis.note(0)||globalThis.note(l))&&globalThis.note("after"):globalThis.note("else")}},globalThis.callAfterIf=function(l){return function(e){e?globalThis.note("then"):(globalThis.note(l)&&globalThis.note("before"),globalThis.note(l))}};for(let l of[globalThis.callFirst,globalThis.callBeforeIf,globalThis.callAfterIf])for(let e of[0,1]){let o=l(e);o(!0),o(!1)}console.log(globalThis.order.join());
 ```
 
 ## prints {"mode":"copy"}: code

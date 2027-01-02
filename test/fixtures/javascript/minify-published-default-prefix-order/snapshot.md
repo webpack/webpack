@@ -199,7 +199,7 @@ function n(){console.log("number prefix");return 2}function s(){console.log("str
 ## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":true}: code
 
 ```
-function e(){return console.log("number prefix"),2}function t(){return console.log("string prefix"),"tail"}console.log("later",function(t=n+e(),n=0){return t}),console.log("self",function(e=e+t()){return e}),console.log("nested",function(t=n+e(),n=0){return t}),console.log("right",function(e=t()+n,n=0){return e}),console.log("earlier",function(t=1,n=t+e()){return n});
+function n(){return console.log("number prefix"),2}function o(){return console.log("string prefix"),"tail"}console.log("later",function(o=e+n(),e=0){return o}),console.log("self",function(n=n+o()){return n}),console.log("nested",function(o=e+n(),e=0){return o}),console.log("right",function(n=o()+e,e=0){return n}),console.log("earlier",function(o=1,e=o+n()){return e});
 ```
 
 ## prints {"mode":"minify","sourceType":"module","compress":{"defaults":false},"mangle":true}: code

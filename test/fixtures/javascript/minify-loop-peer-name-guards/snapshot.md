@@ -215,7 +215,7 @@ var callbacks=[];function empty(input){for(var peer of input){}for(let first of 
 ## prints {"mode":"minify","ecma":2020,"module":false,"sourceType":"script","mangle":true,"compress":{"ecma":2020}}: code
 
 ```
-var callbacks=[];function empty(o){for(var e of o);for(let e of o);for(let e of o);}function readPeer(o){for(var e of o);for(let e of o);return e}function captures(o){for(var e of o);for(let e of o)callbacks.push(()=>e)}function distinct(o,e){for(var p of o);for(let o of e);}function pinned(input){for(var peer of input);for(let o of input);return eval(`peer`)}empty([1,2]),console.log(`peer`,readPeer([1,2])),captures([3,4]),console.log(`captures`,callbacks[0](),callbacks[1]()),distinct([1],[2]),console.log(`eval`,pinned([5,6]));
+var callbacks=[];function empty(o){for(var e of o);for(let e of o);for(let e of o);}function readPeer(o){for(var e of o);for(let e of o);return e}function captures(o){for(var e of o);for(let e of o)callbacks.push(()=>e)}function distinct(o,e){for(var r of o);for(let o of e);}function pinned(input){for(var peer of input);for(let o of input);return eval(`peer`)}empty([1,2]),console.log(`peer`,readPeer([1,2])),captures([3,4]),console.log(`captures`,callbacks[0](),callbacks[1]()),distinct([1],[2]),console.log(`eval`,pinned([5,6]));
 ```
 
 ## prints {"mode":"copy"}: code

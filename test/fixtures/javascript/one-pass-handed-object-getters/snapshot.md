@@ -304,7 +304,7 @@ function log(name){console.log("got",name)}let defined={};Object.defineProperty(
 ## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":"strict"},"mangle":{"toplevel":true}}: code
 
 ```
-function e(e){console.log("got",e)}let s={};Object.defineProperty(s,"x",{get:function(){e("defined")}}),s.x;let t={};Object.defineProperties(t,{x:{get:function(){e("listed")}}}),t.x;let d={};Reflect.defineProperty(d,"x",{get:function(){e("reflected")}}),d.x;let o={};o.__defineGetter__("x",function(){e("legacy")}),o.x;function i(s){Object.defineProperty(s,"x",{get:function(){e("handed")}})}let c={};i(c),c.x;let f={};i(f),f.x;let l={m:function(){i(this)}};function n(){}l.m(),l.x,i(n),n.x,console.log("end");
+function e(e){console.log("got",e)}let n={};Object.defineProperty(n,"x",{get:function(){e("defined")}}),n.x;let t={};Object.defineProperties(t,{x:{get:function(){e("listed")}}}),t.x;let d={};Reflect.defineProperty(d,"x",{get:function(){e("reflected")}}),d.x;let o={};o.__defineGetter__("x",function(){e("legacy")}),o.x;function i(n){Object.defineProperty(n,"x",{get:function(){e("handed")}})}let c={};i(c),c.x;let f={};i(f),f.x;let l={m:function(){i(this)}};function a(){}l.m(),l.x,i(a),a.x,console.log("end");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -11,6 +11,32 @@
 const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
+		"The names repeat less than oxc's. Trying other letters closes it, but prints every small chunk again, a fifth of its minify time.",
+		[
+			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:619c6113",
+			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:ea77cd81",
+			"swc exec: issue_10095",
+			"swc exec: issue_8864_1",
+			"swc exec: terser_issue_t292_no_flatten_with_arg_colliding_with_arg_value_inner_scope",
+			"swc minifier: fixture/issues/10412/input.js",
+			"swc minifier: fixture/issues/12186/nested-bitwise/input.js",
+			"swc minifier: fixture/issues/12311/input.js",
+			"swc minifier: fixture/issues/6636/input.js",
+			"swc minifier: fixture/issues/7412/input.js",
+			"swc minifier: fixture/issues/object-accessor-function-boundary/input.js",
+			"swc minifier: fixture/projects/backbone/7/input.js",
+			"swc minifier: fixture/projects/react/16/input.js",
+			"swc minifier: fixture/projects/underscore/7/input.js",
+			"swc minifier: fixture/projects/yui/12/input.js",
+			"swc minifier: fixture/projects/yui/14/input.js",
+			"terser compress: drop-unused/class_used_within_itself_7_var_expname",
+			"terser compress: harmony/format_methods",
+			"terser compress: issue-t292/no_flatten_with_arg_colliding_with_arg_value_inner_scope",
+			"terser compress: reduce_vars/issue_3140_1"
+		]
+	],
+	[
+		"OXC_SMALLER",
 		"oxc takes a conversion, a class's heritage or a read in the dead zone nobody reads as running nothing and not throwing. webpack keeps what it runs; `pure_conversions: true` drops it.",
 		[
 			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:555ee678",

@@ -1207,31 +1207,7 @@ const EXPECTED = [
 			'ba:t}=await import("container/a")',
 			"test/configCases/container/circular/index.js"
 		],
-		["a,x:b},b:[c,n]},...[x,f,i]){}", "acorn corpus: tests-harmony.js"],
-		[
-			'n from"./esm";import{box}from"./box";let{double:e}=n',
-			"test/configCases/parsing/walk-syntax-tree/destructure.js"
-		],
-		[
-			'as d}from"./self-cycle";var t=[]',
-			"test/cases/parsing/harmony-modules/harmony-spec/self-cycle.js"
-		],
-		[
-			'a as o,a}from"./module";import*as c',
-			"test/cases/parsing/issues-early/issue-2522/index.js"
-		],
-		[
-			'used as n}from"./module";export default',
-			"test/configCases/optimization/depend-on-runtimes/a-or-b.js"
-		],
-		[
-			'e=require("path"),r=JSON.parse(a.readFileSync(e.join',
-			"test/configCases/ssr/manifest-shared-chunk/index.js"
-		],
-		[
-			"{c,D:o,E:e=2}={},[{_:a},...i]=[]",
-			"test/configCases/parsing/no-minimize-parsing/issue-4857/index.js"
-		]
+		["a,x:b},b:[c,n]},...[x,f,i]){}", "acorn corpus: tests-harmony.js"]
 	].map(([contains, source]) => ({
 		relation: "idempotence",
 		contains,
@@ -1240,9 +1216,10 @@ const EXPECTED = [
 		why: "the known mangler bug above, where a second pass renames a pattern's name to its key, which then prints as a shorthand"
 	})),
 	...[
+		["n,EXPORT5 as e,EXPORT6 as f}", "inner-graph-cases/simple/module.js"],
 		[
-			"EXPORT4 as n,EXPORT5 as e,EXPORT6 as i}",
-			"inner-graph-cases/simple/module.js"
+			'as e}from"./a";import t from"./c"',
+			"test/cases/parsing/issues-later/issue-3769/module.js"
 		]
 	].map(([contains, source]) => ({
 		relation: "idempotence",

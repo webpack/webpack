@@ -255,7 +255,7 @@ let e=[],n=(...n)=>{e.push(n.join("+"))};export function second(e){try{e()}catch
 ## prints {"mode":"minify","sourceType":"module","module":true,"toplevel":true,"compress":{"passes":2},"mangle":{"keepFnames":true}}: code
 
 ```
-let t=[],note=(...e)=>{t.push(e.join("+"))};export function second(t){try{t()}catch({name:t,message:e="none"}){note(t,e)}}export function last(t){try{t()}catch({first:t,second:e,third:n}){note(t,e,n)}}export function body(t){try{t()}catch({first:t,second:e}){let n=t;note(n,t,t,e)}}second(()=>{throw{name:1}}),second(()=>{throw{name:1,message:2}}),last(()=>{throw{first:3,second:4,third:5}}),body(()=>{throw{first:6,second:7}}),console.log(t.join());
+let e=[],note=(...n)=>{e.push(n.join("+"))};export function second(e){try{e()}catch({name:e,message:n="none"}){note(e,n)}}export function last(e){try{e()}catch({first:e,second:n,third:o}){note(e,n,o)}}export function body(e){try{e()}catch({first:e,second:n}){let o=e;note(o,e,e,n)}}second(()=>{throw{name:1}}),second(()=>{throw{name:1,message:2}}),last(()=>{throw{first:3,second:4,third:5}}),body(()=>{throw{first:6,second:7}}),console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code
