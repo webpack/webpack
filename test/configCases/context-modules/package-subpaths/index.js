@@ -66,8 +66,21 @@ it("should support aliases", () => {
 	const several = require.context("several", true);
 	expect(several.keys().sort()).toEqual(["./a", "./b", "./main", "./nested/c"]);
 	expect(several("./b")).toBe("cjs b");
-	expect(require.context("mixed", true).keys()).toContain("./a");
-	expect(require.context("mixed", true).keys()).not.toContain("./only");
+});
+
+it("should fall back from a directory to a package in an alias", () => {
+	const context = require.context("mixed", true);
+	expect(context.keys()).toContain("./a.js");
+	expect(context("./a")).toBe("cjs a");
+	expect(context("./only")).toBe("plain");
+	const mapped = require.context("fallback", true);
+	expect(mapped.keys().sort()).toEqual(["./a", "./b", "./js", "./js.js", "./main", "./nested/c", "./ts", "./ts.ts"]);
+	expect(mapped("./js")).toBe("imports js");
+	expect(mapped("./b")).toBe("cjs b");
+});
+
+it("should apply ContextExclusionPlugin to single files and patterns", () => {
+	expect(require.context("excluded", true).keys()).toEqual(["./kept"]);
 });
 
 it("should pass loaders and the query on to each element", () => {

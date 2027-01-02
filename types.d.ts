@@ -6047,6 +6047,11 @@ declare interface ContextSubpaths {
 	 * subpaths below the context by priority
 	 */
 	mappings: SubpathMapping[];
+
+	/**
+	 * plain directories an alias tries before the package
+	 */
+	directories: string[];
 }
 type ContextTimestamp =
 	| null

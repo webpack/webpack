@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Resolve dynamic requests through the package.json `exports` and `imports` fields.
+Resolve dynamic requests through package.json `exports` and `imports` fields.
