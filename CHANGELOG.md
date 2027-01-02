@@ -1,5 +1,151 @@
 # webpack
 
+## 5.114.6
+
+### Patch Changes
+
+- Write deterministic module ids as short strings to shrink production bundles. (by [@alexander-akait](https://github.com/alexander-akait) in [#24650](https://github.com/webpack/webpack/pull/24650))
+
+- Preserve Unicode line and paragraph separators in data URI payloads. (by [@prajwal-vl](https://github.com/prajwal-vl) in [#24679](https://github.com/webpack/webpack/pull/24679))
+
+- Export `webpack.json.jsonMinify`, add `compiler.platform.browsers`, and make the default CSS minimizer follow browserslist environments. (by [@alexander-akait](https://github.com/alexander-akait) in [#24863](https://github.com/webpack/webpack/pull/24863))
+
+- Fix astral names, radix literals, shadowed `undefined` and TypeScript parsing. (by [@alexander-akait](https://github.com/alexander-akait) in [#24728](https://github.com/webpack/webpack/pull/24728))
+
+- Read the right `default` when skipping a side-effect-free barrel. (by [@alexander-akait](https://github.com/alexander-akait) in [#24678](https://github.com/webpack/webpack/pull/24678))
+
+- Resolve dynamic requests through package.json `exports` and `imports` fields. (by [@alexander-akait](https://github.com/alexander-akait) in [#24862](https://github.com/webpack/webpack/pull/24862))
+
+- Preserve nested math functions when minifying relative CSS colors. (by [@alexander-akait](https://github.com/alexander-akait) in [#24843](https://github.com/webpack/webpack/pull/24843))
+
+- Lower nested CSS rules browsers cannot read, keeping order and whole parent. (by [@alexander-akait](https://github.com/alexander-akait) in [#24677](https://github.com/webpack/webpack/pull/24677))
+
+- Merge more CSS shorthands and rules, and map each rule a merge keeps. (by [@alexander-akait](https://github.com/alexander-akait) in [#24849](https://github.com/webpack/webpack/pull/24849))
+
+- Load the current entry and runtime files in Node.js output after a rebuild. (by [@alexander-akait](https://github.com/alexander-akait) in [#24682](https://github.com/webpack/webpack/pull/24682))
+
+- Load `.env.production` when `mode` is not set. (by [@alexander-akait](https://github.com/alexander-akait) in [#24681](https://github.com/webpack/webpack/pull/24681))
+
+- Fix eager shared modules crashing when only non-eager versions are shared. (by [@alexander-akait](https://github.com/alexander-akait) in [#24811](https://github.com/webpack/webpack/pull/24811))
+
+- Keep Module Federation ids and hashes the same across build directories. (by [@alexander-akait](https://github.com/alexander-akait) in [#24739](https://github.com/webpack/webpack/pull/24739))
+
+- Fix destructuring `import.meta` paths in builds mixing `.js` and `.mjs` files. (by [@alexander-akait](https://github.com/alexander-akait) in [#24808](https://github.com/webpack/webpack/pull/24808))
+
+- Check `"name" in namespace` against the exports a module has at runtime. (by [@alexander-akait](https://github.com/alexander-akait) in [#24719](https://github.com/webpack/webpack/pull/24719))
+
+- Keep a missing optional `require` a warning when its binding is re-exported. (by [@bobbyiliev](https://github.com/bobbyiliev) in [#24791](https://github.com/webpack/webpack/pull/24791))
+
+- Keep `?.` after a CommonJS `require()` call, so a missing key no longer throws. (by [@alexander-akait](https://github.com/alexander-akait) in [#24699](https://github.com/webpack/webpack/pull/24699))
+
+- Fix entry modules and assets that several entries, runtimes or chunks share. (by [@alexander-akait](https://github.com/alexander-akait) in [#24700](https://github.com/webpack/webpack/pull/24700))
+
+- Keep a zero angle's unit in math functions nested in a transform. (by [@alexander-akait](https://github.com/alexander-akait) in [#24839](https://github.com/webpack/webpack/pull/24839))
+
+- Preserve collection adder calls and ArrayBuffer option effects in minification. (by [@alexander-akait](https://github.com/alexander-akait) in [#24741](https://github.com/webpack/webpack/pull/24741))
+
+- Allow missing and new keys on JSON and CommonJS objects that modules re-export. (by [@Pcmhacker-piro](https://github.com/Pcmhacker-piro) in [#24735](https://github.com/webpack/webpack/pull/24735))
+
+- Minify more unread code and fix moved code reading a shadowed name. (by [@dependabot](https://github.com/apps/dependabot) in [#23922](https://github.com/webpack/webpack/pull/23922))
+
+- Avoid duplicate banners and shebangs on files shared by multiple chunks. (by [@alexander-akait](https://github.com/alexander-akait) in [#24801](https://github.com/webpack/webpack/pull/24801))
+
+- Read `async satisfies T` in TypeScript and lay out `case` bodies, generator methods and import attributes as Prettier does. (by [@alexander-akait](https://github.com/alexander-akait) in [#24772](https://github.com/webpack/webpack/pull/24772))
+
+- Keep attributes of rebuilt HTML tags and minify their CSS, handlers and URLs. (by [@alexander-akait](https://github.com/alexander-akait) in [#24775](https://github.com/webpack/webpack/pull/24775))
+
+- Update web manifests with fixed filenames when their icons change. (by [@Pcmhacker-piro](https://github.com/Pcmhacker-piro) in [#24704](https://github.com/webpack/webpack/pull/24704))
+
+- Report problems of modules a dropped watch build had already built. (by [@alexander-akait](https://github.com/alexander-akait) in [#24787](https://github.com/webpack/webpack/pull/24787))
+
+- Fix watch rebuilds that fail in `importModule`, and reuse the module graph after it. (by [@bjohansebas](https://github.com/bjohansebas) in [#24769](https://github.com/webpack/webpack/pull/24769))
+
+- Include amdContainer in chunk hashes for named amd and amd-require libraries. (by [@opens-05](https://github.com/opens-05) in [#24867](https://github.com/webpack/webpack/pull/24867))
+
+- Prefer an explicit `browserslist:` query over the local config's defaults. (by [@alexander-akait](https://github.com/alexander-akait) in [#24706](https://github.com/webpack/webpack/pull/24706))
+
+- Load chunks whose own filename reads the compilation hash. (by [@alexander-akait](https://github.com/alexander-akait) in [#24836](https://github.com/webpack/webpack/pull/24836))
+
+- Resolve custom selectors inside `:not()` and `@scope` when minifying CSS. (by [@alexander-akait](https://github.com/alexander-akait) in [#24824](https://github.com/webpack/webpack/pull/24824))
+
+- Fix chunk, asset and update paths in ESM output after a hot update. (by [@alexander-akait](https://github.com/alexander-akait) in [#24688](https://github.com/webpack/webpack/pull/24688))
+
+- Fix a build that never ended on an SVG file cut off in its doctype. (by [@alexander-akait](https://github.com/alexander-akait) in [#24695](https://github.com/webpack/webpack/pull/24695))
+
+- Fix `buildHttp` proxies that need a port, a login, IPv6 or a timeout. (by [@alexander-akait](https://github.com/alexander-akait) in [#24819](https://github.com/webpack/webpack/pull/24819))
+
+- Fix path checks for directory names that start with `..` or with another name. (by [@alexander-akait](https://github.com/alexander-akait) in [#24721](https://github.com/webpack/webpack/pull/24721))
+
+- Declare how much input pays for a worker pool in the built-in minimizers. (by [@alexander-akait](https://github.com/alexander-akait) in [#24745](https://github.com/webpack/webpack/pull/24745))
+
+- Reuse identical `splitChunks` chunks so output is stable, and split faster. (by [@alexander-akait](https://github.com/alexander-akait) in [#24830](https://github.com/webpack/webpack/pull/24830))
+
+- Fix minified redeclared functions and `?.` and `??` compiled to temporaries, and fold late values, calls, constants, unread writes, function types and statements in one pass. (by [@alexander-akait](https://github.com/alexander-akait), [@aryanraj45](https://github.com/aryanraj45) in [#24661](https://github.com/webpack/webpack/pull/24661))
+
+  <!-- cspell:ignore aryanraj -->
+
+- Minify CSS in one pass and keep names, vendor properties still in effect, what each target reads, rules beside an invalid selector and late imports ignored. (by [@alexander-akait](https://github.com/alexander-akait) in [#24694](https://github.com/webpack/webpack/pull/24694))
+
+- Shrink repeated guards, loop exits and redeclared writes when minifying. (by [@alexander-akait](https://github.com/alexander-akait) in [#24663](https://github.com/webpack/webpack/pull/24663))
+
+- Reduce minified gzip size with fewer, steadier names and shorter private keys. (by [@alexander-akait](https://github.com/alexander-akait) in [#24693](https://github.com/webpack/webpack/pull/24693))
+
+- Fold more single-use values, unused arguments and exits in one minify pass. (by [@aryanraj45](https://github.com/aryanraj45) in [#24718](https://github.com/webpack/webpack/pull/24718))
+
+  <!-- cspell:ignore aryanraj -->
+
+- Reduce minified size by splitting private objects and dropping unread code first. (by [@alexander-akait](https://github.com/alexander-akait) in [#24740](https://github.com/webpack/webpack/pull/24740))
+
+- Shrink minified JavaScript by folding small functions, aliases and late values. (by [@alexander-akait](https://github.com/alexander-akait), [@aryanraj45](https://github.com/aryanraj45) in [#24768](https://github.com/webpack/webpack/pull/24768))
+
+  <!-- cspell:ignore aryanraj -->
+
+- Merge inline scripts in builds, only where safe, and inline SVG styles faster. (by [@alexander-akait](https://github.com/alexander-akait) in [#24802](https://github.com/webpack/webpack/pull/24802))
+
+- Fix wrongly minified code and shrink the minified output of short programs. (by [@alexander-akait](https://github.com/alexander-akait) in [#24810](https://github.com/webpack/webpack/pull/24810))
+
+- Correct CSS, HTML, JavaScript and Markdown output that broke or changed meaning. (by [@alexander-akait](https://github.com/alexander-akait) in [#24786](https://github.com/webpack/webpack/pull/24786))
+
+- Keep spacing stable when beautifying CSS selectors with comments and escapes. (by [@pranavamittaldev](https://github.com/pranavamittaldev) in [#24857](https://github.com/webpack/webpack/pull/24857))
+
+- Report the CSS source size as a module's total size. (by [@xiaoxiaojx](https://github.com/xiaoxiaojx) in [#24788](https://github.com/webpack/webpack/pull/24788))
+
+- Keep every part of a `background` or `mask` position in minified CSS. (by [@alexander-akait](https://github.com/alexander-akait) in [#24842](https://github.com/webpack/webpack/pull/24842))
+
+- Keep a UNC host label of invalid punycode in file URLs as Node.js 26.15.1 does. (by [@dependabot](https://github.com/apps/dependabot) in [#24755](https://github.com/webpack/webpack/pull/24755))
+
+- Stop reporting a used define as unused when its module is concatenated. (by [@Godzy-Me](https://github.com/Godzy-Me) in [#24792](https://github.com/webpack/webpack/pull/24792))
+
+- Fix false reports in the unused configuration and missing source maps hints. (by [@alexander-akait](https://github.com/alexander-akait) in [#24795](https://github.com/webpack/webpack/pull/24795))
+
+- Reduce the CPU time and memory minifying or beautifying JavaScript, CSS, HTML and XML takes. (by [@alexander-akait](https://github.com/alexander-akait) in [#24708](https://github.com/webpack/webpack/pull/24708))
+
+- Keep `require.resolve(…).member` from loading and running the module. (by [@alexander-akait](https://github.com/alexander-akait) in [#24771](https://github.com/webpack/webpack/pull/24771))
+
+- Reduce the time plugins that merge chunks by size take with many chunks. (by [@alexander-akait](https://github.com/alexander-akait) in [#24800](https://github.com/webpack/webpack/pull/24800))
+
+- Speed up watch rebuilds, most of all code-only edits and late plugin errors. (by [@alexander-akait](https://github.com/alexander-akait) in [#24724](https://github.com/webpack/webpack/pull/24724))
+
+- Keep file watchers between watch rebuilds, so updates arrive sooner. (by [@bjohansebas](https://github.com/bjohansebas) in [#24774](https://github.com/webpack/webpack/pull/24774))
+
+- Require watchpack 2.9.3 and enhanced-resolve 5.27.3 for their fixes. (by [@alexander-akait](https://github.com/alexander-akait) in [#24826](https://github.com/webpack/webpack/pull/24826))
+
+- Keep every export of an exported `await import()` namespace. (by [@rf-liu](https://github.com/rf-liu) in [#24851](https://github.com/webpack/webpack/pull/24851))
+
+- Keep comments inside JavaScript headers and lists when minifying. (by [@alexander-akait](https://github.com/alexander-akait) in [#24813](https://github.com/webpack/webpack/pull/24813))
+
+- Keep the exports of a barrel that `importModule` runs while others import it. (by [@alexander-akait](https://github.com/alexander-akait) in [#24813](https://github.com/webpack/webpack/pull/24813))
+
+- Read watch times lazily internally while preserving public timestamp maps. (by [@alexander-akait](https://github.com/alexander-akait) in [#24832](https://github.com/webpack/webpack/pull/24832))
+
+- Report each seal diagnostic once when a plugin requests an additional seal. (by [@bjohansebas](https://github.com/bjohansebas) in [#24664](https://github.com/webpack/webpack/pull/24664))
+
+- Generate CLI flags for every supported schema shape, such as `module.rules[].resolve`. (by [@alexander-akait](https://github.com/alexander-akait) in [#24837](https://github.com/webpack/webpack/pull/24837))
+
+- Start parsing JavaScript faster in each build. (by [@alexander-akait](https://github.com/alexander-akait) in [#24871](https://github.com/webpack/webpack/pull/24871))
+
+- Speed up watch rebuilds with fewer lookups and allocations. (by [@alexander-akait](https://github.com/alexander-akait) in [#24856](https://github.com/webpack/webpack/pull/24856))
+
 ## 5.114.5
 
 ### Patch Changes
