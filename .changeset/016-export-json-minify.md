@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Export `webpack.json.jsonMinify` and add `compiler.platform.browsers`, the browsers the output is for.
+Export `webpack.json.jsonMinify`, add `compiler.platform.browsers`, and make the default CSS minimizer follow browserslist environments.
