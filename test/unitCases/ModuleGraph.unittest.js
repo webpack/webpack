@@ -102,6 +102,23 @@ describe("ModuleGraph", () => {
 				[...moduleGraph.getOutgoingConnections(origin)].map((c) => c.module)
 			).toEqual([targetA, targetB]);
 		});
+
+		it("adds every forked connection to a target that consecutive dependencies share", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const target = createModule();
+			const first = new Dependency();
+			const second = new Dependency();
+			previousGraph.setResolvedModule(origin, first, target);
+			previousGraph.setResolvedModule(origin, second, target);
+
+			moduleGraph._forkOutgoingConnections(previousGraph, origin);
+
+			expect(
+				[...moduleGraph.getIncomingConnections(target)].map((c) => c.dependency)
+			).toEqual([first, second]);
+		});
 	});
 
 	describe("_forkOutgoingConnections pending list", () => {

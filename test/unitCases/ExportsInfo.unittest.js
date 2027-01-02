@@ -341,6 +341,35 @@ describe("ExportsInfo#_hashesLike", () => {
 		expect(alike(fresh, cyclic)).toBe(false);
 	});
 
+	it("compares where a walk reaches its root again through its other exports", () => {
+		const cyclic = create();
+		cyclic.otherExportsInfo.exportsInfo = cyclic;
+		const other = create();
+		other.otherExportsInfo.exportsInfo = other;
+		expect(alike(cyclic, other)).toBe(true);
+		const fresh = create();
+		fresh.otherExportsInfo.exportsInfo = create();
+		expect(alike(cyclic, fresh)).toBe(false);
+		expect(alike(fresh, cyclic)).toBe(false);
+	});
+
+	it("compares where a walk reaches its root again through a redirect", () => {
+		/**
+		 * @param {boolean} cyclic whether the redirect target leads back to the root
+		 * @returns {ExportsInfo} an exports info redirecting to one whose export "a" nests an exports info
+		 */
+		const redirecting = (cyclic) => {
+			const root = create();
+			const target = create();
+			target.getExportInfo("a").exportsInfo = cyclic ? root : create();
+			root.setRedirectNamedTo(target);
+			return root;
+		};
+		expect(alike(redirecting(true), redirecting(true))).toBe(true);
+		expect(alike(redirecting(true), redirecting(false))).toBe(false);
+		expect(alike(redirecting(false), redirecting(true))).toBe(false);
+	});
+
 	it("compares the exports infos they redirect to", () => {
 		const redirected = create();
 		redirected.setRedirectNamedTo(create());

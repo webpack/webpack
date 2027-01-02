@@ -9,6 +9,9 @@ const ModuleGraph = require("../../lib/graph/ModuleGraph");
 const ModuleGraphConnection = require("../../lib/graph/ModuleGraphConnection");
 const RawModule = require("../../lib/module/RawModule");
 
+/** @import Module from "../../lib/module/Module.js" */
+/** @import { RuntimeSpecMap } from "../../lib/util/runtime.js" */
+
 // The build-level behaviour lives in `configCases/runtime/depend-on-diamond-chain`.
 // Only the visit counts are here: a real build can show the cost as elapsed time
 // but cannot count how often the traversal reaches an entrypoint.
@@ -587,17 +590,39 @@ describe("ChunkGraph", () => {
 		 */
 		const keeps = (options) => {
 			const { previous, current, module } = createGraphs(options);
-			const kept = current._hasSameModuleGraphHashes(previous, module);
+			const fresh = current.getModuleGraphHash(module, "main", false);
+			const kept = current._copySameModuleGraphHashes(
+				previous,
+				module,
+				new Map()
+			);
 			if (kept) {
-				expect(current.getModuleGraphHash(module, "main", false)).toBe(
-					previous.getModuleGraphHash(module, "main", false)
-				);
+				expect(previous.getModuleGraphHash(module, "main", false)).toBe(fresh);
 			}
 			return kept;
 		};
 
 		it("keeps them when what they read is the same", () => {
 			expect(keeps()).toBe(true);
+		});
+
+		it("restores the graph hashes with connections a copy replaced", () => {
+			const { previous, current, module } = createGraphs();
+			current.getModuleGraphHash(module, "main");
+			/** @type {Map<Module, RuntimeSpecMap<string, string>>} */
+			const replaced = new Map();
+			expect(
+				current._copySameModuleGraphHashes(previous, module, replaced)
+			).toBe(true);
+			const own = /** @type {RuntimeSpecMap<string, string>} */ (
+				replaced.get(module)
+			);
+			own.set("main", "own");
+			expect(current.getModuleGraphHash(module, "main")).toBe(
+				previous.getModuleGraphHash(module, "main")
+			);
+			current._restoreModuleGraphHashesWithConnections(module, replaced);
+			expect(current.getModuleGraphHash(module, "main")).toBe("own");
 		});
 
 		it.each([
@@ -622,8 +647,9 @@ describe("ChunkGraph", () => {
 					false
 				);
 				expect(previousExpected).not.toBe(currentExpected);
-				expect(current._hasSameModuleGraphHashes(previous, module)).toBe(true);
-				current._copyModuleGraphHashesWithoutConnections(previous, module);
+				expect(
+					current._copySameModuleGraphHashes(previous, module, new Map())
+				).toBe(true);
 				const updateHash = jest.spyOn(
 					current.moduleGraph.getExportsInfo(module),
 					"updateHash"
@@ -655,7 +681,9 @@ describe("ChunkGraph", () => {
 		it("keeps none when an export changed", () => {
 			const { previous, current, module, moduleGraph } = createGraphs();
 			moduleGraph.getExportsInfo(module).getExportInfo("a").provided = true;
-			expect(current._hasSameModuleGraphHashes(previous, module)).toBe(false);
+			expect(
+				current._copySameModuleGraphHashes(previous, module, new Map())
+			).toBe(false);
 		});
 
 		it("keeps none for an exports info both builds share, which may have changed since", () => {
@@ -669,13 +697,17 @@ describe("ChunkGraph", () => {
 		it("keeps none when the id changed", () => {
 			const { previous, current, module } = createGraphs();
 			current.setModuleId(module, 2);
-			expect(current._hasSameModuleGraphHashes(previous, module)).toBe(false);
+			expect(
+				current._copySameModuleGraphHashes(previous, module, new Map())
+			).toBe(false);
 		});
 
 		it("keeps none when the module became async", () => {
 			const { previous, current, module, moduleGraph } = createGraphs();
 			moduleGraph.setAsync(module);
-			expect(current._hasSameModuleGraphHashes(previous, module)).toBe(false);
+			expect(
+				current._copySameModuleGraphHashes(previous, module, new Map())
+			).toBe(false);
 		});
 
 		it("compares overwritten source types in order", () => {
