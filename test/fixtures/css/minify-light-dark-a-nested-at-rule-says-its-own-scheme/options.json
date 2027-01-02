@@ -1,0 +1,4 @@
+[
+	{ "mode": "minify", "environment": { "browsers": ["chrome 120"] }, "behavior": true },
+	{ "mode": "minify", "environment": { "browsers": ["chrome 100"] } }
+]

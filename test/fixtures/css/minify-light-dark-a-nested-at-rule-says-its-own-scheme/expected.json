@@ -1,0 +1,34 @@
+[
+  {
+    "relation": "agreement",
+    "presets": [
+      "parse"
+    ],
+    "contains": "css-tree rule color-scheme: light dark; i, tool color-scheme: light dark",
+    "why": "An engine reads the declarations written right in a `@scope` block; css-tree reads that block as rules alone."
+  },
+  {
+    "relation": "agreement",
+    "presets": [
+      "parse"
+    ],
+    "contains": "/@scope[2]: css-tree unparsed color-scheme: dark, tool color-scheme: dark",
+    "why": "An engine reads the declarations written right in a `@scope` block; css-tree reads that block as rules alone."
+  },
+  {
+    "relation": "agreement",
+    "presets": [
+      "parse"
+    ],
+    "contains": "css-tree rule color-scheme: light dark; @scope (.l), tool color-scheme: light dark",
+    "why": "An engine reads the declarations written right in a `@scope` block; css-tree reads that block as rules alone."
+  },
+  {
+    "relation": "agreement",
+    "presets": [
+      "parse"
+    ],
+    "contains": "/@media[1]: css-tree unparsed color-scheme: dark, tool color-scheme: dark",
+    "why": "Webpack reads the declaration an engine drops in a top-level group rule; css-tree keeps it as unparsed text."
+  }
+]
