@@ -314,13 +314,13 @@ console.log(readsConstants({})());
 function unusedClass(base){class X extends base{}}function unusedComparison(value){value==1}const base=new Proxy(function(){},{get(target,key){if(key==="prototype")console.log("prototype");return Reflect.get(target,key)}});try{unusedClass(1);console.log("no error")}catch(error){console.log(error.name)}unusedClass(base);unusedComparison({valueOf(){console.log("valueOf");return 1}});try{(()=>{value;let value=1})();console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return typeof value==="undefined"}console.log(isUndefined(void 0),isUndefined({}));function runsNothing(source){class Extended extends Error{}class Keyed{async*[Symbol.asyncIterator](){}}let{env,list:[first]=[]}=source;env;first}runsNothing({env:1,list:[2]});function readsConstants(source){let first=true;const{checks}=source;return function(){Math.PI/180;first||checks;first=false;return first}}console.log(readsConstants({})());
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
+## prints {"mode":"minify","compress":{"pure_conversions":false,"typeofs":false},"mangle":false}: code
 
 ```
 function unusedClass(base){class X extends base{}}function unusedComparison(value){value==1}const base=new Proxy(function(){},{get(target,key){return"prototype"===key&&console.log("prototype"),Reflect.get(target,key)}});try{unusedClass(1),console.log("no error")}catch(error){console.log(error.name)}unusedClass(base),unusedComparison({valueOf:()=>(console.log("valueOf"),1)});try{{value;let value=1}console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return"u"<typeof value}console.log(isUndefined(void 0),isUndefined({}));function runsNothing(source){let{env,list:[first]=[]}=source}function readsConstants(source){let first=!0,{checks}=source;return function(){return first=!1}}runsNothing({env:1,list:[2]}),console.log(readsConstants({})());
 ```
 
-## prints {"mode":"minify","compress":{"pure_conversions":true,"typeofs":true},"mangle":false}: code
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function unusedClass(base){}function unusedComparison(value){}const base=new Proxy(function(){},{get(target,key){return"prototype"===key&&console.log("prototype"),Reflect.get(target,key)}});try{unusedClass(1),console.log("no error")}catch(error){console.log(error.name)}unusedClass(base),unusedComparison({valueOf:()=>(console.log("valueOf"),1)});try{console.log("no error")}catch(error){console.log(error.name)}function isUndefined(value){return value===void 0}console.log(isUndefined(void 0),isUndefined({}));function runsNothing(source){let{env,list:[first]=[]}=source}function readsConstants(source){let first=!0,{checks}=source;return function(){return first=!1}}runsNothing({env:1,list:[2]}),console.log(readsConstants({})());

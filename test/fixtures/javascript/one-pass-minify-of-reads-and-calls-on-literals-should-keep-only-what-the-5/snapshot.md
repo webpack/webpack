@@ -68,7 +68,7 @@ class {
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(class{[a()](){}static["prototype"](){}});(class{[a()];static["prototype"]=1});(class{[a()];static[k()]=1});
+(class{[a()](){}static["prototype"](){}}),class{[a()];static["prototype"]=1},a(),k();
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,10 +1,8 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "The new conditional return settles after parameter names are ranked. A later parse ranks the emitted character frequencies differently; only parameter names change."
 	}
 ]

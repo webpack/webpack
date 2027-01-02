@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "known bug: the mangler counts source characters before unused classes disappear, so another pass ranks names differently"
+	},
+	{
+		"relation": "second pass",
+		"contains": ",this.k=t()?1:2,console.log(this.k)}}class s extends r{constructor(){t",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

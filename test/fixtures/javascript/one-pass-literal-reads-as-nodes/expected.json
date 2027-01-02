@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only",
+		"contains": "rename-only: e -> n, n -> e",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+		"why": "Known naming limitation: source frequencies retain the nested property spellings removed by compression. Remangling only swaps the track and count bindings; their scope graph, references, other syntax and runtime output agree."
 	}
 ]

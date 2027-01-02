@@ -146,7 +146,7 @@ x = ({ a: f() }, 1);
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-a,foo(),[...c,a],foo(),foo(),{[bar()]:foo()},g(),h(),x=[a(),b()],g(),g(),a(),b(),b,x=(f(),1);
+a,foo(),[...c,a],foo(),foo(),bar(),foo(),g(),h(),x=[a(),b()],g(),g(),a(),b(),b,x=(f(),1);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -36,7 +36,7 @@ v=typeof x!=="undefined";let x;
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify","sourceType":"script"}: code
 
 ```
-v=`u`>typeof x;let x;
+v=x!==void 0;let x;
 ```
 
 ## prints {"mode":"copy"}: code

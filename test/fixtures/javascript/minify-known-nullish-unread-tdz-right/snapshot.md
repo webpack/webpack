@@ -37,7 +37,7 @@ void foo??bar1!==bar2;let bar2=1;
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-foo,bar1,bar2;let bar2=1;
+foo,bar1;let bar2=1;
 ```
 
 ## prints {"mode":"copy"}: code

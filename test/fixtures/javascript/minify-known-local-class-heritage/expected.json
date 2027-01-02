@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "Known rename-only difference: character frequencies are ranked before the one-pass reductions. Reparsing the emitted code changes that ranking and binding names while leaving the remaining syntax unchanged."
+	},
+	{
+		"relation": "second pass",
+		"contains": "try{}catch(e){console.log(\"early\",e.name)}console.log(\"later\",Object.g",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

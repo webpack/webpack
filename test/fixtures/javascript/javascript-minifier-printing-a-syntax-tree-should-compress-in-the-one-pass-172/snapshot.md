@@ -46,7 +46,7 @@ function f(a){var b=function(){}.x+a;b,g()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){(function(){}).x+n,g()}
+function f(n){g()}
 ```
 
 ## prints {"mode":"copy"}: code

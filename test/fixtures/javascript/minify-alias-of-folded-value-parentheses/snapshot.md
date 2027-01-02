@@ -309,7 +309,7 @@ var log=[];function g(value){log.push("g");return value}const q2=h=>h+h;const a2
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-var log=[];function g(value){return log.push("g"),value}log.push((h=>h+h)(g(2)));log.push((h=>h+h).call(0,g(4)));log.push((h=>h.length)`x`);log.push(typeof((h=>h+h)+1));log.push(-(h=>h+h));log.push(typeof(async()=>1)());log.push((isNaN?parseInt:parseFloat)("10"));log.push((new(isNaN?Array:Object)).length);log.push((escape||parseInt)("x"));let q13=isNaN+isFinite;log.push(typeof(q13*3));log.push((0,Object.prototype.toString)());console.log(log.join(","));
+var log=[];function g(value){return log.push("g"),value}log.push((h=>h+h)(g(2))),log.push((h=>h+h).call(0,g(4))),log.push((h=>h.length)`x`),log.push(typeof((h=>h+h)+1)),log.push(-(h=>h+h)),log.push(typeof(async()=>1)()),log.push((isNaN?parseInt:parseFloat)("10")),log.push((new(isNaN?Array:Object)).length),log.push((escape||parseInt)("x")),log.push(typeof((isNaN+isFinite)*3)),log.push((0,Object.prototype.toString)()),console.log(log.join(","));
 ```
 
 ## prints {"mode":"copy"}: code

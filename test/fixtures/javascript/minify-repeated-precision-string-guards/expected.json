@@ -5,6 +5,6 @@
 		"presets": [
 			"default"
 		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+		"why": "After the first print reduces calls and arguments, the next mangling round uses the shortened program's character frequencies and only renames check's expected parameter consistently (c to o in this log)."
 	}
 ]

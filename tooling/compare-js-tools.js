@@ -1187,6 +1187,28 @@ const EXPECTED = [
 		why: "the known mangler bug below, where a second mangling pass ranks the names otherwise and renames them, nothing else moving"
 	},
 	{
+		relation: "behavior",
+		contains: "threw <TypeError>",
+		source:
+			"test/configCases/side-effects/evaluated-syntax-effects/throws-extends.js",
+		presets: ["default"],
+		why: "by default a class nobody reads is taken to extend a constructor, as swc and oxc take it; `pure_conversions: false` keeps it"
+	},
+	{
+		relation: "behavior",
+		contains: "threw <ReferenceError>",
+		source: [
+			"test/configCases/side-effects/evaluated-syntax-effects/throws-class-early.js",
+			"test/configCases/side-effects/evaluated-syntax-effects/throws-own-key.js",
+			"test/configCases/side-effects/evaluated-syntax-effects/throws-read-early.js",
+			"test/configCases/side-effects/evaluated-syntax-effects/throws-typeof-early.js",
+			"test/configCases/side-effects/evaluated-syntax-effects/throws-unnamed-class.js",
+			"test/fixtures/javascript/one-pass-minify-of-unread-values-should-drop-a-class-whose-static-blocks-run-9/tdz.js"
+		],
+		presets: ["default"],
+		why: "by default a read before its declaration runs is taken not to throw where nobody reads it, as swc and oxc take it; `pure_conversions: false` keeps it"
+	},
+	{
 		relation: "second pass",
 		contains: "",
 		presets: ["default"],

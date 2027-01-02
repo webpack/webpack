@@ -70,13 +70,13 @@ x =
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(class{[a](){}static b=1;get[c](){}static d=1}),x=(class{[e]},1);
+a,c,x=(e,1);
 ```
 
 ## prints {"mode":"minify","compress":{"unsafe":true},"mangle":false}: code
 
 ```
-(class{[a](){}static b=1;get[c](){}static d=1}),x=(class{[e]},1);
+a,c,x=(e,1);
 ```
 
 ## prints {"mode":"copy"}: code

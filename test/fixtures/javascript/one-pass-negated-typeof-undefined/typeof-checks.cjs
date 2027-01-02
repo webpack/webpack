@@ -23,18 +23,7 @@ const create = () => new syntax.SourceProcessor().use(syntax.compressionPlugin).
 /** @returns {Processor} a public processor with no compression plugin */
 const uncompressed = () => new syntax.SourceProcessor().use(syntax.manglePlugin);
 /** @returns {Control[]} written controls, not a frozen runtime */
-const controls = () => /** @type {Control[]} */ (JSON.parse(input("typeof-controls.json"))).map((row) => {
-	// These controls qualify the aggressive folds, now explicit opt-ins.
-	const compress = row.options.compress;
-	if (typeof compress === "object") {
-		row.options.compress = {
-			pure_conversions: true,
-			...(compress.defaults === false ? {} : { typeofs: true }),
-			...compress
-		};
-	}
-	return row;
-});
+const controls = () => JSON.parse(input("typeof-controls.json"));
 /** @param {SourceMap} map a full map @param {string} source the exact source @param {string} code emitted code @returns {void} */
 const checkMap = (map, source, code) => {
 	assert.equal(map.version, 3);

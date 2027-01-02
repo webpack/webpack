@@ -1057,6 +1057,8 @@ const INHERITED = {
 		"the case's own `pure_funcs: [\"debug\"]` takes the call as running nothing, so `debug`'s `console.log` goes, as terser's own test expects",
 	"swc exec: terser_pure_funcs_issue_3065_4 (its own options)":
 		"the case's own `pure_funcs: [\"debug\"]` takes the call as running nothing, so `debug`'s `console.log` goes, as terser's own test expects",
+	"swc minifier: fixture/issues/do-while-false-terminal-jump/condition-exceptions/input.js (the default minimizer's options)":
+		"by default a class nobody reads is taken to extend a constructor, as swc takes it where its static blocks hold no loop; `pure_conversions: false` keeps it",
 	"swc minifier: fixture/issues/12606/runtime/input.js (the default minimizer's options)":
 		"the case keeps class names through its mangle options alone, which this set does not read, so `.name` reads the mangled name"
 };

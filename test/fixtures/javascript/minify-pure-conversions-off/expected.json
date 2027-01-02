@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){let n=!0,{}={};return function(){return n=!1}}()());",
+		"contains": "function e(e){}new Proxy(function(){},{get(e,n){return n===\"prototype\"",
 		"presets": [
 			"default"
 		],

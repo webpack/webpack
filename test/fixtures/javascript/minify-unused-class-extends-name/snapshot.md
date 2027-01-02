@@ -29,7 +29,7 @@ Program[0,24] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(class extends Foo{});
+Foo;
 ```
 
 ## prints {"mode":"copy"}: code

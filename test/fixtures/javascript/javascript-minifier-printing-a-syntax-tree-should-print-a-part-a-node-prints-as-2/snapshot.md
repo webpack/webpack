@@ -43,13 +43,13 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-void g()==x;
+g(),x;
 ```
 
 ## prints {"mode":"minify","compress":{"unsafe":true},"mangle":false}: code
 
 ```
-void g()==x;
+g(),x;
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ",t={__proto__:o};({__proto__:o}).mark=t.seen;let l={count:0},r={shared",
+		"contains": "{moved:{value:1}}.moved.value,e.join());",
 		"presets": [
 			"default"
 		],

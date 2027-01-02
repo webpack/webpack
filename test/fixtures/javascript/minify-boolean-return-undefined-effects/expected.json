@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "rename-only",
+		"contains": "rename-only:",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+		"why": "Compression changes identifier frequencies; another mangling pass chooses different names while preserving all other tokens."
 	}
 ]

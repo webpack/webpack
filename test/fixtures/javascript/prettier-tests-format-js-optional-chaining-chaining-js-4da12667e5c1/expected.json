@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "&&a);a=()=>({}.b()&&a);({}).a().b();({a:1}).entries();new(foo?.bar);ne",
+		"contains": "&&a),a=()=>({}.b()&&a),{}.a().b(),{a:1}.entries(),new(foo?.bar),new(fo",
 		"presets": [
 			"default"
 		],

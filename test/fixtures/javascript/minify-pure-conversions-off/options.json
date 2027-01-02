@@ -1,13 +1,13 @@
 [
 	{
 		"mode": "minify",
-		"compress": {},
+		"compress": { "pure_conversions": false, "typeofs": false },
 		"mangle": false,
 		"behavior": true
 	},
 	{
 		"mode": "minify",
-		"compress": { "pure_conversions": true, "typeofs": true },
+		"compress": {},
 		"mangle": false
 	}
 ]

@@ -139,13 +139,13 @@ function before(value){return!(typeof value<"u")}function after(value){return!(t
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function before(value){return"u"<typeof value}function after(value){return"u">typeof value}function spelled(value){return"u">typeof value}function member(value){return"u"<typeof value.key?"missing":"set"}function undeclared(){return"u"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(""),member({}),member({key:1}),undeclared());
+function before(value){return value===void 0}function after(value){return value!==void 0}function spelled(value){return value!==void 0}function member(value){return value.key===void 0?"missing":"set"}function undeclared(){return"u"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(""),member({}),member({key:1}),undeclared());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function before(e){return"u"<typeof e}function after(e){return"u">typeof e}function spelled(e){return"u">typeof e}function member(e){return"u"<typeof e.key?"missing":"set"}function undeclared(){return"u"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(""),member({}),member({key:1}),undeclared());
+function before(e){return e===void 0}function after(e){return e!==void 0}function spelled(e){return e!==void 0}function member(e){return e.key===void 0?"missing":"set"}function undeclared(){return"u"<typeof notDeclaredAnywhere}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(""),member({}),member({key:1}),undeclared());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -3421,12 +3421,7 @@ describe("released unread relations", () => {
 					);
 				}
 				if (sourceType === "module")
-					expect(
-						minify(js(name), {
-							...options,
-							compress: { pure_conversions: true }
-						})
-					).toBe("age;");
+					expect(minify(js(name), { ...options, compress: {} })).toBe("age;");
 			} finally {
 				runner.close();
 			}
@@ -3480,7 +3475,7 @@ describe("released unread relations", () => {
 		const mapped = new JavascriptMinifier().process(source, {
 			mode: "minify",
 			sourceType: "module",
-			compress: { pure_conversions: true },
+			compress: {},
 			mangle: false,
 			source: "unread-relation.js",
 			content: source
@@ -3908,12 +3903,9 @@ describe("newly singleton console alias declarations", () => {
 		expect(
 			minify(js(name), { ...options, compress: { reduce_vars: false } })
 		).toBe('(0,console.log)("11ab","1a5","6b","1ab3");');
-		expect(
-			minify(read("effect-prefix.js"), {
-				...options,
-				compress: { pure_conversions: true }
-			})
-		).toBe('console.record("before"),(0,console.log)("6b","3z");');
+		expect(minify(read("effect-prefix.js"), { ...options, compress: {} })).toBe(
+			'console.record("before"),(0,console.log)("6b","3z");'
+		);
 		expect(minify(read("args-effect.js"), { ...options, compress: {} })).toBe(
 			"var foo=console.log;foo(console.side(),5);"
 		);
@@ -3969,7 +3961,7 @@ describe("newly singleton console alias declarations", () => {
 			try {
 				const options = {
 					sourceType: /** @type {const} */ ("module"),
-					compress: { pure_conversions: true },
+					compress: {},
 					mangle: false
 				};
 				for (const name of ["authored", "quoted"]) {

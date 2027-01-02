@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var e=-1;return n(\"array negative read inner\",function(e){re",
+		"contains": ",n(\"sequence computed\",function(){return delete(void 0)[0]}),n(\"sequen",
 		"presets": [
 			"default"
 		],

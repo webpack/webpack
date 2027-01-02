@@ -49,7 +49,7 @@ function f(a){if(a)x();else y();Math.PI;a-1}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function f(a){a?x():y(),a-1}
+function f(a){a?x():y()}
 ```
 
 ## prints {"mode":"copy"}: code

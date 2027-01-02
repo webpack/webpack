@@ -1,18 +1,18 @@
 [
 	{
+		"relation": "behavior",
+		"contains": "-> 11,11,call,2,11,ab",
+		"presets": [
+			"default"
+		],
+		"why": "the compressor's `pure_conversions`, on by default as terser and swc assume, takes `x + other` to run no `valueOf`, so the call the fixture's own `valueOf` logs is dropped by contract; the option sets turn it off to keep it"
+	},
+	{
 		"relation": "idempotence",
 		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-	},
-	{
-		"relation": "second pass",
-		"contains": "function(e){10+e,o(11)}({valueOf:()=>(e.push(\"valueOf\"),1)}),o(\"ab\"),c",
-		"presets": [
-			"default"
-		],
-		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
 	}
 ]

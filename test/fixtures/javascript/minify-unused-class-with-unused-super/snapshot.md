@@ -112,7 +112,7 @@ Program[0,437] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-{class Base{}class Used extends class{}{m(){return 1}}console.log(new Base,(new Used).m());class Unknown extends Missing{}}
+{class Base{}class Used extends class{}{m(){return 1}}console.log(new Base,(new Used).m()),Missing}
 ```
 
 ## prints {"mode":"copy"}: code

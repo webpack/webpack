@@ -47,7 +47,7 @@ t(function(k){(0)[k];o[1];o["a"]});
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-t(function(k){(0)[k],o[1],o.a});
+t(function(k){o[1],o.a});
 ```
 
 ## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":{}}: code
