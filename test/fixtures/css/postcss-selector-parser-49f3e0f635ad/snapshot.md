@@ -38,7 +38,7 @@ Stylesheet[0,25]
 ## prints {"mode":"minify"}: code
 
 ```
-[a| b|=c]{color:red}
+[a | b|=c]{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

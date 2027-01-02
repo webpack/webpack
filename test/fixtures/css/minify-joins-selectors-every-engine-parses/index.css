@@ -47,3 +47,6 @@ p { width: 2px } q { height: 2px } P:hover { width: 2px }
 p:not(.a) { width: 3px } q { height: 3px } p:not(.a) { width: 3px }
 :root { width: 4px } .b { width: 4px }
 .a! { width: 5px } .b { width: 5px }
+
+/* A run of joins gathers each one's types. */
+.t { h1 { color: red } h2 { color: red } h3, h4 { color: red } h1 { color: red } .u { color: red } }

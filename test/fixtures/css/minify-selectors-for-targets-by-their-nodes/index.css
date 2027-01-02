@@ -34,3 +34,7 @@ p::selection, 5px { color: red }
 .x:hover, .y: { & b { color: red } }
 .x:fullscreen, .y { & b { color: red } }
 p::selection, [x]5% { color: red }
+.p::selection, [x| a] { color: red }
+p::selection, .n::selection { top: 0 }
+p::selection, q::selection { left: 0 }
+@keyframes joined { 0% { top: 0 } 50% { top: 0 } to { left: 0 } }

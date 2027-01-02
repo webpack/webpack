@@ -30,7 +30,7 @@ Stylesheet[0,22]
 ## prints {"mode":"minify"}: code
 
 ```
-[f\oo|bar]{color:red}
+[f\oo |bar]{color:red}
 ```
 
 ## prints {"mode":"copy"}: code
