@@ -64,7 +64,7 @@ const {
 	staticMethodNamed
 } = require("./static-methods");
 const { withLinkedSteps } = require("./steps");
-const { placesOf, tagProblems, taggedFile, withTags } = require("./tags");
+const { asStrict, placesOf, tagProblems, taggedFile } = require("./tags");
 const {
 	arrayOrFunctionOf,
 	boolClassOf,
@@ -10694,7 +10694,7 @@ const lineStartsOf = (code) => {
  * @returns {Problem[]} each place it breaks a rule of ironclad's subset, in source order
  */
 const checkSubset = (written, filename, facts) => {
-	const typed = isTypeScript(filename) ? written : withTags(written, filename);
+	const typed = isTypeScript(filename) ? written : asStrict(written, filename);
 	if (typed !== written) {
 		const locations = placesOf(typed);
 		const lineStarts = lineStartsOf(typed);

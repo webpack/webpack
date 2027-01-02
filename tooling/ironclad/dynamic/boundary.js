@@ -663,7 +663,12 @@ const readStrict = (code, file) => {
 				});
 			}
 		})
-		.process(code, { sourceType: "script" });
+		.process(code, {
+			// The dynamic part of a module may have what only one has.
+			sourceType: /\bawait\b|\bimport\s*\.\s*meta\b/.test(code)
+				? "module"
+				: "script"
+		});
 	return found;
 };
 
@@ -957,6 +962,7 @@ const takeDynamic = (
 	 * @returns {boolean} whether it could be read; it is refused when not
 	 */
 	const readTaken = (unit, { request, start, names, type }, other, taken) => {
+		if (names !== null && names.length === 0) return true;
 		if (names === null || type === null) {
 			refuse(
 				unit,

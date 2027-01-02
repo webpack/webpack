@@ -20,6 +20,7 @@ const { EditedSource } = require("./typescript/edits");
 const { Field, NodeType, Part } = syntax.parser;
 
 /** @import { CollectedComment as Comment, SyntaxTree } from "../../lib/javascript/syntax-parser.js" */
+/** @import { ModuleLinks } from "./esm.js" */
 /** @import { Edit } from "./typescript/edits.js" */
 /** @typedef {InstanceType<typeof EditedSource>} Edited */
 
@@ -67,6 +68,7 @@ const { Field, NodeType, Part } = syntax.parser;
  * @property {Edited} edited how one comes from the other
  * @property {LocConverter} locations the lines of what is written
  * @property {{ at: number, message: string }[]} problems each tag that says nothing where it stands
+ * @property {ModuleLinks | null} links what it imported and exported, when it was an ES module and is none now
  */
 
 /**
@@ -1314,6 +1316,12 @@ const fieldOf = (type, key) => {
 /** @type {Map<string, TaggedFile>} each file with tags, by its source and by what it became */
 const files = new Map();
 
+/** @type {Map<string, TaggedFile>} the same of each ES module the strict mode reads, by its path and source */
+const modules = new Map();
+
+/** @type {Set<string>} the path of each file the strict mode read as an ES module */
+const modulePaths = new Set();
+
 /** @type {Map<string, TaggedFile>} the last of each, by its path */
 const byPath = new Map();
 
@@ -1322,6 +1330,93 @@ const byPath = new Map();
  * @returns {boolean} whether it may have tags
  */
 const hasTags = (source) => ANY_TAG_REGEXP.test(source);
+
+/**
+ * @param {Edit[]} edits what the tags of a module change
+ * @param {Map<string, string>} renamed the own name of each class it imports under another
+ * @returns {Edit[]} the same, each such class by its own name
+ */
+const withRenamed = (edits, renamed) => {
+	if (renamed.size === 0) return edits;
+
+	const { nameRegExp } = require("./esm");
+
+	return edits.map((edit) => ({
+		...edit,
+		pieces: edit.pieces.map((piece) => {
+			if (typeof piece !== "string") return piece;
+			let text = piece;
+			for (const [local, own] of renamed) {
+				text = text.replace(nameRegExp(local), () => own);
+			}
+			return text;
+		})
+	}));
+};
+
+/**
+ * @param {string} source a JavaScript file's source
+ * @param {string=} filename its absolute path
+ * @param {boolean=} isStrict whether the strict mode reads it, which links no ES module
+ * @returns {TaggedFile | null} it rewritten, `null` when nothing of it changes, or it does not parse
+ */
+const rewrite = (source, filename, isStrict = false) => {
+	/** @type {Comment[]} */
+	const comments = [];
+	/** @type {number} */
+	let root;
+	try {
+		root = /** @type {number} */ (
+			/** @type {unknown} */ (
+				syntax.parser.parseProgram(source, 0, {
+					sourceType: "auto",
+					comments
+				})
+			)
+		);
+	} catch (_err) {
+		// What compiles or checks it says why.
+		return null;
+	}
+	const locations = new LocConverter(source, "javascript");
+	const site = /** @type {SyntaxTree} */ (syntax.parser.takeParsedTree());
+	try {
+		const { edits, problems } = hasTags(source)
+			? new TagReader(site, source, comments).read(root)
+			: { edits: [], problems: [] };
+		const made = isStrict
+			? require("./esm").readModule(site, root, source, filename)
+			: null;
+		if (made === null && edits.length === 0 && problems.length === 0) {
+			return null;
+		}
+		const edited = new EditedSource(
+			source,
+			// What a tag puts in front of a type goes before the type's new name.
+			made === null
+				? edits
+				: [...made.edits, ...withRenamed(edits, made.renamed), ...made.renames]
+		);
+		return {
+			source,
+			code: edited.code,
+			edited,
+			locations,
+			problems,
+			links: made === null ? null : made.links
+		};
+	} catch (err) {
+		const { at, message } = /** @type {Error & { at?: number }} */ (err);
+		if (at === undefined) throw err;
+		const { line, column } = locations.get(at);
+		throw new Error(
+			`${filename === undefined ? "" : `${filename}:`}${line}:${column + 1}: ${message}`,
+			{ cause: err }
+		);
+	} finally {
+		site.release();
+	}
+};
 
 /**
  * @param {string} source a JavaScript file's source
@@ -1334,46 +1429,51 @@ const withTags = (source, filename) => {
 		// A file read before may have lost its tags since.
 		if (filename !== undefined) byPath.delete(filename);
 		if (!hasTags(source)) return source;
-		/** @type {Comment[]} */
-		const comments = [];
-		/** @type {number} */
-		let root;
-		try {
-			root = /** @type {number} */ (
-				/** @type {unknown} */ (
-					syntax.parser.parseProgram(source, 0, {
-						sourceType: "auto",
-						comments
-					})
-				)
-			);
-		} catch (_err) {
-			// What compiles or checks it says why.
-			return source;
-		}
-		const site = /** @type {SyntaxTree} */ (syntax.parser.takeParsedTree());
-		try {
-			const { edits, problems } = new TagReader(site, source, comments).read(
-				root
-			);
-			if (edits.length === 0 && problems.length === 0) return source;
-			const edited = new EditedSource(source, edits);
-			file = {
-				source,
-				code: edited.code,
-				edited,
-				locations: new LocConverter(source, "javascript"),
-				problems
-			};
-		} finally {
-			site.release();
-		}
+		const made = rewrite(source, filename);
+		if (made === null) return source;
+		file = made;
 		files.set(source, file);
 		files.set(file.code, file);
 	}
 	if (filename !== undefined) byPath.set(filename, file);
 	return file.code;
 };
+
+/**
+ * @param {string} source a JavaScript file's source
+ * @param {string} filename its absolute path
+ * @param {boolean=} isWhole whether that is the file as it is on disk
+ * @returns {string} it as the strict mode reads it: with types for its tags, an ES module's `import` and `export` written as `require` and `module.exports`
+ */
+const asStrict = (source, filename, isWhole = false) => {
+	// What it became is read again as it is.
+	const known = files.get(source);
+	if (known !== undefined && known.code === source && known.links !== null) {
+		byPath.set(filename, known);
+		return source;
+	}
+	// A part of a module, without its `export`s, says nothing of the file.
+	if (isWhole) modulePaths.delete(filename);
+	if (!require("./esm").mayBeModule(source)) return withTags(source, filename);
+	const key = `${filename}\0${source}`;
+	let file = modules.get(key);
+	if (file === undefined) {
+		const made = rewrite(source, filename, true);
+		if (made === null || made.links === null) return withTags(source, filename);
+		file = made;
+		modules.set(key, file);
+		files.set(file.code, file);
+	}
+	modulePaths.add(filename);
+	byPath.set(filename, file);
+	return file.code;
+};
+
+/**
+ * @param {string} filename a JavaScript file's absolute path
+ * @returns {boolean} whether the strict mode read it as an ES module
+ */
+const isModulePath = (filename) => modulePaths.has(filename);
 
 /**
  * @param {string} filename a file's absolute path
@@ -1439,7 +1539,9 @@ const tagProblems = ({ code, edited, locations, problems }) => {
 };
 
 module.exports = {
+	asStrict,
 	hasTags,
+	isModulePath,
 	isTagged,
 	placeIn,
 	placesOf,

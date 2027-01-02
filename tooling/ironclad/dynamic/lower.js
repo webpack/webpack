@@ -126,6 +126,8 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {Map<string, number>=} imports the place of each module it may import, by what it writes
  * @property {Record<string, string>=} meta what its `import.meta` has
  * @property {boolean=} isEager whether it runs before the program's first file, as what makes a global does
+ * @property {boolean=} isConverted whether it is a CommonJS file made of an ES module, which may still have what only one has
+ * @property {boolean=} keepsRequire whether it is a module with a `require` of its own, for the parts it is made of
  * @property {boolean=} isBridge whether it is a module that requires a CommonJS file for others to import
  * @property {boolean=} isStrict whether it is in ironclad's typed subset, compiled by the strict compiler
  * @property {number=} owned the place of the strict part of a file with both, which its own path is the path of too
@@ -5165,7 +5167,8 @@ class FunctionLowering {
 	 */
 	lowerRequire(callee, request) {
 		const { site } = this;
-		const { requires, goal, isBridge } = this.file.unit;
+		const { requires, goal, keepsRequire } = this.file.unit;
+		const isBridge = this.file.unit.isBridge === true || keepsRequire === true;
 		if (
 			requires === undefined ||
 			(goal !== "commonjs" && !isBridge) ||
@@ -5532,7 +5535,8 @@ class FunctionLowering {
 const parseUnit = (unit) => {
 	const { goal } = unit;
 	const { root, site } = parseSource(unit.code, {
-		sourceType: goal === "eval" ? "script" : goal,
+		sourceType:
+			unit.isConverted === true ? "module" : goal === "eval" ? "script" : goal,
 		importPhases: true
 	});
 	const parameters =

@@ -151,9 +151,6 @@ describeCompiled("ironclad's choice of a mode by types", () => {
 		await expect(compileFile("refused/unnamed.js")).rejects.toThrow(
 			"unnamed.js:10:1: what has an ownership type is declared at the top of its file, then exported by its name"
 		);
-		await expect(compileFile("refused/module.mjs")).rejects.toThrow(
-			"module.mjs: a JavaScript module has no ownership types or tags: write it as CommonJS or as TypeScript"
-		);
 	}, 240000);
 
 	it("compiles by types, or all of a program one way when asked", () => {

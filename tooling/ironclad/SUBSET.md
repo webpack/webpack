@@ -546,6 +546,24 @@ top-level code then runs at start. `module.exports.f = (a) => …` declares `f`.
 A class named only in types, by `@import` or `import("./file").C`, is known by
 its fields and methods, and its file is linked for a method called.
 
+An ES module is linked the same way, in JavaScript (`esm.js`) as in TypeScript:
+
+| In the module                         | Is read as                                                      |
+| ------------------------------------- | --------------------------------------------------------------- |
+| `import { a as b } from "./file.mjs"` | `const { a: b } = require("./file.mjs")`, before any other code |
+| `import d from "./file.mjs"`          | its `default`; of a CommonJS file, all that exports             |
+| `import * as all from "./file.mjs"`   | each `all.member` read, by itself                               |
+| `export const f`, `export { f as g }` | `module.exports = { f, g: f }` at the end                       |
+| `export default`                      | the same, by a name of its own when it has none                 |
+| `export * from "./file.mjs"`          | each name that module of the program gives                      |
+
+What a module exports is live: after `total += 1` its importers read the new
+`total`, plain ones too. `module.exports = { total }` of a CommonJS file copies the
+value, so later writes do not show; a string or object written later is refused
+there, as its copy would outlive it. A class imported under another name, or from
+a file that only passes it on, is the same class. `import defer`, `import source`
+and `export *` of anything but a module of the program are refused.
+
 A file of plain JavaScript, compiled in dynamic mode, is required with a type
 for each function taken, `const { f } = /** @type {{ f: (a: i32) => string }} */
 (require("./file"));`: see [README.md](./README.md#mixing-strict-and-dynamic-files).
@@ -825,7 +843,7 @@ A JavaScript file may write each of these as a JSDoc tag instead, so a project
 without TypeScript needs no type of `ironclad.d.ts`. `tags.js` reads a tag as the
 type beside it, before anything else reads the file, so both obey one set of
 rules, mix in one file and compile to the same bytes; a message names the place the
-file has. A tag starts its line or follows another tag: one inside a sentence is
+file has. An ES module may have them as a CommonJS file may. A tag starts its line or follows another tag: one inside a sentence is
 prose.
 
 | Tag                                                 | On                                           | Is read as                                          |

@@ -15,9 +15,12 @@
 const fs = require("fs");
 const path = require("path");
 const LocConverter = require("../../lib/util/LocConverter");
-const { taggedFile, withTags } = require("./tags");
+const { asStrict, isModulePath, taggedFile } = require("./tags");
 
+/** @import { EditedSource } from "./typescript/edits.js" */
 /** @import { TypeScriptFile } from "./typescript/index.js" */
+
+/** @typedef {InstanceType<typeof EditedSource>} Edited */
 
 /** @type {Map<string, string>} each such file's source by its path, which its source alone decides */
 const sources = new Map();
@@ -188,7 +191,7 @@ const readImportedTypes = (code, filename) => {
 
 /**
  * @param {string} filename a file's absolute path
- * @returns {string} its source, of one on disk or of one made for this compilation, a TypeScript file's as the strict mode reads it, a JavaScript file's with types for its ownership tags
+ * @returns {string} its source, of one on disk or of one made for this compilation, a TypeScript file's as the strict mode reads it, a JavaScript file's with types for its ownership tags and no `import` or `export`
  */
 const readSource = (filename) => {
 	const added = redirects.get(redirectKey("", filename));
@@ -197,7 +200,20 @@ const readSource = (filename) => {
 	const source = fs.readFileSync(filename, "utf8");
 	return isTypeScript(filename)
 		? convert(source, filename, true).code
-		: withTags(source, filename);
+		: asStrict(source, filename, true);
+};
+
+// What some code was before a mode's own changes to it, by what it became.
+/** @type {Map<string, Edited>} */
+const editedCode = new Map();
+
+/**
+ * @param {Edited} edited code with changes made to it
+ * @returns {string} what it became, whose places `locationsOf` tells as the file has them
+ */
+const addEdited = (edited) => {
+	if (edited.code !== edited.source) editedCode.set(edited.code, edited);
+	return edited.code;
 };
 
 /**
@@ -207,6 +223,11 @@ const readSource = (filename) => {
  * @returns {{ get: (offset: number) => { line: number, column: number } }} the line, 1-based, and column, 0-based, of a place in it, those of the file as written
  */
 const locationsOf = (code, filename, isStrict = true) => {
+	const before = editedCode.get(code);
+	if (before !== undefined) {
+		const places = locationsOf(before.source, filename, isStrict);
+		return { get: (offset) => places.get(before.originOf(offset)) };
+	}
 	const file = isTypeScript(filename)
 		? require("./typescript").convertedFile(filename, isStrict)
 		: taggedFile(filename);
@@ -219,10 +240,22 @@ const locationsOf = (code, filename, isStrict = true) => {
 
 /**
  * @param {string} filename a file's absolute path
- * @returns {boolean} whether what is compiled of it is not what was written: TypeScript, or ownership tags
+ * @returns {boolean} whether what is compiled of it is not what was written: TypeScript, ownership tags, or an ES module
  */
 const isRewritten = (filename) =>
 	isTypeScript(filename) || taggedFile(filename) !== undefined;
+
+/**
+ * @param {string} filename a file's absolute path
+ * @returns {boolean} whether it was an ES module, whose exports always have the value their names have
+ */
+const wasModule = (filename) => {
+	if (!isTypeScript(filename)) return isModulePath(filename);
+
+	const made = require("./typescript").convertedFile(filename, true);
+
+	return made !== undefined && made.links !== null;
+};
 
 /**
  * @param {string} filename the absolute path of a file that requires another
@@ -278,6 +311,7 @@ const withRedirects = (used, run) => {
 };
 
 module.exports = {
+	addEdited,
 	addSource,
 	convert,
 	currentRedirects,
@@ -295,5 +329,6 @@ module.exports = {
 	resolveSource,
 	wantTypes,
 	wantedSoFar,
+	wasModule,
 	withRedirects
 };

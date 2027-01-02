@@ -902,6 +902,37 @@ const excludeSince = (before) => {
 	}
 };
 
+/** @type {ReturnType<typeof bindingCounts> | null} what there was as the outermost module the run loads began */
+let beforeModule = null;
+
+/**
+ * Says that a module's top-level code begins, as an ES module's own first statement does.
+ * @returns {void}
+ */
+const startModule = () => {
+	// A file the run requires lazily still builds its own state as it loads.
+	if (evaluating === 0) {
+		beforeModule = runBaseline === null ? null : bindingCounts();
+	}
+	evaluating++;
+};
+
+/**
+ * Says that a module's top-level code has run, as an ES module's own last statement does.
+ * @returns {void}
+ */
+const endModule = () => {
+	evaluating--;
+	if (evaluating !== 0) return;
+	if (beforeModule !== null) excludeSince(beforeModule);
+	beforeModule = null;
+	// A module's load-time contents are the module cache's, not the run's.
+	for (const holder of loading) {
+		heldBefore.set(holder, countStrings(holder));
+	}
+	loading.length = 0;
+};
+
 /**
  * Runs a module's top-level code. What it allocates — directly, or in what it
  * calls — belongs to the module cache: an implicit `'static`, never a leak.
@@ -910,22 +941,11 @@ const excludeSince = (before) => {
  * @returns {T} what that returns
  */
 const evaluate = (evaluateModule) => {
-	// A file the run requires lazily still builds its own state as it loads.
-	const before =
-		runBaseline !== null && evaluating === 0 ? bindingCounts() : null;
-	evaluating++;
+	startModule();
 	try {
 		return evaluateModule();
 	} finally {
-		evaluating--;
-		if (before !== null) excludeSince(before);
-		// A module's load-time contents are the module cache's, not the run's.
-		if (evaluating === 0) {
-			for (const holder of loading) {
-				heldBefore.set(holder, countStrings(holder));
-			}
-			loading.length = 0;
-		}
+		endModule();
 	}
 };
 
@@ -4812,6 +4832,7 @@ module.exports = {
 	dropType,
 	dropped,
 	endFrame,
+	endModule,
 	enter,
 	evaluate,
 	formatAudit,
@@ -4851,6 +4872,7 @@ module.exports = {
 	rustCodesOf,
 	settle,
 	sites,
+	startModule,
 	storedIn,
 	take,
 	track,

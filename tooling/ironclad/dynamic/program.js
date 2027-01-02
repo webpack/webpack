@@ -15,7 +15,7 @@ const { isBuiltin } = require("module");
 const path = require("path");
 const { pathToFileURL } = require("url");
 const { isTypeScript, readSource } = require("../externals");
-const { withTags } = require("../tags");
+const { asStrict } = require("../tags");
 const { graphOf } = require("./graph");
 const { LENT_REQUEST, OWNED_REQUEST, modesOf } = require("./modes");
 const { importKey, moduleOfText } = require("./modules");
@@ -345,9 +345,19 @@ class ProgramUnits {
 			mode,
 			owned: isTypeScript(file.file)
 				? readSource(file.file)
-				: withTags(file.code, file.file),
+				: asStrict(file.code, file.file),
 			dynamic: ""
 		};
+	}
+
+	/**
+	 * @param {GraphFile} file a file
+	 * @returns {boolean} whether what the program has of it for dynamic code is an ES module
+	 */
+	isModule(file) {
+		if (file.kind !== "module") return false;
+		const modes = this.modesOf(file);
+		return modes === null || modes.isModule === true;
 	}
 
 	/**
@@ -359,11 +369,7 @@ class ProgramUnits {
 			typeof target === "string" ? this.library.get(target) || target : target;
 		if (typeof file === "string") return this.placeOf("bridge", file);
 		return this.placeOf(
-			file.kind === "json"
-				? "json"
-				: file.kind === "module" && this.modesOf(file) === null
-					? "file"
-					: "bridge",
+			file.kind === "json" ? "json" : this.isModule(file) ? "file" : "bridge",
 			file
 		);
 	}
@@ -380,7 +386,7 @@ class ProgramUnits {
 		if (of.kind === "json") {
 			return new Set(Object.keys(new Object(JSON.parse(of.code))));
 		}
-		if (of.kind === "module" && isTypeScript(of.file)) {
+		if (of.kind === "module") {
 			return require("../typescript").exportedNames(of.file);
 		}
 		const { names, requests } = of.exports;
@@ -506,14 +512,12 @@ class ProgramUnits {
 		const isLibrary = libraryName !== undefined;
 		const modes = this.modesOf(file);
 		const isStrict = modes !== null && modes.mode === "strict";
+		const isModule = !isLibrary && this.isModule(file);
 		// Each mode has its own JavaScript for one, a strict one's without modules.
-		const isConverted = modes !== null && isTypeScript(file.file);
+		const isConverted = modes !== null && !isModule && file.kind === "module";
 		const code =
 			modes === null ? file.code : isStrict ? modes.owned : modes.dynamic;
-		const goal =
-			isLibrary || modes !== null || file.kind !== "module"
-				? "commonjs"
-				: "module";
+		const goal = isModule ? "module" : "commonjs";
 		if (!isLibrary && !isStrict) {
 			for (const name of file.globals) {
 				if (GLOBALS.has(name)) this.placeOf("global", name);
@@ -533,7 +537,12 @@ class ProgramUnits {
 				continue;
 			}
 			// A strict file links those of its own program only.
-			if (goal === "module" || (isStrict && !request.startsWith("."))) continue;
+			if (
+				(goal === "module" && modes === null) ||
+				(isStrict && !request.startsWith("."))
+			) {
+				continue;
+			}
 			const found =
 				typeof target === "string"
 					? this.library.get(target) || target
@@ -559,8 +568,9 @@ class ProgramUnits {
 			resolves: file.resolves,
 			imports,
 			isLibrary,
+			...(isModule && modes !== null && { keepsRequire: true }),
 			...(isTypeScript(file.file) &&
-				!isConverted && {
+				modes === null && {
 					origin: require("../typescript").originOf(file.file)
 				}),
 			isStrict,

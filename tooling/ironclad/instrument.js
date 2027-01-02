@@ -19,8 +19,10 @@
 const fs = require("fs");
 const Module = require("module");
 const path = require("path");
+const { fileURLToPath, pathToFileURL } = require("url");
 const syntax = require("../../lib/javascript/syntax");
 const coverage = require("./coverage");
+const { mayBeModule } = require("./esm");
 const { isDisposeSymbol } = require("./impls");
 const {
 	DROP_TAG_REGEXP,
@@ -63,8 +65,20 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
 const RUNTIME_GLOBAL = "__ironclad";
 // Holds the borrows one call takes, so they end when it returns or settles.
 const CALL_FRAME = "__ironcladCall";
-// What every source is read as: `lib/` and the cases are CommonJS.
-const SOURCE_TYPE = "commonjs";
+
+/**
+ * @param {string} code a source
+ * @returns {"commonjs" | "module"} what it is read as: an ES module when it is none of the other and has an `import` or `export`
+ */
+const sourceTypeOf = (code) => {
+	if (!mayBeModule(code)) return "commonjs";
+	try {
+		parseProgram(code, 0, { sourceType: "commonjs" });
+		return "commonjs";
+	} catch (_err) {
+		return "module";
+	}
+};
 
 /**
  * Each node type's name, by its number.
@@ -1842,6 +1856,7 @@ const withInsertions = (code, insertions) => {
 const instrumentAllocations = (code, file) => {
 	/** @type {Insertion[]} */
 	const insertions = [];
+	const sourceType = sourceTypeOf(code);
 	let depth = 0;
 	/**
 	 * @param {JavascriptPath} site path at an allocation
@@ -1882,9 +1897,7 @@ const instrumentAllocations = (code, file) => {
 		visitors[NodeType[/** @type {keyof typeof NodeType} */ (type)]] = count;
 	}
 	try {
-		new JavascriptSourceProcessor()
-			.use(visitors)
-			.process(code, { sourceType: SOURCE_TYPE });
+		new JavascriptSourceProcessor().use(visitors).process(code, { sourceType });
 	} catch (err) {
 		throw instrumentationError(file, err);
 	}
@@ -1915,6 +1928,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 		runtime.defineCellRecord(record);
 		for (const cell of record.cells) runtime.defineCell(cell);
 	}
+	const sourceType = sourceTypeOf(code);
 	const mutating = mutatingMethodsOf(code, filename);
 	/** @type {Comment[]} */
 	const comments = [];
@@ -2384,7 +2398,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 	};
 	try {
 		// First every comment, so a binding's `Mutable<T>` is known before its first use.
-		parseProgram(code, 0, { sourceType: SOURCE_TYPE, comments });
+		parseProgram(code, 0, { sourceType, comments });
 	} catch (_err) {
 		// Not JavaScript the parser reads: left as written.
 		return { code, plan: null };
@@ -2682,7 +2696,7 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 					}
 				}
 			})
-			.process(code, { sourceType: SOURCE_TYPE });
+			.process(code, { sourceType });
 	} catch (err) {
 		throw instrumentationError(file, err);
 	}
@@ -4719,18 +4733,34 @@ const instrument = (source, file, filename = path.resolve(file)) => {
 	}
 
 	try {
-		new JavascriptSourceProcessor()
-			.use(visitors)
-			.process(code, { sourceType: SOURCE_TYPE });
+		new JavascriptSourceProcessor().use(visitors).process(code, { sourceType });
 	} catch (err) {
 		throw instrumentationError(file, err);
 	}
 	if (insertions.length === 0) return { code, plan };
+	if (sourceType === "module") {
+		// Nothing calls an ES module, so it says itself when its own code runs.
+		const hashbang = /^#![^\n]*\n?/.exec(code);
+		insertions.push(
+			{
+				depth: -1,
+				open: true,
+				position: hashbang === null ? 0 : hashbang[0].length,
+				text: `${RUNTIME_GLOBAL}.startModule(); `
+			},
+			{
+				depth: Infinity,
+				open: false,
+				position: code.length,
+				text: `\n;${RUNTIME_GLOBAL}.endModule();`
+			}
+		);
+	}
 
 	const output = withInsertions(code, insertions);
 	// What the source parsed as must still parse once instrumented.
 	try {
-		parseProgram(output, 0, { sourceType: SOURCE_TYPE });
+		parseProgram(output, 0, { sourceType });
 	} catch (err) {
 		throw instrumentationError(file, err);
 	}
@@ -4754,6 +4784,10 @@ const instrument = (source, file, filename = path.resolve(file)) => {
  * @returns {string} the same program, with each allocation registered
  */
 const transform = (code, file) => instrument(code, file).code;
+
+/** @typedef {{ format?: string | null, source?: string | NodeJS.ArrayBufferView | ArrayBuffer }} LoadedModule */
+/** @typedef {{ load: (url: string, context: { format?: string | null }, nextLoad: (url: string, context: { format?: string | null }) => LoadedModule) => LoadedModule }} LoadHooks */
+/** @typedef {{ registerHooks?: (hooks: LoadHooks) => void }} ModuleHooks */
 
 /**
  * @typedef {object} ModuleLoader
@@ -4827,6 +4861,40 @@ const keepOwnModules = (loader) => {
 };
 
 /**
+ * Instruments each ES module as Node.js loads it, where Node.js lets it.
+ * @param {string} root the directory names are reported from
+ * @param {(filename: string) => boolean} inScope whether a file gets instrumented
+ * @param {boolean} allocationsOnly whether to count allocations and check nothing else
+ * @returns {void}
+ */
+const installModules = (root, inScope, allocationsOnly) => {
+	const { registerHooks } = /** @type {ModuleHooks} */ (
+		/** @type {unknown} */ (Module)
+	);
+	if (registerHooks === undefined) return;
+	registerHooks({
+		load: (url, context, nextLoad) => {
+			const loaded = nextLoad(url, context);
+			if (loaded.format !== "module" || !url.startsWith("file:")) return loaded;
+			const filename = fileURLToPath(url);
+			if (!inScope(filename)) return loaded;
+			const code = withTags(fs.readFileSync(filename, "utf8"), filename);
+			const relative = path.relative(root, filename);
+			if (allocationsOnly) {
+				return { ...loaded, source: instrumentAllocations(code, relative) };
+			}
+			const { code: source, plan } = instrument(code, relative, filename);
+			if (plan !== null) {
+				coverage.defineScript(relative, filename, code, plan);
+				// A stack names an ES module by its address.
+				runtime.defineSource(url, relative, code, source, plan);
+			}
+			return { ...loaded, source };
+		}
+	});
+};
+
+/**
  * @param {string} directory root whose files get instrumented
  * @param {{ allocationsOnly?: boolean }=} options whether to count allocations and check nothing else
  * @returns {void}
@@ -4853,7 +4921,13 @@ const install = (directory, { allocationsOnly = false } = {}) => {
 			original(loaded, filename);
 			return;
 		}
-		const code = withTags(fs.readFileSync(filename, "utf8"), filename);
+		const source = fs.readFileSync(filename, "utf8");
+		if (sourceTypeOf(source) === "module") {
+			// Node.js loads it as it does one that is imported: the hook below sees it.
+			original(loaded, filename);
+			return;
+		}
+		const code = withTags(source, filename);
 		const relative = path.relative(root, filename);
 		if (allocationsOnly) {
 			/** @type {Compilable} */ (/** @type {unknown} */ (loaded))._compile(
@@ -4874,6 +4948,7 @@ const install = (directory, { allocationsOnly = false } = {}) => {
 			)
 		);
 	};
+	installModules(root, inScope, allocationsOnly);
 };
 
 // How many runs after the first `--leaks` compares: noise does not grow in each.
@@ -4915,8 +4990,20 @@ const main = async () => {
 		RUNTIME_GLOBAL
 	] = runtime;
 
+	const isModule = sourceTypeOf(fs.readFileSync(resolved, "utf8")) === "module";
+	if (isModule && !("registerHooks" in Module)) {
+		throw new Error(
+			`${resolved}: this Node.js has no \`module.registerHooks\`, which checking an ES module takes: use 22.15 or later`
+		);
+	}
 	// Required from outside this tool, whose own files are kept apart from the program's.
-	const exported = Module.createRequire(resolved)(resolved);
+	const namespace = isModule
+		? await import(pathToFileURL(resolved).href)
+		: Module.createRequire(resolved)(resolved);
+	const exported =
+		isModule && typeof namespace.default === "function"
+			? namespace.default
+			: namespace;
 
 	/** @type {import("./runtime").Owner} */
 	const owner =

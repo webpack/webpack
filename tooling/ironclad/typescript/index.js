@@ -16,12 +16,14 @@ const path = require("path");
 const syntax = require("../../../lib/javascript/syntax");
 const { blankTypeScript } = require("../../../lib/typescript/blankTypeScript");
 const LocConverter = require("../../../lib/util/LocConverter");
+const { mayBeModule, unnamedClass } = require("../esm");
 const { isTypeScript, resolvePath } = require("../externals");
 const { Converter, readModuleNames } = require("./convert");
 const { EditedSource } = require("./edits");
 
 /** @import { SyntaxTree } from "../../../lib/javascript/syntax-core.js" */
 /** @import { CollectedComment as Comment } from "../../../lib/javascript/syntax-parser.js" */
+/** @import { ModuleLinks } from "../esm.js" */
 /** @import { SourceOrigin } from "../dynamic/lower.js" */
 /** @import { Problem } from "../typecheck.js" */
 /** @import { ModuleNames, TypeScriptProblem } from "./convert.js" */
@@ -35,6 +37,7 @@ const { EditedSource } = require("./edits");
  * @property {LocConverter} locations the lines of the source
  * @property {Set<string>} requests the files it imports, for types too
  * @property {TypeScriptProblem[]} problems what its mode has no way to say
+ * @property {ModuleLinks | null} links what it imported and exported, when it was a module and is none now
  */
 
 /**
@@ -132,7 +135,7 @@ const withTree = (source, filename, read) => {
 			/** @type {unknown} */ (
 				syntax.parser.parseProgram(source, 0, {
 					sourceType: "auto",
-					typescript: true,
+					typescript: isTypeScript(filename),
 					comments
 				})
 			)
@@ -159,16 +162,22 @@ const withTree = (source, filename, read) => {
 };
 
 /**
- * @param {string} filename a TypeScript file's absolute path
+ * @param {string} filename a file's absolute path
  * @param {Set<string>=} seen the files that export all of this one
- * @returns {ModuleNames | null} what it gives, all it exports of others too, `null` for one that cannot be read
+ * @returns {ModuleNames | null} what it gives, all it exports of others too, `null` for one that cannot be read, or is JavaScript and no module
  */
-const namesOfFile = (filename, seen = new Set()) => {
+const namesOfModule = (filename, seen = new Set()) => {
 	/** @type {string} */
 	let source;
 	try {
 		source = fs.readFileSync(filename, "utf8");
 	} catch (_err) {
+		return null;
+	}
+	if (
+		!isTypeScript(filename) &&
+		(!/\.[cm]?js$/.test(filename) || !mayBeModule(source))
+	) {
 		return null;
 	}
 	const known = moduleNames.get(filename);
@@ -177,21 +186,42 @@ const namesOfFile = (filename, seen = new Set()) => {
 			? known.names
 			: withTree(source, filename, readModuleNames);
 	moduleNames.set(filename, { source, names });
-	if (names.all.length === 0) return names;
+	if (!isTypeScript(filename) && !names.isModule) return null;
+	if (
+		names.all.length === 0 &&
+		names.forwards.size === 0 &&
+		names.classes.get("default") !== ""
+	) {
+		return names;
+	}
 	seen.add(filename);
+	const classes = new Map(names.classes);
+	if (classes.get("default") === "") {
+		classes.set("default", unnamedClass(filename));
+	}
+	for (const [name, from] of names.forwards) {
+		const target = resolvePath(filename, from.request);
+		if (target === null || seen.has(target)) continue;
+		const theirs = namesOfModule(target, new Set(seen));
+		const own = theirs === null ? undefined : theirs.classes.get(from.name);
+		if (own !== undefined) classes.set(name, own);
+	}
 	const values = new Set(names.values);
 	const types = new Set(names.types);
 	const enums = new Set(names.enums);
 	for (const request of names.all) {
 		const target = resolvePath(filename, request);
-		if (target === null || !isTypeScript(target) || seen.has(target)) continue;
-		const theirs = namesOfFile(target, seen);
+		if (target === null || seen.has(target)) continue;
+		const theirs = namesOfModule(target, seen);
 		if (theirs === null) continue;
 		for (const name of theirs.values) if (name !== "default") values.add(name);
 		for (const name of theirs.types) if (name !== "default") types.add(name);
 		for (const name of theirs.enums) enums.add(name);
+		for (const [name, own] of theirs.classes) {
+			if (name !== "default" && !classes.has(name)) classes.set(name, own);
+		}
 	}
-	return { ...names, values, types, enums };
+	return { ...names, values, types, enums, classes };
 };
 
 /**
@@ -209,17 +239,16 @@ const convertTypeScript = (source, filename, isStrict) => {
 	) {
 		return known;
 	}
-	const { edits, problems, requests } = withTree(
+	const { edits, links, problems, requests } = withTree(
 		source,
 		filename,
 		(site, root, comments) =>
 			new Converter(site, root, source, comments, {
 				isStrict,
+				filename,
 				namesOf: (request) => {
 					const target = resolvePath(filename, request);
-					return target === null || !isTypeScript(target)
-						? null
-						: namesOfFile(target);
+					return target === null ? null : namesOfModule(target);
 				}
 			}).convert()
 	);
@@ -239,7 +268,8 @@ const convertTypeScript = (source, filename, isStrict) => {
 		edited,
 		locations: new LocConverter(source, "javascript"),
 		requests,
-		problems
+		problems,
+		links
 	};
 	files.set(key, made);
 	return made;
@@ -254,11 +284,11 @@ const convertedFile = (filename, isStrict) =>
 	files.get(`${isStrict ? "strict" : "dynamic"} ${filename}`);
 
 /**
- * @param {string} filename a TypeScript file's absolute path
+ * @param {string} filename a module's absolute path
  * @returns {Set<string>} the values it exports
  */
 const exportedNames = (filename) => {
-	const names = namesOfFile(filename);
+	const names = namesOfModule(filename);
 	return names === null ? new Set() : names.values;
 };
 
@@ -341,6 +371,7 @@ module.exports = {
 	convertedFile,
 	exportedNames,
 	namedFrom,
+	namesOfModule,
 	originOf,
 	problemsOf
 };

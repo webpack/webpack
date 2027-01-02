@@ -20,7 +20,9 @@ const path = require("path");
 const syntax = require("../../../lib/javascript/syntax");
 const LocConverter = require("../../../lib/util/LocConverter");
 const { compile } = require("../compile");
+const { asModule } = require("../esm");
 const {
+	addEdited,
 	isTypeScript,
 	locationsOf,
 	readImportedTypes,
@@ -32,8 +34,9 @@ const {
 	OWNERSHIP_WRAPPER_REGEXP,
 	braceEnd
 } = require("../markers");
-const { tagProblems, taggedFile, withTags } = require("../tags");
+const { asStrict, tagProblems, taggedFile, withTags } = require("../tags");
 const { MODULE_EXPORT, functionType } = require("../typecheck");
+const { EditedSource } = require("../typescript/edits");
 const {
 	CAST_REGEXP,
 	readStrict,
@@ -48,6 +51,7 @@ const { NUMBER_TYPES, requestFor } = require("./surface");
 const { Field, Flag, NodeType, Part } = syntax.parser;
 
 /** @import { SyntaxTree } from "../../../lib/javascript/syntax-core.js" */
+/** @import { ModuleLinks } from "../esm.js" */
 /** @import { GraphFile } from "./graph.js" */
 /** @import { ParsedUnit, Unit } from "./lower.js" */
 /** @import { FileTrial, TrialCalls } from "../compile.js" */
@@ -105,6 +109,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {string} owned the source of its strict part, `""` for none
  * @property {string} dynamic the source of its dynamic part, `""` for none
  * @property {boolean=} isRewritten whether a strict one is not as it is written
+ * @property {boolean=} isModule whether the dynamic part is an ES module, as the file is
  */
 
 // What stands for a file that only code which never runs requires: nothing declares it.
@@ -270,10 +275,13 @@ class FileParts {
 		this.file = file;
 		/** @type {string} */
 		this.code = code;
+		/** @type {boolean} whether it was an ES module, whose importers see each write of what it exports */
+		this.isModule = false;
 		const { site, root, analysis } = parseUnit({
 			code,
 			file,
-			goal: "commonjs"
+			goal: "commonjs",
+			isConverted: true
 		});
 		/** @type {SyntaxTree} */
 		this.site = site;
@@ -2760,9 +2768,10 @@ class ProgramModes {
 	 * owned one: each read asks for it, and each write gives it.
 	 * @param {FileParts} parts the file
 	 * @param {Set<string>} names the variables
+	 * @param {Set<string>} live those a module exports, which has a variable of its own for each
 	 * @returns {{ start: number, to: number, text: string }[]} what to write instead
 	 */
-	withAccess(parts, names) {
+	withAccess(parts, names, live) {
 		const { site, analysis, parents } = parts;
 		/** @type {{ start: number, to: number, text: string }[]} */
 		const changes = [];
@@ -2782,7 +2791,10 @@ class ProgramModes {
 			if (found === null || found.item.isOwned) continue;
 			const parent = parents.get(node) || 0;
 			const type = site.type(parent);
-			const get = `owned$get$${name}()`;
+			const get =
+				found.item.kind === "exports" && live.has(name)
+					? `owned$live$${name}`
+					: `owned$get$${name}()`;
 			const set = `owned$set$${name}(`;
 			const to = site.end(node);
 			if (
@@ -2902,6 +2914,65 @@ class ProgramModes {
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * Has the owned part of a module hand on what it writes to a variable the
+	 * module exports, whose importers see each write.
+	 * @param {FileParts} parts the file
+	 * @param {Set<string>} names the variables
+	 * @returns {{ start: number, to: number, text: string }[]} what to write instead
+	 */
+	withHandedOn(parts, names) {
+		const { site, code, analysis, parents } = parts;
+		/** @type {{ start: number, to: number, text: string }[]} */
+		const changes = [];
+		for (const [
+			node,
+			{ name, start, variable, isInitial }
+		] of analysis.references) {
+			if (
+				isInitial ||
+				!names.has(name) ||
+				variable === null ||
+				variable.scope !== analysis.program.scope
+			) {
+				continue;
+			}
+			const found = parts.needsAt(start);
+			if (found === null || !found.item.isOwned) continue;
+			const parent = parents.get(node) || 0;
+			const type = site.type(parent);
+			const put = `owned$put$${name}(`;
+			const from = site.start(parent);
+			const to = site.end(parent);
+			if (
+				type === NodeType.AssignmentExpression &&
+				fieldOf(site, Field.left, parent) === node
+			) {
+				changes.push(
+					{ start: from, to: from, text: put },
+					{ start: to, to, text: ")" }
+				);
+			} else if (type === NodeType.UpdateExpression) {
+				const sign = code.slice(from, to).includes("++") ? "+" : "-";
+				const around = parents.get(parent) || 0;
+				const isRead =
+					from === start &&
+					site.type(around) !== NodeType.ExpressionStatement &&
+					!(
+						site.type(around) === NodeType.ForStatement &&
+						fieldOf(site, Field.update, around) === parent
+					);
+				const back = sign === "+" ? "-" : "+";
+				changes.push({
+					start: from,
+					to,
+					text: `${isRead ? "(" : ""}${put}${name} ${sign}= 1)${isRead ? ` ${back} 1)` : ""}`
+				});
+			}
+		}
+		return changes;
 	}
 
 	/**
@@ -3197,7 +3268,14 @@ class ProgramModes {
 				}
 			}
 		}
-		if (items.every(({ isOwned }) => !isOwned)) {
+		// One that only passes on what other files own is owned with them.
+		const isPassing = [...parts.imports.keys()].some((name) => {
+			if (!this.passed.has(`${parts.file}\0${name}`)) return false;
+			const found = this.resolve(parts, name);
+			const item = found && found.parts.declared.get(found.name);
+			return Boolean(item) && /** @type {Item} */ (item).isOwned;
+		});
+		if (!isPassing && items.every(({ isOwned }) => !isOwned)) {
 			return {
 				mode: "dynamic",
 				owned: "",
@@ -3211,6 +3289,16 @@ class ProgramModes {
 		// What another file takes of this one, which has it of a third.
 		for (const name of parts.imports.keys()) {
 			if (this.passed.has(`${parts.file}\0${name}`)) usedByOwned.add(name);
+		}
+		// What a file with one part exports of another file is its to take.
+		for (const [name, local] of isMixed ? [] : this.exportsOf(parts)) {
+			if (
+				local !== null &&
+				parts.imports.has(local) &&
+				(parts.taken === null || parts.taken.has(name))
+			) {
+				usedByOwned.add(local);
+			}
 		}
 		for (const item of items) {
 			if (item.isOwned) {
@@ -3352,6 +3440,20 @@ class ProgramModes {
 		const held = [];
 		/** @type {Set<string>} */
 		const values = new Set();
+		// What another file reads of a module's variable is its value then, so
+		// the dynamic part has one the owned part writes too.
+		/** @type {Set<string>} */
+		const live = new Set();
+		/** @type {Map<string, string>} */
+		const handedOn = new Map();
+		if (parts.isModule) {
+			for (const [, local] of this.exportsOf(parts)) {
+				const share = local === null ? undefined : shares.get(local);
+				if (local !== null && share !== undefined && share.kind === "value") {
+					live.add(local);
+				}
+			}
+		}
 		for (const [name, { kind, type }] of shares) {
 			accessors.push(
 				`/** @returns {${type}} it */\nconst owned$get$${name} = () => ${name};\nmodule.exports.owned$get$${name} = owned$get$${name};`
@@ -3367,15 +3469,27 @@ class ProgramModes {
 				`const { owned$get$${name} } = require(${JSON.stringify(OWNED_REQUEST)});`
 			);
 			const item = /** @type {Item} */ (parts.declared.get(name));
-			if (parts.site.textOf(Part.kind, item.node) === "const") continue;
+			const isConstant = parts.site.textOf(Part.kind, item.node) === "const";
+			if (live.has(name)) {
+				held.push(
+					`${isConstant ? "const " : ""}owned$live$${name} = owned$get$${name}();`
+				);
+				if (!isConstant) handedOn.set(name, type);
+			}
+			if (isConstant) continue;
+			const written = `${name} = value`;
 			accessors.push(
-				`/** @param {${type}} value it from now on\n * @returns {${type}} it */\nconst owned$set$${name} = (value) => {\n${name} = value;\nreturn value;\n};\nmodule.exports.owned$set$${name} = owned$set$${name};`
+				`/** @param {${type}} value it from now on\n * @returns {${type}} it */\nconst owned$set$${name} = (value) => {\n${live.has(name) ? `owned$put$${name}(${written})` : written};\nreturn value;\n};\nmodule.exports.owned$set$${name} = owned$set$${name};`
 			);
 			held.push(
 				`const { owned$set$${name} } = require(${JSON.stringify(OWNED_REQUEST)});`
 			);
 		}
 		const head = [
+			...[...handedOn.keys()].map(
+				(name) =>
+					`var owned$live$${name}; require(${JSON.stringify(LENT_REQUEST)}).owned$put$${name} = (value) => (owned$live$${name} = value);`
+			),
 			...lent.map(
 				(name) =>
 					`require(${JSON.stringify(LENT_REQUEST)}).${name} = (...given) => ${name}(...given);`
@@ -3402,7 +3516,28 @@ class ProgramModes {
 			untaken.every((change) => !(change.start <= start && start < change.to));
 		return {
 			mode: "mixed",
-			owned: `${withChanges(code, changes)}\n${[
+			owned: `${withChanges(code, [
+				...(handedOn.size === 0
+					? []
+					: [
+							{
+								start: at,
+								to: at,
+								text: ` const { ${[...handedOn.keys()]
+									.map((name) => `owned$put$${name}`)
+									.join(", ")} } = /** @type {{ ${[...handedOn]
+									.map(
+										([name, type]) =>
+											`owned$put$${name}: (value: ${type}) => ${type}`
+									)
+									.join(", ")} }} */ (require(${JSON.stringify(
+									requestFor(parts.file, parts.file)
+								)})); `
+							}
+						]),
+				...changes,
+				...this.withHandedOn(parts, new Set(handedOn.keys()))
+			])}\n${[
 				...exported.sort(
 					(a, b) =>
 						Number(b.startsWith("module.exports =")) -
@@ -3421,7 +3556,7 @@ class ProgramModes {
 					.flatMap((item) => this.withoutKept(parts, item, shares))
 					.filter(isTaken),
 				...untaken,
-				...this.withAccess(parts, values),
+				...this.withAccess(parts, values, live),
 				...items
 					.filter(
 						({ isOwned, isData, isFrozen }) => isOwned && isData && isFrozen
@@ -3791,20 +3926,23 @@ class ProgramModes {
  * @param {{ start: number, to: number, text: string }[]} changes what goes in the place of parts of it
  * @returns {string} it with those, each line where it was
  */
-const withChanges = (code, changes) => {
-	let result = "";
-	let end = 0;
-	for (const { start, to, text } of [...changes].sort(
-		(a, b) => a.start - b.start
-	)) {
-		const blank = code.slice(start, to).replace(/[^\n]/g, " ");
-		result += `${code.slice(end, start)}${text}${blank.slice(
-			Math.min(text.length, blank.search(/\n|$/))
-		)}`;
-		end = to;
-	}
-	return result + code.slice(end);
-};
+const withChanges = (code, changes) =>
+	addEdited(
+		new EditedSource(
+			code,
+			changes.map(({ start, to, text }) => {
+				const blank = code.slice(start, to).replace(/[^\n]/g, " ");
+				return {
+					start,
+					end: to,
+					pieces: [
+						text,
+						blank.slice(Math.min(text.length, blank.search(/\n|$/)))
+					]
+				};
+			})
+		)
+	);
 
 const NODE_MODULES_REGEXP = /[\\/]node_modules[\\/]/;
 
@@ -3818,12 +3956,23 @@ const modesOf = async (graph, stubs = []) => {
 	/** @type {Map<GraphFile, FileModes>} */
 	const modes = new Map();
 	// A package's tags may mean anything: only the program's own files have ours.
-	const sourceOf = (/** @type {GraphFile} */ { code, file }) =>
-		isTypeScript(file) || NODE_MODULES_REGEXP.test(file)
-			? code
-			: withTags(code, file);
+	const isOurs = (/** @type {GraphFile} */ { file }) =>
+		isTypeScript(file) || !NODE_MODULES_REGEXP.test(file);
 	const isOwning = (/** @type {GraphFile} */ file) =>
-		OWNERSHIP_WRAPPER_REGEXP.test(sourceOf(file));
+		OWNERSHIP_WRAPPER_REGEXP.test(
+			isOurs(file) && !isTypeScript(file.file)
+				? withTags(file.code, file.file)
+				: file.code
+		);
+	// A file as the strict mode reads it, which has no `import` or `export`.
+	const sourceOf = (/** @type {GraphFile} */ file) =>
+		isTypeScript(file.file)
+			? readSource(file.file)
+			: isOurs(file)
+				? asStrict(file.code, file.file)
+				: file.code;
+	/** @type {Map<string, ModuleLinks>} */
+	const links = new Map();
 	// A JavaScript file's tags are read with it, so this comes first.
 	const owning = new Set(files.filter(isOwning));
 	for (const { file } of files) {
@@ -3854,20 +4003,19 @@ const modesOf = async (graph, stubs = []) => {
 	/** @type {Map<string, FileParts>} */
 	const read = new Map();
 	for (const file of files) {
-		const isConverted = isTypeScript(file.file);
-		if (file.kind === "module" && !isConverted) {
-			if (!isOwning(file)) continue;
-			throw new Error(
-				`${file.file}: a JavaScript module has no ownership types or tags: write it as CommonJS or as TypeScript`
-			);
-		}
+		if (file.kind === "module" && !isOurs(file)) continue;
 		/** @type {FileParts} */
 		let parts;
 		try {
-			parts = new FileParts(
-				file.file,
-				isConverted ? readSource(file.file) : sourceOf(file)
-			);
+			const code = sourceOf(file);
+			const made = isTypeScript(file.file)
+				? require("../typescript").convertedFile(file.file, true)
+				: taggedFile(file.file);
+			parts = new FileParts(file.file, code);
+			if (made !== undefined && made.links) {
+				links.set(file.file, made.links);
+				parts.isModule = true;
+			}
 		} catch (err) {
 			if (isOwning(file)) throw err;
 			// Compiling the program says what is wrong with it.
@@ -3898,6 +4046,7 @@ const modesOf = async (graph, stubs = []) => {
 		}
 		parts.site.release();
 		const kept = new FileParts(name, code);
+		kept.isModule = parts.isModule;
 		read.set(name, kept);
 		running.set(name, kept);
 	}
@@ -3907,9 +4056,18 @@ const modesOf = async (graph, stubs = []) => {
 		if (
 			found !== undefined &&
 			(found.mode !== "dynamic" ||
-				(found.dynamic !== sourceOf(file) && !isTypeScript(file.file)))
+				// A module that only the collector frees is taken as it is written.
+				(file.kind !== "module" && found.dynamic !== sourceOf(file)))
 		) {
-			modes.set(file, found);
+			const link = links.get(file.file);
+			const dynamic =
+				found.mode === "mixed" && link !== undefined
+					? asModule(found.dynamic, link)
+					: null;
+			modes.set(
+				file,
+				dynamic === null ? found : { ...found, dynamic, isModule: true }
+			);
 		}
 	}
 	for (const { site } of read.values()) site.release();

@@ -19,7 +19,7 @@ const syntax = require("../../../lib/javascript/syntax");
 const { compile } = require("../compile");
 const { withoutLeftOut } = require("../impls");
 const { explainStatics } = require("../static-methods");
-const { placeIn, placesOf: writtenPlacesOf, withTags } = require("../tags");
+const { asStrict, placeIn, placesOf: writtenPlacesOf } = require("../tags");
 const { checkSubset, emptyFacts, lineStartsOf } = require("../typecheck");
 const { NEEDS_TYPES, causeOf } = require("./automatic");
 const { readStrict, takeDynamic } = require("./boundary");
@@ -206,7 +206,7 @@ const redirectsOf = (files) => {
 	/** @type {Map<string, ReturnType<typeof readStrict>>} */
 	const strict = new Map();
 	for (const file of files) {
-		const code = withTags(fs.readFileSync(file, "utf8"), file);
+		const code = asStrict(fs.readFileSync(file, "utf8"), file);
 		// A type written before a `require`: most files give none.
 		if (!/\*\/\s*\(\s*require\(/.test(code)) continue;
 		const read = readStrict(code, file);
@@ -316,7 +316,7 @@ const lineAt = (code, start) =>
 const crossingOf = (files) => {
 	/** @type {Unit[]} */
 	const units = files.map((file) => ({
-		code: withTags(fs.readFileSync(file, "utf8"), file),
+		code: asStrict(fs.readFileSync(file, "utf8"), file),
 		file,
 		goal: "commonjs",
 		isStrict: true
@@ -392,7 +392,7 @@ const crossingOf = (files) => {
 const reportFile = (file, tried, crossing) => {
 	const written = fs.readFileSync(file, "utf8");
 	// The checker and the compiler tell a place in what its tags became.
-	const code = withTags(written, file);
+	const code = asStrict(written, file);
 	const locations = writtenPlacesOf(code);
 	const lineStarts = lineStartsOf(written);
 	const { functions, classes } = placesOf(code);

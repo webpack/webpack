@@ -1,0 +1,11 @@
+== deferred.mjs
+deferred.mjs:1:1: `import defer` has no meaning for code with ownership: import it as any other file
+== index.mjs
+index.mjs:1:1: `missing` is not a function, class or constant of the required file
+index.mjs:10:2: error[E0594]: cannot assign to `list[_]`, which is behind a `&` reference
+index.mjs:13:14: a function returning a value needs a `@returns` type (typed-return)
+index.mjs:9:14: an exported function takes and returns numbers, strings and instances only, an instance taken as `Borrowed<T>`: an array or table is not shared with JavaScript yet
+== starred.mjs
+starred.mjs:1:1: code with ownership exports all of a module of its program only: name what this one gives
+== written.js
+written.js:13:25: `text` is a `let` the file writes, and `module.exports` keeps the value it has here: export a function that returns it

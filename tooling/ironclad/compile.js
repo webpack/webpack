@@ -24,6 +24,7 @@ const {
 	locationsOf,
 	readImportedTypes,
 	readSource,
+	wasModule,
 	withRedirects
 } = require("./externals");
 const {
@@ -72,7 +73,7 @@ const {
 	withLinkedSteps
 } = require("./steps");
 const { CHARACTERS, LITERAL, TO_END } = require("./strings");
-const { withTags } = require("./tags");
+const { asStrict } = require("./tags");
 const {
 	ABSENT_BOOL,
 	ABSENT_FLOAT_BITS,
@@ -2017,7 +2018,8 @@ const requiredFiles = (source, at) => {
 						imported.filename !== MEMORY_FILE &&
 						!RUNTIME_FILES.has(imported.filename) &&
 						// What `steps.js` links of a file a function requires is found by it.
-						imported.names.some(([, local]) => !local.includes(LINKED_READ))
+						(imported.names.length === 0 ||
+							imported.names.some(([, local]) => !local.includes(LINKED_READ)))
 					) {
 						const start = site.start(site.node);
 						required.push({
@@ -2240,7 +2242,9 @@ const programFiles = (code, filename, isTrial, linksReads) => {
 	 */
 	const add = (required) => {
 		seen.add(required);
-		if (isTrial && !required.endsWith(".js") && !isTypeScript(required)) return;
+		if (isTrial && !/\.[cm]?js$/.test(required) && !isTypeScript(required)) {
+			return;
+		}
 		const read = readSource(required);
 		readImportedTypes(read, required);
 		const text = withCompiledBodies(
@@ -4332,7 +4336,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			}
 			return exposed;
 		};
-		/** @type {Map<string, { prefix: string, globals: Map<string, string>, values: Map<string, number | bigint>, texts: Map<string, string>, enums: Set<string>, unreadable: Map<string, string>, mutable: Set<string>, cells: Set<string>, regexps: Map<string, RegExpEntry> }>} */
+		/** @type {Map<string, { prefix: string, globals: Map<string, string>, values: Map<string, number | bigint>, texts: Map<string, string>, enums: Set<string>, unreadable: Map<string, string>, mutable: Set<string>, snapshots: Map<string, string>, cells: Set<string>, regexps: Map<string, RegExpEntry> }>} */
 		const fileGlobals = new Map();
 
 		/**
@@ -5268,6 +5272,69 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 			// The top-level statements the start function runs, tables' declarations among them.
 			/** @type {Set<number>} */
 			const topLevel = new Set();
+			// Each `let` a CommonJS file exports and writes later: the global with its value as exported.
+			/** @type {Map<string, string>} */
+			const snapshots = new Map();
+			// Those each export statement fills.
+			/** @type {Map<number, string[]>} */
+			const exportFills = new Map();
+			/**
+			 * Has another file, and JavaScript, read a `let` as `module.exports` keeps
+			 * it: by the value it had there, which only an ES module's follows.
+			 * @param {JavascriptPath} site the path
+			 * @param {number} statement the export
+			 * @param {[string, string | null, number][]} entries what it exports
+			 * @returns {void}
+			 */
+			const keepExported = (site, statement, entries) => {
+				if (runtime || wasModule(filename)) return;
+				for (const [, name, start] of entries) {
+					if (
+						name === null ||
+						snapshots.has(name) ||
+						!mutableGlobals.has(prefix + name)
+					) {
+						continue;
+					}
+					const isWritten = site.findNode(site.node, (node) => {
+						const type = site.type(node);
+						const target =
+							type === NodeType.AssignmentExpression
+								? site.field(0, Field.left, node)
+								: type === NodeType.UpdateExpression
+									? site.field(0, Field.argument, node)
+									: 0;
+						return target !== 0 &&
+							site.type(target) === NodeType.Identifier &&
+							site.name(target) === name
+							? true
+							: undefined;
+					});
+					if (!isWritten) continue;
+					const type = /** @type {string} */ (globals.get(name));
+					if (isOwned(type) || isText(type) || functionOf(type) !== null) {
+						throw new Refusal(
+							`\`${name}\` is a \`let\` the file writes, and \`module.exports\` keeps the value it has here: export a function that returns it`,
+							start
+						);
+					}
+					const kept = `${prefix}ironclad.exported.${name}`;
+					snapshots.set(name, kept);
+					module.addGlobal(
+						kept,
+						wasmType(type, binaryen),
+						true,
+						optionalBase(type) === null
+							? constant(type, 0)
+							: absentConstant(type)
+					);
+					exportFills.set(statement, [
+						...(exportFills.get(statement) || []),
+						name
+					]);
+					topLevel.add(statement);
+				}
+			};
 			// The module-level `FnOnce<F>` functions, and where top-level code moves one.
 			/** @type {OnceStatics} */
 			let onceUses = { names: new Map(), uses: [], unwrapped: [] };
@@ -5373,7 +5440,10 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 						if (name !== origin.name && !member) continue;
 						const here = local + name.slice(origin.name.length);
 						globals.set(here, type);
-						foreignGlobals.set(here, theirs.prefix + name);
+						foreignGlobals.set(
+							here,
+							theirs.snapshots.get(name) || theirs.prefix + name
+						);
 						const value = theirs.values.get(name);
 						if (value !== undefined) globalValues.set(here, value);
 						const text = theirs.texts.get(name);
@@ -28338,6 +28408,24 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							}
 						}
 						if (!topLevel.has(statement)) continue;
+						const kept = exportFills.get(statement);
+						if (kept !== undefined) {
+							for (const name of kept) {
+								current.code.push(
+									module.global.set(
+										/** @type {string} */ (snapshots.get(name)),
+										module.global.get(
+											prefix + name,
+											wasmType(
+												/** @type {string} */ (globals.get(name)),
+												binaryen
+											)
+										)
+									)
+								);
+							}
+							continue;
+						}
 						const declarator =
 							site.type(statement) === NodeType.VariableDeclaration
 								? site.field(0, Field.declarations, statement)
@@ -29039,6 +29127,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 								if (made !== null) functions.set(made.name, made.fn);
 								const entries = exportsOf(site, statement);
 								if (entries !== null) {
+									keepExported(site, statement, entries);
 									exported.push(...entries);
 								} else if (!runtime) {
 									topLevel.add(statement);
@@ -29314,7 +29403,12 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 							}
 							// A module-level constant is exported as an immutable global.
 							if (globals.has(functionName) && !functions.has(functionName)) {
-								module.addGlobalExport(prefix + functionName, exportName);
+								module.addGlobalExport(
+									foreignGlobals.get(functionName) ||
+										snapshots.get(functionName) ||
+										prefix + functionName,
+									exportName
+								);
 								continue;
 							}
 							const why = unreadable.get(functionName);
@@ -29511,6 +29605,7 @@ const buildModule = (binaryen, code, file, filename, options, checks) => {
 				enums,
 				unreadable,
 				mutable: mutableStatics,
+				snapshots,
 				cells: cellGlobals,
 				regexps
 			});
@@ -30255,7 +30350,7 @@ const compile = async (
 			}
 		};
 		if (!isTypeScript(filename)) {
-			const typed = withTags(code, filename);
+			const typed = asStrict(code, filename);
 			readImportedTypes(typed, filename);
 			return withGenerics(() => build(typed));
 		}

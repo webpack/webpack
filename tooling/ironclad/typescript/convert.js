@@ -13,6 +13,7 @@
  */
 
 const syntax = require("../../../lib/javascript/syntax");
+const { headOf, isModule, unnamedClass } = require("../esm");
 const { writtenTags } = require("../markers");
 const { literalOf, membersOf, typeOfMembers } = require("./enums");
 const { TypePrinter } = require("./types");
@@ -21,6 +22,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 
 /** @import { CollectedComment as Comment } from "../../../lib/javascript/syntax-parser.js" */
 /** @import { SyntaxTree } from "../../../lib/javascript/syntax-core.js" */
+/** @import { ModuleLinks } from "../esm.js" */
 /** @import { Edit, Piece, Range } from "./edits.js" */
 /** @import { EnumMember, EnumValue, KnownEnums } from "./enums.js" */
 
@@ -33,6 +35,8 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
  * @property {Set<string>} enums the enums it exports
  * @property {Map<string, Map<string, EnumValue | null>>} constants the members of each `const enum` it exports
  * @property {Map<string, string>} functions the type of each function it exports that the types of `ironclad.d.ts` and TypeScript's own say
+ * @property {Map<string, string>} classes the own name of each class it exports, by the name it does, `""` for one without
+ * @property {Map<string, { request: string, name: string }>} forwards what it exports of other files, by the name it does
  * @property {string[]} all the files it exports all of
  */
 
@@ -48,10 +52,11 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 /**
  * @typedef {object} ConvertOptions
  * @property {boolean} isStrict whether the strict mode reads the result
+ * @property {string} filename its path, which names a default class without a name
  * @property {(request: string) => ModuleNames | null} namesOf what a file it imports gives, `null` for one that is no TypeScript
  */
 
-/** @typedef {{ edits: Edit[], problems: TypeScriptProblem[], requests: Set<string> }} Converted what to change, what the mode has no way to say, and the files it imports */
+/** @typedef {{ edits: Edit[], links: ModuleLinks | null, problems: TypeScriptProblem[], requests: Set<string> }} Converted what to change, what it imported and exported when it is a module for the strict mode, what that has no way to say, and the files it imports */
 
 // The language's own generics, whose types the checker reads where they go.
 const BUILT_IN_GENERICS = new Set([
@@ -116,7 +121,7 @@ class Converter {
 	 * @param {Comment[]} comments its comments, in order
 	 * @param {ConvertOptions} options how to convert it
 	 */
-	constructor(site, root, source, comments, { isStrict, namesOf }) {
+	constructor(site, root, source, comments, { isStrict, filename, namesOf }) {
 		/** @type {SyntaxTree} */
 		this.site = site;
 		/** @type {number} */
@@ -129,6 +134,8 @@ class Converter {
 		this.commentEnds = new Map(comments.map(({ start, end }) => [start, end]));
 		/** @type {boolean} */
 		this.isStrict = isStrict;
+		/** @type {string} */
+		this.filename = filename;
 		/** @type {(request: string) => ModuleNames | null} */
 		this.namesOf = namesOf;
 		/** @type {Edit[]} */
@@ -177,6 +184,14 @@ class Converter {
 		this.typeImports = new Map();
 		/** @type {Map<string, { name: string, member: string, local: string, at: number }>} the members read of each `import * as` */
 		this.wholeUses = new Map();
+		/** @type {Map<string, string>} the own name of each class imported under another */
+		this.classNames = new Map();
+		/** @type {Set<string>} the classes required so far */
+		this.classes = new Set();
+		/** @type {ModuleLinks} what `require` took the place of */
+		this.links = { imports: new Map(), bare: new Map(), unnamed: "" };
+		/** @type {ReturnType<typeof headOf>} */
+		this.head = headOf(site, root, source);
 		/** @type {Set<string> | undefined} every name the file has, once one is asked for */
 		this.names = undefined;
 		/** @type {InstanceType<typeof TypePrinter>} */
@@ -223,6 +238,51 @@ class Converter {
 	 */
 	refuse(rule, at, message, owner = at) {
 		this.problems.push({ rule, at, owner, message });
+	}
+
+	/**
+	 * Writes what links another file, where the files before it are linked:
+	 * imports run first, wherever they stand.
+	 * @param {number} node an import, or an export of another file
+	 * @param {Piece[]} pieces what it becomes
+	 * @returns {void}
+	 */
+	linkFile(node, ...pieces) {
+		const { site, head } = this;
+		const start = site.start(node);
+		if (!head.hasStarted(node)) {
+			this.replace(start, site.end(node), ...pieces);
+			return;
+		}
+		this.replace(head.pos, head.pos, ...pieces);
+		this.replace(start, site.end(node));
+	}
+
+	/**
+	 * @param {string} local the name what is imported has in the file
+	 * @param {string} name its name there
+	 * @param {number} from where the file is named
+	 * @param {number} end where the import ends
+	 * @param {boolean=} isStar whether the file has no name for it
+	 * @returns {void}
+	 */
+	noteImport(local, name, from, end, isStar = false) {
+		const request = String(this.site.value(from));
+		const tail = this.source
+			.slice(this.site.start(from), end)
+			.replace(/;$/, "");
+		if (this.links.imports.has(local)) {
+			// A class imported again has its name already: that file only runs.
+			this.links.bare.set(request, tail);
+			return;
+		}
+		this.links.imports.set(local, {
+			name,
+			request,
+			tail,
+			whole: "",
+			isStar
+		});
 	}
 
 	/**
@@ -302,7 +362,7 @@ class Converter {
 			}
 		}
 		const imported = this.imports.get(first);
-		if (rest.length === 0) return first;
+		if (rest.length === 0) return this.ownName(first);
 		if (imported !== undefined) {
 			const { name, request } = imported;
 			const there = this.namesOf(request);
@@ -369,6 +429,7 @@ class Converter {
 	 */
 	convert() {
 		this.collect(this.root);
+		if (this.isStrict) this.nameClasses();
 		for (const statement of this.list(Field.body, this.root)) {
 			this.visit(statement);
 		}
@@ -378,6 +439,8 @@ class Converter {
 		this.convertComments();
 		return {
 			edits: this.edits,
+			links:
+				this.isStrict && isModule(this.site, this.root) ? this.links : null,
 			problems: this.problems,
 			requests: this.readRequests()
 		};
@@ -534,6 +597,94 @@ class Converter {
 				at: site.start(specifier)
 			});
 		}
+	}
+
+	/**
+	 * @returns {Set<string>} each name something in the file declares, its imports left out
+	 */
+	readBound() {
+		const { site } = this;
+		/** @type {Set<string>} */
+		const bound = new Set();
+		const nodes = [this.root];
+		for (let node = nodes.pop(); node !== undefined; node = nodes.pop()) {
+			const type = site.type(node);
+			if (type === NodeType.ImportDeclaration) continue;
+			/** @type {number[]} */
+			let patterns = [];
+			if (FUNCTION_TYPES.has(type) || type === NodeType.FunctionDeclaration) {
+				patterns = this.list(Field.params, node);
+			} else if (type === NodeType.CatchClause) {
+				patterns = [this.at(Field.param, node)];
+			}
+			if (
+				type === NodeType.VariableDeclarator ||
+				type === NodeType.FunctionDeclaration ||
+				type === NodeType.FunctionExpression ||
+				type === NodeType.ClassDeclaration ||
+				type === NodeType.ClassExpression
+			) {
+				patterns = [...patterns, this.at(Field.id, node)];
+			}
+			for (const pattern of patterns) {
+				for (const each of this.boundNames(pattern)) bound.add(each);
+			}
+			site.pushChildren(node, nodes);
+		}
+		return bound;
+	}
+
+	/**
+	 * Strict code knows a class by its own name alone, so each imported under
+	 * another is called that, unless the file has another use for it.
+	 * @returns {void}
+	 */
+	nameClasses() {
+		/** @type {Set<string> | undefined} */
+		let bound;
+		for (const [local, { name, request }] of this.imports) {
+			if (name === "*") continue;
+			const own = this.classNamed(request, name, local);
+			if (own === local) continue;
+			if (bound === undefined) bound = this.readBound();
+			if (!bound.has(local)) this.classNames.set(local, own);
+		}
+	}
+
+	/**
+	 * @param {string} local a name of the file
+	 * @returns {string} what strict code calls it
+	 */
+	ownName(local) {
+		return this.classNames.get(local) || local;
+	}
+
+	/**
+	 * @param {string} request a file
+	 * @param {string} name a name it exports
+	 * @param {string} local what that would be called here
+	 * @returns {string} the class's own name when it is one and the file has no other use for that, else `local`
+	 */
+	classNamed(request, name, local) {
+		const there = this.isStrict ? this.namesOf(request) : null;
+		const own = there === null ? undefined : there.classes.get(name);
+		if (own === undefined || own === local) return local;
+		if (this.names === undefined) this.names = this.readNames();
+		return this.names.has(own) ? local : own;
+	}
+
+	/**
+	 * @param {string} request a file
+	 * @param {string} name a name it exports
+	 * @param {string} local what that is called here
+	 * @returns {boolean} whether it is a class this file has required already, which has one name however often it is imported
+	 */
+	isTaken(request, name, local) {
+		const there = this.namesOf(request);
+		if (there === null || there.classes.get(name) !== local) return false;
+		if (this.classes.has(local)) return true;
+		this.classes.add(local);
+		return false;
 	}
 
 	/**
@@ -876,6 +1027,13 @@ class Converter {
 		const name = this.site.name(node);
 		this.valueNames.add(name);
 		const imported = this.imports.get(name);
+		if (this.classNames.has(name)) {
+			this.replace(
+				this.site.start(node),
+				this.nameEnd(node),
+				this.ownName(name)
+			);
+		}
 		if (this.isStrict && imported !== undefined && imported.name === "*") {
 			this.refuse(
 				"typescript-syntax",
@@ -971,6 +1129,8 @@ class Converter {
 				return local;
 			}
 		}
+		const own = this.classNamed(request, member, "");
+		if (own !== "") return own;
 		if (this.names === undefined) this.names = this.readNames();
 		return this.names.has(member) || member === "default"
 			? `${name}$${member}`
@@ -986,6 +1146,7 @@ class Converter {
 		const names = new Set();
 		const nodes = [this.root];
 		for (let node = nodes.pop(); node !== undefined; node = nodes.pop()) {
+			if (site.type(node) === NodeType.ImportDeclaration) continue;
 			if (site.type(node) === NodeType.Identifier) names.add(site.name(node));
 			if (
 				site.type(node) === NodeType.MemberExpression &&
@@ -1013,8 +1174,19 @@ class Converter {
 		const imported = site.flag(Flag.shorthand, node)
 			? this.imports.get(site.name(this.at(Field.key, node)))
 			: undefined;
-		if (imported !== undefined) this.valueNames.add(site.name(value));
-		else this.visit(value);
+		if (imported === undefined) {
+			this.visit(value);
+			return;
+		}
+		const name = site.name(value);
+		this.valueNames.add(name);
+		if (this.classNames.has(name)) {
+			this.replace(
+				site.start(node),
+				site.end(node),
+				`${name}: ${this.ownName(name)}`
+			);
+		}
 	}
 
 	/**
@@ -1037,7 +1209,7 @@ class Converter {
 			site.type(callee) === NodeType.Identifier &&
 			!BUILT_IN_GENERICS.has(site.name(callee))
 		) {
-			const type = `${site.name(callee)}${this.printer.args(node)}`;
+			const type = `${this.ownName(site.name(callee))}${this.printer.args(node)}`;
 			this.replace(
 				site.start(node),
 				site.start(node),
@@ -1561,7 +1733,7 @@ class Converter {
 		const tags = this.templateTags(node);
 		if (superArgs !== 0 && site.type(superClass) === NodeType.Identifier) {
 			tags.push(
-				`@extends {${site.name(superClass)}${this.printer.args(node, Field.superTypeArguments)}}`
+				`@extends {${this.ownName(site.name(superClass))}${this.printer.args(node, Field.superTypeArguments)}}`
 			);
 		}
 		for (const item of interfaces) {
@@ -2736,12 +2908,14 @@ class Converter {
 			return;
 		}
 		if (from === 0) {
-			this.exports.push(...kept);
+			this.exports.push(
+				...kept.map((item) => ({ ...item, local: this.ownName(item.local) }))
+			);
 			this.replace(start, end, doc);
 			return;
 		}
 		const names = kept.map(({ local, name, at }) => ({
-			local: `${name}$${this.exports.length}`,
+			local: this.classNamed(request, local, `${name}$${this.exports.length}`),
 			from: local,
 			name,
 			at
@@ -2749,11 +2923,16 @@ class Converter {
 		this.exports.push(
 			...names.map(({ name, local, at }) => ({ name, local, at }))
 		);
-		this.replace(
-			start,
-			end,
+		for (const { local, from: there } of names) {
+			this.noteImport(local, there, from, end);
+		}
+		this.linkFile(
+			node,
 			doc,
 			`const { ${names
+				.filter(
+					({ from: there, local }) => !this.isTaken(request, there, local)
+				)
 				.map(({ from: there, local }) => `${there}: ${local}`)
 				.join(", ")} } = require(`,
 			[site.start(from), site.end(from)],
@@ -2805,15 +2984,26 @@ class Converter {
 		}
 		const names = [...there.values]
 			.filter((name) => name !== "default" && !this.ownValues.has(name))
-			.map((name) => ({ name, local: `${name}$${this.exports.length}` }));
+			.map((name) => ({
+				name,
+				local: this.classNamed(request, name, `${name}$${this.exports.length}`)
+			}));
 		this.exports.push(...names.map((item) => ({ ...item, at: start })));
-		this.replace(
-			start,
-			end,
+		for (const { name, local } of names) {
+			this.noteImport(local, name, from, end, true);
+		}
+		if (names.length === 0 && there.isModule) {
+			this.links.bare.set(request, JSON.stringify(request));
+		}
+		this.linkFile(
+			node,
 			doc,
 			names.length === 0
-				? ""
+				? there.isModule
+					? `const {} = require(${JSON.stringify(request)});`
+					: ""
 				: `const { ${names
+						.filter(({ name, local }) => !this.isTaken(request, name, local))
 						.map(({ name, local }) => `${name}: ${local}`)
 						.join(", ")} } = require(${JSON.stringify(request)});`
 		);
@@ -2862,10 +3052,19 @@ class Converter {
 			if (!isDeclaration) this.end(node);
 			return;
 		}
-		let local = "default$";
+		const unnamed =
+			type === NodeType.ClassDeclaration
+				? unnamedClass(this.filename)
+				: "default$";
+		let local = unnamed;
 		if (id !== 0) local = site.name(id);
 		else if (type === NodeType.Identifier) local = site.name(inner);
-		this.exports.push({ name: "default", local, at: start });
+		if (local === unnamed) this.links.unnamed = local;
+		this.exports.push({
+			name: "default",
+			local: this.ownName(local),
+			at: start
+		});
 		if (type === NodeType.Identifier) {
 			this.valueNames.add(local);
 			this.replace(
@@ -2979,10 +3178,14 @@ class Converter {
 			if (site.textOf(Part.importKind, node) === "type") {
 				this.erase(node);
 			} else if (this.isStrict) {
-				this.replace(
-					start,
-					end,
-					"require(",
+				this.links.bare.set(
+					request,
+					this.source.slice(site.start(from), end).replace(/;$/, "")
+				);
+				this.linkFile(
+					node,
+					// Strict code has no `require` for its effect alone.
+					this.isStrict ? "const {} = require(" : "require(",
 					[site.start(from), site.end(from)],
 					");"
 				);
@@ -3009,9 +3212,8 @@ class Converter {
 				imported.name !== "*" &&
 				(!DECLARATIONS.test(request) || this.namesOf(request) !== null)
 			) {
-				types.push(
-					imported.name === local ? local : `${imported.name} as ${local}`
-				);
+				const own = this.ownName(local);
+				types.push(imported.name === own ? own : `${imported.name} as ${own}`);
 			}
 			if (isValue && !this.isTypeImport(imported)) {
 				values.push({ name: imported.name, local, at: imported.at });
@@ -3049,12 +3251,17 @@ class Converter {
 			);
 			return;
 		}
-		this.replace(
-			start,
-			end,
-			doc,
-			...this.writeRequire(values, request, written)
-		);
+		this.linkFile(node, doc, ...this.writeRequire(values, request, written));
+		for (const { name, local } of values) {
+			if (name !== "*") {
+				this.noteImport(this.ownName(local), name, from, end);
+				continue;
+			}
+			for (const use of this.wholeUses.values()) {
+				if (use.name !== local || this.imports.has(use.local)) continue;
+				this.noteImport(use.local, use.member, from, end);
+			}
+		}
 	}
 
 	/**
@@ -3107,6 +3314,7 @@ class Converter {
 			/** @type {string} */ local,
 			/** @type {number} */ at
 		) => {
+			if (this.isTaken(request, name, local)) return;
 			named.push({
 				text: `${named.length === 0 ? "" : ", "}${name === local ? local : `${name}: ${local}`}`,
 				at
@@ -3128,18 +3336,22 @@ class Converter {
 					");\n"
 				);
 			} else {
-				add(name, local, at);
+				add(name, this.ownName(local), at);
 			}
 		}
-		return named.length === 0
-			? pieces
-			: [
-					...pieces,
-					"const { ",
-					...named,
-					" } = ",
-					...this.writeTyped(values, there, written)
-				];
+		if (named.length === 0) {
+			// All it gives has a name here already: it only runs.
+			return pieces.length > 0
+				? pieces
+				: ["const {} = require(", written, ");"];
+		}
+		return [
+			...pieces,
+			"const { ",
+			...named,
+			" } = ",
+			...this.writeTyped(values, there, written)
+		];
 	}
 
 	/**
@@ -3240,8 +3452,14 @@ const readModuleNames = (site, root) => {
 		enums: new Set(),
 		constants: new Map(),
 		functions: new Map(),
+		classes: new Map(),
+		forwards: new Map(),
 		all: []
 	};
+	/** @type {Map<string, { request: string, name: string }>} */
+	const imports = new Map();
+	/** @type {Set<string>} */
+	const ownClasses = new Set();
 	const nameOf = (/** @type {number} */ node) =>
 		site.type(node) === NodeType.Identifier
 			? site.name(node)
@@ -3255,6 +3473,7 @@ const readModuleNames = (site, root) => {
 	const count = site.fieldCount(Field.body, root);
 	const converter = new Converter(site, root, "", [], {
 		isStrict: false,
+		filename: "",
 		namesOf: () => null
 	});
 	for (let i = 0; i < count; i++) {
@@ -3264,9 +3483,30 @@ const readModuleNames = (site, root) => {
 			type === NodeType.ExportNamedDeclaration
 				? site.field(0, Field.declaration, outer)
 				: outer;
+		if (type === NodeType.ImportDeclaration) {
+			const request = String(site.value(site.field(0, Field.source, outer)));
+			for (let j = 0; j < site.fieldCount(Field.specifiers, outer); j++) {
+				const specifier = site.field(j, Field.specifiers, outer);
+				const of = site.type(specifier);
+				if (of === NodeType.ImportNamespaceSpecifier) continue;
+				imports.set(site.name(site.field(0, Field.local, specifier)), {
+					request,
+					name:
+						of === NodeType.ImportDefaultSpecifier
+							? "default"
+							: nameOf(site.field(0, Field.imported, specifier))
+				});
+			}
+			continue;
+		}
 		if (inner === 0) continue;
 		const isExported = inner !== outer;
 		const innerType = site.type(inner);
+		if (innerType === NodeType.ClassDeclaration) {
+			const name = site.name(site.field(0, Field.id, inner));
+			ownClasses.add(name);
+			if (isExported) names.classes.set(name, name);
+		}
 		if (
 			innerType === NodeType.TSInterfaceDeclaration ||
 			innerType === NodeType.TSTypeAliasDeclaration
@@ -3315,6 +3555,17 @@ const readModuleNames = (site, root) => {
 		} else if (type === NodeType.ExportDefaultDeclaration) {
 			names.isModule = true;
 			names.values.add("default");
+			const inner = site.field(0, Field.declaration, outer);
+			const innerType = site.type(inner);
+			if (innerType === NodeType.ClassDeclaration) {
+				const id = site.field(0, Field.id, inner);
+				names.classes.set("default", id === 0 ? "" : site.name(id));
+			} else if (innerType === NodeType.Identifier) {
+				const local = site.name(inner);
+				const from = imports.get(local);
+				if (ownClasses.has(local)) names.classes.set("default", local);
+				else if (from !== undefined) names.forwards.set("default", from);
+			}
 		} else if (type === NodeType.ExportAllDeclaration) {
 			names.isModule = true;
 			const exported = site.field(0, Field.exported, outer);
@@ -3326,6 +3577,7 @@ const readModuleNames = (site, root) => {
 		} else if (type === NodeType.ExportNamedDeclaration) {
 			const isTypes = site.textOf(Part.exportKind, outer) === "type";
 			if (!isTypes) names.isModule = true;
+			const source = site.field(0, Field.source, outer);
 			for (let j = 0; j < site.fieldCount(Field.specifiers, outer); j++) {
 				const specifier = site.field(j, Field.specifiers, outer);
 				const local = nameOf(site.field(0, Field.local, specifier));
@@ -3338,6 +3590,12 @@ const readModuleNames = (site, root) => {
 					names.types.add(name);
 				} else {
 					names.values.add(name);
+					const from =
+						source === 0
+							? imports.get(local)
+							: { request: String(site.value(source)), name: local };
+					if (from !== undefined) names.forwards.set(name, from);
+					else if (ownClasses.has(local)) names.classes.set(name, local);
 					if (ownEnums.has(local)) names.enums.add(name);
 				}
 			}

@@ -15,7 +15,7 @@ node tooling/ironclad/instrument.js --run <entry> --leaks   # only what grows
 node tooling/ironclad/instrument.js --emit <file>     # just show the transform
 ```
 
-`--run` hooks `require`, loads the entry, awaits its export when that is a
+`--run` hooks `require` and `import`, loads the entry, awaits its export when that is a
 function, then collects and prints the table. `--include <dir>` widens which
 files are instrumented; it defaults to the entry's directory.
 
@@ -171,23 +171,23 @@ dynamic one. Each character of it knows where it comes from, so an error, a stac
 and a report name the line and column of the `.ts` file. A program without
 TypeScript loads none of it.
 
-| TypeScript                                                                                    | Strict mode                                                                                | Dynamic mode                                     |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------ |
-| types of parameters, returns, variables, fields                                               | `@param`, `@returns`, `@type`                                                              | the same, read as JSDoc is                       |
-| `interface`, `type`, `extends`, generics                                                      | `@typedef`, `@property`, `@template`                                                       | the same                                         |
-| `as T`, `<T>x`, `as const`, `satisfies`                                                       | a cast, `@satisfies`                                                                       | the same                                         |
-| `x!`                                                                                          | a cast to the type without `undefined`                                                     | left out                                         |
-| overloads                                                                                     | `@overload`                                                                                | the same                                         |
-| `enum`                                                                                        | an object of constants                                                                     | the object TypeScript makes, names by number too |
-| `const enum`                                                                                  | its values in place                                                                        | as an `enum`                                     |
-| `namespace` with values                                                                       | constants only                                                                             | as TypeScript emits it                           |
-| class fields, parameter properties                                                            | writes of the constructor                                                                  | fields, and writes of the constructor            |
-| an abstract method                                                                            | a method that throws                                                                       | left out                                         |
-| `import`, `export`                                                                            | `require`, `module.exports`; `import * as` for its members, `export *` of TypeScript files | modules                                          |
-| `import x = require()`, `export =`                                                            | `require`, `module.exports`                                                                | the same                                         |
-| `declare`, `abstract`, `readonly`, `private`, index signatures                                | left out                                                                                   | left out                                         |
-| `any`, `unknown`, `object`, `symbol`, `keyof`, conditional, mapped and template literal types | refused where a parameter, return, variable or field has one (`typescript-type`)           | not read                                         |
-| decorators, JSX                                                                               | refused (`typescript-syntax`)                                                              | refused (`typescript-syntax`)                    |
+| TypeScript                                                                                    | Strict mode                                                                       | Dynamic mode                                     |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------ |
+| types of parameters, returns, variables, fields                                               | `@param`, `@returns`, `@type`                                                     | the same, read as JSDoc is                       |
+| `interface`, `type`, `extends`, generics                                                      | `@typedef`, `@property`, `@template`                                              | the same                                         |
+| `as T`, `<T>x`, `as const`, `satisfies`                                                       | a cast, `@satisfies`                                                              | the same                                         |
+| `x!`                                                                                          | a cast to the type without `undefined`                                            | left out                                         |
+| overloads                                                                                     | `@overload`                                                                       | the same                                         |
+| `enum`                                                                                        | an object of constants                                                            | the object TypeScript makes, names by number too |
+| `const enum`                                                                                  | its values in place                                                               | as an `enum`                                     |
+| `namespace` with values                                                                       | constants only                                                                    | as TypeScript emits it                           |
+| class fields, parameter properties                                                            | writes of the constructor                                                         | fields, and writes of the constructor            |
+| an abstract method                                                                            | a method that throws                                                              | left out                                         |
+| `import`, `export`                                                                            | `require`, `module.exports`; `import * as` for its members, `export *` of modules | modules                                          |
+| `import x = require()`, `export =`                                                            | `require`, `module.exports`                                                       | the same                                         |
+| `declare`, `abstract`, `readonly`, `private`, index signatures                                | left out                                                                          | left out                                         |
+| `any`, `unknown`, `object`, `symbol`, `keyof`, conditional, mapped and template literal types | refused where a parameter, return, variable or field has one (`typescript-type`)  | not read                                         |
+| decorators, JSX                                                                               | refused (`typescript-syntax`)                                                     | refused (`typescript-syntax`)                    |
 
 A JSDoc in a TypeScript file types nothing, as for TypeScript: nothing
 is read from it. An import that nothing reads as a value is left
@@ -238,7 +238,7 @@ handle. A program of strict code alone has no collector in it.
   (literal constants and data nothing writes to are shared);
 - a dynamic function strict code calls needs a type for each parameter and its result;
 - something typed with ownership is declared at the top of its file, then exported by
-  name, in CommonJS or TypeScript.
+  name, in CommonJS, an ES module or TypeScript.
 
 Types spread along with what they own. A class or variable owned code uses is owned,
 and so is what uses such a variable. A typed function owned code calls is tried as
@@ -1029,6 +1029,7 @@ How a file becomes WebAssembly, or a native program:
 | `ironclad.d.ts`          | every type to write: the numbers and the ownership                         |
 | `types.js`, `markers.js` | read types and ownership from JSDoc, across files                          |
 | `tags.js`                | turns ownership tags, `@borrow x`, into the types that mean the same       |
+| `esm.js`                 | turns an ES module into the CommonJS file that means the same, and back    |
 | `typescript/`            | turns a TypeScript file into the JavaScript with JSDoc that means the same |
 | `externals.js`           | reads the sources and finds what they import                               |
 
@@ -1086,13 +1087,13 @@ How a file becomes WebAssembly, or a native program:
 
 **The run-time checker**, which [What it reports](#what-it-reports) is about
 
-| file            | what it does                                                                                        |
-| --------------- | --------------------------------------------------------------------------------------------------- |
-| `instrument.js` | `JavascriptSourceProcessor` walks, `analyzeScope` bindings, insertion splicing, `require` hook, CLI |
-| `runtime.js`    | site table, `track()`, the registry, settle loop, report                                            |
-| `markers.js`    | the marker vocabulary and the "is this an object?" predicate                                        |
-| `tags.js`       | turns ownership tags, `@borrow x`, into the types that mean the same                                |
-| `coverage.js`   | V8 block coverage mapped back to the source: what ran of what was instrumented                      |
+| file            | what it does                                                                                                      |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `instrument.js` | `JavascriptSourceProcessor` walks, `analyzeScope` bindings, insertion splicing, `require` and `import` hooks, CLI |
+| `runtime.js`    | site table, `track()`, the registry, settle loop, report                                                          |
+| `markers.js`    | the marker vocabulary and the "is this an object?" predicate                                                      |
+| `tags.js`       | turns ownership tags, `@borrow x`, into the types that mean the same                                              |
+| `coverage.js`   | V8 block coverage mapped back to the source: what ran of what was instrumented                                    |
 
 ## What it cannot do
 
@@ -1113,4 +1114,5 @@ How a file becomes WebAssembly, or a native program:
   `Symbol.dispose` would pin down exactly.
 - **A finalization callback is queued, not run, by a collection.** `settle()`
   collects and yields several times; a bare `gc()` reads zero every time.
-- CommonJS only — the hook is `require.extensions`, so ESM needs a loader.
+- ES modules are checked through `module.registerHooks`, which Node.js has from
+  22.15 and 23.5 on; an older one checks CommonJS only, and refuses a module as the entry.
