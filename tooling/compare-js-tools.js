@@ -1216,10 +1216,9 @@ const EXPECTED = [
 		why: "the known mangler bug above, where a second pass renames a pattern's name to its key, which then prints as a shorthand"
 	})),
 	...[
-		["n,EXPORT5 as e,EXPORT6 as f}", "inner-graph-cases/simple/module.js"],
 		[
-			'as e}from"./a";import t from"./c"',
-			"test/cases/parsing/issues-later/issue-3769/module.js"
+			"EXPORT4 as e,EXPORT5 as f,EXPORT6 as o}",
+			"inner-graph-cases/simple/module.js"
 		]
 	].map(([contains, source]) => ({
 		relation: "idempotence",

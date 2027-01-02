@@ -168,4 +168,31 @@ function unsetLocal() {
 }
 log.push(unsetLocal() && 0);
 unsetLocal;
+// What a call passes runs once, where a local copies it or nothing reads it.
+(function (value) {
+	(function (unused) {
+		log.push("body");
+	})(
+		(function () {
+			log.push(value);
+		})()
+	);
+})("once");
+log.push(
+	typeof ((copied) => {
+		var local = copied;
+		var local = local;
+		return log;
+	})(log.push("copied"))
+);
+// An update passed runs before what the function reads after it.
+(function () {
+	var count = log.length;
+	(function (before) {
+		var pair = [before, 1],
+			after = count;
+		log.push(pair);
+		log.push(after);
+	})(count++);
+})();
 console.log(log.join());

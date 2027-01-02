@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(()=>{n.push(String(function(){n.push(0)}()))})();n.push(\"number\");let",
+		"contains": "void 0===e?\"fresh\":\"stale\";return n.push(e),e}();n.push(o);for(let e=0",
 		"presets": [
 			"default"
 		],

@@ -48,3 +48,15 @@ function runsNothing(source) {
 	first;
 }
 runsNothing({ env: 1, list: [2] });
+// A numeric constant and a name set before the function reading it run nothing.
+function readsConstants(source) {
+	let first = true;
+	const { checks } = source;
+	return function () {
+		Math.PI / 180;
+		first || checks;
+		first = false;
+		return first;
+	};
+}
+console.log(readsConstants({})());
