@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Include amdContainer in chunk hashes for named amd and amd-require libraries.
+Include `amdContainer` in the hashes of all AMD libraries and externals.

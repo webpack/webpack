@@ -6,7 +6,10 @@ const findOutputFiles = require("../../../helpers/findOutputFiles");
 
 /** @import { Configuration } from "../../../../" */
 
-const LABELS = ["named-a", "named-b", "require-a", "require-b"];
+const MODES = ["unnamed", "named", "require", "external"];
+/** @type {string[]} */
+const LABELS = [];
+for (const mode of MODES) LABELS.push(`${mode}-a`, `${mode}-b`);
 
 /**
  * Extracts the `[chunkhash]` segment from the emitted file for `label`.
@@ -47,11 +50,10 @@ module.exports = {
 		);
 		const files = fs.readdirSync(outputPath);
 
-		expect(getChunkHash(files, "named-a")).not.toBe(
-			getChunkHash(files, "named-b")
-		);
-		expect(getChunkHash(files, "require-a")).not.toBe(
-			getChunkHash(files, "require-b")
-		);
+		for (const mode of MODES) {
+			expect(getChunkHash(files, `${mode}-a`)).not.toBe(
+				getChunkHash(files, `${mode}-b`)
+			);
+		}
 	}
 };
