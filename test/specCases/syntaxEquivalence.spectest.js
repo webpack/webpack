@@ -798,6 +798,19 @@ const STYLE_CONTROLS = new Map([
 			".x{--v:0;animation:k 1s infinite}@keyframes k{from,to{color:rgb(var(--v) 1 3)}}"
 		]
 	],
+	// Each pair after the first reads a root that no earlier one may leave its stand-in on.
+	[
+		"good stand-in for an unset width",
+		[".a{width:var(--q)}", ".a{width:var(--q)}"]
+	],
+	[
+		"bad keyframe at an earlier pair's stand-in",
+		["@keyframes k{to{width:var(--q)}}", "@keyframes k{to{width:1px}}"]
+	],
+	[
+		"bad keyframe at the initial value of an unset property",
+		["@keyframes k{to{opacity:var(--q)}}", "@keyframes k{to{opacity:1}}"]
+	],
 	[
 		"bad rule after a byte order mark",
 		["\uFEFFbody{color:red}", "\uFEFFbody{color:blue}"]

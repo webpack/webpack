@@ -2139,6 +2139,8 @@ const compareStyles = async ({ pairs, types }) => {
 		const names = new Set(
 			[...value.matchAll(/(?<=var\(\s*)--[\w-]+/gi)].map(([custom]) => custom)
 		);
+		/** @type {string[]} */
+		const unset = [];
 		for (const custom of names) {
 			// Bracketed, so one set to nothing reads apart from one not set.
 			root.style.setProperty("--eq-held", `[var(${custom})]`);
@@ -2147,6 +2149,8 @@ const compareStyles = async ({ pairs, types }) => {
 			const [first] = written.get(custom) || [];
 			if (held !== "") customs.set(custom, held.slice(1, -1));
 			else if (first !== undefined) customs.set(custom, first);
+			// Nothing sets it, so the initial value it falls back to is no literal's.
+			else if (!custom.startsWith("--webpack-")) unset.push(custom);
 		}
 		// The element a keyframe animates may set its own, so each is read in turn.
 		const out = new Set([over(customs)]);
@@ -2155,7 +2159,7 @@ const compareStyles = async ({ pairs, types }) => {
 				out.add(over(new Map([...customs, [custom, one]])));
 			}
 		}
-		return [...out].sort().join(" | ");
+		return [[...out].sort().join(" | "), ...unset].join(" without ");
 	};
 
 	/**
@@ -3346,7 +3350,10 @@ const compareStyles = async ({ pairs, types }) => {
 				sampled += 3;
 			}
 		}
-		for (const doc of docs) doc.adoptedStyleSheets = [];
+		for (const doc of docs) {
+			doc.adoptedStyleSheets = [];
+			doc.documentElement.style.cssText = "";
+		}
 		reports.push({
 			name: pair.name,
 			elements: elementCount,
