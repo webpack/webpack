@@ -94,6 +94,20 @@ it("should keep every export of an exported namespace", async () => {
 	expect(Object.keys(all.early)).toContain("unused");
 });
 
+it("should keep every export of an exported namespace variable", async () => {
+	const all = await import("./exported.js");
+	expect(all.namespace.unused).toBe("unused");
+	expect(all.alias.unused).toBe("unused");
+	expect(all.localReads).toEqual(["used", "used", narrowed]);
+});
+
+it("should keep every export of an exported namespace assigned again", async () => {
+	const all = await import("./exported.js");
+	expect(all.reassignedReads).toEqual(["used", "used"]);
+	expect(all.reassigned.unused).toBe("unused");
+	expect(all.exportedReassigned.unused).toBe("unused");
+});
+
 it("should keep every export of a namespace direct `eval` can read", async () => {
 	expect(await (await import("./evaluated.js")).default).toEqual([
 		"used",

@@ -10,6 +10,7 @@ export * as memberTagged from "./lib.js?memberTagged";
 export * as passed from "./lib.js?passed";
 export * as exported from "./lib.js?exported";
 export * as exportedEarly from "./lib.js?exportedEarly";
+export * as exportedReassigned from "./lib.js?exportedReassigned";
 export * as computed from "./lib.js?computed";
 export * as inOperator from "./lib.js?inOperator";
 export * as spread from "./lib.js?spread";
