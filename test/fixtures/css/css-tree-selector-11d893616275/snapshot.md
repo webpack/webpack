@@ -30,7 +30,7 @@ Stylesheet[0,59]
 ## prints {"mode":"minify"}: code
 
 ```
-:nth-child(2n+/**/1){color:red}
+:nth-child(odd){color:red}
 ```
 
 ## prints {"mode":"copy"}: code

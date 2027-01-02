@@ -30,7 +30,7 @@ Stylesheet[0,65]
 ## prints {"mode":"minify"}: code
 
 ```
-:nth-last-child(+3n/**/-/**/2){color:red}
+:nth-last-child(3n+1){color:red}
 ```
 
 ## prints {"mode":"copy"}: code

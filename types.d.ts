@@ -46249,6 +46249,10 @@ declare namespace exports {
 				export let foldUnit: (text: string, fallback: boolean) => string;
 				export let foldUrlName: (raw: string) => string;
 				export let foldsPropertyName: (meaning: string) => boolean;
+				export let minifiedCondition: (
+					node: number,
+					writer: PrintContext<CssSyntaxPath, number, CssPrintOptions>
+				) => string;
 				export let minifiedFunctionArguments: (
 					path: CssSyntaxPath,
 					writer: PrintContext<CssSyntaxPath, number, CssPrintOptions>,

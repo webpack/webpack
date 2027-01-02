@@ -30,8 +30,7 @@ b"] {
 ## prints {"mode":"minify"}: code
 
 ```
-[x="\61
-b"]{color:red}
+[x=ab]{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

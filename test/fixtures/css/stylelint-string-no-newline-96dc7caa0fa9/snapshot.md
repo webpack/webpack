@@ -34,8 +34,7 @@ two"] {
 ## prints {"mode":"minify"}: code
 
 ```
-a[href^="one\\\r
-two"]{display:block}
+a[href^=onetwo]{display:block}
 ```
 
 ## prints {"mode":"copy"}: code
