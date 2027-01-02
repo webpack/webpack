@@ -1,0 +1,11 @@
+[
+	{ "mode": "minify", "transforms": { "renameKeyframes": true } },
+	{
+		"mode": "minify",
+		"transforms": {
+			"renameKeyframes": true,
+			"normalizeQuotes": false,
+			"shortenSelectors": false
+		}
+	}
+]

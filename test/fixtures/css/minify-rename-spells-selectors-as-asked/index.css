@@ -1,0 +1,8 @@
+a[x="foo"]::before {
+	color: red;
+}
+@keyframes fade-in {
+	0% {
+		top: 0;
+	}
+}
