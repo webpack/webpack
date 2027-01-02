@@ -1,0 +1,75 @@
+/*! two colors touching each other each get a fallback */
+.a {
+  border-color: hwb(194 0% 0% / 0.5) lab(50% 40 59.5);
+}
+
+/*! a box whose sides repeat under the fallback only */
+.b {
+  border-color: rgb(255 0 0) lab(50% 40 59.5) rgb(255 0 0);
+}
+
+/*! a shorthand and the longhand that settles one of its sides */
+.c {
+  inset: 1px 2px;
+  top: 3px;
+}
+
+/*! prefixed copies written once, whoever wrote them */
+.d {
+  -webkit-user-select: none;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/*! the line a lowered decoration leaves is one a later line writes again */
+.e {
+  text-decoration: none;
+  text-decoration: underline dotted red;
+  text-decoration-line: none;
+}
+
+/*! a prefixed copy takes the fallback its own value needs */
+.f {
+  text-decoration-color: lab(50% 40 59.5);
+  column-rule-color: lab(50% 40 59.5);
+  text-emphasis-color: color(display-p3 1 0 0);
+}
+
+/*! a copy the author wrote, and one a later declaration writes again */
+.g {
+  -webkit-text-decoration-color: lab(50% 40 59.5);
+  text-decoration-color: lab(50% 40 59.5);
+  text-decoration-color: lab(60% 40 59.5) !important;
+  text-decoration-color: red;
+}
+
+/*! a decoration lowered beside its own longhands and copies */
+.h {
+  text-decoration: underline lab(50% 40 59.5);
+  text-decoration-color: lab(50% 40 59.5);
+  -webkit-text-decoration: underline dotted;
+}
+.i {
+  text-decoration: underline dotted red;
+  -webkit-text-decoration: underline dotted red;
+  color: lab(50% 40 59.5);
+  color: red;
+}
+
+/*! a shorthand lowered in front of the same longhand */
+.j {
+  inset: 1px 2px 3px 4px;
+  left: 4px;
+  place-items: center;
+  justify-items: center;
+}
+
+/*! colors read and not read by a target */
+.k {
+  color: color-mix(in srgb, red 20%, blue);
+  background: linear-gradient(in oklab, lab(50% 40 59.5), red);
+  box-shadow: 0 0 1px lab(50% 40 59.5), 0 0 2px oklch(60% 0.1 20 / 50%);
+  outline-color: rgb(1 2 3 / none);
+  fill: lab(50% 40 59.5) !important;
+}

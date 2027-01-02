@@ -276,7 +276,7 @@ Stylesheet[0,1097]
 ## prints {"mode":"minify"}: code
 
 ```
-@supports(margin:.5px ".30px" 1E+2px){a{a:1.e1;a:-11e9;a:1.E1;a:11e9;a:1e9;a:1e-11;a:1005e57;a:1e60;a:5e57;a:0.e60;a:500600001230045e51;a:9700;a:1e101;height:attr(data-size em,.01)}}@include single-transition(transform,.5s ease);
+@supports(margin:.5px ".30px" 1E+2px){a{a:1.;a:1.e1;a:-11e9;a:1.E1;a:11e9;a:1e9;a:1e-11;a:1005e57;a:1e60;a:5e57;a:0.e60;a:500600001230045e51;a:9700;a:1e101;height:attr(data-size em,.01)}}@include single-transition(transform,.5s ease);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,0 +1,114 @@
+/*! a percentage size takes the line height written after it */
+.a {
+  font: 75% georgia, sans-serif;
+  line-height: 1.88889;
+}
+
+/*! a unit written with an escape is still a length */
+.b {
+  margin-top: 1px;
+  margin-right: 2px;
+  margin-bottom: 1px;
+  margin-left: 2\70x;
+}
+
+/*! the last write of a property stands, a value inside a call compared whole */
+.c {
+  width: calc(1px + var(--a));
+  color: red;
+  width: calc(1px + var(--a));
+}
+
+/*! three layers of one property and the longhand written after them */
+.d {
+  background: url("a,b.png"), none;
+  background-size: 1px 2px, auto;
+  transition: color 1s, width 2s;
+  transition-delay: 1s, 2s;
+}
+
+/*! enough declarations for the pass that keeps what was written by name */
+.e {
+  top: 1px;
+  color: red;
+  left: 2px;
+  color: blue;
+  right: 3px;
+  z-index: 1;
+  top: 1px;
+  bottom: 4px;
+  display: block;
+  color: red;
+  float: left;
+  clear: both;
+  z-index: 2;
+  opacity: 0.5;
+  --x: 1;
+  cursor: pointer;
+  --x: 2;
+  overflow: hidden;
+  width: 1px;
+  height: 2px;
+}
+
+/*! lists of names and nested rules among enough declarations to be kept by name */
+.f {
+  transition: top 1s;
+  position: absolute;
+  top: 1px;
+  transition: left 1s;
+  & i {
+    top: 0;
+  }
+  left: 2px;
+  right: 3px;
+  bottom: 4px;
+  margin-top: 1px;
+  transition: top 1s, -webkit-top 1s;
+  & i {
+    top: 0;
+  }
+  z-index: 1;
+  float: left;
+  clear: both;
+  margin: 2px;
+  opacity: 0.5;
+  cursor: pointer;
+  overflow: hidden;
+  width: 1px;
+  height: 2px;
+  color: red;
+  display: block;
+}
+
+/*! a position, a grid line and a list-style value left at what they start from */
+.g {
+  background: url("a.png") 0% 0% / auto repeat scroll;
+  grid-row: span 1 / auto;
+  grid-column: auto / auto;
+  list-style: disc outside none;
+  border-image: url("b.png") 1 / 1 / 0 stretch;
+  animation: 1s ease 0s 1 normal none running spin;
+}
+
+/*! slash lists written out slot by slot */
+.h {
+  grid-row-start: a;
+  grid-row-end: b;
+  grid-column-start: a;
+  grid-column-end: a;
+  place-content: center center;
+  align-items: start;
+  justify-items: end;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: auto;
+}
+
+/*! numbers printed without a space between them stay apart */
+.i {
+  margin: 0 -1px -0.5px;
+  margin-left: -0.5px;
+  inset: 0;
+  inset: 0 -0.5px;
+}
