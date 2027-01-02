@@ -4648,10 +4648,10 @@ enhanced-resolve@^5.17.1, enhanced-resolve@^5.27.2:
     graceful-fs "^4.2.4"
     tapable "^2.3.3"
 
-enhanced-resolve@^5.29.0:
-  version "5.29.0"
-  resolved "https://registry.yarnpkg.com/enhanced-resolve/-/enhanced-resolve-5.29.0.tgz#3cca4d585ec7a1ff1e988d0dba129f5f5299df41"
-  integrity sha512-KM4F/Lc4VUoMZgUOadihSzih4E8VYBhqACwPFmlPMvzYQ1WVzaqu4otwOQPsV54iA57LRrDpwIOakcWiqT260g==
+enhanced-resolve@^5.29.1:
+  version "5.29.1"
+  resolved "https://registry.yarnpkg.com/enhanced-resolve/-/enhanced-resolve-5.29.1.tgz#2ff7407fbd42eeca90a07d86d7a42e77cf3de672"
+  integrity sha512-hM0Rf1hvq0Mx1wyWRmYewLHCzUVE3cKAWYcLqajlcY31kXOzX/KB3yuhe1OTVU0EaEFpaSaxSBZLERtGmH3wBw==
   dependencies:
     graceful-fs "^4.2.4"
     tapable "^2.3.3"

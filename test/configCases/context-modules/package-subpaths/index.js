@@ -88,6 +88,25 @@ it("should pass loaders and the query on to each element", () => {
 	expect(require(`./loader!pkg/lang/${name}`)).toBe("index loader");
 });
 
+it("should find a file whose name is the text after the wildcard", () => {
+	const context = require.context("suffix/a", true);
+	expect(context.keys().sort()).toEqual(["./index.js", "./my-index.js"]);
+	expect(context("./index.js")).toBe("suffix a/index");
+	const name = "index.js";
+	expect(require(`suffix/a/${name}`)).toBe("suffix a/index");
+	expect(require.context("#suffix/a", true).keys().sort()).toEqual(["./index.js", "./my-index.js"]);
+});
+
+it("should not look for a file named like the extension", () => {
+	// A missing file would be a warning
+	expect(require.context("extension/lang", true).keys().sort()).toEqual(["./$$.js", "./a.js"]);
+});
+
+it("should keep dollar signs of a file name", () => {
+	const name = "$$";
+	expect(require(`extension/lang/${name}.js`)).toBe("dollar");
+});
+
 it("should use the directory a plugin chooses instead", () => {
 	const context = require.context("replaced", true);
 	expect(context.keys()).toContain("./b.js");
