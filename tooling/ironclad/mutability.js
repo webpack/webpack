@@ -9,6 +9,7 @@ const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const {
 	isTypeScript,
+	keepsFiles,
 	readSource,
 	redirectOf,
 	resolveSource
@@ -1067,6 +1068,31 @@ const requestsOf = (source) => {
 	return found;
 };
 
+// The file each request names, by the one asking, once no file is to change.
+/** @type {Map<string, Map<string, string>>} */
+const requiredFiles = new Map();
+
+/**
+ * @param {string} from a file's absolute path
+ * @param {string} request a path it requires, as written
+ * @returns {string} the absolute path of the file that is, or would be
+ */
+const requiredFile = (from, request) => {
+	let known = requiredFiles.get(from);
+	if (known === undefined) {
+		known = new Map();
+		requiredFiles.set(from, known);
+	}
+	let required = keepsFiles() ? known.get(request) : undefined;
+	if (required === undefined) {
+		const base = path.resolve(path.dirname(from), request);
+		required =
+			resolveSource(from, base) || (base.endsWith(".js") ? base : `${base}.js`);
+		known.set(request, required);
+	}
+	return required;
+};
+
 /**
  * @param {string} code a file's source
  * @param {string} filename its absolute path
@@ -1093,9 +1119,7 @@ const mutatingMethodsOf = (code, filename) => {
 		}
 		// A top-level `require` only: what a class extends is loaded with it.
 		for (const request of paths) {
-			const base = path.resolve(path.dirname(at), request);
-			const required =
-				resolveSource(at, base) || (base.endsWith(".js") ? base : `${base}.js`);
+			const required = requiredFile(at, request);
 			if (seen.has(required) || redirectOf(at, required) !== undefined) {
 				continue;
 			}

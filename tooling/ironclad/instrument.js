@@ -21,7 +21,7 @@ const Module = require("module");
 const path = require("path");
 const { fileURLToPath, pathToFileURL } = require("url");
 const syntax = require("../../lib/javascript/syntax");
-const InstrumentCache = require("./cache");
+const FileCache = require("./cache");
 const coverage = require("./coverage");
 const { Definitions, link } = require("./definitions");
 const { mayBeModule } = require("./esm");
@@ -1971,7 +1971,7 @@ const instrumentAllocations = (code, file) =>
  * @param {string} filename a file's absolute path
  * @param {string} file name to report sites under
  * @param {boolean} allocationsOnly whether to count allocations and check nothing else
- * @param {InstrumentCache | null} cache the files instrumented before, if they are kept
+ * @param {FileCache<Instrumented> | null} cache the files instrumented before, if they are kept
  * @returns {Instrumented} the file, instrumented
  */
 const instrumentedOf = (filename, file, allocationsOnly, cache) => {
@@ -1982,7 +1982,7 @@ const instrumentedOf = (filename, file, allocationsOnly, cache) => {
 			? readAllocations(code, file)
 			: readFile(code, file, filename);
 	};
-	return cache === null ? read() : cache.get(file, source, read);
+	return cache === null ? read() : cache.get(filename, source, read);
 };
 
 /**
@@ -4955,7 +4955,7 @@ const keepOwnModules = (loader) => {
  * @param {string} root the directory names are reported from
  * @param {(filename: string) => boolean} inScope whether a file gets instrumented
  * @param {boolean} allocationsOnly whether to count allocations and check nothing else
- * @param {InstrumentCache | null} cache the files instrumented before, if they are kept
+ * @param {FileCache<Instrumented> | null} cache the files instrumented before, if they are kept
  * @returns {void}
  */
 const installModules = (root, inScope, allocationsOnly, cache) => {
@@ -4998,7 +4998,7 @@ const install = (
 ) => {
 	const root = path.resolve(directory);
 	const cache = isCached
-		? new InstrumentCache(root, allocationsOnly ? "leaks" : "all")
+		? new FileCache(root, allocationsOnly ? "leaks" : "run")
 		: null;
 	const self = path.join(__dirname, path.sep);
 	// WHY: a CommonJS `require` hook, the only way to rewrite a module's source

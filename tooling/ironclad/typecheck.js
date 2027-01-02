@@ -2170,6 +2170,8 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 	// what it holds is read once code reads it.
 	/** @type {Map<string, string>} */
 	const namedClasses = facts ? facts.named : new Map();
+	/** @type {Map<string, Map<string, string | null>>} */
+	const widenedFields = facts ? facts.widened : new Map();
 	// Each module-level regular expression's flags, by name: a global `match` gives every match.
 	/** @type {Map<string, string>} */
 	const regexpFlags = new Map();
@@ -2536,7 +2538,26 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 		 */
 		const copyClasses = () => {
 			for (const [className, fields] of theirs.facts.classes) {
-				if (classes.has(className)) continue;
+				const known = classes.get(className);
+				if (known !== undefined) {
+					const origin = origins.get(className);
+					// Another file may have read it, or added to it, before it was read
+					// whole: what the file declaring it says of its own fields holds.
+					if (
+						origin !== undefined &&
+						origin.filename === imported.filename &&
+						!theirs.facts.origins.has(className)
+					) {
+						classes.set(
+							className,
+							new Map([
+								...fields,
+								...[...known].filter(([field]) => !fields.has(field))
+							])
+						);
+					}
+					continue;
+				}
 				// One only a copy there is given: who asked for the copy names it.
 				if (theirs.facts.givenClasses.has(className)) continue;
 				classes.set(className, new Map(fields));
@@ -2730,7 +2751,12 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 			classes.get(name)
 		);
 		for (const [field, type] of read) {
-			if (!fields.has(field)) fields.set(field, adopt(type));
+			const added = widenedFields.get(name);
+			if (!fields.has(field) || (added !== undefined && added.has(field))) {
+				fields.set(field, adopt(type));
+			}
+			// What the class declares itself no intersection adds to it.
+			if (added !== undefined) added.delete(field);
 		}
 		const parent = theirs.facts.parents.get(name);
 		if (parent !== undefined && adopt(parent) !== null) {
@@ -3632,14 +3658,12 @@ const checkNumbers = (code, filename, facts, isDeclared = false) => {
 				if (field === null || fields.has(field[1])) continue;
 				const type = typeIn(`(${field[2]}) | undefined`);
 				fields.set(field[1], type);
-				if (facts) {
-					let added = facts.widened.get(widened[1]);
-					if (added === undefined) {
-						added = new Map();
-						facts.widened.set(widened[1], added);
-					}
-					added.set(field[1], type);
+				let added = widenedFields.get(widened[1]);
+				if (added === undefined) {
+					added = new Map();
+					widenedFields.set(widened[1], added);
 				}
+				added.set(field[1], type);
 			}
 			return widened[1];
 		}
@@ -10684,7 +10708,14 @@ const checkLowered = (code, filename, statics, facts = emptyFacts()) => {
 			...locations.get(counted.at)
 		}));
 	}
-	return problems.sort((a, b) => a.line - b.line || a.column - b.column);
+	return problems
+		.map((problem) => ({ ...problem, message: stableShape(problem.message) }))
+		.sort(
+			(a, b) =>
+				a.line - b.line ||
+				a.column - b.column ||
+				(a.message < b.message ? -1 : Number(a.message > b.message))
+		);
 };
 
 /**

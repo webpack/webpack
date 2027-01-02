@@ -5822,110 +5822,135 @@ describe("ironclad/compare", () => {
 	});
 });
 
-describe("ironclad/instrument cache", () => {
+describe("ironclad/cache", () => {
 	const fs = require("fs");
 	const os = require("os");
 	const path = require("path");
 
-	/** @type {typeof import("../../../tooling/ironclad/cache")} */
-	let InstrumentCache;
-	/** @type {typeof import("../../../tooling/ironclad/externals")} */
-	let externals;
+	const FIXTURES = path.join(__dirname, "../../fixtures/ironclad-cache");
+	const FILES = ["box.js", "reader.js", "other.js"];
+
 	/** @type {string} */
 	let directory;
 	/** @type {string} */
 	let root;
 	/** @type {string} */
-	let place;
-	/** @type {string} */
 	let outside;
-	let made = 0;
 
 	/**
-	 * @returns {number} how many times a run of its own instruments the file
+	 * @param {string} name a file
+	 * @param {string} from what is written in it
+	 * @param {string} to what to write instead
+	 */
+	const edit = (name, from, to) => {
+		const filename = path.join(root, name);
+		const source = fs.readFileSync(filename, "utf8");
+		expect(source).toContain(from);
+		fs.writeFileSync(filename, source.replace(from, to));
+	};
+
+	/**
+	 * @returns {string[]} the files a run of its own finds anew
 	 */
 	const run = () => {
+		/** @type {string[]} */
+		const made = [];
 		jest.isolateModules(() => {
-			externals = require("../../../tooling/ironclad/externals");
-			InstrumentCache = require("../../../tooling/ironclad/cache");
+			const externals = require("../../../tooling/ironclad/externals");
+			/** @type {typeof import("../../../tooling/ironclad/cache")} */
+			const FileCache = require("../../../tooling/ironclad/cache");
+			externals.keepFiles();
+			const cache = new FileCache(root, "test", path.join(directory, "cache"));
+			for (const name of FILES) {
+				const filename = path.join(root, name);
+				const source = fs.readFileSync(filename, "utf8");
+				expect(
+					cache.get(filename, source, () => {
+						made.push(name);
+						externals.readSource(outside);
+						return [name];
+					})
+				).toEqual([name]);
+			}
 		});
-		externals.keepFiles();
-		const before = made;
-		const cache = new InstrumentCache(root, "all", place);
-		const found = cache.get("a.js", "first();", () => {
-			made++;
-			externals.readSource(outside);
-			return {
-				code: "first();",
-				positions: [0],
-				texts: ["counted, "],
-				isModule: false,
-				plan: null,
-				definitions: []
-			};
-		});
-		expect(found.texts).toEqual(["counted, "]);
-		return made - before;
+		return made;
 	};
 
 	beforeEach(() => {
 		directory = fs.mkdtempSync(path.join(os.tmpdir(), "ironclad-cache-"));
 		root = path.join(directory, "lib");
-		place = path.join(directory, "cache");
 		outside = path.join(directory, "outside.js");
-		fs.mkdirSync(path.join(root, "nested"), { recursive: true });
-		fs.writeFileSync(path.join(root, "a.js"), "first();");
-		fs.writeFileSync(path.join(root, "nested", "b.js"), "second();");
+		fs.mkdirSync(root);
+		for (const name of FILES) {
+			fs.copyFileSync(path.join(FIXTURES, name), path.join(root, name));
+		}
 		fs.writeFileSync(outside, "third();");
+		expect(run()).toEqual(FILES);
 	});
 
 	afterEach(() => {
 		fs.rmSync(directory, { recursive: true, force: true });
 	});
 
-	it("instruments a file once, for every run after it", () => {
-		expect([run(), run(), run()]).toEqual([1, 0, 0]);
+	it("finds each file once, for every run after it", () => {
+		expect(run()).toEqual([]);
 	});
 
-	it("starts over when another source of the directory changes, and finds the old files when that is undone", () => {
-		const other = path.join(root, "nested", "b.js");
-		expect(run()).toBe(1);
-		fs.writeFileSync(other, "changed();");
-		expect([run(), run()]).toEqual([1, 0]);
-		fs.writeFileSync(other, "second();");
-		expect(run()).toBe(0);
+	it("finds only the file whose method's body changed", () => {
+		edit("box.js", "return this.count;", "return this.count + 1;");
+		expect(run()).toEqual(["box.js"]);
+		edit("box.js", "count + 1;", "count;");
+		expect(run()).toEqual([]);
 	});
 
-	it("instruments again when a file it read outside the directory changes or goes", () => {
-		expect(run()).toBe(1);
+	it("finds also those naming a method that starts to write `this`", () => {
+		edit("box.js", "return this.count;", "return this.count++;");
+		expect(run()).toEqual(["box.js", "reader.js"]);
+	});
+
+	it("finds every file when what one tells the others changes", () => {
+		edit("box.js", "@returns {number}", "@returns {number | null}");
+		expect(run()).toEqual(FILES);
+		edit("box.js", "this.count = 0;", "this.count = 1;");
+		expect(run()).toEqual(FILES);
+	});
+
+	it("finds again what read a file outside the directory that changed", () => {
 		fs.writeFileSync(outside, "changed();");
-		expect([run(), run()]).toEqual([1, 0]);
+		expect(run()).toEqual(FILES);
+		expect(run()).toEqual([]);
 	});
 
-	it("instruments again what was cut short", () => {
-		expect(run()).toBe(1);
-		const [states] = fs.readdirSync(place);
-		const [state] = fs.readdirSync(path.join(place, states));
-		const [entry] = fs.readdirSync(path.join(place, states, state));
-		fs.writeFileSync(path.join(place, states, state, entry), "");
-		expect([run(), run()]).toEqual([1, 0]);
+	it("finds again what was cut short", () => {
+		const [kept] = fs.readdirSync(path.join(directory, "cache"));
+		const entries = path.join(directory, "cache", kept);
+		for (const name of fs.readdirSync(entries)) {
+			fs.writeFileSync(path.join(entries, name), "");
+		}
+		expect(run()).toEqual(FILES);
+		expect(run()).toEqual([]);
 	});
 
-	it("keeps the last four states of a directory", () => {
-		for (let i = 0; i < 6; i++) {
-			fs.writeFileSync(path.join(root, "a.js"), `first(${i});`);
+	it("forgets what was used longest ago", () => {
+		for (let i = 0; i < 9; i++) {
+			edit("other.js", "return ", "return 1 + ");
 			run();
 		}
-		const [states] = fs.readdirSync(place);
-		expect(fs.readdirSync(path.join(place, states))).toHaveLength(4);
+		const [kept] = fs.readdirSync(path.join(directory, "cache"));
+		expect(
+			fs.readdirSync(path.join(directory, "cache", kept)).length
+		).toBeLessThan(24);
 	});
 
-	it("keeps nothing where it has no place to", () => {
-		jest.isolateModules(() => {
-			InstrumentCache = require("../../../tooling/ironclad/cache");
-		});
-		const cache = new InstrumentCache(root, "all", null);
-		expect(cache.directory).toBeNull();
+	it("lints each file the same from the cache", async () => {
+		const { lint } = require("../../../tooling/ironclad/lint");
+
+		const filename = path.join(root, "other.js");
+		const settings = { root, isCached: false };
+		const first = await lint([filename], settings);
+		expect(
+			(first.get(filename) || []).map(({ line, rule }) => [line, rule])
+		).toEqual([[11, "strict-equality"]]);
 	});
 });
 
@@ -5974,6 +5999,33 @@ describe("ironclad/subset", () => {
 				"/**\n * @this {Counter}\n */\nfunction a() {}\nfunction b() {\n\treturn this;\n}\n"
 			)
 		).toEqual(["5:10 typed-return", "6:9 no-this"]);
+	});
+
+	it("finds the same in a file whatever was checked before it", () => {
+		// The files of an import cycle, each of which may be read first.
+		const directory = path.join(__dirname, "../../../lib/javascript");
+		/**
+		 * @param {string[]} names files, checked one after the other
+		 * @returns {string[]} what is found in the last
+		 */
+		const last = (names) => {
+			/** @type {string[]} */
+			let found = [];
+			jest.isolateModules(() => {
+				const own = require("../../../tooling/ironclad/typecheck");
+
+				for (const name of names) {
+					const filename = path.join(directory, name);
+					found = own
+						.checkSubset(fs.readFileSync(filename, "utf8"), filename)
+						.map(({ line, message }) => `${line} ${message}`);
+				}
+			});
+			return found;
+		};
+		expect(last(["syntax-parser.js"])).toEqual(
+			last(["syntax-core.js", "syntax-parser.js"])
+		);
 	});
 
 	it("reads a long chain of calls link by link", () => {

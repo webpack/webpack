@@ -20,11 +20,35 @@ node tooling/ironclad/instrument.js --emit <file>     # just show the transform
 function, then collects and prints the table. `--include <dir>` widens which
 files are instrumented; it defaults to the entry's directory.
 
-Each instrumented file is kept in `node_modules/.cache/ironclad/`, so only the
-first run after a change pays for that: checking a build of webpack takes about
-18 seconds then, and 5 from there on. What is found in one file depends on the
-types and methods of others, so a change to any source of the directory, or of
-this tool, starts over. The last four states of each directory are kept.
+Each instrumented file is kept in `node_modules/.cache/ironclad/`, so checking a
+build of webpack takes about 18 seconds the first time, and 5 from there on.
+
+## The cache
+
+`instrument.js` and `lint.js` keep what they find by content, never by time: a
+fresh checkout finds what the last one left. What is found in a file depends on
+others, so each is kept by:
+
+| what                                                                     | a change costs                                     |
+| ------------------------------------------------------------------------ | -------------------------------------------------- |
+| its own source                                                           | that file                                          |
+| the outline of every file: comments, signatures, constructors, constants | every file                                         |
+| which methods it names write `this`, of the files it requires            | the files naming one that starts or stops doing so |
+| this tool, and the parser it runs on                                     | every file                                         |
+
+So an edit within a method's body costs one file, and reading again what that
+file and those requiring it reach: after one to `Compilation.js`, linting `lib/`
+takes 20 seconds, where it takes 50 without the cache and 1 with no edit. `--no-cache` leaves the cache
+alone.
+
+## Linting
+
+```sh
+node tooling/ironclad/lint.js <file or directory>… [--root <dir>] [--no-cache]
+```
+
+checks files against [`SUBSET.md`](./SUBSET.md), several at once, without running
+them. `--root` is the directory whose files they may require, `lib/` by default.
 
 ## Finding leaks
 
@@ -1115,8 +1139,9 @@ How a file becomes WebAssembly, or a native program:
 | ---------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `instrument.js`  | `JavascriptSourceProcessor` walks, `analyzeScope` bindings, insertion splicing, `require` and `import` hooks, CLI |
 | `runtime.js`     | site table, `track()`, the registry, settle loop, report                                                          |
+| `lint.js`        | checks files against the subset in threads, CLI                                                                   |
 | `definitions.js` | what the runtime is told of a file, with ids of the file's own, and the file written with the runtime's           |
-| `cache.js`       | keeps each instrumented file on disk                                                                              |
+| `cache.js`       | keeps what was found of each file on disk                                                                         |
 | `markers.js`     | the marker vocabulary and the "is this an object?" predicate                                                      |
 | `tags.js`        | turns ownership tags, `@borrow x`, into the types that mean the same                                              |
 | `coverage.js`    | V8 block coverage mapped back to the source: what ran of what was instrumented                                    |
