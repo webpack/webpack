@@ -139,13 +139,13 @@ let count=0;function next(){return++count}console.log(next());console.log(next()
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let count=0;function next(){return++count}console.log(next()),console.log(next(),next());let later=[];for(let name of["a","b"]){let own=0;later.push(()=>[name,own++,own++,own])}console.log(later[0](),later[1]()),console.log(next(),"hidden"),console.log(count);
+let count=0;function next(){return++count}console.log(next());console.log(next(),next());let later=[];for(let name of["a","b"]){let own=0;later.push(()=>[name,own++,own++,own])}console.log(later[0](),later[1]());console.log(next(),"hidden");console.log(count);
 ```
 
 ## prints {"mode":"minify","ecma":2022,"compress":{"passes":2},"mangle":true}: code
 
 ```
-let count=0;function next(){return++count}console.log(next()),console.log(next(),next());const later=[];for(let o of[`a`,`b`]){let n=0;later.push(()=>[o,n++,n++,n])}console.log(later[0](),later[1]()),console.log(next(),`hidden`),console.log(count);
+let count=0;function next(){return++count}console.log(next());console.log(next(),next());const later=[];for(let o of[`a`,`b`]){let n=0;later.push(()=>[o,n++,n++,n])}console.log(later[0](),later[1]());console.log(next(),`hidden`);console.log(count);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -113,13 +113,13 @@ const run=name=>console.log(name);(()=>{(()=>{const unread=1;(()=>{let other=2;r
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const run=name=>console.log(name);run("inner"),run("middle"),run("outer");{let kept=Math.random();run(typeof kept),run(typeof kept)}
+const run=name=>console.log(name);run("inner");run("middle");run("outer");{let kept=Math.random();run(typeof kept);run(typeof kept)}
 ```
 
 ## prints {"mode":"minify","ecma":2022,"compress":{"passes":2},"mangle":true}: code
 
 ```
-const run=n=>console.log(n);run(`inner`),run(`middle`),run(`outer`);{let n=Math.random();run(typeof n),run(typeof n)}
+const run=n=>console.log(n);run(`inner`);run(`middle`);run(`outer`);{let n=Math.random();run(typeof n);run(typeof n)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -200,13 +200,13 @@ const list=name=>{console.log("list",name);return[name]};const run=name=>{consol
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const list=name=>(console.log("list",name),[name]),run=name=>(console.log("run",name),1),iterable={*[Symbol.iterator](){console.log("iterated"),yield 1}},pure=(...values)=>values.length;[...iterable,...list("a"),run("b")],[...iterable,-run("c"),run("d"),run("e")],[...iterable,run("f")&&run("g"),run("h"),run("i")],[...iterable],[...list("j"),...list("k"),run("l")];const kept=[...iterable,-run("m")];console.log(kept.length);
+const list=name=>(console.log("list",name),[name]),run=name=>(console.log("run",name),1),iterable={*[Symbol.iterator](){console.log("iterated");yield 1}},pure=(...values)=>values.length;[...iterable,...list("a"),run("b")];[...iterable,-run("c"),run("d"),run("e")];[...iterable,run("f")&&run("g"),run("h"),run("i")];[...iterable];[...list("j"),...list("k"),run("l")];const kept=[...iterable,-run("m")];console.log(kept.length);
 ```
 
 ## prints {"mode":"minify","ecma":2022,"compress":{"passes":2},"mangle":true}: code
 
 ```
-const list=e=>(console.log(`list`,e),[e]),run=e=>(console.log(`run`,e),1),iterable={*[Symbol.iterator](){console.log(`iterated`),yield 1}},pure=(...e)=>e.length;[...iterable,...list(`a`),run(`b`)],[...iterable,-run(`c`),run(`d`),run(`e`)],[...iterable,run(`f`)&&run(`g`),run(`h`),run(`i`)],[...iterable],[...list(`j`),...list(`k`),run(`l`)];const kept=[...iterable,-run(`m`)];console.log(kept.length);
+const list=e=>(console.log(`list`,e),[e]),run=e=>(console.log(`run`,e),1),iterable={*[Symbol.iterator](){console.log(`iterated`);yield 1}},pure=(...e)=>e.length;[...iterable,...list(`a`),run(`b`)];[...iterable,-run(`c`),run(`d`),run(`e`)];[...iterable,run(`f`)&&run(`g`),run(`h`),run(`i`)];[...iterable];[...list(`j`),...list(`k`),run(`l`)];const kept=[...iterable,-run(`m`)];console.log(kept.length);
 ```
 
 ## prints {"mode":"copy"}: code

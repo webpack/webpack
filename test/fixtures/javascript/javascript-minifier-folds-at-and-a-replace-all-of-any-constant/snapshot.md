@@ -193,13 +193,13 @@ console.log("abc".at(0),"abc".at(-1),"abc".at(1.5),"abc".at("2"),"abc".at());con
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log("a","c","b","c","a"),console.log(void 0,void 0,"a");console.log("a2b2","null!");console.log("ababab","-a-a-a-");console.log("string"),console.log(!1),console.log(!0),console.log("aaa".replaceAll("a",()=>"c"),"aaa".replaceAll(/a/g,"d")),console.log("abc".at({valueOf:()=>1}));
+console.log("a","c","b","c","a");console.log(void 0,void 0,"a");console.log("a2b2","null!");console.log("ababab","-a-a-a-");console.log("string");console.log(!1);console.log(!0);console.log("aaa".replaceAll("a",()=>"c"),"aaa".replaceAll(/a/g,"d"));console.log("abc".at({valueOf:()=>1}));
 ```
 
 ## prints {"mode":"minify","ecma":2022,"compress":{"passes":2},"mangle":true}: code
 
 ```
-console.log(`a`,`c`,`b`,`c`,`a`),console.log(void 0,void 0,`a`);console.log(`a2b2`,`null!`);console.log(`ababab`,`-a-a-a-`);console.log(`string`),console.log(!1),console.log(!0),console.log(`aaa`.replaceAll(`a`,()=>`c`),`aaa`.replaceAll(/a/g,`d`)),console.log(`abc`.at({valueOf:()=>1}));
+console.log(`a`,`c`,`b`,`c`,`a`);console.log(void 0,void 0,`a`);console.log(`a2b2`,`null!`);console.log(`ababab`,`-a-a-a-`);console.log(`string`);console.log(!1);console.log(!0);console.log(`aaa`.replaceAll(`a`,()=>`c`),`aaa`.replaceAll(/a/g,`d`));console.log(`abc`.at({valueOf:()=>1}));
 ```
 
 ## prints {"mode":"copy"}: code

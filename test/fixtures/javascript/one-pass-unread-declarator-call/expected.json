@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ",n)),console.log(void++n),console.log((n>100||++n,n)),console.log(5),c",
+		"contains": ",n));console.log(void++n);console.log((n>100||++n,n));console.log(5);c",
 		"presets": [
 			"default"
 		],

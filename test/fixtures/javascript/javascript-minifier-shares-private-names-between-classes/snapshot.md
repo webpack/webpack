@@ -270,7 +270,7 @@ class First{#value=1;#other=2;sum(){return this.#value+this.#other}}class Second
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-class First{#e=1;#r=2;sum(){return this.#e+this.#r}}class Second{#e=3;read(){return this.#e}nested(){return class{#r=4;add(e){return e.#e+this.#r}}}}class Third{#r=5;read(){return this.#r}}class Outer{#e=6;make(){let e=e=>e.#e;return class{#e=7;add(r){return e(r)*10+this.#e}}}}class Evaluated{#kept=8;read(code){return eval(code)}}const second=new Second,outer=new Outer;console.log((new First).sum(),second.read(),(new Third).read()),console.log((new(second.nested())).add(second)),console.log((new(outer.make())).add(outer)),console.log((new Evaluated).read("this.#kept"));
+class First{#e=1;#r=2;sum(){return this.#e+this.#r}}class Second{#e=3;read(){return this.#e}nested(){return class{#r=4;add(e){return e.#e+this.#r}}}}class Third{#r=5;read(){return this.#r}}class Outer{#e=6;make(){let e=e=>e.#e;return class{#e=7;add(r){return e(r)*10+this.#e}}}}class Evaluated{#kept=8;read(code){return eval(code)}}const second=new Second,outer=new Outer;console.log((new First).sum(),second.read(),(new Third).read());console.log((new(second.nested())).add(second));console.log((new(outer.make())).add(outer));console.log((new Evaluated).read("this.#kept"));
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":true}: code
@@ -282,13 +282,13 @@ class First{#e=1;#r=2;sum(){return this.#e+this.#r}}class Second{#e=3;read(){ret
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-class First{#value=1;#other=2;sum(){return this.#value+this.#other}}class Second{#different=3;read(){return this.#different}nested(){return class{#inner=4;add(second){return second.#different+this.#inner}}}}class Third{#inner=5;read(){return this.#inner}}class Outer{#same=6;make(){let read=outer=>outer.#same;return class{#same=7;add(outer){return read(outer)*10+this.#same}}}}class Evaluated{#kept=8;read(code){return eval(code)}}const second=new Second,outer=new Outer;console.log((new First).sum(),second.read(),(new Third).read()),console.log((new(second.nested())).add(second)),console.log((new(outer.make())).add(outer)),console.log((new Evaluated).read("this.#kept"));
+class First{#value=1;#other=2;sum(){return this.#value+this.#other}}class Second{#different=3;read(){return this.#different}nested(){return class{#inner=4;add(second){return second.#different+this.#inner}}}}class Third{#inner=5;read(){return this.#inner}}class Outer{#same=6;make(){let read=outer=>outer.#same;return class{#same=7;add(outer){return read(outer)*10+this.#same}}}}class Evaluated{#kept=8;read(code){return eval(code)}}const second=new Second,outer=new Outer;console.log((new First).sum(),second.read(),(new Third).read());console.log((new(second.nested())).add(second));console.log((new(outer.make())).add(outer));console.log((new Evaluated).read("this.#kept"));
 ```
 
 ## prints {"mode":"minify","ecma":2022,"compress":{},"mangle":true}: code
 
 ```
-class First{#e=1;#s=2;sum(){return this.#e+this.#s}}class Second{#e=3;read(){return this.#e}nested(){return class{#s=4;add(e){return e.#e+this.#s}}}}class Third{#s=5;read(){return this.#s}}class Outer{#e=6;make(){let e=e=>e.#e;return class{#e=7;add(s){return e(s)*10+this.#e}}}}class Evaluated{#kept=8;read(code){return eval(code)}}const second=new Second,outer=new Outer;console.log((new First).sum(),second.read(),(new Third).read()),console.log((new(second.nested())).add(second)),console.log((new(outer.make())).add(outer)),console.log((new Evaluated).read(`this.#kept`));
+class First{#e=1;#s=2;sum(){return this.#e+this.#s}}class Second{#e=3;read(){return this.#e}nested(){return class{#s=4;add(e){return e.#e+this.#s}}}}class Third{#s=5;read(){return this.#s}}class Outer{#e=6;make(){let e=e=>e.#e;return class{#e=7;add(s){return e(s)*10+this.#e}}}}class Evaluated{#kept=8;read(code){return eval(code)}}const second=new Second,outer=new Outer;console.log((new First).sum(),second.read(),(new Third).read());console.log((new(second.nested())).add(second));console.log((new(outer.make())).add(outer));console.log((new Evaluated).read(`this.#kept`));
 ```
 
 ## prints {"mode":"copy"}: code
