@@ -44740,6 +44740,10 @@ declare namespace exports {
 			options: WebpackOptionsNormalized,
 			compilerIndex?: number
 		) => ResolvedOptionsDefaults;
+		export const getTargetsBrowsers: (
+			targets: string[],
+			context: string
+		) => undefined | string[];
 		export { PlatformPlugin, WebpackOptionsApply };
 	}
 	export namespace dependencies {

@@ -2,4 +2,4 @@
 "webpack": minor
 ---
 
-Export the JSON minimizer as `webpack.json.jsonMinify`.
+Export `webpack.json.jsonMinify` and `webpack.config.getTargetsBrowsers`.
