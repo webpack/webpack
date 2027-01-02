@@ -29,7 +29,7 @@ Stylesheet[0,26]
 ## prints {"mode":"minify"}: code
 
 ```
-[x=�b]{color:red}
+[x="\000000 b"]{color:red}
 ```
 
 ## prints {"mode":"copy"}: code

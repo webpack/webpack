@@ -1,0 +1,1 @@
+.a { width: calc(var(--a) + env(b) + var(--c) + 1px); height: max(var(--a), calc(var(--b) * 2)) }

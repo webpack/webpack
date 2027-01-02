@@ -1,0 +1,13 @@
+/* An escaped backslash is part of the name, not another escape. */
+@keyframes \5c 61long { to { color: red } }
+@keyframes along { to { color: blue } }
+.a { animation-name: \5c 61long }
+.b { font-family: \5c 73ystem-ui }
+@media (\5c 77idth >= 1px) { .c { top: 0 } }
+/* A prefixed copy ends the name where the text does. */
+.d { \75ser-select: none }
+/* Only an escape standing for ASCII is spelled out. */
+[a="\61 b"], [a="\e9"], [a="\2603"], [a="é"] { color: red }
+/* A function is no keyframe selector. */
+@keyframes k { from() { top: 0 } from(x) { top: 1px } from { top: 2px } }
+.e { animation-name: k }
