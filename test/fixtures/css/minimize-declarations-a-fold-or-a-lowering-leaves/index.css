@@ -1,0 +1,23 @@
+/* A fold leaves what the value printer never saw. */
+.a { animation: x 0s 2s; animation-delay: 0s }
+.b { animation: x 1s linear 1; animation-delay: 2s }
+.c { animation: x 1s ease 1; animation-delay: 2s }
+/* A color stands in a slot only where its channels read. */
+.d { border-top-color: rgb(calc(sibling-index()), 1, 2); border-right-color: red; border-bottom-color: red; border-left-color: red }
+.e { border-top-color: rgb(calc(1% * sibling-index()), 1%, 2%); border-right-color: red; border-bottom-color: red; border-left-color: red }
+.f { border-top-color: hsl(atan(sibling-index()) 1% 2%); border-right-color: red; border-bottom-color: red; border-left-color: red }
+.g { border-top-color: hsl([1] 1% 2%); border-right-color: red; border-bottom-color: red; border-left-color: red }
+.h { border-top-color: hsl(sin(1% * sibling-index()) 1% 2%); border-right-color: red; border-bottom-color: red; border-left-color: red }
+.i { list-style: src("a") inside; list-style-type: disc }
+/* A longhand never moves past a rule. */
+.j { margin-top: 0; b { top: 1px } margin-right: 1px; c { top: 1px } margin-bottom: 1px; margin-left: 1px }
+/* An important color outlives a later one that says the same. */
+.k { text-decoration: underline #797675 !important; text-decoration-color: lab(50% 1 1) }
+.l { text-decoration: underline red !important; text-decoration-color: red }
+.m { text-decoration: underline red !important; text-decoration-color: red !important }
+/* An author's vendor copy stands in for the one a longhand needs. */
+.n { text-decoration: underline dotted red; -webkit-text-decoration-style: wavy }
+.o { place-self: center; user-select: none; -webkit-user-select: none }
+.p { border-image: light-dark(url(a) (oklch(1 0 0)), none) }
+/* A layer no engine reads may be any layer. */
+@media print { @layer x { a { top: 0 } } @layer 1; @layer x { r { top: 1px } } }
