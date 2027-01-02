@@ -101,7 +101,7 @@ globalThis.rect="rect";globalThis.run=function(callback){return callback(null,{s
 ## prints {"mode":"minify","compress":{},"mangle":false,"sourceType":"module"}: code
 
 ```
-globalThis.rect="rect",globalThis.run=function(callback){return callback(null,{show:function(x){console.log("shown",x)}})},globalThis.run(function(unused,menu){var rect=globalThis.rect;menu.show(rect)});
+globalThis.rect="rect";globalThis.run=function(callback){return callback(null,{show:function(x){console.log("shown",x)}})};globalThis.run(function(unused,menu){var rect=globalThis.rect;menu.show(rect)});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"module"}: code

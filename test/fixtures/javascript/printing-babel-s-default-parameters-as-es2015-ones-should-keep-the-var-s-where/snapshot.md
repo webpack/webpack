@@ -54,14 +54,14 @@ export function f(a) {
 export function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;return a+b}
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
+
+```
+export function f(a){return a+(1<arguments.length&&void 0!==arguments[1]?arguments[1]:5)}
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 export function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;return a+b}
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
-
-```
-export function f(a){return a+(arguments.length>1&&arguments[1]!==void 0?arguments[1]:5)}
 ```

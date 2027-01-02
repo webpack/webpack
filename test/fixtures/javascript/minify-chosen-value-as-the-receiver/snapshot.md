@@ -288,7 +288,7 @@ function start(root,has){var library;root.count++;if(has){library=root}else{libr
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function start(root,has){var library;return root.count++,(library=has?root:root.library={}).version="1",library}const first={count:0},second={count:0};console.log(start(first,!0)===first,start(second,!1)===second.library),console.log(JSON.stringify([first,second]));function inside(skip,call,value,make){return skip||(call?call():(value=value?make():{}).last=1),value}function nested(skip,value,make){return skip?make():(value=value?make():{}).last=1,value}const make=()=>({made:1});console.log(JSON.stringify([inside(1,0,2,make),inside(0,0,1,make),inside(0,0,0,make),inside(0,make,3,make)])),console.log(JSON.stringify([nested(1,0,make),nested(0,1,make),nested(0,0,make)]));
+function start(root,has){var library;return root.count++,(library=has?root:root.library={}).version="1",library}const first={count:0},second={count:0};console.log(start(first,!0)===first,start(second,!1)===second.library);console.log(JSON.stringify([first,second]));function inside(skip,call,value,make){return skip||(call?call():(value=value?make():{}).last=1),value}function nested(skip,value,make){return skip?make():(value=value?make():{}).last=1,value}const make=()=>({made:1});console.log(JSON.stringify([inside(1,0,2,make),inside(0,0,1,make),inside(0,0,0,make),inside(0,make,3,make)]));console.log(JSON.stringify([nested(1,0,make),nested(0,1,make),nested(0,0,make)]));
 ```
 
 ## prints {"mode":"copy"}: code

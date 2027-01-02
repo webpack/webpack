@@ -77,13 +77,13 @@ function once(run){run()}once(function(){});(function(run){run()})(function(){})
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var run=function(){};run(),function(run){run()}(function(){}),function(run){run(),console.log("after")}(()=>{});
+var run=function(){};run();(function(run){run()})(function(){});(function(run){run();console.log("after")})(()=>{});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function once(run){run()}once(function(){}),function(run){run()}(function(){}),function(run){run(),console.log("after")}(()=>{});
+function once(run){run()}once(function(){});(function(run){run()})(function(){});(function(run){run();console.log("after")})(()=>{});
 ```
 
 ## prints {"mode":"copy"}: code

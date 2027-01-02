@@ -349,11 +349,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"next": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"plain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"renamed": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"renamePlain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));"
+			"first": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"next": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"plain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"renamed": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"renamePlain": "var stringAlias=String;String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));"
 		}
 	},
 	{
@@ -370,11 +370,11 @@
 		"unchanged": true,
 		"sourceEquivalent": true,
 		"control": {
-			"first": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"next": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"plain": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"renamed": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));",
-			"renamePlain": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\"),yield\"patched\"},console.log([...\"ab\"].join(\"|\"));"
+			"first": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"next": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"plain": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"renamed": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));",
+			"renamePlain": "String.prototype[Symbol.iterator]=function*(){console.log(\"iterator\");yield\"patched\"};console.log([...\"ab\"].join(\"|\"));"
 		}
 	},
 	{

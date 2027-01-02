@@ -141,7 +141,7 @@ const log=[];const call=value=>(log.push(value),value);(function(outer){(functio
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],call=value=>(log.push(value),value);call("after"),call(2),call("last"),console.log(log.join());
+const log=[],call=value=>(log.push(value),value);call("after");call(2);call("last");console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

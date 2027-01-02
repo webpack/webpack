@@ -281,7 +281,7 @@ const log=[],note=value=>(log.push(value),value),folded=()=>note(1);log.push(fol
 ## prints {"mode":"minify","ecma":2020,"compress":{"passes":2},"mangle":true}: code
 
 ```
-const log=[],note=t=>(log.push(t),t),folded=()=>note(1);log.push(folded());const given={x:3};log.push((note(4),note(5),given.x)),note(6);const late=t=>{let n=t(),o;if(log.push(n),n)o=7;return o};log.push(late(()=>1),late(()=>0));const turns=t=>{let n=[];for(let o of t)n.push((t=>{let o=t%3;if(o<0)o+=3;return o})(o));return n.join()};function strict(){"use strict";return function(){return arguments.length}(1,2)}log.push(turns([-1,4,5])),log.push(strict()),console.log(log.join());
+const log=[],note=t=>(log.push(t),t),folded=()=>note(1);log.push(folded());const given={x:3};log.push((note(4),note(5),given.x)),note(6);const late=t=>{let n=t(),o;if(log.push(n),n)o=7;return o};log.push(late(()=>1),late(()=>0));const turns=t=>{let n=[];for(let o of t)n.push((t=>{let o=t%3;if(0>o)o+=3;return o})(o));return n.join()};function strict(){"use strict";return function(){return arguments.length}(1,2)}log.push(turns([-1,4,5])),log.push(strict()),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"toplevel":true}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "a(say)()),e(()=>a(async ",
+		"contains": ",e(()=>a(function(a){return()=>say(\"made\",a)}(say))()),e(()=>a(say)())",
 		"presets": [
 			"default"
 		],

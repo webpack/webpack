@@ -248,19 +248,19 @@ const log=[];const note=value=>log.push(String(value));const run=callback=>callb
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":{}}: code
 
 ```
-const log=[],note=e=>log.push(String(e)),run=e=>e();function outer(){note((e=>(run(()=>e++),e&&2))()),note((e=>(run(()=>{e=1}),e?"set":"unset"))()),note(function(){let e;return run(function(){e=3}),[e,!e]}()),note(function(){var e;return function(){e=3}(),e}()),note("unset")}outer();outer();console.log(log.join());
+const log=[],note=e=>log.push(String(e)),run=e=>e();function outer(){note((e=>(run(()=>e++),e&&2))());note((e=>(run(()=>{e=1}),e?"set":"unset"))());note(function(){let e;return run(function(){e=3}),[e,!e]}());note(function(){var e;return function(){e=3}(),e}());note("unset")}outer();outer();console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
 
 ```
-const log=[],note=value=>log.push(String(value)),run=callback=>callback();function outer(){note((value=>(run(()=>value++),value&&2))()),note((kept=>(run(()=>{kept=1}),kept?"set":"unset"))()),note(function(){let local;return run(function(){local=3}),[local,!local]}()),note(function(){var a;return function(){a=3}(),a}()),note("unset")}outer();outer();console.log(log.join());
+const log=[],note=value=>log.push(String(value)),run=callback=>callback();function outer(){note((value=>(run(()=>value++),value&&2))());note((kept=>(run(()=>{kept=1}),kept?"set":"unset"))());note(function(){let local;return run(function(){local=3}),[local,!local]}());note(function(){var a;return function(){a=3}(),a}());note("unset")}outer();outer();console.log(log.join());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-let e=[],t=t=>e.push(String(t));function n(){t((e=>(e++,e&&2))()),t((e=>((()=>{e=1})(),e?"set":"unset"))()),t(function(){let e;return function(){e=3}(),[e,!e]}()),t(function(){var e;return function(){e=3}(),e}()),t("unset")}n();n();console.log(e.join());
+let e=[],t=t=>e.push(String(t));function n(){t((e=>(e++,e&&2))());t((e=>((()=>{e=1})(),e?"set":"unset"))());t(function(){let e;return function(){e=3}(),[e,!e]}());t(function(){var e;return function(){e=3}(),e}());t("unset")}n();n();console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

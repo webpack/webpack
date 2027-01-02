@@ -50,7 +50,7 @@ var value;if(value=Math.abs(-2),value)if(value===2)console.log(value);
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-var value=2;value&&value===2&&console.log(value);
+var value=2;value&&2===value&&console.log(value);
 ```
 
 ## prints {"mode":"copy"}: code

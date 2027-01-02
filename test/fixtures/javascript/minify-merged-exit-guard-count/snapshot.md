@@ -138,13 +138,13 @@ var foo=Math.random()>2;var bar=Math.random()>2;var baz=Math.random()>2;var baa=
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var foo=Math.random()>2,bar=Math.random()>2,baz=Math.random()>2,baa=Math.random()>2;function f(){foo||(console.log("f1"),console.log("f2"))}function g(){foo||bar||baz||baa||(console.log("g1"),console.log("g2"))}f(),g(),f(),g();
+var foo=Math.random()>2,bar=Math.random()>2,baz=Math.random()>2,baa=Math.random()>2;function f(){foo||(console.log("f1"),console.log("f2"))}function g(){foo||bar||baz||baa||(console.log("g1"),console.log("g2"))}f();g();f();g();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"map":true}: code
 
 ```
-var foo=Math.random()>2,bar=Math.random()>2,baz=Math.random()>2,baa=Math.random()>2;function f(){foo||(console.log(`f1`),console.log(`f2`))}function g(){foo||bar||baz||baa||(console.log(`g1`),console.log(`g2`))}f(),g(),f(),g();
+var foo=Math.random()>2,bar=Math.random()>2,baz=Math.random()>2,baa=Math.random()>2;function f(){foo||(console.log(`f1`),console.log(`f2`))}function g(){foo||bar||baz||baa||(console.log(`g1`),console.log(`g2`))}f();g();f();g();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"map":true}: map
@@ -182,9 +182,9 @@ var foo=Math.random()>2,bar=Math.random()>2,baz=Math.random()>2,baa=Math.random(
 1:186 `g1`), <- 15:13
 1:192 console.log( <- 16:1 console
 1:204 `g2`))} <- 16:13
-1:211 f(), <- 18:0 f
-1:215 g(), <- 19:0 g
-1:219 f(), <- 20:0 f
+1:211 f(); <- 18:0 f
+1:215 g(); <- 19:0 g
+1:219 f(); <- 20:0 f
 1:223 g(); <- 21:0 g
 ```
 

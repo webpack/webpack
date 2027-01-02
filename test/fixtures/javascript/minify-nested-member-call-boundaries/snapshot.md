@@ -109,7 +109,7 @@ class Handler{process(type){if(type==="alpha"){const code="A";return code}if(typ
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-class Handler{process(o){return o===`alpha`?`A`:o===`beta`?`B`:`X`}}const h=new Handler;console.log(h.process(`alpha`));console.log(h.process(`beta`));console.log(h.process(`gamma`));
+class Handler{process(o){return`alpha`===o?`A`:`beta`===o?`B`:`X`}}const h=new Handler;console.log(h.process(`alpha`));console.log(h.process(`beta`));console.log(h.process(`gamma`));
 ```
 
 ## prints {"mode":"copy"}: code

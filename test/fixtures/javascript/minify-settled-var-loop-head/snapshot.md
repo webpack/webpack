@@ -246,7 +246,7 @@ function wrapper(){for(var i=1;i<3;i++)console.log(i)}wrapper();var outside=0;fu
 ## prints {"mode":"minify","compress":{"inline":false},"mangle":true}: code
 
 ```
-function wrapper(){for(var o=1;o<3;o++)console.log(o)}wrapper();var outside=0;function sequence(){var o;for(o=1,outside=2;o<3;o++)console.log(o,outside)}sequence(),console.log(outside);function retained(){var o,i=7;for(o=1;o<3;o++)console.log(o,i++)}function caught(){try{throw 9}catch(o){for(o=1;o<3;o++)console.log(o)}}function shadowed(){let o=1;for(;o<3;o++)console.log(o)}retained(),console.log(caught()),console.log(shadowed());
+function wrapper(){for(var o=1;o<3;o++)console.log(o)}wrapper();var outside=0;function sequence(){var o;for(o=1,outside=2;o<3;o++)console.log(o,outside)}sequence();console.log(outside);function retained(){var o,i=7;for(o=1;o<3;o++)console.log(o,i++)}function caught(){try{throw 9}catch(o){for(o=1;o<3;o++)console.log(o)}}function shadowed(){let o=1;for(;o<3;o++)console.log(o)}retained();console.log(caught());console.log(shadowed());
 ```
 
 ## prints {"mode":"minify","compress":{"inline":false,"join_vars":false},"mangle":false}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "{return l===1?1:(s.value,2)}}let s={get value(){return e.push(\"read\")}",
+		"contains": "{return 1===l?1:(s.value,2)}}let s={get value(){return e.push(\"read\")}",
 		"presets": [
 			"default"
 		],

@@ -173,7 +173,7 @@ console.log((console.log("made"),2)),console.log((console.log("add",4),5)),conso
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function plain(){return console.log("made"),2}function declared(){return[(console.log("add",4),5)]}function chained(){return 3}function kept(){return[(()=>12)?.(),"function"]}console.log(plain()),console.log(declared()[0]),console.log(chained()),console.log(kept().join());
+function plain(){return console.log("made"),2}function declared(){return[(console.log("add",4),5)]}function chained(){return 3}function kept(){return[(()=>12)?.(),"function"]}console.log(plain());console.log(declared()[0]);console.log(chained());console.log(kept().join());
 ```
 
 ## prints {"mode":"copy"}: code

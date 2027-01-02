@@ -169,7 +169,7 @@ function a(){var v=f();(function(){if(0){var v=1}h(v)})();h(v)}function b(){var 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(){var v=f();h(void 0),h(v)}function b(){var v=f();h(void 0),h(v)}function c(){h(void 0),h(w)}h(void 0),x();
+function a(){var v=f();h(void 0);h(v)}function b(){var v=f();h(void 0);h(v)}function c(){h(void 0);h(w)}h(void 0);x();
 ```
 
 ## prints {"mode":"copy"}: code

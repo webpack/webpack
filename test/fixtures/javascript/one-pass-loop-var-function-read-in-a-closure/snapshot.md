@@ -204,7 +204,7 @@ Program[0,514] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){var g;for(let i=0;i<2;i++){var f=function(){return i};if(i==0)g=()=>f()}console.log(g())}(),function(){var gs=[];for(let s of["a","b"]){var f=function(){return s};gs.push(()=>f())}console.log(gs.map(g=>g()).join())}(),function(){for(var gs=[],n=0;n<2;){let s=n++;var f=function(){return s};gs.push(()=>f())}console.log(gs.map(g=>g()).join())}();
+!function(){var g;for(let i=0;2>i;i++){var f=function(){return i};if(0==i)g=()=>f()}console.log(g())}(),function(){var gs=[];for(let s of["a","b"]){var f=function(){return s};gs.push(()=>f())}console.log(gs.map(g=>g()).join())}(),function(){for(var gs=[],n=0;2>n;){let s=n++;var f=function(){return s};gs.push(()=>f())}console.log(gs.map(g=>g()).join())}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code

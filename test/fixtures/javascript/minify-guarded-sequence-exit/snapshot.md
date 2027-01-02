@@ -89,7 +89,7 @@ const trace=[];function select(value){switch(value){case"keep":trace.push(value)
 ## prints {"mode":"minify","compress":{"toplevel":true}}: code
 
 ```
-let trace=[];function select(e){return e!=="keep"?(trace.push("skip"),null):(trace.push(e),trace.push("done"),trace.length)}console.log(select("skip"),select("keep"),trace.join());
+let trace=[];function select(e){return"keep"!==e?(trace.push("skip"),null):(trace.push(e),trace.push("done"),trace.length)}console.log(select("skip"),select("keep"),trace.join());
 ```
 
 ## prints {"mode":"copy"}: code

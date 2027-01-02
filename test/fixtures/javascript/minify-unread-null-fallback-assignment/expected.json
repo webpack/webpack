@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "e(e){return console.log(e),e}function n(n){n!=null||(n=e(\"a\"",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],

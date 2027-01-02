@@ -160,7 +160,7 @@ let n=[],t=0,u=function(){return t?t:()=>`made`};function o(){}n.push(u()()),t=2
 ## prints {"mode":"minify","module":true,"compress":{},"mangle":true}: code
 
 ```
-let o=[],e=0,c=function(){return e?e:()=>"made"};function n(){}o.push(c()()),e=2,o.push(c()),o.push([()=>n,0][0]===n),o.push("after"),console.log(o.join());
+let o=[],e=0,c=function(){return e?e:()=>"made"};function n(){}o.push(c()());e=2;o.push(c());o.push([()=>n,0][0]===n);o.push("after");console.log(o.join());
 ```
 
 ## prints {"mode":"copy"}: code

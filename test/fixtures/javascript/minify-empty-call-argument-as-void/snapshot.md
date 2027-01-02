@@ -274,7 +274,7 @@ var use=console.log;var a={b:1},b=2,s="x",y="y";function f(){return[3]}function 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var use=console.log,a={b:1},b=2,s="x",y="y";function f(){return[3]}function x(){}function g(){`${a}`}function h(){return a?void/x/.test(s):1}function k(){f()}use(void a.b),use(void 0),use(void 0),use(void-a),use(void b++),use(void f()),use(void f()),use(void~a),use(void 0),use(void f(x)[0]),use(void f()),use(void f()),use(void("b"in a)),use(void 0),use(void/x/.test(s)),use(g(),h(),k());
+var use=console.log,a={b:1},b=2,s="x",y="y";function f(){return[3]}function x(){}function g(){`${a}`}function h(){return a?void/x/.test(s):1}function k(){f()}use(void a.b);use(void 0);use(void 0);use(void-a);use(void b++);use(void f());use(void f());use(void~a);use(void 0);use(void f(x)[0]);use(void f());use(void f());use(void("b"in a));use(void 0);use(void/x/.test(s));use(g(),h(),k());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -257,25 +257,31 @@ function argumentsDefault(){if(arguments.length!==2)throw new Error("arguments w
 ## prints {"mode":"minify","sourceType":"script","module":false,"ecma":2020,"compress":{"evaluate":false},"mangle":false}: code
 
 ```
-function argumentsDefault(){if(arguments.length!==2)throw new Error(`arguments were dropped`);return{m(value=arguments.length){return value}}.m()}function evalDefault(){if(arguments.length!==2)throw new Error(`arguments were dropped`);return{m(value=eval(`arguments.length`)){return value}}.m()}const superDefault={__proto__:{value:7},m(value=super.value){return value}};function argumentsBody(){return{m(){return arguments.length}}.m()}const superBody={__proto__:{value:7},m(){return super.value}},safeDefault={m:(value=5)=>value};console.log(argumentsDefault(1,2),evalDefault(1,2),superDefault.m(),argumentsBody(1,2),superBody.m(),safeDefault.m());
+function argumentsDefault(){if(2!==arguments.length)throw new Error(`arguments were dropped`);return{m(value=arguments.length){return value}}.m()}function evalDefault(){if(2!==arguments.length)throw new Error(`arguments were dropped`);return{m(value=eval(`arguments.length`)){return value}}.m()}const superDefault={__proto__:{value:7},m(value=super.value){return value}};function argumentsBody(){return{m(){return arguments.length}}.m()}const superBody={__proto__:{value:7},m(){return super.value}},safeDefault={m:(value=5)=>value};console.log(argumentsDefault(1,2),evalDefault(1,2),superDefault.m(),argumentsBody(1,2),superBody.m(),safeDefault.m());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"ecma":2020,"compress":{"inline":false},"mangle":false}: code
 
 ```
-function argumentsDefault(){if(arguments.length!==2)throw new Error(`arguments were dropped`);return{m(value=arguments.length){return value}}.m()}function evalDefault(){if(arguments.length!==2)throw new Error(`arguments were dropped`);return{m(value=eval(`arguments.length`)){return value}}.m()}const superDefault={__proto__:{value:7},m(value=super.value){return value}};function argumentsBody(){return{m(){return arguments.length}}.m()}const superBody={__proto__:{value:7},m(){return super.value}},safeDefault={m:(value=5)=>value};console.log(argumentsDefault(1,2),evalDefault(1,2),superDefault.m(),argumentsBody(1,2),superBody.m(),safeDefault.m());
+function argumentsDefault(){if(2!==arguments.length)throw new Error(`arguments were dropped`);return{m(value=arguments.length){return value}}.m()}function evalDefault(){if(2!==arguments.length)throw new Error(`arguments were dropped`);return{m(value=eval(`arguments.length`)){return value}}.m()}const superDefault={__proto__:{value:7},m(value=super.value){return value}};function argumentsBody(){return{m(){return arguments.length}}.m()}const superBody={__proto__:{value:7},m(){return super.value}},safeDefault={m:(value=5)=>value};console.log(argumentsDefault(1,2),evalDefault(1,2),superDefault.m(),argumentsBody(1,2),superBody.m(),safeDefault.m());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"ecma":2020,"compress":{"unused":false},"mangle":false}: code
 
 ```
-function argumentsDefault(){if(arguments.length!==2)throw new Error(`arguments were dropped`);return{m(value=arguments.length){return value}}.m()}function evalDefault(){if(arguments.length!==2)throw new Error(`arguments were dropped`);return{m(value=eval(`arguments.length`)){return value}}.m()}const superDefault={__proto__:{value:7},m(value=super.value){return value}};function argumentsBody(){return{m(){return arguments.length}}.m()}const superBody={__proto__:{value:7},m(){return super.value}},safeDefault={m:(value=5)=>value};console.log(argumentsDefault(1,2),evalDefault(1,2),superDefault.m(),argumentsBody(1,2),superBody.m(),safeDefault.m());
+function argumentsDefault(){if(2!==arguments.length)throw new Error(`arguments were dropped`);return{m(value=arguments.length){return value}}.m()}function evalDefault(){if(2!==arguments.length)throw new Error(`arguments were dropped`);return{m(value=eval(`arguments.length`)){return value}}.m()}const superDefault={__proto__:{value:7},m(value=super.value){return value}};function argumentsBody(){return{m(){return arguments.length}}.m()}const superBody={__proto__:{value:7},m(){return super.value}},safeDefault={m:(value=5)=>value};console.log(argumentsDefault(1,2),evalDefault(1,2),superDefault.m(),argumentsBody(1,2),superBody.m(),safeDefault.m());
 ```
 
 ## prints {"mode":"minify","sourceType":"script","module":false,"ecma":2020,"compress":{"defaults":false},"mangle":false}: code
 
 ```
 function argumentsDefault(){if(arguments.length!==2)throw new Error(`arguments were dropped`);return{m(value=arguments.length){return value}}.m()}function evalDefault(){if(arguments.length!==2)throw new Error(`arguments were dropped`);return{m(value=eval(`arguments.length`)){return value}}.m()}const superDefault={__proto__:{value:7},m(value=super.value){return value}};function argumentsBody(){return{m(){return arguments.length}}.m()}const superBody={__proto__:{value:7},m(){return super.value}},safeDefault={m:(value=5)=>value};console.log(argumentsDefault(1,2),evalDefault(1,2),superDefault.m(),argumentsBody(1,2),superBody.m(),safeDefault.m());
+```
+
+## prints {"mode":"minify","compress":{"defaults":true,"passes":10},"mangle":false}: code
+
+```
+function argumentsDefault(){if(arguments.length!==2)throw new Error("arguments were dropped");return 0}function evalDefault(){if(arguments.length!==2)throw new Error("arguments were dropped");return{m(value=eval("arguments.length")){return value}}.m()}const superDefault={__proto__:{value:7},m(value=super.value){return value}};function argumentsBody(){return 0}const superBody={__proto__:{value:7},m(){return super.value}},safeDefault={m:(value=5)=>value};console.log(argumentsDefault(1,2),evalDefault(1,2),superDefault.m(),argumentsBody(1,2),superBody.m(),safeDefault.m());
 ```
 
 ## prints {"mode":"copy"}: code
@@ -346,10 +352,4 @@ console.log(
     safeDefault.m()
 );
 
-```
-
-## prints {"mode":"minify","compress":{"defaults":true,"passes":10},"mangle":false}: code
-
-```
-function argumentsDefault(){if(arguments.length!==2)throw new Error("arguments were dropped");return 0}function evalDefault(){if(arguments.length!==2)throw new Error("arguments were dropped");return{m(value=eval("arguments.length")){return value}}.m()}const superDefault={__proto__:{value:7},m(value=super.value){return value}};function argumentsBody(){return 0}const superBody={__proto__:{value:7},m(){return super.value}},safeDefault={m:(value=5)=>value};console.log(argumentsDefault(1,2),evalDefault(1,2),superDefault.m(),argumentsBody(1,2),superBody.m(),safeDefault.m());
 ```

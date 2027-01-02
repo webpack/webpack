@@ -256,7 +256,7 @@ let state="FAIL";class Sets{static value=state="PASS"}console.log(state);class R
 ## prints {"mode":"minify","compress":{"module":true},"module":true,"mangle":false}: code
 
 ```
-let state="FAIL";state="PASS",console.log(state);class Base{}let count=0;(()=>{count++})(),console.log(count),new class{constructor(){console.log("constructed")}},new class{value=console.log("field")};function early(){return new Late}try{early()}catch(error){console.log(error.name)}class Late{}console.log(typeof early());class Reset{}new(Reset=function(){console.log("reset")});class UsesThis extends Base{static value=console.log(typeof this)}
+let state="FAIL";state="PASS";console.log(state);class Base{}let count=0;(()=>{count++})();console.log(count);new class{constructor(){console.log("constructed")}};new class{value=console.log("field")};function early(){return new Late}try{early()}catch(error){console.log(error.name)}class Late{}console.log(typeof early());class Reset{}new(Reset=function(){console.log("reset")});class UsesThis extends Base{static value=console.log(typeof this)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -117,7 +117,7 @@ function f(o){var h=!1;for(var i=0;i<9;i++){h=o[i]===!0;if(h)break}return h}func
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function f(o){for(var h=!1,i=0;i<9&&!(h=o[i]===!0);i++);return h}function g(o){o.a===1||k()}for(;i--&&!x;)y();x=i--?2:1;
+function f(o){for(var h=!1,i=0;9>i&&!(h=!0===o[i]);i++);return h}function g(o){1===o.a||k()}for(;i--&&!x;)y();x=i--?2:1;
 ```
 
 ## prints {"mode":"copy"}: code

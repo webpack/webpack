@@ -100,7 +100,7 @@ x = !a && !b && !c || f();
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-(a||b||c||d||e)&&f(),a&&b&&c||d()||e(),a&&b!==c&&d||e(),!a&&x&&!c||f(),x=!a&&!b&&!c||f();
+(a||b||c||d||e)&&f();a&&b&&c||d()||e();a&&b!==c&&d||e();!a&&x&&!c||f();x=!a&&!b&&!c||f();
 ```
 
 ## prints {"mode":"copy"}: code

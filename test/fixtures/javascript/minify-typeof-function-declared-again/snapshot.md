@@ -114,13 +114,13 @@ throws: Identifier 'plain' has already been declared (2:4)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function plain(){}console.log(typeof plain);function hoisted(){console.log("function")}function twice(){}hoisted(),console.log(typeof twice);function valued(){}var valued=1;console.log(typeof valued);function assigned(){}var assigned="text";function read(){}console.log(typeof assigned),console.log(typeof read,read.length);
+function plain(){}console.log(typeof plain);function hoisted(){console.log("function")}function twice(){}hoisted();console.log(typeof twice);function valued(){}var valued=1;console.log(typeof valued);function assigned(){}var assigned="text";function read(){}console.log(typeof assigned);console.log(typeof read,read.length);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function plain(){}console.log(typeof plain);function hoisted(){console.log("function")}function twice(){}hoisted(),console.log(typeof twice);function valued(){}var valued=1;console.log(typeof valued);function assigned(){}var assigned="text";function read(){}console.log(typeof assigned),console.log(typeof read,read.length);
+function plain(){}console.log(typeof plain);function hoisted(){console.log("function")}function twice(){}hoisted();console.log(typeof twice);function valued(){}var valued=1;console.log(typeof valued);function assigned(){}var assigned="text";function read(){}console.log(typeof assigned);console.log(typeof read,read.length);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

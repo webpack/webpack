@@ -138,7 +138,7 @@ var e=[],r;{r=function(){return e};let e=1}function t(e){return e!==null?e.inner
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],read;function use(value){read=value}{use(function(){return kept});let kept=1}function captures(state){return state!==null?state.inner!==null:state}log.push(read(),captures({inner:1}),captures({inner:null})),console.log(log.join());
+var log=[],read;function use(value){read=value}{use(function(){return kept});let kept=1}function captures(state){return state===null?state:state.inner!==null}log.push(read(),captures({inner:1}),captures({inner:null})),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

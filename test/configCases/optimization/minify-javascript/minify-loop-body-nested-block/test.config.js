@@ -12,8 +12,8 @@ module.exports = {
 		expect(code).toContain(
 			"for(let value of values){var last=value,limit=5;log.push(limit)}"
 		);
-		expect(code).toContain(
-			"for(var log=[],i=0;i<3;i++){var last=i,step=2;log.push(step)}"
+		expect(code).toMatch(
+			/for\(var log=\[\],i=0;(?:i<3|3>i);i\+\+\)\{var last=i,step=2;log\.push\(step\)\}/
 		);
 		expect(code).toContain(
 			"for(let key in object){var last=key,marker=`seen`;log.push(marker)}"

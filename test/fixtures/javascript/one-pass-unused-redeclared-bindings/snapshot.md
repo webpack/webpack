@@ -119,7 +119,13 @@ function unused(){var value;function value(){}}function repeated(){var value;var
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function unused(){}function repeated(){}function effects(){console.log("first"),console.log("last")}function read(){function value(){return"kept"}console.log(eval("value()"))}unused(),repeated(),effects(),read();
+function unused(){}function repeated(){}function effects(){console.log("first");console.log("last")}function read(){function value(){return"kept"}console.log(eval("value()"))}unused();repeated();effects();read();
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
+
+```
+function unused(){}function repeated(){}function effects(){console.log("first");console.log("last")}function read(){function value(){return"kept"}console.log(eval("value()"))}unused();repeated();effects();read();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -150,10 +156,4 @@ repeated();
 effects();
 read();
 
-```
-
-## prints {"mode":"minify","compress":{"toplevel":true},"module":true,"mangle":false}: code
-
-```
-function unused(){}function repeated(){}function effects(){console.log("first"),console.log("last")}function read(){function value(){return"kept"}console.log(eval("value()"))}unused(),repeated(),effects(),read();
 ```

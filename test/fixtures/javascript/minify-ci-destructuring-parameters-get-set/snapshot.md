@@ -117,7 +117,7 @@ function default_get({get="PASS"}){return get}function default_set({set="PASS"})
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020}: code
 
 ```
-function default_get({get:e=`PASS`}){return e}function default_set({set:e=`PASS`}){return e}const default_get_arrow=({get:e=`PASS`})=>e,default_set_arrow=({set:e=`PASS`})=>e;console.log(default_get({})),console.log(default_set({})),console.log(default_get_arrow({})),console.log(default_set_arrow({}));
+function default_get({get:e=`PASS`}){return e}function default_set({set:e=`PASS`}){return e}const default_get_arrow=({get:e=`PASS`})=>e,default_set_arrow=({set:e=`PASS`})=>e;console.log(default_get({}));console.log(default_set({}));console.log(default_get_arrow({}));console.log(default_set_arrow({}));
 ```
 
 ## prints {"mode":"copy"}: code

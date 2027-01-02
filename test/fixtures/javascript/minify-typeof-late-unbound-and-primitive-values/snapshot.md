@@ -105,25 +105,25 @@ Program[0,318] sourceType="module"
 ## prints {"compress":{"defaults":true,"passes":2,"pure_getters":false},"mangle":false,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-!function(){function check(value){return[value===void 0,value!==void 0]}console.log(check(void 0),check({})),console.log(`u`<typeof R600_MISSING,`u`>typeof R600_MISSING,JSON.stringify([void 0,null,0,``,Symbol(`s`),function(){},{}].map(check)))}();
+!function(){function check(value){return[void 0===value,void 0!==value]}console.log(check(void 0),check({})),console.log(`u`<typeof R600_MISSING,`u`>typeof R600_MISSING,JSON.stringify([void 0,null,0,``,Symbol(`s`),function(){},{}].map(check)))}();
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false},"mangle":false,"module":false}: code
 
 ```
-!function(){function check(value){return[value===void 0,value!==void 0]}console.log(check(void 0),check({})),console.log("u"<typeof R600_MISSING,"u">typeof R600_MISSING,JSON.stringify([void 0,null,0,"",Symbol("s"),function(){},{}].map(check)))}();
+!function(){function check(value){return[void 0===value,void 0!==value]}console.log(check(void 0),check({})),console.log("u"<typeof R600_MISSING,"u">typeof R600_MISSING,JSON.stringify([void 0,null,0,"",Symbol("s"),function(){},{}].map(check)))}();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"pure_getters":false},"mangle":false,"module":false}: code
 
 ```
-!function(){function check(value){return[value===void 0,value!==void 0]}console.log(check(void 0),check({})),console.log(`u`<typeof R600_MISSING,`u`>typeof R600_MISSING,JSON.stringify([void 0,null,0,``,Symbol(`s`),function(){},{}].map(check)))}();
+!function(){function check(value){return[void 0===value,void 0!==value]}console.log(check(void 0),check({})),console.log(`u`<typeof R600_MISSING,`u`>typeof R600_MISSING,JSON.stringify([void 0,null,0,``,Symbol(`s`),function(){},{}].map(check)))}();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"pure_getters":false},"mangle":false,"module":false,"map":true}: code
 
 ```
-!function(){function check(value){return[value===void 0,value!==void 0]}console.log(check(void 0),check({})),console.log(`u`<typeof R600_MISSING,`u`>typeof R600_MISSING,JSON.stringify([void 0,null,0,``,Symbol(`s`),function(){},{}].map(check)))}();
+!function(){function check(value){return[void 0===value,void 0!==value]}console.log(check(void 0),check({})),console.log(`u`<typeof R600_MISSING,`u`>typeof R600_MISSING,JSON.stringify([void 0,null,0,``,Symbol(`s`),function(){},{}].map(check)))}();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"pure_getters":false},"mangle":false,"module":false,"map":true}: map
@@ -136,10 +136,10 @@ Program[0,318] sourceType="module"
 1:27 value){ <- 1:53 value
 1:34 return <- 1:60
 1:40 [ <- 1:67
-1:41 value=== <- 1:75 value
-1:49 void 0, <- 1:68
-1:56 value!== <- 1:100 value
-1:64 void 0]} <- 1:93
+1:41 void 0=== <- 1:68
+1:50 value, <- 1:75 value
+1:56 void 0!== <- 1:93
+1:65 value]} <- 1:100 value
 1:72 console.log( <- 1:119 console
 1:84 check( <- 1:131 check
 1:90 void 0), <- 1:137

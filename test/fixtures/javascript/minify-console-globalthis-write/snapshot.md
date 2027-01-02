@@ -158,13 +158,13 @@ var calls=[];var original=console.log;function dot(){globalThis.console.log=func
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var calls=[],original=console.log,first=(globalThis.console.log=function(value){calls.push("dot:"+value)},{value:1});console.log(first.value),globalThis.console.log=original;var second=(globalThis.console.log=function(value){calls.push("computed:"+value)},{value:2});console.log(second.value),globalThis.console.log=original,console.log(calls.join());
+var calls=[],original=console.log,first=(globalThis.console.log=function(value){calls.push("dot:"+value)},{value:1});console.log(first.value);globalThis.console.log=original;var second=(globalThis.console.log=function(value){calls.push("computed:"+value)},{value:2});console.log(second.value);globalThis.console.log=original;console.log(calls.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true}: code
 
 ```
-var calls=[],original=console.log,first=(globalThis.console.log=function(o){calls.push("dot:"+o)},{value:1});console.log(first.value),globalThis.console.log=original;var second=(globalThis.console.log=function(o){calls.push("computed:"+o)},{value:2});console.log(second.value),globalThis.console.log=original,console.log(calls.join());
+var calls=[],original=console.log,first=(globalThis.console.log=function(o){calls.push("dot:"+o)},{value:1});console.log(first.value);globalThis.console.log=original;var second=(globalThis.console.log=function(o){calls.push("computed:"+o)},{value:2});console.log(second.value);globalThis.console.log=original;console.log(calls.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code

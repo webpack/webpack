@@ -45380,7 +45380,10 @@ declare namespace exports {
 						program: number;
 						text: string;
 						inlined?: Uint8Array;
-						decide?: () => void;
+						decide?: () =>
+							| undefined
+							| void
+							| ((printTree: () => string) => undefined | string);
 					},
 					visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
 					writer: undefined | PrintContext<JavascriptSyntaxPath, number>,

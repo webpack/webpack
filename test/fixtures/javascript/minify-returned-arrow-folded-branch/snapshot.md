@@ -124,25 +124,25 @@ function unset(value){var hook;return()=>hook?hook(value):value}console.log(unse
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function unset(value){return()=>value}function set(value){var hook=number=>number+1;return()=>hook?hook(value):value}function localEffect(value){return()=>(console.log("test"),value)}console.log(unset(3)()),console.log(set(4)()),console.log(localEffect(5)());
+function unset(value){return()=>value}function set(value){var hook=number=>number+1;return()=>hook?hook(value):value}function localEffect(value){return()=>(console.log("test"),value)}console.log(unset(3)());console.log(set(4)());console.log(localEffect(5)());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function unset(o){return()=>o}function set(o){var e=o=>o+1;return()=>e?e(o):o}function localEffect(o){return()=>(console.log("test"),o)}console.log(unset(3)()),console.log(set(4)()),console.log(localEffect(5)());
+function unset(o){return()=>o}function set(o){var e=o=>o+1;return()=>e?e(o):o}function localEffect(o){return()=>(console.log("test"),o)}console.log(unset(3)());console.log(set(4)());console.log(localEffect(5)());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(3),console.log(function(){var hook=number=>number+1;return()=>hook?hook(4):4}()()),console.log(function(){return()=>(console.log("test"),5)}()());
+console.log(3);console.log(function(){var hook=number=>number+1;return()=>hook?hook(4):4}()());console.log(function(){return()=>(console.log("test"),5)}()());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(3),console.log(function(){var e=o=>o+1;return()=>e?e(4):4}()()),console.log(function(){return()=>(console.log("test"),5)}()());
+console.log(3);console.log(function(){var e=o=>o+1;return()=>e?e(4):4}()());console.log(function(){return()=>(console.log("test"),5)}()());
 ```
 
 ## prints {"mode":"copy"}: code

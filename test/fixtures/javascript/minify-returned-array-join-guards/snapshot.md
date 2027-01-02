@@ -280,25 +280,25 @@ const events=[];events.push(function(){return["plain",2]}().join("|"));events.pu
 ## prints {"mode":"minify","compress":{"unsafe":false,"pure_getters":false},"mangle":false}: code
 
 ```
-const events=[];events.push("plain|2"),events.push((events.push("prefix"),["prefixed"]).join()),events.push((events.push("argument"),["argument-result"]).join());try{events.push((missing,["unreached"]).join())}catch(error){events.push(error.name)}function*values(){events.push("spread"),yield 0}events.push(function(){return["spread-result"]}(...values()).join()),events.push([{toString:()=>(events.push("coerce"),"converted")}].join());try{events.push([{toString(){throw 42}}].join())}catch(error){events.push(error)}console.log(events.join("|"));
+const events=[];events.push("plain|2");events.push((events.push("prefix"),["prefixed"]).join());events.push((events.push("argument"),["argument-result"]).join());try{events.push((missing,["unreached"]).join())}catch(error){events.push(error.name)}function*values(){events.push("spread");yield 0}events.push(function(){return["spread-result"]}(...values()).join());events.push([{toString:()=>(events.push("coerce"),"converted")}].join());try{events.push([{toString(){throw 42}}].join())}catch(error){events.push(error)}console.log(events.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"unsafe":false,"pure_getters":false},"mangle":true}: code
 
 ```
-const events=[];events.push("plain|2"),events.push((events.push("prefix"),["prefixed"]).join()),events.push((events.push("argument"),["argument-result"]).join());try{events.push((missing,["unreached"]).join())}catch(e){events.push(e.name)}function*values(){events.push("spread"),yield 0}events.push(function(){return["spread-result"]}(...values()).join()),events.push([{toString:()=>(events.push("coerce"),"converted")}].join());try{events.push([{toString(){throw 42}}].join())}catch(e){events.push(e)}console.log(events.join("|"));
+const events=[];events.push("plain|2");events.push((events.push("prefix"),["prefixed"]).join());events.push((events.push("argument"),["argument-result"]).join());try{events.push((missing,["unreached"]).join())}catch(e){events.push(e.name)}function*values(){events.push("spread");yield 0}events.push(function(){return["spread-result"]}(...values()).join());events.push([{toString:()=>(events.push("coerce"),"converted")}].join());try{events.push([{toString(){throw 42}}].join())}catch(e){events.push(e)}console.log(events.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"unsafe":false,"pure_getters":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-let events=[];events.push("plain|2"),events.push((events.push("prefix"),["prefixed"]).join()),events.push((events.push("argument"),["argument-result"]).join());try{events.push((missing,["unreached"]).join())}catch(error){events.push(error.name)}events.push(function(){return["spread-result"]}(...function*(){events.push("spread"),yield 0}()).join()),events.push([{toString:()=>(events.push("coerce"),"converted")}].join());try{events.push([{toString(){throw 42}}].join())}catch(error){events.push(error)}console.log(events.join("|"));
+let events=[];events.push("plain|2");events.push((events.push("prefix"),["prefixed"]).join());events.push((events.push("argument"),["argument-result"]).join());try{events.push((missing,["unreached"]).join())}catch(error){events.push(error.name)}events.push(function(){return["spread-result"]}(...function*(){events.push("spread");yield 0}()).join());events.push([{toString:()=>(events.push("coerce"),"converted")}].join());try{events.push([{toString(){throw 42}}].join())}catch(error){events.push(error)}console.log(events.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"pristineGlobals":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-let events=[];events.push(["plain",2].join("|")),events.push((events.push("prefix"),["prefixed"]).join()),events.push((events.push("argument"),["argument-result"]).join());try{events.push((missing,["unreached"]).join())}catch(error){events.push(error.name)}events.push(function(){return["spread-result"]}(...function*(){events.push("spread"),yield 0}()).join()),events.push([{toString:()=>(events.push("coerce"),"converted")}].join());try{events.push([{toString(){throw 42}}].join())}catch(error){events.push(error)}console.log(events.join("|"));
+let events=[];events.push(["plain",2].join("|"));events.push((events.push("prefix"),["prefixed"]).join());events.push((events.push("argument"),["argument-result"]).join());try{events.push((missing,["unreached"]).join())}catch(error){events.push(error.name)}events.push(function(){return["spread-result"]}(...function*(){events.push("spread");yield 0}()).join());events.push([{toString:()=>(events.push("coerce"),"converted")}].join());try{events.push([{toString(){throw 42}}].join())}catch(error){events.push(error)}console.log(events.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false},"mangle":false,"module":false,"sourceType":"script"}: code

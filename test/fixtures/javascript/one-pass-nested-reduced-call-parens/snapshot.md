@@ -170,7 +170,7 @@ console.log("true"),console.log(2),console.log(!0),console.log((typeof console).
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var x=0;console.log((!x).toString()),console.log((x+1)*2),console.log(!0),console.log((typeof console).length),console.log("1.50");
+var x=0;console.log((!x).toString());console.log((x+1)*2);console.log(!0);console.log((typeof console).length);console.log("1.50");
 ```
 
 ## prints {"mode":"copy"}: code

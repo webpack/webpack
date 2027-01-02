@@ -98,7 +98,7 @@ x == void 0;
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x,x(),x,a(),b,a,b(),f(a===b,c()),g(),a(),b(),h(),x,b(),b;
+x;x();x;a();b;a;b();f(a===b,c());g();a();b();h();x;b();b;
 ```
 
 ## prints {"mode":"copy"}: code

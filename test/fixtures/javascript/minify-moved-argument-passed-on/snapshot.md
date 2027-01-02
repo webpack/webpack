@@ -266,13 +266,13 @@ function track(value){order.push(value);return{value:value}}var order=[];globalT
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":false}: code
 
 ```
-function track(value){return order.push(value),{value:value}}var order=[];globalThis.place=function(origin,anchoring){return[anchoring.corner,origin]},globalThis.collapsed=function(point){return[[[point.x]]]},globalThis.wrapped=function(point){return[function(value){return{x:value,y:value}}(track(point))]},globalThis.later=function(point){return function(value){return track({x:value,y:value})}(track(point.x))},console.log(JSON.stringify([globalThis.place(1,{corner:2}),globalThis.collapsed({x:4}),globalThis.wrapped(5),globalThis.later({x:6}),order]));
+function track(value){return order.push(value),{value:value}}var order=[];globalThis.place=function(origin,anchoring){return((corner,from)=>[corner,from])(anchoring.corner,origin)},globalThis.collapsed=function(point){return[[[point.x]]]},globalThis.wrapped=function(point){return(outer=>[{x:outer,y:outer}])(track(point))},globalThis.later=function(point){return function(value){return track({x:value,y:value})}(track(point.x))},console.log(JSON.stringify([globalThis.place(1,{corner:2}),globalThis.collapsed({x:4}),globalThis.wrapped(5),globalThis.later({x:6}),order]));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{}}: code
 
 ```
-function track(r){return order.push(r),{value:r}}var order=[];globalThis.place=function(r,o){return[o.corner,r]},globalThis.collapsed=function(r){return[[[r.x]]]},globalThis.wrapped=function(r){return[function(r){return{x:r,y:r}}(track(r))]},globalThis.later=function(r){return function(r){return track({x:r,y:r})}(track(r.x))},console.log(JSON.stringify([globalThis.place(1,{corner:2}),globalThis.collapsed({x:4}),globalThis.wrapped(5),globalThis.later({x:6}),order]));
+function track(r){return order.push(r),{value:r}}var order=[];globalThis.place=function(r,o){return((r,o)=>[r,o])(o.corner,r)},globalThis.collapsed=function(r){return[[[r.x]]]},globalThis.wrapped=function(r){return(r=>[{x:r,y:r}])(track(r))},globalThis.later=function(r){return function(r){return track({x:r,y:r})}(track(r.x))},console.log(JSON.stringify([globalThis.place(1,{corner:2}),globalThis.collapsed({x:4}),globalThis.wrapped(5),globalThis.later({x:6}),order]));
 ```
 
 ## prints {"mode":"copy"}: code

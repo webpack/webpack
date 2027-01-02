@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var e;return e}),console.log(\"outside binding\",outer),console.runCatch",
+		"contains": "var e;return e});console.log(\"outside binding\",outer);console.runCatch",
 		"presets": [
 			"default"
 		],

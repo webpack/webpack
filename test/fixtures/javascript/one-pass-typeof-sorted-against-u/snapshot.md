@@ -166,7 +166,7 @@ function missing(holder){return holder.value===void 0}function present(holder){r
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function missing(e){return e.value===void 0}function present(e){return e.value!==void 0}function swapped(e){return[e.value===void 0,e.value!==void 0]}function paired(e){return e!=null}function undeclared(){return["u"<typeof notDeclaredAnywhere,"u">typeof notDeclaredAnywhere]}var holders=[{},{value:void 0},{value:null},{value:0}];console.log(holders.map(missing),holders.map(present),holders.map(swapped),[void 0,null,0].map(paired),undeclared());
+function missing(e){return void 0===e.value}function present(e){return void 0!==e.value}function swapped(e){return[void 0===e.value,void 0!==e.value]}function paired(e){return null!=e}function undeclared(){return[typeof notDeclaredAnywhere>"u",typeof notDeclaredAnywhere<"u"]}var holders=[{},{value:void 0},{value:null},{value:0}];console.log(holders.map(missing),holders.map(present),holders.map(swapped),[void 0,null,0].map(paired),undeclared());
 ```
 
 ## prints {"mode":"copy"}: code

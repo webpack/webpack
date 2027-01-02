@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "o(){e.push(\"named\")}function l(t){e.push(\"labeled\")}function u(n){for(",
+		"contains": "n(t){e.push(\"statement\")}function o(){e.push(\"named\")}function l(t){e.",
 		"presets": [
 			"default"
 		],

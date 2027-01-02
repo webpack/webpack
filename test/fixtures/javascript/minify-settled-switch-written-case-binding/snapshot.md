@@ -64,7 +64,7 @@ let i=1;switch(true){case i=2,i==3:console.log("bad");break;case i==2:console.lo
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-let i=1;switch(!0){case i=2,i==3:console.log(`bad`);break;case i==2:console.log(i)}
+let i=1;switch(!0){case i=2,3==i:console.log(`bad`);break;case 2==i:console.log(i)}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -257,7 +257,7 @@ var first=0,second=0;console.log("logged")&&(first++,second++);let counter=0;cou
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("logged"),console.log("local"),console.log("value");var object={valueOf:function(){return console.log("valueOf"),1}};object++,console.log(1);function early(){late++}try{early()}catch(error){console.log(error.name)}let late=0;early(),console.log("test")?console.log("yes"):console.log("no");for(var looped=0,index=0;index<3;index++)looped++;console.log(index);
+console.log("logged");console.log("local");console.log("value");var object={valueOf:function(){return console.log("valueOf"),1}};object++;console.log(1);function early(){late++}try{early()}catch(error){console.log(error.name)}let late=0;early();console.log("test")?console.log("yes"):console.log("no");for(var looped=0,index=0;index<3;index++)looped++;console.log(index);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -269,7 +269,7 @@ var first=0,second=0;console.log("logged")&&(first++,second++);let counter=0;fun
 ## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
 
 ```
-console.log("logged"),console.log("local"),console.log("value");var r={valueOf:function(){return console.log("valueOf"),1}};r++,console.log(1);function a(){t++}try{a()}catch(o){console.log(o.name)}let t=0;a(),console.log("test")?console.log("yes"):console.log("no");for(var u=0,d=0;d<3;d++)u++;console.log(d);
+console.log("logged");console.log("local");console.log("value");var r={valueOf:function(){return console.log("valueOf"),1}};r++;console.log(1);function a(){t++}try{a()}catch(o){console.log(o.name)}let t=0;a();console.log("test")?console.log("yes"):console.log("no");for(var u=0,d=0;d<3;d++)u++;console.log(d);
 ```
 
 ## prints {"mode":"copy"}: code

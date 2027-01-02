@@ -176,7 +176,7 @@ var a=9,b=0;for(const a=1;a<3;++b)break;console.log(a,b);var c=0;for(;;++c){brea
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(9,0),console.log(0),console.log(1);for(var e=0,i=0;!(i++>2);e++);console.log(e,i);for(var f=0;!(f>1);f++);console.log(f),console.log(2);
+console.log(9,0);console.log(0);console.log(1);for(var e=0,i=0;!(i++>2);e++);console.log(e,i);for(var f=0;!(f>1);f++);console.log(f);console.log(2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -188,7 +188,7 @@ var a=9,b=0;console.log(a,b);var c=0;console.log(c);var d=1;console.log(d);for(v
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(9,0),console.log(0),console.log(1);for(var o=0,r=0;!(r++>2);o++);console.log(o,r);for(var a=0;!(a>1);a++);console.log(a),console.log(2);
+console.log(9,0);console.log(0);console.log(1);for(var o=0,r=0;!(r++>2);o++);console.log(o,r);for(var a=0;!(a>1);a++);console.log(a);console.log(2);
 ```
 
 ## prints {"mode":"copy"}: code

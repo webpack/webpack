@@ -86,7 +86,7 @@ var a,seen=[];function fallback(){seen.push("fallback")}var source=4;(a=source)!
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":false,"ecma":2020}: code
 
 ```
-var a,seen=[];function fallback(){seen.push(`fallback`)}var source=4;(a=source)??fallback(),source=null,(a=source)??fallback(),console.log(JSON.stringify([a,seen]));
+var a,seen=[];function fallback(){seen.push(`fallback`)}var source=4;(a=source)??fallback();source=null;(a=source)??fallback();console.log(JSON.stringify([a,seen]));
 ```
 
 ## prints {"mode":"copy"}: code

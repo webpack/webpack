@@ -2,11 +2,12 @@
 
 module.exports = {
 	/**
-	 * @param {number=} size how many functions the function declares
+	 * @param {number=} size how many functions the function declares, four to one
 	 * @returns {string} a function whose body declares many functions, each read by its call and by a `var` nothing reads
 	 */
 	source(size) {
-		const count = size === undefined ? 3 : size;
+		// More than a program settled by printing it again may hold.
+		const count = size === undefined ? 3 : size * 4;
 		/** @type {string[]} */
 		const functions = [];
 		for (let i = 0; i < count; i++) {

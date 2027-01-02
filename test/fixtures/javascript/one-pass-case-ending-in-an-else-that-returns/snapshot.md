@@ -137,7 +137,7 @@ var log=[];function only(value){switch(value){case 1:if(log.length)log.push("onl
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function only(value){if(value===1){if(!log.length)return"first";log.push("only")}log.push("after")}function either(value){if(value===1){if(log.length>9)return"full";log.push("either")}else{if(!log.length)return"never";log.push("other")}return log.length}console.log(only(1),only(2),only(1),either(1),either(2),log.join());
+var log=[];function only(value){if(1===value){if(!log.length)return"first";log.push("only")}log.push("after")}function either(value){if(1===value){if(9<log.length)return"full";log.push("either")}else{if(!log.length)return"never";log.push("other")}return log.length}console.log(only(1),only(2),only(1),either(1),either(2),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

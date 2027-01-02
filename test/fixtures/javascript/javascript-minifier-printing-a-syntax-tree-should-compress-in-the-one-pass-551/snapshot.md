@@ -41,7 +41,7 @@ Program[0,33] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-(0,eval)(),f(),(0,eval)();
+(0,eval)();f();(0,eval)();
 ```
 
 ## prints {"mode":"copy"}: code

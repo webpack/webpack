@@ -66,7 +66,7 @@ Program[0,150] sourceType="module"
 ## prints {"mode":"minify","compress":true,"mangle":false,"module":false}: code
 
 ```
-console.log("guard")===void 0&&console.log("effect");
+void 0===console.log("guard")&&console.log("effect");
 ```
 
 ## prints {"mode":"copy"}: code

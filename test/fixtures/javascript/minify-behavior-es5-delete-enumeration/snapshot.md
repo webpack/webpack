@@ -218,19 +218,19 @@ var prototype={inherited:1};var object=Object.create(prototype);object.first=2;o
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-var prototype={inherited:1},object=Object.create(prototype);object.first=2,object.second=3,Object.defineProperty(object,"hidden",{value:4,enumerable:!1}),console.log(Object.keys(object).join("|"),"inherited"in object),delete object.first,object.first=5;var keys=[];for(var key in object)keys.push(key+":"+object[key]);console.log(keys.join("|")),Object.defineProperty(object,"fixed",{value:6,configurable:!1}),console.log(delete object.fixed,object.fixed),function(){"use strict";try{delete object.fixed}catch(error){console.log(error.name)}}(),console.log(Object.getOwnPropertyNames(object).join("|"));
+var prototype={inherited:1},object=Object.create(prototype);object.first=2;object.second=3;Object.defineProperty(object,"hidden",{value:4,enumerable:!1});console.log(Object.keys(object).join("|"),"inherited"in object);delete object.first;object.first=5;var keys=[];for(var key in object)keys.push(key+":"+object[key]);console.log(keys.join("|"));Object.defineProperty(object,"fixed",{value:6,configurable:!1});console.log(delete object.fixed,object.fixed);(function(){"use strict";try{delete object.fixed}catch(error){console.log(error.name)}})();console.log(Object.getOwnPropertyNames(object).join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var e=Object.create({inherited:1});e.first=2,e.second=3,Object.defineProperty(e,"hidden",{value:4,enumerable:!1}),console.log(Object.keys(e).join("|"),"inherited"in e),delete e.first,e.first=5;var o=[];for(var t in e)o.push(t+":"+e[t]);console.log(o.join("|")),Object.defineProperty(e,"fixed",{value:6,configurable:!1}),console.log(delete e.fixed,e.fixed),function(){"use strict";try{delete e.fixed}catch(e){console.log(e.name)}}(),console.log(Object.getOwnPropertyNames(e).join("|"));
+var e=Object.create({inherited:1});e.first=2;e.second=3;Object.defineProperty(e,"hidden",{value:4,enumerable:!1});console.log(Object.keys(e).join("|"),"inherited"in e);delete e.first;e.first=5;var o=[];for(var t in e)o.push(t+":"+e[t]);console.log(o.join("|"));Object.defineProperty(e,"fixed",{value:6,configurable:!1});console.log(delete e.fixed,e.fixed);(function(){"use strict";try{delete e.fixed}catch(e){console.log(e.name)}})();console.log(Object.getOwnPropertyNames(e).join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-var prototype={inherited:1},object=Object.create(prototype);object.first=2,object.second=3,Object.defineProperty(object,"hidden",{value:4,enumerable:!1}),console.log(Object.keys(object).join("|"),"inherited"in object),delete object.first,object.first=5;var keys=[];for(var key in object)keys.push(key+":"+object[key]);console.log(keys.join("|")),Object.defineProperty(object,"fixed",{value:6,configurable:!1}),console.log(delete object.fixed,object.fixed),function(){"use strict";try{delete object.fixed}catch(error){console.log(error.name)}}(),console.log(Object.getOwnPropertyNames(object).join("|"));
+var prototype={inherited:1},object=Object.create(prototype);object.first=2;object.second=3;Object.defineProperty(object,"hidden",{value:4,enumerable:!1});console.log(Object.keys(object).join("|"),"inherited"in object);delete object.first;object.first=5;var keys=[];for(var key in object)keys.push(key+":"+object[key]);console.log(keys.join("|"));Object.defineProperty(object,"fixed",{value:6,configurable:!1});console.log(delete object.fixed,object.fixed);(function(){"use strict";try{delete object.fixed}catch(error){console.log(error.name)}})();console.log(Object.getOwnPropertyNames(object).join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code

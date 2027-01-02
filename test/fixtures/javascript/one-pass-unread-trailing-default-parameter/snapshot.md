@@ -174,7 +174,7 @@ function f(a,b=3){console.log(a)}function g(a=1,b,c="x"){console.log(a)}function
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var o={set x(v=1){},m(a){return a}};(function(a){console.log(a)})(1),function(a=1){console.log(a)}(),function(a,b=1){console.log(a,arguments.length)}(1,2),function(a,b=1){console.log(a,b)}(1),console.log(1,0,1,1,o.m.length,o.m(5));
+var o={set x(v=1){},m(a){return a}};(function(a){console.log(a)})(1);(function(a=1){console.log(a)})();(function(a,b=1){console.log(a,arguments.length)})(1,2);(function(a,b=1){console.log(a,b)})(1);console.log(1,0,1,1,o.m.length,o.m(5));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

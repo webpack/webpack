@@ -94,7 +94,7 @@ console.log(!0),console.log(!0),console.log(NaN,NaN,"number","NaN"),console.log(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a;console.log((a=NaN,!0)),console.log((a=NaN,!0)),console.log(NaN,NaN,"number","NaN");var o={NaN:1};console.log(o.NaN);
+var a;console.log((a=NaN,!0));console.log((a=NaN,!0));console.log(NaN,NaN,"number","NaN");var o={NaN:1};console.log(o.NaN);
 ```
 
 ## prints {"mode":"copy"}: code

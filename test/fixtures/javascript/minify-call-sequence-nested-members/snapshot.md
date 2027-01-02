@@ -127,7 +127,7 @@ function first(CONFIG){console.log(CONFIG.a.b)}function second(CONFIG){console.l
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"ecma":2020,"mode":"minify"}: code
 
 ```
-function first(o){console.log(o.a.b)}function second(o){console.log(o.a.b)}const CONFIG={a:{b:4}};first({a:{b:2}}),second({a:{b:3}}),console.log(CONFIG.a.b),console.log(CONFIG.a.b),console.log(GLOBAL.a.b);
+function first(o){console.log(o.a.b)}function second(o){console.log(o.a.b)}const CONFIG={a:{b:4}};first({a:{b:2}});second({a:{b:3}});console.log(CONFIG.a.b);console.log(CONFIG.a.b);console.log(GLOBAL.a.b);
 ```
 
 ## prints {"mode":"copy"}: code

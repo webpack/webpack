@@ -360,7 +360,7 @@ const run=(e,t)=>{let l=e.name;t((e.pick||String)(l.default,l.update));let n=1;r
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-console.log(((e,o)=>{let t=e.name;o((e.pick||String)(t.default,t.update));let r=1;return o(r+=1),r=2,o(r=3),r=e.zero,o(r=r||4),r})({name:{default:"a",update:"b"},pick:(e,o)=>e+o,zero:0},console.log));let e=e=>{let o=1,t=2,r=3;return e?(o=null,t=null,r=null):o=t=0,[o,t,r]};console.log(e(!0).join(),e(!1).join()),console.log((()=>{var e=(e=1,(e=2)||{});return e})()),console.log((()=>{let e={self(){return this===e}};return[(0,e.self)(),e.self()].join()})());
+console.log(((e,o)=>{let t=e.name;o((e.pick||String)(t.default,t.update));let r=1;return o(r+=1),r=2,o(r=3),r=e.zero,o(r=r||4),r})({name:{default:"a",update:"b"},pick:(e,o)=>e+o,zero:0},console.log));let e=e=>{let o=1,t=2,r=3;return e?(o=null,t=null,r=null):o=t=0,[o,t,r]};console.log(e(!0).join(),e(!1).join());console.log((()=>{var e=(e=1,(e=2)||{});return e})());console.log((()=>{let e={self(){return this===e}};return[(0,e.self)(),e.self()].join()})());
 ```
 
 ## prints {"mode":"copy"}: code

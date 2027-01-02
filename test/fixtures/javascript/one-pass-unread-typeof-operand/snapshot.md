@@ -159,7 +159,7 @@ var count=0;var holder={get x(){count++;return 1}};function run(){return++count}
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=0,holder={get x(){return count++,1}};function run(){return++count}run(),holder.x,run(),holder.x,console.log("called",count),console.log("log",count),run();try{undeclaredName}catch(e){console.log(e.name)}console.log(count,typeof void run(),count);
+var count=0,holder={get x(){return count++,1}};function run(){return++count}run();holder.x;run();holder.x;console.log("called",count);console.log("log",count);run();try{undeclaredName}catch(e){console.log(e.name)}console.log(count,typeof void run(),count);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

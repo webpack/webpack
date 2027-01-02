@@ -245,19 +245,19 @@ const events=[];function*inner(){try{yield 1;yield 2;return"inner"}finally{event
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-const events=[];function*inner(){try{return yield 1,yield 2,"inner"}finally{events.push("inner finally"),yield"cleanup"}}function*outer(){try{return yield*inner()}finally{events.push("outer finally")}}let iterator=outer();console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.return("done"))),console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.next()),events.join("|")),events.length=0,iterator=outer(),console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.throw(TypeError("body"))));try{console.log(JSON.stringify(iterator.next()))}catch(error){console.log(error.name)}console.log(events.join("|"),JSON.stringify(iterator.next()));
+const events=[];function*inner(){try{return yield 1,yield 2,"inner"}finally{events.push("inner finally");yield"cleanup"}}function*outer(){try{return yield*inner()}finally{events.push("outer finally")}}let iterator=outer();console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.return("done")));console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.next()),events.join("|"));events.length=0;iterator=outer();console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.throw(TypeError("body"))));try{console.log(JSON.stringify(iterator.next()))}catch(error){console.log(error.name)}console.log(events.join("|"),JSON.stringify(iterator.next()));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=[];function*t(){try{return yield*function*(){try{return yield 1,yield 2,"inner"}finally{e.push("inner finally"),yield"cleanup"}}()}finally{e.push("outer finally")}}let r=t();console.log(JSON.stringify(r.next()),JSON.stringify(r.return("done"))),console.log(JSON.stringify(r.next()),JSON.stringify(r.next()),e.join("|")),e.length=0,r=t(),console.log(JSON.stringify(r.next()),JSON.stringify(r.throw(TypeError("body"))));try{console.log(JSON.stringify(r.next()))}catch(e){console.log(e.name)}console.log(e.join("|"),JSON.stringify(r.next()));
+let e=[];function*t(){try{return yield*function*(){try{return yield 1,yield 2,"inner"}finally{e.push("inner finally");yield"cleanup"}}()}finally{e.push("outer finally")}}let r=t();console.log(JSON.stringify(r.next()),JSON.stringify(r.return("done")));console.log(JSON.stringify(r.next()),JSON.stringify(r.next()),e.join("|"));e.length=0;r=t();console.log(JSON.stringify(r.next()),JSON.stringify(r.throw(TypeError("body"))));try{console.log(JSON.stringify(r.next()))}catch(e){console.log(e.name)}console.log(e.join("|"),JSON.stringify(r.next()));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-const events=[];function*inner(){try{return yield 1,yield 2,"inner"}finally{events.push("inner finally"),yield"cleanup"}}function*outer(){try{return yield*inner()}finally{events.push("outer finally")}}let iterator=outer();console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.return("done"))),console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.next()),events.join("|")),events.length=0,iterator=outer(),console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.throw(TypeError("body"))));try{console.log(JSON.stringify(iterator.next()))}catch(error){console.log(error.name)}console.log(events.join("|"),JSON.stringify(iterator.next()));
+const events=[];function*inner(){try{return yield 1,yield 2,"inner"}finally{events.push("inner finally");yield"cleanup"}}function*outer(){try{return yield*inner()}finally{events.push("outer finally")}}let iterator=outer();console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.return("done")));console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.next()),events.join("|"));events.length=0;iterator=outer();console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.throw(TypeError("body"))));try{console.log(JSON.stringify(iterator.next()))}catch(error){console.log(error.name)}console.log(events.join("|"),JSON.stringify(iterator.next()));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code

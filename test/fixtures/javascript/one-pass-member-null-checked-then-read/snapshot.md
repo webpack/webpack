@@ -198,19 +198,19 @@ function length(options){return options.items!=null?options.items.length:void 0}
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
 
 ```
-function length(options){return options.items?.length}function called(options){return options.handler?.(2)}function method(options){return options.target?.name()}var counter={count:0,get next(){return{value:++this.count}}};function getter(){return counter.next!=null?counter.next.value:void 0}console.log(length({items:[1,2]}),length({items:null}),called({handler:n=>n*2}),called({}),method({target:{label:`t`,name(){return this.label}}}),getter());
+function length(options){return options.items?.length}function called(options){return options.handler?.(2)}function method(options){return options.target?.name()}var counter={count:0,get next(){return{value:++this.count}}};function getter(){return counter.next==null?void 0:counter.next.value}console.log(length({items:[1,2]}),length({items:null}),called({handler:n=>n*2}),called({}),method({target:{label:`t`,name(){return this.label}}}),getter());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020}: code
 
 ```
-function length(e){return e.items?.length}function called(e){return e.handler?.(2)}function method(e){return e.target?.name()}var counter={count:0,get next(){return{value:++this.count}}};function getter(){return counter.next!=null?counter.next.value:void 0}console.log(length({items:[1,2]}),length({items:null}),called({handler:e=>e*2}),called({}),method({target:{label:`t`,name(){return this.label}}}),getter());
+function length(e){return e.items?.length}function called(e){return e.handler?.(2)}function method(e){return e.target?.name()}var counter={count:0,get next(){return{value:++this.count}}};function getter(){return counter.next==null?void 0:counter.next.value}console.log(length({items:[1,2]}),length({items:null}),called({handler:e=>e*2}),called({}),method({target:{label:`t`,name(){return this.label}}}),getter());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function length(options){return options.items!=null?options.items.length:void 0}function called(options){return options.handler==null?void 0:options.handler(2)}function method(options){return options.target!=null?options.target.name():void 0}var counter={count:0,get next(){return{value:++this.count}}};function getter(){return counter.next!=null?counter.next.value:void 0}console.log(length({items:[1,2]}),length({items:null}),called({handler:n=>n*2}),called({}),method({target:{label:"t",name(){return this.label}}}),getter());
+function length(options){return options.items==null?void 0:options.items.length}function called(options){return options.handler!=null?options.handler(2):void 0}function method(options){return options.target==null?void 0:options.target.name()}var counter={count:0,get next(){return{value:++this.count}}};function getter(){return counter.next==null?void 0:counter.next.value}console.log(length({items:[1,2]}),length({items:null}),called({handler:n=>n*2}),called({}),method({target:{label:"t",name(){return this.label}}}),getter());
 ```
 
 ## prints {"mode":"copy"}: code

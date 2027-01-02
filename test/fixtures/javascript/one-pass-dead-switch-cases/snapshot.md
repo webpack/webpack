@@ -271,22 +271,16 @@ caught();
 function foo(){return 0}function show(value){console.log(value)}function first(){switch(1){case 0:var x=1;case foo():console.log("foo");case 1:console.log(x)}}first();first();function second(y){switch("a"){case"b":if(y){var z=2}console.log("never");break;case"c":y++;case foo():console.log("zero");break;default:show(y+":"+z)}}second(1);second(2);function lexical(){switch(1){case 0:let w=3;case foo():break;default:try{w=4}catch(e){console.log("lexical",e.name)}}}lexical();lexical();function caught(){try{throw 5}catch(e){switch(true){case false:var e=6;case foo()>0:break;default:console.log("caught",e)}}}caught();caught();
 ```
 
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
-
-```
-function first(){console.log(void 0)}first();first();function second(y){console.log(y+":"+void 0)}second(1),second(2);function lexical(){switch(1){case 0:let w=3;default:try{w=4}catch(e){console.log("lexical",e.name)}}}lexical();lexical();function caught(){try{throw 5}catch(e){console.log("caught",e)}}caught();caught();
-```
-
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function foo(){return 0}function show(value){console.log(value)}function first(){foo()===1&&console.log("foo"),console.log(void 0)}first();first();function second(y){foo()==="a"?console.log("zero"):show(y+":"+void 0)}second(1),second(2);function lexical(){switch(1){case 0:let w=3;case foo():break;default:try{w=4}catch(e){console.log("lexical",e.name)}}}lexical();lexical();function caught(){try{throw 5}catch(e){switch(!0){case foo()>0:break;default:console.log("caught",e)}}}caught();caught();
+function foo(){return 0}function show(value){console.log(value)}function first(){foo()===1&&console.log("foo");console.log(void 0)}first();first();function second(y){foo()==="a"?console.log("zero"):show(y+":"+void 0)}second(1);second(2);function lexical(){switch(1){case 0:case foo():}}lexical();lexical();function caught(){try{throw 5}catch(e){switch(!0){case foo()>0:break;default:console.log("caught",e)}}}caught();caught();
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(){console.log(void 0)}e();e();function o(e){console.log(e+":"+void 0)}o(1),o(2);function c(){switch(1){case 0:let e=3;default:try{e=4}catch(e){console.log("lexical",e.name)}}}c();c();function a(){try{throw 5}catch(e){console.log("caught",e)}}a();a();
+function e(){console.log(void 0)}e();e();function o(e){console.log(e+":"+void 0)}o(1),o(2);function c(){}c();c();function a(){try{throw 5}catch(e){console.log("caught",e)}}a();a();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -364,4 +358,10 @@ function caught() {
 caught();
 caught();
 
+```
+
+## prints {"mode":"minify","compress":{"toplevel":true,"pure_conversions":false},"mangle":false}: code
+
+```
+function first(){console.log(void 0)}first();first();function second(y){console.log(y+":"+void 0)}second(1),second(2);function lexical(){switch(1){case 0:let w=3;default:try{w=4}catch(e){console.log("lexical",e.name)}}}lexical();lexical();function caught(){try{throw 5}catch(e){console.log("caught",e)}}caught();caught();
 ```

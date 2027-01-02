@@ -357,19 +357,19 @@ var log=[];var box={get v(){log.push("get");return this.x},set v(y){log.push("se
 ## prints {"mode":"minify","module":false,"ecma":2020,"compress":{"ecma":2020}}: code
 
 ```
-for(var log=[],box={get v(){return log.push(`get`),this.x},set v(o){log.push(`set`+o),this.x=o}},of=function(){return log.push(`of`),box},_i=0,_arr=[null,0,1];_i<_arr.length;_i++){var _of,_of$v,_of2,_v,_of3,_box$y,_box$y2,start=_arr[_i];box.x=start,(_of$v=(_of=of()).v)??(_of.v=`n`),console.log(box.x),box.x=start,(_of2=of())[_v=`v`]||(_of2[_v]=`o`),console.log(box.x),box.x=start,(_of3=of()).v&&(_of3.v=`a`),console.log(box.x);var local=start;if(local??(local=log.push(`local`)),local||(local=`or`),local&&(local+=1),local!=null?local:local=0)console.log(local);console.log((_box$y=(_box$y2=box.y)!=null?_box$y2:box.y=start)!=null?_box$y:`none`)}console.log(log.join());
+for(var log=[],box={get v(){return log.push(`get`),this.x},set v(o){log.push(`set`+o);this.x=o}},of=function(){return log.push(`of`),box},_i=0,_arr=[null,0,1];_i<_arr.length;_i++){var _of,_of$v,_of2,_v,_of3,_box$y,_box$y2,start=_arr[_i];box.x=start;(_of$v=(_of=of()).v)??(_of.v=`n`);console.log(box.x);box.x=start;(_of2=of())[_v=`v`]||(_of2[_v]=`o`);console.log(box.x);box.x=start;(_of3=of()).v&&(_of3.v=`a`);console.log(box.x);var local=start;if(local??(local=log.push(`local`)),local||(local=`or`),local&&(local+=1),local!=null?local:local=0)console.log(local);console.log((_box$y=(_box$y2=box.y)!=null?_box$y2:box.y=start)!=null?_box$y:`none`)}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":2020,"toplevel":true,"compress":{"ecma":2020,"passes":2}}: code
 
 ```
-for(var o=[],l={get v(){return o.push(`get`),this.x},set v(l){o.push(`set`+l),this.x=l}},n=function(){return o.push(`of`),l},v=0,e=[null,0,1];v<e.length;v++){var s,u,i,t,a,g,c=e[v];l.x=c,(s=n()).v??(s.v=`n`),console.log(l.x),l.x=c,(u=n())[i=`v`]||(u[i]=`o`),console.log(l.x),l.x=c,(t=n()).v&&(t.v=`a`),console.log(l.x);var x=c;if(x??(x=o.push(`local`)),x||(x=`or`),x&&(x+=1),x!=null?x:x=0)console.log(x);console.log((a=(g=l.y)!=null?g:l.y=c)!=null?a:`none`)}console.log(o.join());
+for(var o=[],l={get v(){return o.push(`get`),this.x},set v(l){o.push(`set`+l),this.x=l}},n=function(){return o.push(`of`),l},v=0,e=[null,0,1];v<e.length;v++){var s,u,i,t,a,g,c=e[v];l.x=c,(s=n()).v??(s.v=`n`),console.log(l.x),l.x=c,(u=n())[i=`v`]||(u[i]=`o`),console.log(l.x),l.x=c,(t=n()).v&&(t.v=`a`),console.log(l.x);var x=c;if(x??(x=o.push(`local`)),x||(x=`or`),x&&(x+=1),x==null?x=0:x)console.log(x);console.log((a=(g=l.y)==null?l.y=c:g)==null?`none`:a)}console.log(o.join());
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":5,"mangle":false,"compress":{"ecma":5,"pure_getters":false,"pure_conversions":false}}: code
 
 ```
-for(var log=[],box={get v(){return log.push("get"),this.x},set v(y){log.push("set"+y),this.x=y}},of=function(){return log.push("of"),box},_i=0,_arr=[null,0,1];_i<_arr.length;_i++){var _of,_of$v,_of2,_v,_of3,_box$y,_box$y2,start=_arr[_i];box.x=start,(_of$v=(_of=of()).v)!=null||(_of.v="n"),console.log(box.x),box.x=start,(_of2=of())[_v="v"]||(_of2[_v]="o"),console.log(box.x),box.x=start,(_of3=of()).v&&(_of3.v="a"),console.log(box.x);var local=start;if(local!=null||(local=log.push("local")),local||(local="or"),local&&(local+=1),local!=null?local:local=0)console.log(local);console.log((_box$y=(_box$y2=box.y)!=null?_box$y2:box.y=start)!=null?_box$y:"none")}console.log(log.join());
+for(var log=[],box={get v(){return log.push("get"),this.x},set v(y){log.push("set"+y);this.x=y}},of=function(){return log.push("of"),box},_i=0,_arr=[null,0,1];_i<_arr.length;_i++){var _of,_of$v,_of2,_v,_of3,_box$y,_box$y2,start=_arr[_i];box.x=start;(_of$v=(_of=of()).v)!=null||(_of.v="n");console.log(box.x);box.x=start;(_of2=of())[_v="v"]||(_of2[_v]="o");console.log(box.x);box.x=start;(_of3=of()).v&&(_of3.v="a");console.log(box.x);var local=start;if(local!=null||(local=log.push("local")),local||(local="or"),local&&(local+=1),local!=null?local:local=0)console.log(local);console.log((_box$y=(_box$y2=box.y)!=null?_box$y2:box.y=start)!=null?_box$y:"none")}console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

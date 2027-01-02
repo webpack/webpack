@@ -242,13 +242,13 @@ var calls=[];var a="outer";var object={set a(unused){calls.push(a)},set b(value)
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"module":false,"sourceType":"script"}: code
 
 ```
-var calls=[],a=`outer`,object={set a(e){calls.push(a)},set b(e){calls.push(e)},set c(e=calls.push(`default`)){calls.push(`body`)},set d(unused){eval(`calls.push(unused)`)},set e(e){calls.push(`local`)},set f(e){calls.push(a)},set g(e){calls.push(`unused`)}};object.a=1,object.b=2,object.c=void 0,object.d=4,object.e=5,object.f=6,object.g=7;var descriptor=Object.getOwnPropertyDescriptor(object,`g`);calls.push(descriptor.set.name,descriptor.set.length),console.log(calls.join(`|`));
+var calls=[],a=`outer`,object={set a(e){calls.push(a)},set b(e){calls.push(e)},set c(e=calls.push(`default`)){calls.push(`body`)},set d(unused){eval(`calls.push(unused)`)},set e(e){calls.push(`local`)},set f(e){calls.push(a)},set g(e){calls.push(`unused`)}};object.a=1;object.b=2;object.c=void 0;object.d=4;object.e=5;object.f=6;object.g=7;var descriptor=Object.getOwnPropertyDescriptor(object,`g`);calls.push(descriptor.set.name,descriptor.set.length);console.log(calls.join(`|`));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"reserved":["g"]},"ecma":2020,"module":false,"sourceType":"script"}: code
 
 ```
-var calls=[],a=`outer`,object={set a(e){calls.push(a)},set b(e){calls.push(e)},set c(e=calls.push(`default`)){calls.push(`body`)},set d(unused){eval(`calls.push(unused)`)},set e(e){calls.push(`local`)},set f(e){calls.push(a)},set g(e){calls.push(`unused`)}};object.a=1,object.b=2,object.c=void 0,object.d=4,object.e=5,object.f=6,object.g=7;var descriptor=Object.getOwnPropertyDescriptor(object,`g`);calls.push(descriptor.set.name,descriptor.set.length),console.log(calls.join(`|`));
+var calls=[],a=`outer`,object={set a(e){calls.push(a)},set b(e){calls.push(e)},set c(e=calls.push(`default`)){calls.push(`body`)},set d(unused){eval(`calls.push(unused)`)},set e(e){calls.push(`local`)},set f(e){calls.push(a)},set g(e){calls.push(`unused`)}};object.a=1;object.b=2;object.c=void 0;object.d=4;object.e=5;object.f=6;object.g=7;var descriptor=Object.getOwnPropertyDescriptor(object,`g`);calls.push(descriptor.set.name,descriptor.set.length);console.log(calls.join(`|`));
 ```
 
 ## prints {"mode":"copy"}: code

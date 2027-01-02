@@ -130,7 +130,7 @@ pure(1|a()?2&b():7^c());pure(1|a()?2&b():5);pure(1|a()?4:7^c());pure(1|a()?4:5);
 ## prints {"mode":"minify","compress":{"pure_funcs":["pure"],"side_effects":false},"mangle":false}: code
 
 ```
-pure(1|a()?2&b():7^c()),pure(1|a()?2&b():5),pure(1|a()?4:7^c()),pure(1|a()?4:5),pure(2&b()),pure(2&b()),pure(4),pure(4);
+pure(1|a()?2&b():7^c());pure(1|a()?2&b():5);pure(1|a()?4:7^c());pure(1|a()?4:5);pure(2&b());pure(2&b());pure(4);pure(4);
 ```
 
 ## prints {"mode":"copy"}: code

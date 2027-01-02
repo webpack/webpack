@@ -85,13 +85,13 @@ var yes=true;var no=false;console.log(true.toString,false.valueOf,true["construc
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log((!0).toString,(!1).valueOf,(!0).constructor===Boolean),console.log(!0,!1,(!0).constructor.name),console.log("1",typeof new Boolean(!0));
+console.log((!0).toString,(!1).valueOf,(!0).constructor===Boolean);console.log(!0,!1,(!0).constructor.name);console.log("1",typeof new Boolean(!0));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var yes=!0,no=!1;console.log((!0).toString,(!1).valueOf,(!0).constructor===Boolean),console.log(yes.valueOf(),no.valueOf(),(!0).constructor.name),console.log(String(yes**2),typeof new Boolean(yes));
+var yes=!0,no=!1;console.log((!0).toString,(!1).valueOf,(!0).constructor===Boolean);console.log(yes.valueOf(),no.valueOf(),(!0).constructor.name);console.log(String(yes**2),typeof new Boolean(yes));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -70,7 +70,7 @@ throws: Deleting local variable in strict mode (3:28)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.checkLexicalAlias=function(value){try{console.log(typeof alias,!1)}catch(error){console.log(error.name)}let alias=value;return alias},console.log(console.checkLexicalAlias(7)),delete console.checkLexicalAlias;
+console.checkLexicalAlias=function(value){try{console.log(typeof alias,!1)}catch(error){console.log(error.name)}let alias=value;return alias};console.log(console.checkLexicalAlias(7));delete console.checkLexicalAlias;
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true}: code
@@ -82,7 +82,7 @@ console.checkLexicalAlias=function(e){try{console.log(typeof l,!1)}catch(e){cons
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-console.checkLexicalAlias=function(value){try{console.log(typeof alias,!1)}catch(error){console.log(error.name)}let alias=value;return alias},console.log(console.checkLexicalAlias(7)),delete console.checkLexicalAlias;
+console.checkLexicalAlias=function(value){try{console.log(typeof alias,!1)}catch(error){console.log(error.name)}let alias=value;return alias};console.log(console.checkLexicalAlias(7));delete console.checkLexicalAlias;
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":true,"module":false,"sourceType":"script"}: code
@@ -94,7 +94,7 @@ console.checkLexicalAlias=function(e){try{console.log(typeof l,!1)}catch(e){cons
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":false,"sourceType":"script"}: code
 
 ```
-console.checkLexicalAlias=function(value){try{console.log(typeof alias,!1)}catch(error){console.log(error.name)}let alias=value;return alias},console.log(console.checkLexicalAlias(7)),delete console.checkLexicalAlias;
+console.checkLexicalAlias=function(value){try{console.log(typeof alias,!1)}catch(error){console.log(error.name)}let alias=value;return alias};console.log(console.checkLexicalAlias(7));delete console.checkLexicalAlias;
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":true,"module":false,"sourceType":"script"}: code

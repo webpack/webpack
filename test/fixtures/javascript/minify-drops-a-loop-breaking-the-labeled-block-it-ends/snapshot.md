@@ -137,7 +137,13 @@ function ended(){block:{for(;;)break block}console.log("ended")}function kept(){
 ## prints {"mode":"minify","mangle":false}: code
 
 ```
-function ended(){console.log("ended")}function kept(){block:{for(;;)break block;console.log("skipped")}console.log("kept")}function joined(){console.log("first")}function declared(){var i=console.log("declared");return[i,i]}ended(),kept(),joined(),declared();
+function ended(){console.log("ended")}function kept(){block:{for(;;)break block;console.log("skipped")}console.log("kept")}function joined(){console.log("first")}function declared(){var i=console.log("declared");return[i,i]}ended();kept();joined();declared();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function ended(){console.log("ended")}function kept(){block:{for(;;)break block;console.log("skipped")}console.log("kept")}function joined(){console.log("first")}function declared(){var i=console.log("declared");return[i,i]}ended();kept();joined();declared();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -173,10 +179,4 @@ kept();
 joined();
 declared();
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function ended(){console.log("ended")}function kept(){block:{for(;;)break block;console.log("skipped")}console.log("kept")}function joined(){console.log("first")}function declared(){var i=console.log("declared");return[i,i]}ended(),kept(),joined(),declared();
 ```

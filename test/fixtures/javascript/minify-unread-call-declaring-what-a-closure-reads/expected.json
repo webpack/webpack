@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e(\"closure\"),e(\"called\"),e(\"function\")",
+		"contains": "{let n=e(\"closure\")}{let n=e(\"called\")}{let n=e(\"function\")}e(\"two\"),e",
 		"presets": [
 			"default"
 		],

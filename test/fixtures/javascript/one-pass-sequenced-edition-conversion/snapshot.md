@@ -115,7 +115,7 @@ function g(){console.log("g")}if((g(),"0b1")!=1)console.log("ne");else console.l
 ## prints {"mode":"minify","compress":{"toplevel":true,"builtinsEcma":5},"mangle":false}: code
 
 ```
-function g(){console.log("g")}(g(),"0b1")!=1?console.log("ne"):console.log("eq"),console.log((g(),"0o7")==7?"y":"n"),console.log((g(),"0b1")<2&&"lt"),console.log((g(),"joined")),console.log((g(),"t"));
+function g(){console.log("g")}(g(),"0b1")!=1?console.log("ne"):console.log("eq");console.log((g(),"0o7")==7?"y":"n");console.log((g(),"0b1")<2&&"lt");console.log((g(),"joined"));console.log((g(),"t"));
 ```
 
 ## prints {"mode":"minify","compress":{"builtinsEcma":2015},"mangle":false}: code

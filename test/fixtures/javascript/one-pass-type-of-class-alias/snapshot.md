@@ -75,13 +75,13 @@ console.log(typeof class {});
 ## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false}: code
 
 ```
-"use strict";console.log("function"),console.log("function"),console.log("function"),console.log("function");
+"use strict";console.log("function");console.log("function");console.log("function");console.log("function");
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":true}: code
 
 ```
-"use strict";console.log("function"),console.log("function"),console.log("function"),console.log("function");
+"use strict";console.log("function");console.log("function");console.log("function");console.log("function");
 ```
 
 ## prints {"mode":"copy"}: code

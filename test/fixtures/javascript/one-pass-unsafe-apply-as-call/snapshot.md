@@ -151,13 +151,13 @@ var values=[2,3];function show(){console.log(this&&this.name,Array.prototype.sli
 ## prints {"mode":"minify","compress":{"toplevel":true,"unsafe":true},"mangle":false}: code
 
 ```
-var values=[2,3];function show(){console.log(this&&this.name,Array.prototype.slice.call(arguments))}var owner={name:"owner",show:show};show.call(owner,1,2),show.call(owner),show.call(owner,1,...values,4),show.apply(owner,values),show.apply(owner,[1,,3]),owner.show.call(null,"function",1),console.log.call(console,1,2,3,4);
+var values=[2,3];function show(){console.log(this&&this.name,Array.prototype.slice.call(arguments))}var owner={name:"owner",show:show};show.call(owner,1,2);show.call(owner);show.call(owner,1,...values,4);show.apply(owner,values);show.apply(owner,[1,,3]);owner.show.call(null,"function",1);console.log.call(console,1,2,3,4);
 ```
 
 ## prints {"mode":"minify","compress":{"unsafe":true},"mangle":false}: code
 
 ```
-var values=[2,3];function show(){console.log(this&&this.name,Array.prototype.slice.call(arguments))}var owner={name:"owner",show:show};show.call(owner,1,2),show.call(owner),show.call(owner,1,...values,4),show.apply(owner,values),show.apply(owner,[1,,3]),owner.show.call(null,"function",1),console.log.call(console,1,2,3,4);
+var values=[2,3];function show(){console.log(this&&this.name,Array.prototype.slice.call(arguments))}var owner={name:"owner",show:show};show.call(owner,1,2);show.call(owner);show.call(owner,1,...values,4);show.apply(owner,values);show.apply(owner,[1,,3]);owner.show.call(null,"function",1);console.log.call(console,1,2,3,4);
 ```
 
 ## prints {"mode":"copy"}: code

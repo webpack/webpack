@@ -82,7 +82,7 @@ function run(test,skip,hit){while(test()){hit("test");if(skip())continue;else hi
 ## prints {"mode":"minify","compress":{"inline":false},"mangle":false}: code
 
 ```
-function run(test,skip,hit){for(;test();)hit("test"),skip()||(hit("body"),hit("end"))}let index=0;run(()=>++index<=3,()=>index===2,value=>console.log(value));
+function run(test,skip,hit){for(;test();)hit("test"),skip()||(hit("body"),hit("end"))}let index=0;run(()=>++index<=3,()=>2===index,value=>console.log(value));
 ```
 
 ## prints {"mode":"minify","compress":{"inline":false},"mangle":true}: code

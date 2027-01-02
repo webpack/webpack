@@ -166,13 +166,13 @@ var log=[];function check(value){return[null===value,undefined===value,void 0==v
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function check(value){return[value===null,value===void 0,value==null,value===!0,value===-1,value==2,value!=="a","object"==typeof value].join()}function pick(value){return value===1?"one":"other"}function grouped(value){(log.push(value)||2)===2&&log.push("matched")}grouped("x"),console.log(check(null),check(-1),check(2),check("a"),pick(1),pick(2),log.join());
+var log=[];function check(value){return[null===value,void 0===value,null==value,!0===value,-1===value,2==value,"a"!==value,typeof value=="object"].join()}function pick(value){return 1===value?"one":"other"}function grouped(value){(log.push(value)||2)===2&&log.push("matched")}grouped("x"),console.log(check(null),check(-1),check(2),check("a"),pick(1),pick(2),log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function check(value){return[value===null,value===void 0,value==null,value===!0,value===-1,value==2,value!==`a`,`object`==typeof value].join()}function pick(value){return value===1?`one`:`other`}function grouped(value){(log.push(value)||2)===2&&log.push(`matched`)}grouped(`x`),console.log(check(null),check(-1),check(2),check(`a`),pick(1),pick(2),log.join());
+var log=[];function check(value){return[null===value,void 0===value,null==value,!0===value,-1===value,2==value,`a`!==value,typeof value==`object`].join()}function pick(value){return 1===value?`one`:`other`}function grouped(value){(log.push(value)||2)===2&&log.push(`matched`)}grouped(`x`),console.log(check(null),check(-1),check(2),check(`a`),pick(1),pick(2),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

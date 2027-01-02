@@ -149,13 +149,13 @@ function first(){console.log("first")}function second(){console.log("second")}fu
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("first"),console.log("then"),console.log("second"),console.log("then"),console.log("third"),console.log("else"),console.log("foo"),console.log("then"),console.log("foo"),console.log("again");
+console.log("first");console.log("then");console.log("second");console.log("then");console.log("third");console.log("else");console.log("foo");console.log("then");console.log("foo");console.log("again");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function first(){console.log("first")}function second(){console.log("second")}function third(){console.log("third")}first(),console.log("then"),second(),console.log("then"),third(),console.log("else");function fourth(){foo()}function foo(){console.log("foo")}fourth(),console.log("then"),fourth(),console.log("again");
+function first(){console.log("first")}function second(){console.log("second")}function third(){console.log("third")}first();console.log("then");second();console.log("then");third();console.log("else");function fourth(){foo()}function foo(){console.log("foo")}fourth();console.log("then");fourth();console.log("again");
 ```
 
 ## prints {"mode":"copy"}: code

@@ -175,7 +175,7 @@ globalThis.values=[NaN,Infinity,Number.NaN,Number.POSITIVE_INFINITY,Number.NEGAT
 ## prints {"mode":"minify","compress":{"defaults":true,"passes":2},"mangle":false}: code
 
 ```
-globalThis.values=[0/0,1/0,0/0,1/0,-1/0,0/0,1/0,-1/0,-1/0,0/0,0/0],globalThis.notNaN=!0,globalThis.directNaN="falsy",globalThis.nanSubtraction="falsy",globalThis.nanDivision="falsy",globalThis.joined="Infinity"+globalThis.value,globalThis.matched=!0;
+globalThis.values=[0/0,1/0,0/0,1/0,-1/0,0/0,1/0,-1/0,-1/0,0/0,0/0];globalThis.notNaN=!0;globalThis.directNaN="falsy";globalThis.nanSubtraction="falsy";globalThis.nanDivision="falsy";globalThis.joined="Infinity"+globalThis.value;globalThis.matched=!0;
 ```
 
 ## prints {"mode":"copy"}: code

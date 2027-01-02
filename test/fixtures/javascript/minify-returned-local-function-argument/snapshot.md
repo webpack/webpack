@@ -173,7 +173,7 @@ console.log(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-"use strict";console.log(42),console.log(function(){return read;function read(value){return value>1?read(value-1):value}}()(3)),console.log(function(value){return console.log(arguments[0],value),value}((console.log("argument"),2)));
+"use strict";console.log(42);console.log(function(){return read;function read(value){return value>1?read(value-1):value}}()(3));console.log(function(value){return console.log(arguments[0],value),value}((console.log("argument"),2)));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

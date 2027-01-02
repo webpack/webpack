@@ -205,19 +205,25 @@ const events=[];function C(value){events.push("C"+value);this.value=value}functi
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"ecma":2020}: code
 
 ```
-let events=[];function C(value){events.push(`C`+value),this.value=value}const first=new C(1),second=new C(2);console.log(first.value,second.value);let mixedFirst=new C(3),mixedSecond=new function(value){events.push(`D`+value),this.value=value}(4);console.log(mixedFirst.value,mixedSecond.value),console.log(new C(5).value);let patternFirst=new C(6),{value:patternValue}=new C(7);console.log(patternFirst.value,patternValue),new C(8),new C(9),console.log(10),console.log(events.join(`|`));
+let events=[];function C(value){events.push(`C`+value);this.value=value}const first=new C(1),second=new C(2);console.log(first.value,second.value);let mixedFirst=new C(3),mixedSecond=new function(value){events.push(`D`+value);this.value=value}(4);console.log(mixedFirst.value,mixedSecond.value);console.log(new C(5).value);let patternFirst=new C(6),{value:patternValue}=new C(7);console.log(patternFirst.value,patternValue);new C(8);new C(9);console.log(10);console.log(events.join(`|`));
 ```
 
 ## prints {"mode":"minify","compress":{"join_vars":false,"toplevel":true},"mangle":false,"ecma":2020}: code
 
 ```
-let events=[];function C(value){events.push(`C`+value),this.value=value}let first=new C(1);let second=new C(2);console.log(first.value,second.value);let mixedFirst=new C(3);let mixedSecond=new function(value){events.push(`D`+value),this.value=value}(4);console.log(mixedFirst.value,mixedSecond.value),console.log(new C(5).value);let patternFirst=new C(6);let{value:patternValue}=new C(7);console.log(patternFirst.value,patternValue),new C(8),new C(9),console.log(10),console.log(events.join(`|`));
+let events=[];function C(value){events.push(`C`+value);this.value=value}let first=new C(1);let second=new C(2);console.log(first.value,second.value);let mixedFirst=new C(3);let mixedSecond=new function(value){events.push(`D`+value);this.value=value}(4);console.log(mixedFirst.value,mixedSecond.value);console.log(new C(5).value);let patternFirst=new C(6);let{value:patternValue}=new C(7);console.log(patternFirst.value,patternValue);new C(8);new C(9);console.log(10);console.log(events.join(`|`));
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":false,"ecma":2020}: code
 
 ```
 const events=[];function C(value){events.push("C"+value);this.value=value}function D(value){events.push("D"+value);this.value=value}const first=new C(1);const second=new C(2);console.log(first.value,second.value);const mixedFirst=new C(3);const mixedSecond=new D(4);console.log(mixedFirst.value,mixedSecond.value);const only=new C(5);console.log(only.value);const patternFirst=new C(6);const{value:patternValue}=new C(7);console.log(patternFirst.value,patternValue);const firstUnused=new C(8);const secondUnused=new C(9);const last=10;console.log(last);console.log(events.join("|"));
+```
+
+## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false,"ecma":2020}: code
+
+```
+let events=[];function C(value){events.push(`C`+value);this.value=value}const first=new C(1),second=new C(2);console.log(first.value,second.value);let mixedFirst=new C(3),mixedSecond=new function(value){events.push(`D`+value);this.value=value}(4);console.log(mixedFirst.value,mixedSecond.value);console.log(new C(5).value);let patternFirst=new C(6),{value:patternValue}=new C(7);console.log(patternFirst.value,patternValue);new C(8);new C(9);console.log(10);console.log(events.join(`|`));
 ```
 
 ## prints {"mode":"copy"}: code
@@ -243,10 +249,4 @@ const last = 10;
 console.log(last);
 console.log(events.join("|"));
 
-```
-
-## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false,"ecma":2020}: code
-
-```
-let events=[];function C(value){events.push(`C`+value),this.value=value}const first=new C(1),second=new C(2);console.log(first.value,second.value);let mixedFirst=new C(3),mixedSecond=new function(value){events.push(`D`+value),this.value=value}(4);console.log(mixedFirst.value,mixedSecond.value),console.log(new C(5).value);let patternFirst=new C(6),{value:patternValue}=new C(7);console.log(patternFirst.value,patternValue),new C(8),new C(9),console.log(10),console.log(events.join(`|`));
 ```

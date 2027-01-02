@@ -162,7 +162,7 @@ function member(a,b){let index=0;a[index++]=(console.log("member test",index),b)
 ## prints {"compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"mode":"minify"}: code
 
 ```
-function member(e,t){let i=0;e[i++]=(console.log(`member test`,i),t)?1:2,console.log(`member result`,i,e[0])}function destructuring(e,t){let i=0;[e[i++]]=[(console.log(`destructuring test`,i),t)?1:2],console.log(`destructuring result`,i,e[0])}var identifierResult;function identifier(e){identifierResult=(console.log(`identifier test`),e)?1:2,console.log(`identifier result`,identifierResult)}member([],!0),destructuring([],!0),identifier(!0);
+function member(e,t){let i=0;e[i++]=(console.log(`member test`,i),t)?1:2;console.log(`member result`,i,e[0])}function destructuring(e,t){let i=0;[e[i++]]=[(console.log(`destructuring test`,i),t)?1:2];console.log(`destructuring result`,i,e[0])}var identifierResult;function identifier(e){identifierResult=(console.log(`identifier test`),e)?1:2;console.log(`identifier result`,identifierResult)}member([],!0);destructuring([],!0);identifier(!0);
 ```
 
 ## prints {"mode":"copy"}: code

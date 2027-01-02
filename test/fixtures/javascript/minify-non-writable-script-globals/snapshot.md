@@ -81,7 +81,7 @@ var Infinity=1;Infinity=0,Infinity&&console.log("ran");var NaN=7;console.log(NaN
 ## prints {"mode":"minify","compress":{"join_vars":false},"mangle":false,"sourceType":"script"}: code
 
 ```
-var Infinity=1;Infinity=0,Infinity&&console.log("ran");var NaN;NaN=7,console.log(NaN);var undefined;undefined=7,console.log(undefined);
+var Infinity=1;Infinity=0;Infinity&&console.log("ran");var NaN;NaN=7;console.log(NaN);var undefined;undefined=7;console.log(undefined);
 ```
 
 ## prints {"mode":"copy"}: code

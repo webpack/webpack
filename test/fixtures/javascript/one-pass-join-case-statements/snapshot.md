@@ -156,13 +156,13 @@ function run(code){switch(code){case 1:let apple=code+1;let dog=code+4;console.l
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function run(code){switch(code){case 1:let apple=code+1,dog=code+4;console.log(apple,dog);break;case 2:console.log("two"),console.log("still two");break;case 3:var x=String(code);console.log(x,x+"!");default:let cat=code+3,bird=cat*2;console.log(cat,bird),console.log("default")}}run(1),run(2),run(3),run(4);
+function run(code){switch(code){case 1:let apple=code+1;console.log(apple,code+4);break;case 2:console.log("two"),console.log("still two");break;case 3:var x=String(code);console.log(x,x+"!");default:let cat=code+3;console.log(cat,cat*2),console.log("default")}}run(1),run(2),run(3),run(4);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function run(code){switch(code){case 1:let apple=code+1,dog=code+4;console.log(apple,dog);break;case 2:console.log("two"),console.log("still two");break;case 3:var x=String(code);console.log(x,x+"!");default:let cat=code+3,bird=cat*2;console.log(cat,bird),console.log("default")}}run(1),run(2),run(3),run(4);
+function run(code){switch(code){case 1:let apple=code+1;console.log(apple,code+4);break;case 2:console.log("two"),console.log("still two");break;case 3:var x=String(code);console.log(x,x+"!");default:let cat=code+3;console.log(cat,cat*2),console.log("default")}}run(1),run(2),run(3),run(4);
 ```
 
 ## prints {"mode":"copy"}: code

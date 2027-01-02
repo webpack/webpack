@@ -170,7 +170,7 @@ var log=[];function show(value){log.push(value);return value}function unset(){va
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code
 
 ```
-var log=[];function show(value){return log.push(value),value}function unset(){var before=later,later=0;return before+{}}log.push(unset());function apart(){var before=later,later=0;show(before+{})}function called(){var first=show("first");return[show("second"),first+{}]}apart(),log.push(called().join()),console.log(log.join("|"));
+var log=[];function show(value){return log.push(value),value}function unset(){var before=later,later=0;return before+{}}log.push(unset());function apart(){var before=later,later=0;show(before+{})}function called(){var first=show("first");return[show("second"),first+{}]}apart();log.push(called().join());console.log(log.join("|"));
 ```
 
 ## prints {"mode":"minify","sourceType":"script","ecma":2020,"compress":{},"mangle":true}: code

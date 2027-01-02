@@ -118,7 +118,7 @@ var o={n:NaN,m:1};console.log(typeof o.n,o.n==o.n,o.n===o.n,o.n!=o.n,o.n!==o.n);
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("number",!1,!1,!0,!0),console.log(NaN,1,NaN),console.log(NaN,2,!0);
+console.log("number",!1,!1,!0,!0);console.log(NaN,1,NaN);console.log(NaN,2,!0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

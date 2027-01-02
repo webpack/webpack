@@ -28,5 +28,5 @@ throws: 'with' in strict mode (1:0)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-with(o)"u">typeof x&&x;
+with(o);
 ```

@@ -183,7 +183,7 @@ f([][-1]);f([][1]);f([][[]]);f([][0+[]]);f([x(),2,"a",1+1,y()][-1]);f([x(),2,"a"
 ## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"unused":false,"dead_code":false,"passes":10},"mangle":false}: code
 
 ```
-f(void 0),f(void 0),f(void 0),f(void 0),f((x(),void y())),f((x(),void y())),f(void 0),f(void 0),f((x(),void y())),f((x(),void y())),f([].push),f([].push),f([x(),y()].push),f([x(),y()].push);
+f(void 0);f(void 0);f(void 0);f(void 0);f((x(),void y()));f((x(),void y()));f(void 0);f(void 0);f((x(),void y()));f((x(),void y()));f([].push);f([].push);f([x(),y()].push);f([x(),y()].push);
 ```
 
 ## prints {"mode":"copy"}: code

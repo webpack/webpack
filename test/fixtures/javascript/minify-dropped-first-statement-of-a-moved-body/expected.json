@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";{let t=n(\"after a function\")}(()=>{({...n(\"after a static block\")})})",
+		"contains": "{let t=n(\"after a function\")}(()=>{({...n(\"after a static block\")})})(",
 		"presets": [
 			"default"
 		],

@@ -84,7 +84,7 @@ function f(o,p){if(typeof o=="object"&&o!==null)g();return[typeof o==="object"&&
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(o,t){return"object"==typeof o&&o&&g(),["object"==typeof o&&!!o,"object"!=typeof o||!o,"object"==typeof o&&t!==null,"function"==typeof o&&o!==null]}
+function f(o,t){return"object"==typeof o&&o&&g(),["object"==typeof o&&!!o,"object"!=typeof o||!o,"object"==typeof o&&null!==t,"function"==typeof o&&null!==o]}
 ```
 
 ## prints {"mode":"copy"}: code

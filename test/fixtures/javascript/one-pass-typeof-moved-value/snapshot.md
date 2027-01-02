@@ -238,7 +238,7 @@ function f(a){var a;return typeof a}function g(a){return typeof a}function h(a){
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("object","function",!1,"object"),console.log(typeof class{[(console.log("key"),"k")](){}}),console.log("undefined","number"),console.log("function"),console.log("function");var held=[1,{k:2}];console.log(held[0],typeof held[1]),console.log("number","string");
+console.log("object","function",!1,"object");console.log(typeof class{[(console.log("key"),"k")](){}});console.log("undefined","number");console.log("function");console.log("function");var held=[1,{k:2}];console.log(held[0],typeof held[1]);console.log("number","string");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

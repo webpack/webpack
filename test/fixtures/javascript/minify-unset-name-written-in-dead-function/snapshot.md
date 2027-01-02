@@ -252,7 +252,7 @@ function deadExpression(){console.log("dead expression")}deadExpression();functi
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function deadExpression(){console.log("dead expression")}deadExpression();function deadDeclaration(){console.log("dead declaration")}deadDeclaration();function deadVar(){console.log(void 0)}deadVar();function called(){let n=!0;n||console.log("never"),console.log(n)}called();function passed(n){let e;n(function(){e=!0}),console.log(e)}passed(n=>n());function alsoWritten(){console.log(2)}alsoWritten();
+function deadExpression(){console.log("dead expression")}deadExpression();function deadDeclaration(){console.log("dead declaration")}deadDeclaration();function deadVar(){console.log(void 0)}deadVar();function called(){let n=!0;n||console.log("never");console.log(n)}called();function passed(n){let e;n(function(){e=!0});console.log(e)}passed(n=>n());function alsoWritten(){console.log(2)}alsoWritten();
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
@@ -264,7 +264,7 @@ console.log("dead expression"),console.log("dead declaration"),console.log(void 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-console.log("dead expression"),console.log("dead declaration"),console.log(void 0);{let n=!0;n||console.log("never"),console.log(n)}{let e;(n=>n())(function(){e=!0}),console.log(e)}console.log(2);
+console.log("dead expression");console.log("dead declaration");console.log(void 0);{let n=!0;n||console.log("never");console.log(n)}{let e;(n=>n())(function(){e=!0});console.log(e)}console.log(2);
 ```
 
 ## prints {"mode":"copy"}: code

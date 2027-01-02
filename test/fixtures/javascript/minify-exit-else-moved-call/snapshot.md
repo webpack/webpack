@@ -292,7 +292,7 @@ const output={fast:!1,log:console.log};function many(e,t){if(e.fast)e.log(t[0]);
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let output={fast:!1,log:console.log};function write(target,value){Array.isArray(value.data)?function(target,values){if(target.fast)target.log(values[0]);else for(let value of values)target.log(value)}(target,value.data):function(target,value){target.fast?target.log(value.id):target.log(value.id+1)}(target,value)}write(output,{data:[1,2]}),write(output,{id:5});function keep(value){if(value)return console.log("before"),console.log("return");console.log("rest")}keep(!0),keep(!1);let report={write:console.log};function trace(target,number){if(number>1){let result=number+1;target.write(result)}else target.write(number)}trace(report,0),trace(report,3);
+let output={fast:!1,log:console.log};function write(target,value){Array.isArray(value.data)?function(target,values){if(target.fast)target.log(values[0]);else for(let value of values)target.log(value)}(target,value.data):function(target,value){target.fast?target.log(value.id):target.log(value.id+1)}(target,value)}write(output,{data:[1,2]}),write(output,{id:5});function keep(value){if(value)return console.log("before"),console.log("return");console.log("rest")}keep(!0),keep(!1);let report={write:console.log};function trace(target,number){if(1<number){let result=number+1;target.write(result)}else target.write(number)}trace(report,0),trace(report,3);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

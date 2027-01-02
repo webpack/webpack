@@ -235,7 +235,7 @@ const log=[];let turns=0;function statement(value){const empty=function(){};empt
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[];let turns=0;function statement(value){log.push("statement")}function named(){log.push("named")}function labeled(value){log.push("labeled")}function looped(value){for(;turns++<2;);log.push("looped")}function guarded(value){log.push("guarded")}statement(1),statement(2);named();named();labeled(1),labeled(2),looped(1),looped(2),guarded(1),guarded(0),console.log(log.join());
+const log=[];let turns=0;function statement(value){log.push("statement")}function named(){log.push("named")}function labeled(value){log.push("labeled")}function looped(value){for(;turns++<2;);log.push("looped")}function guarded(value){log.push("guarded")}statement(1);statement(2);named();named();labeled(1);labeled(2);looped(1);looped(2);guarded(1);guarded(0);console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

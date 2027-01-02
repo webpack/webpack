@@ -148,7 +148,7 @@ function run(test,inner,item){if(!test){for(;item.first--;)console.log("first");
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function run(e,t,i){if(!e){for(;i.first--;)console.log("first");for(;i.second--;)console.log("second")}else if(t)for(;i.third--;)console.log("third")}run(!0,!1,{first:1,second:1,third:1}),run(!0,!0,{first:1,second:1,third:1}),run(!1,!1,{first:1,second:1,third:1}),run(!1,!0,{first:1,second:1,third:1});
+function run(e,t,i){if(!e){for(;i.first--;)console.log("first");for(;i.second--;)console.log("second")}else if(t)for(;i.third--;)console.log("third")}run(!0,!1,{first:1,second:1,third:1});run(!0,!0,{first:1,second:1,third:1});run(!1,!1,{first:1,second:1,third:1});run(!1,!0,{first:1,second:1,third:1});
 ```
 
 ## prints {"mode":"copy"}: code

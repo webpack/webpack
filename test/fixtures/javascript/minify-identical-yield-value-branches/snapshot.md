@@ -127,6 +127,18 @@ try {
 function*same(){return(yield"test")?yield"value":yield"value"}for(const answer of[true,false]){const iterator=same();console.log(iterator.next().value);console.log(iterator.next(answer).value);console.log(iterator.next("result").value)}const thrown=same();thrown.next();try{thrown.throw(new Error("stop"))}catch(error){console.log(error.message)}
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+function*same(){return yield"test",yield"value"}for(let answer of[!0,!1]){let iterator=same();console.log(iterator.next().value);console.log(iterator.next(answer).value);console.log(iterator.next("result").value)}const thrown=same();thrown.next();try{thrown.throw(Error("stop"))}catch(error){console.log(error.message)}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+function*same(){return yield"test",yield"value"}for(let e of[!0,!1]){let o=same();console.log(o.next().value);console.log(o.next(e).value);console.log(o.next("result").value)}const thrown=same();thrown.next();try{thrown.throw(Error("stop"))}catch(e){console.log(e.message)}
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -147,16 +159,4 @@ try {
 	console.log(error.message);
 }
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-function*same(){return yield"test",yield"value"}for(let answer of[!0,!1]){let iterator=same();console.log(iterator.next().value),console.log(iterator.next(answer).value),console.log(iterator.next("result").value)}const thrown=same();thrown.next();try{thrown.throw(Error("stop"))}catch(error){console.log(error.message)}
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true}: code
-
-```
-function*same(){return yield"test",yield"value"}for(let e of[!0,!1]){let o=same();console.log(o.next().value),console.log(o.next(e).value),console.log(o.next("result").value)}const thrown=same();thrown.next();try{thrown.throw(Error("stop"))}catch(e){console.log(e.message)}
 ```

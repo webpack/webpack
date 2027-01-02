@@ -129,7 +129,7 @@ function PlaylistLoader(src,vhs,options){var withCredentialsOption=options.withC
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function PlaylistLoader(src,vhs,options){var withCredentialsOption=options.withCredentials,redirectsOption=options.handleManifestRedirects;this.src=src,this.vhs_=vhs,this.withCredentials=withCredentialsOption!==void 0&&withCredentialsOption,this.handleManifestRedirects=redirectsOption!==void 0&&redirectsOption}var loader=new PlaylistLoader(`a`,1,{withCredentials:!0});console.log(loader.withCredentials,loader.handleManifestRedirects);
+function PlaylistLoader(src,vhs,options){var withCredentialsOption=options.withCredentials,redirectsOption=options.handleManifestRedirects;this.src=src;this.vhs_=vhs;this.withCredentials=withCredentialsOption!==void 0&&withCredentialsOption;this.handleManifestRedirects=redirectsOption!==void 0&&redirectsOption}var loader=new PlaylistLoader(`a`,1,{withCredentials:!0});console.log(loader.withCredentials,loader.handleManifestRedirects);
 ```
 
 ## prints {"mode":"copy"}: code

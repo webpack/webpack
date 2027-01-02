@@ -99,7 +99,7 @@ function id(value){console.log(typeof value==="function"?value():value)}const st
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function id(value){console.log("function"==typeof value?value():value)}const string="aaa";id(string);id(string);id(string);id(string);id("literal");id("literal");id(function(){return 1}),id(function(){return 1});
+function id(value){console.log(typeof value=="function"?value():value)}const string="aaa";id(string);id(string);id(string);id(string);id("literal");id("literal");id(function(){return 1}),id(function(){return 1});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "((r,o)=>[r,o])(o.corner,r)},globalThis.collapsed=function(r){return[[[",
+		"presets": [
+			"default"
+		],
+		"why": "what this pass splits off an object or an alias gives up folds further only once printed"
+	}
+]

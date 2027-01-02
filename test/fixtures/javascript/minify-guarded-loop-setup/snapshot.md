@@ -149,7 +149,7 @@ function find(){if(q.active){q.wait();return}var pos;if(q.selected!==void 0)for(
 ## prints {"mode":"minify","compress":true,"mangle":false,"module":false}: code
 
 ```
-function find(){if(q.active)q.wait();else{if(void 0!==q.selected)for(var pos,i=0;i<q.entries.length;i++)if(q.entries[i]===q.selected)pos=i;console.log(pos)}}var q={active:!0,wait(){console.log("wait")},entries:[3,4]};find(),q.active=!1,find(),q.selected=4,find();
+function find(){if(q.active)q.wait();else{if(void 0!==q.selected)for(var pos,i=0;i<q.entries.length;i++)if(q.entries[i]===q.selected)pos=i;console.log(pos)}}var q={active:!0,wait(){console.log("wait")},entries:[3,4]};find();q.active=!1;find();q.selected=4;find();
 ```
 
 ## prints {"mode":"copy"}: code

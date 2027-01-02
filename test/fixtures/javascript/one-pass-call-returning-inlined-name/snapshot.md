@@ -193,7 +193,7 @@ var greeting="PASS";function read(){return greeting}(function(){var greeting="FA
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function early(){return late}console.log("PASS","FAIL"),console.log(7,7,7,7,0),console.log(early()+"inner");var late="set";console.log(early()+"inner");var written=1;function changing(){return written}console.log(changing(),2),written=3,console.log(changing());
+function early(){return late}console.log("PASS","FAIL");console.log(7,7,7,7,0);console.log(early()+"inner");var late="set";console.log(early()+"inner");var written=1;function changing(){return written}console.log(changing(),2);written=3;console.log(changing());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -205,7 +205,7 @@ var greeting="PASS";function read(){return greeting}console.log(read(),"FAIL");v
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code
 
 ```
-function n(){return e}console.log("PASS","FAIL"),console.log(7,7,7,7,0),console.log(n()+"inner");var e="set";console.log(n()+"inner");var t=1;console.log(t,2),t=3,console.log(t);
+function n(){return e}console.log("PASS","FAIL");console.log(7,7,7,7,0);console.log(n()+"inner");var e="set";console.log(n()+"inner");var t=1;console.log(t,2);t=3;console.log(t);
 ```
 
 ## prints {"mode":"copy"}: code

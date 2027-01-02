@@ -154,7 +154,7 @@ var calls=[];function make(name){calls.push(name);return name}function wrap(name
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var calls=[];function make(name){return calls.push(name),name}function wrap(name){return{name:name}}console.log(make("first")),console.log(make("second"));{let third=make("third");make("kept"),console.log(third)}console.log(calls.join());
+var calls=[];function make(name){return calls.push(name),name}function wrap(name){return{name:name}}console.log(make("first"));console.log(make("second"));{let third=make("third");make("kept");console.log(third)}console.log(calls.join());
 ```
 
 ## prints {"mode":"copy"}: code

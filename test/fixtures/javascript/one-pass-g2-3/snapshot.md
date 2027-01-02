@@ -92,5 +92,5 @@ throws: Unexpected token (21:4)
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-for(;;){if(y)break;let y=foo();bar(y),bar(y)}for(;;){if(eval(`y`))break;let y=foo();bar(y),bar(y)}for(;;){if(x)break;let{y}=foo();bar(y),bar(y)}for(;;){if(x)break;l:function h(){}bar(h)}
+for(;;){if(y)break;let y=foo();bar(y);bar(y)}for(;;){if(eval(`y`))break;let y=foo();bar(y);bar(y)}for(;;){if(x)break;let{y}=foo();bar(y);bar(y)}for(;;){if(x)break;l:function h(){}bar(h)}
 ```

@@ -179,13 +179,13 @@ function before(){switch(1){case 0:var a=true;break;default:if(typeof a==="undef
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("PASS"),console.log(void 0);var c,e;console.log(c),console.log(c,2),console.log(e,e);
+console.log("PASS");console.log(void 0);var c,e;console.log(c);console.log(c,2);console.log(e,e);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function before(){console.log("PASS")}function matched(){console.log(void 0)}function fallsThrough(){var c;console.log(c),console.log(c,2)}function readTwice(){console.log(e,e);var e}before(),matched(),fallsThrough(),readTwice();
+function before(){console.log("PASS")}function matched(){console.log(void 0)}function fallsThrough(){var c;console.log(c);console.log(c,2)}function readTwice(){console.log(e,e);var e}before();matched();fallsThrough();readTwice();
 ```
 
 ## prints {"mode":"copy"}: code

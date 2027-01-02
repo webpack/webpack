@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";let e={};l.push(e,e==null),l.push({a:l.push(\"ran\")}==null),console.lo",
+		"contains": "et e={};l.push(e,e==null);l.push({a:l.push(\"ran\")}==null);console.log(",
 		"presets": [
 			"default"
 		],

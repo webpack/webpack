@@ -216,13 +216,13 @@ for(var n=[],e=0;e++<3;);for(console.log(e),e=0;e++<2;)n.push(e);console.log(n.j
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-for(var seen=[],n=0;n++<3;);for(console.log(n),n=0;n++<2;)seen.push(n);console.log(seen.join()),seen.push("test"),n=5,seen.push("init"),console.log(n,seen.join()),console.log(2,"bigint"),seen.push("element"),seen.push("argument"),[1].concat(seen),console.log(seen.join());
+for(var seen=[],n=0;n++<3;);for(console.log(n),n=0;n++<2;)seen.push(n);console.log(seen.join());seen.push("test");n=5;seen.push("init");console.log(n,seen.join());console.log(2,"bigint");seen.push("element");seen.push("argument");[1].concat(seen);console.log(seen.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-for(var seen=[],n=0;n++<3;);for(console.log(n),n=0;n++<2;)seen.push(n);console.log(seen.join()),seen.push("test"),n=5,seen.push("init"),console.log(n,seen.join()),console.log(2,"bigint"),seen.push("element"),seen.push("argument"),[1].concat(seen),console.log(seen.join());
+for(var seen=[],n=0;n++<3;);for(console.log(n),n=0;n++<2;)seen.push(n);console.log(seen.join());seen.push("test");n=5;seen.push("init");console.log(n,seen.join());console.log(2,"bigint");seen.push("element");seen.push("argument");[1].concat(seen);console.log(seen.join());
 ```
 
 ## prints {"mode":"copy"}: code

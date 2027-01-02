@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "[!0,!1,\"u\"<typeof missing].join()),console.log(n(()=>{class e{static[\"",
+		"contains": "[!0,!1,\"u\"<typeof missing].join());console.log(n(()=>{class e{static[\"",
 		"presets": [
 			"default"
 		],

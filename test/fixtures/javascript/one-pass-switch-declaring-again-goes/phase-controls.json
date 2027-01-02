@@ -371,11 +371,11 @@
 			"compress": {},
 			"mangle": false
 		},
-		"first": "console.log(1,2),handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(first,second,third,fourth,fifth,sixth,seventh,eighth,1)}),console.log(2);",
-		"next": "console.log(1,2),handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(first,second,third,fourth,fifth,sixth,seventh,eighth,1)}),console.log(2);",
-		"plain": "console.log(1,2),handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(first,second,third,fourth,fifth,sixth,seventh,eighth,1)}),console.log(2);",
-		"renamed": "console.log(1,2),handler(function(h,t,o,e,i,s,n,f){console.log(h,t,o,e,i,s,n,f,1)}),console.log(2);",
-		"renamePlain": "console.log(1,2),handler(function(h,t,o,e,i,s,n,f){console.log(h,t,o,e,i,s,n,f,1)}),console.log(2);"
+		"first": "console.log(1,2);handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(first,second,third,fourth,fifth,sixth,seventh,eighth,1)});console.log(2);",
+		"next": "console.log(1,2);handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(first,second,third,fourth,fifth,sixth,seventh,eighth,1)});console.log(2);",
+		"plain": "console.log(1,2);handler(function(first,second,third,fourth,fifth,sixth,seventh,eighth){console.log(first,second,third,fourth,fifth,sixth,seventh,eighth,1)});console.log(2);",
+		"renamed": "console.log(1,2);handler(function(h,t,o,e,i,s,n,f){console.log(h,t,o,e,i,s,n,f,1)});console.log(2);",
+		"renamePlain": "console.log(1,2);handler(function(h,t,o,e,i,s,n,f){console.log(h,t,o,e,i,s,n,f,1)});console.log(2);"
 	},
 	{
 		"name": "quoted-eight",
@@ -427,11 +427,11 @@
 			"compress": {},
 			"mangle": false
 		},
-		"first": "console.log(1,2),(0,globalThis.bad)(),console.log(1,2);",
-		"next": "console.log(1,2),(0,globalThis.bad)(),console.log(1,2);",
-		"plain": "console.log(1,2),(0,globalThis.bad)(),console.log(1,2);",
-		"renamed": "console.log(1,2),(0,globalThis.bad)(),console.log(1,2);",
-		"renamePlain": "console.log(1,2),(0,globalThis.bad)(),console.log(1,2);"
+		"first": "console.log(1,2);(0,globalThis.bad)();console.log(1,2);",
+		"next": "console.log(1,2);(0,globalThis.bad)();console.log(1,2);",
+		"plain": "console.log(1,2);(0,globalThis.bad)();console.log(1,2);",
+		"renamed": "console.log(1,2);(0,globalThis.bad)();console.log(1,2);",
+		"renamePlain": "console.log(1,2);(0,globalThis.bad)();console.log(1,2);"
 	},
 	{
 		"name": "local-bad",
@@ -441,11 +441,11 @@
 			"compress": {},
 			"mangle": true
 		},
-		"first": "console.log(1,2),(0,globalThis.bad)(),console.log(1,2);",
-		"next": "console.log(1,2),(0,globalThis.bad)(),console.log(1,2);",
-		"plain": "console.log(1,2),(0,globalThis.bad)(),console.log(1,2);",
-		"renamed": "console.log(1,2),(0,globalThis.bad)(),console.log(1,2);",
-		"renamePlain": "console.log(1,2),(0,globalThis.bad)(),console.log(1,2);"
+		"first": "console.log(1,2);(0,globalThis.bad)();console.log(1,2);",
+		"next": "console.log(1,2);(0,globalThis.bad)();console.log(1,2);",
+		"plain": "console.log(1,2);(0,globalThis.bad)();console.log(1,2);",
+		"renamed": "console.log(1,2);(0,globalThis.bad)();console.log(1,2);",
+		"renamePlain": "console.log(1,2);(0,globalThis.bad)();console.log(1,2);"
 	},
 	{
 		"name": "catch-diagnostic",

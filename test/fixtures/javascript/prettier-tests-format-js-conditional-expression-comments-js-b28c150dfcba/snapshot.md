@@ -293,6 +293,12 @@ test ? test ? foo : bar : bar;
 var inspect=4===util.inspect.length?function(v,colors){return util.inspect(v,void 0,void 0,colors)}:function(v,colors){return util.inspect(v,{colors:colors})};var inspect=4===util.inspect.length?function(v,colors){return util.inspect(v,void 0,void 0,colors)}:function(v,colors){return util.inspect(v,{colors:colors})};const extractTextPluginOptions=shouldUseRelativeAssetPaths?{publicPath:Array(cssFilename.split("/").length).join("../")}:{};const extractTextPluginOptions2=shouldUseRelativeAssetPaths?{publicPath:Array(cssFilename.split("/").length).join("../")}:{};const extractTextPluginOptions3=shouldUseRelativeAssetPaths?{publicPath:Array(cssFilename.split("/").length).join("../")}:{};const{configureStore}=process.env.NODE_ENV==="production"?require("./configureProdStore"):require("./configureDevStore");test?foo:bar;test?foo:bar;test?foo:test?foo:bar;test?foo:bar;test?foo:bar;test?foo:test?foo:bar;test?foo:test?foo:bar;test?foo:bar;test?test?foo:bar:bar;
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
+
+```
+util.inspect.length;util.inspect.length;shouldUseRelativeAssetPaths&&Array(cssFilename.split("/").length).join("../");shouldUseRelativeAssetPaths&&Array(cssFilename.split("/").length).join("../");shouldUseRelativeAssetPaths&&Array(cssFilename.split("/").length).join("../");let{configureStore:o}=process.env.NODE_ENV==="production"?require("./configureProdStore"):require("./configureDevStore");test?foo:bar;test?foo:bar;test||test?foo:bar;test?foo:bar;test?foo:bar;test||test?foo:bar;test||test?foo:bar;test?foo:bar;test&&test?foo:bar;
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -419,10 +425,4 @@ test
 test ? test /* c
 c */? foo : bar : bar;
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"sourceType":"module","module":true}: code
-
-```
-util.inspect.length,util.inspect.length,shouldUseRelativeAssetPaths&&Array(cssFilename.split("/").length).join("../"),shouldUseRelativeAssetPaths&&Array(cssFilename.split("/").length).join("../"),shouldUseRelativeAssetPaths&&Array(cssFilename.split("/").length).join("../");let{configureStore:o}=process.env.NODE_ENV==="production"?require("./configureProdStore"):require("./configureDevStore");test?foo:bar,test?foo:bar,test||test?foo:bar,test?foo:bar,test?foo:bar,test||test?foo:bar,test||test?foo:bar,test?foo:bar,test&&test?foo:bar;
 ```

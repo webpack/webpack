@@ -100,19 +100,19 @@ globalThis.infinityUnary=function(){return-(3/0*2)};globalThis.infinityNative=fu
 ## prints {"mode":"minify","sourceType":"script","module":false,"mangle":false,"compress":{"toplevel":true}}: code
 
 ```
-globalThis.infinityUnary=function(){return-1/0},globalThis.infinityNative=function(){return 1/0},globalThis.infinityOverflow=function(){return-1/0},globalThis.infinityRawDivision=function(){return-1/0},globalThis.infinityLiteral=function(){return-1/0};
+globalThis.infinityUnary=function(){return-1/0};globalThis.infinityNative=function(){return 1/0};globalThis.infinityOverflow=function(){return-1/0};globalThis.infinityRawDivision=function(){return-1/0};globalThis.infinityLiteral=function(){return-1/0};
 ```
 
 ## prints {"mode":"minify","sourceType":"module","module":false,"mangle":false,"compress":{"toplevel":true}}: code
 
 ```
-globalThis.infinityUnary=function(){return-1/0},globalThis.infinityNative=function(){return 1/0},globalThis.infinityOverflow=function(){return-1/0},globalThis.infinityRawDivision=function(){return-1/0},globalThis.infinityLiteral=function(){return-1/0};
+globalThis.infinityUnary=function(){return-1/0};globalThis.infinityNative=function(){return 1/0};globalThis.infinityOverflow=function(){return-1/0};globalThis.infinityRawDivision=function(){return-1/0};globalThis.infinityLiteral=function(){return-1/0};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: code
 
 ```
-globalThis.infinityUnary=function(){return-1/0},globalThis.infinityNative=function(){return 1/0},globalThis.infinityOverflow=function(){return-1/0},globalThis.infinityRawDivision=function(){return-1/0},globalThis.infinityLiteral=function(){return-1/0};
+globalThis.infinityUnary=function(){return-1/0};globalThis.infinityNative=function(){return 1/0};globalThis.infinityOverflow=function(){return-1/0};globalThis.infinityRawDivision=function(){return-1/0};globalThis.infinityLiteral=function(){return-1/0};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"map":true}: map
@@ -121,19 +121,19 @@ globalThis.infinityUnary=function(){return-1/0},globalThis.infinityNative=functi
 1:0 globalThis.infinityUnary= <- 1:0 globalThis
 1:25 function(){ <- 1:27
 1:36 return <- 2:1
-1:42 -1/0}, <- 2:8
+1:42 -1/0}; <- 2:8
 1:48 globalThis.infinityNative= <- 4:0 globalThis
 1:74 function(){ <- 4:28
 1:85 return  <- 5:1
-1:92 1/0}, <- 5:8
+1:92 1/0}; <- 5:8
 1:97 globalThis.infinityOverflow= <- 7:0 globalThis
 1:125 function(){ <- 7:30
 1:136 return <- 8:1
-1:142 -1/0}, <- 8:8
+1:142 -1/0}; <- 8:8
 1:148 globalThis.infinityRawDivision= <- 10:0 globalThis
 1:179 function(){ <- 10:33
 1:190 return <- 11:1
-1:196 -1/0}, <- 11:8
+1:196 -1/0}; <- 11:8
 1:202 globalThis.infinityLiteral= <- 13:0 globalThis
 1:229 function(){ <- 13:29
 1:240 return <- 14:1

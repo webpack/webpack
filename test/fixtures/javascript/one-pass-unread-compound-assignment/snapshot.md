@@ -182,13 +182,13 @@ var a=3;a**=2;var b=1;b+=2;b<<=1;console.log("b");function f(){var c=4;c-=1;c++;
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("b"),console.log("c");var d={valueOf:function(){return console.log("valueOf"),1}},e=1;e+=d,console.log("e"),console.log("s1");const k=1;try{k+=1}catch(error){console.log("caught")}
+console.log("b");console.log("c");var d={valueOf:function(){return console.log("valueOf"),1}},e=1;e+=d;console.log("e");console.log("s1");const k=1;try{k+=1}catch(error){console.log("caught")}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a=3;a**=2;var b=1;b+=2,b<<=1,console.log("b");function f(){console.log("c")}f();function g(d){var e=1;e+=d,console.log("e")}function h(){return"s1"}g({valueOf:function(){return console.log("valueOf"),1}}),console.log(h());const k=1;try{k+=1}catch(error){console.log("caught")}
+var a=3;a**=2;var b=1;b+=2;b<<=1;console.log("b");function f(){console.log("c")}f();function g(d){var e=1;e+=d;console.log("e")}function h(){return"s1"}g({valueOf:function(){return console.log("valueOf"),1}});console.log(h());const k=1;try{k+=1}catch(error){console.log("caught")}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -93,7 +93,7 @@ function has(name,value){const supported="function"==typeof Object;if(name=="use
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function has(name,value){let supported="function"==typeof Object;return name=="use asm"?supported?Object(value).toString():this:(name.length,value!=null?value:(name.trim(),Boolean(name)||!1))}console.log(has("use asm",1),has("b"),has("c",2));
+function has(name,value){let supported="function"==typeof Object;return"use asm"==name?supported?Object(value).toString():this:(name.length,value!=null?value:(name.trim(),!!name||!1))}console.log(has("use asm",1),has("b"),has("c",2));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -240,19 +240,19 @@ let calls=0;function argument(){calls++;return 2}const object={value:5,method(ot
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-let calls=0;function argument(){return calls++,2}const object={value:5,method(other){"use strict";return this===void 0?"detached":this.value+other}},absent=null;console.log(void 0,void 0,calls),console.log(object?.method(argument()),object.method?.(argument()),(object?.method)(argument()),calls),console.log((0,object?.method)(argument()),calls),console.log(object.missing?.(argument()),calls),console.log(!0,calls),console.log(delete object?.[calls++],calls,object.value);let getterCalls=0;const holder={get method(){return getterCalls++,object.method},value:8};console.log(holder.method?.(argument()),getterCalls,calls);
+let calls=0;function argument(){return calls++,2}const object={value:5,method(other){"use strict";return this===void 0?"detached":this.value+other}},absent=null;console.log(void 0,void 0,calls);console.log(object?.method(argument()),object.method?.(argument()),(object?.method)(argument()),calls);console.log((0,object?.method)(argument()),calls);console.log(object.missing?.(argument()),calls);console.log(!0,calls);console.log(delete object?.[calls++],calls,object.value);let getterCalls=0;const holder={get method(){return getterCalls++,object.method},value:8};console.log(holder.method?.(argument()),getterCalls,calls);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=0;function t(){return e++,2}let l={value:5,method(e){"use strict";return this===void 0?"detached":this.value+e}};console.log(void 0,void 0,e),console.log(l?.method(t()),l.method?.(t()),(l?.method)(t()),e),console.log((0,l?.method)(t()),e),console.log(l.missing?.(t()),e),console.log(!0,e),console.log(delete l?.[e++],e,l.value);let o=0;console.log({get method(){return o++,l.method},value:8}.method?.(t()),o,e);
+let e=0;function t(){return e++,2}let l={value:5,method(e){"use strict";return this===void 0?"detached":this.value+e}};console.log(void 0,void 0,e);console.log(l?.method(t()),l.method?.(t()),(l?.method)(t()),e);console.log((0,l?.method)(t()),e);console.log(l.missing?.(t()),e);console.log(!0,e);console.log(delete l?.[e++],e,l.value);let o=0;console.log({get method(){return o++,l.method},value:8}.method?.(t()),o,e);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-let calls=0;function argument(){return calls++,2}const object={value:5,method(other){"use strict";return this===void 0?"detached":this.value+other}},absent=null;console.log(void 0,void 0,calls),console.log(object?.method(argument()),object.method?.(argument()),(object?.method)(argument()),calls),console.log((0,object?.method)(argument()),calls),console.log(object.missing?.(argument()),calls),console.log(!0,calls),console.log(delete object?.[calls++],calls,object.value);let getterCalls=0;const holder={get method(){return getterCalls++,object.method},value:8};console.log(holder.method?.(argument()),getterCalls,calls);
+let calls=0;function argument(){return calls++,2}const object={value:5,method(other){"use strict";return this===void 0?"detached":this.value+other}},absent=null;console.log(void 0,void 0,calls);console.log(object?.method(argument()),object.method?.(argument()),(object?.method)(argument()),calls);console.log((0,object?.method)(argument()),calls);console.log(object.missing?.(argument()),calls);console.log(!0,calls);console.log(delete object?.[calls++],calls,object.value);let getterCalls=0;const holder={get method(){return getterCalls++,object.method},value:8};console.log(holder.method?.(argument()),getterCalls,calls);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code

@@ -217,7 +217,7 @@ function empty(){}function show(value){return console.log(JSON.stringify(value))
 ## prints {"mode":"minify","sourceType":"script","ecma":5,"compress":{"passes":2,"ecma":5,"arrows":false},"mangle":true}: code
 
 ```
-function empty(){}function show(e){return console.log(JSON.stringify(e)),e}function either(e){show(empty(...e)||0)}function returned(e){return empty(...e,...e)||e}function twice(e){var u=([...e],2);return[u,u]}either([1,2]),either([]),show(returned([3])),show(returned(["a"])),show(twice([4])),show(twice([5,6]));function called(e){show((show("read"),empty(show("argument"),...e))||show("right"))}called([7]),called([]);function negated(e){show(!empty(...e))}negated([8]),negated([]);
+function empty(){}function show(e){return console.log(JSON.stringify(e)),e}function either(e){show(empty(...e)||0)}function returned(e){return empty(...e,...e)||e}function twice(e){var u=([...e],2);return[u,u]}either([1,2]);either([]);show(returned([3]));show(returned(["a"]));show(twice([4]));show(twice([5,6]));function called(e){show((show("read"),empty(show("argument"),...e))||show("right"))}called([7]);called([]);function negated(e){show(!empty(...e))}negated([8]);negated([]);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -58,7 +58,13 @@ take([][0]);
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function take(value){console.log(value)}(0,eval)("Array.prototype[0]=7"),take([][0]),take([][0]);
+function take(value){console.log(value)}(0,eval)("Array.prototype[0]=7");take([][0]);take([][0]);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+function take(e){console.log(e)}(0,eval)("Array.prototype[0]=7");take([][0]);take([][0]);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -69,10 +75,4 @@ function take(value) { console.log(value); }
 take([][0]);
 take([][0]);
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true}: code
-
-```
-function take(e){console.log(e)}(0,eval)("Array.prototype[0]=7"),take([][0]),take([][0]);
 ```

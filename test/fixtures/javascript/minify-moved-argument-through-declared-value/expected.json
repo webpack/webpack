@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "};e.exports={createCircle:function(e){var r=parseFloat(e.radius*",
+		"contains": "};e.exports={createCircle:function(e){var r=function(e){return parseFl",
 		"presets": [
 			"default"
 		],

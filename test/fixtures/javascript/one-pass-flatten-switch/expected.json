@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(s(21),s(22)!==22)s(23);if(s(24),s(25)===1)s(26);s(27),s(29),s(30),s",
+		"contains": ",s(1),s(2),s(3),console.log(void 0),s(5),s(6),console.log(s(7)),s(8),s",
 		"presets": [
 			"default"
 		],

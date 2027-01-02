@@ -88,13 +88,13 @@ function show(value){console.log(typeof value==="function"?"function":value);ret
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function show(value){return console.log("function"==typeof value?"function":value),value}var copy=show;show(2),show(copy),console.log(typeof copy);
+function show(value){return console.log(typeof value=="function"?"function":value),value}var copy=show;show(2);show(copy);console.log(typeof copy);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function show(value){return console.log("function"==typeof value?"function":value),value}var copy=show;show(2),show(copy),console.log(typeof copy);
+function show(value){return console.log(typeof value=="function"?"function":value),value}var copy=show;show(2);show(copy);console.log(typeof copy);
 ```
 
 ## prints {"mode":"copy"}: code

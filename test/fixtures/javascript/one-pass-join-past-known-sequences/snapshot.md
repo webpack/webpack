@@ -153,7 +153,7 @@ var o={q:1};function compared(){if((o.q,0)>!1===(arguments[0],"a"))console.log("
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var o={q:1};function compared(){(o.q,0)>!1===(arguments[0],"a")?console.log("same"):console.log("other")}var loader={load:function(options,then){if(!options.sync)return"later";if(console.log("sync"),!then)return options;then(options)}};compared(),console.log(loader.load({}),loader.load({sync:1}),loader.load({sync:2},console.log));
+var o={q:1};function compared(){(o.q,0)>!1!==(arguments[0],"a")?console.log("other"):console.log("same")}var loader={load:function(options,then){if(!options.sync)return"later";if(console.log("sync"),!then)return options;then(options)}};compared(),console.log(loader.load({}),loader.load({sync:1}),loader.load({sync:2},console.log));
 ```
 
 ## prints {"mode":"copy"}: code

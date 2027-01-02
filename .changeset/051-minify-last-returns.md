@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix wrongly minified small functions and shrink the minified output.
+Fix wrongly minified code and shrink the minified output of short programs.

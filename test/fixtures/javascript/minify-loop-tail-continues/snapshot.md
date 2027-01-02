@@ -188,7 +188,7 @@ function actions(values){let out=[];for(let value of values)value===1?out.push("
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function actions(o){let n=[];for(let t of o)t===1?n.push("one"):t===2?n.push("two"):n.push("other");return n.join(",")}console.log(actions([1,2,3,1]));o:for(let o of[1,2])for(let n of[1,2,3]){if(o===n){console.log("outer",o,n);continue o}console.log(n===1?"inner":"tail",o,n)}
+function actions(o){let n=[];for(let t of o)t!==1?t!==2?n.push("other"):n.push("two"):n.push("one");return n.join(",")}console.log(actions([1,2,3,1]));o:for(let o of[1,2])for(let n of[1,2,3]){if(o===n){console.log("outer",o,n);continue o}console.log(n!==1?"tail":"inner",o,n)}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code

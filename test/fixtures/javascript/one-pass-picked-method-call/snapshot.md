@@ -277,13 +277,13 @@ console.log({p(){return 42}}.p());console.log({a(x){return x*2},b:1}.a(3));var x
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(42),console.log(6),console.log((console.log("side"),"effect")),console.log("statements"),console.log(8),console.log({a(){return typeof this}}.a()),console.log({a(){return arguments.length}}.a(1,2)),console.log({__proto__:{x:"base"},a(){return super.x}}.a());var kept={a:()=>1}.a;console.log(kept(),kept());
+console.log(42);console.log(6);console.log((console.log("side"),"effect"));console.log("statements");console.log(8);console.log({a(){return typeof this}}.a());console.log({a(){return arguments.length}}.a(1,2));console.log({__proto__:{x:"base"},a(){return super.x}}.a());var kept={a:()=>1}.a;console.log(kept(),kept());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(42),console.log(6);var x=(console.log("side"),"effect");console.log(x),console.log("statements");var moved={twice:n=>n+n};console.log(moved.twice(4)),console.log({a(){return typeof this}}.a()),console.log({a(){return arguments.length}}.a(1,2));var base={x:"base"},child={__proto__:base,a(){return super.x}};console.log(child.a());var kept={a:()=>1};console.log(kept.a(),kept.a());
+console.log(42);console.log(6);var x=(console.log("side"),"effect");console.log(x);console.log("statements");var moved={twice:n=>n+n};console.log(moved.twice(4));console.log({a(){return typeof this}}.a());console.log({a(){return arguments.length}}.a(1,2));var base={x:"base"},child={__proto__:base,a(){return super.x}};console.log(child.a());var kept={a:()=>1};console.log(kept.a(),kept.a());
 ```
 
 ## prints {"mode":"copy"}: code

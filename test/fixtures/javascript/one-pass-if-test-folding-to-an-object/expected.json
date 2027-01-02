@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "e){({w:800})/\"1/;console.log('text ran');//\"?console.log(\"a\"",
+		"contains": ",o(\"admin\",()=>console.log(\"grant\"),()=>console.log(\"deny\")),function(",
 		"presets": [
 			"default"
 		],

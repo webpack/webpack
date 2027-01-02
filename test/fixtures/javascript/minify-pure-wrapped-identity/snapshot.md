@@ -191,7 +191,7 @@ function same(value){return value}function sameOfRest(...values){return values[0
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"passes":3,"pure_getters":true,"unsafe_arrows":true,"unsafe_methods":true},"ecma":2020,"mangle":{"toplevel":true},"toplevel":true}: code
 
 ```
-function n(n){return n}let a=n=>{try{n()}catch(n){say(n.name)}};a(()=>function(...n){return n[0]}(given)()),a(()=>n(function(n){return()=>say(`made`,n)}(say))()),a(()=>n(say)()),a(()=>n(async function(){}(say))()),a(()=>n(say(given,2))()),a(()=>n(n(()=>{})())(say)()),a(()=>n(()=>{})()),a(()=>say((void say)(say))),n(()=>{})();
+function n(n){return n}let a=n=>{try{n()}catch(n){say(n.name)}};a(()=>function(...n){return n[0]}(given)());a(()=>n(function(n){return()=>say(`made`,n)}(say))());a(()=>n(say)());a(()=>n(async function(){}(say))());a(()=>n(say(given,2))());a(()=>n(n(()=>{})())(say)());a(()=>n(()=>{})());a(()=>say((void say)(say)));n(()=>{})();
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2},"mangle":{"toplevel":true},"toplevel":true,"format":{"comments":"all"}}: code

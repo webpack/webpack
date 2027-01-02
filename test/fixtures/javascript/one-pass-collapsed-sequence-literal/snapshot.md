@@ -185,7 +185,7 @@ console.log(3),console.log(!0),console.log("2.0"),console.log(2),console.log("st
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function added(a,b){return b+1}function negated(a,b){return!b}function fixed(a,b){return b.toFixed(1)}function measured(a,b){return b.length}function kind(a,b){return typeof(a=b)}console.log(added(1,2)),console.log(negated(1,0)),console.log(fixed(1,2)),console.log(measured(1,"ab")),console.log(kind(1,"s"));
+function added(a,b){return b+1}function negated(a,b){return!b}function fixed(a,b){return b.toFixed(1)}function measured(a,b){return b.length}function kind(a,b){return typeof(a=b)}console.log(added(1,2));console.log(negated(1,0));console.log(fixed(1,2));console.log(measured(1,"ab"));console.log(kind(1,"s"));
 ```
 
 ## prints {"mode":"copy"}: code

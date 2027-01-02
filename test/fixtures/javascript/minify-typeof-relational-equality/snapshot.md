@@ -127,7 +127,7 @@ var value=1e3;var missing;console.log("defined",false===typeof value>"u");consol
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var value=1e3,missing;console.log("defined",value!==void 0),console.log("undefined",missing===void 0),console.log("reversed",value!==void 0),console.log("before",value!==void 0),console.log("negated",(value??16)!==(value===void 0)),console.log("outer",1+(value===void 0)),console.log("undeclared","u"<typeof absent);
+var value=1e3,missing;console.log("defined",value!==void 0);console.log("undefined",missing===void 0);console.log("reversed",value!==void 0);console.log("before",value!==void 0);console.log("negated",(value??16)!==(value===void 0));console.log("outer",1+(value===void 0));console.log("undeclared","u"<typeof absent);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true,"toplevel":true}: code

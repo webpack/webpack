@@ -104,13 +104,19 @@ function guarded(n){while(n++<4){debugger;if(n===2){if(true)break;console.log("u
 ## prints {"mode":"minify","ecma":2020,"mangle":false}: code
 
 ```
-function guarded(n){for(;n++<4&&n!==2;);return n}function leading(n){for(;console.log(`visit`,n),++n!==3;);return n}console.log(guarded(0),leading(0));
+function guarded(n){for(;n++<4&&2!==n;);return n}function leading(n){for(;console.log(`visit`,n),++n!==3;);return n}console.log(guarded(0),leading(0));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"mangle":true}: code
 
 ```
-function guarded(e){for(;e++<4&&e!==2;);return e}function leading(e){for(;console.log(`visit`,e),++e!==3;);return e}console.log(guarded(0),leading(0));
+function guarded(e){for(;e++<4&&2!==e;);return e}function leading(e){for(;console.log(`visit`,e),++e!==3;);return e}console.log(guarded(0),leading(0));
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function guarded(n){for(;n++<4&&2!==n;);return n}function leading(n){for(;console.log(`visit`,n),++n!==3;);return n}console.log(guarded(0),leading(0));
 ```
 
 ## prints {"mode":"copy"}: code
@@ -132,10 +138,4 @@ function leading(n) {
 }
 console.log(guarded(0), leading(0));
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
-
-```
-function guarded(n){for(;n++<4&&n!==2;);return n}function leading(n){for(;console.log(`visit`,n),++n!==3;);return n}console.log(guarded(0),leading(0));
 ```

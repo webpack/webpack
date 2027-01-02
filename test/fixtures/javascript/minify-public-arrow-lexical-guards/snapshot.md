@@ -258,7 +258,7 @@ let mutable=1;const read=()=>mutable;console.log(read(),read.name,read.length);m
 ## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-let mutable=1;const read=()=>mutable;function callInAnotherScope(){return read()}console.log(mutable,read.name,read.length),mutable=2,console.log(mutable),console.log(read(),99),console.log(callInAnotherScope());var trace=[];console.log(read(trace.push(`extra`)),trace.join(`,`));try{new read}catch(e){console.log(e.name)}const early=()=>later;try{console.log(early())}catch(e){console.log(e.name)}let later=7;console.log(later);const withDefault=(e=trace.push(`default`))=>mutable;console.log(withDefault(),trace.join(`,`));const record={get value(){return trace.push(`get`),8}},member=()=>record.value;console.log(member(),trace.join(`,`));
+let mutable=1;const read=()=>mutable;function callInAnotherScope(){return read()}console.log(mutable,read.name,read.length);mutable=2;console.log(mutable);console.log(read(),99);console.log(callInAnotherScope());var trace=[];console.log(read(trace.push(`extra`)),trace.join(`,`));try{new read}catch(e){console.log(e.name)}const early=()=>later;try{console.log(early())}catch(e){console.log(e.name)}let later=7;console.log(later);const withDefault=(e=trace.push(`default`))=>mutable;console.log(withDefault(),trace.join(`,`));const record={get value(){return trace.push(`get`),8}},member=()=>record.value;console.log(member(),trace.join(`,`));
 ```
 
 ## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"module":false,"ecma":2020}: code

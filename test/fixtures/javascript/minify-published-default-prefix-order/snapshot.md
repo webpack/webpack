@@ -163,7 +163,7 @@ function n(){console.log("number prefix");return 2}function s(){console.log("str
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015}: code
 
 ```
-function n(){return console.log(`number prefix`),2}function s(){return console.log(`string prefix`),`tail`}console.log(`later`,function(a=b+n(),b=0){return a}),console.log(`self`,function(a=a+s()){return a}),console.log(`nested`,function(a=b+n(),b=0){return a}),console.log(`right`,function(a=s()+b,b=0){return a}),console.log(`earlier`,function(b=1,a=b+n()){return a});
+function n(){return console.log(`number prefix`),2}function s(){return console.log(`string prefix`),`tail`}console.log(`later`,function(a=b+n(),b=0){return a});console.log(`self`,function(a=a+s()){return a});console.log(`nested`,function(a=b+n(),b=0){return a});console.log(`right`,function(a=s()+b,b=0){return a});console.log(`earlier`,function(b=1,a=b+n()){return a});
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{},"mangle":false}: code

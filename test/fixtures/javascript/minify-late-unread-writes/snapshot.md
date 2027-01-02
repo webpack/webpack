@@ -249,19 +249,19 @@ var log=[];var list=[1];(function(){try{}catch(error){var value}switch(0){case v
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],list=[1];!function(){list[0]}();function effects(){log.push("effect"),log.push("after")}function compound(){return"compound"}function deadZone(given){let write=()=>{late=given};try{write()}catch(error){log.push(error.name)}let late;write()}effects(),deadZone(1),console.log(log.join(),compound());function joined(){log.push("first"),log.push("declared"),log.push("last")}function cased(kind){return kind===0?"zero":"other"}joined(),console.log(log.join(),cased(0),cased(1));
+var log=[],list=[1];!function(){list[0]}();function effects(){log.push("effect");log.push("after")}function compound(){return"compound"}function deadZone(given){let write=()=>{late=given};try{write()}catch(error){log.push(error.name)}let late;write()}effects();deadZone(1);console.log(log.join(),compound());function joined(){log.push("first");log.push("declared");log.push("last")}function cased(kind){return kind===0?"zero":"other"}joined();console.log(log.join(),cased(0),cased(1));
 ```
 
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code
 
 ```
-var log=[],list=[1];!function(){list[0]}();function effects(){log.push("effect"),log.push("after")}function compound(){return"compound"}function deadZone(given){let write=()=>{late=given};try{write()}catch(error){log.push(error.name)}let late;write()}effects(),deadZone(1),console.log(log.join(),compound());function joined(){log.push("first"),log.push("declared"),log.push("last")}function cased(kind){return kind===0?"zero":"other"}joined(),console.log(log.join(),cased(0),cased(1));
+var log=[],list=[1];!function(){list[0]}();function effects(){log.push("effect");log.push("after")}function compound(){return"compound"}function deadZone(given){let write=()=>{late=given};try{write()}catch(error){log.push(error.name)}let late;write()}effects();deadZone(1);console.log(log.join(),compound());function joined(){log.push("first");log.push("declared");log.push("last")}function cased(kind){return kind===0?"zero":"other"}joined();console.log(log.join(),cased(0),cased(1));
 ```
 
 ## prints {"mode":"minify","compress":{"keepClassnames":true,"keepFnames":true},"mangle":false}: code
 
 ```
-var log=[],list=[1];!function(){list[0]}();function effects(){log.push("effect"),log.push("after")}function compound(){return"compound"}function deadZone(given){let write=()=>{late=given};try{write()}catch(error){log.push(error.name)}let late;write()}effects(),deadZone(1),console.log(log.join(),compound());function joined(){log.push("first"),log.push("declared"),log.push("last")}function cased(kind){return kind===0?"zero":"other"}joined(),console.log(log.join(),cased(0),cased(1));
+var log=[],list=[1];!function(){list[0]}();function effects(){log.push("effect");log.push("after")}function compound(){return"compound"}function deadZone(given){let write=()=>{late=given};try{write()}catch(error){log.push(error.name)}let late;write()}effects();deadZone(1);console.log(log.join(),compound());function joined(){log.push("first");log.push("declared");log.push("last")}function cased(kind){return kind===0?"zero":"other"}joined();console.log(log.join(),cased(0),cased(1));
 ```
 
 ## prints {"mode":"copy"}: code

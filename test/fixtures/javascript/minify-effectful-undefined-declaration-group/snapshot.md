@@ -169,13 +169,19 @@ function joined(object,target){const voided=void object.first;const equal=object
 ## prints {"mode":"minify","module":false,"mangle":false}: code
 
 ```
-function joined(object,target){let voided=void object.first,equal=object.second===void 0;return target.send({voided:voided,equal:equal})}function alone(object,target){return object.first,target.send(void 0)}var object={get first(){return console.log("first"),1},get second(){return console.log("second"),2}},target={get send(){return console.log("callee"),function(value){console.log(JSON.stringify(value))}}};joined(object,target),alone(object,target);
+function joined(object,target){let voided=void object.first,equal=void 0===object.second;return target.send({voided:voided,equal:equal})}function alone(object,target){return object.first,target.send(void 0)}var object={get first(){return console.log("first"),1},get second(){return console.log("second"),2}},target={get send(){return console.log("callee"),function(value){console.log(JSON.stringify(value))}}};joined(object,target),alone(object,target);
 ```
 
 ## prints {"mode":"minify","module":false,"mangle":true}: code
 
 ```
 function joined(e,t){let o=void e.first,n=e.second===void 0;return t.send({voided:o,equal:n})}function alone(e,t){return e.first,t.send(void 0)}var object={get first(){return console.log("first"),1},get second(){return console.log("second"),2}},target={get send(){return console.log("callee"),function(e){console.log(JSON.stringify(e))}}};joined(object,target),alone(object,target);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
+
+```
+function joined(object,target){let voided=void object.first,equal=void 0===object.second;return target.send({voided:voided,equal:equal})}function alone(object,target){return object.first,target.send(void 0)}var object={get first(){return console.log("first"),1},get second(){return console.log("second"),2}},target={get send(){return console.log("callee"),function(value){console.log(JSON.stringify(value))}}};joined(object,target),alone(object,target);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -203,10 +209,4 @@ var target = {
 joined(object, target);
 alone(object, target);
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
-
-```
-function joined(object,target){let voided=void object.first,equal=object.second===void 0;return target.send({voided:voided,equal:equal})}function alone(object,target){return object.first,target.send(void 0)}var object={get first(){return console.log("first"),1},get second(){return console.log("second"),2}},target={get send(){return console.log("callee"),function(value){console.log(JSON.stringify(value))}}};joined(object,target),alone(object,target);
 ```

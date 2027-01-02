@@ -78,7 +78,7 @@ Program[0,149] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-!function(){init(function(){});function n(n){return n==="transition"?1:n==="transition1"?2:"transition"}window.g=n,window.h=n}();
+!function(){init(function(){});function n(n){return"transition"!==n?"transition1"!==n?"transition":2:1}window.g=n,window.h=n}();
 ```
 
 ## prints {"mode":"copy"}: code

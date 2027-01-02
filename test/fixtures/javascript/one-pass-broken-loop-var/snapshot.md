@@ -212,7 +212,7 @@ L1:for(var x=0;x<3;x++){break L1;L2:for(var y=0;y<2;y++){break L2}}console.log(x
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var x=0,y,b,c,q;console.log(x,y),console.log(0,b,c),console.log(function(){"use strict";return[1,void 0]}()),console.log("test"),console.log(0,q),console.log(7,0);
+var x=0,y,b,c,q;console.log(x,y);console.log(0,b,c);console.log(function(){"use strict";return[1,void 0]}());console.log("test");console.log(0,q);console.log(7,0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

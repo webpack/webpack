@@ -78,7 +78,7 @@ const truthy=value=>Boolean(value);const compared=value=>Boolean(value>1);const 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const truthy=value=>!!value,compared=value=>value>1,object=()=>!0;console.log(truthy(0),truthy("a"),compared(2),compared(0),object());
+const truthy=value=>!!value,compared=value=>1<value,object=()=>!0;console.log(truthy(0),truthy("a"),compared(2),compared(0),object());
 ```
 
 ## prints {"mode":"copy"}: code

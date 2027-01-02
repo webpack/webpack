@@ -129,7 +129,7 @@ throws: 'with' in strict mode (20:0)
 ## prints {"mode":"minify","sourceType":"script","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-var given=100;say(given??`none`),say(given.missing??`none`),function(){var held;say((held=given)==null?void 0:held.length)}(),say(RegExp(`/`).source??`none`);with({given:1})say(given);
+var given=100;say(given??`none`);say(given.missing??`none`);(function(){var held;say((held=given)==null?void 0:held.length)})();say(RegExp(`/`).source??`none`);with({given:1})say(given);
 ```
 
 ## prints {"mode":"minify","sourceType":"script","compress":{"passes":2,"ecma":2020},"ecma":2020,"mangle":true}: code
@@ -141,5 +141,5 @@ var given=100;say(given??`none`),say(given.missing??`none`),function(){var n;say
 ## prints {"mode":"minify","sourceType":"script","compress":{"unsafe":true,"passes":2,"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-var given=100;say(given??`none`),say(given.missing??`none`),function(){var held;say((held=given)==null?void 0:held.length)}(),say(RegExp(`/`).source??`none`);with({given:1})say(given);
+var given=100;say(given??`none`);say(given.missing??`none`);(function(){var held;say((held=given)==null?void 0:held.length)})();say(RegExp(`/`).source??`none`);with({given:1})say(given);
 ```

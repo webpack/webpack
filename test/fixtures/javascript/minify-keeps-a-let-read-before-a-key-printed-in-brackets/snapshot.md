@@ -47,7 +47,7 @@ throws: The keyword 'let' is reserved (1:1)
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"script"}: code
 
 ```
-(let)[void 0],obj[void 0](),let[void 0],let.default,let.default,let.foo;
+(let)[void 0];obj[void 0]();(let)[void 0];let.default;let.default;let.foo;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"format":{"ie8":true},"sourceType":"script"}: code

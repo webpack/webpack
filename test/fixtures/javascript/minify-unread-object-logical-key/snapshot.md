@@ -133,13 +133,13 @@ var log=[],a=0,b="b";console.log("key"),a||log.push(3);var held={[a||"kept"]:7};
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];console.log("key"),log.push(3),console.log(log,JSON.stringify({kept:7}));
+var log=[];console.log("key");log.push(3);console.log(log,JSON.stringify({kept:7}));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-var a=[];console.log("key"),a.push(3),console.log(a,JSON.stringify({kept:7}));
+var a=[];console.log("key");a.push(3);console.log(a,JSON.stringify({kept:7}));
 ```
 
 ## prints {"mode":"copy"}: code

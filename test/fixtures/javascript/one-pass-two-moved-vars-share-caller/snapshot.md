@@ -117,7 +117,13 @@ function f(){var q=String(Math.random()<2);console.log(q,q)}function h(){var r=S
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function o(o){var n=String(Math.random()<2);console.log(n,n);var r=String(Math.random()>2);return console.log(r,r),console.log(o,o),o}console.log(o("A")),console.log(o("B"));
+function o(o){var n=String(2>Math.random());console.log(n,n);var r=String(2<Math.random());return console.log(r,r),console.log(o,o),o}console.log(o("A")),console.log(o("B"));
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
+
+```
+function o(o){var n=String(2>Math.random());console.log(n,n);var r=String(2<Math.random());return console.log(r,r),console.log(o,o),o}console.log(o("A")),console.log(o("B"));
 ```
 
 ## prints {"mode":"copy"}: code
@@ -140,10 +146,4 @@ function g(a) {
 console.log(g("A"));
 console.log(g("B"));
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
-
-```
-function o(o){var n=String(Math.random()<2);console.log(n,n);var r=String(Math.random()>2);return console.log(r,r),console.log(o,o),o}console.log(o("A")),console.log(o("B"));
 ```

@@ -259,7 +259,7 @@ let n=[],o=o=>(n.push(o),o%3);for(let t of[function(n,t){n?o(1):(o(2),t&&o(3))},
 ## prints {"mode":"minify","sourceType":"script","compress":{"conditionals":false},"mangle":false}: code
 
 ```
-const log=[],note=value=>(log.push(value),value%3);function branch(a,b){if(a)note(1);else note(2),b&&note(3)}function named(a,b){if(a)note(4);else b&&note(5)}function loop(a){if(a)note(6);else for(let i=0;i<2;i++)note(7)}function label(a){a&&(note(8),note(9))}for(let run of[branch,named,loop,label])run(0,1),run(1,1),run(0,0),log.push("|");console.log(log.join(""));
+const log=[],note=value=>(log.push(value),value%3);function branch(a,b){if(a)note(1);else note(2),b&&note(3)}function named(a,b){if(a)note(4);else b&&note(5)}function loop(a){if(a)note(6);else for(let i=0;2>i;i++)note(7)}function label(a){a&&(note(8),note(9))}for(let run of[branch,named,loop,label])run(0,1),run(1,1),run(0,0),log.push("|");console.log(log.join(""));
 ```
 
 ## prints {"mode":"copy"}: code

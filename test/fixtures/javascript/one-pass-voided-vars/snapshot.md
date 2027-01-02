@@ -201,7 +201,7 @@ function read(){return["undefined",{none:void 0}]}function shorthand(){return{no
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-function read(){return["undefined",{none:void 0}]}function shorthand(){return{none:void 0}}function deletesNamed(){return!1}function nested(){function read(){}return read()}function kept(){var pattern,often,head;return[pattern]=[1],[!1,pattern,head,often,often,often]}console.log("PASS"),console.log(JSON.stringify(read())),console.log("none"in shorthand()),console.log(deletesNamed()),console.log(nested()),console.log(kept().join());try{(void 0).x}catch(error){console.log(error instanceof TypeError)}
+function read(){return["undefined",{none:void 0}]}function shorthand(){return{none:void 0}}function deletesNamed(){return!1}function nested(){function read(){}return read()}function kept(){var pattern,often,head;return[pattern]=[1],[!1,pattern,head,often,often,often]}console.log("PASS");console.log(JSON.stringify(read()));console.log("none"in shorthand());console.log(deletesNamed());console.log(nested());console.log(kept().join());try{(void 0).x}catch(error){console.log(error instanceof TypeError)}
 ```
 
 ## prints {"mode":"minify","ecma":2015,"compress":{},"mangle":false}: code

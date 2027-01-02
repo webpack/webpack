@@ -151,7 +151,7 @@ function settle(run){try{return run()}catch(error){const describe=()=>{let text;
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function settle(run){try{return run()}catch(error){return`failed: ${error.message}`}}function early(){try{throw Error("early")}catch(error){try{report()}catch(inner){console.log(inner.name)}let report=()=>console.log(error.message)}}console.log(settle(()=>1)),console.log(settle(()=>{throw Error("boom")})),early();
+function settle(run){try{return run()}catch(error){return`failed: ${error.message}`}}function early(){try{throw Error("early")}catch(error){try{report()}catch(inner){console.log(inner.name)}let report=()=>console.log(error.message)}}console.log(settle(()=>1));console.log(settle(()=>{throw Error("boom")}));early();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code

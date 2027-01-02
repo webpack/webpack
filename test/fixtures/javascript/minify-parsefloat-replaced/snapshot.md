@@ -62,7 +62,7 @@ var savedParseFloat=parseFloat;parseFloat=function(value){console.log("override"
 ## prints {"mode":"minify","compress":{"ecma":2020},"mangle":true,"ecma":2020}: code
 
 ```
-var savedParseFloat=parseFloat;parseFloat=function(a){return console.log(`override`,a),41},console.log(parseFloat(`3.333333333333333333333333`)),parseFloat=savedParseFloat;
+var savedParseFloat=parseFloat;parseFloat=function(a){return console.log(`override`,a),41};console.log(parseFloat(`3.333333333333333333333333`));parseFloat=savedParseFloat;
 ```
 
 ## prints {"mode":"copy"}: code

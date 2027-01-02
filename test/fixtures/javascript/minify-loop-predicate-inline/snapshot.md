@@ -95,7 +95,7 @@ function visit(keys,entries,enabled){for(const key of keys){if(available(key))co
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true}: code
 
 ```
-function visit(keys,entries,enabled){for(let key of keys)enabled&&entries[key].value!==void 0&&console.log("available",key)}visit(["a","b"],{a:{value:1},b:{}},!0),visit(["missing"],{},!1);
+function visit(keys,entries,enabled){for(let key of keys)enabled&&void 0!==entries[key].value&&console.log("available",key)}visit(["a","b"],{a:{value:1},b:{}},!0),visit(["missing"],{},!1);
 ```
 
 ## prints {"mode":"copy"}: code

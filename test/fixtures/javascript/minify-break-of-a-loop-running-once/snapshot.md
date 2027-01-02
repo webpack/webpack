@@ -95,13 +95,13 @@ var log=[];function once(skip){do{if(skip)break;log.push("ran")}while(false)}fun
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function once(skip){skip||log.push("ran")}function viaAlias(){return eval?.("typeof log")}once(0),once(1),log.push(viaAlias()),console.log(log.join());
+var log=[];function once(skip){skip||log.push("ran")}function viaAlias(){return eval?.("typeof log")}once(0);once(1);log.push(viaAlias());console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function once(skip){skip||log.push(`ran`)}function viaAlias(){return eval?.(`typeof log`)}once(0),once(1),log.push(viaAlias()),console.log(log.join());
+var log=[];function once(skip){skip||log.push(`ran`)}function viaAlias(){return eval?.(`typeof log`)}once(0);once(1);log.push(viaAlias());console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

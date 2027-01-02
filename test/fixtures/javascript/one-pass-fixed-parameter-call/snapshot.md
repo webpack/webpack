@@ -125,7 +125,7 @@ console.items={0:"first",1:"last",length:2,eq:function(jqLite,index){"use strict
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.items={0:"first",1:"last",length:2,eq:function(jqLite,index){"use strict";return jqLite(index>=0?this[index]:this[this.length+index])}},console.log(console.items.eq(function(value){return console.log("call",value),value},{valueOf:function(){return console.log("convert"),0}}));
+console.items={0:"first",1:"last",length:2,eq:function(jqLite,index){"use strict";return jqLite(0<=index?this[index]:this[this.length+index])}},console.log(console.items.eq(function(value){return console.log("call",value),value},{valueOf:function(){return console.log("convert"),0}}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code

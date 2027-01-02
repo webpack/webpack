@@ -277,7 +277,7 @@ function last(b){var a=5,a=1,a=3;return-a+b}console.log([1,2].map(last));functio
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log([1,2].map(function(b){return-3+b})),console.log(["x","y"].map(function(x){return x}));var calls=0;console.log(["late","later"].map(function(x){return calls++,x+"!"}),calls),console.log([0,1].map(function(flag){var a=1,a=2;if(flag)a=3;return a})),console.log([1,2].map(function(x){var a=x,a=a+1;return a})),console.log([function(f){return f()},function(f){return f()+1}].map(function(g){var a=1,f=function(){return a},a=2;return g(f)+g(f)}));
+console.log([1,2].map(function(b){return-3+b}));console.log(["x","y"].map(function(x){return x}));var calls=0;console.log(["late","later"].map(function(x){return calls++,x+"!"}),calls);console.log([0,1].map(function(flag){var a=1,a=2;if(flag)a=3;return a}));console.log([1,2].map(function(x){var a=x,a=a+1;return a}));console.log([function(f){return f()},function(f){return f()+1}].map(function(g){var a=1,f=function(){return a},a=2;return g(f)+g(f)}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

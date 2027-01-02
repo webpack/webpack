@@ -145,7 +145,7 @@ var o={o:1,D:3,4:"four",i:{m:5}};o.A=o.o+1,o.G=6,console.log(o.o,o.D,o[4],o.i.m,
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"only_annotated":true,"cache":{"props":{}}}}}: code
 
 ```
-var o={zAlpha:1,zGamma:3,4:"four",zNested:{zDeep:5}};o.zDelta=o.zAlpha+1,o.zEpsilon=6,console.log(o.zAlpha,o.zGamma,o[4],o.zNested.zDeep,o.zDelta,o.zEpsilon,"zDelta"in o,"zZeta"in o);
+var o={zAlpha:1,zGamma:3,4:"four",zNested:{zDeep:5}};o.zDelta=o.zAlpha+1;o.zEpsilon=6;console.log(o.zAlpha,o.zGamma,o[4],o.zNested.zDeep,o.zDelta,o.zEpsilon,"zDelta"in o,"zZeta"in o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{"props":{}}}}}: code
@@ -181,7 +181,7 @@ var o={zAlpha:1,o:3,4:"four",D:{i:5}};o.m=o.zAlpha+1,o.A=6,console.log(o.zAlpha,
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":{"regexp":"^_"},"cache":{}}}}: code
 
 ```
-var o={zAlpha:1,zGamma:3,4:"four",zNested:{zDeep:5}};o.zDelta=o.zAlpha+1,o.zEpsilon=6,console.log(o.zAlpha,o.zGamma,o[4],o.zNested.zDeep,o.zDelta,o.zEpsilon,"zDelta"in o,"zZeta"in o);
+var o={zAlpha:1,zGamma:3,4:"four",zNested:{zDeep:5}};o.zDelta=o.zAlpha+1;o.zEpsilon=6;console.log(o.zAlpha,o.zGamma,o[4],o.zNested.zDeep,o.zDelta,o.zEpsilon,"zDelta"in o,"zZeta"in o);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":"^(zAlpha|zLit|zValue)$","cache":{}}}}: code

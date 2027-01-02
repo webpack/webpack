@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "t=e(\"joins\")(1),o=t(2),t(3),[o,o,s=t(4),s])),console.log((a=e(\"opensAp",
+		"contains": "t=e(\"joins\")(1),o=t(2),t(3),[o,o,s=t(4),s]));console.log((a=e(\"opensAp",
 		"presets": [
 			"default"
 		],

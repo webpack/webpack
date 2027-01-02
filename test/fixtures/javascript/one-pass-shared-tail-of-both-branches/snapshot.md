@@ -307,7 +307,7 @@ var target={};function typeOf(value){return target.helper=typeOf="function"==typ
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var target={};function typeOf(e){return target.helper=typeOf="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e===null?"null":typeof e},target.helper.default=target.helper,target.helper.__esModule=!0,typeOf(e)}function pick(e,l){return l.push(e?"a":"b"),l.length}function declared(e){if(e)return e+1;var l=0;return l}function scoped(e,l){l.push(e?"x":"y")}var log=[];scoped(!0,log),scoped(!1,log),console.log(declared(1),declared(0)),console.log(typeOf(1),target.helper.__esModule,pick(1,log),pick(0,log),log);
+var target={};function typeOf(e){return target.helper=typeOf="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e===null?"null":typeof e},target.helper.default=target.helper,target.helper.__esModule=!0,typeOf(e)}function pick(e,l){return l.push(e?"a":"b"),l.length}function declared(e){if(e)return e+1;var l=0;return l}function scoped(e,l){l.push(e?"x":"y")}var log=[];scoped(!0,log);scoped(!1,log);console.log(declared(1),declared(0));console.log(typeOf(1),target.helper.__esModule,pick(1,log),pick(0,log),log);
 ```
 
 ## prints {"mode":"copy"}: code

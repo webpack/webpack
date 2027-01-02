@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!function(){e.another++}(console.heritage)}catch(e){console.log(e.name",
+		"contains": ",this.k=t()?1:2,console.log(this.k)}}class s extends r{constructor(){t",
 		"presets": [
 			"default"
 		],

@@ -226,7 +226,7 @@ const log=[];const call=value=>(log.push(value),value);function defaulted(name,n
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const log=[],call=value=>(log.push(value),value);function defaulted(name,noMinify){let path=`${name}/a`;return noMinify||(path+="-min"),path+".js"}function skips(map,key){for(let name in map)name!==key&&(map[name]&&key?call(name):key!==void 0&&call(key))}function either(first,second){return!first&&second!==2||call("either"),second}function unread(test){test&&call(test)}console.log(defaulted("x"),defaulted("x",1)),skips({a:1,b:0,c:1},"a"),skips({a:1}),either(0,2),either(0,1),either(1,1),unread(0),unread(3),console.log(log.join());
+const log=[],call=value=>(log.push(value),value);function defaulted(name,noMinify){let path=`${name}/a`;return noMinify||(path+="-min"),path+".js"}function skips(map,key){for(let name in map)name!==key&&(map[name]&&key?call(name):void 0!==key&&call(key))}function either(first,second){return!first&&second!==2||call("either"),second}function unread(test){test&&call(test)}console.log(defaulted("x"),defaulted("x",1)),skips({a:1,b:0,c:1},"a"),skips({a:1}),either(0,2),either(0,1),either(1,1),unread(0),unread(3),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

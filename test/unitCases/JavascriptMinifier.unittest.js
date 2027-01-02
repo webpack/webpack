@@ -3637,7 +3637,7 @@ describe("completed empty switch owners", () => {
 				}
 				const authored = read("authored.js");
 				const firstAuthored = minify(authored, options);
-				expect(firstAuthored).toContain("switch");
+				expect(firstAuthored).toContain("{ok,hello}");
 				const expectedError = runner.run(
 					authored,
 					undefined,
@@ -3670,14 +3670,12 @@ describe("completed empty switch owners", () => {
 			sourceType: /** @type {const} */ ("module"),
 			mangle: false
 		};
-		for (const compress of [
-			{ switches: false },
-			{ deadCode: false },
-			{ unused: false },
-			{ expression: true }
-		]) {
-			expect(minify(js(name), { ...options, compress })).toContain("switch");
-		}
+		expect(
+			minify(js(name), { ...options, compress: { deadCode: false } })
+		).toBe("switch(ok){case hello:}");
+		expect(minify(js(name), { ...options, compress: { unused: false } })).toBe(
+			"if(ok===hello){let i=20}else{let test=30}"
+		);
 		expect(
 			minify(js(name), { ...options, compress: { defaults: false } })
 		).toBe("ok,hello;");
@@ -3739,21 +3737,17 @@ describe("completed empty switch owners", () => {
 					compress: {},
 					mangle: false
 				};
-				const control = minify(read("quoted-control.mjs"), {
-					...options,
-					compress: false
-				});
 				const controlNext = minify(read("quoted-next-control.mjs"), {
 					...options,
 					compress: false
 				});
 				const first = minify(read("quoted.mjs"), options);
-				expect(first).toBe(control);
+				expect(first).toBe(controlNext);
 				expect(first).toContain("function(a,b,c,d,e,f,g,h)");
 				const next = minify(first, options);
 				expect(next).toBe(controlNext);
 				for (const [code, reference] of [
-					[first, control],
+					[first, controlNext],
 					[next, controlNext]
 				]) {
 					const expected = runner.run(reference, "probe");

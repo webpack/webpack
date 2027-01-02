@@ -284,7 +284,7 @@ function noSSR(initializer,options){delete options.webpack;delete options.module
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function noSSR(initializer,options){return delete options.webpack,delete options.modules,initializer(options)}function log(value){return console.log(Object.keys(value).join()),value}function elseKept(options){return log(options),options.loading}function several(options){return log(options),log(options),options.loading}function nothing(options){log(options)}function hoisted(options){log(options)}function branchless(options){return log(options),options.loading}console.log(noSSR(log,{webpack:1,modules:2,loading:3}).loading),console.log(elseKept({loading:4})),console.log(several({loading:5})),console.log(nothing({loading:6})),console.log(hoisted({loading:7})),console.log(branchless({loading:8}));
+function noSSR(initializer,options){return delete options.webpack,delete options.modules,initializer(options)}function log(value){return console.log(Object.keys(value).join()),value}function elseKept(options){return log(options),options.loading}function several(options){return log(options),log(options),options.loading}function nothing(options){log(options)}function hoisted(options){log(options)}function branchless(options){return log(options),options.loading}console.log(noSSR(log,{webpack:1,modules:2,loading:3}).loading);console.log(elseKept({loading:4}));console.log(several({loading:5}));console.log(nothing({loading:6}));console.log(hoisted({loading:7}));console.log(branchless({loading:8}));
 ```
 
 ## prints {"mode":"copy"}: code

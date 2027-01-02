@@ -278,7 +278,7 @@ const log=[];const read=value=>(log.push(typeof value),value);function walk(node
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-const log=[],read=n=>(log.push(typeof n),n);function walk(n){for(;;){for(;n.sibling===null;){if(n.parent===null||n.tag===5)return n.tag;n=n.parent}if((n=n.sibling).tag!==5&&n.tag!==6&&n.tag!==18)return-1}}function order(n,e){let o=3;for(;0<o--;)read(n);for(;++o-2<0;)read(e);return[n.x>0,e.x<=1,read(n).x>0,n.y==="x",e.y===void 0,n.x!==void 0,e.z===void 0]}console.log(walk({tag:1,sibling:null,parent:{tag:2,sibling:{tag:5,sibling:null,parent:null}}})),console.log(order({x:1,y:"x"},{x:0}).join(),log.length),console.log("u"<typeof notDeclared,"u">typeof console);
+const log=[],read=n=>(log.push(typeof n),n);function walk(n){for(;;){for(;null===n.sibling;){if(null===n.parent||n.tag===5)return n.tag;n=n.parent}if((n=n.sibling).tag!==5&&n.tag!==6&&n.tag!==18)return-1}}function order(n,e){let o=3;for(;0<o--;)read(n);for(;++o-2<0;)read(e);return[n.x>0,e.x<=1,read(n).x>0,n.y==="x",e.y===void 0,n.x!==void 0,e.z===void 0]}console.log(walk({tag:1,sibling:null,parent:{tag:2,sibling:{tag:5,sibling:null,parent:null}}})),console.log(order({x:1,y:"x"},{x:0}).join(),log.length),console.log("u"<typeof notDeclared,"u">typeof console);
 ```
 
 ## prints {"mode":"copy"}: code

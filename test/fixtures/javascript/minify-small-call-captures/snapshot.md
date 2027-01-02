@@ -85,7 +85,7 @@ let value=7;function read(){return value}function nested(e){return[read(),e]}fun
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-let value=7;function read(){return value}function nested(value){return[read(),value]}function present(input){return input!==void 0}console.log(read(),nested(9),present(void 0),present({}));
+let value=7;function read(){return value}function nested(value){return[read(),value]}function present(input){return void 0!==input}console.log(read(),nested(9),present(void 0),present({}));
 ```
 
 ## prints {"mode":"copy"}: code

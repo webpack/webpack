@@ -267,13 +267,19 @@ function guarded(e){try{!function(){var o=e;e&&console.log(""+o,e,e);function o(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function guarded(item){try{!function(){var read=item;item&&console.log(""+read,item,item);function read(){}}(),console.log("after")}catch(error){console.log(error)}}guarded(1),guarded(0);function scoped(item){!function(){function read(){}for(var read=0;read<item;read++)console.log(read)}(),console.log(()=>1),console.log(item,item)}scoped(2),scoped(3);function held(item){var read=item;item&&console.log(""+read,item,item);function read(){}console.log("after")}held(1),held(0);var read=1;if(globalThis.missing)read=2;console.log(""+read,read);function read(){}
+function guarded(item){try{!function(){var read=item;item&&console.log(""+read,item,item);function read(){}}();console.log("after")}catch(error){console.log(error)}}guarded(1);guarded(0);function scoped(item){!function(){function read(){}for(var read=0;read<item;read++)console.log(read)}();console.log(()=>1);console.log(item,item)}scoped(2);scoped(3);function held(item){var read=item;item&&console.log(""+read,item,item);function read(){}console.log("after")}held(1);held(0);var read=1;if(globalThis.missing)read=2;console.log(""+read,read);function read(){}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(e){try{!function(){var o=e;e&&console.log(""+o,e,e);function o(){}}(),console.log("after")}catch(e){console.log(e)}}e(1),e(0);function o(e){!function(){function o(){}for(var o=0;o<e;o++)console.log(o)}(),console.log(()=>1),console.log(e,e)}o(2),o(3);function r(e){var o=e;e&&console.log(""+o,e,e);function o(){}console.log("after")}r(1),r(0);var t=1;if(globalThis.missing)t=2;console.log(""+t,t);function t(){}
+function e(e){try{!function(){var o=e;e&&console.log(""+o,e,e);function o(){}}();console.log("after")}catch(e){console.log(e)}}e(1);e(0);function o(e){!function(){function o(){}for(var o=0;o<e;o++)console.log(o)}();console.log(()=>1);console.log(e,e)}o(2);o(3);function r(e){var o=e;e&&console.log(""+o,e,e);function o(){}console.log("after")}r(1);r(0);var t=1;if(globalThis.missing)t=2;console.log(""+t,t);function t(){}
+```
+
+## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
+
+```
+function guarded(item){try{!function(){var read=item;item&&console.log(""+read,item,item);function read(){}}(),console.log("after")}catch(error){console.log(error)}}guarded(1),guarded(0);function scoped(item){!function(){function read(){}for(var read=0;read<item;read++)console.log(read)}(),console.log(()=>1),console.log(item,item)}scoped(2),scoped(3);function held(item){var read=item;item&&console.log(""+read,item,item);function read(){}console.log("after")}held(1),held(0),function(){var read=1;if(globalThis.missing)read=2;console.log(""+read,read);function read(){}}();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -324,10 +330,4 @@ held(0);
 	function read() {}
 })();
 
-```
-
-## prints {"mode":"minify","sourceType":"module","compress":{},"mangle":false}: code
-
-```
-function guarded(item){try{!function(){var read=item;item&&console.log(""+read,item,item);function read(){}}(),console.log("after")}catch(error){console.log(error)}}guarded(1),guarded(0);function scoped(item){!function(){function read(){}for(var read=0;read<item;read++)console.log(read)}(),console.log(()=>1),console.log(item,item)}scoped(2),scoped(3);function held(item){var read=item;item&&console.log(""+read,item,item);function read(){}console.log("after")}held(1),held(0),function(){var read=1;if(globalThis.missing)read=2;console.log(""+read,read);function read(){}}();
 ```

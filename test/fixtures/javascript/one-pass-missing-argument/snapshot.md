@@ -117,7 +117,7 @@ console.log(!0),console.log(!1),console.log(NaN),console.log(function(a){return 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-console.log(function(a){return!0}()),console.log(function(b){return!1}()),console.log(function(b){return NaN}()),console.log(function(a){return arguments.length+(a===void 0)}());
+console.log(function(a){return!0}());console.log(function(b){return!1}());console.log(function(b){return NaN}());console.log(function(a){return arguments.length+(a===void 0)}());
 ```
 
 ## prints {"mode":"copy"}: code

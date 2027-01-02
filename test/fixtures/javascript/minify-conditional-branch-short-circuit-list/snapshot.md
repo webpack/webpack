@@ -146,25 +146,25 @@ function run(useDefault,allErrors){if(useDefault){console.log("default")}else{co
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function run(useDefault,allErrors){useDefault?console.log("default"):(console.log("start"),allErrors||console.log("guard"),console.log("end"))}run(!0,!1),run(!1,!1),run(!1,!0);function withExit(test,stop){if(test)console.log("first");else{if(console.log("second"),stop)return;console.log("third")}console.log("after")}withExit(!1,!0),withExit(!1,!1);
+function run(useDefault,allErrors){useDefault?console.log("default"):(console.log("start"),allErrors||console.log("guard"),console.log("end"))}run(!0,!1);run(!1,!1);run(!1,!0);function withExit(test,stop){if(test)console.log("first");else{if(console.log("second"),stop)return;console.log("third")}console.log("after")}withExit(!1,!0);withExit(!1,!1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function run(e,l){e?console.log("default"):(console.log("start"),l||console.log("guard"),console.log("end"))}run(!0,!1),run(!1,!1),run(!1,!0);function withExit(e,l){if(e)console.log("first");else{if(console.log("second"),l)return;console.log("third")}console.log("after")}withExit(!1,!0),withExit(!1,!1);
+function run(e,l){e?console.log("default"):(console.log("start"),l||console.log("guard"),console.log("end"))}run(!0,!1);run(!1,!1);run(!1,!0);function withExit(e,l){if(e)console.log("first");else{if(console.log("second"),l)return;console.log("third")}console.log("after")}withExit(!1,!0);withExit(!1,!1);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function run(useDefault,allErrors){useDefault?console.log("default"):(console.log("start"),allErrors||console.log("guard"),console.log("end"))}run(!0,!1),run(!1,!1),run(!1,!0);function withExit(test,stop){if(test)console.log("first");else{if(console.log("second"),stop)return;console.log("third")}console.log("after")}withExit(!1,!0),withExit(!1,!1);
+function run(useDefault,allErrors){useDefault?console.log("default"):(console.log("start"),allErrors||console.log("guard"),console.log("end"))}run(!0,!1);run(!1,!1);run(!1,!0);function withExit(test,stop){if(test)console.log("first");else{if(console.log("second"),stop)return;console.log("third")}console.log("after")}withExit(!1,!0);withExit(!1,!1);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code
 
 ```
-function e(e,l){e?console.log("default"):(console.log("start"),l||console.log("guard"),console.log("end"))}e(!0,!1),e(!1,!1),e(!1,!0);function l(e,l){if(e)console.log("first");else{if(console.log("second"),l)return;console.log("third")}console.log("after")}l(!1,!0),l(!1,!1);
+function e(e,l){e?console.log("default"):(console.log("start"),l||console.log("guard"),console.log("end"))}e(!0,!1);e(!1,!1);e(!1,!0);function l(e,l){if(e)console.log("first");else{if(console.log("second"),l)return;console.log("third")}console.log("after")}l(!1,!0);l(!1,!1);
 ```
 
 ## prints {"mode":"copy"}: code

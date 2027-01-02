@@ -241,13 +241,13 @@ const one="PASS";var get=()=>{if(one)return one};{let one=get();console.log(one)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("PASS"),console.log(1),console.log({}.a),console.log(2),console.log("a"in{a:1});for(var looped=(()=>"a"in{a:1}),i=0;i<1;i++)console.log(looped());console.log(void 0);var kept=x=>{if(x)return 2};console.log(kept(0),kept(1));
+console.log("PASS");console.log(1);console.log({}.a);console.log(2);console.log("a"in{a:1});for(var looped=(()=>"a"in{a:1}),i=0;1>i;i++)console.log(looped());console.log(void 0);var kept=x=>{if(x)return 2};console.log(kept(0),kept(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-const one="PASS";var get=()=>one;console.log(get());var object=()=>({a:1});console.log(object().a);var member=()=>({}.a);console.log(member());var listed=()=>2;console.log(listed());var tested=x=>x in{a:1};console.log(tested("a"));for(var looped=(()=>"a"in{a:1}),i=0;i<1;i++)console.log(looped());var voided=()=>{};console.log(voided());var kept=x=>{if(x)return 2};console.log(kept(0),kept(1));
+const one="PASS";var get=()=>one;console.log(get());var object=()=>({a:1});console.log(object().a);var member=()=>({}.a);console.log(member());var listed=()=>2;console.log(listed());var tested=x=>x in{a:1};console.log(tested("a"));for(var looped=(()=>"a"in{a:1}),i=0;1>i;i++)console.log(looped());var voided=()=>{};console.log(voided());var kept=x=>{if(x)return 2};console.log(kept(0),kept(1));
 ```
 
 ## prints {"mode":"copy"}: code

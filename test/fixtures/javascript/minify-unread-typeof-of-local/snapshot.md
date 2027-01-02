@@ -142,7 +142,7 @@ function collapsed(callback){return"function"==typeof callback&&callback(),!1}fu
 ## prints {"mode":"minify","compress":{"side_effects":false},"mangle":false}: code
 
 ```
-function collapsed(callback){return"function"==typeof callback?callback():callback,!1}function deadZone(){try{later;let later=1;return 1}catch(error){return error.name}}function missing(){return typeof undeclaredGlobalName,typeof undeclaredGlobalName,"no throw"}console.log(collapsed(()=>(console.log("called"),"string")),collapsed(5),deadZone(),missing());
+function collapsed(callback){return typeof callback=="function"?callback():callback,!1}function deadZone(){try{later;let later=1;return 1}catch(error){return error.name}}function missing(){return typeof undeclaredGlobalName,typeof undeclaredGlobalName,"no throw"}console.log(collapsed(()=>(console.log("called"),"string")),collapsed(5),deadZone(),missing());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -259,7 +259,7 @@ var log=[],a,b;function t(name,value){return log.push(name),value}function x(){l
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],a,b;function t(name,value){return log.push(name),value}function x(){log.push("x")}function y(){log.push("y")}for(var i=0;i<4;i++){if(t("a",i==1)||t("b",i==2)||t("c",i==3))x();if(t("d",i))x();else if(t("e",i>1))y()}if(a=i>3)x();else if(!t("f",0)||a)x();function nested(z,p,q){if(z){if(p||q)log.push("p")}else log.push("z")}if(nested(1,0,1),nested(0,1,1),t("g",a)||b||t("h",1)&&!b)x();console.log(log.join(),a,b);
+var log=[],a,b;function t(name,value){return log.push(name),value}function x(){log.push("x")}function y(){log.push("y")}for(var i=0;4>i;i++){if(t("a",1==i)||t("b",2==i)||t("c",3==i))x();if(t("d",i))x();else if(t("e",1<i))y()}if(a=3<i)x();else if(!t("f",0)||a)x();function nested(z,p,q){if(z){if(p||q)log.push("p")}else log.push("z")}if(nested(1,0,1),nested(0,1,1),t("g",a)||b||t("h",1)&&!b)x();console.log(log.join(),a,b);
 ```
 
 ## prints {"mode":"copy"}: code

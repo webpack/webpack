@@ -184,13 +184,13 @@ function Predicate(){this.check=function(value){return!!(value||value===0)}}cons
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":false}: code
 
 ```
-function Predicate(){this.check=function(value){return!!(value||value===0)}}const predicate=new Predicate,touched={valueOf(){throw Error("unexpected conversion")}};function plain(value){return value||value===0}function different(left,right){return!!(left||right===0)}function alreadyFirst(value){return!!(value||value===0)}console.log([0,-0,null,void 0,!1,NaN,"",1,"ok",touched,Symbol("value")].map(value=>predicate.check(value)).join(",")),console.log(plain(0),different(!1,1),alreadyFirst(0),alreadyFirst(null));
+function Predicate(){this.check=function(value){return!!(value||0===value)}}const predicate=new Predicate,touched={valueOf(){throw Error("unexpected conversion")}};function plain(value){return value||0===value}function different(left,right){return!!(left||0===right)}function alreadyFirst(value){return!!(value||0===value)}console.log([0,-0,null,void 0,!1,NaN,"",1,"ok",touched,Symbol("value")].map(value=>predicate.check(value)).join(",")),console.log(plain(0),different(!1,1),alreadyFirst(0),alreadyFirst(null));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false}: code
 
 ```
-function Predicate(){this.check=function(e){return!!(e||e===0)}}const predicate=new Predicate,touched={valueOf(){throw Error("unexpected conversion")}};function plain(e){return e||e===0}function different(e,n){return!!(e||n===0)}function alreadyFirst(e){return!!(e||e===0)}console.log([0,-0,null,void 0,!1,NaN,"",1,"ok",touched,Symbol("value")].map(e=>predicate.check(e)).join(",")),console.log(plain(0),different(!1,1),alreadyFirst(0),alreadyFirst(null));
+function Predicate(){this.check=function(e){return!!(e||0===e)}}const predicate=new Predicate,touched={valueOf(){throw Error("unexpected conversion")}};function plain(e){return e||0===e}function different(e,n){return!!(e||0===n)}function alreadyFirst(e){return!!(e||0===e)}console.log([0,-0,null,void 0,!1,NaN,"",1,"ok",touched,Symbol("value")].map(e=>predicate.check(e)).join(",")),console.log(plain(0),different(!1,1),alreadyFirst(0),alreadyFirst(null));
 ```
 
 ## prints {"mode":"minify","compress":{"comparisons":false},"mangle":false,"module":false}: code
@@ -202,7 +202,7 @@ function Predicate(){this.check=function(value){return!!(value||value===0)}}cons
 ## prints {"mode":"minify","compress":{"defaults":false,"comparisons":true},"mangle":false,"module":false}: code
 
 ```
-function Predicate(){this.check=function(value){return!!(value||value===0)}}const predicate=new Predicate,touched={valueOf(){throw Error("unexpected conversion")}};console.log([0,-0,null,void 0,!1,NaN,"",1,"ok",touched,Symbol("value")].map(value=>predicate.check(value)).join(","));function plain(value){return value||value===0}function different(left,right){return!!(left||right===0)}function alreadyFirst(value){return!!(value||value===0)}console.log(plain(0),different(!1,1),alreadyFirst(0),alreadyFirst(null));
+function Predicate(){this.check=function(value){return!!(value||0===value)}}const predicate=new Predicate,touched={valueOf(){throw Error("unexpected conversion")}};console.log([0,-0,null,void 0,!1,NaN,"",1,"ok",touched,Symbol("value")].map(value=>predicate.check(value)).join(","));function plain(value){return value||0===value}function different(left,right){return!!(left||0===right)}function alreadyFirst(value){return!!(value||0===value)}console.log(plain(0),different(!1,1),alreadyFirst(0),alreadyFirst(null));
 ```
 
 ## prints {"mode":"copy"}: code

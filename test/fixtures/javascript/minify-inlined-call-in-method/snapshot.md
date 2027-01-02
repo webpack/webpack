@@ -310,7 +310,7 @@ globalThis.order=[],globalThis.note=function(value){return globalThis.order.push
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{}}: code
 
 ```
-globalThis.order=[],globalThis.note=function(e){return globalThis.order.push(e),e},globalThis.Methods=class{returned(e){return e?1:(globalThis.note("returned"),3)}static nothing(e){return globalThis.note("test")||globalThis.note("rest"),e}},globalThis.object={declared(e){if(!e)return globalThis.note("declared"),e},passed(e){return globalThis.note("passed"),e}},console.log(JSON.stringify([(new globalThis.Methods).returned(0),(new globalThis.Methods).returned(1),globalThis.Methods.nothing(2),typeof globalThis.object.declared(1),globalThis.object.declared(0),globalThis.object.passed(4),globalThis.order]));
+globalThis.order=[];globalThis.note=function(e){return globalThis.order.push(e),e};globalThis.Methods=class{returned(e){return e?1:(globalThis.note("returned"),3)}static nothing(e){return globalThis.note("test")||globalThis.note("rest"),e}};globalThis.object={declared(e){if(!e)return globalThis.note("declared"),e},passed(e){return globalThis.note("passed"),e}};console.log(JSON.stringify([(new globalThis.Methods).returned(0),(new globalThis.Methods).returned(1),globalThis.Methods.nothing(2),typeof globalThis.object.declared(1),globalThis.object.declared(0),globalThis.object.passed(4),globalThis.order]));
 ```
 
 ## prints {"mode":"copy"}: code

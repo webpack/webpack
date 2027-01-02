@@ -359,7 +359,7 @@ let top;function setTop(){top="123";console.log(top)}setTop();console.log(top+=1
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-let top;function setTop(){top="123",console.log(top)}setTop(),console.log(top+=1,top+=2),function(){var once=1;console.log(once),console.log(once)}(),function(){let twice;function setTwice(){twice=1,console.log(twice)}setTwice(),twice=2,setTwice(),console.log(twice)}(),function(){let shown;(function(){shown=1})(),console.log(shown,"function")}();{let read;console.log(read),read=1,console.log(read)}console.log(1),console.log(void 0);{let computed;computed=(console.log(computed),2),console.log(computed)}{let observed;!function(value=console.log(observed)){observed=1,console.log(value,observed)}()}
+let top;function setTop(){top="123";console.log(top)}setTop();console.log(top+=1,top+=2);(function(){var once=1;console.log(once);console.log(once)})();(function(){let twice;function setTwice(){twice=1;console.log(twice)}setTwice();twice=2;setTwice();console.log(twice)})();(function(){let shown;(function(){shown=1})();console.log(shown,"function")})();{let read;console.log(read);read=1;console.log(read)}console.log(1);console.log(void 0);{let computed;computed=(console.log(computed),2);console.log(computed)}{let observed;!function(value=console.log(observed)){observed=1;console.log(value,observed)}()}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
@@ -371,7 +371,7 @@ let top;function setTop(){top="123",console.log(top)}setTop(),console.log(top+=1
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let top="123";console.log(top),console.log(top+=1,top+=2);var once=1;console.log(once),console.log(once),function(){let twice;function setTwice(){twice=1,console.log(twice)}setTwice(),twice=2,setTwice(),console.log(twice)}(),function(){let shown;(function(){shown=1})(),console.log(shown,"function")}();{let read;console.log(read),read=1,console.log(read)}console.log(1),console.log(void 0);{let computed;computed=(console.log(computed),2),console.log(computed)}{let observed;!function(value=console.log(observed)){observed=1,console.log(value,observed)}()}
+let top="123";console.log(top);console.log(top+=1,top+=2);var once=1;console.log(once);console.log(once);(function(){let twice;function setTwice(){twice=1;console.log(twice)}setTwice();twice=2;setTwice();console.log(twice)})();(function(){let shown;(function(){shown=1})();console.log(shown,"function")})();{let read;console.log(read);read=1;console.log(read)}console.log(1);console.log(void 0);{let computed;computed=(console.log(computed),2);console.log(computed)}{let observed;!function(value=console.log(observed)){observed=1;console.log(value,observed)}()}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":true}}: code

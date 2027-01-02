@@ -285,7 +285,7 @@ var ticks = 2;
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true,"toplevel":true}: code
 
 ```
-!function(){console.log(((e=arguments[0])=>e)()),console.log((({value:e=arguments.length}={})=>e)()),console.log(((e=()=>arguments.length)=>e())()),console.log(((e=new.target)=>e)()),console.log(((e=function(){return arguments.length})=>e(1,2))())}(),console.log(function(){return arguments.length}()),console.log(function(){return function(){return this&&this.value||"bare"}()}.call({value:"bound"})),function(){"use strict";console.log(((e=this)=>e===void 0)())}();var e=2;!function(){e--<=0||console.log(((e=arguments[(new function(){console.log("key")})])=>"done")())}();
+!function(){console.log(((e=arguments[0])=>e)());console.log((({value:e=arguments.length}={})=>e)());console.log(((e=()=>arguments.length)=>e())());console.log(((e=new.target)=>e)());console.log(((e=function(){return arguments.length})=>e(1,2))())}();console.log(function(){return arguments.length}());console.log(function(){return function(){return this&&this.value||"bare"}()}.call({value:"bound"}));(function(){"use strict";console.log(((e=this)=>e===void 0)())})();var e=2;!function(){e--<=0||console.log(((e=arguments[(new function(){console.log("key")})])=>"done")())}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code

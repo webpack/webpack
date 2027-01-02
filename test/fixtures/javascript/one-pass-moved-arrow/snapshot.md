@@ -335,19 +335,19 @@ var log=[];var each=function(callback){callback();callback()};var counter={count
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[],each=function(callback){callback(),callback()},counter={count:0};each(()=>{counter.count++}),each(function(){log.push("say")}),log.push(counter.count),new function(){this.value=1,each(()=>{log.push(this.value)});let kept=()=>{log.push(this===void 0||this.value)};each(function(){kept()})},function(){let first=()=>{log.push(arguments[0])};each(function(){first()})}("arg");class Base{m(){return"base"}}class Derived extends Base{m(){let up=()=>{log.push(super.m())};each(function(){up()})}}(new Derived).m();function target(){let made=()=>{log.push(new.target===void 0)};each(function(){made()})}target(),new target,console.log(log.join());
+var log=[],each=function(callback){callback();callback()},counter={count:0};each(()=>{counter.count++});each(function(){log.push("say")});log.push(counter.count);new function(){this.value=1;each(()=>{log.push(this.value)});let kept=()=>{log.push(this===void 0||this.value)};each(function(){kept()})};(function(){let first=()=>{log.push(arguments[0])};each(function(){first()})})("arg");class Base{m(){return"base"}}class Derived extends Base{m(){let up=()=>{log.push(super.m())};each(function(){up()})}}(new Derived).m();function target(){let made=()=>{log.push(new.target===void 0)};each(function(){made()})}target();new target;console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],each=function(callback){callback(),callback()},counter={count:0},bump=()=>{counter.count++};each(()=>{bump()});const say=()=>{log.push("say")};function Holder(){this.value=1,each(()=>{log.push(this.value)});let kept=()=>{log.push(this===void 0||this.value)};each(function(){kept()})}each(function(){say()}),log.push(counter.count),new Holder;function args(){let first=()=>{log.push(arguments[0])};each(function(){first()})}args("arg");class Base{m(){return"base"}}class Derived extends Base{m(){let up=()=>{log.push(super.m())};each(function(){up()})}}(new Derived).m();function target(){let made=()=>{log.push(new.target===void 0)};each(function(){made()})}target(),new target,console.log(log.join());
+var log=[],each=function(callback){callback();callback()},counter={count:0},bump=()=>{counter.count++};each(()=>{bump()});const say=()=>{log.push("say")};function Holder(){this.value=1;each(()=>{log.push(this.value)});let kept=()=>{log.push(this===void 0||this.value)};each(function(){kept()})}each(function(){say()});log.push(counter.count);new Holder;function args(){let first=()=>{log.push(arguments[0])};each(function(){first()})}args("arg");class Base{m(){return"base"}}class Derived extends Base{m(){let up=()=>{log.push(super.m())};each(function(){up()})}}(new Derived).m();function target(){let made=()=>{log.push(new.target===void 0)};each(function(){made()})}target();new target;console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var e=[],n=function(e){e(),e()},a={count:0};n(()=>{a.count++}),n(function(){e.push("say")}),e.push(a.count),new function(){this.value=1,n(()=>{e.push(this.value)});let a=()=>{e.push(this===void 0||this.value)};n(function(){a()})},function(){let a=()=>{e.push(arguments[0])};n(function(){a()})}("arg");class t{m(){return"base"}}class c extends t{m(){let a=()=>{e.push(super.m())};n(function(){a()})}}(new c).m();function o(){let a=()=>{e.push(new.target===void 0)};n(function(){a()})}o(),new o,console.log(e.join());
+var e=[],n=function(e){e();e()},a={count:0};n(()=>{a.count++});n(function(){e.push("say")});e.push(a.count);new function(){this.value=1;n(()=>{e.push(this.value)});let a=()=>{e.push(this===void 0||this.value)};n(function(){a()})};(function(){let a=()=>{e.push(arguments[0])};n(function(){a()})})("arg");class t{m(){return"base"}}class c extends t{m(){let a=()=>{e.push(super.m())};n(function(){a()})}}(new c).m();function o(){let a=()=>{e.push(new.target===void 0)};n(function(){a()})}o();new o;console.log(e.join());
 ```
 
 ## prints {"mode":"copy"}: code

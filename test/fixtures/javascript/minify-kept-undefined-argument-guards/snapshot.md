@@ -183,7 +183,25 @@ const alpha=undefined;console.log(alpha),console.log(alpha);try{console.log(earl
 ## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false}: code
 
 ```
-const alpha=void 0;console.log(void 0),console.log(void 0);try{console.log(early)}catch(error){console.log(error.name)}const early=void 0;console.log(void 0);function nested(){return late}try{console.log(nested())}catch(error){console.log(error.name)}const late=void 0;console.log(void 0),console.log(7),console.log(7);let mutable;function change(value){console.log(value),mutable=7}change(mutable),change(mutable);
+const alpha=void 0;console.log(void 0);console.log(void 0);try{console.log(early)}catch(error){console.log(error.name)}const early=void 0;console.log(void 0);function nested(){return late}try{console.log(nested())}catch(error){console.log(error.name)}const late=void 0;console.log(void 0);console.log(7);console.log(7);let mutable;function change(value){console.log(value);mutable=7}change(mutable);change(mutable);
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"ecma":2020}: code
+
+```
+const alpha=void 0;console.log(void 0);console.log(void 0);try{console.log(early)}catch(error){console.log(error.name)}const early=void 0;console.log(void 0);function nested(){return late}try{console.log(nested())}catch(error){console.log(error.name)}const late=void 0;console.log(void 0);console.log(7);console.log(7);let mutable;function change(value){console.log(value);mutable=7}change(mutable);change(mutable);
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020,"reduce_vars":false},"mangle":false,"ecma":2020}: code
+
+```
+const alpha=void 0;console.log(alpha);console.log(alpha);try{console.log(early)}catch(error){console.log(error.name)}const early=void 0;console.log(early);function nested(){return late}try{console.log(nested())}catch(error){console.log(error.name)}const late=void 0;console.log(late);console.log(7);console.log(7);let mutable;function change(value){console.log(value);mutable=7}change(mutable);change(mutable);
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020,"evaluate":false},"mangle":false,"ecma":2020}: code
+
+```
+const alpha=void 0;console.log(alpha);console.log(alpha);try{console.log(early)}catch(error){console.log(error.name)}const early=void 0;console.log(early);function nested(){return late}try{console.log(nested())}catch(error){console.log(error.name)}const late=void 0;console.log(late);console.log(7);console.log(7);let mutable;function change(value){console.log(value);mutable=7}change(mutable);change(mutable);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -203,22 +221,4 @@ let mutable=undefined;
 function change(value) { console.log(value); mutable=7; }
 change(mutable),change(mutable);
 
-```
-
-## prints {"mode":"minify","compress":{"ecma":2020},"mangle":false,"ecma":2020}: code
-
-```
-const alpha=void 0;console.log(void 0),console.log(void 0);try{console.log(early)}catch(error){console.log(error.name)}const early=void 0;console.log(void 0);function nested(){return late}try{console.log(nested())}catch(error){console.log(error.name)}const late=void 0;console.log(void 0),console.log(7),console.log(7);let mutable;function change(value){console.log(value),mutable=7}change(mutable),change(mutable);
-```
-
-## prints {"mode":"minify","compress":{"ecma":2020,"reduce_vars":false},"mangle":false,"ecma":2020}: code
-
-```
-const alpha=void 0;console.log(alpha),console.log(alpha);try{console.log(early)}catch(error){console.log(error.name)}const early=void 0;console.log(early);function nested(){return late}try{console.log(nested())}catch(error){console.log(error.name)}const late=void 0;console.log(late),console.log(7),console.log(7);let mutable;function change(value){console.log(value),mutable=7}change(mutable),change(mutable);
-```
-
-## prints {"mode":"minify","compress":{"ecma":2020,"evaluate":false},"mangle":false,"ecma":2020}: code
-
-```
-const alpha=void 0;console.log(alpha),console.log(alpha);try{console.log(early)}catch(error){console.log(error.name)}const early=void 0;console.log(early);function nested(){return late}try{console.log(nested())}catch(error){console.log(error.name)}const late=void 0;console.log(late),console.log(7),console.log(7);let mutable;function change(value){console.log(value),mutable=7}change(mutable),change(mutable);
 ```

@@ -172,7 +172,7 @@ var log=[];function b(){log.push("b")}function c(x){log.push("c"+x)}function g(a
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function g(a){a||log.push("b")}function h(a){a||log.push("c(")}function k(a){a||(log[0]="k")}g(0),g(1),h(0),h(1),k(0),k(1),console.log(log.join());
+var log=[];function g(a){a||log.push("b")}function h(a){a||log.push("c(")}function k(a){a||(log[0]="k")}g(0);g(1);h(0);h(1);k(0);k(1);console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

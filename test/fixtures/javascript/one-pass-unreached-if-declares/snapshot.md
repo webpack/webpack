@@ -253,7 +253,7 @@ function sloppy(){var before=typeof named;value=10;return[before,value].join();i
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(){return typeof named+",10";var named}()),console.log(function(){"use strict";return 10}()),console.log("undefined,undefined"),console.log(function(){for(var index=0;index<2;index++)var last;return[index,last].join()}()),console.log(function(error){try{throw 1}catch(error){return error;var error}}());
+console.log(function(){return typeof named+",10";var named}());console.log(function(){"use strict";return 10}());console.log("undefined,undefined");console.log(function(){for(var index=0;index<2;index++)var last;return[index,last].join()}());console.log(function(error){try{throw 1}catch(error){return error;var error}}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

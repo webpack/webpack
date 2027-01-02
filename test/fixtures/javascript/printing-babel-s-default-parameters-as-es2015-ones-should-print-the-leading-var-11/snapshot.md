@@ -52,14 +52,14 @@ function f(...a) {
 function f(...a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;return b}
 ```
 
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
+
+```
+function f(...a){return 1<arguments.length&&void 0!==arguments[1]?arguments[1]:5}
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
 function f(...a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;return b}
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2020}: code
-
-```
-function f(...a){return arguments.length>1&&arguments[1]!==void 0?arguments[1]:5}
 ```

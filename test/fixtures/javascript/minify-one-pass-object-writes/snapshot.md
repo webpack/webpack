@@ -219,7 +219,7 @@ var log=[];function h(value){log.push(JSON.stringify(value));return value}functi
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function h(value){return log.push(JSON.stringify(value)),value}function wrapped(s){return{a:s}}function passed(s){h({b:s})}function assigned(s){h.last={c:s}}function thrown(s){throw{d:s}}function opens(s){(s={e:s,f:h}).f(s.e)}for(var i=0;i<2;i++){h(wrapped(i)),passed(i),assigned(i),h(h.last);try{thrown(i)}catch(e){h(e)}opens(i)}console.log(log.join());
+var log=[];function h(value){return log.push(JSON.stringify(value)),value}function wrapped(s){return{a:s}}function passed(s){h({b:s})}function assigned(s){h.last={c:s}}function thrown(s){throw{d:s}}function opens(s){(s={e:s,f:h}).f(s.e)}for(var i=0;i<2;i++){h(wrapped(i));passed(i);assigned(i);h(h.last);try{thrown(i)}catch(e){h(e)}opens(i)}console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

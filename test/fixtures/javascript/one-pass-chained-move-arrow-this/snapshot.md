@@ -302,7 +302,7 @@ console.log(function(){let read=()=>this.tag+1;return[function(){return read()+1
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function check(){let read=()=>this.tag+1;return[function(){return read()+1+1},2]}function deeper(){let read=()=>this.tag;return function(){return read()+"mf"}}function counts(){let read=()=>arguments.length;return function(){return read()+1}}console.log(check.call({tag:1})[0].call({tag:10})),console.log(deeper.call({tag:"o"}).call({tag:"i"})),console.log(counts(1,2)(1,2,3,4,5));var holder={method(){let read=()=>super.toString===Object.prototype.toString;return function(){return read()}}};function arrows(){return()=>this.tag+"f"}console.log(holder.method()()),console.log(arrows.call({tag:"o"}).call({tag:"i"}));
+function check(){let read=()=>this.tag+1;return[function(){return read()+1+1},2]}function deeper(){let read=()=>this.tag;return function(){return read()+"mf"}}function counts(){let read=()=>arguments.length;return function(){return read()+1}}console.log(check.call({tag:1})[0].call({tag:10}));console.log(deeper.call({tag:"o"}).call({tag:"i"}));console.log(counts(1,2)(1,2,3,4,5));var holder={method(){let read=()=>super.toString===Object.prototype.toString;return function(){return read()}}};function arrows(){return()=>this.tag+"f"}console.log(holder.method()());console.log(arrows.call({tag:"o"}).call({tag:"i"}));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -58,7 +58,19 @@ take([][[]]);
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function take(value){console.log(value)}(0,eval)("Array.prototype.toString=function(){return 'length'}"),take([][[]]),take([][[]]);
+function take(value){console.log(value)}(0,eval)("Array.prototype.toString=function(){return 'length'}");take([][[]]);take([][[]]);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
+
+```
+function take(t){console.log(t)}(0,eval)("Array.prototype.toString=function(){return 'length'}");take([][[]]);take([][[]]);
+```
+
+## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
+
+```
+function t(t){console.log(t)}(0,eval)("Array.prototype.toString=function(){return 'length'}");t([][[]]);t([][[]]);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -69,16 +81,4 @@ function take(value) { console.log(value); }
 take([][[]]);
 take([][[]]);
 
-```
-
-## prints {"mode":"minify","compress":{},"mangle":true}: code
-
-```
-function take(t){console.log(t)}(0,eval)("Array.prototype.toString=function(){return 'length'}"),take([][[]]),take([][[]]);
-```
-
-## prints {"mode":"minify","sourceType":"module","module":false,"compress":{},"mangle":true}: code
-
-```
-function t(t){console.log(t)}(0,eval)("Array.prototype.toString=function(){return 'length'}"),t([][[]]),t([][[]]);
 ```

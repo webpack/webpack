@@ -102,19 +102,19 @@ var object={a:1,b:2};console.log(delete object?.a,object.a,object.b);console.log
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false}: code
 
 ```
-var object={a:1,b:2};console.log(delete object?.a,object.a,object.b),console.log(delete object?.b,object.b),console.log(delete object?.a,object.a);var absent=null;console.log(delete absent?.a);
+var object={a:1,b:2};console.log(delete object?.a,object.a,object.b);console.log(delete object?.b,object.b);console.log(delete object?.a,object.a);var absent=null;console.log(delete absent?.a);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true}: code
 
 ```
-var e={a:1,b:2};console.log(delete e?.a,e.a,e.b),console.log(delete e?.b,e.b),console.log(delete e?.a,e.a),console.log(!0);
+var e={a:1,b:2};console.log(delete e?.a,e.a,e.b);console.log(delete e?.b,e.b);console.log(delete e?.a,e.a);console.log(!0);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false}: code
 
 ```
-var object={a:1,b:2};console.log(delete object?.a,object.a,object.b),console.log(delete object?.b,object.b),console.log(delete object?.a,object.a);var absent=null;console.log(delete absent?.a);
+var object={a:1,b:2};console.log(delete object?.a,object.a,object.b);console.log(delete object?.b,object.b);console.log(delete object?.a,object.a);var absent=null;console.log(delete absent?.a);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false}}: code

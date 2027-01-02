@@ -164,7 +164,7 @@ var calls=[];function run(name){calls.push(name);return name}var a={b:1};var pla
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var calls=[];function run(name){return calls.push(name),name}var a={b:1},plain=void run("plain"),guarded=typeof void(a&&a.b),many=void(run("first"),run("second")),assigned=void(a=run("assigned")),chosen=void(run("test")||run("other"));function*generate(){calls.push(void(yield 1))}var iterator=generate();iterator.next(),iterator.next("sent"),console.log(plain,guarded,many,assigned,a,chosen,calls);
+var calls=[];function run(name){return calls.push(name),name}var a={b:1},plain=void run("plain"),guarded=typeof void(a&&a.b),many=void(run("first"),run("second")),assigned=void(a=run("assigned")),chosen=void(run("test")||run("other"));function*generate(){calls.push(void(yield 1))}var iterator=generate();iterator.next();iterator.next("sent");console.log(plain,guarded,many,assigned,a,chosen,calls);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
