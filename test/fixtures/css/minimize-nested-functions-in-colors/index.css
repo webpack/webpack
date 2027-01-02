@@ -55,6 +55,10 @@
 .mix-hue-word { color: color-mix(in hsl longer way, red, blue); }
 .mix-two { color: color-mix(in srgb, red); }
 .mix-head { color: color-mix(by srgb, red, blue); }
+.mix-space-unit { color: color-mix(in 1srgb, red, red); }
+.mix-space-function { color: color-mix(in srgb(), red, red); }
+.mix-hue-unit { color: color-mix(in hsl 1longer hue, red, blue); }
+.relative-space-unit { color: color(from red 1srgb r g b); }
 .mix-three { color: color-mix(in srgb, red 10% 20%, blue); }
 .mix-number { color: color-mix(in srgb, red 10, blue); }
 .mix-empty { color: color-mix(in srgb, red, ); }
