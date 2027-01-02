@@ -249,6 +249,39 @@ describe("ModuleGraph", () => {
 				[...moduleGraph.getOutgoingConnections(origin)].map((c) => c.module)
 			).toEqual([replacement]);
 		});
+		it("keeps removing the connections of a target not read yet after many removals", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const target = createModule();
+			/** @type {Dependency[]} */
+			const dependencies = [];
+			for (let i = 0; i < 8; i++) {
+				const dependency = new Dependency();
+				moduleGraph.setParents(dependency, origin, origin);
+				previousGraph.setResolvedModule(origin, dependency, target);
+				dependencies.push(dependency);
+			}
+
+			moduleGraph._forkModule(previousGraph, origin);
+			for (let i = 0; i < 7; i++) moduleGraph.removeConnection(dependencies[i]);
+
+			const connections = [...moduleGraph.getIncomingConnections(target)];
+			expect(connections.map((c) => c.dependency)).toEqual([dependencies[7]]);
+		});
+
+		it("adds forked connections to an empty set a read returned before", () => {
+			const previousGraph = new ModuleGraph();
+			const moduleGraph = new ModuleGraph();
+			const origin = createModule();
+			const target = createModule();
+			previousGraph.setResolvedModule(origin, new Dependency(), target);
+			const returned = moduleGraph.getIncomingConnections(target);
+
+			moduleGraph._forkModule(previousGraph, origin);
+
+			expect([...returned].map((c) => c.originModule)).toEqual([origin]);
+		});
 	});
 
 	describe("_forkModule retargeted dependencies", () => {
